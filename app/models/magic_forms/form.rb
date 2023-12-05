@@ -18,7 +18,12 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
-class Form < ApplicationRecord
-  include Tenantable
-  validates :name, presence: true, uniqueness: { scope: :account_id }
+module MagicForms
+  class Form < ApplicationRecord
+    include Tenantable
+    validates :name, presence: true, uniqueness: { scope: :account_id }
+    def self.table_name_prefix
+      'magic_forms_'
+    end
+  end
 end

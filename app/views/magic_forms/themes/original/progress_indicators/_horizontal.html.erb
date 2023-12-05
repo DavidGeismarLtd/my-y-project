@@ -1,24 +1,4 @@
   <%# progress_indicator.html.erb %>
-  <style>
-    .step-indicator {
-      opacity: 0;
-      transition: opacity 0.5s ease-in-out;
-    }
-
-    .step-indicator.completed {
-      color: var(--btn-primary-background-color)!important;
-      opacity: 0.75;
-      border-color: var(--btn-primary-background-color)!important;
-    }
-    .progress-indicator ol li{
-      list-style-type: none;
-    }
-    .step-indicator.active {
-      color: var(--btn-primary-background-color)!important;
-      opacity: 1;
-      border-color: var(--btn-primary-background-color)!important;
-    }
-  </style>
   <nav class="progress-indicator" aria-label="Progress">
     <ol role="list" class="space-y-4 flex space-x-8 space-y-0">
       <% steps.each_with_index do |step_config, index| %>
@@ -26,7 +6,7 @@
         <li class="flex-1">
           <% if index.zero? %>
             <!-- Current Step -->
-            <a href="#" class="step-indicator flex flex-col border-l-4 py-2 pl-4 border-l-0 border-t-4 md:pb-0 md:pl-0 md:pt-4 text-sm font-medium" aria-current="step">
+            <a href="#" class="step-indicator flex flex-col py-2 pl-4 border-l-0 border-t-4 md:pb-0 md:pl-0 md:pt-4 text-sm font-medium" aria-current="step">
               <%= step_config[:name][I18n.locale.to_s] %>
             </a>
           <% else %>

@@ -25,10 +25,15 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (form_id => forms.id)
 #
-class FormResult < ApplicationRecord
-  include Tenantable
-  belongs_to :form_resultable, polymorphic: true, optional: true
-  belongs_to :form, optional: true
-  validates :session_id, presence: true
-  validates :data, presence: true
+module MagicForms
+  class FormResult < ApplicationRecord
+    include Tenantable
+    belongs_to :form_resultable, polymorphic: true, optional: true
+    belongs_to :form, optional: true
+    validates :session_id, presence: true
+    validates :data, presence: true
+    def self.table_name_prefix
+      'magic_forms_'
+    end
+  end
 end

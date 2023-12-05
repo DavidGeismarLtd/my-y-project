@@ -1,27 +1,4 @@
-  <style>
-    .error {
-      border: 1px solid red;
-    }
 
-    .error-message {
-      color: red;
-      font-size: 0.8em;
-      margin-top: 2px;
-    }
-
-    .step-indicator {
-      opacity: 0;
-      transition: opacity 0.5s ease-in-out;
-    }
-    .progress-indicator ol li{
-      list-style-type: none;
-    }
-    .step-indicator.active {
-      color: var(--btn-primary-background-color)!important;
-      opacity: 1;
-      border-color: var(--btn-primary-background-color)!important;
-    }
-  </style>
 <nav aria-label="Progress" class="progress-indicator h-full">
   <ol role="list" class="overflow-hidden flex flex-col h-full justify-evenly">
     <% steps.each_with_index do |step_config, index| %>

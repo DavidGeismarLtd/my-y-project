@@ -586,7 +586,7 @@ export default class extends Controller {
         data: Object.fromEntries(formData) 
      } };
 
-    fetch('/form_results', {
+    fetch('/magic_forms/form_results', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

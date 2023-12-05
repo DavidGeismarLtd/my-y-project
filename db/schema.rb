@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_30_161457) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_05_084736) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -316,32 +316,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_30_161457) do
     t.index ["subscription_id"], name: "index_forced_revocation_links_on_subscription_id"
   end
 
-  create_table "form_results", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "form_id"
-    t.jsonb "data", default: {}
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "session_id"
-    t.string "current_step"
-    t.string "form_resultable_type"
-    t.bigint "form_resultable_id"
-    t.index ["account_id"], name: "index_form_results_on_account_id"
-    t.index ["form_id"], name: "index_form_results_on_form_id"
-    t.index ["form_resultable_type", "form_resultable_id"], name: "index_form_results_on_form_resultable"
-    t.index ["session_id"], name: "index_form_results_on_session_id"
-  end
-
-  create_table "forms", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "name"
-    t.jsonb "config"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_forms_on_account_id"
-    t.index ["name"], name: "index_forms_on_name", unique: true
-  end
-
   create_table "frequently_asked_questions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -522,6 +496,32 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_30_161457) do
     t.index ["account_id"], name: "index_line_items_on_account_id"
     t.index ["line_itemable_type", "line_itemable_id"], name: "index_line_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
+  end
+
+  create_table "magic_forms_form_results", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "form_id"
+    t.jsonb "data", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "session_id"
+    t.string "current_step"
+    t.string "form_resultable_type"
+    t.bigint "form_resultable_id"
+    t.index ["account_id"], name: "index_magic_forms_form_results_on_account_id"
+    t.index ["form_id"], name: "index_magic_forms_form_results_on_form_id"
+    t.index ["form_resultable_type", "form_resultable_id"], name: "index_form_results_on_form_resultable"
+    t.index ["session_id"], name: "index_magic_forms_form_results_on_session_id"
+  end
+
+  create_table "magic_forms_forms", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.jsonb "config"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_magic_forms_forms_on_account_id"
+    t.index ["name"], name: "index_magic_forms_forms_on_name", unique: true
   end
 
   create_table "maglev_assets", force: :cascade do |t|
@@ -1471,9 +1471,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_30_161457) do
   add_foreign_key "forced_revocation_links", "organizations"
   add_foreign_key "forced_revocation_links", "products"
   add_foreign_key "forced_revocation_links", "subscriptions"
-  add_foreign_key "form_results", "accounts"
-  add_foreign_key "form_results", "forms"
-  add_foreign_key "forms", "accounts"
   add_foreign_key "frequently_asked_questions", "accounts"
   add_foreign_key "frequently_asked_questions_products", "accounts"
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
@@ -1494,6 +1491,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_30_161457) do
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "line_items", "accounts"
   add_foreign_key "line_items", "products"
+  add_foreign_key "magic_forms_form_results", "accounts"
+  add_foreign_key "magic_forms_form_results", "magic_forms_forms", column: "form_id"
+  add_foreign_key "magic_forms_forms", "accounts"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "moodle_groups", "accounts"
   add_foreign_key "moodle_modules", "accounts"

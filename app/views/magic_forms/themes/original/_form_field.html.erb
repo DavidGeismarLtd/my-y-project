@@ -27,7 +27,7 @@
 <% default_value = object&.respond_to?(field_config['name']) ?  object&.send(field_config['name']) : nil || field_config['default'] || user_value(field_config['name']) %>
 
 <% required = field_config['required'] == true %>
-<% css_class = "#{'error' if error} magic-input mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+<% css_class = "#{'error' if error} magic-input mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6" %>
 
 <div class="col-span-1 lg:col-span-<%= field_config["span"] || 3 %>">
   <%= form.label(field_name, label_text, class: "block text-sm font-medium leading-6 text-gray-900")  if label_text %>
@@ -69,10 +69,9 @@
       <% when 'checkbox' %>
         <%= form.check_box(field_name, { class: css_class, checked: default_value }) %>
       <% when 'radio' %>
-        <% field_config['options'].map do |option| %>
-          <%= form.radio_button(field_name, option, class: css_class, checked: (option == default_value)) %>
-          <%= form.label("#{field_name}_#{option}", option, class: "block text-sm font-medium leading-6 text-gray-900") %>
-        <% end.join.html_safe %>
+        <%= render 'magic_forms/themes/original/fields/radio', field_config:, field_name:, form:, default_value: %>
+      <% when 'radio_cards' %>
+        <%= render 'magic_forms/themes/original/fields/radio_cards', field_config:, field_name:, form:, default_value: %>
       <% when 'date', 'datetime', 'datetime-local' %>
         <%= form.date_field(field_name, value: default_value, class: css_class, required: required) %>
       <% when 'file' %>
