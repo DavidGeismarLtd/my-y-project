@@ -76,13 +76,16 @@ module MagicFormHelper
         'success_color' => '#FF6933',
         'error_color' => '#FF6933',
         'navigation_next_bg_color' => '#FF6933',
-        'navigation_next_text_color' => '#FFFFFF',
+        'navigation_next_border_radius' => '0.5rem',
+        'navigation_next_color' => '#FFFFFF',
         'navigation_previous_bg_color' => '#FFFFFF',
-        'navigation_previous_text_color' => '#FF6933',
+        'navigation_previous_border_radius' => '0.5rem',
+        'navigation_previous_color' => '#FF6933',
         'navigation_next_border_color' => '#FF6933',
         'navigation_previous_border_color' => '#FF6933',
         'navigation_submit_bg_color' => '#FF6933',
-        'navigation_submit_text_color' => '#FFFFFF'
+        'navigation_submit_border_radius' => '0.5rem',
+        'navigation_submit_color' => '#FFFFFF'
       },
       'show_completed_steps' => false,
       'save_to_form_results' => true,
@@ -99,11 +102,7 @@ module MagicFormHelper
           'sections' => [{
             'span' => '1',
             'title' => {
-              'en' => "Let's get started. We'll set up your account in a few steps. Ready ?", 'fr' => 'Nous allons vous aider à mettre en place votre site en quelques étapes. Prêt ?'
-            },
-            'description' => {
-              'en' => "We'll help you get set up based on your business needs.",
-              'fr' => 'Nous vous aiderons à vous mettre en place en fonction de vos besoins commerciaux.'
+              'en' => "Let's get started. We'll set up your account in a few steps. Ready ?", 'fr' => 'Nous allons vous aider à mettre en place votre site en quelques étapes. Prêt à commencer ?'
             }
           }]
         },
@@ -118,7 +117,7 @@ module MagicFormHelper
               'en' => 'Email Address', 'fr' => 'Veuillez renseigner votre adresse Email'
             },
             'description' => {
-              'en' => 'Provide your email address.', 'fr' => "Il s'agit de l'addresse email associé à votre compte."
+              'en' => 'Provide your email address.', 'fr' => "Il s'agit de l'addresse email qui sera associé à votre compte."
             },
             'fields' => [{
               'span' => '6',
@@ -229,7 +228,7 @@ module MagicFormHelper
             }],
             'description' => {
               'en' => 'Choose the main language of your account.',
-              'fr' => 'Choisissez la langue principale de votre compte.'
+              'fr' => 'Choisissez la langue principale de votre site internet'
             }
           }]
         },
@@ -241,7 +240,7 @@ module MagicFormHelper
           'sections' => [{
             'span' => '1',
             'title' => {
-              'en' => 'LMS Options', 'fr' => 'Options de LMS'
+              'en' => 'Choose your LMS', 'fr' => 'Choisissez votre LMS'
             },
             'description' => {
               'en' => 'This is the LMS you want to connect Yunoo to.',
@@ -263,10 +262,7 @@ module MagicFormHelper
                   }
                 }
               }
-            }],
-            'description' => {
-              'en' => 'Select your preferred LMS.', 'fr' => 'Sélectionnez votre LMS préféré.'
-            }
+            }]
           }]
         },
         {

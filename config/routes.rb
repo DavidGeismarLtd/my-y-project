@@ -15,10 +15,10 @@ Rails.application.routes.draw do
 
   constraints(Constraint::IsYunooPlatform.new) do
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+      get '/', to: 'accounts#new', as: :yunoo_root
       resources :accounts, only: [:create, :new]
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you
     end
-
     get 'accounts/validate_email', to: 'accounts#validate_email', as: :validate_email
     get 'accounts/validate_subdomain', to: 'accounts#validate_subdomain', as: :validate_subdomain
     require 'sidekiq/web'
@@ -133,4 +133,5 @@ Rails.application.routes.draw do
 
   # [MAGLEV] CMS
   get '(*path)', to: 'maglev/page_preview#index', defaults: { path: 'index', maglev_layout: true }, constraints: Maglev::PreviewConstraint.new
+
 end

@@ -4,9 +4,15 @@
     --success-color: <%= config['styles'].try(:[], "success_color") || "green" %>;
     --error-color: <%= config['styles'].try(:[], "error_color") || "red" %>;
     --progress-bar-fill-color: <%= config['styles'].try(:[], "progress_bar_fill_color") || "green" %>;
-    --navigation-next-bg-color: <%= config['styles'].try(:[], "navigation_next_bg_color").try(:[], "bg_color") || nil %>;
-    --navigation-previous-bg-color: <%= config['styles'].try(:[], "navigation_previous_bg_color").try(:[], "bg_color") || nil %>;
-    --navigation-submit-bg-color: <%= config['styles'].try(:[], "navugation_submit_bg_color").try(:[], "bg_color") || nil %>;
+    --navigation-next-bg-color: <%= config['styles'].try(:[], "navigation_next_bg_color") || nil %>;
+    --navigation-next-border-radius: <%= config['styles'].try(:[], "navigation_next_border_radius") || nil %>;
+    --navigation-next-color: <%= config['styles'].try(:[], "navigation_next_color") || nil %>;
+    --navigation-previous-bg-color: <%= config['styles'].try(:[], "navigation_previous_bg_color") || nil %>;
+    --navigation-previous-color: <%= config['styles'].try(:[], "navigation_previous_color") || nil %>;
+    --navigation-previous-border-radius: <%= config['styles'].try(:[], "navigation_previous_border_radius") || nil %>;
+    --navigation-submit-bg-color: <%= config['styles'].try(:[], "navigation_submit_bg_color") || nil %>;
+    --navigation-submit-color: <%= config['styles'].try(:[], "navigation_submit_color") || nil %>;
+    --navigation-submit-border-radius: <%= config['styles'].try(:[], "navigation_submit_border_radius") || nil %>;
     --step-indicator-active-border-color: <%= config['styles'].try(:[], "step_indicator_active_border_color") || "green" %>;
     --step-indicator-active-bg-color: <%= config['styles'].try(:[], "step_indicator_active_bg_color") || "green" %>;
   }

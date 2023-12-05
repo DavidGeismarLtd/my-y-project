@@ -65,7 +65,7 @@
         <%= render 'shared/flash', flash: flash %>
         <%= yield %>
         <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
-        <%= render 'shared/footer' %>
+        <%= render 'shared/footer' if !@hide_footer %>
       </div>
     <% end %>
   </body>

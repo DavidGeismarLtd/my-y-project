@@ -285,18 +285,19 @@
     
     .navigation-next {
       background-color: var(--navigation-next-bg-color);
+      border-radius: var(--navigation-next-border-radius);
+      color: var(--navigation-next-color);
     }
     .navigation-previous {
       background-color: var(--navigation-previous-bg-color);
+      border-radius: var(--navigation-previous-border-radius);
+      color: var(--navigation-previous-color);
     }
     
     .navigation-submit {
       background-color: var(--navigation-submit-bg-color);
-      // border
-      // hover
-      &:hover {
-        background-color: var(--navigation-submit-bg-color-hover);
-      }
+      border-radius: var(--navigation-submit-border-radius);
+      color: var(--navigation-submit-color);
     }
   }
 }
