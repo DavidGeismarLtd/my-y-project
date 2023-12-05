@@ -6,7 +6,7 @@ class AccountsController < ApplicationController
   def new
     @hide_header = true
     @account = Account.new
-    @registration_form = Form.find_by_name('yunoo_registration')
+    @registration_form = MagicForms::Form.find_by_name('yunoo_registration')
     @hide_footer = true
   end
 
@@ -34,7 +34,7 @@ class AccountsController < ApplicationController
     else
       @hide_footer = true
       @hide_header = true
-      @registration_form = Form.find_by_name('yunoo_registration')
+      @registration_form = MagicForms::Form.find_by_name('yunoo_registration')
       render :new
     end
   end

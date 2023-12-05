@@ -5,7 +5,7 @@
 namespace :forms do
   desc 'create registration form'
   task update_registration_form: :environment do
-    form = Form.find_by_name('yunoo_registration')
+    form = MagicForms::Form.find_by_name('yunoo_registration')
     form.update(
       config:   {
         'progress_bar' => true,
@@ -247,9 +247,9 @@ namespace :forms do
       }
     )
   end
-  
+
   task create_registration_form: :environment do
-    Form.create(
+    MagicForms::Form.create(
       account: Account.find_by_name("main_app"),
       name: "yunoo_registration",
       config: {

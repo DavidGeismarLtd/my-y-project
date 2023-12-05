@@ -3,10 +3,10 @@ class RegistrationRequestsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[new create]
 
   def new
-    # unless current_user
-    #   store_user_location!
-    #   redirect_to identify_user_path
-    # end
+    unless current_user
+      store_user_location!
+      redirect_to identify_user_path
+    end
     @form_config = current_tenant.registration_request_data_config
   end
 
