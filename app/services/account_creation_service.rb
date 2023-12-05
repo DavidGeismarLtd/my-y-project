@@ -2,6 +2,8 @@ class AccountCreationService < ApplicationService
   include StripeSupport
   include Rails.application.routes.url_helpers
   attr_accessor(
+    :self_register,
+    :stripe_payment_data,
     :subdomain,
     :account_owner_email,
     :default_language_code,
@@ -17,16 +19,16 @@ class AccountCreationService < ApplicationService
   # should only specify if account has enterprise features or not
   def initialize(
     subdomain:,
-    account_owner_email:,
-    default_language_code:,
-    default_currency_code:,
-    lms_type:, enterprise_features:, extra_language_codes: [],
+    account_owner_email:, default_language_code:, default_currency_code:, lms_type:, enterprise_features:, stripe_payment_data: nil,
+    self_register: false, extra_language_codes: [],
     extra_currency_codes: [],
     with_stripe_account: true,
     theme: nil
   )
     self.with_stripe_account = with_stripe_account
     self.subdomain = subdomain
+    self.stripe_payment_data = stripe_payment_data
+    self.self_register = self_register
     self.account_owner_email = account_owner_email
     self.default_language_code = default_language_code
     self.extra_language_codes = extra_language_codes
@@ -54,6 +56,8 @@ class AccountCreationService < ApplicationService
 
   def create_account
     @account = Account.new(
+      self_register:,
+      stripe_payment_data:,
       subdomain:,
       domain: ENV.fetch('APP_DOMAIN', nil),
       email: account_owner_email,
@@ -96,6 +100,7 @@ class AccountCreationService < ApplicationService
     @account.create_pages_and_fields
     @account.account_owner.invite!
     @account.update(status: 'deployed')
+    insert_host(subdomain) if Rails.env.development?
   end
 
   def create_extra_languages
@@ -159,5 +164,20 @@ class AccountCreationService < ApplicationService
 
   def create_maglev_site
     @account.create_maglev_site(theme: @theme)
+  end
+
+  def insert_host(subdomain)
+    file_path = Rails.root.join('config', 'environments', 'development.rb')
+    temp_file_path = Rails.root.join('config', 'environments', 'temp_development.rb')
+
+    File.open(temp_file_path, 'w') do |temp_file|
+      File.foreach(file_path) do |line|
+        temp_file.puts(line)
+        temp_file.puts("  config.hosts << \"#{subdomain}.lvh.me\"") if line.include?('# INSERT_NEW_HOST')
+      end
+    end
+
+    # Replace the original file with the modified temporary file
+    FileUtils.mv(temp_file_path, file_path)
   end
 end

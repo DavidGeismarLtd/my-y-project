@@ -13,6 +13,7 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "all_in_shop.lvh.me"
+  config.hosts << "remoi.lvh.me"
   config.hosts << "aptilink.lvh.me"
   config.hosts << "demo-suba.lvh.me"
   config.hosts << "riseup_demo.lvh.me"

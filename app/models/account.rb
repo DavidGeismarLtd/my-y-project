@@ -14,9 +14,11 @@
 #  lms_type                                           :string
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
+#  self_register                                      :boolean          default(FALSE)
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
+#  stripe_payment_data                                :jsonb
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
 #  created_at                                         :datetime         not null

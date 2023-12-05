@@ -99,6 +99,8 @@ module StripeWebhooks
 
     def handle_account_deployment
       AccountCreationService.call(
+        self_register: true,
+        stripe_payment_data: payload_object,
         subdomain: payload_object[:metadata][:subdomain],
         account_owner_email: payload_object[:metadata][:email],
         default_language_code: payload_object[:metadata][:default_language_code],
