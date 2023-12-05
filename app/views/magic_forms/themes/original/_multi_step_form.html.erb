@@ -1,7 +1,14 @@
 
 <style>
   .magic-forms.original {
-    --progress-bar-fill-color: <%= config['with_progress_bar'].try(:[], "fill_color") || "green" %>;
+    --success-color: <%= config['styles'].try(:[], "success_color") || "green" %>;
+    --error-color: <%= config['styles'].try(:[], "error_color") || "red" %>;
+    --progress-bar-fill-color: <%= config['styles'].try(:[], "progress_bar_fill_color") || "green" %>;
+    --navigation-next-bg-color: <%= config['styles'].try(:[], "navigation_next_bg_color").try(:[], "bg_color") || nil %>;
+    --navigation-previous-bg-color: <%= config['styles'].try(:[], "navigation_previous_bg_color").try(:[], "bg_color") || nil %>;
+    --navigation-submit-bg-color: <%= config['styles'].try(:[], "navugation_submit_bg_color").try(:[], "bg_color") || nil %>;
+    --step-indicator-active-border-color: <%= config['styles'].try(:[], "step_indicator_active_border_color") || "green" %>;
+    --step-indicator-active-bg-color: <%= config['styles'].try(:[], "step_indicator_active_bg_color") || "green" %>;
   }
 </style>
 <%# multi_step_form.html.erb %>
@@ -10,7 +17,7 @@
   data: { 
     controller: "multi-step-form", 
     "multi-step-form-show-completed-steps-value": config['show_completed_steps'] || false,
-    "multi-step-form-show-completed-steps-navigation-value": config['show_navigation'].try(:[], 'show_completed_steps') || false,
+    "multi-step-form-show-completed-steps-navigation-value": config['navigation'].try(:[], 'show_completed_steps') || false,
     "multi-step-form-validations-value": extract_validations(config, object.class.to_s.underscore).to_json,
     "multi-step-form-async-validations-value":  extract_async_validations(config, object.class.to_s.underscore).to_json,
     "multi-step-form-save-to-form-results-value": config['save_to_form_results'] || false,
@@ -18,19 +25,19 @@
     "multi-step-form-form-config-value": config.to_json,
     "multi-step-form-current-locale-value": I18n.locale.to_s,
     "multi-step-form-object-type-value": object.class.to_s.underscore,
-    "multi-step-form-progress-bar-indicator-value": config['with_progress_bar'] || false
+    "multi-step-form-progress-bar-indicator-value": config['progress_bar'] || false
   } } do |form| %>
   <div class="grid <%= magic_form_wrapper_classes(config) %>" >
-    <% if config['with_progress_bar'] %>
+    <% if config['progress_bar'] %>
       <div class="mb-1">
         <%= render 'magic_forms/themes/original/progress_bar' %>
       </div>
     <% end %>
-    <% if config['show_navigation'].try(:[], 'position') == 'horizontal' %>
-      <%= render "magic_forms/horizontal_progress_indicator", steps: config['steps'] %>
-    <% elsif config['show_navigation'].try(:[], 'position') == 'vertical' %>
+    <% if config['navigation'].try(:[], 'position') == 'horizontal' %>
+      <%= render "magic_forms/themes/original/progress_indicators/horizontal", steps: config['steps'] %>
+    <% elsif config['navigation'].try(:[], 'position') == 'vertical' %>
       <div class="col-span-1">
-        <%= render "magic_forms/vertical_progress_indicator", steps: config['steps'] %>
+        <%= render "magic_forms/themes/original/progress_indicators/vertical", steps: config['steps'] %>
       </div>
     <% end %>
     <div class="<%= magic_form_navigation_classes(config) %>">

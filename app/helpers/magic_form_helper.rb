@@ -67,14 +67,29 @@ module MagicFormHelper
 
   def form_config
     {
-      'with_progress_bar' => { 'fill_color' => '#FF6933' },
-      'styles' => { 'success_color' => '#FF6933' },
+      'progress_bar' => true,
+      # 'navigation' => { 'position' => 'horizontal' },
+      'styles' => {
+        'step-indicator-active-color' => '#FF6933',
+        'step-indicator-active-border-color' => '#FF6933',
+        'progress_bar_fill_color' => '#FF6933',
+        'success_color' => '#FF6933',
+        'error_color' => '#FF6933',
+        'navigation_next_bg_color' => '#FF6933',
+        'navigation_next_text_color' => '#FFFFFF',
+        'navigation_previous_bg_color' => '#FFFFFF',
+        'navigation_previous_text_color' => '#FF6933',
+        'navigation_next_border_color' => '#FF6933',
+        'navigation_previous_border_color' => '#FF6933',
+        'navigation_submit_bg_color' => '#FF6933',
+        'navigation_submit_text_color' => '#FFFFFF'
+      },
       'show_completed_steps' => false,
       'save_to_form_results' => true,
       'steps' => [
         {
           'name' => {
-            'en' => "Let's get started. We'll set up your account in a few steps. Ready ?", 'fr' => "Let's get started. We'll set up your account in a few steps. Ready ?"
+            'en' => 'Ready to start ?', 'fr' => 'Prêt à commencer ?'
           },
           'description' => {
             'en' => "We'll help you get set up based on your business needs.",
@@ -84,28 +99,12 @@ module MagicFormHelper
           'sections' => [{
             'span' => '1',
             'title' => {
-              'en' => "Let's get started. We'll set up your account in a few steps. Ready ?", 'fr' => "Let's get started. We'll set up your account in a few steps. Ready ?"
+              'en' => "Let's get started. We'll set up your account in a few steps. Ready ?", 'fr' => 'Nous allons vous aider à mettre en place votre site en quelques étapes. Prêt ?'
             },
             'description' => {
               'en' => "We'll help you get set up based on your business needs.",
               'fr' => 'Nous vous aiderons à vous mettre en place en fonction de vos besoins commerciaux.'
-            },
-            'fields' => [{
-              'name' => 'customer_type',
-              'type' => 'radio',
-              'options' => {
-                'en' => [["I'm a business", 'business'], ["I'm a freelancer", 'freelancer']],
-                'fr' => [["I'm a business", 'business'], ["I'm a freelancer", 'freelancer']]
-              },
-              'validations' => {
-                'presence' => {
-                  'message' => {
-                    'en' => "Customer type selection can't be blank",
-                    'fr' => 'La sélection du type de client ne peut pas être vide'
-                  }
-                }
-              }
-            }]
+            }
           }]
         },
         {
@@ -114,8 +113,12 @@ module MagicFormHelper
           },
           'save_on_step_completion' => true,
           'sections' => [{
+            'span' => '1',
             'title' => {
-              'en' => 'Email Address', 'fr' => 'Adresse Email'
+              'en' => 'Email Address', 'fr' => 'Veuillez renseigner votre adresse Email'
+            },
+            'description' => {
+              'en' => 'Provide your email address.', 'fr' => "Il s'agit de l'addresse email associé à votre compte."
             },
             'fields' => [{
               'span' => '6',
@@ -141,10 +144,7 @@ module MagicFormHelper
                   }
                 }
               }
-            }],
-            'description' => {
-              'en' => 'Provide your email address.', 'fr' => 'Fournissez votre adresse email.'
-            }
+            }]
           }],
           'description' => {
             'en' => 'Enter the email for your account.',
@@ -157,8 +157,9 @@ module MagicFormHelper
           },
           'save_on_step_completion' => true,
           'sections' => [{
+            'span' => '1',
             'title' => {
-              'en' => 'Subdomain', 'fr' => 'Sous-domaine'
+              'en' => 'Choose your Subdomain', 'fr' => 'Choisissez votre sous-domaine'
             },
             'fields' => [{
               'span' => '6',
@@ -187,8 +188,8 @@ module MagicFormHelper
               }
             }],
             'description' => {
-              'en' => 'Choose a subdomain for your account.',
-              'fr' => 'Choisissez un sous-domaine pour votre compte.'
+              'en' => 'This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later.',
+              'fr' => "Il s'agit du sous-domaine sur lequel votre site sera déployé. Par ex: maboutique. Vous pourrez par la suite déployer votre site sur votre propre nom de domaine."
             }
           }],
           'description' => {
@@ -201,8 +202,13 @@ module MagicFormHelper
           },
           'save_on_step_completion' => true,
           'sections' => [{
+            'span' => '1',
             'title' => {
               'en' => 'Default Language', 'fr' => 'Langue par Défaut'
+            },
+            'description' => {
+              'en' => 'This is the main language of your account.',
+              'fr' => 'Il s\'agit de la langue principale de votre compte.'
             },
             'fields' => [{
               'name' => 'default_language_code_x',
@@ -225,11 +231,7 @@ module MagicFormHelper
               'en' => 'Choose the main language of your account.',
               'fr' => 'Choisissez la langue principale de votre compte.'
             }
-          }],
-          'description' => {
-            'en' => 'Select the main language for your account.',
-            'fr' => 'Sélectionnez la langue principale pour votre compte.'
-          }
+          }]
         },
         {
           'name' => {
@@ -237,8 +239,13 @@ module MagicFormHelper
           },
           'save_on_step_completion' => true,
           'sections' => [{
+            'span' => '1',
             'title' => {
               'en' => 'LMS Options', 'fr' => 'Options de LMS'
+            },
+            'description' => {
+              'en' => 'This is the LMS you want to connect Yunoo to.',
+              'fr' => "Il s'agit du LMS auquel vous souhaitez connecter Yunoo."
             },
             'fields' => [{
               'name' => 'lms_type',
@@ -260,35 +267,7 @@ module MagicFormHelper
             'description' => {
               'en' => 'Select your preferred LMS.', 'fr' => 'Sélectionnez votre LMS préféré.'
             }
-          }],
-          'description' => {
-            'en' => 'Choose the type of Learning Management System.',
-            'fr' => "Choisissez le type de système de gestion de l'apprentissage."
-          }
-        },
-        {
-          'name' => {
-            'en' => 'Enterprise Features', 'fr' => "Fonctionnalités d'Entreprise"
-          },
-          'save_on_step_completion' => true,
-          'sections' => [{
-            'title' => {
-              'en' => 'Enterprise Features Activation', 'fr' => "Activation des Fonctionnalités d'Entreprise"
-            },
-            'fields' => [{
-              'name' => 'enterprise_features',
-              'type' => 'checkbox',
-              'span' => '6'
-            }],
-            'description' => {
-              'en' => 'Choose whether to activate enterprise features.',
-              'fr' => "Choisissez d'activer ou non les fonctionnalités d'entreprise."
-            }
-          }],
-          'description' => {
-            'en' => 'Decide on enterprise features activation.',
-            'fr' => "Décidez de l'activation des fonctionnalités d'entreprise."
-          }
+          }]
         },
         {
           'name' => {
@@ -296,9 +275,11 @@ module MagicFormHelper
           },
           'save_on_step_completion' => true,
           'sections' => [{
+            'span' => '1',
             'title' => {
               'en' => 'Default Currency', 'fr' => 'Devise par Défaut'
             },
+            'span' => '1',
             'fields' => [{
               'name' => 'default_currency_code_x',
               'type' => 'select',

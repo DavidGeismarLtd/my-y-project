@@ -1,11 +1,4 @@
 <%# step.html.erb %>
-<style>
-.step.completed {
-  /* Example styling for completed steps */
-  opacity: 0.75;
-  background-color: #f0f0f0;
-}
-</style>
 <% step_config = step_config.with_indifferent_access %>
 <% error = step_includes_error?(step_config, object&.errors) %>
 <% if step_config[:is_review_step] %>
