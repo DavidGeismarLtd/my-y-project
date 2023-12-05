@@ -136,6 +136,7 @@ class AccountCreationService < ApplicationService
     @account.app_options_subscriptions.create(app_option: enterprise_feature)
   end
 
+  # we automatically create a stripe account for the user
   def stripe_account
     @stripe_account ||= Stripe::Account.create(
       type: 'standard',
@@ -144,6 +145,7 @@ class AccountCreationService < ApplicationService
     )
   end
 
+  # we automatically create a stripe account link for the user linked to that stripe_account
   def stripe_account_link
     @stripe_account_link ||= Stripe::AccountLink.create(
       account: stripe_account.id,

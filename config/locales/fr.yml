@@ -1085,8 +1085,7 @@ fr:
           </ul>
           <p>Avec de grands pouvoirs viennent de grandes responsabilités ! Agissez avec prudence.</p>
           <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
-        congrats_html:  "<p>Félicitation pour votre subscription à Yunoo.</p>
-          <p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>"
+        congrats_html:  "<p>Félicitation pour votre souscription à Yunoo.</p><p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>"
       user:
         content_html: <p>Vous êtes invité à créer un compte sur %{account_name} pour accéder à une formation.</p>
     confirmation_instructions:
