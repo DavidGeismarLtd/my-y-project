@@ -108,6 +108,7 @@ module StripeWebhooks
         enterprise_features: payload_object[:metadata][:enterprise_features],
         lms_type: payload_object[:metadata][:lms_type]
       )
+      AccountMailer.with(account:).self_registered_account_created.deliver_later
     end
 
     def handle_customer_updated
