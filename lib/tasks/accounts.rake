@@ -145,7 +145,7 @@ namespace :accounts do
     end
   end
 
-  task :create_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features] => [:environment] do |_task, args|
+  task :create_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features self_register] => [:environment] do |_task, args|
     AccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
@@ -153,6 +153,7 @@ namespace :accounts do
       default_currency_code: args[:default_currency_code],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true',
+      self_register: args[:self_register] == 'true'
     )
   end
 
