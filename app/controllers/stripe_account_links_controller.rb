@@ -3,7 +3,7 @@ class StripeAccountLinksController < ApplicationController
   skip_before_action :set_locale
 
   def generate_link
-    redirect_to stripe_account_link['url']
+    redirect_to stripe_account_link['url'], allow_other_host: true
   end
 
   private
