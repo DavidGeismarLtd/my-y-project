@@ -40,7 +40,7 @@ class StripeAccountLinksController < ApplicationController
   end
 
   def global_config
-    @global_config ||= GlobalConfig.where("stripe_account>>'id' = '#{params[:stripe_account_id]}'").first
+    @global_config ||= GlobalConfig.where("stripe_account->>'id' = ?", params[:stripe_account_id]).first
   end
 
   def account
