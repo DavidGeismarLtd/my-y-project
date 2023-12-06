@@ -3,7 +3,7 @@ class AccountMailer < ApplicationMailer
     @account = params[:account]
     mail(
       from: 'noreply@yunoo.io',
-      to: 'davidgeismar@yunoo.io',
+      to: ['davidgeismar@yunoo.io', 'kevin@yunoo.io'],
       subject: 'New subscription attempt'
     )
   end
@@ -12,7 +12,7 @@ class AccountMailer < ApplicationMailer
     @account = params[:account]
     mail(
       from: 'noreply@yunoo.io',
-      to: 'davidgeismar@yunoo.io',
+      to: ['davidgeismar@yunoo.io', 'kevin@yunoo.io'],
       subject: 'New self-registered account deployed'
     )
   end
