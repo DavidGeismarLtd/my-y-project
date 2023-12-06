@@ -8,8 +8,6 @@ pl:
             tag_background_color: "Kolor tła tagów (wkrótce)"
             tag_text_color: "Kolor tekstu tagów (wkrótce)"
             callback_modal_divider: "Modal"
-            callback_modal_background: "Kolor tła okna kontaktowego"
-            callback_modal_text_color: "Kolor tekstu w oknie kontaktowym"
             base_text_color: "Podstawowy kolor tekstu"
             btn_primary_divider: "Przycisk główny"
             btn_primary_hint: "Przykłady przycisków głównych: Dowiedz się więcej, kup teraz"

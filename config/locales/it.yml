@@ -197,7 +197,6 @@ it:
     app_style:
       tag_background_color: Colore sfondo tag (cartellino del prezzo)
       tag_text_color: Colore testo tag (cartellino del prezzo)
-      callback_modal_background: Colore di sfondo contatto modale
       base_text_color: Colore del testo di base
       text_color_on_gradient: Colore del testo su sfondo sfumato (home page, obiettivi
         sulla pagina di allenamento)
@@ -547,7 +546,6 @@ it:
       app_style:
         tag_background_color: Colore sfondo tag (cartellino del prezzo)
         tag_text_color: Colore testo tag (cartellino del prezzo)
-        callback_modal_background: Colore di sfondo contatto modale
         base_text_color: Colore del testo di base
         text_color_on_gradient: Colore del testo su sfondo sfumato (home page, obiettivi
           sulla pagina di allenamento)

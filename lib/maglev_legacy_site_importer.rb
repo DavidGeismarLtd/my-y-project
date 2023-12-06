@@ -64,7 +64,6 @@ module MaglevLegacySiteImporter
       btn_secondary_background_color btn_secondary_text_color
       btn_tertiary_background_color btn_tertiary_text_color
       background_gradient_start background_gradient_end text_color_on_gradient
-      callback_modal_background callback_modal_text_color
     ]
 
     def initialize(account)

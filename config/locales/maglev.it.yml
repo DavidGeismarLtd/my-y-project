@@ -8,8 +8,6 @@ it:
             tag_background_color: "Colore di sfondo del tag (prossimamente)"
             tag_text_color: "Colore del testo del tag (prossimamente)"
             callback_modal_divider: "Modale"
-            callback_modal_background: "Colore di sfondo della finestra modale di richiamata"
-            callback_modal_text_color: "Colore del testo della finestra modale di richiamata"
             base_text_color: "Colore di base del testo"
             btn_primary_divider: "Pulsante primario"
             btn_primary_hint: "Esempi di pulsanti primari: Scopri, acquista ora"

@@ -14,8 +14,6 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo: Field::ActiveStorage,
     app_logo_footer: Field::ActiveStorage,
     app_favicon: Field::ActiveStorage,
-    callback_modal_background: ColorField,
-    callback_modal_text_color: ColorField,
     background_gradient_start: ColorField,
     background_gradient_end: ColorField,
     font_href: Field::String,
@@ -44,7 +42,6 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_primary_text_color
     btn_secondary_background_color
     btn_secondary_text_color
-    callback_modal_background
     background_gradient_start
     background_gradient_end
     text_color_on_gradient
@@ -57,8 +54,6 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo
     app_logo_footer
     app_favicon
-    callback_modal_background
-    callback_modal_text_color
     background_gradient_start
     background_gradient_end
     btn_primary_background_color
@@ -81,8 +76,6 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo
     app_logo_footer
     app_favicon
-    callback_modal_background
-    callback_modal_text_color
     background_gradient_start
     background_gradient_end
     btn_primary_background_color

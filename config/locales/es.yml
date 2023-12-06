@@ -198,7 +198,6 @@ es:
     app_style:
       tag_background_color: Etiquetas color de fondo (etiqueta de precio)
       tag_text_color: Color del texto de las etiquetas (etiqueta de precio)
-      callback_modal_background: Modal de contacto de color de fondo
       base_text_color: Color de texto base
       text_color_on_gradient: Color del texto sobre fondo degradado (página de inicio,
         objetivos en la página de formación)
@@ -545,7 +544,6 @@ es:
       app_style:
         tag_background_color: Etiquetas color de fondo (etiqueta de precio)
         tag_text_color: Color del texto de las etiquetas (etiqueta de precio)
-        callback_modal_background: Modal de contacto de color de fondo
         base_text_color: Color de texto base
         text_color_on_gradient: Color del texto sobre fondo degradado (página de inicio,
           objetivos en la página de formación)

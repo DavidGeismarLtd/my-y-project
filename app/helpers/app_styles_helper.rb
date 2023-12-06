@@ -3,7 +3,7 @@ module AppStylesHelper
     if current_tenant.app_style&.app_logo&.attached?
       cl_image_tag(current_tenant.app_style.app_logo.key, options)
     else
-      cl_image_tag('logo_yunoo_orange_kkpo8a', options)
+      svg_icon(name: 'logos_yunoo/logo-yunoo-66px', classes: 'hidden lg:block')
     end
   end
 
@@ -13,7 +13,7 @@ module AppStylesHelper
     elsif current_tenant.app_style&.app_logo&.attached?
       cl_image_tag(current_tenant.app_style.app_logo.key, options)
     else
-      cl_image_tag('logo_yunoo_orange_kkpo8a', options)
+      svg_icon(name: 'logos_yunoo/logo-yunoo-mobile', classes: 'block lg:hidden')
     end
   end
 
@@ -21,7 +21,7 @@ module AppStylesHelper
     if current_tenant.app_style&.app_logo_footer&.attached?
       cl_image_tag(current_tenant.app_style.app_logo_footer.key, options)
     else
-      cl_image_tag('logo_yunoo_blanc_iiqq6c', options)
+      svg_icon(name: 'logos_yunoo/logo-yunoo-122px')
     end
   end
 end

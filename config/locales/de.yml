@@ -202,7 +202,6 @@ de:
     app_style:
       tag_background_color: Hintergrundfarbe der Tags (Preisschild)
       tag_text_color: Textfarbe der Tags (Preisschild)
-      callback_modal_background: Hintergrundfarbe Kontaktmodal
       base_text_color: Basistextfarbe
       text_color_on_gradient: Textfarbe auf dem Hintergrund mit Farbverlauf (Homepage,
         Ziele auf der Trainingsseite)
@@ -539,7 +538,6 @@ de:
       app_style:
         tag_background_color: Hintergrundfarbe der Tags (Preisschild)
         tag_text_color: Textfarbe der Tags (Preisschild)
-        callback_modal_background: Hintergrundfarbe Kontaktmodal
         base_text_color: Basistextfarbe
         text_color_on_gradient: Textfarbe auf dem Hintergrund mit Farbverlauf (Homepage,
           Ziele auf der Trainingsseite)

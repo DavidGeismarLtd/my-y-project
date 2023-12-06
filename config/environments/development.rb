@@ -53,6 +53,7 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "test-self-register-1.lvh.me"
   config.hosts << "test-self-register.lvh.me"
   config.hosts << "safeteam-academy.lvh.me"
   config.hosts << "mathez-formation.lvh.me"

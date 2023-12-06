@@ -8,8 +8,6 @@ fr:
             tag_background_color: "Couleur de fond des tags (à venir)"
             tag_text_color: "Couleur du texte des tags (à venir)"
             callback_modal_divider: "Modale"
-            callback_modal_background: "Couleur de fond Popup contact"
-            callback_modal_text_color: "Couleur du text Popup contact"
             base_text_color: "Couleur de base texte"
             btn_primary_divider: "Bouton primaire"
             btn_primary_hint: "Exemples de boutons primaires : Découvrir, acheter dès maintenant"

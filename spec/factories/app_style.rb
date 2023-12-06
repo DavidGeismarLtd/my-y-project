@@ -4,7 +4,6 @@ FactoryBot.define do
     btn_primary_background_color { '#4437C8' }
     btn_primary_text_color { '#FFFAFC' }
     base_text_color { '#140027' }
-    callback_modal_background { '#0575e6' }
     background_gradient_start { '#0575E6' }
     background_gradient_end { '#021B79' }
     font_href { 'https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap' }

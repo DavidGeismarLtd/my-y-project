@@ -334,8 +334,6 @@ fr:
       logo_1x1: Logo mobile
       tag_background_color: Couleur de fond des tags (à venir)
       tag_text_color: Couleur du texte des tags (à venir)
-      callback_modal_background: Couleur de fond Popup contact
-      callback_modal_text_color: Couleur du text Popup contact
       base_text_color: Couleur de base texte
       text_color_on_gradient: Couleur de texte sur fond gradient (homepage, encart objectifs page formation)
       btn_primary_background_color: Couleur fond boutons primaires (Découvrir, acheter dès maintenant)

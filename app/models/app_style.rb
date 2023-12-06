@@ -3,22 +3,21 @@
 # Table name: app_styles
 #
 #  id                             :bigint           not null, primary key
-#  background_gradient_end        :string           default("#021B79")
-#  background_gradient_start      :string           default("#0575E6")
+#  background_gradient_end        :string           default("#EDFBF4")
+#  background_gradient_start      :string           default("#EDFBF4")
 #  base_text_color                :string           default("#140027")
-#  btn_primary_background_color   :string           default("#4437C8")
+#  btn_primary_background_color   :string           default("#F44B02")
 #  btn_primary_text_color         :string           default("#FFFAFC")
-#  btn_secondary_background_color :string           default("#140027")
+#  btn_secondary_background_color :string           default("#2E3463")
 #  btn_secondary_text_color       :string           default("#FFFAFC")
-#  btn_tertiary_background_color  :string           default("#E61C1A")
-#  btn_tertiary_text_color        :string           default("#FFFFFF")
+#  btn_tertiary_background_color  :string           default("#E4F3EF")
+#  btn_tertiary_text_color        :string           default("#2E3463")
 #  callback_modal_background      :string           default("#0575e6")
-#  callback_modal_text_color      :string           default("#FFFFFF")
 #  font_css_rule                  :string           default("'Raleway', sans-serif;")
 #  font_href                      :string           default("https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap")
 #  tag_background_color           :string           default("#FFD029")
 #  tag_text_color                 :string           default("#140027")
-#  text_color_on_gradient         :string           default("#FFFAFC")
+#  text_color_on_gradient         :string           default("#2E3463")
 #  created_at                     :datetime         not null
 #  updated_at                     :datetime         not null
 #  account_id                     :bigint           not null

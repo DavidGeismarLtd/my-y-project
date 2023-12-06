@@ -194,7 +194,6 @@ pl:
     app_style:
       tag_background_color: Kolor tła tagów (cena)
       tag_text_color: Kolor tekstu tagów (cena)
-      callback_modal_background: Kolor tła kontaktowego modalnego
       base_text_color: Podstawowy kolor tekstu
       text_color_on_gradient: Kolor tekstu na gradientowym tle (strona główna, cele
         na stronie szkolenia)
@@ -534,7 +533,6 @@ pl:
       app_style:
         tag_background_color: Kolor tła tagów (cena)
         tag_text_color: Kolor tekstu tagów (cena)
-        callback_modal_background: Kolor tła kontaktowego modalnego
         base_text_color: Podstawowy kolor tekstu
         text_color_on_gradient: Kolor tekstu na gradientowym tle (strona główna, cele
           na stronie szkolenia)
