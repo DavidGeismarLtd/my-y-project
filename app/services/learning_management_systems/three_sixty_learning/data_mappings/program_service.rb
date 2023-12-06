@@ -14,6 +14,7 @@ module LearningManagementSystems
             yunoo_title:,
             description:,
             author_id:,
+            short_description:,
             skill_ids:
           }
         end
@@ -22,6 +23,10 @@ module LearningManagementSystems
 
         def yunoo_title
           lms_program['name']
+        end
+
+        def short_description
+          description&.truncate(200)
         end
 
         def description

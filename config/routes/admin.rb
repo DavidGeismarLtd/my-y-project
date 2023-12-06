@@ -1,6 +1,14 @@
 namespace :admin do
   resources :global_configs, except: [:create, :new, :destroy]
   resources :app_styles, except: [:create, :new, :destroy]
+  resources :products do
+    get :export, on: :collection
+    delete :image_cover, on: :member, action: :detach_image_cover
+    delete :image_cover_3x1, on: :member, action: :detach_image_cover_3x1
+    delete :image_cover_2x1, on: :member, action: :detach_image_cover_2x1
+    delete :image_cover_5x2, on: :member, action: :detach_image_cover_5x2
+    delete :course_program_pdf, on: :member, action: :detach_course_program_pdf 
+  end
   resources :forced_revocation_links
   post '/import-from-lms', to: 'application#import_from_lms', as: :import_from_lms
   # namespace :rise_up do
@@ -31,14 +39,6 @@ namespace :admin do
   resources :skills
   resources :subscriptions, except: [:new, :create, :edit, :update]
   resources :languages, except: :index
-  resources :products do
-    get :export, on: :collection
-    delete :image_cover, on: :member, action: :detach_image_cover
-    delete :image_cover_3x1, on: :member, action: :detach_image_cover_3x1
-    delete :image_cover_2x1, on: :member, action: :detach_image_cover_2x1
-    delete :image_cover_5x2, on: :member, action: :detach_image_cover_5x2
-    delete :course_program_pdf, on: :member, action: :detach_course_program_pdf 
-  end
   resources :authors
   resources :arguments
   resources :organization_owners, only: :show
