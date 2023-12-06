@@ -6,7 +6,7 @@
       <div class="text-center px-8 py-4">
         <h3 class="text-2xl lg:text-3xl font-bold leading-none mb-6 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
         <div class='text-red-800'>
-            <%= I18n.t("views.register.thank_you.next_steps") %>
+            <%= raw I18n.t("views.register.thank_you.next_steps") %>
         </div>
       </div>
     </div>
@@ -15,6 +15,7 @@
   <section class="text-center p-8">
     <h3 class="text-center text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.thank_you.support') %></h3>
     <div class="text-center support-details">
+        <%= raw I18n.t("views.register.thank_you.support", link: contact_path) %>
     </div>
   </section>
 </div>

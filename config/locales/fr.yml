@@ -1,6 +1,4 @@
 fr:
-  register:
-    title: Lancez votre catalogue de formations connectées en moins d'une minute !
   multi_step_form:
     navigation_buttons: 
       submit: Valider
@@ -1115,6 +1113,12 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    register:
+      title: Lancez votre catalogue de formations connectées en moins d'une minute !
+      thank_you:
+        title: Merci pour votre inscription !
+        next_steps: "Vous allez recevoir dans quelques instants un e-mail de confirmation. <br> <br> Si vous ne le recevez pas, merci de vérifier vos spams. <br> <br> Si vous avez des questions, n'hésitez pas à nous contacter à l'adresse suivante : contact@yunoo.io <br> Nous vous recommandons de visionner la vidéo ci-dessous qui vous explique comment configurer votre boutique !"
+        support: "Vous pouvez nous contacter à contact@yunoo.io ou sur le <a href=%{link}> formulaire de contact</a> "
     registration_requests:
       new:
         title: Formulaire d'inscription
