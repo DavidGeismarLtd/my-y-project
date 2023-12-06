@@ -1,10 +1,9 @@
 class StripeAccountLinksController < ApplicationController
   skip_before_action :authenticate_user!
+  skip_before_action :set_locale
 
   def generate_link
-    ActsAsTenant.without_tenant do
-      redirect_to stripe_account_link['url']
-    end
+    redirect_to stripe_account_link['url']
   end
 
   private
@@ -40,7 +39,9 @@ class StripeAccountLinksController < ApplicationController
   end
 
   def global_config
-    @global_config ||= GlobalConfig.where("stripe_account->>'id' = ?", params[:stripe_account_id]).first
+    ActsAsTenant.without_tenant do
+      @global_config ||= GlobalConfig.where("stripe_account->>'id' = ?", params[:stripe_account_id]).first
+    end
   end
 
   def account

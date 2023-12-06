@@ -39,7 +39,7 @@
 #  payment_transaction_id               :bigint
 #  quote_id                             :bigint
 #  stripe_invoice_id                    :string
-#  user_id                              :bigint
+#  user_id                              :bigint           not null
 #
 # Indexes
 #

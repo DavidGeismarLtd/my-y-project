@@ -250,25 +250,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.index ["product_id"], name: "index_categories_products_on_product_id"
   end
 
-  create_table "collaborator_fieldable_custom_fieldables", force: :cascade do |t|
-    t.string "fieldable_type", null: false
-    t.bigint "fieldable_id", null: false
-    t.string "custom_fieldable_type", null: false
-    t.bigint "custom_fieldable_id", null: false
-    t.boolean "required", default: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["custom_fieldable_type", "custom_fieldable_id"], name: "index_cfcf_on_custom_fieldable"
-    t.index ["fieldable_type", "fieldable_id"], name: "index_cfcf_on_fieldable"
-  end
-
-  create_table "contents", force: :cascade do |t|
-    t.bigint "product_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["product_id"], name: "index_contents_on_product_id"
-  end
-
   create_table "currencies", force: :cascade do |t|
     t.string "code", null: false
     t.string "name", null: false
@@ -287,19 +268,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
-  end
-
-  create_table "fieldable_custom_fieldables", force: :cascade do |t|
-    t.string "fieldable_type", null: false
-    t.bigint "fieldable_id", null: false
-    t.string "custom_fieldable_type", null: false
-    t.bigint "custom_fieldable_id", null: false
-    t.string "value"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "required", default: false
-    t.index ["custom_fieldable_type", "custom_fieldable_id"], name: "index_fieldable_custom_fieldables_on_custom_fieldable"
-    t.index ["fieldable_type", "fieldable_id"], name: "index_fieldable_custom_fieldables_on_fieldable"
   end
 
   create_table "forced_revocation_links", force: :cascade do |t|
@@ -425,6 +393,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.integer "total_without_tax_cents"
     t.integer "total_with_tax_cents"
     t.string "currency"
+    t.bigint "user_id", null: false
     t.bigint "payment_transaction_id"
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -437,7 +406,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
-    t.bigint "user_id"
     t.string "billable_type"
     t.bigint "billable_id"
     t.index ["account_id"], name: "index_invoices_on_account_id"
@@ -523,7 +491,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_magic_forms_forms_on_account_id"
-    t.index ["name"], name: "index_magic_forms_forms_on_name", unique: true
   end
 
   create_table "maglev_assets", force: :cascade do |t|
@@ -714,14 +681,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.string "management_mode", default: "buy"
     t.string "tax_number"
     t.string "lifecycle", default: "live"
-    t.jsonb "custom_fields", default: []
-    t.jsonb "collaborators_custom_fields", default: []
     t.jsonb "stripe_data", default: {}
     t.string "stripe_live_customer_id"
     t.string "stripe_test_customer_id"
     t.string "email"
     t.boolean "allow_quote_requests", default: false
-    t.text "reference"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
@@ -768,6 +732,17 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.index ["organization_id"], name: "index_payment_links_on_organization_id"
     t.index ["registration_request_id"], name: "index_payment_links_on_registration_request_id"
     t.index ["user_id"], name: "index_payment_links_on_user_id"
+  end
+
+  create_table "payment_links_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "payment_link_id", null: false
+    t.bigint "product_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_payment_links_products_on_account_id"
+    t.index ["payment_link_id"], name: "index_payment_links_products_on_payment_link_id"
+    t.index ["product_id"], name: "index_payment_links_products_on_product_id"
   end
 
   create_table "payment_transactions", force: :cascade do |t|
@@ -1431,7 +1406,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
     t.string "stripe_test_customer_id"
     t.string "tax_number"
     t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "payment_link"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "registration_request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
-    t.jsonb "custom_fields", default: []
     t.jsonb "stripe_data", default: {}
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
@@ -1466,7 +1440,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
   add_foreign_key "categories_products", "products"
-  add_foreign_key "contents", "products"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "forced_revocation_links", "accounts"
@@ -1510,6 +1483,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_05_091151) do
   add_foreign_key "payment_links", "organizations"
   add_foreign_key "payment_links", "registration_requests"
   add_foreign_key "payment_links", "users"
+  add_foreign_key "payment_links_products", "accounts"
+  add_foreign_key "payment_links_products", "payment_links"
+  add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "payment_links"
   add_foreign_key "payment_transactions", "shops"

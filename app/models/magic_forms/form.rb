@@ -12,7 +12,6 @@
 # Indexes
 #
 #  index_magic_forms_forms_on_account_id  (account_id)
-#  index_magic_forms_forms_on_name        (name) UNIQUE
 #
 # Foreign Keys
 #
