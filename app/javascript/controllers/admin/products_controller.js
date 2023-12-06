@@ -260,12 +260,22 @@ export default class extends Controller {
     return [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.stripePaymentModeTarget]
   }
 
-  paymentFields(){
-    return [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.priceCentsCurrenciesTarget, this.stripePaymentModeTarget]
+  paymentFields() {
+    let fields = [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget];
+    if (this.hasPriceCentsCurrenciesTarget) {
+      fields.push(this.priceCentsCurrenciesTarget);
+    }
+    return fields;
   }
-  subscriptionFields(){
-    return [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.priceCentsCurrenciesTarget, this.stripePaymentModeTarget]
+  
+  subscriptionFields() {
+    let fields = [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget];
+    if (this.hasPriceCentsCurrenciesTarget) {
+      fields.push(this.priceCentsCurrenciesTarget);
+    }
+    return fields;
   }
+
   showPaymentFields(){
     this.paymentFields().forEach(target => target.classList.remove('hidden'))
   }

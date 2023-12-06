@@ -43,7 +43,7 @@ fr:
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
-    rise_up: "Rise up"
+    rise_up: "Riseup"
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
@@ -616,6 +616,7 @@ fr:
       email: Email
       access_control_list: Permissions
     product:
+      allow_registration_request: Autoriser les demandes d'inscription
       quote_request: Demande de devis
       redirect_to_contact_form_for_registration: Rediriger vers le formulaire de contact pour les inscriptions
       price_cents_currencies: Prix dans les devises alternatives
