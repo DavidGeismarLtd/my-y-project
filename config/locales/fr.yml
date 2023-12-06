@@ -1,4 +1,6 @@
 fr:
+  register:
+    title: Lancez votre catalogue de formations connectées en moins d'une minute !
   multi_step_form:
     navigation_buttons: 
       submit: Valider

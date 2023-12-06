@@ -1,4 +1,6 @@
 en:
+  register:
+    title: Launch your connected training catalog in less than a minute
   multi_step_form:
     navigation_buttons: 
       submit: Submit
