@@ -1,11 +1,12 @@
 namespace :admin do
+  resources :global_configs, except: [:create, :new, :destroy]
+  resources :app_styles, except: [:create, :new, :destroy]
   resources :forced_revocation_links
   post '/import-from-lms', to: 'application#import_from_lms', as: :import_from_lms
   # namespace :rise_up do
   #   resources :modules, except: [:create, :new, :destroy]
   #   resources :trainings, except: [:create, :new, :destroy]
   # end
-
   namespace :rise_up do
     resources :group_items, except: :index
     resources :groups, except: [:create, :new, :destroy]
@@ -62,11 +63,9 @@ namespace :admin do
   end
   post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
-  resources :billing_details, except: [:create, :new, :destroy]
+  # resources :billing_details, except: [:create, :new, :destroy]
   resources :managers
   resources :pages, except: [:create, :new, :destroy]
-  resources :app_styles, except: [:create, :new, :destroy]
-  resources :global_configs, except: [:create, :new, :destroy]
   resources :organization_owners, only: [:new, :create]
   resources :invoices, except: [:index, :edit, :update, :destroy]
 end
