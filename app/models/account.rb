@@ -69,7 +69,7 @@ class Account < ApplicationRecord
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
   has_one :shop, dependent: :destroy
-  has_one :billing_detail, dependent: :destroy
+  has_many :billing_details, dependent: :destroy
   has_many :categories
   has_many :forced_revocation_links, dependent: :destroy
   has_many :products, dependent: :destroy
@@ -201,7 +201,7 @@ class Account < ApplicationRecord
   end
 
   def yunoo_invoicing_active?
-    billing_detail.send_invoice_after_checkout && !stripe_invoicing
+    global_config.send_invoice_after_checkout && !stripe_invoicing
   end
 
   def has_enterprise_features
