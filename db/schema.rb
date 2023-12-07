@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_07_090546) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_07_222948) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -352,6 +352,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_07_090546) do
     t.string "billing_details_invoice_prefix"
     t.boolean "billing_details_send_invoice_after_checkout", default: false
     t.integer "billing_details_current_increment", default: 0
+    t.boolean "stripe_tax", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -820,6 +821,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_07_090546) do
     t.boolean "redirect_to_contact_form_for_registration", default: false
     t.boolean "quote_request", default: false
     t.boolean "allow_registration_request", default: false, null: false
+    t.boolean "allow_online_payment", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true

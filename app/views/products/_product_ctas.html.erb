@@ -20,11 +20,11 @@
       <%= render "products/ctas/display_sessions_selector_cta", product:, cart_has_product: %>
     <% elsif product.acquisition_mode_free? %>
       <%= render "products/ctas/acquisition_mode_free_cta", product: %>
-    <% elsif product.subscription_pricing? %>
+    <% elsif product.subscription_pricing? && product.allow_online_payment %>
       <%= render "products/ctas/acquisition_mode_subscription_cta", product: %>
-    <% elsif mobile && product.acquisition_mode_payment? %>
+    <% elsif mobile && product.acquisition_mode_payment? && product.allow_online_payment %>
       <%= render "products/ctas/buy_now_cta", product: %>
-    <% elsif product.acquisition_mode_payment? %>
+    <% elsif product.acquisition_mode_payment? && product.allow_online_payment %>
       <%= render "products/ctas/default_desktop_ctas", product:, cart_has_product: %>
     <% end %>
 <% else %>

@@ -42,6 +42,7 @@
 #  stripe_account                              :jsonb            not null
 #  stripe_account_link                         :jsonb
 #  stripe_invoicing                            :boolean          default(FALSE)
+#  stripe_tax                                  :boolean          default(FALSE)
 #  subscription_grace_period_in_days           :integer          default(0)
 #  support_email                               :string
 #  support_phone_number                        :string

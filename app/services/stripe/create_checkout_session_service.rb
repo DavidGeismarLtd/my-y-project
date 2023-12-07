@@ -130,7 +130,7 @@ module Stripe
           enabled: true
         },
         automatic_tax: {
-          enabled: true
+          enabled: account.global_config.stripe_tax
         }
       }
     end

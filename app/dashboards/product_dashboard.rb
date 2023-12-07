@@ -12,6 +12,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::String,
+    allow_online_payment: Field::Boolean,
     quote_request: Field::Boolean,
     redirect_to_contact_form_for_registration: Field::Boolean,
     categories_products: Field::HasMany.with_options(export: false),
@@ -212,6 +213,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     redirect_to_contact_form_for_registration
     acquisition_mode
+    allow_registration_request
+    allow_online_payment
     stripe_payment_mode
   ].freeze
 
@@ -263,6 +266,8 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_test_price_id
     redirect_to_contact_form_for_registration
     acquisition_mode
+    allow_online_payment
+    allow_registration_request
     stripe_payment_mode
     price_recurring_interval
     default_price_without_tax_cents
@@ -301,6 +306,8 @@ class ProductDashboard < Administrate::BaseDashboard
     price_tiers
     display_price_kind
     price_recurring_interval
+    allow_online_payment
+    allow_registration_request
     display_image
     image_cover
     image_cover_3x1
@@ -313,7 +320,6 @@ class ProductDashboard < Administrate::BaseDashboard
     headline
     main_video
     description
-    allow_registration_request
     stripe_product_name
     stripe_product_description
     short_description

@@ -19,7 +19,8 @@ export default class extends Controller {
     "learningItem",
     "priceTiers",
     "priceCentsCurrencies",
-    "stripePaymentMode"
+    "stripePaymentMode",
+    "allowOnlinePayment",
   ]
   static values = {
     lmsType: String,
@@ -253,15 +254,15 @@ export default class extends Controller {
   }
 
   tieredFields(){
-    return [this.priceTiersTarget, this.stripePaymentModeTarget]
+    return [this.priceTiersTarget, this.stripePaymentModeTarget, this.allowOnlinePaymentTarget]
   }
 
   tieredWithSubscriptionFields(){
-    return [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.stripePaymentModeTarget]
+    return [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.stripePaymentModeTarget, this.allowOnlinePaymentTarget]
   }
 
   paymentFields() {
-    let fields = [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget];
+    let fields = [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget, this.allowOnlinePaymentTarget];
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
     }
@@ -269,7 +270,7 @@ export default class extends Controller {
   }
   
   subscriptionFields() {
-    let fields = [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget];
+    let fields = [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget, this.allowOnlinePaymentTarget];
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
     }
