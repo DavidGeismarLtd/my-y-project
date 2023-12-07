@@ -95,7 +95,6 @@ class AccountCreationService < ApplicationService
     create_extra_languages
     create_stripe_billing_portal_configuration if with_stripe_account
     @account.create_app_style!
-    @account.create_billing_detail!
     @account.create_shop!
     @account.create_pages_and_fields
     @account.account_owner.invite!
