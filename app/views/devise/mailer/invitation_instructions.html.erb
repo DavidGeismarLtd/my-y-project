@@ -88,4 +88,4 @@
       )
     ) %>
 <% end %>
-<%= render 'shared/mailers/account_signature', account: @resource.account %>
+<%= render 'shared/mailers/account_signature', account: @resource.organization_owner?  ? nil : @resource.account %>

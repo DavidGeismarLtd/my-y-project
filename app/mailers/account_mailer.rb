@@ -1,6 +1,9 @@
 class AccountMailer < ApplicationMailer
   def new_subscription_attempt_email
-    @account = params[:account]
+    @email = params[:email]
+    @human_name = params[:human_name]
+    @subdomain = params[:subdomain]
+    @lms_type = params[:lms_type]
     mail(
       from: 'noreply@yunoo.io',
       to: ['davidgeismar@yunoo.io', 'kevin@yunoo.io'],

@@ -31,7 +31,12 @@ class AccountsController < ApplicationController
     )
     if @account.valid?
       # send an email to me
-      AccountMailer.with(account: @account).new_subscription_attempt_email.deliver_later
+      AccountMailer.with(
+        email: @account.email,
+        human_name: @account.human_name,
+        subdomain: @account.subdomain,
+        lms_type: @account.lms_type
+      ).new_subscription_attempt_email.deliver_later
       redirect_to stripe_checkout_session.url, allow_other_host: true
     else
       @hide_footer = true

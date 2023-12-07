@@ -1084,7 +1084,11 @@ fr:
           </ul>
           <p>Avec de grands pouvoirs viennent de grandes responsabilités ! Agissez avec prudence.</p>
           <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
-        congrats_html:  "<p>Félicitation pour votre souscription à Yunoo.</p><p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>"
+        congrats_html:  "<p>Félicitation pour votre inscription à Yunoo.</p>
+          <p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>
+          <p>Veuillez visionner la vidéo ci-dessous pour configurer votre boutique en ligne.
+          <a href='https://www.loom.com/embed/2423eb47c9214efb9491ba9d6916234c?sid=9f8179bb-58bf-44c7-9f4f-45bb38d3fea8''>https://www.loom.com/embed/2423eb47c9214efb9491ba9d6916234c?sid=9f8179bb-58bf-44c7-9f4f-45bb38d3fea8'</a></p>
+          <p>Vous pouvez également prendre rdv dans <strong> <a href='https://calendly.com/davidgeismaryunoo'> mon calendrier </a></strong> pour une démo personnalisée.</p>"
       user:
         content_html: <p>Vous êtes invité à créer un compte sur %{account_name} pour accéder à une formation.</p>
     confirmation_instructions:
@@ -1116,7 +1120,7 @@ fr:
       title: Lancez votre catalogue de formations connectées en moins d'une minute !
       thank_you:
         title: Merci pour votre inscription !
-        next_steps: "Vous allez recevoir dans quelques instants un e-mail de confirmation. <br> <br> Si vous ne le recevez pas, merci de vérifier vos spams. <br> <br> Si vous avez des questions, n'hésitez pas à nous contacter à l'adresse suivante : contact@yunoo.io <br> Nous vous recommandons de visionner la vidéo ci-dessous qui vous explique comment configurer votre boutique !"
+        next_steps: "Vous allez recevoir dans quelques instants un e-mail de confirmation. <br> <br> Si vous ne le recevez pas, merci de vérifier vos spams. <br> <br> Si vous avez des questions, n'hésitez pas à nous contacter à l'adresse suivante : contact@yunoo.io <br> Nous vous recommandons de visionner la vidéo ci-dessous qui vous explique comment configurer votre boutique ! <br> Vous pouvez également prendre rdv dans <strong> <a href='https://calendly.com/davidgeismaryunoo'> mon calendrier </a></strong> pour une démo personnalisée."
         support: "Vous pouvez nous contacter à contact@yunoo.io ou sur le <a href=%{link}> formulaire de contact</a> "
     registration_requests:
       new:
