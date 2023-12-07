@@ -2,11 +2,59 @@
 
 module Admin
   module NavigationHelper
+    # ADMIN_RESOURCE_ICONS = {
+    #   global_configs: 'fa fa-cogs',
+    #   products: 'fa fa-shopping-cart',
+    #   app_styles: 'fa fa-paint-brush',
+    # }
     def show_has_many_new_button?(field)
       classified_attr = field.attribute.to_s.singularize.classify
       return false unless Object.const_defined?(classified_attr)
 
       authorized_action?(classified_attr.constantize.new, :new)
+    end
+
+    def admin_resource_icons(resource)
+      resources = {
+        global_configs: 'fa fa-cogs',
+        products: 'fa fa-shopping-cart',
+        app_styles: 'fa fa-paint-brush',
+        'three_sixty_learning/programs': 'fa fa-graduation-cap',
+        'three_sixty_learning/paths': 'fa fa-road',
+        'three_sixty_learning/path_sessions': 'fa fa-road',
+        'three_sixty_learning/groups': 'fa fa-users',
+        'three_sixty_learning/courses': 'fa fa-book',
+        'three_sixty_learning/sessions': 'fa fa-book',
+        group_items: 'fa fa-book',
+        courses_programs: 'fa fa-book',
+        steps: 'fa fa-book',
+        registration_requests: 'fa fa-user-plus',
+        invoices: 'fa fa-file-text-o',
+        quotes: 'fa fa-ticket',
+        skills: 'fa fa-certificate',
+        subscriptions: 'fa fa-credit-card',
+        languages: 'fa fa-language',
+        authors: 'fas fa-chalkboard-teacher',
+        arguments: 'fa fa-commenting',
+        organization_owners: 'fa fa-user',
+        testimonials: 'fas fa-user-check',
+        frequently_asked_questions: 'fa fa-question-circle',
+        categories: 'fa fa-tags',
+        categories_products: 'fa fa-tags',
+        learning_items_skills: 'fa fa-tags',
+        tickets: 'fa fa-ticket',
+        training_budget_transactions: 'fa fa-ticket',
+        organizations: 'fa fa-building',
+        organization_credits: 'fa fa-ticket',
+        collaborators: 'fa fa-user',
+        registrations: 'fa fa-user',
+        customers: 'fa fa-user',
+        payment_transactions: 'fas fa-money-check-alt',
+        forced_revocation_links: 'fa fa-ticket',
+        managers: 'fas fa-user-cog',
+        pages: 'fa fa-file-text-o'
+      }
+      resources[resource.to_sym]
     end
   end
 end

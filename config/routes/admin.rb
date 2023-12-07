@@ -1,6 +1,8 @@
 namespace :admin do
+  # design and configs
   resources :global_configs, except: [:create, :new, :destroy]
   resources :app_styles, except: [:create, :new, :destroy]
+  # products
   resources :products do
     get :export, on: :collection
     delete :image_cover, on: :member, action: :detach_image_cover
@@ -9,7 +11,14 @@ namespace :admin do
     delete :image_cover_5x2, on: :member, action: :detach_image_cover_5x2
     delete :course_program_pdf, on: :member, action: :detach_course_program_pdf 
   end
-  resources :forced_revocation_links
+  # product dependencies
+  resources :authors
+  resources :testimonials
+  resources :frequently_asked_questions
+  resources :categories
+  resources :arguments
+  resources :skills
+  resources :forced_revocation_links, except: :index
   post '/import-from-lms', to: 'application#import_from_lms', as: :import_from_lms
   # namespace :rise_up do
   #   resources :modules, except: [:create, :new, :destroy]
@@ -23,9 +32,9 @@ namespace :admin do
     resources :programs, except: [:create, :new, :destroy] do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    resources :paths, except: [:create, :new, :destroy]
+    resources :paths, except: [:create, :new, :destroy, :index]
     resources :path_sessions, except: [:index, :create, :new, :destroy]
-    resources :groups, except: [:create, :new, :destroy]
+    resources :groups, except: [:create, :new, :destroy, :index]
     resources :courses, except: [:create, :new, :destroy]
     resources :sessions, except: :index
     resources :group_items, except: :index
@@ -34,17 +43,16 @@ namespace :admin do
   end
   # resources :payment_links, only: [:index, :create, :new, :destroy, :show]
   resources :registration_requests, only: [:index, :show]
+  resources :subscriptions, except: [:new, :create, :edit, :update]
+
   resources :invoices, only: [:show, :index]
   resources :quotes, only: [:show, :index]
-  resources :skills
-  resources :subscriptions, except: [:new, :create, :edit, :update]
+  resources :payment_transactions, except: [:create, :new, :destroy] do
+    get :export, on: :collection
+    get 'regenerate_invoice', action: :regenerate_invoice
+  end
   resources :languages, except: :index
-  resources :authors
-  resources :arguments
   resources :organization_owners, only: :show
-  resources :testimonials
-  resources :frequently_asked_questions
-  resources :categories
   resources :categories_products, except: [:index, :edit]
   resources :learning_items_skills, only: [:show]
   resources :tickets
@@ -57,10 +65,6 @@ namespace :admin do
   end
   root to: 'customers#index'
   resources :customers, except: [:new, :create, :index, :destroy]
-  resources :payment_transactions, except: [:create, :new, :destroy] do
-    get :export, on: :collection
-    get 'regenerate_invoice', action: :regenerate_invoice
-  end
   post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
   # resources :billing_details, except: [:create, :new, :destroy]
