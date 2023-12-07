@@ -347,6 +347,18 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      billing_details_company_name: Raison Sociale
+      billing_details_company_number: SIREN
+      billing_details_line_1: Addresse ligne 1
+      billing_details_line_2: Addresse ligne 2
+      billing_details_city: Ville
+      billing_details_zip_code: Code Postal
+      billing_details_country: Pays
+      billing_details_email: Email
+      billing_details_tax_number: Numéro de TVA
+      billing_details_invoice_prefix: Préfixe facturation
+      billing_details_send_invoice_after_checkout: Envoie automatique
+      billing_details_current_increment: Point de départ incrémentation
       enable_sign_ups: Autoriser les inscriptions
       default_currency_code: Devise par défaut
       default_language_code: Langue par défaut

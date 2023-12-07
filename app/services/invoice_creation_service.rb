@@ -35,8 +35,8 @@ class InvoiceCreationService < ApplicationService
   def create_invoice
     # for address get_stripe customer
     invoice.save!
-    account.billing_detail.update(
-      current_increment: account.billing_detail.current_increment + 1
+    global_config.billing_details_update(
+      current_increment: global_config.billing_details_current_increment + 1
     )
   end
 
@@ -44,20 +44,24 @@ class InvoiceCreationService < ApplicationService
     @invoice ||= user.invoices.build(invoice_params)
   end
 
+  def global_config
+    @global_config ||= account.global_config
+  end
+
   def invoice_params
     {
       account_id: account.id,
       number: account.billing_detail.next_invoice_number,
       payment_transaction_id: payment_transaction.id,
-      from_company_name: account.billing_detail.company_name,
-      from_company_number: account.billing_detail.company_number,
-      from_line_1: account.billing_detail.line_1,
-      from_line_2: account.billing_detail.line_2,
-      from_city: account.billing_detail.city,
-      from_postal_code: account.billing_detail.postal_code,
-      from_country: account.billing_detail.country,
-      from_email: account.billing_detail.email,
-      from_tax_number: account.billing_detail.tax_number,
+      from_company_name: global_config.billing_details_company_name,
+      from_company_number: global_config.billing_details_company_number,
+      from_line_1: global_config.billing_details_line_1,
+      from_line_2: global_config.billing_details_line_2,
+      from_city: global_config.billing_details_city,
+      from_postal_code: global_config.billing_details_postal_code,
+      from_country: global_config.billing_details_country,
+      from_email: global_config.billing_details_email,
+      from_tax_number: global_config.billing_details_tax_number,
       to_email: stripe_customer['email'],
       to_full_name: stripe_customer['name'],
       to_city: stripe_customer['address']['city'],

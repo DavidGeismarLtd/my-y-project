@@ -265,6 +265,18 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      billing_details_company_name: Company name
+      billing_details_company_number: Company number
+      billing_details_line_1: Address line 1
+      billing_details_line_2: Address line 2
+      billing_details_city: City
+      billing_details_zip_code: Zip code
+      billing_details_country: Country
+      billing_details_email: Email
+      billing_details_tax_number: Tax number
+      billing_details_invoice_prefix: Invoice prefix
+      billing_details_send_invoice_after_checkout: Send invoice automatically
+      billing_details_current_increment: Invoice starting number
       enable_sign_ups: Show enterprise banner
       default_currency_code: Default currency
       default_language_code: Langue par défaut

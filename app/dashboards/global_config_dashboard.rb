@@ -11,6 +11,18 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     # INSERT_NEW_LMS_CREDENTIALS
+    billing_details_city: Field::String,
+    billing_details_company_name: Field::String,
+    billing_details_company_number: Field::String,
+    billing_details_country: Field::String,
+    billing_details_current_increment: Field::Number,
+    billing_details_email: Field::String,
+    billing_details_invoice_prefix: Field::String,
+    billing_details_line_1: Field::String,
+    billing_details_line_2: Field::String,
+    billing_details_send_invoice_after_checkout: Field::Boolean,
+    billing_details_tax_number: Field::String,
+    billing_details_zip_code: Field::String,
     three_sixty_learning_api_key: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
@@ -93,6 +105,18 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    billing_details_city
+    billing_details_company_name
+    billing_details_company_number
+    billing_details_country
+    billing_details_current_increment
+    billing_details_email
+    billing_details_invoice_prefix
+    billing_details_line_1
+    billing_details_line_2
+    billing_details_send_invoice_after_checkout
+    billing_details_tax_number
+    billing_details_zip_code
     default_currency_code
     default_language_code
     present_alternate_currencies_codes
@@ -124,6 +148,18 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    billing_details_city
+    billing_details_company_name
+    billing_details_company_number
+    billing_details_country
+    billing_details_current_increment
+    billing_details_email
+    billing_details_invoice_prefix
+    billing_details_line_1
+    billing_details_line_2
+    billing_details_send_invoice_after_checkout
+    billing_details_tax_number
+    billing_details_zip_code
     test_stripe_account_api_key
     live_stripe_account_api_key
     moodle_api_key
