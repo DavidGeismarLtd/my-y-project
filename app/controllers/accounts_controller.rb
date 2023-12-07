@@ -109,10 +109,10 @@ class AccountsController < ApplicationController
       tax_id_collection: {
         enabled: true
       },
-      # consent_collection: {
-      #   # promotions: 'auto',
-      #   terms_of_service: 'required'
-      # },
+      consent_collection: {
+        # promotions: 'auto',
+        terms_of_service: 'required'
+      },
       metadata: stripe_metadata
     }
   end
