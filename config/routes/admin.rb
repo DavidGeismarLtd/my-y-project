@@ -44,7 +44,7 @@ namespace :admin do
   # resources :payment_links, only: [:index, :create, :new, :destroy, :show]
   resources :registration_requests, only: [:index, :show]
   resources :subscriptions, except: [:new, :create, :edit, :update]
-  resources :billing_details, except: [:create, :new, :destroy]
+  # resources :billing_details, except: [:create, :new, :destroy]
   resources :invoices, only: [:show, :index]
   resources :quotes, only: [:show, :index]
   resources :payment_transactions, except: [:create, :new, :destroy] do
