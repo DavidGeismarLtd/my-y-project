@@ -201,7 +201,7 @@ class Account < ApplicationRecord
   end
 
   def yunoo_invoicing_active?
-    global_config.send_invoice_after_checkout && !stripe_invoicing
+    global_config.billing_details_send_invoice_after_checkout && !stripe_invoicing
   end
 
   def has_enterprise_features
