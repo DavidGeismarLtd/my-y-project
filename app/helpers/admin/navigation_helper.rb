@@ -48,6 +48,7 @@ module Admin
         organization_credits: 'fa fa-ticket',
         collaborators: 'fa fa-user',
         registrations: 'fa fa-user',
+        billing_details: 'fa fa-credit-card',
         customers: 'fa fa-user',
         payment_transactions: 'fas fa-money-check-alt',
         forced_revocation_links: 'fa fa-ticket',

@@ -44,7 +44,7 @@ namespace :admin do
   # resources :payment_links, only: [:index, :create, :new, :destroy, :show]
   resources :registration_requests, only: [:index, :show]
   resources :subscriptions, except: [:new, :create, :edit, :update]
-
+  resources :billing_details, except: [:create, :new, :destroy]
   resources :invoices, only: [:show, :index]
   resources :quotes, only: [:show, :index]
   resources :payment_transactions, except: [:create, :new, :destroy] do
@@ -67,7 +67,6 @@ namespace :admin do
   resources :customers, except: [:new, :create, :index, :destroy]
   post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
-  # resources :billing_details, except: [:create, :new, :destroy]
   resources :managers
   resources :pages, except: [:create, :new, :destroy]
   resources :organization_owners, only: [:new, :create]
