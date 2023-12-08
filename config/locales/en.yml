@@ -925,7 +925,8 @@ en:
         congrats_html:  "<p>Congratulation for your subscription to Yunoo.</p><p> 
           Your website is accessible at the following url : %{site_url}</p>
           Please check our walkthrough demo video to get started :<br> 
-          https://www.loom.com/share/50430967d5dd4a7480016d888eae4da4?sid=81e3c912-1a4e-4fc8-aa1d-c39da652cc2b'>https://www.loom.com/share/50430967d5dd4a7480016d888eae4da4?sid=81e3c912-1a4e-4fc8-aa1d-c39da652cc2b"
+          https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c?sid=30ea4834-b362-4249-a320-e837e42451e1 <br>
+          <p>You can also book a meeting in my calendar <strong> <a href='https://calendly.com/davidgeismaryunoo'> mon calendrier </a></strong> for a personnalized demo.</p>"
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
     confirmation_instructions:
