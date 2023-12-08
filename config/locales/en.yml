@@ -922,7 +922,8 @@ en:
         content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
         congrats_html:  "<p>Congratulation for your subscription to Yunoo.</p><p> 
           Your website is accessible at the following url : %{site_url}</p>
-          Please check our walkthrough demo video to get started : <a href='https://www.loom.com/share/50430967d5dd4a7480016d888eae4da4?sid=81e3c912-1a4e-4fc8-aa1d-c39da652cc2b'>https://www.loom.com/share/50430967d5dd4a7480016d888eae4da4?sid=81e3c912-1a4e-4fc8-aa1d-c39da652cc2b</a>"
+          Please check our walkthrough demo video to get started :<br> 
+          https://www.loom.com/share/50430967d5dd4a7480016d888eae4da4?sid=81e3c912-1a4e-4fc8-aa1d-c39da652cc2b'>https://www.loom.com/share/50430967d5dd4a7480016d888eae4da4?sid=81e3c912-1a4e-4fc8-aa1d-c39da652cc2b"
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
     confirmation_instructions:

@@ -1100,8 +1100,8 @@ fr:
           <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
         congrats_html:  "<p>Félicitation pour votre inscription à Yunoo.</p>
           <p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>
-          <p>Veuillez visionner la vidéo ci-dessous pour configurer votre boutique en ligne.
-          <a href='https://www.loom.com/embed/2423eb47c9214efb9491ba9d6916234c?sid=9f8179bb-58bf-44c7-9f4f-45bb38d3fea8''>https://www.loom.com/embed/2423eb47c9214efb9491ba9d6916234c?sid=9f8179bb-58bf-44c7-9f4f-45bb38d3fea8'</a></p>
+          <p>Veuillez visionner la vidéo ci-dessous pour configurer votre boutique en ligne. </p> <br>
+          https://www.loom.com/embed/2423eb47c9214efb9491ba9d6916234c?sid=9f8179bb-58bf-44c7-9f4f-45bb38d3fea8''>https://www.loom.com/embed/2423eb47c9214efb9491ba9d6916234c?sid=9f8179bb-58bf-44c7-9f4f-45bb38d3fea8
           <p>Vous pouvez également prendre rdv dans <strong> <a href='https://calendly.com/davidgeismaryunoo'> mon calendrier </a></strong> pour une démo personnalisée.</p>"
       user:
         content_html: <p>Vous êtes invité à créer un compte sur %{account_name} pour accéder à une formation.</p>
