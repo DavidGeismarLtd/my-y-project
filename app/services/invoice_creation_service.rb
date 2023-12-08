@@ -58,7 +58,7 @@ class InvoiceCreationService < ApplicationService
       from_line_1: global_config.billing_details_line_1,
       from_line_2: global_config.billing_details_line_2,
       from_city: global_config.billing_details_city,
-      from_postal_code: global_config.billing_details_postal_code,
+      from_postal_code: global_config.billing_details_zip_code,
       from_country: global_config.billing_details_country,
       from_email: global_config.billing_details_email,
       from_tax_number: global_config.billing_details_tax_number,

@@ -1055,6 +1055,9 @@ fr:
             <p>Le client %{customer_email}, ayant acheté le produit à %{product_title} n'a donc pas pu etre inscrit à %{learning_item_title}, lms_id: %{learning_item_lms_id}</p>
             <p>Pour information, voici l'identifiant Stripe de la transaction %{stripe_checkout_session_id}"
     order_fulfillment:
+      new_order_fulfilled:
+        content_html: "<p>Une nouvelle commande vient d'être passée sur votre boutique Yunoo.</p>
+          <p>Voici le récapitulatif de la commande :</p>"
       confirm:
         organization_owner:
           content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>

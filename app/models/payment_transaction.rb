@@ -147,6 +147,6 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def line_items
-    stripe_checkout_session.line_items.data
+    stripe_checkout_session['line_items']['data']
   end
 end
