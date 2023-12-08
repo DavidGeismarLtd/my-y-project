@@ -22,6 +22,8 @@ module IndividualLearners
       products_learning_items.each do |product_learning_item|
         product = Product.find(product_learning_item[:product_id])
         learning_item = GlobalID::Locator.locate product_learning_item[:learning_item_global_id]
+        next unless learning_item && product
+
         register_user_to_learning_item!(product, learning_item)
       end
     end

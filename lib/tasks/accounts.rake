@@ -79,7 +79,6 @@ namespace :accounts do
   # bundle exec rake accounts:create_demo_account\["paribasuniq1e23939","davidgeismar+demo-moodle-2@yunoo.io","true","fr","EUR","rise_up","true","true","group.bnpparibas","true","formations dans le domaine bancaire","finance"\]
   # bundle exec rake accounts:create_demo_account\["reknow-academy","davidgeismar+demo-dormakaba-2@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","nil","https://api.typeform.com/responses/files/5ad233f12b3af9f8a28d52b7a5299cadece6d1029900671ee614fc5c876ffd85/ReKnow_university.png","true","Automobile moderne, connecté, recyclable, électrique","automobile"\]
   # bundle exec rake accounts:create_demo_account\["paribas3d73889","davidgeismar+demo-moodle-2@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","group.bnpparibas","nil","true","formations dans le domaine bancaire","finance"\]
-  # bundle exec rake accounts:create_demo_account\["michelin","davidgeismar+demo-moodle-2@yunoo.io","true","fr","en","EUR","USD","three_sixty_learning","true","true","michelin.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["dormakaba3d73889","davidgeismar+demo-moodle-2@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","dormakaba.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["sinequa","davidgeismar+sinequak@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","sinequa.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["wimi","davidgeismar+sinequak@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","wimi-teamwork.com/","nil","true","nil","nil"\]
@@ -103,8 +102,8 @@ namespace :accounts do
   # heroku run bundle exec rake accounts:create_demo_account\["ofrion","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","ofrion.lu","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["insp","davidgeismar@yunoo.io","false","fr","","EUR","","three_sixty_learning","true","true","insp.gouv","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["ofrion","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","nil","https://images.riseup.ai/TYUIHTWsZEuBE1VFT0qOK20Buqc=/0x0:0x0/fit-in/0x0/filters:fill(transparent)/2973%2Fcompany%2Flogos%2FTywGs1oZSsuuyH2rPzzg_ofrion.jpg","true","Ofrion est un organisme de formation spécialisé dans le secteur financier pour répondre aux besoins des organismes bancaires et des entreprises d'assurances. Formation pour l'obtention de l'agrément d agent d assurances et de sous-courtiers. Le parcours de formation continue est élaboré en conformité avec les exigences de la dernière Directive sur la Distribution des Assurances (IDD). Formation en e-Learning, blended learning et présentiel","Formations continue dans le secteur des Banques et Assurances au Luxembourg"\] --app yunoo-b2c-prod
-  # heroku run bundle exec rake accounts:create_demo_account\["madeforcx","davidgeismar@yunoo.io","false","en","","EUR","","rise_up","true","true","madeforcx.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
-
+  # bundle exec rake accounts:create_demo_account\["michelin","davidgeismar@yunoo.io","true","fr","","EUR","","three_sixty_learning","true","true","michelin.com","nil","true","nil","nil"\]
+  # heroku run bundle exec rake accounts:create_demo_account\["michelin","davidgeismar@yunoo.io","false","fr","","EUR","","three_sixty_learning","true","true","michelin.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account, %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                               []
@@ -145,7 +144,7 @@ namespace :accounts do
     end
   end
 
-  # heroku run bundle exec rake accounts:create_account\["test-self-register","davidgeismar+selreg@yunoo.io","fr","EUR","three_sixty_learning","true","false"\] --app yunoo-b2c-prod
+  # heroku run bundle exec rake accounts:create_account\["test-self-register","davidgeismar+my@yunoo.io","fr","EUR","three_sixty_learning","true","false"\] --app yunoo-b2c-prod
   task :create_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features self_register] => [:environment] do |_task, args|
     AccountCreationService.call(
       subdomain: args[:subdomain],

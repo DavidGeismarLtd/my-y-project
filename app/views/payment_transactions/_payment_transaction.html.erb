@@ -1,0 +1,35 @@
+<!-- Assuming 'payment_transaction' is the local variable passed to this partial -->
+<div class="overflow-x-auto bg-white rounded-lg shadow overflow-y-auto relative">
+  <table class="border-collapse table-auto w-full whitespace-no-wrap bg-white table-striped relative">
+    <thead>
+      <tr class="text-left">
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Mode</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Created At</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Total Amount With Tax</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Total Amount Without Tax</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Total Amount Tax</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Total Amount Discount</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Product Names</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">LMS Learning Item Names</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Stripe Charge IDs</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Discount Coupons</th>
+        <th class="py-2 px-3 sticky top-0 border-b border-gray-200 bg-gray-100">Stripe Checkout Session ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.mode %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.created_at.strftime('%d/%m/%Y %H:%M:%S') %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.total_amount_with_tax %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.total_amount_without_tax %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.total_amount_tax %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.total_amount_discount %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.product_names %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.lms_learning_item_names %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.stripe_charge_ids %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.discount_coupons %></td>
+        <td class="py-2 px-3 border-b border-gray-200"><%= payment_transaction.stripe_checkout_session['id'] rescue 'N/A' %></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

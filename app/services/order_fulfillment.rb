@@ -30,6 +30,8 @@ class OrderFulfillment < ApplicationService
     create_subscription if payment_transaction.stripe_checkout_session['subscription']
     # only organization_owner can buy
     user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
+
+    # OrderFulfillmentMailer.with(user:, payment_transaction:).new_order_fulfilled.deliver_later
   end
 
   private

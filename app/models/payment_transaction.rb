@@ -146,6 +146,10 @@ class PaymentTransaction < ApplicationRecord
     stripe_checkout_session['metadata']['product_ids'] || JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id').join(', ')
   end
 
+  def formatted_general_details
+    "#{mode} - #{created_at.strftime('%d/%m/%Y %H:%M:%S')} - #{total_amount_with_tax} - #{total_amount_without_tax} - #{total_amount_tax} - #{total_amount_discount} - #{product_names} - #{lms_learning_item_names} - #{stripe_charge_ids} - #{discount_coupons} - #{stripe_checkout_session['id']}"
+  end
+
   def line_items
     stripe_checkout_session['line_items']['data']
   end

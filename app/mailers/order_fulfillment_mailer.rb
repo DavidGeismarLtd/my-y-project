@@ -11,4 +11,16 @@ class OrderFulfillmentMailer < ApplicationMailer
       subject: I18n.t('mailers.invoice.subject', account_name: @invoice.account.human_name)
     )
   end
+
+  def new_order_fulfilled
+    @payment_transaction = params[:payment_transaction]
+    @account = @payment_transaction.account
+    @user = params[:user]
+
+    mail(
+      from: 'noreply@yunoo.io',
+      to: @account.account_mailer_from,
+      subject: I18n.t('mailers.invoice.new_order_fulfilled.subject', account_name: @account.human_name)
+    )
+  end
 end
