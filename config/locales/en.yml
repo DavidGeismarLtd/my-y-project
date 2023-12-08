@@ -1002,7 +1002,15 @@ en:
       registered_on: Crée le
       email: Email
     select_account:
-      select_account_type: Please select the type of account you wish to create
+      select_account_type: 
+        title: 
+          default: Please select the type of account you wish to create
+          registration_request: To complete your registration request, please <strong>Please select the type of account you wish to create</strong>
+          tiered_with_subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
+          subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
+          default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
+          payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
       individual_account:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
@@ -1056,7 +1064,13 @@ en:
               remove: Remove
             register: Register
       new:
-        title: Create enterprise account
+        title: 
+          default: Create enterprise account
+          registration_request: To complete your registration request, please <strong>Create an account</strong>
+          tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
+          subscription: To complete your subscription, please <strong>Create an account</strong>
+          free: To complete your registration, please <strong>Create an account</strong>
+          payment: To complete your purchase, please <strong>Create an account</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Select your collaborators
@@ -1236,6 +1250,7 @@ en:
             individual_learner: Individual account (for you train yourself)
             team: Collective account (to train your team)
           title_checkout_started_html:
+            registration_request: To complete your registration request, please <strong>Create an account</strong>
             tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
             subscription: To complete your subscription, please <strong>Create an account</strong>
             default: To complete your purchase, please <strong>Create an account</strong>

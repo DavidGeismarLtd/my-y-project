@@ -35,7 +35,14 @@
       </svg>
     </div>
     <h3 class="text-2xl font-medium text-color-primary">
-      <%= I18n.t('views.organizations.new.title') %>
+      <% if params[:checkout_type] && params[:checkout_mode]%>
+        <% raise %>
+        <%= raw I18n.t("views.organizations.new.title.#{params[:checkout_mode]}") %>
+      <% elsif params[:checkout_type] %>
+          <%= raw I18n.t('views.organizations.new.title.default') %>
+      <% else %>
+        <%= raw I18n.t('views.organizations.new.title.default') %>
+      <% end %>
     </h3>
     <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl" <%= data_editables editables['description']  %>>
       <%= sanitize editables['description'].value %></div>

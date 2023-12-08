@@ -259,9 +259,12 @@ class RegistrationRequestsController < ApplicationController
   # end
 
   def identify_user_path
-    return select_account_path({ checkout_type: 'registration_request' }) if current_tenant.has_enterprise_features
+    if current_tenant.has_enterprise_features
+      return select_account_path({ checkout_mode: 'registration_request',
+                                   checkout_type: 'direct' })
+    end
 
-    new_user_registration_path({ checkout_type: 'registration_request' })
+    new_user_registration_path({ checkout_mode: 'registration_request', checkout_type: 'direct' })
   end
 
   def create

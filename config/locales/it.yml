@@ -888,7 +888,15 @@ it:
       registered_on: Crée le
       email: Email
     select_account:
-      select_account_type: Scegli il tipo di account che desideri creare
+      select_account_type: 
+        title:
+          default: Scegli il tipo di account che desideri creare
+          registration_request: Per completare la tua richiesta di registrazione, <strong>Scegli il tipo di account che desideri creare</strong> 
+          tiered_with_subscription: Per completare l'acquisto, <strong>Scegli il tipo di account che desideri creare</strong>
+          subscription: Per completare l'acquisto, <strong>Scegli il tipo di account che desideri creare</strong>
+          default: Per completare l'acquisto, <strong>Scegli il tipo di account che desideri creare</strong>
+          payment: Per completare l'acquisto, <strong>Scegli il tipo di account che desideri creare</strong>
+          free: Per completare la registrazione, <strong>Scegli il tipo di account che desideri creare</strong>
       individual_account:
         title: Crea un account individuale
         description: L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi.
@@ -942,7 +950,13 @@ it:
               remove: Cancellare
             register: Registrati
       new:
-        title: Crea un account aziendale
+        title: 
+          default: Crea un account aziendale
+          registration_request: Per completare la tua richiesta di registrazione, <strong>Crea un account</strong> 
+          tiered_with_subscription: Per completare l'acquisto, <strong>Crea un account</strong>
+          subscription: Per completare l'acquisto, <strong>Crea un account</strong>
+          payment: Per completare l'acquisto, <strong>Crea un account</strong>
+          free: Per completare la registrazione, <strong>Crea un account</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Seleziona i tuoi collaboratori
@@ -1121,6 +1135,7 @@ it:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            registration_request: Per completare la tua richiesta di registrazione, <strong>Crea un account</strong> 
             tiered_with_subscription: Per completare l'acquisto, <strong>Crea un account</strong>
             subscription: Per completare l'acquisto, <strong>Crea un account</strong>
             default: Per completare l'acquisto, <strong>Crea un account</strong>

@@ -522,7 +522,7 @@ namespace :forms do
   end
 
   task update_registration_request_form: :environment do
-    Account.update_all(registration_request_data_config:
+    a.update(registration_request_data_config:
       {
         'styles' => {
           'step-indicator-active-color' => '#FF6933',

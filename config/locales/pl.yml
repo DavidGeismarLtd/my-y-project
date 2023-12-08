@@ -847,7 +847,15 @@ pl:
           collaborator: Współpracownik
           learning_item: trening/kurs
     select_account:
-      select_account_type: Wybierz rodzaj konta, które chcesz utworzyć
+      select_account_type: 
+        title: 
+          default: Wybierz rodzaj konta, które chcesz utworzyć
+          registration_request: Aby sfinalizować wniosek o rejestrację, <strong>Wybierz rodzaj konta, które chcesz utworzyć</strong>
+          tiered_with_subscription: Aby sfinalizować zakup, <strong>Wybierz rodzaj konta, które chcesz utworzyć</strong>
+          subscription: Aby sfinalizować zakup, <strong>Wybierz rodzaj konta, które chcesz utworzyć</strong>
+          default: Aby sfinalizować zakup, <strong>Wybierz rodzaj konta, które chcesz utworzyć</strong>
+          payment: Aby sfinalizować zakup, <strong>Wybierz rodzaj konta, które chcesz utworzyć</strong>
+          free: Aby dokończyć rejestrację, <strong>Wybierz rodzaj konta, które chcesz utworzyć</strong>
       individual_account:
         title: Utwórz konto indywidualne
         description: Konto indywidualne umożliwia zapoznanie się z katalogiem i zakup szkoleń do samodzielnego szkolenia.
@@ -896,7 +904,13 @@ pl:
               remove: Usunąć
             register: Zarejestrować
       new:
-        title: Utwórz konto firmowe
+        title: 
+          default: Utwórz konto firmowe
+          registration_request: Aby sfinalizować wniosek o rejestrację, <strong>Utwórz konto</strong>
+          tiered_with_subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
+          subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
+          payment: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
+          free: Aby dokończyć rejestrację, <strong>Utwórz konto</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Wybierz swoich współpracowników
@@ -1074,6 +1088,7 @@ pl:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            registration_request: Aby sfinalizować wniosek o rejestrację, <strong>Utwórz konto</strong>
             tiered_with_subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             default: Aby sfinalizować zakup, <strong>Utwórz konto</strong>

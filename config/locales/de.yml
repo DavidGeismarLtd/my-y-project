@@ -855,7 +855,14 @@ de:
       registered_on: Crée le
       email: Email
     select_account:
-      select_account_type: Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten
+      select_account_type: 
+        default: Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten
+        registration_request: Um Ihre Registrierungsanfrage abzuschließen, <strong>Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten</strong>
+        tiered_with_subscription: Um Ihren Einkauf abzuschließen, <strong>Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten</strong>
+        subscription: Um Ihren Einkauf abzuschließen, <strong>Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten</strong>
+        default: Um Ihren Einkauf abzuschließen, <strong>Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten</strong>
+        payment: Um Ihren Einkauf abzuschließen, <strong>Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten</strong>
+        free: Um Ihre Registrierung abzuschließen, <strong>Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten</strong>
       individual_account:
         title: Erstellen Sie ein individuelles Konto
         description: Mit dem individuellen Konto können Sie den Katalog einsehen und Schulungen kaufen, um sich weiterzubilden.
@@ -909,7 +916,13 @@ de:
               remove: Löschen
             register: Registrieren
       new:
-        title: Erstellen Sie ein Unternehmenskonto
+        title: 
+          default: Erstellen Sie ein Unternehmenskonto
+          registration_request: Um Ihre Registrierungsanfrage abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+          tiered_with_subscription: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+          subscription: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+          payment: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+          free: Um Ihre Registrierung abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Wählen Sie Ihre Mitarbeiter aus
@@ -1087,6 +1100,7 @@ de:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            registration_request: Um Ihre Registrierungsanfrage abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             tiered_with_subscription: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             subscription: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             default: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>

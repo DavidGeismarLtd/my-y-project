@@ -1200,7 +1200,15 @@ fr:
           collaborator: Collaborateur
           learning_item: Formation/Cours
     select_account:
-      select_account_type: Veuillez choisir le type de compte que vous souhaitez créer
+      select_account_type: 
+        title:
+          default: Veuillez choisir le type de compte que vous souhaitez créer
+          registration_request: "Pour finaliser votre demande d'inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>"
+          tiered_with_subscription: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          subscription: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          default: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          payment: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          free: 'Pour finaliser votre inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
       individual_account:
         title: Créer un compte individuel
         description: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
@@ -1252,7 +1260,13 @@ fr:
               remove: Supprimer
             register: Inscrire
       new:
-        title: Créer un compte entreprise
+        title: 
+          default: Créer un compte entreprise
+          registration_request: "Pour finaliser votre demande d'inscription, veuillez <strong>Créer un compte</strong>"
+          tiered_with_subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
+          subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
+          payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
+          free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
       enrollment_wizard:
         steps:
           select_collaborators: Sélectionner vos collaborateurs
@@ -1431,6 +1445,7 @@ fr:
           sign_up_not_enabled: Les inscriptions ne sont pas autorisées pour le moment
         new:
           title_checkout_started_html:
+            registration_request: "Pour finaliser votre demande d'inscription, veuillez <strong>Créer un compte</strong>"
             tiered_with_subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             default: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
