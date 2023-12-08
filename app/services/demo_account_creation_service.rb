@@ -194,7 +194,6 @@ class DemoAccountCreationService < AccountCreationService
   # end
   def seed_account
     create_pages_and_fields
-    create_billing_detail
     create_manager
     sync_with_lms if with_lms_sync
     create_published_products if with_lms_sync
@@ -281,12 +280,6 @@ class DemoAccountCreationService < AccountCreationService
 
   def final_logo_url
     @final_logo_url ||= company_domain ? clearbit_company_informations['logo'] : logo_url
-  end
-
-  def create_billing_detail
-    @account.create_billing_detail(
-      send_invoice_after_checkout: false
-    )
   end
 
   def create_published_products
