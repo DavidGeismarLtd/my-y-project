@@ -98,7 +98,7 @@ module StripeWebhooks
     end
 
     def handle_account_deployment
-      AccountCreationService.call(
+      newly_created_account = AccountCreationService.call(
         self_register: true,
         stripe_payment_data: payload_object,
         subdomain: payload_object[:metadata][:subdomain],
@@ -108,7 +108,7 @@ module StripeWebhooks
         enterprise_features: payload_object[:metadata][:enterprise_features],
         lms_type: payload_object[:metadata][:lms_type]
       )
-      AccountMailer.with(account:).self_registered_account_created.deliver_later
+      AccountMailer.with(account: newly_created_account).self_registered_account_created.deliver_later
     end
 
     def handle_customer_updated
