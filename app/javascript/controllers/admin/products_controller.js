@@ -44,6 +44,10 @@ export default class extends Controller {
 
   handleLearningItem(){
     this.learningItemSelector = document.getElementById('product_learning_item_value')
+    // return unless this.learningItemSelector
+    if (!this.learningItemSelector) {
+      return
+    }
     this.learningItemSelector.selectize.on('change', (value) => {
       if (value == "") {
         return
@@ -197,6 +201,9 @@ export default class extends Controller {
 
   handleCustomSessionsSelectionFieldsUI(){
     this.learningItemSelector = document.getElementById('product_learning_item_value')
+    if (!this.learningItemSelector) {
+      return
+    }
     this.sessionSelectionMode = document.getElementById("product_sessions_selection_mode");
     this.sessionSelectionMode.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
     this.learningItemSelector.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
@@ -239,6 +246,9 @@ export default class extends Controller {
 
   handleSessionSelectionModeUI() {
     // this.sessionsSelectionModeTarget.classList.add('hidden')
+    if (!this.learningItemSelector) {
+      return
+    }
     this.learningItemSelector.selectize.on('change', () => this.handleDisplayFieldsSessionSelectionMode())
     this.handleDisplayFieldsSessionSelectionMode()
   }

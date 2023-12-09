@@ -18,7 +18,10 @@
   <% end %>
 
   <div class="field-unit field-unit--string">
-    <%= render_field page.attributes.find { |attr| attr.attribute.to_s == "learning_item" }, f: f %>
+    <% learning_item_attr = page.attributes.find { |attr| attr.attribute.to_s == "learning_item" } %>
+    <% if should_display_attribute?(learning_item_attr) %>
+      <%= render_field learning_item_attr, f: f %>
+    <% end %>
   </div>
 
   <hr/>

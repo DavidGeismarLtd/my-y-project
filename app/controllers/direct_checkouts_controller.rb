@@ -107,12 +107,19 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def subscribe_user_to_free_product
-    IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
-      learner: current_user,
-      locale: I18n.locale,
-      products_learning_items:,
-      payment_transaction: nil
-    )
+    if current_tenant.has_lms?
+      IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
+        learner: current_user,
+        locale: I18n.locale,
+        products_learning_items:,
+        payment_transaction: nil
+      )
+    else
+      Registration.create(
+        user: current_user,
+        product: current_product
+      )
+    end
   end
 
   def handle_360_api_error

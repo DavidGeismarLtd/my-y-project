@@ -1,4 +1,7 @@
 en:
+  stripe:
+    connected_accounts:
+      registration_completed: Your stripe account was successfully created
   register:
     title: Launch your connected training catalog in less than a minute
   multi_step_form:
@@ -1194,6 +1197,7 @@ en:
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Privacy policy
     thank_you:
+      no_lms: You will be contacted shortly by a member of our team who will give you access to your training
       about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !

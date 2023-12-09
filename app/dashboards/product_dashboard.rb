@@ -32,7 +32,8 @@ class ProductDashboard < Administrate::BaseDashboard
         Moodle::Group
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
-      order: "lms_data->'name' ASC".arel_sql
+      order: "lms_data->'name' ASC".arel_sql,
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }
     ),
     rise_up_sessions: Field::HasMany.with_options(
       export: false,
@@ -121,7 +122,8 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String.with_options(
-      export: false
+      export: false,
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }
     ),
     cpf_training_url: Field::String,
     testimonials: Field::HasMany.with_options(export: false),

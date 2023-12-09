@@ -148,18 +148,27 @@ class AccountCreationService < ApplicationService
   def stripe_account_link
     @stripe_account_link ||= Stripe::AccountLink.create(
       account: stripe_account.id,
-      refresh_url: generate_stripe_account_link_url(
-        protocol: 'https',
-        stripe_account_id: stripe_account['id'],
-        host: ENV.fetch('PLATFORM_ROOT_DOMAIN', nil)
-      ),
-      return_url: new_user_session_url(
-        protocol: 'https',
-        host: @account.domain,
-        subdomain: @account.subdomain,
-        from_redirection: 'stripe'
-      ),
+      refresh_url: stripe_account_link_refresh_url,
+      return_url: stripe_account_link_return_url,
       type: 'account_onboarding'
+    )
+  end
+
+  def stripe_account_link_refresh_url
+    generate_stripe_account_link_url(
+      protocol: 'https',
+      stripe_account_id: stripe_account['id'],
+      host: ENV.fetch('PLATFORM_ROOT_DOMAIN', nil)
+    )
+  end
+
+  def stripe_account_link_return_url
+    stripe_connected_account_registration_completed_url(
+      protocol: 'https',
+      host: ENV.fetch('APP_DOMAIN', nil),
+      subdomain: 'app',
+      stripe_account_id: stripe_account['id'],
+      from_redirection: 'stripe'
     )
   end
 

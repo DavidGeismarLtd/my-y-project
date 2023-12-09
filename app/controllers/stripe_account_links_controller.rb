@@ -30,10 +30,11 @@ class StripeAccountLinksController < ApplicationController
   end
 
   def stripe_return_url
-    @stripe_return_url ||= new_user_session_url(
+    stripe_connected_account_registration_completed_url(
       protocol: 'https',
-      host: account.domain,
-      subdomain: account.subdomain,
+      host: ENV.fetch('APP_DOMAIN', nil),
+      subdomain: 'app',
+      stripe_account_id: stripe_account['id'],
       from_redirection: 'stripe'
     )
   end

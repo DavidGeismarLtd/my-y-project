@@ -25,7 +25,7 @@ as defined by the routes in the `admin/` namespace
 <nav class="navigation" role="navigation">
   <%= link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
   <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <% if current_tenant.demo? || (current_tenant.self_register && current_tenant.registrations.empty?) %>
+  <% if current_tenant.demo? || (current_tenant.self_register && current_tenant.registrations.empty?) && current_tenant.has_lms? %>
     <%= link_to(
         t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
         admin_import_from_lms_path,
@@ -33,6 +33,14 @@ as defined by the routes in the `admin/` namespace
         class: "button button--alt mb-1"
       )
     %>
+  <% end %>
+  <% if !current_tenant.stripe_active %>
+    <%= link_to(
+        generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
+        class: "button button--alt mb-1"
+      ) do %>
+      <%= t('admin.activate_stripe') %>
+    <% end %>
   <% end %>
 
   <% if @current_account.maglev_site %>

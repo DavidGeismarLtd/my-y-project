@@ -32,6 +32,8 @@ module IndividualLearners
     end
 
     def call
+      return if account.lms_type_no_lms?
+
       find_or_create_user_on_lms
       perform_custom_account_actions
       register_customer_to_learning_items

@@ -18,6 +18,7 @@
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
+#  stripe_active                                      :boolean          default(FALSE)
 #  stripe_payment_data                                :jsonb
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
@@ -55,6 +56,7 @@ class Account < ApplicationRecord
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum lms_type: {
+    no_lms: 'no_lms',
     three_sixty_learning: 'three_sixty_learning',
     moodle: 'moodle',
     rise_up: 'rise_up'
@@ -129,6 +131,10 @@ class Account < ApplicationRecord
            to: :global_config
 
   after_save :reset_cache
+
+  def has_lms?
+    lms_type != 'no_lms'
+  end
 
   def default_language_code
     default_language.code
