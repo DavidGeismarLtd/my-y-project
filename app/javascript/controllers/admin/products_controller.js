@@ -21,6 +21,8 @@ export default class extends Controller {
     "priceCentsCurrencies",
     "stripePaymentMode",
     "allowOnlinePayment",
+    "stripeProductName",
+    "stripeProductDescription",
   ]
   static values = {
     lmsType: String,
@@ -39,6 +41,22 @@ export default class extends Controller {
     this.handleCheckoutTypeUI()
     this.handleCustomSessionsSelectionFieldsUI()
     this.handleSessionSelectionModeUI()
+    this.handleStripeUI()
+  }
+
+
+  handleStripeUI(){
+    this.allowOnlinePaymentCheckbox = document.getElementById('product_allow_online_payment')
+    this.handleDisplayFieldsStripe()
+    this.allowOnlinePaymentCheckbox.addEventListener('change', () => this.handleDisplayFieldsStripe())
+  }
+
+  handleDisplayFieldsStripe(){
+    if (this.allowOnlinePaymentCheckbox.checked) {
+      this.showStripeFields()
+    } else {
+      this.hideStripeFields()
+    }
   }
 
 
@@ -267,6 +285,10 @@ export default class extends Controller {
     return [this.priceTiersTarget, this.stripePaymentModeTarget, this.allowOnlinePaymentTarget]
   }
 
+  stripeFields(){
+    return [this.stripeProductNameTarget, this.stripeProductDescriptionTarget]
+  }
+
   tieredWithSubscriptionFields(){
     return [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.stripePaymentModeTarget, this.allowOnlinePaymentTarget]
   }
@@ -308,6 +330,14 @@ export default class extends Controller {
   }
   showTieredFields(){
     this.tieredFields().forEach(target => target.classList.remove('hidden'))
+  }
+
+  hideStripeFields(){
+    this.stripeFields().forEach(target => target.classList.add('hidden'))
+  }
+
+  showStripeFields(){
+    this.stripeFields().forEach(target => target.classList.remove('hidden'))
   }
 
   hideTieredWithSubscriptionFields(){

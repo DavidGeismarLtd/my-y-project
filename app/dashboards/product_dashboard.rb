@@ -309,6 +309,8 @@ class ProductDashboard < Administrate::BaseDashboard
     display_price_kind
     price_recurring_interval
     allow_online_payment
+    stripe_product_name
+    stripe_product_description
     allow_registration_request
     display_image
     image_cover
@@ -322,8 +324,6 @@ class ProductDashboard < Administrate::BaseDashboard
     headline
     main_video
     description
-    stripe_product_name
-    stripe_product_description
     short_description
     goals
     skills
