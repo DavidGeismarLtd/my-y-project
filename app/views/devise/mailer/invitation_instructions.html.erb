@@ -1,91 +1,16 @@
 <p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
   <!-- resource is a invited client -->
 <% if @resource.customer? %>
-  <%= raw I18n.t(
-        'mailers.invitation_instructions.user.content_html',
-        account_name: @resource.account.human_name
-      ) %>
-  <p><%= link_to(
-          I18n.t("mailers.invitation_instructions.accept_invitation"),
-          accept_invitation_url(
-            @resource,
-            host: @resource.account.domain,
-            subdomain: @resource.account.subdomain,
-            port: Rails.env.development? ? 3000 : nil,
-            invitation_token: @token)
-          ) %> </p>
+    <%= render 'devise/mailer/invitation_instructions/customer'%>
   <!-- checking if resource is the creator of the account -->
 <% elsif @resource.account_owner? %>
-  <%= raw I18n.t(
-        "mailers.invitation_instructions.administrator.congrats_html",
-        site_url: products_url(
-          locale: @resource.account.default_locale,
-          host: @resource.account.domain,
-          subdomain: @resource.ownable_account.subdomain
-        )
-      ) %>
-  <% if @resource.ownable_account.global_config&.stripe_account_link.try(:[], "url") %>
-    <p>
-      <%= I18n.t(
-            "mailers.invitation_instructions.account_owner.confirm_stripe"
-          ) %>
-      <%= link_to(
-            I18n.t("mailers.link"),
-            @resource.account.global_config.stripe_account_link["url"]
-          )
-        %>.</p>
-  <% end %>
-    <%= raw I18n.t(
-      'mailers.invitation_instructions.confirm_yunoo_account_html',
-      accept_invitation_link: link_to(
-        I18n.t(
-            "mailers.invitation_instructions.accept_invitation"
-          ),
-          accept_invitation_url(
-            @resource,
-            locale: @resource.account.default_locale,
-            host: @resource.account.domain,
-            subdomain: @resource.ownable_account.subdomain,
-            invitation_token: @token
-          )
-       )
-    )%>
+  <%= render 'devise/mailer/invitation_instructions/account_owner'%>
   <!-- resource is an invited admin -->
 <% elsif @resource.manager? %>
-
-  <%= raw I18n.t(
-      'mailers.invitation_instructions.administrator.content_html',
-      account_name: @resource.account.human_name,
-      accept_invitation_link: link_to(
-            I18n.t(
-              "mailers.invitation_instructions.accept_invitation"
-            ),
-            accept_invitation_url(
-              @resource,
-              locale: @resource.account.default_locale,
-              host: @resource.account.domain,
-              subdomain: @resource.account.subdomain,
-              invitation_token: @token
-            )
-          )
-    ) %>
+  <%= render 'devise/mailer/invitation_instructions/manager'%>
+  <!-- resource is an invited organization owner -->
 <% elsif @resource.organization_owner? %>
-  <%= raw I18n.t(
-      'mailers.invitation_instructions.organization_owner.content_html',
-      account_name: @resource.account.human_name,
-      accept_invitation_link: link_to(
-        I18n.t(
-          "mailers.invitation_instructions.accept_invitation"
-        ),
-        accept_invitation_url(
-          @resource,
-          locale: I18n.locale,
-          port: Rails.env.development? ? 3000 : nil,
-          host: @resource.account.domain,
-          subdomain: @resource.account.subdomain,
-          invitation_token: @token
-        )
-      )
-    ) %>
+  <%= render 'devise/mailer/invitation_instructions/organization_owner'%>
+  <!-- resource is an invited teacher -->
 <% end %>
 <%= render 'shared/mailers/account_signature', account: @resource.account_owner? ? nil : @resource.account %>

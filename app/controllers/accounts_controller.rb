@@ -81,14 +81,14 @@ class AccountsController < ApplicationController
         locale: I18n.locale,
         subdomain: 'app',
         host: ENV.fetch('APP_DOMAIN'),
-        protocol: 'https',
+        protocol: Rails.env.production? ? 'https' : 'http',
         port: Rails.env.production? ? nil : 3000
       ),
       cancel_url: new_account_url(
         locale: I18n.locale,
         subdomain: 'app',
         host: ENV.fetch('APP_DOMAIN'),
-        protocol: 'https',
+        protocol: Rails.env.production? ? 'https' : 'http',
         port: Rails.env.production? ? nil : 3000
       ),
       billing_address_collection: 'required',
