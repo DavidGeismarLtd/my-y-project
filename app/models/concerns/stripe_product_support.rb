@@ -3,7 +3,7 @@ module StripeProductSupport
   included do
     attr_accessor :skip_sync_stripe
 
-    after_save :sync_stripe_product_price, unless: :skip_sync_stripe
+    after_save :sync_stripe_product_price, id: :should_sync_stripe_product?
     validates :stripe_product_description, length: { minimum: 5, maximum: 250 }, allow_blank: false,
                                            if: :should_have_stripe_product?
     validates :stripe_product_name, length: { minimum: 5, maximum: 250 }, allow_blank: false,
@@ -17,8 +17,15 @@ module StripeProductSupport
     create_stripe_price if should_create_stripe_price?
   end
 
+  def should_sync_stripe_product?
+    return false unless skip_sync_stripe
+
+    stripe_product_name.present? && stripe_product_description.present? && account.stripe_active && allow_online_payment
+  end
+
   def should_have_stripe_product?
     account.stripe_active &&
+      allow_online_payment &&
       stripe_acquisition_mode?
   end
 
