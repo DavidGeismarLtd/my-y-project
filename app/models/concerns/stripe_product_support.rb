@@ -4,15 +4,26 @@ module StripeProductSupport
     attr_accessor :skip_sync_stripe
 
     after_save :sync_stripe_product_price, unless: :skip_sync_stripe
-    validates :stripe_product_description, length: { minimum: 5, maximum: 250 }, allow_blank: false
-    validates :stripe_product_name, length: { minimum: 5, maximum: 250 }, allow_blank: false
+    validates :stripe_product_description, length: { minimum: 5, maximum: 250 }, allow_blank: false,
+                                           if: :should_have_stripe_product?
+    validates :stripe_product_name, length: { minimum: 5, maximum: 250 }, allow_blank: false,
+                                    if: :should_have_stripe_product?
   end
 
   def sync_stripe_product_price
-    return false if stripe_product_name.blank? || stripe_product_description.blank?
+    return false if stripe_product_name.blank? || stripe_product_description.blank? || !account.stripe_active
 
     create_or_update_stripe_product if should_touch_stripe_product?
     create_stripe_price if should_create_stripe_price?
+  end
+
+  def should_have_stripe_product?
+    account.stripe_active &&
+      stripe_acquisition_mode?
+  end
+
+  def stripe_acquisition_mode?
+    !(acquisition_mode_free? || acquisition_mode.blank?)
   end
 
   def should_touch_stripe_product?
