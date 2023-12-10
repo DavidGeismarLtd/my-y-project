@@ -266,7 +266,6 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_test_product_id
     stripe_live_price_id
     stripe_test_price_id
-    redirect_to_contact_form_for_registration
     acquisition_mode
     allow_online_payment
     allow_registration_request
