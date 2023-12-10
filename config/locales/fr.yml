@@ -691,7 +691,7 @@ fr:
       recommended_products: Recommendations
       argument_ids: Arguments
       order: Ordre d'affichage
-      publication_status: Status de publication
+      publication_status: Publié en
       learning_item: Objet LMS lié
       learning_item_type: Type objet LMS
       user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours

@@ -288,14 +288,30 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     learning_item
+    yunoo_title
+    prerequisites
+    headline
+    main_video
+    description
+    short_description
+    goals
+    seo_title
+    og_title
+    meta_description
+    og_description
+    author
+    skills
+    languages
     categories
+    arguments
+    testimonials
+    frequently_asked_questions
     sessions_selection_mode
     three_sixty_learning_sessions
     three_sixty_learning_path_sessions
     three_sixty_learning_groups
     rise_up_session_groups
     rise_up_groups
-    publication_status
     funding
     cpf_training_url
     redirect_to_contact_form_for_registration
@@ -312,33 +328,13 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name
     stripe_product_description
     allow_registration_request
-    display_image
     image_cover
-    image_cover_3x1
-    image_cover_2x1
-    image_cover_5x2
     course_program_pdf
-    yunoo_title
-    author
-    prerequisites
-    headline
-    main_video
-    description
-    short_description
-    goals
-    skills
-    languages
-    seo_title
-    og_title
-    meta_description
-    og_description
-    testimonials
-    frequently_asked_questions
     recommended_products
-    arguments
-    order
     ranking_percentage
     duration_in_minutes
+    order
+    publication_status
   ].freeze
 
   # COLLECTION_FILTERS
