@@ -34,7 +34,7 @@ class StripeAccountLinksController < ApplicationController
       protocol: 'https',
       host: ENV.fetch('APP_DOMAIN', nil),
       subdomain: 'app',
-      stripe_account_id: stripe_account['id'],
+      stripe_account_id: params[:stripe_account_id],
       from_redirection: 'stripe'
     )
   end
