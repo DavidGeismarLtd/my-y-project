@@ -1529,6 +1529,7 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    activate_stripe: Activate Stripe
     translatable_attributes:
       title: Translatable attributes
       description: Those are the attributes that can be translated in the languages defined for this account.

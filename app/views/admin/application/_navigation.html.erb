@@ -30,14 +30,16 @@ as defined by the routes in the `admin/` namespace
         t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
         admin_import_from_lms_path,
         method: :post,
-        class: "button button--alt mb-1"
+        class: "button button--alt mb-1",
+        style: lms_styles(current_tenant.lms_type)
       )
     %>
   <% end %>
-  <% if !current_tenant.stripe_active %>
+  <% if current_tenant.stripe_active %>
     <%= link_to(
         generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
-        class: "button button--alt mb-1"
+        class: "button button--alt mb-1",
+        style: "background-color: #635BFF; color: white;"
       ) do %>
       <%= t('admin.activate_stripe') %>
     <% end %>

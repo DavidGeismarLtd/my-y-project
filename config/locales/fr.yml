@@ -1736,6 +1736,7 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    activate_stripe: Activer Stripe
     translatable_attributes:
       title: Attributs traductibles
       description: Ces attributs peuvent être traduits dans les différentes langues de votre site

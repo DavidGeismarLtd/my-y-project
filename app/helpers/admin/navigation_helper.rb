@@ -14,6 +14,17 @@ module Admin
       authorized_action?(classified_attr.constantize.new, :new)
     end
 
+    def lms_styles(lms)
+      case lms
+      when 'rise_up'
+        'background-color: #F37D78; color: white;'
+      when 'three_sixty_learning'
+        'background-color: #18575D; color: white;'
+      when 'moodle'
+        'background-color: #F27E22; color: #F5F5F5'
+      end
+    end
+
     def admin_resource_icons(resource)
       resources = {
         global_configs: 'fa fa-cogs',
