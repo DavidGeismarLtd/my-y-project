@@ -3,11 +3,18 @@ module StripeProductSupport
   included do
     attr_accessor :skip_sync_stripe
 
+    validate :online_payment_allowed_only_if_stripe_active
     after_save :sync_stripe_product_price, if: :should_sync_stripe_product?
     validates :stripe_product_description, length: { minimum: 5, maximum: 250 }, allow_blank: false,
                                            if: :should_have_stripe_product?
     validates :stripe_product_name, length: { minimum: 5, maximum: 250 }, allow_blank: false,
                                     if: :should_have_stripe_product?
+  end
+
+  def online_payment_allowed_only_if_stripe_active
+    return unless allow_online_payment && !account.stripe_active
+
+    errors.add(:allow_online_payment, 'Vous devez activer Stripe pour accepter les paiements en ligne')
   end
 
   def sync_stripe_product_price
