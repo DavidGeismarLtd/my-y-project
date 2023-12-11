@@ -1,6 +1,7 @@
 - acquisition_mode: payment
   default_price_without_tax_cents: 15000
   duration_in_minutes: 160
+  allow_online_payment: true
   stripe_product_name: Advanced CSS Techniques
   stripe_live_product_id: prod_OllVdWzHvZLktZ
   stripe_live_price_id: price_1NyDyHAR2BXLFdw0jtmmppQr
@@ -41,6 +42,8 @@
     - identifier: "comprehensive_content"
     - identifier: "expert_trainer"
 - acquisition_mode: payment
+  allow_registration_request: true
+  allow_online_payment: false
   default_price_without_tax_cents: 17000
   duration_in_minutes: 180
   stripe_product_name: Techniques avancées de JavaScript
@@ -127,6 +130,7 @@
     - identifier: "expert_trainer"
     - identifier: "real_world_projects"
 - acquisition_mode: payment
+  allow_online_payment: true
   default_price_without_tax_cents: 20000
   duration_in_minutes: 210
   stripe_product_name: Techniques de Deep Learning
@@ -170,6 +174,7 @@
     - identifier: "comprehensive_content"
     - identifier: "advanced_concepts"
 - acquisition_mode: payment
+  allow_online_payment: true
   default_price_without_tax_cents: 23000
   duration_in_minutes: 240
   stripe_product_name: Introduction à la Data Science
@@ -286,6 +291,7 @@
     - identifier: "comprehensive_content"
     - identifier: "expert_trainer"
 - acquisition_mode: subscription
+  allow_online_payment: true
   price_recurring_interval: month
   default_price_without_tax_cents: 2999  # Prix mensuel pour l'abonnement
   duration_in_minutes: 0  # Non applicable pour un abonnement
@@ -344,6 +350,7 @@
     - identifier: "expert_trainer"
     - identifier: "comprehensive_content"
 - acquisition_mode: tiered
+  allow_online_payment: true
   duration_in_minutes: 480
   stripe_product_name: Formation en Gestion de Projet pour Entreprises
   stripe_product_description: Formation destinée aux entreprises souhaitant former un grand nombre de salariés.
@@ -494,6 +501,7 @@
     - identifier: "comprehensive_content"
     - identifier: "expert_trainer"
 - acquisition_mode: subscription
+  allow_online_payment: true
   duration_in_minutes: 300
   price_recurring_interval: month
   default_price_without_tax_cents: 30000

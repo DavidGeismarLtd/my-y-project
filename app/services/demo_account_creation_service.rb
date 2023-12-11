@@ -64,6 +64,7 @@ class DemoAccountCreationService < AccountCreationService
     start_time = Time.now
     ActiveRecord::Base.transaction do
       create_account
+      @account.update(stripe_active: true)
       create_account_dependencies
       add_enterprise_features if enterprise_features
     end
