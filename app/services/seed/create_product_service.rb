@@ -53,6 +53,7 @@ module Seed
       #   )
       #   product_data.merge!(lms_item_data)
       # end
+      product.recommended_products = account.products.sample(3)
       product.save!
 
       argument_ids.each do |argument_id|
