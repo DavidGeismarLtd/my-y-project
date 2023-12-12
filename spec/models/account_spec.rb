@@ -4,14 +4,17 @@
 #
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE)
+#  blocked                                            :boolean          default(FALSE)
 #  demo_status                                        :boolean          default(FALSE)
 #  domain                                             :string           default("yunoo.io")
 #  email                                              :string
+#  end_free_trial_date                                :date
 #  human_name                                         :string
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
+#  remaining_tokens                                   :integer
 #  self_register                                      :boolean          default(FALSE)
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
@@ -20,6 +23,9 @@
 #  stripe_payment_data                                :jsonb
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
+#  subscription_active                                :boolean          default(FALSE)
+#  subscription_billing_interval                      :string
+#  subscription_model                                 :string
 #  created_at                                         :datetime         not null
 #  updated_at                                         :datetime         not null
 #  account_owner_id                                   :integer

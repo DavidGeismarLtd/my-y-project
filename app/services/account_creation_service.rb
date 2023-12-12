@@ -64,10 +64,17 @@ class AccountCreationService < ApplicationService
       email: account_owner_email,
       name: subdomain,
       human_name: subdomain,
-      lms_type:
+      lms_type:,
+      end_free_trial_date:
     )
 
     @account.save!
+  end
+
+  def end_free_trial_date
+    return unless self_register
+
+    Time.zone.now + 30.days
   end
 
   def create_account_dependencies

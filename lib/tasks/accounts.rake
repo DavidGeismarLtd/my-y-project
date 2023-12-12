@@ -145,6 +145,10 @@ namespace :accounts do
     end
   end
 
+  task :block_accounts_with_expired_free_trial_and_unsubscribed => [:environment] do
+    Account.where('end_free_trial_date < ?', Date.today).where(subscription_active: false).update_all(blocked: true)
+  end
+
   # heroku run bundle exec rake accounts:create_account\["test-self-register","davidgeismar+my@yunoo.io","fr","EUR","three_sixty_learning","true","false"\] --app yunoo-b2c-prod
   task :create_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features self_register] => [:environment] do |_task, args|
     AccountCreationService.call(

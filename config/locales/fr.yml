@@ -94,6 +94,7 @@ fr:
         learning_item: Formations
         error: Message d'erreur
   banner:
+    free_trial_ending: Votre période d'essai gratuite se termine dans %{remaining_free_trial_days} jours. Merci de nous <a href='https://www.yunoo.io/fr/request-a-demo'>contacter</a> pour continuer à utiliser Yunoo.
     contact_us: Ceci est un compte de démo qui sera automatiquement détruit au bout de 24H. Vous pouvez nous contactez sur l'addresse contact@yunoo.io ou au +33622247331
     training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
     organization_account: Compte Entreprise
@@ -1160,6 +1161,7 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    free_trial_ended: Votre période d'essai est terminée, Merci de contacter l'équipe commerciale pour réactiver votre compte
     register:
       title: Lancez votre catalogue de formations connectées en moins d'une minute !
       thank_you:
