@@ -40,6 +40,12 @@
     <!-- only desktop -->
     <div class="hidden lg:flex justify-around items-center">
       <% if current_user&.admin?%>
+        <%= link_to "https://yunoo.zendesk.com/hc/fr-fr" do %>
+          <div class="flex items-center">
+            <i class="fas fa-question-circle text-2xl mr-2"></i>
+            <span class="text-sm">Aide</span>
+          </div>
+        <% end %>
         <%= link_to(
             I18n.t('menu.admin_space'),
             admin_root_path,
