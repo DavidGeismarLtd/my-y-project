@@ -76,16 +76,16 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo
     app_logo_footer
     app_favicon
+    base_text_color
     background_gradient_start
     background_gradient_end
+    text_color_on_gradient
     btn_primary_background_color
     btn_primary_text_color
     btn_secondary_background_color
     btn_secondary_text_color
     btn_tertiary_background_color
     btn_tertiary_text_color
-    base_text_color
-    text_color_on_gradient
     tag_background_color
     tag_text_color
     font_href
