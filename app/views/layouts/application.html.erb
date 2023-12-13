@@ -50,7 +50,7 @@
         <%= I18n.t('views.free_trial_ended') %>
       <% else %>
         <div class='flex flex-col'>
-          <%= render 'shared/free_trial_ending_banner' if current_tenant.free_trial_ending_in_less_than_seven_days? %>
+          <%= render 'shared/free_trial_ending_banner' if current_tenant.within_free_trial_period? %>
           <%= render 'shared/demo_banner' if current_tenant.demo_status %>
           <% unless @hide_header %>
             <%= render 'shared/header' %>

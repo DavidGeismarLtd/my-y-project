@@ -144,10 +144,10 @@ class Account < ApplicationRecord
     (end_free_trial_date - Time.zone.now.to_date).to_i
   end
 
-  def free_trial_ending_in_less_than_seven_days?
+  def within_free_trial_period?
     return false unless end_free_trial_date.present?
 
-    end_free_trial_date < 7.days.from_now
+    Date.today < end_free_trial_date
   end
 
   def has_lms?
