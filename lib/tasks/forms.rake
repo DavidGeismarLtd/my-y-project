@@ -106,7 +106,7 @@ namespace :forms do
                 'type' => 'text',
                 'validations' => {
                   'format' => {
-                    'pattern' => '^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$',
+                    'pattern' => '^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$',
                     'message' => {
                       'en' => 'Enter a valid subdomain', 'fr' => 'Entrez un sous-domaine valide'
                     }
