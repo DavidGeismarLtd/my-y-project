@@ -1,7 +1,6 @@
 <% if maglev_layout? %>
   <%= render_maglev_section :navbar %>
 <% else %>
-  <%# cache([current_tenant, current_user, I18n.locale, session["cart_#{current_tenant.id}"]]) do %>
   <div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
     <div class="flex items-center">
       <%= link_to root_path do %>
@@ -67,7 +66,7 @@
                 },
                 class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
                 target: '_blank'
-            )%>
+            ) %>
           <% end %>
       <% end %>
       <div id="header-navigation" class="flex justify-around items-center">
@@ -110,5 +109,4 @@
       </div>
     </div>
   </div>
-  <%# end %>
 <% end %>
