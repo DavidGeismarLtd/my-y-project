@@ -26,7 +26,7 @@ class AccountCreationService < ApplicationService
     theme: nil
   )
     self.with_stripe_account = with_stripe_account
-    self.subdomain = subdomain
+    self.subdomain = subdomain.parameterize
     self.stripe_payment_data = stripe_payment_data
     self.self_register = self_register
     self.account_owner_email = account_owner_email
