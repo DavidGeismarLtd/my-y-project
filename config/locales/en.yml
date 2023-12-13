@@ -891,6 +891,7 @@ en:
             <p>For your records, this is the stripe checkout session id : %{stripe_checkout_session_id}"
     order_fulfillment:
       new_order_fulfilled:
+        subject: "A new order was created on your Yunoo training shop"
         content_html: "A new order has been fulfilled. Please find the details below :"
       confirm:
         customer:

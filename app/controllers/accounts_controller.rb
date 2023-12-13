@@ -1,5 +1,6 @@
 class AccountsController < ApplicationController
   include StripeSupport
+  before_action :authenticate_request, only: [:create_demo_account]
   skip_before_action :authenticate_user!
   skip_before_action :set_locale, only: %i[validate_email validate_subdomain]
 
@@ -18,6 +19,36 @@ class AccountsController < ApplicationController
   def validate_subdomain
     subdomain_taken = Account.unscoped.exists?(subdomain: params[:account][:subdomain])
     render json: { isValid: !subdomain_taken }
+  end
+
+  def create_demo_account
+    # Use strong parameters for incoming JSON data
+    demo_account_params = params.require(:demo_account).permit(
+      :subdomain,
+      :account_owner_email,
+      :default_language_code,
+      :default_currency_code,
+      :lms_type,
+      :with_maglev,
+      :enterprise_features,
+      :with_stripe_sync,
+      :company_domain,
+      :logo_url,
+      :openai,
+      :context,
+      :industry,
+      extra_language_codes: [],
+      extra_currency_codes: []
+    )
+
+    # Pass the processed parameters directly to the service
+    service = DemoAccountCreationService.new(demo_account_params)
+
+    if service.call
+      render json: { status: 'success', message: 'Demo account created' }, status: :ok
+    else
+      render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+    end
   end
 
   def create
@@ -47,6 +78,15 @@ class AccountsController < ApplicationController
   end
 
   def thank_you; end
+
+  private
+
+  def authenticate_request
+    # Implement your authentication logic here
+    # For example, checking an API key in the request headers
+    api_key = request.headers['YUNOO-API-Key']
+    head :unauthorized unless api_key && api_key == ENV.fetch('YUNOO_API_KEY')
+  end
 
   def stripe_payment_link
     if @account.enterprise_features

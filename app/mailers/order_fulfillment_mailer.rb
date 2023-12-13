@@ -19,8 +19,8 @@ class OrderFulfillmentMailer < ApplicationMailer
 
     mail(
       from: 'noreply@yunoo.io',
-      to: @account.account_mailer_from,
-      subject: I18n.t('mailers.invoice.new_order_fulfilled.subject', account_name: @account.human_name)
+      to: @account.email_recipient,
+      subject: I18n.t('mailers.order_fulfillment.new_order_fulfilled.subject', account_name: @account.human_name)
     )
   end
 end

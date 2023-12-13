@@ -1060,6 +1060,7 @@ fr:
             <p>Pour information, voici l'identifiant Stripe de la transaction %{stripe_checkout_session_id}"
     order_fulfillment:
       new_order_fulfilled:
+        subject: "Une nouvelle commande vient d'être passée sur votre boutique Yunoo"
         content_html: "<p>Une nouvelle commande vient d'être passée sur votre boutique Yunoo.</p>
           <p>Voici le récapitulatif de la commande :</p>"
       confirm:

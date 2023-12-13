@@ -24,6 +24,7 @@ Rails.application.routes.draw do
       resources :accounts, only: [:create, :new]
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you
     end
+    post 'accounts/create-demo-account', to: 'accounts#create_demo_account'
     get 'accounts/validate_email', to: 'accounts#validate_email', as: :validate_email
     get 'accounts/validate_subdomain', to: 'accounts#validate_subdomain', as: :validate_subdomain
     require 'sidekiq/web'
