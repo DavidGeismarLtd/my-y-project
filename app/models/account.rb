@@ -54,7 +54,7 @@ class Account < ApplicationRecord
   include EditablePageSupport
   include MaglevSupport
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
-  validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
+  validates :subdomain, presence: true, format: /\A[a-z0-9]+[a-z0-9-._]*[a-z0-9]+\z/,
                         uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, format: Devise.email_regexp
