@@ -1,0 +1,30 @@
+- content_fr: "Marc est un formateur exceptionnel. Ses explications sont claires."
+  content_en: "Marc is an exceptional instructor. His explanations are clear."
+  learner_title_fr: "Développeur Front-End"
+  learner_title_en: "Front-End Developer"
+  image: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+  identifier: front_end_developer
+- content_fr: "Ce cours m'a ouvert les yeux sur les possibilités du Machine Learning."
+  content_en: "This course opened my eyes to the possibilities of Machine Learning."
+  learner_title_fr: "Ingénieur Logiciel"
+  learner_title_en: "Software Engineer"
+  image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+  identifier: software_engineer
+- content_fr: "Un catalogue riche et des formateurs de qualité. Je recommande!"
+  content_en: "A rich catalog and quality instructors. I recommend!"
+  learner_title_fr: "Freelance en Marketing"
+  learner_title_en: "Marketing Freelancer"
+  image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+  identifier: marketing_freelancer
+- content_fr: "Formation excellente! J'ai perfectionné mes compétences en CSS."
+  content_en: "Excellent training! I honed my CSS skills."
+  learner_title_fr: "Designer UI"
+  learner_title_en: "UI Designer"
+  image: https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
+  identifier: "ui_designer"
+- content_fr: "Formation Très sympa! J'ai perfectionné mes compétences en CSS."
+  content_en: "Excellent training! I honed my CSS skills."
+  learner_title_fr: "Designer UI"
+  learner_title_en: "UI Designer"
+  image: https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
+  identifier: "ui_designer_2"

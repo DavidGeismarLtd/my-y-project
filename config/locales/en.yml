@@ -970,7 +970,7 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
-    free_trial_ended: Your free trial has ended, Please contact the sales team to continue using Yunoo
+    free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
     register:
       title: Launch your connected training catalog in less than a minute 
       thank_you:

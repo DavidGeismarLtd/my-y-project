@@ -13,6 +13,7 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "all_in_shop.lvh.me"
+  config.hosts << "cloud-academy.lvh.me"
   config.hosts << "remoi.lvh.me"
   config.hosts << "aptilink.lvh.me"
   config.hosts << "demo-suba.lvh.me"
@@ -246,6 +247,7 @@ Rails.application.configure do
   config.hosts << "fresh.lvh.me"
   config.hosts << "fresh2.lvh.me"
   config.hosts << "classic.lvh.me"
+  config.hosts << "yallah.lvh.me:3000"
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

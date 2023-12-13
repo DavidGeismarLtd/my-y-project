@@ -45,6 +45,7 @@ class AccountCreationService < ApplicationService
     ActiveRecord::Base.transaction do
       create_account
       create_account_dependencies
+      # add_tutorial_products if self_register
       create_maglev_site if theme
       add_enterprise_features if enterprise_features
     end
@@ -75,6 +76,10 @@ class AccountCreationService < ApplicationService
     return unless self_register
 
     Time.zone.now + 30.days
+  end
+
+  def add_tutorial_products
+    Seed::AddTutorialProductsService.call(account: @account)
   end
 
   def create_account_dependencies

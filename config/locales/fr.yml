@@ -94,7 +94,7 @@ fr:
         learning_item: Formations
         error: Message d'erreur
   banner:
-    free_trial_ending: Votre période d'essai gratuite se termine dans %{remaining_free_trial_days} jours. Merci de nous <a href='https://www.yunoo.io/fr/request-a-demo'>contacter</a> pour continuer à utiliser Yunoo.
+    free_trial_ending: "Votre période d'essai gratuite se termine dans %{remaining_free_trial_days} jours. Merci de <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>nous contacter</a> pour continuer à utiliser Yunoo."
     contact_us: Ceci est un compte de démo qui sera automatiquement détruit au bout de 24H. Vous pouvez nous contactez sur l'addresse contact@yunoo.io ou au +33622247331
     training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
     organization_account: Compte Entreprise
@@ -1167,8 +1167,8 @@ fr:
       title: Lancez votre catalogue de formations connectées en moins d'une minute !
       thank_you:
         title: Merci pour votre inscription !
-        next_steps: "Vous allez recevoir dans quelques instants un e-mail de confirmation. <br> <br> Si vous ne le recevez pas, merci de vérifier vos spams. <br> <br> Si vous avez des questions, n'hésitez pas à nous contacter à l'adresse suivante : contact@yunoo.io <br> Nous vous recommandons de visionner la vidéo ci-dessous qui vous explique comment configurer votre boutique ! <br> Vous pouvez également prendre rdv dans <strong> <a href='https://calendly.com/davidgeismaryunoo'> mon calendrier </a></strong> pour une démo personnalisée."
-        support: "Vous pouvez nous contacter à contact@yunoo.io ou sur le <a href=%{link}> formulaire de contact</a> "
+        next_steps: "Vous allez recevoir dans quelques instants un e-mail de confirmation. <br> <br> Si vous ne le recevez pas, merci de vérifier vos spams. <br> <br> Si vous avez des questions, n'hésitez pas à nous contacter à l'adresse suivante : <a href='mailto:contact@yunoo.io' style='font-style: large; font-weight: bold; text-decoration: underline'>contact@yunoo.io</a> <br> Nous vous recommandons de visionner la vidéo ci-dessous qui vous explique comment configurer votre boutique ! <br> Vous pouvez également prendre rdv dans <strong> <a href='https://calendly.com/davidgeismaryunoo'> mon calendrier </a></strong> pour une démo personnalisée."
+        support: "Vous pouvez nous contacter à <a href='mailto:contact@yunoo.io' style='font-style: large; font-weight: bold; text-decoration: underline'>contact@yunoo.io</a> ou sur le <a href=%{link}> formulaire de contact</a> "
     registration_requests:
       new:
         title: Formulaire d'inscription
