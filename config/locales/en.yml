@@ -925,34 +925,45 @@ en:
       accept_invitation_v2: accept invitation
       account_owner:
         confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
-        congrats_html:  "<p>We are delighted to have you with us. Here are some simple steps to get you started:</p>
-                <ol>
-                    <li><strong>Account Confirmation and Password Setup</strong><br>
-                        To begin, please <a href='%{accept_invitation_url}'>confirm your account</a>. You can then create your personal password to secure your access.
-                    </li>
-                    <li><strong>Watch the Introduction Video</strong><br>
-                        We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.<br>
-                        <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c?sid=30ea4834-b362-4249-a320-e837e42451e1'>Watch the Startup Video</a>
-                        <div>
-                            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                                <p>EN - Yunoo: Deploying Your Online Training Catalog 🚀 - Watch the Video</p>
-                            </a>
-                            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                                <img style='max-width:300px;' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
-                            </a>
-                        </div>
-                    </li>
-                    <li><strong>Setting Up Your Stripe Account for Online Sales</strong><br>
-                        If you wish to sell your courses online, it's necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely. To do this, please click on this link: <a href='%{stripe_url}'>%{stripe_url}</a> <br>
-                    </li>
-                    <li><strong>Schedule a Personalized Demonstration</strong><br>
-                        To discover all our options and features, schedule an appointment for a personalized demo via my calendar.<br>
-                        <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
-                    </li>
-                </ol>
+        congrats_html: |
+          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          
+          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirm Your Account</strong></p>
+                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+              </li>
+              <li>
+                  <p><strong>Create Your Personal Password</strong></p>
+                  <p>After confirming, create a secure password to protect your access.</p>
+              </li>
+          </ol>
+          
+          <h3>Step 2: Watch the Introduction Video</h3>
+          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- Rest of the content for Step 2 -->
 
-                <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-                <p>We are eager to assist you in deploying your online training catalog with Yunoo.</p>"
+          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
+          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
+          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <!-- Rest of the content for Step 3 -->
+
+          <h3>Step 4: Schedule a Personalized Demonstration</h3>
+          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <!-- Rest of the content for Step 4 -->
+
+          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
       administrator:
         content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
       user:

@@ -1096,34 +1096,45 @@ fr:
           </ul>
           <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
       account_owner:
-        congrats_html:  "<p>Nous sommes ravis de vous avoir parmi nous. Voici quelques étapes simples pour vous lancer :</p>
-                <ol>
-                    <li><strong>Confirmation de Compte et Configuration du Mot de Passe</strong><br>
-                        Pour commencer, merci de <a href='%{accept_invitation_url}'>confirmer votre compte</a>. Vous pourrez ensuite créer votre mot de passe personnel pour sécuriser votre accès.
-                    </li>
-                    <li><strong>Visionnez la Vidéo d'Introduction</strong><br>
-                        Nous avons préparé une vidéo pour vous guider dans vos premiers pas avec Yunoo. Elle vous expliquera comment configurer efficacement votre boutique en ligne.<br>
-                        <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c?sid=30ea4834-b362-4249-a320-e837e42451e1'>Regardez la Vidéo de Démarrage</a>
-                        <div>
-                            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
-                            </a>
-                            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
-                            </a>
-                        </div>
-                    </li>
-                    <li><strong>Configuration de Votre Compte Stripe pour les Ventes en Ligne</strong><br>
-                        Si vous souhaitez vendre vos formations en ligne, il est nécessaire de finaliser la configuration de votre compte Stripe. Cela vous permettra de gérer les paiements en toute sécurité. Pour cela, merci de cliquer sur ce lien : <a href='%{stripe_url}'>%{stripe_url}</a> <br>
-                    </li>
-                    <li><strong>Planifiez une Démonstration Personnalisée</strong><br>
-                        Pour découvrir toutes nos options et fonctionnalités, prenez rendez-vous pour une démo personnalisée via mon calendrier.<br>
-                        <a href='https://calendly.com/davidgeismaryunoo'>Prenez Rendez-vous pour une Démo</a>
-                    </li>
-                </ol>
+        congrats_html: |
+          <p>Nous sommes ravis de vous avoir parmi nous. Pour bien démarrer, suivez ces étapes clés :</p>
+          
+          <h3>Étape 1 : Confirmation de Compte et Configuration du Mot de Passe</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirmez Votre Compte</strong></p>
+                  <p>Pour commencer, <a href='%{accept_invitation_url}'>confirmez votre compte</a>. C’est la première étape essentielle pour accéder à nos services.</p>
+              </li>
+              <li>
+                  <p><strong>Créez Votre Mot de Passe Personnel</strong></p>
+                  <p>Après confirmation, créez un mot de passe sécurisé pour protéger votre accès.</p>
+              </li>
+          </ol>
+          
+          <h3>Étape 2 : Visionnez la Vidéo d'Introduction</h3>
+          <p>Nous avons préparé une vidéo pour vous guider dans vos premiers pas avec Yunoo. Elle vous expliquera comment configurer efficacement votre boutique en ligne.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- Reste du contenu de l'étape 2 -->
 
-                <p>Votre site de catalogue de formations est déjà en ligne et accessible à l'adresse suivante : <a href='%{site_url}'>%{site_url}</a></p>
-                <p>Nous sommes impatients de vous accompagner dans le déploiement de votre catalogue de formations en ligne avec Yunoo.</p>"
+          <h3>Étape 3 : Configuration de Votre Compte Stripe pour les Ventes en Ligne</h3>
+          <p>Si vous souhaitez vendre vos formations en ligne, il est nécessaire de finaliser la configuration de votre compte Stripe. Cela vous permettra de gérer les paiements en toute sécurité.</p>
+          <a href='%{stripe_url}'>Configurez Votre Compte Stripe</a>
+          <!-- Reste du contenu de l'étape 3 -->
+
+          <h3>Étape 4 : Planifiez une Démonstration Personnalisée</h3>
+          <p>Pour découvrir toutes nos options et fonctionnalités, prenez rendez-vous pour une démo personnalisée via mon calendrier.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Prenez Rendez-vous pour une Démo</a>
+          <!-- Reste du contenu de l'étape 4 -->
+
+          <p>Votre site de catalogue de formations est déjà en ligne et accessible à l'adresse suivante : <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Nous sommes impatients de vous accompagner dans le déploiement de votre catalogue de formations en ligne avec Yunoo.</p>
       administrator:
         content_html: "<p>Vous avez été invité à rejoindre %{account_name} en tant qu'administrateur.</p>
           <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>
