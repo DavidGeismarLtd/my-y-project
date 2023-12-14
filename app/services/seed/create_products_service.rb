@@ -45,8 +45,12 @@ module Seed
 
       # Merge the base data with the account-specific data
       @products_data = base_data.map.with_index do |base_product, index|
-        account_product = account_data[index] || {}
-        base_product.merge(account_product)
+        if account_data
+          account_product = account_data[index] || {}
+          base_product.merge(account_product)
+        else
+          base_product
+        end
       end
     end
   end
