@@ -1,9 +1,10 @@
 module Seed
   class CreateDependencyService < ApplicationService
-    attr_accessor :data, :openai, :context, :industry, :account_id, :sync_stripe, :shutterstock, :language_codes
+    attr_accessor :data, :openai, :context, :industry, :account_id, :sync_stripe, :shutterstock, :language_codes,
+                  :data_folder
 
     def initialize(account_id:, data:, openai:, industry:, language_codes:, context: nil, sync_stripe: false,
-                   shutterstock: false)
+                   shutterstock: false, data_folder: 'demo_data')
       self.data = data
       self.openai = openai
       self.shutterstock = shutterstock
@@ -12,6 +13,7 @@ module Seed
       self.account_id = account_id
       self.sync_stripe = sync_stripe
       self.language_codes = language_codes
+      self.data_folder = data_folder
     end
 
     def call

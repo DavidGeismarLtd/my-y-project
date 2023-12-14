@@ -1,12 +1,12 @@
 module Seed
   class CreateProductDependenciesService < ApplicationService
     attr_accessor :product_data, :openai, :sync_stripe, :context, :industry, :account_id, :language_codes,
-                  :with_lms_item
+                  :with_lms_item, :data_folder
 
     DEPENDENCIES = %i[skills categories frequently_asked_questions testimonials arguments authors].freeze
 
     def initialize(account_id:, language_codes:, openai: false, sync_stripe: false, context: nil, industry: nil,
-                   with_lms_item: false)
+                   with_lms_item: false, data_folder: 'demo_data')
       self.account_id = account_id
       self.openai = openai
       self.sync_stripe = sync_stripe
@@ -14,6 +14,7 @@ module Seed
       self.industry = industry
       self.with_lms_item = with_lms_item
       self.language_codes = language_codes
+      self.data_folder = data_folder
     end
 
     def call
@@ -29,7 +30,8 @@ module Seed
             industry:,
             sync_stripe:,
             language_codes:,
-            with_lms_item:
+            with_lms_item:,
+            data_folder:
           )
         end
       end
@@ -40,7 +42,7 @@ module Seed
     end
 
     def fetch_data_from_yaml(key)
-      file = Rails.root.join('app', 'demo_data', "#{key}.yml")
+      file = Rails.root.join('app', data_folder, "#{key}.yml")
       YAML.load_file(file)
     end
   end

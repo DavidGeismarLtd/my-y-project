@@ -21,6 +21,7 @@ class Testimonial < ApplicationRecord
   include IdentifierSupport
   include Tenantable
   # associations
+  has_many :products_testimonials, dependent: :destroy
   has_many :products, through: :products_testimonials
   has_one_attached :image, dependent: :detach
 

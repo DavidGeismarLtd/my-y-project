@@ -102,7 +102,7 @@ en:
       learning_item: Formations
       error: Message d'erreur
   banner:
-    free_trial_ending: Your free trial is ending in %{remaining_free_trial_days} days. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo.
+    free_trial_ending: "Your free trial is ending in <strong style='color: white'> %{remaining_free_trial_days} days</strong>. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo."
     contact_us: This is a demo version, contact us to get your own platform at contact@yunoo.io ou au +33622247331
     training_teams: Training a team ? This way to create a
     organization_account: Enterprise Account

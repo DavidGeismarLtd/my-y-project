@@ -88,16 +88,16 @@ pages:
     fields:
       title:
         kind: text
-        value_fr: Nos Formations
-        value_en: Our Courses
+        value_fr: Apprenez à utiliser et configurez votre boutique Yunoo
+        value_en: Learn how to use and configure your Yunoo store
         description_fr: Un titre à afficher sur la page du catalogue. Il devrait être concis et indicatif du contenu de la page.
         description_en: A title to be displayed on the catalogue page. It should be concise and indicative of the page's content.
         openai: true
         max_characters: 50
       subtitle:
         kind: text
-        value_fr: Les meilleures, toutes catégories confondues.
-        value_en: The best, across all categories.
+        value_fr: Pour comprendre comment utiliser Yunoo cliquer sur les vignettes et lisez les instructions. Vous pouvez également demander de l'aide à un conseiller dans le chat en bas à droite.
+        value_en: To understand how to use Yunoo click on the thumbnails and read the instructions. You can also ask for help from an advisor in the chat at the bottom right.
         description_fr: Un sous-titre à afficher sur la page du catalogue. Il devrait compléter le titre et offrir un contexte supplémentaire.
         description_en: A subtitle to be displayed on the catalogue page. It should complement the title and provide additional context.
         openai: true

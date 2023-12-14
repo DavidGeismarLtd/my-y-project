@@ -1,6 +1,6 @@
 <div class="p-4 md:p-0">
    <iframe
-    src="<%= product.youtube_main_video.present? ? product.youtube_main_video : product.vimeo_main_video %>"
+    src="<%= product.main_video %>"
     style='width: 100%; aspect-ratio: 16 / 9;'
     frameborder="0"
     title="YouTube video player"

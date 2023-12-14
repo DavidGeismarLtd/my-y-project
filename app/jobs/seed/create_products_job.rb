@@ -2,7 +2,8 @@ module Seed
   class CreateProductsJob < ApplicationJob
     queue_as :default
 
-    def perform(account_id:, sync_stripe:, openai:, context:, industry:, language_codes:, with_lms_item: false)
+    def perform(account_id:, sync_stripe:, openai:, context:, industry:, language_codes:, with_lms_item: false,
+                data_folder: 'demo_data')
       Seed::CreateProductsService.call(
         account_id:,
         openai:,
@@ -10,7 +11,8 @@ module Seed
         context:,
         industry:,
         language_codes:,
-        with_lms_item:
+        with_lms_item:,
+        data_folder:
       )
     end
   end

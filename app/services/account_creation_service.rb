@@ -45,7 +45,7 @@ class AccountCreationService < ApplicationService
     ActiveRecord::Base.transaction do
       create_account
       create_account_dependencies
-      # add_tutorial_products if self_register
+      add_tutorial_products
       create_maglev_site if theme
       add_enterprise_features if enterprise_features
     end
@@ -79,7 +79,12 @@ class AccountCreationService < ApplicationService
   end
 
   def add_tutorial_products
-    Seed::AddTutorialProductsService.call(account: @account)
+    # Seed::CreateTutorialProductsService.call(account: a)
+    Seed::CreateProductDependenciesService.call(
+      account_id: @account.id,
+      data_folder: 'tutorial_data',
+      language_codes: @account.available_languages_codes
+    )
   end
 
   def create_account_dependencies
@@ -92,7 +97,13 @@ class AccountCreationService < ApplicationService
     @account.create_global_config!(
       stripe_account:,
       stripe_account_link: with_stripe_account ? stripe_account_link : nil,
-      stripe_invoicing: with_stripe_account ? true : false
+      stripe_invoicing: with_stripe_account ? true : false,
+      enable_search: true,
+      show_filters_on_homepage: true,
+      active_checkout_types_filter: true,
+      active_fundings_filter: true,
+      active_languages_filter: true,
+      active_skills_filter: true
     )
     AccountsCurrency.create(
       currency: Currency.find_by(code: default_currency_code.to_s.upcase),
