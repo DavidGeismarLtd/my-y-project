@@ -1,4 +1,5 @@
 class AccountsController < ApplicationController
+  include HubspotSupport
   include StripeSupport
   before_action :authenticate_request, only: [:create_demo_account]
   skip_before_action :authenticate_user!
@@ -52,6 +53,8 @@ class AccountsController < ApplicationController
   end
 
   def create
+    add_contact_to_hubspot_list('2', account_params[:email])
+
     @account = Account.new(
       email: account_params[:email],
       subdomain: account_params[:subdomain],
