@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_14_192010) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -54,9 +54,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.boolean "self_register", default: false
     t.jsonb "stripe_payment_data"
     t.boolean "stripe_active", default: false
-    t.string "subscription_model"
-    t.string "subscription_billing_interval"
-    t.integer "remaining_tokens"
     t.date "end_free_trial_date"
     t.boolean "subscription_active", default: false
     t.boolean "blocked", default: false
@@ -360,8 +357,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.boolean "billing_details_send_invoice_after_checkout", default: false
     t.integer "billing_details_current_increment", default: 0
     t.boolean "stripe_tax", default: false
-    t.boolean "activate_subscription", default: false
-    t.boolean "activate_quote", default: false
+    t.boolean "active_google_login", default: false
+    t.boolean "active_facebook_login", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1385,16 +1382,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
 
-  create_table "tokens", force: :cascade do |t|
-    t.datetime "expires_at"
-    t.bigint "registration_id"
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_tokens_on_account_id"
-    t.index ["registration_id"], name: "index_tokens_on_registration_id"
-  end
-
   create_table "training_budget_transactions", force: :cascade do |t|
     t.bigint "account_id"
     t.bigint "organization_id"
@@ -1581,6 +1568,4 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
-  add_foreign_key "tokens", "accounts"
-  add_foreign_key "tokens", "registrations"
 end
