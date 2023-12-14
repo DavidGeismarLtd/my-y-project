@@ -1,6 +1,10 @@
 # embedded video validator
 class EmbeddedVideoValidator < ActiveModel::Validator
   VIDEO_URL_PATTERNS = {
+    loom: {
+      watch: 'https://www.loom.com/share/',
+      embed: 'https://www.loom.com/embed/'
+    },
     youtube: {
       watch: 'https://www.youtube.com/watch/',
       embed: 'https://www.youtube.com/embed/'

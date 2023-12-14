@@ -52,6 +52,10 @@ module ProductInformationsSupport
     main_video if main_video&.include?('youtube')
   end
 
+  def loom_main_video
+    main_video if main_video&.include?('loom')
+  end
+
   def vimeo_main_video
     main_video if main_video&.include?('vimeo')
   end

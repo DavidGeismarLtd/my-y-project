@@ -26,10 +26,12 @@ module Seed
       frequently_asked_question_ids = frequently_asked_question_ids(product_data.delete(:frequently_asked_questions))
       testimonial_ids = testimonial_ids(product_data.delete(:testimonials))
 
-      learning_item = fetch_learning_item(
-        product_data.delete(:learning_item_type),
-        product_data.delete(:learning_item_lms_id)
-      )
+      learning_item = if product_data[:learning_item_type]
+                        fetch_learning_item(
+                          product_data.delete(:learning_item_type),
+                          product_data.delete(:learning_item_lms_id)
+                        )
+                      end
       product_data.merge!(fetch_product_data_from_openai) if openai && context.present?
       product_data.merge!(
         account_id:,

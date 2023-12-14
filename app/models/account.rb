@@ -115,6 +115,7 @@ class Account < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :payment_transactions, dependent: :destroy
   has_many :organizations, dependent: :destroy
+  has_many :products_testimonials, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy
   has_many :app_options_subscriptions, dependent: :destroy

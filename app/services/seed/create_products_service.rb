@@ -1,9 +1,9 @@
 module Seed
   class CreateProductsService < ApplicationService
-    attr_accessor :account_id, :sync_stripe, :openai, :context, :industry, :language_codes, :with_lms_item
+    attr_accessor :account_id, :sync_stripe, :openai, :context, :industry, :language_codes, :with_lms_item, :data_folder
 
     def initialize(account_id:, language_codes:, sync_stripe: false, openai: false, context: nil, industry: nil,
-                   with_lms_item: false)
+                   with_lms_item: false, data_folder: 'demo_data')
       self.account_id = account_id
       self.sync_stripe = sync_stripe
       self.openai = openai
@@ -11,6 +11,7 @@ module Seed
       self.industry = industry
       self.language_codes = language_codes
       self.with_lms_item = with_lms_item
+      self.data_folder = data_folder
     end
 
     def call
@@ -37,9 +38,8 @@ module Seed
       account = Account.find(account_id)
       return @products_data if @products_data.present?
 
-      base_file_path = Rails.root.join('app', 'demo_data', 'base_products.yml')
-      account_file_path = Rails.root.join('app', 'demo_data', "#{account.lms_type}_products.yml")
-
+      base_file_path = Rails.root.join('app', data_folder, 'base_products.yml')
+      account_file_path = Rails.root.join('app', data_folder, "#{account.lms_type}_products.yml")
       base_data = YAML.load_file(base_file_path)
       account_data = File.exist?(account_file_path) ? YAML.load_file(account_file_path) : []
 

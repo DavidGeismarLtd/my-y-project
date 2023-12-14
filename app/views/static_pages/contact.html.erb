@@ -56,7 +56,7 @@
               <dd class="flex text-base text-color-primary flex items-center">
                 <!-- Heroicon name: outline/mail -->
                 <i class="fas fa-envelope-square text-3xl text-color-primary"></i>
-                <div class="ml-3 text-color-primary"><%= current_tenant.support_email %></div>
+                <div class="ml-3 text-color-primary"><a  href="mailto:<%= current_tenant.support_email %>"><%= current_tenant.support_email %></a></div>
               </dd>
             <% end %>
           </dl>
