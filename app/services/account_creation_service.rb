@@ -45,10 +45,10 @@ class AccountCreationService < ApplicationService
     ActiveRecord::Base.transaction do
       create_account
       create_account_dependencies
-      add_tutorial_products
       create_maglev_site if theme
       add_enterprise_features if enterprise_features
     end
+    add_tutorial_products
     end_time = Time.now
     Rails.logger.info("Account creation took #{end_time - start_time} seconds")
     @account
