@@ -11,6 +11,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     # INSERT_NEW_LMS_CREDENTIALS
+    active_google_login: Field::Boolean,
+    active_facebook_login: Field::Boolean,
     stripe_tax: Field::Boolean,
     billing_details_city: Field::String,
     billing_details_company_name: Field::String,
@@ -140,6 +142,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage
     enable_search
     enable_sign_ups
+    active_google_login
+    active_facebook_login
     stripe_tax
     favicon
   ].freeze
@@ -186,6 +190,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage
     enable_search
     enable_sign_ups
+    active_google_login
+    active_facebook_login
     stripe_tax
     favicon
   ].freeze

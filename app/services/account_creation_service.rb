@@ -41,7 +41,7 @@ class AccountCreationService < ApplicationService
   end
 
   def call
-    add_contact_to_hubspot_list('3', account_owner_email)
+    add_contact_to_hubspot_list('3', account_owner_email) if Rails.env.production?
     start_time = Time.now
     I18n.locale = default_language_code
     ActiveRecord::Base.transaction do
