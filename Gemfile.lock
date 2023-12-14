@@ -301,6 +301,9 @@ GEM
     httparty (0.20.0)
       mime-types (~> 3.0)
       multi_xml (>= 0.5.2)
+    hubspot-ruby (0.9.0)
+      activesupport (>= 3.0.0)
+      httparty (>= 0.10.0)
     i18n (1.14.1)
       concurrent-ruby (~> 1.0)
     image_processing (1.12.2)
@@ -726,6 +729,7 @@ DEPENDENCIES
   friendly_id-mobility (~> 1.0.3)
   gocardless_pro (~> 2.35.0)
   httparty (~> 0.20.0)
+  hubspot-ruby
   image_processing (~> 1.2)
   jbuilder (~> 2.11.5)
   jwt (~> 2.5.0)
