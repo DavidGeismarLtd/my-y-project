@@ -49,12 +49,6 @@ module Seed
         product.stripe_live_product_id = nil
       end
 
-      # if with_lms_item
-      #   lms_item_data = "Seed::#{account.lms_type.classify}::CreateProductLmsItemService".constantize.call(
-      #     product: product
-      #   )
-      #   product_data.merge!(lms_item_data)
-      # end
       product.save!
 
       product.recommended_products = account.products.sample(3)

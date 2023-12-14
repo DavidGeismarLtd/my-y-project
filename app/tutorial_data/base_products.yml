@@ -1,12 +1,11 @@
 - acquisition_mode: free
   yunoo_title_fr: Création et Lancement de Produit de Formation sur Yunoo
   yunoo_title_en: Creating and Launching Training Product on Yunoo
-  allow_online_payment: false  # Basé sur la mention des paiements en ligne dans l'article
   image: https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png  # Image par défaut
   description_fr: |
     <div>
-      <h1>Créer et Lancer Votre Premier Produit de Formation sur Yunno</h1>
-      <p>Bienvenue sur Yunno ! Dans cet article, nous vous guidons à travers les étapes pour créer et lancer rapidement et facilement votre premier produit de formation.</p>
+      <h1>Créer et Lancer Votre Premier Produit de Formation sur Yunoo</h1>
+      <p>Bienvenue sur Yunoo ! Dans cet article, nous vous guidons à travers les étapes pour créer et lancer rapidement et facilement votre premier produit de formation.</p>
       <h2>Étape 1 : Connexion et Navigation</h2>
       <ul>
         <li><strong>Connexion :</strong> Après avoir cliqué sur le lien de confirmation de votre compte, connectez-vous en tant qu'administrateur.</li>
@@ -38,12 +37,12 @@
       </ul>
       <h2>Conclusion</h2>
       <p>Vérification et Inscription : Vérifiez que votre produit est correctement publié dans le catalogue. Les clients pourront voir les détails et s'
-        inscrire via un formulaire. Nous espérons que ce guide vous aidera à lancer efficacement votre premier produit de formation sur Yunno. Pour toute question ou assistance supplémentaire, n'hésitez pas à contacter notre équipe de support.</p>
+        inscrire via un formulaire. Nous espérons que ce guide vous aidera à lancer efficacement votre premier produit de formation sur Yunoo. Pour toute question ou assistance supplémentaire, n'hésitez pas à contacter notre équipe de support.</p>
       </div>
   description_en: |
     <div>
-      <h1>Create and Launch Your First Training Product on Yunno</h1>
-      <p>Welcome to Yunno! In this article, we guide you through the steps to quickly and easily create and launch your first training product.</p>
+      <h1>Create and Launch Your First Training Product on Yunoo</h1>
+      <p>Welcome to Yunoo! In this article, we guide you through the steps to quickly and easily create and launch your first training product.</p>
       <h2>Step 1: Login and Navigation</h2>
       <ul>
         <li><strong>Login:</strong> After clicking on your account confirmation link, log in as an administrator.</li>
@@ -74,16 +73,16 @@
         <li><strong>Publication:</strong> Once all the information is filled in, click on 'Publish' to launch your training product.</li>
       </ul>
       <h2>Conclusion</h2>
-      <p>Verification and Registration: Ensure that your product is correctly published in the catalogue. Customers will be able to view the details and sign up via a form. We hope this guide helps you to effectively launch your first training product on Yunno. For any further questions or assistance, feel free to contact our support team.</p>
+      <p>Verification and Registration: Ensure that your product is correctly published in the catalogue. Customers will be able to view the details and sign up via a form. We hope this guide helps you to effectively launch your first training product on Yunoo. For any further questions or assistance, feel free to contact our support team.</p>
     </div>
-  short_description_fr: "Créez et lancez facilement votre premier produit de formation sur Yunno."
-  short_description_en: "Easily create and launch your first training product on Yunno."
-  goals_fr: "<div>Objectifs de cette formation :<br>- Apprendre à créer un produit de formation.<br>- Comprendre la navigation et les fonctionnalités de Yunno.</div>"
-  goals_en: "<div>Objectives of this training:<br>- Learn to create a training product.<br>- Understand the navigation and features of Yunno.</div>"
+  short_description_fr: "Créez et lancez facilement votre premier produit de formation sur Yunoo."
+  short_description_en: "Easily create and launch your first training product on Yunoo."
+  goals_fr: "<div>Objectifs de cette formation :<br>- Apprendre à créer un produit de formation.<br>- Comprendre la navigation et les fonctionnalités de Yunoo.</div>"
+  goals_en: "<div>Objectives of this training:<br>- Learn to create a training product.<br>- Understand the navigation and features of Yunoo.</div>"
   prerequisites_fr: "<div>Prérequis :<br>- Aucune connaissance préalable requise.</div>"
   prerequisites_en: "<div>Prerequisites:<br>- No prior knowledge required.</div>"
-  headline_fr: Lancez Votre Produit de Formation sur Yunno.
-  headline_en: Launch Your Training Product on Yunno.
+  headline_fr: Lancez Votre Produit de Formation sur Yunoo.
+  headline_en: Launch Your Training Product on Yunoo.
   main_video_fr: https://www.loom.com/embed/4a6ac4edd5f847c5aba01cb6cfbcdaee?sid=9f909f85-6c11-4088-91a3-9fe593527c14 # URL fictive
   main_video_en: https://www.loom.com/embed/4a6ac4edd5f847c5aba01cb6cfbcdaee?sid=9f909f85-6c11-4088-91a3-9fe593527c14 # URL fictive
   publication_status:
@@ -102,7 +101,6 @@
   arguments:
     - identifier: "argument_example"
 - acquisition_mode: free
-  allow_online_payment: false  # Non pertinent pour une configuration de synchronisation
   image: https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png  # Image générique
   short_description_fr: "Synchronisez facilement votre compte Yunoo avec votre LMS en suivant ces étapes simples."
   short_description_en: "Easily synchronize your Yunoo account with your LMS by following these simple steps."
@@ -154,7 +152,7 @@
       </ul>
       <h2>Étape 3 : Importation et Synchronisation</h2>
       <ul>
-        <li><strong>Importation des Données :</strong> Cliquez sur le bouton 'Import 360 Learning'. Cette action importera les données de 360 Learning dans Yunno, y compris les parcours, les sessions et les formations.</li>
+        <li><strong>Importation des Données :</strong> Cliquez sur le bouton 'Import 360 Learning'. Cette action importera les données de 360 Learning dans Yunoo, y compris les parcours, les sessions et les formations.</li>
       </ul>
       <h2>Étape 4 : Création de Produit avec Synchronisation LMS</h2>
       <ul>
@@ -188,7 +186,7 @@
       </ul>
       <h2>Step 3: Importation and Synchronization</h2>
       <ul>
-        <li><strong>Importing Data:</strong> Click on the 'Import 360 Learning' button. This action will import data from 360 Learning into Yunno, including pathways, sessions, and training.</li>
+        <li><strong>Importing Data:</strong> Click on the 'Import 360 Learning' button. This action will import data from 360 Learning into Yunoo, including pathways, sessions, and training.</li>
       </ul>
       <h2>Step 4: Creating Product with LMS Synchronization</h2>
       <ul>
@@ -200,20 +198,17 @@
       <p>This is how to set up synchronization between your Uno account and your LMS. We hope these instructions are clear. For any additional questions, please do not hesitate to contact us in the help box.</p>
     </div>
 - acquisition_mode: free
-  default_price_without_tax_cents: 0  # Supposition que la personnalisation est une fonctionnalité standard
-  duration_in_minutes: 20  # Estimation pour la durée nécessaire à la personnalisation
-  allow_online_payment: false  # Non pertinent pour une personnalisation
   image: https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png  # Image générique
-  short_description_fr: "Apprenez à personnaliser les contenus éditoriaux et les styles de votre plateforme Yunno."
-  short_description_en: "Learn how to customize the editorial content and styles of your Yunno platform."
-  goals_fr: "<div>Objectifs de ce guide :<br>- Personnaliser les contenus éditoriaux et styles de Yunno.<br>- Aligner la plateforme avec votre identité de marque.</div>"
-  goals_en: "<div>Objectives of this guide:<br>- Customize the editorial content and styles of Yunno.<br>- Align the platform with your brand identity.</div>"
-  prerequisites_fr: "<div>Prérequis :<br>- Avoir un compte administrateur sur Yunno.</div>"
-  prerequisites_en: "<div>Prerequisites:<br>- Have an administrator account on Yunno.</div>"
-  headline_fr: Personnalisez Votre Plateforme Yunno
-  headline_en: Customize Your Yunno Platform
-  yunoo_title_fr: Personnalisation de Contenus et Styles sur Yunno
-  yunoo_title_en: Customization of Contents and Styles on Yunno
+  short_description_fr: "Apprenez à personnaliser les contenus éditoriaux et les styles de votre plateforme Yunoo."
+  short_description_en: "Learn how to customize the editorial content and styles of your Yunoo platform."
+  goals_fr: "<div>Objectifs de ce guide :<br>- Personnaliser les contenus éditoriaux et styles de Yunoo.<br>- Aligner la plateforme avec votre identité de marque.</div>"
+  goals_en: "<div>Objectives of this guide:<br>- Customize the editorial content and styles of Yunoo.<br>- Align the platform with your brand identity.</div>"
+  prerequisites_fr: "<div>Prérequis :<br>- Avoir un compte administrateur sur Yunoo.</div>"
+  prerequisites_en: "<div>Prerequisites:<br>- Have an administrator account on Yunoo.</div>"
+  headline_fr: Personnalisez Votre Plateforme Yunoo
+  headline_en: Customize Your Yunoo Platform
+  yunoo_title_fr: Personnalisation de Contenus et Styles sur Yunoo
+  yunoo_title_en: Customization of Contents and Styles on Yunoo
   main_video_fr: https://www.loom.com/embed/0f2577e470444cad9df3ff65f64ae440?sid=cb7b169a-a527-4948-b95d-245c31c9f6ab  # URL fictive
   main_video_en: https://www.loom.com/embed/0f2577e470444cad9df3ff65f64ae440?sid=cb7b169a-a527-4948-b95d-245c31c9f6ab  # URL fictive
   publication_status:
@@ -233,8 +228,8 @@
     - identifier: "argument_example"
   description_fr: |
     <div>
-      <h1>Modifier les Contenus Éditoriaux et les Styles de Votre Plateforme Yunno pour Correspondre à Votre Identité de Marque</h1>
-      <p>Aujourd'hui, nous allons vous montrer comment modifier les contenus éditoriaux et les styles de votre plateforme Yunno afin qu'ils correspondent à votre identité de marque.</p>
+      <h1>Modifier les Contenus Éditoriaux et les Styles de Votre Plateforme Yunoo pour Correspondre à Votre Identité de Marque</h1>
+      <p>Aujourd'hui, nous allons vous montrer comment modifier les contenus éditoriaux et les styles de votre plateforme Yunoo afin qu'ils correspondent à votre identité de marque.</p>
       <h2>Étape 1 : Modification des Contenus</h2>
       <ul>
         <li><strong>Accès en tant qu'Admin :</strong> Connectez-vous en tant qu'administrateur pour effectuer des modifications.</li>
@@ -242,7 +237,7 @@
       </ul>
       <h2>Étape 2 : Changements de Marque</h2>
       <ul>
-        <li><strong>Logo et Couleurs :</strong> Changez le logo de Yunno et les couleurs pour refléter votre marque.</li>
+        <li><strong>Logo et Couleurs :</strong> Changez le logo de Yunoo et les couleurs pour refléter votre marque.</li>
         <li><strong>Favicon :</strong> Mettez à jour le favicon de votre site.</li>
         <li><strong>Couleurs du Site :</strong> Changez les couleurs du site, y compris le gradient sur la page d'accueil.</li>
       </ul>
@@ -261,8 +256,8 @@
     </div>
   description_en: |
     <div>
-      <h1>Modify Editorial Content and Styles of Your Yunno Platform to Match Your Brand Identity</h1>
-      <p>Today, we will show you how to modify the editorial content and styles of your Yunno platform to match your brand identity.</p>
+      <h1>Modify Editorial Content and Styles of Your Yunoo Platform to Match Your Brand Identity</h1>
+      <p>Today, we will show you how to modify the editorial content and styles of your Yunoo platform to match your brand identity.</p>
       <h2>Step 1: Editing Content</h2>
       <ul>
         <li><strong>Admin Access:</strong> Log in as an administrator to make edits.</li>
@@ -270,7 +265,7 @@
       </ul>
       <h2>Step 2: Brand Changes</h2>
       <ul>
-        <li><strong>Logo and Colors:</strong> Change the Yunno logo and colors to reflect your brand.</li>
+        <li><strong>Logo and Colors:</strong> Change the Yunoo logo and colors to reflect your brand.</li>
         <li><strong>Favicon:</strong> Update your site's favicon.</li>
         <li><strong>Site Colors:</strong> Change the colors of your site, including the homepage gradient.</li>
       </ul>

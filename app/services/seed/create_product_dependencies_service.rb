@@ -21,7 +21,7 @@ module Seed
       $redis.set("jobs_counter:#{account_id}", total_unique_dependencies)
       DEPENDENCIES.each do |dependency|
         fetch_data_from_yaml(dependency).each do |data_item|
-          CreateDependencyJob.perform_now(
+          CreateDependencyJob.perform_later(
             dependency.to_s.singularize,
             data: data_item,
             account_id:,
