@@ -2,7 +2,6 @@
 #
 
 Rails.application.routes.draw do
-  post 'create-demo-account', to: 'demo_accounts#create'
 
   if Rails.env.test?
     namespace :test do
@@ -16,6 +15,7 @@ Rails.application.routes.draw do
   end
 
   constraints(Constraint::IsYunooPlatform.new) do
+    post 'create-demo-account', to: 'demo_accounts#create'
     namespace :stripe do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end

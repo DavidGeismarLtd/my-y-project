@@ -1,9 +1,9 @@
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
-  before_action :authenticate_request, only: [:create_demo_account]
+  # before_action :authenticate_request, only: [:create_demo_account]
   skip_before_action :authenticate_user!
-  skip_before_action :set_locale, only: %i[validate_email validate_subdomain]
+  skip_before_action :set_locale, only: %i[validate_email validate_subdomain create_demo_account create]
 
   def new
     @hide_header = true
@@ -23,33 +23,55 @@ class AccountsController < ApplicationController
   end
 
   def create_demo_account
-    # Use strong parameters for incoming JSON data
-    demo_account_params = params.require(:demo_account).permit(
-      :subdomain,
-      :account_owner_email,
-      :default_language_code,
-      :default_currency_code,
-      :lms_type,
-      :with_maglev,
-      :enterprise_features,
-      :with_stripe_sync,
-      :company_domain,
-      :logo_url,
-      :openai,
-      :context,
-      :industry,
-      extra_language_codes: [],
-      extra_currency_codes: []
-    )
+    # Log basic request info
+    logger.info "Request Method: #{request.method}"
+    logger.info "Request Path: #{request.fullpath}"
+    logger.info "Request IP: #{request.remote_ip}"
+    logger.info "Request User Agent: #{request.user_agent}"
 
-    # Pass the processed parameters directly to the service
-    service = DemoAccountCreationService.new(demo_account_params)
-
-    if service.call
-      render json: { status: 'success', message: 'Demo account created' }, status: :ok
-    else
-      render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+    # Log all request headers
+    request.headers.each do |key, value|
+      logger.info "Header: #{key} => #{value}"
     end
+
+    # Log request parameters
+    logger.info "Request Parameters: #{params.inspect}"
+
+    # Log the request body for POST requests
+    return unless request.post?
+
+    request_body = request.raw_post
+    logger.info "Request Body: #{request_body}"
+
+    # ... rest of your action
+    # Use strong parameters for incoming JSON data
+
+    # demo_account_params = params.require(:demo_account).permit(
+    #   :subdomain,
+    #   :account_owner_email,
+    #   :default_language_code,
+    #   :default_currency_code,
+    #   :lms_type,
+    #   :with_maglev,
+    #   :enterprise_features,
+    #   :with_stripe_sync,
+    #   :company_domain,
+    #   :logo_url,
+    #   :openai,
+    #   :context,
+    #   :industry,
+    #   extra_language_codes: [],
+    #   extra_currency_codes: []
+    # )
+
+    # # Pass the processed parameters directly to the service
+    # service = DemoAccountCreationService.new(demo_account_params)
+
+    # if service.call
+    #   render json: { status: 'success', message: 'Demo account created' }, status: :ok
+    # else
+    #   render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+    # end
   end
 
   def create
