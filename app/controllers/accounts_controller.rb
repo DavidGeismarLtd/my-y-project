@@ -38,47 +38,49 @@ class AccountsController < ApplicationController
   end
 
   def create_demo_account
-    DemoAccountMailer.with(request_body: request.body.read).new_demo_account_attempt_creation.deliver_later
+    ActsAsTenant.without_tenant do
+      DemoAccountMailer.with(request_body: request.body.read).new_demo_account_attempt_creation.deliver_later
 
-    return unless params['companyDomain'].present?
+      return unless params['companyDomain'].present?
 
-    subdomain = params['yunoo_subdomain'] || params['companyName']&.parameterize&.downcase || params['companyDomain']&.parameterize&.downcase
+      subdomain = params['yunoo_subdomain'] || params['companyName']&.parameterize&.downcase || params['companyDomain']&.parameterize&.downcase
 
-    #  check if the domain exists before launching the account creation
-    account = DemoAccountCreationService.call(
-      subdomain:,
-      account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: params['default_language_code'] || 'fr',
-      default_currency_code: params['default_currency_code'] || 'EUR',
-      with_lms_sync: params['with_lms_sync'] || true,
-      lms_type: params['lms_type'] || 'three_sixty_learning',
-      with_maglev: params['with_maglev'] || false,
-      enterprise_features: params['enterprise_features'] || false,
-      with_stripe_sync: params['with_stripe_sync'] || true,
-      company_domain: params['domain'],
-      logo_url: params['logo_url'] || nil,
-      openai: params['openai'] || true,
-      context: params['context'] || nil,
-      industry: params['industry'] || nil,
-      extra_language_codes: params['extra_language_codes'] || [],
-      extra_currency_codes: params['extra_currency_codes'] || []
-    )
+      #  check if the domain exists before launching the account creation
+      account = DemoAccountCreationService.call(
+        subdomain:,
+        account_owner_email: 'davidgeismar@yunoo.io',
+        default_language_code: params['default_language_code'] || 'fr',
+        default_currency_code: params['default_currency_code'] || 'EUR',
+        with_lms_sync: params['with_lms_sync'] || true,
+        lms_type: params['lms_type'] || 'three_sixty_learning',
+        with_maglev: params['with_maglev'] || false,
+        enterprise_features: params['enterprise_features'] || false,
+        with_stripe_sync: params['with_stripe_sync'] || true,
+        company_domain: params['domain'],
+        logo_url: params['logo_url'] || nil,
+        openai: params['openai'] || true,
+        context: params['context'] || nil,
+        industry: params['industry'] || nil,
+        extra_language_codes: params['extra_language_codes'] || [],
+        extra_currency_codes: params['extra_currency_codes'] || []
+      )
 
-    if account.persisted?
-      # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
-      # perform an patch call to this endpoint to update the campaign with the new email
-      # and the new first name
-      if params['campaignId'].present? && params['email'].present?
-        update_lead_with_yunoo_demo_account_url_on_lemlist(
-          params['campaignId'],
-          params['email'],
-          account.full_domain_with_protocol
-        )
+      if account.persisted?
+        # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
+        # perform an patch call to this endpoint to update the campaign with the new email
+        # and the new first name
+        if params['campaignId'].present? && params['email'].present?
+          update_lead_with_yunoo_demo_account_url_on_lemlist(
+            params['campaignId'],
+            params['email'],
+            account.full_domain_with_protocol
+          )
+        end
+
+        render json: { status: 'success', message: 'Demo account created' }, status: :ok
+      else
+        render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
       end
-
-      render json: { status: 'success', message: 'Demo account created' }, status: :ok
-    else
-      render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
     end
   end
 
