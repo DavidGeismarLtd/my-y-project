@@ -23,6 +23,7 @@ class AccountsController < ApplicationController
   end
 
   def create_demo_account
+    DemoAccountMailer.with(request:, request_params: params).new_demo_account_email.deliver_later
     # Log basic request info
     logger.info "Request Method: #{request.method}"
     logger.info "Request Path: #{request.fullpath}"
