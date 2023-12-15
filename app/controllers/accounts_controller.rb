@@ -27,7 +27,7 @@ class AccountsController < ApplicationController
 
     return unless params['domain'].present?
 
-    company = params['company'].parameterize || params['domain'].parameterize
+    subdomain = params['yunoo_subdomain'] || params['company'].parameterize || params['domain'].parameterize
 
     service = DemoAccountCreationService.call(
       subdomain: params['company'].parameterize,
