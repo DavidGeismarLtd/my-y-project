@@ -40,9 +40,9 @@ class AccountsController < ApplicationController
   def create_demo_account
     DemoAccountMailer.with(request_body: request.body.read).new_demo_account_attempt_creation.deliver_later
 
-    return unless params['domain'].present?
+    return unless params['companyDomain'].present?
 
-    subdomain = params['yunoo_subdomain'] || params['company']&.parameterize || params['domain']&.parameterize
+    subdomain = params['yunoo_subdomain'] || params['companyName']&.parameterize&.downcase || params['companyDomain']&.parameterize&.downcase
 
     #  check if the domain exists before launching the account creation
     account = DemoAccountCreationService.call(
