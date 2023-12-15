@@ -197,7 +197,7 @@ class DemoAccountCreationService < AccountCreationService
   def seed_account
     create_pages_and_fields
     create_manager
-    sync_with_lms if with_lms_sync
+    sync_with_lms if with_lms_sync && @account.has_lms?
     create_published_products if with_lms_sync
   end
 
