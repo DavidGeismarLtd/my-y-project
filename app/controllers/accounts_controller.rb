@@ -1,3 +1,4 @@
+require 'httparty'
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
@@ -29,7 +30,7 @@ class AccountsController < ApplicationController
 
     subdomain = params['yunoo_subdomain'] || params['company'].parameterize || params['domain'].parameterize
 
-    service = DemoAccountCreationService.call(
+    account = DemoAccountCreationService.call(
       subdomain: params['company'].parameterize,
       account_owner_email: 'davidgeismar@yunoo.io',
       default_language_code: params['default_language_code'] || 'fr',
@@ -47,10 +48,52 @@ class AccountsController < ApplicationController
       extra_currency_codes: params['extra_currency_codes'] || []
     )
 
-    if service.call
+    if account.persisted?
+      # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
+      # perform an patch call to this endpoint to update the campaign with the new email
+      # and the new first name
+      if params['campaignId'].present? && params['email'].present?
+        update_lead_with_yunoo_demo_account_url_on_lemlist(
+          campaign_id,
+          lead_email,
+          account.full_domain_with_protocol
+        )
+      end
+
       render json: { status: 'success', message: 'Demo account created' }, status: :ok
     else
       render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+    end
+  end
+
+  def update_lead_with_yunoo_demo_account_url_on_lemlist(campaign_id, lead_email, yunoo_demo_url)
+    # Set the base URL for Lemlist API
+    base_url = 'https://api.lemlist.com/api'
+
+    # Set the headers
+    headers = {
+      'Content-Type' => 'application/json'
+    }
+
+    # Set the body of the request
+    body = {
+      yunoo_demo_url:
+    }.to_json
+
+    # Make the PATCH request
+    response = HTTParty.patch(
+      "#{base_url}/campaigns/#{campaign_id}/leads/#{URI.encode_www_form_component(lead_email)}?access_token=#{ENV.fetch('LEMLIST_API_KEY')}",
+      headers:,
+      body:
+    )
+
+    # Check the response
+    if response.code == 200
+      puts 'Lead updated successfully:'
+      puts response.body
+    else
+      puts "Error: #{response.code}"
+      puts response.body
     end
   end
 
