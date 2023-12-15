@@ -55,7 +55,7 @@ class AccountsController < ApplicationController
   end
 
   def create
-    add_contact_to_hubspot_list('2', account_params[:email]) if Rails.env.production?
+    add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
 
     @account = Account.new(
       email: account_params[:email],
