@@ -892,7 +892,7 @@ en:
     order_fulfillment:
       new_order_fulfilled:
         subject: "A new order was created on your Yunoo training shop"
-        content_html: "A new order has been fulfilled. Please find the details below :"
+        content_html: "A new order has been fulfilled by %{full_name} - %{email}. Please find the details below :"
       confirm:
         customer:
           content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>
