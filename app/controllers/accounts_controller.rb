@@ -3,8 +3,22 @@ class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
   before_action :authenticate_request, only: [:create_demo_account]
-  skip_before_action :authenticate_user!
+  skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
+                                                              only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
+                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :authenticate_user!, raise: false
   skip_before_action :set_locale, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_global_editables, raise: false,
+                                            only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_datalayer_actions, raise: false
+  skip_before_action :set_currency, raise: false
+  skip_before_action :verify_authenticity_token, raise: false
+  skip_before_action :set_locale, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false,
+                                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+  # skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :reset_direct_checkout_session, raise: false
 
   def new
     @hide_header = true
@@ -24,14 +38,15 @@ class AccountsController < ApplicationController
   end
 
   def create_demo_account
-    DemoAccountMailer.with(request:, request_params: params).new_demo_account_attempt_creation.deliver_later
+    DemoAccountMailer.with(request_body: request.body.read).new_demo_account_attempt_creation.deliver_later
 
     return unless params['domain'].present?
 
-    subdomain = params['yunoo_subdomain'] || params['company'].parameterize || params['domain'].parameterize
+    subdomain = params['yunoo_subdomain'] || params['company']&.parameterize || params['domain']&.parameterize
 
+    #  check if the domain exists before launching the account creation
     account = DemoAccountCreationService.call(
-      subdomain: params['company'].parameterize,
+      subdomain:,
       account_owner_email: 'davidgeismar@yunoo.io',
       default_language_code: params['default_language_code'] || 'fr',
       default_currency_code: params['default_currency_code'] || 'EUR',

@@ -15,11 +15,11 @@ Rails.application.routes.draw do
   end
 
   constraints(Constraint::IsYunooPlatform.new) do
-    post 'create-demo-account', to: 'accounts#create_demo_account'
     namespace :stripe do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+      post 'create-demo-account', to: 'accounts#create_demo_account'
       get '/', to: 'accounts#new', as: :yunoo_root
       resources :accounts, only: [:create, :new]
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you

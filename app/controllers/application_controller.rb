@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
   include RedirectHelper
   include MaglevSiteSupport
 
-  around_action :global_request_logging
+  # around_action :global_request_logging
   before_action :reset_direct_checkout_session
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency

@@ -1,7 +1,6 @@
 class DemoAccountMailer < ApplicationMailer
   def new_demo_account_attempt_creation
-    @request = params[:request]
-    @params = params[:request_params]
+    @request_body = params[:request_body]
 
     mail(
       from: 'noreply@yunoo.io',
