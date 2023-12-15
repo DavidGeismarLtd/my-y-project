@@ -73,6 +73,7 @@ class DemoAccountCreationService < AccountCreationService
     end
     end_time = Time.now
     Rails.logger.info("Demo Account creation took #{end_time - start_time} seconds")
+    @account
   end
 
   protected
