@@ -2,12 +2,12 @@ import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
   static targets = ["infoBox", "infoBoxTitle", "infoBoxDescription"]
+  static values = { 
+    translations: Object,
+  }
 
   connect() {
-    debugger
-    if (this.isCurrentUserAdmin()) {
       this.showStep(this.currentStep); 
-    }
   }
 
 
@@ -26,6 +26,14 @@ export default class extends Controller {
     }
     // Update the current step
     this.currentStep = stepNumber;
+  }
+
+  updateInfoBox(step) {
+    const stepData = this.translationsValue[step];
+    this.infoBoxTitleTarget.innerHTML = stepData.title;
+    this.infoBoxDescriptionTarget.innerHTML = stepData.description;
+    // Positioning logic
+    // ...
   }
 
   positionInfoBoxAtLogo() {
