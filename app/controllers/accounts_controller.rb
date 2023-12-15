@@ -70,8 +70,8 @@ class AccountsController < ApplicationController
       # and the new first name
       if params['campaignId'].present? && params['email'].present?
         update_lead_with_yunoo_demo_account_url_on_lemlist(
-          campaign_id,
-          lead_email,
+          params['campaignId'],
+          params['email'],
           account.full_domain_with_protocol
         )
       end
