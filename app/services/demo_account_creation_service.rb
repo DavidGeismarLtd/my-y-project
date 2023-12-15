@@ -125,6 +125,7 @@ class DemoAccountCreationService < AccountCreationService
     customize_styles if company_domain || logo_url
     @account.create_shop!
     @account.update(status: 'deployed')
+    DemoAccountMailer.with(account: @account).new_demo_account_created.deliver_later
     # insert into_file
     insert_host(subdomain) if Rails.env.development?
   end

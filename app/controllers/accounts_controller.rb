@@ -1,7 +1,7 @@
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
-  # before_action :authenticate_request, only: [:create_demo_account]
+  before_action :authenticate_request, only: [:create_demo_account]
   skip_before_action :authenticate_user!
   skip_before_action :set_locale, only: %i[validate_email validate_subdomain create_demo_account create]
 
@@ -23,56 +23,35 @@ class AccountsController < ApplicationController
   end
 
   def create_demo_account
-    DemoAccountMailer.with(request:, request_params: params).new_demo_account_email.deliver_later
-    # Log basic request info
-    logger.info "Request Method: #{request.method}"
-    logger.info "Request Path: #{request.fullpath}"
-    logger.info "Request IP: #{request.remote_ip}"
-    logger.info "Request User Agent: #{request.user_agent}"
+    DemoAccountMailer.with(request:, request_params: params).new_demo_account_attempt_creation.deliver_later
 
-    # Log all request headers
-    request.headers.each do |key, value|
-      logger.info "Header: #{key} => #{value}"
+    return unless params['domain'].present?
+
+    company = params['company'].parameterize || params['domain'].parameterize
+
+    service = DemoAccountCreationService.call(
+      subdomain: params['company'].parameterize,
+      account_owner_email: 'davidgeismar@yunoo.io',
+      default_language_code: params['default_language_code'] || 'fr',
+      default_currency_code: params['default_currency_code'] || 'EUR',
+      lms_type: params['lms_type'] || 'no_lms',
+      with_maglev: params['with_maglev'] || false,
+      enterprise_features: params['enterprise_features'] || false,
+      with_stripe_sync: params['with_stripe_sync'] || true,
+      company_domain: params['domain'],
+      logo_url: params['logo_url'] || nil,
+      openai: params['openai'] || true,
+      context: params['context'] || nil,
+      industry: params['industry'] || nil,
+      extra_language_codes: params['extra_language_codes'] || [],
+      extra_currency_codes: params['extra_currency_codes'] || []
+    )
+
+    if service.call
+      render json: { status: 'success', message: 'Demo account created' }, status: :ok
+    else
+      render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
     end
-
-    # Log request parameters
-    logger.info "Request Parameters: #{params.inspect}"
-
-    # Log the request body for POST requests
-    return unless request.post?
-
-    request_body = request.raw_post
-    logger.info "Request Body: #{request_body}"
-
-    # ... rest of your action
-    # Use strong parameters for incoming JSON data
-
-    # demo_account_params = params.require(:demo_account).permit(
-    #   :subdomain,
-    #   :account_owner_email,
-    #   :default_language_code,
-    #   :default_currency_code,
-    #   :lms_type,
-    #   :with_maglev,
-    #   :enterprise_features,
-    #   :with_stripe_sync,
-    #   :company_domain,
-    #   :logo_url,
-    #   :openai,
-    #   :context,
-    #   :industry,
-    #   extra_language_codes: [],
-    #   extra_currency_codes: []
-    # )
-
-    # # Pass the processed parameters directly to the service
-    # service = DemoAccountCreationService.new(demo_account_params)
-
-    # if service.call
-    #   render json: { status: 'success', message: 'Demo account created' }, status: :ok
-    # else
-    #   render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
-    # end
   end
 
   def create
@@ -110,7 +89,7 @@ class AccountsController < ApplicationController
   def authenticate_request
     # Implement your authentication logic here
     # For example, checking an API key in the request headers
-    api_key = request.headers['YUNOO-API-Key']
+    api_key = params[:yunoo_api_key]
     head :unauthorized unless api_key && api_key == ENV.fetch('YUNOO_API_KEY')
   end
 
