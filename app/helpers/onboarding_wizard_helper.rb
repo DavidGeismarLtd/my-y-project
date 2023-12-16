@@ -3,7 +3,7 @@ module OnboardingWizardHelper
     current_user&.admin?
   end
 
-  def onboarding_translations
-    I18n.t('onboarding_wizard.steps').to_json.html_safe
+  def onboarding_steps
+    I18n.t('tutorial_wizard.onboarding.steps').to_json.html_safe
   end
 end

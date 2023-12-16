@@ -1,30 +1,37 @@
 fr:
-  onboarding_wizard:
-    steps:
-      welcome:
-        title: Bienvenue sur Yunoo
-        description: "Nous allons vous guider pour configurer votre plateforme"
-      logo:
-        title: Logo
-        description: "Ajoutez votre logo et vos couleurs pour personnaliser votre plateforme. Pour cela rendez-vous dans la section <a style='font-weight: bold; text-decoration: underline' href='/admin/app_styles'>Styles</a>"
-      search:
-        title: Recherche
-        description: "Activez la recherche pour permettre à vos utilisateurs de trouver facilement les formations qui les intéressent. Pour cela rendez-vous dans la section <a style='font-weight: bold; text-decoration: underline' href='/admin/global_configs'>Configuration</a>"
-      editables:
-        title: Textes
-        description: "Modifiez les textes de votre plateforme pour qu'ils correspondent à votre marque. Pour cela, vous avez simplement à survoler et cliquer sur les textes que vous souhaitez modifier."
-      products:
-        title: Produits
-        description: "Créez vos premiers produits de formation. Ils apparaitront ici. Pour cela rendez-vous dans la section <a style='font-weight: bold; text-decoration: underline' href='/admin/products'>Produits</a>"
-      filters:
-        title: Filtres
-        description: "Activez les filtres que vous souhaitez afficher sur votre page d'accueil. Pour cela rendez-vous dans la section <a style='font-weight: bold; text-decoration: underline' href='/admin/global_configs'>Configuration</a>"
-      admin_space:
-        title: Espace Admin
-        description: "Vous pouvez accéder à votre espace admin en cliquant sur le bouton ci-dessous"
-      done:
-        title: C'est fini !
-        description: "Vous pouvez maintenant utiliser votre plateforme"
+  tutorial_wizard:
+    onboarding:
+      steps:
+        - welcome:
+            title: Bienvenue sur Yunoo
+            description: "Nous allons vous guider pour configurer votre plateforme"
+            id: welcome
+        - logo:
+            title: Logo
+            description: "Ajoutez votre logo et vos couleurs pour personnaliser votre plateforme. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/app_styles\">Styles</a>"
+            id: logo
+        - search:
+            title: Recherche
+            description: "Activez la recherche pour permettre à vos utilisateurs de trouver facilement les formations qui les intéressent. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a>"
+            id: search
+        - editables:
+            title: Textes
+            description: Modifiez les textes de votre plateforme pour qu ils correspondent à votre marque. Pour cela, vous avez simplement à survoler et cliquer sur les textes que vous souhaitez modifier.
+            id: editables
+        - products:
+            title: Produits
+            description: "Créez vos premiers produits de formation. Ils apparaitront ici. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products\">Produits</a>"
+            id: products
+        - filters:
+            title: Filtres
+            description: "Activez les filtres que vous souhaitez afficher sur votre page d accueil. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a>"
+        - admin_space:
+            title: Espace Admin
+            description: "Vous pouvez accéder à votre espace admin en cliquant sur le bouton ci-dessous"
+        - done:
+            title: C est fini !
+            description: "Vous pouvez maintenant utiliser votre plateforme"
+            id: done
   stripe:
     connected_accounts:
       registration_completed: "Votre compte stripe a été connecté à votre plateforme Yunoo avec succès."
