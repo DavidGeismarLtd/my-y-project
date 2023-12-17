@@ -45,7 +45,7 @@ tours:
           fr: "Créez vos premiers produits de formation. Ils apparaitront ici. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products/new\">Produits</a>"
           en: "Create your first training products. They will appear here. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products/new\">Products</a> section"
         id: products
-        position: top
+        position: left
       - title: 
           fr: Filtres
           en: Filters
