@@ -1,32 +1,4 @@
-<style>
-/* Onboarding Info Box Arrow */
-.onboarding-arrow {
-    position: absolute;
-    width: 0;
-    height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-
-    /* Positioning the arrow at the top of the info box */
-    top: -10px; /* Position at the top of the info box */
-    left: 50%; /* Center horizontally */
-    transform: translateX(-50%);
-
-    /* Adjust the border-bottom color to match the info box background */
-    border-bottom: 10px solid #fff; 
-}
-
-
-</style>
-<!-- Onboarding Info Box -->
-<div data-controller="onboarding" id="onboardingInfoBox" style="z-index: 1000" class="hidden absolute w-72 bg-white border border-gray-300 shadow-lg rounded-lg p-4" data-onboarding-target="infoBox">
-    <div class="onboarding-arrow"></div> <!-- Arrow element -->
-    <div class="mb-4">
-        <h4 id="infoBoxTitle" class="text-lg font-bold mb-2" data-onboarding-target="infoBoxTitle">Title</h4>
-        <p id="infoBoxDescription" class="text-sm text-gray-600" data-onboarding-target="infoBoxDescription">Description...</p>
-    </div>
-    <div class="text-right">
-        <button data-action="click->onboarding#nextStep" class="cursor-pointer bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2">Next</button>
-        <button data-action="click->onboarding#closeWizard" class="cursor-pointer bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded">Close</button>
-    </div>
+<!-- Assuming this is your main application layout or a specific view -->
+<div data-controller="tour" data-tour-language-value="<%= I18n.locale %>" data-tour-config-value='<%= onboarding_tour_config %>'  data-tour-saved-step-index-value="<%= current_user.onboarding_tour_current_step %>" >
+  <!-- Your content here -->
 </div>

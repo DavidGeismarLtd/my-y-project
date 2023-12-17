@@ -16,7 +16,7 @@
 @import './mobile-menu';
 @import './product_component.css';
 @import './blockquote.css';
-
+@import './tours.css';
 
 ol > li {
   list-style-type: decimal;

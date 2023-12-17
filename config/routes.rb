@@ -85,7 +85,10 @@ Rails.application.routes.draw do
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-   # resources :payment_links, only: [:show]
+    
+    post 'tour/update_step', to: 'tours#update_step'
+    post 'tour/complete', to: 'tours#complete'
+     # resources :payment_links, only: [:show]
     resources :registration_requests, only: [:new, :create]
     post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
     resources :quotes, only: [:create, :new]

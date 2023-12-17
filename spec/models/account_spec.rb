@@ -14,7 +14,6 @@
 #  lms_type                                           :string
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
-#  remaining_tokens                                   :integer
 #  self_register                                      :boolean          default(FALSE)
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
@@ -24,8 +23,6 @@
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE)
-#  subscription_billing_interval                      :string
-#  subscription_model                                 :string
 #  created_at                                         :datetime         not null
 #  updated_at                                         :datetime         not null
 #  account_owner_id                                   :integer

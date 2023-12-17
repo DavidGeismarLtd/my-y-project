@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -54,9 +54,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.boolean "self_register", default: false
     t.jsonb "stripe_payment_data"
     t.boolean "stripe_active", default: false
-    t.string "subscription_model"
-    t.string "subscription_billing_interval"
-    t.integer "remaining_tokens"
     t.date "end_free_trial_date"
     t.boolean "subscription_active", default: false
     t.boolean "blocked", default: false
@@ -360,8 +357,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.boolean "billing_details_send_invoice_after_checkout", default: false
     t.integer "billing_details_current_increment", default: 0
     t.boolean "stripe_tax", default: false
-    t.boolean "activate_subscription", default: false
-    t.boolean "activate_quote", default: false
+    t.boolean "active_google_login", default: false
+    t.boolean "active_facebook_login", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1385,16 +1382,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
 
-  create_table "tokens", force: :cascade do |t|
-    t.datetime "expires_at"
-    t.bigint "registration_id"
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_tokens_on_account_id"
-    t.index ["registration_id"], name: "index_tokens_on_registration_id"
-  end
-
   create_table "training_budget_transactions", force: :cascade do |t|
     t.bigint "account_id"
     t.bigint "organization_id"
@@ -1439,6 +1426,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
     t.string "tax_number"
     t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "payment_link"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "registration_request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.jsonb "stripe_data", default: {}
+    t.integer "onboarding_tour_current_step", default: 0
+    t.boolean "onboarding_tour_completed", default: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1581,6 +1570,4 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_12_091505) do
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
-  add_foreign_key "tokens", "accounts"
-  add_foreign_key "tokens", "registrations"
 end

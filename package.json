@@ -22,6 +22,7 @@
     "medium-editor-autolist": "^1.0.1",
     "postcss": "^7.0.39",
     "querystring": "^0.2.1",
+    "shepherd.js": "^11.2.0",
     "stimulus": "^1.1.1",
     "stimulus-checkbox-select-all": "^5.1.0",
     "stimulus-rails-nested-form": "^4.1.0",

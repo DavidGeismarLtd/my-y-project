@@ -49,7 +49,6 @@
       <% if ActsAsTenant.current_tenant.blocked %>
         <%= I18n.t('views.free_trial_ended') %>
       <% else %>
-        <%# render "shared/onboarding_info_box" if should_render_onboarding_infobox %>
         <div class='flex flex-col'>
           <%= render 'shared/free_trial_ending_banner' if current_tenant.within_free_trial_period? %>
           <%= render 'shared/demo_banner' if current_tenant.demo_status %>
