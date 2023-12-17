@@ -86,8 +86,8 @@ Rails.application.routes.draw do
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
     
-    post 'tutorial/update_step', to: 'tutorials#update_step'
-    post 'tutorial/complete', to: 'tutorials#complete'
+    post 'tour/update_step', to: 'tours#update_step'
+    post 'tour/complete', to: 'tours#complete'
      # resources :payment_links, only: [:show]
     resources :registration_requests, only: [:new, :create]
     post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request

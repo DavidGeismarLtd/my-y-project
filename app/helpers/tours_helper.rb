@@ -1,6 +1,6 @@
 module ToursHelper
   def should_render_onboarding_tour?
-    current_user&.admin? && !current_user.onboarding_tutorial_completed
+    current_user&.admin? && !current_user.onboarding_tour_completed
   end
 
   def onboarding_tour_config

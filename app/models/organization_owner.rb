@@ -2,41 +2,41 @@
 #
 # Table name: users
 #
-#  id                               :bigint           not null, primary key
-#  access_control_list              :jsonb
-#  email                            :string           default(""), not null
-#  encrypted_password               :string           default(""), not null
-#  first_name                       :string
-#  invitation_accepted_at           :datetime
-#  invitation_created_at            :datetime
-#  invitation_limit                 :integer
-#  invitation_sent_at               :datetime
-#  invitation_token                 :string
-#  invitations_count                :integer          default(0)
-#  invited_by_type                  :string
-#  last_name                        :string
-#  lms_creation_status              :string
-#  lms_data                         :jsonb            not null
-#  lms_email                        :string
-#  onboarding_tutorial_completed    :boolean          default(FALSE)
-#  onboarding_tutorial_current_step :integer          default(0)
-#  provider                         :string
-#  remember_created_at              :datetime
-#  reset_password_sent_at           :datetime
-#  reset_password_token             :string
-#  stripe_data                      :jsonb
-#  tax_number                       :string
-#  title                            :string
-#  type                             :string           default("Customer")
-#  uid                              :string
-#  created_at                       :datetime         not null
-#  updated_at                       :datetime         not null
-#  account_id                       :bigint
-#  invited_by_id                    :bigint
-#  lms_id                           :string
-#  organization_id                  :bigint
-#  stripe_live_customer_id          :string
-#  stripe_test_customer_id          :string
+#  id                           :bigint           not null, primary key
+#  access_control_list          :jsonb
+#  email                        :string           default(""), not null
+#  encrypted_password           :string           default(""), not null
+#  first_name                   :string
+#  invitation_accepted_at       :datetime
+#  invitation_created_at        :datetime
+#  invitation_limit             :integer
+#  invitation_sent_at           :datetime
+#  invitation_token             :string
+#  invitations_count            :integer          default(0)
+#  invited_by_type              :string
+#  last_name                    :string
+#  lms_creation_status          :string
+#  lms_data                     :jsonb            not null
+#  lms_email                    :string
+#  onboarding_tour_completed    :boolean          default(FALSE)
+#  onboarding_tour_current_step :integer          default(0)
+#  provider                     :string
+#  remember_created_at          :datetime
+#  reset_password_sent_at       :datetime
+#  reset_password_token         :string
+#  stripe_data                  :jsonb
+#  tax_number                   :string
+#  title                        :string
+#  type                         :string           default("Customer")
+#  uid                          :string
+#  created_at                   :datetime         not null
+#  updated_at                   :datetime         not null
+#  account_id                   :bigint
+#  invited_by_id                :bigint
+#  lms_id                       :string
+#  organization_id              :bigint
+#  stripe_live_customer_id      :string
+#  stripe_test_customer_id      :string
 #
 # Indexes
 #

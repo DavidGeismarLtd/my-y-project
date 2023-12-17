@@ -46,7 +46,10 @@ export default class extends Controller {
       tour.addStep({
         title: step.title[this.languageValue],
         text: step.description[this.languageValue],
-        attachTo: { element: `#${step.id}`, on: 'bottom' },
+        attachTo: { 
+          element: `#${step.id}`, 
+          on: step.position || 'bottom' 
+        },
         when: { show: () => this.handleStepShow(index) },
         buttons: this.getStepButtons(tour)
       });
@@ -97,7 +100,7 @@ export default class extends Controller {
   
 
   updateProgressOnServer(stepIndex) {
-    fetch('/tutorial/update_step', {
+    fetch('/tour/update_step', {
       method: 'POST',
       headers: {
         'X-CSRF-Token': document.querySelector('[name="csrf-token"]').getAttribute('content'),
@@ -120,7 +123,7 @@ export default class extends Controller {
   }
 
   finishWizard() {
-    fetch('/tutorial/complete', {
+    fetch('/tour/complete', {
       method: 'POST',
       headers: {
         'X-CSRF-Token': document.querySelector('[name="csrf-token"]').getAttribute('content'),
