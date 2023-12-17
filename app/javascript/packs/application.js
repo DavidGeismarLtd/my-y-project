@@ -16,6 +16,7 @@ require("@rails/activestorage").start()
 import 'controllers';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
+import 'shepherd.js/dist/css/shepherd.css';
 import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';

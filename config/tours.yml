@@ -1,0 +1,68 @@
+tours:
+  onboarding:
+    buttons: 
+      next: 
+        fr: Suivant
+        en: Next
+        classes: "tour tour-next"
+      back: 
+        fr: Précédent
+        next: Back
+        classes: "tour tour-back"
+      done: 
+        fr: Terminer
+        en: Done
+        classes: "tour tour-done"
+    steps:
+      - title: 
+          fr: Bienvenue sur Yunoo
+          en: Welcome to Yunoo
+        description: 
+          fr: "Nous allons vous guider pour configurer votre plateforme"
+          en: "We will guide you to configure your platform"
+        id: welcome
+      - title: 
+          fr: Logo
+          en: Logo
+        description:
+          fr: "Ajoutez votre logo et vos couleurs pour personnaliser votre plateforme. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/app_styles\">Styles</a>"
+          en: "Add your logo and colors to customize your platform. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/app_styles\">Styles</a> section"
+        id: logo-header
+      - title: 
+          fr: Recherche
+          en: Search
+        description: 
+          fr: "Activez la recherche pour permettre à vos utilisateurs de trouver facilement les formations qui les intéressent. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a>"
+          en: "Activate the search to allow your users to easily find the training courses that interest them. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a> section"
+        id: search-products-desktop
+      - title: Textes
+        description: 
+          fr: Modifiez les textes de votre plateforme pour qu ils correspondent à votre marque. Pour cela, vous avez simplement à survoler et cliquer sur les textes que vous souhaitez modifier.
+          en: "Modify the texts of your platform so that they match your brand. To do this, you simply have to hover over and click on the texts you want to modify."
+        id: editables-texts-catalog-page
+      - title: Produits
+        description: 
+          fr: "Créez vos premiers produits de formation. Ils apparaitront ici. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products\">Produits</a>"
+          en: "Create your first training products. They will appear here. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products\">Products</a> section"
+        id: products
+      - title: 
+          fr: Filtres
+          en: Filters
+        description: 
+          fr: "Activez les filtres que vous souhaitez afficher sur votre page d accueil. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a>"
+          en: "Activate the filters you want to display on your home page. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a> section"
+        id: filters
+      - title: 
+          fr: Espace Admin
+          en: Admin Space
+        description: 
+          fr: "Vous pouvez accéder à votre espace admin en cliquant sur le bouton ci-dessous"
+          en: "You can access your admin area by clicking on the button below"
+        id: admin
+      - title: 
+          fr: C est fini !
+          en: Its over!
+        description: 
+          fr: "Vous pouvez maintenant utiliser votre plateforme"
+          en: "You can now use your platform"
+        id: done
