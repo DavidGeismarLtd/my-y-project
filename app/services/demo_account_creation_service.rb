@@ -8,7 +8,7 @@ require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-moodle@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
 # bundle exec rake accounts:create_demo_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
-# Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
+# Don't forget to add config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_demo_account\["dormakaba123","davidgeismar+demo-dormakaba-2@yunoo.io","fr","EUR","rise_up","true","dormakaba.com","true","nil","nil"\]
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
@@ -63,6 +63,9 @@ class DemoAccountCreationService < AccountCreationService
   def call
     start_time = Time.now
     ActiveRecord::Base.transaction do
+      # HACK: to prevent account creation to fail because of clearbit
+      final_context
+      # end hack
       create_account
       @account.update(stripe_active: true)
       create_account_dependencies
