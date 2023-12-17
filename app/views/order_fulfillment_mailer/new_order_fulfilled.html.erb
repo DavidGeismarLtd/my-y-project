@@ -1,5 +1,5 @@
-<p><%= I18n.t('mailers.hello') %></p>
-<%= raw I18n.t("mailers.order_fulfillment.new_order_fulfilled.content_html", ) %>
+<p><%= I18n.t('mailers.hello', identifier: @account.email_delivery) %></p>
+<%= raw I18n.t("mailers.order_fulfillment.new_order_fulfilled.content_html", full_name: @user.full_name, email: @user.email ) %>
 
 <%= render @payment_transaction %>
 <ul>

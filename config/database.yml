@@ -43,3 +43,8 @@ production:
   database: ecommmerce_saas_multitenant_production
   username: ecommmerce_saas_multitenant
   pool: <%= ENV.fetch("DB_POOL", 15) %>
+
+# pics de job a 600/jours
+# 25 par heures
+# 11 process sidekiq qui attende concurrency 11 x 1 seul worker dyno
+# 11 qu'on peut traiter en meme temps

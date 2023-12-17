@@ -2,7 +2,6 @@
 #
 
 Rails.application.routes.draw do
-  post 'create-demo-account', to: 'demo_accounts#create'
 
   if Rails.env.test?
     namespace :test do
@@ -20,6 +19,7 @@ Rails.application.routes.draw do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+      post 'create-demo-account', to: 'accounts#create_demo_account'
       get '/', to: 'accounts#new', as: :yunoo_root
       resources :accounts, only: [:create, :new]
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you

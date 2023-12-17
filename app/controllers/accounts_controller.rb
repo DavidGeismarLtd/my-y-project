@@ -1,9 +1,24 @@
+require 'httparty'
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
   before_action :authenticate_request, only: [:create_demo_account]
-  skip_before_action :authenticate_user!
-  skip_before_action :set_locale, only: %i[validate_email validate_subdomain]
+  skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
+                                                              only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
+                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :authenticate_user!, raise: false
+  skip_before_action :set_locale, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_global_editables, raise: false,
+                                            only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_datalayer_actions, raise: false
+  skip_before_action :set_currency, raise: false
+  skip_before_action :verify_authenticity_token, raise: false
+  skip_before_action :set_locale, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false,
+                                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+  # skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :reset_direct_checkout_session, raise: false
 
   def new
     @hide_header = true
@@ -23,37 +38,85 @@ class AccountsController < ApplicationController
   end
 
   def create_demo_account
-    # Use strong parameters for incoming JSON data
-    demo_account_params = params.require(:demo_account).permit(
-      :subdomain,
-      :account_owner_email,
-      :default_language_code,
-      :default_currency_code,
-      :lms_type,
-      :with_maglev,
-      :enterprise_features,
-      :with_stripe_sync,
-      :company_domain,
-      :logo_url,
-      :openai,
-      :context,
-      :industry,
-      extra_language_codes: [],
-      extra_currency_codes: []
+    ActsAsTenant.without_tenant do
+      DemoAccountMailer.with(request_body: request.body.read).new_demo_account_attempt_creation.deliver_later
+
+      return unless params['companyDomain'].present?
+
+      subdomain = params['yunoo_subdomain'] || params['companyName']&.parameterize&.downcase || params['companyDomain']&.parameterize&.downcase
+
+      #  check if the domain exists before launching the account creation
+      account = DemoAccountCreationService.call(
+        subdomain:,
+        account_owner_email: 'davidgeismar@yunoo.io',
+        default_language_code: params['default_language_code'] || 'fr',
+        default_currency_code: params['default_currency_code'] || 'EUR',
+        with_lms_sync: params['with_lms_sync'] || true,
+        lms_type: params['lms_type'] || 'three_sixty_learning',
+        with_maglev: params['with_maglev'] || false,
+        enterprise_features: params['enterprise_features'] || false,
+        with_stripe_sync: params['with_stripe_sync'] || true,
+        company_domain: params['domain'],
+        logo_url: params['logo_url'] || nil,
+        openai: params['openai'] || true,
+        context: params['context'] || nil,
+        industry: params['industry'] || nil,
+        extra_language_codes: params['extra_language_codes'] || [],
+        extra_currency_codes: params['extra_currency_codes'] || []
+      )
+
+      if account.persisted?
+        # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
+        # perform an patch call to this endpoint to update the campaign with the new email
+        # and the new first name
+        if params['campaignId'].present? && params['email'].present?
+          update_lead_with_yunoo_demo_account_url_on_lemlist(
+            params['campaignId'],
+            params['email'],
+            account.full_domain_with_protocol
+          )
+        end
+
+        render json: { status: 'success', message: 'Demo account created' }, status: :ok
+      else
+        render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+      end
+    end
+  end
+
+  def update_lead_with_yunoo_demo_account_url_on_lemlist(campaign_id, lead_email, yunoo_demo_url)
+    # Set the base URL for Lemlist API
+    base_url = 'https://api.lemlist.com/api'
+
+    # Set the headers
+    headers = {
+      'Content-Type' => 'application/json'
+    }
+
+    # Set the body of the request
+    body = {
+      yunoo_demo_url:
+    }.to_json
+
+    # Make the PATCH request
+    response = HTTParty.patch(
+      "#{base_url}/campaigns/#{campaign_id}/leads/#{URI.encode_www_form_component(lead_email)}?access_token=#{ENV.fetch('LEMLIST_API_KEY')}",
+      headers:,
+      body:
     )
 
-    # Pass the processed parameters directly to the service
-    service = DemoAccountCreationService.new(demo_account_params)
-
-    if service.call
-      render json: { status: 'success', message: 'Demo account created' }, status: :ok
+    # Check the response
+    if response.code == 200
+      puts 'Lead updated successfully:'
+      puts response.body
     else
-      render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+      puts "Error: #{response.code}"
+      puts response.body
     end
   end
 
   def create
-    add_contact_to_hubspot_list('2', account_params[:email]) if Rails.env.production?
+    add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
 
     @account = Account.new(
       email: account_params[:email],
@@ -87,7 +150,7 @@ class AccountsController < ApplicationController
   def authenticate_request
     # Implement your authentication logic here
     # For example, checking an API key in the request headers
-    api_key = request.headers['YUNOO-API-Key']
+    api_key = params[:yunoo_api_key]
     head :unauthorized unless api_key && api_key == ENV.fetch('YUNOO_API_KEY')
   end
 

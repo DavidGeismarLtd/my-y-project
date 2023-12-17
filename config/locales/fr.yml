@@ -1061,7 +1061,7 @@ fr:
     order_fulfillment:
       new_order_fulfilled:
         subject: "Une nouvelle commande vient d'être passée sur votre boutique Yunoo"
-        content_html: "<p>Une nouvelle commande vient d'être passée sur votre boutique Yunoo.</p>
+        content_html: "<p>Une nouvelle commande vient d'être passée sur votre boutique Yunoo par %{full_name} - %{email}.</p>
           <p>Voici le récapitulatif de la commande :</p>"
       confirm:
         organization_owner:

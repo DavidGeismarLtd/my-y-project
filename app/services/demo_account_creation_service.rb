@@ -73,6 +73,7 @@ class DemoAccountCreationService < AccountCreationService
     end
     end_time = Time.now
     Rails.logger.info("Demo Account creation took #{end_time - start_time} seconds")
+    @account
   end
 
   protected
@@ -125,6 +126,7 @@ class DemoAccountCreationService < AccountCreationService
     customize_styles if company_domain || logo_url
     @account.create_shop!
     @account.update(status: 'deployed')
+    DemoAccountMailer.with(account: @account).new_demo_account_created.deliver_later
     # insert into_file
     insert_host(subdomain) if Rails.env.development?
   end
@@ -196,7 +198,7 @@ class DemoAccountCreationService < AccountCreationService
   def seed_account
     create_pages_and_fields
     create_manager
-    sync_with_lms if with_lms_sync
+    sync_with_lms if with_lms_sync && @account.has_lms?
     create_published_products if with_lms_sync
   end
 
