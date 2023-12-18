@@ -116,6 +116,10 @@ class AccountsController < ApplicationController
   end
 
   def create
+    # recaptcha_valid = verify_recaptcha(response: params['g-recaptcha-response'])
+    # if !recaptcha_valid
+    #   return render_registration_form
+    # end
     add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
 
     @account = Account.new(
@@ -126,26 +130,37 @@ class AccountsController < ApplicationController
       lms_type: account_params[:lms_type],
       domain: ENV.fetch('APP_DOMAIN')
     )
-    if @account.valid?
-      # send an email to me
-      AccountMailer.with(
-        email: @account.email,
-        human_name: @account.human_name,
-        subdomain: @account.subdomain,
-        lms_type: @account.lms_type
-      ).new_subscription_attempt_email.deliver_later
-      redirect_to stripe_checkout_session.url, allow_other_host: true
-    else
-      @hide_footer = true
-      @hide_header = true
-      @registration_form = MagicForms::Form.find_by_name('yunoo_registration')
-      render :new
-    end
+    return render_registration_form unless @account.valid?
+
+    # send an email to me
+    AccountMailer.with(
+      email: @account.email,
+      human_name: @account.human_name,
+      subdomain: @account.subdomain,
+      lms_type: @account.lms_type
+    ).new_subscription_attempt_email.deliver_later
+    redirect_to stripe_checkout_session.url, allow_other_host: true
   end
 
   def thank_you; end
 
   private
+
+  def render_registration_form
+    @hide_footer = true
+    @hide_header = true
+    @registration_form = MagicForms::Form.find_by_name('yunoo_registration')
+    render :new
+  end
+
+  def verify_recaptcha(response:)
+    secret_key = ENV.fetch('RECAPTCHA_SECRET_KEY')
+    verify_url = 'https://www.google.com/recaptcha/api/siteverify'
+    uri = URI.parse(verify_url)
+    response = Net::HTTP.post_form(uri, secret: secret_key, response:)
+    result = JSON.parse(response.body)
+    result['success']
+  end
 
   def authenticate_request
     # Implement your authentication logic here

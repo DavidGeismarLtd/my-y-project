@@ -68,7 +68,8 @@ module MagicFormHelper
   # def form_config
   #   {
   #     'progress_bar' => true,
-  #     # 'navigation' => { 'position' => 'horizontal' },
+  #     'initialValuesFromParams' => true,
+  #     'skipStepWithPrefilledParams' => true,
   #     'styles' => {
   #       'step-indicator-active-color' => '#FF6933',
   #       'step-indicator-active-border-color' => '#FF6933',
@@ -304,6 +305,38 @@ module MagicFormHelper
   #         'description' => {
   #           'en' => 'Choose your default currency.',
   #           'fr' => 'Choisissez votre devise par défaut.'
+  #         }
+  #       },
+  #       {
+  #         'name' => {
+  #           'en' => 'Not a robot ?', 'fr' => 'Êtes vous un robot'
+  #         },
+  #         'sections' => [{
+  #           'span' => '1',
+  #           'title' => {
+  #             'en' => 'Not a robot', 'fr' => 'Êtes vous un robot'
+  #           },
+  #           'span' => '1',
+  #           'fields' => [{
+  #             'name' => 'recaptcha',
+  #             'type' => 'recaptcha',
+  #             'validations' => {
+  #               'presence' => {
+  #                 'message' => {
+  #                   'en' => "Please check the box to prove you're not a robot",
+  #                   'fr' => 'Veuillez cocher la case pour prouver que vous n\'êtes pas un robot'
+  #                 }
+  #               }
+  #             }
+  #           }],
+  #           'description' => {
+  #             'en' => 'Prove you are not a robot.',
+  #             'fr' => 'Prouvez que vous n\'êtes pas un robot.'
+  #           }
+  #         }],
+  #         'description' => {
+  #           'en' => 'Prove you are not a robot.',
+  #           'fr' => 'Prouvez que vous n\'êtes pas un robot.'
   #         }
   #       }
   #     ]

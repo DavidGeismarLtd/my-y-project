@@ -82,6 +82,9 @@
         <%= form.range_field(field_name, value: default_value, class: css_class, required: required) %>
       <% when 'color' %>
         <%= form.color_field(field_name, value: default_value, class: css_class, required: required) %>
+      <% when 'recaptcha' %>
+        <%= form.hidden_field("_recaptcha") %>
+        <div class="g-recaptcha" data-sitekey="<%= ENV.fetch('RECAPTCHA_SITE_KEY') %>"></div>
       <% else %>
         "Unknown field type"
       <% end %>

@@ -31,6 +31,7 @@
     <%= yield :head %>
 
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
   </head>
 

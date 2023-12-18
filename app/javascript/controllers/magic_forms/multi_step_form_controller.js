@@ -10,7 +10,7 @@ import validate from "validate.js";
 export default class extends Controller {
   formDataForReview = {};
   static targets = ["step", "progressiveRevealNext", "spinner"]
-  static values = { 
+  static values = {
     progressBarIndicator: Boolean,
     showCompletedStepsNavigation: {
       type: Boolean, default: false
@@ -36,13 +36,21 @@ export default class extends Controller {
   }
 
   initialize() {
+    if (this.formConfigValue.initialValuesFromParams) {
+      this.setInitialValuesFromParams(); // Set initial values based on URL parameters
+    }
+
     // Hide all steps initially, except the first one
     this.hideAllSteps();
-    // Find the first step with an error or default to the first step
-    const firstErrorStepIndex = this.findFirstErrorStepIndex();
-    const stepToShow = firstErrorStepIndex !== -1 ? firstErrorStepIndex : 0;
+    // Check for the first step with an error or the first step that requires action
+    let stepToShow = this.findFirstErrorStepIndex();
+    if (stepToShow === -1 && this.formConfigValue.skipStepWithPrefilledParams) {
+      stepToShow = this.findFirstStepRequiringAction();
+    }
+    
+    // Default to the first step if no other conditions are met
+    stepToShow = stepToShow !== -1 ? stepToShow : 0;
     this.showStep(stepToShow);
-
 
     this.updateNavigation(stepToShow);
     if (this.progressBarIndicatorValue) {
@@ -51,6 +59,95 @@ export default class extends Controller {
     // Attach keydown event listener to each input field in the current step
     this.attachKeydownListeners();
   }
+
+  /**
+   * Finds the first step that requires user action in the multi-step form.
+   * 
+   * A step requires action if it meets one of the following criteria:
+   * 1. It is not prefilled with valid data.
+   * 2. It is prefilled, but the prefilled data does not pass validation.
+   *
+   * @returns {number} The index of the first step requiring action, or -1 if all steps are valid and prefilled.
+   */
+  findFirstStepRequiringAction() {
+    // Create an object containing the current form values.
+    const formData = new FormData(this.element);
+    const formValues = Object.fromEntries(formData.entries());
+
+    // Iterate through each step in the form.
+    for (let i = 0; i < this.stepTargets.length; i++) {
+      // Check if the current step is prefilled.
+      if (!this.isStepPrefilled(i)) {
+        // If the step is not prefilled, it requires action. Return its index.
+        return i;
+      }
+
+      // If the step is prefilled, check if it is valid.
+      // Extract the validation rules for the current step.
+      const stepValidations = this.extractStepValidations(this.stepTargets[i]);
+      // Validate the prefilled data against these rules.
+      const errors = validate(formValues, stepValidations, { fullMessages: false });
+
+      // If there are validation errors, the prefilled data is invalid.
+      if (errors) {
+        // Return the index of the step as it requires action.
+        return i;
+      }
+    }
+
+    // If all steps are either not prefilled or validly prefilled, return -1.
+    // This indicates that no step requires immediate action.
+    return -1;
+  }
+
+  // Checks if a step is both prefilled and valid.
+  // A step is prefilled if all its fields have values.
+  // A step is valid if it passes all defined validate.js validations.
+  isStepValidAndPrefilled(stepIndex) {
+    const stepElement = this.stepTargets[stepIndex];
+    const formValues = this.extractFieldValues(stepElement);
+    const stepValidations = this.extractStepValidations(stepElement);
+
+    // Check if all fields in the step are prefilled
+    const isPrefilled = Object.keys(formValues).every(key => formValues[key].trim() !== '');
+    if (!isPrefilled) return false;
+
+    // Check if prefilled fields pass validation
+    const errors = validate(formValues, stepValidations, { fullMessages: false });
+    return !errors || Object.keys(errors).length === 0;
+  }
+
+  // Method to set initial form values based on URL parameters
+  setInitialValuesFromParams() {
+    const urlParams = new URLSearchParams(window.location.search); // Parse URL parameters
+    urlParams.forEach((value, key) => {
+      const input = this.element.querySelector(`[name="${key}"]`); // Find input field by name
+      if (input) input.value = value; // Set input value if the field exists
+    });
+  }
+
+  // Method to skip steps with pre-filled values based on URL parameters
+  skipPrefilledSteps() {
+    const urlParams = new URLSearchParams(window.location.search); // Parse URL parameters
+    let firstUnfilledStepIndex = 0;
+
+    // Loop through steps to find the first step with unfilled fields
+    this.stepTargets.some((step, index) => {
+      const inputFields = step.querySelectorAll('input, select, textarea'); // Get all input fields in the step
+      const isStepFilled = Array.from(inputFields).every(input => {
+        return urlParams.has(input.name) && urlParams.get(input.name) === input.value;
+      });
+
+      if (!isStepFilled) {
+        firstUnfilledStepIndex = index; // Update the index of the first unfilled step
+        return true; // Stop the loop
+      }
+      return false;
+    });
+
+    this.showStep(firstUnfilledStepIndex); // Show the first unfilled step
+  }
+
 
   attachKeydownListeners() {
     const currentStep = this.stepTargets.find(el => el.classList.contains("active"));
@@ -174,106 +271,21 @@ export default class extends Controller {
     return stepConfig && stepConfig.is_review_step;
   }
 
+  // Helper method to determine if a step is prefilled
+  isStepPrefilled(stepIndex) {
+    const step = this.stepTargets[stepIndex];
+    if (!step) return false;
 
-  // /**
-  //  * Populates the review step with collected data from previous steps.
-  //  */
-  // populateReviewStep() {
-  //   const reviewContainer = document.getElementById('review-step');
-  //   reviewContainer.innerHTML = ''; // Clear existing content
+    const inputFields = step.querySelectorAll('input, select, textarea');
+    
+    // If there are no input fields, the step should not be considered as prefilled.
+    if (inputFields.length === 0) {
+      return false;
+    }
 
-  //   // Iterate over the stored form data
-  //   for (const [step, data] of Object.entries(this.formDataForReview)) {
-  //     // Create a section for each step
-  //     const section = document.createElement('div');
-  //     section.classList.add('mb-4', 'p-4', 'border', 'border-gray-300', 'rounded');
-
-  //     // Add a title for the step
-  //     const title = document.createElement('h3');
-  //     title.classList.add('font-bold', 'text-lg', 'mb-2');
-  //     title.textContent = `Step ${step}:`;
-  //     section.appendChild(title);
-
-  //     // List the data entries
-  //     const list = document.createElement('ul');
-  //     for (const [key, value] of Object.entries(data)) {
-  //       const listItem = document.createElement('li');
-  //       listItem.classList.add('mb-1');
-  //       listItem.textContent = `${key}: ${value}`;
-  //       list.appendChild(listItem);
-  //     }
-
-  //     section.appendChild(list);
-  //     reviewContainer.appendChild(section);
-  //   }
-
-  //   // Make the review step visible
-  //   reviewContainer.classList.remove('hidden');
-  // }
-  /**
- * Populates the review step with collected data from previous steps.
- */
-  // populateReviewStep() {
-  //   const reviewContainer = document.getElementById('review-step');
-  //   reviewContainer.innerHTML = ''; // Clear existing content
-
-  //   // Iterate over the form configuration steps
-  //   this.formConfigValue.steps.forEach((step, stepIndex) => {
-  //     if (!step.is_review_step) {
-  //       const stepData = this.formDataForReview[`step${stepIndex}`];
-
-  //       // Create a section for each step
-  //       const section = document.createElement('div');
-  //       section.classList.add('mb-6', 'p-4', 'border', 'border-gray-300', 'rounded-lg');
-
-  //       // Add a title for the step
-  //       const title = document.createElement('h3');
-  //       title.classList.add('text-xl', 'font-semibold', 'mb-4');
-  //       title.textContent = step.title;
-  //       section.appendChild(title);
-
-  //       // Create fields based on step configuration
-  //       step.sections.forEach(sectionConfig => {
-  //         sectionConfig.fields.forEach(fieldConfig => {
-  //           const fieldValue = stepData[fieldConfig.name];
-  //           section.appendChild(this.createFieldElement(fieldConfig, fieldValue));
-  //         });
-  //       });
-
-  //       reviewContainer.appendChild(section);
-  //     }
-  //   });
-
-  //   // Make the review step visible
-  //   reviewContainer.classList.remove('hidden');
-  // }
-
-  // /**
-  //  * Creates a form field element with Tailwind styling.
-  //  * @param {Object} fieldConfig - The configuration object for the field.
-  //  * @param {string} value - The value to populate in the field.
-  //  * @returns {HTMLElement} The created form field element.
-  //  */
-  // createFieldElement(fieldConfig, value) {
-  //   const fieldContainer = document.createElement('div');
-  //   fieldContainer.classList.add('mb-4');
-
-  //   const label = document.createElement('label');
-  //   label.classList.add('block', 'text-sm', 'font-medium', 'text-gray-700');
-  //   label.textContent = fieldConfig.label;
-  //   fieldContainer.appendChild(label);
-
-  //   const input = document.createElement('input');
-  //   input.classList.add('mt-1', 'block', 'w-full', 'rounded-md', 'border-gray-300', 'shadow-sm', 'focus:border-indigo-300', 'focus:ring', 'focus:ring-indigo-200', 'focus:ring-opacity-50');
-  //   input.setAttribute('type', fieldConfig.type || 'text');
-  //   input.setAttribute('name', fieldConfig.name);
-  //   input.setAttribute('value', value);
-  //   input.setAttribute('disabled', true); // Disable editing in review step
-  //   fieldContainer.appendChild(input);
-
-  //   return fieldContainer;
-  // }
-
+    // If there are input fields, check if all are prefilled.
+    return Array.from(inputFields).every(input => input.value.trim() !== '');
+  }
 
   /**
    * Handles the action to move to the next step in the multi-step form.
@@ -322,18 +334,11 @@ export default class extends Controller {
   }
 
 
-  saveStepData(stepIndex) {
-    const formData = new FormData(this.element);
-    formData.append('current_step', stepIndex);
-    formData.append('session_id', this.sessionIdValue);
-    this.saveToFormResults(formData);
-  }
-
-  /**
+   /**
    * Handles the action to move to the previous step in the multi-step form.
    * It finds and shows the previous valid step based on the form's conditions.
    */
-  previous() {
+   previous() {
     event.preventDefault();
 
     // Find the index of the currently active step
@@ -344,6 +349,10 @@ export default class extends Controller {
       // Find the index of the previous valid step
       let previousIndex = this.findPreviousValidStepIndex(currentIndex - 1);
 
+      // Skip prefilled steps if configured
+      while (this.formConfigValue.skipStepWithPrefilledParams && this.isStepPrefilled(previousIndex) && previousIndex > 0) {
+        previousIndex = this.findPreviousValidStepIndex(previousIndex - 1);
+      }
       // If a valid previous step is found, show it
       if (previousIndex !== -1) {
         // Update the progress bar to reflect the progress up to the previous step
@@ -354,6 +363,15 @@ export default class extends Controller {
       }
     }
   }
+
+
+  saveStepData(stepIndex) {
+    const formData = new FormData(this.element);
+    formData.append('current_step', stepIndex);
+    formData.append('session_id', this.sessionIdValue);
+    this.saveToFormResults(formData);
+  }
+
 
   /**
    * Finds the index of the previous valid step based on the current form data and step conditions.
@@ -381,8 +399,26 @@ export default class extends Controller {
     return -1;
   }
 
+  // hasRecaptcha(stepElement) {
+  //   return stepElement.querySelector('.g-recaptcha') != null;
+  // }
+  
+  // validateRecaptcha() {
+  //   return grecaptcha.getResponse().length !== 0;
+  // }
+  
+  // getRecaptchaErrorMessage() {
+  //   return this.recaptchaErrorMessagesValue[this.currentLocaleValue]
+  // }
 
   async validateStep(stepElement, stepConfig) {
+    //  // Special handling for reCAPTCHA
+    // if (this.hasRecaptcha(stepElement) && !this.validateRecaptcha()) {
+    //   // Add an error for reCAPTCHA
+    //   const recaptchaError = { recaptcha: [this.getRecaptchaErrorMessage()] };
+    //   this.displayErrors(stepElement, recaptchaError);
+    //   return false;
+    // }
     const formValues = this.extractFieldValues(stepElement);
     const stepValidations = this.extractStepValidations(stepElement);
   
@@ -538,7 +574,14 @@ export default class extends Controller {
     const formValues = Object.fromEntries(formData.entries());
   
     // Performing validation for all form fields
-    const errors = validate(formValues, this.validationsValue, { fullMessages: false });
+    let errors = validate(formValues, this.validationsValue, { fullMessages: false });
+    
+    // Check if reCAPTCHA is present and validate it
+    // if (this.hasRecaptcha(this.element) && !this.validateRecaptcha()) {
+    //   const recaptchaError = { recaptcha: [this.getRecaptchaErrorMessage()] };
+    //   errors = { ...errors, ...recaptchaError };
+    // }
+
     this.displayErrors(this.element, errors);
   
     // Update UI based on validation results
@@ -608,52 +651,54 @@ export default class extends Controller {
     });
   }
 
-     // Method to display validation errors
+  // Method to display validation errors
   displayErrors(element, errors) {
     // Clear previous errors
     element.querySelectorAll('.error-message').forEach(el => el.remove());
     element.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+
     // Display new errors, if any
     if (errors) {
-      // Iterate over each field with validation errors
       Object.keys(errors).forEach(key => {
-        // Find the input element in the form that has the validation error
-        // 'key' corresponds to the 'name' attribute of the input element
-        const inputElement = element.querySelector(`[name="${key}"]`);
-
-        // Get the parent container of the input element. This is where
-        // we will append the error message. Typically, this is a div or a form group.
-        const parentDiv = inputElement.parentElement;
-
-        // Create a new div element to display the error message
-        const errorMessage = document.createElement('div');
-
-        // Add a class to the error message div for styling purposes
-        errorMessage.classList.add('error-message');
-
-        // Set the text content of the error message div.
-        // 'errors[key]' is an array of error messages for the field.
-        // We join them with a comma in case there are multiple error messages for the same field.
-        // map other error[key] and retrieve english version
-
-        errorMessage.textContent = errors[key].map(errorKey => 
-          errorKey[this.currentLocaleValue] || errorKey
-        ).join(', ');
-
-        // Append the error message div to the parent container of the input element
-        parentDiv.appendChild(errorMessage);
-
-        // Add an 'error' class to the input element for styling purposes.
-        // This could be used to change the border color, background, etc., to indicate an error.
-        inputElement.classList.add('error');
+        // if (key === 'recaptcha') {
+        //   // Special handling for reCAPTCHA errors
+        //   this.displayRecaptchaError(errors[key]);
+        // } else {
+          // Handling for regular input fields
+          const inputElement = element.querySelector(`[name="${key}"]`);
+          if (inputElement) {
+            const parentDiv = inputElement.parentElement;
+            const errorMessage = this.createErrorMessage(errors[key]);
+            parentDiv.appendChild(errorMessage);
+            inputElement.classList.add('error');
+          }
+        // }
       });
     }
   }
+
+  createErrorMessage(errorMessages) {
+    const errorMessage = document.createElement('div');
+    errorMessage.classList.add('error-message');
+    errorMessage.textContent = errorMessages.map(errorKey => 
+      errorKey[this.currentLocaleValue] || errorKey
+    ).join(', ');
+    return errorMessage;
+  }
+
+  // displayRecaptchaError(errorMessages) {
+  //   const recaptchaElement = this.element.querySelector('.g-recaptcha');
+  //   if (recaptchaElement) {
+  //     const errorMessage = this.createErrorMessage(errorMessages);
+  //     recaptchaElement.after(errorMessage); // Place error message after the reCAPTCHA widget
+  //     recaptchaElement.classList.add('error');
+  //   }
+  // }
+
   getStepConfig(index) {
     const stepConfig = this.formConfigValue.steps[index];
     return stepConfig || {};
   }
-
 
   updateNavigation(activeIndex) {
     const navLinks = document.querySelectorAll('nav[aria-label="Progress"] a');
@@ -670,28 +715,34 @@ export default class extends Controller {
     });
   }
 
- /**
- * Finds the index of the next valid step based on the current form data and step conditions.
- * @param {number} startIndex - The index from which to start checking for the next valid step.
- * @returns {number} The index of the next valid step, or -1 if no valid step is found.
- */
+  /**
+   * Finds the index of the next valid step based on the current form data and step conditions.
+   * If configured, it also checks whether prefilled steps are valid and skips them if they are.
+   * 
+   * @param {number} startIndex - The index from which to start checking for the next valid step.
+   * @returns {number} The index of the next valid step, or -1 if no valid step is found.
+   */
   findNextValidStepIndex(startIndex) {
-    // Extract the current form data into an object
     const formData = new FormData(this.element);
     const formValues = Object.fromEntries(formData.entries());
 
-    let currentStepConfig = this.getStepConfig(startIndex);
-    if ((this.stepTargets.length == startIndex) && currentStepConfig.is_review_step) {
-      return startIndex;
-    }
-    // Iterate through the steps starting from the given startIndex
     for (let i = startIndex; i < this.stepTargets.length; i++) {
-      // Retrieve the configuration for the current step
       let stepConfig = this.getStepConfig(i);
 
       // Evaluate the condition for the current step, if any
       if (this.evaluateCondition(stepConfig.conditions, formValues)) {
-        // If the condition is met (or if there is no condition), return the current index
+        // If skipping prefilled steps is enabled, check the validity of the step
+        if (this.formConfigValue.skipStepWithPrefilledParams && this.isStepPrefilled(i)) {
+          const stepValidations = this.extractStepValidations(this.stepTargets[i]);
+          const errors = validate(formValues, stepValidations, { fullMessages: false });
+          // If there are validation errors, this step should not be skipped
+          if (errors) return i;
+
+          // Continue to the next iteration if the step is prefilled and valid
+          continue;
+        }
+
+        // Return the index of the first step that either isn't prefilled or is invalid
         return i;
       }
     }
@@ -699,6 +750,7 @@ export default class extends Controller {
     // If no valid next step is found, return -1
     return -1;
   }
+
 
   /**
  * Evaluates the condition for a form step based on the current form data.
