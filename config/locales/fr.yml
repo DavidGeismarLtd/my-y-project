@@ -1114,12 +1114,7 @@ fr:
           <h3>Étape 2 : Visionnez la Vidéo d'Introduction</h3>
           <p>Nous avons préparé une vidéo pour vous guider dans vos premiers pas avec Yunoo. Elle vous expliquera comment configurer efficacement votre boutique en ligne.</p>
           <div>
-            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
-            </a>
-            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
-            </a>
+            <iframe width="640" height="400" src="https://www.loom.com/embed/f887bf88c1d44c6bad03aeca67691248?sid=a2672053-b630-4f53-b3ee-470aaffa44af" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
           </div>
           <!-- Reste du contenu de l'étape 2 -->
 
