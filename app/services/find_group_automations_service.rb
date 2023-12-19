@@ -11,9 +11,11 @@ class FindGroupAutomationsService < ApplicationService
   def call
     case account.lms_type
     when 'three_sixty_learning'
-      [products.map(&:three_sixty_learning_groups).flatten + organization&.groups].flatten.compact.uniq
+      groups = organization&.groups || []
+      products.map(&:three_sixty_learning_groups).flatten + groups
     when 'rise_up'
-      [products.map(&:rise_up_groups).flatten.uniq + organization&.groups].flatten.compact.uniq
-    end
+      groups = organization&.groups || []
+      products.map(&:rise_up_groups).flatten.uniq + groups
+    end.compact.uniq
   end
 end
