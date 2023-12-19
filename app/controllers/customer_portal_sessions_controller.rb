@@ -34,14 +34,14 @@ class CustomerPortalSessionsController < ApplicationController
       return current_user.organization.stripe_live_customer_id
     end
 
-    current_user.stripe_live_customer_id
-    return current_user.stripe_live_customer_id
+    return current_user.stripe_live_customer_id if current_user.stripe_live_customer_id
 
-    if current_user.organization && current_user.organization.stripe_test_customer_id
+    if current_user.respond_to?(:organization) && (current_user.organization && current_user.organization.stripe_test_customer_id)
       return current_user.organization.stripe_test_customer_id
     end
 
-    current_user.stripe_test_customer_id
+    return unless current_user.stripe_test_customer_id
+
     current_user.stripe_test_customer_id
   end
 end
