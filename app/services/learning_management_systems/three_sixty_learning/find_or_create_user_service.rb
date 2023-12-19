@@ -24,6 +24,7 @@ module LearningManagementSystems
 
       def find_or_create_user_on_three_sixty
         find_user_on_three_sixty
+        add_user_to_groups
       rescue Learning360::ApiResponseError => e
         raise e unless e.message == 'user_not_found'
 

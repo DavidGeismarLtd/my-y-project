@@ -500,7 +500,7 @@ export default class extends Controller {
 
     // Find the spinner and checkmark elements related to this field
     // They are now direct siblings of the input field
-    const spinner = field.parentElement.nextElementSibling; // Assuming spinner is right after the input
+    const spinner = field.parentElement.nextElementSibling; // Assuming spinner is right after the inputElement
     const checkmark = spinner.nextElementSibling; // Assuming checkmark is right after the spinner
 
 

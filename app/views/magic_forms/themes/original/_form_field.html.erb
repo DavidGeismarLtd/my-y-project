@@ -82,6 +82,8 @@
         <%= form.range_field(field_name, value: default_value, class: css_class, required: required) %>
       <% when 'color' %>
         <%= form.color_field(field_name, value: default_value, class: css_class, required: required) %>
+      <% when 'domain' %>
+          <%= render 'magic_forms/themes/original/fields/domain', field_config:, field_name:, form:, default_value:, css_class:, required:, error: %>
       <% when 'recaptcha' %>
         <%= form.hidden_field("_recaptcha") %>
         <div class="g-recaptcha" data-sitekey="<%= ENV.fetch('RECAPTCHA_SITE_KEY') %>"></div>

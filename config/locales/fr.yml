@@ -1,4 +1,6 @@
 fr:
+  magic_forms:
+    domain: Votre compte sera déployé sur
   stripe:
     connected_accounts:
       registration_completed: "Votre compte stripe a été connecté à votre plateforme Yunoo avec succès."

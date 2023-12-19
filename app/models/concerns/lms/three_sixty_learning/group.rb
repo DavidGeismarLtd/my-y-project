@@ -25,7 +25,7 @@ module Lms
           return unless groups
 
           groups.each_with_object({}).with_index do |(group, hash), index|
-            index += 1
+            # index += 1
             hash[index.to_s] = group._id
           end
         end

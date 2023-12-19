@@ -1,4 +1,6 @@
 en:
+  magic_forms:
+    domain: Your account will be deployed on
   stripe:
     connected_accounts:
       registration_completed: Your stripe account was successfully created
