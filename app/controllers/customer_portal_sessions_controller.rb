@@ -30,7 +30,7 @@ class CustomerPortalSessionsController < ApplicationController
   end
 
   def stripe_customer_id
-    if current_user.organization && current_user.organization.stripe_live_customer_id
+    if current_user.respond_to?(:organization) && (current_user.organization && current_user.organization.stripe_live_customer_id)
       return current_user.organization.stripe_live_customer_id
     end
 

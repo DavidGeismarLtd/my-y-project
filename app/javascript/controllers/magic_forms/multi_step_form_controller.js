@@ -36,67 +36,90 @@ export default class extends Controller {
   }
 
   initialize() {
+    // Set initial values from URL parameters if configured
     if (this.formConfigValue.initialValuesFromParams) {
-      this.setInitialValuesFromParams(); // Set initial values based on URL parameters
+        this.setInitialValuesFromParams(); // Set initial values based on URL parameters
     }
 
     // Hide all steps initially, except the first one
     this.hideAllSteps();
-    // Check for the first step with an error or the first step that requires action
-    let stepToShow = this.findFirstErrorStepIndex();
-    if (stepToShow === -1 && this.formConfigValue.skipStepWithPrefilledParams) {
-      stepToShow = this.findFirstStepRequiringAction();
-    }
-    
-    // Default to the first step if no other conditions are met
-    stepToShow = stepToShow !== -1 ? stepToShow : 0;
-    this.showStep(stepToShow);
 
-    this.updateNavigation(stepToShow);
-    if (this.progressBarIndicatorValue) {
-      this.updateProgressBar(stepToShow);
-    }
-    // Attach keydown event listener to each input field in the current step
-    this.attachKeydownListeners();
+    // Using an Immediately Invoked Function Expression (IIFE) to handle asynchronous logic within initialize
+    // An IIFE is a function that runs as soon as it is defined. It is a design pattern also known as a Self-Executing Anonymous Function
+    // Here, it's used to manage asynchronous operations while keeping the initialize method itself synchronous
+    (async () => {
+        // Check for the first step with an error. If found, this step should be shown first
+        let stepToShow = this.findFirstErrorStepIndex();
+
+        // If no error steps and configuration allows, find the first step requiring user action (not prefilled or invalid)
+        if (stepToShow === -1 && this.formConfigValue.skipStepWithPrefilledParams) {
+            // Await the async function to find the first step that requires action
+            stepToShow = await this.findFirstStepRequiringAction();
+        }
+
+        // Default to the first step if no other conditions are met
+        stepToShow = stepToShow !== -1 ? stepToShow : 0;
+
+        // Show the determined step
+        this.showStep(stepToShow);
+
+        // Update navigation and progress bar according to the shown step
+        this.updateNavigation(stepToShow);
+        if (this.progressBarIndicatorValue) {
+            this.updateProgressBar(stepToShow);
+        }
+
+        // Attach keydown event listeners to input fields in the current step for user interaction
+        this.attachKeydownListeners();
+    })();
   }
 
+
   /**
-   * Finds the first step that requires user action in the multi-step form.
+   * Asynchronously finds the first step that requires user action in the multi-step form.
    * 
-   * A step requires action if it meets one of the following criteria:
+   * A step requires action if:
    * 1. It is not prefilled with valid data.
-   * 2. It is prefilled, but the prefilled data does not pass validation.
+   * 2. It is prefilled, but the prefilled data does not pass validation (sync or async).
    *
-   * @returns {number} The index of the first step requiring action, or -1 if all steps are valid and prefilled.
+   * @returns {Promise<number>} A promise that resolves to the index of the first step requiring action, 
+   *                            or -1 if all steps are valid and prefilled.
    */
-  findFirstStepRequiringAction() {
-    // Create an object containing the current form values.
+  async findFirstStepRequiringAction() {
+    // Extract the current form data into an object.
     const formData = new FormData(this.element);
     const formValues = Object.fromEntries(formData.entries());
 
-    // Iterate through each step in the form.
+    // Iterate through each step in the form to check for required actions.
     for (let i = 0; i < this.stepTargets.length; i++) {
-      // Check if the current step is prefilled.
+      // Check if the current step is prefilled by comparing form values with URL parameters.
       if (!this.isStepPrefilled(i)) {
-        // If the step is not prefilled, it requires action. Return its index.
+        // If the step is not prefilled, it requires action, hence return its index.
         return i;
       }
 
-      // If the step is prefilled, check if it is valid.
+      // Retrieve the current step element from the form.
+      const stepElement = this.stepTargets[i];
       // Extract the validation rules for the current step.
-      const stepValidations = this.extractStepValidations(this.stepTargets[i]);
-      // Validate the prefilled data against these rules.
-      const errors = validate(formValues, stepValidations, { fullMessages: false });
+      const stepValidations = this.extractStepValidations(stepElement);
 
-      // If there are validation errors, the prefilled data is invalid.
-      if (errors) {
-        // Return the index of the step as it requires action.
+      // Perform synchronous (immediate) validation first.
+      const syncErrors = this.performSyncValidation(formValues, stepValidations);
+      // If there are any synchronous validation errors, return the step index.
+      if (syncErrors) {
+        return i;
+      }
+
+      // If no sync errors, perform async validation which may involve server-side checks.
+      const asyncErrors = await this.performAsyncValidation(stepElement);
+      debugger
+      // If asynchronous validation results in errors, return the step index.
+      if (Object.keys(asyncErrors).length > 0) {
         return i;
       }
     }
 
-    // If all steps are either not prefilled or validly prefilled, return -1.
-    // This indicates that no step requires immediate action.
+    // If all steps are valid and prefilled, return -1 indicating no action required.
     return -1;
   }
 
@@ -271,21 +294,38 @@ export default class extends Controller {
     return stepConfig && stepConfig.is_review_step;
   }
 
-  // Helper method to determine if a step is prefilled
+  /**
+   * Determines if a step in the multi-step form is prefilled based on URL parameters.
+   * A step is considered prefilled if all of its input fields (if any) match the corresponding URL parameters.
+   *
+   * @param {number} stepIndex - The index of the step to check.
+   * @returns {boolean} True if the step is prefilled, false otherwise.
+   */
   isStepPrefilled(stepIndex) {
+    // Retrieve the step element from the list of steps using the provided index.
     const step = this.stepTargets[stepIndex];
+    // If the step element is not found, return false as it cannot be prefilled.
     if (!step) return false;
 
+    // Select all input fields within the step, including text fields, select dropdowns, and textareas.
     const inputFields = step.querySelectorAll('input, select, textarea');
-    
-    // If there are no input fields, the step should not be considered as prefilled.
+    // If there are no input fields in the step, it is not considered prefilled.
     if (inputFields.length === 0) {
       return false;
     }
 
-    // If there are input fields, check if all are prefilled.
-    return Array.from(inputFields).every(input => input.value.trim() !== '');
+    // Parse the URL parameters from the current page's URL.
+    const urlParams = new URLSearchParams(window.location.search);
+
+    // Check if each input field in the step has a corresponding URL parameter with a matching value.
+    // The method 'every' ensures that all fields must meet this condition for the step to be considered prefilled.
+    return Array.from(inputFields).every(input => {
+      const paramName = input.name; // Get the name attribute of the input field.
+      // Check if a URL parameter with the same name exists and if its value matches the input field's value.
+      return urlParams.has(paramName) && urlParams.get(paramName) === input.value.trim();
+    });
   }
+
 
   /**
    * Handles the action to move to the next step in the multi-step form.
@@ -311,8 +351,8 @@ export default class extends Controller {
         this.saveStepData(currentIndex);
       }
 
-      // Find the index of the next valid step based on conditions
-      let nextIndex = this.findNextValidStepIndex(currentIndex + 1);
+      // Asynchronously find the index of the next valid step based on conditions
+      let nextIndex = await this.findNextActionableStepIndex(currentIndex + 1);
 
       // Check if a valid next step is found
       if (nextIndex !== -1) {
@@ -349,6 +389,7 @@ export default class extends Controller {
       // Find the index of the previous valid step
       let previousIndex = this.findPreviousValidStepIndex(currentIndex - 1);
 
+      debugger
       // Skip prefilled steps if configured
       while (this.formConfigValue.skipStepWithPrefilledParams && this.isStepPrefilled(previousIndex) && previousIndex > 0) {
         previousIndex = this.findPreviousValidStepIndex(previousIndex - 1);
@@ -716,13 +757,14 @@ export default class extends Controller {
   }
 
   /**
-   * Finds the index of the next valid step based on the current form data and step conditions.
-   * If configured, it also checks whether prefilled steps are valid and skips them if they are.
-   * 
-   * @param {number} startIndex - The index from which to start checking for the next valid step.
-   * @returns {number} The index of the next valid step, or -1 if no valid step is found.
+   * Asynchronously finds the index of the next actionable step based on the current form data, step conditions,
+   * and including asynchronous validations if configured. This includes steps that are not prefilled or 
+   * prefilled but invalid.
+   *
+   * @param {number} startIndex - The index from which to start checking for the next actionable step.
+   * @returns {Promise<number>} A promise that resolves to the index of the next actionable step, or -1 if all steps are valid and prefilled.
    */
-  findNextValidStepIndex(startIndex) {
+  async findNextActionableStepIndex(startIndex) {
     const formData = new FormData(this.element);
     const formValues = Object.fromEntries(formData.entries());
 
@@ -734,9 +776,17 @@ export default class extends Controller {
         // If skipping prefilled steps is enabled, check the validity of the step
         if (this.formConfigValue.skipStepWithPrefilledParams && this.isStepPrefilled(i)) {
           const stepValidations = this.extractStepValidations(this.stepTargets[i]);
-          const errors = validate(formValues, stepValidations, { fullMessages: false });
-          // If there are validation errors, this step should not be skipped
-          if (errors) return i;
+          const syncErrors = validate(formValues, stepValidations, { fullMessages: false });
+          const asyncErrors = await this.performAsyncValidation(this.stepTargets[i]);
+
+          // Combine synchronous and asynchronous errors
+          const combinedErrors = { ...syncErrors, ...asyncErrors };
+
+          // If there are any validation errors (sync or async), this step should not be skipped
+          if (Object.keys(combinedErrors).length > 0) {
+            this.displayErrors(this.stepTargets[i], combinedErrors);
+            return i;
+          }
 
           // Continue to the next iteration if the step is prefilled and valid
           continue;
@@ -747,9 +797,11 @@ export default class extends Controller {
       }
     }
 
-    // If no valid next step is found, return -1
+    // If no actionable next step is found, return -1
     return -1;
   }
+
+
 
 
   /**
