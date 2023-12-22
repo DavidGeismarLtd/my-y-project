@@ -25,7 +25,7 @@ as defined by the routes in the `admin/` namespace
 <nav class="navigation" role="navigation">
   <%= link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
   <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <% if current_tenant.demo? || (current_tenant.self_register && current_tenant.registrations.empty?) && current_tenant.has_lms? %>
+  <% if (current_tenant.demo?  && current_tenant.has_lms?) || (current_tenant.self_register && current_tenant.registrations.empty?) && current_tenant.has_lms? %>
     <%= link_to(
         t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
         admin_import_from_lms_path,

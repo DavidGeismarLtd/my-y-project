@@ -1,0 +1,45 @@
+# == Schema Information
+#
+# Table name: yunoo_paths
+#
+#  id          :bigint           not null, primary key
+#  description :text
+#  name        :string
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#  account_id  :bigint           not null
+#
+# Indexes
+#
+#  index_yunoo_paths_on_account_id  (account_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+module Yunoo
+  class Path < ApplicationRecord
+    DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
+    has_one_attached :image_cover, dependent: :detach
+
+    self.table_name = 'yunoo_paths'
+    include Tenantable
+
+    has_many :paths_steps, lambda {
+                             order(position: :asc)
+                           }, dependent: :destroy, class_name: 'Yunoo::PathsStep', foreign_key: 'yunoo_path_id'
+    has_many :courses, through: :paths_steps, source: :step, source_type: 'Yunoo::Course'
+
+    translates :name, type: :string
+    translates :description, type: :text
+
+    def image_cover_url_with_fallbacks(options = {})
+      if image_cover.attached?
+        return ActionController::Base.helpers.cl_image_path(image_cover.key,
+                                                            options.merge!(secure: true))
+      end
+
+      Product::DEFAULT_IMG_COVER
+    end
+  end
+end

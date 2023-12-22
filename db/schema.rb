@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -426,10 +426,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
     t.string "stripe_invoice_id"
     t.string "billable_type"
     t.bigint "billable_id"
+    t.bigint "subscription_id"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
+    t.index ["subscription_id"], name: "index_invoices_on_subscription_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
@@ -828,6 +830,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
     t.boolean "quote_request", default: false
     t.boolean "allow_registration_request", default: false, null: false
     t.boolean "allow_online_payment", default: false
+    t.string "kumullus_link"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1438,6 +1441,40 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  create_table "yunoo_courses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.text "description"
+    t.string "video_url"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_yunoo_courses_on_account_id"
+  end
+
+  create_table "yunoo_paths", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_yunoo_paths_on_account_id"
+  end
+
+  create_table "yunoo_paths_steps", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.text "description"
+    t.integer "position"
+    t.bigint "yunoo_path_id", null: false
+    t.string "step_type"
+    t.bigint "step_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_yunoo_paths_steps_on_account_id"
+    t.index ["step_type", "step_id"], name: "index_yunoo_paths_steps_on_step"
+    t.index ["yunoo_path_id"], name: "index_yunoo_paths_steps_on_yunoo_path_id"
+  end
+
   add_foreign_key "access_histories", "accounts"
   add_foreign_key "access_histories", "forced_revocation_links"
   add_foreign_key "access_histories", "registrations"
@@ -1479,6 +1516,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "quotes"
+  add_foreign_key "invoices", "subscriptions"
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
@@ -1570,4 +1608,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_16_205436) do
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
+  add_foreign_key "yunoo_courses", "accounts"
+  add_foreign_key "yunoo_paths", "accounts"
+  add_foreign_key "yunoo_paths_steps", "accounts"
+  add_foreign_key "yunoo_paths_steps", "yunoo_paths"
 end

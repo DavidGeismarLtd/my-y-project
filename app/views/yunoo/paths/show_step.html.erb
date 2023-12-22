@@ -1,0 +1,27 @@
+<!-- app/views/yunoo/paths/show_step.html.erb -->
+<div class="container px-4 sm:px-6 lg:px-8 py-12 h-screen">
+  <% if @current_step.step_type == 'Yunoo::Course' %>
+    <% course = @current_step.step %>
+    <div class="text-center">
+      <h2 class="text-3xl font-bold text-gray-800"><%= course.name %></h2>
+      <p class="mt-4 text-lg text-gray-600"><%= course.description %></p>
+    </div>
+
+    <div class="mt-6 h-full w-full">
+      <% if course.embeddable_url.present? %>
+        <iframe class="w-full h-full" src="<%= course.embeddable_url %>" frameborder="0" allowfullscreen></iframe>
+      <% else %>
+        <p class="text-gray-500">No video available</p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="mt-8 flex justify-between">
+    <%= link_to 'Previous', yunoo_path_step_path(@path, @prev_step), class: 'inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50' if @prev_step %>
+    <% if @next_step %>
+      <%= link_to 'Next', yunoo_path_step_path(@path, @next_step), class: 'inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50' %>
+    <% else %>
+      <%= link_to 'Finish', finish_yunoo_path_path(@path), class: 'inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50' %>
+    <% end %>
+  </div>
+</div>

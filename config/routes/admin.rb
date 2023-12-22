@@ -1,4 +1,9 @@
 namespace :admin do
+  namespace :yunoo do
+    resources :paths
+    resources :courses
+    resources :paths_steps
+  end
   # design and configs
   resources :global_configs, except: [:create, :new, :destroy]
   resources :app_styles, except: [:create, :new, :destroy]
