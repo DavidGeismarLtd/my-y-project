@@ -1,4 +1,25 @@
 fr:
+  yunoo_lms:
+    navbar:
+      course_shop: Retour à la boutique
+      courses: Vos cours
+  paths:
+    index:
+      view_path: Accéder
+      title: Voici les chemins auxquels vous avez accès
+    show:
+      table_of_content: Table des matières
+      start_course: Commencer
+    show_step:
+      table_of_content: Table des matières
+      previous: "Précédent"
+      next: "Suivant"
+      finish: "Terminer 🎉"
+      no_video: "Aucune vidéo disponible"
+    finish:
+      title: Votre course est terminé
+      subtitle: Bravo, vous êtes allé au bout du cours
+      link: Trouver un nouveau cours
   magic_forms:
     domain: Votre compte sera déployé sur
   stripe:
@@ -49,6 +70,7 @@ fr:
     moodle: Moodle
     three_sixty_learning: "360Learning"
     rise_up: "Riseup"
+    yunoo: Yunoo
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
@@ -483,6 +505,17 @@ fr:
       content: Réponse
     collaborator:
       email: Email
+    yunoo/path:
+      identifer: Identifiant
+      name: Titre
+      description: Description
+      image_cover: Image de couverture
+      courses: Modules
+    yunoo/course:
+      identifier: Identifiant
+      yunoo_title: Titre
+      description: Description
+      embeddable_url: URL de resource embedd
     three_sixty_learning/step:
       yunoo_title: Titre
       lms_id: LMS Id
@@ -877,6 +910,12 @@ fr:
       three_sixty_learning/course:
         one: Module
         other: Modules
+      yunoo/course:
+        one: Module
+        other: Modules
+      yunoo/path:
+        one: Chemin
+        other: Chemins
       shop:
         one: Boutique
         other: Boutiques
@@ -1747,6 +1786,7 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    page_builder: CMS
     activate_stripe: Activer Stripe
     translatable_attributes:
       title: Attributs traductibles

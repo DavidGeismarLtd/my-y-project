@@ -4,6 +4,7 @@
 #
 #  id          :bigint           not null, primary key
 #  description :text
+#  identifier  :string
 #  name        :string
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
@@ -19,6 +20,8 @@
 #
 module Yunoo
   class Path < ApplicationRecord
+    include SkillsSupport
+    include IdentifierSupport
     DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
     has_one_attached :image_cover, dependent: :detach
 
@@ -28,10 +31,18 @@ module Yunoo
     has_many :paths_steps, lambda {
                              order(position: :asc)
                            }, dependent: :destroy, class_name: 'Yunoo::PathsStep', foreign_key: 'yunoo_path_id'
-    has_many :courses, through: :paths_steps, source: :step, source_type: 'Yunoo::Course'
+    has_many :courses, through: :paths_steps, source: :step, source_type: 'Yunoo::Course', class_name: 'Yunoo::Course'
 
     translates :name, type: :string
     translates :description, type: :text
+
+    def short_yunoo_title
+      name.truncate(69)
+    end
+
+    def total_steps
+      @total_steps ||= paths_steps.count
+    end
 
     def image_cover_url_with_fallbacks(options = {})
       if image_cover.attached?
@@ -40,6 +51,22 @@ module Yunoo
       end
 
       Product::DEFAULT_IMG_COVER
+    end
+
+    def visible_elements
+      courses
+    end
+
+    def preload_course_content_associations
+      {}
+    end
+
+    def sessionable?
+      false
+    end
+
+    def has_course_content?
+      true
     end
   end
 end

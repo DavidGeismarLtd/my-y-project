@@ -1,5 +1,11 @@
 ---
 de:
+  paths:
+    show_step:
+      previous: "Zurück"
+      next: "Weiter"
+      finish: "Fertig 🎉"
+      no_video: "Kein Video verfügbar"
   flash:
     forced_revocation_links:
       update:

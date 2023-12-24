@@ -1,12 +1,19 @@
 ---
 it:
+  paths:
+    show_step:
+      previous: "Precedente"
+      next: "Prossimo"
+      finish: "Finire 🎉"
+      no_video: "Nessun video disponibile"
+
   flash:
-  forced_revocation_links:
-    update:
-      revocation_complete: Grazie, le tue revocazioni sono state elaborate con successo, non devi fare più nulla.
-      revocation_incomplete: Grazie, le tue revocazioni sono state elaborate con successo, ma devi ancora effettuare %{count} revocazioni.
-      alert_empty: Non hai selezionato nessuna registrazione da revocare
-      alert_excess: Hai selezionato troppe registrazioni da revocare
+    forced_revocation_links:
+      update:
+        revocation_complete: Grazie, le tue revocazioni sono state elaborate con successo, non devi fare più nulla.
+        revocation_incomplete: Grazie, le tue revocazioni sono state elaborate con successo, ma devi ancora effettuare %{count} revocazioni.
+        alert_empty: Non hai selezionato nessuna registrazione da revocare
+        alert_excess: Hai selezionato troppe registrazioni da revocare
   languages:
     fr: 'Francese'
     en: 'Inglese'

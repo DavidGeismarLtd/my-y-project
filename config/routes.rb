@@ -86,7 +86,7 @@ Rails.application.routes.draw do
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
     namespace :yunoo do
-      resources :paths, only: [:show] do
+      resources :paths, only: [:show, :index] do
         member do
           get :finish
         end

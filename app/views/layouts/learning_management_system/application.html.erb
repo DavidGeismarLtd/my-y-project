@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render 'shared/google_tag_manager' %>
+
+    <meta charset="UTF-8">
+    <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
+    <meta name="description" content="<%= yield(:description).present? ?  yield(:description) : default_description %>"/>
+    <meta property="og:title" content="<%= yield(:og_title).present? ?  yield(:og_title) : default_title %>" />
+    <meta property="og:description" content="<%= yield(:og_description).present? ?  yield(:og_description) : default_description %>" />
+    <meta property="og:image" content="<%= yield(:og_image).present? ?  yield(:og_image) : default_image %>" />
+    <meta property="og:type" content="<%= yield(:og_type).present? ?  yield(:og_type) : default_og_type %>">
+    <meta property="og:locale" content="<%= I18n.locale %>">
+    
+    <%= yield(:alternate_links) %>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
+    
+    <%= render 'shared/favicon' %>
+    
+    <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%= stylesheet_pack_tag 'application' %>
+    <%= javascript_pack_tag 'application' %>
+    
+    <%= yield :head %>
+
+    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
+  </head>
+
+  <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>">
+    <%= render 'layouts/style_config' %>
+    
+    <% if hybrid_maglev_page? %>
+      <%= render 'shared/google_tag_manager_no_script' %>
+      <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
+    <% else %>
+      <%= render 'shared/google_tag_manager_no_script' %>
+      <% if ActsAsTenant.current_tenant.blocked %>
+        <%= I18n.t('views.free_trial_ended') %>
+      <% else %>
+        <div class='flex flex-col'>
+          <%= render 'shared/free_trial_ending_banner' if current_tenant.within_free_trial_period? %>
+          <%= render 'shared/demo_banner' if current_tenant.demo_status %>
+          <%= render "shared/yunoo_lms/navbar" %>
+
+          <%= render 'shared/flash', flash: flash %>
+          <%= yield %>
+          <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
+        </div>
+      <% end %>
+    <% end %>
+    <%= render "shared/zendesk_script" %>
+  </body>
+</html>

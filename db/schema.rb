@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_24_093919) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -426,12 +426,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
     t.string "stripe_invoice_id"
     t.string "billable_type"
     t.bigint "billable_id"
-    t.bigint "subscription_id"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
-    t.index ["subscription_id"], name: "index_invoices_on_subscription_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
@@ -830,7 +828,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
     t.boolean "quote_request", default: false
     t.boolean "allow_registration_request", default: false, null: false
     t.boolean "allow_online_payment", default: false
-    t.string "kumullus_link"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1448,6 +1445,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
     t.string "video_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "identifier"
+    t.integer "duration_in_minutes"
     t.index ["account_id"], name: "index_yunoo_courses_on_account_id"
   end
 
@@ -1457,6 +1456,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "identifier"
     t.index ["account_id"], name: "index_yunoo_paths_on_account_id"
   end
 
@@ -1516,7 +1516,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_21_164125) do
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "quotes"
-  add_foreign_key "invoices", "subscriptions"
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"

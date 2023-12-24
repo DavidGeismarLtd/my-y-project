@@ -22,6 +22,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item: Field::Polymorphic.with_options(
       export: false,
       classes: [
+        Yunoo::Path,
+        Yunoo::Course,
         ThreeSixtyLearning::Program,
         ThreeSixtyLearning::Group,
         ThreeSixtyLearning::Path,

@@ -73,6 +73,8 @@ class User < ApplicationRecord
   has_many :organizations_users
   has_many :organizations, through: :organizations_users
   has_many :registrations, dependent: :destroy
+  has_many :yunoo_paths, through: :registrations, source: :learning_item, source_type: 'Yunoo::Path',
+                         class_name: 'Yunoo::Path'
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
   has_many :quotes, dependent: :destroy
@@ -107,6 +109,14 @@ class User < ApplicationRecord
         user.email = data['email']
       end
     end
+  end
+
+  def has_access_to_learning_item?(learning_item)
+    Registration.find_by(
+      user: self,
+      learning_item:,
+      access_status: 'granted'
+    )
   end
 
   def has_access_to_product?(product)

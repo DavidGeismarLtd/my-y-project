@@ -17,6 +17,8 @@ class SingleSignOnController < ApplicationController
       current_tenant.three_sixty_learning_base_url
     when 'rise_up'
       current_tenant.rise_up_base_url
+    when 'yunoo'
+      yunoo_paths_path
     end
   end
 

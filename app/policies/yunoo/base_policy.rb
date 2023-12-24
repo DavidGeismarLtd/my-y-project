@@ -11,7 +11,7 @@ module Yunoo
       index?
     ].each do |method|
       define_method(method) do
-        super() && ActsAsTenant.current_tenant.lms_type_no_lms? && current_account_owner_or_manager?
+        super() && ActsAsTenant.current_tenant.lms_type_yunoo? && current_account_owner_or_manager?
       end
     end
   end

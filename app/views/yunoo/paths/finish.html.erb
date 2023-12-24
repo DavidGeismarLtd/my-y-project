@@ -2,8 +2,10 @@
 <div class="min-h-screen bg-gray-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-md w-full space-y-8">
     <div class="text-center">
-      <h1 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Path Completed</h1>
-      <p class="mt-2 text-base text-gray-600">Congratulations, you have completed the path!</p>
+      <div class="text-3xl">🎉</div>
+      <h1 class="mt-2 text-center text-3xl font-extrabold text-gray-900"><%= I18n.t("paths.finish.title") %></h1>
+      <p class="mt-2 text-base text-gray-600"><%= I18n.t("paths.finish.subtitle") %></p>
+      <%= link_to  I18n.t("paths.finish.link"), root_path %>
     </div>
   </div>
 </div>
