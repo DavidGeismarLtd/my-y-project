@@ -27,6 +27,7 @@ class ApplicationController < ActionController::Base
 
     if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
+    elsif resource.collaborator?
     else
       super
     end

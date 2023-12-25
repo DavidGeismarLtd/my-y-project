@@ -85,6 +85,7 @@ Rails.application.routes.draw do
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+    get "/learning-items", to: 'learning_items#index', as: :learning_items
     namespace :yunoo do
       resources :paths, only: [:show, :index] do
         member do

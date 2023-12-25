@@ -41,8 +41,8 @@ module Organizations
     def add_success(collaborator, learning_item)
       successes.push(
         OpenStruct.new(
-          collaborator: collaborator,
-          learning_item: learning_item
+          collaborator:,
+          learning_item:
         )
       )
     end
@@ -57,20 +57,20 @@ module Organizations
 
     def create_and_register_collaborator!(collaborator)
       CreateAndRegisterCollaboratorToLearningItemService.call(
-        organization: organization,
-        collaborator: collaborator,
-        product: product,
-        learning_item: learning_item,
-        locale: locale
+        organization:,
+        collaborator:,
+        product:,
+        learning_item:,
+        locale:
       )
     end
 
     def send_recap_email
       Organizations::RegisterCollaboratorsMailer.with(
-        organization_owner: organization_owner,
-        errors: errors,
-        successes: successes
-      ).recap.deliver
+        organization_owner:,
+        errors:,
+        successes:
+      ).recap.deliver_later
     end
   end
 end

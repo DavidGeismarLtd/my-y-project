@@ -259,8 +259,16 @@ class Registration < ApplicationRecord
       add_user_to_rise_up_training_path
     when 'Moodle::Group'
       add_user_to_moodle_group
+    when 'Yunoo::Path'
+      add_user_to_yunoo_path
       # INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item
     end
+  end
+
+  def add_user_to_yunoo_path
+    RegistrationMailer.with(
+      registration: self
+    ).notify_access_granted_to_yunoo_path.deliver_later
   end
 
   # TODO: store the result of this call in db for debug

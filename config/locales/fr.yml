@@ -1171,6 +1171,10 @@ fr:
 
           <p>Votre site de catalogue de formations est déjà en ligne et accessible à l'adresse suivante : <a href='%{site_url}'>%{site_url}</a></p>
           <p>Nous sommes impatients de vous accompagner dans le déploiement de votre catalogue de formations en ligne avec Yunoo.</p>
+      collaborator:
+        content_html: "<p>Vous avez été invité à rejoindre %{account_name} pour suivre un cours.</p>
+          <p>Vous allez bientot recevoir un email d'invitation au cours</p>
+          <p>Veuillez d'abord acceptez l'invitation et mettre à jour votre mot de passe %{accept_invitation_link}.</p>"
       administrator:
         content_html: "<p>Vous avez été invité à rejoindre %{account_name} en tant qu'administrateur.</p>
           <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>

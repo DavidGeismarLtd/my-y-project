@@ -41,7 +41,7 @@ module Organizations
     def add_success(learning_item_global_id)
       successes.push(
         OpenStruct.new(
-          collaborator: collaborator,
+          collaborator:,
           learning_item: GlobalID::Locator.locate(learning_item_global_id)
         )
       )
@@ -57,8 +57,8 @@ module Organizations
 
     def register_collaborator_to_learning_item(product_id, learning_item_global_id)
       CreateAndRegisterCollaboratorToLearningItemService.call(
-        organization: organization,
-        collaborator: collaborator,
+        organization:,
+        collaborator:,
         product: Product.find(product_id),
         learning_item: GlobalID::Locator.locate(learning_item_global_id)
       )
@@ -66,10 +66,10 @@ module Organizations
 
     def send_recap_email
       RegisterCollaboratorsMailer.with(
-        organization_owner: organization_owner,
-        errors: errors,
-        successes: successes
-      ).recap.deliver
+        organization_owner:,
+        errors:,
+        successes:
+      ).recap.deliver_later
     end
   end
 end

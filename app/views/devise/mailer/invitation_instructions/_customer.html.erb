@@ -3,11 +3,13 @@
         account_name: @resource.account.human_name
       ) %>
   <p><%= link_to(
-      I18n.t("mailers.invitation_instructions.accept_invitation"),
-      accept_invitation_url(
-        @resource,
-        host: @resource.account.domain,
-        subdomain: @resource.account.subdomain,
-        port: Rails.env.development? ? 3000 : nil,
-        invitation_token: @token)
+        I18n.t("mailers.invitation_instructions.accept_invitation"),
+        accept_invitation_url(
+          @resource,
+          host: @resource.account.domain,
+          subdomain: @resource.account.subdomain,
+          invitation_token: @token
+          locale: I18n.locale,
+          port: Rails.env.development? ? 3000 : nil,
+        )
       ) %> </p>

@@ -7,6 +7,7 @@ module Stripe
       :billing_detail,
       :account
     )
+
     def initialize(quote:)
       self.quote = quote
       self.billable = quote.billable
@@ -65,7 +66,7 @@ module Stripe
     private
 
     def send_quote_to_customer
-      QuoteMailer.with(quote: quote).send_quote.deliver_now
+      QuoteMailer.with(quote:).send_quote.deliver_later
     end
 
     def create_stripe_quote

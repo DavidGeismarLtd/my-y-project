@@ -40,6 +40,14 @@ module Yunoo
       name.truncate(69)
     end
 
+    def lms_access_url
+      Rails.application.routes.url_helpers.yunoo_path_path(I18n.locale, self)
+    end
+
+    def lms_name
+      name
+    end
+
     def total_steps
       @total_steps ||= paths_steps.count
     end

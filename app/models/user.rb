@@ -75,6 +75,17 @@ class User < ApplicationRecord
   has_many :registrations, dependent: :destroy
   has_many :yunoo_paths, through: :registrations, source: :learning_item, source_type: 'Yunoo::Path',
                          class_name: 'Yunoo::Path'
+  has_many :three_sixty_learning_path_sessions, through: :registrations, source: :learning_item, source_type: 'ThreeSixtyLearning::PathSession',
+                                                class_name: 'ThreeSixtyLearning::PathSession'
+  has_many :three_sixty_learning_sessions, through: :registrations, source: :learning_item, source_type: 'ThreeSixtyLearning::Session',
+                                           class_name: 'ThreeSixtyLearning::Session'
+  has_many :three_sixty_learning_groups, through: :registrations, source: :learning_item, source_type: 'ThreeSixtyLearning::Group',
+                                         class_name: 'ThreeSixtyLearning::Group'
+  has_many :rise_up_trainings, through: :registrations, source: :learning_item, source_type: 'RiseUp::Training',
+                               class_name: 'RiseUp::Training'
+  has_many :rise_up_training_paths, through: :registrations, source: :learning_item, source_type: 'RiseUp::TrainingPath',
+                                    class_name: 'RiseUp::TrainingPath'
+
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
   has_many :quotes, dependent: :destroy
@@ -87,6 +98,15 @@ class User < ApplicationRecord
         'registrations.learning_item_type': learning_item.class.to_s
       )
   }
+
+  def learning_items
+    case account.lms_type
+    when 'yunoo'
+      yunoo_paths
+    when 'three_sixty_learning'
+      three_sixty_learning_path_sessions + three_sixty_learning_sessions + three_sixty_learning_groups
+    end
+  end
 
   def full_name
     "#{first_name} #{last_name}"
@@ -157,6 +177,10 @@ class User < ApplicationRecord
 
   def manager?
     type == 'Manager'
+  end
+
+  def collaborator?
+    type == 'Collaborator'
   end
 
   def organization_owner?
