@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Yunoo
+module SingleSignOn
   module Yunoo
     # generates the sso redirect url
     class BuildRedirectUrlService < ApplicationService

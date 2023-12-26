@@ -15,6 +15,10 @@ FactoryBot.define do
       registrations { build_list :registration, 3 }
     end
 
+    trait :account_owner do
+      type { 'AccountOwner' }
+    end
+
     trait :collaborator do
       type { 'Collaborator' }
     end

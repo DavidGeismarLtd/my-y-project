@@ -4,9 +4,14 @@ FactoryBot.define do
     sequence(:identifier) { |n| "identifier_#{n}" }
     account
 
-    after(:build) do |path|
-      # Assuming you have a factory for paths_steps and courses
-      path.paths_steps << build_list(:yunoo_paths_step, 3, yunoo_path: path)
+    after(:create) do |path|
+      # Create or select courses that have the same account as the path
+      courses = create_list(:yunoo_course, 3, account: path.account)
+
+      # Create paths_steps with the same path and courses sharing the same account
+      courses.each do |course|
+        create(:yunoo_paths_step, path:, step: course)
+      end
     end
 
     trait :with_image_cover do

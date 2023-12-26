@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :yunoo_course, class: 'Yunoo::Course' do
     association :account
-    name { FFaker::Education.course }
+    name { FFaker::Lorem.sentences(1).first }
     description { FFaker::Lorem.paragraph }
     duration_in_minutes { rand(30..180) }
     video_url { FFaker::Internet.http_url }
