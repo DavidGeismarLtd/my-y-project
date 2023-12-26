@@ -10,6 +10,7 @@ FactoryBot.define do
     password_confirmation { '123456' }
     type { 'Customer' }
     skip_password_validation { true }
+
     trait :with_registrations do
       registrations { build_list :registration, 3 }
     end
@@ -29,5 +30,32 @@ FactoryBot.define do
     trait :customer do
       type { 'Customer' }
     end
+
+    # Traits for registrations with specific learning items
+    trait :with_yunoo_path_registrations do
+      registrations { build_list :registration, 3, :with_yunoo_path }
+    end
+
+    trait :with_three_sixty_learning_path_session_registrations do
+      registrations { build_list :registration, 3, :with_three_sixty_learning_path_session }
+    end
+
+    trait :with_three_sixty_learning_session_registrations do
+      registrations { build_list :registration, 3, :with_three_sixty_learning_session }
+    end
+
+    trait :with_three_sixty_learning_group_registrations do
+      registrations { build_list :registration, 3, :with_three_sixty_learning_group }
+    end
+
+    trait :with_rise_up_training_registrations do
+      registrations { build_list :registration, 3, :with_rise_up_training }
+    end
+
+    trait :with_rise_up_training_path_registrations do
+      registrations { build_list :registration, 3, :with_rise_up_training_path }
+    end
+
+    # INSERT_NEW_REGISTRATION_TRAIT
   end
 end

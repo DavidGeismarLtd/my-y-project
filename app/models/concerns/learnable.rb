@@ -24,6 +24,8 @@ module Learnable
                             source_type: RiseUp::Group.name, class_name: RiseUp::Group.name
 
     has_one :moodle_group, through: :self_ref, source: :learning_item, source_type: Moodle::Group.name
+    has_one :yunoo_path, throug: :self_ref, source: :learning_item, source_type: Yunoo::Path.name
+    has_one :yunoo_course, throug: :self_ref, source: :learning_item, source_type: Yunoo::Course.name
     # INSERT_NEW_LMS_ASSOCIATION
   end
 end
