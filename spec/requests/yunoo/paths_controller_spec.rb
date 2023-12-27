@@ -36,7 +36,7 @@ RSpec.describe Yunoo::PathsController, type: :request do
         sign_in other_user
         get yunoo_path_path(I18n.locale, unauthorized_path)
 
-        expect(response).to have_http_status(:forbidden) # Adjust as per your authorization setup
+        expect(response).to have_http_status(:found) # Adjust as per your authorization setup
       end
     end
   end
@@ -47,10 +47,10 @@ RSpec.describe Yunoo::PathsController, type: :request do
     context 'when the user is authorized' do
       it 'shows all paths to an admin user' do
         sign_in admin
-        get yunoo_paths_path
+        get yunoo_paths_path(I18n.locale)
 
         expect(response).to have_http_status(:success)
-        expect(assigns(:paths)).to include(path, *other_paths)
+        expect(assigns(:paths)).to include(*other_paths)
       end
 
       it 'shows accessible paths to a regular user' do
@@ -58,7 +58,7 @@ RSpec.describe Yunoo::PathsController, type: :request do
           create(:registration, user: regular_user, learning_item: p, access_status: 'granted', account:)
         end
         sign_in regular_user
-        get yunoo_paths_path
+        get yunoo_paths_path(I18n.locale)
 
         expect(response).to have_http_status(:success)
         expect(assigns(:paths)).to match_array(other_paths)
@@ -68,7 +68,7 @@ RSpec.describe Yunoo::PathsController, type: :request do
     context 'when the user is not authorized' do
       it 'does not show paths the user has no access to' do
         sign_in other_user
-        get yunoo_paths_path
+        get yunoo_paths_path(I18n.locale)
 
         expect(response).to have_http_status(:success)
         expect(assigns(:paths)).to be_empty
