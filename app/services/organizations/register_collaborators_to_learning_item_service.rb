@@ -66,11 +66,12 @@ module Organizations
     end
 
     def send_recap_email
+      # switch to deliver_later and remove openstruct
       Organizations::RegisterCollaboratorsMailer.with(
         organization_owner:,
         errors:,
         successes:
-      ).recap.deliver_later
+      ).recap.deliver_now
     end
   end
 end

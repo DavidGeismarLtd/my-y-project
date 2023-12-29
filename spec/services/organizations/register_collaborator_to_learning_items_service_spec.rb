@@ -69,7 +69,7 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
         allow(Organizations::RegisterCollaboratorsMailer).to receive(:with).and_return(
           double(
             recap: double(
-              deliver: nil
+              deliver_later: nil
             )
           )
         )

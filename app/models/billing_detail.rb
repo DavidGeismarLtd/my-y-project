@@ -46,10 +46,6 @@ class BillingDetail < ApplicationRecord
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 
-  def next_invoice_number
-    "#{invoice_prefix}#{current_increment + 1}"
-  end
-
   def entity_name
     if company_name.present?
       company_name

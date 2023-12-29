@@ -4,7 +4,7 @@ RSpec.shared_context 'policy spec setup', shared_context: :metadata do
   let(:account_owner) { create(:user, :account_owner, account:) }
   let(:collaborator) { create(:user, :collaborator, account:) }
   let(:manager) { create(:user, :manager, account:) }
-
+  let(:admin) { [manager, account_owner].sample }
   let(:policy) { DummyPolicy.new(user, record) }
 
   before do

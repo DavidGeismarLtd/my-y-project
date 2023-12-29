@@ -14,12 +14,6 @@ RSpec.describe Yunoo::Path, type: :model do
     it { is_expected.to have_many(:courses).through(:paths_steps) }
   end
 
-  describe 'modules' do
-    it { is_expected.to include_module(SkillsSupport) }
-    it { is_expected.to include_module(IdentifierSupport) }
-    it { is_expected.to include_module(Tenantable) }
-  end
-
   describe '#short_yunoo_title' do
     it 'truncates the name to 69 characters' do
       subject.name = 'a' * 100

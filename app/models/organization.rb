@@ -35,7 +35,7 @@ class Organization < ApplicationRecord
 
   after_create :set_billing_detail
   validates :name, presence: true
-  # validate :validate_unique_name_for_live_organizations
+  validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
   validate :enable_buy_budget_if_budget_mode
   has_one_attached :logo, dependent: :detach
@@ -152,7 +152,9 @@ class Organization < ApplicationRecord
   end
 
   def validate_unique_name_for_live_organizations
-    return unless livecycle == 'live' && Organization.where.not(id:).exists?(name:, livecycle: 'live')
+    return unless lifecycle == 'live'
+
+    return unless Organization.exists?(name:, lifecycle: 'live')
 
     errors.add(:name, 'has already been taken')
   end

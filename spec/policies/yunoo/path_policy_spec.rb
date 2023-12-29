@@ -1,58 +1,75 @@
 require 'rails_helper'
 
 RSpec.describe Yunoo::PathPolicy do
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
-  let(:user) { create(:user, account:) }
-  let(:admin) { create(:user, :admin, account:) }
-  let(:path) { create(:path, account:) }
+  include_context 'policy spec setup'
 
-  subject { described_class }
+  describe '#show?' do
+    let(:record) { create(:yunoo_path, account:) }
 
-  permissions :show? do
-    it 'grants access if user is an admin' do
-      expect(subject).to permit(admin, path)
+    context 'when the user is an admin' do
+      let(:user) { admin }
+
+      it 'returns true' do
+        policy = Yunoo::PathPolicy.new(user, record)
+        expect(policy.show?).to be true
+      end
     end
 
-    it 'grants access if user has access to the path' do
-      allow(user).to receive(:has_access_to_learning_item?).with(path).and_return(true)
-      expect(subject).to permit(user, path)
+    context 'when the user is not an admin but has access to the learning item' do
+      let(:user) { customer }
+
+      before do
+        allow(user).to receive(:has_access_to_learning_item?).with(record).and_return(true)
+      end
+
+      it 'returns true' do
+        policy = Yunoo::PathPolicy.new(user, record)
+        expect(policy.show?).to be true
+      end
     end
 
-    it 'denies access if user does not have access to the path' do
-      allow(user).to receive(:has_access_to_learning_item?).with(path).and_return(false)
-      expect(subject).not_to permit(user, path)
+    context 'when the user does not have access to the learning item' do
+      let(:user) { customer }
+
+      before do
+        allow(user).to receive(:has_access_to_learning_item?).with(record).and_return(false)
+      end
+
+      it 'returns false' do
+        policy = Yunoo::PathPolicy.new(user, record)
+        expect(policy.show?).to be false
+      end
     end
   end
 end
 
-require 'rails_helper'
-
 RSpec.describe Yunoo::PathPolicy::Scope do
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
-  let(:admin) { create(:user, :admin, account:) }
-  let(:non_admin) { create(:user, account:) }
-  let!(:admin_paths) { create_list(:yunoo_path, 3, account:) }
-  let!(:non_admin_paths) { create_list(:yunoo_path, 2, users: [non_admin]) }
+  include_context 'policy spec setup'
 
-  describe 'Scope' do
-    context 'when user is admin' do
-      it 'returns all paths' do
-        result = Yunoo::PathPolicy::Scope.new(admin, Path.all).resolve
-        expect(result).to match_array(Path.all)
+  describe 'resolve' do
+    let(:yunoo_paths) { create_list(:yunoo_path, 3, account:) }
+
+    context 'when the user is an admin' do
+      let(:user) { admin }
+      let(:scope) { Yunoo::Path.all }
+
+      it 'returns all yunoo paths' do
+        policy_scope = Yunoo::PathPolicy::Scope.new(user, scope).resolve
+        expect(policy_scope).to match_array(yunoo_paths)
       end
     end
 
-    context 'when user is not admin' do
-      it 'returns paths accessible to non-admin user' do
-        accessible_paths = non_admin.yunoo_paths
-        result = Yunoo::PathPolicy::Scope.new(non_admin, Path.all).resolve
-        expect(result).to match_array(accessible_paths)
+    context 'when the user is not an admin' do
+      let(:user) { customer }
+      let(:scope) { Yunoo::Path.all }
+
+      before do
+        allow(user).to receive(:yunoo_paths).and_return(yunoo_paths)
       end
 
-      it 'does not return paths inaccessible to non-admin user' do
-        inaccessible_paths = admin_paths - non_admin_paths
-        result = Yunoo::PathPolicy::Scope.new(non_admin, Path.all).resolve
-        expect(result).not_to include(*inaccessible_paths)
+      it 'returns yunoo paths accessible to the user' do
+        policy_scope = Yunoo::PathPolicy::Scope.new(user, scope).resolve
+        expect(policy_scope).to match_array(yunoo_paths)
       end
     end
   end

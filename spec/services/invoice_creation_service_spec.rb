@@ -11,25 +11,6 @@ RSpec.describe InvoiceCreationService do
       )
     end
 
-    let(:billing_detail) do
-      create(
-        :billing_detail,
-        account:,
-        current_increment:,
-        send_invoice_after_checkout: true,
-        company_name: 'Ma petite entreprise',
-        line_1: '10 rue du bac',
-        line_2: 'rue du bac',
-        city: 'Paris',
-        postal_code: '75100',
-        country: 'FR',
-        email: 'monentreprise@gmail.com',
-        company_number: 'company_num',
-        tax_number: '123456789',
-        invoice_prefix: nil
-      )
-    end
-
     let(:checkout_session) do
       {
         'id' => 'cs_test_a1wiHPl2zeYC9tfa9Ks9bkfTUSPG3oPehy8CBap740Rph76N5n0S9W8tK1',
@@ -210,7 +191,6 @@ RSpec.describe InvoiceCreationService do
     context 'client is not a company' do
       let(:current_increment) { 0 }
       it 'create a new invoice with correct data' do
-        billing_detail
         subject
         invoice = Invoice.last
         expect(invoice.account).to eq(account)
@@ -239,16 +219,16 @@ RSpec.describe InvoiceCreationService do
         expect(invoice.currency).to eq('eur')
       end
       context 'with set current_increment' do
-        let(:current_increment) { 5 }
+        before do
+          account.global_config.update(billing_details_current_increment: 5)
+        end
         it 'updates billing details current_increment' do
-          billing_detail
           subject
-          expect(billing_detail.reload.current_increment).to eq(6)
+          expect(account.global_config.reload.billing_details_current_increment).to eq(6)
         end
       end
 
       it 'creates correct invoice items' do
-        billing_detail
         subject
         invoice_item = Invoice.last.invoice_items.first
         expect(invoice_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')

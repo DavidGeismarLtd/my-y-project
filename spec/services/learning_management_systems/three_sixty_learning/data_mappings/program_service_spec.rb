@@ -11,6 +11,7 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::DataMappings::Prog
       expect(described_class.call(learning_item: program)).to eq({
                                                                    yunoo_title: 'Program 1',
                                                                    description: 'some program',
+                                                                   short_description: 'some program',
                                                                    author_id: nil,
                                                                    skill_ids: []
                                                                  })

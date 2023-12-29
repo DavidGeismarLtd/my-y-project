@@ -9,7 +9,7 @@
         port: Rails.env.development? ? 3000 : nil,
         protocol: Rails.env.development? ? 'http' : 'https'
     ),
-    stripe_url: @resource.account.global_config.stripe_account_link["url"],
+    stripe_url: @resource.account.global_config.stripe_account_link ? @resource.account.global_config.stripe_account_link["url"] : nil, 
     site_url: products_url(
       locale: @resource.account.default_locale,
       host: @resource.account.domain,

@@ -57,8 +57,35 @@ RSpec.describe Organization, type: :model do
       expect(subject).to be_valid
     end
 
-    it { should validate_uniqueness_of(:name).case_insensitive }
+    describe '#validate_unique_name_for_live_organizations' do
+      context 'when lifecycle is live' do
+        let!(:existing_organization) { create(:organization, :live, name: 'UniqueName') }
 
+        it 'is invalid if another live organization with the same name exists' do
+          new_organization = build(:organization, :live, name: 'UniqueName')
+          new_organization.validate_unique_name_for_live_organizations
+
+          expect(new_organization.errors[:name]).to include('has already been taken')
+        end
+
+        it 'is valid if no other live organization with the same name exists' do
+          new_organization = build(:organization, :live, name: 'AnotherName')
+          new_organization.validate_unique_name_for_live_organizations
+
+          expect(new_organization.errors[:name]).to be_empty
+        end
+      end
+
+      context 'when lifecycle is not live' do
+        it 'does not perform the validation' do
+          create(:organization, :live, name: 'UniqueName')
+          new_organization = build(:organization, name: 'UniqueName')
+          new_organization.validate_unique_name_for_live_organizations
+
+          expect(new_organization.errors[:name]).to be_empty
+        end
+      end
+    end
     it 'is not valid without a name' do
       subject.name = nil
       expect(subject).to_not be_valid

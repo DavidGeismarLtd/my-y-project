@@ -1,10 +1,11 @@
 module Quotes
   class AcceptQuoteAndHandleInvoiceService < ApplicationService
-    attr_accessor :quote, :stripe_account_api_key
+    attr_accessor :quote, :stripe_account_api_key, :global_config
 
     def initialize(quote:, stripe_account_api_key:)
       self.quote = quote
       self.stripe_account_api_key = stripe_account_api_key
+      self.global_config = quote.account.global_config
       super()
     end
 
@@ -54,15 +55,15 @@ module Quotes
         total_tax_cents: stripe_invoice.tax || 0,
         total_discount_cents: stripe_invoice.discount || 0,
         total_with_tax_and_discount_cents: stripe_invoice.total,
-        from_company_name: quote.account.billing_detail.company_name,
-        from_company_number: quote.account.billing_detail.company_number,
-        from_line_1: quote.account.billing_detail.line_1,
-        from_line_2: quote.account.billing_detail.line_2,
-        from_city: quote.account.billing_detail.city,
-        from_postal_code: quote.account.billing_detail.postal_code,
-        from_country: quote.account.billing_detail.country,
-        from_email: quote.account.billing_detail.email,
-        from_tax_number: quote.account.billing_detail.tax_number,
+        from_company_name: global_config.billing_details_company_name,
+        from_company_number: global_config.billing_details_company_number,
+        from_line_1: global_config.billing_details_line_1,
+        from_line_2: global_config.billing_details_line_2,
+        from_city: global_config.billing_details_city,
+        from_postal_code: global_config.billing_details_zip_code,
+        from_country: global_config.billing_details_country,
+        from_email: global_config.billing_details_email,
+        from_tax_number: global_config.billing_details_tax_number,
         to_city: quote.city,
         to_country: quote.country,
         to_full_name: quote.customer_full_name,

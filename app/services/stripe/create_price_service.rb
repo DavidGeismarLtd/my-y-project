@@ -3,7 +3,7 @@
 # everytime a test version and a prod version
 module Stripe
   class CreatePriceService < ApplicationService
-    MODES = %w[test].freeze
+    MODES = %w[test live].freeze
     include StripeSupport
     attr_accessor :product, :account
 

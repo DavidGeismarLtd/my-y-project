@@ -103,6 +103,10 @@ class GlobalConfig < ApplicationRecord
     set_lms_client
   end
 
+  def next_invoice_number
+    "#{billing_details_invoice_prefix}#{billing_details_current_increment + 1}"
+  end
+
   def account_name
     account.name
   end

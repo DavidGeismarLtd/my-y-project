@@ -23,7 +23,7 @@ class InvoiceCreationService < ApplicationService
     create_invoice_items
     MoneyRails.default_currency = account.default_currency_code
     PdfCreationService.call(invoice, 'invoices/show')
-    OrderFulfillmentMailer.with(invoice:).confirm.deliver
+    OrderFulfillmentMailer.with(invoice:).confirm.deliver_later
   end
 
   private
@@ -35,8 +35,8 @@ class InvoiceCreationService < ApplicationService
   def create_invoice
     # for address get_stripe customer
     invoice.save!
-    global_config.billing_details_update(
-      current_increment: global_config.billing_details_current_increment + 1
+    global_config.update(
+      billing_details_current_increment: global_config.billing_details_current_increment + 1
     )
   end
 
@@ -51,7 +51,7 @@ class InvoiceCreationService < ApplicationService
   def invoice_params
     {
       account_id: account.id,
-      number: account.billing_detail.next_invoice_number,
+      number: global_config.next_invoice_number,
       payment_transaction_id: payment_transaction.id,
       from_company_name: global_config.billing_details_company_name,
       from_company_number: global_config.billing_details_company_number,

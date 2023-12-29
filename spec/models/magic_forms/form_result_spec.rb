@@ -27,6 +27,6 @@
 #
 require 'rails_helper'
 
-RSpec.describe FormResult, type: :model do
+RSpec.describe MagicForms::FormResult, type: :model do
   pending "add some examples to (or delete) #{__FILE__}"
 end
