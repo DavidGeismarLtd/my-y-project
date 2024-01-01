@@ -48,6 +48,19 @@ FactoryBot.define do
     association :account
     association :user
     phone { FFaker::PhoneNumber.phone_number }
+    company_name { FFaker::Company.bs }
+    line_1 { FFaker::Address.street_address }
+    line_2 { FFaker::Address.street_name }
+    city { FFaker::Address.city }
+    country { FFaker::Address.country }
+    email { FFaker::Internet.email }
+    postal_code { FFaker::Address.uk_postcode }
     billable { user }
+
+    trait :with_billable_organization do
+      after(:build) do |quote|
+        quote.billable = build(:organization, account: quote.account)
+      end
+    end
   end
 end

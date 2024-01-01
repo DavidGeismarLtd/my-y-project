@@ -22,7 +22,21 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (product_id => products.id)
 #
+# spec/factories/line_items.rb
 FactoryBot.define do
   factory :line_item do
+    association :product
+    association :account
+    quantity { 1 }
+
+    after(:build) do |line_item|
+      line_item.line_itemable ||= build(:quote, account: line_item.account)
+    end
+
+    trait :with_registration_request do
+      after(:build) do |line_item|
+        line_item.line_itemable = build(:registration_request, account: line_item.account)
+      end
+    end
   end
 end

@@ -1,29 +1,35 @@
-# == Schema Information
-#
-# Table name: line_items
-#
-#  id                 :bigint           not null, primary key
-#  line_itemable_type :string
-#  quantity           :integer
-#  created_at         :datetime         not null
-#  updated_at         :datetime         not null
-#  account_id         :bigint           not null
-#  line_itemable_id   :bigint
-#  product_id         :bigint           not null
-#
-# Indexes
-#
-#  index_line_items_on_account_id     (account_id)
-#  index_line_items_on_line_itemable  (line_itemable_type,line_itemable_id)
-#  index_line_items_on_product_id     (product_id)
-#
-# Foreign Keys
-#
-#  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (product_id => products.id)
-#
+# spec/models/line_item_spec.rb
 require 'rails_helper'
 
 RSpec.describe LineItem, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  # Test associations
+  it { should belong_to(:product) }
+  it { should belong_to(:line_itemable) }
+
+  describe 'validations' do
+    subject { create(:line_item) }
+
+    it 'is valid with valid attributes' do
+      expect(subject).to be_valid
+    end
+
+    it 'is not valid without a quantity' do
+      subject.quantity = nil
+      expect(subject).not_to be_valid
+    end
+
+    # Add more validation tests as necessary
+  end
+
+  # Test polymorphic association
+  context 'with different line_itemable types' do
+    it 'is valid as a line item of SomeModel' do
+      line_item = create(:line_item, line_itemable: create(:some_model))
+      expect(line_item).to be_valid
+    end
+
+    # Add tests for other line_itemable types if necessary
+  end
+
+  # Add any additional tests specific to the LineItem model
 end

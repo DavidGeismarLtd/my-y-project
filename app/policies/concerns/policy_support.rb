@@ -34,6 +34,7 @@ module PolicySupport
   def user_owns_organization?
     return unless user.organization_owner?
 
+    # we should check if record respond_to organization_id
     target_organization_id = record.is_a?(Organization) ? record.id : record.organization_id
     user.organization_id == target_organization_id
   end

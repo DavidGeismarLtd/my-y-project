@@ -23,7 +23,7 @@ RSpec.describe OrderFulfillment do
     end
 
     before do
-      allow(account).to receive(:yunoo_invoicing_active).and_return(yunoo_invoicing_active)
+      allow(account).to receive(:yunoo_invoicing_active?).and_return(yunoo_invoicing_active)
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(InvoiceCreationJob).to receive(:perform_later).and_return(nil)
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
@@ -34,7 +34,6 @@ RSpec.describe OrderFulfillment do
     context 'Automatic invoicing is not activated' do
       let(:yunoo_invoicing_active) { false }
       it 'should not call InvoiceCreationJob' do
-        billing_detail
         expect(InvoiceCreationJob).not_to receive(:perform_later)
         subject
       end
@@ -43,7 +42,6 @@ RSpec.describe OrderFulfillment do
     context 'Automatic invoicing is activated' do
       let(:yunoo_invoicing_active) { true }
       it 'should call InvoiceCreationJob' do
-        billing_detail
         expect(InvoiceCreationJob).to receive(:perform_later).with(payment_transaction.id)
         subject
       end
@@ -68,9 +66,6 @@ RSpec.describe OrderFulfillment do
       end
     end
     context 'any time' do
-      before do
-        billing_detail
-      end
       it 'should call IndividualLearners::CreateAndRegisterLearnerToLearningItemsService' do
         expect(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).with({
                                                                                                             learner: user,
