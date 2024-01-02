@@ -58,34 +58,38 @@ RSpec.describe Organization, type: :model do
     end
 
     describe '#validate_unique_name_for_live_organizations' do
+      let(:organization_name) { 'UniqueOrg' }
+
       context 'when lifecycle is live' do
-        let!(:existing_organization) { create(:organization, :live, name: 'UniqueName') }
-
-        it 'is invalid if another live organization with the same name exists' do
-          new_organization = build(:organization, :live, name: 'UniqueName')
-          new_organization.validate_unique_name_for_live_organizations
-
-          expect(new_organization.errors[:name]).to include('has already been taken')
+        context 'when name is unique' do
+          it 'is valid' do
+            organization = build(:organization, name: organization_name, lifecycle: 'live')
+            expect(organization).to be_valid
+          end
         end
 
-        it 'is valid if no other live organization with the same name exists' do
-          new_organization = build(:organization, :live, name: 'AnotherName')
-          new_organization.validate_unique_name_for_live_organizations
+        context 'when name is not unique' do
+          before do
+            create(:organization, name: organization_name, lifecycle: 'live')
+          end
 
-          expect(new_organization.errors[:name]).to be_empty
+          it 'is not valid' do
+            new_organization = build(:organization, name: organization_name, lifecycle: 'live')
+            expect(new_organization).not_to be_valid
+            expect(new_organization.errors[:name]).to include('has already been taken')
+          end
         end
       end
 
       context 'when lifecycle is not live' do
-        it 'does not perform the validation' do
-          create(:organization, :live, name: 'UniqueName')
-          new_organization = build(:organization, name: 'UniqueName')
-          new_organization.validate_unique_name_for_live_organizations
-
-          expect(new_organization.errors[:name]).to be_empty
+        it 'is valid even with a duplicate name' do
+          create(:organization, name: organization_name, lifecycle: 'live')
+          new_organization = build(:organization, name: organization_name, lifecycle: 'archived')
+          expect(new_organization).to be_valid
         end
       end
     end
+
     it 'is not valid without a name' do
       subject.name = nil
       expect(subject).to_not be_valid

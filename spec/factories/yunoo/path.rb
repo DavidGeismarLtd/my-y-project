@@ -16,7 +16,7 @@ FactoryBot.define do
 
     trait :with_image_cover do
       after(:build) do |path|
-        path.image_cover.attach(io: File.open(Rails.root.join('spec', 'support', 'fixtures', 'image.jpg')),
+        path.image_cover.attach(io: File.open(Rails.root.join('spec', 'support', 'assets', 'test-image.png')),
                                 filename: 'image.jpg', content_type: 'image/jpg')
       end
     end

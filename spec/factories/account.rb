@@ -8,6 +8,7 @@ FactoryBot.define do
     domain { 'lvh.me' }
     lms_type { %w[moodle three_sixty_learning].sample }
     email { FFaker::Internet.email }
+    stripe_active { true }
 
     trait :with_default_currency_eur do
       after(:create) do |account|

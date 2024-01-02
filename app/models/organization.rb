@@ -154,7 +154,8 @@ class Organization < ApplicationRecord
   def validate_unique_name_for_live_organizations
     return unless lifecycle == 'live'
 
-    return unless Organization.exists?(name:, lifecycle: 'live')
+    # Check if there is any other live organization with the same name
+    return unless Organization.where(name:, lifecycle: 'live').where.not(id:).exists?
 
     errors.add(:name, 'has already been taken')
   end
