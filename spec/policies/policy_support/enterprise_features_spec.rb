@@ -14,10 +14,10 @@ RSpec.describe DummyPolicy do
 
   describe '#enterprise_features?' do
     let(:record) { create(:yunoo_path, account:) }
-
+    let(:user) { customer }
     context 'when the account associated with the record has enterprise features' do
       before do
-        allow(record.account).to receive(:has_enterprise_features?).and_return(true)
+        allow(record.account).to receive(:has_enterprise_features).and_return(true)
       end
 
       it 'returns true' do
@@ -27,7 +27,7 @@ RSpec.describe DummyPolicy do
 
     context 'when the account associated with the record does not have enterprise features' do
       before do
-        allow(record.account).to receive(:has_enterprise_features?).and_return(false)
+        allow(record.account).to receive(:has_enterprise_features).and_return(false)
       end
 
       it 'returns false' do

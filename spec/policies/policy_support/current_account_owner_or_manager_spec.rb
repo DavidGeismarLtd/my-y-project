@@ -17,9 +17,7 @@ RSpec.describe DummyPolicy do
 
   describe '#current_account_owner_or_manager?' do
     context 'when user is an account manager' do
-      before do
-        let(:user) { manager }
-      end
+      let(:user) { manager }
 
       it 'returns true' do
         expect(policy.current_account_owner_or_manager?).to be true
@@ -27,9 +25,7 @@ RSpec.describe DummyPolicy do
     end
 
     context 'when user is an account owner' do
-      before do
-        let(:user) { account_owner }
-      end
+      let(:user) { account_owner }
 
       it 'returns true' do
         expect(policy.current_account_owner_or_manager?).to be true
@@ -37,9 +33,7 @@ RSpec.describe DummyPolicy do
     end
 
     context 'when user is neither' do
-      before do
-        let(:user) { customer }
-      end
+      let(:user) { customer }
 
       it 'returns false' do
         expect(policy.current_account_owner_or_manager?).to be false

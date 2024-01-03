@@ -14,13 +14,9 @@ RSpec.describe DummyPolicy do
   include_context 'policy spec setup'
 
   describe '#user_admin_with_access_or_owns_organization?' do
-    let(:record) { create(:billing_detail, account:, organization:) }
+    let(:record) { organization }
     let(:method) { :some_method }
     let(:organization) { create(:organization, account:) }
-
-    before do
-      allow(record).to receive(:organization_id).and_return(organization.id)
-    end
 
     context 'when the user owns the organization' do
       let(:user) { create(:user, :organization_owner, organization:, account:) }
