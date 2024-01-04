@@ -1,7 +1,7 @@
 class QuotesController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :accept_quote
   include StripeSupport
-  skip_before_action :authenticate_user!, only: %i[new create]
+  skip_before_action :authenticate_user!
   def new
     @hide_header = true
     unless current_user
@@ -25,7 +25,6 @@ class QuotesController < ApplicationController
 
     billing_detail = @quote.billable.billing_detail || @quote.billable.build_billing_detail
     billing_detail.assign_attributes(billing_detail_params)
-
     if @quote.valid? && billing_detail.valid?
       @quote.save
       billing_detail.save
@@ -60,11 +59,10 @@ class QuotesController < ApplicationController
 
   def accept_quote
     @quote = Quote.find(params[:id])
-    service = Quotes::AcceptQuoteAndHandleInvoiceService.new(
+    Quotes::AcceptQuoteAndHandleInvoiceService.call(
       quote: @quote,
       stripe_account_api_key:
     )
-    service.call
     flash[:success] = 'Quote accepted successfully'
   rescue Stripe::StripeError => e
     Sentry.capture_exception(e)

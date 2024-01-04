@@ -16,6 +16,7 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
       yunoo_title: 'Formation 1',
       default_price_without_tax_cents: 2000,
       display_price_kind: 'price_without_tax',
+      allow_online_payment: true,
       acquisition_mode:,
       price_recurring_interval:,
       learning_item:,

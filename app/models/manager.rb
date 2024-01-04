@@ -53,7 +53,7 @@
 #
 class Manager < User
   # validations
-  # validate :validate_access_control_list
+  validate :validate_access_control_list
 
   def has_acl_for(requested_resource, action)
     acl = if access_control_list.is_a?(Hash)

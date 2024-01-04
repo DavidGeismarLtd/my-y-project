@@ -59,6 +59,7 @@ class Account < ApplicationRecord
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum lms_type: {
+    yunoo: 'yunoo',
     no_lms: 'no_lms',
     three_sixty_learning: 'three_sixty_learning',
     moodle: 'moodle',
@@ -151,6 +152,10 @@ class Account < ApplicationRecord
 
   def has_lms?
     lms_type != 'no_lms'
+  end
+
+  def has_lms_not_yunoo?
+    lms_type != 'no_lms' && lms_type != 'yunoo'
   end
 
   def default_language_code

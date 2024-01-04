@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: form_results
+# Table name: magic_forms_form_results
 #
 #  id                   :bigint           not null, primary key
 #  current_step         :string
@@ -15,18 +15,18 @@
 #
 # Indexes
 #
-#  index_form_results_on_account_id       (account_id)
-#  index_form_results_on_form_id          (form_id)
-#  index_form_results_on_form_resultable  (form_resultable_type,form_resultable_id)
-#  index_form_results_on_session_id       (session_id)
+#  index_form_results_on_form_resultable         (form_resultable_type,form_resultable_id)
+#  index_magic_forms_form_results_on_account_id  (account_id)
+#  index_magic_forms_form_results_on_form_id     (form_id)
+#  index_magic_forms_form_results_on_session_id  (session_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (form_id => forms.id)
+#  fk_rails_...  (form_id => magic_forms_forms.id)
 #
 require 'rails_helper'
 
-RSpec.describe FormResult, type: :model do
+RSpec.describe MagicForms::FormResult, type: :model do
   pending "add some examples to (or delete) #{__FILE__}"
 end

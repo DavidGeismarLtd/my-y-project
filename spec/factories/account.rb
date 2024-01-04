@@ -8,21 +8,7 @@ FactoryBot.define do
     domain { 'lvh.me' }
     lms_type { %w[moodle three_sixty_learning].sample }
     email { FFaker::Internet.email }
-    # create a default currency + default language
-    # after(:create) do |account|
-    #   create(
-    #     :accounts_currency,
-    #     account:,
-    #     currency: create(:currency, :eur),
-    #     default: true
-    #   )
-    #   create(
-    #     :accounts_language,
-    #     account:,
-    #     language: create(:language, :fr),
-    #     is_default: true
-    #   )
-    # end
+    stripe_active { true }
 
     trait :with_default_currency_eur do
       after(:create) do |account|

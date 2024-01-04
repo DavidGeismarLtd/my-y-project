@@ -14,6 +14,7 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "all_in_shop.lvh.me"
   config.hosts << "cloud-academy.lvh.me"
+  config.hosts << "kumullus.lvh.me"
   config.hosts << "remoi.lvh.me"
   config.hosts << "aptilink.lvh.me"
   config.hosts << "demo-suba.lvh.me"

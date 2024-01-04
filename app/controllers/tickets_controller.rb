@@ -22,7 +22,7 @@ class TicketsController < ApplicationController
   private
 
   def notify_tenant!(request)
-    AccountNotificationsMailer.with(ticket: request).new_ticket.deliver
+    AccountNotificationsMailer.with(ticket: request).new_ticket.deliver_later
   end
 
   def cpf_request

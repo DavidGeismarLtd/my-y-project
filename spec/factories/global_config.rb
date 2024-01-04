@@ -10,7 +10,18 @@ FactoryBot.define do
     rise_up_access_token_details { nil }
     subscription_grace_period_in_days { 15 }
     revocation_notice_period_in_days { 10 }
-
+    billing_details_current_increment { 0 }
+    billing_details_send_invoice_after_checkout { false }
+    billing_details_company_name { 'Ma petite entreprise' }
+    billing_details_line_1 { '10 rue du bac' }
+    billing_details_line_2 { 'rue du bac' }
+    billing_details_city { 'Paris' }
+    billing_details_zip_code { '75100' }
+    billing_details_country { 'FR' }
+    billing_details_email { 'monentreprise@gmail.com' }
+    billing_details_company_number { 'company_num' }
+    billing_details_tax_number { '123456789' }
+    billing_details_invoice_prefix { nil }
     stripe_account do
       {
         'id' => 'acct_1Lc8s1AR2BXLFdw0',

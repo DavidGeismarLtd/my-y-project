@@ -27,7 +27,7 @@ module Organizations
     end
 
     def send_email!(forced_revocation_link)
-      Organizations::ForcedRevocationLinkMailer.with(forced_revocation_link:).alert.deliver
+      Organizations::ForcedRevocationLinkMailer.with(forced_revocation_link:).alert.deliver_later
     end
   end
 end

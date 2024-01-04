@@ -84,7 +84,7 @@ class Customer < User
 
     AccountNotificationsMailer.with(
       customer: self
-    ).new_customer.deliver
+    ).new_customer.deliver_later
   end
 
   def set_billing_detail

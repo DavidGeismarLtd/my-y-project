@@ -32,14 +32,15 @@ module PolicySupport
   end
 
   def user_owns_organization?
-    return unless user.organization_owner?
+    return false unless user.organization_owner?
 
+    # we should check if record respond_to organization_id
     target_organization_id = record.is_a?(Organization) ? record.id : record.organization_id
     user.organization_id == target_organization_id
   end
 
   def enterprise_features?
-    record.account.has_enterprise_features?
+    record.account.has_enterprise_features
   end
 
   def enterprise_features_activated_for_tenant

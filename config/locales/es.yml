@@ -1,6 +1,12 @@
 
 ---
 es:
+  paths:
+    show_step:
+      previous: "Anterior"
+      next: "Siguiente"
+      finish: "Finalizar 🎉"
+      no_video: "No hay video disponible"
   flash:
     forced_revocation_links:
       update:

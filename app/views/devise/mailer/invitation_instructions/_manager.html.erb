@@ -11,7 +11,9 @@
               locale: @resource.account.default_locale,
               host: @resource.account.domain,
               subdomain: @resource.account.subdomain,
-              invitation_token: @token
+              invitation_token: @token,
+              port: Rails.env.development? ? 3000 : nil,
+              protocol: Rails.env.development? ? 'http' : 'https'
             )
           )
     ) %>

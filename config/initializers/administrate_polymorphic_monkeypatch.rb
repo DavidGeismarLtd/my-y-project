@@ -13,6 +13,9 @@ Administrate::Field::Polymorphic.class_eval do
   end
 
   def candidate_resources_for(klass)
+    # TODO: remove this hack order by identifier
+    return klass.all if [Yunoo::Path, Yunoo::Course].include?(klass)
+    
     scope = options.try(:[], :scope).try(:[], klass.to_s.underscore.to_sym)
     return scope.call if scope
     if order

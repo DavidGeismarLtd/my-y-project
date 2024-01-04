@@ -21,7 +21,7 @@ class UpdateInvoiceService < ApplicationService
     MoneyRails.default_currency = account.default_currency_code
     invoice.update(invoice_params)
     PdfCreationService.call(invoice, 'invoices/show')
-    OrderFulfillmentMailer.with(invoice:).confirm.deliver
+    OrderFulfillmentMailer.with(invoice:).confirm.deliver_later
   end
 
   private

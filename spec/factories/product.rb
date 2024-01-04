@@ -29,6 +29,7 @@ FactoryBot.define do
     stripe_product_name { FFaker::Lorem.sentences(1).join }
     price_cents_currencies { [] }
     price_tiers { [] }
+    allow_online_payment { true }
 
     after(:build) do |product, _evaluator|
       product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|

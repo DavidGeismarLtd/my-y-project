@@ -30,7 +30,6 @@ RSpec.describe Account, type: :model do
   describe 'Associations' do
     it { should belong_to(:account_owner).class_name('AccountOwner').with_foreign_key('account_owner_id').optional }
     it { should have_one(:global_config).dependent(:destroy) }
-    it { should have_one(:billing_detail).dependent(:destroy) }
     it { should have_one(:app_style).dependent(:destroy) }
     it { should have_one(:shop).dependent(:destroy) }
     it { should have_many(:products).dependent(:destroy) }

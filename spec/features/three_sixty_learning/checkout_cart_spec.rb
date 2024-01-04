@@ -31,7 +31,8 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
       :published,
       :display_sessions_with_future_end_date,
       account:,
-      learning_item: program
+      learning_item: program,
+      allow_online_payment: true
     )
   end
 

@@ -46,7 +46,7 @@ module Stripe
     def send_recap_email
       RefundCustomerMailer.with(
         refund: @refund
-      ).recap.deliver
+      ).recap.deliver_later
     end
 
     def stripe_refund

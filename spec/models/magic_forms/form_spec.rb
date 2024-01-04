@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: forms
+# Table name: magic_forms_forms
 #
 #  id         :bigint           not null, primary key
 #  config     :jsonb
@@ -11,8 +11,7 @@
 #
 # Indexes
 #
-#  index_forms_on_account_id  (account_id)
-#  index_forms_on_name        (name) UNIQUE
+#  index_magic_forms_forms_on_account_id  (account_id)
 #
 # Foreign Keys
 #
@@ -20,6 +19,6 @@
 #
 require 'rails_helper'
 
-RSpec.describe Form, type: :model do
+RSpec.describe MagicForms::Form, type: :model do
   pending "add some examples to (or delete) #{__FILE__}"
 end

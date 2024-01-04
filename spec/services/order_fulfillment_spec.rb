@@ -2,17 +2,9 @@ require 'rails_helper'
 
 RSpec.describe OrderFulfillment do
   describe '.call' do
-    let(:stripe_invoicing) { false }
+    let(:yunoo_invoicing_active) { false }
     let(:account) { create(:account) }
-    let!(:global_config) { create(:global_config, account:, stripe_invoicing:) }
-    let(:send_invoice_after_checkout) { false }
-    let!(:billing_detail) do
-      create(
-        :billing_detail,
-        account:,
-        send_invoice_after_checkout:
-      )
-    end
+    let!(:global_config) { create(:global_config, account:) }
     let(:stripe_checkout_session) do
       build(:stripe_checkout_session)
     end
@@ -31,6 +23,7 @@ RSpec.describe OrderFulfillment do
     end
 
     before do
+      allow(account).to receive(:yunoo_invoicing_active?).and_return(yunoo_invoicing_active)
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(InvoiceCreationJob).to receive(:perform_later).and_return(nil)
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
@@ -39,27 +32,16 @@ RSpec.describe OrderFulfillment do
     let(:subject) { OrderFulfillment.call(payment_transaction:, user:) }
 
     context 'Automatic invoicing is not activated' do
+      let(:yunoo_invoicing_active) { false }
       it 'should not call InvoiceCreationJob' do
-        billing_detail
-        expect(InvoiceCreationJob).not_to receive(:perform_later)
-        subject
-      end
-    end
-
-    context 'Stripe invoicing is activated' do
-      let(:send_invoice_after_checkout) { true }
-      let(:stripe_invoicing) { true }
-      it 'should not call InvoiceCreationJob even if send_invoice_after_checkout is true' do
-        billing_detail
         expect(InvoiceCreationJob).not_to receive(:perform_later)
         subject
       end
     end
 
     context 'Automatic invoicing is activated' do
-      let(:send_invoice_after_checkout) { true }
+      let(:yunoo_invoicing_active) { true }
       it 'should call InvoiceCreationJob' do
-        billing_detail
         expect(InvoiceCreationJob).to receive(:perform_later).with(payment_transaction.id)
         subject
       end
@@ -84,9 +66,6 @@ RSpec.describe OrderFulfillment do
       end
     end
     context 'any time' do
-      before do
-        billing_detail
-      end
       it 'should call IndividualLearners::CreateAndRegisterLearnerToLearningItemsService' do
         expect(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).with({
                                                                                                             learner: user,

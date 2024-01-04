@@ -82,7 +82,7 @@ class OrganizationsController < ApplicationController
   def notify_tenant!
     AccountNotificationsMailer.with(
       organization_owner: @organization_form.organization_owner
-    ).new_organization.deliver
+    ).new_organization.deliver_later
   end
 
   def stripe_session

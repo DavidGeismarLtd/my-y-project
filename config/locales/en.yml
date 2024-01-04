@@ -1,4 +1,26 @@
 en:
+  yunoo_lms:
+    navbar:
+      course_shop: Retour à la boutique
+      courses: Vos cours
+  paths:
+    paths:
+      index:
+        view_path: Start course
+        title: "All courses you have access to :"
+    show:
+      start_course: Start
+      table_of_content: Table of content
+    show_step:
+      table_of_content: Table of content
+      previous: "Previous"
+      next: "Next"
+      finish: "Finish 🎉"
+      no_video: "No video available"
+    finish:
+      title: Path Completed
+      subtitle: Congratulations, you have completed the path!
+      link: Find a new course
   magic_forms:
     domain: Your account will be deployed on
   stripe:
@@ -400,6 +422,17 @@ en:
     frequently_asked_question:
       yunoo_title: Question
       content: Answer
+    yunoo/path:
+      identifer: Identifier
+      name: title
+      description: Description
+      image_cover: Cover image
+      courses: Modules
+    yunoo/course:
+      identifier: Identifier
+      yunoo_title: Title
+      description: Description
+      embeddable_url: Embedded resource url
     three_sixty_learning/course:
       duration_in_minutes: Duration in minutes
       preview_video_url: Preview video
@@ -1545,6 +1578,7 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    page_builder: CMS
     activate_stripe: Activate Stripe
     translatable_attributes:
       title: Translatable attributes

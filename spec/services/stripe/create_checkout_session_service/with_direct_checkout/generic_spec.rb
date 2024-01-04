@@ -30,9 +30,9 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
     subject
   end
 
-  it 'has automatic tax enables' do
+  it 'doesnt have automatic tax enabled by default' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
-      expect(args[:automatic_tax]).to eq({ enabled: true })
+      expect(args[:automatic_tax]).to eq({ enabled: false })
     end
     subject
   end

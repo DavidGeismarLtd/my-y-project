@@ -26,4 +26,5 @@ class LineItem < ApplicationRecord
   include Tenantable
   belongs_to :product
   belongs_to :line_itemable, polymorphic: true
+  validates :quantity, presence: true, numericality: { greater_than: 0 }
 end

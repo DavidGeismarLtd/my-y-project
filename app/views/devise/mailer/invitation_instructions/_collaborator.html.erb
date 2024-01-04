@@ -1,0 +1,19 @@
+
+  <%= raw I18n.t(
+      'mailers.invitation_instructions.collaborator.content_html',
+      account_name: @resource.account.human_name,
+      accept_invitation_link: link_to(
+            I18n.t(
+              "mailers.invitation_instructions.accept_invitation"
+            ),
+            accept_invitation_url(
+              @resource,
+              locale: @resource.account.default_locale,
+              host: @resource.account.domain,
+              subdomain: @resource.account.subdomain,
+              invitation_token: @token,
+              protocol: Rails.env.production? ? 'https' : 'http',
+              port: Rails.env.production? ? nil : 3000
+            )
+          )
+    ) %>

@@ -29,7 +29,7 @@ RSpec.shared_context 'register_collaborators_to_learning_item_context', shared_c
     allow(Organizations::RegisterCollaboratorsMailer).to receive(:with).and_return(
       double(
         recap: double(
-          deliver: nil
+          deliver_now: nil
         )
       )
     )

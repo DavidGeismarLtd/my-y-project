@@ -14,7 +14,8 @@ RSpec.describe AccountCreationService do
         lms_type: 'three_sixty_learning',
         enterprise_features:,
         with_stripe_account: false,
-        theme:
+        theme:,
+        self_register: false
       )
     end
 
@@ -59,10 +60,6 @@ RSpec.describe AccountCreationService do
 
       it 'should create an app style' do
         expect(AppStyle.first.account_id).to eq(Account.first.id)
-      end
-
-      it 'should create billing details' do
-        expect(BillingDetail.first.account_id).to eq(Account.first.id)
       end
 
       it 'should create pages for the website' do

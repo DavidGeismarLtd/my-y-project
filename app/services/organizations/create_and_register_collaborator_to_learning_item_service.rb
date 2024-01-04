@@ -40,6 +40,10 @@ module Organizations
         LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
           user: collaborator
         )
+      when 'yunoo'
+        LearningManagementSystems::Yunoo::InviteUserService.call(
+          user: collaborator
+        )
       end
     end
 

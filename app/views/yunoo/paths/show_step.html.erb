@@ -1,0 +1,51 @@
+<!-- app/views/yunoo/paths/show_step.html.erb -->
+<div class="container px-4 sm:px-6 lg:px-8 py-12">
+  <% if @current_step.step_type == 'Yunoo::Course' %>
+    <% course = @current_step.step %>
+        <!-- Table of Contents Link -->
+    <div class="flex justify-between items-center mt-4">
+      <%= link_to I18n.t('paths.show_step.table_of_content'), yunoo_path_path(@path), class: 'text-sm font-medium text-primary' %>
+    </div>
+
+    <div class="text-center">
+      <h2 class="text-3xl font-bold text-gray-800"><%= course.name %></h2>
+      <p class="mt-4 text-lg text-gray-600"><%= course.description %></p>
+      
+      <!-- Progress Bar -->
+      <div class="mt-4 bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+        <div class="bg-primary h-2.5 rounded-full" style="width: <%= (@current_step.position.to_f / @path.total_steps) * 100 %>%"></div>
+      </div>
+      <p class="mt-2 text-sm text-gray-600"><%= @current_step.position %> / <%= @path.total_steps %></p>
+    </div>
+
+    <div class="mt-6 flex justify-<%= @prev_step ? 'between' : 'center' %> items-start mb-4">
+      <% if @prev_step %>
+        <%= link_to yunoo_path_step_path(@path, @prev_step), class: 'inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50' do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          <%= I18n.t('paths.show_step.previous') %>
+        <% end %>
+      <% end %>
+
+      <% if @next_step %>
+        <%= link_to yunoo_path_step_path(@path, @next_step), class: 'inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50' do %>
+          <%= I18n.t('paths.show_step.next') %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        <% end %>
+      <% else %>
+        <%= link_to  I18n.t('paths.show_step.finish'), finish_yunoo_path_path(@path), class: 'inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50' %>
+      <% end %>
+    </div>
+
+    <div class="flex-grow">
+      <% if course.embeddable_url.present? %>
+        <iframe class="w-full h-auto min-h-[50vh] md:min-h-[70vh]" src="<%= course.embeddable_url %>" frameborder="0" allowfullscreen></iframe>
+      <% else %>
+        <p class="text-gray-500"> <%= I18n.t('paths.show_step.no_video') %></p>
+      <% end %>
+    </div>
+  <% end %>
+</div>
