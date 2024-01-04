@@ -506,7 +506,8 @@ fr:
     collaborator:
       email: Email
     yunoo/path:
-      identifer: Identifiant
+      identifier: Identifiant
+      skills: Compétences
       name: Titre
       description: Description
       image_cover: Image de couverture
