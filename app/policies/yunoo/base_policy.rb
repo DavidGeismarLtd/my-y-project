@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Yunoo
-  class BasePolicy < AdministrationWithoutAclCheckPolicy
+  class BasePolicy < AdministrationPolicy
     %w[
       new?
       create?
