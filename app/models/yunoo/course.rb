@@ -24,6 +24,8 @@ module Yunoo
     self.table_name = 'yunoo_courses'
     include Tenantable
 
+    validates_with EmbeddedVideoValidator
+
     translates :description, type: :text
     translates :embeddable_url, :yunoo_title, :preview_video_url, type: :string
   end
