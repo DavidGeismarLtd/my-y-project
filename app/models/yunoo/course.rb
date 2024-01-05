@@ -3,10 +3,8 @@
 # Table name: yunoo_courses
 #
 #  id                  :bigint           not null, primary key
-#  description         :text
 #  duration_in_minutes :integer
 #  identifier          :string
-#  name                :string
 #  video_url           :string
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null

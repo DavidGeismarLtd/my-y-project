@@ -3,8 +3,6 @@
 # Table name: yunoo_paths_steps
 #
 #  id            :bigint           not null, primary key
-#  description   :text
-#  name          :string
 #  position      :integer
 #  step_type     :string
 #  created_at    :datetime         not null
@@ -24,7 +22,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (yunoo_path_id => yunoo_paths.id)
 #
-# spec/models/yunoo/paths_step_spec.rb
 require 'rails_helper'
 
 RSpec.describe Yunoo::PathsStep, type: :model do

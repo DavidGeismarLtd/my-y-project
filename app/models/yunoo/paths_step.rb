@@ -3,8 +3,6 @@
 # Table name: yunoo_paths_steps
 #
 #  id            :bigint           not null, primary key
-#  description   :text
-#  name          :string
 #  position      :integer
 #  step_type     :string
 #  created_at    :datetime         not null

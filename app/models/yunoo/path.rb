@@ -2,13 +2,11 @@
 #
 # Table name: yunoo_paths
 #
-#  id          :bigint           not null, primary key
-#  description :text
-#  identifier  :string
-#  name        :string
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#  account_id  :bigint           not null
+#  id         :bigint           not null, primary key
+#  identifier :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
 #
 # Indexes
 #

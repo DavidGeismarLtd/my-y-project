@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_01_04_073304) do
+ActiveRecord::Schema[7.0].define(version: 2024_01_05_104201) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1442,8 +1442,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_04_073304) do
 
   create_table "yunoo_courses", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "name"
-    t.text "description"
     t.string "video_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -1454,8 +1452,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_04_073304) do
 
   create_table "yunoo_paths", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "name"
-    t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "identifier"
@@ -1464,8 +1460,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_04_073304) do
 
   create_table "yunoo_paths_steps", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "name"
-    t.text "description"
     t.integer "position"
     t.bigint "yunoo_path_id", null: false
     t.string "step_type"
