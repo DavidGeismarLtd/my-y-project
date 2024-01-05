@@ -6,10 +6,10 @@ module Admin
       #
       def create
         Mobility.with_locale @translation_locale do
-          path = ::Yunoo::Path.new(path_params.except(:course_ids))
+          path = ::Yunoo::Path.new(path_params.except(:course_ids, :skill_ids))
           if path.save
             create_paths_steps(path, path_params[:course_ids])
-            create_learning_items_skills(path, skill_ids)
+            create_learning_items_skills(path, path_params[:skill_ids])
             redirect_to [namespace, path], notice: 'Path created successfully.'
           else
             render :new, locals: {
