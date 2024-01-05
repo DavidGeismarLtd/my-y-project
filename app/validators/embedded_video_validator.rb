@@ -68,7 +68,15 @@ class EmbeddedVideoValidator < ActiveModel::Validator
   # Validates and transforms the video URL from 'watch' format to 'embed' format.
   # Adds an error if the URL is not in the correct format.
   def validate_video_format_for_provider(record, video_attribute, provider)
-    if provider == :kumullus
+    if provider == :youtube
+      url = record.send(video_attribute)
+      video_id = extract_youtube_id(url)
+      if video_id
+        embed_url = "https://www.youtube.com/embed/#{video_id}"
+        record.send("#{video_attribute}=", embed_url)
+        return
+      end
+    elsif provider == :kumullus
       url = record.send(video_attribute)
       unless url.include?(VIDEO_URL_PATTERNS[:kumullus][:watch])
         record.errors.add(
@@ -91,5 +99,12 @@ class EmbeddedVideoValidator < ActiveModel::Validator
         watch_pattern: VIDEO_URL_PATTERNS[provider][:watch]
       )
     )
+  end
+
+  def extract_youtube_id(url)
+    uri = URI.parse(url)
+    return nil unless uri.host.include?('youtube.com')
+
+    CGI.parse(uri.query)['v'].first if uri.query
   end
 end
