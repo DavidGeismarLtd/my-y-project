@@ -34,6 +34,18 @@ module Yunoo
     translates :name, type: :string
     translates :description, type: :text
 
+    def image_from_lms(options = {})
+      return image_cover_url_with_fallbacks(options) if image_cover.attached?
+    end
+
+    def is_yunoo?
+      true
+    end
+
+    def has_image_from_lms?
+      true
+    end
+
     def short_yunoo_title
       name.truncate(69)
     end
