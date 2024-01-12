@@ -32,5 +32,9 @@ module Yunoo
     def sessionable?
       false
     end
+
+    def has_course_content?
+      false
+    end
   end
 end
