@@ -43,11 +43,11 @@ module Yunoo
     # an array of attributes that will be displayed
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
+      name
+      description
       identifier
       image_cover
       courses
-      description
-      name
       skills
     ].freeze
 

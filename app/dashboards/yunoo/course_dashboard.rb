@@ -38,9 +38,9 @@ module Yunoo
     # an array of attributes that will be displayed
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
-      identifier
-      description
       yunoo_title
+      description
+      identifier
       embeddable_url
     ].freeze
 

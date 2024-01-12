@@ -28,5 +28,9 @@ module Yunoo
 
     translates :description, type: :text
     translates :embeddable_url, :yunoo_title, :preview_video_url, type: :string
+
+    def sessionable?
+      false
+    end
   end
 end
