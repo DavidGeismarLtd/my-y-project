@@ -60,7 +60,7 @@ module Yunoo
     # across all pages of the admin dashboard.
     #
     def display_resource(course)
-      "Yunoo::Course ##{course.identifier}"
+      "#{I18n.t('activerecord.models.yunoo/course.one')} : ##{course.identifier}"
     end
   end
 end

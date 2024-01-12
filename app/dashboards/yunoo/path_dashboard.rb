@@ -67,7 +67,7 @@ module Yunoo
     # across all pages of the admin dashboard.
     #
     def display_resource(path)
-      "Yunoo::Path ##{path.identifier}"
+      "#{I18n.t('activerecord.models.yunoo/path.one')} : ##{path.identifier}"
     end
   end
 end

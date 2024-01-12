@@ -893,6 +893,12 @@ fr:
       three_sixty_learning/program:
         one: Parcours
         other: Parcours
+      yunoo/path:
+        one: Chemin Yunoo
+        other: Chemins Yunoo
+      yunoo/course:
+        one: Module Yunoo
+        other: Modules Yunoo
       moodle/course:
         one: Cours
         other: Cours

@@ -5,7 +5,6 @@
 #  id                  :bigint           not null, primary key
 #  duration_in_minutes :integer
 #  identifier          :string
-#  video_url           :string
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  account_id          :bigint           not null

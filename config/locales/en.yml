@@ -751,6 +751,12 @@ en:
       skill:
         one: Skill
         other: Skills
+      yunoo/path:
+        one: Path Yunoo
+        other: Paths Yunoo
+      yunoo/course:
+        one: Module Yunoo
+        other: Modules Yunoo
       three_sixty_learning/group:
         one: Group
         other: Groups
