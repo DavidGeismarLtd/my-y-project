@@ -21,16 +21,16 @@ module Yunoo
     # Feel free to add, remove, or rearrange items.
     COLLECTION_ATTRIBUTES = %i[
       identifier
-      description
       yunoo_title
+      description
     ].freeze
 
     # SHOW_PAGE_ATTRIBUTES
     # an array of attributes that will be displayed on the model's show page.
     SHOW_PAGE_ATTRIBUTES = %i[
       identifier
-      description
       yunoo_title
+      description
       embeddable_url
     ].freeze
 
