@@ -15,8 +15,8 @@
     </ul>
   </div>
 <% end %>
-<% if translatable_attributes(page).present? %>
-  <%= render "translatable_attributes_form", translatable_attributes: translatable_attributes(page), f: %>
+<% if page_translatable_attributes(page).present? %>
+  <%= render "translatable_attributes_form", translatable_attributes: page_translatable_attributes(page), f: %>
 <% end %>
 <%= render "normal_attributes_form", normal_attributes: normal_attributes(page), f: %>
 

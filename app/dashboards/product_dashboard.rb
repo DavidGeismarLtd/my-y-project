@@ -110,7 +110,7 @@ class ProductDashboard < Administrate::BaseDashboard
         [:image_cover_5x2_admin, resource, { attachment_id: attachment.id }]
       end
     ),
-    course_program_pdf: Field::ActiveStorage.with_options(
+    course_program_pdf: TranslatableActiveStorageField.with_options(
       export: false,
       destroy_url: proc do |_namespace, resource, attachment|
         [:course_program_pdf_admin, resource, { attachment_id: attachment.id }]

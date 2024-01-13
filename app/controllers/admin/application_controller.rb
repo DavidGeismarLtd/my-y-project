@@ -19,7 +19,7 @@ module Admin
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'language'
-    helper_method :should_display_attribute?, :should_hide_attribute?, :translatable_attributes, :normal_attributes
+    helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes, :normal_attributes
 
     def scoped_resource
       resource_class.includes([:account])
@@ -66,19 +66,19 @@ module Admin
     end
 
     def normal_attributes(page)
-      page.attributes.reject { |attr| mobility_attributes(page).include?(attr.attribute.to_s) }
+      page.attributes.reject { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
     end
 
-    def translatable_attributes(page)
-      page.attributes.select { |attr| mobility_attributes(page).include?(attr.attribute.to_s) }
+    def page_translatable_attributes(page)
+      page.attributes.select { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
     end
 
-    def mobility_attributes(page)
-      @mobility_attributes ||= if page.resource.class.respond_to?(:mobility_attributes)
-                                 page.resource.class.mobility_attributes
-                               else
-                                 []
-                               end
+    def translatable_attributes(resource_class)
+      @translatable_attributes ||= if resource_class.respond_to?(:translatable_attributes)
+                                     resource_class.translatable_attributes
+                                   else
+                                     []
+                                   end
     end
 
     protected

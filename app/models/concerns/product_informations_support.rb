@@ -2,6 +2,9 @@ module ProductInformationsSupport
   extend ActiveSupport::Concern
   RICH_TEXT_FIELDS = %i[description goals prerequisites]
   included do
+    ::Language::SUPPORTED.each do |supported_language_code|
+      has_one_attached "course_program_pdf_#{supported_language_code}", dependent: :detach
+    end
     has_one_attached :course_program_pdf, dependent: :detach
     has_one_attached :image_cover, dependent: :detach
     has_one_attached :image_cover_3x1, dependent: :detach
@@ -46,6 +49,10 @@ module ProductInformationsSupport
     translates :main_video, type: :string, ransack: false
     validates :headline, :yunoo_title, :short_description, :description,
               presence_in_locale: { scope: :publication_status }
+  end
+
+  def course_program_pdf(locale = I18n.locale)
+    send("course_program_pdf_#{locale}")
   end
 
   def youtube_main_video

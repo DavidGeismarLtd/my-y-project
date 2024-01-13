@@ -31,8 +31,8 @@ as well as a link to its edit page.
     </div>
   </header>
   <section class="main-content__body">
-    <% if translatable_attributes(page).present? %>
-      <%= render "translatable_attributes", translatable_attributes: translatable_attributes(page), page:%>
+    <% if page_translatable_attributes(page).present? %>
+      <%= render "translatable_attributes", translatable_attributes: page_translatable_attributes(page), page:%>
     <% end %>
     
     <dl>

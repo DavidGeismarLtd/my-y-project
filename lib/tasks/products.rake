@@ -10,6 +10,34 @@ namespace :products do
     end
   end
 
+  def migrate_account_products(account)
+    account.products.find_each do |product|
+      migrate_product_languages(product, account.available_languages_codes)
+    end
+  end
+
+  def migrate_product_languages(product, languages_codes)
+    if product.course_program_pdf.attached?
+      languages_codes.each do |code|
+        copy_pdf_to_localized_field(product, code)
+      end
+    end
+  end
+
+  def copy_pdf_to_localized_field(product, language_code)
+    localized_field = "course_program_pdf_#{language_code}"
+    return if product.send(localized_field).attached? # Skip if already migrated
+
+    begin
+      # Assuming ActiveStorage is used for attachments
+      product.send(localized_field).attach(product.course_program_pdf.blob)
+      puts "Migrated course_program_pdf for Product ##{product.id} to #{localized_field}"
+    rescue => e
+      puts "Failed to migrate Product ##{product.id}: #{e.message}"
+    end
+  end
+
+
   desc 'Products published in test mode'
   task alert_products_published_in_test_mode: :environment do
     alert_accounts = Account.where(human_name: ["Prestashop Academy", "Ecocert", "tip-academy"])
