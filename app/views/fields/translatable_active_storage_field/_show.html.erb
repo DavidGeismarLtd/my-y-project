@@ -1,0 +1,26 @@
+<%#
+# Image Show Partial
+
+This partial renders an image attribute,
+to be displayed on a resource's show page.
+
+By default, the attribute is rendered as an image tag.
+
+## Local variables:
+
+- `field`:
+  An instance of [Administrate::Field::Image][1].
+  A wrapper around the image url pulled from the database.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/Image
+%>
+
+<% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+  <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>">
+    <% if field.resource.send("#{field.attribute}_#{lang_code}").attached? %>
+      <%= render partial: 'fields/translatable_active_storage_field/items', locals: { field: field, lang_code: lang_code.to_s } %>
+    <% else %>
+      <%= I18n.t("administrate.fields.active_storage.no_attachment", default: 'No attachment') %>
+    <% end %>
+  </div>
+<% end %>

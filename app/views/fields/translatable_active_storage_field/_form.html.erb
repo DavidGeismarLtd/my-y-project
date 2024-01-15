@@ -1,0 +1,42 @@
+<%#
+# Image Form Partial
+
+This partial renders an input element for image attributes.
+By default, the input is a text field for the image's URL.
+
+## Local variables:
+
+- `f`:
+  A Rails form generator, used to help create the appropriate input fields.
+- `field`:
+  An instance of [Administrate::Field::Image][1].
+  A wrapper around the image url pulled from the database.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/Image
+%>
+
+<div class="field-unit__label field-unit__label--mobility">
+  <%= f.label field.attribute %>
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+    <span data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="badge-locale <%= same_lang_as_default?(lang_code) ? '' : 'hidden' %>"><%= lang_code %></span>
+  <% end %>
+</div>
+
+<div class="field-unit__field">
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+    <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%=  same_lang_as_default?(lang_code) ? '' : 'hidden' %>">
+
+      <% if field.attached? %>
+        <%= render partial: 'fields/translatable_active_storage_field/items', locals: { field: field, lang_code: lang_code } %>
+      <% end %>
+
+      <div>
+        <%= field.can_add_attachment? ?
+              I18n.t("administrate.fields.active_storage.add", default: 'Add') :
+              I18n.t("administrate.fields.active_storage.replace", default: 'Replace')
+        %>
+        <%= f.file_field "#{field.attribute}_#{lang_code}".downcase.underscore , multiple: field.many?, direct_upload: field.direct? %>
+      </div>
+    </div>
+  <% end %>
+</div>

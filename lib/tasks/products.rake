@@ -10,6 +10,7 @@ namespace :products do
     end
   end
 
+
   desc 'Products published in test mode'
   task alert_products_published_in_test_mode: :environment do
     alert_accounts = Account.where(human_name: ["Prestashop Academy", "Ecocert", "tip-academy"])

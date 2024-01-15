@@ -192,6 +192,10 @@ class Product < ApplicationRecord
     end
   end
 
+  def self.translatable_attachement_attributes
+    %w[course_program_pdf]
+  end
+
   def payment_link
     # access routes from models
     Rails.application.routes.url_helpers.direct_checkouts_path(
