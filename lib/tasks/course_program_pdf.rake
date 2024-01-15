@@ -22,18 +22,16 @@ namespace :course_program_pdf do
 
   # Migrates the course_program_pdf for different language codes
   def migrate_product_languages(product, languages_codes)
-    # Checks if the product has a course_program_pdf attached
-    if product.course_program_pdf.attached?
-      # Iterates over each language code
+    original_pdf_attachment = product.course_program_pdf_attachment
+    if original_pdf_attachment.present?
       languages_codes.each do |code|
-        # Calls a method to copy the PDF to the localized field
-        copy_pdf_to_localized_field(product, code)
+        copy_pdf_to_localized_field(product, code, original_pdf_attachment)
       end
     end
   end
 
   # Copies the course_program_pdf to the localized field
-  def copy_pdf_to_localized_field(product, language_code)
+  def copy_pdf_to_localized_field(product, language_code, original_pdf_attachment)
     # Constructs the name of the localized field
     localized_field = "course_program_pdf_#{language_code}"
     # Skips the process if the file is already migrated
@@ -41,7 +39,7 @@ namespace :course_program_pdf do
 
     begin
       # Attaches the existing course_program_pdf blob to the new localized field
-      product.send(localized_field).attach(product.course_program_pdf.blob)
+      product.send(localized_field).attach(original_pdf_attachment.blob)
       # Logs a success message
       puts "Migrated course_program_pdf for Product ##{product.id} to #{localized_field}"
     rescue => e
