@@ -26,12 +26,12 @@ module Lms
           if existing_skill
             existing_skill.update(base_attributes)
           else
-            create(base_attributes.merge(translatable_attributes(lms_skill, account)))
+            create(base_attributes.merge(import_translatable_attributes(lms_skill, account)))
           end
         end
 
         # we initialize each language with what's sent from LMS
-        def translatable_attributes(lms_skill, account)
+        def import_translatable_attributes(lms_skill, account)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
             hash["yunoo_name_#{language_code}"] = lms_skill.name
           end
