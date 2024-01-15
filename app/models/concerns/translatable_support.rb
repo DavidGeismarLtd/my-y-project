@@ -6,7 +6,11 @@ module TranslatableSupport
 
   class_methods do
     def translatable_attributes
-      mobility_attributes + translatable_attachement_attributes
+      if respond_to?(:mobility_attributes)
+        mobility_attributes + translatable_attachement_attributes
+      else
+        translatable_attachement_attributes
+      end
     end
 
     def translatable_attachement_attributes
