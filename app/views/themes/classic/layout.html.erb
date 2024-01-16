@@ -35,7 +35,7 @@
 </head>
 <body class="bg-white">
   <%= render 'shared/google_tag_manager_no_script' %>
-  
+  <%= render 'shared/flash', flash: flash %>
   <main data-maglev-dropzone>
     <%= raw render_maglev_sections %>
   </main>
