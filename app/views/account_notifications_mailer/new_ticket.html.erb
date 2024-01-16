@@ -22,8 +22,8 @@
           admin_ticket_url(
             @ticket,
             protocol: 'https',
-            host: current_tenant.domain,
-            subdomain: current_tenant.subdomain
+            host: @account.domain,
+            subdomain: @account.subdomain
           )
         )%></p>
 </div>
