@@ -21,7 +21,6 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     company_number: Field::String,
     tax_number: Field::String,
     invoice_prefix: Field::String,
-    next_invoice_number: Field::String,
     current_increment: Field::Number
   }.freeze
 
@@ -38,7 +37,6 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     city
     country
     postal_code
-    next_invoice_number
     email
   ].freeze
 
@@ -56,7 +54,6 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     email
     invoice_prefix
     current_increment
-    next_invoice_number
   ].freeze
 
   # FORM_ATTRIBUTES
