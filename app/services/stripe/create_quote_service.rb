@@ -167,6 +167,16 @@ module Stripe
     end
 
     def stripe_mode
+      raise 'No Products for quote' if products.empty?
+
+      puts '-----------------------stripe_mode-----------------------'
+      puts Stripe::PaymentModeService.call(
+        products
+      )
+      puts '-----------------------stripe_mode-----------------------'
+      puts '-----------------------products-----------------------'
+      puts products.inspect
+      puts '-----------------------products-----------------------'
       Stripe::PaymentModeService.call(
         products
       )

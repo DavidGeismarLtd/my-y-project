@@ -50,7 +50,7 @@ module Stripe
       Stripe::Customer.update(
         billable.send("stripe_#{stripe_mode}_customer_id"),
         stripe_customer_params,
-        stripe_headers(account: account, requested_mode: stripe_mode)
+        stripe_headers(account:, requested_mode: stripe_mode)
       )
     end
 
@@ -62,6 +62,13 @@ module Stripe
     end
 
     def retrieve_stripe_customer
+      puts '-----------------------retrieve_stripe_customer-----------------------'
+      puts "-----------------------stripe_#{stripe_mode}_customer_id-----------------------"
+      puts billable.send("stripe_#{stripe_mode}_customer_id")
+      puts "-----------------------stripe_#{stripe_mode}_customer_id-----------------------"
+      puts '-----------------------stripe_headers(account:, requested_mode: stripe_mode)-----------------------'
+      puts stripe_headers(account:, requested_mode: stripe_mode)
+      puts '-----------------------stripe_headers(account:, requested_mode: stripe_mode)-----------------------'
       Stripe::Customer.retrieve(
         billable.send("stripe_#{stripe_mode}_customer_id"),
         stripe_headers(account:, requested_mode: stripe_mode)

@@ -21,6 +21,7 @@ Rails.application.configure do
   config.hosts << "riseup_demo.lvh.me"
   config.hosts << "all-in-shop.lvh.me"  
   config.hosts << "premium.lvh.me"
+  config.hosts << "reknow-university.lvh.me"
   config.hosts << "app.lvh.me"
   config.hosts << "moodle_demo.lvh.me"
   config.hosts << "handle_rise_up_expired_token.lvh.me"
