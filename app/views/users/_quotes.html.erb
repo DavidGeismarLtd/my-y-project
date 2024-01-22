@@ -37,13 +37,16 @@
               <td class="py-2 px-4 border-b border-gray-200">
                 <%= quote.created_at.strftime("%d/%m/%Y") %>
               </td>
-              <td class="py-2 px-4 border-b border-gray-200 flex justify-around">
+              <td class="py-2 px-4 border-b border-gray-200 ">
                 <% if quote.status_open? %>
+                <div class="flex">
                   <%= button_to I18n.t('views.users.show.accept'), accept_quote_path(quote), method: :patch, class: "text-white bg-green-500 hover:bg-green-700 py-1 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
-                  <%= button_to I18n.t('views.users.show.cancel'), cancel_quote_path(quote), method: :patch, class: "text-white bg-red-500 hover:bg-red-700 py-1 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
+                  <%= button_to I18n.t('views.users.show.cancel'), cancel_quote_path(quote), method: :patch, class: "ml-4 text-white bg-red-500 hover:bg-red-700 py-1 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
+                </div>
                 <% elsif quote.status_accepted? && quote&.invoice&.status_open? %>
-                  <%= link_to I18n.t('views.users.show.pay_invoice'), quote.invoice.hosted_invoice_url %>
+                  <%= link_to I18n.t('views.users.show.pay_invoice'), quote.invoice.hosted_invoice_url, class: "text-white bg-green-500 hover:bg-green-700 py-1 px-3 rounded focus:outline-none focus:shadow-outline" %>
                 <% elsif quote.status_accepted? && quote&.invoice&.status_paid? %>
+      
                     <%= link_to I18n.t('views.users.show.see_invoice'), quote.invoice.hosted_invoice_url %>
                 <% end %>
               </td>

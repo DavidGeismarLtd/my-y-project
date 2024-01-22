@@ -34,6 +34,11 @@ en:
       next: Next
       previous: Previous
   flash:
+    quotes:
+      create:
+        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+      accept:
+        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
     registrations:
       swap: "You have successfully swapped your registration"
     forced_revocation_links:
@@ -113,12 +118,6 @@ en:
         collaborator: Collaborators
         learning_item: Trainings
         error: Error Message
-  quote_mailer:
-    send_quote:
-      title: "Your Quote"
-      greeting: "Hello %{customer_name},"
-      message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
-      button_text: "Accept Quote"
   recap:
     not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
     not_registered_header:
@@ -904,6 +903,13 @@ en:
   path:
     programs: courses
   mailers:
+    quote_mailer:
+      send_quote:
+        subject: "Your quote from %{account_name}"
+        title: "Your Quote"
+        greeting: "Hello %{customer_name},"
+        message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
+        button_text: "Accept Quote"
     organization:
       notify_organization_manager_revocation_done:
         subject: We have revoked registrations linked to your subscription
@@ -1553,6 +1559,7 @@ en:
           message: Message
           submit: Save
       show:
+        organization: Organization
         quotes: "Quotes"
         pdf_link: "PDF Link"
         status: "Status"

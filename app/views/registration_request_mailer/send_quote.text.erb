@@ -1,5 +1,5 @@
-<%= t('quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %>
+<%= t('mailers.quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %>
 
-<%= t('quote_mailer.send_quote.message') %>
+<%= t('mailers.quote_mailer.send_quote.message') %>
 
-<%= t('quote_mailer.send_quote.button_text') %>: <%= accept_quote_url(@quote, host: @account.domain, subdomain: @account.subdomain, port: Rails.env.development? ? 3000 : nil) %>
+<%= t('mailers.quote_mailer.send_quote.button_text') %>: <%= accept_quote_url(@quote, host: @account.domain, subdomain: @account.subdomain, port: Rails.env.development? ? 3000 : nil) %>

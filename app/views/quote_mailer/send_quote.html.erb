@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title><%= t('quote_mailer.send_quote.title') %></title>
+  <title><%= t('mailers.quote_mailer.send_quote.title') %></title>
   <style>
     .button {
       display: inline-block;
@@ -28,11 +28,11 @@
   </style>
 </head>
 <body>
-  <p><%= t('quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %></p>
-  <p><%= t('quote_mailer.send_quote.message') %></p>
+  <p><%= t('mailers.quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %></p>
+  <p><%= t('mailers.quote_mailer.send_quote.message') %></p>
 
   <%= button_to(
-        t('quote_mailer.send_quote.button_text'), 
+        t('mailers.quote_mailer.send_quote.button_text'), 
         accept_quote_url(
           @quote,
           host: @account.domain,

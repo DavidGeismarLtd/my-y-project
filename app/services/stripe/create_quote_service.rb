@@ -38,6 +38,9 @@ module Stripe
     # we must have the connected account api_keys here
     def stripe_account_api_key
       @stripe_api_key ||= if @quote.account.demo?
+                            puts '-----------------------DEMO-----------------------'
+                            puts @account.global_config.test_stripe_account_api_key
+                            puts '-----------------------DEMO-----------------------'
                             @account.global_config.test_stripe_account_api_key
                           else
                             @account.global_config.live_stripe_account_api_key

@@ -31,6 +31,11 @@ fr:
       next: Suivant
       previous: Précédent
   flash:
+    quotes:
+      create:
+        success: Votre demande de devis a bien été enregistré, nous vous contacterons dans les plus brefs délais pour vous faire une proposition
+      accept:
+        success: Vous avez accepté le devis, vous allez recevoir une facture a réglé pour finaliser votre achat
     registrations:
       swap: "Votre crédit a bien été échangé"
     forced_revocation_links:
@@ -99,12 +104,6 @@ fr:
       not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
       not_registered_header:
         collaborator: Erreurs
-  quote_mailer:
-    send_quote:
-      title: "Votre Devis"
-      greeting: "Bonjour %{customer_name},"
-      message: "Merci d'avoir demandé un devis. Veuillez le consulter et l'accepter si vous êtes prêt à procéder."
-      button_text: "Accepter le Devis"
   register_collaborators_mailer:
     subject: Bilan de votre assignation
     recap:
@@ -1075,6 +1074,13 @@ fr:
   path:
     programs: formations
   mailers:
+    quote_mailer:
+      send_quote:
+        subject: "Votre devis de %{account_name}"
+        title: "Votre Devis"
+        greeting: "Bonjour %{customer_name},"
+        message: "Merci d'avoir demandé un devis. Veuillez le consulter et l'accepter si vous êtes prêt à procéder."
+        button_text: "Accepter le Devis"
     organization:
       notify_organization_manager_revocation_done:
         subject: Nous avons révoqué des inscriptions lié à votre abonnement
@@ -1233,6 +1239,8 @@ fr:
         description: Veuillez remplir le formulaire pour faire votre demande d'inscription
     quotes:
       new:
+        line_items:
+          add_item: Ajouter un article
         personal_information:
           title: "Informations personnelles"
           description: "Veuillez remplir vos informations personnelles"
@@ -1765,6 +1773,7 @@ fr:
           message: Message
           submit: Sauvegarder
       show:
+        organization: Organisation
         quotes: "Devis"
         pdf_link: "Lien PDF"
         status: "Statut"
