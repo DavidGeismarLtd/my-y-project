@@ -38,7 +38,7 @@ class ApplicationController < ActionController::Base
     elsif resource.collaborator?
       nil
     else
-      super
+      redirection_path || root_path
     end
   end
 
