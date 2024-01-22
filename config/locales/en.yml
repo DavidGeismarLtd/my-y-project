@@ -219,6 +219,20 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    quote:
+      company_name: Company name
+      email: Email
+      first_name: First name
+      last_name: Last name
+      line_items: Line items
+      phone_number: Phone number
+      stripe_quote: Stripe quote
+      invoice: Invoice
+      pdf: PDF
+      statuses:
+        open: Open
+        accepted: Accepted
+        canceled: Canceled
     registration_request:
       status: Status
       data: Data
@@ -910,6 +924,13 @@ en:
         greeting: "Hello %{customer_name},"
         message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
         button_text: "Accept Quote"
+    invoice_mailer:
+      send_invoice_from_quote:
+        subject: "Your invoice from %{account_name}"
+        title: "Your Invoice"
+        greeting: "Hello %{customer_name},"
+        message: "Thank you for accepting the quote. Please review the invoice and pay it if you're ready to proceed."
+        button_text: "Pay Invoice"
     organization:
       notify_organization_manager_revocation_done:
         subject: We have revoked registrations linked to your subscription

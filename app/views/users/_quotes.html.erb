@@ -32,7 +32,7 @@
                 <% end %>
               </td>
               <td class="py-2 px-4 border-b border-gray-200">
-                <%= quote.status&.capitalize %>
+                <%= I18n.t("activemodel.attributes.quote.statuses.#{quote.status}") if quote.status %>
               </td>
               <td class="py-2 px-4 border-b border-gray-200">
                 <%= quote.created_at.strftime("%d/%m/%Y") %>

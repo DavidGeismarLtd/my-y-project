@@ -17,6 +17,7 @@ module Quotes
         invoice = build_invoice_record(stripe_invoice)
         invoice.save!
         attach_pdf_from_stripe(stripe_invoice, invoice)
+        InvoiceMailer.with(invoice:).send_invoice_from_quote.deliver_later
         invoice
       end
     end

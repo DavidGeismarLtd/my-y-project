@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= t('mailers.invoice_mailer.send_invoice_from_quote.title') %></title>
+  <style>
+    .button {
+      display: inline-block;
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      outline: none;
+      color: #fff;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      box-shadow: 0 9px #999;
+    }
+
+    .button:hover { background-color: #0069d9 }
+
+    .button:active {
+      background-color: #0062cc;
+      box-shadow: 0 5px #666;
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body>
+  <p><%= t('mailers.invoice_mailer.send_invoice_from_quote.greeting', customer_name: @invoice.to_full_name) %></p>
+  <p><%= t('mailers.invoice_mailer.send_invoice_from_quote.message') %></p>
+
+  <%= link_to(
+        t('mailers.invoice_mailer.send_invoice_from_quote.button_text'), 
+        @invoice.hosted_invoice_url, 
+        method: :patch, 
+        class: "button"
+      )
+  %>
+</body>
+</html>

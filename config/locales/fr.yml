@@ -292,6 +292,10 @@ fr:
       stripe_quote: Devis Stripe
       invoice: Facture
       pdf: PDF
+      statuses:
+        open: En attente
+        accepted: Accepté
+        canceled: Annulé
     forced_revocation_link:
       forced_revocation_date: Date finale avant révocation forcée
       organization: Organisation
@@ -1081,6 +1085,13 @@ fr:
         greeting: "Bonjour %{customer_name},"
         message: "Merci d'avoir demandé un devis. Veuillez le consulter et l'accepter si vous êtes prêt à procéder."
         button_text: "Accepter le Devis"
+    invoice_mailer:
+      send_invoice_from_quote:
+        subject: "Votre Facture de %{account_name}"
+        title: "Votre Facture"
+        greeting: "Bonjour %{customer_name},"
+        message: "Merci d'avoir accepté notre devis. Vous devez maintenant procéder au paiement de la facture."
+        button_text: "Payer"
     organization:
       notify_organization_manager_revocation_done:
         subject: Nous avons révoqué des inscriptions lié à votre abonnement
