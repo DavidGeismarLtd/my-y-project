@@ -56,7 +56,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
     registrations: Field::HasMany,
     management_mode: ImprovedSelectField.with_options(
       collection: Organization.present_management_modes
-    )
+    ),
+    stripe_live_customer_id: Field::String,
+    stripe_test_customer_id: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -98,6 +100,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     registrations
     quotes
     invoices
+    stripe_live_customer_id
+    stripe_test_customer_id
   ].freeze
 
   # FORM_ATTRIBUTES

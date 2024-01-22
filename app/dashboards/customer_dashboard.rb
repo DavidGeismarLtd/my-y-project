@@ -24,7 +24,9 @@ class CustomerDashboard < Administrate::BaseDashboard
     remember_created_at: Field::DateTime,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    invitation_sent_at: Field::DateTime
+    invitation_sent_at: Field::DateTime,
+    stripe_live_customer_id: Field::String,
+    stripe_test_customer_id: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -50,6 +52,8 @@ class CustomerDashboard < Administrate::BaseDashboard
     created_at
     payment_transactions
     registrations
+    stripe_live_customer_id
+    stripe_test_customer_id
   ].freeze
 
   # FORM_ATTRIBUTES
