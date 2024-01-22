@@ -49,8 +49,8 @@ pages:
         openai: false
       team_account_description:
         kind: text
-        value_fr: <strong>Pourquoi créer un compte entreprise ?</strong> ...
-        value_en: <strong>Why create a business account?</strong> ...
+        value_fr: <strong>Pourquoi créer un compte entreprise ? </strong> En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. Comment inscrire votre équipe ? Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées.
+        value_en: <strong>Why create a business account?</strong>  A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. How to register your team? All training courses purchased are listed on your account. Once you have entered your team members information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them
         description_fr: Une description détaillée du compte entreprise, y compris ses avantages et comment il fonctionne.
         description_en: A detailed description of the business account, including its benefits and how it operates.
         max_characters: 100

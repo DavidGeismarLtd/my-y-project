@@ -138,7 +138,7 @@ module Stripe
       {
         price_data: {
           product: product.send("stripe_#{stripe_mode}_product_id"),
-          unit_amount_decimal: unit_amount_decimal(product, quantity),
+          unit_amount_decimal: unit_amount_based_on_volume(product, quantity),
           currency:
         }
       }
