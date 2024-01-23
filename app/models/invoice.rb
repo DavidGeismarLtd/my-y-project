@@ -78,7 +78,11 @@ class Invoice < ApplicationRecord
   end
 
   def hosted_invoice_url
-    JSON.parse(stripe_data)['hosted_invoice_url']
+    if stripe_data.is_a?(Hash)
+      stripe_data['hosted_invoice_url']
+    else
+      JSON.parse(stripe_data)['hosted_invoice_url']
+    end
   end
 
   def to_line_1_2

@@ -1063,6 +1063,9 @@ en:
         description: Please fill out the form below to create a registration request
     quotes:
       new:
+        get_back: Back
+        title: Create a quote
+        description: Please fill out the form below to create a quote
         personal_information:
           title: "Personal Information"
           description: "Please fill out your personal information"
@@ -1083,6 +1086,7 @@ en:
           create_quote: "Create Quote"
           add_line_item: "Add Line Item"
       line_items:
+        add_item: Add item
         partials:
           line_item_fields:
             remove: "Remove Line Item"

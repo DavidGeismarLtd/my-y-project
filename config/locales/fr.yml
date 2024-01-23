@@ -1250,6 +1250,9 @@ fr:
         description: Veuillez remplir le formulaire pour faire votre demande d'inscription
     quotes:
       new:
+        get_back: Retour
+        title: Demande de devis
+        description: Veuillez remplir le formulaire pour faire votre demande de devis
         line_items:
           add_item: Ajouter un article
         personal_information:

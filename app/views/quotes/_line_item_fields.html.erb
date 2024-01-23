@@ -1,16 +1,18 @@
-<div class="nested-form-wrapper col-span-6 grid grid-cols-6 gap-x-6 gap-y-8" data-new-record="<%= form.object&.new_record? %>">
-  <div class="col-span-3">
+<div class="nested-form-wrapper col-span-6 grid grid-cols-9 gap-x-6 gap-y-8" data-new-record="<%= form.object&.new_record? %>">
+  <div class="col-span-9 md:col-span-6">
     <%= form.label :product_id, class: "block text-sm font-medium leading-6 text-gray-900" %>
     <%= form.collection_select :product_id, Product.published_in_current_locale, :id, :yunoo_title, {}, {class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"} %>
   </div>
   
 
-  <div class="col-span-3">
+  <div class="col-span-9 md:col-span-1">
     <%= form.label :quantity, class: "block text-sm font-medium leading-6 text-gray-900" %>
     <%= form.number_field :quantity, min: 1, default: 1, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
   </div> 
 
-  <div class="col-span-3">
-    <%= link_to t('views.quotes.line_items.partials.line_item_fields.remove'), '#', data: { action: "nested-form#remove"}, class: "mt-2 text-sm font-semibold text-red-500 hover:text-red-700" %>
+  <div class="col-span-9 md:col-span-2 flex items-center">
+    <%= link_to "", data: { action: "nested-form#remove"}, class: "mt-2 text-sm font-semibold text-red-500 hover:text-red-700" do %>
+      <%= t('views.quotes.line_items.partials.line_item_fields.remove') %>
+    <% end %>
   </div>
 </div>
