@@ -1,7 +1,10 @@
 
 
-<div class="">
-  <h1 class="text-3xl lg:text-6xl font-bold my-12 leading-none text-center mb-6">
+<div class="flex flex-col items-center mt-4">
+  <% if quote.status_accepted? %>
+    <div class="text-3xl">🎉</div>
+  <% end %>
+  <h1 class="text-3xl lg:text-6xl font-bold leading-none text-center mb-6">
     <%= I18n.t("views.quotes.show.title.#{quote.status}") %>
   </h1>
   <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center">
@@ -9,7 +12,7 @@
   </h2>
 </div>
 
-<div class='flex flex-col p-4 md:p-12' id="quote_details">
+<div class='flex flex-col px-4 md:px-12' id="quote_details">
   <% if quote.pdf.attached? %>
     <!-- Embed the PDF in the page -->
     <iframe src="<%= url_for(quote.pdf) %>" width="100%" height="600px" style="border: none;"></iframe>
@@ -25,6 +28,10 @@
     <div class="flex items-center justify-center mt-4">
       <%= button_to I18n.t('views.quotes.show.accept'), accept_quote_path(quote), method: :patch, class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
       <%= button_to I18n.t('views.quotes.show.cancel'), cancel_quote_path(quote), method: :patch, class: "ml-4 text-white bg-red-500 hover:bg-red-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
+    </div>
+  <% elsif quote.status_accepted? %>
+    <div class="flex items-center justify-center mt-4">
+      <%= link_to I18n.t('views.users.show.pay_invoice'), quote.invoice.hosted_invoice_url, class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" %>
     </div>
   <% end %>
 </div>

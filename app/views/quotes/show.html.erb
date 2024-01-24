@@ -1,6 +1,6 @@
 <%= turbo_stream_from "quote_#{@quote.id}" %>
 
-<div class="container mx-auto">
+<div class="container max-w-8xl">
   <section class="flex flex-col items-center justify-center">
     <%= turbo_frame_tag "quote_details_#{@quote.id}" do %>
       <%= render partial: "quotes/details", locals: { quote: @quote } %>

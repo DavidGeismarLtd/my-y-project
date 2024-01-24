@@ -77,7 +77,7 @@ class QuotesController < ApplicationController
     # Display a user-friendly error message
     flash[:error] = 'There was a problem processing your request. Please try again later.'
   ensure
-    redirect_back(fallback_location: root_path)
+    redirect_to quote_path(@quote)
   end
 
   def stripe_account_api_key

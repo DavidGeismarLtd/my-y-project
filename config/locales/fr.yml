@@ -1089,7 +1089,7 @@ fr:
         subject: "Votre devis de %{account_name}"
         title: "Votre Devis"
         greeting: "Bonjour %{customer_name},"
-        message: "Merci d'avoir demandé un devis. Veuillez le consulter et l'accepter si vous êtes prêt à procéder."
+        message: "Merci d'avoir fait une demande de devis. Vous pouvez maintenant l'accepter s'il vous convient en cliquant sur le lien. Nous vous enverrons alors la facture correspondante. N'hésitez pas à nous contacter si vous avez des questions."
         button_text: "Accepter le Devis"
     invoice_mailer:
       send_invoice_from_quote:
@@ -1262,9 +1262,11 @@ fr:
         title:
           draft: Devis en cours de génération
           open: Devis en attente de confirmation de votre part
+          accepted: Merci d'avoir accepté le devis
           canceled: Devis annulé
         subtitle:
           draft: Veuillez patienter, votre devis est en cours de génération...
+          accepted:  Vous allez recevoir une facture sur votre boite mail et vous pourrez procéder au paiement
           open: Votre devis est en attente de confirmation de votre part. Veuillez cliquer sur "accepter" si vous souhaitez continuer. Nous vous enverrons alors automatiquement votre facture.
           canceled: Votre devis a été annulé
         important_informations:
