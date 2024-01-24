@@ -42,7 +42,7 @@ class BillingDetail < ApplicationRecord
   belongs_to :organization, optional: true
   belongs_to :user, optional: true
   # validations
-  validates :company_name, :line_1, :city, :country, :email, :postal_code,
+  validates :line_1, :city, :country, :email, :postal_code,
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 

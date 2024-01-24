@@ -3,6 +3,7 @@ source 'https://rubygems.org'
 ruby '~> 3.2.0'
 
 gem 'rails', '~> 7.0.4'
+gem 'hotwire-rails'
 gem 'sass-rails', '>= 6'
 gem 'pg', '~> 1.4.5', '< 2.0'
 gem 'puma', '~> 6'

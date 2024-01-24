@@ -283,6 +283,12 @@ fr:
         accepted: Accepté
         rejected: Refusé
     quote:
+      city: Ville
+      country: Pays
+      line_1: Ligne 1
+      line_2: Ligne 2
+      phone: Téléphone
+      postal_code: Code Postal
       company_name: Nom de la société
       email: Email
       first_name: Prénom
@@ -1083,7 +1089,7 @@ fr:
         subject: "Votre devis de %{account_name}"
         title: "Votre Devis"
         greeting: "Bonjour %{customer_name},"
-        message: "Merci d'avoir demandé un devis. Veuillez le consulter et l'accepter si vous êtes prêt à procéder."
+        message: "Merci d'avoir fait une demande de devis. Vous pouvez maintenant l'accepter s'il vous convient en cliquant sur le lien. Nous vous enverrons alors la facture correspondante. N'hésitez pas à nous contacter si vous avez des questions."
         button_text: "Accepter le Devis"
     invoice_mailer:
       send_invoice_from_quote:
@@ -1249,6 +1255,24 @@ fr:
         title: Formulaire d'inscription
         description: Veuillez remplir le formulaire pour faire votre demande d'inscription
     quotes:
+      show:
+        accept: Accepter le devis
+        cancel: Annuler le devis
+        support_details: En cas de problème avec votre devis, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
+        title:
+          draft: Veuillez patienter, votre devis est en cours de génération...
+          open: Votre devis en prêt !
+          accepted: Merci d'avoir accepté le devis
+          canceled: Devis annulé
+        subtitle:
+          draft: ""
+          accepted:  Vous allez recevoir une facture sur votre boite mail et vous pourrez procéder au paiement
+          open: Votre devis est en attente de confirmation de votre part. Veuillez cliquer sur "accepter" si vous souhaitez continuer. Nous vous enverrons alors automatiquement votre facture.
+          canceled: Votre devis a été annulé
+        important_informations:
+          draft: Votre devis est en cours de finalisation. S'il n'apparait pas dans quelque instants, veuillez regarder votre boîte mail ou contacter notre support.
+          open: Votre devis est en attente de confirmation de votre part. Veuillez cliquer sur "accepter" si vous souhaitez continuer. Nous vous enverrons alors automatiquement votre facture.
+          canceled: Vous avez annulé ce devis et il n'est maintenant plus valide
       new:
         get_back: Retour
         title: Demande de devis

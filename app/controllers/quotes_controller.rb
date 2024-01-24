@@ -4,7 +4,7 @@ class QuotesController < ApplicationController
   skip_before_action :authenticate_user!
 
   def new
-    @hide_header = true
+    # @hide_header = true
     unless current_user
       store_user_location!
       redirect_to identify_user_path
@@ -29,13 +29,17 @@ class QuotesController < ApplicationController
     if @quote.valid? && billing_detail.valid?
       @quote.save
       billing_detail.save
-      Stripe::CreateQuoteJob.perform_now(@quote.id)
+      Stripe::CreateQuoteJob.perform_later(@quote.id)
       flash[:success] = I18n.t('flash.quotes.create.success')
-      redirect_to profile_path
+      redirect_to quote_path(@quote)
     else
       flash.now[:error] = @quote.errors.full_messages + billing_detail.errors.full_messages
       render :new
     end
+  end
+
+  def show
+    @quote = Quote.find(params[:id])
   end
 
   def determine_billable
@@ -73,7 +77,7 @@ class QuotesController < ApplicationController
     # Display a user-friendly error message
     flash[:error] = 'There was a problem processing your request. Please try again later.'
   ensure
-    redirect_back(fallback_location: root_path)
+    redirect_to quote_path(@quote)
   end
 
   def stripe_account_api_key

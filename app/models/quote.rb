@@ -18,7 +18,7 @@
 #  phone                :string
 #  phone_number         :string
 #  postal_code          :string
-#  status               :string
+#  status               :string           default("draft")
 #  stripe_data          :jsonb
 #  subtotal_cents       :integer
 #  tax_number           :string
@@ -60,7 +60,6 @@ class Quote < ApplicationRecord
 
   # attach pdf
   has_one_attached :pdf
-
 
   present_select_options(:status)
 
