@@ -38,7 +38,6 @@ module Stripe
     end
 
     def broadcast_quote(quote)
-      binding.pry
       Turbo::StreamsChannel.broadcast_replace_to(
         "quote_#{quote.id}",
         target: "quote_details_#{quote.id}",
