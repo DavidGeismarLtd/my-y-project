@@ -220,6 +220,12 @@ en:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
     quote:
+      city: City
+      country: Country
+      line_1: Line 1
+      line_2: Line 2
+      phone: Phone
+      postal_code: Zip code
       company_name: Company name
       email: Email
       first_name: First name
@@ -1062,6 +1068,24 @@ en:
         title: Create a registration request
         description: Please fill out the form below to create a registration request
     quotes:
+      show:
+        accept: Accept the quote
+        cancel: Cancel the quote
+        support_details: If you have any problems with your quote, you can contact us via our <a href=%{contact_page_path}>contact page</a>.
+        title:
+          draft: Please wait, your quote is being generated...
+          open: Your quote is ready!
+          accepted: Thank you for accepting the quote
+          canceled: Quote canceled
+        subtitle:
+          draft: ""
+          accepted: You will receive an invoice in your mailbox and you can proceed to payment
+          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
+          canceled: Your quote has been canceled
+        important_informations:
+          draft: Your quote is in the process of finalization. If it does not appear in a few moments, please check your mailbox or contact our support.
+          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
+          canceled: You have canceled this quote and it is now no longer valid
       new:
         get_back: Back
         title: Create a quote
