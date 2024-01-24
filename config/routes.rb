@@ -83,8 +83,9 @@ Rails.application.routes.draw do
   # generate accept_quote route with quote_id as a post
   patch '/accept-quote/:id', to: 'quotes#accept_quote', as: :accept_quote
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
-
+  
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+
     get "/learning-items", to: 'learning_items#index', as: :learning_items
     namespace :yunoo do
       resources :paths, only: [:show, :index] do
@@ -99,7 +100,7 @@ Rails.application.routes.draw do
      # resources :payment_links, only: [:show]
     resources :registration_requests, only: [:new, :create]
     post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
-    resources :quotes, only: [:create, :new]
+    resources :quotes, only: [:create, :new, :show]
     resources :forced_revocation_links, only: %i[edit update]
     resource :user, only: [:destroy, :edit, :update]
 

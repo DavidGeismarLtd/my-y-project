@@ -18,7 +18,7 @@
 #  phone                :string
 #  phone_number         :string
 #  postal_code          :string
-#  status               :string
+#  status               :string           default("draft")
 #  stripe_data          :jsonb
 #  subtotal_cents       :integer
 #  tax_number           :string
@@ -43,7 +43,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (user_id => users.id)
 #
-# spec/models/quote_spec.rb
 require 'rails_helper'
 
 RSpec.describe Quote, type: :model do

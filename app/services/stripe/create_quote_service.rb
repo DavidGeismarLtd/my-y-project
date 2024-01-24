@@ -32,7 +32,18 @@ module Stripe
         status: stripe_quote.status
       )
       attach_pdf_to_quote
+      broadcast_quote(quote)
+      # when the quote is successfully attached we should message action cable
       send_quote_to_customer
+    end
+
+    def broadcast_quote(quote)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "quote_#{quote.id}",
+        target: "quote_details_#{quote.id}",
+        partial: 'quotes/details',
+        locals: { quote: }
+      )
     end
 
     # we must have the connected account api_keys here

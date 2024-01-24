@@ -1,0 +1,16 @@
+<%= turbo_stream_from "quote_#{@quote.id}" %>
+
+<div class="container mx-auto">
+  <section class="flex flex-col items-center justify-center">
+    <%= turbo_frame_tag "quote_details_#{@quote.id}" do %>
+      <%= render partial: "quotes/details", locals: { quote: @quote } %>
+    <% end %>
+  </section>
+
+  <section class="text-center p-8">
+    <h3 class="text-center text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.thank_you.support') %></h3>
+    <div class="text-center support-details">
+      <%= raw I18n.t('views.quotes.show.support_details', contact_page_path: contact_path) %>
+    </div>
+  </section>
+</div>

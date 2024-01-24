@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_01_04_073304) do
+ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -862,7 +862,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_04_073304) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "stripe_data", default: {}
-    t.string "status"
+    t.string "status", default: "draft"
     t.bigint "user_id"
     t.string "city"
     t.string "country"

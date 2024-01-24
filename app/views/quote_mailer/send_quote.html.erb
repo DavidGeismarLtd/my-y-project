@@ -31,15 +31,15 @@
   <p><%= t('mailers.quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %></p>
   <p><%= t('mailers.quote_mailer.send_quote.message') %></p>
 
-  <%= button_to(
+  <%= link_to(
         t('mailers.quote_mailer.send_quote.button_text'), 
-        accept_quote_url(
+        quote_url(
+          I18n.locale,
           @quote,
           host: @account.domain,
           subdomain: @account.subdomain,
           port: Rails.env.development? ? 3000 : nil
         ), 
-        method: :patch, 
         class: "button"
       )
   %>
