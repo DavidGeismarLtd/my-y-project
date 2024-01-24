@@ -1260,12 +1260,12 @@ fr:
         cancel: Annuler le devis
         support_details: En cas de problème avec votre devis, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
         title:
-          draft: Devis en cours de génération
-          open: Devis en attente de confirmation de votre part
+          draft: Veuillez patienter, votre devis est en cours de génération...
+          open: Votre devis en prêt !
           accepted: Merci d'avoir accepté le devis
           canceled: Devis annulé
         subtitle:
-          draft: Veuillez patienter, votre devis est en cours de génération...
+          draft: ""
           accepted:  Vous allez recevoir une facture sur votre boite mail et vous pourrez procéder au paiement
           open: Votre devis est en attente de confirmation de votre part. Veuillez cliquer sur "accepter" si vous souhaitez continuer. Nous vous enverrons alors automatiquement votre facture.
           canceled: Votre devis a été annulé
