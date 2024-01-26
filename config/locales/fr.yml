@@ -1092,6 +1092,12 @@ fr:
         message: "Merci d'avoir fait une demande de devis. Vous pouvez maintenant l'accepter s'il vous convient en cliquant sur le lien. Nous vous enverrons alors la facture correspondante. N'hésitez pas à nous contacter si vous avez des questions."
         button_text: "Accepter le Devis"
     invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "Merci pour votre paiement"
+        message: "Vous avez payé la facture %{invoice_number}. Vous pouvez désormais accéder à votre espace apprenant pour suivre votre formation en cliquant <a href='%{customer_space_url}'>ici</a>."
+      invoice_paid_by_organization:
+        subject: "Merci pour le paiement de votre facture"
+        message: "Vous avez payé la facture %{invoice_number}. Vous pouvez désormais accéder à votre espace entreprise pour assigner vos collaborateurs aux formations achetées en cliquant <a href='%{organization_space_url}'>ici</a>."
       send_invoice_from_quote:
         subject: "Votre Facture de %{account_name}"
         title: "Votre Facture"

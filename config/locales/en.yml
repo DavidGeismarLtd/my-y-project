@@ -931,6 +931,12 @@ en:
         message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
         button_text: "Accept Quote"
     invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "Thank you for your payment"
+        message: "You have paid the invoice %{invoice_number}. You can now access your training space by clicking <a href='%{customer_space_url}'> here</a>"
+      invoice_paid_by_organization:
+        subject: "Thank you for your payment"
+        message: "You have paid the invoice %{invoice_number}. You can now access your training space by clicking <a href='%{organization_space_url}'> here</a>"
       send_invoice_from_quote:
         subject: "Your invoice from %{account_name}"
         title: "Your Invoice"

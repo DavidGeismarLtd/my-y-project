@@ -12,4 +12,34 @@ class InvoiceMailer < ApplicationMailer
       )
     )
   end
+
+  def invoice_paid_by_customer
+    @invoice = params[:invoice]
+    @account = @invoice.account
+    @customer = @invoice.billable
+    attachments[@invoice.pdf_record.blob.filename.to_s] =
+      { mime_type: @invoice.pdf_record.blob.content_type, content: @invoice.pdf_record.blob.download }
+    mail(
+      from: @account.account_mailer_from,
+      to: @customer.email,
+      subject: I18n.t(
+        'mailers.invoice_mailer.invoice_paid_by_organization.subject', account_name: @account.human_name
+      )
+    )
+  end
+
+  def invoice_paid_by_organization
+    @invoice = params[:invoice]
+    @account = @invoice.account
+    @organization = @invoice.billable
+    attachments[@invoice.pdf_record.blob.filename.to_s] =
+      { mime_type: @invoice.pdf_record.blob.content_type, content: @invoice.pdf_record.blob.download }
+    mail(
+      from: @account.account_mailer_from,
+      to: @organization.organization_owner.email,
+      subject: I18n.t(
+        'mailers.invoice_mailer.invoice_paid_by_organization.subject', account_name: @account.human_name
+      )
+    )
+  end
 end

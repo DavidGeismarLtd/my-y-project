@@ -1,0 +1,15 @@
+<p><%= I18n.t('mailers.hello', identifier: @customer.first_name) %></p>
+
+<p><%= raw I18n.t(
+  'mailers.organization_mailer.invoice_paid_by_customer.message',
+  invoice_number: @invoice.number,
+    customer_space_url: profile_url(
+      I18n.locale, 
+      @invoice.billable,
+      domain: @invoice.account.domain,
+      subdomain: @invoice.account.subdomain,
+      port: Rails.env.development? ? 3000 : nil
+    )
+  ) %></p>
+
+<%= render 'shared/mailers/account_signature', account: @account %>

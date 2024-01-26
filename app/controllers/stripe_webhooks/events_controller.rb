@@ -198,8 +198,10 @@ module StripeWebhooks
       user = User.find(payload_object[:metadata][:user_id])
       if invoice.billable_type == 'Organization'
         create_organization_credits!(invoice, user)
+        InvoiceMailer.with(invoice:).invoice_paid_by_organization.deliver_now
       elsif account.has_lms?
         register_customer_to_learning_items(invoice, user)
+        InvoiceMailer.with(invoice:).invoice_paid_by_customer.deliver_now
       end
     end
 
