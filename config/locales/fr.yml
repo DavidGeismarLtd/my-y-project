@@ -1261,12 +1261,12 @@ fr:
         support_details: En cas de problème avec votre devis, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
         title:
           draft: Veuillez patienter, votre devis est en cours de génération...
-          open: Votre devis en prêt !
+          open: Votre devis est prêt !
           accepted: Merci d'avoir accepté le devis
           canceled: Devis annulé
         subtitle:
           draft: ""
-          accepted:  Vous allez recevoir une facture sur votre boite mail et vous pourrez procéder au paiement
+          accepted:  Voici votre facture (vous la recevrez également par e-mail). Il vous suffit de procéder au paiment pour pouvoir accéder à votre formation.
           open: Votre devis est en attente de confirmation de votre part. Veuillez cliquer sur "accepter" si vous souhaitez continuer. Nous vous enverrons alors automatiquement votre facture.
           canceled: Votre devis a été annulé
         important_informations:

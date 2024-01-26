@@ -1079,7 +1079,7 @@ en:
           canceled: Quote canceled
         subtitle:
           draft: ""
-          accepted: You will receive an invoice in your mailbox and you can proceed to payment
+          accepted: "Here is your invoice (you will also receive it by email). You just have to proceed to the payment to be able to access your training."
           open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
           canceled: Your quote has been canceled
         important_informations:
