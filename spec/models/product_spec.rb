@@ -16,7 +16,7 @@
 #  is_published                              :boolean          default(FALSE)
 #  learning_item_type                        :string
 #  only_show_in_available_languages          :boolean          default(FALSE)
-#  order                                     :integer
+#  order                                     :integer          default(0)
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb

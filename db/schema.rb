@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_01_27_081230) do
+ActiveRecord::Schema[7.0].define(version: 2024_01_27_082447) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -819,7 +819,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_27_081230) do
     t.string "price_recurring_interval"
     t.string "stripe_live_product_id"
     t.string "stripe_live_price_id"
-    t.integer "order"
+    t.integer "order", default: 0
     t.boolean "only_show_in_available_languages", default: false
     t.string "stripe_product_name"
     t.string "stripe_product_description"
