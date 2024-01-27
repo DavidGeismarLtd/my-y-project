@@ -61,6 +61,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     ),
     test_stripe_account_api_key: Field::Password,
     live_stripe_account_api_key: Field::Password,
+    google_map_api_key: Field::Password,
     default_currency_code: Field::String,
     default_language_code: Field::String,
     present_alternate_currencies_codes: Field::String,

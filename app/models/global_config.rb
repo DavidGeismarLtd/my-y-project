@@ -28,6 +28,7 @@
 #  email_recipient                             :string
 #  enable_search                               :boolean          default(FALSE)
 #  enable_sign_ups                             :boolean          default(TRUE)
+#  google_map_api_key_ciphertext               :text
 #  live_stripe_account_api_key_ciphertext      :text
 #  maintenance_mode                            :boolean          default(FALSE)
 #  moodle_api_key_ciphertext                   :text
@@ -53,6 +54,8 @@
 #  three_sixty_learning_base_url               :string
 #  three_sixty_learning_company_id_ciphertext  :text
 #  three_sixty_learning_sso_secret_ciphertext  :text
+#  created_at                                  :datetime         not null
+#  updated_at                                  :datetime         not null
 #  account_id                                  :bigint           not null
 #  google_tag_manager_container_id             :string
 #  rise_up_partner_id                          :string
@@ -81,6 +84,7 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :rise_up_sso_secret
   has_encrypted :test_stripe_account_api_key
   has_encrypted :live_stripe_account_api_key
+  has_encrypted :google_map_api_key
   # assets
   has_one_attached :favicon, dependent: :detach
   # validations

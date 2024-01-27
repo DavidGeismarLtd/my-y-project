@@ -32,6 +32,9 @@
 
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <% if current_tenant.google_map_api_key %>
+      <script src="https://maps.googleapis.com/maps/api/js?key=<%= current_tenant.google_map_api_key %>&libraries=places"></script>
+    <% end %>
     <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
   </head>
 

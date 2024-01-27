@@ -3,6 +3,7 @@
 # Table name: line_items
 #
 #  id                 :bigint           not null, primary key
+#  learners           :jsonb
 #  line_itemable_type :string
 #  quantity           :integer
 #  created_at         :datetime         not null
@@ -22,7 +23,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (product_id => products.id)
 #
-# spec/models/line_item_spec.rb
 require 'rails_helper'
 
 RSpec.describe LineItem, type: :model do

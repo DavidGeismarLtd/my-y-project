@@ -228,6 +228,8 @@ GEM
     connection_pool (2.4.1)
     countries (5.2.1)
       unaccent (~> 0.3)
+    country_select (8.0.3)
+      countries (~> 5.0)
     crass (1.0.6)
     database_cleaner-active_record (2.0.1)
       activerecord (>= 5.a)
@@ -723,6 +725,7 @@ DEPENDENCIES
   cloudinary (~> 1.23.0)
   concurrent-ruby
   countries (~> 5.2.0)
+  country_select
   database_cleaner-active_record (~> 2.0.1)
   database_consistency
   devise!

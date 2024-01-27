@@ -5,6 +5,7 @@
 # Table name: accounts
 #
 #  id                                                 :bigint           not null, primary key
+#  api_key                                            :string
 #  auto_sync                                          :boolean          default(FALSE)
 #  blocked                                            :boolean          default(FALSE)
 #  demo_status                                        :boolean          default(FALSE)
@@ -35,6 +36,7 @@
 # Indexes
 #
 #  index_accounts_on_account_owner_id      (account_owner_id)
+#  index_accounts_on_api_key               (api_key) UNIQUE
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord
@@ -133,7 +135,7 @@ class Account < ApplicationRecord
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
            :email_recipient, :support_phone_number, :support_email, :stripe_invoicing, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
            :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module, :enable_sign_ups, :show_enterprise_banner,
-           :active_google_login, :active_facebook_login,
+           :active_google_login, :active_facebook_login, :google_map_api_key,
            to: :global_config
 
   after_save :reset_cache

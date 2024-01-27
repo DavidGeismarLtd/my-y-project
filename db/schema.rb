@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
+ActiveRecord::Schema[7.0].define(version: 2024_01_27_081230) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -57,7 +57,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
     t.date "end_free_trial_date"
     t.boolean "subscription_active", default: false
     t.boolean "blocked", default: false
+    t.string "api_key"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
+    t.index ["api_key"], name: "index_accounts_on_api_key", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
 
@@ -359,6 +361,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
     t.boolean "stripe_tax", default: false
     t.boolean "active_google_login", default: false
     t.boolean "active_facebook_login", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "google_map_api_key_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -443,6 +448,16 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
     t.index ["slug"], name: "index_languages_on_slug", unique: true
   end
 
+  create_table "languages_languageables", force: :cascade do |t|
+    t.bigint "language_id", null: false
+    t.string "languageable_type", null: false
+    t.bigint "languageable_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["language_id"], name: "index_languages_languageables_on_language_id"
+    t.index ["languageable_type", "languageable_id"], name: "index_languages_languageables_on_languageable"
+  end
+
   create_table "languages_products", force: :cascade do |t|
     t.bigint "language_id", null: false
     t.bigint "product_id", null: false
@@ -481,6 +496,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
     t.datetime "updated_at", null: false
     t.string "line_itemable_type"
     t.bigint "line_itemable_id"
+    t.jsonb "learners"
     t.index ["account_id"], name: "index_line_items_on_account_id"
     t.index ["line_itemable_type", "line_itemable_id"], name: "index_line_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
@@ -1510,6 +1526,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_01_24_131705) do
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "quotes"
   add_foreign_key "invoices", "users"
+  add_foreign_key "languages_languageables", "languages"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_payment_links", "payment_links"
