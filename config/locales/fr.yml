@@ -384,6 +384,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      google_map_api_key: Clé API Google Map
       billing_details_company_name: Raison Sociale
       billing_details_company_number: SIREN
       billing_details_line_1: Addresse ligne 1

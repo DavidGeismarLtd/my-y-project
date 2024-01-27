@@ -177,6 +177,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     rise_up_sso_secret
     rise_up_private_api_key
     rise_up_public_api_key
+    google_map_api_key
     email_recipient
     support_email
     support_phone_number
