@@ -117,7 +117,7 @@
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.finalize_quote.description' %></p>
       </div>
       <div class="mt-6 flex items-center justify-end gap-x-6">
-        <%= form.submit t('views.quotes.new.actions.create_quote'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary" %>
+        <%= form.submit t('views.quotes.new.actions.create_quote'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary", data: { turbo: false } %>
       </div>
     </div>
   </div>

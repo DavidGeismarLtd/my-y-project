@@ -19,7 +19,7 @@
       <%= render "devise/shared/error_messages", resource: resource %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field font-bold w-full rounded-lg  mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.email'), required: true %>
       <%= f.password_field :password, autocomplete: "current-password", class: "field font-bold w-full rounded-lg  mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.password'), required: true %>
-      <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block mb-8 w-full" %>
+      <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block mb-8 w-full", data: { turbo: false } %>
     <% end %>
   </div>
   <%= render "devise/shared/links" %>
