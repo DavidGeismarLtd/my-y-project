@@ -37,8 +37,8 @@ export default class extends Controller {
     return {
       eventCallback: function() {
         console.log('in eventCallback')
-        if (Turbolinks.supported) {
-          return Turbolinks.visit(this.targetUrlValue)
+        if (window.Turbo) {
+          return window.Turbo.visit(this.targetUrlValue);
         } else {
           widow.location = this.targetUrlValue
         }
