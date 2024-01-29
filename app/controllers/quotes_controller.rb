@@ -26,15 +26,16 @@ class QuotesController < ApplicationController
 
     billing_detail = @quote.billable.billing_detail || @quote.billable.build_billing_detail
     billing_detail.assign_attributes(billing_detail_params)
+
     if @quote.valid? && billing_detail.valid?
       @quote.save
       billing_detail.save
       Stripe::CreateQuoteJob.perform_later(@quote.id)
       flash[:success] = I18n.t('flash.quotes.create.success')
-      redirect_to quote_path(@quote)
+      redirect_to quote_path(@quote), status: :see_other
     else
-      flash.now[:error] = @quote.errors.full_messages + billing_detail.errors.full_messages
-      render :new
+      @errors = @quote.errors.full_messages + billing_detail.errors.full_messages
+      render :new, status: :unprocessable_entity
     end
   end
 

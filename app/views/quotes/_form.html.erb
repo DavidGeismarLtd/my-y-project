@@ -1,4 +1,14 @@
 <%= form_with(model: quote, url: main_app.quotes_path, method: :post, local: true) do |form| %>
+  <% if quote.errors.any? %>
+    <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
+      <strong class="font-bold"><%= pluralize(quote.errors.count, "error") %></strong> prohibited this quote from being saved:
+      <ul class="list-disc list-inside">
+        <% quote.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
   <div class="space-y-12 container">
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
       <div>
@@ -117,7 +127,7 @@
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.finalize_quote.description' %></p>
       </div>
       <div class="mt-6 flex items-center justify-end gap-x-6">
-        <%= form.submit t('views.quotes.new.actions.create_quote'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary", data: { turbo: false } %>
+        <%= form.submit t('views.quotes.new.actions.create_quote'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary" %>
       </div>
     </div>
   </div>

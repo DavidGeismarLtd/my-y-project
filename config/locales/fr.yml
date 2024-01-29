@@ -282,7 +282,11 @@ fr:
         pending: En attente
         accepted: Accepté
         rejected: Refusé
+    line_item:
+      product_id: Produit
+      quantity: Quantité
     quote:
+      tax_number: Numéro de TVA
       city: Ville
       country: Pays
       line_1: Ligne 1

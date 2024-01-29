@@ -239,6 +239,9 @@ en:
         open: Open
         accepted: Accepted
         canceled: Canceled
+    line_item:
+      product_id: Product
+      quantity: Quantity
     registration_request:
       status: Status
       data: Data

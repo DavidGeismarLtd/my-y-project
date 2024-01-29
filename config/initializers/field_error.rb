@@ -13,7 +13,7 @@ ActionView::Base.field_error_proc = Proc.new do |html_tag, instance_tag|
            field['class'] = "#{field['class']} border-red-600 border focus:outline-none"
            html = <<-HTML
               #{fragment.to_s}
-              <p class="mt-1 text-xs text-red-600 error-message">#{error_message.upcase_first}</p>
+              <p class="mt-1 text-xs text-red-500 error-message">#{error_message.upcase_first}</p>
            HTML
            html
          else

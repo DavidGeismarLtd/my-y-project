@@ -32,7 +32,6 @@ class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
-
   after_create :set_billing_detail
   validates :name, presence: true
   validate :validate_unique_name_for_live_organizations
