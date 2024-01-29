@@ -38,7 +38,7 @@
     <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
   </head>
 
-  <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>">
+  <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>" data-controller= 'lazyload'>
     <%= render 'layouts/style_config' %>
     
     <% if hybrid_maglev_page? %>
