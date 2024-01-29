@@ -41,6 +41,7 @@ class QuotesController < ApplicationController
 
   def show
     @quote = Quote.find(params[:id])
+    authorize @quote
   end
 
   def determine_billable

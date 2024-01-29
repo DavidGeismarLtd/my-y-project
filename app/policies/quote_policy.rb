@@ -5,6 +5,10 @@ class QuotePolicy < AdministrationPolicy
     true
   end
 
+  def show?
+    record.user == user || super
+  end
+
   def accept_quote?
     record.user == user
   end
