@@ -46,6 +46,10 @@ module LearningManagementSystems
           account.lms_client.competencies.list_course_competencies(course.lms_id).each do |moodle_competency|
             create_skill(moodle_competency['competency'], course, account)
           end
+        rescue MoodleRb::MoodleError => e
+          raise e unless e.message == 'Les compétences ne sont pas activées.'
+
+          Rails.logger.info 'Competencies are not activated on this Moodle instance'
         end
 
         def create_skill(moodle_competency, course, account)
