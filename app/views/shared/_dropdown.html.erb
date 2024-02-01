@@ -1,7 +1,7 @@
 <div data-reveal-target="item" style="z-index: 9999" class="bg-white p-2 hidden absolute right-0 top-14 rounded-b-md shadow-lg ring-gray-300 ring-1 ring-opacity-5">
   <div class='my-3 px-2 space-y-1 sm:px-3'>
     <% items.each do |item| %>
-      <%= link_to item[:name], item[:path], class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:text-color-primary hover:bg-primary", method: item[:method].present? ? item[:method] : :get %>
+      <%= link_to item[:name], item[:path], class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:text-color-primary hover:bg-primary", data: { turbo: false }, method: item[:method].present? ? item[:method] : :get %>
     <% end %>
   </div>
 </div>
