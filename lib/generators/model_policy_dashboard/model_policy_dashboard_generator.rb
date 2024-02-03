@@ -68,7 +68,7 @@ module Generators
       end
 
       def generate_model
-        generate 'model', "#{name} product:references organization:references expiration_datetime:datetime required_revocation_count:integer"
+        generate 'model', "#{name} account:references"
         rake 'db:migrate'
       end
 

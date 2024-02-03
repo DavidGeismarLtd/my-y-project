@@ -12,12 +12,25 @@ module Lms
             course_id: course.id,
             position: index
           }
-          existing_section = find_by(lms_id: lms_section['id'], course_id: course.id)
-          if existing_section
-            existing_section.update!(base_attributes)
-          else
-            create(base_attributes.merge(moodle_section_translatable_attributes(lms_section, course.account)))
-          end
+          # Find the existing section or initialize a new one
+          section = find_by(lms_id: lms_section['id'], course_id: course.id) || new
+
+          # Merge additional attributes for new records
+          attributes_to_merge = if section.new_record?
+                                  moodle_section_translatable_attributes(lms_section,
+                                                                         course.account)
+                                else
+                                  {}
+                                end
+
+          # Update attributes regardless of the section being new or existing
+          section.attributes = base_attributes.merge(attributes_to_merge)
+
+          # Save the section, raise an exception if it fails (to mimic create!/update! behavior)
+          section.save!
+
+          # Return the section
+          section
         end
 
         # we initialize each language with what's sent from LMS

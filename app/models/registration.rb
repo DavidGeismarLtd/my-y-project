@@ -199,9 +199,22 @@ class Registration < ApplicationRecord
       remove_user_from_rise_up_session_group
     when 'Moodle::Group'
       remove_user_from_moodle_group
+    when 'Moodle::Course'
+      remove_user_from_moodle_course
+    when 'Moodle::Tenant'
+      remove_user_from_moodle_tenant
       # INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item
     end
   end
+
+  def remove_user_from_moodle_course
+    lms_client.enrolments.destroy(
+      user_id: user.lms_id,
+      course_id: learning_item.lms_id
+    )
+  end
+
+  def remove_user_from_moodle_tenant; end
 
   def remove_user_from_rise_up_session_group
     lms_client.delete_session_group_subscription(lms_id)
@@ -247,8 +260,6 @@ class Registration < ApplicationRecord
       add_user_to_three_sixty_learning_session
     when 'ThreeSixtyLearning::PathSession'
       add_user_to_three_sixty_learning_path_session
-    when 'Moodle::Course'
-      add_user_to_moodle_course
     when 'RiseUp::Training'
       add_user_to_rise_up_training
     when 'RiseUp::Group'
@@ -259,10 +270,21 @@ class Registration < ApplicationRecord
       add_user_to_rise_up_training_path
     when 'Moodle::Group'
       add_user_to_moodle_group
+    when 'Moodle::Course'
+      add_user_to_moodle_course
+    when 'Moodle::Tenant'
+      add_user_to_moodle_tenant
     when 'Yunoo::Path'
       add_user_to_yunoo_path
       # INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item
     end
+  end
+
+  def add_user_to_moodle_tenant
+    lms_client.allocate_user(
+      user.lms_id,
+      learning_item.lms_id
+    )
   end
 
   def add_user_to_yunoo_path

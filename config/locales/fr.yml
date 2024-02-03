@@ -916,6 +916,9 @@ fr:
       moodle/course:
         one: Cours
         other: Cours
+      moodle/tenant:
+        one: Entité
+        other: Entités
       organization:
         one: Organisation
         other: Organisations

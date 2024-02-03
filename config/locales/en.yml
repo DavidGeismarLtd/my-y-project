@@ -792,6 +792,9 @@ en:
       moodle/course:
         one: Course
         other: Courses
+      moodle/tenant:
+        one: Tenant
+        other: Tenants
       courses_program:
         one: Course
         other: Course

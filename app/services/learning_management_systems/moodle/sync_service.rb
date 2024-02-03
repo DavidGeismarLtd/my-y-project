@@ -20,12 +20,18 @@ module LearningManagementSystems
           self.account = account
         end
 
+        # tool_tenant_get_tenants
+        # tool_tenant_allocate_user
         def synchronize!
           account.lms_client.courses.index.each do |moodle_course|
             course = ::Moodle::Course.upsert_from_moodle(moodle_course, account)
             create_course_skills(course)
             create_course_categories(course)
             create_course_sections(course)
+          end
+
+          account.lms_client.tenants.index.each do |moodle_tenant|
+            ::Moodle::Tenant.upsert_from_moodle(moodle_tenant, account)
           end
 
           # account.lms_client.groups.index.each do |moodle_group|
@@ -36,9 +42,10 @@ module LearningManagementSystems
         def create_course_sections(course)
           account.lms_client.courses.contents(course.lms_id).each_with_index do |moodle_section, index|
             ::Moodle::Section.upsert_from_moodle(moodle_section, course, index)
-            moodle_section['modules'].each do |lms_module|
-              ::Moodle::Module.upsert_from_moodle(lms_module, course, index)
-            end
+            # need to change the relationship between section and module (many to many)
+            # moodle_section['modules'].each do |lms_module|
+            #   ::Moodle::Module.upsert_from_moodle(lms_module, section, index)
+            # end
           end
         end
 

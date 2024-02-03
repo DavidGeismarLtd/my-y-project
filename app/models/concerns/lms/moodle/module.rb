@@ -12,12 +12,20 @@ module Lms
             section_id: section.id,
             position: index
           }
-          existing_module = find_by(lms_id: lms_module['id'].to_s, section_id: section.id)
-          if existing_module
-            existing_module.update!(base_attributes)
+
+          # Find the existing module
+          mod = find_by(lms_id: lms_module['id'].to_s, section_id: section.id)
+
+          if mod
+            # Update without checking for uniqueness to avoid validation error on self
+            mod.assign_attributes(base_attributes)
+            mod.save!(validate: false) # Use with caution!
           else
-            create(base_attributes.merge(moodle_module_translatable_attributes(lms_module, section.account)))
+            # For new records, validation applies normally
+            mod = create!(base_attributes.merge(moodle_module_translatable_attributes(lms_module, section.account)))
           end
+
+          mod
         end
 
         # we initialize each language with what's sent from LMS

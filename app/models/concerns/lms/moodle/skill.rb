@@ -14,13 +14,21 @@ module Lms
             account_id: account.id,
             lms_source: 'moodle'
           }
-          existing_skill = find_by(lms_id: lms_skill['id'], account_id: account.id)
-          if existing_skill
-            existing_skill.update!(base_attributes)
-            existing_skill
-          else
-            create(base_attributes.merge(moodle_translatable_attributes(lms_skill, account)))
-          end
+
+          # Find the existing skill or initialize a new one
+          skill = find_by(lms_id: lms_skill['id'], account_id: account.id) || new
+
+          # Determine if additional moodle translatable attributes need to be merged
+          attributes_to_merge = skill.new_record? ? moodle_translatable_attributes(lms_skill, account) : {}
+
+          # Assign attributes to the skill
+          skill.assign_attributes(base_attributes.merge(attributes_to_merge))
+
+          # Save the skill, raising an exception if it fails (similar to create!/update! behavior)
+          skill.save!
+
+          # Return the skill instance
+          skill
         end
 
         def moodle_translatable_attributes(lms_skill, account)

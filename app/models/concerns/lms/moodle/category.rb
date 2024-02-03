@@ -15,13 +15,25 @@ module Lms
             lms_source: 'moodle'
           }
 
-          existing_category = find_by(lms_id: lms_category['id'], account_id: account.id)
+          # Find the existing category or initialize a new one
+          category = find_by(lms_id: lms_category['id'], account_id: account.id) || new
 
-          if existing_category
-            existing_category.update_columns(base_attributes)
+          # Merge additional attributes for new records
+          attributes_to_merge = category.new_record? ? moodle_translatable_attributes(lms_category, account) : {}
+
+          # Assign attributes
+          category.assign_attributes(base_attributes.merge(attributes_to_merge))
+
+          if category.persisted?
+            # Use update_columns to bypass callbacks and validations for existing records
+            category.update_columns(base_attributes)
           else
-            new(base_attributes.merge(moodle_translatable_attributes(lms_category, account))).save(validate: false)
+            # Directly save the new record without validation as per original behavior
+            category.save(validate: false)
           end
+
+          # Return the category instance
+          category
         end
 
         # we initialize each language with what's sent from LMS
