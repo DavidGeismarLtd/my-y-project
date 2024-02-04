@@ -27,11 +27,12 @@ class ProductDashboard < Administrate::BaseDashboard
         ThreeSixtyLearning::Program,
         ThreeSixtyLearning::Group,
         ThreeSixtyLearning::Path,
-        Moodle::Course,
         RiseUp::Training,
         RiseUp::Group,
         RiseUp::TrainingPath,
-        Moodle::Group
+        Moodle::Group,
+        Moodle::Course,
+        Moodle::Tenant
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
       order: "lms_data->'name' ASC".arel_sql,

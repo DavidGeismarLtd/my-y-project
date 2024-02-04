@@ -1317,6 +1317,7 @@ en:
         day: da.
         week: we.
         month: mo.
+        year: y.
     maintenances:
       show:
         title: '%{account_name} is under maintenance !'

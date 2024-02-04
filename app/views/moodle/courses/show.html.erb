@@ -1,0 +1,50 @@
+<% title @course.displayname %>
+<% description @course.summary %>
+<% og_title @course.displayname %>
+<% og_description @course.summary %>
+<% og_type 'article' %>
+
+<div class="container md:mt-8">
+  <div class="lg:grid grid-cols-3 gap-4">
+   <!-- Contenu de la formation ---->
+   <div class="col-span-2">
+     <div class="md:mb-4">
+      <div class="p-4 md:p-0">
+        <h1 class="text-3xl md:text-4xl font-bold mt-1 mb-4"><%= @course.displayname %></h1>
+      </div>      
+     </div>
+    <div class="md:mb-4">
+      <%= render(
+          TitleDescriptionComponent.new(
+            title: I18n.t("views.products.show.description"),
+            description: @course.summary
+          )
+        )%>
+    </div>
+
+  <div class="w-full p-4">
+    <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.products.show.course_modules') %></h2>
+    <div class="tracking-wide text-gray-700 font-bold text-sm"><%= @course.displayname %></div>
+      <%= content_tag(
+        :div,
+        data: {
+          controller: "read-more",
+          read_more_more_text_value: I18n.t('views.products.show.view_more_course_modules'),
+          read_more_less_text_value: I18n.t('views.products.show.view_less_course_modules'),
+        }
+      ) do %>
+        <div data-read-more-target="content">
+          <% partial_path = @course.visible_elements.first.to_partial_path%>
+          <%= render partial: partial_path, collection: @course.visible_elements.first(5), as: :item %>
+        </div>
+        <% if @course.visible_elements.count > 5 %>
+          <%= button_tag I18n.t('views.products.show.view_more_course_modules'), class: "w-full btn-secondary", data: { action: "click->read-more#toggle" } %>
+          <template data-read-more-target="full">
+          <%= render partial: partial_path, collection: @course.visible_elements, as: :item %>
+          </template>
+        <% end %>
+      <% end %>
+    </div>
+   </div>
+ </div>
+</div>

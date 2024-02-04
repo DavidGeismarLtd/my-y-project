@@ -24,5 +24,13 @@ module Moodle
   class Tenant < ApplicationRecord
     include Tenantable
     include Lms::Moodle::Tenant
+
+    def has_image_from_lms?
+      false
+    end
+
+    def sessionable?
+      false
+    end
   end
 end

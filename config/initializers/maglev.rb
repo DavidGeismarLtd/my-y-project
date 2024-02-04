@@ -58,6 +58,14 @@ Maglev.configure do |config|
         label: :maglev_label,
         image: :maglev_image
       }
+    },
+    moodle_courses: {
+      model: 'Moodle::Course',
+      fetch_method_name: :maglev_fetch_courses,
+      fields: {
+        label: :maglev_label,
+        image: :maglev_image
+      }
     }
   }
 

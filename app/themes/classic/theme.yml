@@ -19,6 +19,7 @@ section_categories:
 - name: logo_clouds
 - name: features
 - name: quotes
+- name: catalogue
 
 description: "A theme based on the former Yunoo UI/UX"
 

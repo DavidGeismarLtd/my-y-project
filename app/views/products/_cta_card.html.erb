@@ -23,18 +23,18 @@
   </div>
 
   <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
-    <%= render 'price_with_tax_details' %>
+    <%= render 'products/price_with_tax_details', product: %>
   </div>
 
   <div>
     <div class='mb-4 text-color-gradient-bg'>
-      <%= render product.arguments %>
+      <%= render partial: 'arguments/argument', collection: product.arguments %>
     </div>
 
-    <%= render 'product_ctas', cart_has_product: cart_has_product, mobile: false %>  
+    <%= render 'products/product_ctas', product: product, cart_has_product: cart_has_product, mobile: false %>  
     <% if !product.redirect_to_contact_form_for_registration %>
       <div class='mt-2' >
-        <%= render 'request_details'  %>
+        <%= render 'products/request_details', product: product  %>
       </div>
     <% end %>
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>

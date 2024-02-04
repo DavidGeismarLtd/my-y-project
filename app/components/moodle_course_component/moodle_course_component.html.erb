@@ -1,0 +1,25 @@
+<% cache([moodle_course.account, moodle_course, I18n.locale]) do %>
+  <%= link_to(
+      moodle_course_path(I18n.locale, moodle_course),
+      data: {
+        controller: 'datalayer',
+        action: 'click->datalayer#addEventToDatalayer',
+        datalayer_params_value: datalayer_params,
+        datalayer_target_url_value: moodle_course_path(I18n.locale, moodle_course)
+      },
+      class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
+    ) do %>
+      <!--Skills-->
+      <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
+        <!--TITLE-->
+        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
+          <%= moodle_course.displayname&.truncate(69) %>
+        </h2>
+
+        <!-- description -->
+        <div class="text-base sm:text-sm xl:text-base">
+          <%= moodle_course.summary&.truncate(100) %>
+        </div>
+      </div>
+  <% end %>
+<% end %>

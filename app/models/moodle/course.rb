@@ -45,5 +45,40 @@ module Moodle
     def default_lms_image
       {}
     end
+
+    def summary
+      # extract only the text from the html
+      # <p dir=\"ltr\" style=\"text-align:left;\">Retrouver nos pépites pharma, biotech et medical device 💎</p>
+      Nokogiri::HTML(lms_data['summary']).text
+    end
+
+    def self.maglev_fetch_courses(site:, keyword:, max_items:)
+      Mobility.with_locale(ActsAsTenant.current_tenant.default_language_code) do
+        ActsAsTenant.current_tenant.moodle_courses.limit(max_items)
+      end
+    end
+
+    def maglev_label
+      displayname
+    end
+
+    def maglev_image
+      nil
+    end
+
+    # Safely fetch a value of a custom field by its name
+    def fetch_custom_field_value(field_name)
+      # Fetch the custom fields array from the lms_data JSONB column
+      custom_fields = lms_data['customfields']
+
+      # Return nil immediately if custom_fields is nil or not an array
+      return nil unless custom_fields.is_a?(Array)
+
+      # Find the custom field hash
+      custom_field = custom_fields.find { |field| field['name'] == field_name }
+
+      # Return the value of the custom field, or nil if the custom field does not exist
+      custom_field ? custom_field['value'] : nil
+    end
   end
 end
