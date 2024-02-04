@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_02_150721) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_04_180823) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -607,9 +607,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_02_150721) do
     t.integer "available_seats_count"
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_moodle_courses_on_account_id"
     t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"
+    t.index ["slug", "account_id"], name: "index_moodle_courses_on_slug_and_account_id", unique: true
   end
 
   create_table "moodle_groups", force: :cascade do |t|

@@ -9,6 +9,7 @@
 #  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
 #  lms_name              :string
+#  slug                  :string
 #  start_date            :datetime
 #  yunoo_title           :string
 #  created_at            :datetime         not null
@@ -21,6 +22,7 @@
 #  index_moodle_courses_on_account_id             (account_id)
 #  index_moodle_courses_on_lms_data               (lms_data) USING gin
 #  index_moodle_courses_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_moodle_courses_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -28,11 +30,14 @@
 #
 module Moodle
   class Course < ApplicationRecord
+    extend FriendlyId
     include Lms::Moodle::Course
     include LearningItemSupport
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
     # lms_data accessors
+
+    friendly_id :lms_name, use: :scoped, scope: :account_id
 
     # associations
     has_many :sections, class_name: 'Moodle::Section', dependent: :destroy, foreign_key: 'course_id'
