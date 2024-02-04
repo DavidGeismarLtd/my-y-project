@@ -47,15 +47,14 @@ module Moodle
     end
 
     def summary
-      # extract only the text from the html
-      # <p dir=\"ltr\" style=\"text-align:left;\">Retrouver nos pépites pharma, biotech et medical device 💎</p>
       Nokogiri::HTML(lms_data['summary']).text
     end
 
     def self.maglev_fetch_courses(site:, keyword:, max_items:)
-      Mobility.with_locale(ActsAsTenant.current_tenant.default_language_code) do
-        ActsAsTenant.current_tenant.moodle_courses.limit(max_items)
-      end
+      # is this syntax correct?
+      ActsAsTenant.current_tenant.moodle_courses.where(
+        'lms_name ILIKE ?', "%#{keyword}%"
+      ).limit(max_items)
     end
 
     def maglev_label

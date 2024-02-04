@@ -5,4 +5,8 @@ module Maglev::ShopHelper
       FilterProductsService.call({}).includes(Product.index_page_associations).uniq.to_a
     end
   end
+
+  def maglev_moodle_courses_02
+    Moodle::Course.where("lms_data ->> 'visible' = '1'")
+  end
 end

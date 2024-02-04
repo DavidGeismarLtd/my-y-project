@@ -281,9 +281,9 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_moodle_tenant
-    lms_client.allocate_user(
-      user.lms_id,
-      learning_item.lms_id
+    lms_client.tenants.allocate_users(
+      user_id: user.lms_id,
+      tenant_id: learning_item.lms_id
     )
   end
 

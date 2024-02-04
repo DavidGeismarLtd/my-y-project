@@ -261,7 +261,7 @@ class Product < ApplicationRecord
     case learning_item_type
     when 'ThreeSixtyLearning::Program', 'ThreeSixtyLearning::Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'ThreeSixtyLearning::Group', 'Moodle::Course', 'Yunoo::Path', 'Yunoo::Course'
+    when 'ThreeSixtyLearning::Group', 'Moodle::Course', 'Yunoo::Path', 'Yunoo::Course', 'Moodle::Tenant'
       learning_item.to_global_id.to_s
     when 'RiseUp::Training', 'RiseUp::Group'
       if next_open_for_registrations_session

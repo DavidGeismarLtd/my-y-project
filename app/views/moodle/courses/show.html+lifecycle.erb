@@ -13,9 +13,11 @@
         <h1 class="text-3xl md:text-4xl font-bold mt-1 mb-4"><%= @course.displayname %></h1>
       </div>      
      </div>
-     <div class="block lg:hidden">
-        <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false %>
-     </div>
+     <% if lifecycle_product %>
+      <div class="block lg:hidden">
+          <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false %>
+      </div>
+    <% end %>
     <div class="md:mb-4">
       <%= render(
           TitleDescriptionComponent.new(
@@ -49,11 +51,13 @@
       <% end %>
     </div>
    </div>
-   <!-- Arguments et prix de la formation ---->
-   <div class="relative hidden lg:block">
-     <div class="w-full lg:sticky top-2" style="z-index: 9998;">
-       <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false%>
-     </div>
-   </div>
+   <% if lifecycle_product %>
+      <!-- Arguments et prix de la formation ---->
+      <div class="relative hidden lg:block">
+        <div class="w-full lg:sticky top-2" style="z-index: 9998;">
+          <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false%>
+        </div>
+      </div>
+   <% end %>
  </div>
 </div>

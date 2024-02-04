@@ -54,8 +54,6 @@
 #  three_sixty_learning_base_url               :string
 #  three_sixty_learning_company_id_ciphertext  :text
 #  three_sixty_learning_sso_secret_ciphertext  :text
-#  created_at                                  :datetime         not null
-#  updated_at                                  :datetime         not null
 #  account_id                                  :bigint           not null
 #  google_tag_manager_container_id             :string
 #  rise_up_partner_id                          :string

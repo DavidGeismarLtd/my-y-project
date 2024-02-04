@@ -3,7 +3,6 @@
 # Table name: line_items
 #
 #  id                 :bigint           not null, primary key
-#  learners           :jsonb
 #  line_itemable_type :string
 #  quantity           :integer
 #  created_at         :datetime         not null

@@ -5,7 +5,6 @@
 # Table name: accounts
 #
 #  id                                                 :bigint           not null, primary key
-#  api_key                                            :string
 #  auto_sync                                          :boolean          default(FALSE)
 #  blocked                                            :boolean          default(FALSE)
 #  demo_status                                        :boolean          default(FALSE)
@@ -36,7 +35,6 @@
 # Indexes
 #
 #  index_accounts_on_account_owner_id      (account_owner_id)
-#  index_accounts_on_api_key               (api_key) UNIQUE
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord

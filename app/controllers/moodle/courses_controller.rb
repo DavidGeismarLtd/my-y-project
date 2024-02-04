@@ -1,10 +1,13 @@
 module Moodle
   class CoursesController < ApplicationController
+    skip_before_action :authenticate_user!
     before_action :set_variant_based_on_account, only: [:show]
 
     def show
       @course = Moodle::Course.find(params[:id])
     end
+
+    private
 
     def set_variant_based_on_account
       account = current_tenant
