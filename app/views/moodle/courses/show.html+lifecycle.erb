@@ -3,7 +3,7 @@
 <% og_title @course.displayname %>
 <% og_description @course.fetch_custom_field_value('résumé') %>
 <% og_type 'article' %>
-
+<% lifecycle_product = Product.find_by(slug: 'abonnement-lifecycle')%>
 <div class="container md:mt-8">
   <div class="lg:grid grid-cols-3 gap-4">
    <!-- Contenu de la formation ---->
@@ -14,7 +14,7 @@
       </div>      
      </div>
      <div class="block lg:hidden">
-        <%= render 'products/cta_card', product: Product.find(1531), cart_has_product: false %>
+        <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false %>
      </div>
     <div class="md:mb-4">
       <%= render(
@@ -52,7 +52,7 @@
    <!-- Arguments et prix de la formation ---->
    <div class="relative hidden lg:block">
      <div class="w-full lg:sticky top-2" style="z-index: 9998;">
-       <%= render 'products/cta_card', product: Product.find(1531), cart_has_product: false%>
+       <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false%>
      </div>
    </div>
  </div>
