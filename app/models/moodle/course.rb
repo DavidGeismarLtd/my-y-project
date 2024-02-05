@@ -67,7 +67,7 @@ module Moodle
     end
 
     def maglev_image
-      nil
+      Product::DEFAULT_IMG_COVER
     end
 
     def image_cover_url_with_fallbacks(_options = {})
