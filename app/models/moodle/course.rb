@@ -70,6 +70,10 @@ module Moodle
       nil
     end
 
+    def image_cover_url_with_fallbacks(_options = {})
+      Product::DEFAULT_IMG_COVER
+    end
+
     # Safely fetch a value of a custom field by its name
     def fetch_custom_field_value(field_name)
       # Fetch the custom fields array from the lms_data JSONB column

@@ -1,4 +1,4 @@
-<% cache([moodle_course.account, moodle_course, I18n.locale]) do %>
+<%# cache([moodle_course.account, moodle_course, I18n.locale]) do %>
   <%= link_to(
       moodle_course_path(I18n.locale, moodle_course),
       data: {
@@ -9,6 +9,13 @@
       },
       class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
     ) do %>
+      <div class="relative">
+        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
+          <picture>
+            <img data-src="<%= moodle_course.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>"  class="h-full w-full object-cover object-center lazy fade-in-img">
+          </picture>
+        </div>
+      </div>
       <!--Skills-->
       <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
         <!--TITLE-->
@@ -22,4 +29,4 @@
         </div>
       </div>
   <% end %>
-<% end %>
+<%# end %>

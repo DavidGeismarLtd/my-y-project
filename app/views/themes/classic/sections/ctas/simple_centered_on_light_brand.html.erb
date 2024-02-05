@@ -1,9 +1,9 @@
 <%= maglev_section.wrapper_tag.section do %>
-  <div style="background-color: <%= section.settings.background_color %>;">
+  <div style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
     <div class="px-6 py-24 sm:px-6 sm:py-32 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-3xl font-bold tracking-tight text-white sm:text-4xl" %>
-        <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mx-auto mt-6 max-w-xl text-lg leading-8 text-indigo-200"%>
+        <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-3xl font-bold tracking-tight text-black sm:text-4xl" %>
+        <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mx-auto mt-6 max-w-xl text-lg leading-8 text-black"%>
         <div class="mt-10 flex items-center justify-center gap-x-6">
           <%= maglev_section.setting_tag :primary_cta, html_tag: "a", class: "btn btn-primary rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
           <a href="<%= section.settings.secondary_cta.href %>" class="text-sm font-semibold leading-6"><%= section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
