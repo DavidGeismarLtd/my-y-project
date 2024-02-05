@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/moodle-rb.git
-  revision: 617f90e3f5e97a2aa6b41b669a19bb9774913299
+  revision: b09e353bb32e21afedc47d994e582b9701be41e4
   branch: develop
   specs:
     moodle_rb (2.1.5)
