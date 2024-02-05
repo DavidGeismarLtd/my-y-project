@@ -21,6 +21,12 @@ category: catalogue
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+- label: "with text"
+  id: with_text
+  type: checkbox
+  advanced: true
+  default: false
+  
 - label: "Title"
   id: title
   type: text
