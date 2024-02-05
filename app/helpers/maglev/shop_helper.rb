@@ -6,6 +6,10 @@ module Maglev::ShopHelper
     end
   end
 
+  def lifecycle_new_courses
+    Moodle::Course.where.not("lms_data -> 'customfields' @> ?", [{ shortname: 'new', value: nil }].to_json)
+  end
+
   def maglev_moodle_courses_02
     Moodle::Course.where("lms_data ->> 'visible' = '1'")
   end

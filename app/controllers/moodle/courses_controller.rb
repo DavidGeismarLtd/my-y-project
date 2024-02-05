@@ -5,5 +5,9 @@ module Moodle
     def show
       @course = Moodle::Course.friendly.find(params[:id])
     end
+
+    def index
+      @courses = Moodle::Course.all
+    end
   end
 end

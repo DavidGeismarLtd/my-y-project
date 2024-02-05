@@ -1,0 +1,11 @@
+<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10' do %>
+  <div class="lg:col-span-10 py-10" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
+    <div class="xl:max-w-7xl xl:mx-auto px-4">
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-4xl font-bold tracking-tight text-black sm:text-5xl" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'div', class: "mt-6 text-lg leading-8 text-gray-600" %>
+      <div class= "py-5 gap-4 sm:px-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <%= render partial: 'moodle/courses/course', collection: lifecycle_new_courses %>
+      </div>
+    </div>
+  </div>
+<% end %>

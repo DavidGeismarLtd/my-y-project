@@ -18,7 +18,7 @@
      <div class="md:mb-4">
       <div class="p-4 md:p-0">
         <div class='flex'>
-          <% @course.fetch_custom_field_value('Thématiques')&.split(', ')&.first(2)&.each_with_index do |thematique, index| %>
+          <% @course.fetch_custom_field_value('thematiques')&.split(', ')&.first(2)&.each_with_index do |thematique, index| %>
               <div class="<%= index > 0 ? 'ml-2' : ''%>">
               <!-- This example requires Tailwind CSS v2.0+ -->
                 <span data-value='<%= thematique %>' class="filter-tag inline-flex rounded-full items-center py-1 font-medium btn-primary bg-white text-bluegray-900 px-3 active-tag text-sm">

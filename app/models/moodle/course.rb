@@ -83,7 +83,7 @@ module Moodle
       return nil unless custom_fields.is_a?(Array)
 
       # Find the custom field hash
-      custom_field = custom_fields.find { |field| field['name'] == field_name }
+      custom_field = custom_fields.find { |field| field['shortname'] == field_name }
 
       # Return the value of the custom field, or nil if the custom field does not exist
       custom_field ? custom_field['value'] : nil
