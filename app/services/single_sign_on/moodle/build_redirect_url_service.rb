@@ -13,7 +13,12 @@ module SingleSignOn
       end
 
       def call
-        "#{lms_base_url}/login/index.php"
+        case learning_item.class.to_s
+        when 'Moodle::Tenant'
+          "#{lms_base_url}/?tenantid=#{learning_item.lms_id}"
+        else
+          "#{lms_base_url}/login/index.php"
+        end
       end
 
       private
