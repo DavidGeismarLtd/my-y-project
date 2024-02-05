@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
   include MaglevSiteSupport
 
   # around_action :global_request_logging
+  before_action :set_variant_based_on_account
   before_action :reset_direct_checkout_session
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency
@@ -178,6 +179,16 @@ class ApplicationController < ActionController::Base
 
   def set_datalayer_actions
     session[:datalayer_actions] ||= []
+  end
+
+  def set_variant_based_on_account
+    account = current_tenant
+    return unless account
+
+    variant_name = account.variant
+
+    request.variant = variant_name.to_sym
+    # Rails will use the default `show.html.erb` if the variant template does not exist
   end
 
   attr_reader :current_account

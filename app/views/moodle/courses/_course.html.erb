@@ -1,0 +1,26 @@
+<%# cache([moodle_course.account, moodle_course, I18n.locale]) do %>
+  <%= link_to(
+      main_app.moodle_course_path(locale: I18n.locale, course),
+      class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
+    ) do %>
+      <div class="relative">
+        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
+          <picture>
+            <img data-src="<%= course.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>"  class="h-full w-full object-cover object-center lazy fade-in-img">
+          </picture>
+        </div>
+      </div>
+      <!--Skills-->
+      <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
+        <!--TITLE-->
+        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
+          <%= course.displayname&.truncate(69) %>
+        </h2>
+
+        <!-- description -->
+        <div class="text-base sm:text-sm xl:text-base">
+          <%= course.summary&.truncate(100) %>
+        </div>
+      </div>
+  <% end %>
+<%# end %>

@@ -209,6 +209,10 @@ class Account < ApplicationRecord
     accounts_languages.find_by(is_default: true).language
   end
 
+  def variant
+    name.downcase.parameterize(separator: '_')
+  end
+
   # TODO: remove plans
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
