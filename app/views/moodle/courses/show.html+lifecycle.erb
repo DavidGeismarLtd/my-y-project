@@ -1,7 +1,7 @@
 <% title @course.displayname %>
-<% description @course.fetch_custom_field_value('résumé') %>
+<% description @course.summary%>
 <% og_title @course.displayname %>
-<% og_description @course.fetch_custom_field_value('résumé') %>
+<% og_description @course.summary%>
 <% og_type 'article' %>
 <% lifecycle_product = Product.find_by(slug: 'abonnement-lifecycle')%>
 <div class="container md:mt-8">
@@ -39,7 +39,7 @@
       <%= render(
           TitleDescriptionComponent.new(
             title: I18n.t("views.products.show.description"),
-            description: @course.fetch_custom_field_value('résumé')
+            description: @course.summary
           )
         )%>
     </div>
