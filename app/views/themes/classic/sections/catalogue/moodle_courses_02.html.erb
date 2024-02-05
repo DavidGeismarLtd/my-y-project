@@ -1,20 +1,5 @@
-<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10 min-h-screen' do %>
+<%= maglev_section.wrapper_tag.div, class: 'lg:grid lg:grid-cols-10', , style: "background-color: #{section.settings.background_color}" do %>
   <div class="lg:col-span-10 relative">
-    <section class="-mb-24 pb-32 pt-16 overflow-hidden relative">
-      <div class="container mx-0 px-4 sm:px-2 z-30 relative xl:max-w-7xl xl:mx-auto">
-        <div class="mx-auto w-full md:mx-0 lg:w-3/4">
-          <h1 id='hero-title' class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
-            <%= maglev_section.setting_tag :title %>
-          </h1>
-          <div class="font-light text-md md:text-xl text-color-gradient-bg">
-            <%= maglev_section.setting_tag :subtitle %>
-          </div>
-        </div>
-      </div>
-      <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20"></div>
-      <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
-    </section>
-
     <div class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
       <%= render MoodleCourseComponent.with_collection(maglev_moodle_courses_02) %>
     </div>

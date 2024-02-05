@@ -20,6 +20,7 @@ section_categories:
 - name: features
 - name: quotes
 - name: catalogue
+- name: ctas
 
 description: "A theme based on the former Yunoo UI/UX"
 

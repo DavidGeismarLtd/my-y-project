@@ -20,24 +20,11 @@ category: catalogue
 # Definition of the settings:
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
-settings:
-- label: "Title"
-  id: title
-  type: text
-  default: "Title"
-
-- label: "Subtitle"
-  id: subtitle
-  type: text
-  nb_rows: 3
-  default: "Subtitle goes here"
-
-- label: "Display filters?"
-  id: display_filters
-  type: checkbox
-  default: false
-  advanced: true
-
+settings: 
+- label: "Background color"
+  id: background_color
+  type: color
+  default: '#140027'
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks: 
