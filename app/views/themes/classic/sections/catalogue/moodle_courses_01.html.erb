@@ -1,5 +1,5 @@
 <%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10 py-10' do %>
-  <div class="lg:col-span-10" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
+  <div class="lg:col-span-10 md:py-20" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
     <div class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
       <% moodle_courses = section.blocks.map { |maglev_block| maglev_block.settings.moodle_course.item }.compact %>
       <%= render MoodleCourseComponent.with_collection(moodle_courses) %>

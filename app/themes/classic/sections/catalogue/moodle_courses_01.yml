@@ -30,11 +30,6 @@ settings:
   id: gradient_end
   type: color
   default: '#FFFFFF'
-  
-- label: "Background color"
-  id: background_color
-  type: color
-  default: '#140027'
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks: 
