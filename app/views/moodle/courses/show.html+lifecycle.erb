@@ -72,7 +72,42 @@
       <!-- Arguments et prix de la formation ---->
       <div class="relative hidden lg:block">
         <div class="w-full lg:sticky top-2" style="z-index: 9998;">
-          <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false%>
+          <%= render 'cpf_info' if lifecycle_product.funding_cpf? %>
+          <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end md:rounded-lg p-4 md:p-6">
+            <div class="flex items-center text-color-gradient-bg mb-3">
+              <%= render(
+                RankingStarsComponent.new(
+                  percentage: lifecycle_product.ranking_percentage
+                )
+              ) %>
+            </div>
+            <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
+              <%= render 'products/price_with_tax_details', product: lifecycle_product%>
+            </div>
+
+            <div>
+              <div class='mb-4 text-color-gradient-bg'>
+                <%= render partial: 'arguments/argument', collection: lifecycle_product.arguments %>
+              </div>
+              <% if current_user&.has_access_to_product?(lifecycle_product) %>
+                  <%= component(
+                    :button_primary,
+                    t('views.products.show.access_course.cta_text'),
+                    pedagogical_space_path(
+                      lms_learning_item_global_id: @course.to_global_id.to_s
+                    ),
+                    {
+                      data: {
+                        confirm: I18n.t('views.products.show.access_course.confirm_redirection')
+                      },
+                      target: '_blank'
+                    }
+                  ) %>
+              <% else %>
+                <%= render 'products/product_ctas', product: lifecycle_product, cart_has_product: false, mobile: false %>  
+              <% end %>
+            </div>
+          </div>
         </div>
       </div>
    <% end %>

@@ -36,5 +36,9 @@ module Moodle
     def has_course_content?
       false
     end
+
+    def short_yunoo_title
+      lms_name
+    end
   end
 end
