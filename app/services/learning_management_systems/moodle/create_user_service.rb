@@ -17,10 +17,10 @@ module LearningManagementSystems
         moodle_user = account.lms_client.users.create(
           # should generate a unique username
           username: user.moodle_username,
-          password: generate_password,
           firstname: user.first_name,
           lastname: user.last_name,
-          email: user.email
+          email: user.email,
+          createpassword: 1
         )
         user.update(
           lms_data: moodle_user,
