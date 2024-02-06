@@ -37,15 +37,16 @@ GIT
 
 GIT
   remote: https://github.com/maglevhq/maglev-core.git
-  revision: 63234d22e014f91bc6e0adedd2f400d008e12d76
+  revision: e247d5d347e602217a28c56c25d7f82f221a68f5
   branch: master
   specs:
-    maglevcms (1.3.0)
+    maglevcms (1.5.1)
       jbuilder (~> 2.11.2)
       kaminari (~> 1.2.1)
       maglev-injectable (~> 2.1.1)
-      rails (>= 6, <= 7.1)
-      vite_rails (>= 3, <= 4)
+      rails (>= 6, < 7.2)
+      vite_rails (>= 3, < 4)
+      vite_ruby (>= 3.5)
 
 GIT
   remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
@@ -224,7 +225,7 @@ GEM
       terrapin (= 0.6.0)
     coderay (1.1.3)
     color (1.8)
-    concurrent-ruby (1.2.2)
+    concurrent-ruby (1.2.3)
     connection_pool (2.4.1)
     countries (5.2.1)
       unaccent (~> 0.3)
@@ -237,7 +238,7 @@ GEM
     database_cleaner-core (2.0.1)
     database_consistency (1.7.20)
       activerecord (>= 3.2)
-    date (3.3.3)
+    date (3.3.4)
     debug_inspector (1.1.0)
     devise_invitable (2.0.8)
       actionmailer (>= 5.0)
@@ -345,7 +346,7 @@ GEM
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
     lockbox (1.1.2)
-    loofah (2.21.4)
+    loofah (2.22.0)
       crass (~> 1.0.2)
       nokogiri (>= 1.12.0)
     maglev-injectable (2.1.1)
@@ -362,7 +363,7 @@ GEM
     mime-types-data (3.2023.1205)
     mini_magick (4.12.0)
     mini_mime (1.1.5)
-    minitest (5.20.0)
+    minitest (5.22.0)
     miro (0.4.0)
       chunky_png
       cocaine
@@ -389,17 +390,17 @@ GEM
     multi_xml (0.6.0)
     multipart-post (2.3.0)
     nestful (1.1.4)
-    net-imap (0.4.2)
+    net-imap (0.4.10)
       date
       net-protocol
     net-pop (0.1.2)
       net-protocol
-    net-protocol (0.2.1)
+    net-protocol (0.2.2)
       timeout
-    net-smtp (0.4.0)
+    net-smtp (0.4.0.1)
       net-protocol
     netrc (0.11.0)
-    nio4r (2.5.9)
+    nio4r (2.7.0)
     nokogiri (1.14.5-x86_64-darwin)
       racc (~> 1.4)
     nokogiri (1.14.5-x86_64-linux)
@@ -458,7 +459,7 @@ GEM
       nio4r (~> 2.0)
     pundit (2.2.0)
       activesupport (>= 3.0.0)
-    racc (1.7.1)
+    racc (1.7.3)
     rack (2.2.8)
     rack-protection (3.1.0)
       rack (~> 2.2, >= 2.2.4)
@@ -507,7 +508,7 @@ GEM
       thor (~> 1.0)
       zeitwerk (~> 2.5)
     rainbow (3.1.1)
-    rake (13.0.6)
+    rake (13.1.0)
     ransack (3.2.1)
       activerecord (>= 6.1.5)
       activesupport (>= 6.1.5)
@@ -635,7 +636,7 @@ GEM
     thor (1.3.0)
     tilt (2.3.0)
     timecop (0.9.8)
-    timeout (0.4.0)
+    timeout (0.4.1)
     trix-rails (2.4.0)
       rails (> 4.1)
     tty-color (0.6.0)
@@ -668,7 +669,7 @@ GEM
     vite_rails (3.0.17)
       railties (>= 5.1, < 8)
       vite_ruby (~> 3.0, >= 3.2.2)
-    vite_ruby (3.3.4)
+    vite_ruby (3.5.0)
       dry-cli (>= 0.7, < 2)
       rack-proxy (~> 0.6, >= 0.6.1)
       zeitwerk (~> 2.2)
@@ -697,7 +698,7 @@ GEM
       nokogiri (~> 1.8)
     yt (0.32.6)
       activesupport
-    zeitwerk (2.6.12)
+    zeitwerk (2.6.13)
 
 PLATFORMS
   x86_64-darwin-21
