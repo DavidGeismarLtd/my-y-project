@@ -15,7 +15,6 @@
 #  human_name                                         :string
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
-#  moodle_import_config                               :jsonb            not null
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
 #  self_register                                      :boolean          default(FALSE)
@@ -27,6 +26,7 @@
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE)
+#  sync_moodle_tenant                                 :boolean          default(FALSE)
 #  created_at                                         :datetime         not null
 #  updated_at                                         :datetime         not null
 #  account_owner_id                                   :integer

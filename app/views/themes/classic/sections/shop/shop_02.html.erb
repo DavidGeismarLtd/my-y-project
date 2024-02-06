@@ -5,7 +5,7 @@
       <%= render 'products/filters', url: main_app.products_path %>
     </aside>
   <% end %>
-  <div class="<%= maglev_section.settings.display_filters.true? ? 'lg:col-span-8' : 'lg:col-span-10' %> <%= "py-12" if section.settings.with_text.false? %> relative">
+  <div class="<%= maglev_section.settings.display_filters.true? ? 'lg:col-span-8' : 'lg:col-span-10' %> <%= "py-12" if section.settings.with_text.false? %> relative" data-controller='lazyload'>
     <% if section.settings.with_text.true? %>
       <section class="-mb-24 pb-32 pt-16 overflow-hidden relative">
         <div class="container mx-0 px-4 sm:px-2 z-30 relative xl:max-w-7xl xl:mx-auto">
