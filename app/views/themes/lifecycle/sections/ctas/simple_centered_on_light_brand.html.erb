@@ -1,3 +1,4 @@
+
 <%= maglev_section.wrapper_tag.section do %>
   <div style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
     <div class="px-6 py-12 sm:px-6 lg:px-8">
@@ -5,8 +6,15 @@
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-5xl font-bold tracking-tight text-black sm:text-6xl" %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mx-auto mt-6 max-w-xl text-2xl leading-8 text-black"%>
         <div class="mt-10 flex items-center justify-center gap-x-6">
-          <%= maglev_section.setting_tag :primary_cta, html_tag: "a", class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
-          <a href="<%= section.settings.secondary_cta.href %>" class="text-lg font-semibold leading-6"><%= section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
+            <% if current_user&.has_access_to_product?(lifecycle_product)%>
+            <%= link_to "ACCÉDER", main_app.pedagogical_space(lms_learning_item_global_id: lifecycle_product.learning_item.to_global_id), class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"%>
+          <% else %>
+            <%= link_to maglev_section.settings.primary_cta, main_app.direct_checkouts_path(checkout: {
+                            product_id: lifecycle_product.id,
+                            learning_item_global_id: lifecycle_product.learning_item_global_id
+                        }), class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"%>
+          <% end %>
+          <a href="<%= maglev_section.settings.secondary_cta.href %>" class="text-lg font-semibold leading-6"><%= maglev_section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>

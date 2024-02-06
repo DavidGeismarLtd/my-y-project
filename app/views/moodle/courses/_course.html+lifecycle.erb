@@ -39,5 +39,14 @@
           <%= course.summary&.truncate(100) %>
         </div>
       </div>
+      <div class="mt-auto flex justify-between items-center px-6 py-4">
+        <%# render 'components/author', author: product.author if product.author %>
+        <% if course.fetch_custom_field_value('duree').present? %>
+          <div class= "p-2 ml-auto text-sm">
+            <i class="far fa-clock"></i>
+            <%= raw course.fetch_custom_field_value('duree')%>
+          </div>
+        <% end %>
+      </div>
   <% end %>
 <%# end %>

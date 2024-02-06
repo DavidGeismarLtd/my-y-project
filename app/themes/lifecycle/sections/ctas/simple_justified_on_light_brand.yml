@@ -49,21 +49,17 @@ settings:
 # Definition of the blocks.
 - label: "Primary CTA"
   id: primary_cta
-  type: link
-  default: "#"
-  with_text: true
-  default:
-    text: "Link"
-    href: "#"
+  type: text
+  default: "S'abonner"
 
 - label: "Secondary CTA"
   id: secondary_cta
   type: link
-  default: "#"
+  default: "/fr/moodle/courses"
   with_text: true
   default:
-    text: "Link"
-    href: "#"
+    text: "Découvrez notre catalogue"
+    href: "/fr/moodle/courses"
 # In order to get a section with "meaning" content for the editors, 
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).

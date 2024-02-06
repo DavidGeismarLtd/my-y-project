@@ -57,21 +57,17 @@ settings:
 # Definition of the blocks.
 - label: "Primary CTA"
   id: primary_cta
-  type: link
-  default: "#"
-  with_text: true
-  default:
-    text: "Link"
-    href: "#"
+  type: text
+  default: "S'abonner"
 
 - label: "Secondary CTA"
   id: secondary_cta
   type: link
-  default: "#"
+  default: "/fr/moodle/courses"
   with_text: true
   default:
-    text: "Link"
-    href: "#"
+    text: "Découvrez notre catalogue"
+    href: "/fr/moodle/courses"
 
 - label: "Image"
   id: image

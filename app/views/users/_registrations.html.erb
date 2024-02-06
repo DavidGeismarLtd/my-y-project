@@ -11,6 +11,6 @@
 <% else %>
   <p>
     <%= I18n.t('views.users.show.no_registrations') %>
-    <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), products_path %></strong>
+    <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), default_catalog_path %></strong>
   </p>
 <% end %>

@@ -5,6 +5,7 @@
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE)
 #  blocked                                            :boolean          default(FALSE)
+#  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE)
 #  domain                                             :string           default("yunoo.io")
 #  email                                              :string
@@ -12,6 +13,7 @@
 #  human_name                                         :string
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
+#  moodle_import_config                               :jsonb            not null
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
 #  self_register                                      :boolean          default(FALSE)

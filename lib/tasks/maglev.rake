@@ -1,5 +1,13 @@
 namespace :maglev do
   desc 'Create a Maglev site for an existing account'
+  task :delete_site, %i[account_name] => [:environment] do |_task, args|
+    account = Account.find_by_name(args[:account_name])
+    if account.maglev_site.blank?
+      puts "🚨 This account doesn't have a Maglev site"
+      exit
+    end
+    account.maglev_site.destroy
+  end
   # bundle exec rake maglev:create_yunoo_site\["Demo"\]
   task :create_yunoo_site, %i[account_name theme_id preset_id] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
