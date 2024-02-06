@@ -7,6 +7,7 @@
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE)
 #  blocked                                            :boolean          default(FALSE)
+#  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE)
 #  domain                                             :string           default("yunoo.io")
 #  email                                              :string
@@ -14,6 +15,7 @@
 #  human_name                                         :string
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
+#  moodle_import_config                               :jsonb            not null
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
 #  self_register                                      :boolean          default(FALSE)
@@ -66,6 +68,10 @@ class Account < ApplicationRecord
     rise_up: 'rise_up'
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
+  enum default_catalog_entity: {
+    product: 'product',
+    moodle_course: 'moodle_course'
+  }
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true

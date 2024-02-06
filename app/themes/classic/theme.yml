@@ -30,7 +30,7 @@ style_settings:
 - label: "Primary font"
   id: primary_font
   type: select
-  select_options: ["Montserrat", "Roboto Condensed", "Raleway", "Inter", "Open Sans"]
+  select_options: ["Montserrat", "Roboto Condensed", "Raleway", "Inter", "Open Sans", "Averta Regular"]
   default: "Raleway"
 
 - label: "Base text color"

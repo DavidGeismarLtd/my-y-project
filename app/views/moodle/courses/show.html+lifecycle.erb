@@ -45,7 +45,7 @@
     </div>
 
   <div class="w-full p-4">
-    <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.products.show.course_modules') %> - <%=  @course.fetch_custom_field_value('durée') %></h2>
+    <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.products.show.course_modules') %> <span class="text-sm"><i class="far fa-clock"></i>  <%= raw @course.fetch_custom_field_value('duree') %></span></h2>
     <div class="tracking-wide text-gray-700 font-bold text-sm"><%= @course.displayname %></div>
       <%= content_tag(
         :div,
