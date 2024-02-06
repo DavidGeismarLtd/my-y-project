@@ -42,7 +42,7 @@ settings:
   html: true
   line_break: true
   nb_rows: 5
-  default: "Title"
+  default: "Les meilleurs cours en ligne pour vous."
 
 - label: "Subtitle"
   id: subtitle
@@ -50,7 +50,7 @@ settings:
   html: true
   line_break: true
   nb_rows: 5
-  default: "Title"
+  default: "Découvrez notre catalogue de cours en ligne et commencez à apprendre dès aujourd'hui."
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
@@ -61,7 +61,7 @@ settings:
   default: "#"
   with_text: true
   default:
-    text: "Link"
+    text: "S'abonner"
     href: "#"
 
 - label: "Secondary CTA"
@@ -70,7 +70,7 @@ settings:
   default: "#"
   with_text: true
   default:
-    text: "Link"
+    text: "Découvrez notre catalogue"
     href: "#"
 
 - label: "Image"

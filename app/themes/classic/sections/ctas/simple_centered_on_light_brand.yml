@@ -42,14 +42,14 @@ settings:
   # html: true
   # line_break: true
   # nb_rows: 5
-  default: "Title"
+  default: "Les meilleurs cours en ligne pour vous."
   
 
 - label: "Subtitle"
   id: subtitle
   type: text
   nb_rows: 3
-  default: "Subtitle goes here"
+  default: "Découvrez notre catalogue de cours en ligne et commencez à apprendre dès aujourd'hui."
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
@@ -60,7 +60,7 @@ settings:
   default: "#"
   with_text: true
   default:
-    text: "Link"
+    text: "S'abonner"
     href: "#"
 
 - label: "Secondary CTA"
@@ -69,7 +69,7 @@ settings:
   default: "#"
   with_text: true
   default:
-    text: "Link"
+    text: "Découvrez notre catalogue"
     href: "#"
 # In order to get a section with "meaning" content for the editors, 
 # you can set the default content of a new instance of this section.
