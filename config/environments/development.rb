@@ -12,6 +12,8 @@ Rails.application.configure do
     Bullet.add_footer    = true
   end
   # Settings specified here will take precedence over those in config/application.rb.
+  config.hosts << "classilio.lvh.me:3000"
+  config.hosts << "callimedia.lvh.me:3000"
   config.hosts << "lifecycle.lvh.me:3000"
   config.hosts << "all_in_shop.lvh.me"
   config.hosts << "cloud-academy.lvh.me"

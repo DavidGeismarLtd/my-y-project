@@ -110,6 +110,10 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["dthinking-academy","davidgeismar@yunoo.io","false","fr","","EUR","","three_sixty_learning","true","true","dthinking.academy","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["asstsas","davidgeismar@yunoo.io","false","fr","","EUR","","moodle","true","true","asstsas.qc.ca","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["walden","davidgeismar@yunoo.io","false","en","","USD","","three_sixty_learning","true","true","waldenu.edu","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["moocit","davidgeismar@yunoo.io","false","fr","","EUR","","three_sixty_learning","true","true","moocit.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["geodis","davidgeismar@yunoo.io","false","en","","EUR","","rise_up","true","true","geodis.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["murex","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","murex.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
+
   task :create_demo_account, %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                               []
