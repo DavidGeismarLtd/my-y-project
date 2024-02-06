@@ -1,0 +1,27 @@
+<% lifecycle_product = Product.friendly.find("abonnement-lifecycle") %>
+<%= maglev_section.wrapper_tag.section do %>
+  <div style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
+    <div class="mx-auto max-w-7xl px-6 py-12 lg:flex lg:items-center lg:justify-between lg:px-8 lg:gap-8">
+      <div class="lg:flex lg:flex-grow lg:flex-col lg:items-start lg:justify-between lg:w-1/2 lg:gap-8">
+        <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-4xl font-bold tracking-tight text-black sm:text-5xl lg:mb-4" %>
+        <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-2xl leading-8 text-black lg:mb-6" %>
+        <div class="mt-10 flex items-center gap-x-6 lg:mt-0 lg:gap-x-8">
+          <% if current_user&.has_access_to_product?(lifecycle_product)%>
+            <%= link_to "ACCÉDER", main_app.pedagogical_space(lms_learning_item_global_id: lifecycle_product.learning_item.to_global_id), class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"%>
+          <% else %>
+            <%= link_to "S'ABONNER", main_app.direct_checkouts_path(checkout: {
+                            product_id: lifecycle_product.id,
+                            learning_item_global_id: lifecycle_product.learning_item_global_id
+                        }), class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"%>
+          <% end %>
+          <a href="/fr/courses" class="text-lg font-semibold leading-6">Découvrez notre catalogue <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <% if maglev_section.settings.image.present? %>
+        <div class="hidden lg:flex lg:flex-shrink-0 lg:w-1/2 lg:items-center lg:justify-end lg:pl-8">
+          <%= maglev_section.setting_tag :image, class: "w-full h-full object-cover rounded-md" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

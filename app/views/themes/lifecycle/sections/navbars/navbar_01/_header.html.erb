@@ -1,0 +1,122 @@
+<div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
+  <div class="flex items-center">
+    <%= link_to maglev_site_link do %>
+      <div id='logo-header'>
+        <!-- [Desktop] Logo -->
+        <% if maglev_section.settings.logo.present? %>
+          <%= maglev_section.setting_tag :logo, class: 'h-16 hidden xl:block', style: "max-width: 150px;" %>
+        <% else %>
+          <%= cl_image_tag 'logo_yunoo_orange_kkpo8a', raw_transformation: 'h_66', class: 'hidden xl:block', style: 'height: 66px; max-width: 150px' %>
+        <% end %>
+
+        <!-- [Mobile] Logo -->
+        <% if maglev_section.settings.mobile_logo.present? %>
+          <%= maglev_section.setting_tag :mobile_logo, class: 'h-12 xl:hidden' %>
+        <% elsif maglev_section.settings.logo.present? %>
+          <%= maglev_section.setting_tag :logo, class: 'h-12 xl:hidden' %>
+        <% else %>
+          <%= cl_image_tag 'logo_yunoo_orange_kkpo8a', raw_transformation: 'h_46', class: 'xl:hidden', style: 'height: 46px' %>
+        <% end %>
+      </div>
+    <% end %>
+    <% maglev_section.blocks.each do |maglev_block| %>
+      <%= maglev_block.setting_tag :link, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+    <% end %>
+  </div>
+  <% if maglev_section.settings.display_search.true? %>
+    <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
+      <%= render 'shared/search_bar_mobile' %>
+    </div>
+  <% end %>
+  <div class="lg:hidden flex items-center">
+    <div class='mr-6'>
+      <%= link_to main_app.cart_path do %>
+        <div class='cart relative'>
+          <%= count_cart_items_tag %>
+          <i class="fas fa-shopping-cart text-2xl hover:bg-primary-as-text"></i>
+        </div>
+      <% end %>
+    </div>
+    <div data-controller='mobile-menu' data-action='click->mobile-menu#toggleMobileMenu' class="lg:hidden cursor-pointer">
+      <i class="fas fa-bars text-2xl"></i>
+    </div>
+  </div>
+  <% if maglev_section.settings.display_search.true? %>
+    <div class='hidden xl:flex items-center flex-grow max-w-lg duration-150 ease-in-out'>
+      <%= render 'shared/search_bar' %>
+    </div>
+  <% end %>
+  <!-- only desktop -->
+  <div class="hidden lg:flex justify-around items-center">
+    <% if current_user&.admin?%>
+      <%= link_to(
+          I18n.t('menu.admin_space'),
+          main_app.admin_root_path,
+          class: "btn btn-primary  btn-sm max-w-xxs"
+        ) %>
+      <%= link_to "https://yunoo.zendesk.com/hc/fr-fr", class: "ml-2" do %>
+        <i class="fas fa-question-circle text-2xl mr-2"></i>
+      <% end %>
+    <% end %>
+    <% if current_user&.organization_manager? %>
+      <%= link_to(
+            I18n.t('menu.organization_space'),
+            main_app.organization_path(current_user.organization),
+            class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
+            target: '_blank'
+        )%>
+    <% end %>
+    <% if current_user&.customer? || current_user&.collaborator? %>
+      <% if current_user.registrations.access_status_granted.any? && current_tenant.has_lms? %>
+        <%= link_to(
+              I18n.t('menu.pedagogical_space'),
+              pedagogical_space_path,
+              data: {
+                confirm: I18n.t("views.products.show.access_course.confirm_redirection")
+              },
+              class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
+              target: '_blank'
+          )%>
+        <% end %>
+    <% end %>
+    <div id="header-navigation" class="flex justify-around items-center">
+      <%= render "shared/currency_selector" if current_tenant.multicurrency? %>
+      <% if current_tenant.multilingual? %>
+        <div class="ml-4">
+          <%= render 'shared/lang_switch' %>
+        </div>
+      <% end %>
+      <% if current_user.present? %>
+        <div class="ml-4 relative" data-controller='reveal' data-reveal-hidden-class='hidden'>
+          <i class="fas fa-user text-2xl hover:bg-primary-as-text cursor-pointer py-2" data-action="click->reveal#toggle"></i>
+          <%= render(
+            partial: 'shared/dropdown',
+            locals: {
+              partial_id: "account-items",
+              items: account_items
+            }) %>
+        </div>
+      <% elsif current_tenant.enable_sign_ups %>
+        <%= link_to(
+            I18n.t('menu.login'),
+            main_app.new_user_session_path,
+            class: 'lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
+          ) %>
+        <%= link_to(
+            I18n.t('menu.sign_up'),
+            sign_up_path,
+            class: ' lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
+          ) %>
+      <% end %>
+      <% if current_tenant.should_display_cart? && maglev_section.settings.with_cart.true? %>
+        <%= link_to main_app.cart_path, class: 'ml-4' do %>
+          <div class='cart relative'>
+            <%= count_cart_items_tag %>
+            <i class="fas fa-shopping-cart text-2xl hover:bg-primary-as-text"></i>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+</div>

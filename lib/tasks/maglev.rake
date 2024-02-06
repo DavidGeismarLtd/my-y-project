@@ -1,7 +1,7 @@
 namespace :maglev do
   desc 'Create a Maglev site for an existing account'
   # bundle exec rake maglev:create_yunoo_site\["Demo"\]
-  task :create_yunoo_site, %i[account_name] => [:environment] do |_task, args|
+  task :create_yunoo_site, %i[account_name theme_id preset_id] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     if account.maglev_site.present?
       puts "🚨 This account has already a Maglev site"
@@ -9,13 +9,14 @@ namespace :maglev do
     end
 
     require Rails.root.join('lib/maglev_legacy_site_importer').to_s
-
+    theme = args[:theme_id].presence || 'classic'
+    preset = args[:preset_id].presence || 'import'
     ActiveRecord::Base.transaction do
       # 1. Generate the Maglev site
       Maglev::Pro::GenerateSite.call(
         siteable: account,
-        theme_id: 'classic',
-        preset_id: 'import',
+        theme_id: theme,
+        preset_id: preset,
         name: "#{account.name}'s site",
         domain: account.full_domain,
         locales: account.languages.map do |language|
