@@ -36,7 +36,8 @@ module Moodle
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
     # lms_data accessors
-
+    has_many :authors_authorables, as: :authorable, dependent: :destroy, class_name: 'AuthorsAuthorable'
+    has_many :authors, through: :authors_authorables, source: :author
     friendly_id :lms_name, use: :scoped, scope: :account_id
 
     # associations

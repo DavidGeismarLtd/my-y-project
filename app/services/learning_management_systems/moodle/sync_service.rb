@@ -25,9 +25,10 @@ module LearningManagementSystems
         def synchronize!
           account.lms_client.courses.index.each do |moodle_course|
             course = ::Moodle::Course.upsert_from_moodle(moodle_course, account)
-            create_course_skills(course)
-            create_course_categories(course)
-            create_course_sections(course)
+            # create_course_skills(course)
+            # create_course_categories(course)
+            # create_course_sections(course)
+            create_authors(course)
           end
 
           create_tenants if account.sync_moodle_tenant
@@ -35,6 +36,61 @@ module LearningManagementSystems
           # account.lms_client.groups.index.each do |moodle_group|
           #   ::Moodle::Group.upsert_from_moodle(moodle_group, account)
           # end
+        end
+
+        def create_authors(course)
+          # Fetch enrolled users with specific roles from Moodle
+          enrolled_users_in_course = fetch_enrolled_users_with_roles(course.lms_id)
+
+          # Process each Moodle user to create or update corresponding author records
+          enrolled_users_in_course.each do |moodle_user|
+            process_moodle_user(moodle_user, course)
+          end
+        end
+
+        def fetch_enrolled_users_with_roles(lms_id)
+          enrolled_users = account.lms_client.courses.enrolled_users(lms_id)
+          enrolled_users.select do |user|
+            user_roles = user['roles'].map { |role| role['shortname'] }
+            user_roles.include?('trainer') || user_roles.include?('editingteacher')
+          end
+        end
+
+        def process_moodle_user(moodle_user, course)
+          author = Author.find_or_initialize_by(email: moodle_user['email'], lms_id: moodle_user['id'],
+                                                account:)
+          update_author_attributes(author, moodle_user)
+          attach_avatar_if_changed(author, moodle_user['profileimageurl'])
+          author.save(validate: false)
+          associate_author_with_course(author, course)
+        end
+
+        def update_author_attributes(author, moodle_user)
+          author.email = moodle_user['email']
+          author.lms_data = moodle_user
+          author.first_name = moodle_user['firstname']
+          author.last_name = moodle_user['lastname']
+          author.bio = moodle_user['description']
+          author.headline = moodle_user['institution']
+          author.account = account
+        end
+
+        def associate_author_with_course(author, course)
+          # Checks if the author is already associated with the course
+          return if course.authors.include?(author)
+
+          course.authors << author
+        end
+
+        def attach_avatar_if_changed(author, avatar_url)
+          return unless avatar_url.present?
+
+          require 'open-uri'
+          # Checks if the avatar needs to be updated
+          return unless author.avatar.attached? == false || author.avatar.blob.url != avatar_url
+
+          avatar = URI.open(avatar_url) # Handle exceptions in production
+          author.avatar.attach(io: avatar, filename: "avatar_#{author.email}.jpg")
         end
 
         def create_tenants

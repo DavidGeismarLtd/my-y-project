@@ -5,20 +5,29 @@
 # Table name: authors
 #
 #  id           :bigint           not null, primary key
-#  email        :string           default("pedagogie@ecommerce-premium.com")
+#  email        :string
 #  first_name   :string
+#  identifier   :string
 #  last_name    :string
+#  lifecycle    :string           default("live")
 #  linkedin_url :string
+#  lms_data     :jsonb
+#  lms_name     :string
+#  lms_source   :string
+#  order        :integer
 #  slug         :string
 #  twitter_url  :string
 #  created_at   :datetime         not null
 #  updated_at   :datetime         not null
 #  account_id   :bigint           not null
+#  lms_id       :string
 #
 # Indexes
 #
-#  index_authors_on_account_id           (account_id)
-#  index_authors_on_slug_and_account_id  (slug,account_id) UNIQUE
+#  index_authors_on_account_id             (account_id)
+#  index_authors_on_email_and_account_id   (email,account_id) UNIQUE
+#  index_authors_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_authors_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -27,16 +36,21 @@
 class Author < ApplicationRecord
   extend FriendlyId
   include Tenantable
+  include IdentifierSupport
+  include LifecycleSupport
   # translations
   translates :bio, type: :text, ransack: false
   translates :headline, type: :string, ransack: false
   # associations
   has_one_attached :avatar, dependent: :detach
+  has_many :authors_authorables, dependent: :destroy, class_name: 'AuthorsAuthorable'
+  has_many :moodle_courses, through: :authors_authorables, source: :authorable, source_type: 'Moodle::Course'
   has_many :products
   has_many :paths, dependent: :nullify, class_name: 'ThreeSixtyLearning::Path'
   has_many :programs, class_name: ThreeSixtyLearning::Program.name, dependent: :nullify
   # validations
   validates :first_name, :last_name, :bio, :email, presence: true
+  validates :email, uniqueness: { scope: :account_id }
   validates_length_of :headline, maximum: 30, allow_blank: true
   # validates :avatar, attached: true, content_type: %i[png jpg jpeg], size: {
   #   less_than: 1.megabytes,

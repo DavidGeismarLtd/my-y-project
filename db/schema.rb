@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_06_173930) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -57,8 +57,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
     t.date "end_free_trial_date"
     t.boolean "subscription_active", default: false
     t.boolean "blocked", default: false
-    t.jsonb "moodle_import_config", default: {}, null: false
     t.string "default_catalog_entity", default: "product", null: false
+    t.boolean "sync_moodle_tenant", default: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -192,13 +192,32 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
     t.string "last_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "email", default: "pedagogie@ecommerce-premium.com"
+    t.string "email"
     t.bigint "account_id", null: false
     t.string "twitter_url"
     t.string "linkedin_url"
     t.string "slug"
+    t.string "identifier"
+    t.jsonb "lms_data", default: {}
+    t.string "lms_id"
+    t.string "lms_name"
+    t.string "lms_source"
+    t.string "lifecycle", default: "live"
+    t.integer "order"
     t.index ["account_id"], name: "index_authors_on_account_id"
+    t.index ["email", "account_id"], name: "index_authors_on_email_and_account_id", unique: true
+    t.index ["lms_id", "account_id"], name: "index_authors_on_lms_id_and_account_id", unique: true
     t.index ["slug", "account_id"], name: "index_authors_on_slug_and_account_id", unique: true
+  end
+
+  create_table "authors_authorables", force: :cascade do |t|
+    t.bigint "author_id", null: false
+    t.string "authorable_type", null: false
+    t.bigint "authorable_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_author_authorables_on_author"
+    t.index ["authorable_type", "authorable_id"], name: "index_author_authorables_on_authorable"
   end
 
   create_table "billing_details", force: :cascade do |t|
@@ -253,16 +272,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
     t.index ["account_id"], name: "index_categories_products_on_account_id"
     t.index ["category_id"], name: "index_categories_products_on_category_id"
     t.index ["product_id"], name: "index_categories_products_on_product_id"
-  end
-
-  create_table "categorizables_categories", force: :cascade do |t|
-    t.string "categorizable_type", null: false
-    t.bigint "categorizable_id", null: false
-    t.bigint "category_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["categorizable_type", "categorizable_id"], name: "index_categorizables_categories_on_categorizable"
-    t.index ["category_id"], name: "index_categorizables_categories_on_category"
   end
 
   create_table "currencies", force: :cascade do |t|
@@ -484,35 +493,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
     t.index ["account_id"], name: "index_learning_items_skills_on_account_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
-  end
-
-  create_table "levelables_levels", force: :cascade do |t|
-    t.string "levelable_type", null: false
-    t.bigint "levelable_id", null: false
-    t.bigint "level_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["level_id"], name: "index_levelables_levels_on_level"
-    t.index ["levelable_type", "levelable_id"], name: "index_levelables_levels_on_levelable"
-  end
-
-  create_table "levels", force: :cascade do |t|
-    t.string "identifier", null: false
-    t.string "lifecycle", default: "live"
-    t.jsonb "lms_data", null: false
-    t.string "lms_name"
-    t.string "lms_source"
-    t.integer "order"
-    t.string "slug"
-    t.bigint "account_id", null: false
-    t.string "lms_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_levels_on_account_id"
-    t.index ["identifier", "account_id"], name: "index_levels_on_identifier_and_account_id", unique: true
-    t.index ["lms_data"], name: "index_levels_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_levels_on_lms_id_and_account_id", unique: true, where: "(lms_id IS NOT NULL)"
-    t.index ["slug", "account_id"], name: "index_levels_on_slug_and_account_id", unique: true
   end
 
   create_table "line_items", force: :cascade do |t|
@@ -1540,6 +1520,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
   add_foreign_key "application_fee_refunds", "payment_transactions"
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
+  add_foreign_key "authors_authorables", "authors"
   add_foreign_key "billing_details", "accounts"
   add_foreign_key "billing_details", "organizations"
   add_foreign_key "billing_details", "users"
@@ -1547,7 +1528,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
   add_foreign_key "categories_products", "products"
-  add_foreign_key "categorizables_categories", "categories"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "forced_revocation_links", "accounts"
@@ -1572,8 +1552,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_092438) do
   add_foreign_key "learning_items_payment_links", "payment_links"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
-  add_foreign_key "levelables_levels", "levels"
-  add_foreign_key "levels", "accounts"
   add_foreign_key "line_items", "accounts"
   add_foreign_key "line_items", "products"
   add_foreign_key "magic_forms_form_results", "accounts"
