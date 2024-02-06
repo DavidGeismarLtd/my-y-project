@@ -289,6 +289,7 @@ presets:
         settings: &shared_navbar_settings
           logo: "{{ assets.logo }}"
           mobile_logo: "{{ assets.mobile_logo }}"
+          with_cart: true
           display_search: "{{ legacy_global_config.enable_search }}"
           display_authors: "{{ legacy_global_config.activate_authors_module }}"
         blocks: []
@@ -297,6 +298,7 @@ presets:
           title: "{{ legacy_pages.catalogue.title }}"
           subtitle: "{{ legacy_pages.catalogue.subtitle }}"
           display_filters: "{{ legacy_global_config.show_filters_on_homepage }}"
+          with_text: true
         blocks: []
       - type: 'footer_01'
         settings: &shared_footer_settings

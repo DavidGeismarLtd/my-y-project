@@ -9,6 +9,7 @@ module Lms
       class_methods do
         def upsert_from_moodle(lms_skill, account)
           base_attributes = {
+            identifier: lms_skill['shortname'],
             lms_data: lms_skill,
             lms_id: lms_skill['id'],
             account_id: account.id,

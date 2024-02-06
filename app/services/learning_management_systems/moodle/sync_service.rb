@@ -30,13 +30,17 @@ module LearningManagementSystems
             create_course_sections(course)
           end
 
-          account.lms_client.tenants.index.each do |moodle_tenant|
-            ::Moodle::Tenant.upsert_from_moodle(moodle_tenant, account)
-          end
+          create_tenants if account.sync_moodle_tenant
 
           # account.lms_client.groups.index.each do |moodle_group|
           #   ::Moodle::Group.upsert_from_moodle(moodle_group, account)
           # end
+        end
+
+        def create_tenants
+          account.lms_client.tenants.index.each do |moodle_tenant|
+            ::Moodle::Tenant.upsert_from_moodle(moodle_tenant, account)
+          end
         end
 
         def create_course_sections(course)

@@ -13,6 +13,7 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "classilio.lvh.me:3000"
+  config.hosts << "moocit.lvh.me:3000"
   config.hosts << "callimedia.lvh.me:3000"
   config.hosts << "lifecycle.lvh.me:3000"
   config.hosts << "all_in_shop.lvh.me"
@@ -59,6 +60,9 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "isopa.lvh.me"
+  config.hosts << "isopa.lvh.me"
+  config.hosts << "isopa.lvh.me"
   config.hosts << "ahaha.lvh.me"
   config.hosts << "eurostar.lvh.me"
   config.hosts << "eurostar.lvh.me"
