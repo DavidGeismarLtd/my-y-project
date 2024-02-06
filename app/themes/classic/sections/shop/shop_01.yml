@@ -57,6 +57,7 @@ blocks:
     id: product
     type: collection_item
     collection_id: products
+    default: 'any'
 
 # By default, in the editor UI, blocks will be listed below the "Content" title.
 # The title can be changed with the following property:

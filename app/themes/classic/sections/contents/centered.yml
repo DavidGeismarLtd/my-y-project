@@ -35,7 +35,7 @@ settings:
   id: title
   type: text
   nb_rows: 2
-  default: "Title"
+  default: "Ready to get started?"
 
 - label: "Body"
   id: body
@@ -43,7 +43,7 @@ settings:
   html: true
   line_break: true
   nb_rows: 20
-  default: "Lorem ipsum..."
+  default: "Discover the best online courses for you."
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
