@@ -6,8 +6,16 @@
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-5xl font-bold tracking-tight text-black sm:text-6xl" %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mx-auto mt-6 max-w-xl text-2xl leading-8 text-black"%>
         <div class="mt-10 flex items-center justify-center gap-x-6">
-            <% if current_user&.has_access_to_product?(lifecycle_product)%>
-            <%= link_to "ACCÉDER", main_app.pedagogical_space(lms_learning_item_global_id: lifecycle_product.learning_item.to_global_id), class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"%>
+          <% if current_user&.has_access_to_product?(lifecycle_product)%>
+            <%= link_to(
+              "ACCÉDER", 
+              pedagogical_space_path(lms_learning_item_global_id: lifecycle_product.learning_item.to_global_id), 
+              class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+              data: {
+                confirm: I18n.t('views.products.show.access_course.confirm_redirection')
+              },
+              target: '_blank'   
+            ) %>
           <% else %>
             <%= link_to maglev_section.settings.primary_cta, main_app.direct_checkouts_path(checkout: {
                             product_id: lifecycle_product.id,

@@ -6,7 +6,7 @@
         <%= maglev_section.setting_tag :subtitle, html_tag: 'div', class: "mt-6 text-lg leading-8 text-gray-600" %>
       <% end %>
       <div class= "py-5 gap-4 sm:px-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-controller='lazyload'>
-        <%= render partial: 'moodle/courses/course', collection: lifecycle_new_courses %>
+          <%= render partial: 'moodle/courses/course', collection: lifecycle_new_courses %>
       </div>
     </div>
   </div>

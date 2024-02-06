@@ -70,6 +70,7 @@
           <% end %>
 
           <%= render 'shared/flash', flash: flash %>
+          <%= render_tour('onboarding') if should_render_onboarding_tour? %>
           <%= yield %>
           <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
           <%= render 'shared/footer' if !@hide_footer %>

@@ -36,6 +36,7 @@
 <body class="bg-white" data-controller='lazyload'>
   <%= render 'shared/google_tag_manager_no_script' %>
   <%= render 'shared/flash', flash: flash %>
+  <%= render_tour('onboarding') if should_render_onboarding_tour? %>
   <main data-maglev-dropzone>
     <%= raw render_maglev_sections %>
   </main>

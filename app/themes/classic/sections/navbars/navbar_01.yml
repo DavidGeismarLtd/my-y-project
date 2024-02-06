@@ -30,12 +30,12 @@ settings:
 - label: "Logo"
   id: logo
   type: image
-  default: null #"/themes/logo-placeholder.svg"
+  default: "/themes/logo-placeholder.svg"
 
 - label: "Mobile logo"
   id: mobile_logo
   type: image
-  default: null #"/themes/logo-placeholder.svg"
+  default: "/themes/logo-placeholder.svg"
 
 - label: "Display search"
   id: display_search

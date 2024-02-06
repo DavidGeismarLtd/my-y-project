@@ -28,11 +28,13 @@ settings:
 - label: "Gradient Start"
   id: gradient_start
   type: color
+  advanced: true
   default: '#FFDFE1'
 
 - label: "Gradient End"
   id: gradient_end
   type: color
+  advanced: true
   default: '#FFFFFF'
 
   
