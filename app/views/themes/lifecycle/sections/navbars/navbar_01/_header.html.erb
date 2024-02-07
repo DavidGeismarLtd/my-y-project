@@ -1,3 +1,8 @@
+<style>
+  .hover-maglev-text-white:hover > span {
+    color: white;
+  }
+</style>
 <div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
   <div class="flex items-center">
     <%= link_to maglev_site_link do %>
@@ -20,7 +25,7 @@
       </div>
     <% end %>
     <% maglev_section.blocks.each do |maglev_block| %>
-      <%= maglev_block.setting_tag :link, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-white hover:bg-primary' %>
+      <%= maglev_block.setting_tag :link, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover-maglev-text-white hover:bg-primary' %>
     <% end %>
   </div>
   <div class="lg:hidden flex items-center">

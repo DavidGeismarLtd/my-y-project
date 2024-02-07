@@ -113,10 +113,25 @@ presets:
         settings: &shared_navbar_settings
           logo: https://app.yunoo.io/maglev/assets/100-lifecycle_logo.svg
           mobile_logo: https://app.yunoo.io/maglev/assets/100-lifecycle_logo.svg
-          display_search: false
-          display_authors: false
-          with_cart: false
         blocks: []
+        # - type: menu_link
+        #   settings:
+        #     id: link
+        #     value:
+        #       text: "Contact"
+        #       href: "/fr/contact"
+        # - type: menu_link
+        #   settings:
+        #     id: link
+        #     value:
+        #       text: "Nos formateurs"
+        #       href: "/fr/authors"
+        # - type: menu_link
+        #   settings:
+        #     id: link
+        #     value: 
+        #       text: "Le catalogue"
+        #       href: "/fr/moodle/courses"
       - type: 'split_with_image'
         settings:
           title: "Le hub de formations et d'experts life sciences en ligne"
@@ -173,7 +188,7 @@ presets:
       sections:
       - type: 'navbar_01'
         settings: *shared_navbar_settings
-        blocks: []
+        blocks:  []
       - type: 'contact_01'
         settings:
           title: "{{ 'maglev_preset.pages.contact.sections.contact_01.title' | t }}"
@@ -185,8 +200,9 @@ presets:
         blocks: []
 
       # === All courses ===
+    
     - title: "all courses"
-      path: 'fr/moodle/courses'
+      path: 'lifecycle-courses'
       sections:
       - type: 'navbar_01'
         settings: *shared_navbar_settings
@@ -204,7 +220,7 @@ presets:
         blocks: []
     # === Authors page ===
     - title: "{{ 'maglev_preset.pages.authors.title' | t }}"
-      path: 'authors'
+      path: 'lifecycle-authors'
       sections:
       - type: 'navbar_01'
         settings: *shared_navbar_settings
@@ -251,7 +267,7 @@ presets:
         blocks: []
   import:
     style:
-      primary_font: 'Raleway' # TODO: how many fonts are we using in production?
+      primary_font: 'Averta Regular' # TODO: how many fonts are we using in production?
       background_gradient_end: "{{ legacy_app_style.background_gradient_end }}"
       background_gradient_start: "{{ legacy_app_style.background_gradient_start }}"
       text_color_on_gradient: "{{ legacy_app_style.text_color_on_gradient }}"

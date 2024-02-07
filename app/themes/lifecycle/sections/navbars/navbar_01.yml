@@ -46,7 +46,7 @@ blocks:
       text: "Link"
       href: "#"
 
-blocks_label: "My list of items"
+blocks_label: "Menu links"
 # - name: "List item"
 #   type: list_item
 #   settings:
