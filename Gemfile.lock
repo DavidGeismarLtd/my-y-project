@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/moodle-rb.git
-  revision: b09e353bb32e21afedc47d994e582b9701be41e4
+  revision: c5c4ea1eb6843ad48262785127b83b9176dff05b
   branch: develop
   specs:
     moodle_rb (2.1.5)
@@ -360,7 +360,7 @@ GEM
     method_source (1.0.0)
     mime-types (3.5.2)
       mime-types-data (~> 3.2015)
-    mime-types-data (3.2023.1205)
+    mime-types-data (3.2024.0206)
     mini_magick (4.12.0)
     mini_mime (1.1.5)
     minitest (5.22.0)

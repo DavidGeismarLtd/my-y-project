@@ -273,7 +273,7 @@ module StripeWebhooks
       return unless subscription
 
       update_subscription(subscription)
-      Subscriptions::HandleCancelationJob.perform_later(subscription.id, stripe_event.id)
+      Subscriptions::HandleCancelationJob.perform_now(subscription.id, stripe_event.id)
     end
 
     def handle_checkout_session_completed

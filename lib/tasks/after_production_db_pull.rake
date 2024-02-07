@@ -4,6 +4,7 @@ namespace :after_production_db_pull do
   desc 'Reset db for development'
   task update_accounts_subdomain: :environment do
     # PLATFORM ACCOUNT FOR THIS CONNECTED ACCOUNT IS YUNOO-STAGING
+    # DEMO CL LIVE STAGING
     dev_livemode_stripe_account = {
       id: 'acct_1Lc8s1AR2BXLFdw0',
       object: 'account',
@@ -143,7 +144,8 @@ namespace :after_production_db_pull do
       account.domain = 'lvh.me'
       account.global_config.update(
         live_stripe_account_api_key: ENV['DEMO_LIVE_STRIPE_ACCOUNT_API_KEY'],
-        test_stripe_account_api_key: ENV['DEMO_TEST_STRIPE_ACCOUNT_API_KEY']
+        test_stripe_account_api_key: ENV['DEMO_TEST_STRIPE_ACCOUNT_API_KEY'],
+        individual_customer_portal_configuration_id: ENV['DEMO_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']
       )
       unless User.find_by(email: 'davidgeismar@yunoo.io', account_id: account.id)
         manager = Manager.new(

@@ -214,7 +214,11 @@ class Registration < ApplicationRecord
     )
   end
 
-  def remove_user_from_moodle_tenant; end
+  def remove_user_from_moodle_tenant
+    lms_client.tenants.suspend_users(
+      user_ids: [user.lms_id]
+    )
+  end
 
   def remove_user_from_rise_up_session_group
     lms_client.delete_session_group_subscription(lms_id)

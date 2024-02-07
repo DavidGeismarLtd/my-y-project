@@ -1,5 +1,4 @@
 <div id="mobile-menu" class="px-4 md:px-0 hidden lg:hidden bg-white overflow-hidden flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
-
   <%= link_to I18n.t('menu.authors'), main_app.authors_path, class: 'text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
   <%= link_to "Notre catalogue", main_app.moodle_courses_path, class: 'text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
   <%= link_to I18n.t('menu.contact_us').capitalize, main_app.contact_path, class: 'text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
@@ -11,6 +10,6 @@
     <%= link_to I18n.t('menu.admin_space').capitalize, main_app.admin_root_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
   <% end %>
   <% account_items.each_with_index do |item, index| %>
-    <%= link_to item[:name].capitalize, item[:path], method: item[:method] || :get, class: "h-12 text-xl border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary" %>
+    <%= link_to item[:name].capitalize, item[:path], class: "h-12 text-xl border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary" %>
   <% end %>
 </div>

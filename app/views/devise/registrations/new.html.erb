@@ -1,7 +1,7 @@
 <% title 'Créer un compte' %>
 <div>
   <div class="mx-auto w-full lg:w-500 p-8">
-    <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'>
+    <div class='text-bold text-2xl py-4 border-black border-b-2 text-center'>
       <% if params[:checkout_type] && params[:checkout_mode]%>
         <%= raw I18n.t("views.devise.registrations.new.title_checkout_started_html.#{params[:checkout_mode]}") %>
       <% elsif params[:checkout_type] %>
@@ -11,9 +11,7 @@
       <% end %>
     </div>
   </div>
-  <div>
-    <div class="mx-auto w-full lg:w-500 mb-4 px-8 md:px-0" id='new-customer'>
-      <%= render 'new_customer' %>
-    </div>
-  </div>
+  <div class="mx-auto w-full lg:w-500 mb-4 px-8 md:px-0" id='new-customer'>
+    <%= render 'new_customer' %>
+  </div>  
 </div>
