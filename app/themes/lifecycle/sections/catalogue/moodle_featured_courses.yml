@@ -31,7 +31,22 @@ settings:
   type: text
   nb_rows: 3
   default: "Subtitle goes here"
-  
+
+- label: "with link"
+  id: with_link
+  type: checkbox
+  advanced: true
+  default: false
+
+- label: "link_to"
+  id: link_to
+  type: link
+  default: "/moodle/courses"
+  with_text: true
+  default:
+    href: "/moodle/courses"
+    text: "Voir tous les cours"
+
 - label: "with text"
   id: with_text
   type: checkbox

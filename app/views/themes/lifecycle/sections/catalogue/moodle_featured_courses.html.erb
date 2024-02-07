@@ -9,6 +9,11 @@
         <% moodle_courses = section.blocks.map { |maglev_block| maglev_block.settings.moodle_course.item }.compact %>
         <%= render partial: 'moodle/courses/course', collection: moodle_courses %>
       </div>
+      <% if section.settings.with_link.true? %>
+        <div class="text-right">
+          <a href="<%= section.settings.link_to.href %>" class="text-lg font-semibold leading-6"><%= section.settings.link_to.text %> <span aria-hidden="true">→</span></a>
+        </div>
+      <% end %>
     </div>
   </div>
 <% end %>
