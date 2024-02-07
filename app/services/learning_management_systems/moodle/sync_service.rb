@@ -25,9 +25,9 @@ module LearningManagementSystems
         def synchronize!
           account.lms_client.courses.index.each do |moodle_course|
             course = ::Moodle::Course.upsert_from_moodle(moodle_course, account)
-            # create_course_skills(course)
-            # create_course_categories(course)
-            # create_course_sections(course)
+            create_course_skills(course)
+            create_course_categories(course)
+            create_course_sections(course)
             create_authors(course)
           end
 

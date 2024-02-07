@@ -36,7 +36,6 @@
 class Author < ApplicationRecord
   extend FriendlyId
   include Tenantable
-  include IdentifierSupport
   include LifecycleSupport
   # translations
   translates :bio, type: :text, ransack: false
