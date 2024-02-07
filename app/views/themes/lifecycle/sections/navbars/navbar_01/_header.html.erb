@@ -23,21 +23,11 @@
       <%= maglev_block.setting_tag :link, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
     <% end %>
   </div>
-  <% if maglev_section.settings.display_search.true? %>
-    <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
-      <%= render 'shared/search_bar_mobile' %>
-    </div>
-  <% end %>
   <div class="lg:hidden flex items-center">
     <div data-controller='mobile-menu' data-action='click->mobile-menu#toggleMobileMenu' class="lg:hidden cursor-pointer">
       <i class="fas fa-bars text-2xl"></i>
     </div>
   </div>
-  <% if maglev_section.settings.display_search.true? %>
-    <div class='hidden xl:flex items-center flex-grow max-w-lg duration-150 ease-in-out'>
-      <%= render 'shared/search_bar' %>
-    </div>
-  <% end %>
   <!-- only desktop -->
   <div class="hidden lg:flex justify-around items-center">
     <% if current_user&.admin?%>
