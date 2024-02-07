@@ -42,7 +42,7 @@ module Moodle
 
     # associations
     has_many :sections, class_name: 'Moodle::Section', dependent: :destroy, foreign_key: 'course_id'
-
+    scope :visible, -> { where("lms_data ->> 'visible' = '1'") }
     def sessionable?
       false
     end

@@ -7,7 +7,7 @@ module Moodle
     end
 
     def index
-      @courses = Moodle::Course.all
+      @courses = Moodle::Course.visible
     end
   end
 end
