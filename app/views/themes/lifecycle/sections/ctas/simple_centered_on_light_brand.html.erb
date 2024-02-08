@@ -14,13 +14,20 @@
               data: {
                 confirm: I18n.t('views.products.show.access_course.confirm_redirection')
               },
+              style: 'background-image: linear-gradient(to right, #b16cea, #ff8a56);',
               target: '_blank'   
             ) %>
           <% else %>
-            <%= link_to maglev_section.settings.primary_cta, main_app.direct_checkouts_path(checkout: {
-                            product_id: lifecycle_product.id,
-                            learning_item_global_id: lifecycle_product.learning_item_global_id
-                        }), class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"%>
+            <%= link_to(
+              maglev_section.settings.primary_cta, 
+              main_app.direct_checkouts_path(checkout: {
+                  product_id: lifecycle_product.id,
+                  learning_item_global_id: lifecycle_product.learning_item_global_id
+              }), 
+              class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+              style: 'background-image: linear-gradient(to right, #b16cea, #ff8a56);'
+            )
+            %>
           <% end %>
           <a href="<%= maglev_section.settings.secondary_cta.href %>" class="text-lg font-semibold leading-6"><%= maglev_section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
         </div>
