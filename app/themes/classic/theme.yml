@@ -291,7 +291,6 @@ presets:
           mobile_logo: "{{ assets.mobile_logo }}"
           with_cart: true
           display_search: "{{ legacy_global_config.enable_search }}"
-          display_authors: "{{ legacy_global_config.activate_authors_module }}"
         blocks: []
       - type: 'shop_02'
         settings:

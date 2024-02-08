@@ -98,5 +98,5 @@ sample:
   settings:
     logo: null
     mobile_logo: null
-    display_search: false
-    display_authors: false
+    with_cart: true
+    display_search: true
