@@ -62,8 +62,10 @@ as defined by the routes in the `admin/` namespace
     <% if accessible_action?(model_from_resource(resource), :index) %>
       <% next if resource == "app_styles" && @current_account.maglev_site %>
       <%= link_to(
-      resource_index_route(resource),
-      class: "navigation__link navigation__link--#{nav_link_state(resource)}") do %>
+        resource_index_route(resource),
+        class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+        id: "nav-#{resource.to_s.dasherize}"
+      ) do %>
         <i style="margin-right: 5px;" class=" <%= admin_resource_icons(resource) %>"></i>
         <%= display_resource_name(resource) %>
       <% end %>

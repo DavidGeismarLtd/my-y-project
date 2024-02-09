@@ -1033,7 +1033,8 @@ fr:
       funding:
         cpf: Formations finançables CPF
       checkout_mode:
-        payment: Formations à la carte
+        tiered: Par paliers
+        payment: À la carte
         subscription: Formules abonnements
         free: Formations gratuites
       courses_in: Formations en

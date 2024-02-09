@@ -19,6 +19,7 @@ module Admin
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'language'
+    helper 'tours'
     helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes, :normal_attributes
 
     def scoped_resource
