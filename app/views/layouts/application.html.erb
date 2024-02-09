@@ -55,7 +55,7 @@
       <% else %>
         <div class='flex flex-col'>
           <%= render 'shared/free_trial_ending_banner' if current_tenant.within_free_trial_period? %>
-          <%= render 'shared/demo_banner' if current_tenant.demo_status %>
+          <%# render 'shared/demo_banner' if current_tenant.demo_status %>
           <% unless @hide_header %>
             <%= render 'shared/header' %>
           <% end %>
