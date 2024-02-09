@@ -25,6 +25,7 @@
 #  ranking_percentage                        :integer
 #  redirect_to_contact_form_for_registration :boolean          default(FALSE)
 #  sessions_selection_mode                   :string
+#  show_price_details                        :boolean          default(TRUE)
 #  slug                                      :string
 #  stripe_payment_mode                       :string           default("test")
 #  stripe_product_description                :string

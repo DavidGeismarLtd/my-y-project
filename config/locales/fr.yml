@@ -683,6 +683,7 @@ fr:
       email: Email
       access_control_list: Permissions
     product:
+      show_price_details: Afficher les détails de prix
       allow_online_payment: Autoriser le paiement en ligne
       allow_registration_request: Autoriser les demandes d'inscription
       quote_request: Autoriser les Demandes de devis

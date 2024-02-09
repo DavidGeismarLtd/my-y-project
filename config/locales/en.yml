@@ -590,6 +590,7 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      show_price_details: Show price details
       allow_online_payment: Allow online payment
       allow_registration_request: Allow registration request
       quote_request: Allow quote request

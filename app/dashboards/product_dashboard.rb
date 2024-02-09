@@ -118,6 +118,7 @@ class ProductDashboard < Administrate::BaseDashboard
       end
     ),
     allow_registration_request: Field::Boolean,
+    show_price_details: Field::Boolean,
     stripe_live_product_id: Field::String,
     stripe_test_product_id: Field::String,
     stripe_live_price_id: Field::String,
@@ -245,8 +246,6 @@ class ProductDashboard < Administrate::BaseDashboard
     main_video
     description
     short_description
-    stripe_product_name
-    stripe_product_description
     author
     prerequisites
     goals
@@ -273,6 +272,9 @@ class ProductDashboard < Administrate::BaseDashboard
     allow_online_payment
     allow_registration_request
     stripe_payment_mode
+    stripe_product_name
+    stripe_product_description
+    show_price_details
     price_recurring_interval
     default_price_without_tax_cents
     default_price_with_tax_cents
@@ -319,6 +321,7 @@ class ProductDashboard < Administrate::BaseDashboard
     redirect_to_contact_form_for_registration
     quote_request
     acquisition_mode
+    show_price_details
     stripe_payment_mode
     default_price_without_tax_cents
     default_price_with_tax_cents

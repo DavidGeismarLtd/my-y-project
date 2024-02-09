@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_06_173930) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_09_131846) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -629,7 +629,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_173930) do
     t.string "lms_name"
     t.string "lifecycle", default: "live"
     t.string "slug"
+    t.jsonb "custom_fields", default: "{}"
     t.index ["account_id"], name: "index_moodle_courses_on_account_id"
+    t.index ["custom_fields"], name: "index_moodle_courses_on_custom_fields", using: :gin
     t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"
     t.index ["slug", "account_id"], name: "index_moodle_courses_on_slug_and_account_id", unique: true
@@ -864,6 +866,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_173930) do
     t.boolean "quote_request", default: false
     t.boolean "allow_registration_request", default: false, null: false
     t.boolean "allow_online_payment", default: false
+    t.boolean "show_price_details", default: true
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1464,6 +1467,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_06_173930) do
     t.jsonb "stripe_data", default: {}
     t.integer "onboarding_tour_current_step", default: 0
     t.boolean "onboarding_tour_completed", default: false
+    t.jsonb "tours_status", default: {}, null: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
