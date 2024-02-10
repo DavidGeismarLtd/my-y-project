@@ -32,7 +32,6 @@ it:
             settings:
               mobile_logo: "Logo mobile"
               display_search: "Mostra ricerca?"
-              display_authors: "Mostra autori?"
           shop_01:
             name: "Prodotti in evidenza"
             settings:

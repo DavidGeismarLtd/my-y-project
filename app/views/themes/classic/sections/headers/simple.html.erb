@@ -1,9 +1,8 @@
-<%= maglev_section.wrapper_tag.section class: maglev_section.settings.dark_mode.true? ? "bg-primary text-white py-24 sm:py-32" : "bg-white py-24 sm:py-32" do %>
-
+<%= maglev_section.wrapper_tag.section class: "py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto max-w-2xl lg:mx-0">
-      <%= maglev_section.setting_tag :title, html_tag: "h2", class: maglev_section.settings.dark_mode.true?  ? "text-4xl font-bold tracking-tight text-white sm:text-6xl" : "text-4xl font-bold tracking-tight text-gray-900  sm:text-6xl" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: maglev_section.settings.dark_mode.true?  ? "mt-6 text-lg text-white leading-8" : "mt-6 text-lg text-gray-600 leading-8" %>
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-4xl font-bold tracking-tight text-gray-900  sm:text-6xl" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mt-6 text-lg text-gray-600 leading-8" %>
     </div>
   </div>
 <% end %>

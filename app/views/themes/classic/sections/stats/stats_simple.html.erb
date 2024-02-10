@@ -1,12 +1,11 @@
-<% dark_mode = maglev_section.settings.dark_mode.true? %>
-<%= maglev_section.wrapper_tag.section class: dark_mode ? "bg-primary py-24 sm:py-32" : "bg-white py-24 sm:py-32" do %>
+<%= maglev_section.wrapper_tag.section class: "bg-white py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <dl class="grid grid-cols-1 gap-x-8 gap-y-16 text-center lg:grid-cols-3">
       <% maglev_section.blocks.each do |maglev_block| %>
         <%= maglev_block.wrapper_tag.div class: "mx-auto flex max-w-xs flex-col gap-y-4" do %>
           <div class="mx-auto flex max-w-xs flex-col gap-y-4">
-            <%= maglev_block.setting_tag :title, html_tag: 'dt', class: dark_mode ? "text-base leading-7 text-white" : "text-base leading-7 text-gray-600" %>
-            <%= maglev_block.setting_tag :description, html_tag: 'dd', class: dark_mode ? "order-first text-3xl font-semibold tracking-tight text-white sm:text-5xl" : "order-first text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl" %>
+            <%= maglev_block.setting_tag :title, html_tag: 'dt', class: "text-base leading-7 text-gray-600" %>
+            <%= maglev_block.setting_tag :description, html_tag: 'dd', class: "order-first text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl" %>
           </div>
         <% end %>
       <% end %>

@@ -31,14 +31,16 @@ en:
             name: "Header"
             settings:
               mobile_logo: "Mobile logo"
-              display_search: "Display search?"
-              display_authors: "Display authors?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           shop_01:
             name: "Featured products"
             settings:
               title: "Title"
               subtitle: "Subtitle"
               display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
               label: "Products"
               list_item:
@@ -49,6 +51,8 @@ en:
             settings:
               title: "Title"
               body: "Body"
+              gradient_start: 
+              gradient_end: "End color"
           account_01:
             name: "Select account"
             settings:
@@ -59,14 +63,20 @@ en:
               team_account_body: "Text"
               existing_account_title: "Title"
               existing_account_body: "Text"
+              gradient_start: 
+              gradient_end: "End color"
           contact_01:
             name: "Contact us"
             settings:
               title: "Left title"
               body: "Left text"
               form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "Footer"
             settings:
               catch_phrase: "Catchphrase"
               logo: "Logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"

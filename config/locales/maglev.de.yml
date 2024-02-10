@@ -32,7 +32,6 @@ de:
             settings:
               mobile_logo: "Mobiles Logo"
               display_search: "Suche anzeigen?"
-              display_authors: "Autoren anzeigen?"
           shop_01:
             name: "Hervorgehobene Produkte"
             settings:

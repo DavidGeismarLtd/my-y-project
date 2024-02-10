@@ -1,4 +1,4 @@
-<%= maglev_section.wrapper_tag.section class:"bg-white py-24 sm:py-32" do %>
+<%= maglev_section.wrapper_tag.section class:"py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto max-w-4xl text-center">
       <%= maglev_section.setting_tag :section_header, html_tag: "h2", class: "text-base font-semibold leading-7 bg-primary-as-text" %>

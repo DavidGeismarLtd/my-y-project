@@ -127,7 +127,6 @@ presets:
           logo: null
           mobile_logo: null
           display_search: false
-          display_authors: false
         blocks: []
       - type: 'shop_01'
         settings:

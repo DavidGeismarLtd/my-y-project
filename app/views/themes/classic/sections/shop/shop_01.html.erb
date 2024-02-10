@@ -1,4 +1,4 @@
-<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10 min-h-screen' do %>
+<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <% if maglev_section.settings.display_filters.true? %>
     <aside class='lg:col-span-2 hidden lg:block shadow-md'>
       <h2 class="sr-only">Filters</h2>
@@ -18,8 +18,6 @@
             </div>
           </div>
         </div>
-        <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20"></div>
-        <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
       </section>
     <% end %>
 

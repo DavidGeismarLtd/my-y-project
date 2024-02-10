@@ -21,11 +21,17 @@ category: stats
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-- label: "Dark mode"
-  id: dark_mode
-  type: checkbox
+- label: "Gradient Start"
+  id: gradient_start
+  type: color
+  default: '#FFDFE1'
   advanced: true
-  default: false
+
+- label: "Gradient End"
+  id: gradient_end
+  type: color
+  default: '#FFFFFF'
+  advanced: true
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.

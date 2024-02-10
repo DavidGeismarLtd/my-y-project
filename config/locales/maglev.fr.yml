@@ -32,7 +32,8 @@ fr:
             settings:
               mobile_logo: "Logo mobile"
               display_search: "Afficher recherche ?"
-              display_authors: "Afficher auteurs ?"
+              gradient_start: "Couleur de début"
+              gradient_end: "Couleur de fin"
           shop_01:
             name: "Produits mis en avant"
             settings:

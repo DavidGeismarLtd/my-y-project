@@ -288,8 +288,6 @@ presets:
         settings: &shared_navbar_settings
           logo: "{{ assets.logo }}"
           mobile_logo: "{{ assets.mobile_logo }}"
-          display_search: "{{ legacy_global_config.enable_search }}"
-          display_authors: "{{ legacy_global_config.activate_authors_module }}"
         blocks: []
       - type: 'shop_02'
         settings:
