@@ -25,12 +25,6 @@ settings:
   id: caption
   type: text
   default: "© 2020 Your Company, Inc. All rights reserved."
-# dark_mode
-- label: "Dark mode"
-  id: dark_mode
-  type: checkbox
-  advanced: true
-  default: false
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.

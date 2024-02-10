@@ -26,12 +26,6 @@ settings:
   type: image
   default: "https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
 
-- label: "Dark mode"
-  id: dark_mode
-  type: checkbox
-  advanced: true
-  default: false
-
 - label: "Sign in"
   id: sign_in
   type: checkbox

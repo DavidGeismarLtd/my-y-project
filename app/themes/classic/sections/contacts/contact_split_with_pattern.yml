@@ -68,12 +68,6 @@ settings:
     text: "+1-202-555-0170"
     href: "#"
 
-- label: "Dark mode"
-  id: dark_mode
-  type: checkbox
-  advanced: true
-  default: false
-
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.

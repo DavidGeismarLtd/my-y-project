@@ -25,7 +25,7 @@ settings:
   id: caption
   type: text
   default: "© 2020 Your Company, Inc. All rights reserved."
-# dark_mode
+
 - label: "Gradient Start"
   id: gradient_start
   type: color

@@ -45,12 +45,6 @@ settings:
   nb_rows: 3
   default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
 
-- label: "Dark mode"
-  id: dark_mode
-  type: checkbox
-  advanced: true
-  default: false
-
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
