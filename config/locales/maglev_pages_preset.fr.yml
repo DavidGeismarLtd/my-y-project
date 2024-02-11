@@ -8,7 +8,7 @@ fr:
       index: 
         title: "Accueil"
         sections:
-          shop_01:
+          all_products:
             title: "L'académie du Cloud"
             subtitle: "Nous vous formons au cloud computing depuis 30 ans !"
           footer_01:

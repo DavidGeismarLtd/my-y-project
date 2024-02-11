@@ -38,6 +38,12 @@ settings:
   type: text
   default: "Data to enrich your online business"
 
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
 blocks:
 - name: "Logo"
   type: logo

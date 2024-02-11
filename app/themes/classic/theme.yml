@@ -128,10 +128,10 @@ presets:
           mobile_logo: null
           display_search: false
         blocks: []
-      - type: 'shop_01'
+      - type: 'all_products'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.shop_01.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_01.subtitle' | t }}"
+          title: "{{ 'maglev_preset.pages.index.sections.all_products.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.all_products.subtitle' | t }}"
           display_filters: false
         blocks: 
         - type: list_item
@@ -291,7 +291,7 @@ presets:
           with_cart: true
           display_search: "{{ legacy_global_config.enable_search }}"
         blocks: []
-      - type: 'shop_02'
+      - type: 'all_products'
         settings:
           title: "{{ legacy_pages.catalogue.title }}"
           subtitle: "{{ legacy_pages.catalogue.subtitle }}"

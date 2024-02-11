@@ -289,7 +289,7 @@ presets:
           logo: "{{ assets.logo }}"
           mobile_logo: "{{ assets.mobile_logo }}"
         blocks: []
-      - type: 'shop_02'
+      - type: 'all_products'
         settings:
           title: "{{ legacy_pages.catalogue.title }}"
           subtitle: "{{ legacy_pages.catalogue.subtitle }}"

@@ -8,7 +8,7 @@ de:
       index:
         title: "Startseite"
         sections:
-          shop_01:
+          all_products:
             title: "Cloud Akademie"
             subtitle: "Wir bilden Sie seit 30 Jahren im Cloud-Computing aus!"
           footer_01:

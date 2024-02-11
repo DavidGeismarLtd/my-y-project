@@ -142,10 +142,10 @@ namespace :after_production_db_pull do
       account.stripe_payment_mode = 'test'
       account.stripe_account_mode = 'test'
       account.domain = 'lvh.me'
+      account.individual_stripe_customer_portal_configuration_id = ENV['DEMO_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']
       account.global_config.update(
         live_stripe_account_api_key: ENV['DEMO_LIVE_STRIPE_ACCOUNT_API_KEY'],
-        test_stripe_account_api_key: ENV['DEMO_TEST_STRIPE_ACCOUNT_API_KEY'],
-        individual_customer_portal_configuration_id: ENV['DEMO_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']
+        test_stripe_account_api_key: ENV['DEMO_TEST_STRIPE_ACCOUNT_API_KEY']
       )
       unless User.find_by(email: 'davidgeismar@yunoo.io', account_id: account.id)
         manager = Manager.new(

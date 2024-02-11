@@ -12,10 +12,10 @@ category: heroes
 # insert_button: false
 
 # Insert this section at the top or the bottom of the page (default: nil)
-# insert_at: top 
+insert_at: top 
 
 # one single instance per page?
-# singleton: true
+singleton: true
 
 # Definition of the settings:
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
@@ -32,12 +32,6 @@ settings:
   type: color
   default: '#FFFFFF'
   advanced: true
-  
-- label: "Sign in"
-  id: sign_in
-  type: checkbox
-  advanced: true
-  default: false
 
 - label: "Show primary cta"
   id: show_primary_cta
@@ -105,7 +99,7 @@ blocks:
     default:
       text: "Link"
       href: "#"
-blocks_label: Feature
+blocks_label: "Header Links"
 
 # In order to get a section with "meaning" content for the editors, 
 # you can set the default content of a new instance of this section.

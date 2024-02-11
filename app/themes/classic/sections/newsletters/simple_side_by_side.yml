@@ -38,6 +38,12 @@ settings:
   type: text
   default: "Want product news and updates? Sign up for our newsletter."
 
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
 - label: "note"
   id: note
   type: text

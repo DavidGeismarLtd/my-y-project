@@ -8,7 +8,7 @@ it:
       index:
         title: "Home"
         sections:
-          shop_01:
+          all_products:
             title: "Accademia del Cloud"
             subtitle: "Ti formiamo nel cloud computing da 30 anni!"
           footer_01:

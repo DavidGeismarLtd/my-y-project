@@ -32,7 +32,7 @@ pl:
             settings:
               mobile_logo: "Logo mobilne"
               display_search: "Wyświetlać wyszukiwanie?"
-          shop_01:
+          featured_products:
             name: "Wyróżnione produkty"
             settings:
               title: "Tytuł"

@@ -8,7 +8,7 @@ en:
       index:
         title: "Home"
         sections:
-          shop_01:
+          all_products:
             title: "Cloud Academy"
             subtitle: "We have been training you in cloud computing for 30 years!"
           footer_01:

@@ -40,6 +40,22 @@ blocks:
 - name: "Stat"
   type: stat
   settings:
+  - label: "title color"
+    id: title_color
+    type: color
+    default: "#000000"
+  - label: "description color"
+    id: description_color
+    type: color
+    default: "#333333"
+  - label: "Icon color"
+    id: icon_color
+    type: color
+    default: "#000000"
+  - label: "Icon"
+    id: icon
+    type: icon
+    default: "fa fa-briefcase"
   - label: "title"
     id: title
     type: text

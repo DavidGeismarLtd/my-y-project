@@ -1,5 +1,5 @@
 <%= maglev_section.wrapper_tag.div class: 'bg-gray-100' do %>
-  <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto py-12 px-4sm:px-6 lg:px-8">
     <div class="relative bg-white shadow-xl">
       <div class="grid grid-cols-1 lg:grid-cols-3">
         <!-- Contact information -->
@@ -38,9 +38,9 @@
             </svg>
           </div>
           <h3 class="text-2xl font-medium text-color-primary">
-            <%= maglev_section.setting_tag :title %>
+            <%= maglev_section.setting_tag :title, style: "color: #{section.settings.title_color};" %>
           </h3>
-          <%= maglev_section.setting_tag :body, html_tag: 'div', class: 'mt-6 text-base text-color-primary max-w-3xl' %>
+          <%= maglev_section.setting_tag :body, html_tag: 'div', class: 'mt-6 text-base text-color-primary max-w-3xl', style: "color: #{section.settings.body_color};"  %>
           <dl class="mt-8 space-y-6">
             <% if current_tenant.support_phone_number.present? %>
               <dt><span class="sr-only">Phone number</span></dt>

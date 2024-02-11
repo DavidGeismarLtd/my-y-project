@@ -1,5 +1,5 @@
 # Name of the section displayed in the editor UI
-name: "Featured products"
+name: "All public products"
 
 # Category of the section in the editor UI (headers, features, testimonials, ...etc)
 category: shop
@@ -33,6 +33,30 @@ settings:
   default: '#FFFFFF'
   advanced: true
 
+- label: "header gradient start"
+  id: header_gradient_start
+  type: color
+  default: '#FFFFFF'
+  advanced: true
+
+- label: "header gradient end"
+  id: header_gradient_end
+  type: color
+  default: '#FFFFFF'
+  advanced: true
+
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "subtitle color"
+  id: subtitle_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
 - label: "with text"
   id: with_text
   type: checkbox
@@ -42,15 +66,11 @@ settings:
 - label: "Title"
   id: title
   type: text
-  # html: true
-  # line_break: true
-  # nb_rows: 5
   default: "Title"
 
 - label: "Subtitle"
   id: subtitle
   type: text
-  nb_rows: 3
   default: "Subtitle goes here"
 
 - label: "Display filters?"
@@ -61,19 +81,11 @@ settings:
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
-blocks: 
-- name: "Product"
-  type: list_item
-  settings:
-  - label: "Product"
-    id: product
-    type: collection_item
-    collection_id: products
-    default: 'any'
+blocks: []
 
 # By default, in the editor UI, blocks will be listed below the "Content" title.
 # The title can be changed with the following property:
-blocks_label: "Products"
+# blocks_label: "Products"
 
 # By default, blocks are presented as a list in the editor UI. 
 # If you like to use blocks to build a menu with sub menu items, 
@@ -88,13 +100,4 @@ sample:
     title: "List of products"
     subtitle: "Each season, we collaborate with world-class designers to create a collection inspired by the natural world."
     display_filters: false
-  blocks: 
-  - type: list_item
-    settings:
-      product: 'any'
-  - type: list_item
-    settings:
-      product: 'any'
-  - type: list_item
-    settings:
-      product: 'any'
+  blocks: []

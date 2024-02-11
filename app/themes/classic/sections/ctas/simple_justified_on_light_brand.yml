@@ -46,6 +46,11 @@ settings:
   nb_rows: 5
   default: "Les meilleurs cours en ligne pour vous."
 
+- label: "title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.

@@ -21,6 +21,12 @@ category: contents
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+- label: "with large padding"
+  id: with_large_padding
+  type: checkbox
+  default: false
+  advanced: true
+  
 - label: "Gradient Start"
   id: gradient_start
   type: color
@@ -39,6 +45,23 @@ settings:
   nb_rows: 2
   default: "Title"
 
+- label: "Background Image"
+  id: background_image
+  type: image
+  default: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NzEyNjZ8MHwxfHNlYXJjaHw5fHxsYXB0b3B8ZW58MHwwfHx8MTY5NzQ0ODQ4M3ww&ixlib=rb-4.0.3&q=80&w=1080"
+
+- label: "gradient opacity"
+  id: gradient_opacity
+  type: text # Alternatively, 'number' if supported, for better control
+  default: "0"
+  advanced: true
+
+- label: "title color"
+  id: title_color
+  type: color
+  default: "#FFFFFF" # Default to black
+  advanced: true
+
 - label: "Body"
   id: body
   type: text
@@ -46,6 +69,12 @@ settings:
   line_break: true
   nb_rows: 20
   default: "Lorem ipsum..."
+
+- label: "body color"
+  id: body_color
+  type: color
+  default: "#FFFFFF" # Default to dark gray
+  advanced: true
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.

@@ -54,6 +54,17 @@ settings:
   nb_rows: 5
   default: "Découvrez notre catalogue de cours en ligne et commencez à apprendre dès aujourd'hui."
 
+- label: "Title Color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Subtitle Color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.

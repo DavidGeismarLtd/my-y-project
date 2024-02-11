@@ -17,14 +17,6 @@
             <% maglev_section.blocks.each do |maglev_block| %>
               <%= maglev_block.setting_tag :link, class: "text-sm font-semibold leading-6 text-gray-900"%>
             <% end %>
-            <%# sign in link %>
-            <% if maglev_section.settings.sign_in.true? %>
-              <%= link_to(
-                I18n.t('menu.login'),
-                main_app.new_user_session_path,
-                class: "text-sm font-semibold leading-6 text-gray-900"
-              ) %>
-            <% end %>
           </div>
         </nav>
       </div>
@@ -49,14 +41,9 @@
         <div class="mt-6 flow-root">
           <div class="-my-6 divide-y divide-gray-500/10">
             <div class="space-y-2 py-6">
-              <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Product</a>
-              <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Features</a>
-              <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Marketplace</a>
-              <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Company</a>
-              <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Log in</a>
-            </div>
-            <div class="py-6">
-              <a href="#" class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">Log in</a>
+              <% maglev_section.blocks.each do |maglev_block| %>
+                <%= maglev_block.setting_tag :link, class: "-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50" %>
+              <% end %>
             </div>
           </div>
         </div>

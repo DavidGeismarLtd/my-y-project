@@ -8,7 +8,7 @@ es:
       index:
         title: "Inicio"
         sections:
-          shop_01:
+          all_products:
             title: "Academia de la Nube"
             subtitle: "¡Te hemos estado formando en computación en la nube durante 30 años!"
           footer_01:

@@ -28,6 +28,7 @@ settings:
   # line_break: true
   # nb_rows: 5
   defaut: "title"
+  
 
 - label: "Body"
   id: body
@@ -36,6 +37,18 @@ settings:
   line_break: true
   nb_rows: 10
   defaut: "Lorem ipsum..."
+
+- label: "title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "body color"
+  id: body_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
 
 - label: "Form title"
   id: form_title

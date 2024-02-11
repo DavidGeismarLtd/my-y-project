@@ -32,26 +32,37 @@ fr:
             settings:
               mobile_logo: "Logo mobile"
               display_search: "Afficher recherche ?"
-              gradient_start: "Couleur de début"
-              gradient_end: "Couleur de fin"
-          shop_01:
+          featured_products:
             name: "Produits mis en avant"
             settings:
               title: "Titre"
               subtitle: "Sous-titre"
               display_filters: "Afficher filtre ?"
+              gradient_start: "Couleur de début"
+              gradient_end: "Couleur de fin"
+              header_gradient_start: "Couleur de début du header"
+              header_gradient_end: "Couleur de fin du header"
+              with_text: "Avec texte"
+              title_color: "Couleur du titre"
+              subtitle_color: "Couleur du sous-titre"
             blocks:
               label: "Produits"
               list_item:
                 settings:
                   product: "Produit"
-          shop_02:
-            name: "Produits mis en avant"
+          all_products:
+            name: "Tous les produits"
             settings:
               title: "Titre"
               subtitle: "Sous-titre"
               display_filters: "Afficher filtre ?"
-  
+              gradient_start: "Couleur de début"
+              gradient_end: "Couleur de fin"
+              header_gradient_start: "Couleur de début du header"
+              header_gradient_end: "Couleur de fin du header"
+              with_text: "Avec texte"
+              title_color: "Couleur du titre"
+              subtitle_color: "Couleur du sous-titre"
           text_01:
             name: "Texte simple"
             settings:

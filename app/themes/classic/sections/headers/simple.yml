@@ -32,6 +32,29 @@ settings:
   type: color
   default: '#FFFFFF'
   advanced: true
+
+- label: "Gradient Opacity"
+  id: gradient_opacity
+  type: text # Alternatively, 'number' if supported, for better control
+  default: "0.7"
+  advanced: true
+
+- label: "Title Color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Subtitle Color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
+
+- label: "Background Image"
+  id: background_image
+  type: image
+  default: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NzEyNjZ8MHwxfHNlYXJjaHw5fHxsYXB0b3B8ZW58MHwwfHx8MTY5NzQ0ODQ4M3ww&ixlib=rb-4.0.3&q=80&w=1080"
   
 - label: "Title"
   id: title

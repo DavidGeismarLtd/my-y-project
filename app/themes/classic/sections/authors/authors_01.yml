@@ -32,6 +32,18 @@ settings:
   type: color
   default: '#FFFFFF'
   advanced: true
+
+- label: "Title Color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Subtitle Color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
   
 - label: "Title"
   id: title

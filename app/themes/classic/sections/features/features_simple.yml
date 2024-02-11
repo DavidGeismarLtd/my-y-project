@@ -37,12 +37,26 @@ settings:
   id: title
   type: text
   default: "Data to enrich your online business"
+
 - label: "Subtitle"
   id: subtitle
   type: text
   html: true
   nb_rows: 3
   default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
+
+- label: "title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "subtitle color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
+
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
