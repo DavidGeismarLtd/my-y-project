@@ -1,15 +1,14 @@
 <% mobile = false if local_assigns[:mobile].nil? %>
 
 <% if product.allow_registration_request %>
-<div class="my-3">
-  <%= component(
-      :button_primary,
-      t('views.products.show.registration_request'),
-      new_registration_request_path(product_id: product.id)
-    ) %>
-</div>
-<% end %>
-<% if product.redirect_to_contact_form_for_registration %>
+  <div class="my-3">
+    <%= component(
+        :button_primary,
+        t('views.products.show.registration_request'),
+        new_registration_request_path(product_id: product.id)
+      ) %>
+  </div>
+<% elsif product.redirect_to_contact_form_for_registration %>
   <%= component :button_primary, I18n.t('views.products.show.register'), contact_path %>
 <% elsif current_user&.organization_owner? %>
   <%= render "products/ctas/product_cta_for_organization_owner", user: current_user, product: %>

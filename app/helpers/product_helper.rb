@@ -19,10 +19,16 @@ module ProductHelper
   end
 
   def buy_cta_text(product)
-    return I18n.t('views.products.show.free_subscribe_cta') if product.acquisition_mode_free?
+    if product.acquisition_mode_free? || product.allow_registration_request
+      return I18n.t('views.products.show.free_subscribe_cta')
+    end
     return I18n.t('views.products.show.subscribe_cta') if product.acquisition_mode_subscription?
 
     I18n.t('views.products.show.buy_now_cta')
+  end
+
+  def should_show_add_to_cart(product)
+    product.acquisition_mode_payment? && product.allow_online_payment
   end
 
   def present_duration(product)
