@@ -7,7 +7,6 @@
 #  id           :bigint           not null, primary key
 #  email        :string
 #  first_name   :string
-#  identifier   :string
 #  last_name    :string
 #  lifecycle    :string           default("live")
 #  linkedin_url :string

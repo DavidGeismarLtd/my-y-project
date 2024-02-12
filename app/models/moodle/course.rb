@@ -4,7 +4,6 @@
 #
 #  id                    :bigint           not null, primary key
 #  available_seats_count :integer
-#  custom_fields         :jsonb
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE)
 #  lifecycle             :string           default("live")
@@ -21,7 +20,6 @@
 # Indexes
 #
 #  index_moodle_courses_on_account_id             (account_id)
-#  index_moodle_courses_on_custom_fields          (custom_fields) USING gin
 #  index_moodle_courses_on_lms_data               (lms_data) USING gin
 #  index_moodle_courses_on_lms_id_and_account_id  (lms_id,account_id)
 #  index_moodle_courses_on_slug_and_account_id    (slug,account_id) UNIQUE

@@ -197,7 +197,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_09_131846) do
     t.string "twitter_url"
     t.string "linkedin_url"
     t.string "slug"
-    t.string "identifier"
     t.jsonb "lms_data", default: {}
     t.string "lms_id"
     t.string "lms_name"
@@ -629,9 +628,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_09_131846) do
     t.string "lms_name"
     t.string "lifecycle", default: "live"
     t.string "slug"
-    t.jsonb "custom_fields", default: "{}"
     t.index ["account_id"], name: "index_moodle_courses_on_account_id"
-    t.index ["custom_fields"], name: "index_moodle_courses_on_custom_fields", using: :gin
     t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"
     t.index ["slug", "account_id"], name: "index_moodle_courses_on_slug_and_account_id", unique: true
@@ -1467,7 +1464,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_09_131846) do
     t.jsonb "stripe_data", default: {}
     t.integer "onboarding_tour_current_step", default: 0
     t.boolean "onboarding_tour_completed", default: false
-    t.jsonb "tours_status", default: {}, null: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true

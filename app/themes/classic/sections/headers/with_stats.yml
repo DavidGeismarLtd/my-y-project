@@ -1,5 +1,4 @@
 name: "With Stats"
-category: headers
 settings:
   - label: "Title"
     id: title

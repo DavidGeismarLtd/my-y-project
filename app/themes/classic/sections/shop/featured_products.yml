@@ -79,12 +79,6 @@ settings:
   default: "#000000" # Default to black
   advanced: true
 
-- label: "Display filters?"
-  id: display_filters
-  type: checkbox
-  default: false
-  advanced: true
-
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks: 

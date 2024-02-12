@@ -1,11 +1,5 @@
 <%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
-  <% if maglev_section.settings.display_filters.true? %>
-    <aside class='lg:col-span-2 hidden lg:block shadow-md'>
-      <h2 class="sr-only">Filters</h2>
-      <%= render 'products/filters', url: main_app.products_path %>
-    </aside>
-  <% end %>
-  <div class="<%= maglev_section.settings.display_filters.true? ? 'lg:col-span-8' : 'lg:col-span-10' %> <%= "py-12" if section.settings.with_text.false? %> relative">
+  <div class="lg:col-span-10 <%= "py-12" if section.settings.with_text.false? %> relative">
     <% if section.settings.with_text.true? %>
       <section class="-mb-24 pb-32 pt-16 overflow-hidden relative" style="background-image: linear-gradient(to right, <%= section.settings.header_gradient_start %>, <%= section.settings.header_gradient_end %>);" >
         <div class="container mx-0 px-4 sm:px-2 z-30 relative xl:max-w-7xl xl:mx-auto">

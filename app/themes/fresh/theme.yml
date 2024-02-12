@@ -63,7 +63,7 @@ presets:
             href: '#'
             text: 'En savoir plus'
             link_type: 'url'
-      - type: "shop_01"
+      - type: "all_products"
         settings:
           title: "List of products"
           subtitle: "Each season, we collaborate with world-class designers to create a collection inspired by the natural world."

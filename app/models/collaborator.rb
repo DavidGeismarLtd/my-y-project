@@ -27,7 +27,6 @@
 #  stripe_data                  :jsonb
 #  tax_number                   :string
 #  title                        :string
-#  tours_status                 :jsonb            not null
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null

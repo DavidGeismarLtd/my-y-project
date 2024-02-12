@@ -26,12 +26,16 @@ fr:
             background_gradient_start: "Couleur de debut"
             background_gradient_end: "Couleur de fin"
             text_color_on_gradient: "Couleur de texte de fond"
+        section_categories:
+          navbars: Barres de navigation
         sections:
           navbar_01:
             name: "En-tête"
             settings:
               mobile_logo: "Logo mobile"
               display_search: "Afficher recherche ?"
+          blocks:
+            label: "Liens de navigation"
           featured_products:
             name: "Produits mis en avant"
             settings:
