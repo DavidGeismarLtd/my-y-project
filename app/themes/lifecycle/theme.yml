@@ -5,7 +5,6 @@ name: "Lifecycle"
 section_categories:
 - name: navbars
 - name: contacts
-- name: accounts
 - name: authors
 - name: contents
 - name: footers
