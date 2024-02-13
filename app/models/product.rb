@@ -141,6 +141,7 @@ class Product < ApplicationRecord
   has_many :products_testimonials, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
+  has_many :line_items, dependent: :destroy
   belongs_to :author, optional: true
   enum acquisition_mode: { payment: 'payment', subscription: 'subscription', free: 'free', tiered_with_subscription: 'tiered_with_subscription', tiered: 'tiered' },
        _prefix: :acquisition_mode
