@@ -1,4 +1,34 @@
 fr:
+  account_registration:
+    title: Lancez votre catalogue de formations connectées en moins d'une minute !
+  build_account:
+    navigation:
+      previous: Précédent
+      next: Suivant
+      submit: Valider
+    steps:
+      ready_to_start:
+        title: "Prêt à commencer ?"
+        subtitle: "Nous allons vous aider à mettre en place votre compte en quelques étapes. Prêt ?"
+      account_email:
+        title: "Email du Compte"
+        subtitle: "Veuillez renseigner votre adresse Email."
+      subdomain_configuration:
+        title: "Configuration du Sous-domaine"
+        subtitle: "Il s'agit du sous-domaine sur lequel votre site sera déployé. Par exemple : myshop.yunoo.io. Vous pourrez par la suite déployer votre site sur votre propre nom de domaine."
+        site_url: "Votre site sera disponible à l'url suivante: "
+      language_selection:
+        title: "Sélection de la Langue"
+        subtitle: "Choisissez la langue principale de votre compte."
+      currency_selection:
+        title: "Sélection de la Devise"
+        subtitle: "Sélectionnez la devise par défaut pour les transactions."
+      lms_type_selection:
+        title: "Sélection du Type de LMS"
+        subtitle: "Il s'agit du LMS auquel vous souhaitez connecter Yunoo. Votre LMS n'est pas dans la liste.  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contacter nous pour le rajouter !</a>"
+      recaptcha:
+        title: "Recaptcha"
+        subtitle: "Veuillez cocher la case pour prouver que vous n'êtes pas un robot."
   yunoo_lms:
     navbar:
       course_shop: Retour à la boutique

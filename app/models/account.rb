@@ -52,14 +52,12 @@ class Account < ApplicationRecord
   include Lms::Resources
   include EditablePageSupport
   include MaglevSupport
-  validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
+  validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, if: :active_or_domain?
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
-                        uniqueness: { scope: :domain }
-  validates :name, presence: true, uniqueness: true
-  validates :email, presence: true, format: Devise.email_regexp
-  enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed' }, _prefix: :status
-  enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
-  enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
+                        uniqueness: { scope: :domain }, if: :active_or_subdomain?
+  validates :name, presence: true, uniqueness: true, if: :active_or_name?
+  validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
+
   enum lms_type: {
     yunoo: 'yunoo',
     no_lms: 'no_lms',
@@ -68,6 +66,13 @@ class Account < ApplicationRecord
     rise_up: 'rise_up'
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
+  # validates inclusion of lms_type
+  validates :lms_type, presence: true, inclusion: { in: lms_types.keys }, if: :active_or_lms_type?
+
+  enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
+       _prefix: :status
+  enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
+  enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum default_catalog_entity: {
     product: 'product',
     moodle_course: 'moodle_course'
@@ -144,6 +149,30 @@ class Account < ApplicationRecord
 
   after_save :reset_cache
 
+  def active?
+    status_created? || status_deployed? || status_paid?
+  end
+
+  def active_or_lms_type?
+    status.include?('lms_type') || active?
+  end
+
+  def active_or_domain?
+    status.include?('domain') || active?
+  end
+
+  def active_or_subdomain?
+    status.include?('subdomain') || active?
+  end
+
+  def active_or_name?
+    status.include?('name') || active?
+  end
+
+  def active_or_email?
+    status.include?('email') || active?
+  end
+
   def remaining_free_trials_days
     return 0 unless end_free_trial_date.present?
 
@@ -164,8 +193,44 @@ class Account < ApplicationRecord
     lms_type != 'no_lms' && lms_type != 'yunoo'
   end
 
+  def default_language_code=(code)
+    set_default_language(code)
+  end
+
+  def default_currency_code=(code)
+    set_default_currency(code)
+  end
+
+  # Method to set the default language
+  def set_default_language(language_code)
+    # Find or initialize the language
+    language = Language.find_by(code: language_code)
+
+    # Clear existing default
+    accounts_languages.update_all(is_default: false)
+
+    # Find or create the accounts_language association
+    account_language = accounts_languages.find_or_initialize_by(language:)
+    account_language.is_default = true
+    account_language.save
+  end
+
+  # Method to set the default language
+  def set_default_currency(currency_code)
+    # Find or initialize the currency
+    currency = Currency.find_by(code: currency_code)
+
+    # Clear existing default
+    accounts_currencies.update_all(default: false)
+
+    # Find or create the accounts_currency association
+    account_currency = accounts_currencies.find_or_initialize_by(currency:)
+    account_currency.default = true
+    account_currency.save
+  end
+
   def default_language_code
-    default_language.code
+    default_language&.code
   end
 
   def alternate_currencies
@@ -212,7 +277,7 @@ class Account < ApplicationRecord
   end
 
   def default_language
-    accounts_languages.find_by(is_default: true).language
+    accounts_languages.find_by(is_default: true)&.language
   end
 
   def variant
@@ -227,11 +292,11 @@ class Account < ApplicationRecord
   end
 
   def default_currency
-    accounts_currencies.find_by(default: true).currency
+    accounts_currencies.find_by(default: true)&.currency
   end
 
   def default_currency_code
-    default_currency.code
+    default_currency&.code
   end
 
   def currency_codes

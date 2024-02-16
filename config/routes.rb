@@ -22,7 +22,10 @@ Rails.application.routes.draw do
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
       post 'create-demo-account', to: 'accounts#create_demo_account'
       get '/', to: 'accounts#new', as: :yunoo_root
-      resources :accounts, only: [:create, :new]
+      post '/accounts/building/build', to: 'accounts/build#create', as: :build_account
+      resources :accounts, only: [:create, :new] do
+        resources :build, controller: 'accounts/build'
+      end
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you
     end
     post 'accounts/create-demo-account', to: 'accounts#create_demo_account'
