@@ -1,4 +1,5 @@
 class Accounts::BuildController < ApplicationController
+  include HubspotSupport
   layout 'registration/application'
   include Wicked::Wizard
   before_action :set_progress, only: [:show]
@@ -27,8 +28,19 @@ class Accounts::BuildController < ApplicationController
       end
 
       if @account.update(account_params)
+        if step == :subdomain_configuration
+          # send an email to me
+          AccountMailer.with(
+            email: @account.email,
+            human_name: @account.human_name,
+            subdomain: @account.subdomain,
+            lms_type: @account.lms_type
+          ).new_subscription_attempt_email.deliver_later
+        end
         if step == steps.last
           # Assuming all validations including reCAPTCHA passed and we're on the last step
+          add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
+
           create_account_dependencies(@account)
         end
         render_wizard @account, {}, { locale: I18n.locale }
