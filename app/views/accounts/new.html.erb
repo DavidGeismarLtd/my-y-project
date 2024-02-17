@@ -1,6 +1,6 @@
 
 <%= form_with url: build_account_path,method: :post do |f| %> 
-  <h3 class="text-lg md:text-xl font-semibold leading-7 text-gray-900">Let's get started. We'll set up your account in a few steps. Ready ?</h3>
+  <h3 class="text-lg md:text-xl font-semibold leading-7 text-gray-900"><%= I18n.t('views.accounts.new.title') %></h3>
   <div class="flex justify-end mt-4">
     <%= f.submit "Next", class: "navigation-next px-2 py-2 font-semibold  cursor-pointer" %>
   </div>

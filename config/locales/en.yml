@@ -1100,6 +1100,9 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    accounts:
+      new:
+        title: Let's get started. We'll set up your account in a few steps. Ready ?
     free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
     register:
       title: Launch your connected training catalog in less than a minute 

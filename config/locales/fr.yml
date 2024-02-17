@@ -1289,6 +1289,9 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    accounts:
+      new:
+        title: Nous allons vous aider à créer votre boutique de formations en ligne en quelques minutes. C'est parti !
     free_trial_ended: Votre période d'essai est terminée, Merci de contacter l'équipe commerciale pour réactiver votre compte
     register:
       title: Lancez votre catalogue de formations connectées en moins d'une minute !
