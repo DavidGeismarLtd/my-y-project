@@ -32,7 +32,7 @@ class Accounts::BuildController < ApplicationController
         end
         if step == steps.last
           # Assuming all validations including reCAPTCHA passed and we're on the last step
-          add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
+          # add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
 
           create_account_dependencies(@account)
         end
