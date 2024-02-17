@@ -146,6 +146,12 @@ namespace :accounts do
     )
   end
 
+  task :cleanup => [:environment] do
+    # Find all the accounts older than yesterday, that are not status deployed or created
+    # Destroy them
+    Account.where('created_at < ?', 1.day.ago).where.not(status: %w[deployed created]).destroy_all
+  end
+
   task :create_demo_accounts, %i[subdomains account_owner_email] => [:environment] do |_task, args|
     subdomains = args[:subdomains].split ' '
     subdomains.each do |subdomain|

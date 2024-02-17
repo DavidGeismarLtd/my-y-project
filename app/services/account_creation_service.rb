@@ -19,13 +19,13 @@ class AccountCreationService < ApplicationService
 
   # should only specify if account has enterprise features or not
   def initialize(
-    subdomain:,
-    account_owner_email:, default_language_code:, default_currency_code:, lms_type:, enterprise_features:, stripe_payment_data: nil,
+    subdomain:, account_owner_email:, default_language_code:, default_currency_code:, lms_type:, enterprise_features:, account: nil, stripe_payment_data: nil,
     self_register: false, extra_language_codes: [],
     extra_currency_codes: [],
     with_stripe_account: true,
     theme: nil
   )
+    @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
     self.subdomain = subdomain.parameterize
     self.stripe_payment_data = stripe_payment_data
@@ -45,7 +45,7 @@ class AccountCreationService < ApplicationService
     start_time = Time.now
     I18n.locale = default_language_code
     ActiveRecord::Base.transaction do
-      create_account
+      create_account unless @account.present? # Only create an account if it's not already provided
       create_account_dependencies
       create_maglev_site if theme
       add_enterprise_features if enterprise_features

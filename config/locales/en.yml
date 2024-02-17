@@ -1,4 +1,34 @@
 en:
+  account_registration:
+    title: Launch your connected training catalog in less than a minute
+  build_account:
+    navigation:
+      previous: Previous
+      next: Next
+      submit: Submit
+    steps:
+      ready_to_start:
+        title: "Let's get started. We'll set up your account in a few steps. Ready?"
+        subtitle: "We'll help you get set up based on your business needs."
+      account_email:
+        title: "Account Email"
+        subtitle: "Provide your email address."
+      subdomain_configuration:
+        title: "Subdomain Configuration"
+        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
+        site_url: "Your catalog will be available at :"
+      language_selection:
+        title: "Language Selection"
+        subtitle: "Choose the main language of your account."
+      currency_selection:
+        title: "Currency Selection"
+        subtitle: "Select the default currency for transactions."
+      lms_type_selection:
+        title: "LMS Type Selection"
+        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+      recaptcha:
+        title: "Recaptcha"
+        subtitle: "Please confirm you are not a robot."
   yunoo_lms:
     navbar:
       course_shop: Retour à la boutique

@@ -1,6 +1,6 @@
 module ApplicationHelper
   def default_title
-    current_tenant.name.capitalize
+    current_tenant&.name&.capitalize
   end
 
   def current_language
