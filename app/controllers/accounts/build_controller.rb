@@ -5,8 +5,7 @@ class Accounts::BuildController < ApplicationController
   before_action :set_progress, only: [:show]
   skip_before_action :authenticate_user!
 
-  steps :account_email, :subdomain_configuration, :language_selection, :currency_selection, :lms_type_selection,
-        :recaptcha
+  steps :account_email, :subdomain_configuration, :language_selection, :currency_selection, :lms_type_selection
 
   def show
     @account = Account.find(params[:account_id])
@@ -20,12 +19,6 @@ class Accounts::BuildController < ApplicationController
       params[:account][:status] = step.to_s
       params[:account][:status] = 'created' if step == steps.last
       params[:account][:name] = params[:account][:subdomain] if params[:account][:subdomain].present?
-      # Add reCAPTCHA verification for the appropriate step
-      if step == :recaptcha && !verify_recaptcha(model: @account)
-        flash.now[:alert] = 'There was an error with the reCAPTCHA. Please try again.'
-        render_wizard @account, {}, { locale: I18n.locale }
-        return
-      end
 
       if @account.update(account_params)
         if step == :subdomain_configuration
@@ -52,7 +45,7 @@ class Accounts::BuildController < ApplicationController
   end
 
   def create
-    @account = Account.create(status: 'pending', self_register: true)
+    @account = Account.create(status: 'pending', self_register: true, domain: ENV.fetch('APP_DOMAIN', nil))
     redirect_to wizard_path(steps.first, account_id: @account.id)
   end
 
@@ -77,7 +70,8 @@ class Accounts::BuildController < ApplicationController
       account_owner_email: account.email,
       default_language_code: account.default_language_code,
       default_currency_code: account.default_currency_code,
-      lms_type: account.lms_type
+      lms_type: account.lms_type,
+      enterprise_features: false
       # Add other parameters as required by your service
     )
   end
