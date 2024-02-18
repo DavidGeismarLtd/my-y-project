@@ -78,6 +78,8 @@
     <%= render "accounts/build/navbar" %>  
     <!-- Centered form in the left two-thirds of the screen -->
     <div class="w-full xl:w-2/3 flex flex-col justify-center items-center p-2 md:p-4 magic-forms original">
+          <%= render 'shared/flash', flash: flash %>
+
       <div class="w-full xl:w-3/4">
         <h1 class="text-2xl md:text-3xl px-3 mb-8"><%= I18n.t("account_registration.title") %></h1>
         <div id="form-wrapper" class="magic-forms original px-3 py-4 md:px-6 md:py-8 shadow-md rounded-2xl bg-white border-solid border-2 border-gray-200">

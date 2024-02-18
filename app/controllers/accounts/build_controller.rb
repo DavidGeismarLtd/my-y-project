@@ -8,49 +8,62 @@ class Accounts::BuildController < ApplicationController
   steps :account_email, :subdomain_configuration, :language_selection, :currency_selection, :lms_type_selection
 
   def show
-    @account = Account.find(params[:account_id])
-    @account.build_global_config unless @account.global_config
+    @account = Account.find(session[:account_id])
     render_wizard
   end
 
   def update
     ActsAsTenant.without_tenant do
-      @account = Account.find(params[:account_id])
+      @account = Account.find(session[:account_id])
       params[:account][:status] = step.to_s
       params[:account][:status] = 'created' if step == steps.last
       params[:account][:name] = params[:account][:subdomain] if params[:account][:subdomain].present?
+      params[:account][:human_name] = params[:account][:subdomain] if params[:account][:subdomain].present?
+      params[:account][:subdomain] = params[:account][:subdomain].parameterize if params[:account][:subdomain].present?
 
       if @account.update(account_params)
-        if step == :subdomain_configuration
-          # send an email to me
-          AccountMailer.with(
-            email: @account.email,
-            human_name: @account.human_name,
-            subdomain: @account.subdomain,
-            lms_type: @account.lms_type
-          ).new_subscription_attempt_email.deliver_later
-        end
-        if step == steps.last
-          # Assuming all validations including reCAPTCHA passed and we're on the last step
-          # add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
-
-          create_account_dependencies(@account)
-        end
-        render_wizard @account, {}, { locale: I18n.locale }
+        notify_new_subscription_attempt if step == :subdomain_configuration
       else
         set_current_tenant_by_subdomain_and_domain # Ensure tenant is set for rerender
-        render_wizard @account
       end
+      render_wizard @account, {}, { locale: I18n.locale }
     end
+  end
+
+  def notify_new_subscription_attempt
+    # send an email to me
+    AccountMailer.with(
+      email: @account.email,
+      human_name: @account.human_name,
+      subdomain: @account.subdomain,
+      lms_type: @account.lms_type
+    ).new_subscription_attempt_email.deliver_later
   end
 
   def create
     @account = Account.create(status: 'pending', self_register: true, domain: ENV.fetch('APP_DOMAIN', nil))
-    redirect_to wizard_path(steps.first, account_id: @account.id)
+    session[:account_id] = @account.id
+    redirect_to wizard_path(steps.first)
   end
 
   def finish_wizard_path
-    self_register_thank_you_path
+    confirm_account_creation_path
+  end
+
+  def confirm_account_creation
+    @account = Account.find(session[:account_id])
+  end
+
+  def deploy_self_registered_account
+    @account = Account.find(session[:account_id])
+    # binding.pry
+    # if !verify_recaptcha(model: @account)
+    #   flash[:alert] = "There was an error with the reCAPTCHA. Please try again."
+    #   redirect_to confirm_account_creation_path
+    # else
+    deploy_account(@account)
+    redirect_to self_register_thank_you_path
+    # end
   end
 
   private
@@ -61,19 +74,22 @@ class Accounts::BuildController < ApplicationController
   end
 
   # Additional method to handle account dependencies creation
-  def create_account_dependencies(account)
+  def deploy_account(account)
     # Call to AccountCreationService to setup account dependencies
     # Ensure the service does not create a new account but instead uses the passed account
-    AccountCreationService.call(
-      account:,
-      subdomain: account.subdomain,
-      account_owner_email: account.email,
-      default_language_code: account.default_language_code,
-      default_currency_code: account.default_currency_code,
-      lms_type: account.lms_type,
-      enterprise_features: false
-      # Add other parameters as required by your service
-    )
+    ActsAsTenant.without_tenant do
+      AccountCreationService.call(
+        account:,
+        subdomain: account.subdomain,
+        human_name: account.human_name,
+        account_owner_email: account.email,
+        default_language_code: account.default_language_code,
+        default_currency_code: account.default_currency_code,
+        lms_type: account.lms_type,
+        enterprise_features: false
+        # Add other parameters as required by your service
+      )
+    end
   end
 
   def set_progress

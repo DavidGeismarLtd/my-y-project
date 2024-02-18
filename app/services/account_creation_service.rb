@@ -44,12 +44,12 @@ class AccountCreationService < ApplicationService
     add_contact_to_hubspot_list('2', account_owner_email) if Rails.env.production?
     start_time = Time.now
     I18n.locale = default_language_code
-    ActiveRecord::Base.transaction do
-      create_account unless @account.present? # Only create an account if it's not already provided
-      create_account_dependencies
-      create_maglev_site if theme
-      add_enterprise_features if enterprise_features
-    end
+    # ActiveRecord::Base.transaction do
+    create_account unless @account.present? # Only create an account if it's not already provided
+    create_account_dependencies
+    create_maglev_site if theme
+    add_enterprise_features if enterprise_features
+    # end
     add_tutorial_products
     end_time = Time.now
     Rails.logger.info("Account creation took #{end_time - start_time} seconds")
@@ -95,6 +95,7 @@ class AccountCreationService < ApplicationService
       account: @account
     )
     account_owner.save(validate: false)
+
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
       stripe_account:,
@@ -107,16 +108,10 @@ class AccountCreationService < ApplicationService
       active_languages_filter: true,
       active_skills_filter: true
     )
-    AccountsCurrency.create(
-      currency: Currency.find_by(code: default_currency_code.to_s.upcase),
-      default: true,
-      account: @account
-    )
-    AccountsLanguage.create(
-      language: Language.find_by(code: default_language_code),
-      account: @account,
-      is_default: true
-    )
+    unless @account.self_register
+      create_default_language
+      create_default_currency
+    end
     create_extra_currencies
     create_extra_languages
     create_stripe_billing_portal_configuration if with_stripe_account
@@ -126,6 +121,22 @@ class AccountCreationService < ApplicationService
     @account.account_owner.invite!
     @account.update(status: 'deployed')
     insert_host(subdomain) if Rails.env.development?
+  end
+
+  def create_default_currency
+    AccountsCurrency.create(
+      currency: Currency.find_by(code: default_currency_code.to_s.upcase),
+      default: true,
+      account: @account
+    )
+  end
+
+  def create_default_language
+    AccountsLanguage.create(
+      language: Language.find_by(code: default_language_code),
+      account: @account,
+      is_default: true
+    )
   end
 
   def create_extra_languages

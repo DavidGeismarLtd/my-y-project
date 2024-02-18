@@ -5,7 +5,7 @@
         <%= render "section_header", title: I18n.t("build_account.steps.currency_selection.title"), subtitle: I18n.t("build_account.steps.currency_selection.subtitle")%>
       </div>
       <div class="fields col-span-2">
-        <%= f.collection_select :default_currency_code, available_currency_options, :last, :first, { include_blank: false }, class: " magic-input mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6" %>
+        <%= f.collection_select :default_currency_code, available_currency_options, :last, :first, { include_blank: false }, class: " magic-input mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6" %>
       </div>
       <div class="flex justify-end mt-4">
         <%= render "navigation_buttons", f: f%>
