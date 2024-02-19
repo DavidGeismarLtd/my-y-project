@@ -56,7 +56,7 @@ class AccountsController < ApplicationController
                     with_maglev: params['with_maglev'] || false,
                     enterprise_features: params['enterprise_features'] || false,
                     with_stripe_sync: params['with_stripe_sync'] || true,
-                    company_domain: params['domain'],
+                    company_domain:,
                     logo_url: params['logo_url'] || nil,
                     openai: params['openai'] || true,
                     context: params['context'] || nil,
