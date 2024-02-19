@@ -81,7 +81,7 @@ class Accounts::BuildController < ApplicationController
       AccountCreationService.call(
         account:,
         subdomain: account.subdomain,
-        human_name: account.human_name,
+        # human_name: account.human_name,
         account_owner_email: account.email,
         default_language_code: account.default_language_code,
         default_currency_code: account.default_currency_code,
