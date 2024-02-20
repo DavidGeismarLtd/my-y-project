@@ -1,6 +1,7 @@
 <%= maglev_section.wrapper_tag.footer class: 'relative' do %>
   <div class="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
     <nav class="-mb-6 columns-2 sm:flex sm:justify-center sm:space-x-12" aria-label="Footer">
+      <%# ouvrir une issue section.blocks plus facile a fetcher %>
       <% section.blocks.each_with_index do |maglev_block, index| %>
         <% next if maglev_block.type == 'social_link_folder' %>
         <% maglev_block.children.each_with_index do |nested_maglev_block, index| %>

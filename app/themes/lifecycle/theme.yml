@@ -112,25 +112,22 @@ presets:
         settings: &shared_navbar_settings
           logo: https://app.yunoo.io/maglev/assets/100-lifecycle_logo.svg
           mobile_logo: https://app.yunoo.io/maglev/assets/100-lifecycle_logo.svg
-        blocks: []
-        # - type: menu_link
-        #   settings:
-        #     id: link
-        #     value:
-        #       text: "Contact"
-        #       href: "/fr/contact"
-        # - type: menu_link
-        #   settings:
-        #     id: link
-        #     value:
-        #       text: "Nos formateurs"
-        #       href: "/fr/authors"
-        # - type: menu_link
-        #   settings:
-        #     id: link
-        #     value: 
-        #       text: "Le catalogue"
-        #       href: "/fr/moodle/courses"
+        blocks:
+        - type: menu_link
+          settings:
+            link:
+              text: "Contact"
+              href: "/fr/contact"
+        - type: menu_link
+          settings:
+            link:
+              text: "Nos formateurs"
+              href: "/fr/authors"
+        - type: menu_link
+          settings:
+            link: 
+              text: "Le catalogue"
+              href: "/fr/moodle/courses"
       - type: 'split_with_image'
         settings:
           title: "Le hub de formations et d'experts life sciences en ligne"
@@ -401,3 +398,9 @@ presets:
         settings: *shared_footer_settings
         blocks: []
       
+
+#       * {
+#     color: var(--base-text-color);
+# }
+
+# check tailwind default color
