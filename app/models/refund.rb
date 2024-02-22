@@ -30,6 +30,6 @@ class Refund < ApplicationRecord
   include Tenantable
   include Learnable
   belongs_to :user
-  belongs_to :product, optional: true
-  belongs_to :payment_transaction, optional: true
+  belongs_to :product
+  belongs_to :payment_transaction
 end

@@ -5,7 +5,7 @@
 #  id                :bigint           not null, primary key
 #  position          :integer
 #  preview_video_url :string
-#  visible           :boolean          default(TRUE)
+#  visible           :boolean          default(TRUE), not null
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  account_id        :bigint

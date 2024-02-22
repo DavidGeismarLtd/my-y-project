@@ -72,6 +72,8 @@ gem "hubspot-ruby"
 gem 'country_select'
 gem 'yt', '~> 0.32.0'
 gem 'recaptcha', require: 'recaptcha/rails'
+gem 'database_consistency', group: :development, require: false
+
 
 
 

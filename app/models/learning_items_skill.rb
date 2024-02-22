@@ -4,7 +4,7 @@
 #
 #  id                 :bigint           not null, primary key
 #  learning_item_type :string
-#  visible            :boolean          default(FALSE)
+#  visible            :boolean          default(TRUE), not null
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
 #  account_id         :bigint           not null

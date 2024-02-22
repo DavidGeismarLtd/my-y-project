@@ -2,15 +2,14 @@
 #
 # Table name: rise_up_training_paths
 #
-#  id          :bigint           not null, primary key
-#  lifecycle   :string           default("live")
-#  lms_data    :jsonb            not null
-#  lms_name    :string
-#  yunoo_title :string
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#  account_id  :bigint           not null
-#  lms_id      :string           not null
+#  id         :bigint           not null, primary key
+#  lifecycle  :string           default("live")
+#  lms_data   :jsonb            not null
+#  lms_name   :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  lms_id     :string           not null
 #
 # Indexes
 #
