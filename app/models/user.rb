@@ -92,6 +92,10 @@ class User < ApplicationRecord
   has_many :tickets, dependent: :destroy
   has_many :quotes, dependent: :destroy
 
+  validates :invitation_token, uniqueness: true, allow_nil: true
+  validates :lms_id, uniqueness: { scope: :account_id }, allow_nil: true
+  validates :reset_password_token, uniqueness: true, allow_nil: true
+
   # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|
     joins(:registrations)

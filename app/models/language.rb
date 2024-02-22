@@ -43,6 +43,8 @@ class Language < ApplicationRecord
   # validations
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true
+  validates :slug, uniqueness: true
+
   friendly_id :code, use: :slugged
 
   after_save :reset_cache

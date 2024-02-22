@@ -41,6 +41,7 @@ class Skill < ApplicationRecord
   translates :yunoo_name, type: :string
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
+  validates :slug, uniqueness: { scope: :account_id }
   # associations
   has_many :products_skills, dependent: :destroy
   has_many :products, through: :products_skills

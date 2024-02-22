@@ -4,28 +4,27 @@
 #
 #  id                                        :bigint           not null, primary key
 #  acquisition_mode                          :string           default("payment")
-#  allow_online_payment                      :boolean          default(FALSE)
+#  allow_online_payment                      :boolean          default(FALSE), not null
 #  allow_registration_request                :boolean          default(FALSE), not null
 #  cpf_training_url                          :string
 #  default_price_with_tax_cents              :integer          default(0)
 #  default_price_without_tax_cents           :integer          default(0)
-#  display_image                             :boolean          default(TRUE)
+#  display_image                             :boolean          default(TRUE), not null
 #  display_price_kind                        :string           default("price_without_tax")
 #  duration_in_minutes                       :integer          default(0)
 #  funding                                   :string
-#  is_published                              :boolean          default(FALSE)
+#  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
-#  only_show_in_available_languages          :boolean          default(FALSE)
 #  order                                     :integer          default(0)
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
 #  publication_status                        :jsonb
-#  quote_request                             :boolean          default(FALSE)
+#  quote_request                             :boolean          default(FALSE), not null
 #  ranking_percentage                        :integer
-#  redirect_to_contact_form_for_registration :boolean          default(FALSE)
+#  redirect_to_contact_form_for_registration :boolean          default(FALSE), not null
 #  sessions_selection_mode                   :string
-#  show_price_details                        :boolean          default(TRUE)
+#  show_price_details                        :boolean          default(FALSE), not null
 #  slug                                      :string
 #  stripe_payment_mode                       :string           default("test")
 #  stripe_product_description                :string

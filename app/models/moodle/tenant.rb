@@ -25,6 +25,8 @@ module Moodle
     include Tenantable
     include Lms::Moodle::Tenant
 
+    validates :lms_id, uniqueness: { scope: :account_id }
+
     def has_image_from_lms?
       false
     end

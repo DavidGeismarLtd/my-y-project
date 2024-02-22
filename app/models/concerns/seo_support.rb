@@ -10,6 +10,7 @@ module SeoSupport
     extend FriendlyId
 
     friendly_id :yunoo_title, use: :scoped, scope: :account_id
+    validates :slug, uniqueness: { scope: :account_id }
   end
   # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
   def seo_title_with_default

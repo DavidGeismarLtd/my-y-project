@@ -4,7 +4,6 @@ module LmsBaseValidations
     # think wether or not that should change for three_sixty_learning_steps
     base.class_attribute :skip_uniqueness_validation
     self.skip_uniqueness_validation = false
-
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }, unless: :skip_uniqueness_validation?
     # validates :lms_name, presence: true
     validates :lms_data, presence: true
