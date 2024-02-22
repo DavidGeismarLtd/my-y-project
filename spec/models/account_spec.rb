@@ -3,10 +3,10 @@
 # Table name: accounts
 #
 #  id                                                 :bigint           not null, primary key
-#  auto_sync                                          :boolean          default(FALSE)
-#  blocked                                            :boolean          default(FALSE)
+#  auto_sync                                          :boolean          default(FALSE), not null
+#  blocked                                            :boolean          default(FALSE), not null
 #  default_catalog_entity                             :string           default("product"), not null
-#  demo_status                                        :boolean          default(FALSE)
+#  demo_status                                        :boolean          default(FALSE), not null
 #  domain                                             :string           default("yunoo.io")
 #  email                                              :string
 #  end_free_trial_date                                :date
@@ -15,16 +15,16 @@
 #  lms_type                                           :string
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
-#  self_register                                      :boolean          default(FALSE)
+#  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
-#  stripe_active                                      :boolean          default(FALSE)
+#  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_payment_data                                :jsonb
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
-#  subscription_active                                :boolean          default(FALSE)
-#  sync_moodle_tenant                                 :boolean          default(FALSE)
+#  subscription_active                                :boolean          default(FALSE), not null
+#  sync_moodle_tenant                                 :boolean          default(FALSE), not null
 #  created_at                                         :datetime         not null
 #  updated_at                                         :datetime         not null
 #  account_owner_id                                   :integer

@@ -5,13 +5,13 @@
 # Table name: global_configs
 #
 #  id                                          :bigint           not null, primary key
-#  activate_authors_module                     :boolean          default(FALSE)
-#  active_checkout_types_filter                :boolean          default(TRUE)
-#  active_facebook_login                       :boolean          default(FALSE)
-#  active_fundings_filter                      :boolean          default(FALSE)
-#  active_google_login                         :boolean          default(FALSE)
-#  active_languages_filter                     :boolean          default(TRUE)
-#  active_skills_filter                        :boolean          default(TRUE)
+#  activate_authors_module                     :boolean          default(FALSE), not null
+#  active_checkout_types_filter                :boolean          default(FALSE), not null
+#  active_facebook_login                       :boolean          default(FALSE), not null
+#  active_fundings_filter                      :boolean          default(FALSE), not null
+#  active_google_login                         :boolean          default(FALSE), not null
+#  active_languages_filter                     :boolean          default(FALSE), not null
+#  active_skills_filter                        :boolean          default(FALSE), not null
 #  backoffice_language                         :string           default("fr")
 #  billing_details_city                        :string
 #  billing_details_company_name                :string
@@ -22,15 +22,15 @@
 #  billing_details_invoice_prefix              :string
 #  billing_details_line_1                      :string
 #  billing_details_line_2                      :string
-#  billing_details_send_invoice_after_checkout :boolean          default(FALSE)
+#  billing_details_send_invoice_after_checkout :boolean          default(FALSE), not null
 #  billing_details_tax_number                  :string
 #  billing_details_zip_code                    :string
 #  email_recipient                             :string
-#  enable_search                               :boolean          default(FALSE)
-#  enable_sign_ups                             :boolean          default(TRUE)
+#  enable_search                               :boolean          default(FALSE), not null
+#  enable_sign_ups                             :boolean          default(FALSE), not null
 #  google_map_api_key_ciphertext               :text
 #  live_stripe_account_api_key_ciphertext      :text
-#  maintenance_mode                            :boolean          default(FALSE)
+#  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
 #  moodle_lms_base_url                         :string
 #  revocation_notice_period_in_days            :integer          default(5)
@@ -39,13 +39,13 @@
 #  rise_up_private_api_key_ciphertext          :text
 #  rise_up_public_api_key_ciphertext           :text
 #  rise_up_sso_secret_ciphertext               :text
-#  send_customer_confirmation_email            :boolean          default(TRUE)
-#  show_enterprise_banner                      :boolean          default(FALSE)
-#  show_filters_on_homepage                    :boolean          default(FALSE)
+#  send_customer_confirmation_email            :boolean          default(FALSE), not null
+#  show_enterprise_banner                      :boolean          default(FALSE), not null
+#  show_filters_on_homepage                    :boolean          default(FALSE), not null
 #  stripe_account                              :jsonb            not null
 #  stripe_account_link                         :jsonb
-#  stripe_invoicing                            :boolean          default(FALSE)
-#  stripe_tax                                  :boolean          default(FALSE)
+#  stripe_invoicing                            :boolean          default(FALSE), not null
+#  stripe_tax                                  :boolean          default(FALSE), not null
 #  subscription_grace_period_in_days           :integer          default(0)
 #  support_email                               :string
 #  support_phone_number                        :string

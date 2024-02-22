@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_22_231444) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_22_232043) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -45,20 +45,20 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_231444) do
     t.string "sitemap_url"
     t.string "yunoo_google_tag_manager_container_id"
     t.string "human_name"
-    t.boolean "auto_sync", default: false
+    t.boolean "auto_sync", default: false, null: false
     t.string "lms_type"
     t.datetime "last_lms_sync_date"
     t.string "individual_stripe_customer_portal_configuration_id"
-    t.boolean "demo_status", default: false
+    t.boolean "demo_status", default: false, null: false
     t.jsonb "registration_request_data_config", default: {"steps"=>[{"name"=>{"en"=>"Form Step", "fr"=>"Étape du Formulaire"}, "sections"=>[{"title"=>{"en"=>"Personal Information", "fr"=>"Informations Personnelles"}, "fields"=>[{"name"=>"data[first_name]", "type"=>"text", "label"=>{"en"=>"First Name", "fr"=>"Prénom"}, "validations"=>{"presence"=>{"message"=>"First name can't be blank"}}}, {"name"=>"data[last_name]", "type"=>"text", "label"=>{"en"=>"Last Name", "fr"=>"Nom de Famille"}, "validations"=>{"presence"=>{"message"=>"Last name can't be blank"}}}, {"name"=>"data[phone_number]", "type"=>"tel", "label"=>{"en"=>"Phone Number", "fr"=>"Numéro de Téléphone"}, "validations"=>{"format"=>{"message"=>"Enter a valid phone number", "pattern"=>"\\d+"}}}, {"name"=>"data[email]", "type"=>"email", "label"=>{"en"=>"Email", "fr"=>"E-mail"}, "validations"=>{"email"=>{"message"=>"Enter a valid email"}, "presence"=>{"message"=>"Email can't be blank"}}}], "description"=>{"en"=>"Enter your personal information.", "fr"=>"Entrez vos informations personnelles."}}, {"title"=>{"en"=>"Company Information", "fr"=>"Informations sur l'Entreprise"}, "fields"=>[{"name"=>"data[company_name]", "type"=>"text", "label"=>{"en"=>"Company Name", "fr"=>"Nom de l'Entreprise"}, "validations"=>{"presence"=>{"message"=>"Company name can't be blank"}}}, {"name"=>"data[tax_number]", "type"=>"text", "label"=>{"en"=>"Tax Number", "fr"=>"Numéro de Taxe"}, "validations"=>{"presence"=>{"message"=>"Tax number can't be blank"}}}], "description"=>{"en"=>"Enter your company information.", "fr"=>"Entrez les informations de votre entreprise."}}, {"title"=>{"en"=>"Address", "fr"=>"Adresse"}, "fields"=>[{"name"=>"data[city]", "type"=>"text", "label"=>{"en"=>"City", "fr"=>"Ville"}, "validations"=>{"presence"=>{"message"=>"City can't be blank"}}}, {"name"=>"data[country]", "type"=>"text", "label"=>{"en"=>"Country", "fr"=>"Pays"}, "validations"=>{"presence"=>{"message"=>"Country can't be blank"}}}, {"name"=>"data[line_1]", "type"=>"text", "label"=>{"en"=>"Address Line 1", "fr"=>"Adresse Ligne 1"}, "validations"=>{"presence"=>{"message"=>"Address Line 1 can't be blank"}}}, {"name"=>"data[line_2]", "type"=>"text", "label"=>{"en"=>"Address Line 2", "fr"=>"Adresse Ligne 2"}}, {"name"=>"data[zip_code]", "type"=>"text", "label"=>{"en"=>"Zip Code", "fr"=>"Code Postal"}, "validations"=>{"format"=>{"message"=>"Enter a valid zip code", "pattern"=>"\\d+"}}}], "description"=>{"en"=>"Enter your address details.", "fr"=>"Entrez les détails de votre adresse."}}, {"title"=>{"en"=>"Choose Items", "fr"=>"Choisissez des Articles"}, "partial"=>"line_items_form", "description"=>{"en"=>"Select the items you wish to include.", "fr"=>"Sélectionnez les articles que vous souhaitez inclure."}}], "description"=>{"en"=>"Please fill in the form.", "fr"=>"Veuillez remplir le formulaire."}}], "show_completed_steps"=>true}, null: false
-    t.boolean "self_register", default: false
+    t.boolean "self_register", default: false, null: false
     t.jsonb "stripe_payment_data"
-    t.boolean "stripe_active", default: false
+    t.boolean "stripe_active", default: false, null: false
     t.date "end_free_trial_date"
-    t.boolean "subscription_active", default: false
-    t.boolean "blocked", default: false
+    t.boolean "subscription_active", default: false, null: false
+    t.boolean "blocked", default: false, null: false
     t.string "default_catalog_entity", default: "product", null: false
-    t.boolean "sync_moodle_tenant", default: false
+    t.boolean "sync_moodle_tenant", default: false, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -369,20 +369,20 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_231444) do
     t.text "three_sixty_learning_company_id_ciphertext"
     t.text "three_sixty_learning_sso_secret_ciphertext"
     t.string "three_sixty_learning_base_url"
-    t.boolean "maintenance_mode", default: false
+    t.boolean "maintenance_mode", default: false, null: false
     t.string "backoffice_language", default: "fr"
-    t.boolean "send_customer_confirmation_email", default: true
+    t.boolean "send_customer_confirmation_email", default: false, null: false
     t.string "google_tag_manager_container_id"
-    t.boolean "active_languages_filter", default: true
-    t.boolean "active_skills_filter", default: true
-    t.boolean "active_checkout_types_filter", default: true
-    t.boolean "active_fundings_filter", default: false
+    t.boolean "active_languages_filter", default: false, null: false
+    t.boolean "active_skills_filter", default: false, null: false
+    t.boolean "active_checkout_types_filter", default: false, null: false
+    t.boolean "active_fundings_filter", default: false, null: false
     t.string "email_recipient"
     t.string "support_email"
     t.string "support_phone_number"
-    t.boolean "show_filters_on_homepage", default: false
-    t.boolean "enable_search", default: false
-    t.boolean "stripe_invoicing", default: false
+    t.boolean "show_filters_on_homepage", default: false, null: false
+    t.boolean "enable_search", default: false, null: false
+    t.boolean "stripe_invoicing", default: false, null: false
     t.text "moodle_api_key_ciphertext"
     t.string "moodle_lms_base_url"
     t.text "rise_up_public_api_key_ciphertext"
@@ -391,11 +391,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_231444) do
     t.jsonb "rise_up_access_token_details"
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
-    t.boolean "activate_authors_module", default: false
-    t.boolean "enable_sign_ups", default: true
+    t.boolean "activate_authors_module", default: false, null: false
+    t.boolean "enable_sign_ups", default: false, null: false
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
-    t.boolean "show_enterprise_banner", default: false
+    t.boolean "show_enterprise_banner", default: false, null: false
     t.text "test_stripe_account_api_key_ciphertext"
     t.text "live_stripe_account_api_key_ciphertext"
     t.string "billing_details_company_name"
@@ -408,11 +408,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_231444) do
     t.string "billing_details_email"
     t.string "billing_details_tax_number"
     t.string "billing_details_invoice_prefix"
-    t.boolean "billing_details_send_invoice_after_checkout", default: false
+    t.boolean "billing_details_send_invoice_after_checkout", default: false, null: false
     t.integer "billing_details_current_increment", default: 0
-    t.boolean "stripe_tax", default: false
-    t.boolean "active_google_login", default: false
-    t.boolean "active_facebook_login", default: false
+    t.boolean "stripe_tax", default: false, null: false
+    t.boolean "active_google_login", default: false, null: false
+    t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
