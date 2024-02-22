@@ -288,11 +288,6 @@ presets:
         settings: &shared_navbar_settings
           logo: "{{ assets.logo }}"
           mobile_logo: "{{ assets.mobile_logo || assets.logo }}"
-          header_gradient_start: "{{ legacy_app_style.background_gradient_start }}"
-          header_gradient_end: "{{ legacy_app_style.background_gradient_start }}"
-          with_text: true
-          title_color: "{{ legacy_app_style.text_color_on_gradient }}"
-          subtitle_color: "{{ legacy_app_style.text_color_on_gradient }}"
           with_cart: true
           display_search: "{{ legacy_global_config.enable_search }}"
         blocks: []
