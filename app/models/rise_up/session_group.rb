@@ -5,7 +5,7 @@
 #  id                    :bigint           not null, primary key
 #  available_seats_count :integer
 #  end_date              :datetime
-#  fully_booked          :boolean          default(FALSE)
+#  fully_booked          :boolean          default(FALSE), not null
 #  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
 #  lms_name              :string

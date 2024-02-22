@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -78,7 +78,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
   create_table "accounts_languages", force: :cascade do |t|
     t.bigint "language_id", null: false
     t.bigint "account_id", null: false
-    t.boolean "is_default"
+    t.boolean "is_default", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id", "language_id"], name: "index_accounts_languages_on_account_id_and_language_id", unique: true
@@ -221,7 +221,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
   end
 
   create_table "billing_details", force: :cascade do |t|
-    t.boolean "send_invoice_after_checkout", default: false
+    t.boolean "send_invoice_after_checkout", default: false, null: false
     t.string "company_name"
     t.string "line_1"
     t.string "line_2"
@@ -287,7 +287,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.string "lms_source"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
-    t.boolean "display_image", default: true
+    t.boolean "display_image", default: false, null: false
     t.string "lms_name"
     t.string "lifecycle", default: "active"
     t.string "identifier"
@@ -661,7 +661,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.string "lms_id"
     t.datetime "start_date"
     t.datetime "end_date"
-    t.boolean "fully_booked", default: false
+    t.boolean "fully_booked", default: false, null: false
     t.integer "available_seats_count"
     t.string "lms_name"
     t.string "lifecycle", default: "live"
@@ -744,7 +744,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.integer "relative_expiration_duration_in_days"
     t.date "absolute_expiration_date"
     t.string "kind"
-    t.boolean "swappable", default: false
+    t.boolean "swappable", default: false, null: false
     t.datetime "expired_at"
     t.bigint "invoice_id"
     t.index ["account_id"], name: "index_organization_credits_on_account_id"
@@ -766,9 +766,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.text "message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "create_collaborator_on_lms_from_import", default: false
-    t.boolean "allow_buy_budget", default: false
-    t.boolean "enable_collaborator_upload", default: false
+    t.boolean "create_collaborator_on_lms_from_import", default: false, null: false
+    t.boolean "allow_buy_budget", default: false, null: false
+    t.boolean "enable_collaborator_upload", default: false, null: false
     t.string "management_mode", default: "buy"
     t.string "tax_number"
     t.string "lifecycle", default: "live"
@@ -776,7 +776,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.string "stripe_live_customer_id"
     t.string "stripe_test_customer_id"
     t.string "email"
-    t.boolean "allow_quote_requests", default: false
+    t.boolean "allow_quote_requests", default: false, null: false
     t.bigint "catalog_id"
     t.jsonb "custom_fields", default: []
     t.jsonb "collaborators_custom_fields", default: []
@@ -1124,7 +1124,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "available_seats_count"
-    t.boolean "fully_booked", default: false
+    t.boolean "fully_booked", default: false, null: false
     t.string "lms_name"
     t.string "lifecycle", default: "live"
     t.index ["account_id"], name: "index_rise_up_session_groups_on_account_id"
@@ -1142,7 +1142,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.datetime "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "fully_booked", default: false
+    t.boolean "fully_booked", default: false, null: false
     t.integer "available_seats_count"
     t.string "lifecycle", default: "live"
     t.string "lms_name"
@@ -1409,7 +1409,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.datetime "updated_at", null: false
     t.bigint "program_id"
     t.bigint "account_id", null: false
-    t.boolean "fully_booked", default: false
+    t.boolean "fully_booked", default: false, null: false
     t.integer "available_seats_count"
     t.string "lms_id"
     t.datetime "start_date", precision: nil
@@ -1505,7 +1505,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
     t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "catalog"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "yunoo/path"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "payment_link"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "yunoo/course"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "registration_request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.jsonb "stripe_data", default: {}
     t.integer "onboarding_tour_current_step", default: 0
-    t.boolean "onboarding_tour_completed", default: false
+    t.boolean "onboarding_tour_completed", default: false, null: false
     t.jsonb "custom_fields", default: []
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

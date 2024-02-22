@@ -9,7 +9,7 @@
 #  kind                                 :string
 #  relative_expiration_duration_in_days :integer
 #  status                               :string           default("valid")
-#  swappable                            :boolean          default(FALSE)
+#  swappable                            :boolean          default(FALSE), not null
 #  used_at                              :datetime
 #  created_at                           :datetime         not null
 #  updated_at                           :datetime         not null

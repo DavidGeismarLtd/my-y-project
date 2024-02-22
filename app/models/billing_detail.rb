@@ -17,7 +17,7 @@
 #  name                        :string
 #  phone                       :string
 #  postal_code                 :string
-#  send_invoice_after_checkout :boolean          default(FALSE)
+#  send_invoice_after_checkout :boolean          default(FALSE), not null
 #  tax_number                  :string
 #  created_at                  :datetime         not null
 #  updated_at                  :datetime         not null

@@ -3,13 +3,13 @@
 # Table name: organizations
 #
 #  id                                     :bigint           not null, primary key
-#  allow_buy_budget                       :boolean          default(FALSE)
-#  allow_quote_requests                   :boolean          default(FALSE)
+#  allow_buy_budget                       :boolean          default(FALSE), not null
+#  allow_quote_requests                   :boolean          default(FALSE), not null
 #  collaborators_custom_fields            :jsonb
-#  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  create_collaborator_on_lms_from_import :boolean          default(FALSE), not null
 #  custom_fields                          :jsonb
 #  email                                  :string
-#  enable_collaborator_upload             :boolean          default(FALSE)
+#  enable_collaborator_upload             :boolean          default(FALSE), not null
 #  learners_count                         :string
 #  lifecycle                              :string           default("live")
 #  management_mode                        :string           default("buy")

@@ -3,7 +3,7 @@
 # Table name: accounts_languages
 #
 #  id          :bigint           not null, primary key
-#  is_default  :boolean
+#  is_default  :boolean          default(FALSE), not null
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
 #  account_id  :bigint           not null

@@ -3,7 +3,7 @@
 # Table name: categories
 #
 #  id            :bigint           not null, primary key
-#  display_image :boolean          default(TRUE)
+#  display_image :boolean          default(FALSE), not null
 #  identifier    :string
 #  lifecycle     :string           default(NULL)
 #  lms_data      :jsonb            not null
