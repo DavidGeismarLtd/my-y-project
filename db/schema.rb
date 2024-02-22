@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_22_234700) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -60,6 +60,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.string "default_catalog_entity", default: "product", null: false
     t.boolean "sync_moodle_tenant", default: false, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
+    t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
 
@@ -324,6 +325,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
+    t.index ["label", "page_id"], name: "index_editable_fields_on_label_and_page_id", unique: true
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
@@ -495,6 +497,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.datetime "updated_at", null: false
     t.string "slug"
     t.index ["code"], name: "index_languages_on_code", unique: true
+    t.index ["name"], name: "index_languages_on_name", unique: true
     t.index ["slug"], name: "index_languages_on_slug", unique: true
   end
 
@@ -525,6 +528,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.bigint "learning_item_id"
     t.index ["account_id"], name: "index_learning_items_skills_on_account_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
+    t.index ["skill_id", "learning_item_id", "learning_item_type"], name: "index_learning_items_skills_on_skill_id_item_id_type", unique: true
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
@@ -564,6 +568,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_magic_forms_forms_on_account_id"
+    t.index ["name", "account_id"], name: "index_forms_on_name_and_account_id", unique: true
   end
 
   create_table "maglev_assets", force: :cascade do |t|
@@ -802,6 +807,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.text "seo_title"
     t.text "og_title"
     t.index ["account_id"], name: "index_pages_on_account_id"
+    t.index ["name", "account_id"], name: "index_pages_on_name_and_account_id", unique: true
   end
 
   create_table "payment_links", force: :cascade do |t|
@@ -1042,6 +1048,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.index ["account_id"], name: "index_rise_up_custom_fields_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_custom_fields_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_custom_fields_on_lms_id_and_account_id", unique: true
+    t.index ["lms_name", "account_id"], name: "index_custom_fields_on_lms_name_and_account_id", unique: true
   end
 
   create_table "rise_up_group_items", force: :cascade do |t|
@@ -1285,6 +1292,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.bigint "account_id"
     t.boolean "visible", default: true, null: false
     t.index ["account_id"], name: "index_360_courses_programs_on_account_id"
+    t.index ["course_id", "program_id"], name: "index_courses_programs_on_course_id_and_program_id", unique: true
     t.index ["course_id"], name: "index_360_courses_programs_on_course_id"
     t.index ["program_id"], name: "index_360_courses_programs_on_program_id"
   end
@@ -1516,6 +1524,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.string "identifier"
     t.integer "duration_in_minutes"
     t.index ["account_id"], name: "index_yunoo_courses_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_courses_on_identifier_and_account_id", unique: true
   end
 
   create_table "yunoo_paths", force: :cascade do |t|
@@ -1524,6 +1533,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_233159) do
     t.datetime "updated_at", null: false
     t.string "identifier"
     t.index ["account_id"], name: "index_yunoo_paths_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_paths_on_identifier_and_account_id", unique: true
   end
 
   create_table "yunoo_paths_steps", force: :cascade do |t|

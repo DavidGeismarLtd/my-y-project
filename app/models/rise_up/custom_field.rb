@@ -13,6 +13,7 @@
 #
 # Indexes
 #
+#  index_custom_fields_on_lms_name_and_account_id        (lms_name,account_id) UNIQUE
 #  index_rise_up_custom_fields_on_account_id             (account_id)
 #  index_rise_up_custom_fields_on_lms_data               (lms_data) USING gin
 #  index_rise_up_custom_fields_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE

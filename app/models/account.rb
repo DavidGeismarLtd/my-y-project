@@ -37,6 +37,7 @@
 # Indexes
 #
 #  index_accounts_on_account_owner_id      (account_owner_id)
+#  index_accounts_on_name                  (name) UNIQUE
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord

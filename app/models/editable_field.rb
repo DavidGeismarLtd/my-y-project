@@ -13,8 +13,9 @@
 #
 # Indexes
 #
-#  index_editable_fields_on_account_id  (account_id)
-#  index_editable_fields_on_page_id     (page_id)
+#  index_editable_fields_on_account_id         (account_id)
+#  index_editable_fields_on_label_and_page_id  (label,page_id) UNIQUE
+#  index_editable_fields_on_page_id            (page_id)
 #
 # Foreign Keys
 #

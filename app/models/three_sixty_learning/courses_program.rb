@@ -14,9 +14,10 @@
 #
 # Indexes
 #
-#  index_360_courses_programs_on_account_id  (account_id)
-#  index_360_courses_programs_on_course_id   (course_id)
-#  index_360_courses_programs_on_program_id  (program_id)
+#  index_360_courses_programs_on_account_id            (account_id)
+#  index_360_courses_programs_on_course_id             (course_id)
+#  index_360_courses_programs_on_program_id            (program_id)
+#  index_courses_programs_on_course_id_and_program_id  (course_id,program_id) UNIQUE
 #
 # Foreign Keys
 #

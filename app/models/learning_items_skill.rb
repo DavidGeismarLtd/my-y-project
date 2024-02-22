@@ -13,9 +13,10 @@
 #
 # Indexes
 #
-#  index_learning_items_skills_on_account_id  (account_id)
-#  index_learning_items_skills_on_skill_id    (skill_id)
-#  index_programs_skills_on_learning_item     (learning_item_type,learning_item_id)
+#  index_learning_items_skills_on_account_id             (account_id)
+#  index_learning_items_skills_on_skill_id               (skill_id)
+#  index_learning_items_skills_on_skill_id_item_id_type  (skill_id,learning_item_id,learning_item_type) UNIQUE
+#  index_programs_skills_on_learning_item                (learning_item_type,learning_item_id)
 #
 # Foreign Keys
 #

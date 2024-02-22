@@ -16,7 +16,8 @@
 #
 # Indexes
 #
-#  index_pages_on_account_id  (account_id)
+#  index_pages_on_account_id           (account_id)
+#  index_pages_on_name_and_account_id  (name,account_id) UNIQUE
 #
 class Page < ApplicationRecord
   include TranslatableSupport

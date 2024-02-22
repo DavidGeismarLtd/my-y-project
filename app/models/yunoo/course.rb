@@ -11,7 +11,8 @@
 #
 # Indexes
 #
-#  index_yunoo_courses_on_account_id  (account_id)
+#  index_courses_on_identifier_and_account_id  (identifier,account_id) UNIQUE
+#  index_yunoo_courses_on_account_id           (account_id)
 #
 # Foreign Keys
 #

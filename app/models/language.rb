@@ -12,7 +12,9 @@
 # Indexes
 #
 #  index_languages_on_code  (code) UNIQUE
+#  index_languages_on_name  (name) UNIQUE
 #  index_languages_on_slug  (slug) UNIQUE
+#
 
 class Language < ApplicationRecord
   # constants
