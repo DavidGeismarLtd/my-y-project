@@ -25,7 +25,7 @@ module LearningManagementSystems
         def synchronize!
           account.lms_client.courses.index.each do |moodle_course|
             course = ::Moodle::Course.upsert_from_moodle(moodle_course, account)
-            create_course_skills(course)
+            create_course_skills(course) if account.moodle_competencies_activated
             create_course_categories(course)
             create_course_sections(course)
             create_authors(course)
@@ -116,6 +116,7 @@ module LearningManagementSystems
         rescue MoodleRb::MoodleError => e
           raise e unless e.message == 'Les compétences ne sont pas activées.'
 
+          account.update(moodle_competencies_activated: false)
           Rails.logger.info 'Competencies are not activated on this Moodle instance'
         end
 

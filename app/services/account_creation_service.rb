@@ -108,6 +108,7 @@ class AccountCreationService < ApplicationService
       active_languages_filter: true,
       active_skills_filter: true
     )
+
     unless @account.self_register
       create_default_language
       create_default_currency

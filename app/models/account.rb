@@ -15,6 +15,7 @@
 #  human_name                                         :string
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
+#  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
 #  self_register                                      :boolean          default(FALSE), not null

@@ -11,7 +11,8 @@
 #
 # Indexes
 #
-#  index_testimonials_on_account_id  (account_id)
+#  index_testimonials_on_account_id                 (account_id)
+#  index_testimonials_on_identifier_and_account_id  (identifier,account_id) UNIQUE
 #
 # Foreign Keys
 #

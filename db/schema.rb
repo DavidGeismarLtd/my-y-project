@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_23_092819) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_23_164020) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -59,6 +59,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_092819) do
     t.boolean "blocked", default: false, null: false
     t.string "default_catalog_entity", default: "product", null: false
     t.boolean "sync_moodle_tenant", default: false, null: false
+    t.boolean "moodle_competencies_activated", default: true
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -1266,6 +1267,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_092819) do
     t.datetime "updated_at", null: false
     t.string "identifier", null: false
     t.index ["account_id"], name: "index_testimonials_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_testimonials_on_identifier_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_courses", force: :cascade do |t|
