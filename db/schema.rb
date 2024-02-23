@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_23_001846) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_23_021610) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1624,8 +1624,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_001846) do
   add_foreign_key "payment_links_products", "payment_links"
   add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
+  add_foreign_key "payment_transactions", "organizations"
   add_foreign_key "payment_transactions", "payment_links"
   add_foreign_key "payment_transactions", "shops"
+  add_foreign_key "payment_transactions", "stripe_events"
+  add_foreign_key "payment_transactions", "users"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
   add_foreign_key "products_skills", "skills"
@@ -1643,6 +1646,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_001846) do
   add_foreign_key "registration_requests", "users"
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "invoices"
+  add_foreign_key "registrations", "payment_transactions"
+  add_foreign_key "registrations", "products"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"

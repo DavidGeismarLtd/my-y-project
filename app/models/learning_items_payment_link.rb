@@ -21,4 +21,7 @@
 class LearningItemsPaymentLink < ApplicationRecord
   include Learnable
   belongs_to :payment_link
+
+  validates :learning_item_type, presence: true
+  validates :learning_item_id, presence: true
 end

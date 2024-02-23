@@ -10,4 +10,7 @@
 #  updated_at   :datetime         not null
 #
 class Currency < ApplicationRecord
+  validates :code, presence: true
+  validates :name, presence: true
+  validates :country_code, presence: true
 end

@@ -35,8 +35,11 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (organization_id => organizations.id)
 #  fk_rails_...  (payment_link_id => payment_links.id)
 #  fk_rails_...  (shop_id => shops.id)
+#  fk_rails_...  (stripe_event_id => stripe_events.id)
+#  fk_rails_...  (user_id => users.id)
 #
 
 class PaymentTransaction < ApplicationRecord
