@@ -50,6 +50,9 @@ class Author < ApplicationRecord
   validates :first_name, :last_name, :bio, :email, presence: true
   validates :email, uniqueness: { scope: :account_id }
   validates_length_of :headline, maximum: 30, allow_blank: true
+  validates :lms_id, uniqueness: { scope: :account_id }, allow_nil: true
+  validates :slug, uniqueness: { scope: :account_id }
+
   # validates :avatar, attached: true, content_type: %i[png jpg jpeg], size: {
   #   less_than: 1.megabytes,
   #   message: I18n.t('activerecord.errors.models.file_size_to_big')

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_23_021610) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_23_091927) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -394,7 +394,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_021610) do
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
     t.boolean "activate_authors_module", default: false, null: false
-    t.boolean "enable_sign_ups", default: false, null: false
+    t.boolean "enable_sign_ups", default: true, null: false
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
     t.boolean "show_enterprise_banner", default: false, null: false

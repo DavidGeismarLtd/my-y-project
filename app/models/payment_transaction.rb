@@ -65,6 +65,8 @@ class PaymentTransaction < ApplicationRecord
   enum mode: { test: 'test', live: 'live' }, _prefix: :mode
   scope :live, -> { where(mode: 'live') }
 
+  validates :stripe_event_id, uniqueness: true
+
   def self.avg_total_with_tax
     live.pluck(:total_with_tax_cents).reduce(:+) / live.count
   end

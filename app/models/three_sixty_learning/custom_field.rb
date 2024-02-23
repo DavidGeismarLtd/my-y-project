@@ -19,5 +19,6 @@ module ThreeSixtyLearning
   class CustomField < ApplicationRecord
     include LearningItemSupport
     include Lms::ThreeSixtyLearning::CustomField
+    validates :lms_name, uniqueness: { scope: :account_id }
   end
 end

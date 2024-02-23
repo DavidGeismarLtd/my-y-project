@@ -27,7 +27,7 @@
 #  billing_details_zip_code                    :string
 #  email_recipient                             :string
 #  enable_search                               :boolean          default(FALSE), not null
-#  enable_sign_ups                             :boolean          default(FALSE), not null
+#  enable_sign_ups                             :boolean          default(TRUE), not null
 #  google_map_api_key_ciphertext               :text
 #  live_stripe_account_api_key_ciphertext      :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
