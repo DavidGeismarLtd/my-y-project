@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_23_001050) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_23_001846) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -658,7 +658,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_001050) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "lms_id"
+    t.string "lms_id", null: false
     t.datetime "start_date"
     t.datetime "end_date"
     t.boolean "fully_booked", default: false, null: false
@@ -1298,7 +1298,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_001050) do
   end
 
   create_table "three_sixty_learning_custom_fields", force: :cascade do |t|
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
     t.string "lms_name"
@@ -1310,8 +1310,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_001050) do
 
   create_table "three_sixty_learning_group_items", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "item_type"
-    t.integer "item_id"
+    t.string "item_type", null: false
+    t.integer "item_id", null: false
     t.bigint "group_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -1352,7 +1352,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_001050) do
   create_table "three_sixty_learning_paths", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "lms_name"
-    t.string "lms_id"
+    t.string "lms_id", null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

@@ -6,7 +6,7 @@
 #  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
 #  lms_name   :string
-#  account_id :bigint
+#  account_id :bigint           not null
 #  lms_id     :string
 #
 # Indexes

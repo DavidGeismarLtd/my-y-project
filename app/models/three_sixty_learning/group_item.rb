@@ -3,12 +3,12 @@
 # Table name: three_sixty_learning_group_items
 #
 #  id         :bigint           not null, primary key
-#  item_type  :string
+#  item_type  :string           not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
 #  group_id   :bigint           not null
-#  item_id    :integer
+#  item_id    :integer          not null
 #
 # Indexes
 #
