@@ -11,7 +11,7 @@
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
-#  lms_id     :string
+#  lms_id     :string           not null
 #  path_id    :bigint
 #
 # Indexes

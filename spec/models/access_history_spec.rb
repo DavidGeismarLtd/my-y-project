@@ -3,11 +3,11 @@
 # Table name: access_histories
 #
 #  id                        :bigint           not null, primary key
-#  rationale                 :string
+#  rationale                 :string           not null
 #  status                    :string           not null
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
-#  account_id                :bigint
+#  account_id                :bigint           not null
 #  forced_revocation_link_id :bigint
 #  registration_id           :bigint           not null
 #  stripe_event_id           :bigint

@@ -3,7 +3,7 @@
 # Table name: quotes
 #
 #  id                   :bigint           not null, primary key
-#  billable_type        :string
+#  billable_type        :string           not null
 #  city                 :string
 #  company_name         :string
 #  country              :string
@@ -15,7 +15,7 @@
 #  line_1               :string
 #  line_2               :string
 #  number               :string
-#  phone                :string
+#  phone                :string           not null
 #  phone_number         :string
 #  postal_code          :string
 #  status               :string           default("draft")
@@ -28,9 +28,9 @@
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
 #  account_id           :bigint           not null
-#  billable_id          :bigint
+#  billable_id          :bigint           not null
 #  stripe_quote_id      :string
-#  user_id              :bigint
+#  user_id              :bigint           not null
 #
 # Indexes
 #

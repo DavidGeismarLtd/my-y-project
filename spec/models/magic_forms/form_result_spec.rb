@@ -4,14 +4,14 @@
 #
 #  id                   :bigint           not null, primary key
 #  current_step         :string
-#  data                 :jsonb
+#  data                 :jsonb            not null
 #  form_resultable_type :string
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
 #  account_id           :bigint           not null
 #  form_id              :bigint
 #  form_resultable_id   :bigint
-#  session_id           :string
+#  session_id           :string           not null
 #
 # Indexes
 #

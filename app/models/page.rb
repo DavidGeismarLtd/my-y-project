@@ -12,7 +12,7 @@
 #  seo_title        :text
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
-#  account_id       :bigint
+#  account_id       :bigint           not null
 #
 # Indexes
 #

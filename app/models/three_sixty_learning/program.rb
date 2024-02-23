@@ -13,7 +13,7 @@
 #  updated_at        :datetime         not null
 #  account_id        :bigint           not null
 #  author_id         :bigint
-#  lms_id            :string
+#  lms_id            :string           not null
 #
 # Indexes
 #

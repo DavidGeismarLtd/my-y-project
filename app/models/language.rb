@@ -3,8 +3,8 @@
 # Table name: languages
 #
 #  id         :bigint           not null, primary key
-#  code       :string
-#  name       :string
+#  code       :string           not null
+#  name       :string           not null
 #  slug       :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null

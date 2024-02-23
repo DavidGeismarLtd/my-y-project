@@ -4,11 +4,11 @@
 #
 #  id            :bigint           not null, primary key
 #  position      :integer
-#  step_type     :string
+#  step_type     :string           not null
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
 #  account_id    :bigint           not null
-#  step_id       :bigint
+#  step_id       :bigint           not null
 #  yunoo_path_id :bigint           not null
 #
 # Indexes

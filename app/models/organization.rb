@@ -14,13 +14,13 @@
 #  lifecycle                              :string           default("live")
 #  management_mode                        :string           default("buy")
 #  message                                :text
-#  name                                   :string
+#  name                                   :string           not null
 #  phone                                  :string
 #  stripe_data                            :jsonb
 #  tax_number                             :string
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
-#  account_id                             :bigint
+#  account_id                             :bigint           not null
 #  catalog_id                             :bigint
 #  organization_owner_id                  :bigint
 #  stripe_live_customer_id                :string

@@ -3,9 +3,9 @@
 # Table name: arguments_argumentables
 #
 #  id                :bigint           not null, primary key
-#  argumentable_type :string
+#  argumentable_type :string           not null
 #  argument_id       :bigint           not null
-#  argumentable_id   :bigint
+#  argumentable_id   :bigint           not null
 #
 # Indexes
 #

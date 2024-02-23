@@ -3,7 +3,7 @@
 # Table name: app_options
 #
 #  id             :bigint           not null, primary key
-#  name           :string
+#  name           :string           not null
 #  price_cents    :integer          default(0), not null
 #  price_currency :string           default("EUR"), not null
 #  created_at     :datetime         not null

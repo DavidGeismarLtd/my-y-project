@@ -3,12 +3,12 @@
 # Table name: line_items
 #
 #  id                 :bigint           not null, primary key
-#  line_itemable_type :string
-#  quantity           :integer
+#  line_itemable_type :string           not null
+#  quantity           :integer          not null
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
 #  account_id         :bigint           not null
-#  line_itemable_id   :bigint
+#  line_itemable_id   :bigint           not null
 #  product_id         :bigint           not null
 #
 # Indexes

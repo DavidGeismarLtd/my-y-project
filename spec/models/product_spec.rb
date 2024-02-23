@@ -32,7 +32,7 @@
 #  user_deactivation_period_in_days          :integer
 #  created_at                                :datetime         not null
 #  updated_at                                :datetime         not null
-#  account_id                                :bigint
+#  account_id                                :bigint           not null
 #  author_id                                 :bigint
 #  learning_item_id                          :integer
 #  stripe_live_price_id                      :string

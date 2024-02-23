@@ -32,7 +32,7 @@
 #  uid                          :string
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
-#  account_id                   :bigint
+#  account_id                   :bigint           not null
 #  invited_by_id                :bigint
 #  lms_id                       :string
 #  organization_id              :bigint

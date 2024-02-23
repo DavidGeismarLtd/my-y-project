@@ -3,8 +3,8 @@
 # Table name: rise_up_sessions_session_groups
 #
 #  id                       :bigint           not null, primary key
-#  rise_up_session_group_id :bigint
-#  rise_up_session_id       :bigint
+#  rise_up_session_group_id :bigint           not null
+#  rise_up_session_id       :bigint           not null
 #
 # Indexes
 #

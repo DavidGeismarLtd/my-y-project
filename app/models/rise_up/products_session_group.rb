@@ -3,9 +3,9 @@
 # Table name: rise_up_products_session_groups
 #
 #  id                       :bigint           not null, primary key
-#  account_id               :bigint
-#  product_id               :bigint
-#  rise_up_session_group_id :bigint
+#  account_id               :bigint           not null
+#  product_id               :bigint           not null
+#  rise_up_session_group_id :bigint           not null
 #
 # Indexes
 #

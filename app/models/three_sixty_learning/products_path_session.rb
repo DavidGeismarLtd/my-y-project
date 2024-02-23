@@ -5,9 +5,9 @@
 #  id              :bigint           not null, primary key
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
-#  account_id      :bigint
-#  path_session_id :bigint
-#  product_id      :bigint
+#  account_id      :bigint           not null
+#  path_session_id :bigint           not null
+#  product_id      :bigint           not null
 #
 # Indexes
 #

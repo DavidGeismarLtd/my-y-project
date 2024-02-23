@@ -6,10 +6,10 @@
 #  company_name       :string
 #  contact_kind       :string
 #  contact_level      :string
-#  email              :string
-#  first_name         :string
+#  email              :string           not null
+#  first_name         :string           not null
 #  kind               :string
-#  last_name          :string
+#  last_name          :string           not null
 #  learners_count     :string
 #  message            :string
 #  phone_number       :string
@@ -17,7 +17,7 @@
 #  themes_of_interest :text
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
-#  account_id         :bigint
+#  account_id         :bigint           not null
 #  product_id         :bigint
 #  user_id            :bigint
 #

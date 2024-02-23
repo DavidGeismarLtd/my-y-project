@@ -5,7 +5,7 @@
 # Table name: authors
 #
 #  id           :bigint           not null, primary key
-#  email        :string
+#  email        :string           not null
 #  first_name   :string
 #  last_name    :string
 #  lifecycle    :string           default("live")

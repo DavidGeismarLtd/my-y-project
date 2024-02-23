@@ -6,7 +6,7 @@
 #  stripe_data            :jsonb            not null
 #  created_at             :datetime
 #  updated_at             :datetime
-#  payment_transaction_id :bigint
+#  payment_transaction_id :bigint           not null
 #
 # Indexes
 #

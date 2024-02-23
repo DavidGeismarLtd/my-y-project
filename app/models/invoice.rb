@@ -3,7 +3,7 @@
 # Table name: invoices
 #
 #  id                                   :bigint           not null, primary key
-#  billable_type                        :string
+#  billable_type                        :string           not null
 #  currency                             :string
 #  from_city                            :string
 #  from_company_name                    :string
@@ -35,7 +35,7 @@
 #  created_at                           :datetime         not null
 #  updated_at                           :datetime         not null
 #  account_id                           :bigint           not null
-#  billable_id                          :bigint
+#  billable_id                          :bigint           not null
 #  payment_transaction_id               :bigint
 #  quote_id                             :bigint
 #  stripe_invoice_id                    :string

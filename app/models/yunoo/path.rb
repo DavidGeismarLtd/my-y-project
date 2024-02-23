@@ -3,7 +3,7 @@
 # Table name: yunoo_paths
 #
 #  id         :bigint           not null, primary key
-#  identifier :string
+#  identifier :string           not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null

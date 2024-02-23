@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -21,8 +21,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.string "status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "account_id"
-    t.string "rationale"
+    t.bigint "account_id", null: false
+    t.string "rationale", null: false
     t.bigint "forced_revocation_link_id"
     t.index ["account_id"], name: "index_access_histories_on_account_id"
     t.index ["forced_revocation_link_id"], name: "index_access_histories_on_forced_revocation_link_id"
@@ -125,7 +125,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "app_options", force: :cascade do |t|
-    t.string "name"
+    t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
@@ -166,7 +166,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
 
   create_table "application_fee_refunds", force: :cascade do |t|
     t.jsonb "stripe_data", default: "{}", null: false
-    t.bigint "payment_transaction_id"
+    t.bigint "payment_transaction_id", null: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.index ["payment_transaction_id"], name: "index_application_fee_refunds_on_payment_transaction_id"
@@ -183,8 +183,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
 
   create_table "arguments_argumentables", force: :cascade do |t|
     t.bigint "argument_id", null: false
-    t.string "argumentable_type"
-    t.bigint "argumentable_id"
+    t.string "argumentable_type", null: false
+    t.bigint "argumentable_id", null: false
     t.index ["argumentable_type", "argumentable_id"], name: "index_arguments_programs_on_argumentable"
   end
 
@@ -193,7 +193,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.string "last_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "email"
+    t.string "email", null: false
     t.bigint "account_id", null: false
     t.string "twitter_url"
     t.string "linkedin_url"
@@ -317,10 +317,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "editable_fields", force: :cascade do |t|
-    t.string "label"
-    t.string "kind"
+    t.string "label", null: false
+    t.string "kind", null: false
     t.text "value"
-    t.bigint "page_id"
+    t.bigint "page_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
@@ -481,8 +481,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
-    t.string "billable_type"
-    t.bigint "billable_id"
+    t.string "billable_type", null: false
+    t.bigint "billable_id", null: false
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
@@ -491,8 +491,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "languages", force: :cascade do |t|
-    t.string "code"
-    t.string "name"
+    t.string "code", null: false
+    t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "slug"
@@ -535,11 +535,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   create_table "line_items", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
-    t.integer "quantity"
+    t.integer "quantity", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "line_itemable_type"
-    t.bigint "line_itemable_id"
+    t.string "line_itemable_type", null: false
+    t.bigint "line_itemable_id", null: false
     t.index ["account_id"], name: "index_line_items_on_account_id"
     t.index ["line_itemable_type", "line_itemable_id"], name: "index_line_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
@@ -548,10 +548,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   create_table "magic_forms_form_results", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "form_id"
-    t.jsonb "data", default: {}
+    t.jsonb "data", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "session_id"
+    t.string "session_id", null: false
     t.string "current_step"
     t.string "form_resultable_type"
     t.bigint "form_resultable_id"
@@ -563,7 +563,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
 
   create_table "magic_forms_forms", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "name"
+    t.string "name", null: false
     t.jsonb "config"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -675,7 +675,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   create_table "moodle_groups", force: :cascade do |t|
     t.string "lms_id"
     t.string "lms_name"
-    t.jsonb "lms_data"
+    t.jsonb "lms_data", null: false
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -687,7 +687,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   create_table "moodle_modules", force: :cascade do |t|
     t.string "lms_id"
     t.string "lms_name"
-    t.jsonb "lms_data"
+    t.jsonb "lms_data", null: false
     t.bigint "account_id", null: false
     t.integer "duration_in_minutes", default: 0
     t.integer "position"
@@ -703,7 +703,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   create_table "moodle_sections", force: :cascade do |t|
     t.string "lms_id"
     t.string "lms_name"
-    t.jsonb "lms_data"
+    t.jsonb "lms_data", null: false
     t.bigint "account_id", null: false
     t.integer "position"
     t.bigint "course_id", null: false
@@ -730,14 +730,14 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
 
   create_table "organization_credits", force: :cascade do |t|
     t.bigint "user_id"
-    t.bigint "organization_id"
+    t.bigint "organization_id", null: false
     t.bigint "payment_transaction_id"
     t.bigint "product_id"
     t.string "status", default: "valid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "used_at", precision: nil
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.bigint "subscription_id"
     t.bigint "cancelation_event_id"
     t.datetime "canceled_at"
@@ -758,9 +758,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "organizations", force: :cascade do |t|
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.bigint "organization_owner_id"
-    t.string "name"
+    t.string "name", null: false
     t.string "learners_count"
     t.string "phone"
     t.text "message"
@@ -786,8 +786,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "organizations_users", force: :cascade do |t|
-    t.bigint "organization_id"
-    t.bigint "user_id"
+    t.bigint "organization_id", null: false
+    t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["organization_id", "user_id"], name: "index_organizations_users_on_organization_id_and_user_id", unique: true
@@ -801,7 +801,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.string "kind"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.text "meta_description"
     t.text "og_description"
     t.text "seo_title"
@@ -874,7 +874,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.integer "learning_item_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.integer "default_price_with_tax_cents", default: 0
     t.integer "user_deactivation_period_in_days"
     t.string "acquisition_mode", default: "payment"
@@ -941,16 +941,16 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.datetime "updated_at", null: false
     t.jsonb "stripe_data", default: {}
     t.string "status", default: "draft"
-    t.bigint "user_id"
+    t.bigint "user_id", null: false
     t.string "city"
     t.string "country"
     t.string "line_1"
     t.string "line_2"
-    t.string "phone"
+    t.string "phone", null: false
     t.string "postal_code"
     t.string "tax_number"
-    t.string "billable_type"
-    t.bigint "billable_id"
+    t.string "billable_type", null: false
+    t.bigint "billable_id", null: false
     t.string "number"
     t.datetime "expires_at"
     t.integer "total_cents"
@@ -1095,9 +1095,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "rise_up_products_session_groups", force: :cascade do |t|
-    t.bigint "account_id"
-    t.bigint "product_id"
-    t.bigint "rise_up_session_group_id"
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "rise_up_session_group_id", null: false
     t.index ["account_id"], name: "index_rise_up_products_session_groups_on_account_id"
     t.index ["product_id"], name: "index_rise_up_products_session_groups_on_product_id"
     t.index ["rise_up_session_group_id"], name: "index_table_rise_up_products_session_groups_on_session_group_id"
@@ -1153,8 +1153,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "rise_up_sessions_session_groups", force: :cascade do |t|
-    t.bigint "rise_up_session_group_id"
-    t.bigint "rise_up_session_id"
+    t.bigint "rise_up_session_group_id", null: false
+    t.bigint "rise_up_session_id", null: false
     t.index ["rise_up_session_group_id", "rise_up_session_id"], name: "index_ru_sessions_sess_groups_on_sess_group_id_and_sess_id", unique: true
     t.index ["rise_up_session_group_id"], name: "index_rise_up_sessions_session_groups_on_session_group_id"
     t.index ["rise_up_session_id"], name: "index_rise_up_sessions_session_groups_on_rise_up_session_id"
@@ -1240,14 +1240,14 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.jsonb "stripe_data", default: "{}", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id"
+    t.bigint "user_id", null: false
     t.datetime "current_period_start"
     t.datetime "current_period_end"
     t.datetime "canceled_at"
     t.datetime "cancel_at"
     t.datetime "start_date"
     t.string "status"
-    t.bigint "payment_transaction_id"
+    t.bigint "payment_transaction_id", null: false
     t.index ["account_id"], name: "index_subscriptions_on_account_id"
     t.index ["payment_transaction_id"], name: "index_subscriptions_on_payment_transaction_id"
     t.index ["stripe_id"], name: "index_subscriptions_on_stripe_id", unique: true
@@ -1289,7 +1289,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.datetime "updated_at", null: false
     t.integer "position"
     t.string "preview_video_url"
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.boolean "visible", default: true, null: false
     t.index ["account_id"], name: "index_360_courses_programs_on_account_id"
     t.index ["course_id", "program_id"], name: "index_courses_programs_on_course_id_and_program_id", unique: true
@@ -1335,7 +1335,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   create_table "three_sixty_learning_path_sessions", force: :cascade do |t|
     t.bigint "path_id"
     t.bigint "account_id", null: false
-    t.string "lms_id"
+    t.string "lms_id", null: false
     t.string "lms_name"
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "start_date", precision: nil
@@ -1366,9 +1366,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "three_sixty_learning_products_path_sessions", force: :cascade do |t|
-    t.bigint "product_id"
-    t.bigint "path_session_id"
-    t.bigint "account_id"
+    t.bigint "product_id", null: false
+    t.bigint "path_session_id", null: false
+    t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_three_sixty_learning_products_path_sessions_on_account_id"
@@ -1377,9 +1377,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "three_sixty_learning_products_sessions", force: :cascade do |t|
-    t.bigint "product_id"
-    t.bigint "session_id"
-    t.bigint "account_id"
+    t.bigint "product_id", null: false
+    t.bigint "session_id", null: false
+    t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_three_sixty_learning_products_sessions_on_account_id"
@@ -1395,7 +1395,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_name"
-    t.string "lms_id"
+    t.string "lms_id", null: false
     t.string "lifecycle", default: "live"
     t.index ["account_id"], name: "index_three_sixty_learning_programs_on_account_id"
     t.index ["author_id"], name: "index_three_sixty_learning_programs_on_author_id"
@@ -1411,7 +1411,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.bigint "account_id", null: false
     t.boolean "fully_booked", default: false, null: false
     t.integer "available_seats_count"
-    t.string "lms_id"
+    t.string "lms_id", null: false
     t.datetime "start_date", precision: nil
     t.datetime "end_date", precision: nil
     t.string "lms_name"
@@ -1438,15 +1438,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "tickets", force: :cascade do |t|
-    t.string "first_name"
-    t.string "last_name"
-    t.string "email"
+    t.string "first_name", null: false
+    t.string "last_name", null: false
+    t.string "email", null: false
     t.string "message"
     t.string "status", default: "to_do"
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.string "company_name"
     t.string "learners_count"
     t.text "themes_of_interest"
@@ -1461,8 +1461,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
   end
 
   create_table "training_budget_transactions", force: :cascade do |t|
-    t.bigint "account_id"
-    t.bigint "organization_id"
+    t.bigint "account_id", null: false
+    t.bigint "organization_id", null: false
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
     t.string "total_currency", default: "EUR", null: false
@@ -1491,7 +1491,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.string "invited_by_type"
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.string "lms_creation_status"
     t.string "lms_email"
     t.string "provider"
@@ -1521,7 +1521,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "identifier"
+    t.string "identifier", null: false
     t.integer "duration_in_minutes"
     t.index ["account_id"], name: "index_yunoo_courses_on_account_id"
     t.index ["identifier", "account_id"], name: "index_courses_on_identifier_and_account_id", unique: true
@@ -1531,7 +1531,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "identifier"
+    t.string "identifier", null: false
     t.index ["account_id"], name: "index_yunoo_paths_on_account_id"
     t.index ["identifier", "account_id"], name: "index_paths_on_identifier_and_account_id", unique: true
   end
@@ -1540,8 +1540,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_22_235631) do
     t.bigint "account_id", null: false
     t.integer "position"
     t.bigint "yunoo_path_id", null: false
-    t.string "step_type"
-    t.bigint "step_id"
+    t.string "step_type", null: false
+    t.bigint "step_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_yunoo_paths_steps_on_account_id"

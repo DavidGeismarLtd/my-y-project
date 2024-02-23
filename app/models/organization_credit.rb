@@ -13,10 +13,10 @@
 #  used_at                              :datetime
 #  created_at                           :datetime         not null
 #  updated_at                           :datetime         not null
-#  account_id                           :bigint
+#  account_id                           :bigint           not null
 #  cancelation_event_id                 :bigint
 #  invoice_id                           :bigint
-#  organization_id                      :bigint
+#  organization_id                      :bigint           not null
 #  payment_transaction_id               :bigint
 #  product_id                           :bigint
 #  subscription_id                      :bigint

@@ -3,13 +3,13 @@
 # Table name: editable_fields
 #
 #  id         :bigint           not null, primary key
-#  kind       :string
-#  label      :string
+#  kind       :string           not null
+#  label      :string           not null
 #  value      :text
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
-#  page_id    :bigint
+#  page_id    :bigint           not null
 #
 # Indexes
 #
