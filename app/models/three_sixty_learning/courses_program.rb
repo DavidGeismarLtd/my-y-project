@@ -21,6 +21,7 @@
 #
 # Foreign Keys
 #
+#  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (course_id => three_sixty_learning_courses.id)
 #  fk_rails_...  (program_id => three_sixty_learning_programs.id)
 #

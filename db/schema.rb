@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
+ActiveRecord::Schema[7.0].define(version: 2024_02_23_001050) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1651,6 +1651,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
   add_foreign_key "rise_up_groups", "accounts"
   add_foreign_key "rise_up_modules", "accounts"
   add_foreign_key "rise_up_modules", "rise_up_trainings"
+  add_foreign_key "rise_up_products_session_groups", "accounts"
+  add_foreign_key "rise_up_products_session_groups", "products"
+  add_foreign_key "rise_up_products_session_groups", "rise_up_session_groups"
   add_foreign_key "rise_up_products_sessions", "accounts"
   add_foreign_key "rise_up_products_sessions", "products"
   add_foreign_key "rise_up_products_sessions", "rise_up_sessions"
@@ -1658,6 +1661,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
   add_foreign_key "rise_up_session_groups", "rise_up_trainings"
   add_foreign_key "rise_up_sessions", "accounts"
   add_foreign_key "rise_up_sessions", "rise_up_trainings"
+  add_foreign_key "rise_up_sessions_session_groups", "rise_up_session_groups"
+  add_foreign_key "rise_up_sessions_session_groups", "rise_up_sessions"
   add_foreign_key "rise_up_training_paths", "accounts"
   add_foreign_key "rise_up_trainings", "accounts"
   add_foreign_key "shops", "accounts"
@@ -1670,6 +1675,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
   add_foreign_key "subscriptions", "payment_transactions"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
+  add_foreign_key "three_sixty_learning_courses_programs", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_group_items", "accounts"
@@ -1678,6 +1684,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
+  add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_products_path_sessions", "products"
+  add_foreign_key "three_sixty_learning_products_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_products_sessions", "products"
+  add_foreign_key "three_sixty_learning_products_sessions", "three_sixty_learning_sessions", column: "session_id"
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
@@ -1686,6 +1697,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_02_23_000252) do
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
+  add_foreign_key "training_budget_transactions", "accounts"
+  add_foreign_key "training_budget_transactions", "payment_transactions"
   add_foreign_key "yunoo_courses", "accounts"
   add_foreign_key "yunoo_paths", "accounts"
   add_foreign_key "yunoo_paths_steps", "accounts"

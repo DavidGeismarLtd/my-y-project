@@ -15,6 +15,11 @@
 #  index_training_budget_transactions_on_organization_id         (organization_id)
 #  index_training_budget_transactions_on_payment_transaction_id  (payment_transaction_id)
 #
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (payment_transaction_id => payment_transactions.id)
+#
 class TrainingBudgetTransaction < ApplicationRecord
   include Tenantable
   monetize :total_cents

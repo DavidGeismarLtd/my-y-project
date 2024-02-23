@@ -15,6 +15,11 @@
 #  index_three_sixty_learning_products_path_sessions_on_account_id  (account_id)
 #  index_three_sixty_learning_products_path_sessions_on_product_id  (product_id)
 #
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (product_id => products.id)
+#
 module ThreeSixtyLearning
   class ProductsPathSession < ApplicationRecord
     include Tenantable

@@ -12,6 +12,11 @@
 #  index_rise_up_sessions_session_groups_on_session_group_id    (rise_up_session_group_id)
 #  index_ru_sessions_sess_groups_on_sess_group_id_and_sess_id   (rise_up_session_group_id,rise_up_session_id) UNIQUE
 #
+# Foreign Keys
+#
+#  fk_rails_...  (rise_up_session_group_id => rise_up_session_groups.id)
+#  fk_rails_...  (rise_up_session_id => rise_up_sessions.id)
+#
 module RiseUp
   class SessionsSessionGroup < ApplicationRecord
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'

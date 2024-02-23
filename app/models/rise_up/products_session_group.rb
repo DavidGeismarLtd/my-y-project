@@ -13,6 +13,12 @@
 #  index_rise_up_products_session_groups_on_product_id              (product_id)
 #  index_table_rise_up_products_session_groups_on_session_group_id  (rise_up_session_group_id)
 #
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (product_id => products.id)
+#  fk_rails_...  (rise_up_session_group_id => rise_up_session_groups.id)
+#
 module RiseUp
   class ProductsSessionGroup < ApplicationRecord
     include Tenantable
