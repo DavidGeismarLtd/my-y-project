@@ -34,6 +34,7 @@ module ThreeSixtyLearning
 
     default_scope { order(position: :asc) }
 
+    # ...
     self.skip_uniqueness_validation = true
 
     def self.upsert_from_360(lms_step, path, account_id, index)
