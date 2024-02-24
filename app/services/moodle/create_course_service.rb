@@ -8,11 +8,13 @@ module Moodle
     end
 
     def call
-      course = ::Moodle::Course.upsert_from_moodle(moodle_course, account)
-      create_course_skills(course) if account.moodle_competencies_activated
-      create_course_categories(course)
-      create_course_sections(course)
-      create_authors(course)
+      ActiveRecord::Base.transaction do
+        course = ::Moodle::Course.upsert_from_moodle(moodle_course, account)
+        create_course_skills(course) if account.moodle_competencies_activated
+        create_course_categories(course)
+        create_course_sections(course)
+        create_authors(course)
+      end
     end
 
     def create_authors(course)
