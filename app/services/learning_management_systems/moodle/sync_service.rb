@@ -15,6 +15,8 @@ module LearningManagementSystems
       end
 
       class MoodleSynchronizer
+        attr_accessor :account
+
         def initialize(account)
           # model is the account
           self.account = account
