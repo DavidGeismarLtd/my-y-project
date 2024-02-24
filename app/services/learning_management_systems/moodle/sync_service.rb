@@ -26,7 +26,7 @@ module LearningManagementSystems
         # tool_tenant_allocate_user
         def synchronize!
           account.lms_client.courses.index.each do |moodle_course|
-            Moodle::UpsertCourseJob.call(moodle_course, account.id)
+            ::Moodle::UpsertCourseJob.call(moodle_course, account.id)
           end
 
           create_tenants if account.sync_moodle_tenant
