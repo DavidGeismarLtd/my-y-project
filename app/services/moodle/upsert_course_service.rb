@@ -1,9 +1,9 @@
 module Moodle
   class UpsertCourseService < ApplicationService
-    attr_accessor :course, :account
+    attr_accessor :moodle_course, :account
 
-    def initialize(course, account)
-      self.course = course
+    def initialize(moodle_course, account)
+      self.moodle_course = moodle_course
       self.account = account
     end
 
