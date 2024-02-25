@@ -39,7 +39,7 @@ module Moodle
       author = Author.find_or_initialize_by(email: moodle_user['email'], lms_id: moodle_user['id'],
                                             account:)
       update_author_attributes(author, moodle_user)
-      attach_avatar_if_changed(author, moodle_user['profileimageurl'])
+      # attach_avatar_if_changed(author, moodle_user['profileimageurl'])
       author.save(validate: false)
       associate_author_with_course(author, course)
     end
