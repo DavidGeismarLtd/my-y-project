@@ -49,8 +49,8 @@ class AccountsController < ApplicationController
                   DemoAccountCreationService.call(
                     subdomain:,
                     account_owner_email: 'davidgeismar@yunoo.io',
-                    default_language_code: params['default_language_code'] || 'fr',
-                    default_currency_code: params['default_currency_code'] || 'EUR',
+                    default_language_code: determine_default_language_code,
+                    default_currency_code: determine_default_currency,
                     with_lms_sync: params['with_lms_sync'] || true,
                     lms_type: params['lms_type'] || 'three_sixty_learning',
                     with_maglev: params['with_maglev'] || false,
@@ -82,6 +82,48 @@ class AccountsController < ApplicationController
       else
         render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
       end
+    end
+  end
+
+  def determine_default_language_code
+    if params['default_language_code'].present?
+      params['default_language_code']
+    elsif params['country']
+      case params['country']
+      when 'United Kingdom', 'Ireland', 'Australia', 'New Zealand', 'Canada', 'United States'
+        'en'
+      when 'France', 'Belgium', 'Switzerland', 'Canada'
+        'fr'
+      end
+    else
+      'fr'
+    end
+  end
+
+  def determine_default_currency
+    if params['default_currency_code'].present?
+      params['default_currency_code']
+    elsif params['country']
+      case params['country']
+      when 'United Kingdom', 'Ireland'
+        'GBP'
+      when 'Australia'
+        'AUD'
+      when 'New Zealand'
+        'NZD'
+      when 'Canada'
+        'CAD'
+      when 'United States'
+        'USD'
+      when 'France'
+        'EUR'
+      when 'Belgium'
+        'EUR'
+      when 'Switzerland'
+        'CHF'
+      end
+    else
+      'EUR'
     end
   end
 
