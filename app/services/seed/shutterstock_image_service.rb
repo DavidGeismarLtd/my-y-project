@@ -15,6 +15,7 @@ module Seed
       end
 
       result
+    rescue RestClient::TooManyRequests => e
     end
 
     private

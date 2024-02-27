@@ -341,6 +341,9 @@ module Seed
           topic: industry
         )
       end
+
+      return unless image_cover_url
+
       downloaded_image = URI.open(image_cover_url)
       product.send(:image_cover).attach(
         io: downloaded_image,

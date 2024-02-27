@@ -74,6 +74,8 @@ module Seed
           topic: industry
         )
       end
+      return if image_cover_url.blank?
+
       downloaded_image = URI.open(image_cover_url)
       instance.send(image_method).attach(
         io: downloaded_image,
