@@ -239,6 +239,8 @@ class DemoAccountCreationService < AccountCreationService
 
   def context_from_clearbit
     @clearbit_context ||= clearbit_company_informations['description']
+  rescue NoMethodError
+    'An educational company providing training and courses'
   end
 
   def clearbit_company_informations
