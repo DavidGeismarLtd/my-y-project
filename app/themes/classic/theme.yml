@@ -318,6 +318,8 @@ presets:
           subtitle: "{{ legacy_pages.catalogue.subtitle }}"
           display_filters: "{{ legacy_global_config.show_filters_on_homepage }}"
           with_text: true
+          header_gradient_start: "{{ legacy_app_style.background_gradient_start }}"
+          header_gradient_end: "{{ legacy_app_style.background_gradient_end }}"
         blocks: []
       - type: 'footer_01'
         settings: &shared_footer_settings
