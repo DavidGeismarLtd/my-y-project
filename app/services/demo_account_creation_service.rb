@@ -61,6 +61,7 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def call
+    DemoAccountMailer.with(subdomain:).new_demo_account_creation_started.deliver_later
     start_time = Time.now
     ActiveRecord::Base.transaction do
       # HACK: to prevent account creation to fail because of clearbit

@@ -9,6 +9,15 @@ class DemoAccountMailer < ApplicationMailer
     )
   end
 
+  def new_demo_account_creation_started
+    @subdomain = params[:subdomain]
+    mail(
+      from: 'noreply@yunoo.io',
+      to: 'davidgeismar@yunoo.io',
+      subject: 'New demo attempt creation started'
+    )
+  end
+
   def new_demo_account_created
     @account = params[:account]
 
