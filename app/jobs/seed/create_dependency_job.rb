@@ -1,6 +1,7 @@
 module Seed
   class CreateDependencyJob < ApplicationJob
     queue_as :default
+    sidekiq_options retry: 3 # Only 3 retries
 
     after_perform do |job|
       # Decrement the counter when a subjob finishes
