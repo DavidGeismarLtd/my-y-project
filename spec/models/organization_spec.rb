@@ -5,9 +5,7 @@
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE), not null
 #  allow_quote_requests                   :boolean          default(FALSE), not null
-#  collaborators_custom_fields            :jsonb
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE), not null
-#  custom_fields                          :jsonb
 #  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE), not null
 #  learners_count                         :string
@@ -21,7 +19,6 @@
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint           not null
-#  catalog_id                             :bigint
 #  organization_owner_id                  :bigint
 #  stripe_live_customer_id                :string
 #  stripe_test_customer_id                :string
@@ -29,12 +26,7 @@
 # Indexes
 #
 #  index_organizations_on_account_id             (account_id)
-#  index_organizations_on_catalog                (catalog_id)
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
-#
-# Foreign Keys
-#
-#  fk_rails_...  (catalog_id => catalogs.id)
 #
 require 'rails_helper'
 

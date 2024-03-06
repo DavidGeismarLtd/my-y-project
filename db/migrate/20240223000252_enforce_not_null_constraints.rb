@@ -77,7 +77,7 @@ class EnforceNotNullConstraints < ActiveRecord::Migration[7.0]
     change_column_null :invoices, :billable_type, false
 
     # EditableField
-    change_column_null :editable_fields, :page_id, false
+    # change_column_null :editable_fields, :page_id, false
     change_column_null :editable_fields, :label, false
     change_column_null :editable_fields, :kind, false
 

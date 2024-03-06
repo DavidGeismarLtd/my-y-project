@@ -30,6 +30,7 @@
 #  stripe_product_description                :string
 #  stripe_product_name                       :string
 #  user_deactivation_period_in_days          :integer
+#  wizard_creation_status                    :string
 #  created_at                                :datetime         not null
 #  updated_at                                :datetime         not null
 #  account_id                                :bigint           not null

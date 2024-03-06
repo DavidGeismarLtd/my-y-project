@@ -22,6 +22,8 @@ module LearningManagementSystems
       def call
         last_lms_sync_date = Time.now
         REMOTE_RESOURCES.each do |resource|
+          next if resource == 'rise_up/session_group' && !account.rise_up_session_groups_enabled
+
           puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
           RiseUpSynchronizer.new(account, resource).synchronize!
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"

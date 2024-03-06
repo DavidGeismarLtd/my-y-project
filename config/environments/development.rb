@@ -13,6 +13,7 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "classilio.lvh.me:3000"
+  config.hosts << "lumischool.lvh.me:3000"
   config.hosts << "aftrali.lvh.me:3000"
   config.hosts << "axa.lvh.me:3000"
   config.hosts << "moocit.lvh.me:3000"
