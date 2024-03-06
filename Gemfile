@@ -25,7 +25,7 @@ gem 'httparty', "~> 0.20.0"
 gem 'sidekiq', "~> 7.0.2"
 gem 'administrate_exportable', "~> 0.6.1"
 gem 'eu_central_bank'
-gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master', ref: '4dd06952376fea29'
+gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master'
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master', ref: '54729ab'
 gem 'jwt', "~> 2.5.0"
 gem 'sentry-rails', "~> 5.7.0"
