@@ -14,7 +14,7 @@ class QuotesController < ApplicationController
   end
 
   def identify_user_path
-    return select_account_path({ checkout_type: 'quote' }) if current_tenant.has_enterprise_features
+    return new_organization_path({ checkout_type: 'quote' }) if current_tenant.has_enterprise_features
 
     new_user_registration_path({ checkout_type: 'quote' })
   end
