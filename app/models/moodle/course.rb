@@ -4,6 +4,7 @@
 #
 #  id                    :bigint           not null, primary key
 #  available_seats_count :integer
+#  display_in_catalog    :boolean          default(TRUE)
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE), not null
 #  lifecycle             :string           default("live")
@@ -37,6 +38,7 @@ module Moodle
     # lms_data accessors
     has_many :authors_authorables, as: :authorable, dependent: :destroy, class_name: 'AuthorsAuthorable'
     has_many :authors, through: :authors_authorables, source: :author
+    has_one_attached :image_cover, dependent: :detach
     friendly_id :lms_name, use: :scoped, scope: :account_id
 
     # associations
@@ -72,7 +74,12 @@ module Moodle
       Product::DEFAULT_IMG_COVER
     end
 
-    def image_cover_url_with_fallbacks(_options = {})
+    def image_cover_url_with_fallbacks(options = {})
+      if image_cover.attached?
+        return ActionController::Base.helpers.cl_image_path(image_cover.key,
+                                                            options.merge!(secure: true))
+      end
+
       Product::DEFAULT_IMG_COVER
     end
 
@@ -89,6 +96,11 @@ module Moodle
 
       # Return the value of the custom field, or nil if the custom field does not exist
       custom_field ? custom_field['value'] : nil
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end

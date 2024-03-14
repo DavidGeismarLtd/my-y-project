@@ -11,7 +11,9 @@ module Moodle
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
       id: Field::Number,
-      yunoo_title: Field::Mobility::String.with_options(searchable: false)
+      lms_name: Field::String,
+      image_cover: Field::ActiveStorage,
+      display_in_catalog: Field::Boolean
     }.freeze
 
     # COLLECTION_ATTRIBUTES
@@ -20,20 +22,25 @@ module Moodle
     # By default, it's limited to four items to reduce clutter on index pages.
     # Feel free to add, remove, or rearrange items.
     COLLECTION_ATTRIBUTES = %i[
-      yunoo_title
+      lms_name
+      image_cover
+      display_in_catalog
     ].freeze
 
     # SHOW_PAGE_ATTRIBUTES
     # an array of attributes that will be displayed on the model's show page.
     SHOW_PAGE_ATTRIBUTES = %i[
-      yunoo_title
+      lms_name
+      image_cover
+      display_in_catalog
     ].freeze
 
     # FORM_ATTRIBUTES
     # an array of attributes that will be displayed
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
-      yunoo_title
+      image_cover
+      display_in_catalog
     ].freeze
 
     # COLLECTION_FILTERS
@@ -52,7 +59,7 @@ module Moodle
     # across all pages of the admin dashboard.
     #
     def display_resource(course)
-      "Moodle course: #{course.lms_data['displayname']}"
+      "Moodle course: #{course.lms_name}"
     end
   end
 end

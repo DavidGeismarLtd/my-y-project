@@ -549,6 +549,10 @@ fr:
       content: Réponse
     collaborator:
       email: Email
+    moodle/course:
+      lms_name: Titre LMS
+      image_cover: Image de couverture
+      display_in_catalog: Afficher dans le catalogue
     yunoo/path:
       identifier: Identifiant
       skills: Compétences

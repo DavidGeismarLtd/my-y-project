@@ -1,4 +1,5 @@
 <%# cache([moodle_course.account, moodle_course, I18n.locale]) do %>
+<% if moodle_course.display_in_catalog %>
   <%= link_to(
       main_app.moodle_course_path(locale: I18n.locale, course),
       class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
@@ -23,4 +24,4 @@
         </div>
       </div>
   <% end %>
-<%# end %>
+<% end %>

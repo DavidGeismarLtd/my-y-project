@@ -33,6 +33,9 @@ namespace :admin do
     resources :group_items, except: :index
     resources :groups, except: [:create, :new, :destroy]
   end
+  namespace :moodle do
+    resources :courses, except: [:create, :new, :destroy]
+  end
   namespace :three_sixty_learning do
     resources :programs, except: [:create, :new, :destroy] do
       delete :image_cover, on: :member, action: :destroy_image_cover
