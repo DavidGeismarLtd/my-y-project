@@ -54,6 +54,7 @@ module LearningManagementSystems
     end
 
     def create_registration!
+      binding.pry
       registration.save!
       if registration.is_for_a_fully_booked_learning_item?
         raise FullyBookedLearningItemError.new(
@@ -62,6 +63,17 @@ module LearningManagementSystems
       end
       update_organization_credit if valid_organization_credit
       registration.grant_access!(stripe_event: payment_transaction&.stripe_event, rationale:)
+      broadcast_registration_for_payment_transaction if registration.payment_transaction
+    end
+
+    def broadcast_registration_for_payment_transaction
+      binding.pry
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "registration_for_payment_transaction_#{payment_transaction.id}",
+        target: "registration_for_payment_transaction_#{payment_transaction.id}",
+        partial: 'static_pages/link_to_learning_item',
+        locals: { registration: }
+      )
     end
 
     def send_registration_failure_email(error)
