@@ -54,7 +54,6 @@ module LearningManagementSystems
     end
 
     def create_registration!
-      binding.pry
       registration.save!
       if registration.is_for_a_fully_booked_learning_item?
         raise FullyBookedLearningItemError.new(
@@ -67,7 +66,6 @@ module LearningManagementSystems
     end
 
     def broadcast_registration_for_payment_transaction
-      binding.pry
       Turbo::StreamsChannel.broadcast_replace_to(
         "registration_for_payment_transaction_#{payment_transaction.id}",
         target: "registration_for_payment_transaction_#{payment_transaction.id}",

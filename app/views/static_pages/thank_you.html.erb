@@ -24,9 +24,9 @@
         </div>
       </div>
     </div>
-    <% if current_user&.customer? && current_user&.registrations&.any? && current_tenant.has_lms? %>
+    <% if current_user&.customer? && current_tenant.has_lms? %>
       <%= turbo_frame_tag "registration_created_#{@payment_transaction.id}" do %>
-        <%= render "link_to_learning_item", registration: @accessible_learning_item %>
+        <%= render "link_to_learning_item", registration: @accessible_learning_item&.registration %>
       <% end %>
     <% end %>
 
