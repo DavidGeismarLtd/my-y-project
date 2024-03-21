@@ -602,6 +602,27 @@ No impact
 ## Collaborators
 No impact
 
+## Moodle functions
+
+core_course_create_courses
+core_course_get_categories
+core_course_get_contents
+core_course_get_courses
+core_enrol_get_enrolled_users	
+core_group_add_group_members
+core_group_get_groups
+core_user_create_users
+core_user_get_users
+enrol_manual_enrol_users
+
+<!-- if moodle workplace -->
+tool_tenant_get_tenants
+tool_tenant_suspend_users
+tool_tenant_unsuspend_users
+tool_tenant_delete_users
+tool_tenant_allocate_users
+<!-- if competencies activated -->
+core_competency_list_course_competencies
 
 
 

@@ -14,10 +14,14 @@
       <div class="text-center px-8 py-4">
         <h3 class="text-2xl lg:text-3xl font-bold leading-none mb-6 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
         <div class='text-red-800'>
-          <% if current_tenant.lms_type %>
+          <% if current_tenant.lms_type_no_lms? %>
             <%= I18n.t("views.thank_you.no_lms") %>
           <% elsif current_user&.customer? %>
-            <%= I18n.t("views.thank_you.about_training", account_name: current_tenant.name.capitalize) %>
+            <% if @accessible_learning_item %>
+              <%= I18n.t("views.thank_you.about_training.access_training_button", account_name: current_tenant.name.capitalize) %>
+            <% else %>
+              <%= I18n.t("views.thank_you.about_training.no_access_training_button", account_name: current_tenant.name.capitalize) %>
+            <% end %>
           <% elsif current_user&.organization_owner? %>
             <%= I18n.t("views.thank_you.about_enterprise_training") %>
           <% end %>

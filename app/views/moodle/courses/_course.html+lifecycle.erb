@@ -31,7 +31,7 @@
       <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
         <!--TITLE-->
         <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
-          <%= course.displayname&.truncate(69) %>
+          <%= raw course.displayname&.truncate(69) %>
         </h2>
 
         <!-- description -->

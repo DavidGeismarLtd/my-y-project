@@ -1386,8 +1386,9 @@ en:
       cta: Access course
       important_informations: Important
       enterprise_space: Access Dashboard
-      about_training: You will follow your course on our e-learning platform. You can connect to your e-learning space by using your login and password that were sent to you by email, or
-        directly by clicking on the button "My trainings" on your navigation panel.
+      about_training:
+        access_training_button: Your training is available in your training space. You can access it directly by clicking on the button below. You will also receive an email with your access credentials.
+        no_access_training_button: Your training is available in your training space. You will receive an email with your access credentials.
       support: Support
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
     cart:
