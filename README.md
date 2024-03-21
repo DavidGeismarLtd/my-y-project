@@ -604,7 +604,6 @@ No impact
 
 ## Moodle functions
 
-core_competency_list_course_competencies
 core_course_create_courses
 core_course_get_categories
 core_course_get_contents
@@ -615,6 +614,15 @@ core_group_get_groups
 core_user_create_users
 core_user_get_users
 enrol_manual_enrol_users
+
+<!-- if moodle workplace -->
+tool_tenant_get_tenants
+tool_tenant_suspend_users
+tool_tenant_unsuspend_users
+tool_tenant_delete_users
+tool_tenant_allocate_users
+<!-- if competencies activated -->
+core_competency_list_course_competencies
 
 
 
