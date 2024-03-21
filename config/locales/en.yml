@@ -1570,6 +1570,7 @@ en:
         access_course:
           cta_text: Access course
           confirm_redirection: You are about to be redirected to our elearning platform.
+          wait: Please wait... your registration is being processed. If the access button does not appear. Please check your mailbox to access your training space.
         session_selectable_cta: PICK A SESSION
         callback_cta: Request details
         description: In summary

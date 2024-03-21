@@ -12,7 +12,11 @@
       )%>
 <% else %>
    <div class="flex flex-col items-center justify-center">
-    <div class="mb-3"> Veuillez patienter... votre inscription est en cours de traitement</div>
+    <div class="mb-3"> 
+      <p>
+         <%= I18n.t("views.products.show.access_course.wait") %>
+      </p>
+    </div>
     <div>
       <i class="fas fa-spinner fa-spin text-6xl"></i>
     </div>
