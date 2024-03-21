@@ -25,7 +25,6 @@
 #  billing_details_send_invoice_after_checkout :boolean          default(FALSE), not null
 #  billing_details_tax_number                  :string
 #  billing_details_zip_code                    :string
-#  default_credit_unit_price_cents             :integer
 #  email_recipient                             :string
 #  enable_search                               :boolean          default(FALSE), not null
 #  enable_sign_ups                             :boolean          default(TRUE), not null

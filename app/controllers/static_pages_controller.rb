@@ -27,7 +27,8 @@ class StaticPagesController < ApplicationController
     end
     if params[:checkout_session_id]
       @payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
-      @accessible_learning_item = @payment_transaction&.registrations&.last&.learning_item if @payment_transaction
+      @registration = @payment_transaction&.registrations&.last
+      @accessible_learning_item = @registration&.learning_item if @payment_transaction
     end
     empty_cart
   end

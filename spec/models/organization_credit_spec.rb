@@ -6,6 +6,7 @@
 #  absolute_expiration_date             :date
 #  canceled_at                          :datetime
 #  expired_at                           :datetime
+#  kind                                 :string
 #  relative_expiration_duration_in_days :integer
 #  status                               :string           default("valid")
 #  swappable                            :boolean          default(FALSE), not null
@@ -18,8 +19,8 @@
 #  organization_id                      :bigint           not null
 #  payment_transaction_id               :bigint
 #  product_id                           :bigint
-#  registration_id                      :bigint
 #  subscription_id                      :bigint
+#  user_id                              :bigint
 #
 # Indexes
 #
@@ -29,18 +30,14 @@
 #  index_organization_credits_on_organization_id         (organization_id)
 #  index_organization_credits_on_payment_transaction_id  (payment_transaction_id)
 #  index_organization_credits_on_product_id              (product_id)
-#  index_organization_credits_on_registration_id         (registration_id)
 #  index_organization_credits_on_subscription_id         (subscription_id)
+#  index_organization_credits_on_user_id                 (user_id)
 #
 # Foreign Keys
 #
-#  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (cancelation_event_id => stripe_events.id)
 #  fk_rails_...  (invoice_id => invoices.id)
-#  fk_rails_...  (organization_id => organizations.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
-#  fk_rails_...  (product_id => products.id)
-#  fk_rails_...  (registration_id => registrations.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #
 require 'rails_helper'
