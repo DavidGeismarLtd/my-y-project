@@ -1798,6 +1798,7 @@ fr:
         access_course:
           cta_text: Accéder au cours
           confirm_redirection: Vous vous apprêtez à être redirigé sur notre plateforme d'elearning.
+          wait: Veuillez patienter... votre inscription est en cours de traitement. Si le bouton d'accès n'apparait pas. Veuillez consulter votre boite mail, pour accéder à votre espace de formation.
         buy_now_cta: Acheter dès maintenant
         subscribe_cta: S'abonner
         free_subscribe_cta: S'inscrire

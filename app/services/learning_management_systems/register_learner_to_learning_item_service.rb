@@ -35,6 +35,7 @@ module LearningManagementSystems
       ActiveRecord::Base.transaction do
         create_registration!
       end
+      broadcast_registration_for_payment_transaction if registration.payment_transaction
     rescue FullyBookedLearningItemError => e
       refund_learner!
     rescue *rescued_lms_api_errors => e
@@ -62,6 +63,15 @@ module LearningManagementSystems
       end
       update_organization_credit if valid_organization_credit
       registration.grant_access!(stripe_event: payment_transaction&.stripe_event, rationale:)
+    end
+
+    def broadcast_registration_for_payment_transaction
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "payment_transaction_#{payment_transaction.id}",
+        target: "registration_created_#{payment_transaction.id}",
+        partial: 'static_pages/link_to_learning_item',
+        locals: { registration: }
+      )
     end
 
     def send_registration_failure_email(error)

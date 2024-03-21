@@ -1,0 +1,24 @@
+<% if registration %>
+    <%= link_to(
+          I18n.t('views.thank_you.cta'),
+          pedagogical_space_path(
+            lms_learning_item_global_id: registration.learning_item.to_global_id.to_s
+          ),
+          data: {
+            confirm: I18n.t("views.products.show.access_course.confirm_redirection")
+          },
+          class: "btn btn-primary px-4",
+          target: '_blank'
+      )%>
+<% else %>
+   <div class="flex flex-col items-center justify-center">
+    <div class="mb-3"> 
+      <p>
+         <%= I18n.t("views.products.show.access_course.wait") %>
+      </p>
+    </div>
+    <div>
+      <i class="fas fa-spinner fa-spin text-6xl"></i>
+    </div>
+  </div>
+<% end %>

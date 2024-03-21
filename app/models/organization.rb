@@ -4,10 +4,8 @@
 #
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE), not null
-#  allow_buy_credits                      :boolean          default(FALSE)
 #  allow_quote_requests                   :boolean          default(FALSE), not null
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE), not null
-#  credit_unit_price_cents                :integer
 #  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE), not null
 #  learners_count                         :string
@@ -23,9 +21,7 @@
 #  account_id                             :bigint           not null
 #  organization_owner_id                  :bigint
 #  stripe_live_customer_id                :string
-#  stripe_live_product_credit_id          :string
 #  stripe_test_customer_id                :string
-#  stripe_test_product_credit_id          :string
 #
 # Indexes
 #

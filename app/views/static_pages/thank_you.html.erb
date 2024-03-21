@@ -1,4 +1,8 @@
 <%= render 'metas', page: page %>
+<% if @payment_transaction && @accessible_learning_item.nil? %>
+  <%= turbo_stream_from "payment_transaction_#{@payment_transaction.id}" %>
+<% end %>
+
 <div class="w-full lg:w-1/2 mx-auto">
   <section class="flex flex-col items-center justify-center">
     <h1 class="text-3xl lg:text-6xl font-bold my-12 leading-none text-center mb-6"><%= I18n.t('views.thank_you.title') %></h1>
@@ -24,18 +28,10 @@
         </div>
       </div>
     </div>
-    <% if current_user&.customer? && @accessible_learning_item && current_user&.registrations&.any? && current_tenant.has_lms? %>
-      <%= link_to(
-            I18n.t('views.thank_you.cta'),
-            pedagogical_space_path(
-              lms_learning_item_global_id: @accessible_learning_item.to_global_id.to_s
-            ),
-            data: {
-              confirm: I18n.t("views.products.show.access_course.confirm_redirection")
-            },
-            class: "btn btn-primary px-4",
-            target: '_blank'
-        )%>
+    <% if current_user&.customer? && current_tenant.has_lms? %>
+      <%= turbo_frame_tag "registration_created_#{@payment_transaction.id}" do %>
+        <%= render "link_to_learning_item", registration: @registration %>
+      <% end %>
     <% end %>
 
     <% if current_user&.organization_owner? && current_tenant.has_lms? %>
