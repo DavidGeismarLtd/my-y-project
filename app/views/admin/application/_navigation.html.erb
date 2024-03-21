@@ -46,10 +46,10 @@ as defined by the routes in the `admin/` namespace
     <% end %>
   <% end %>
 
-  <%= link_to "https://yunoo.zendesk.com/hc/fr-fr", target: "_blank", class: "button  mb-1", style: "background-color: #FF4D02; color: white" do %>
-    <i class="fas fa-question-circle text-2xl mr-2"></i>
-    <span><%= t('admin.help_center') %></span>
-  <% end %>
+  <%# link_to "https://yunoo.zendesk.com/hc/fr-fr", target: "_blank", class: "button  mb-1", style: "background-color: #FF4D02; color: white" do %>
+    <%# <i class="fas fa-question-circle text-2xl mr-2"></i> %>
+    <%# <span>t('admin.help_center') </span> %>
+  <%# end %>
 
   <% if @current_account.maglev_site %>
     <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), class: 'navigation__link', target: "_blank" do %>

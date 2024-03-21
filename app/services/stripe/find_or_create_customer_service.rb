@@ -78,7 +78,8 @@ module Stripe
     def stripe_customer_params
       {
         email: billable.email,
-        name: billable.full_name
+        name: billable.full_name,
+        preferred_locales: [account.default_language_code]
       }
     end
   end
