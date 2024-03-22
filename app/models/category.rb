@@ -4,7 +4,6 @@
 #
 #  id            :bigint           not null, primary key
 #  display_image :boolean          default(FALSE), not null
-#  identifier    :string
 #  lifecycle     :string           default(NULL)
 #  lms_data      :jsonb            not null
 #  lms_name      :string
@@ -17,10 +16,9 @@
 #
 # Indexes
 #
-#  index_categories_on_account_id                 (account_id)
-#  index_categories_on_account_id_and_lms_id      (account_id,lms_id) UNIQUE WHERE (lms_id IS NOT NULL)
-#  index_categories_on_identifier_and_account_id  (identifier,account_id) UNIQUE
-#  index_categories_on_slug_and_account_id        (slug,account_id) UNIQUE
+#  index_categories_on_account_id             (account_id)
+#  index_categories_on_account_id_and_lms_id  (account_id,lms_id) UNIQUE WHERE (lms_id IS NOT NULL)
+#  index_categories_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -28,7 +26,6 @@
 #
 class Category < ApplicationRecord
   # INSERT_NEW_LMS_CATEGORY_CONCERN
-  include IdentifierSupport
   include LifecycleSupport
   include Lms::Moodle::Category
   include Lms::RiseUp::Category
@@ -51,10 +48,8 @@ class Category < ApplicationRecord
   }
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
-  validates :name, presence: true
-  # , length: { maximum: 40 }
-  validates :description, presence: true
-  # , length: { maximum: 170 }
+  validates :name, presence: true, length: { maximum: 40 }
+  validates :description, presence: true, length: { maximum: 170 }
   validates :slug, uniqueness: { scope: :account_id }
 
   scope :in_published_products, lambda { |locale = I18n.locale|

@@ -62,6 +62,6 @@ class CategoryDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(resource)
-    resource.name
+    resource.slug
   end
 end

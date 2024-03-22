@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_03_14_104848) do
+ActiveRecord::Schema[7.0].define(version: 2024_03_22_120125) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -258,10 +258,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_14_104848) do
     t.boolean "display_image", default: false, null: false
     t.string "lms_name"
     t.string "lifecycle", default: "active"
-    t.string "identifier"
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
-    t.index ["identifier", "account_id"], name: "index_categories_on_identifier_and_account_id", unique: true
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
   end
 
