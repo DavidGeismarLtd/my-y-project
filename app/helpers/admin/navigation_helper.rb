@@ -14,6 +14,10 @@ module Admin
       authorized_action?(classified_attr.constantize.new, :new)
     end
 
+    def should_display_sync_lms_button?
+      (current_tenant.demo? && current_tenant.has_lms_not_yunoo?) || ((current_tenant.self_register && current_tenant.registrations.empty?) && current_tenant.has_lms?)
+    end
+
     def lms_styles(lms)
       case lms
       when 'rise_up'
