@@ -68,6 +68,10 @@ module Seed
       }
     end
 
+    def identifier_attr
+      :slug
+    end
+
     def attach_image(instance, image_cover_url)
       if industry && shutterstock
         image_cover_url = Seed::ShutterstockImageService.call(
