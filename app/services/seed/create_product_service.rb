@@ -22,7 +22,7 @@ module Seed
       author_id = author_id(product_data.delete(:author))
       skill_ids = skill_ids(product_data.delete(:skills))
       argument_ids = argument_ids(product_data.delete(:arguments))
-      # category_ids = category_ids(product_data.delete(:categories))
+      category_ids = category_ids(product_data.delete(:categories))
       frequently_asked_question_ids = frequently_asked_question_ids(product_data.delete(:frequently_asked_questions))
       testimonial_ids = testimonial_ids(product_data.delete(:testimonials))
 
@@ -67,13 +67,13 @@ module Seed
           account_id:
         )
       end
-      # category_ids.each do |category_id|
-      #   CategoriesProduct.create!(
-      #     category_id:,
-      #     product_id: product.id,
-      #     account_id:
-      #   )
-      # end
+      category_ids.each do |category_id|
+        CategoriesProduct.create!(
+          category_id:,
+          product_id: product.id,
+          account_id:
+        )
+      end
       testimonial_ids.each do |testimonial_id|
         ProductsTestimonial.create!(
           testimonial_id:,
@@ -110,7 +110,7 @@ module Seed
     def category_ids(categories)
       categories.map do |category|
         category.symbolize_keys!
-        Category.find_by(slug: category[:identifier], account_id:)&.id
+        Category.find_by(slug: category[:slug], account_id:)&.id
       end.uniq.compact
     end
 
