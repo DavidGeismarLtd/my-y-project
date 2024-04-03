@@ -58,7 +58,7 @@ module LearningManagementSystems
         end
 
         def upsert_resource(lms_resource)
-          ::ThreeSixtyLearning::UpsertResourceJob.perform_now(
+          ::ThreeSixtyLearning::UpsertResourceJob.perform_later(
             resource_name,
             lms_resource.class.to_s,
             lms_resource.to_json,
