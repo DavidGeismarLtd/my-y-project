@@ -58,13 +58,11 @@ module LearningManagementSystems
         end
 
         def upsert_resource(lms_resource)
-          resource_name
-            .classify
-            .constantize
-            .upsert_from_360(
-              lms_resource,
-              account
-            )
+          ::ThreeSixtyLearning::UpsertResourceJob.perform_later(
+            resource_name,
+            lms_resource,
+            account.id
+          )
         end
 
         def remote_data
