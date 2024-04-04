@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_03_22_120125) do
+ActiveRecord::Schema[7.0].define(version: 2024_04_04_015653) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -382,6 +382,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_22_120125) do
     t.boolean "active_google_login", default: false, null: false
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
+    t.string "moodle_sso_secret_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1396,6 +1397,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_22_120125) do
     t.integer "duration_in_minutes"
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.boolean "visible", default: true
     t.index ["account_id"], name: "index_three_sixty_learning_steps_on_account_id"
     t.index ["lms_id", "path_id"], name: "index_three_sixty_learning_steps_on_lms_id_and_path_id", unique: true
     t.index ["path_id"], name: "index_three_sixty_learning_steps_on_path_id"
