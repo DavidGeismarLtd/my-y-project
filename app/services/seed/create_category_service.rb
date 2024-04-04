@@ -6,6 +6,7 @@ module Seed
 
     def validate_data(data)
       data.merge({
+                   slug: data[:slug],
                    name_fr: data[:name_fr][0..39],
                    name_en: data[:name_en][0..39],
                    description_fr: data[:description_fr][0..99],
