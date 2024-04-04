@@ -8,6 +8,7 @@
 #  lms_data            :jsonb            not null
 #  lms_name            :string
 #  position            :integer          default(0), not null
+#  visible             :boolean          default(TRUE)
 #  account_id          :bigint           not null
 #  lms_id              :string           not null
 #  path_id             :bigint           not null
@@ -26,7 +27,8 @@
 module ThreeSixtyLearning
   class Step < ApplicationRecord
     include Lms::ModuleSupport
-    # after_save :reset_product_cache
+    after_save :reset_product_cache
+    after_destroy :reset_product_cache
     # associations
     belongs_to :path, class_name: 'ThreeSixtyLearning::Path'
     # lms_data accessors
@@ -34,6 +36,7 @@ module ThreeSixtyLearning
 
     default_scope { order(position: :asc) }
 
+    scope :visible, -> { where(visible: true) }
     # ...
     self.skip_uniqueness_validation = true
 
@@ -48,6 +51,7 @@ module ThreeSixtyLearning
         position: index
       }
       existing_step = find_by(lms_id: lms_step['_id'], path_id: path.id, account_id:)
+
       if existing_step
         existing_step.update!(base_attributes)
       else
@@ -55,11 +59,13 @@ module ThreeSixtyLearning
       end
     end
 
-    # def reset_product_cache
-    #   Product.joins(path: :steps).each do |product|
-    #     Rails.cache.delete_matched("*products/#{product.id}*")
-    #     Rails.cache.delete_matched("*product_id=#{product.id}/*")
-    #   end
-    # end
+    def reset_product_cache
+      Product.joins(three_sixty_learning_path: :steps).where(
+        steps: { id: }
+      ).each do |product|
+        Rails.cache.delete_matched("*products/#{product.id}*")
+        Rails.cache.delete_matched("*product_id=#{product.id}/*")
+      end
+    end
   end
 end

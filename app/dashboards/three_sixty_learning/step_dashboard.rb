@@ -13,6 +13,7 @@ module ThreeSixtyLearning
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
       lms_id: Field::String,
+      visible: Field::Boolean,
       yunoo_title: Field::Mobility::String.with_options(searchable: false)
     }.freeze
 
@@ -23,6 +24,7 @@ module ThreeSixtyLearning
     COLLECTION_ATTRIBUTES = %i[
       lms_id
       yunoo_title
+      visible
     ].freeze
 
     # SHOW_PAGE_ATTRIBUTES
@@ -30,6 +32,7 @@ module ThreeSixtyLearning
     SHOW_PAGE_ATTRIBUTES = %i[
       lms_id
       yunoo_title
+      visible
     ].freeze
 
     # FORM_ATTRIBUTES
@@ -37,6 +40,7 @@ module ThreeSixtyLearning
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
       yunoo_title
+      visible
     ].freeze
     # COLLECTION_FILTERS
     # a hash that defines filters that can be used while searching via the search

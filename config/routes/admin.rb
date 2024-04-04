@@ -40,7 +40,7 @@ namespace :admin do
     resources :programs, except: [:create, :new, :destroy] do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    resources :paths, except: [:create, :new, :destroy, :index]
+    resources :paths, except: [:create, :new, :destroy]
     resources :path_sessions, except: [:index, :create, :new, :destroy]
     resources :groups, except: [:create, :new, :destroy, :index]
     resources :courses, except: [:create, :new, :destroy]

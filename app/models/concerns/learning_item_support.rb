@@ -33,7 +33,7 @@ module LearningItemSupport
     when 'ThreeSixtyLearning::Program'
       visible_courses
     when 'ThreeSixtyLearning::Path'
-      steps
+      visible_steps
     when 'Moodle::Course'
       sections
     when 'Moodle::Section'

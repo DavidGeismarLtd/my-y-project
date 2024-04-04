@@ -37,6 +37,10 @@ module ThreeSixtyLearning
     store_accessor :lms_data
 
     has_many :steps, dependent: :destroy, class_name: 'ThreeSixtyLearning::Step'
+    has_many :visible_steps, lambda {
+      visible
+    }, class_name: 'ThreeSixtyLearning::Step'
+
     def available_seats_count
       nil
     end
