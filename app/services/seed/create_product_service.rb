@@ -34,6 +34,8 @@ module Seed
       author_id = author_id(product_data.delete(:author))
       skill_ids = skill_ids(product_data.delete(:skills))
       argument_ids = argument_ids(product_data.delete(:arguments))
+      # we still need to delete categories FIXTHIS
+      product_data.delete(:categories)
       frequently_asked_question_ids = frequently_asked_question_ids(product_data.delete(:frequently_asked_questions))
       testimonial_ids = testimonial_ids(product_data.delete(:testimonials))
 
@@ -51,6 +53,8 @@ module Seed
         learning_item:
       )
       product_data.merge!(publication_status:)
+      # log product_data after all operations
+      Rails.logger.info("Product data after all operations: #{product_data}")
       product = Product.new(product_data)
       product.skip_sync_stripe = !sync_stripe
       if sync_stripe
@@ -119,8 +123,8 @@ module Seed
     end
 
     def category_ids
+      # pick 3 category ids from this account
       account.categories.sample(3).map(&:id)
-      # get 3 random categories for this account
     end
 
     def frequently_asked_question_ids(frequently_asked_questions)
