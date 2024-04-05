@@ -20,7 +20,11 @@ module Seed
     def call
       $redis.set("jobs_counter:#{account_id}", total_unique_dependencies)
       DEPENDENCIES.each do |dependency|
+        # log what dependency is being created
+        Rails.logger.info("Creating #{dependency} for account_id: #{account_id}")
         fetch_data_from_yaml(dependency).each do |data_item|
+          # log data item being created
+          Rails.logger.info("Creating #{dependency} for account_id: #{account_id} with data: #{data_item}")
           CreateDependencyJob.perform_later(
             dependency.to_s.singularize,
             data: data_item,

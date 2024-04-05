@@ -17,6 +17,8 @@ module Seed
     end
 
     def call
+      # add logs
+      Rails.logger.info("Creating product for account_id: #{account_id}")
       product_data.symbolize_keys!
       image_url = product_data.delete(:image)
       author_id = author_id(product_data.delete(:author))
@@ -299,6 +301,8 @@ module Seed
           stripe_product_name:
         )
       end
+      # log results
+      Rails.logger.info("Results for product: #{results}")
       results
     end
 

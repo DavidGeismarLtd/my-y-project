@@ -23,6 +23,8 @@ module Seed
       result = chat&.dig('choices')&.first&.dig('message', 'content')
       # split the first max_character characters
       # and return the first part
+      # log prompt max_character language and result
+      Rails.logger.info("Prompt: #{prompt} | Max Character: #{max_character} | Language: #{language} | Result: #{result}")
       if result
         if truncate
           result[0..max_character].gsub(/\A['"]|['"]\Z/, '')
