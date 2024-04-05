@@ -13,6 +13,8 @@ module Seed
     # it will still generate text in the language in which the question was asked
     # solution -> localizing the prompts for better results ?
     def call
+      # log prompt with constraints
+      Rails.logger.info("Prompt with constraints: #{prompt_with_constraints}")
       chat = client.chat(
         parameters: {
           model: 'gpt-4', # Required.
@@ -20,6 +22,8 @@ module Seed
           temperature: 0.9
         }
       )
+      # log chat
+      Rails.logger.info("Chat: #{chat}")
       result = chat&.dig('choices')&.first&.dig('message', 'content')
       # split the first max_character characters
       # and return the first part

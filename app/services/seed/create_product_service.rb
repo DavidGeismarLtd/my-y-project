@@ -19,6 +19,16 @@ module Seed
     def call
       # add logs
       Rails.logger.info("Creating product for account_id: #{account_id}")
+      # log all details
+      Rails.logger.info("Product data: #{product_data}")
+      Rails.logger.info("Account id: #{account_id}")
+      Rails.logger.info("Openai: #{openai}")
+      Rails.logger.info("Sync stripe: #{sync_stripe}")
+      Rails.logger.info("Context: #{context}")
+      Rails.logger.info("Industry: #{industry}")
+      Rails.logger.info("Product title: #{product_title}")
+      Rails.logger.info("Language codes: #{language_codes}")
+      Rails.logger.info("With lms item: #{with_lms_item}")
       product_data.symbolize_keys!
       image_url = product_data.delete(:image)
       author_id = author_id(product_data.delete(:author))

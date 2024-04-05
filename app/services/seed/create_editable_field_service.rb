@@ -25,6 +25,8 @@ module Seed
 
     def value_fr(field_config)
       if with_open_ai && field_config['max_characters'] && field_config['openai']
+        # log infos
+        Rails.logger.info("Creating field with openai for account_id: #{account.id} with field_config: #{field_config}")
         OpenaiContentGenerationService.call(
           prompt: contextual_prompt(field_config['description_fr'], :fr),
           max_character: field_config['max_characters'],
@@ -50,6 +52,9 @@ module Seed
     end
 
     def contextual_prompt(field_description, locale)
+      # log contextual prompt
+      Rails.logger.info("Contextual prompt: #{field_description} | Locale: #{locale} | Industry: #{industry}")
+      Rails.logger.info("Prompt: #{I18n.t('prompts.pages.field', field_description:, locale:, industry:)}")
       I18n.t('prompts.pages.field', field_description:, locale:, industry:)
     end
   end
