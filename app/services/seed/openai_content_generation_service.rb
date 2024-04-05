@@ -1,3 +1,15 @@
+module OpenAI
+  # Custom error class for encapsulating OpenAI API errors
+  class Error < StandardError
+    attr_reader :message
+
+    def initialize(message = nil)
+      @message = message
+      super(message)
+    end
+  end
+end
+
 module Seed
   class OpenaiContentGenerationService < ApplicationService
     attr_accessor :prompt, :max_character, :language, :truncate
@@ -24,6 +36,8 @@ module Seed
       )
       # log chat
       Rails.logger.info("Chat: #{chat}")
+      raise OpenAI::Error, chat['error']['message'] if chat['error']
+
       result = chat&.dig('choices')&.first&.dig('message', 'content')
       # split the first max_character characters
       # and return the first part
