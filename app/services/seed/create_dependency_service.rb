@@ -18,6 +18,12 @@ module Seed
 
     def call
       data.symbolize_keys!
+      # log info
+      Rails.logger.info("Creating #{model_klass} for account_id: #{account_id} with data: #{data}")
+      # log identifier
+      Rails.logger.info("Identifier: #{data[identifier_attr]}")
+      # log data identifier attr
+      Rails.logger.info("Data identifier attr: #{data[identifier_attr]}")
       entity = model_klass.find_by(identifier_attr => data[identifier_attr], account_id:)
       return entity if entity.present?
 
@@ -29,6 +35,7 @@ module Seed
       end
       data.merge!(account_id:)
       entity = model_klass.new(data)
+
       entity.save!
       entity
       return unless image_url.present?

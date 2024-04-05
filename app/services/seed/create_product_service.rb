@@ -34,7 +34,6 @@ module Seed
       author_id = author_id(product_data.delete(:author))
       skill_ids = skill_ids(product_data.delete(:skills))
       argument_ids = argument_ids(product_data.delete(:arguments))
-      category_ids = category_ids(product_data.delete(:categories))
       frequently_asked_question_ids = frequently_asked_question_ids(product_data.delete(:frequently_asked_questions))
       testimonial_ids = testimonial_ids(product_data.delete(:testimonials))
 
@@ -119,11 +118,9 @@ module Seed
       end.uniq.compact
     end
 
-    def category_ids(categories)
-      categories.map do |category|
-        category.symbolize_keys!
-        Category.find_by(slug: category[:slug], account_id:)&.id
-      end.uniq.compact
+    def category_ids
+      account.categories.sample(3).map(&:id)
+      # get 3 random categories for this account
     end
 
     def frequently_asked_question_ids(frequently_asked_questions)
