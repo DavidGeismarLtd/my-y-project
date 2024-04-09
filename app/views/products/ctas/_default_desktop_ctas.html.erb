@@ -16,5 +16,15 @@
       ) %>
     <% end %>
   </div>
-  <%= component( :button_primary, t('views.products.show.buy_now_cta'),direct_checkouts_path(checkout: { product_id: product.id, learning_item_global_id: product.learning_item_global_id })) %>
+  <%= component(
+    :button_primary, 
+    t('views.products.show.buy_now_cta'),
+    direct_checkouts_path(
+      checkout: { 
+        product_id: product.id, 
+        learning_item_global_id: product.learning_item_global_id 
+      }
+    ),
+    data: { turbo: false }
+  ) %>
 </div>
