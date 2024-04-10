@@ -59,11 +59,35 @@ RSpec.describe User do
     user.email = email
   end
 
+  describe 'associations' do
+    it { should have_many(:user_roles).dependent(:destroy) }
+    it { should have_many(:roles).through(:user_roles) }
+  end
+
   describe 'invalid emails' do
     let(:email) { 'invalid_email' }
 
     it 'raises an error' do
       expect(user).to be_invalid
+    end
+  end
+
+  # Testing the helper method for role checking
+  describe '#has_role?' do
+    let(:user) { create(:user) }
+    let(:admin_role) { create(:role, name: 'Admin') }
+    let(:customer_role) { create(:role, name: 'Customer') }
+
+    before do
+      create(:user_role, user:, role: admin_role)
+    end
+
+    it 'returns true if the user has the specified role' do
+      expect(user.has_role?('Admin')).to be_truthy
+    end
+
+    it 'returns false if the user does not have the specified role' do
+      expect(user.has_role?('Customer')).to be_falsy
     end
   end
 
