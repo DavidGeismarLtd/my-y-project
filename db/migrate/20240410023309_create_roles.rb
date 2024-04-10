@@ -6,8 +6,8 @@ class CreateRoles < ActiveRecord::Migration[7.0]
       t.timestamps
     end
     add_index :roles, :name, unique: true
-    
-    ['Admin', 'Customer', 'Manager', 'Collaborator', 'AccountOwner'].each do |role_name|
+
+    ['Admin', 'Customer', 'Manager', 'Collaborator', 'AccountOwner', "OrganizationOwner"].each do |role_name|
       Role.find_or_create_by!(name: role_name)
     end
   end
