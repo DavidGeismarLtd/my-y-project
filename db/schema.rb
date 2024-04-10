@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_04_04_015653) do
+ActiveRecord::Schema[7.0].define(version: 2024_04_10_023502) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -382,7 +382,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_04_015653) do
     t.boolean "active_google_login", default: false, null: false
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
-    t.string "moodle_sso_secret_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1150,6 +1149,13 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_04_015653) do
     t.index ["lms_id", "account_id"], name: "index_rise_up_trainings_on_lms_id_and_account_id", unique: true
   end
 
+  create_table "roles", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_roles_on_name", unique: true
+  end
+
   create_table "shops", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.integer "current_month_revenue", default: 0
@@ -1437,6 +1443,16 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_04_015653) do
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
   end
 
+  create_table "user_roles", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "role_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["role_id"], name: "index_user_roles_on_role_id"
+    t.index ["user_id", "role_id"], name: "index_user_roles_on_user_id_and_role_id", unique: true
+    t.index ["user_id"], name: "index_user_roles_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -1666,6 +1682,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_04_015653) do
   add_foreign_key "tickets", "users"
   add_foreign_key "training_budget_transactions", "accounts"
   add_foreign_key "training_budget_transactions", "payment_transactions"
+  add_foreign_key "user_roles", "roles"
+  add_foreign_key "user_roles", "users"
   add_foreign_key "yunoo_courses", "accounts"
   add_foreign_key "yunoo_paths", "accounts"
   add_foreign_key "yunoo_paths_steps", "accounts"

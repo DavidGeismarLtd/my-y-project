@@ -56,6 +56,8 @@ class User < ApplicationRecord
   has_one :billing_detail, dependent: :destroy
   has_many :registration_requests, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
+  has_many :user_roles, dependent: :destroy
+  has_many :roles, through: :user_roles
 
   # devise
   devise(
@@ -158,6 +160,11 @@ class User < ApplicationRecord
 
   def moodle_username
     "#{id}#{full_name.downcase.gsub(' ', '')}"[0..14]
+  end
+
+  # Helper method to check if a user has a specific role
+  def has_role?(role_name)
+    roles.any? { |role| role.name == role_name }
   end
 
   def super_admin?

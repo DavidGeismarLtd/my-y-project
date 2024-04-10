@@ -15,6 +15,14 @@ FactoryBot.define do
       registrations { build_list :registration, 3 }
     end
 
+    # New trait for admin role
+    trait :admin do
+      after(:create) do |user|
+        admin_role = Role.find_or_create_by!(name: 'Admin')
+        user.roles << admin_role
+      end
+    end
+
     trait :account_owner do
       type { 'AccountOwner' }
     end
