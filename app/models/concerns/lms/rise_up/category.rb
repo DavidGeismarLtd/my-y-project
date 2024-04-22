@@ -10,7 +10,7 @@ module Lms
           base_attributes = {
             lms_id: lms_category.id,
             account_id: account.id,
-            identifier: lms_category.name.parameterize,
+            # identifier: lms_category.name.parameterize,
             lms_name: lms_category.name,
             lms_data: lms_category,
             lms_source: 'rise_up'
