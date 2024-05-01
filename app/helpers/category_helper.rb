@@ -4,4 +4,9 @@ module CategoryHelper
 
     name.capitalize
   end
+
+  def description_text_truncated(description_raw)
+    doc = Nokogiri::HTML(description_raw)
+    doc.text.truncate(170)
+  end
 end

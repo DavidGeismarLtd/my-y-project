@@ -6,6 +6,7 @@ module Seed
 
     def validate_data(data)
       data.merge({
+                   display_image: true,
                    slug: data[:slug],
                    name_fr: data[:name_fr][0..39],
                    name_en: data[:name_en][0..39],
@@ -67,10 +68,6 @@ module Seed
         description_fr: description_fr_future&.value!,
         description_en: description_en_future&.value!
       }
-    end
-
-    def identifier_attr
-      :slug
     end
 
     def attach_image(instance, image_cover_url)

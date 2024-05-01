@@ -10,6 +10,7 @@ module Lms
           base_attributes = {
             lms_id: lms_category['id'],
             lms_name: lms_category['name'],
+            identifier: lms_category['name'].parameterize,
             account_id: account.id,
             lms_data: lms_category,
             lms_source: 'moodle'

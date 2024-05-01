@@ -10,7 +10,7 @@
           <% end %>
           <h3 class="mt-4 text-base font-semibold text-gray-900"><%= category.name.truncate(40) %></h3>
           <% if category.description.present? %>
-            <p class="mt-2 text-sm text-gray-500"><%= category.description.truncate(170) %></p>
+            <p class="mt-2 text-sm text-gray-500"><%= description_text_truncated(category.description)%></p>
           <% end %>
         <% end %>
       <% end %>

@@ -3,28 +3,28 @@
   description_fr: "Créez des expériences web magnifiques"
   description_en: "Crafting beautiful web experiences"
   image: https://images.pexels.com/photos/392018/pexels-photo-392018.jpeg?auto=compress&cs=tinysrgb&w=1600
-  slug: "web_design"
+  identifier: "web_design"
 - name_fr: "Programmation"
   name_en: "Programming"
   description_fr: "Maîtrisez les langages de programmation modernes"
   description_en: "Master modern programming languages"
   image: https://images.pexels.com/photos/459403/pexels-photo-459403.jpeg?auto=compress&cs=tinysrgb&w=1600
-  slug: "programming"
+  identifier: "programming"
 - name_fr: "Intelligence Artificielle"
   name_en: "Artificial Intelligence"
   description_fr: "Découvrez le monde fascinant de l'IA"
   description_en: "Explore the fascinating world of AI"
   image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-  slug: "artificial_intelligence"
+  identifier: "artificial_intelligence"
 - name_fr: "Data Science"
   name_en: "Data Science"
   description_fr: "Explorez le monde des données et des analyses"
   description_en: "Explore the world of data and analytics"
   image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-  slug: "data_science"
+  identifier: "data_science"
 - name_fr: "Marketing Digital"
   name_en: "Digital Marketing"
   description_fr: "Tout sur le marketing digital moderne"
   description_en: "Everything about modern digital marketing"
   image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-  slug: "digital_marketing"
+  identifier: "digital_marketing"
