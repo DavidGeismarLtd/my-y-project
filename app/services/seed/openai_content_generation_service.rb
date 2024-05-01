@@ -44,6 +44,9 @@ module Seed
             temperature: 0.9
           }
         )
+        # Implement response processing logic here...
+        raise OpenAI::Error, chat['error']['message'] if chat['error']
+
         process_response(chat) # Process and return the response
       rescue OpenAI::Error => e
         raise e unless retries < max_retries && e.message.include?('Rate limit reached')
@@ -57,13 +60,16 @@ module Seed
     end
 
     def extract_wait_time(error_message)
-      error_message.match(/Please try again in (\d+)ms/)[1].to_i / 1000.0
+      if match = error_message.match(/Please try again in (\d+\.\d+|\d+)(ms|s)/)
+        wait_time = match[1].to_f
+        wait_time /= 1000.0 if match[2] == 'ms' # Convert milliseconds to seconds if necessary
+        wait_time
+      else
+        5  # Default to 5 seconds if parsing fails
+      end
     end
 
     def process_response(chat)
-      # Implement response processing logic here...
-      raise OpenAI::Error, chat['error']['message'] if chat['error']
-
       result = chat.dig('choices', 0, 'message', 'content')
       Rails.logger.info("Prompt: #{prompt} | Max Character: #{max_character} | Language: #{language} | Result: #{result}")
       truncate_response(result)
