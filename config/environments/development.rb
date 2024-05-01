@@ -63,6 +63,8 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "atoopharm.lvh.me"
+  config.hosts << "atoopharm.lvh.me"
   config.hosts << "ifpass-3.lvh.me"
   config.hosts << "ifpass.lvh.me"
   config.hosts << "ifpass-1.lvh.me"

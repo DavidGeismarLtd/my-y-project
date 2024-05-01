@@ -27,22 +27,49 @@ module Seed
     def call
       # log prompt with constraints
       Rails.logger.info("Prompt with constraints: #{prompt_with_constraints}")
-      chat = client.chat(
-        parameters: {
-          model: 'gpt-4', # Required.
-          messages: [{ role: 'user', content: prompt_with_constraints }], # Required.
-          temperature: 0.9
-        }
-      )
-      # log chat
-      Rails.logger.info("Chat: #{chat}")
+      attempt_api_call_with_retries
+    rescue Faraday::TimeoutError, JSON::ParserError => e
+      FFaker::Lorem.paragraph[0, max_character]
+    end
+
+    private
+
+    def attempt_api_call_with_retries(max_retries: 3)
+      retries = 0
+      begin
+        chat = client.chat(
+          parameters: {
+            model: 'gpt-4',
+            messages: [{ role: 'user', content: prompt_with_constraints }],
+            temperature: 0.9
+          }
+        )
+        process_response(chat) # Process and return the response
+      rescue OpenAI::Error => e
+        raise e unless retries < max_retries && e.message.include?('Rate limit reached')
+
+        retries += 1
+        wait_time = extract_wait_time(e.message)
+        Rails.logger.info("Rate limit reached. Retrying in #{wait_time} seconds...")
+        sleep(wait_time)
+        retry
+      end
+    end
+
+    def extract_wait_time(error_message)
+      error_message.match(/Please try again in (\d+)ms/)[1].to_i / 1000.0
+    end
+
+    def process_response(chat)
+      # Implement response processing logic here...
       raise OpenAI::Error, chat['error']['message'] if chat['error']
 
-      result = chat&.dig('choices')&.first&.dig('message', 'content')
-      # split the first max_character characters
-      # and return the first part
-      # log prompt max_character language and result
+      result = chat.dig('choices', 0, 'message', 'content')
       Rails.logger.info("Prompt: #{prompt} | Max Character: #{max_character} | Language: #{language} | Result: #{result}")
+      truncate_response(result)
+    end
+
+    def truncate_response(result)
       if result
         if truncate
           result[0..max_character].gsub(/\A['"]|['"]\Z/, '')
@@ -52,11 +79,7 @@ module Seed
       else
         FFaker::Lorem.paragraph[0, max_character]
       end
-    rescue Faraday::TimeoutError, JSON::ParserError => e
-      FFaker::Lorem.paragraph[0, max_character]
     end
-
-    private
 
     def prompt_with_constraints
       "#{prompt} #{language_prompt} #{max_character_prompt}"
