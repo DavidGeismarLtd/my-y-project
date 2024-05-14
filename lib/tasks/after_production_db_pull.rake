@@ -135,6 +135,8 @@ namespace :after_production_db_pull do
     # }
     Account.find_each do |account|
       gc = account.global_config
+      puts "no global config for account #{account.id} #{account.name}" unless gc
+      next unless gc
       gc.maintenance_mode = false
       gc.stripe_account = dev_livemode_stripe_account
       gc.save!

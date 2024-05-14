@@ -23,7 +23,7 @@ class InvoiceMailer < ApplicationMailer
       from: @account.account_mailer_from,
       to: @customer.email,
       subject: I18n.t(
-        'mailers.invoice_mailer.invoice_paid_by_organization.subject', account_name: @account.human_name
+        'mailers.invoice_mailer.invoice_paid_by_customer.subject', account_name: @account.human_name
       )
     )
   end

@@ -12,6 +12,7 @@ Rails.application.configure do
     Bullet.add_footer    = true
   end
   # Settings specified here will take precedence over those in config/application.rb.
+  config.hosts << "riseup.lvh.me:3000"
   config.hosts << "classilio.lvh.me:3000"
   config.hosts << "lumischool.lvh.me:3000"
   config.hosts << "aftrali.lvh.me:3000"
@@ -63,6 +64,10 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "labrador-transparency.lvh.me"
+  config.hosts << "labrador-transparency.lvh.me"
+  config.hosts << "labrador-transparency.lvh.me"
+  config.hosts << "labrador-transparency.lvh.me"
   config.hosts << "atoopharm.lvh.me"
   config.hosts << "atoopharm.lvh.me"
   config.hosts << "atoopharm.lvh.me"

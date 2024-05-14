@@ -175,18 +175,33 @@ module StripeWebhooks
     def handle_paid_invoice
       # update invoice status
       handle_pay_by_quote if payload_object[:billing_reason] == 'quote_accept'
-      return unless payload_object[:subscription]
 
-      subscription = Subscription.find_by(stripe_id: payload_object[:subscription])
-      return unless subscription
+      # paid from subscription (we should create the invoice in the db too)
+      handle_paid_invoice_from_subscription if payload_object[:subscription]
 
-      subscription.update(status: payload_object[:status])
-      stripe_event.update(subscription_id: subscription.id)
+      # paid from payment transaction
+      handle_post_checkout_invoice
 
       return unless current_event.livemode
 
       account.shop.update(payload_object[:amount_paid],
                           payload_object[:application_fee_amount])
+    end
+
+    def handle_post_checkout_invoice
+      Invoices::CreateFromStripeService.call(
+        stripe_invoice: payload_object,
+        livemode: payload_object['livemode']
+      )
+    end
+
+    # we should create the invoice here too
+    def handle_paid_invoice_from_subscription
+      subscription = Subscription.find_by(stripe_id: payload_object[:subscription])
+      return unless subscription
+
+      subscription.update(status: payload_object[:status])
+      stripe_event.update(subscription_id: subscription.id)
     end
 
     def handle_pay_by_quote
@@ -333,10 +348,14 @@ module StripeWebhooks
       when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE
         payload_object[:metadata][:account_id]
       when INVOICE_PAID_EVENT_TYPE
-        payload_object[:metadata][:account_id] || payload_object[:lines][:data].first[:metadata][:account_id]
+        payload_object[:metadata][:account_id] || payload_object[:lines][:data].first[:metadata][:account_id] || account_id_from_invoice_payment_transaction
       when CUSTOMER_UPDATED_EVENT_TYPE
         billable.account.id
       end
+    end
+
+    def account_id_from_invoice_payment_transaction
+      PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?", payload_object[:payment_intent]).account_id
     end
 
     def current_event
