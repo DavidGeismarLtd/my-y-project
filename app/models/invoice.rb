@@ -15,6 +15,7 @@
 #  from_postal_code                     :string
 #  from_tax_number                      :string
 #  number                               :string
+#  originator_type                      :string
 #  status                               :string
 #  stripe_data                          :jsonb
 #  to_city                              :string
@@ -36,24 +37,30 @@
 #  updated_at                           :datetime         not null
 #  account_id                           :bigint           not null
 #  billable_id                          :bigint           not null
+#  originator_id                        :bigint
 #  payment_transaction_id               :bigint
 #  quote_id                             :bigint
 #  stripe_invoice_id                    :string
+#  subscription_id                      :bigint
 #  user_id                              :bigint           not null
 #
 # Indexes
 #
-#  index_invoices_on_account_id              (account_id)
-#  index_invoices_on_billable                (billable_type,billable_id)
-#  index_invoices_on_payment_transaction_id  (payment_transaction_id) UNIQUE
-#  index_invoices_on_quote_id                (quote_id)
-#  index_invoices_on_user_id                 (user_id)
+#  index_invoices_on_account_id                         (account_id)
+#  index_invoices_on_billable                           (billable_type,billable_id)
+#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))
+#  index_invoices_on_originator_type_and_originator_id  (originator_type,originator_id)
+#  index_invoices_on_payment_transaction_id             (payment_transaction_id) UNIQUE
+#  index_invoices_on_quote_id                           (quote_id)
+#  index_invoices_on_subscription_id                    (subscription_id)
+#  index_invoices_on_user_id                            (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #  fk_rails_...  (quote_id => quotes.id)
+#  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Invoice < ApplicationRecord
@@ -64,16 +71,31 @@ class Invoice < ApplicationRecord
   has_many :organization_credits, dependent: :nullify
   has_many :registrations, dependent: :nullify
   has_many :stripe_events, dependent: :destroy
-  belongs_to :quote, optional: true
   belongs_to :billable, polymorphic: true
   belongs_to :user
+  belongs_to :originator, polymorphic: true
+
+  belongs_to :subscription, optional: true
   belongs_to :payment_transaction, optional: true
+  belongs_to :quote, optional: true
   enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
   # money rails
   monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
            :total_with_tax_and_discount_cents
 
-  validates :payment_transaction_id, uniqueness: true, allow_nil: true
+  belongs_to :originator, polymorphic: true
+  has_one :self_ref, class_name: 'Invoice', foreign_key: :id
+  # prefix all those association with the LMS
+  has_one :subscription, through: :self_ref, source: :originator, source_type: Subscription.name,
+                         class_name: Subscription.name
+  has_one :quote, through: :self_ref, source: :originator,
+                  source_type: Quote.name, class_name: Quote.name
+  has_one :payment_transaction, through: :self_ref, source: :originator, source_type: PaymentTransaction.name,
+                                class_name: PaymentTransaction.name
+
+  # Validation to ensure presence
+  validates :originator, presence: true
+  validate :validate_unique_originator_for_transactions_and_quotes
 
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"
@@ -93,5 +115,18 @@ class Invoice < ApplicationRecord
 
   def from_address
     "#{from_line_1} #{from_line_2} #{from_postal_code} #{from_city}"
+  end
+
+  private
+
+  def validate_unique_originator_for_transactions_and_quotes
+    # Check only for PaymentTransaction or Quote types
+    return unless %w[PaymentTransaction Quote].include?(originator_type)
+
+    # Check if any other invoices exist with the same originator_id and originator_type
+    matching_invoices = Invoice.where(originator_id:, originator_type:)
+    return unless matching_invoices.exists? && (new_record? || matching_invoices.where.not(id:).exists?)
+
+    errors.add(:originator_id, "has already been taken for a #{originator_type}")
   end
 end

@@ -11,7 +11,7 @@ module RiseUp
       scope :rise_up_product_credit_count, lambda { |organization|
                                              Product
                                                .select('products.*, COUNT(DISTINCT organization_credits.id)')
-                                               .joins(:rise_up_training)
+                                               #  .joins(:rise_up_training)
                                                .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
                                                .published_in_current_locale
                                                .group(:'products.id')

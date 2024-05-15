@@ -1454,6 +1454,7 @@ fr:
           subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
           payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
           free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
+          tiered: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
       enrollment_wizard:
         steps:
           select_collaborators: Sélectionner vos collaborateurs
@@ -1642,6 +1643,7 @@ fr:
             default: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
+            tiered: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
           title: Créer un compte
           first_name: Prénom
           last_name: Nom

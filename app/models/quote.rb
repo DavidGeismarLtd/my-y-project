@@ -55,7 +55,7 @@ class Quote < ApplicationRecord
   # belongs_to :organization, optional: true
   belongs_to :billable, polymorphic: true
   belongs_to :user
-  has_one :invoice, dependent: :destroy
+  has_one :invoice, dependent: :destroy, as: :originator
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 
   # attach pdf

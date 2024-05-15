@@ -37,6 +37,7 @@ class Subscription < ApplicationRecord
   has_many :registrations, dependent: :nullify
   has_many :access_histories, through: :registrations
   has_many :organization_credits, dependent: :destroy
+  has_many :invoices, dependent: :destroy, as: :originator
   has_one :forced_revocation_link, dependent: :destroy
   belongs_to :payment_transaction
   belongs_to :user

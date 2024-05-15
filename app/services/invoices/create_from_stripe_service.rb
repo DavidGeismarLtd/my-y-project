@@ -1,16 +1,19 @@
 module Invoices
   class CreateFromStripeService < ApplicationService
-    attr_accessor :stripe_invoice, :livemode
+    include StripeSupport
+    attr_accessor :stripe_invoice, :livemode, :originator
 
-    def initialize(stripe_invoice:, livemode:)
-      self.stripe_invoice = stripe_invoice
+    def initialize(stripe_invoice_id:, originator:, livemode:)
       self.livemode = livemode
+      self.originator = originator
+      self.stripe_invoice = fetch_stripe_invoice(stripe_invoice_id)
+      super()
     end
 
     def call
       ActiveRecord::Base.transaction do
         ActsAsTenant.without_tenant do
-          return unless payment_transaction
+          return unless originator
 
           invoice = create_or_update_invoice!
           create_invoice_items!(invoice)
@@ -18,53 +21,16 @@ module Invoices
       end
     end
 
-    def create_or_update_invoice!
-      Invoice.find_or_create_by!(stripe_invoice_id: stripe_invoice['id']) do |invoice|
-        invoice.stripe_data = stripe_invoice
-        invoice.payment_transaction_id = payment_transaction.id
-        invoice.account_id = global_config.account_id
-        invoice.billable = find_billable
-        invoice.currency = stripe_invoice['currency']
-        invoice.number = stripe_invoice['number']
-        invoice.status = stripe_invoice['status']
-        invoice.from_company_name = global_config.billing_details_company_name
-        invoice.from_company_number = global_config.billing_details_company_number
-        invoice.from_line_1 = global_config.billing_details_line_1
-        invoice.from_line_2 = global_config.billing_details_line_2
-        invoice.from_city = global_config.billing_details_city
-        invoice.from_postal_code = global_config.billing_details_zip_code
-        invoice.from_country = global_config.billing_details_country
-        invoice.from_email = global_config.billing_details_email
-        invoice.from_tax_number = global_config.billing_details_tax_number
-        invoice.to_email = stripe_invoice['customer_email']
-        invoice.to_full_name = stripe_invoice['customer_name']
-        invoice.to_city = stripe_invoice['customer_address']['city']
-        invoice.to_country = stripe_invoice['customer_address']['country']
-        invoice.to_line_1 = stripe_invoice['customer_address']['line1']
-        invoice.to_line_2 = stripe_invoice['customer_address']['line2']
-        invoice.to_postal_code = stripe_invoice['customer_address']['postal_code']
-        invoice.total_without_tax_cents = stripe_invoice['subtotal_excluding_tax']
-        invoice.total_with_tax_cents = stripe_invoice['total']
-        invoice.total_tax_cents = stripe_invoice['tax']
-        invoice.total_discount_cents = stripe_invoice['total_discount_amounts'].sum { |d| d['amount'] }
-        invoice.user_id = payment_transaction.user_id
-        invoice.save!
-        invoice
-        # to do (must fetch invoice from stripe)
-        # attach_pdf_from_stripe(stripe_invoice, invoice)
-        InvoiceMailer.with(invoice:).invoice_paid_by_customer.deliver_later
-      end
+    private
+
+    def fetch_stripe_invoice(stripe_invoice_id)
+      Stripe::Invoice.retrieve(
+        stripe_invoice_id,
+        stripe_headers(account:, requested_mode: mode)
+      )
     end
 
-    def global_config
-      @global_config ||= payment_transaction.account.global_config
-    end
-
-    def account
-      @account ||= payment_transaction.account
-    end
-
-    def attach_pdf_from_stripe(stripe_invoice, invoice)
+    def attach_pdf_from_stripe(invoice)
       pdf_url = stripe_invoice.invoice_pdf
 
       begin
@@ -87,6 +53,52 @@ module Invoices
       end
     end
 
+    def create_or_update_invoice!
+      Invoice.find_or_create_by!(stripe_invoice_id: stripe_invoice['id']) do |invoice|
+        invoice.stripe_data = stripe_invoice
+        invoice.originator = originator
+        invoice.account_id = global_config.account_id
+        invoice.billable = find_billable
+        invoice.currency = stripe_invoice['currency']
+        invoice.number = stripe_invoice['number']
+        invoice.status = stripe_invoice['status']
+        invoice.from_company_name = global_config.billing_details_company_name
+        invoice.from_company_number = global_config.billing_details_company_number
+        invoice.from_line_1 = global_config.billing_details_line_1
+        invoice.from_line_2 = global_config.billing_details_line_2
+        invoice.from_city = global_config.billing_details_city
+        invoice.from_postal_code = global_config.billing_details_zip_code
+        invoice.from_country = global_config.billing_details_country
+        invoice.from_email = global_config.billing_details_email
+        invoice.from_tax_number = global_config.billing_details_tax_number
+        invoice.to_email = stripe_invoice['customer_email']
+        invoice.to_full_name = stripe_invoice['customer_name']
+        if stripe_invoice['customer_address']
+          invoice.to_city = stripe_invoice['customer_address']['city']
+          invoice.to_country = stripe_invoice['customer_address']['country']
+          invoice.to_line_1 = stripe_invoice['customer_address']['line1']
+          invoice.to_line_2 = stripe_invoice['customer_address']['line2']
+          invoice.to_postal_code = stripe_invoice['customer_address']['postal_code']
+        end
+        invoice.total_without_tax_cents = stripe_invoice['subtotal_excluding_tax']
+        invoice.total_with_tax_cents = stripe_invoice['total']
+        invoice.total_tax_cents = stripe_invoice['tax'] || 0
+        invoice.total_discount_cents = stripe_invoice['total_discount_amounts'].sum { |d| d['amount'] }
+        invoice.user_id = originator.user_id
+        invoice.save!
+        attach_pdf_from_stripe(invoice)
+        invoice
+      end
+    end
+
+    def global_config
+      @global_config ||= originator.account.global_config
+    end
+
+    def account
+      @account ||= originator.account
+    end
+
     def create_invoice_items!(invoice)
       stripe_invoice['lines']['data'].each do |line_item|
         invoice.invoice_items.create!(
@@ -106,11 +118,6 @@ module Invoices
       return product if product
 
       raise ActiveRecord::RecordNotFound, "No product found for stripe product id: #{stripe_product_id}"
-    end
-
-    def payment_transaction
-      @payment_transaction ||= PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?",
-                                                          stripe_invoice['payment_intent'])
     end
 
     def mode

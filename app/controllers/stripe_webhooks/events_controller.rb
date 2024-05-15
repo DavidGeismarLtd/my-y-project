@@ -46,6 +46,9 @@ module StripeWebhooks
 
       return render status: 200, json: { info: 'event_already_processed' } if stripe_event_exists?
 
+      return render status: 200, json: { info: 'event_not_for_us' } unless account_id
+
+      # binding.pry if current_event.type == SUBSCRIPTION_CREATED_EVENT_TYPE
       handle_event!
       render status: 200, json: {}
     rescue JSON::ParserError
@@ -136,6 +139,7 @@ module StripeWebhooks
                                                                        payload_object['id'])
     end
 
+    # can be created through quote acceptation
     def handle_subscription_created
       # maybe create a subscription here to store the object from stripe
       # link it to the right registration
@@ -174,25 +178,20 @@ module StripeWebhooks
 
     def handle_paid_invoice
       # update invoice status
-      handle_pay_by_quote if payload_object[:billing_reason] == 'quote_accept'
+      return handle_pay_by_quote if payload_object[:metadata][:quote_id]
 
       # paid from subscription (we should create the invoice in the db too)
-      handle_paid_invoice_from_subscription if payload_object[:subscription]
+      return handle_paid_invoice_from_subscription if payload_object[:subscription]
 
       # paid from payment transaction
       handle_post_checkout_invoice
-
-      return unless current_event.livemode
-
-      account.shop.update(payload_object[:amount_paid],
-                          payload_object[:application_fee_amount])
     end
 
     def handle_post_checkout_invoice
-      Invoices::CreateFromStripeService.call(
-        stripe_invoice: payload_object,
-        livemode: payload_object['livemode']
-      )
+      payment_transaction = PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?",
+                                                       payload_object['payment_intent'])
+
+      create_invoice(payload_object, payment_transaction)
     end
 
     # we should create the invoice here too
@@ -200,10 +199,26 @@ module StripeWebhooks
       subscription = Subscription.find_by(stripe_id: payload_object[:subscription])
       return unless subscription
 
+      create_invoice(payload_object, subscription)
+
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
+
+      return unless current_event.livemode
+
+      account.shop.update(payload_object[:amount_paid],
+                          payload_object[:application_fee_amount])
     end
 
+    def create_invoice(stripe_invoice, originator)
+      Invoices::CreateFromStripeService.call(
+        stripe_invoice_id: stripe_invoice['id'],
+        originator:,
+        livemode: stripe_invoice['livemode']
+      )
+    end
+
+    # if there is a subscription in the line_items we should create it
     def handle_pay_by_quote
       invoice = Invoice.find_by(stripe_invoice_id: payload_object[:id])
       raise "invoice not found for stripe_id #{payload_object[:id]}" unless invoice
@@ -348,7 +363,12 @@ module StripeWebhooks
       when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE
         payload_object[:metadata][:account_id]
       when INVOICE_PAID_EVENT_TYPE
-        payload_object[:metadata][:account_id] || payload_object[:lines][:data].first[:metadata][:account_id] || account_id_from_invoice_payment_transaction
+        return payload_object[:metadata][:account_id] if payload_object[:metadata][:account_id]
+        if payload_object[:lines][:data].first[:metadata][:account_id]
+          return payload_object[:lines][:data].first[:metadata][:account_id]
+        end
+        return account_id_from_invoice_payment_transaction if payload_object[:payment_intent]
+        return account_id_from_subscription if payload_object[:subscription]
       when CUSTOMER_UPDATED_EVENT_TYPE
         billable.account.id
       end
@@ -356,6 +376,10 @@ module StripeWebhooks
 
     def account_id_from_invoice_payment_transaction
       PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?", payload_object[:payment_intent]).account_id
+    end
+
+    def account_id_from_subscription
+      Subscription.find_by(stripe_id: payload_object[:subscription]).account_id
     end
 
     def current_event
@@ -368,7 +392,7 @@ module StripeWebhooks
     end
 
     def quantity_attributes_present?
-      payload_object[:quantity].present? && previous_attributes[:quantity].present?
+      payload_object.try(:[], :quantity) && previous_attributes.try(:[], :quantity)
     end
 
     def quantity_update_value

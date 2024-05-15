@@ -150,15 +150,16 @@ module Stripe
 
     def volume_params(product, quantity)
       {
+        quantity:,
         price_data: {
           product: product.send("stripe_#{stripe_mode}_product_id"),
           unit_amount_decimal: unit_amount_based_on_volume(product, quantity),
-          currency:
+          currency: account.default_currency_code
         }
       }
     end
 
-    def unit_amount_based_on_volume(product)
+    def unit_amount_based_on_volume(product, quantity)
       # should fetch in the tiers based on the volume required
       # and return the unit_amount
       unit_amount = product.price_tiers.each do |tier|

@@ -79,7 +79,14 @@ module Stripe
       {
         email: billable.email,
         name: billable.full_name,
-        preferred_locales: [account.default_language_code]
+        preferred_locales: [account.default_language_code],
+        address: {
+          line1: billing_detail&.line_1,
+          line2: billing_detail&.line_2,
+          city: billing_detail&.city,
+          postal_code: billing_detail&.postal_code,
+          country: billing_detail&.country
+        }
       }
     end
   end

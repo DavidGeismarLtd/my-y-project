@@ -56,7 +56,7 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :stripe_event
   belongs_to :organization, optional: true
   belongs_to :payment_link, optional: true
-  has_one :invoice, dependent: :destroy
+  has_one :invoice, dependent: :destroy, as: :originator
   has_many :registrations, dependent: :nullify
   has_one :subscription, dependent: :nullify
   has_one :refund, dependent: :destroy

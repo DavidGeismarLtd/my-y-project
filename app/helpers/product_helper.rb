@@ -4,18 +4,21 @@ module ProductHelper
   def format_price(product, price_cents)
     return I18n.t('views.products.show.price_free') if product.acquisition_mode_free?
 
-    humanized_price = Money.from_cents(price_cents, current_currency.code).format
+    return humanized_price(price_cents) unless product.subscription_pricing?
 
-    return price_format_for_subscription(product, humanized_price) if product.subscription_pricing?
+    return price_format_for_subscription(product, humanized_price(price_cents)) if product.subscription_pricing?
+  end
 
-    humanized_price
+  def humanized_price(price_cents)
+    Money.from_cents(price_cents, current_currency.code).format
   end
 
   def price_format_for_subscription(product, humanized_price)
-    %(
-      #{humanized_price} /
-      #{I18n.t("views.price_recurring_interval.short.#{product.price_recurring_interval}")}
-    )
+    "#{humanized_price} / #{formatted_billing_interval(product)}"
+  end
+
+  def formatted_billing_interval(product)
+    I18n.t("views.price_recurring_interval.short.#{product.price_recurring_interval}")
   end
 
   def buy_cta_text(product)

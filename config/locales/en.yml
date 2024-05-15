@@ -1255,6 +1255,7 @@ en:
           subscription: To complete your subscription, please <strong>Create an account</strong>
           free: To complete your registration, please <strong>Create an account</strong>
           payment: To complete your purchase, please <strong>Create an account</strong>
+          tiered: To complete your purchase, please <strong>Create an account</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Select your collaborators
@@ -1443,6 +1444,7 @@ en:
             default: To complete your purchase, please <strong>Create an account</strong>
             free: To complete your registration, please <strong>Create an account</strong>
             payment: To complete your purchase, please <strong>Create an account</strong>
+            tiered: To complete your purchase, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
           last_name: Last name

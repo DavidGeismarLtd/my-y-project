@@ -19,7 +19,7 @@
               </div>
             </div>
             <!-- Modal body -->
-            <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_tenant.shop.currency %>" data-select-quantity-unit-price-value="<%= product.default_price_without_tax_cents %>">
+            <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_tenant.shop.currency %>" data-select-quantity-unit-price-value="<%= product.default_price_without_tax_cents %>" data-select-quantity-billing-interval-value="<%= product.price_recurring_interval %>">
               <div class="w-full">
                 <p>Select the number of learners and choose the session you want to assign them to. After the checkout, you will receive a link to share the access with them.</p>
 
@@ -77,8 +77,15 @@
                               </p>
                             </div>
                           </div>
-                          <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
-                            <%= format_price(product,  product.price_in_currency(current_currency.code)) %>
+                          <b class="flex items-center text-sm text-black ml-auto">
+                            <span data-select-quantity-target="total">
+                              <%= format_price(product) %> 
+                            </span>
+                            <% if product.price_recurring_interval%>
+                              <span>
+                                <%= formatted_billing_interval(product) %>
+                              </span>
+                            <% end %>
                           </b>
                         </label>
                       </div>

@@ -1,4 +1,4 @@
-  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_currency.code %>" data-select-quantity-unit-price-value="<%= @local_price %>">
+  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_currency.code %>" data-select-quantity-unit-price-value="<%= @local_price %>" data-select-quantity-billing-interval-value="<%= product.price_recurring_interval %>">
     <div class="w-full">
       <div class="bg-gray-100 rounded-lg border-0 my-4">
         <div class="p-5">
@@ -37,6 +37,7 @@
       </div>
 
 
+
       <% unless product.acquisition_mode_tiered?%>
         <div class="flex flex-col mt-5">
           <div class="rounded-lg">
@@ -50,8 +51,15 @@
                       </p>
                     </div>
                   </div>
-                  <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
-                    <%= format_price(product, @local_price) %>
+                  <b class="flex items-center text-sm text-black ml-auto">
+                    <span data-select-quantity-target="total">
+                      <%= humanized_price(@local_price) %> 
+                    </span>
+                    <% if product.subscription_pricing? %>
+                      <span>
+                        /<%= formatted_billing_interval(product) %>
+                      </span>
+                    <% end %>
                   </b>
                 </label>
               </div>

@@ -38,7 +38,7 @@
     </div>
   </div>
   <div class="lg:col-span-2 lg:flex lg:justify-end">
-    <%= f.submit I18n.t("views.organization_form.submit"), class: 'mt-2 cursor-pointer w-full inline-flex items-center justify-center px-6 py-3 rounded-md shadow-sm text-base font-medium btn-primary focus:outline-none lg:w-auto' %>
+    <%= f.submit I18n.t("views.organization_form.submit"), class: 'mt-2 cursor-pointer w-full inline-flex items-center justify-center px-6 py-3 rounded-md shadow-sm text-base font-medium btn-primary focus:outline-none lg:w-auto', data: { turbo: false } %>
   </div>
 
 <% end %>
