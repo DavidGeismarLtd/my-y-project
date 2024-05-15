@@ -33,6 +33,7 @@
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
 #  moodle_lms_base_url                         :string
+#  moodle_sso_secret_ciphertext                :string
 #  revocation_notice_period_in_days            :integer          default(5)
 #  rise_up_access_token_details                :jsonb
 #  rise_up_base_url                            :string

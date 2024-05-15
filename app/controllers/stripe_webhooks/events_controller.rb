@@ -188,34 +188,26 @@ module StripeWebhooks
     end
 
     def handle_post_checkout_invoice
-      payment_transaction = PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?",
-                                                       payload_object['payment_intent'])
-
-      create_invoice(payload_object, payment_transaction)
+      Invoices::CreateFromStripePaymentIntentJob.perform_later(
+        payload_object['id'],
+        payload_object['payment_intent'],
+        payload_object['livemode']
+      )
     end
 
     # we should create the invoice here too
     def handle_paid_invoice_from_subscription
-      subscription = Subscription.find_by(stripe_id: payload_object[:subscription])
-      return unless subscription
-
-      create_invoice(payload_object, subscription)
-
-      subscription.update(status: payload_object[:status])
-      stripe_event.update(subscription_id: subscription.id)
+      Invoices::CreateFromStripeSubscriptionJob.perform_later(
+        payload_object[:id],
+        payload_object[:subscription],
+        stripe_event.id,
+        payload_object[:livemode]
+      )
 
       return unless current_event.livemode
 
       account.shop.update(payload_object[:amount_paid],
                           payload_object[:application_fee_amount])
-    end
-
-    def create_invoice(stripe_invoice, originator)
-      Invoices::CreateFromStripeService.call(
-        stripe_invoice_id: stripe_invoice['id'],
-        originator:,
-        livemode: stripe_invoice['livemode']
-      )
     end
 
     # if there is a subscription in the line_items we should create it

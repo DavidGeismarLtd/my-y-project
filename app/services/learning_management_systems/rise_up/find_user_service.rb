@@ -18,10 +18,6 @@ module LearningManagementSystems
         find_rise_up_user
         user.update(lms_id: @rise_up_user.id) if @rise_up_user && user.lms_id.nil?
         @rise_up_user
-      rescue ::RiseUp::ExpiredTokenError => e
-        account.global_config.update(rise_up_access_token_details: nil)
-        LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
-        call
       end
 
       private

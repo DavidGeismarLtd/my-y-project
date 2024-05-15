@@ -55,12 +55,6 @@ module LearningManagementSystems
               &method(:upsert_resource)
             )
           end
-        rescue ::RiseUp::ExpiredTokenError => e
-          account.global_config.update(rise_up_access_token_details: nil)
-          ClientService.call(global_config: account.global_config)
-          # sometimes this goes into an infinite loop
-          # I dont know why...
-          # synchronize!
         end
 
         def updated_since_last_sync_remote_data
