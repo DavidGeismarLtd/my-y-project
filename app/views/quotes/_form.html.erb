@@ -94,33 +94,48 @@
         </div>
       </div>
     </div>
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
-      <div>
-        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.choose_items.title' %></h2>
-        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.choose_items.description' %></p>
-      </div>
-      <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="nested-form" data-nested-form-wrapper-selector-value='.nested-form-wrapper'>
-        
-        <div data-nested-form-target="target" class="hidden">
-
-          <!-- Inserted elements will be injected before that target. -->
-
+    <% if current_user.owns_organization_with_budget_mode? %>
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.training_budget.title' %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.training_budget.description' %></p>
         </div>
-        <template data-nested-form-target="template" class="col-span-6 hidden">
-          <%= form.fields_for :line_items, LineItem.new(quantity: 1), child_index: "NEW_RECORD" do |line_item_form| %>
-            <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
+
+        <div class="col-span-3">
+          <%= form.label :training_budget_cents, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.number_field :training_budget_cents, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6." %>
+        </div>
+      </div> 
+    <% end %>
+    <% if current_user.is_customer_or_owns_organization_with_buy_mode? %>
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.choose_items.title' %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.choose_items.description' %></p>
+        </div>
+        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="nested-form" data-nested-form-wrapper-selector-value='.nested-form-wrapper'>
+          
+          <div data-nested-form-target="target" class="hidden">
+
+            <!-- Inserted elements will be injected before that target. -->
+
+          </div>
+          <template data-nested-form-target="template" class="col-span-6 hidden">
+            <%= form.fields_for :line_items, LineItem.new(quantity: 1), child_index: "NEW_RECORD" do |line_item_form| %>
+              <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
+            <% end %>
+          </template>
+          <% quote.line_items.each do |line_item| %>
+            <%= form.fields_for :line_items, line_item do |line_item_form| %>
+              <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
+            <% end %>
           <% end %>
-        </template>
-         <% quote.line_items.each do |line_item| %>
-          <%= form.fields_for :line_items, line_item do |line_item_form| %>
-            <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
+          <%= link_to "", data: { action: "nested-form#add" }, class: "font-bold rounded-full focus:outline-none col-span-2" do %>
+            + <%= t('views.quotes.new.line_items.add_item')  %>
           <% end %>
-        <% end %>
-        <%= link_to "", data: { action: "nested-form#add" }, class: "font-bold rounded-full focus:outline-none col-span-2" do %>
-          + <%= t('views.quotes.new.line_items.add_item')  %>
-        <% end %>
+        </div>
       </div>
-    </div>
+    <% end %>
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
       <div>
         <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.finalize_quote.title' %></h2>

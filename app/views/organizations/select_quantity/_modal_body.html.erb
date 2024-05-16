@@ -1,4 +1,9 @@
-  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_currency.code %>" data-select-quantity-unit-price-value="<%= @local_price %>" data-select-quantity-billing-interval-value="<%= product.price_recurring_interval %>">
+  <div class="px-6" 
+    data-controller="select-quantity" 
+    data-select-quantity-currency-value="<%= current_currency.code %>" 
+    data-select-quantity-unit-price-value="<%= @local_price %>" 
+    data-select-quantity-billing-interval-value="<%= product.price_recurring_interval %>"
+    data-select-quantity-price-tiers-value="<%= product.tiered_pricing? ? product.price_tiers.to_json : [] %>">
     <div class="w-full">
       <div class="bg-gray-100 rounded-lg border-0 my-4">
         <div class="p-5">
@@ -21,7 +26,16 @@
                           <span class="m-auto text-2xl font-thin">−</span>
                         </button>
                         <%= svg_icon name: "learners", classes: "w-15 h-15  md:block" %>
-                        <input name="checkout[quantity]" type="number" class="no-spinner px-0 outline-none focus:outline-none text-center w-10 font-semibold text-md hover:text-black focus:text-black  md:text-basecursor-default flex items-center text-gray-700 outline-none" name="custom-input-number" size="5" value="1" data-select-quantity-target="number">
+                        <input 
+                          name="checkout[quantity]"
+                           type="number" 
+                           class="no-spinner px-0 outline-none focus:outline-none text-center w-10 font-semibold text-md hover:text-black focus:text-black  md:text-basecursor-default flex items-center text-gray-700 outline-none" 
+                           name="custom-input-number" 
+                           size="5" 
+                           value="1" 
+                           data-select-quantity-target="number"
+                           max="<%=  product.max_quantity %>"
+                           >
                         <span class="inline-block pt-2 pr-3"><%= I18n.t("views.organizations.select_quantity.modal.learner") %></span>
                         <button data-action="click->select-quantity#increment" class="text-black hover:text-gray-700 hover:bg-gray-200 h-full w-20 rounded-r cursor-pointer border-l border-gray-200 px-2">
                           <span class="m-auto text-2xl font-thin">+</span>
@@ -37,35 +51,32 @@
       </div>
 
 
-
-      <% unless product.acquisition_mode_tiered?%>
-        <div class="flex flex-col mt-5">
-          <div class="rounded-lg">
-            <div class="inline-block min-w-full align-middle">
-              <div class="relative mb-2">
-                <label class="relative flex px-3 gap-y-2">
-                  <div class="flex items-center text-sm">
-                    <div class="min-w-0 flex-1 grid grid-cols-1">
-                      <p class="text-sm font-medium text-gray-800 truncate">
-                        <%= I18n.t("views.organizations.select_quantity.modal.total") %>
-                      </p>
-                    </div>
+      <div class="flex flex-col mt-5">
+        <div class="rounded-lg">
+          <div class="inline-block min-w-full align-middle">
+            <div class="relative mb-2">
+              <label class="relative flex px-3 gap-y-2">
+                <div class="flex items-center text-sm">
+                  <div class="min-w-0 flex-1 grid grid-cols-1">
+                    <p class="text-sm font-medium text-gray-800 truncate">
+                      <%= I18n.t("views.organizations.select_quantity.modal.total") %>
+                    </p>
                   </div>
-                  <b class="flex items-center text-sm text-black ml-auto">
-                    <span data-select-quantity-target="total">
-                      <%= humanized_price(@local_price) %> 
+                </div>
+                <b class="flex items-center text-sm text-black ml-auto">
+                  <span data-select-quantity-target="total">
+                    <%= humanized_price(@local_price) %> 
+                  </span>
+                  <% if product.subscription_pricing? %>
+                    <span>
+                      /<%= formatted_billing_interval(product) %>
                     </span>
-                    <% if product.subscription_pricing? %>
-                      <span>
-                        /<%= formatted_billing_interval(product) %>
-                      </span>
-                    <% end %>
-                  </b>
-                </label>
-              </div>
+                  <% end %>
+                </b>
+              </label>
             </div>
           </div>
         </div>
-      <% end %>
+      </div>
     </div>
   </div>

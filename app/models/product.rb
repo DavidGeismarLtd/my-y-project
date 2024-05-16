@@ -212,6 +212,21 @@ class Product < ApplicationRecord
     acquisition_mode_tiered_with_subscription? || acquisition_mode_tiered?
   end
 
+  def max_quantity
+    if tiered_pricing?
+      return Float::INFINITY if price_tiers.empty?
+
+      max_tiers = price_tiers.select { |tier| tier[:max].nil? }
+      return Float::INFINITY unless max_tiers.empty?
+
+      valid_tiers = price_tiers.reject { |tier| tier[:max].nil? }
+      max_tier = valid_tiers.max_by { |tier| tier[:max] }
+      max_tier[:max]
+    else
+      Float::INFINITY
+    end
+  end
+
   # in three_sixty_learning we need a session to add the user
   def has_registrable_learning_item?
     return false if learning_item.nil?

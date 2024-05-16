@@ -106,6 +106,18 @@ class User < ApplicationRecord
       )
   }
 
+  def owns_organization_with_budget_mode?
+    respond_to?(:organization) && organization.management_mode_budget?
+  end
+
+  def is_customer_or_owns_organization_with_buy_mode?
+    is_a?(Customer) || owns_organization_with_buy_mode?
+  end
+
+  def owns_organization_with_buy_mode?
+    respond_to?(:organization) && organization.management_mode_buy?
+  end
+
   def learning_items
     case account.lms_type
     when 'yunoo'

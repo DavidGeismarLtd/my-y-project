@@ -4,13 +4,20 @@ export default class extends Controller {
   static targets = ["number", "total"]
   static values = {
     currency: String,
-   unitPrice: Number
+    unitPrice: Number,
+    priceTiers: Array
+
   }
 
   increment() {
     event.preventDefault()
-    this.numberTarget.value = parseInt(this.numberTarget.value) + 1
-    this.updateTotal()
+    const maxQuantity = this.findMaxQuantity()
+    const currentQuantity = parseInt(this.numberTarget.value)
+    
+    if (currentQuantity < maxQuantity) {
+      this.numberTarget.value = currentQuantity + 1
+      this.updateTotal()
+    }
   }
 
   decrement() {
@@ -21,9 +28,32 @@ export default class extends Controller {
     }
   }
 
+
+  findMaxQuantity() {
+    if (this.priceTiersValue.length === 0) {
+      return Infinity
+    }
+
+    const maxTiers = this.priceTiersValue.filter(tier => tier.max === null)
+    if (maxTiers.length > 0) {
+      return Infinity
+    }
+
+    const validTiers = this.priceTiersValue.filter(tier => tier.max !== null)
+    const maxTier = validTiers.reduce((max, tier) => tier.max > max ? tier.max : max, 0)
+    return maxTier
+  }
+
   updateTotal() {
-    const totalCents = this.unitPriceValue * parseInt(this.numberTarget.value)
+    const quantity = parseInt(this.numberTarget.value)
+    const tier = this.findPriceTier(quantity)
+    const pricePerUnit = tier ? tier.price_without_tax_cents : this.unitPriceValue
+    const totalCents = pricePerUnit * quantity
     this.totalTarget.textContent = this.priceWithCurrencyInUnits(totalCents, this.currencyValue)
+  }
+
+  findPriceTier(quantity) {
+    return this.priceTiersValue.find(tier => quantity >= tier.min && quantity <= tier.max)
   }
 
 
