@@ -67,8 +67,8 @@ module LearningManagementSystems
 
     def broadcast_registration_for_payment_transaction
       Turbo::StreamsChannel.broadcast_replace_to(
-        "payment_transaction_#{payment_transaction.id}",
-        target: "registration_created_#{payment_transaction.id}",
+        "payment_transaction_#{payment_transaction.stripe_checkout_session['id']}",
+        target: "registration_created_#{payment_transaction.stripe_checkout_session['id']}",
         partial: 'static_pages/link_to_learning_item',
         locals: { registration: }
       )
