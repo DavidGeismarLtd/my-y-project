@@ -217,9 +217,7 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     publication_status
     learning_item
-    redirect_to_contact_form_for_registration
     acquisition_mode
-    allow_registration_request
     allow_online_payment
     stripe_payment_mode
   ].freeze

@@ -1,7 +1,7 @@
 <div class="field-unit__label">
   <%= f.label field.attribute %>
 </div>
-<div class="field-unit__field" data-controller="price-tiers">
+<div class="field-unit__field" >
   <table id="price-tiers">
     <thead>
       <tr>
@@ -19,7 +19,7 @@
       <!-- Inserted elements will be injected before that target. -->
     </tbody>
     <template data-nested-form-target="template">
-      <%= f.fields_for field.name, PriceTier.new do |price_tier_fields| %>
+      <%= f.fields_for field.name, PriceTier.new, child_index: 'NEW_RECORD' do |price_tier_fields| %>
         <%= render "fields/price_tiers_field/price_tier_form", f: price_tier_fields %>
       <% end %>
     </template>

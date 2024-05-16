@@ -7,7 +7,7 @@ class ToursController < ApplicationController
   end
 
   def complete
-    current_user.update(onboarding_tour_completed: true)
+    current_user.update!(onboarding_tour_completed: true)
     head :ok
   end
 end
