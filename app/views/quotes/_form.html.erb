@@ -113,14 +113,14 @@
           <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.choose_items.title' %></h2>
           <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.choose_items.description' %></p>
         </div>
-        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="nested-form" data-nested-form-wrapper-selector-value='.nested-form-wrapper'>
+        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="line-items" data-line-items-wrapper-selector-value='.nested-form-wrapper' data-products='<%= Product.published_in_current_locale.map { |product| {id: product.id, yunoo_title: product.yunoo_title }  }.to_json %>'>
           
-          <div data-nested-form-target="target" class="hidden">
+          <div data-line-items-target="target" class="hidden">
 
             <!-- Inserted elements will be injected before that target. -->
 
           </div>
-          <template data-nested-form-target="template" class="col-span-6 hidden">
+          <template data-line-items-target="template" class="col-span-6 hidden">
             <%= form.fields_for :line_items, LineItem.new(quantity: 1), child_index: "NEW_RECORD" do |line_item_form| %>
               <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
             <% end %>
@@ -130,7 +130,7 @@
               <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
             <% end %>
           <% end %>
-          <%= link_to "", data: { action: "nested-form#add" }, class: "font-bold rounded-full focus:outline-none col-span-2" do %>
+          <%= link_to "", data: { action: "line-items#add", line_items_target: "addButton" },  class: "font-bold rounded-full focus:outline-none col-span-2" do %>
             + <%= t('views.quotes.new.line_items.add_item')  %>
           <% end %>
         </div>
