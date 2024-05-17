@@ -125,6 +125,13 @@
               <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
             <% end %>
           </template>
+          <style>
+            .disabled {
+                pointer-events: none;
+                opacity: 0.5;
+                cursor: not-allowed;
+              }
+          </style>
           <% quote.line_items.each do |line_item| %>
             <%= form.fields_for :line_items, line_item do |line_item_form| %>
               <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
