@@ -122,6 +122,10 @@ class GlobalConfig < ApplicationRecord
     account.account_owner.email
   end
 
+  def should_regenerate_rise_up_access_token?
+    saved_change_to_rise_up_private_api_key? || saved_change_to_rise_up_public_api_key?
+  end
+
   private
 
   def set_lms_client

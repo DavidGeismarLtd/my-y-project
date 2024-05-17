@@ -5,6 +5,14 @@ module Admin
     #
     def update
       super
+      return unless requested_resource.should_regenerate_rise_up_access_token?
+
+      refresh_rise_up_access_token
+    end
+
+    def refresh_rise_up_access_token
+      requested_resource.update(rise_up_access_token_details: nil)
+      LearningManagementSystems::RiseUp::ClientService.call(global_config: requested_resource)
     end
 
     # Override this method to specify custom lookup behavior.
