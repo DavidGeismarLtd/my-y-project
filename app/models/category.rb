@@ -51,8 +51,8 @@ class Category < ApplicationRecord
   }
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
-  validates :name, presence: true, length: { maximum: 40 }
-  validates :description, presence: true, length: { maximum: 170 }
+  validates :name, presence_in_locale: true
+  validates :description, presence_in_locale: true
   validates :slug, uniqueness: { scope: :account_id }
 
   scope :in_published_products, lambda { |locale = I18n.locale|
