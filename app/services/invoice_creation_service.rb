@@ -52,7 +52,7 @@ class InvoiceCreationService < ApplicationService
     {
       account_id: account.id,
       number: global_config.next_invoice_number,
-      payment_transaction_id: payment_transaction.id,
+      originator: payment_transaction,
       from_company_name: global_config.billing_details_company_name,
       from_company_number: global_config.billing_details_company_number,
       from_line_1: global_config.billing_details_line_1,
