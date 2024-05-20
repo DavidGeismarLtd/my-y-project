@@ -7,6 +7,7 @@
 
 <!-- accessible products -->
 <% products.each do |product| %>
+  <% next if product.learning_item.nil? %>
   <%= render(
       "/organizations/rows/#{product.learning_item_type.underscore}",
       product: product,
