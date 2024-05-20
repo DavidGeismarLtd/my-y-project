@@ -366,7 +366,7 @@ fr:
       registration: Inscription
       swappable: Echangeable
     organization:
-      allow_quote_request: Autoriser la demande de devis
+      allow_quote_requests: Autoriser la demande de devis
       billing_detail: Détails de facturation
       quotes: Devis
       stripe_live_customer_id: Id Client Stripe (production)
