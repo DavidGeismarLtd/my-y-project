@@ -6,6 +6,8 @@ class QuotePolicy < AdministrationPolicy
   end
 
   def show?
+    return true if record.is_a?(Class)
+
     record.user == user || super
   end
 
