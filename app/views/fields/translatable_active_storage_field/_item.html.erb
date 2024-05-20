@@ -31,12 +31,12 @@ controlled via a boolean local variable.
     <%= link_to attachment.filename, field.blob_url(attachment), title: attachment.filename %>
   </div>
 <% end %>
-
-<% if field.destroy_url.present? %>
-  <% destroy_url = field.destroy_url.call(namespace, field.data.record, attachment) %>
+<% #raise %>
+<% if field.destroy_url.present? && field.data.record.persisted? && attachment.persisted? %>
+  <% destroy_url = field.destroy_url.call(namespace, field.data.record, attachment, lang_code) %>
   <div>
     <%= link_to I18n.t("administrate.fields.active_storage.remove", default: 'Remove'),
-                destroy_url, method: :delete, class: 'remove-attachment-link', data: { confirm: t("administrate.actions.confirm") } %>
+                url_for(destroy_url), method: :delete, class: 'remove-attachment-link', data: { confirm: t("administrate.actions.confirm") } %>
   </div>
   <hr>
 <% end %>

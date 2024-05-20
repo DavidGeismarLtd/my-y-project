@@ -12,3 +12,9 @@ end
 constraints host: 'app.lifecycle.ac' do
   get '.well-known/pki-validation/79AF622FF2FF592AB7536CF0F390C308.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'lifecycle.txt'))]] }
 end
+
+
+
+constraints host: 'formations.lumischool.fr' do
+  get '.well-known/pki-validation/B0A57BB07F37AA47BC311C4009332563.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'lumischool.txt'))]] }
+end

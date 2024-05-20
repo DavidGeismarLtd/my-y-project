@@ -113,8 +113,8 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     course_program_pdf: TranslatableActiveStorageField.with_options(
       export: false,
-      destroy_url: proc do |_namespace, resource, attachment|
-        [:course_program_pdf_admin, resource, { attachment_id: attachment.id }]
+      destroy_url: proc do |_namespace, resource, attachment, locale|
+        [:course_program_pdf_admin, resource, { attachment_id: attachment.id, locale: }]
       end
     ),
     allow_registration_request: Field::Boolean,

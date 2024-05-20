@@ -94,8 +94,8 @@ module Admin
     end
 
     def detach_course_program_pdf
-      image_cover = requested_resource.course_program_pdf
-      image_cover.purge
+      course_program_pdf = requested_resource.send("course_program_pdf_#{params[:locale]}")
+      course_program_pdf.purge
       flash[:success] = I18n.t(
         'admin.programs.image_cover_purge.success'
       )
