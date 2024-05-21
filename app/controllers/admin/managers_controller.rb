@@ -11,6 +11,12 @@ module Admin
       authorize_resource(resource)
       # TODO: add error if email is wrong
       invite(resource)
+    rescue ActiveRecord::RecordNotUnique => e
+      # redirect back
+      flash[:error] = 'Cet email est déjà utilisé'
+      redirect_to(
+        new_admin_manager_path
+      )
     end
 
     def invite(resource)
