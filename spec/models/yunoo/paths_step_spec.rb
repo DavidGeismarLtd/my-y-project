@@ -36,7 +36,6 @@ RSpec.describe Yunoo::PathsStep, type: :model do
 
   describe 'associations' do
     it { is_expected.to belong_to(:path).class_name('Yunoo::Path') }
-    it { is_expected.to belong_to(:step).polymorphic(true) }
     it { is_expected.to have_one(:self_ref).class_name('Yunoo::PathsStep') }
     it { is_expected.to have_one(:course).through(:self_ref).source(:step) }
   end

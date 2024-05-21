@@ -19,7 +19,8 @@ RSpec.describe PdfCreationService do
         :invoice,
         account:,
         user:,
-        payment_transaction:
+        billable: user,
+        originator: payment_transaction
       )
     end
     before do

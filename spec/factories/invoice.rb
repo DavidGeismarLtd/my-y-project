@@ -2,7 +2,6 @@ FactoryBot.define do
   factory :invoice do
     association :user
     association :account
-    association :payment_transaction
     total_without_tax_cents { 1000 }
     total_discount_cents { 0 }
     total_tax_cents { 100 }
@@ -27,5 +26,35 @@ FactoryBot.define do
     to_postal_code { 'W69LH' }
     to_tax_number { '67489932' }
     billable { user }
+
+    trait :with_quote do
+      after(:build) do |invoice|
+        originator = create(
+          :quote,
+          account: invoice.account
+        )
+        product.originator = originator
+      end
+    end
+
+    trait :with_subscription do
+      after(:build) do |invoice|
+        originator = create(
+          :subscription,
+          account: invoice.account
+        )
+        product.originator = originator
+      end
+    end
+
+    trait :with_payment_transaction do
+      after(:build) do |invoice|
+        originator = create(
+          :payment_transaction,
+          account: invoice.account
+        )
+        product.originator = originator
+      end
+    end
   end
 end

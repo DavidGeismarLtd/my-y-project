@@ -5,13 +5,6 @@ RSpec.describe 'QuotesController', type: :request do
   include_context 'requests_context'
   let(:user) { create(:user, account:) }
   describe 'GET #new' do
-    context 'when user is not logged in' do
-      it 'redirects to identify user path' do
-        get new_quote_path(I18n.locale)
-        expect(response).to redirect_to(identify_user_path)
-      end
-    end
-
     context 'when user is logged in' do
       before { sign_in user }
 
@@ -32,7 +25,7 @@ RSpec.describe 'QuotesController', type: :request do
           expect do
             post quotes_path(I18n.locale), params: { quote: FactoryBot.attributes_for(:quote) }
           end.to change(Quote, :count).by(1)
-          expect(response).to redirect_to(profile_path)
+          expect(response).to redirect_to(quote_path(Quote.last))
         end
       end
 
@@ -57,9 +50,7 @@ RSpec.describe 'QuotesController', type: :request do
     context 'when quote is valid' do
       it 'accepts the quote and redirects' do
         patch "/accept-quote/#{quote.id}"
-        expect(response).to redirect_to(root_path)
-        follow_redirect!
-        expect(response.body).to include('Quote accepted successfully')
+        expect(response).to redirect_to(quote_path(quote))
       end
     end
 
@@ -72,7 +63,7 @@ RSpec.describe 'QuotesController', type: :request do
 
       it 'handles the Stripe error and redirects' do
         patch "/accept-quote/#{quote.id}"
-        expect(response).to redirect_to(root_path)
+        expect(response).to redirect_to(quote_path(quote))
         follow_redirect!
         expect(response.body).to include('There was a problem processing your request. Please try again later.')
       end

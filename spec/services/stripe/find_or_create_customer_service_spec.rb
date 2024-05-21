@@ -35,7 +35,8 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
         it 'creates the customer on stripe test mode' do
           expect(Stripe::Customer).to receive(:create).with({
                                                               email: 'remigaillard@gmail.com',
-                                                              name: 'Remi Gaillard'
+                                                              name: 'Remi Gaillard',
+                                                              preferred_locales: [account.default_language_code]
                                                             },
                                                             {
                                                               api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY',
@@ -54,7 +55,9 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
         it 'creates the customer on stripe live mode' do
           expect(Stripe::Customer).to receive(:create).with({
                                                               email: 'remigaillard@gmail.com',
-                                                              name: 'Remi Gaillard'
+                                                              name: 'Remi Gaillard',
+                                                              preferred_locales: [account.default_language_code]
+
                                                             },
                                                             {
                                                               api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),

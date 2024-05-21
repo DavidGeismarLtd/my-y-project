@@ -8,7 +8,9 @@ RSpec.describe CategoriesController, type: :request do
       :category,
       account:,
       name_fr: 'Informatique',
-      description_fr: 'Tout sur les ordinateurs'
+      description_fr: 'Tout sur les ordinateurs',
+      name_en: 'Computer Science',
+      description_en: 'Everything about computers'
     )
   end
 

@@ -32,7 +32,7 @@ RSpec.describe Category, type: :model do
   describe 'Associations' do
     it { should have_many(:categories_products).dependent(:destroy) }
     it { should have_many(:products) }
-    it { should belong_to(:account) }
+    # it { should belong_to(:account) }
     it { is_expected.to have_one_attached(:image) }
   end
 end

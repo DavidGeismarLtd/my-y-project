@@ -25,11 +25,13 @@ describe LearningManagementSystems::Moodle::SyncService do
             )
           )
         )
+      allow(Moodle::UpsertCourseJob).to receive(:perform_later).and_return(true)
     end
     subject { described_class.call(account:) }
 
     it 'creates the moodle courses' do
-      expect { subject }.to change { Moodle::Course.count }.from(0).to(1)
+      expect(Moodle::UpsertCourseJob).to receive(:perform_later).with(moodle_courses[0], account.id)
+      subject
     end
   end
 end

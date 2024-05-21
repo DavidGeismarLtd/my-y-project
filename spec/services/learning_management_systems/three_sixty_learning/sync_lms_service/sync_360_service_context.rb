@@ -185,6 +185,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         .to receive(fetch_lms_method)
         .and_return(lms_resources)
     end
+    allow(::ThreeSixtyLearning::UpsertResourceJob).to receive(:perform_later).and_return(true)
     allow(FastImage).to receive(:size).and_return([20, 30])
   end
 end

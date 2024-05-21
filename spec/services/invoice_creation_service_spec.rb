@@ -217,6 +217,7 @@ RSpec.describe InvoiceCreationService do
         expect(invoice.total_discount_cents)
         expect(invoice.total_tax_cents).to eq(0)
         expect(invoice.currency).to eq('eur')
+        expect(invoice.originator).to eq(payment_transaction)
       end
       context 'with set current_increment' do
         before do

@@ -89,7 +89,7 @@ RSpec.describe ThreeSixtyLearning::Program, type: :model do
       let!(:existing_author) do
         create(
           :author,
-          email: 'test_author@gmail.com',
+          email: 'test_author2@gmail.com',
           account:
         )
       end

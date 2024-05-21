@@ -14,6 +14,7 @@ RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
       allow(Stripe::Invoice).to receive(:update).and_return(mocked_stripe_invoice)
       allow(Stripe::Invoice).to receive(:finalize_invoice).and_return(mocked_stripe_invoice)
       allow(URI).to receive(:open).and_return(mocked_file_stream)
+      allow(Invoices::CreateFromStripeService).to receive(:call).and_return(nil)
     end
 
     let(:mocked_stripe_quote) { double('Stripe::Quote', id: 'sq_123', metadata: {}.to_json, invoice: 'in_123') }
@@ -24,17 +25,12 @@ RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
     let(:mocked_file_stream) { double('File', read: 'PDF content', close: true) }
 
     it 'accepts the quote and handles the invoice' do
-      expect { service.call }.to change(Invoice, :count).by(1)
-
-      invoice = Invoice.last
-
-      expect(invoice.quote_id).to eq(quote.id)
-      expect(invoice.status).to eq('open')
-      expect(invoice.total_with_tax_cents).to eq(1000)
-      # ... more assertions for other attributes ...
-
-      # Test that the PDF is attached
-      expect(invoice.pdf_record.attached?).to be true
+      service.call
+      expect(Invoices::CreateFromStripeService).to have_received(:call).with(
+        stripe_invoice_id: mocked_stripe_invoice.id,
+        originator: quote,
+        livemode: nil
+      )
     end
 
     it 'updates the quote status to accepted' do

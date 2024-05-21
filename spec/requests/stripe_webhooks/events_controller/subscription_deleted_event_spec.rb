@@ -11,6 +11,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
           },
           'object' =>
           { 'id' => 'random_stripe_id',
+            'canceled_at' => 1_683_968_841,
             'plan' =>
             { 'id' => 'price_1N7EDLAR2BXLFdw0lBlw5qHR',
               'active' => true,
