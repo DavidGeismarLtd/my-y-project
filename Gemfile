@@ -72,7 +72,6 @@ gem "hubspot-ruby"
 gem 'country_select'
 gem 'yt', '~> 0.32.0'
 gem 'recaptcha', require: 'recaptcha/rails'
-gem 'database_consistency', group: :development, require: false
 
 
 
@@ -130,5 +129,4 @@ group :test do
   gem 'shoulda-matchers', '~> 4.5.1'
   gem 'timecop', '~> 0.9.6'
   gem 'rails-controller-testing', "~> 1.0.5"
-  gem 'awesome_print'
 end
