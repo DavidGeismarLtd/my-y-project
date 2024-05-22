@@ -71,16 +71,16 @@ jobs:
         with:
           bundler-cache: true
       - name: Setup Node.js 18 and Install Dependencies
-          run: |
-            curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
-            export NVM_DIR="$HOME/.nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-            nvm install 18.0.0
-            nvm use 18.0.0
-            node -v
-            npm -v
-            yarn -v
-            yarn install
+        run: |
+          curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+          export NVM_DIR="$HOME/.nvm"
+          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+          nvm install 18.0.0
+          nvm use 18.0.0
+          node -v
+          npm -v
+          yarn -v
+          yarn install
       - name: Setup Node.js 16 for Webpack
         run: |
           export NVM_DIR="$HOME/.nvm"
@@ -90,7 +90,6 @@ jobs:
           node -v
           npm -v
           yarn -v
-      - run: yarn install
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
       - name: Webpacker compile
