@@ -70,10 +70,26 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - uses: actions/setup-node@v2
-        with:
-          node-version: '18.x'
-          cache: 'yarn'
+      - name: Setup Node.js 18 and Install Dependencies
+          run: |
+            curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            nvm install 18.0.0
+            nvm use 18.0.0
+            node -v
+            npm -v
+            yarn -v
+            yarn install
+      - name: Setup Node.js 16 for Webpack
+        run: |
+          export NVM_DIR="$HOME/.nvm"
+          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+          nvm install 16.13.1
+          nvm use 16.13.1
+          node -v
+          npm -v
+          yarn -v
       - run: yarn install
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
