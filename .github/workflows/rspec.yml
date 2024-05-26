@@ -81,7 +81,9 @@ jobs:
           npm -v
           yarn -v
           yarn install
-      - name: Setup Node.js 16 for Webpack
+      - name: Remove Bundler Deployment Config
+        run: bundle config unset deployment
+      - name: Setup Node.js 16 and Compile Webpacker
         run: |
           export NVM_DIR="$HOME/.nvm"
           [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -90,10 +92,7 @@ jobs:
           node -v
           npm -v
           yarn -v
-      - name: Remove Bundler Deployment Config
-        run: bundle config unset deployment
-      - name: Webpacker compile
-        run: bundle exec rails webpacker:compile
+          bundle exec rails webpacker:compile
       - name: Setup Database
         working-directory: ${{env.app-dir}}
         run: bin/rails db:test:prepare db:migrate
