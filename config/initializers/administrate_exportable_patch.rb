@@ -41,8 +41,10 @@ module AdministrateExportable
         field.truncate
       when Administrate::Field::Time.to_s
         field.data.strftime("%I:%M%p").to_s if field.data
-      when ::Field::Mobility::String.to_s, ::Field::Mobility::Text.to_s, TrixTranslatableField.to_s
-        field.to_a
+      when ::Administrate::Field::Mobility::String.to_s, ::Administrate::Field::Mobility::Text.to_s, TrixTranslatableField.to_s
+        field.data
+      when PriceTiersField.to_s
+        field.display_tiers
       when ImprovedSelectField.to_s
         if field.attribute == :publication_status
           field.to_a
@@ -82,7 +84,7 @@ module AdministrateExportable
     end
 
     def translatable_classes
-      [TrixTranslatableField, ::Field::Mobility::String, ::Field::Mobility::Text]
+      [TrixTranslatableField, Administrate::Field::Mobility::String, ::Administrate::Field::Mobility::Text]
     end
 
     def build_translatable_headers(attr_key)
