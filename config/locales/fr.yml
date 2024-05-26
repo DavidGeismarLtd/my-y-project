@@ -365,6 +365,13 @@ fr:
       product: Produit
       registration: Inscription
       swappable: Echangeable
+      kinds:
+        universal: Universel
+        product: Produit
+      statuses:
+        open: Ouvert
+        used: Utilisé
+        canceled: Annulé
     organization:
       allow_quote_requests: Autoriser la demande de devis
       billing_detail: Détails de facturation

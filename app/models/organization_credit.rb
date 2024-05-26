@@ -55,6 +55,11 @@ class OrganizationCredit < ApplicationRecord
        _prefix: :status
   enum kind: { universal: 'universal', product: 'product' }, _prefix: :kind
 
+  present_select_options(
+    :kind,
+    :status
+  )
+
   # can't have both relative and absolute expiration on create
   validate :relative_expiration_duration_in_days_xor_absolute_expiration_date, on: :create
 

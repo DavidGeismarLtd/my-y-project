@@ -322,6 +322,13 @@ en:
       registration: Registration
       quantity: Quantity
       kind: Kind
+      kinds:
+        universal: Universal
+        product: Product
+      statuses:
+        open: Open
+        used: Used
+        canceled: Canceled
     grouped_organization_credit:
       universal: Universal
       product: Product
