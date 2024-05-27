@@ -169,10 +169,18 @@ module Stripe
     def subscription_params
       {
         subscription_data: {
-          application_fee_percent: shop.payment_config['first_tier_percentage'],
+          application_fee_percent: subscription_application_fee_percent,
           metadata: stripe_metadata
         }
       }
+    end
+
+    def subscription_application_fee_percent
+      if account.yunoo_subscription_model == 'subscription'
+        shop.payment_config['first_tier_percentage']
+      else
+        0
+      end
     end
 
     def payment_params
@@ -185,10 +193,14 @@ module Stripe
     end
 
     def application_fee_amount
-      ApplicationFeeCalculator.call(
-        shop,
-        subtotal
-      )
+      if yunoo.subscription_model == 'subscription'
+        ApplicationFeeCalculator.call(
+          shop,
+          subtotal
+        )
+      else
+        0
+      end
     end
 
     def acquisition_mode

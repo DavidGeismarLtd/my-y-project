@@ -29,6 +29,7 @@
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                 :boolean          default(FALSE), not null
+#  yunoo_subscription_model                           :string           default("tokens")
 #  created_at                                         :datetime         not null
 #  updated_at                                         :datetime         not null
 #  account_owner_id                                   :integer
@@ -60,6 +61,11 @@ class Account < ApplicationRecord
                         uniqueness: { scope: :domain }, if: :active_or_subdomain?
   validates :name, presence: true, uniqueness: true, if: :active_or_name?
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
+
+  enum yunoo_subscription_model: {
+    tokens: 'tokens',
+    subscription: 'subscription'
+  }
 
   enum lms_type: {
     yunoo: 'yunoo',
