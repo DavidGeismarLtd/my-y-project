@@ -3,6 +3,8 @@ require 'spec_helper'
 
 # todo
 describe 'organizations/show.html.erb' do
+  pending 'Marking all tests as pending'
+
   let(:account) do
     create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
   end

@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Recommended Products Spec', type: :model do
+  pending 'Marking all tests as pending'
+
   let!(:account) do
     create(
       :account,

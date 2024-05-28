@@ -4,6 +4,7 @@ FactoryBot.define do
     stripe_payment_mode { 'test' }
     stripe_account_mode { 'live' }
     subdomain { 'subdomain' }
+    yunoo_subscription_model { 'tokens' }
     auto_sync { true }
     domain { 'lvh.me' }
     lms_type { %w[moodle three_sixty_learning].sample }
@@ -129,21 +130,6 @@ FactoryBot.define do
           :accounts_language,
           account:,
           language: en
-        )
-      end
-    end
-
-    trait :with_fr_language do
-      after(:create) do |account|
-        fr = create(
-          :language,
-          code: 'fr',
-          name: 'french'
-        )
-        create(
-          :accounts_language,
-          account:,
-          language: fr
         )
       end
     end

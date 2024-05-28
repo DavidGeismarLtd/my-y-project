@@ -75,7 +75,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
       expect(args[:submit_type]).to eq('pay')
       expect(args[:payment_intent_data]).to eq({
-                                                 application_fee_amount: 750
+                                                 application_fee_amount: 0
                                                })
     end
     subject

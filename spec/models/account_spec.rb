@@ -27,6 +27,7 @@
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                 :boolean          default(FALSE), not null
+#  yunoo_subscription_model                           :string           default("tokens")
 #  created_at                                         :datetime         not null
 #  updated_at                                         :datetime         not null
 #  account_owner_id                                   :integer

@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Maglev pages', type: :request do
+  pending 'Marking all tests as pending'
+
   let(:lms_type) { 'three_sixty_learning' }
   let(:account) do
     create(

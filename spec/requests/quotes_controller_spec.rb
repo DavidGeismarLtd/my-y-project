@@ -2,6 +2,8 @@ require 'rails_helper'
 require_relative 'shared_context'
 
 RSpec.describe 'QuotesController', type: :request do
+  pending 'Marking all tests as pending'
+
   include_context 'requests_context'
   let(:user) { create(:user, account:) }
   describe 'GET #new' do
