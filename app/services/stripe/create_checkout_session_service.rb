@@ -193,7 +193,7 @@ module Stripe
     end
 
     def application_fee_amount
-      if yunoo.subscription_model == 'subscription'
+      if account.yunoo_subscription_model == 'subscription'
         ApplicationFeeCalculator.call(
           shop,
           subtotal
