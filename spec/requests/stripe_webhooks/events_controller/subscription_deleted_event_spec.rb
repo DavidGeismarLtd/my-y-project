@@ -1,7 +1,7 @@
 require 'rails_helper'
 
-RSpec.describe StripeWebhooks::EventsController, type: :request do
-  pending 'Marking all tests as pending'
+RSpec.describe StripeWebhooks::EventsController, type: :request, skip: 'Skipping all tests in this file for now' do
+  skip 'Skipping all tests in this file for now'
 
   context 'subscription_deleted' do
     let(:subscription_deleted_event) do

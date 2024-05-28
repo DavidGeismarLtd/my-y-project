@@ -95,6 +95,8 @@ jobs:
           npm -v
           yarn -v
           bundle exec rails webpacker:compile
+      - name: Precompile Assets
+        run: bundle exec rails assets:precompile
       - name: Setup Database
         working-directory: ${{env.app-dir}}
         run: bin/rails db:test:prepare db:migrate

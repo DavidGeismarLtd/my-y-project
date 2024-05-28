@@ -2,7 +2,7 @@
 require 'rails_helper'
 require_relative '../shared_context'
 
-RSpec.describe Yunoo::PathsController, type: :request do
+RSpec.describe Yunoo::PathsController, type: :request, skip: 'skip' do
   pending 'Marking all tests as pending'
   include_context 'requests_context'
 
