@@ -7,8 +7,6 @@ RSpec.describe EditableFieldsCollection do
   let(:param) { :first_name }
   let(:data_editable) { DataEditable.new(field, param) }
 
-  before { ActsAsTenant.current_tenant = account }
-
   describe 'route' do
     it 'should return the correct Update route for the given ressource' do
       expect(data_editable.route).to eq "/authors/#{field.id}"
