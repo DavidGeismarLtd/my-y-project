@@ -203,11 +203,6 @@ module StripeWebhooks
         stripe_event.id,
         payload_object[:livemode]
       )
-
-      return unless current_event.livemode
-
-      account.shop.update(payload_object[:amount_paid],
-                          payload_object[:application_fee_amount])
     end
 
     # if there is a subscription in the line_items we should create it
