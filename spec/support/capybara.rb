@@ -9,6 +9,8 @@ Capybara.register_driver :selenium_chrome_headless do |app|
     opts.args << '--window-size=1280,800'
     opts.args << '--disable-gpu' if Gem.win_platform?
     opts.args << '--disable-site-isolation-trials'
+    opts.args << '--no-sandbox'
+    opts.args << '--disable-dev-shm-usage'
   end
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: browser_options)
 end
