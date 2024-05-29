@@ -8,7 +8,6 @@ module LearningManagementSystems
 
       REMOTE_RESOURCES = %w[
         three_sixty_learning/course
-        skill
         three_sixty_learning/group
         three_sixty_learning/program
         three_sixty_learning/session
