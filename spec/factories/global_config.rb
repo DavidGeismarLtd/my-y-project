@@ -148,5 +148,9 @@ FactoryBot.define do
     trait :with_filters_on_homepage do
       show_filters_on_homepage { true }
     end
+
+    trait :rise_up do
+      rise_up_access_token_details { { 'access_token' => 'random token' } }
+    end
   end
 end

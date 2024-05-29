@@ -15,6 +15,10 @@ RSpec.describe Organizations::ExpireOrganizationCreditsService, type: :service d
     described_class.new(account:, organization_id: organization.id, product_id: product.id, subscription:, quantity:)
   end
 
+  before do
+    allow(::Subscriptions::FetchExpirationDateService).to receive(:call).and_return(Date.today)
+  end
+
   describe '#call' do
     context 'when valid credits are more than quantity' do
       it 'expires the valid credits' do

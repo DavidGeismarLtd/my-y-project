@@ -1,8 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::RiseUp::FindUserService do
+  include_context 'rise_up_account_context'
+
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, lms_type: 'rise_up') }
     let(:user) { create(:user, :customer, email:, lms_email:, account:, lms_id:) }
     before do
       allow_any_instance_of(RiseUp::Client).to receive(:retrieve_users).and_return([

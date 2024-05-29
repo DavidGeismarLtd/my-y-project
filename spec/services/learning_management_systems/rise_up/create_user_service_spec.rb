@@ -1,12 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::RiseUp::CreateUserService do
-  let(:account) do
-    create(:account, :rise_up, name: 'the-account')
-  end
-  let!(:global_config) do
-    create(:global_config, account:)
-  end
+  include_context 'rise_up_account_context'
   let(:user) do
     create(
       :user,

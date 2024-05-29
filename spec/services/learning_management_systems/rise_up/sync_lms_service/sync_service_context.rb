@@ -1,19 +1,6 @@
 RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
-  before { ActsAsTenant.current_tenant = account }
+  include_context 'rise_up_account'
   after { ActsAsTenant.current_tenant = nil }
-
-  let(:account) do
-    create(
-      :account,
-      :with_global_config,
-      :with_default_language_fr,
-      :with_default_currency_eur,
-      :with_en_language,
-      :with_shop,
-      lms_type: 'rise_up',
-      subdomain: 'test-program'
-    )
-  end
 
   let(:rise_up_skills) do
     [

@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
   let(:account) do
-    create(:account, :rise_up, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
+    create(:account, :rise_up, :with_rise_up_global_config, :with_default_currency_eur, :with_default_language_fr)
   end
   let(:user) do
     create(:user, :customer, account:, lms_id: 'user-1')
@@ -24,6 +24,7 @@ RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
         ]
       end
       before do
+        allow_any_instance_of(RiseUp::Client).to receive(:authenticate).and_return(true)
         allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group)
       end
       it 'should rexevie register_users_to_group one time' do

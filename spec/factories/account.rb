@@ -143,6 +143,16 @@ FactoryBot.define do
       end
     end
 
+    trait :with_rise_up_global_config do
+      after(:create) do |account|
+        create(
+          :global_config,
+          :rise_up,
+          account:
+        )
+      end
+    end
+
     trait :with_page_and_fields do
       after(:create) do |account|
         account.create_pages_and_fields

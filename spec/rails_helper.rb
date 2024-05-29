@@ -16,6 +16,7 @@ require Rails.root.join('spec', 'contexts', 'features', 'three_sixty_learning', 
 require Rails.root.join('spec', 'contexts', 'features', 'learning_management_systems', 'rise_up')
 require Rails.root.join('spec', 'contexts', 'features', 'learning_management_systems', 'three_sixty_learning')
 require Rails.root.join('spec', 'contexts', 'features', 'learning_management_systems', 'moodle')
+require Rails.root.join('spec', 'contexts', 'rise_up_account_context')
 
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')]
   .sort
@@ -39,6 +40,7 @@ RSpec.configure do |config|
   config.include_context 'features_base_context', :features_base_context
   config.include_context 'signed_in_customer_context', :signed_in_customer_context
   config.include_context 'signed_in_organization_owner_context', :signed_in_organization_owner_context
+
   config.include Test::SessionSupport
   config.include Devise::Test::ControllerHelpers, type: :component
   config.include ViewComponent::TestHelpers, type: :component

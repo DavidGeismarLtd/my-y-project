@@ -1,9 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::RiseUp::FetchRegistrationStatsService do
-  let(:account) do
-    create(:account, :rise_up, :with_global_config, name: 'the-account')
-  end
+  include_context 'rise_up_account_context'
+
   let(:user) do
     create(:user, account:, lms_id: 'the-user-id')
   end
