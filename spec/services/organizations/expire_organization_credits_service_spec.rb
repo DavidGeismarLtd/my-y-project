@@ -1,5 +1,7 @@
 # spec/services/organizations/expire_organization_credits_service_spec.rb
 
+# geismar company_id 65e8481aa4d9961b5eb8a052
+# geismar private key 908b601333724a86a687efb9ead10f57
 require 'rails_helper'
 
 RSpec.describe Organizations::ExpireOrganizationCreditsService, type: :service do

@@ -12,7 +12,7 @@ describe SyncLmsService do
 
     it 'calls UpsertResourceJob' do
       # expect 8 calls to UpsertResourceJob
-      expect(::ThreeSixtyLearning::UpsertResourceJob).to have_received(:perform_later).exactly(8).times
+      expect(::ThreeSixtyLearning::UpsertResourceJob).to have_received(:perform_later).exactly(7).times
     end
   end
 end

@@ -1,5 +1,5 @@
 RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
-  include_context 'rise_up_account'
+  include_context 'rise_up_account_context'
   after { ActsAsTenant.current_tenant = nil }
 
   let(:rise_up_skills) do
