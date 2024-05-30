@@ -19,6 +19,7 @@
 #  name                                               :string
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
+#  riseup_mode                                        :string           default("production")
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
