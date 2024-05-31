@@ -9,12 +9,12 @@ module LearningManagementSystems
       end
 
       def call
-        client = ::RiseUp::Client.new do |learning_client|
-          learning_client.public_key = global_config.rise_up_public_api_key
-          learning_client.private_key = global_config.rise_up_private_api_key
-          learning_client.token_storage = global_config
-          learning_client.mode = global_config.account.riseup_mode
-        end.init!
+        client = ::RiseUp::Client.new(
+          public_key: global_config.rise_up_public_api_key,
+          private_key: global_config.rise_up_private_api_key,
+          token_storage: global_config,
+          mode: global_config.account.riseup_mode
+        ).init!
 
         if global_config.rise_up_access_token_details.nil?
           token_details = client.authenticate
