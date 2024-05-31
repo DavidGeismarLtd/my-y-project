@@ -16,7 +16,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: be066f5c26ca742bf880103d1ccf31166000aa47
+  revision: a3bb3ab87bddf6a4cea581c776d7f316fcfa90e1
   branch: master
   specs:
     rise_up (0.1.0)
@@ -144,6 +144,8 @@ GEM
       i18n (>= 1.6, < 2)
       minitest (>= 5.1)
       tzinfo (~> 2.0)
+    acts_as_list (1.1.0)
+      activerecord (>= 4.2)
     acts_as_tenant (0.5.3)
       rails (>= 5.2)
       request_store (>= 1.0.5)
@@ -711,6 +713,7 @@ PLATFORMS
 DEPENDENCIES
   active_record_query_trace (~> 1.8)
   active_storage_validations (~> 1.0.3)
+  acts_as_list
   acts_as_tenant (~> 0.5.3)
   administrate (~> 0.18.0)
   administrate-field-active_storage (~> 0.3.8)
