@@ -8,14 +8,15 @@ module Lms
 
       class_methods do
         def upsert_from_rise_up(lms_module, account)
+          training = ::RiseUp::Training.find_by(lms_id: lms_module.idtraining, account_id: account.id)
+
+          return unless training
+
           base_attributes = {
             lms_data: lms_module,
             lms_id: lms_module.id,
             lms_name: lms_module.title,
-            rise_up_training_id: ::RiseUp::Training.find_by(
-              lms_id: lms_module.idtraining,
-              account_id: account.id
-            ).id,
+            rise_up_training_id: training.id,
             account_id: account.id
           }
           existing_module = find_by(lms_id: lms_module.id.to_s, account_id: account.id)
