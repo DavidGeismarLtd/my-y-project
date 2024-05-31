@@ -23,7 +23,14 @@ module Admin
     helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes, :normal_attributes
 
     def scoped_resource
-      resource_class.includes([:account])
+      # def scoped_resource
+      if current_user.super_admin?
+        ActsAsTenant.without_tenant do
+          resource_class.includes([:account])
+        end
+      else
+        resource_class.includes([:account])
+      end
     end
 
     def create
