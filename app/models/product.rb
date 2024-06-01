@@ -245,7 +245,7 @@ class Product < ApplicationRecord
           :string_translations
         ]
       },
-      { arguments: :string_translations },
+      # { arguments: :string_translations },
       { testimonials: [:string_translations, :text_translations, { image_attachment: :blob }] },
       { frequently_asked_questions: %i[string_translations text_translations] },
       { skills: :string_translations },
@@ -450,8 +450,6 @@ class Product < ApplicationRecord
   end
 
   def reset_cache
-    Rails.cache.delete_matched("*products/#{id}*")
-    Rails.cache.delete_matched("*product_id=#{id}/*")
-    Rails.cache.delete_matched("*accounts/#{account_id}*filter_product*")
+    Caches::ResetProductCacheJob.perform_now(id, account_id)
   end
 end
