@@ -14,9 +14,9 @@
         <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
           <picture>
             <% if product.image_cover_5x2.attached? %>
-              <source media="(min-width: 250px)" data-srcset="<%= cl_image_path(product.image_cover_5x2.key) %>">
+              <source media="(min-width: 250px)" data-srcset="<%= cl_image_path(product.image_cover_5x2.key) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">
             <% end %>
-            <img data-src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>"  class="h-full w-full object-cover object-center lazy fade-in-img">
+            <img data-src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';"  class="h-full w-full object-cover object-center lazy fade-in-img">
           </picture>
         </div>
         <% if product.languages.present? %>
