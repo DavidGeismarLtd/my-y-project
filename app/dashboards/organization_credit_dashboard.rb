@@ -15,7 +15,7 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     registration: Field::HasOne,
     relative_expiration_duration_in_days: Field::Number,
     absolute_expiration_date: Field::DateTime,
-    kind: Field::Select.with_options(collection: OrganizationCredit.kinds.keys),
+    kind: ImprovedSelectField.with_options(collection: OrganizationCredit.present_kinds),
     status: Field::String,
     invoice: Field::BelongsTo
   }.freeze
