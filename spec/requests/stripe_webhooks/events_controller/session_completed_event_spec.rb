@@ -1,5 +1,5 @@
 require 'rails_helper'
-
+require Rails.root.join('lib', 'deep_open_struct')
 RSpec.describe StripeWebhooks::EventsController, type: :request do
   context 'session.completed' do
     let(:stripe_event) do
@@ -94,13 +94,17 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
 
     describe 'it posts a successfull checkout to stripe events' do
       before do
-        allow(Stripe::ConstructEventService).to receive(:call).and_return(OpenStruct.new(stripe_event))
+        allow(Stripe::ConstructEventService).to receive(:call).and_return(DeepOpenStruct.new(stripe_event))
         allow(Stripe::CheckoutSessionCompletedService).to receive(:call).and_return(true)
       end
       it 'renders a 200' do
-        pending('rework tests later')
         post 'http://app.lvh.me:3000/stripe_webhooks/events', params: stripe_event.to_json, headers: { 'Content-Type' => 'application/json' }
         expect(response).to have_http_status(:success)
+      end
+
+      it 'calls the checkout session completed service' do
+        post 'http://app.lvh.me:3000/stripe_webhooks/events', params: stripe_event.to_json, headers: { 'Content-Type' => 'application/json' }
+        expect(Stripe::CheckoutSessionCompletedService).to have_received(:call)
       end
     end
   end
