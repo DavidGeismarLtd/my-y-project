@@ -14,4 +14,4 @@
 <% elsif @resource.collaborator? %>
   <%= render 'devise/mailer/invitation_instructions/collaborator'%>
 <% end %>
-<%= render 'shared/mailers/account_signature', account: @resource.account_owner? ? nil : @resource.account %>
+<%= render 'shared/mailers/account_signature', account: @resource.account %>

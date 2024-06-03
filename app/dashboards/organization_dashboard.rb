@@ -17,7 +17,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
       searchable_fields: ['email']
     ),
     quotes: Field::HasMany,
-    allow_quote_requests: Field::Boolean,
+    allow_quote_requests: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
     billing_detail: Field::HasOne,
     logo: Field::ActiveStorage,
     invoices: Field::HasMany,

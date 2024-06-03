@@ -267,7 +267,7 @@ fr:
         subject: Comment débloquer votre compte
       invitation_instructions:
         organization_owner:
-          subject: "Félicitation pour la création de votre compte entreprise sur %{account_name} !"
+          subject: "Félicitation, vous êtes invité en sur %{account_name} en tant que gestionnaire de compte entreprise !"
         account_owner:
           subject: "Félicitation pour votre inscription sur Yunoo ! %{account_name} a bien été déployé."
         user:
@@ -1241,13 +1241,12 @@ fr:
       account_owner:
         confirm_stripe: "Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce "
       organization_owner:
-        content_html: "<p>Merci pour la création de votre compte entreprise</p>
-          <p>Attention en vous connectant en tant qu'administrateur d'un compte entreprise, vous avez la possibilité de :</p>
+        content_html: "<p>Félicitation, vous avez été invité en tant que gestionnaire de compte entreprise</p>
+          <p>Attention en vous connectant en tant que gestionnaire d'un compte entreprise, vous avez la possibilité de :</p>
           <ul>
-            <li>Acheter des formations pour vos collaborateurs</li>
-            <li>Administrer vos collaborateurs</li>
+            <li>d'inscrire vos collaborateurs à des formations</li>
           </ul>
-          <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
+          <p>Pour finaliser cette invitation, merci d'%{accept_invitation_link}.</p>"
       account_owner:
         congrats_html: |
           <p>Nous sommes ravis de vous avoir parmi nous. Pour bien démarrer, suivez ces étapes clés :</p>
