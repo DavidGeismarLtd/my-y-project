@@ -13,6 +13,8 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "riseup.lvh.me:3000"
+  config.hosts << "alfa.lvh.me:3000"
+
   config.hosts << "bpi_france.lvh.me:3000"
   config.hosts << "classilio.lvh.me:3000"
   config.hosts << "lumischool.lvh.me:3000"
