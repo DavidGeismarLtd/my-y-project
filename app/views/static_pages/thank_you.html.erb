@@ -32,6 +32,8 @@
       <%= turbo_frame_tag "registration_created_#{params[:checkout_session_id]}" do %>
         <%= render "link_to_learning_item", registration: @registration %>
       <% end %>
+    <% elsif current_user&.customer? && current_tenant.has_lms? && @free_product && @registration %>
+        <%= render "link_to_learning_item", registration: @registration %>
     <% end %>
 
     <% if current_user&.organization_owner? && current_tenant.has_lms? %>
