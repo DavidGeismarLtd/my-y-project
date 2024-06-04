@@ -119,6 +119,9 @@ module Stripe
     def build_products_learning_items_metadata
       quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
+
+        next unless product&.send("stripe_#{stripe_mode}_price_id")
+
         {
           product_id: line_item.product_id,
           learning_item_global_id: product.learning_item_global_id,
@@ -131,10 +134,10 @@ module Stripe
       quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
 
-        next unless product.send("stripe_#{stripe_mode}_price_id")
+        next unless product&.send("stripe_#{stripe_mode}_price_id")
 
         build_line_item(product, line_item.quantity)
-      end
+      end.compact
     end
 
     def build_line_item(product, quantity)
