@@ -165,6 +165,7 @@ class Product < ApplicationRecord
                                                       }
   scope :with_paths_with_future_end_date_sessions, -> { joins(three_sixty_learning_path: :future_end_date_sessions) }
 
+  scope :allow_online_payment, -> { where(allow_online_payment: true) }
   # INSERT_NEW_LMS_SCOPE
 
   scope :funded, -> { where.not(funding: nil) }

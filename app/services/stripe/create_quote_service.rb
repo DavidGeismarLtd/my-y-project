@@ -1,4 +1,5 @@
 module Stripe
+  # error for no products
   class CreateQuoteService < ApplicationService
     include StripeSupport
     attr_accessor(
@@ -129,6 +130,9 @@ module Stripe
     def line_items
       quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
+
+        next unless product.send("stripe_#{stripe_mode}_price_id")
+
         build_line_item(product, line_item.quantity)
       end
     end
