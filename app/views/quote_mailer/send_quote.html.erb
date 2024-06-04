@@ -47,9 +47,9 @@
           host: @account.domain,
           subdomain: @account.subdomain,
           port: Rails.env.development? ? 3000 : nil
-        ), 
-        class: "button"
+        )
       )
   %>
+  <%= render 'shared/mailers/account_signature', account: @account %>
 </body>
 </html>
