@@ -179,6 +179,9 @@ class Product < ApplicationRecord
   scope :ordered_by_language, lambda { |lang|
     left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
   }
+  scope :with_stripe_data, lambda {
+                             where.not(stripe_live_product_id: nil, stripe_test_product_id: nil, stripe_live_price_id: nil, stripe_test_price_id: nil)
+                           }
 
   after_commit :reset_cache
 

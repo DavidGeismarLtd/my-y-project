@@ -21,6 +21,7 @@ class QuotesController < ApplicationController
 
   def create
     @quote = Quote.new(quote_params)
+    authorize @quote
     @quote.user = current_user
     @quote.billable = determine_billable
 

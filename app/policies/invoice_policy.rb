@@ -13,6 +13,12 @@ class InvoicePolicy < AdministrationPolicy
     false
   end
 
+  def index?
+    return ActsAsTenant.current_tenant.stripe_active
+
+    super()
+  end
+
   def create?
     false
   end

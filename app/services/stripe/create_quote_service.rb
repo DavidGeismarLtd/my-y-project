@@ -85,7 +85,6 @@ module Stripe
       Stripe::Quote.create(
         stripe_quote_params,
         { api_key: stripe_account_api_key }
-        # stripe_headers(account: @quote.account, requested_mode: stripe_mode)
       )
     end
 
@@ -94,114 +93,18 @@ module Stripe
         stripe_quote.id,
         {},
         { api_key: stripe_account_api_key }
-        # stripe_headers(account: @quote.account, requested_mode: stripe_mode)
       )
     end
 
     def stripe_quote_params
-      {
-        customer: find_or_create_stripe_customer,
-        line_items:,
-        metadata: build_metadata
-      }
-    end
-
-    def build_metadata
-      {
-        quote_id: @quote.id,
-        account_id: @quote.account.id,
-        user_locale: I18n.locale,
-        user_id: @quote.user.id,
-        products: build_products_learning_items_metadata
-      }
-    end
-
-    def build_products_learning_items_metadata
-      quote.line_items.map do |line_item|
-        product = ::Product.find(line_item.product_id)
-
-        next unless product&.send("stripe_#{stripe_mode}_price_id")
-
-        {
-          product_id: line_item.product_id,
-          learning_item_global_id: product.learning_item_global_id,
-          quantity: line_item.quantity
-        }
-      end.to_json
-    end
-
-    def line_items
-      quote.line_items.map do |line_item|
-        product = ::Product.find(line_item.product_id)
-
-        next unless product&.send("stripe_#{stripe_mode}_price_id")
-
-        build_line_item(product, line_item.quantity)
-      end.compact
-    end
-
-    def build_line_item(product, quantity)
-      if product.acquisition_mode_tiered?
-        volume_params(product, quantity)
-      else
-        payment_params(product, quantity)
-      end
-    end
-
-    def payment_params(product, quantity)
-      {
-        price: product.send("stripe_#{stripe_mode}_price_id"),
-        quantity:
-      }
-    end
-
-    def volume_params(product, quantity)
-      {
-        quantity:,
-        price_data: {
-          product: product.send("stripe_#{stripe_mode}_product_id"),
-          unit_amount_decimal: unit_amount_based_on_volume(product, quantity),
-          currency: account.default_currency_code
-        }
-      }
-    end
-
-    def unit_amount_based_on_volume(product, quantity)
-      # should fetch in the tiers based on the volume required
-      # and return the unit_amount
-      unit_amount = product.price_tiers.each do |tier|
-        # if tier max is nil it means it's the last tier
-        # and we should return the unit_amount
-        return tier['price_without_tax_cents'] if tier['max'].nil?
-        return tier['price_without_tax_cents'] if tier['min'] <= quantity.to_i && quantity.to_i <= tier['max']
-      end
-      return unit_amount if unit_amount
-
-      raise 'No tier found'
-    end
-
-    def find_or_create_stripe_customer
-      Stripe::FindOrCreateCustomerService.call(
-        billing_detail: quote.billable.billing_detail,
-        billable: quote.billable,
-        stripe_mode:
-      )
+      Stripe::Quotes::BuildParamsService.call(quote:, stripe_mode:)
     end
 
     def stripe_mode
-      raise 'No Products for quote' if products.empty?
+      # this should not be handled here
+      # raise 'No Products for quote' if products.empty?
 
-      puts '-----------------------stripe_mode-----------------------'
-      puts Stripe::PaymentModeService.call(
-        products
-      )
-      puts '-----------------------stripe_mode-----------------------'
-      puts '-----------------------products-----------------------'
-      puts products.inspect
-      puts '-----------------------products-----------------------'
-      Stripe::PaymentModeService.call(
-        products
-      )
+      @stripe_mode ||= Stripe::PaymentModeService.call(products)
     end
 
     def products
