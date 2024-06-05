@@ -127,8 +127,12 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_test_product_id: Field::String,
     stripe_live_price_id: Field::String,
     stripe_test_price_id: Field::String,
-    stripe_product_name: Field::String,
-    stripe_product_description: Field::Text,
+    stripe_product_name: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
+    stripe_product_description: Field::Text.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
     learning_item_type: Field::String.with_options(
       export: false,
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }
