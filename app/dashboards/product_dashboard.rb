@@ -12,8 +12,12 @@ class ProductDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::String,
-    allow_online_payment: Field::Boolean,
-    quote_request: Field::Boolean,
+    allow_online_payment: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
+    quote_request: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
     redirect_to_contact_form_for_registration: Field::Boolean,
     categories_products: Field::HasMany.with_options(export: false),
     categories: Field::HasMany.with_options(export: false),
