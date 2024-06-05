@@ -23,7 +23,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
     billing_detail: Field::HasOne,
     logo: Field::ActiveStorage,
     invoices: Field::HasMany,
-    training_budget_total: Field::Number,
+    training_budget_total: Field::Number.with_options(display_attribute_if: lambda { |resource|
+                                                                              resource.management_mode_budget?
+                                                                            }),
     collaborators_count: Field::Number,
     tax_number: Field::String,
     organization_collaborators: Field::HasMany,

@@ -17,7 +17,9 @@
         product: product) %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <%= render('organizations/rows/product/pricing', product: product) %>
+      <% if product.show_price_details %>
+        <%= render('organizations/rows/product/pricing', product: product) %>
+      <% end%>
       <%= render(
           'organizations/rows/sessionable/available_sessions_count',
           show_enroll_button: show_enroll_button,
