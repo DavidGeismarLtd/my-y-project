@@ -42,6 +42,7 @@ class Catalog < ApplicationRecord
 
   validates :name, presence: true
   validates :slug, uniqueness: { scope: :account_id }
+  # validation for is default scope account_id
   # def should_render_filters?
   #   @should_render_filters ||= filters_present? || params[:display_filters]
   # end

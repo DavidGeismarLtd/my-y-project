@@ -7,7 +7,7 @@
 #  blocked                                            :boolean          default(FALSE), not null
 #  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE), not null
-#  domain                                             :string           default("yunoo.io")
+#  domain                                             :string           default("lvh.me")
 #  email                                              :string
 #  end_free_trial_date                                :date
 #  human_name                                         :string
