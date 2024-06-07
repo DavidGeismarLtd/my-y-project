@@ -9,7 +9,6 @@ unless Rails.env.production?
   AppStyle.destroy_all
   Account.destroy_all
   User.destroy_all
-  Plan.destroy_all
   AppOption.destroy_all
   Language.destroy_all
 
@@ -100,103 +99,15 @@ unless Rails.env.production?
       code: locale,
     )
   end
-  # Seed::CreateLanguagesService.call
-  domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
 
-  account_configs = %w[ demo ]
-
-  account_configs.each do |account_name|
-    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}"
-
-    account = FactoryBot.create(
-      :account,
-      :with_shop,
-      :multilingual,
-      :with_organizations,
-      :with_billing_detail,
-      :with_app_style,
-      :with_page_and_fields,
-      name: account_name,
-      human_name: account_name,
-      email: "davidgeismar@yunoo.io",
-      domain: domain,
-      subdomain: subdomain,
-      stripe_account_mode: "test",
-    )
-
-    ActsAsTenant.current_tenant = account
-    account_owner = AccountOwner.new(
-      email: account.email,
-      account_id: account.id,
-      password: 'password',
-      password_confirmation: 'password'
-    )
-    account_owner.save(validate: false)
-    account.account_owner = account_owner
-    account.save
-    FactoryBot.create(
-      :global_config,
-      :with_search,
-      :with_filters_on_homepage,
-      account_id: account.id,
-      three_sixty_learning_company_id: ENV['LEARNING_COMPANY_ID'],
-      three_sixty_learning_api_key: ENV['LEARNING_API_KEY'],
-      three_sixty_learning_sso_secret: ENV['SSO_SECRET'],
-      three_sixty_learning_base_url: ENV['THREE_SIXTY_LEARNING_LMS_BASE_URL'],
-      moodle_lms_base_url: ENV['MOODLE_LMS_BASE_URL'],
-      backoffice_language: 'en',
-      default_locale: 'en'
-    )
-
-    SyncLmsService.call(account.id)
-
-    account.programs.first(5).each do |program|
-      product = FactoryBot.create(
-        :product,
-        account: account,
-        stripe_live_product_id: nil,
-        stripe_test_product_id: nil,
-        stripe_test_price_id: nil,
-        stripe_live_price_id: nil,
-        learning_item: program
-      )
-     FactoryBot.create(:ticket, account: account, product: product)
-    end
-
-    FactoryBot.create(
-      :user,
-      :manager,
-      email: "davidgeismar+manager@yunoo.io",
-      account: account,
-      password: 'password',
-      password_confirmation: 'password',
-    )
-    FactoryBot.create(
-      :user,
-      :customer,
-      email: "davidgeismar+customer@yunoo.io",
-      account: account,
-      password: 'password',
-      password_confirmation: 'password',
-    )
-
-    account.sessions.each do |session|
-      Registration.create(
-        user_id: Customer.first.id,
-        learning_item: session,
-        account: account
-      )
-    end
-  end
-
-
-  3.times do
-    Argument.create(
-      description: FFaker::Company.bs,
-      icon: %w[clock chat check bookmark].sample
+  # create currencies
+  %w[EUR USD GBP].each do |currency|
+    Currency.create(
+      code: currency,
+      name: currency,
+      country_code: currency
     )
   end
-
 
   FactoryBot.create(
     :account,
@@ -205,4 +116,74 @@ unless Rails.env.production?
     name: 'main_app',
     human_name: 'main_app'
   )
+
+  [
+    {
+      subdomain: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      default_language_code: 'fr',
+      extra_language_codes: [],
+      default_currency_code: 'EUR',
+      extra_currency_codes: [],
+      lms_type: 'three_sixty_learning',
+      with_maglev: false,
+      enterprise_features: false,
+      openai: false
+    },
+    {
+      subdomain: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      default_language_code: 'fr',
+      extra_language_codes: ['en'],
+      default_currency_code: 'EUR',
+      extra_currency_codes: ['GBP'],
+      lms_type: 'three_sixty_learning',
+      with_maglev: false,
+      enterprise_features: false,
+      openai: false
+    },
+    {
+      subdomain: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      default_language_code: 'fr',
+      extra_language_codes: [],
+      default_currency_code: 'EUR',
+      extra_currency_codes: [],
+      lms_type: 'rise_up',
+      with_maglev: false,
+      enterprise_features: false,
+      openai: false
+    },
+    {
+      subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      default_language_code: 'fr',
+      extra_language_codes: ['en'],
+      default_currency_code: 'EUR',
+      extra_currency_codes: ['GBP'],
+      lms_type: 'rise_up',
+      with_maglev: false,
+      enterprise_features: false,
+      openai: false
+    }
+  ].each do |account_config|
+  
+    DemoAccountCreationService.call(
+      subdomain: account_config[:subdomain],
+      account_owner_email: account_config[:account_owner_email],
+      default_language_code: account_config[:default_language_code],
+      extra_language_codes: account_config[:extra_language_codes],
+      default_currency_code: account_config[:default_currency_code],
+      extra_currency_codes: account_config[:extra_currency_codes],
+      lms_type: account_config[:lms_type],
+      with_maglev: account_config[:with_maglev],
+      enterprise_features: account_config[:enterprise_features],
+      logo_url: account_config[:logo_url],
+      company_domain: account_config[:company_domain],
+      with_stripe_sync: account_config[:with_stripe_sync],
+      openai: account_config[:openai],
+      context: account_config[:context],
+      industry: account_config[:industry]
+    )
+  end
 end
