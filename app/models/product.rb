@@ -51,6 +51,7 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Product < ApplicationRecord
+  include FriendlyIdDisablerSupport
   include ProductRecommendationsSupport
   include MulticurrencySupport
   include PriceTiersSupport
@@ -353,12 +354,6 @@ class Product < ApplicationRecord
     end
   end
 
-  # Override again the to_param method to provide conditional support for friendly id
-  def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
-  end
-
   def next_open_for_registrations_session
     @next_open_for_registrations_session ||= available_sessions&.first
   end
@@ -445,6 +440,11 @@ class Product < ApplicationRecord
         yunoo_title.matches("%#{keyword}%")
       end.limit(max_items)
     end
+  end
+
+  def to_param
+    # the expression (id && id.to_s) is the original active record implementation
+    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
   end
 
   private

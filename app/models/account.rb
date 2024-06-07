@@ -114,6 +114,7 @@ class Account < ApplicationRecord
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
   has_many :accounts_languages, dependent: :destroy
+  has_many :catalogs, dependent: :destroy
   has_many :languages, through: :accounts_languages
   has_many :categories, dependent: :destroy
   has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'

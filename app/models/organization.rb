@@ -33,6 +33,7 @@ class Organization < ApplicationRecord
   include LifecycleSupport
   include AssociatedGroupsSupport
   after_create :set_billing_detail
+  after_create :set_catalog, if: -> { catalog.blank? }
   validates :name, presence: true
   validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
@@ -48,6 +49,7 @@ class Organization < ApplicationRecord
   has_many :registrations
   has_many :import_jobs
   has_many :users, through: :organizations_users
+  belong_to :catalog
   has_many :used_credits, -> { where(status: 'used') }, class_name: 'OrganizationCredit'
   has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
   has_many :valid_universal_credits, -> { where(status: 'valid', kind: 'universal') }, class_name: 'OrganizationCredit'
@@ -166,5 +168,9 @@ class Organization < ApplicationRecord
       :allow_buy_budget,
       'You can only allow organization to buy budget if you are in "budget" management mode'
     )
+  end
+
+  def set_catalog
+    catalog = Catalog.find_by(account_id:, default: true)
   end
 end

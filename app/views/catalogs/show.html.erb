@@ -1,0 +1,28 @@
+<%# title @page.seo_title %>
+<%# description @page.meta_description %>
+<%# og_title @page.og_title %>
+<%# og_description @page.og_description %>
+<%# render(
+    'shared/alternate_links',
+    account: current_tenant,
+    url_proc: -> (locale) { products_url(locale: locale) }
+  )
+%>
+<div class="lg:grid lg:grid-cols-10 min-h-screen">
+  <% if should_render_filters_on_homepage? %>
+    <aside class='lg:col-span-2 hidden lg:block shadow-md'>
+      <h2 class="sr-only">Filters</h2>
+      <%= render 'products/filters', url: products_path %>
+    </aside>
+  <% end %>
+  <div class="<%= should_render_filters_on_homepage? ? 'lg:col-span-8' : 'lg:col-span-10' %> relative">
+    <%= render 'catalogs/hero', catalog: @catalog %>
+
+    <div class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
+      <%# cache([current_tenant.id, catalog.products, I18n.locale]) do %>
+        <%= render ProductComponent.with_collection(@catalog.products) %>
+      <%# end %>
+    </div>
+  </div>
+</div>
+
