@@ -294,6 +294,7 @@ Rails.application.configure do
   config.hosts << "fresh2.lvh.me"
   config.hosts << "classic.lvh.me"
   config.hosts << "yallah.lvh.me:3000"
+  config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000"
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

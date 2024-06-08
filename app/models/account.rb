@@ -17,6 +17,7 @@
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
+#  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
 #  riseup_mode                                        :string           default("production")
@@ -68,6 +69,9 @@ class Account < ApplicationRecord
     subscription: 'subscription'
   }
 
+  enum payment_processor: {
+    stripe: 'stripe'
+  }
   enum lms_type: {
     yunoo: 'yunoo',
     no_lms: 'no_lms',

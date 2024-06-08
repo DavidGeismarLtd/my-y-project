@@ -55,7 +55,7 @@
       <!-- author and CTA -->
       <div class="mt-auto flex justify-between items-center px-6 py-4">
         <%= render 'components/author', author: product.author if product.author %>
-        <% if product.acquisition_mode && product.show_price_details %>
+        <% if product.acquisition_mode && product.show_price_details &&!product.acquisition_mode_no_payment? %>
           <div class= "btn btn-primary p-2 ml-auto">
             <%= formatted_price %>
           </div>

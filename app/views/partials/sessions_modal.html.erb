@@ -42,7 +42,7 @@
       </div>
     </div>
     <!-- Modal footer -->
-    <% if product.available_sessions.present? %>
+    <% if product.available_sessions.present? && !product.acquisition_mode_no_payment? %>
       <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
         <% if should_show_add_to_cart(product) %>
           <%= submit_tag(

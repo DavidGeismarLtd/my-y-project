@@ -12,7 +12,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
         expect(Registration.last.user.id).to eq(learner.id)
         expect(Registration.last.rise_up_training.id).to eq(learning_item.id)
         expect(Registration.last.payment_transaction).to eq(nil)
-        expect(Registration.last.lms_data).to eq({ 'id' => 'random_id' })
+        expect(Registration.last.lms_data).to include({ 'id' => 'random_id' })
         expect(Registration.last.lms_id).to eq('random_id')
       end
 

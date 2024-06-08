@@ -325,8 +325,8 @@ class ProductDashboard < Administrate::BaseDashboard
     funding
     cpf_training_url
     redirect_to_contact_form_for_registration
-    quote_request
     acquisition_mode
+    quote_request
     show_price_details
     stripe_payment_mode
     default_price_without_tax_cents

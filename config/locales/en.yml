@@ -717,6 +717,7 @@ en:
         live: Live
         test: Test
       acquisition_modes:
+        no_payment: Pas de paiement
         free: Free
         payment: One time payment
         subscription: Subscription
@@ -1301,6 +1302,7 @@ en:
       collaborator_list:
         title: Employees eligible for this training
       show:
+        learn_more: Learn more
         buy_credit: Buy
         budget:
           available_budget: Available Budget

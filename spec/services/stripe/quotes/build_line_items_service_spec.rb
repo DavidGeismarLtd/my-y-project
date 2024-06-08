@@ -16,7 +16,8 @@ RSpec.describe Stripe::Quotes::BuildLineItemsService do
 
     let(:line_item) { create(:line_item, line_itemable: quote, product:, quantity: 5, account:) }
     let(:product) do
-      create(:product, stripe_test_price_id:, stripe_test_product_id: 'prod_123', acquisition_mode: 'payment', account:)
+      create(:product, stripe_test_price_id:, stripe_test_product_id: 'prod_123', stripe_live_product_id: 'prod_123',
+                       stripe_live_price_id: 'test_price', acquisition_mode: 'payment', account:)
     end
 
     context 'when product has valid stripe data' do
@@ -42,7 +43,7 @@ RSpec.describe Stripe::Quotes::BuildLineItemsService do
     context 'when product has tiered pricing' do
       let(:product) do
         create(:product, stripe_test_product_id: 'prod_123', stripe_test_price_id: 'test_price', acquisition_mode: 'tiered',
-                         price_tiers:, account:)
+                         price_tiers:, account:, stripe_live_product_id: 'prod_123', stripe_live_price_id: 'test_price')
       end
       let(:price_tiers) do
         [

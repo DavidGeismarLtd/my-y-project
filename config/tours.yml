@@ -1,4 +1,40 @@
 tours:
+  onboarding_organization_owner:
+    buttons: 
+      next: 
+        fr: Suivant
+        en: Next
+        classes: "tour tour-next"
+      back: 
+        fr: Précédent
+        next: Back
+        classes: "tour tour-back"
+      done: 
+        fr: Terminer
+        en: Done
+        classes: "tour tour-done"
+    steps:
+      - title: 
+          fr: Bienvenue dans votre espace entreprise
+          en: Welcome to your organization space
+        description: 
+          fr: "Nous allons vous aider à prendre en main votre espace. A tout moment, vous pouvez cliquer sur le bouton Terminer pour arrêter le tutoriel"
+          en: "We will guide you to configure your platform. At any time, you can click on the Done button to stop the tutorial"
+        id: welcome
+      - title: 
+          fr: Ajouter vos collaborateurs
+          en: Add your colaborators
+        description:
+          fr: "Cliquer ici pour ajouter vos collaborateurs"
+          en: "Click here to ad your colloaborators"
+        id: add-collaborators
+      - title: 
+          fr: Rechercher des formations
+          en: Search for trainings
+        description: 
+          fr: "Vous pouvez assigner vos collaborateurs aux formations auxquelles vous avez accès"
+          en: "You can assign your collaborators to the trainings you have access to"
+        id: search-trainings
   onboarding:
     buttons: 
       next: 

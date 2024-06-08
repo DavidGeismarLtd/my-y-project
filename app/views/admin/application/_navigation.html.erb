@@ -35,7 +35,7 @@ as defined by the routes in the `admin/` namespace
       )
     %>
   <% end %>
-  <% if !current_tenant.stripe_active %>
+  <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
     <%= link_to(
         generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
         class: "button  mb-1",

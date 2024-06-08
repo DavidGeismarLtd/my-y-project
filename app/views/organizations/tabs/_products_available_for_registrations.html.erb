@@ -5,6 +5,7 @@
 <% collaborator = nil if local_assigns[:collaborator].nil? %>
 <% credit_count = nil if local_assigns[:collaborator].nil? %>
 
+<div id="search-trainings">
 <!-- accessible products -->
 <% products.each do |product| %>
   <% next if product.learning_item.nil? %>
@@ -20,3 +21,4 @@
       collaborator: collaborator
     ) %>
   <% end %>
+</div>

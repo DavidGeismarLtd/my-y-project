@@ -835,6 +835,7 @@ fr:
         month: Mois
         year: Annuel
       acquisition_modes:
+        no_payment: Pas de paiement
         payment: À la carte
         subscription: Abonnement
         free: Gratuit
@@ -1523,6 +1524,7 @@ fr:
       collaborator_list:
         title: Collaborateurs éligibles à cette formation
       show:
+        learn_more: En savoir plus
         universal_credits:
           title: Crédits universels (peut être utilisé sur tous les produits)
         buy_credit: Acheter

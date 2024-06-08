@@ -9,5 +9,6 @@ FactoryBot.define do
     password { '123456' }
     password_confirmation { '123456' }
     type { 'OrganizationOwner' }
+    onboarding_tour_completed { true }
   end
 end

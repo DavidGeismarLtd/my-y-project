@@ -1,4 +1,4 @@
-<div class="pt-10 pb-10" id="organization-wrapper" data-organization-id="<%= organization.id %>">
+<div class="pt-10 pb-10" id="organization-wrapper" data-organization-id="<%= organization.id %>" id='welcome'>
   <div class="px-5 mx-auto container">
     <%= render 'hero_banner' %>
     <%= render 'header' %>
@@ -29,3 +29,4 @@
     </section>
   </div>
 </div>
+<%= render_tour('onboarding_organization_owner') if should_render_onboarding_organization_owner_tour? %>

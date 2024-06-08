@@ -22,9 +22,11 @@
     <% end %>
   </div>
 
-  <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
-    <%= render('products/price_with_tax_details', product:) if product.show_price_details %>
-  </div>
+  <% unless product.acquisition_mode_no_payment? %>
+    <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
+      <%= render('products/price_with_tax_details', product:) if product.show_price_details %>
+    </div>
+  <% end %>
 
   <div>
     <div class='mb-4 text-color-gradient-bg'>

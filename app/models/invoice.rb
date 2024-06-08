@@ -48,7 +48,7 @@
 #
 #  index_invoices_on_account_id                         (account_id)
 #  index_invoices_on_billable                           (billable_type,billable_id)
-#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))
+#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))
 #  index_invoices_on_originator_type_and_originator_id  (originator_type,originator_id)
 #  index_invoices_on_payment_transaction_id             (payment_transaction_id) UNIQUE
 #  index_invoices_on_quote_id                           (quote_id)

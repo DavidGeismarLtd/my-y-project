@@ -17,7 +17,7 @@
         product: product) %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <% if product.show_price_details %>
+      <% if product.show_price_details && !product.acquisition_mode_no_payment? %>
         <%= render('organizations/rows/product/pricing', product: product) %>
       <% end%>
       <%= render(

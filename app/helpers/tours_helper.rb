@@ -3,6 +3,10 @@ module ToursHelper
     current_user&.admin? && !current_user.onboarding_tour_completed
   end
 
+  def should_render_onboarding_organization_owner_tour?
+    current_user&.organization_owner? && !current_user.onboarding_tour_completed
+  end
+
   def render_tour(tour_name)
     render 'tours/tour_info_box', tour_config: tour_config(tour_name), start_step: tour_starting_step(tour_name)
   end
