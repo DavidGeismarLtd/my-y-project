@@ -16,6 +16,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
+    catalog: Field::BelongsTo,
     quotes: Field::HasMany,
     allow_quote_requests: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
@@ -82,6 +83,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     logo
     name
+    catalog
     tax_number
     phone
     billing_detail
@@ -114,6 +116,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     logo
     name
+    catalog
     tax_number
     phone
     management_mode

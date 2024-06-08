@@ -14,19 +14,16 @@
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
 #  account_id                   :bigint           not null
-#  organization_id              :bigint
 #
 # Indexes
 #
 #  index_catalogs_on_account_id                 (account_id)
 #  index_catalogs_on_account_id_and_is_default  (account_id,is_default) UNIQUE WHERE (is_default = true)
-#  index_catalogs_on_organization_id            (organization_id)
 #  index_catalogs_on_slug_and_account_id        (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (organization_id => organizations.id)
 #
 class Catalog < ApplicationRecord
   include Tenantable
@@ -36,12 +33,13 @@ class Catalog < ApplicationRecord
   has_many :skills, through: :products
   has_many :authors, through: :products
   has_many :categories, through: :products
-  belongs_to :organization, optional: true
 
   friendly_id :name, use: :scoped, scope: :account_id
 
   validates :name, presence: true
   validates :slug, uniqueness: { scope: :account_id }
+
+  translates :title, :subtitle, type: :text
   # validation for is default scope account_id
   # def should_render_filters?
   #   @should_render_filters ||= filters_present? || params[:display_filters]

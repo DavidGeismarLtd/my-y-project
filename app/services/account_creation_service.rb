@@ -109,6 +109,12 @@ class AccountCreationService < ApplicationService
       active_skills_filter: true
     )
 
+    Catalog.create!(
+      name: 'default_catalog',
+      description: 'The new default catalog',
+      account: @account,
+      is_default: true
+    )
     unless @account.self_register
       create_default_language
       create_default_currency

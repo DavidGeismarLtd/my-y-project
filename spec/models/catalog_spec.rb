@@ -14,19 +14,16 @@
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
 #  account_id                   :bigint           not null
-#  organization_id              :bigint
 #
 # Indexes
 #
 #  index_catalogs_on_account_id                 (account_id)
 #  index_catalogs_on_account_id_and_is_default  (account_id,is_default) UNIQUE WHERE (is_default = true)
-#  index_catalogs_on_organization_id            (organization_id)
 #  index_catalogs_on_slug_and_account_id        (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (organization_id => organizations.id)
 #
 
 require 'rails_helper'

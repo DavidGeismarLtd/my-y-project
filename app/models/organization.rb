@@ -19,6 +19,7 @@
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint           not null
+#  catalog_id                             :bigint
 #  organization_owner_id                  :bigint
 #  stripe_live_customer_id                :string
 #  stripe_test_customer_id                :string
@@ -26,14 +27,19 @@
 # Indexes
 #
 #  index_organizations_on_account_id             (account_id)
+#  index_organizations_on_catalog_id             (catalog_id)
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (catalog_id => catalogs.id)
 #
 class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
   after_create :set_billing_detail
-  after_create :set_catalog, if: -> { catalog.blank? }
+  before_save :set_catalog, if: -> { catalog.blank? }
   validates :name, presence: true
   validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
@@ -57,6 +63,7 @@ class Organization < ApplicationRecord
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :training_budget_transactions
+  belongs_to :catalog
   accepts_nested_attributes_for :organization_owner
   enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
@@ -75,6 +82,10 @@ class Organization < ApplicationRecord
 
   def full_name
     name
+  end
+
+  def products
+    catalog.products
   end
 
   def collaborators_count

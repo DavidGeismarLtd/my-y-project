@@ -14,7 +14,6 @@ class CatalogDashboard < Administrate::BaseDashboard
     name: Field::String,
     description: Field::Text,
     slug: Field::String,
-    organization: Field::BelongsTo.with_options(include_blank: I18n.t('activerecord.attributes.product.sessions_selection_modes.not_applicable')),
     is_default: Field::Boolean,
     products: Field::HasMany
   }.freeze
@@ -28,7 +27,6 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     name
     description
-    organization
     products
   ].freeze
 
@@ -38,7 +36,6 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     name
     description
-    organization
     products
   ].freeze
 
@@ -48,7 +45,6 @@ class CatalogDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     is_default
     name
-    organization
     products
   ].freeze
 

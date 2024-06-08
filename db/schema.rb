@@ -262,10 +262,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.boolean "is_default", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "organization_id"
     t.index ["account_id", "is_default"], name: "index_catalogs_on_account_id_and_is_default", unique: true, where: "(is_default = true)"
     t.index ["account_id"], name: "index_catalogs_on_account_id"
-    t.index ["organization_id"], name: "index_catalogs_on_organization_id"
     t.index ["slug", "account_id"], name: "index_catalogs_on_slug_and_account_id", unique: true
   end
 
@@ -781,7 +779,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.string "stripe_test_customer_id"
     t.string "email"
     t.boolean "allow_quote_requests", default: false, null: false
+    t.bigint "catalog_id"
     t.index ["account_id"], name: "index_organizations_on_account_id"
+    t.index ["catalog_id"], name: "index_organizations_on_catalog_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
 
@@ -1577,7 +1577,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
   add_foreign_key "billing_details", "organizations"
   add_foreign_key "billing_details", "users"
   add_foreign_key "catalogs", "accounts"
-  add_foreign_key "catalogs", "organizations"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
@@ -1623,6 +1622,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
   add_foreign_key "organization_credits", "subscriptions"
+  add_foreign_key "organizations", "catalogs"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links", "organizations"
   add_foreign_key "payment_links", "registration_requests"

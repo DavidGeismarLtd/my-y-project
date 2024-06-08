@@ -7,6 +7,7 @@ unless Rails.env.production?
   GlobalConfig.destroy_all
   BillingDetail.destroy_all
   AppStyle.destroy_all
+  Product.destroy_all
   Account.destroy_all
   User.destroy_all
   AppOption.destroy_all
@@ -94,7 +95,7 @@ unless Rails.env.production?
 
   # create_languages
   %w[fr en de es it pl].each do |locale|
-    Language.create(
+    Language.create!(
       name: locale,
       code: locale,
     )
@@ -102,12 +103,17 @@ unless Rails.env.production?
 
   # create currencies
   %w[EUR USD GBP].each do |currency|
-    Currency.create(
+    Currency.create!(
       code: currency,
       name: currency,
       country_code: currency
     )
   end
+
+  # create enterprise app_option
+  AppOption.create!(
+    name: 'enterprise'
+  )
 
   FactoryBot.create(
     :account,
@@ -139,7 +145,7 @@ unless Rails.env.production?
       extra_currency_codes: ['GBP'],
       lms_type: 'three_sixty_learning',
       with_maglev: false,
-      enterprise_features: false,
+      enterprise_features: true,
       openai: false
     },
     {
@@ -163,7 +169,7 @@ unless Rails.env.production?
       extra_currency_codes: ['GBP'],
       lms_type: 'rise_up',
       with_maglev: false,
-      enterprise_features: false,
+      enterprise_features: true,
       openai: false
     }
   ].each do |account_config|

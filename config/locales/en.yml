@@ -418,6 +418,11 @@ en:
     argument:
       description: Description
       icon: Icon
+    catalog:
+      slug: Identifiant
+      title: Title
+      description: Description
+      products: Produits
     training_budget_transaction:
       total_cents: Amount (in units)
       total: Amount (in units)
@@ -792,6 +797,9 @@ en:
       registration_request:
         one: Registration request
         other: Registration requests
+      catalog:
+        one: Catalog
+        other: Catalogs
       subscription:
         one: Subscription
         other: Subscriptions

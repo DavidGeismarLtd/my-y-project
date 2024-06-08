@@ -133,6 +133,7 @@ class Product < ApplicationRecord
   has_many :skills, through: :products_skills, class_name: 'Skill'
 
   has_many :categories_products, dependent: :destroy
+  has_many :catalogs_products, dependent: :destroy
   has_many :categories, through: :categories_products
   has_many :invoice_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
