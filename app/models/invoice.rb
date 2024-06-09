@@ -73,11 +73,6 @@ class Invoice < ApplicationRecord
   has_many :stripe_events, dependent: :destroy
   belongs_to :billable, polymorphic: true
   belongs_to :user
-  belongs_to :originator, polymorphic: true
-
-  belongs_to :subscription, optional: true
-  belongs_to :payment_transaction, optional: true
-  belongs_to :quote, optional: true
   enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
   # money rails
   monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
@@ -86,6 +81,7 @@ class Invoice < ApplicationRecord
   belongs_to :originator, polymorphic: true
   has_one :self_ref, class_name: 'Invoice', foreign_key: :id
   # prefix all those association with the LMS
+  # originator can be subscription quote or payment transaction
   has_one :subscription, through: :self_ref, source: :originator, source_type: Subscription.name,
                          class_name: Subscription.name
   has_one :quote, through: :self_ref, source: :originator,

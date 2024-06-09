@@ -9,6 +9,11 @@ SimpleCov.start do
   add_filter '/public/'
   add_filter '/vender/'
   add_filter '/bin/'
+  add_filter 'app/dashboards/'
+  add_filter 'app/controllers/admin/'
+  add_filter 'app/services/seed'
+  add_filter 'app/services/demo_account_creation_service'
+  add_filter 'app/services/demo_accounts_controller'
 end
 
 # Disable all http connections
