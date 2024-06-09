@@ -12,7 +12,8 @@ class CatalogDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     name: Field::String,
-    description: Field::Text,
+    title: TrixTranslatableField,
+    subtitle: TrixTranslatableField,
     slug: Field::String,
     is_default: Field::Boolean,
     products: Field::HasMany
@@ -26,7 +27,6 @@ class CatalogDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     is_default
     name
-    description
     products
   ].freeze
 
@@ -35,7 +35,8 @@ class CatalogDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     is_default
     name
-    description
+    title
+    subtitle
     products
   ].freeze
 
@@ -45,6 +46,8 @@ class CatalogDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     is_default
     name
+    title
+    subtitle
     products
   ].freeze
 
