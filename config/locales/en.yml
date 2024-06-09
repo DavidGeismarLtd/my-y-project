@@ -717,7 +717,7 @@ en:
         live: Live
         test: Test
       acquisition_modes:
-        no_payment: Pas de paiement
+        no_payment: No payment
         free: Free
         payment: One time payment
         subscription: Subscription
