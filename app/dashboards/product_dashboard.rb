@@ -204,6 +204,7 @@ class ProductDashboard < Administrate::BaseDashboard
       hide_attribute_if: ->(product) { !product.subscription_pricing? }
     ),
     stripe_payment_mode: ImprovedSelectField.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active },
       collection: Product.present_stripe_payment_modes,
       hide_attribute_if: ->(product) { !product.purchasable? }
     ),

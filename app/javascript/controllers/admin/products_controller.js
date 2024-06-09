@@ -319,9 +319,17 @@ export default class extends Controller {
   }
 
   paymentFields() {
-    let fields = [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget, this.showPriceDetailsTarget, this.quoteRequestTarget];
+    let fields = [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.showPriceDetailsTarget];
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
+    }
+
+    if (this.hasStripePaymentModeTarget) {
+      fields.push(this.stripePaymentModeTarget);
+    }
+
+    if (this.hasQuoteRequestTarget) {
+      fields.push(this.quoteRequestTarget);
     }
 
     if (this.hasAllowOnlinePaymentTarget) {
