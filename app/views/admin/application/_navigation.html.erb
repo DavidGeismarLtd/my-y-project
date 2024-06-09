@@ -40,6 +40,7 @@ as defined by the routes in the `admin/` namespace
         generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
         class: "button  mb-1",
         style: "background-color: #635BFF; color: white;",
+        id: 'activate-stripe-account',
         target: "_blank"
       ) do %>
       <%= t('admin.activate_stripe') %>

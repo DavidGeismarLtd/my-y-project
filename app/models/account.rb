@@ -71,7 +71,7 @@ class Account < ApplicationRecord
 
   enum payment_processor: {
     stripe: 'stripe'
-  }
+  }, _prefix: :payment_processor
   enum lms_type: {
     yunoo: 'yunoo',
     no_lms: 'no_lms',
