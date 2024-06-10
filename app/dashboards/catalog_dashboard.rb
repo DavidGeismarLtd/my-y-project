@@ -16,7 +16,9 @@ class CatalogDashboard < Administrate::BaseDashboard
     subtitle: TrixTranslatableField,
     slug: Field::String,
     is_default: Field::Boolean,
-    products: Field::HasMany
+    products: Field::HasMany.with_options(
+      scope: -> { Product.published_in_any_locale }
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES

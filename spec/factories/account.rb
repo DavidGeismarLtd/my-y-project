@@ -11,6 +11,10 @@ FactoryBot.define do
     email { FFaker::Internet.email }
     stripe_active { true }
 
+    after(:create) do |account|
+      create(:catalog, account:, is_default: true, name: 'default')
+    end
+
     trait :with_default_currency_eur do
       after(:create) do |account|
         create(

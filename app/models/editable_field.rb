@@ -9,7 +9,7 @@
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
-#  page_id    :bigint
+#  page_id    :bigint           not null
 #
 # Indexes
 #
