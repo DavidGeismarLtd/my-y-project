@@ -1,0 +1,4 @@
+storage/*
+spec/*
+log/*
+tmp/*
