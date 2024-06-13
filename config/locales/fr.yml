@@ -373,6 +373,9 @@ fr:
         used: Utilisé
         canceled: Annulé
     organization:
+      tax_number: Numéro de TVA
+      catalog_id: Catalogue
+      phone: Téléphone
       allow_quote_requests: Autoriser la demande de devis
       billing_detail: Détails de facturation
       quotes: Devis

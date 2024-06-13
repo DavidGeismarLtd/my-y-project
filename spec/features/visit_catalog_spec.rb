@@ -64,6 +64,7 @@ RSpec.describe 'Visit catalog', type: :feature do
       context 'in english' do
         it 'displays 1 product' do
           visit catalog_path('en', account.default_catalog)
+          binding.pry
           expect(page).to have_css('.small-card', count: 1)
         end
       end
