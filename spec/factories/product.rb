@@ -31,6 +31,22 @@ FactoryBot.define do
     price_tiers { [] }
     allow_online_payment { true }
 
+    transient do
+      catalogs { [] }
+    end
+
+    after(:build) do |product, evaluator|
+      evaluator.catalogs.each do |catalog|
+        product.catalogs_products.build(catalog:) # This assumes the join model is called catalogs_products
+      end
+    end
+
+    after(:create) do |product, evaluator|
+      evaluator.catalogs.each do |catalog|
+        product.catalogs << catalog
+      end
+    end
+
     after(:build) do |product, _evaluator|
       product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
                                       hash[lang_code.to_s] = [true, false].sample

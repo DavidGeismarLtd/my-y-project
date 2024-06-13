@@ -11,7 +11,7 @@ RSpec.describe 'Visit catalog', type: :feature do
   let(:lms_type) { 'three_sixty_learning' }
   context 'in french' do
     context 'with published products not in catalog' do
-      it 'displays 5 products' do
+      it 'displays 0 products' do
         create_list(
           :product,
           5,
@@ -24,53 +24,49 @@ RSpec.describe 'Visit catalog', type: :feature do
       end
     end
 
-    # context 'with draft products' do
-    #   it 'displays 0 products' do
-    #     create_list(
-    #       :product,
-    #       5,
-    #       publication_status: { fr: false, en: false },
-    #       account:
-    #     )
-    #     visit products_path('fr')
-    #     expect(page).to have_css('.small-card', count: 0)
-    #   end
-    # end
+    context 'with draft products in catalog' do
+      it 'displays 0 products' do
+        create_list(
+          :product,
+          5,
+          publication_status: { fr: false, en: false },
+          catalogs: [account.default_catalog],
+          account:
+        )
+        visit catalog_path('fr', account.default_catalog)
+        expect(page).to have_css('.small-card', count: 0)
+      end
+    end
 
-    # context 'with 4 published products in french, 1 published in english' do
-    #   let(:product_published_in_english) do
-    #     create(
-    #       :product,
-    #       publication_status: { en: true, fr: false },
-    #       account:
-    #     )
-    #   end
-    #   before do
-    #     Mobility.with_locale(:en) do
-    #       product_published_in_english.publication_status = {
-    #         fr: false,
-    #         en: true
-    #       }
-    #       product_published_in_english.save!
-    #     end
-    #   end
-    #   it 'displays 4 products' do
-    #     create_list(
-    #       :product,
-    #       4,
-    #       :published,
-    #       account:
-    #     )
-    #     visit products_path('fr')
-    #     expect(page).to have_css('.small-card', count: 4)
-    #   end
+    context 'with 4 published products in catalog in french, 1 published in catalog in english' do
+      before do
+        create(
+          :product,
+          publication_status: { en: true, fr: false },
+          account:,
+          catalogs: [account.default_catalog]
+        )
+        create_list(
+          :product,
+          4,
+          :published,
+          publication_status: { en: false, fr: true },
+          account:,
+          catalogs: [account.default_catalog]
+        )
+      end
 
-    #   context 'in english' do
-    #     it 'displays 1 product' do
-    #       visit products_path('en')
-    #       expect(page).to have_css('.small-card', count: 1)
-    #     end
-    #   end
-    # end
+      it 'displays 4 products' do
+        visit catalog_path('fr', account.default_catalog)
+        expect(page).to have_css('.small-card', count: 4)
+      end
+
+      context 'in english' do
+        it 'displays 1 product' do
+          visit catalog_path('en', account.default_catalog)
+          expect(page).to have_css('.small-card', count: 1)
+        end
+      end
+    end
   end
 end

@@ -30,14 +30,15 @@ FactoryBot.define do
       end
     end
 
-    trait :with_five_products_published_in_fr_en do
+    trait :with_five_published_products do
       after(:create) do |catalog|
-        create_list(
-          :product,
-          5,
-          publication_status: { fr: true, en: false },
-          account: catalog.account
-        )
+        create_list(:product, 5, :published, catalogs: [catalog], account: catalog.account)
+      end
+    end
+
+    trait :with_five_draft_products do
+      after(:create) do |catalog|
+        create_list(:product, 5, :draft, catalogs: [catalog], account: catalog.account)
       end
     end
   end

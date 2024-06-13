@@ -1,6 +1,7 @@
 class CatalogsController < ApplicationController
   helper_method :products
   skip_before_action :authenticate_user!, only: %i[show default]
+
   def show
     @catalog = Catalog.friendly.find(params[:id])
     authorize @catalog

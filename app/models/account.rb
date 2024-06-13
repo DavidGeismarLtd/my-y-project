@@ -169,6 +169,10 @@ class Account < ApplicationRecord
 
   after_save :reset_cache
 
+  def default_catalog
+    catalogs.find_by(is_default: true)
+  end
+
   def active?
     status_created? || status_deployed? || status_paid?
   end
