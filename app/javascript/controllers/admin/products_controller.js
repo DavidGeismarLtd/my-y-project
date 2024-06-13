@@ -49,12 +49,19 @@ export default class extends Controller {
 
 
   handleStripeUI(){
+    if (!this.hasAllowOnlinePaymentTarget) {
+      return
+    }
+    
     this.allowOnlinePaymentCheckbox = document.getElementById('product_allow_online_payment')
     this.handleDisplayFieldsStripe()
     this.allowOnlinePaymentCheckbox.addEventListener('change', () => this.handleDisplayFieldsStripe())
   }
 
   handleDisplayFieldsStripe(){
+    if (!this.allowOnlinePaymentCheckbox) {
+      return
+    }
     if (this.allowOnlinePaymentCheckbox.checked) {
       this.showStripeFields()
     } else {
@@ -116,7 +123,9 @@ export default class extends Controller {
   prefillInputs(data){
     if (data['yunoo_title']) {
       document.getElementById(`product_yunoo_title_${this.defaultLocaleValue}`).value = data['yunoo_title']
-      document.getElementById(`product_stripe_product_name`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
+      if (document.getElementById(`product_stripe_product_name`)) {
+        document.getElementById(`product_stripe_product_name`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
+      }
       document.getElementById(`product_seo_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
       document.getElementById(`product_og_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
     } else {
@@ -124,7 +133,9 @@ export default class extends Controller {
     }
     if (data['description']) {
       document.getElementById(`product_description_${this.defaultLocaleValue}`).value = data['description']
-      document.getElementById(`product_stripe_product_description`).value = data['description'].substring(0, 249);
+      if (document.getElementById(`product_stripe_product_description`)) {
+        document.getElementById(`product_stripe_product_description`).value = data['description'].substring(0, 249);
+      }
       document.getElementById(`product_short_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
       document.getElementById(`product_meta_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
       document.getElementById(`product_og_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
@@ -295,21 +306,40 @@ export default class extends Controller {
   }
 
   tieredFields(){
-    let fields =  [this.priceTiersTarget, this.stripePaymentModeTarget, this.showPriceDetailsTarget, this.quoteRequestTarget]
+    let fields =  [this.priceTiersTarget, this.showPriceDetailsTarget]
 
     if (this.hasAllowOnlinePaymentTarget) {
       fields.push(this.allowOnlinePaymentTarget);
+    }
+
+    if (this.hasQuoteRequestTarget) {
+      fields.push(this.quoteRequestTarget)
+    }
+
+    if (this.hasStripePaymentModeTarget) {
+      fields.push(this.stripePaymentModeTarget)
     }
 
     return fields
   }
 
   stripeFields(){
+    if (!this.hasStripeProductNameTarget) {
+      return []
+    }
     return [this.stripeProductNameTarget, this.stripeProductDescriptionTarget]
   }
 
   tieredWithSubscriptionFields(){
-    let fields = [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.stripePaymentModeTarget, this.showPriceDetailsTarget, this.quoteRequestTarget]
+    let fields = [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.showPriceDetailsTarget]
+
+    if (this.hasQuoteRequestTarget) {
+      fields.push(this.quoteRequestTarget)
+    }
+
+    if (this.hasStripePaymentModeTarget) {
+      fields.push(this.stripePaymentModeTarget)
+    }
 
     if (this.hasAllowOnlinePaymentTarget) {
       fields.push(this.allowOnlinePaymentTarget);
@@ -339,9 +369,17 @@ export default class extends Controller {
   }
   
   subscriptionFields() {
-    let fields = [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.stripePaymentModeTarget, this.showPriceDetailsTarget, this.quoteRequestTarget];
+    let fields = [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.showPriceDetailsTarget];
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
+    }
+
+    if (this.hasQuoteRequestTarget) {
+      fields.push(this.quoteRequestTarget);
+    }
+
+    if (this.hasStripePaymentModeTarget) {
+      fields.push(this.stripePaymentModeTarget)
     }
     return fields;
   }
