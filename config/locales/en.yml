@@ -794,6 +794,9 @@ en:
             email:
               not_found: Email not found
     models:
+      catalog:
+        one: Catalog
+        other: Catalogs
       registration_request:
         one: Registration request
         other: Registration requests

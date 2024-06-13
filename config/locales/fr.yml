@@ -490,6 +490,7 @@ fr:
       title: Titre
       description: Description
       products: Produits
+      is_default: Par défaut
     training_budget_transaction:
       total_cents: Montant (en unité)
       total: Montant (en unité)
@@ -1029,8 +1030,8 @@ fr:
         one: Manager
         other: Managers
       catalog:
-        one: Catalog
-        other: Catalogs
+        one: Catalogue
+        other: Catalogues
       collaborator:
         one: Collaborateur
         other: Collaborateurs

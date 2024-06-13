@@ -51,7 +51,6 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Product < ApplicationRecord
-  include FriendlyIdDisablerSupport
   include ProductRecommendationsSupport
   include MulticurrencySupport
   include PriceTiersSupport
