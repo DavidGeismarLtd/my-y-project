@@ -289,8 +289,6 @@ GEM
       mobility (>= 1.0.1, < 2.0)
     globalid (1.2.1)
       activesupport (>= 6.1)
-    gocardless_pro (2.35.0)
-      faraday (>= 2, < 3)
     haikunator (1.1.0)
     hashie (5.0.0)
     heroics (0.1.2)
@@ -747,7 +745,6 @@ DEPENDENCIES
   ffaker (~> 2.21.0)
   friendly_id (~> 5.4.2)
   friendly_id-mobility (~> 1.0.3)
-  gocardless_pro (~> 2.35.0)
   hotwire-rails
   httparty (~> 0.20.0)
   hubspot-ruby

@@ -48,7 +48,7 @@ gem 'ffaker', "~> 2.21.0"
 gem 'pundit', '~> 2.2.0'
 gem 'stripe', "~> 8.0.0"
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
-gem 'gocardless_pro', "~> 2.35.0"
+# gem 'gocardless_pro', "~> 2.35.0"
 gem 'acts_as_tenant', "~> 0.5.3"
 gem 'lockbox', "~> 1.1.1"
 gem 'active_storage_validations', "~> 1.0.3"
