@@ -39,7 +39,9 @@ class Organization < ApplicationRecord
   include LifecycleSupport
   include AssociatedGroupsSupport
   after_create :set_billing_detail
-  before_save :set_catalog, if: -> { catalog.blank? }
+  before_validation do
+    set_catalog if catalog_id.nil?
+  end
   validates :name, presence: true
   validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
@@ -182,6 +184,6 @@ class Organization < ApplicationRecord
   end
 
   def set_catalog
-    catalog = Catalog.find_by(account_id:, default: true)
+    self.catalog = Catalog.find_by(account_id:, is_default: true)
   end
 end

@@ -69,14 +69,14 @@ RSpec.describe Organization, type: :model do
       context 'when lifecycle is live' do
         context 'when name is unique' do
           it 'is valid' do
-            organization = build(:organization, name: organization_name, lifecycle: 'live')
+            organization = build(:organization, name: organization_name, lifecycle: 'live', account:)
             expect(organization).to be_valid
           end
         end
 
         context 'when name is not unique' do
           before do
-            create(:organization, name: organization_name, lifecycle: 'live')
+            create(:organization, name: organization_name, lifecycle: 'live', account:)
           end
 
           it 'is not valid' do
@@ -89,7 +89,7 @@ RSpec.describe Organization, type: :model do
 
       context 'when lifecycle is not live' do
         it 'is valid even with a duplicate name' do
-          create(:organization, name: organization_name, lifecycle: 'live')
+          create(:organization, name: organization_name, lifecycle: 'live', account:)
           new_organization = build(:organization, name: organization_name, lifecycle: 'archived')
           expect(new_organization).to be_valid
         end

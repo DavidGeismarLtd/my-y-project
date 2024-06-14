@@ -12,7 +12,7 @@ FactoryBot.define do
     stripe_active { true }
 
     after(:create) do |account|
-      create(:catalog, account:, is_default: true, name: 'default')
+      create(:catalog, account:, is_default: true, name: 'default') if account.default_catalog.nil?
     end
 
     trait :with_default_currency_eur do

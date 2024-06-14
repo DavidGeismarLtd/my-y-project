@@ -7,7 +7,7 @@ RSpec.describe OrganizationForm, type: :model do
   end
   describe '#save' do
     subject do
-      build(:organization_form)
+      build(:organization_form, catalog: account.default_catalog, catalog_id: account.default_catalog.id)
     end
     context 'when valid' do
       it 'returns true' do

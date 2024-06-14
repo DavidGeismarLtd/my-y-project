@@ -14,6 +14,7 @@ RSpec.describe(
            sessions_selection_mode: 'automatic_next_earliest_future_start_date', account:)
   end
   before do
+    CatalogsProduct.create!(catalog: account.default_catalog, product:)
     # adding a collaborator to the organization
     visit organization_path(I18n.locale, organization)
   end
