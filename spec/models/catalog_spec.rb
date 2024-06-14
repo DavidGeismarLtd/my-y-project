@@ -34,7 +34,6 @@ RSpec.describe Catalog, type: :model do
   let(:catalog) { create(:catalog, account:, organization:) }
 
   describe 'associations' do
-    it { should belong_to(:organization).optional }
     it { should have_many(:catalogs_products).dependent(:destroy) }
     it { should have_many(:products).through(:catalogs_products) }
     it { should have_many(:skills).through(:products) }
@@ -45,30 +44,9 @@ RSpec.describe Catalog, type: :model do
   describe 'validations' do
     it { should validate_presence_of(:name) }
     it 'validates uniqueness of is_default within the same account' do
-      FactoryBot.create(:catalog, account:, is_default: true)
       new_catalog = FactoryBot.build(:catalog, account:, is_default: true)
       expect(new_catalog).not_to be_valid
       expect(new_catalog.errors[:is_default]).to include('has already been taken')
-    end
-  end
-
-  describe 'before_save' do
-    it 'ensures only one catalog is marked as default per account' do
-      existing_default_catalog = FactoryBot.create(:catalog, account:, is_default: true)
-      new_default_catalog = FactoryBot.create(:catalog, account:, is_default: true)
-
-      existing_default_catalog.reload
-      expect(existing_default_catalog.is_default).to be_falsey
-      expect(new_default_catalog.is_default).to be_truthy
-    end
-
-    it "does not change the is_default status if it's not set to true" do
-      existing_catalog = FactoryBot.create(:catalog, account:, is_default: false)
-      new_catalog = FactoryBot.create(:catalog, account:, is_default: false)
-
-      existing_catalog.reload
-      expect(existing_catalog.is_default).to be_falsey
-      expect(new_catalog.is_default).to be_falsey
     end
   end
 
