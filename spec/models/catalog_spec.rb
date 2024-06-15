@@ -44,9 +44,11 @@ RSpec.describe Catalog, type: :model do
   describe 'validations' do
     it { should validate_presence_of(:name) }
     it 'validates uniqueness of is_default within the same account' do
+      # first catalog is already created by account
       new_catalog = FactoryBot.build(:catalog, account:, is_default: true)
+
       expect(new_catalog).not_to be_valid
-      expect(new_catalog.errors[:is_default]).to include('has already been taken')
+      expect(new_catalog.errors[:is_default]).to include('can only have one default per account')
     end
   end
 
