@@ -54,11 +54,6 @@ jobs:
     steps:
       - name: Install PostgreSQL
         run: sudo apt-get -yqq install libpq-dev
-      - name: Install Google Chrome
-        run: |
-          wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-          sudo apt install ./google-chrome-stable_current_amd64.deb
-          google-chrome --version
       - name: Install Chromedriver
         uses: nanasess/setup-chromedriver@master
       - name: Checkout code
