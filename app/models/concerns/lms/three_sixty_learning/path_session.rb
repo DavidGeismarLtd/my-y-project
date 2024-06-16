@@ -23,22 +23,30 @@ module Lms
 
       class_methods do
         def upsert_from_360(lms_path_session, account)
-          # this should fail if the path does not exist
-          upsert(
-            {
-              start_date: lms_path_session.startDate,
-              end_date: lms_path_session.respond_to?(:endDate) ? lms_path_session.endDate : nil,
-              lms_id: lms_path_session.sessionId,
-              lms_data: lms_path_session,
-              lms_name: lms_path_session.sessionName,
-              path_id: ::ThreeSixtyLearning::Path.find_by(
-                lms_id: lms_path_session.pathId,
-                account_id: account.id
-              ).id,
-              account_id: account.id
-            },
-            unique_by: %i[lms_id account_id]
+          path = ::ThreeSixtyLearning::Path.find_by(
+            lms_id: lms_path_session.pathId,
+            account_id: account.id
           )
+          if path
+            # this should fail if the path does not exist
+            upsert(
+              {
+                start_date: lms_path_session.startDate,
+                end_date: lms_path_session.respond_to?(:endDate) ? lms_path_session.endDate : nil,
+                lms_id: lms_path_session.sessionId,
+                lms_data: lms_path_session,
+                lms_name: lms_path_session.sessionName,
+                path_id: path.id,
+                account_id: account.id
+              },
+              unique_by: %i[lms_id account_id]
+            )
+          else
+            Sentry.capture_message(
+              "No corresponding path found for session #{lms_path_session.sessionId}",
+              level: 'warning'
+            )
+          end
         end
       end
     end
