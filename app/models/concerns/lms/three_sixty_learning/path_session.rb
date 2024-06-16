@@ -23,6 +23,7 @@ module Lms
 
       class_methods do
         def upsert_from_360(lms_path_session, account)
+          # this should fail if the path does not exist
           upsert(
             {
               start_date: lms_path_session.startDate,

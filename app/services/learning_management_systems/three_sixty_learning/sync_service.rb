@@ -57,6 +57,13 @@ module LearningManagementSystems
         end
 
         def upsert_resource(lms_resource)
+          # this still needs to run in sync
+          # in the future we should parrallelize
+          # we should have a different queue for each resource
+          # Priorities :
+          # 1 courses groups custom_fields
+          # 2 programs paths
+          # 3 sessions path_sessions
           ::ThreeSixtyLearning::UpsertResourceJob.perform_now(
             resource_name,
             lms_resource.class.to_s,
