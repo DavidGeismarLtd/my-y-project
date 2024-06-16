@@ -6,11 +6,15 @@ module CartSupport
     session["cart_#{current_tenant.id}"] = []
   end
 
+  def session_cart_items_attributes
+    session["cart_#{current_tenant.id}"]&.map do |item|
+      item.merge('currency' => session["tenant_#{current_tenant.id}_currency"])
+    end || []
+  end
+
   def session_cart_params
     {
-      cart_items_attributes: session["cart_#{current_tenant.id}"].map do |item|
-        item.merge('currency' => session["tenant_#{current_tenant.id}_currency"])
-      end,
+      cart_items_attributes: session_cart_items_attributes,
       currency: session["tenant_#{current_tenant.id}_currency"]
     }
   end
