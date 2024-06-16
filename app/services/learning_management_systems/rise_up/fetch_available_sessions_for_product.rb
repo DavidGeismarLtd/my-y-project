@@ -1,25 +1,32 @@
 module LearningManagementSystems
   module RiseUp
     class FetchAvailableSessionsForProduct < ApplicationService
-      attr_accessor :product, :sessions_selection_mode, :learning_item
+      attr_accessor :product, :sessions_selection_mode, :learning_item, :account
 
       # returns user
       def initialize(product:)
         self.product = product
         self.sessions_selection_mode = product.sessions_selection_mode
         self.learning_item = product.learning_item
+        self.account = product.account
         super()
       end
 
       def call
         case sessions_selection_mode
         when 'automatic_next_earliest_future_start_date', 'display_sessions_with_future_start_date'
-          learning_item.session_groups.future_start_date.order_by_start_date_asc.available_seats
+          learning_item.send(session_method).future_start_date.order_by_start_date_asc.available_seats
         when 'custom'
-          product.rise_up_session_groups.order_by_start_date_asc.available_seats
+          product.send(session_method).order_by_start_date_asc.available_seats
         else
           learning_item.session_groups.future_end_date.order_by_start_date_asc.available_seats
         end
+      end
+
+      private
+
+      def session_method
+        "rise_up_#{account.rise_up_session_mode.pluralize}"
       end
     end
   end

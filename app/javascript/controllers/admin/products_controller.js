@@ -6,7 +6,6 @@ export default class extends Controller {
     "yunooTitle",
     "description",
     "sessionsSelectionMode",
-    "riseUpSessionGroups",
     "funding",
     "cpfTrainingUrl",
     "defaultPriceWithoutTaxCents",
@@ -14,6 +13,7 @@ export default class extends Controller {
     "displayPriceKind",
     "priceRecurringInterval",
     "riseUpSessionGroups",
+    "riseUpSessions",
     "threeSixtyLearningSessions",
     "threeSixtyLearningPathSessions",
     "learningItem",
@@ -262,14 +262,22 @@ export default class extends Controller {
       this.threeSixtyLearningPathSessionsTarget.classList.remove('hidden')
     }
     else if (this.riseUpTrainingCustomSelectionSessions()) {
-      this.riseUpSessionGroupsTarget.classList.remove('hidden')
+      if (this.hasRiseUpSessionGroupsTarget) {
+        this.riseUpSessionGroupsTarget.classList.remove('hidden')
+      } else if (this.hasRiseUpSessionsTarget) {
+        this.riseUpSessionsTarget.classList.remove('hidden')
+      }
     } else {
       if (this.lmsTypeValue == 'ThreeSixtyLearning') {
         this.threeSixtyLearningSessionsTarget.classList.add('hidden')
         this.threeSixtyLearningPathSessionsTarget.classList.add('hidden')
       }
       if (this.lmsTypeValue == 'RiseUp') {
-        this.riseUpSessionGroupsTarget.classList.add('hidden')
+        if (this.hasRiseUpSessionGroupsTarget) {
+         this.riseUpSessionGroupsTarget.classList.add('hidden')
+        } else if (this.hasRiseUpSessionsTarget) {
+          this.riseUpSessionsTarget.classList.add('hidden')
+        }
       }
     }
   }

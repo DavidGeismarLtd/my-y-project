@@ -20,6 +20,7 @@
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
+#  rise_up_session_mode                               :string           default("group_session"), not null
 #  riseup_mode                                        :string           default("production")
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
@@ -69,6 +70,10 @@ class Account < ApplicationRecord
     subscription: 'subscription'
   }
 
+  enum rise_up_session_mode: {
+    session_group: 'session_group',
+    session: 'session'
+  }, _prefix: :rise_up_session_mode
   enum payment_processor: {
     stripe: 'stripe'
   }, _prefix: :payment_processor

@@ -113,8 +113,10 @@ class Product < ApplicationRecord
   has_many :rise_up_session_groups, through: :rise_up_products_session_groups, class_name: 'RiseUp::SessionGroup',
                                     source: :session_group
   has_many :rise_up_products_sessions, dependent: :destroy, class_name: 'RiseUp::ProductsSession'
-  has_many :rise_up_session_groups, through: :rise_up_products_session_groups, class_name: 'RiseUp::SessionGroup',
-                                    source: :session_group
+
+  has_many :rise_up_sessions, through: :rise_up_products_sessions, class_name: 'RiseUp::Session',
+                              source: :rise_up_session
+
   has_many :three_sixty_learning_products_sessions, dependent: :destroy,
                                                     class_name: 'ThreeSixtyLearning::ProductsSession'
   has_many :three_sixty_learning_sessions, through: :three_sixty_learning_products_sessions, source: 'session',
