@@ -21,7 +21,8 @@ module ThreeSixtyLearning
       future_end_date_sessions: Field::HasMany.with_options(sort_by: :id,
                                                             class_name: 'ThreeSixtyLearning::PathSession'),
       path_sessions: Field::HasMany,
-      steps: Field::HasMany
+      steps: Field::HasMany,
+      lms_id: Field::String
     }.freeze
 
     # COLLECTION_ATTRIBUTES
@@ -36,6 +37,7 @@ module ThreeSixtyLearning
     # SHOW_PAGE_ATTRIBUTES
     # an array of attributes that will be displayed on the model's show page.
     SHOW_PAGE_ATTRIBUTES = %i[
+      lms_id
       lms_name
       author
       lms_name
