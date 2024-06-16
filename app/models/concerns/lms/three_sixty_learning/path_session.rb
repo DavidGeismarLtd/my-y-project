@@ -33,7 +33,7 @@ module Lms
               path_id: ::ThreeSixtyLearning::Path.find_by(
                 lms_id: lms_path_session.pathId,
                 account_id: account.id
-              )&.id,
+              ).id,
               account_id: account.id
             },
             unique_by: %i[lms_id account_id]
