@@ -45,12 +45,16 @@ class ProductDashboard < Administrate::BaseDashboard
     rise_up_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::Session',
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: lambda { |_resource|
+                              ActsAsTenant.current_tenant.lms_type_rise_up? && ActsAsTenant.current_tenant.rise_up_session_mode_session?
+                            }
     ),
     rise_up_session_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::SessionGroup',
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: lambda { |_resource|
+                              ActsAsTenant.current_tenant.lms_type_rise_up? && ActsAsTenant.current_tenant.rise_up_session_mode_session_group?
+                            }
     ),
     rise_up_groups: Field::HasMany.with_options(
       export: false,
@@ -322,6 +326,7 @@ class ProductDashboard < Administrate::BaseDashboard
     three_sixty_learning_path_sessions
     three_sixty_learning_groups
     rise_up_session_groups
+    rise_up_sessions
     rise_up_groups
     funding
     cpf_training_url
