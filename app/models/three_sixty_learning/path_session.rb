@@ -12,7 +12,7 @@
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
 #  lms_id     :string           not null
-#  path_id    :bigint
+#  path_id    :bigint           not null
 #
 # Indexes
 #
@@ -24,6 +24,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (path_id => three_sixty_learning_paths.id)
 #  fk_rails_...  (path_id => three_sixty_learning_paths.id)
 #
 module ThreeSixtyLearning
