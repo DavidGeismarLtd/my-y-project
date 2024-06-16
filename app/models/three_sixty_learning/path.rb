@@ -37,6 +37,7 @@ module ThreeSixtyLearning
     store_accessor :lms_data
 
     has_many :steps, dependent: :destroy, class_name: 'ThreeSixtyLearning::Step'
+    has_many :three_sixty_learning_path_sessions, class_name: 'ThreeSixtyLearning::PathSession', dependent: :destroy
     has_many :visible_steps, lambda {
       visible
     }, class_name: 'ThreeSixtyLearning::Step'

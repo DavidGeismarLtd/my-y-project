@@ -37,5 +37,7 @@ module ThreeSixtyLearning
     include Lms::ThreeSixtyLearning::Session
     include SessionSupport
     belongs_to :program, optional: true
+    has_many :three_sixty_learning_products_sessions, class_name: 'ThreeSixtyLearning::ProductsSession',
+                                                      dependent: :destroy
   end
 end

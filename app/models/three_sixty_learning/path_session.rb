@@ -35,6 +35,8 @@ module ThreeSixtyLearning
     store_accessor :lms_data, :pathName, :pathId, :pathName, :startDate, :sourceLang, :sessionName
     belongs_to :path, optional: true
     scope :available_seats, -> { self }
+    has_many :three_sixty_learning_products_path_sessions, class_name: 'ThreeSixtyLearning::ProductsPathSession',
+                                                           dependent: :destroy
 
     def _id
       sessionId
