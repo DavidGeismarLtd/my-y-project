@@ -23,18 +23,25 @@ module Lms
             lms_id: lms_session.idtraining.to_s,
             account_id: account.id
           )
-          upsert(
-            {
-              start_date: lms_session.startdate,
-              end_date: lms_session.enddate,
-              lms_id: lms_session.id,
-              lms_data: lms_session,
-              lms_name: "#{training.lms_name} - #{lms_session.startdate} - #{lms_session.enddate} - #{lms_session.location} - room #{lms_session.room}",
-              rise_up_training_id: training.id,
-              account_id: account.id
-            },
-            unique_by: %i[lms_id account_id]
-          )
+          if training
+            upsert(
+              {
+                start_date: lms_session.startdate,
+                end_date: lms_session.enddate,
+                lms_id: lms_session.id,
+                lms_data: lms_session,
+                lms_name: "#{training.lms_name} - #{lms_session.startdate} - #{lms_session.enddate} - #{lms_session.location} - room #{lms_session.room}",
+                rise_up_training_id: training.id,
+                account_id: account.id
+              },
+              unique_by: %i[lms_id account_id]
+            )
+          else
+            Sentry.capture_message(
+              "RU Training not found for session #{lms_session.id}",
+              extra: { lms_session: }
+            )
+          end
         end
       end
     end
