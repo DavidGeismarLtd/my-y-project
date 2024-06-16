@@ -55,7 +55,16 @@ module ThreeSixtyLearning
       if existing_step
         existing_step.update!(base_attributes)
       else
-        create!(base_attributes.merge(yunoo_title: lms_step['title'], account_id:))
+        account = Account.find(account_id)
+        extra_attributes = translatable_attributes_for(lms_step, account).merge!(account_id:)
+        create!(base_attributes.merge(extra_attributes))
+      end
+    end
+
+    # we initialize each language with what's sent from LMS
+    def self.translatable_attributes_for(lms_step, account)
+      account.available_languages_codes.each_with_object({}) do |language_code, hash|
+        hash["yunoo_title_#{language_code}"] = lms_step['title']
       end
     end
 
