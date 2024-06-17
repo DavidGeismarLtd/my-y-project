@@ -1161,6 +1161,10 @@ fr:
   path:
     programs: formations
   mailers:
+    account_notifications_mailer:
+      new_customer: "Nouveau client inscrit :"
+      new_organization: "Nouvelle organisation inscrite :"
+      new_ticket: "Nouveau ticket créé :"
     quote_mailer:
       send_quote:
         subject: "Votre devis de %{account_name}"

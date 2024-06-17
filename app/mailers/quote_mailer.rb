@@ -4,12 +4,14 @@ class QuoteMailer < ApplicationMailer
     @account = @quote.account
     attachments[@quote.pdf.blob.filename.to_s] =
       { mime_type: @quote.pdf.blob.content_type, content: @quote.pdf.blob.download }
-    mail(
-      from: @account.account_mailer_from,
-      to: @quote.email,
-      subject: I18n.t(
-        'mailers.quote_mailer.send_quote.subject', account_name: @account.human_name
+    Mobility.with_locale(@account.default_language_code) do
+      mail(
+        from: @account.account_mailer_from,
+        to: @quote.email,
+        subject: I18n.t(
+          'mailers.quote_mailer.send_quote.subject', account_name: @account.human_name
+        )
       )
-    )
+    end
   end
 end

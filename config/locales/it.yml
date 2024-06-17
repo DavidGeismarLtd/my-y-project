@@ -771,6 +771,10 @@ it:
   path:
     programs: corsi
   mailers:
+    account_notifications_mailer:
+      new_customer: "Un nuovo cliente si è registrato sul tuo sito web :"
+      new_organization: "Un nuovo account aziendale è stato creato sul tuo sito web :"
+      new_ticket: "Un nuovo ticket è stato creato sul tuo sito web :"
   organization:
     notify_organization_manager_revocation_done:
       subject: Abbiamo revocato le iscrizioni collegate al tuo abbonamento

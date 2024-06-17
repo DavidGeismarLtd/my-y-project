@@ -969,6 +969,10 @@ en:
   path:
     programs: courses
   mailers:
+    account_notifications_mailer:
+      new_customer: "New customer registration :"
+      new_organization: "New organization registration :"
+      new_ticket: "New ticket :"
     quote_mailer:
       send_quote:
         subject: "Your quote from %{account_name}"
