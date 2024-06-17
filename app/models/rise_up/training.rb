@@ -30,8 +30,8 @@ module RiseUp
     include Lms::RiseUp::Training
     include SessionableSupport
     store_accessor :lms_data, :title, :banner, :img
-    has_many :session_groups, class_name: 'RiseUp::SessionGroup', dependent: :destroy,
-                              foreign_key: 'rise_up_training_id'
+    has_many :rise_up_session_groups, class_name: 'RiseUp::SessionGroup', dependent: :destroy,
+                                      foreign_key: 'rise_up_training_id'
     has_many :modules, class_name: 'RiseUp::Module', dependent: :destroy, foreign_key: 'rise_up_training_id'
 
     def short_yunoo_title
