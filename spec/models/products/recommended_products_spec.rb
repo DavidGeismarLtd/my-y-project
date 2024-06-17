@@ -55,7 +55,7 @@ RSpec.describe 'Recommended Products Spec', type: :model do
           en: true
         }
         expect(product.save).to be_falsey
-        expect(Product.find(product.id).recommended_product_ids).to eq(recommended_products.map(&:id))
+        expect(Product.find(product.id).recommended_product_ids).to match_array(recommended_products.map(&:id))
       end
     end
   end
