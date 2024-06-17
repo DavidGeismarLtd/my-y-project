@@ -98,7 +98,18 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
       )
     ]
   end
-
+  let(:rise_up_sessions) do
+    [
+      RiseUp::ApiResource::Session.new(
+        id: 358_109,
+        room: '10',
+        enddate: '2023-03-24 13:30:00',
+        idtraining: 570_833,
+        startdate: '2023-03-24 12:30:00',
+        location: 'Paris'
+      )
+    ]
+  end
   let(:rise_up_sessions_groups) do
     [
       RiseUp::ApiResource::SessionGroup.new(
@@ -126,13 +137,15 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
   end
 
   def setup_lms_calls_mocks
+    allow_any_instance_of(RiseUp::Client).to receive(:authenticate).and_return(true)
     {
       retrieve_categories: rise_up_training_categories,
       retrieve_skills: rise_up_skills,
       retrieve_trainings: rise_up_trainings,
       retrieve_groups: rise_up_groups,
       retrieve_modules: rise_up_modules,
-      retrieve_session_groups: rise_up_sessions_groups
+      retrieve_session_groups: rise_up_sessions_groups,
+      retrieve_sessions: rise_up_sessions
     }.each do |fetch_lms_method, lms_resources|
       allow_any_instance_of(RiseUp::Client)
         .to receive(fetch_lms_method)

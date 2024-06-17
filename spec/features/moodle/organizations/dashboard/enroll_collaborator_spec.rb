@@ -24,6 +24,7 @@ RSpec.describe(
         click_on 'Inscrire'
         check 'learning_item_global_product_ids[]', match: :first
         click_on 'Valider'
+
         accept_confirm do
           click_on 'Valider'
         end

@@ -58,15 +58,7 @@ module Stripe
       end
 
       def unit_amount_based_on_volume(product, quantity)
-        unit_amount = Stripe::Quotes::UnitAmountCalculator.call(product:, quantity:)
-        {
-          quantity:,
-          price_data: {
-            product: product.send("stripe_#{stripe_mode}_product_id"),
-            unit_amount_decimal: unit_amount,
-            currency: account.default_currency_code
-          }
-        }
+        unit_amount = Stripe::Quotes::TieredUnitAmountCalculator.call(product:, quantity:)
       end
     end
   end

@@ -15,9 +15,9 @@ RSpec.describe Stripe::Quotes::BuildLineItemsService do
     end
 
     let(:line_item) { create(:line_item, line_itemable: quote, product:, quantity: 5, account:) }
-    let(:product) do
-      create(:product, stripe_test_price_id:, stripe_test_product_id: 'prod_123', stripe_live_product_id: 'prod_123',
-                       stripe_live_price_id: 'test_price', acquisition_mode: 'payment', account:)
+    let!(:product) do
+      create(:product, :without_callbacks, stripe_test_price_id:, stripe_test_product_id: 'prod_123', stripe_live_product_id: 'prod_123',
+                                           stripe_live_price_id: 'test_price', acquisition_mode: 'payment', account:)
     end
 
     context 'when product has valid stripe data' do
@@ -41,9 +41,9 @@ RSpec.describe Stripe::Quotes::BuildLineItemsService do
     end
 
     context 'when product has tiered pricing' do
-      let(:product) do
-        create(:product, stripe_test_product_id: 'prod_123', stripe_test_price_id: 'test_price', acquisition_mode: 'tiered',
-                         price_tiers:, account:, stripe_live_product_id: 'prod_123', stripe_live_price_id: 'test_price')
+      let!(:product) do
+        create(:product, :without_callbacks, stripe_test_product_id: 'prod_123', stripe_test_price_id: 'test_price', acquisition_mode: 'tiered',
+                                             price_tiers:, account:, stripe_live_product_id: 'prod_123', stripe_live_price_id: 'test_price')
       end
       let(:price_tiers) do
         [
@@ -53,6 +53,10 @@ RSpec.describe Stripe::Quotes::BuildLineItemsService do
       end
 
       before do
+        allow(Stripe::Quotes::TieredUnitAmountCalculator).to receive(:call).with(product:,
+                                                                                 quantity: line_item.quantity).and_return(1000)
+        # for some unknown reason stripe_test_price_id cannot be set on the factory
+        allow(product).to receive(:stripe_test_price_id).and_return('test_price')
         allow(Stripe::Quotes::TieredUnitAmountCalculator).to receive(:call).with(product:,
                                                                                  quantity: line_item.quantity).and_return(1000)
       end
