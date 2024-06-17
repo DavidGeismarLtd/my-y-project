@@ -64,7 +64,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.string "yunoo_subscription_model", default: "tokens"
     t.string "riseup_mode", default: "production"
     t.string "payment_processor", default: "stripe"
-    t.string "rise_up_session_mode", default: "group_session", null: false
+    t.string "rise_up_session_mode", default: "session_group", null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -249,30 +249,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
     t.index ["organization_id"], name: "index_billing_details_on_organization_id"
     t.index ["user_id"], name: "index_billing_details_on_user_id"
-  end
-
-  create_table "catalogs", force: :cascade do |t|
-    t.string "name"
-    t.string "slug"
-    t.text "description"
-    t.bigint "account_id", null: false
-    t.boolean "active_checkout_types_filter", default: true
-    t.boolean "active_fundings_filter", default: false
-    t.boolean "active_languages_filter", default: true
-    t.boolean "active_skills_filter", default: true
-    t.boolean "is_default", default: false, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id", "is_default"], name: "index_catalogs_on_account_id_and_is_default", unique: true, where: "(is_default = true)"
-    t.index ["account_id"], name: "index_catalogs_on_account_id"
-    t.index ["slug", "account_id"], name: "index_catalogs_on_slug_and_account_id", unique: true
-  end
-
-  create_table "catalogs_products", id: false, force: :cascade do |t|
-    t.bigint "catalog_id"
-    t.bigint "product_id"
-    t.index ["catalog_id"], name: "index_catalogs_products_on_catalog_id"
-    t.index ["product_id"], name: "index_catalogs_products_on_product_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -780,9 +756,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.string "stripe_test_customer_id"
     t.string "email"
     t.boolean "allow_quote_requests", default: false, null: false
-    t.bigint "catalog_id"
     t.index ["account_id"], name: "index_organizations_on_account_id"
-    t.index ["catalog_id"], name: "index_organizations_on_catalog_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
 
@@ -1522,7 +1496,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.string "title"
     t.string "stripe_test_customer_id"
     t.string "tax_number"
-    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "catalog"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "yunoo/path"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "payment_link"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "yunoo/course"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "registration_request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
+    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "yunoo/path"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "payment_link"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "yunoo/course"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "registration_request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.jsonb "stripe_data", default: {}
     t.integer "onboarding_tour_current_step", default: 0
     t.boolean "onboarding_tour_completed", default: false, null: false
@@ -1588,7 +1562,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
   add_foreign_key "billing_details", "accounts"
   add_foreign_key "billing_details", "organizations"
   add_foreign_key "billing_details", "users"
-  add_foreign_key "catalogs", "accounts"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
@@ -1634,7 +1607,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
   add_foreign_key "organization_credits", "subscriptions"
-  add_foreign_key "organizations", "catalogs"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links", "organizations"
   add_foreign_key "payment_links", "registration_requests"

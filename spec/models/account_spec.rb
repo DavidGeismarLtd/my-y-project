@@ -18,7 +18,7 @@
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
-#  rise_up_session_mode                               :string           default("group_session"), not null
+#  rise_up_session_mode                               :string           default("session_group"), not null
 #  riseup_mode                                        :string           default("production")
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string

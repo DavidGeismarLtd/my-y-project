@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/DavidGeismarLtd/learning_360.git
-  revision: cf952fe81fc3df996d62b0156495c708c21df748
+  revision: 8963bd520d397e83378c0e9149e23c2f52ba638a
   branch: master
   specs:
     learning_360 (0.1.0)
