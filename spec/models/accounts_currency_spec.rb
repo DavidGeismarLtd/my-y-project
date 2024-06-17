@@ -19,9 +19,25 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (currency_id => currencies.id)
-#
+
 require 'rails_helper'
 
 RSpec.describe AccountsCurrency, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it { should belong_to(:account) }
+  it { should belong_to(:currency) }
+  before do
+    I18n.locale = :en
+  end
+  it 'validates uniqueness of account_id scoped to currency_id' do
+    account = create(:account)
+    currency = create(:currency)
+
+    # Creating the first record should be valid
+    create(:accounts_currency, account:, currency:)
+
+    # Creating a duplicate record should be invalid
+    duplicate_record = build(:accounts_currency, account:, currency:)
+    expect(duplicate_record).not_to be_valid
+    expect(duplicate_record.errors[:account_id]).to include('has already been taken')
+  end
 end
