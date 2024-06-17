@@ -1,5 +1,5 @@
 <div>
-  <p>New request on your Yunoo platform : <%= @account.human_name %></p>
+  <p> <%= I18n.t("mailers.account_notifications_mailer.new_ticket") %><%= @account.human_name %></p>
   <% if @ticket.product %>
     <p>
       Product : <%= @ticket.product.yunoo_title %>

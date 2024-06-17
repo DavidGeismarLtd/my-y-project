@@ -1,3 +1,3 @@
-<p>New organization signup : <%= @organization_owner.organization.name %> - <%= @organization_owner.full_name %> - <%= @organization_owner.email %></p>
+<p><%= I18n.t("mailers.account_notifications_mailer.new_organization") %><%= @organization_owner.organization.name %> - <%= @organization_owner.full_name %> - <%= @organization_owner.email %></p>
 
 <%= render 'shared/mailers/yunoo_signature' %>

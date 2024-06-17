@@ -755,6 +755,10 @@ pl:
   path:
     programs: kursy
   mailers:
+    account_notifications_mailer:
+      new_customer: "Nowy klient :"
+      new_organization: "Nowa organizacja :"
+      new_ticket: "Nowy bilet :"
     organization:
       notify_organization_manager_revocation_done:
         subject: Odwołaliśmy rejestracje powiązane z Twoją subskrypcją

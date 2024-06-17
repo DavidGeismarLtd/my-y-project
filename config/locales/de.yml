@@ -764,6 +764,10 @@ de:
   path:
     programs: Kurse
   mailers:
+    account_notifications_mailer:
+      new_customer: "Ein neuer Kunde hat sich registriert :"
+      new_organization: "Eine neue Organisation hat sich registriert :"
+      new_ticket: "Ein neues Ticket wurde erstellt :"
     organization:
       notify_organization_manager_revocation_done:
         subject: Wir haben Anmeldungen im Zusammenhang mit Ihrem Abonnement widerrufen

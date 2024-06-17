@@ -16,11 +16,12 @@ class OrderFulfillmentMailer < ApplicationMailer
     @payment_transaction = params[:payment_transaction]
     @account = @payment_transaction.account
     @user = params[:user]
-
-    mail(
-      from: 'noreply@yunoo.io',
-      to: @account.email_delivery,
-      subject: I18n.t('mailers.order_fulfillment.new_order_fulfilled.subject', account_name: @account.human_name)
-    )
+    Mobility.with_locale(@account.default_language_code) do
+      mail(
+        from: 'noreply@yunoo.io',
+        to: @account.email_delivery,
+        subject: I18n.t('mailers.order_fulfillment.new_order_fulfilled.subject', account_name: @account.human_name)
+      )
+    end
   end
 end

@@ -771,6 +771,10 @@ es:
   path:
     programs: cursos
   mailers:
+    account_notifications_mailer:
+      new_customer: "Nuevo cliente registrado :"
+      new_organization: "Nueva organización registrada :"
+      new_ticket: "Nueva solicitud de contacto :"
     organization:
       notify_organization_manager_revocation_done:
           subject: Hemos revocado las inscripciones relacionadas con tu suscripción
