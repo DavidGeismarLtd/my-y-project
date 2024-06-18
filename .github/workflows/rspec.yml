@@ -95,7 +95,7 @@ jobs:
       - name: Test Models
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/models
-      - name: Test Models
+      - name: Test Features
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/features
       - name: Test components
