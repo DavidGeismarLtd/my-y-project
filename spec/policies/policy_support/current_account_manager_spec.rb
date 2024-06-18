@@ -35,7 +35,6 @@ RSpec.describe DummyPolicy do
     end
     # weird behavior with user that cant take other_account
     context 'when the user is a manager but not of the current tenant’s account' do
-      pending 'cant do'
       let(:other_account) { create(:account, subdomain: 'testoe', name: 'testoe') }
       let(:user) do
         user = User.new(
@@ -49,7 +48,9 @@ RSpec.describe DummyPolicy do
       end
 
       it 'returns false' do
-        expect(policy.current_account_manager?).to be false
+        ActsAsTenant.without_tenant do
+          expect(policy.current_account_manager?).to be false
+        end
       end
     end
 

@@ -34,8 +34,7 @@ RSpec.describe DummyPolicy do
       end
     end
 
-    context 'when the user is an account owner but not of the current tenant’s account' do
-      pending 'to check'
+    context 'when the user is an account owner but not of the current tenants account' do
       let(:other_account) { create(:account, subdomain: 'random', name: 'ran') }
       let(:user) do
         user = User.new(
@@ -49,7 +48,9 @@ RSpec.describe DummyPolicy do
       end
 
       it 'returns false' do
-        expect(policy.current_account_owner?).to be false
+        ActsAsTenant.without_tenant do
+          expect(policy.current_account_owner?).to be false
+        end
       end
     end
 
