@@ -19,7 +19,7 @@ class CreateCatalogs < ActiveRecord::Migration[7.0]
     add_index :catalogs, [:account_id, :is_default], unique: true, where: "is_default = true"
 
 
-    create_table :catalogs_products, id: false do |t|
+    create_table :catalogs_products do |t|
       t.belongs_to :catalog, index: true
       t.belongs_to :product, index: true
     end
