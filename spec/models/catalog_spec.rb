@@ -30,8 +30,7 @@ require 'rails_helper'
 
 RSpec.describe Catalog, type: :model do
   let(:account) { create(:account, :with_global_config) }
-  let(:organization) { create(:organization, account:) }
-  let(:catalog) { create(:catalog, account:, organization:) }
+  let(:catalog) { create(:catalog, account:) }
 
   describe 'associations' do
     it { should have_many(:catalogs_products).dependent(:destroy) }
