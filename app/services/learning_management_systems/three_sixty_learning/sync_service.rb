@@ -15,16 +15,6 @@ module LearningManagementSystems
         three_sixty_learning/paths
         three_sixty_learning/path_sessions
       ].freeze
-      # FIXME, you should have only one limit error and have the class as data
-      class ExceededProcessableRemoteSkillsLimit < StandardError; end
-
-      class ExceededProcessableRemoteSessionsLimit < StandardError; end
-
-      class ExceededProcessableRemoteProgramsLimit < StandardError; end
-
-      class ExceededProcessableRemoteGroupsLimit < StandardError; end
-
-      class ExceededProcessableRemoteCoursesLimit < StandardError; end
 
       def initialize(account:)
         self.account = account
@@ -33,12 +23,12 @@ module LearningManagementSystems
       def call
         REMOTE_RESOURCES.each do |resource|
           puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
-          Synchronizer.new(account, resource).synchronize!
+          ResourceSynchronizer.new(account, resource).synchronize!
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
       end
 
-      class Synchronizer
+      class ResourceSynchronizer
         def initialize(account, resource_name)
           # model is the account
           self.account = account
@@ -48,8 +38,19 @@ module LearningManagementSystems
 
         def synchronize!
           puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
-          absent_from_lms_scope.update_all(lifecycle: 'archived')
+          archive_resources
           puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
+          upsert_resources
+        end
+
+        private
+
+        def archive_resources
+          ::LearningManagementSystems::ThreeSixtyLearning::ArchiveResourcesService.call(account:,
+                                                                                        plural_resource_name:, remote_data:)
+        end
+
+        def upsert_resources
           remote_data.each do |lms_resource|
             puts "----------------------------------creating/updating #{lms_resource}-------------------------------------------------------"
             upsert_resource(lms_resource)
@@ -73,32 +74,7 @@ module LearningManagementSystems
         end
 
         def remote_data
-          return items if items
-
-          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub('_three_sixty_learning', ''))
-
-          items
-        end
-
-        def remote_data_ids
-          attr_id = plural_resource_name == 'three_sixty_learning_path_sessions' ? :sessionId : :_id
-          remote_data.map do |element|
-            element.send(attr_id)
-          end
-        end
-
-        def absent_from_lms_scope
-          account.send(
-            plural_resource_name
-          ).where.not(
-            lms_id: remote_data_ids
-          )
-        end
-
-        protected
-
-        def resource_sym
-          @resource_sym ||= plural_resource_name.to_sym
+          @remote_data ||= lms_client.send("retrieve_#{plural_resource_name}".gsub('_three_sixty_learning', ''))
         end
 
         # TODO: Associations should also be prefixed by three_sixty_learning
@@ -107,7 +83,7 @@ module LearningManagementSystems
           @plural_resource_name ||= resource_name.tr('/', '_').pluralize
         end
 
-        attr_accessor :account, :resource_name, :items, :lms_client
+        attr_accessor :account, :resource_name, :lms_client
       end
     end
   end

@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :three_sixty_learning_path_session, class: ThreeSixtyLearning::PathSession do
-    association :path
+    association :path, factory: :three_sixty_learning_path
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }
