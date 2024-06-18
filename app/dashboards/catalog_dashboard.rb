@@ -35,8 +35,8 @@ class CatalogDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    is_default
     name
+    is_default
     title
     subtitle
     products
@@ -46,8 +46,8 @@ class CatalogDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    is_default
     name
+    is_default
     title
     subtitle
     products

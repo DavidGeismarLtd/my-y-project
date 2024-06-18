@@ -8,8 +8,8 @@ class PopulateTitleSubtitleOfCatalogs < ActiveRecord::Migration[7.0]
           title_field = page.editable_fields.find_by(label: 'title')
           subtitle_field = page.editable_fields.find_by(label: 'subtitle')
           # only extract text value here (Nokokgir)
-          default_catalog.title = Nokokiri::HTML(title_field.value).text
-          default_catalog.subtitle = Nokokiri::HTML(subtitle_field.value).text
+          default_catalog.title = Nokogiri::HTML(title_field.value).text
+          default_catalog.subtitle = Nokogiri::HTML(subtitle_field.value).text
           default_catalog.save
         end
       end

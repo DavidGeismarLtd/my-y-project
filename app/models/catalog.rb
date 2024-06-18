@@ -42,6 +42,9 @@ class Catalog < ApplicationRecord
   translates :title, :subtitle, type: :text
   # Add uniqueness validation for is_default within the scope of account_id
   validate :only_one_default_per_account
+
+  before_destroy :prevent_destroy_if_default
+
   # validation for is default scope account_id
   # def should_render_filters?
   #   @should_render_filters ||= filters_present? || params[:display_filters]
@@ -64,5 +67,12 @@ class Catalog < ApplicationRecord
     return unless is_default && account.catalogs.where(is_default: true).where.not(id:).exists?
 
     errors.add(:is_default, 'can only have one default per account')
+  end
+
+  def prevent_destroy_if_default
+    return unless is_default
+
+    errors.add(:base, 'Cannot destroy the default catalog')
+    throw(:abort)
   end
 end

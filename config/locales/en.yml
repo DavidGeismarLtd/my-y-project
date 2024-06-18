@@ -420,8 +420,10 @@ en:
       icon: Icon
     catalog:
       slug: Identifiant
+      name: Identifiant
       title: Title
       description: Description
+      subtitle: Subtitle
       products: Produits
     training_budget_transaction:
       total_cents: Amount (in units)

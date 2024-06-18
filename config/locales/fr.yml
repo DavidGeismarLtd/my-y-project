@@ -488,6 +488,8 @@ fr:
     catalog:
       slug: Identifiant
       title: Titre
+      name: Identifiant
+      subtitle: Sous titre
       description: Description
       products: Produits
       is_default: Par défaut
