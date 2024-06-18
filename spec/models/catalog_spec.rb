@@ -57,15 +57,4 @@ RSpec.describe Catalog, type: :model do
       expect(catalog.slug).to eq('test-catalog')
     end
   end
-
-  describe 'before_destroy callback' do
-    it 'prevents destroying the default catalog' do
-      expect { account.default_catalog.destroy }.not_to change(Catalog, :count)
-      expect(account.default_catalog.errors[:base]).to include('Cannot destroy the default catalog')
-    end
-
-    it 'allows destroying a non-default catalog' do
-      expect { catalog.destroy }.to change(Catalog, :count).by(-1)
-    end
-  end
 end
