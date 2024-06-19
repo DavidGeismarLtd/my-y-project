@@ -95,9 +95,6 @@ jobs:
       - name: Test Models
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/models
-      - name: Test Models
-        working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/models
       - name: Test components
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/components
@@ -113,24 +110,9 @@ jobs:
       - name: test policies
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/policies
-      - name: test views
+      - name: test features
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/features
-      - name: Test components
-        working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/components
-      - name: Test requests
-        working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/requests
-      - name: test admin
-        working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/admin
-      - name: test validators
-        working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/validators
-      - name: test policies
-        working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/policies
       - name: test views
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/views
