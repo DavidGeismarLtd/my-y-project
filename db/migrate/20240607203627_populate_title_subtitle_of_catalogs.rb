@@ -5,8 +5,8 @@ class PopulateTitleSubtitleOfCatalogs < ActiveRecord::Migration[7.0]
         Mobility.with_locale lang.code do
           default_catalog = Catalog.find_by(account: account, is_default: true)
           page = Page.find_by(account:, name: 'catalogue')
-          title_field = page.editable_fields.find_by(label: 'title')
-          subtitle_field = page.editable_fields.find_by(label: 'subtitle')
+          title_field = page ? page.editable_fields.find_by(label: 'title') : "Default Public Catalog"
+          subtitle_field = page ? page.editable_fields.find_by(label: 'subtitle') : "This is the default public catalog."
           # only extract text value here (Nokokgir)
           default_catalog.title = Nokogiri::HTML(title_field.value).text
           default_catalog.subtitle = Nokogiri::HTML(subtitle_field.value).text
