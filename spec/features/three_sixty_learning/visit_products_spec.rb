@@ -10,25 +10,27 @@ RSpec.describe 'Visit catalog', type: :feature do
 
   let(:lms_type) { 'three_sixty_learning' }
   context 'in french' do
-    context 'with published products in french' do
-      it 'displays 5 products' do
+    context 'with published products in french not in default catalog' do
+      it 'displays 0 products' do
         create_list(
           :product,
           5,
           publication_status: { fr: true, en: false },
+          sessions_selection_mode: 'automatic_next_earliest_future_start_date',
           account:
         )
         visit products_path('fr')
-        expect(page).to have_css('.small-card', count: 5)
+        expect(page).to have_css('.small-card', count: 0)
       end
     end
 
-    context 'with draft products' do
+    context 'with draft products in default catalog' do
       it 'displays 0 products' do
         create_list(
           :product,
           5,
           publication_status: { fr: false, en: false },
+          catalogs: [account.default_catalog],
           account:
         )
         visit products_path('fr')
@@ -37,38 +39,26 @@ RSpec.describe 'Visit catalog', type: :feature do
     end
 
     context 'with 4 published products in french, 1 published in english' do
-      let(:product_published_in_english) do
+      before do
         create(
           :product,
           publication_status: { en: true, fr: false },
-          account:
+          account:,
+          catalogs: [account.default_catalog]
         )
-      end
-      before do
-        Mobility.with_locale(:en) do
-          product_published_in_english.publication_status = {
-            fr: false,
-            en: true
-          }
-          product_published_in_english.save!
-        end
-      end
-      it 'displays 4 products' do
         create_list(
           :product,
           4,
           :published,
-          account:
+          publication_status: { en: false, fr: true },
+          account:,
+          catalogs: [account.default_catalog]
         )
-        visit products_path('fr')
-        expect(page).to have_css('.small-card', count: 4)
       end
 
-      context 'in english' do
-        it 'displays 1 product' do
-          visit products_path('en')
-          expect(page).to have_css('.small-card', count: 1)
-        end
+      it 'displays 4 products' do
+        visit products_path('fr', account.default_catalog)
+        expect(page).to have_css('.small-card', count: 4)
       end
     end
   end
