@@ -3,7 +3,8 @@ class AddCatalogToOrganization < ActiveRecord::Migration[7.0]
     add_reference :organizations, :catalog, foreign_key: true
     Organization.find_each do |organization|
       catalog = organization.account.default_catalog
-      organization.update!(catalog: catalog)
+      organization.catalog = catalog
+      organization.save(validate: false)
     end
   end
 end
