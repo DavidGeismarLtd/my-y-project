@@ -114,6 +114,7 @@ class Account < ApplicationRecord
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
   has_many :accounts_languages, dependent: :destroy
+  has_many :catalogs, dependent: :destroy
   has_many :languages, through: :accounts_languages
   has_many :categories, dependent: :destroy
   has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'
@@ -167,6 +168,10 @@ class Account < ApplicationRecord
            to: :global_config
 
   after_save :reset_cache
+
+  def default_catalog
+    catalogs.find_by(is_default: true)
+  end
 
   def active?
     status_created? || status_deployed? || status_paid?

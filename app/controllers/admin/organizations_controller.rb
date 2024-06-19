@@ -117,7 +117,9 @@ module Admin
           :learners_count,
           :first_name,
           :last_name,
-          :email
+          :email,
+          :catalog,
+          :catalog_id
         )
     end
   end

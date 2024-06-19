@@ -5,6 +5,14 @@ FactoryBot.define do
     name { FFaker::Company.name }
     email { FFaker::Internet.email }
     phone { FFaker::PhoneNumber.phone_number }
+
+    after(:build) do |organization|
+      account = organization.account
+      default_catalog = Catalog.find_by(account:, is_default: true)
+      organization.catalog = default_catalog || create(:catalog, account: organization.account,
+                                                                 is_default: true)
+    end
+
     trait :with_organization_owner do
       after(:create) do |organization|
         organization_owner = create(:organization_owner, organization:, account: organization.account)

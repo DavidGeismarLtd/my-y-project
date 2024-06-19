@@ -167,14 +167,21 @@ payment_link:
   update: true
   index: true
   show: true
-"yunoo/path":
+yunoo/path:
   new: true
   create: true
   edit: true
   update: true
   index: true
   show: true
-"yunoo/course":
+yunoo/course:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true
+catalog:
   new: true
   create: true
   edit: true

@@ -23,12 +23,20 @@
       <%= f.text_field :name, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
     </div>
   </div>
-    <div class="field-unit field-unit--file">
+  <div class="field-unit field-unit--file">
     <div class="field-unit__label">
       <%= f.label :logo, required: false, class: "block text-sm font-medium text-gray-900" %>
     </div>
     <div class="field-unit__field">
       <%= f.file_field :logo, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+    </div>
+  </div>
+  <div class="field-unit field-unit--file">
+    <div class="field-unit__label">
+      <%= f.label :catalog_id, required: false, class: "block text-sm font-medium text-gray-900" %>
+    </div>
+    <div class="field-unit__field">
+      <%= f.select :catalog_id, Catalog.all.collect { |p| [ p.name, p.id ] }, {class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md"} %>
     </div>
   </div>
   <div class="field-unit field-unit--string field-unit--required">

@@ -7,6 +7,8 @@ namespace :admin do
   # design and configs
   resources :global_configs, except: [:create, :new, :destroy]
   resources :app_styles, except: [:create, :new, :destroy]
+
+  resources :catalogs
   # products
   resources :products do
     get :export, on: :collection

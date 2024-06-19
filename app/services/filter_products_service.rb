@@ -1,6 +1,6 @@
 require 'digest/sha1'
 class FilterProductsService < ApplicationService
-  attr_accessor :params
+  attr_accessor :params, :scope
 
   PRODUCT_FILTERS = {
     query: :search_by_yunoo_title_or_short_description,
@@ -16,8 +16,9 @@ class FilterProductsService < ApplicationService
     funding: :filter_by_funding
   }.freeze
 
-  def initialize(params)
+  def initialize(params, scope = Product.published_in_current_locale)
     self.params = params
+    self.scope = scope
     super()
   end
 
@@ -58,7 +59,7 @@ class FilterProductsService < ApplicationService
 
   def call
     apply_filters_on_scope(
-      Product.published_in_current_locale,
+      scope,
       params,
       PRODUCT_FILTERS
     ).ordered_by_language(I18n.locale)

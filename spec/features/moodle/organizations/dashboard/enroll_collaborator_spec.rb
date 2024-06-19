@@ -10,7 +10,9 @@ RSpec.describe(
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
   let!(:product) { create(:product, :published, :with_moodle_course, account:) }
+
   before do
+    CatalogsProduct.create!(catalog: account.default_catalog, product:)
     # adding a collaborator to the organization
     visit organization_path(I18n.locale, organization)
   end

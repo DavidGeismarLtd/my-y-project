@@ -5,7 +5,7 @@ module FriendlyIdDisabler
     prepend_around_action :disable_friendly_id
   end
 
-  def disable_friendly_id(&action)
-    FriendlyId::Disabler.disable_friendly_id(&action)
+  def disable_friendly_id(&)
+    FriendlyId::Disabler.disable_friendly_id(&)
   end
 end

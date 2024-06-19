@@ -19,6 +19,7 @@
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint           not null
+#  catalog_id                             :bigint
 #  organization_owner_id                  :bigint
 #  stripe_live_customer_id                :string
 #  stripe_test_customer_id                :string
@@ -26,13 +27,21 @@
 # Indexes
 #
 #  index_organizations_on_account_id             (account_id)
+#  index_organizations_on_catalog_id             (catalog_id)
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (catalog_id => catalogs.id)
 #
 class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
   after_create :set_billing_detail
+  before_validation do
+    set_catalog if catalog_id.nil?
+  end
   validates :name, presence: true
   validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
@@ -48,6 +57,7 @@ class Organization < ApplicationRecord
   has_many :registrations
   has_many :import_jobs
   has_many :users, through: :organizations_users
+  belongs_to :catalog
   has_many :used_credits, -> { where(status: 'used') }, class_name: 'OrganizationCredit'
   has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
   has_many :valid_universal_credits, -> { where(status: 'valid', kind: 'universal') }, class_name: 'OrganizationCredit'
@@ -55,6 +65,7 @@ class Organization < ApplicationRecord
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :training_budget_transactions
+  belongs_to :catalog
   accepts_nested_attributes_for :organization_owner
   enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
@@ -73,6 +84,10 @@ class Organization < ApplicationRecord
 
   def full_name
     name
+  end
+
+  def products
+    catalog.products
   end
 
   def collaborators_count
@@ -166,5 +181,9 @@ class Organization < ApplicationRecord
       :allow_buy_budget,
       'You can only allow organization to buy budget if you are in "budget" management mode'
     )
+  end
+
+  def set_catalog
+    self.catalog = Catalog.find_by(account_id:, is_default: true)
   end
 end

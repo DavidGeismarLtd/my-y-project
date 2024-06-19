@@ -418,6 +418,13 @@ en:
     argument:
       description: Description
       icon: Icon
+    catalog:
+      slug: Identifiant
+      name: Identifiant
+      title: Title
+      description: Description
+      subtitle: Subtitle
+      products: Produits
     training_budget_transaction:
       total_cents: Amount (in units)
       total: Amount (in units)
@@ -789,9 +796,15 @@ en:
             email:
               not_found: Email not found
     models:
+      catalog:
+        one: Catalog
+        other: Catalogs
       registration_request:
         one: Registration request
         other: Registration requests
+      catalog:
+        one: Catalog
+        other: Catalogs
       subscription:
         one: Subscription
         other: Subscriptions

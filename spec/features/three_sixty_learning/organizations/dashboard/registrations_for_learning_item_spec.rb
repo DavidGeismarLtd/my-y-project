@@ -16,6 +16,7 @@ RSpec.describe(
 
   context 'with registrations' do
     before do
+      CatalogsProduct.create!(catalog: account.default_catalog, product:)
       create(:registration, product:, learning_item: product.three_sixty_learning_program.sessions.first, account:, organization:,
                             user:)
       visit organization_path(I18n.locale, organization)

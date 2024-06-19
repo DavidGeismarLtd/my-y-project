@@ -9,12 +9,12 @@ module ThreeSixtyLearning
       }
 
       scope :three_sixty_learning_product_credit_count, lambda { |organization|
-                                                          Product
-                                                            .select('products.*, COUNT(DISTINCT organization_credits.id)')
-                                                            .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
-                                                            .published_in_current_locale
-                                                            .group(:'products.id')
-                                                            .map do |p|
+                                                          organization.products
+                                                                      .select('products.*, COUNT(DISTINCT organization_credits.id)')
+                                                                      .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
+                                                                      .published_in_current_locale
+                                                                      .group(:'products.id')
+                                                                      .map do |p|
                                                             p.valid_credits_count = p.count
                                                             p
                                                           end

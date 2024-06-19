@@ -13,6 +13,7 @@ RSpec.describe(
 
   context 'with registrations' do
     before do
+      CatalogsProduct.create!(catalog: account.default_catalog, product:)
       create(
         :registration,
         product:,

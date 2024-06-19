@@ -18,6 +18,7 @@ RSpec.describe(
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do
+          CatalogsProduct.create!(catalog: account.default_catalog, product:)
           create(:organization_credit, organization:, account:, product:)
         end
         it 'enrolls a collaborator' do
@@ -57,6 +58,7 @@ RSpec.describe(
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do
+          CatalogsProduct.create!(catalog: account.default_catalog, product:)
           create(:organization_credit, organization:, account:, product:)
         end
         it 'enrolls a collaborator' do

@@ -115,6 +115,12 @@ class DemoAccountCreationService < AccountCreationService
       active_skills_filter: true,
       enable_search: true
     )
+    Catalog.create!(
+      name: 'default_catalog',
+      description: 'The new default catalog',
+      account: @account,
+      is_default: true
+    )
     AccountsCurrency.create(
       currency: Currency.find_by(code: default_currency_code),
       account: @account,

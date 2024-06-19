@@ -18,6 +18,8 @@ class OrganizationForm
     name
     phone
     learners_count
+    catalog
+    catalog_id
   ]
 
   def initialize(params = {}, form_type = 'create_organization_owner')
@@ -63,7 +65,7 @@ class OrganizationForm
 
   def create_organization_billing_detail
     BillingDetail.create!(
-      organization: organization,
+      organization:,
       email: organization_owner.email
     )
   end
@@ -77,7 +79,8 @@ class OrganizationForm
       email:,
       name:,
       phone:,
-      learners_count:
+      learners_count:,
+      catalog_id:
     }
   end
 

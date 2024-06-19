@@ -34,6 +34,7 @@ module Admin
         global_configs: 'fa fa-cogs',
         products: 'fa fa-shopping-cart',
         app_styles: 'fa fa-paint-brush',
+        catalogs: 'fa fa-book',
         'yunoo/paths': 'fa fa-road',
         'yunoo/courses': 'fa fa-book',
         'three_sixty_learning/programs': 'fa fa-graduation-cap',

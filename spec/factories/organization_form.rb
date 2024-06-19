@@ -8,5 +8,7 @@ FactoryBot.define do
     last_name { 'GEISMAR' }
     learners_count { 'one' }
     form_type { 'create_organization_owner' }
+    catalog_id { create(:catalog).id }
+    catalog { create(:catalog) }
   end
 end

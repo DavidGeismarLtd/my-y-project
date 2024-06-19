@@ -19,6 +19,7 @@
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint           not null
+#  catalog_id                             :bigint
 #  organization_owner_id                  :bigint
 #  stripe_live_customer_id                :string
 #  stripe_test_customer_id                :string
@@ -26,7 +27,12 @@
 # Indexes
 #
 #  index_organizations_on_account_id             (account_id)
+#  index_organizations_on_catalog_id             (catalog_id)
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (catalog_id => catalogs.id)
 #
 require 'rails_helper'
 
@@ -63,18 +69,21 @@ RSpec.describe Organization, type: :model do
       context 'when lifecycle is live' do
         context 'when name is unique' do
           it 'is valid' do
-            organization = build(:organization, name: organization_name, lifecycle: 'live')
+            organization = build(:organization, name: organization_name, lifecycle: 'live', account:,
+                                                catalog: account.default_catalog)
             expect(organization).to be_valid
           end
         end
 
         context 'when name is not unique' do
           before do
-            create(:organization, name: organization_name, lifecycle: 'live')
+            create(:organization, name: organization_name, lifecycle: 'live', account:,
+                                  catalog: account.default_catalog)
           end
 
           it 'is not valid' do
-            new_organization = build(:organization, name: organization_name, lifecycle: 'live')
+            new_organization = build(:organization, name: organization_name, lifecycle: 'live', account:,
+                                                    catalog: account.default_catalog)
             expect(new_organization).not_to be_valid
             expect(new_organization.errors[:name]).to include('has already been taken')
           end
@@ -82,9 +91,12 @@ RSpec.describe Organization, type: :model do
       end
 
       context 'when lifecycle is not live' do
+        before do
+          create(:organization, name: organization_name, lifecycle: 'archived', account:,
+                                catalog: account.default_catalog)
+        end
         it 'is valid even with a duplicate name' do
-          create(:organization, name: organization_name, lifecycle: 'live')
-          new_organization = build(:organization, name: organization_name, lifecycle: 'archived')
+          new_organization = build(:organization, name: organization_name, lifecycle: 'archived', account:)
           expect(new_organization).to be_valid
         end
       end

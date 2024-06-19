@@ -29,6 +29,7 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             en: false
           }
           product.save!
+          CatalogsProduct.create!(catalog: account.default_catalog, product:)
         end
         context 'with no valid organization credit' do
           it 'does return the product' do
@@ -124,6 +125,7 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             en: false
           }
           product.save!
+          CatalogsProduct.create!(catalog: account.default_catalog, product:)
         end
         context 'with no valid organization credit' do
           it 'does return the product' do

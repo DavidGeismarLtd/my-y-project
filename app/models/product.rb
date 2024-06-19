@@ -131,6 +131,9 @@ class Product < ApplicationRecord
   has_many :products_skills, dependent: :destroy
   has_many :skills, through: :products_skills, class_name: 'Skill'
 
+  has_many :catalogs_products, dependent: :destroy
+  has_many :catalogs, through: :catalogs_products
+
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
   has_many :invoice_items, dependent: :nullify
@@ -353,12 +356,6 @@ class Product < ApplicationRecord
     end
   end
 
-  # Override again the to_param method to provide conditional support for friendly id
-  def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
-  end
-
   def next_open_for_registrations_session
     @next_open_for_registrations_session ||= available_sessions&.first
   end
@@ -445,6 +442,11 @@ class Product < ApplicationRecord
         yunoo_title.matches("%#{keyword}%")
       end.limit(max_items)
     end
+  end
+
+  def to_param
+    # the expression (id && id.to_s) is the original active record implementation
+    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
   end
 
   private
