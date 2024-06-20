@@ -419,8 +419,8 @@ en:
       description: Description
       icon: Icon
     catalog:
-      slug: Identifiant
-      name: Identifiant
+      slug: Identifier
+      name: Identifier
       title: Title
       description: Description
       subtitle: Subtitle
@@ -615,6 +615,7 @@ en:
       name: Name
       learner_full_name: Full name
     category:
+      identifier: Identifier
       slug: Identifier
       name: Title
       description: Description

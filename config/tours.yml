@@ -123,10 +123,10 @@ tours:
           fr: Bienvenue sur Yunoo
           en: Welcome to Yunoo
         description: 
-          fr: "Nous allons vous guider pour configurer votre plateforme"
-          en: "We will guide you to configure your platform"
+          fr: "Nous allons vous guider pour configurer votre plateforme, vous pouvez cliquer sur le bouton Terminer pour arrêter le tutoriel"
+          en: "We will guide you to configure your platform, you can click on the Done button to stop the tutorial"
         id: welcome
-      - title: 
+      - title:
           fr: Logo
           en: Logo
         description:
