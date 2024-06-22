@@ -11,8 +11,10 @@ namespace :staging_server do
       gc = account.global_config
       gc.maintenance_mode = false
       gc.stripe_account = staging_stripe_account
+      gc.live_stripe_account_api_key = ENV['DEMO_LIVE_STRIPE_ACCOUNT_API_KEY']
+      gc.test_stripe_account_api_key = ENV['DEMO_TEST_STRIPE_ACCOUNT_API_KEY']
       gc.save!
-
+      account.individual_stripe_customer_portal_configuration_id = ENV['DEMO_CL_LIVE_STAGING_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']
       account.subdomain = account.name.gsub(' ', '').underscore
       account.domain = 'yunoo-staging.com'
       account.stripe_payment_mode = 'test'

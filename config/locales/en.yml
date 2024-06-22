@@ -424,7 +424,8 @@ en:
       title: Title
       description: Description
       subtitle: Subtitle
-      products: Produits
+      products: Products
+      is_default: Default
     training_budget_transaction:
       total_cents: Amount (in units)
       total: Amount (in units)

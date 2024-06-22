@@ -451,13 +451,15 @@ class Product < ApplicationRecord
 
   private
 
+  def reset_cache
+    Rails.cache.delete_matched("*products/#{id}*")
+    Rails.cache.delete_matched("*product_id=#{id}/*")
+    Rails.cache.delete_matched("*accounts/#{account_id}*filter_product*")
+  end
+
   def at_least_one_tier
     return unless price_tiers.empty?
 
     errors.add(:price_tiers, 'must have at least one tier')
-  end
-
-  def reset_cache
-    Caches::ResetProductCacheJob.perform_now(id, account_id)
   end
 end
