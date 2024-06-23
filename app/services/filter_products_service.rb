@@ -26,9 +26,10 @@ class FilterProductsService < ApplicationService
     (PRODUCT_FILTERS.keys & params.keys).count.positive?
   end
 
-  def self.build_cache_keys(current_account_id, params)
+  def self.build_cache_keys(current_account_id, params, catalog_id = nil)
     cache_key = ''
     cache_key_entries = []
+    cache_key_entries.push "catalogs/#{catalog_id}" if catalog_id.present?
     PRODUCT_FILTERS.keys.each do |param_key|
       if params.has_key? param_key
         if params[param_key].is_a? String

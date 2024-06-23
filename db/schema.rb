@@ -268,7 +268,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
     t.index ["slug", "account_id"], name: "index_catalogs_on_slug_and_account_id", unique: true
   end
 
-  create_table "catalogs_products", id: false, force: :cascade do |t|
+  create_table "catalogs_products", force: :cascade do |t|
     t.bigint "catalog_id"
     t.bigint "product_id"
     t.index ["catalog_id"], name: "index_catalogs_products_on_catalog_id"
@@ -1707,6 +1707,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1716,6 +1717,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_06_16_162011) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

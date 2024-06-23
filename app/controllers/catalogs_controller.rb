@@ -14,7 +14,7 @@ class CatalogsController < ApplicationController
   end
 
   def products
-    cache_key = FilterProductsService.build_cache_keys @current_account.id, params
+    cache_key = FilterProductsService.build_cache_keys @current_account.id, params, @catalog.id
     @products ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 6.hours) do
       FilterProductsService
         .call(params, @catalog.products.published_in_current_locale)

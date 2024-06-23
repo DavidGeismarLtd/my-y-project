@@ -2,6 +2,7 @@
 #
 # Table name: catalogs_products
 #
+#  id         :bigint           not null, primary key
 #  catalog_id :bigint
 #  product_id :bigint
 #
@@ -10,7 +11,6 @@
 #  index_catalogs_products_on_catalog_id  (catalog_id)
 #  index_catalogs_products_on_product_id  (product_id)
 #
-# spec/models/catalogs_product_spec.rb
 
 require 'rails_helper'
 

@@ -486,7 +486,7 @@ fr:
       description: Description
       icon: Icone
     catalog:
-      slug: Identifiant
+      slug: URL
       title: Titre
       name: Identifiant
       subtitle: Sous titre

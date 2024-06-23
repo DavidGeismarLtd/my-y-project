@@ -28,6 +28,7 @@ class CatalogDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     is_default
+    slug
     name
     products
   ].freeze

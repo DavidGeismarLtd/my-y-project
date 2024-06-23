@@ -43,6 +43,8 @@ class Catalog < ApplicationRecord
   # Add uniqueness validation for is_default within the scope of account_id
   validate :only_one_default_per_account
 
+  after_commit :reset_cache
+
   # validation for is default scope account_id
   # def should_render_filters?
   #   @should_render_filters ||= filters_present? || params[:display_filters]
@@ -60,6 +62,12 @@ class Catalog < ApplicationRecord
   end
 
   private
+
+  def reset_cache
+    Rails.logger.debug "Resetting cache for catalog #{id}"
+    Rails.cache.delete_matched("views/catalogs/#{id}-*")
+    Rails.cache.delete_matched("*catalogs/#{id}*")
+  end
 
   def only_one_default_per_account
     return unless is_default && account.catalogs.where(is_default: true).where.not(id:).exists?

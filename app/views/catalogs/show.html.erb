@@ -1,7 +1,7 @@
 <%= title @catalog.title %>
-<%= description @catalog.description %>
+<%= description raw @catalog.description %>
 <%= og_title @catalog.title %>
-<%= og_description @catalog.description %>
+<%= og_description raw @catalog.description %>
 <%= render(
     'shared/alternate_links',
     account: current_tenant,
@@ -18,7 +18,7 @@
     <%= render 'catalogs/hero', catalog: @catalog %>
 
     <div class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
-      <% cache([current_tenant.id, products, I18n.locale]) do %>
+      <% cache([@catalog, I18n.locale]) do %>
         <%= render ProductComponent.with_collection(products) %>
       <% end %>
     </div>

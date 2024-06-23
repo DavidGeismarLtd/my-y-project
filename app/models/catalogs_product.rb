@@ -2,6 +2,7 @@
 #
 # Table name: catalogs_products
 #
+#  id         :bigint           not null, primary key
 #  catalog_id :bigint
 #  product_id :bigint
 #
@@ -15,10 +16,4 @@ class CatalogsProduct < ActiveRecord::Base
   belongs_to :product
 
   after_commit :reset_cache
-
-  def reset_cache
-    Rails.cache.delete_matched("*products/#{product_id}*")
-    Rails.cache.delete_matched("*product_id=#{product_id}/*")
-    Rails.cache.delete_matched("*accounts/#{account_id}*filter_product*")
-  end
 end

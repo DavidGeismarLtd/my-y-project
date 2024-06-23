@@ -35,10 +35,10 @@
 <% else %>
   <div id="editables-texts-catalog-page">
     <h1 id='hero-title' class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
-      <%= @catalog.title %>
+      <%= raw @catalog.title %>
     </h1>
     <div class="font-light text-md md:text-xl text-color-gradient-bg">
-      <%= @catalog.subtitle %>
+      <%= raw @catalog.subtitle %>
     </div>
   </div>
 <% end %>

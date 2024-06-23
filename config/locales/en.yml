@@ -419,7 +419,7 @@ en:
       description: Description
       icon: Icon
     catalog:
-      slug: Identifier
+      slug: URL
       name: Identifier
       title: Title
       description: Description

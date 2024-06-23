@@ -13,7 +13,7 @@
           <% end %>
         <% end %>
         <% if current_tenant.active_checkout_types_filter %>
-          <% Product.published_in_locale.pluck(:acquisition_mode).uniq.each do |checkout_mode| %>
+          <% Product.published_in_locale.pluck(:acquisition_mode).reject { |mode| mode == 'no_payment' }.uniq.each do |checkout_mode| %>
             <%= link_to products_path(acquisition_mode: checkout_mode), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
               <%= I18n.t("menu.submenus.checkout_mode.#{checkout_mode}") %>
             <% end %>
