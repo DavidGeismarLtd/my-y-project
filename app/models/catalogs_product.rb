@@ -15,5 +15,5 @@ class CatalogsProduct < ActiveRecord::Base
   belongs_to :catalog
   belongs_to :product
 
-  after_commit :reset_cache
+  # after_commit :reset_cache
 end
