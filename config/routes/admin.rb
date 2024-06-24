@@ -9,6 +9,7 @@ namespace :admin do
   resources :app_styles, except: [:create, :new, :destroy]
 
   resources :catalogs
+  resources :catalogs_products, only: [:create, :destroy]
   # products
   resources :products do
     get :export, on: :collection

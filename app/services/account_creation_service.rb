@@ -14,7 +14,8 @@ class AccountCreationService < ApplicationService
     :extra_currency_codes,
     :extra_language_codes,
     :with_stripe_account,
-    :theme
+    :theme,
+    :rise_up_session_mode
   )
 
   # should only specify if account has enterprise features or not
@@ -23,7 +24,8 @@ class AccountCreationService < ApplicationService
     self_register: false, extra_language_codes: [],
     extra_currency_codes: [],
     with_stripe_account: true,
-    theme: nil
+    theme: nil,
+    rise_up_session_mode: 'session_group'
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
@@ -37,6 +39,7 @@ class AccountCreationService < ApplicationService
     self.extra_currency_codes = extra_currency_codes
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
+    self.rise_up_session_mode = rise_up_session_mode
     self.theme = theme
   end
 
@@ -68,7 +71,9 @@ class AccountCreationService < ApplicationService
       name: subdomain,
       human_name: subdomain,
       lms_type:,
-      end_free_trial_date:
+      end_free_trial_date:,
+      rise_up_session_mode:,
+      rise_up_session_groups_enabled: rise_up_session_mode == 'session_group'
     )
 
     @account.save!
@@ -108,19 +113,13 @@ class AccountCreationService < ApplicationService
       active_languages_filter: true,
       active_skills_filter: true
     )
-
-    Catalog.create!(
-      name: 'default_catalog',
-      description: 'The new default catalog',
-      account: @account,
-      is_default: true
-    )
     unless @account.self_register
       create_default_language
       create_default_currency
     end
     create_extra_currencies
     create_extra_languages
+    Catalog.create!(default_catalog_params)
     create_stripe_billing_portal_configuration if with_stripe_account
     @account.create_app_style!
     @account.create_shop!
@@ -128,6 +127,24 @@ class AccountCreationService < ApplicationService
     @account.account_owner.invite!
     @account.update(status: 'deployed')
     insert_host(subdomain) if Rails.env.development?
+  end
+
+  def default_catalog_params
+    {
+      name: 'default_catalog',
+      description: 'The new default catalog',
+      account: @account,
+      is_default: true
+    }.merge!(default_catalog_translatable_params)
+  end
+
+  def default_catalog_translatable_params
+    translatable_attributes = {}
+    @account.available_languages_codes.map do |language_code|
+      translatable_attributes["title_#{language_code}"] = 'the default catalog'
+      translatable_attributes["subtitle_#{language_code}"] = 'the default catalog'
+    end
+    translatable_attributes
   end
 
   def create_default_currency

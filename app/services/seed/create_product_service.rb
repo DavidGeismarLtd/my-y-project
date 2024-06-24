@@ -97,6 +97,7 @@ module Seed
         )
       end
       product
+      account.default_catalog.products << product
       attach_image(product, image_url)
     end
 

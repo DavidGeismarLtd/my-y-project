@@ -158,7 +158,7 @@ unless Rails.env.production?
       lms_type: 'rise_up',
       with_maglev: false,
       enterprise_features: false,
-      openai: false
+      openai: false,
     },
     {
       subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
@@ -170,10 +170,9 @@ unless Rails.env.production?
       lms_type: 'rise_up',
       with_maglev: false,
       enterprise_features: true,
-      openai: false
+      openai: false,
     }
   ].each do |account_config|
-  
     DemoAccountCreationService.call(
       subdomain: account_config[:subdomain],
       account_owner_email: account_config[:account_owner_email],
@@ -189,7 +188,7 @@ unless Rails.env.production?
       with_stripe_sync: account_config[:with_stripe_sync],
       openai: account_config[:openai],
       context: account_config[:context],
-      industry: account_config[:industry]
+      industry: account_config[:industry],
     )
   end
 end

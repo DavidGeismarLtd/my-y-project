@@ -14,7 +14,7 @@ require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_stripe_sync, :with_lms_item
+                :with_stripe_sync, :with_lms_item, :rise_up_session_mode
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -32,7 +32,8 @@ class DemoAccountCreationService < AccountCreationService
     context: nil,
     openai: false,
     industry: nil,
-    with_maglev: false
+    with_maglev: false,
+    rise_up_session_mode: 'session_group'
   )
     super(
       subdomain:,
@@ -44,6 +45,7 @@ class DemoAccountCreationService < AccountCreationService
       lms_type:,
       enterprise_features:,
       with_stripe_account:,
+      rise_up_session_mode:,
       theme: with_maglev ? 'classic' : nil
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
@@ -115,12 +117,6 @@ class DemoAccountCreationService < AccountCreationService
       active_skills_filter: true,
       enable_search: true
     )
-    Catalog.create!(
-      name: 'default_catalog',
-      description: 'The new default catalog',
-      account: @account,
-      is_default: true
-    )
     AccountsCurrency.create(
       currency: Currency.find_by(code: default_currency_code),
       account: @account,
@@ -133,6 +129,7 @@ class DemoAccountCreationService < AccountCreationService
     )
     create_extra_currencies
     create_extra_languages
+    Catalog.create!(default_catalog_params)
     @account.create_app_style
     customize_styles if company_domain || logo_url
     @account.create_shop!

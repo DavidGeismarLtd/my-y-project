@@ -426,6 +426,10 @@ en:
       subtitle: Subtitle
       products: Products
       is_default: Default
+      catalogs_products: Products
+    catalogs_product:
+      catalog: Catalog
+      product: Product
     training_budget_transaction:
       total_cents: Amount (in units)
       total: Amount (in units)
@@ -801,6 +805,9 @@ en:
       catalog:
         one: Catalog
         other: Catalogs
+      catalogs_product:
+        one: Produit
+        other: Produits
       registration_request:
         one: Registration request
         other: Registration requests

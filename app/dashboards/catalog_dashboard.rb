@@ -16,6 +16,7 @@ class CatalogDashboard < Administrate::BaseDashboard
     subtitle: TrixTranslatableField,
     slug: Field::String,
     is_default: Field::Boolean,
+    catalogs_products: Field::HasMany,
     products: Field::HasMany.with_options(
       scope: -> { Product.published_in_any_locale }
     )
@@ -40,7 +41,7 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     title
     subtitle
-    products
+    catalogs_products
   ].freeze
 
   # FORM_ATTRIBUTES

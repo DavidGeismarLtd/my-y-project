@@ -492,7 +492,11 @@ fr:
       subtitle: Sous titre
       description: Description
       products: Produits
+      catalogs_products: Produits
       is_default: Par défaut
+    catalogs_product:
+      catalog: Catalogue
+      product: Produit
     training_budget_transaction:
       total_cents: Montant (en unité)
       total: Montant (en unité)
@@ -938,6 +942,9 @@ fr:
       registration_request:
         one: Demande d'inscription
         other: Demandes d'inscription
+      catalogs_product:
+        one: Produit
+        other: Produits
       quote:
         one: Devis
         other: Devis
