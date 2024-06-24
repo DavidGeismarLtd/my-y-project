@@ -21,5 +21,18 @@ class CatalogsProduct < ActiveRecord::Base
   belongs_to :catalog
   belongs_to :product
 
-  # after_commit :reset_cache
+  before_destroy :reset_cache
+  after_save :reset_cache
+
+  def reset_cache
+    catalog_id = catalog.id
+    Rails.logger.debug { "Resetting cache for catalog #{catalog_id}" }
+
+    begin
+      Rails.cache.delete_matched("views/catalogs/#{catalog_id}-*")
+      Rails.cache.delete_matched("*catalogs/#{catalog_id}*")
+    rescue StandardError => e
+      Rails.logger.error { "Failed to reset cache for catalog #{catalog_id}: #{e.message}" }
+    end
+  end
 end
