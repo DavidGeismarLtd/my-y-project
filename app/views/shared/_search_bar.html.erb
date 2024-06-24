@@ -1,6 +1,6 @@
 <div class="relative w-full">
   <%= svg_icon(name: 'magnifying_glass', classes: "pointer-events-none absolute top-2 right-1 h-6 w-6 fill-slate-400")%>
-  <%= form_with url: main_app.search_products_path, method: :get do %>
+  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), method: :get do %>
     <%= text_field_tag :query,
       params[:query],
       class: "block w-full appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6",

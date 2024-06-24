@@ -97,7 +97,11 @@ module Seed
         )
       end
       product
-      account.default_catalog.products << product
+      CatalogsProduct.create(
+        catalog: account.default_catalog,
+        product:,
+        account:
+      )
       attach_image(product, image_url)
     end
 

@@ -90,7 +90,9 @@ Rails.application.routes.draw do
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
   
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-    resources :catalogs, only: :show
+    resources :catalogs, only: :show do
+      get 'products/search', to: "products#search", as: :search_products
+    end
     get "/learning-items", to: 'learning_items#index', as: :learning_items
     namespace :yunoo do
       resources :paths, only: [:show, :index] do
@@ -147,6 +149,7 @@ Rails.application.routes.draw do
       resources :products, only: :index
     end
     get 'products/search', to: "products#search", as: :search_products
+    
     resources :invoices, only: [:index, :show]
     root to: 'catalogs#default', constraints: Constraint::LegacySiteConstraint.new
     get '/profile', to: 'users#show', as: :profile

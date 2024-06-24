@@ -95,9 +95,17 @@ class ProductsController < ApplicationController
     cache_key = FilterProductsService.build_cache_keys @current_account.id, params
     @products ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 6.hours) do
       FilterProductsService
-        .call(params, @current_account.default_catalog.products.published_in_current_locale)
+        .call(params, product_scope)
         .includes(Product.index_page_associations)
         .uniq.to_a
+    end
+  end
+
+  def product_scope
+    if params[:catalog_id]
+      Catalog.friendly.find(params[:catalog_id]).products.published_in_current_locale
+    else
+      @current_account.default_catalog.products.published_in_current_locale
     end
   end
 
