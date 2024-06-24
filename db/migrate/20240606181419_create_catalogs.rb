@@ -22,6 +22,7 @@ class CreateCatalogs < ActiveRecord::Migration[7.0]
     create_table :catalogs_products do |t|
       t.belongs_to :catalog, index: true
       t.belongs_to :product, index: true
+      t.belongs_to :account, index: true
     end
 
     Account.find_each do |account|
@@ -36,7 +37,7 @@ class CreateCatalogs < ActiveRecord::Migration[7.0]
       )
     
       account.products.find_each do |product|
-        CatalogsProduct.create!(catalog: catalog, product: product)
+        CatalogsProduct.create!(catalog: catalog, product: product, account: account)
       end
     end
   end
