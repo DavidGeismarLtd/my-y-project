@@ -17,7 +17,7 @@ RSpec.describe(
   context 'organization in credit mode' do
     context 'with enough credit' do
       before do
-        CatalogsProduct.create!(catalog: account.default_catalog, product:)
+        CatalogsProduct.create!(catalog: account.default_catalog, product:, account:)
         create(:organization_credit, organization:, account:, product:)
         visit organization_path(I18n.locale, organization)
       end
