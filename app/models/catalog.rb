@@ -33,6 +33,7 @@ class Catalog < ApplicationRecord
   has_many :skills, through: :products
   has_many :authors, through: :products
   has_many :categories, through: :products
+  has_one :organization, dependent: :nullify
 
   friendly_id :name, use: :scoped, scope: :account_id
 
