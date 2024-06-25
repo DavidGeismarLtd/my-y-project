@@ -188,3 +188,11 @@ catalog:
   update: true
   index: true
   show: true
+catalogs_product:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true
+  destroy: true
