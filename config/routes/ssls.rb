@@ -18,3 +18,6 @@ constraints host: 'formations.lumischool.fr' do
   get '.well-known/pki-validation/B0A57BB07F37AA47BC311C4009332563.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'lumischool.txt'))]] }
 end
 
+constraints host: 'register.leadershipandco.comr' do
+  get '.well-known/pki-validation/9B9FC9782852CE95B208A295F9D0754B.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'leadershipandco.txt'))]] }
+end
