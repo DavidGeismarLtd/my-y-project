@@ -8,20 +8,25 @@ Account.find_each do |account|
       maglev_site = account.maglev_site
       maglev_services = ::Maglev.services(context: ::Maglev::ServiceContext.new)
 
-      # Maglev pages
-      account.maglev_site.pages.each do |page|
-        add(
-          maglev_services.get_page_fullpath.call(page: page, locale: maglev_site.default_locale_prefix), 
-          lastmod: page.updated_at,
-          priority: page.index? ? 1 : 0.5,
-          alternate: maglev_site.locale_prefixes.map do |locale|
-            next if locale == maglev_site.default_locale_prefix
-            {
-              href: maglev_services.get_page_fullpath.call(page: page, locale: locale),
-              lang: locale
-            }
-          end.compact
-        )
+      begin
+        # Maglev pages
+        account.maglev_site.pages.each do |page|
+          add(
+            maglev_services.get_page_fullpath.call(page: page, locale: maglev_site.default_locale_prefix), 
+            lastmod: page.updated_at,
+            priority: page.index? ? 1 : 0.5,
+            alternate: maglev_site.locale_prefixes.map do |locale|
+              next if locale == maglev_site.default_locale_prefix
+              {
+                href: maglev_services.get_page_fullpath.call(page: page, locale: locale),
+                lang: locale
+              }
+            end.compact
+          )
+        end
+      rescue Module::DelegationError => e
+        Rails.logger.error "Error while generating sitemap for account #{account.id}: #{e.message}"
+        Sentry.capture_exception(e)
       end
 
       # List of products
