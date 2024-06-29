@@ -25,21 +25,21 @@ Account.find_each do |account|
       end
 
       # List of products
-      add(
-        products_path(locale: default_locale),
-        priority: 1, 
-        changefreq: 'daily',
-        alternate: account.available_languages.pluck(:code).map do |locale|
-          next if locale == default_locale
-          {
-            href: products_path(locale: locale),
-            lang: locale
-          }
-        end.compact
-      )
+      # add(
+      #   products_path(locale: default_locale),
+      #   priority: 1, 
+      #   changefreq: 'daily',
+      #   alternate: account.available_languages.pluck(:code).map do |locale|
+      #     next if locale == default_locale
+      #     {
+      #       href: products_path(locale: locale),
+      #       lang: locale
+      #     }
+      #   end.compact
+      # )
 
       # Each Product
-      account.products.each do |product|
+      account.default_catalog.products.each do |product|
         next unless product.publication_status[default_locale]
         add(
           product_path(product, locale: default_locale), 
@@ -90,12 +90,12 @@ Account.find_each do |account|
         account.available_languages.each do |language|
           add contact_path(locale: language.code), priority: 1, changefreq: 'weekly'
           # Add '/products'
-          add products_path(locale: language.code), priority: 1, changefreq: 'daily'
+          # add products_path(locale: language.code), priority: 1, changefreq: 'daily'
 
           # add /locale
           add root_path(locale: language.code), priority: 1, changefreq: 'daily'
           # Add all products:
-          account.products.published_in_all_given_locales([language.code]).each do |product|
+          account.default_catalog.products.published_in_all_given_locales([language.code]).each do |product|
             add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
           end
           # Add all skills
@@ -108,13 +108,13 @@ Account.find_each do |account|
       # adding defaults paths not prefixed with locale
       Mobility.with_locale account.default_locale do
         add contact_path(locale: nil), priority: 1, changefreq: 'weekly'
-        # Add '/products'
-        add products_path(locale: nil), priority: 1, changefreq: 'daily'
+        # # Add '/products'
+        # add products_path(locale: nil), priority: 1, changefreq: 'daily'
         # Add /
         add root_path(locale: nil), priority: 1, changefreq: 'daily'
 
         # Add all products:
-        account.products.published_in_all_given_locales([account.default_locale]).each do |product|
+        account.default_catalog.products.published_in_all_given_locales([account.default_locale]).each do |product|
           add product_path(product, locale: nil), lastmod: product.updated_at, changefreq: 'daily', priority: 1
         end
         # Add all skills
