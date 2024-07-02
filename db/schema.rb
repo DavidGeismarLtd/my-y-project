@@ -1615,6 +1615,25 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
     t.index ["identifier", "account_id"], name: "index_courses_on_identifier_and_account_id", unique: true
   end
 
+  create_table "yunoo_custom_field_definitions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "entity_type", null: false
+    t.string "field_type", null: false
+    t.string "name", null: false
+    t.index ["account_id"], name: "index_yunoo_custom_field_definitions_on_account_id"
+  end
+
+  create_table "yunoo_custom_field_values", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "yunoo_custom_field_definition_id", null: false
+    t.string "entity_type", null: false
+    t.bigint "entity_id", null: false
+    t.text "value"
+    t.index ["account_id"], name: "index_yunoo_custom_field_values_on_account_id"
+    t.index ["entity_type", "entity_id"], name: "index_ycfv_on_entity_id"
+    t.index ["yunoo_custom_field_definition_id"], name: "index_ycfd_on_ycfd_id"
+  end
+
   create_table "yunoo_paths", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -1771,6 +1790,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1780,6 +1800,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

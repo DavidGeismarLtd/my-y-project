@@ -224,7 +224,8 @@ class ProductDashboard < Administrate::BaseDashboard
     catalogs: Field::HasMany,
     # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime.with_options(export: false),
-    updated_at: Field::DateTime.with_options(export: false)
+    updated_at: Field::DateTime.with_options(export: false),
+    custom_field_values: CustomFieldField
   }.freeze
 
   # COLLECTION_ATTRIBUTES

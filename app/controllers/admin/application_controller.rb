@@ -15,6 +15,7 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
+    include Admin::CustomFieldSupport
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
     helper 'admin/translations'
@@ -72,6 +73,10 @@ module Admin
       return attribute.options[:display_attribute_if].call(resource) if attribute.options[:display_attribute_if]
 
       true
+    end
+
+    def custom_field_attributes(page)
+      CustomFieldDefinition.where(entity_type: page.resource.class.underscore)
     end
 
     def normal_attributes(page)
