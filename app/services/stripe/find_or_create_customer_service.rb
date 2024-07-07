@@ -1,5 +1,6 @@
 module Stripe
   # retrieving or creating stripe customers whichever mode TEST or live
+  # might update the customer with the billing details
   class FindOrCreateCustomerService < ApplicationService
     include StripeSupport
     attr_accessor(
@@ -9,6 +10,7 @@ module Stripe
       :billing_detail
     )
 
+    # passing the billing details here means you want to update the stripe customer with the new billing details
     def initialize(billable:, stripe_mode:, billing_detail: nil)
       self.billable = billable
       self.billing_detail = billing_detail
@@ -77,8 +79,8 @@ module Stripe
 
     def stripe_customer_params
       {
-        email: billable.email,
-        name: billable.full_name,
+        email: billable_email,
+        name: customer_name,
         preferred_locales: [account.default_language_code],
         address: {
           line1: billing_detail&.line_1,
@@ -88,6 +90,22 @@ module Stripe
           country: billing_detail&.country
         }
       }
+    end
+
+    def billable_email
+      if billing_detail.billable_kind_company?
+        billing_detail.contact_email
+      else
+        billing_detail.email
+      end
+    end
+
+    def customer_name
+      if billing_detail.billable_kind_company?
+        billing_detail.company_name
+      else
+        "#{billing_detail.first_name} #{billing_detail.last_name}"
+      end
     end
   end
 end

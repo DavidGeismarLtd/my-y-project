@@ -3,7 +3,7 @@ import NestedForm from 'stimulus-rails-nested-form/dist/stimulus-rails-nested-fo
 
 export default class extends NestedForm {
   // Define the targets used in the controller
-  static targets = ["productSelect", "template", "target", "wrapper", "addButton"];
+  static targets = ["productSelect", "template", "target", "wrapper", "addButton", "submitButton", "companyInfo", "individualInfo"];
 
 
   // Connect method called when the controller is instantiated
@@ -18,8 +18,43 @@ export default class extends NestedForm {
     });
     // Initially check the state of the add button
     this.checkAddButtonState();
+    this.checkSubmitButtonState();
+    this.initializeLineItems();
   }
 
+  toggle(event) {
+    // Get the value of the selected radio button
+    let selectedValue;
+    if (event) {
+      selectedValue = event.target.value;
+    } else {
+      // Get the value of the currently checked radio button
+      const checkedRadio = this.element.querySelector('input[name="billable_kind"]:checked');
+      selectedValue = checkedRadio ? checkedRadio.value : null;
+    }
+
+    // Show or hide the sections based on the selected value
+    if (selectedValue === "individual") {
+      this.individualInfoTarget.classList.remove("hidden");
+      this.companyInfoTarget.classList.add("hidden");
+    } else if (selectedValue === "company") {
+      this.individualInfoTarget.classList.add("hidden");
+      this.companyInfoTarget.classList.remove("hidden");
+    }
+  }
+
+  initializeLineItems() {
+    // if product_id in url params
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('product_id');
+    if (productId) {
+      // add lien item with product_id selected
+      this.add({ target: this.addButtonTarget, preventDefault: () => {} });
+      const productSelect = this.productSelectTargets[this.productSelectTargets.length - 1];
+      productSelect.value = productId;
+      this.addButtonTarget.classList.remove("disabled");
+    }
+  }
   // Override the add method to update product options after adding a new item
   add(event) {
     // Prevent adding a new item if the add button is disabled
@@ -49,6 +84,7 @@ export default class extends NestedForm {
     }
     this.updateProductOptions();
     this.checkAddButtonState();
+    this.checkSubmitButtonState();
   }
 
   // Method to reintegrate removed options back into the other selects
@@ -103,12 +139,24 @@ export default class extends NestedForm {
 
     // Check the state of the add button
     this.checkAddButtonState();
+    this.checkSubmitButtonState();
   }
 
+  checkSubmitButtonState(){
+    // return if no productSelectTargets
+    if (this.productSelectTargets.length === 0) {
+      this.submitButtonTarget.classList.add("disabled");
+    } else {
+      this.submitButtonTarget.classList.remove("disabled");
+    }
+  }
   // Method to check the state of the add button
   checkAddButtonState() {
     // return if no productSelectTargets
-    if (this.productSelectTargets.length === 0) return;
+    if (this.productSelectTargets.length === 0) {
+      this.addButtonTarget.classList.remove("disabled");
+      return;
+    }
     // Check if all selects have a selected value (not blank)
     const selection = this.productSelectTargets.every(select => select.value !== "");
 

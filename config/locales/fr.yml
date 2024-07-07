@@ -352,6 +352,23 @@ fr:
       required_revocation_count: Nombre de révocations toujours requises
       created_at: Créé le
       updated_at: Mis à jour le
+    invoice_billing_detail_form:
+      to_tax_number: Numéro de TVA
+      to_contact_first_name: Prénom du contact
+      to_contact_last_name: Nom du contact
+      to_contact_phone: Téléphone
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_contact_email: Email du contact
+      to_contact_phone: Téléphone du contact
+      to_first_name: Prénom
+      to_last_name: Nom
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -510,6 +527,21 @@ fr:
       total: Montant (en unité)
       organization: Organisation
     invoice:
+      to_tax_number: Numéro de TVA
+      to_contact_first_name: Prénom du contact
+      to_contact_last_name: Nom du contact
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_first_name: First name
+      to_last_name: Last name
+      invoice_items: Line items
+      pdf: PDF 
       hosted_invoice_url: Url Stripe
       user: Client
       pdf_record: PDF
@@ -1466,6 +1498,7 @@ fr:
           default: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
           payment: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
           free: 'Pour finaliser votre inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          invoice: 'Pour finaliser votre demande de facture, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
       individual_account:
         title: Créer un compte individuel
         description: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
@@ -1645,10 +1678,35 @@ fr:
         message: Nous sommes désolé du désagrément. Nous serons de retour en ligne très prochainement.
         team: "L'équipe %{account_name}"
     invoices:
+      new:
+        title: Demande de facture
+        description: Veuillez remplir le formulaire pour faire votre demande de facture
+        invoice_informations:
+          title: "Informations de facturation"
+          description: "Veuillez remplir les informations de facturation"
+        company_information:
+          title: "Informations sur l'entreprise"
+          description: "Veuillez remplir les informations de votre entreprise"
+        address:
+          title: "Adresse de facturation"
+          description: "Veuiillez remplir les détails de votre adresse de facturation"
+        choose_items:
+          title: "Choisissez les articles"
+          description: "Veuillez choisir les articles pour votre facture"
+        finalize_invoice:
+          title: "Finalisez votre facture"
+          description: "Veuillez cliquer pour finaliser votre facture"
+        actions:
+          create_invoice: "Créer une facture"
       show:
+        subtitle: "Voici votre facture. Vous pouvez la télécharger en cliquant sur le bouton ci-dessous."
+        support_details: En cas de problème avec votre facture, vous pouvez nous contacter via notr
         subtotal: Total (HT)
         total: Total (TTC)
-        title: Facture
+        title: 
+          open: Facture
+        subtitle:
+          open: Voici votre facture. Vous pouvez la télécharger en cliquant sur le bouton ci-dessous.
         tax_number: Numéro de TVA
         created_at: Emise le
         payment_method:
@@ -1730,6 +1788,7 @@ fr:
             payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
             tiered: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
+            invoice: 'Pour finaliser votre demande de facture, veuillez <strong>Créer un compte</strong>'
           title: Créer un compte
           first_name: Prénom
           last_name: Nom
@@ -1832,6 +1891,7 @@ fr:
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
         registration_request: Faire une demande d'inscription
+        invoice_request: Demander une facture
         request_quote: Demander un devis
         register: S'inscrire
         duration:

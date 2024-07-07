@@ -31,7 +31,7 @@ class QuotesController < ApplicationController
     if @quote.valid? && billing_detail.valid?
       @quote.save
       billing_detail.save
-      Stripe::CreateQuoteJob.perform_later(@quote.id)
+      Stripe::CreateQuoteJob.perform_now(@quote.id)
       flash[:success] = I18n.t('flash.quotes.create.success')
       redirect_to quote_path(@quote), status: :see_other
     else

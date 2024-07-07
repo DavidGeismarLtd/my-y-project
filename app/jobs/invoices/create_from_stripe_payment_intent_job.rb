@@ -16,7 +16,7 @@ module Invoices
           raise "PaymentTransaction not found for stripe_payment_intent_id: #{stripe_payment_intent_id}"
         end
 
-        Invoices::CreateFromStripeService.call(
+        Invoices::UpsertFromStripeService.call(
           stripe_invoice_id:,
           originator: payment_transaction,
           livemode:

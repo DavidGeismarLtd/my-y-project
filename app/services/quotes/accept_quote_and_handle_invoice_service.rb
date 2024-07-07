@@ -15,7 +15,7 @@ module Quotes
         @stripe_quote = accept_stripe_quote
         update_quote_record
         stripe_invoice = create_and_finalize_invoice
-        Invoices::CreateFromStripeService.call(
+        Invoices::UpsertFromStripeService.call(
           stripe_invoice_id: stripe_invoice.id,
           originator: quote,
           livemode:

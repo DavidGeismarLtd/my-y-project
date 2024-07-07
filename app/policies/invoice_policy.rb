@@ -10,7 +10,7 @@ class InvoicePolicy < AdministrationPolicy
   end
 
   def new?
-    false
+    true
   end
 
   def index?

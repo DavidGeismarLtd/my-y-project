@@ -46,6 +46,8 @@ class BillingDetail < ApplicationRecord
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 
+  enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
+
   def entity_name
     if company_name.present?
       company_name

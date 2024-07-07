@@ -212,6 +212,7 @@ class ProductDashboard < Administrate::BaseDashboard
       hide_attribute_if: ->(product) { !product.purchasable? }
     ),
     order: Field::Number,
+    invoice_request: Field::Boolean,
     duration_in_minutes: Field::Number,
     ranking_percentage: Field::Number,
     catalogs: Field::HasMany,
@@ -244,6 +245,7 @@ class ProductDashboard < Administrate::BaseDashboard
     categories_products
     display_image
     quote_request
+    invoice_request
     image_cover
     image_cover_3x1
     image_cover_2x1
@@ -334,6 +336,7 @@ class ProductDashboard < Administrate::BaseDashboard
     redirect_to_contact_form_for_registration
     acquisition_mode
     quote_request
+    invoice_request
     show_price_details
     stripe_payment_mode
     default_price_without_tax_cents

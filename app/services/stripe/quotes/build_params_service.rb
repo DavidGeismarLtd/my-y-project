@@ -21,7 +21,18 @@ module Stripe
       private
 
       def line_items
-        ::Stripe::Quotes::BuildLineItemsService.call(quote:, stripe_mode:)
+        ::Stripe::BuildLineItemsService.call(line_itemable: quote, stripe_mode:)
+      end
+
+      def custom_fields_params
+        return unless billable.is_a?(Organization) || billing_detail.company_name.present?
+
+        {
+          custom_fields: [{
+            name: 'Contact Person',
+            value: "#{billing_detail.contact_first_name} #{billing_detail.contact_last_name}"
+          }]
+        }
       end
 
       def build_metadata
@@ -30,7 +41,7 @@ module Stripe
           account_id: quote.account.id,
           user_locale: I18n.locale,
           user_id: quote.user.id,
-          products: ::Stripe::Quotes::BuildMetadataService.call(quote:, stripe_mode:)
+          products: ::Stripe::BuildProductsMetadataService.call(line_itemable: quote, stripe_mode:)
         }
       end
 

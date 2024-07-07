@@ -15,7 +15,7 @@ module Invoices
 
         stripe_event = StripeEvent.find(stripe_event_id)
         stripe_event.update(subscription_id: subscription.id)
-        Invoices::CreateFromStripeService.call(
+        Invoices::UpsertFromStripeService.call(
           stripe_invoice_id:,
           originator: subscription,
           livemode:

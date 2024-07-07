@@ -44,6 +44,12 @@
 </div>
 <% if product.quote_request && !current_user&.is_a?(Customer) %>
   <div class="bg-white px-4 py-5 shadow-xl border border-black sm:rounded-lg sm:px-6 mb-2 mt-3">
-    <%= link_to t("views.products.show.request_quote"), "/#{I18n.locale}/quotes/new", class: "btn btn-secondary" %>
+    <%= link_to t("views.products.show.request_quote"), new_quot_path(I18n.locale, product_id: product.id), class: "btn btn-secondary" %>
+  </div>
+<% end %>
+
+<% if product.invoice_request %>
+  <div class="bg-white px-4 py-5 shadow-xl border border-black sm:rounded-lg sm:px-6 mb-2 mt-3">
+    <%= link_to t("views.products.show.invoice_request"), new_invoice_path(I18n.locale, product_id: product.id), class: "btn btn-secondary" %>
   </div>
 <% end %>

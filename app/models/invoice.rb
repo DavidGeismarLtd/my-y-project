@@ -65,6 +65,7 @@
 #
 class Invoice < ApplicationRecord
   include Tenantable
+
   # associations
   has_one_attached :pdf_record, dependent: :detach
   has_many :invoice_items, dependent: :destroy
@@ -74,11 +75,12 @@ class Invoice < ApplicationRecord
   belongs_to :billable, polymorphic: true
   belongs_to :user
   enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
+  enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
   # money rails
   monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
            :total_with_tax_and_discount_cents
 
-  belongs_to :originator, polymorphic: true
+  belongs_to :originator, polymorphic: true, optional: true
   has_one :self_ref, class_name: 'Invoice', foreign_key: :id
   # prefix all those association with the LMS
   # originator can be subscription quote or payment transaction
@@ -90,8 +92,13 @@ class Invoice < ApplicationRecord
                                 class_name: PaymentTransaction.name
 
   # Validation to ensure presence
-  validates :originator, presence: true
   validate :validate_unique_originator_for_transactions_and_quotes
+
+  validates :to_country, :to_line_1, :to_city, :to_postal_code, presence: true
+
+  accepts_nested_attributes_for :invoice_items, allow_destroy: true
+  # alias
+  alias line_items invoice_items
 
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"
@@ -105,12 +112,26 @@ class Invoice < ApplicationRecord
     end
   end
 
+  def full_name
+    "#{to_first_name} #{to_last_name}"
+  end
+
   def to_line_1_2
     "#{to_line_1} #{to_line_2}"
   end
 
   def from_address
     "#{from_line_1} #{from_line_2} #{from_postal_code} #{from_city}"
+  end
+
+  def compute_totals!
+    invoice_items.each(&:compute_total!)
+    total = invoice_items.sum(&:total_without_tax_cents)
+    self.total_without_tax_cents = total
+    self.total_with_tax_cents = total
+    self.total_with_tax_and_discount_cents = total
+    self.total_tax_cents = 0
+    self.total_discount_cents = 0
   end
 
   private

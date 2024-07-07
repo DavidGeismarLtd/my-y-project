@@ -410,9 +410,24 @@ en:
       three_sixty_learning_company_id: Organisation Id 360Learning
       three_sixty_learning_sso_secret: Secret SSO
     invoice:
+      to_tax_number: Numéro de TVA
       user: Customer
       pdf_record: PDF
       number: Number
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_first_name: First name
+      to_last_name: Last name
+      to_contact_first_name: Contact First name
+      to_contact_last_name: Contact Last name
+      invoice_items: Line items
+      pdf: PDF 
     billing_detail:
       next_invoice_number: Next invoice number
       invoice_prefix: Invoice name prefix
@@ -1262,6 +1277,7 @@ en:
           default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
           free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
           payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
       individual_account:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
@@ -1441,6 +1457,26 @@ en:
         message: Sorry for the inconvenience but we're performing some maintenance at the moment. We'll be back online shortly!
         team: '%{account_name} team.'
     invoices:
+      new:
+        title: Create an invoice
+        description: Please fill out the form below to create an invoice
+        invoice_informations:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_information:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Address"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your invoice"
+        finalize_invoice:
+          title: "Finalize your invoice"
+          description: "Please fill out your company information"
+        actions:
+          create_invoice: "Create Invoice"
       show:
         subtotal: Total (HT)
         title: Invoice
@@ -1527,6 +1563,7 @@ en:
             free: To complete your registration, please <strong>Create an account</strong>
             payment: To complete your purchase, please <strong>Create an account</strong>
             tiered: To complete your purchase, please <strong>Create an account</strong>
+            invoice: To complete your invoice request, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
           last_name: Last name
@@ -1601,6 +1638,7 @@ en:
           free: Free Courses
       show:
         registration_request: Register
+        invoice_request: Request an invoice
         request_quote: Request a quote
         register: Register
         duration:
