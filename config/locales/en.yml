@@ -1066,11 +1066,10 @@ en:
       confirm: This mail is to confirm that your password was changed
     invitation_instructions:
       organization_owner:
-        content_html: "<p>Thank you for creating your business account</p>
-           <p>Please note that by logging in as the administrator of a company account, you have the option of:</p>
+        content_html: "<p>Congratulation, you received an invitation as a team manager</p>
+           <p>Please note that by logging in as a team manager, you have the option of:</p>
            <ul>
-             <li>Buy training for your employees</li>
-             <li>Administer your collaborators</li>
+             <li>Assign trainings to your team members</li>
            </ul>
            <p>To finalize your registration, please click the following link :%{accept_invitation_link}.</p>"
       confirm_yunoo_account_html: "<p>Your Yunoo account was successfully created, please accept this invitation %{accept_invitation_link} to start using Yunoo.</p>"
