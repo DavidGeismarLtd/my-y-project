@@ -2,3 +2,14 @@ storage/*
 spec/*
 log/*
 tmp/*
+test/*
+database_consistency_*
+# Ignore miscellaneous files
+subdomains.csv
+# Ignore other files
+README.md
+README.html
+README.org
+HOW_TO_SETUP.md
+documentation.md
+erd.pdf
