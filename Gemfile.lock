@@ -705,7 +705,6 @@ GEM
     wicked_pdf (2.6.3)
       activesupport
     wisper (2.0.1)
-    wkhtmltopdf-binary (0.12.6.7)
     xpath (3.2.0)
       nokogiri (~> 1.8)
     yt (0.32.6)
@@ -813,7 +812,6 @@ DEPENDENCIES
   webpacker (~> 5.4.3)
   wicked
   wicked_pdf (~> 2.6.3)
-  wkhtmltopdf-binary (~> 0.12.6.6)
   yt (~> 0.32.0)
 
 RUBY VERSION
