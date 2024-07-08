@@ -32,7 +32,8 @@ gem 'jwt', "~> 2.5.0"
 gem 'sentry-rails', "~> 5.7.0"
 gem 'fastimage', "~> 2.2.6"
 gem 'wicked_pdf', "~> 2.6.3"
-# gem 'wkhtmltopdf-binary', "~> 0.12.6.6"
+gem 'wkhtmltopdf-heroku', group: :production
+gem 'wkhtmltopdf-binary', "~> 0.12.6.6", group: [:development, :test]
 gem 'sitemap_generator', "~> 6.3.0"
 gem 'bootsnap', '~> 1.15.0', require: false
 gem 'omniauth-google-oauth2', "~> 1.1.1"
