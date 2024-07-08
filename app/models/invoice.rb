@@ -3,6 +3,7 @@
 # Table name: invoices
 #
 #  id                                   :bigint           not null, primary key
+#  billable_kind                        :string           default("individual")
 #  billable_type                        :string           not null
 #  currency                             :string
 #  from_city                            :string
@@ -19,9 +20,16 @@
 #  status                               :string
 #  stripe_data                          :jsonb
 #  to_city                              :string
+#  to_company_name                      :string
+#  to_contact_email                     :string
+#  to_contact_first_name                :string
+#  to_contact_last_name                 :string
+#  to_contact_phone                     :string
 #  to_country                           :string
 #  to_email                             :string
+#  to_first_name                        :string
 #  to_full_name                         :string
+#  to_last_name                         :string
 #  to_line_1                            :string
 #  to_line_2                            :string
 #  to_phone                             :string

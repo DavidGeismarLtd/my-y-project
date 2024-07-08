@@ -13,6 +13,7 @@
 #  display_price_kind                        :string           default("price_without_tax")
 #  duration_in_minutes                       :integer          default(0)
 #  funding                                   :string
+#  invoice_request                           :boolean          default(FALSE)
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
 #  order                                     :integer          default(0)
