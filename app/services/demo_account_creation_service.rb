@@ -1,8 +1,3 @@
-%w[
-  billing_detail
-].each do |resource|
-  require Rails.root.join('spec', 'factories', "#{resource}.rb")
-end
 require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-moodle@yunoo.io","fr","EUR","moodle","true"\]
