@@ -45,12 +45,9 @@ gem 'administrate-field-trix', "~> 0.0.3"
 gem "administrate-field-mobility", "0.0.1"
 gem 'devise_invitable', '~> 2.0.6'
 gem 'devise_masquerade', "~> 2.0.3"
-# TODO move to dev group in fine
-gem 'ffaker', "~> 2.21.0"
 gem 'pundit', '~> 2.2.0'
 gem 'stripe', "~> 8.0.0"
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
-# gem 'gocardless_pro', "~> 2.35.0"
 gem 'acts_as_tenant', "~> 0.5.3"
 gem 'lockbox', "~> 1.1.1"
 gem 'active_storage_validations', "~> 1.0.3"
@@ -126,6 +123,7 @@ group :development do
 end
 
 group :test do
+  gem 'ffaker', "~> 2.21.0"
   gem 'factory_bot_rails', "~> 6.2.0"
   gem 'simplecov', "~> 0.21.2"
   gem 'capybara', '~> 3.39', '>= 3.39.2'

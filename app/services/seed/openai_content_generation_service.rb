@@ -14,6 +14,8 @@ module Seed
   class OpenaiContentGenerationService < ApplicationService
     attr_accessor :prompt, :max_character, :language, :truncate
 
+    LOREM = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+
     def initialize(prompt:, language:, max_character: 1000, truncate: true)
       self.prompt = prompt
       self.max_character = max_character
@@ -30,7 +32,7 @@ module Seed
       attempt_api_call_with_retries
     rescue Faraday::TimeoutError, JSON::ParserError => e
       # to remove because ffaker takes to much space in a production environment
-      FFaker::Lorem.paragraph[0, max_character]
+      LOREM[0, max_character]
     end
 
     private
@@ -84,7 +86,7 @@ module Seed
           result.gsub(/\A['"]|['"]\Z/, '')
         end
       else
-        FFaker::Lorem.paragraph[0, max_character]
+        LOREM[0, max_character]
       end
     end
 
