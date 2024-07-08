@@ -10,6 +10,7 @@ gem 'pg', '~> 1.4.5', '< 2.0'
 gem 'puma', '~> 6'
 gem 'webpacker', '~> 5.4.3'
 gem 'tailwindcss-rails', '~> 2.0'
+# potentially remove if unused
 gem 'jbuilder', '~> 2.11.5'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis', "~> 5.0.5"
@@ -44,6 +45,7 @@ gem 'administrate-field-trix', "~> 0.0.3"
 gem "administrate-field-mobility", "0.0.1"
 gem 'devise_invitable', '~> 2.0.6'
 gem 'devise_masquerade', "~> 2.0.3"
+# TODO move to dev group in fine
 gem 'ffaker', "~> 2.21.0"
 gem 'pundit', '~> 2.2.0'
 gem 'stripe', "~> 8.0.0"
@@ -57,7 +59,6 @@ gem 'friendly_id', '~> 5.4.2'
 gem 'friendly_id-mobility', "~> 1.0.3"
 gem 'sidekiq-failures', "~> 1.0.4"
 gem 'view_component', "~> 2.78.0"
-gem 'factory_bot_rails', "~> 6.2.0"
 gem 'nokogiri', "~> 1.14.0" # >= 1.14.0 for Ruby 3.2+
 gem 'pg_search'
 gem 'kaminari'
@@ -125,6 +126,7 @@ group :development do
 end
 
 group :test do
+  gem 'factory_bot_rails', "~> 6.2.0"
   gem 'simplecov', "~> 0.21.2"
   gem 'capybara', '~> 3.39', '>= 3.39.2'
   gem 'shoulda-matchers', '~> 4.5.1'

@@ -29,6 +29,7 @@ module Seed
       Rails.logger.info("Prompt with constraints: #{prompt_with_constraints}")
       attempt_api_call_with_retries
     rescue Faraday::TimeoutError, JSON::ParserError => e
+      # to remove because ffaker takes to much space in a production environment
       FFaker::Lorem.paragraph[0, max_character]
     end
 
