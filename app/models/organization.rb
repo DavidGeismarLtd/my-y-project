@@ -34,6 +34,8 @@
 #
 #  fk_rails_...  (catalog_id => catalogs.id)
 #
+
+# problem of collaborators when archiving an organization
 class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
@@ -49,13 +51,13 @@ class Organization < ApplicationRecord
   has_one_attached :logo, dependent: :detach
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
   has_one :billing_detail, dependent: :destroy
-  has_many :organization_credits
-  has_many :organizations_users
-  has_many :payment_transactions
+  has_many :organization_credits, dependent: :destroy
+  has_many :organizations_users, dependent: :destroy
+  has_many :payment_transactions, dependent: :nullify
   has_many :invoices, dependent: :destroy, as: :billable
   has_many :quotes, dependent: :destroy, as: :billable
-  has_many :registrations
-  has_many :import_jobs
+  has_many :registrations, dependent: :nullify
+  has_many :import_jobs, dependent: :destroy
   has_many :users, through: :organizations_users
   belongs_to :catalog
   has_many :used_credits, -> { where(status: 'used') }, class_name: 'OrganizationCredit'
