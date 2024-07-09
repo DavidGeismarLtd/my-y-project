@@ -2,7 +2,6 @@
 class InvoicesController < ApplicationController
   include StripeSupport
   include IdentifyUserSupport
-  include BillableHelper
 
   def new
     # @hide_header = true

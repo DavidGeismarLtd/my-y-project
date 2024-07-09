@@ -45,6 +45,7 @@ class InvoiceBillingDetailForm
     @invoice.from_country = global_config.billing_details_country
     @invoice.from_email = global_config.billing_details_email
     @invoice.from_tax_number = global_config.billing_details_tax_number
+    @invoice.account = global_config.account
     @invoice.compute_totals!
     @invoice.save!
   end
