@@ -78,10 +78,17 @@ module Stripe
     end
 
     def stripe_customer_params
+      stripe_params = base_stripe_customer_params
+      stripe_params.merge!(custom_fields_customer_params) if billing_detail.billable_kind_company?
+      stripe_params
+    end
+
+    def base_stripe_customer_params
       {
         email: billable_email,
         name: customer_name,
         preferred_locales: [account.default_language_code],
+        phone: billable_phone,
         address: {
           line1: billing_detail&.line_1,
           line2: billing_detail&.line_2,
@@ -90,6 +97,35 @@ module Stripe
           country: billing_detail&.country
         }
       }
+    end
+
+    # company details as custom fields
+
+    def custom_fields_customer_params
+      {
+        custom_fields: [
+          {
+            name: 'Contact full name',
+            value: billing_detail.contact_full_name
+          },
+          {
+            name: 'Company Number',
+            value: billing_detail.company_number
+          },
+          {
+            name: 'Tax Number',
+            value: billing_detail.tax_number
+          }
+        ]
+      }
+    end
+
+    def billable_phone
+      if billing_detail.billable_kind_company?
+        billing_detail.contact_phone
+      else
+        billing_detail.phone
+      end
     end
 
     def billable_email

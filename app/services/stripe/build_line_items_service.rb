@@ -58,7 +58,8 @@ module Stripe
     end
 
     def unit_amount_based_on_volume(product, quantity)
-      unit_amount = Stripe.line_itemables::TieredUnitAmountCalculator.call(product:, quantity:)
+      # quotes -> lineitemable
+      unit_amount = Products::TieredUnitAmountCalculator.call(product:, quantity:)
     end
   end
 end

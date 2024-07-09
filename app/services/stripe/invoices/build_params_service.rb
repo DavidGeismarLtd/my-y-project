@@ -21,26 +21,6 @@ module Stripe
 
       private
 
-      # contact email & contact phone
-      def custom_fields_params
-        return unless billing_detail.billable_kind_company?
-
-        {
-          custom_fields: [{
-            name: 'Contact Person',
-            value: "#{billing_detail.contact_first_name} #{billing_detail.contact_last_name}"
-          },
-                          {
-                            name: 'Contact Email',
-                            value: billing_detail.contact_email
-                          },
-                          {
-                            name: 'Contact Phone',
-                            value: billing_detail.contact_phone
-                          }]
-        }
-      end
-
       def build_metadata
         {
           account_id: invoice.account.id,

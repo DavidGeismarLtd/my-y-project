@@ -1,7 +1,7 @@
 # spec/services/invoices/create_from_stripe_service_spec.rb
 require 'rails_helper'
 
-RSpec.describe Invoices::CreateFromStripeService, type: :service do
+RSpec.describe Invoices::UpsertFromStripeService, type: :service do
   let(:account) { create(:account, :with_global_config, :with_default_language_fr, :with_default_currency_eur) }
   let(:stripe_invoice_id) { 'inv_123' }
   let(:user) { create(:user, account:, stripe_live_customer_id: 'cus_123') }
@@ -48,9 +48,9 @@ RSpec.describe Invoices::CreateFromStripeService, type: :service do
 
   before do
     allow(Stripe::Invoice).to receive(:retrieve).with(stripe_invoice_id, stripe_headers).and_return(stripe_invoice)
-    allow_any_instance_of(Invoices::CreateFromStripeService).to receive(:stripe_headers).and_return(stripe_headers)
+    allow_any_instance_of(Invoices::UpsertFromStripeService).to receive(:stripe_headers).and_return(stripe_headers)
     allow(URI).to receive(:open).and_return(StringIO.new('PDF content'))
-    allow_any_instance_of(Invoices::CreateFromStripeService).to receive(:global_config).and_return(originator.account.global_config)
+    allow_any_instance_of(Invoices::UpsertFromStripeService).to receive(:global_config).and_return(originator.account.global_config)
   end
 
   describe '#call' do
