@@ -83,13 +83,4 @@ class InvoicesController < ApplicationController
       invoice_items: %i[id _destroy product_id quantity]
     )
   end
-
-  def stripe_invoice_params
-    {
-      auto_advance: false,
-      collection_method: 'send_invoice',
-      customer_id: stripe_customer.id
-      # metadata:
-    }
-  end
 end
