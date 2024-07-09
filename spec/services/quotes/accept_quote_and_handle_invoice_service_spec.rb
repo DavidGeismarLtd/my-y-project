@@ -14,7 +14,7 @@ RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
       allow(Stripe::Invoice).to receive(:update).and_return(mocked_stripe_invoice)
       allow(Stripe::Invoice).to receive(:finalize_invoice).and_return(mocked_stripe_invoice)
       allow(URI).to receive(:open).and_return(mocked_file_stream)
-      allow(Invoices::CreateFromStripeService).to receive(:call).and_return(nil)
+      allow(Invoices::UpsertFromStripeService).to receive(:call).and_return(nil)
     end
 
     let(:mocked_stripe_quote) { double('Stripe::Quote', id: 'sq_123', metadata: {}.to_json, invoice: 'in_123') }
@@ -26,7 +26,7 @@ RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
 
     it 'accepts the quote and handles the invoice' do
       service.call
-      expect(Invoices::CreateFromStripeService).to have_received(:call).with(
+      expect(Invoices::UpsertFromStripeService).to have_received(:call).with(
         stripe_invoice_id: mocked_stripe_invoice.id,
         originator: quote,
         livemode: nil
