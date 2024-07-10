@@ -32,19 +32,19 @@ module ApplicationHelper
   end
 
   def title(page_title)
-    content_for(:title) { page_title.to_s }
+    content_for(:title) { ActionController::Base.helpers.strip_tags(page_title.to_s) }
   end
 
   def description(page_description)
-    content_for(:description) { page_description.to_s }
+    content_for(:description) { ActionController::Base.helpers.strip_tags(page_description.to_s) }
   end
 
   def og_title(og_title)
-    content_for(:og_title) { og_title.to_s }
+    content_for(:og_title) { ActionController::Base.helpers.strip_tags(og_title.to_s) }
   end
 
   def og_description(og_description)
-    content_for(:og_description) { og_description.to_s }
+    content_for(:og_description) { ActionController::Base.helpers.strip_tags(og_description.to_s) }
   end
 
   def og_image(og_image)
