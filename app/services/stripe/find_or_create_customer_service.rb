@@ -11,9 +11,9 @@ module Stripe
     )
 
     # passing the billing details here means you want to update the stripe customer with the new billing details
-    def initialize(billable:, stripe_mode:, billing_detail: nil)
+    def initialize(billable:, stripe_mode:)
       self.billable = billable
-      self.billing_detail = billing_detail
+      self.billing_detail = billable.billing_detail
       self.account = billable.account
       self.stripe_mode = stripe_mode
       super()

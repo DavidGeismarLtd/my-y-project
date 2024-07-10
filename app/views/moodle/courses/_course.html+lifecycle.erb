@@ -40,6 +40,8 @@
         </div>
       </div>
       <div class="mt-auto flex justify-between items-center px-6 py-4">
+        <%# synchro only trainers %>
+        <%# affichage du premier trainer %>
         <%= render 'components/author', author: course.authors.first if course.authors.first %>
         <% if course.fetch_custom_field_value('duree').present? %>
           <div class= "p-2 ml-auto text-sm">

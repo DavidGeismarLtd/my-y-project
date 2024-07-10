@@ -16,5 +16,5 @@
     </section>
   </div>
 <% else %>
-  <%= render "yunoo_invoice" %>
+  <%= render partial: "invoices/yunoo_invoice", invoice: @invoice %>
 <% end %>

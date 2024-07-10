@@ -162,7 +162,6 @@ module Stripe
 
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        billing_detail: quote.billable.billing_detail,
         billable: quote.billable,
         stripe_mode:
       )

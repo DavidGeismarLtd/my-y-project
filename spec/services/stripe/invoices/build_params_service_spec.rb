@@ -59,7 +59,6 @@ RSpec.describe Stripe::Invoices::BuildParamsService, type: :service do
   describe '#find_or_create_stripe_customer' do
     it 'calls the FindOrCreateCustomerService with correct parameters' do
       expect(Stripe::FindOrCreateCustomerService).to receive(:call).with(
-        billing_detail: invoice.billable.billing_detail,
         billable: invoice.billable,
         stripe_mode:
       ).and_return(stripe_customer_id)

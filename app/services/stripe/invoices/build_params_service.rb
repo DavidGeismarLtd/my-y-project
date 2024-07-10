@@ -32,7 +32,6 @@ module Stripe
 
       def find_or_create_stripe_customer
         Stripe::FindOrCreateCustomerService.call(
-          billing_detail: invoice.billable.billing_detail,
           billable: invoice.billable,
           stripe_mode:
         )

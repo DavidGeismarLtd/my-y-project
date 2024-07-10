@@ -26,7 +26,6 @@ class InvoicesController < ApplicationController
 
   def show
     @invoice = Invoice.find(params[:id])
-    return if current_tenant.stripe_invoicing
 
     respond_to do |format|
       format.html do
@@ -35,7 +34,7 @@ class InvoicesController < ApplicationController
       format.pdf do
         render pdf: "Invoice No. #{@invoice.id}",
                page_size: 'A4',
-               template: 'invoices/show.html.erb',
+               partial: 'invoices/yunoo_invoice.html.erb',
                layout: 'pdf.html',
                orientation: 'Landscape',
                encoding: 'utf8',
