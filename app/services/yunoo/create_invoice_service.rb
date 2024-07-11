@@ -14,6 +14,16 @@ module Yunoo
         io: File.open(local_file),
         filename: "#{invoice.number}.pdf"
       )
+      broadcast_invoice(invoice)
+    end
+
+    def broadcast_invoice(invoice)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "invoice_#{invoice.id}",
+        target: "invoice_details_#{invoice.id}",
+        partial: 'invoices/details',
+        locals: { invoice: }
+      )
     end
   end
 end

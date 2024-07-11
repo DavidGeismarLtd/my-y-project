@@ -3,9 +3,10 @@ module Yunoo
     queue_as :default
     sidekiq_options retry: false
 
-    def perform(payment_transaction_id)
+    def perform(invoice_id)
+      invoice = ::Invoice.find(invoice_id)
       ::Yunoo::CreateInvoiceService.call(
-        payment_transaction_id
+        invoice
       )
     end
   end

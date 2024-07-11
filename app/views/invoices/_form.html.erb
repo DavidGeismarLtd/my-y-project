@@ -12,19 +12,19 @@
   <div class="space-y-12 container">
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
       <div>
-        <h2 class="text-base font-semibold leading-7 text-gray-900">Etes vous un particulier ou une société ?</h2>
+        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.invoices.new.company_or_individual.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"></p>
       </div>
 
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <div class="col-span-3 flex">
-          <div class="">
-            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: current_user.is_a?(Customer),  data: { action: "click->line-items#toggle" } %>
-            <span for="">Particulier</span>
+           <div class="flex items-center mr-2">
+            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: current_user.is_a?(Customer), data: { action: "click->line-items#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.invoice_billing_detail_form.billable_kind.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
           </div>
-          <div>
-            <%= form.radio_button :billable_kind, "company", class: "block text-sm font-medium leading-6 text-gray-900", checked: current_user.is_a?(OrganizationOwner), data: { action: "click->line-items#toggle" } %>
-            <label for="">Société</label>
+          <div class="flex items-center">
+            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: current_user.is_a?(OrganizationOwner), data: { action: "click->line-items#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.invoice_billing_detail_form.billable_kind.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
           </div>
         </div>
       </div>

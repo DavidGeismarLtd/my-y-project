@@ -103,20 +103,22 @@ module Stripe
 
     def custom_fields_customer_params
       {
-        custom_fields: [
-          {
-            name: 'Contact full name',
-            value: billing_detail.contact_full_name
-          },
-          {
-            name: 'Company Number',
-            value: billing_detail.company_number
-          },
-          {
-            name: 'Tax Number',
-            value: billing_detail.tax_number
-          }
-        ]
+        invoice_settings: {
+          custom_fields: [
+            {
+              name: 'Contact full name',
+              value: billing_detail.contact_full_name
+            },
+            {
+              name: 'Company Number',
+              value: billing_detail.company_number || ' '
+            },
+            {
+              name: 'Tax Number',
+              value: billing_detail.tax_number
+            }
+          ]
+        }
       }
     end
 

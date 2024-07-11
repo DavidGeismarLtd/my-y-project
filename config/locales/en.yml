@@ -64,6 +64,9 @@ en:
       next: Next
       previous: Previous
   flash:
+    invoices: 
+      create: 
+        success: "Your invoice is being generated"
     quotes:
       create:
         success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
@@ -257,6 +260,25 @@ en:
       user: User
       full_name: Full name
       avatar: Profile Picture
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: 'Individual'
+        company: 'Company'
+      to_first_name: "First Name"
+      to_last_name: "Last Name"
+      to_email: "Email"
+      to_phone: "Phone"
+      to_contact_first_name: "Contact First Name"
+      to_contact_last_name: "Contact Last Name"
+      to_contact_email: "Contact Email"
+      to_contact_phone: "Contact Phone"
+      to_company_name: "Company Name"
+      to_tax_number: "Tax Number"
+      to_line_1: "Address Line 1"
+      to_line_2: "Address Line 2"
+      to_city: "City"
+      to_country: "Country"
+      to_postal_code: "Postal Code"
     quote:
       city: City
       country: Country
@@ -1219,6 +1241,8 @@ en:
         get_back: Back
         title: Create a quote
         description: Please fill out the form below to create a quote
+        company_or_individual:
+          title: "Are you a company or an individual?"
         personal_information:
           title: "Personal Information"
           description: "Please fill out your personal information"
@@ -1479,7 +1503,12 @@ en:
           create_invoice: "Create Invoice"
       show:
         subtotal: Total (HT)
-        title: Invoice
+        title:
+          generating: Please wait, your invoice is being generated...
+          generated: Here is your invoice. You can download it by clicking on the button below.
+        subtitle:
+          generating: "Please wait while we generate your invoice."
+          generated: "You can download your invoice by clicking on the button below. You will also receive it by email."
         created_at: Created on
         tax_number: VAT number
         payment_method:

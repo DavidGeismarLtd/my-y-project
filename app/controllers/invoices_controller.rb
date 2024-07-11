@@ -15,7 +15,7 @@ class InvoicesController < ApplicationController
                                                                 current_billable)
 
     if @invoice_billing_detail_form.save
-      Stripe::CreateInvoiceJob.perform_later(@invoice_billing_detail_form.invoice.id)
+      generate_invoice
       flash[:success] = I18n.t('flash.invoices.create.success')
       redirect_to invoice_path(@invoice_billing_detail_form.invoice.id), status: :see_other
     else
@@ -29,6 +29,10 @@ class InvoicesController < ApplicationController
   end
 
   private
+
+  def generate_invoice
+    "#{current_tenant.invoicing_service.classify}::CreateInvoiceJob".constantize.perform_later(@invoice_billing_detail_form.invoice.id)
+  end
 
   def checkout_type
     'direct'

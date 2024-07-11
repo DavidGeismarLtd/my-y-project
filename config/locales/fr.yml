@@ -61,6 +61,9 @@ fr:
       next: Suivant
       previous: Précédent
   flash:
+    invoices: 
+      create: 
+        success: "Votre facture est en cours de création"
     quotes:
       create:
         success: Votre demande de devis a bien été enregistré, nous vous contacterons dans les plus brefs délais pour vous faire une proposition
@@ -353,22 +356,24 @@ fr:
       created_at: Créé le
       updated_at: Mis à jour le
     invoice_billing_detail_form:
-      to_tax_number: Numéro de TVA
-      to_contact_first_name: Prénom du contact
-      to_contact_last_name: Nom du contact
-      to_contact_phone: Téléphone
-      to_city: City
-      to_country: Country
-      to_line_1: Line 1
-      to_line_2: Line 2
-      to_phone: Phone
-      to_postal_code: Zip code
-      to_company_name: Company name
-      to_email: Email
-      to_contact_email: Email du contact
-      to_contact_phone: Téléphone du contact
-      to_first_name: Prénom
-      to_last_name: Nom
+      billable_kind:
+        individual: 'Particulier'
+        company: 'Entreprise'
+      to_first_name: "Prénom"
+      to_last_name: "Nom de famille"
+      to_email: "Email"
+      to_phone: "Téléphone"
+      to_contact_first_name: "Prénom du contact"
+      to_contact_last_name: "Nom de famille du contact"
+      to_contact_email: "Email du contact"
+      to_contact_phone: "Téléphone du contact"
+      to_company_name: "Nom de l'entreprise"
+      to_tax_number: "Numéro de TVA"
+      to_line_1: "Adresse Ligne 1"
+      to_line_2: "Adresse Ligne 2"
+      to_city: "Ville"
+      to_country: "Pays"
+      to_postal_code: "Code Postal"
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -1681,6 +1686,8 @@ fr:
       new:
         title: Demande de facture
         description: Veuillez remplir le formulaire pour faire votre demande de facture
+        company_or_individual:
+          title: "Etes vous un particulier ou une entreprise ?"
         invoice_informations:
           title: "Informations de facturation"
           description: "Veuillez remplir les informations de facturation"
@@ -1699,14 +1706,15 @@ fr:
         actions:
           create_invoice: "Créer une facture"
       show:
-        subtitle: "Voici votre facture. Vous pouvez la télécharger en cliquant sur le bouton ci-dessous."
+        title:
+          generating: Votre facture est en cours de génération
+          generated: Votre facture est prête ! 
+        subtitle:
+          generating: Veuillez patienter, votre facture est en cours de génération...
+          generated: "Voici votre facture. Vous pouvez la télécharger en cliquant sur le bouton ci-dessous."
         support_details: En cas de problème avec votre facture, vous pouvez nous contacter via notr
         subtotal: Total (HT)
         total: Total (TTC)
-        title: 
-          open: Facture
-        subtitle:
-          open: Voici votre facture. Vous pouvez la télécharger en cliquant sur le bouton ci-dessous.
         tax_number: Numéro de TVA
         created_at: Emise le
         payment_method:
