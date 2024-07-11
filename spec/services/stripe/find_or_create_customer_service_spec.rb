@@ -5,9 +5,36 @@ require 'rails_helper'
 RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) { create(:user, account:) }
-  let(:organization) { create(:organization, account:) }
+  let(:billing_detail) do
+    create(
+      :billing_detail,
+      account:,
+      company_name: 'Company Name',
+      contact_email: 'contact@email.com',
+      contact_phone: '123456789',
+      line_1: '123 Main Street',
+      line_2: 'Apt 4',
+      city: 'Somewhere',
+      postal_code: '12345',
+      country: 'USA',
+      contact_first_name: 'John',
+      contact_last_name: 'Doe',
+      first_name: 'Rémi',
+      last_name: 'Gérard',
+      email: 'remi@gmail.com',
+      phone: '987654321',
+      billable_kind:
+    )
+  end
+  let(:organization) do
+    org = build(:organization, account:)
+    org.billing_detail = billing_detail
+    org.save
+    org
+  end
   let(:billable) { organization }
-  let(:billing_detail) { create(:billing_detail, billable:, account:) }
+  let(:billable_kind) { 'company' }
+
   let(:stripe_mode) { 'test' }
   let(:stripe_customer) { double('Stripe::Customer', id: 'stripe_customer_id') }
 
@@ -38,7 +65,6 @@ RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
         it 'updates the stripe customer with billing details' do
           expect(Stripe::Customer).to receive(:update).with(
             'existing_customer_id',
-            any_args,
             any_args
           )
           subject.call
@@ -67,7 +93,6 @@ RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
 
       it 'creates a new stripe customer' do
         expect(Stripe::Customer).to receive(:create).with(
-          any_args,
           any_args
         )
         subject.call

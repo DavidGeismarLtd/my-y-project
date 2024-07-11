@@ -25,7 +25,7 @@ RSpec.describe Yunoo::CreateInvoiceService, type: :service do
 
   describe '#call' do
     it 'creates a PDF file and attaches it to the invoice' do
-      expect(PdfCreationService).to receive(:call).with(invoice.number, 'invoices/show',
+      expect(PdfCreationService).to receive(:call).with(invoice.number, 'invoices/yunoo_invoice',
                                                         invoice:).and_return(local_file)
       expect(File).to receive(:open).with(local_file)
       expect(invoice.pdf_record).to receive(:attach).with(

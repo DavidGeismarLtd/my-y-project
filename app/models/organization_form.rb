@@ -38,7 +38,6 @@ class OrganizationForm
     # RESET_ERROR
     ActiveRecord::Base.transaction do
       create_organization
-      create_organization_billing_detail
       create_organization_owner
     end
     errors.empty?
@@ -61,13 +60,6 @@ class OrganizationForm
 
   def create_organization
     organization.save!
-  end
-
-  def create_organization_billing_detail
-    BillingDetail.create!(
-      organization:,
-      email: organization_owner.email
-    )
   end
 
   def organization

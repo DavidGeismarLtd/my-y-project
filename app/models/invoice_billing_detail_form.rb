@@ -35,6 +35,7 @@ class InvoiceBillingDetailForm
   def save_invoice!
     @invoice = Invoice.new(invoice_params)
     @invoice.user = current_user
+    @invoice.account = global_config.account
     @invoice.billable = current_billable
     @invoice.from_company_name = global_config.billing_details_company_name
     @invoice.from_company_number = global_config.billing_details_company_number
@@ -52,6 +53,8 @@ class InvoiceBillingDetailForm
 
   def save_billing_details!
     @billing_detail = @invoice.billable.billing_detail || @invoice.billable.build_billing_detail
+    @billing_detail.billable = @invoice.billable
+    @billing_detail.account = @invoice.account
     @billing_detail.company_name = @invoice.to_company_name
     @billing_detail.tax_number = @invoice.to_tax_number
     @billing_detail.email = @invoice.to_email

@@ -87,7 +87,7 @@ RSpec.describe Quote, type: :model do
     # end
 
     it 'updates an existing billing detail' do
-      existing_detail = create(:billing_detail, account:)
+      existing_detail = create(:billing_detail, account:, billable: user)
       new_attributes = attributes_for(:billing_detail)
       quote.update_billing_detail(new_attributes)
       expect(billable.reload.billing_detail.attributes).to include(new_attributes.stringify_keys)

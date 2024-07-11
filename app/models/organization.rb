@@ -98,7 +98,8 @@ class Organization < ApplicationRecord
   def set_billing_detail
     return if billing_detail.present?
 
-    create_billing_detail(
+    BillingDetail.create(
+      billable: self,
       account:,
       name:,
       company_name: name,

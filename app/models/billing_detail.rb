@@ -37,7 +37,7 @@
 #
 class BillingDetail < ApplicationRecord
   include Tenantable
-  belongs_to :billable, polymorphic: true
+  belongs_to :billable, polymorphic: true, optional: true
   # validations
   validates :line_1, :city, :country, :email, :postal_code,
             presence: true, on: :update
