@@ -130,7 +130,6 @@ FactoryBot.define do
         }
       }
     end
-    stripe_invoicing { false }
     stripe_account_link { 'premium' }
 
     trait :rise_up_access_token_details do

@@ -2,6 +2,6 @@
 
 class BillingDetailPolicy < AdministrationOnlyUpdatablePolicy
   def index?
-    !user.account.stripe_invoicing
+    false
   end
 end

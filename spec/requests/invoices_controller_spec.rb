@@ -9,7 +9,8 @@ RSpec.describe 'Invoices', type: :request do
   let(:organization) { create(:organization, account:) } # Assuming the organization belongs to the account
   let(:billable) { organization } # or user, depending on the context
   let(:invoice) { create(:invoice, user:, account:, billable:) }
-  let(:invoice_params) do
+  let!(:product) { create(:product, account:) }
+  let(:valid_invoice_params) do
     {
       to_full_name: 'John Doe',
       to_email: 'john@example.com',
@@ -24,10 +25,17 @@ RSpec.describe 'Invoices', type: :request do
       to_contact_first_name: 'John',
       to_contact_last_name: 'Doe',
       to_contact_email: 'contact@example.com',
-      billable_kind: 'organization',
-      is_company: true,
+      billable_kind: 'company',
       invoice_items_attributes: [
-        { product_id: 1, quantity: 2 }
+        { product_id: product.id, quantity: 2 }
+      ]
+    }
+  end
+
+  let(:invalid_invoice_params) do
+    {
+      invoice_items_attributes: [
+        { product_id: product.id, quantity: 2 }
       ]
     }
   end
@@ -49,7 +57,7 @@ RSpec.describe 'Invoices', type: :request do
     context 'with valid parameters' do
       it 'creates a new invoice' do
         expect do
-          post invoices_path('fr'), params: { invoice_billing_detail_form: invoice_params }
+          post invoices_path('fr'), params: { invoice_billing_detail_form: valid_invoice_params }
         end.to change(Invoice, :count).by(1)
 
         expect(response).to redirect_to(invoice_path(Invoice.last))
@@ -59,9 +67,7 @@ RSpec.describe 'Invoices', type: :request do
 
     context 'with invalid parameters' do
       it 'does not create a new invoice' do
-        allow_any_instance_of(InvoiceBillingDetailForm).to receive(:save).and_return(false)
-
-        post invoices_path('fr'), params: { invoice_billing_detail_form: invoice_params }
+        post invoices_path('fr'), params: { invoice_billing_detail_form: invalid_invoice_params }
         expect(response).to redirect_to(new_invoice_path)
         expect(flash[:error]).to be_present
       end
@@ -69,20 +75,15 @@ RSpec.describe 'Invoices', type: :request do
   end
 
   describe 'GET /show' do
-    context 'when account has stripe_invoicing disabled' do
+    context 'when account has yunoo as invoicing service' do
       before do
-        allow(account).to receive(:stripe_invoicing).and_return(false)
+        allow(account).to receive(:invoicing_service_stripe?).and_return(false)
       end
 
       it 'renders the show template' do
         get invoice_path('fr', invoice)
         expect(response).to render_template(:show)
         expect(assigns(:invoice)).to eq(invoice)
-      end
-
-      it 'renders the PDF' do
-        get invoice_path('fr', invoice, format: :pdf)
-        expect(response.headers['Content-Type']).to eq 'application/pdf'
       end
     end
   end

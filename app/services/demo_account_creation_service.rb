@@ -102,7 +102,6 @@ class DemoAccountCreationService < AccountCreationService
       test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
       live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
       google_map_api_key: ENV.fetch('DEMO_GOOGLE_MAP_API_KEY', nil),
-      stripe_invoicing: true,
       stripe_account: { id: stripe_account_id },
       show_filters_on_homepage: true,
       activate_authors_module: true,

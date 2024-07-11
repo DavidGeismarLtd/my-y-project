@@ -1,114 +1,135 @@
+# spec/services/stripe/find_or_create_customer_service_spec.rb
+
 require 'rails_helper'
 
-RSpec.describe Stripe::FindOrCreateCustomerService do
-  describe '.call' do
-    let(:account) do
-      create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
-    end
-    let(:stripe_test_customer_id) { nil }
-    let(:stripe_live_customer_id) { nil }
-    let(:billable) do
-      create(
-        :user,
-        account:,
-        email: 'remigaillard@gmail.com',
-        last_name: 'Gaillard',
-        first_name: 'Remi',
-        stripe_test_customer_id:,
-        stripe_live_customer_id:
-      )
-    end
-    let(:subject) do
-      Stripe::FindOrCreateCustomerService.call(
-        billable:,
-        stripe_mode:
-      )
-    end
+RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+  let(:user) { create(:user, account:) }
+  let(:organization) { create(:organization, account:) }
+  let(:billable) { organization }
+  let(:billing_detail) { create(:billing_detail, billable:, account:) }
+  let(:stripe_mode) { 'test' }
+  let(:stripe_customer) { double('Stripe::Customer', id: 'stripe_customer_id') }
 
-    before do
-      allow(Stripe::Customer).to receive(:create).and_return(OpenStruct.new(id: 'some-customer-stripe-id'))
+  subject { described_class.new(billable:, stripe_mode:) }
+
+  before do
+    allow(Stripe::Customer).to receive(:create).and_return(stripe_customer)
+    allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
+    allow(Stripe::Customer).to receive(:update).and_return(stripe_customer)
+  end
+
+  describe '#initialize' do
+    it 'initializes with given parameters' do
+      expect(subject.billable).to eq(billable)
+      expect(subject.account).to eq(account)
+      expect(subject.stripe_mode).to eq(stripe_mode)
+      expect(subject.billing_detail).to eq(billing_detail)
     end
+  end
 
-    context 'does not have a stripe id' do
-      context 'in test mode' do
-        let(:stripe_mode) { 'test' }
-        it 'creates the customer on stripe test mode' do
-          expect(Stripe::Customer).to receive(:create).with({
-                                                              email: 'remigaillard@gmail.com',
-                                                              name: 'Remi Gaillard',
-                                                              preferred_locales: [account.default_language_code],
-                                                              address: { city: nil, country: nil, line1: nil,
-                                                                         line2: nil, postal_code: nil }
-                                                            },
-                                                            {
-                                                              api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY',
-                                                                                 nil),
-                                                              stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
-                                                            })
-          subject
-        end
-        it 'updates the billable stripe_test_customer_id' do
-          expect { subject }.to change(billable, :stripe_test_customer_id).from(nil).to('some-customer-stripe-id')
-        end
-      end
-
-      context 'in live mode' do
-        let(:stripe_mode) { 'live' }
-        it 'creates the customer on stripe live mode' do
-          expect(Stripe::Customer).to receive(:create).with({
-                                                              email: 'remigaillard@gmail.com',
-                                                              name: 'Remi Gaillard',
-                                                              preferred_locales: [account.default_language_code],
-                                                              address: { city: nil, country: nil, line1: nil,
-                                                                         line2: nil, postal_code: nil }
-                                                            },
-                                                            {
-                                                              api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
-                                                              stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
-                                                            })
-          subject
-        end
-        it 'updates the billable stripe_live_customer_id' do
-          expect { subject }.to change(billable, :stripe_live_customer_id).from(nil).to('some-customer-stripe-id')
-        end
-      end
-    end
-
-    context 'when billable does have a stripe_id' do
-      context 'in test mode' do
-        let(:stripe_test_customer_id) { 'some-test-stripe-id' }
-        let(:stripe_mode) { 'test' }
-        before do
-          allow(Stripe::Customer).to receive(:retrieve).and_return(OpenStruct.new(id: stripe_test_customer_id))
-        end
-        it 'finds the customer on stripe' do
-          expect(Stripe::Customer).to receive(:retrieve).with(
-            'some-test-stripe-id',
-            {
-              api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
-              stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
-            }
-          )
-          subject
-        end
-      end
-    end
-
-    context 'in live mode' do
-      let(:stripe_live_customer_id) { 'some-live-stripe-id' }
-      let(:stripe_mode) { 'live' }
+  describe '#call' do
+    context 'when billable has an existing stripe customer id' do
       before do
-        allow(Stripe::Customer).to receive(:retrieve).and_return(OpenStruct.new(id: stripe_live_customer_id))
+        allow(billable).to receive("stripe_#{stripe_mode}_customer_id").and_return('existing_customer_id')
       end
-      it 'finds the customer on stripe' do
-        expect(Stripe::Customer).to receive(:retrieve).with(
-          'some-live-stripe-id',
-          {
-            api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
-            stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
+
+      context 'when billing details are present' do
+        it 'updates the stripe customer with billing details' do
+          expect(Stripe::Customer).to receive(:update).with(
+            'existing_customer_id',
+            any_args,
+            any_args
+          )
+          subject.call
+        end
+      end
+
+      context 'when billing details are not present' do
+        before do
+          allow(subject).to receive(:billing_detail).and_return(nil)
+        end
+
+        it 'retrieves the stripe customer' do
+          expect(Stripe::Customer).to receive(:retrieve).with(
+            'existing_customer_id',
+            any_args
+          )
+          subject.call
+        end
+      end
+    end
+
+    context 'when billable does not have an existing stripe customer id' do
+      before do
+        allow(billable).to receive("stripe_#{stripe_mode}_customer_id").and_return(nil)
+      end
+
+      it 'creates a new stripe customer' do
+        expect(Stripe::Customer).to receive(:create).with(
+          any_args,
+          any_args
+        )
+        subject.call
+      end
+    end
+
+    it 'updates the billable with the stripe customer id' do
+      subject.call
+      expect(billable.reload.send("stripe_#{stripe_mode}_customer_id")).to eq('stripe_customer_id')
+    end
+  end
+
+  describe '#stripe_customer_params' do
+    context 'when billing detail is a company' do
+      before do
+        allow(billing_detail).to receive(:billable_kind_company?).and_return(true)
+      end
+
+      it 'returns the correct stripe customer parameters with custom fields' do
+        params = subject.send(:stripe_customer_params)
+        expect(params).to include(
+          email: billing_detail.contact_email,
+          name: billing_detail.company_name,
+          phone: billing_detail.contact_phone,
+          preferred_locales: [account.default_language_code],
+          address: {
+            line1: billing_detail.line_1,
+            line2: billing_detail.line_2,
+            city: billing_detail.city,
+            postal_code: billing_detail.postal_code,
+            country: billing_detail.country
+          },
+          custom_fields: [
+            { name: 'Contact full name', value: billing_detail.contact_full_name },
+            { name: 'Company Number', value: billing_detail.company_number },
+            { name: 'Tax Number', value: billing_detail.tax_number }
+          ]
+        )
+      end
+    end
+
+    context 'when billing detail is not a company' do
+      before do
+        allow(billing_detail).to receive(:billable_kind_company?).and_return(false)
+      end
+
+      it 'returns the correct stripe customer parameters without custom fields' do
+        params = subject.send(:stripe_customer_params)
+        expect(params).to include(
+          email: billing_detail.email,
+          name: "#{billing_detail.first_name} #{billing_detail.last_name}",
+          phone: billing_detail.phone,
+          preferred_locales: [account.default_language_code],
+          address: {
+            line1: billing_detail.line_1,
+            line2: billing_detail.line_2,
+            city: billing_detail.city,
+            postal_code: billing_detail.postal_code,
+            country: billing_detail.country
           }
         )
-        subject
+        expect(params).not_to have_key(:custom_fields)
       end
     end
   end

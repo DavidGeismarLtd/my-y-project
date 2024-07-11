@@ -59,6 +59,7 @@ class User < ApplicationRecord
   has_many :user_roles, dependent: :destroy
   has_many :roles, through: :user_roles
 
+  has_one :billing_detail, dependent: :destroy, as: :billable
   # devise
   devise(
     :invitable, :database_authenticatable, :registerable,

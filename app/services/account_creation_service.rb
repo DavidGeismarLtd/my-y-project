@@ -105,7 +105,6 @@ class AccountCreationService < ApplicationService
     @account.create_global_config!(
       stripe_account:,
       stripe_account_link: with_stripe_account ? stripe_account_link : nil,
-      stripe_invoicing: with_stripe_account ? true : false,
       enable_search: true,
       show_filters_on_homepage: true,
       active_checkout_types_filter: true,

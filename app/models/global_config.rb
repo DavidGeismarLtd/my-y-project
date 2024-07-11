@@ -44,7 +44,6 @@
 #  show_filters_on_homepage                    :boolean          default(FALSE), not null
 #  stripe_account                              :jsonb            not null
 #  stripe_account_link                         :jsonb
-#  stripe_invoicing                            :boolean          default(FALSE), not null
 #  stripe_tax                                  :boolean          default(FALSE), not null
 #  subscription_grace_period_in_days           :integer          default(0)
 #  support_email                               :string

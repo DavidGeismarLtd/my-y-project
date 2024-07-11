@@ -14,7 +14,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
   end
 
   context 'with stripe invoicing' do
-    let(:stripe_invoicing) { true }
+    let(:invoicing_service) { 'stripe' }
     it 'calls Stripe::Checkout::Session#create stripe invoicing enabled' do
       expect(Stripe::Checkout::Session).to receive(:create) do |args|
         expect(args[:invoice_creation]).to eq({ enabled: true })

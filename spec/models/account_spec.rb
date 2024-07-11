@@ -11,6 +11,7 @@
 #  email                                              :string
 #  end_free_trial_date                                :date
 #  human_name                                         :string
+#  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
 #  llm_provider                                       :string
 #  lms_type                                           :string

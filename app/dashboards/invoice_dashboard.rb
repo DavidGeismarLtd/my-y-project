@@ -17,9 +17,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
     organization_credits: Field::HasMany,
     registrations: Field::HasMany,
     quote: Field::BelongsTo,
-    hosted_invoice_url: Field::String.with_options(
-      hide_attribute_if: ->(invoice) { !invoice.account.stripe_invoicing }
-    )
+    hosted_invoice_url: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES

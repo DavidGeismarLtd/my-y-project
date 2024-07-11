@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe InvoiceCreationService do
+RSpec.describe Yunoo::CreateInvoiceFromPaymentTransactionService do
   describe '.call' do
     let(:account) do
       create(
@@ -180,7 +180,7 @@ RSpec.describe InvoiceCreationService do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(Stripe::Checkout::Session).to receive(:list_line_items).and_return(line_items)
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
-      InvoiceCreationService.call(
+      Yunoo::CreateInvoiceFromPaymentTransactionService.call(
         payment_transaction.id
       )
     end

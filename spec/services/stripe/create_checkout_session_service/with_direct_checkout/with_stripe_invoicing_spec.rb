@@ -4,7 +4,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
   let(:checkout_type) { 'direct' }
   let(:acquisition_mode) { 'payment' }
   let(:price_recurring_interval) { nil }
-  let(:stripe_invoicing) { true }
+  let(:invoicing_service) { 'stripe' }
   context 'with stripe invoicing' do
     it 'calls Stripe::Checkout::Session#create stripe invoicing enabled' do
       expect(Stripe::Checkout::Session).to receive(:create) do |args|

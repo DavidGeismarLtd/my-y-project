@@ -159,7 +159,7 @@ module Stripe
     end
 
     def stripe_invoicing_enabled?
-      account.stripe_invoicing && acquisition_mode == 'payment'
+      account.invoicing_service_stripe? && acquisition_mode == 'payment'
     end
 
     def stripe_invoicing_params

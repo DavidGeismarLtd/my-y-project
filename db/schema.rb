@@ -308,6 +308,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.index ["product_id"], name: "index_categories_products_on_product_id"
   end
 
+  create_table "contact_form_submissions", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email"
+    t.string "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "currencies", force: :cascade do |t|
     t.string "code", null: false
     t.string "name", null: false
@@ -1488,6 +1497,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
 
+  create_table "trainers", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "headline"
+    t.text "bio"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "training_budget_transactions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "organization_id", null: false
@@ -1497,6 +1515,19 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
+  end
+
+  create_table "trainings", force: :cascade do |t|
+    t.string "title"
+    t.string "headline"
+    t.text "description"
+    t.integer "price_in_cents"
+    t.integer "duration_in_hours"
+    t.bigint "trainer_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "featured"
+    t.index ["trainer_id"], name: "index_trainings_on_trainer_id"
   end
 
   create_table "user_roles", force: :cascade do |t|
@@ -1744,6 +1775,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "tickets", "users"
   add_foreign_key "training_budget_transactions", "accounts"
   add_foreign_key "training_budget_transactions", "payment_transactions"
+  add_foreign_key "trainings", "trainers"
   add_foreign_key "user_roles", "roles"
   add_foreign_key "user_roles", "users"
   add_foreign_key "yunoo_courses", "accounts"

@@ -81,8 +81,8 @@
     <!-- Logo -->
     <!-- Title -->
     <div class="text-center">
-      <% if @invoice.account.app_style&.app_logo&.attached? %>
-        <%= wicked_pdf_image_tag(cl_image_path(@invoice.account.app_style.app_logo.key, secure: true), style: "width: 120px") %>
+      <% if invoice.account.app_style&.app_logo&.attached? %>
+        <%= wicked_pdf_image_tag(cl_image_path(invoice.account.app_style.app_logo.key, secure: true), style: "width: 120px") %>
       <% end %>
     </div>
   </div>
@@ -92,49 +92,49 @@
   <tbody class="company">
   <tr class="company">
     <td class="company">
-      <h4><%= @invoice.from_company_name%></h4>
+      <h4><%= invoice.from_company_name%></h4>
     </td>
     <td class="company">
-      <h4 class="text-right"><%= @invoice.to_full_name %></h4>
+      <h4 class="text-right"><%= invoice.to_full_name %></h4>
     </td>
   </tr>
   <tr class="company">
     <td class="company">
-      <p><%= @invoice.from_company_number %></p>
+      <p><%= invoice.from_company_number %></p>
     </td>
-    <% if @invoice.to_tax_number.present? %>
+    <% if invoice.to_tax_number.present? %>
       <td class="company">
-        <p class="text-right"><%= I18n.t('views.invoices.show.tax_number')  %> : <%= @invoice.to_tax_number %></p>
+        <p class="text-right"><%= I18n.t('views.invoices.show.tax_number')  %> : <%= invoice.to_tax_number %></p>
       </td>
     <% end %>
   </tr>
   <tr class="company">
     <td class="company">
-      <p><%= I18n.t('views.invoices.show.tax_number')  %>: <%= @invoice.from_tax_number %></p>
+      <p><%= I18n.t('views.invoices.show.tax_number')  %>: <%= invoice.from_tax_number %></p>
     </td>
     <td class="company">
-      <p class="text-right"><%= @invoice.to_line_1_2 %></p>
-    </td>
-  </tr>
-  <tr class="company">
-    <td class="company">
-      <p><%= @invoice.from_address %></p>
-    </td>
-    <td class="company">
-      <p class="text-right"><%= @invoice.to_city %></p>
+      <p class="text-right"><%= invoice.to_line_1_2 %></p>
     </td>
   </tr>
   <tr class="company">
     <td class="company">
-      <p><%= @invoice.from_country %></p>
+      <p><%= invoice.from_address %></p>
     </td>
     <td class="company">
-      <p class="text-right"><%= @invoice.to_country %></p>
+      <p class="text-right"><%= invoice.to_city %></p>
     </td>
   </tr>
   <tr class="company">
     <td class="company">
-      <p><%= I18n.t('views.invoices.show.title') %> <%= @invoice.number %></p>
+      <p><%= invoice.from_country %></p>
+    </td>
+    <td class="company">
+      <p class="text-right"><%= invoice.to_country %></p>
+    </td>
+  </tr>
+  <tr class="company">
+    <td class="company">
+      <p><%= I18n.t('views.invoices.show.title') %> <%= invoice.number %></p>
     </td>
     <td class="company">
     </td>
@@ -152,7 +152,7 @@
     </tr>
     </thead>
     <tbody>
-    <% @invoice.invoice_items.each do |invoice_item| %>
+    <% invoice.invoice_items.each do |invoice_item| %>
       <tr class="text-center">
         <td><%= invoice_item.description %></td>
         <td><%= invoice_item.quantity %></td>
@@ -166,7 +166,7 @@
 <div class="mb-50px" style="position: relative;">
   <!-- Informations -->
   <div style="position: absolute; bottom: 0; width: 45%">
-    <p style="margin: 0; padding: 0; overflow: hidden;"><%# @invoice.description %></p>
+    <p style="margin: 0; padding: 0; overflow: hidden;"><%# invoice.description %></p>
   </div>
   <!-- Total Price table -->
   <div style="margin-left:50%">
@@ -174,19 +174,19 @@
       <tbody>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.total_without_tax') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(@invoice.total_without_tax) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_without_tax) %></td>
       </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.total_discount') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(@invoice.total_discount) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_discount) %></td>
       </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.total_tax') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(@invoice.total_tax) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_tax) %></td>
       </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.total_with_tax') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(@invoice.total_with_tax) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_with_tax) %></td>
       </tr>
 
       </tbody>
@@ -195,8 +195,8 @@
 </div>
 <div class="mb-50px">
   <p><strong><%= I18n.t('views.invoices.show.created_at') %></strong>
-    <% if @invoice.created_at.present? %>
-      <%= l @invoice.created_at, format: :long %>
+    <% if invoice.created_at.present? %>
+      <%= l invoice.created_at, format: :long %>
     <% end %>
   </p>
 </div>

@@ -5,6 +5,8 @@
 # Table name: billing_details
 #
 #  id                          :bigint           not null, primary key
+#  billable_kind               :string           default("individual")
+#  billable_type               :string
 #  city                        :string
 #  company_name                :string
 #  company_number              :string
@@ -22,25 +24,20 @@
 #  created_at                  :datetime         not null
 #  updated_at                  :datetime         not null
 #  account_id                  :bigint           not null
-#  organization_id             :bigint
-#  user_id                     :bigint
+#  billable_id                 :bigint
 #
 # Indexes
 #
-#  index_billing_details_on_account_id       (account_id)
-#  index_billing_details_on_organization_id  (organization_id)
-#  index_billing_details_on_user_id          (user_id)
+#  index_billing_details_on_account_id  (account_id)
+#  index_billing_details_on_billable    (billable_type,billable_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (organization_id => organizations.id)
-#  fk_rails_...  (user_id => users.id)
 #
 class BillingDetail < ApplicationRecord
   include Tenantable
-  belongs_to :organization, optional: true
-  belongs_to :user, optional: true
+  belongs_to :billable, polymorphic: true
   # validations
   validates :line_1, :city, :country, :email, :postal_code,
             presence: true, on: :update

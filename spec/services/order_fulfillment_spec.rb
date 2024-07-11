@@ -25,7 +25,7 @@ RSpec.describe OrderFulfillment do
     before do
       allow(account).to receive(:yunoo_invoicing_active?).and_return(yunoo_invoicing_active)
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-      allow(InvoiceCreationJob).to receive(:perform_later).and_return(nil)
+      allow(::Yunoo::CreateInvoiceFromPaymentTransactionJob).to receive(:perform_later).and_return(nil)
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
     end
 
@@ -33,16 +33,16 @@ RSpec.describe OrderFulfillment do
 
     context 'Automatic invoicing is not activated' do
       let(:yunoo_invoicing_active) { false }
-      it 'should not call InvoiceCreationJob' do
-        expect(InvoiceCreationJob).not_to receive(:perform_later)
+      it 'should not call ::Yunoo::CreateInvoiceFromPaymentTransactionJob' do
+        expect(::Yunoo::CreateInvoiceFromPaymentTransactionJob).not_to receive(:perform_later)
         subject
       end
     end
 
     context 'Automatic invoicing is activated' do
       let(:yunoo_invoicing_active) { true }
-      it 'should call InvoiceCreationJob' do
-        expect(InvoiceCreationJob).to receive(:perform_later).with(payment_transaction.id)
+      it 'should call ::Yunoo::CreateInvoiceFromPaymentTransactionJob' do
+        expect(::Yunoo::CreateInvoiceFromPaymentTransactionJob).to receive(:perform_later).with(payment_transaction.id)
         subject
       end
     end

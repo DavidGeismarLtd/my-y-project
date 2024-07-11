@@ -65,6 +65,7 @@ class Organization < ApplicationRecord
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :training_budget_transactions
+  has_one :billing_detail, dependent: :destroy, as: :billable
   belongs_to :catalog
   accepts_nested_attributes_for :organization_owner
   enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode

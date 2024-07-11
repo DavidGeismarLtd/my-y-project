@@ -44,6 +44,12 @@ FactoryBot.define do
       type { 'Customer' }
     end
 
+    trait :with_billing_detail do |_user|
+      after(:create) do |user|
+        create(:billing_detail, billable: user, account: user.account)
+      end
+    end
+
     # Traits for registrations with specific learning items
     trait :with_yunoo_path_registrations do
       registrations { build_list :registration, 3, :with_yunoo_path }

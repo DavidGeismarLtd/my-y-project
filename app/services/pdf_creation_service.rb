@@ -1,30 +1,23 @@
 class PdfCreationService < ApplicationService
-  attr_accessor :file, :template_path
+  attr_accessor :filename, :template_path, :locals, :controller
 
-  def initialize(file, template_path)
-    self.file = file
+  def initialize(filename, template_path, locals, controller = ActionController::Base.new)
+    self.filename = filename
     self.template_path = template_path
+    self.locals = locals
+    self.controller = controller
     super()
   end
 
   def call
     save_file_locally
-    attach_pdf_to_file
+    tmp_local_path
   end
 
   protected
 
   def pdf
-    @pdf ||= ActionController::Base.new.render_to_string(
-      file_params
-    )
-  end
-
-  def attach_pdf_to_file
-    file.pdf_record.attach(
-      io: File.open(tmp_local_path),
-      filename: "#{file.number}.pdf"
-    )
+    @pdf ||= controller.render_to_string(file_params)
   end
 
   def save_file_locally
@@ -34,12 +27,12 @@ class PdfCreationService < ApplicationService
   end
 
   def tmp_local_path
-    "/tmp/file-#{file.number}.pdf"
+    "/tmp/file-#{filename}.pdf"
   end
 
   def file_params
     {
-      pdf: "File No. #{file.number}",
+      pdf: filename,
       page_size: 'A4',
       template: template_path,
       layout: 'layouts/pdf',
@@ -49,9 +42,7 @@ class PdfCreationService < ApplicationService
       encoding: 'utf8',
       zoom: 1,
       dpi: 75,
-      locals: {
-        file:
-      }
+      locals:
     }
   end
 end

@@ -100,10 +100,7 @@ namespace :invoices do
           puts "invoice #{invoice.id} item #{item.id} was successfully updated"
         end
         puts "inpecting pt #{pt.id}"
-        PdfCreationService.call(
-          invoice.reload,
-          'invoices/show.html.erb'
-        )
+        Yunoo::CreateInvoiceService.call(invoice)
         @successfull_pts.push(pt.id)
       end
       puts '--------------------------------------'

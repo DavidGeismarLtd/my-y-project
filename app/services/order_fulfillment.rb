@@ -103,7 +103,7 @@ class OrderFulfillment < ApplicationService
   end
 
   def create_invoice!
-    InvoiceCreationJob.perform_later(
+    ::Yunoo::CreateInvoiceFromPaymentTransactionJob.perform_later(
       payment_transaction.id
     )
   end
