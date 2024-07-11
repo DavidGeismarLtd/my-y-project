@@ -38,7 +38,7 @@ class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
-  after_create :set_billing_detail
+  include BillableSupport
   before_validation do
     set_catalog if catalog_id.nil?
   end
