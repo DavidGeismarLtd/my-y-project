@@ -42,6 +42,16 @@ class BillingDetail < ApplicationRecord
   validates :line_1, :city, :country, :email, :postal_code,
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
+  validates :line_1, :city, :country, :postal_code, presence: true
+
+  # Conditional validations
+  with_options if: -> { billable_kind_individual? } do
+    validates :first_name, :last_name, :email, :phone, presence: true
+  end
+
+  with_options if: -> { billable_kind_company? } do
+    validates :company_name, :contact_email, :contact_first_name, :contact_last_name, :contact_phone, presence: true
+  end
 
   enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
 

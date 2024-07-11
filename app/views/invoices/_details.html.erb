@@ -21,6 +21,11 @@
   <% if invoice.account.invoicing_service_stripe? %>
     <div class="flex items-center justify-center mt-4">
       <%= link_to I18n.t('views.users.show.pay_invoice'), invoice.hosted_invoice_url, class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" %>
+      or you can pay by wire transfer to the following bank account: <%= invoice.account.bank_details %>
+    </div>
+  <% else %>
+    <div class="flex items-center justify-center mt-4">
+      you can pay by wire transfer to the following bank account: <%= invoice.account.bank_details %>
     </div>
   <% end %>
 <% end %>

@@ -19,8 +19,7 @@ class InvoicesController < ApplicationController
       flash[:success] = I18n.t('flash.invoices.create.success')
       redirect_to invoice_path(@invoice_billing_detail_form.invoice.id), status: :see_other
     else
-      flash[:error] = @invoice_billing_detail_form.errors.full_messages.join(', ')
-      redirect_to new_invoice_path
+      render :new
     end
   end
 

@@ -13,6 +13,8 @@
 #  active_languages_filter                     :boolean          default(FALSE), not null
 #  active_skills_filter                        :boolean          default(FALSE), not null
 #  backoffice_language                         :string           default("fr")
+#  bank_account_name                           :string
+#  bic                                         :string
 #  billing_details_city                        :string
 #  billing_details_company_name                :string
 #  billing_details_company_number              :string
@@ -29,6 +31,7 @@
 #  enable_search                               :boolean          default(FALSE), not null
 #  enable_sign_ups                             :boolean          default(TRUE), not null
 #  google_map_api_key_ciphertext               :text
+#  iban                                        :string
 #  live_stripe_account_api_key_ciphertext      :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
@@ -115,6 +118,10 @@ class GlobalConfig < ApplicationRecord
 
   def account_subdomain
     account.subdomain
+  end
+
+  def bank_details
+    "#{iban} - #{bic} - #{bank_account_name}"
   end
 
   def account_owner

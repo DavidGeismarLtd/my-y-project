@@ -29,6 +29,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     billing_details_send_invoice_after_checkout: Field::Boolean,
     billing_details_tax_number: Field::String,
     billing_details_zip_code: Field::String,
+    iban: Field::String,
+    bic: Field::String,
+    bank_account_name: Field::String,
     three_sixty_learning_api_key: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
@@ -154,6 +157,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_google_login
     active_facebook_login
     stripe_tax
+    iban
+    bic
+    bank_account_name
     favicon
   ].freeze
 
@@ -205,6 +211,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_google_login
     active_facebook_login
     stripe_tax
+    iban
+    bic
+    bank_account_name
     favicon
   ].freeze
 
