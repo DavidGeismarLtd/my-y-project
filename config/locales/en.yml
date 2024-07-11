@@ -1502,6 +1502,7 @@ en:
         actions:
           create_invoice: "Create Invoice"
       show:
+        support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
         subtotal: Total (HT)
         title:
           generating: Please wait, your invoice is being generated...
@@ -1509,6 +1510,7 @@ en:
         subtitle:
           generating: "Please wait while we generate your invoice."
           generated: "You can download your invoice by clicking on the button below. You will also receive it by email."
+      yunoo_invoice:
         created_at: Created on
         tax_number: VAT number
         payment_method:
@@ -1516,7 +1518,7 @@ en:
           card: Card
         header:
           item:
-            designation: Désignation
+            designation: Designation
             quantity: Quantity
             total_with_tax: Total (including tax)
             total_without_tax: Total (excluding tax)

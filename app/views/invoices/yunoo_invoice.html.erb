@@ -104,13 +104,13 @@
     </td>
     <% if invoice.to_tax_number.present? %>
       <td class="company">
-        <p class="text-right"><%= I18n.t('views.invoices.show.tax_number')  %> : <%= invoice.to_tax_number %></p>
+        <p class="text-right"><%= I18n.t('views.invoices.yunoo_invoice.tax_number')  %> : <%= invoice.to_tax_number %></p>
       </td>
     <% end %>
   </tr>
   <tr class="company">
     <td class="company">
-      <p><%= I18n.t('views.invoices.show.tax_number')  %>: <%= invoice.from_tax_number %></p>
+      <p><%= I18n.t('views.invoices.yunoo_invoice.tax_number')  %>: <%= invoice.from_tax_number %></p>
     </td>
     <td class="company">
       <p class="text-right"><%= invoice.to_line_1_2 %></p>
@@ -134,7 +134,7 @@
   </tr>
   <tr class="company">
     <td class="company">
-      <p><%= I18n.t('views.invoices.show.title') %> <%= invoice.number %></p>
+      <p><%= I18n.t('views.invoices.yunoo_invoice.title') %> <%= invoice.number %></p>
     </td>
     <td class="company">
     </td>
@@ -146,9 +146,9 @@
   <table class="table">
     <thead>
     <tr>
-      <th><%= I18n.t('views.invoices.show.header.item.designation') %></th>
-      <th><%= I18n.t('views.invoices.show.header.item.quantity') %></th>
-      <th><%= I18n.t('views.invoices.show.header.item.total_without_tax') %></th>
+      <th><%= I18n.t('views.invoices.yunoo_invoice.header.item.designation') %></th>
+      <th><%= I18n.t('views.invoices.yunoo_invoice.header.item.quantity') %></th>
+      <th><%= I18n.t('views.invoices.yunoo_invoice.header.item.total_without_tax') %></th>
     </tr>
     </thead>
     <tbody>
@@ -173,19 +173,19 @@
     <table class="table">
       <tbody>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.total_without_tax') %></th>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_without_tax') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(invoice.total_without_tax) %></td>
       </tr>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.total_discount') %></th>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_discount') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(invoice.total_discount) %></td>
       </tr>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.total_tax') %></th>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_tax') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(invoice.total_tax) %></td>
       </tr>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.total_with_tax') %></th>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_with_tax') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(invoice.total_with_tax) %></td>
       </tr>
 
@@ -194,7 +194,7 @@
   </div>
 </div>
 <div class="mb-50px">
-  <p><strong><%= I18n.t('views.invoices.show.created_at') %></strong>
+  <p><strong><%= I18n.t('views.invoices.yunoo_invoice.created_at') %></strong>
     <% if invoice.created_at.present? %>
       <%= l invoice.created_at, format: :long %>
     <% end %>
