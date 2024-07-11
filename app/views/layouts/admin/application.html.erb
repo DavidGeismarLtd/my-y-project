@@ -37,21 +37,22 @@ By default, it renders:
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
 
   </head>
-  <body>
-    <div class="app-container" data-controller='administrate'>
-      <%= render "navigation" -%>
+  <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
+      <body>
+        <div class="app-container" data-controller='administrate'>
+          <%= render "navigation" -%>
 
-      <main class="main-content" role="main">
-        <%= render "flashes" -%>
-        <%# render_tour('onboarding_admin') %>
-        <%= yield %>
-      </main>
-    </div>
+          <main class="main-content" role="main">
+            <%= render "flashes" -%>
+            <%= yield %>
+          </main>
+        </div>
 
-    <div style="display: none; width: 0; height: 0; overflow: hidden; position: absolute">
-      <%= render "icons" %>
-    </div>
-    <%= render "javascript" %>
-    <%= render "shared/zendesk_script" %>
-  </body>
+      <div style="display: none; width: 0; height: 0; overflow: hidden; position: absolute">
+        <%= render "icons" %>
+      </div>
+      <%= render "javascript" %>
+      <%= render "shared/zendesk_script" %>
+    </body>
+  <% end %>
 </html>
