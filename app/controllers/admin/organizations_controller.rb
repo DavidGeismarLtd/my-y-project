@@ -40,7 +40,7 @@ module Admin
     end
 
     def import_collaborators_job
-      @import_collaborators_job ||= current_user.import_jobs.build(
+      @import_collaborators_job ||= current_user.import_jobs.create(
         csv_file: params[:organization][:collaborators_file],
         organization_id: params[:id]
       )
