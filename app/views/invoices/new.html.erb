@@ -10,5 +10,5 @@
       </div>
     </div>
   </div>
-  <%= render "invoices/form", invoice_billing_detail_form: @invoice_billing_detail_form %>
+  <%= render "invoices/form", invoice: @invoice, billable: current_billable, billing_detail: @billing_detail %>
 </div>

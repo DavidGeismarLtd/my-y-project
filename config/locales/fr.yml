@@ -1686,6 +1686,9 @@ fr:
       new:
         title: Demande de facture
         description: Veuillez remplir le formulaire pour faire votre demande de facture
+        finalize_invoice_billing_detail_form:
+          title: "Finaliser la création de votre facture"
+          description: "Cliquez sur le bouton ci-dessous pour finaliser la création de votre facture"
         company_or_individual:
           title: "Etes vous un particulier ou une entreprise ?"
         invoice_informations:

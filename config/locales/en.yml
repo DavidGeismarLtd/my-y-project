@@ -1241,8 +1241,6 @@ en:
         get_back: Back
         title: Create a quote
         description: Please fill out the form below to create a quote
-        company_or_individual:
-          title: "Are you a company or an individual?"
         personal_information:
           title: "Personal Information"
           description: "Please fill out your personal information"
@@ -1484,6 +1482,11 @@ en:
       new:
         title: Create an invoice
         description: Please fill out the form below to create an invoice
+        finalize_invoice_billing_detail_form:
+          title: "Finalize the creation of your invoice"
+          description: "Click the button below to finalize the creation of your invoice"
+        company_or_individual:
+          title: "Are you a company or an individual ?"
         invoice_informations:
           title: "Personal Information"
           description: "Please fill out your personal information"
@@ -1511,6 +1514,7 @@ en:
           generating: "Please wait while we generate your invoice."
           generated: "You can download your invoice by clicking on the button below. You will also receive it by email."
       yunoo_invoice:
+        title: Your invoice
         created_at: Created on
         tax_number: VAT number
         payment_method:

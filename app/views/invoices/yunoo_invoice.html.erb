@@ -95,7 +95,7 @@
       <h4><%= invoice.from_company_name%></h4>
     </td>
     <td class="company">
-      <h4 class="text-right"><%= invoice.to_full_name %></h4>
+      <h4 class="text-right"><%= invoice.addressable_name %></h4>
     </td>
   </tr>
   <tr class="company">
@@ -154,7 +154,7 @@
     <tbody>
     <% invoice.invoice_items.each do |invoice_item| %>
       <tr class="text-center">
-        <td><%= invoice_item.description %></td>
+        <td><%= invoice_item.product.yunoo_title %></td>
         <td><%= invoice_item.quantity %></td>
         <td><%= humanized_money_with_symbol(invoice_item.total_without_tax) %></td>
       </tr>

@@ -100,6 +100,14 @@ class Invoice < ApplicationRecord
   # alias
   alias line_items invoice_items
 
+  def addressable_name
+    if billable_kind_company?
+      to_company_name
+    else
+      "#{to_first_name} #{to_last_name}"
+    end
+  end
+
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"
   end
