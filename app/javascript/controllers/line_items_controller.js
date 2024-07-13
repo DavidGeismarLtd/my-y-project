@@ -30,7 +30,7 @@ export default class extends NestedForm {
       selectedValue = event.target.value;
     } else {
       // Get the value of the currently checked radio button
-      const checkedRadio = this.element.querySelector('input[name="invoice_billing_detail_form[billable_kind]"]:checked');
+      const checkedRadio = this.element.querySelector('input[name="invoice[billable_kind]"]:checked');
       selectedValue = checkedRadio ? checkedRadio.value : null;
     }
     // Show or hide the sections based on the selected value
@@ -45,7 +45,7 @@ export default class extends NestedForm {
 
   initializeBillingInformations(){
     // Get the value of the currently checked radio button
-    const checkedRadio = this.element.querySelector('input[name="invoice_billing_detail_form[billable_kind]"]:checked');
+    const checkedRadio = this.element.querySelector('input[name="invoice[billable_kind]"]:checked');
     const selectedValue = checkedRadio ? checkedRadio.value : null;
     this.toggle({ target: { value: selectedValue } });
   }
