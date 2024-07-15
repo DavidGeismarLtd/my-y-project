@@ -12,8 +12,8 @@ class CatalogDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     name: Field::String,
-    title: TrixTranslatableField,
-    subtitle: TrixTranslatableField,
+    title: Field::Mobility::String,
+    subtitle: Field::Mobility::Text,
     slug: Field::String,
     is_default: Field::Boolean,
     catalogs_products: Field::HasMany,

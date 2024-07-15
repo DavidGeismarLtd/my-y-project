@@ -215,6 +215,7 @@ class ProductDashboard < Administrate::BaseDashboard
     order: Field::Number,
     duration_in_minutes: Field::Number,
     ranking_percentage: Field::Number,
+    catalogs: Field::HasMany,
     # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime.with_options(export: false),
     updated_at: Field::DateTime.with_options(export: false)
@@ -240,6 +241,7 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     id
     slug
+    catalogs
     categories_products
     display_image
     quote_request
@@ -352,6 +354,7 @@ class ProductDashboard < Administrate::BaseDashboard
     duration_in_minutes
     order
     publication_status
+    catalogs
   ].freeze
 
   # COLLECTION_FILTERS
