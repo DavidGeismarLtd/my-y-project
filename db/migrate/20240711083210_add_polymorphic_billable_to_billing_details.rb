@@ -5,9 +5,9 @@ class AddPolymorphicBillableToBillingDetails < ActiveRecord::Migration[7.0]
     BillingDetail.find_each do |billing_detail|
       if billing_detail.organization_id
 
-        billing_detail.update(billable_id: billing_detail.organization_id, billable_type: 'Organization')
+        billing_detail.update_columns(billable_id: billing_detail.organization_id, billable_type: 'Organization')
       elsif billing_detail.user_id
-        billing_detail.update(billable_id: billing_detail.user_id, billable_type: 'User')
+        billing_detail.update_columns(billable_id: billing_detail.user_id, billable_type: 'User')
       end
     end
 

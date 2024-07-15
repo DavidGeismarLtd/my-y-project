@@ -27,6 +27,7 @@ module Stripe
         originator: invoice,
         livemode: stripe_mode == 'live'
       )
+      invoice.reload
       broadcast_invoice(invoice)
       # send_invoice_to_customer
     end

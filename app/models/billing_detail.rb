@@ -38,22 +38,55 @@
 class BillingDetail < ApplicationRecord
   include Tenantable
   belongs_to :billable, polymorphic: true, optional: true
-  # validations
-  validates :line_1, :city, :country, :email, :postal_code,
-            presence: true, on: :update
-  validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
-  validates :line_1, :city, :country, :postal_code, presence: true
 
-  # Conditional validations
-  with_options if: -> { billable_kind_individual? } do
+  # Validations for creation
+  validates :billable, :billable_kind, presence: true
+  validates :company_name, presence: true, if: -> { billable_kind_company? }, on: :create
+  validates :first_name, :last_name, presence: true, if: -> { billable_kind_individual? }, on: :create
+
+  # Validations for update
+  validates :line_1, :city, :country, :postal_code, presence: true, on: :update
+  validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
+
+  with_options if: -> { billable_kind_individual? }, on: :update do
     validates :first_name, :last_name, :email, :phone, presence: true
   end
 
-  with_options if: -> { billable_kind_company? } do
+  with_options if: -> { billable_kind_company? }, on: :update do
     validates :company_name, :contact_email, :contact_first_name, :contact_last_name, :contact_phone, presence: true
   end
 
   enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
+
+  after_update do
+    # if changes to billing details let's update stripe customer
+    update_stripe_customer if should_update_stripe_customer?
+  end
+
+  def should_update_stripe_customer?
+    (account.payment_processor_stripe? &&
+      saved_change_to_line_1?) ||
+      saved_change_to_city? ||
+      saved_change_to_country? ||
+      saved_change_to_postal_code? ||
+      saved_change_to_phone? ||
+      saved_change_to_email? ||
+      saved_change_to_first_name? ||
+      saved_change_to_last_name? ||
+      saved_change_to_company_name? ||
+      saved_change_to_contact_email? ||
+      saved_change_to_contact_first_name? ||
+      saved_change_to_contact_last_name? ||
+      saved_change_to_contact_phone? ||
+      saved_change_to_tax_number? ||
+      saved_change_to_company_number?
+  end
+
+  def update_stripe_customer
+    %w[live test].each do |mode|
+      ::Stripe::FindOrCreateCustomerService.call(billable:, stripe_mode: mode)
+    end
+  end
 
   def entity_name
     if company_name.present?

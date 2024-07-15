@@ -91,7 +91,8 @@ class Customer < User
   def set_billing_detail
     return if billing_detail.present?
 
-    BillingDetail.create(
+    BillingDetail.create!(
+      billable: self,
       account:,
       email:,
       first_name:,

@@ -19,6 +19,12 @@
 #  status                               :string
 #  stripe_data                          :jsonb
 #  to_city                              :string
+#  to_company_name                      :string
+#  to_company_number                    :string
+#  to_contact_email                     :string
+#  to_contact_first_name                :string
+#  to_contact_last_name                 :string
+#  to_contact_phone                     :string
 #  to_country                           :string
 #  to_email                             :string
 #  to_full_name                         :string
@@ -96,7 +102,18 @@ class Invoice < ApplicationRecord
 
   validates :to_country, :to_line_1, :to_city, :to_postal_code, presence: true
 
+  with_options if: -> { billable_kind_individual? } do
+    validates :to_first_name, :to_last_name, :to_email, :to_phone, presence: true
+  end
+
+  with_options if: -> { billable_kind_company? } do
+    validates :to_company_name, :to_contact_email, :to_contact_first_name, :to_contact_last_name, :to_contact_phone,
+              presence: true
+  end
+
   accepts_nested_attributes_for :invoice_items, allow_destroy: true
+
+  after_create :update_billing_detail
   # alias
   alias line_items invoice_items
 
@@ -132,6 +149,9 @@ class Invoice < ApplicationRecord
     "#{from_line_1} #{from_line_2} #{from_postal_code} #{from_city}"
   end
 
+  # compute totals dont calculate the taxes at the moment
+  # if we have stripe_tax active
+  # we should call it to compute the tax details
   def compute_totals!
     invoice_items.each(&:compute_total!)
     total = invoice_items.sum(&:total_without_tax_cents)
@@ -140,6 +160,29 @@ class Invoice < ApplicationRecord
     self.total_with_tax_and_discount_cents = total
     self.total_tax_cents = 0
     self.total_discount_cents = 0
+  end
+
+  def update_billing_detail
+    billable.billing_detail.update!(
+      billable_kind:,
+      city: to_city,
+      company_name: to_company_name,
+      company_number: to_company_number,
+      contact_email: to_contact_email,
+      contact_first_name: to_contact_first_name,
+      contact_last_name: to_contact_last_name,
+      contact_phone: to_contact_phone,
+      country: to_country,
+      email: to_email,
+      first_name: to_first_name,
+      last_name: to_last_name,
+      line_1: to_line_1,
+      line_2: to_line_2,
+      company_name: to_company_name,
+      phone: to_phone,
+      postal_code: to_postal_code,
+      tax_number: to_tax_number
+    )
   end
 
   private

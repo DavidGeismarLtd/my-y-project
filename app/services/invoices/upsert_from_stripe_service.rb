@@ -128,7 +128,7 @@ module Invoices
       return @billable if @billable
 
       raise ActiveRecord::RecordNotFound,
-            "No billable object found for stripe customer id: #{stripe_invoice['customer']}"
+            "No billable object found for #{mode} stripe customer id: #{stripe_invoice['customer']} "
     end
   end
 end

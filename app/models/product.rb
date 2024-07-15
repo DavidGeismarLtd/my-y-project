@@ -50,6 +50,9 @@
 #
 #  fk_rails_...  (author_id => authors.id)
 #
+
+# TO DO add validation
+# if stripe invoicing system you are not allowed to request_for_invoice
 class Product < ApplicationRecord
   include ProductRecommendationsSupport
   include MulticurrencySupport
@@ -171,6 +174,14 @@ class Product < ApplicationRecord
   scope :with_paths_with_future_end_date_sessions, -> { joins(three_sixty_learning_path: :future_end_date_sessions) }
 
   scope :allow_online_payment, -> { where(allow_online_payment: true) }
+  scope :available_for_invoicing, lambda { |invoicing_service|
+    case invoicing_service
+    when 'stripe'
+      with_stripe_data.published_in_current_locale
+    else
+      published_in_current_locale
+    end
+  }
   # INSERT_NEW_LMS_SCOPE
 
   scope :funded, -> { where.not(funding: nil) }

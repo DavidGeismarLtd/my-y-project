@@ -3,7 +3,10 @@
 <div class="flex flex-col items-center mt-4">
   <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center mb-6">
     <% status = invoice.pdf_record.attached? ? "generated" : "generating" %>
-    <%= t("views.invoices.show.title.#{status}") %>
+    <i class="fa fa-file-text-o"></i> <%= t("views.invoices.show.title.#{status}") %>
+    <% if invoice.pdf_record.attached? %>
+      <div class="text-5xl text-center mt-2">🎉</div>
+    <% end %>
   </h1>
   <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center">
     <%= t("views.invoices.show.subtitle.#{status}") %>
@@ -19,13 +22,66 @@
       <!-- Provide a download button -->
   </div>
   <% if invoice.account.invoicing_service_stripe? %>
-    <div class="flex items-center justify-center mt-4">
-      <%= link_to I18n.t('views.users.show.pay_invoice'), invoice.hosted_invoice_url, class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" %>
-      or you can pay by wire transfer to the following bank account: <%= invoice.account.bank_details %>
-    </div>
+    <div class="flex flex-col items-center justify-center mt-4">
+      <%= link_to(
+          I18n.t('views.users.show.pay_invoice'), 
+          invoice.hosted_invoice_url, 
+          class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" 
+        )%>
+      <br>or
+      <p>
+        you can pay by wire transfer to the following bank account : 
+      </p>
+      <div class="flex flex-col items-center justify-center mt-2">
+      
+        <%#  create a table with the BIC IBAN BANK NAME %>
+
+        <table class= "bg-yellow-100 min-w-full table-fixed divide-y divide-gray-300">
+          <thead>
+            <tr>
+              <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">BIC</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">IBAN</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Bank Name</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 bg-white">
+            <!-- Selected: "bg-gray-50" -->
+            <tr>
+              <!-- Selected: "text-indigo-600", Not Selected: "text-gray-900" -->
+              <td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900"><%= invoice.account.bic %></td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.iban %></td>
+              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.bank_account_name %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
   <% else %>
-    <div class="flex items-center justify-center mt-4">
-      you can pay by wire transfer to the following bank account: <%= invoice.account.bank_details %>
+    <div class="flex flex-col items-center justify-center mt-4">
+      <div>
+        you can pay by wire transfer to the following bank account: 
+      </div>
+      <%#  create a table with the BIC IBAN BANK NAME %>
+
+      <table class="bg-yellow-100 px-2 min-w-full table-fixed divide-y divide-gray-300">
+        <thead>
+          <tr>
+            <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">BIC</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">IBAN</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Bank Name</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 bg-white">
+          <!-- Selected: "bg-gray-50" -->
+          <tr>
+            <!-- Selected: "text-indigo-600", Not Selected: "text-gray-900" -->
+            <td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900"><%= invoice.account.bic %></td>
+            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.iban %></td>
+            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.bank_account_name %></td>
+          </tr>
+        </tbody>
+      </table>
+
     </div>
   <% end %>
 <% end %>

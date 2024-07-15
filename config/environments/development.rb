@@ -18,6 +18,7 @@ Rails.application.configure do
   config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000"
   config.hosts << "bpi_france.lvh.me:3000"
+  config.hosts << "gloeckner_schuhwerk.lvh.me:3000"
   config.hosts << "classilio.lvh.me:3000"
   config.hosts << "lumischool.lvh.me:3000"
   config.hosts << "aftrali.lvh.me:3000"

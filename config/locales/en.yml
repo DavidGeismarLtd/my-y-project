@@ -432,7 +432,10 @@ en:
       three_sixty_learning_company_id: Organisation Id 360Learning
       three_sixty_learning_sso_secret: Secret SSO
     invoice:
-      to_tax_number: Numéro de TVA
+      billable_kind:
+        individual: Individual
+        company: Company
+      to_tax_number: Tax number
       user: Customer
       pdf_record: PDF
       number: Number
@@ -448,6 +451,8 @@ en:
       to_last_name: Last name
       to_contact_first_name: Contact First name
       to_contact_last_name: Contact Last name
+      to_contact_email: Contact Email
+      to_contact_phone: Contact Phone
       invoice_items: Line items
       pdf: PDF 
     billing_detail:
@@ -1480,17 +1485,17 @@ en:
         team: '%{account_name} team.'
     invoices:
       new:
-        title: Create an invoice
-        description: Please fill out the form below to create an invoice
+        title: Request an invoice 
+        description: Please fill out the form below to create an invoice - you will be able to pay it later online or by wiretransfer
         finalize_invoice_billing_detail_form:
           title: "Finalize the creation of your invoice"
           description: "Click the button below to finalize the creation of your invoice"
         company_or_individual:
           title: "Are you a company or an individual ?"
-        invoice_informations:
+        personal_informations:
           title: "Personal Information"
           description: "Please fill out your personal information"
-        company_information:
+        company_informations:
           title: "Company Information"
           description: "Please fill out your company information"
         address:
@@ -1509,7 +1514,7 @@ en:
         subtotal: Total (HT)
         title:
           generating: Please wait, your invoice is being generated...
-          generated: Here is your invoice. You can download it by clicking on the button below.
+          generated: Your invoice is ready
         subtitle:
           generating: "Please wait while we generate your invoice."
           generated: "You can download your invoice by clicking on the button below. You will also receive it by email."

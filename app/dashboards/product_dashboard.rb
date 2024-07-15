@@ -336,7 +336,6 @@ class ProductDashboard < Administrate::BaseDashboard
     redirect_to_contact_form_for_registration
     acquisition_mode
     quote_request
-    invoice_request
     show_price_details
     stripe_payment_mode
     default_price_without_tax_cents
@@ -346,6 +345,7 @@ class ProductDashboard < Administrate::BaseDashboard
     display_price_kind
     price_recurring_interval
     allow_online_payment
+    invoice_request
     stripe_product_name
     stripe_product_description
     allow_registration_request
