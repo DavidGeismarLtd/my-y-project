@@ -1714,6 +1714,12 @@ fr:
         actions:
           create_invoice: "Créer une facture"
       show:
+        or: OU
+        pay_by_wire_transfer: Vous pouvez payer par virement sur le compte suivant
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_account_name: Nom du compte
         title:
           generating: Votre facture est en cours de génération
           generated: Votre facture est prête ! 

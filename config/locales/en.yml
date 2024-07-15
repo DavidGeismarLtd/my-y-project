@@ -1510,6 +1510,12 @@ en:
         actions:
           create_invoice: "Create Invoice"
       show:
+        or: OR
+        pay_by_wire_transfer: "you can pay by wire transfer to the following bank account:"
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_account_name: Bank account name
         support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
         subtotal: Total (HT)
         title:
@@ -1831,7 +1837,7 @@ en:
         no_pdf_attached: "No PDF attached"
         accept: "Accept"
         cancel: "Cancel"
-        pay_invoice: "Pay invoice"
+        pay_invoice: "Pay invoice online"
         see_invoice: "See invoice"
         are_you_sure: "Are you sure?"
         handle_subscriptions: '-> Manage your subscriptions and related invoices'

@@ -1,13 +1,13 @@
 
 
-<div class="flex flex-col items-center mt-4">
-  <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center mb-6">
+<div class="flex flex-col items-center mt-8">
+  <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center ">
     <% status = invoice.pdf_record.attached? ? "generated" : "generating" %>
     <i class="fa fa-file-text-o"></i> <%= t("views.invoices.show.title.#{status}") %>
-    <% if invoice.pdf_record.attached? %>
-      <div class="text-5xl text-center mt-2">🎉</div>
-    <% end %>
   </h1>
+  <% if invoice.pdf_record.attached? %>
+    <div class="text-5xl text-center my-4">🎉</div>
+  <% end %>
   <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center">
     <%= t("views.invoices.show.subtitle.#{status}") %>
     <% if !invoice.pdf_record.attached? %>
@@ -22,21 +22,27 @@
       <!-- Provide a download button -->
   </div>
   <% if invoice.account.invoicing_service_stripe? %>
-    <div class="flex flex-col items-center justify-center mt-4">
-      <%= link_to(
-          I18n.t('views.users.show.pay_invoice'), 
-          invoice.hosted_invoice_url, 
-          class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" 
-        )%>
-      <br>or
-      <p>
-        you can pay by wire transfer to the following bank account : 
-      </p>
-      <div class="flex flex-col items-center justify-center mt-2">
+    <div class="flex flex-col items-center mt-4 space-y-8">
+      <div>
+        <%= link_to(
+            I18n.t('views.users.show.pay_invoice'), 
+            invoice.hosted_invoice_url, 
+            class: "uppercase text-white font-bold bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" 
+          )%>
+      </div>
+      <div class="text-xl font-bold"> 
+        <%= I18n.t("views.invoices.show.or") %>
+      </div>
+      <div>
+        <p>
+          <%= I18n.t("views.invoices.show.pay_by_wire_transfer") %>
+        </p>
+      </div>
+      <div class="flex flex-col items-center justify-center">
       
         <%#  create a table with the BIC IBAN BANK NAME %>
 
-        <table class= "bg-yellow-100 min-w-full table-fixed divide-y divide-gray-300">
+        <table class= "bg-yellow-100 min-w-full table-fixed divide-y divide-gray-300 w-full">
           <thead>
             <tr>
               <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">BIC</th>
@@ -59,16 +65,22 @@
   <% else %>
     <div class="flex flex-col items-center justify-center mt-4">
       <div>
-        you can pay by wire transfer to the following bank account: 
+        <%= I18n.t("views.invoices.show.pay_by_wire_transfer") %>
       </div>
       <%#  create a table with the BIC IBAN BANK NAME %>
 
       <table class="bg-yellow-100 px-2 min-w-full table-fixed divide-y divide-gray-300">
         <thead>
           <tr>
-            <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">BIC</th>
-            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">IBAN</th>
-            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Bank Name</th>
+            <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">
+              <%= I18n.t("views.invoices.show.bic") %>
+            </th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+              <%= I18n.t("views.invoices.show.iban") %>
+            </th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+              <%= I18n.t("views.invoices.show.bank_account_name") %>
+            </th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
