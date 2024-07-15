@@ -103,6 +103,8 @@ class Organization < ApplicationRecord
       account:,
       name:,
       company_name: name,
+      contact_first_name: organization_owner.first_name,
+      contact_last_name: organization_owner.last_name,
       email: if email.present?
                email
              elsif organization_owner.email.present?

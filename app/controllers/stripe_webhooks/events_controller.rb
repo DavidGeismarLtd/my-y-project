@@ -117,16 +117,38 @@ module StripeWebhooks
     def handle_customer_updated
       return unless billable
 
-      billable.billing_detail.update(
-        name: payload_object['name'],
-        email: payload_object['email'],
-        phone: payload_object['phone'],
-        line_1: payload_object['address']['line1'],
-        line_2: payload_object['address']['line2'],
-        city: payload_object['address']['city'],
-        postal_code: payload_object['address']['postal_code'],
-        country: payload_object['address']['country']
+      # we do not need to run callbacks here
+      billable.billing_detail.update_columns(
+        billing_detail_params
       )
+    end
+
+    def billing_detail_params
+      billing_detail = billable.billing_detail
+
+      if billing_detail.billable_kind_company?
+        {
+          company_name: payload_object['name'],
+          contact_email: payload_object['email'],
+          contact_phone: payload_object['phone'],
+          line_1: payload_object['address']['line1'],
+          line_2: payload_object['address']['line2'],
+          city: payload_object['address']['city'],
+          postal_code: payload_object['address']['postal_code'],
+          country: payload_object['address']['country']
+        }
+      else
+        {
+          name: payload_object['name'],
+          contact_email: payload_object['email'],
+          contact_phone: payload_object['phone'],
+          line_1: payload_object['address']['line1'],
+          line_2: payload_object['address']['line2'],
+          city: payload_object['address']['city'],
+          postal_code: payload_object['address']['postal_code'],
+          country: payload_object['address']['country']
+        }
+      end
     end
 
     def billable
@@ -177,8 +199,10 @@ module StripeWebhooks
     # end
 
     def handle_paid_invoice
+      existing_invoice = Invoice.find_by(stripe_invoice_id: payload_object['id'])
+
+      return handle_existing_invoice(existing_invoice) if existing_invoice
       # update invoice status
-      return handle_pay_by_quote if payload_object[:metadata][:quote_id]
 
       # paid from subscription (we should create the invoice in the db too)
       return handle_paid_invoice_from_subscription if payload_object[:subscription]
@@ -206,12 +230,12 @@ module StripeWebhooks
     end
 
     # if there is a subscription in the line_items we should create it
-    def handle_pay_by_quote
-      invoice = Invoice.find_by(stripe_invoice_id: payload_object[:id])
-      raise "invoice not found for stripe_id #{payload_object[:id]}" unless invoice
-
+    def handle_existing_invoice(invoice)
       stripe_event.update(invoice_id: invoice.id)
-      invoice.update(status: payload_object[:status])
+      invoice.update(
+        stripe_data: payload_object,
+        status: payload_object[:status]
+      )
       user = User.find(payload_object[:metadata][:user_id])
       if invoice.billable_type == 'Organization'
         create_organization_credits!(invoice, user)

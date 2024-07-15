@@ -9,13 +9,13 @@ class CustomerPortalSessionsController < ApplicationController
   def stripe_portal_session
     Stripe::BillingPortal::Session.create(
       stripe_billing_portals_params,
-      stripe_headers(account: current_user.account)
+      stripe_headers(account: current_user.account, requested_mode: 'test')
     )
   end
 
   def stripe_billing_portals_params
     {
-      customer: stripe_customer_id,
+      customer: current_user.stripe_test_customer_id,
       return_url: profile_url,
       locale: I18n.locale.to_s
     }.merge(stripe_portal_configuration_params)
@@ -27,6 +27,16 @@ class CustomerPortalSessionsController < ApplicationController
     end
 
     {}
+  end
+
+  def requested_mode
+    if current_user.respond_to?(:organization) && (current_user.organization && current_user.organization.stripe_live_customer_id)
+      return 'live'
+    end
+
+    return 'live' if current_user.stripe_live_customer_id
+
+    'test'
   end
 
   def stripe_customer_id

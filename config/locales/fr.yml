@@ -2068,6 +2068,8 @@ fr:
         download_invoice: Facture N° %{invoice_number} du %{invoice_date}
         access_catalog: Accéder au catalogue de formations
         no_invoices: Vous n'avez pas de factures pour le moment.
+        stripe_invoicing:
+          access: Accéder à vos factures
     contact:
       submit: Envoyer
       optional: Optionnel
