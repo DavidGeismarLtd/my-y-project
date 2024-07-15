@@ -759,6 +759,7 @@ fr:
       access_control_list: Permissions
       invitation_sent_at: Invitation envoyée le
     product:
+      catalogs: Catalogues
       stripe_live_product_id: Id Produit Stripe de production
       stripe_test_product_id: Id Produit Stripe de test
       stripe_live_price_id: Id Prix Stripe de production

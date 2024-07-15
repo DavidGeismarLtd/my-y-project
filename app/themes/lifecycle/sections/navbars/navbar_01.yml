@@ -32,6 +32,11 @@ settings:
   type: image
   default: null #"/themes/logo-placeholder.svg"
 
+- label: "with cart"
+  id: with_cart
+  type: checkbox
+  advanced: true
+  default: true
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks:
