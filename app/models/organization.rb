@@ -95,24 +95,6 @@ class Organization < ApplicationRecord
     collaborators.count
   end
 
-  def set_billing_detail
-    return if billing_detail.present?
-
-    BillingDetail.create!(
-      billable: self,
-      account:,
-      name:,
-      company_name: name,
-      contact_first_name: organization_owner.first_name,
-      contact_last_name: organization_owner.last_name,
-      email: if email.present?
-               email
-             elsif organization_owner.email.present?
-               organization_owner.email
-             end
-    )
-  end
-
   def collaborator_registrations_for(learning_item)
     registrations.where(
       learning_item:

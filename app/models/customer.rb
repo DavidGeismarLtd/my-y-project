@@ -54,6 +54,7 @@ class Customer < User
   attr_accessor :skip_admin_notification
 
   after_create :notify_admin
+  after_create :set_billing_detail
   # associations
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'

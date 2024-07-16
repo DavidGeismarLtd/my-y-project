@@ -64,8 +64,11 @@ class BillingDetail < ApplicationRecord
   end
 
   def should_update_stripe_customer?
-    (account.payment_processor_stripe? &&
-      saved_change_to_line_1?) ||
+    return false unless account.payment_processor_stripe? && account.stripe_active
+
+    return true if billable.stripe_live_customer_id.blank? || billable.stripe_test_customer_id.blank?
+
+    saved_change_to_line_1? ||
       saved_change_to_city? ||
       saved_change_to_country? ||
       saved_change_to_postal_code? ||
@@ -83,6 +86,8 @@ class BillingDetail < ApplicationRecord
   end
 
   def update_stripe_customer
+    # at the moment stripe_customer_id is attached to billable
+    # in the future we might need to move it to billing details
     %w[live test].each do |mode|
       ::Stripe::FindOrCreateCustomerService.call(billable:, stripe_mode: mode)
     end
