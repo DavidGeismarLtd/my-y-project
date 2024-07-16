@@ -39,7 +39,6 @@ class ProductDashboard < Administrate::BaseDashboard
         Moodle::Tenant
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
-      order: "lms_data->'name' ASC".arel_sql,
       scope: -> { learning_item_scope },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }
     ),
@@ -373,17 +372,17 @@ class ProductDashboard < Administrate::BaseDashboard
   def self.learning_item_scope
     case ActsAsTenant.current_tenant.lms_type
     when 'three_sixty_learning'
-      ThreeSixtyLearning::Group.where(lifecycle: 'live') +
-        ThreeSixtyLearning::Program.where(lifecycle: 'live') +
-        ThreeSixtyLearning::Path.where(lifecycle: 'live')
+      ThreeSixtyLearning::Group.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+        ThreeSixtyLearning::Program.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+        ThreeSixtyLearning::Path.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql)
     when 'rise_up'
-      RiseUp::Group.where(lifecycle: 'live') +
-        RiseUp::Training.where(lifecycle: 'live') +
-        RiseUp::TrainingPath.where(lifecycle: 'live')
+      RiseUp::Group.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+        RiseUp::Training.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+        RiseUp::TrainingPath.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql)
     when 'moodle'
-      Moodle::Group.where(lifecycle: 'live') +
-        Moodle::Course.where(lifecycle: 'live') +
-        Moodle::Tenant.where(lifecycle: 'live')
+      Moodle::Group.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+        Moodle::Course.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+        Moodle::Tenant.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql)
       # INSERT_NEW_LMS_LEARNING_ITEM_SCOPE
     end
   end
