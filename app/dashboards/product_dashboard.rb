@@ -40,6 +40,7 @@ class ProductDashboard < Administrate::BaseDashboard
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
       order: "lms_data->'name' ASC".arel_sql,
+      scope: -> { learning_item_scope },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }
     ),
     rise_up_sessions: Field::HasMany.with_options(
@@ -368,6 +369,25 @@ class ProductDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how products are displayed
   # across all pages of the admin dashboard.
   #
+
+  def self.learning_item_scope
+    case ActsAsTenant.current_tenant.lms_type
+    when 'three_sixty_learning'
+      ThreeSixtyLearning::Group.where(lifecycle: 'live') +
+        ThreeSixtyLearning::Program.where(lifecycle: 'live') +
+        ThreeSixtyLearning::Path.where(lifecycle: 'live')
+    when 'rise_up'
+      RiseUp::Group.where(lifecycle: 'live') +
+        RiseUp::Training.where(lifecycle: 'live') +
+        RiseUp::TrainingPath.where(lifecycle: 'live')
+    when 'moodle'
+      Moodle::Group.where(lifecycle: 'live') +
+        Moodle::Course.where(lifecycle: 'live') +
+        Moodle::Tenant.where(lifecycle: 'live')
+      # INSERT_NEW_LMS_LEARNING_ITEM_SCOPE
+    end
+  end
+
   def display_resource(product)
     product.yunoo_title&.truncate(69)
   end

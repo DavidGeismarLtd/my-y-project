@@ -13,19 +13,20 @@ Administrate::Field::Polymorphic.class_eval do
   end
 
   def candidate_resources_for(klass)
-    # TODO: remove this hack order by identifier
-    return klass.all if [Yunoo::Path, Yunoo::Course].include?(klass)
+    # # TODO: remove this hack order by identifier
+    # return klass.all if [Yunoo::Path, Yunoo::Course].include?(klass)
     
-    scope = options.try(:[], :scope).try(:[], klass.to_s.underscore.to_sym)
-    return scope.call if scope
+    scope = klass.all
+    scope = options[:scope].call if options.key?(:scope)
+    
     if order
       if order.is_a?(Hash)
-        klass.order(order[klass.to_s.underscore.to_sym])
+        scope.order(order[klass.to_s.underscore.to_sym])
       else
-        klass.order(order)
+        scope.order(order)
       end
     else
-      klass.all
+      scope
     end
   end
 end
