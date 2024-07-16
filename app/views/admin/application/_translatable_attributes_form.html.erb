@@ -12,8 +12,13 @@
   </div>
 <% end %>
   <% translatable_attributes.each do |attribute| %>
-    <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+    <div class="field-unit <%=  error_klass(f.object, attribute) %> field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
       <%= render_field attribute, f: f %>
+      <% if f.object.errors[attribute.name.to_sym].any? %>
+        <div class="error-messages text-color-red" style="margin-left: 10px;">
+          <%= f.object.errors[attribute.name.to_sym].join(", ") %>
+        </div>
+      <% end %>
     </div>
   <% end %>
 </div>

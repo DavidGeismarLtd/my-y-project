@@ -3,5 +3,11 @@
       <div data-<%= f.object.class.to_s.pluralize.parameterize %>-target="<%= attribute.name.camelize(:lower) %>" class="<%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
       </div>
+      <% if f.object.errors[attribute.name.to_sym].any? %>
+        <div class="error-messages text-color-red">
+          <%= f.object.errors[attribute.name.to_sym].join(", ") %>
+        </div>
+      <% end %>
     <% end %>
   <% end %>
+  

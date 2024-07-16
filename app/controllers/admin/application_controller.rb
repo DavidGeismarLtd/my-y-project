@@ -18,6 +18,7 @@ module Admin
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
     helper 'admin/translations'
+    helper 'admin/errors'
     helper 'language'
     helper 'tours'
     helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes, :normal_attributes

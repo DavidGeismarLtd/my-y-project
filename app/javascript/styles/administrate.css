@@ -1,6 +1,27 @@
 @import './administrate/trix.css';
 @import './administrate/utilities.css';
 
+/* errors */
+
+.field-unit--error input {
+  border-color: red;
+}
+.field-unit--error text-area {
+  border-color: red;
+}
+
+.field-unit--error select {
+  border-color: red;
+}
+
+.field-unit--error .select2-selection {
+  border-color: red;
+}
+
+.field-unit--error trix-editor {
+  border-color: red;
+}
+
 /* Administrate positions the dt and dd tags as float elements. so we MUST apply the 
 clear:both css statement to maintain the real height of the parent tag (dl)
 */ 
