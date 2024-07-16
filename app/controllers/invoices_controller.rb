@@ -21,7 +21,6 @@ class InvoicesController < ApplicationController
       generate_invoice
       redirect_to @invoice, success: I18n.t('flash.invoices.create.success')
     else
-      binding.pry
       @billing_detail = current_billable.billing_detail
       render :new
     end

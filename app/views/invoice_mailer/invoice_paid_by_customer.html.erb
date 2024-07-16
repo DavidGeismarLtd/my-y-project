@@ -1,7 +1,7 @@
 <p><%= I18n.t('mailers.hello', identifier: @customer.first_name) %></p>
 
 <p><%= raw I18n.t(
-  'mailers.organization_mailer.invoice_paid_by_customer.message',
+  'mailers.invoice_mailer.invoice_paid_by_customer.message',
   invoice_number: @invoice.number,
     customer_space_url: profile_url(
       I18n.locale, 

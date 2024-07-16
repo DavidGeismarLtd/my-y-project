@@ -42,7 +42,7 @@ module IndividualLearners
     private
 
     def register_customer_to_learning_items
-      RegisterLearnerToLearningItemsService.call(
+      ::IndividualLearners::RegisterLearnerToLearningItemsService.call(
         learner:,
         products_learning_items:,
         payment_transaction:,

@@ -14,6 +14,9 @@ module Stripe
         stripe_invoice_params,
         stripe_headers(account:, requested_mode: stripe_mode)
       )
+
+      # to check if we can have both recurring & one time invoice items...
+      # The price specified is set to `type=recurring` but this field only accepts prices with `type=one_time
       Stripe::Invoices::CreateInvoiceItemsService.call(
         invoice:,
         stripe_invoice:,
