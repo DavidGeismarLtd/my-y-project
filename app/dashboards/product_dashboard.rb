@@ -335,7 +335,6 @@ class ProductDashboard < Administrate::BaseDashboard
     cpf_training_url
     redirect_to_contact_form_for_registration
     acquisition_mode
-    quote_request
     show_price_details
     stripe_payment_mode
     default_price_without_tax_cents
@@ -346,6 +345,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval
     allow_online_payment
     invoice_request
+    quote_request
     stripe_product_name
     stripe_product_description
     allow_registration_request

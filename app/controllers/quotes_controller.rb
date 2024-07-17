@@ -1,5 +1,5 @@
 class QuotesController < ApplicationController
-  include StripeSupport
+  include IdentifyUserSupport
 
   def new
     @quote = Quote.new
@@ -10,10 +10,20 @@ class QuotesController < ApplicationController
   # we need to find a way to reinject the billing details with errors into the invoice form
   # in case of failures
   def create
+    global_config = current_tenant.global_config
     @quote = Quote.new(quote_params)
     authorize @quote
     @quote.user = current_user
     @quote.billable = current_billable
+    @quote.from_company_name = global_config&.billing_details_company_name
+    @quote.from_company_number = global_config&.billing_details_company_number
+    @quote.from_line_1 = global_config&.billing_details_line_1
+    @quote.from_line_2 = global_config&.billing_details_line_2
+    @quote.from_city = global_config&.billing_details_city
+    @quote.from_postal_code = global_config&.billing_details_zip_code
+    @quote.from_country = global_config&.billing_details_country
+    @quote.from_email = global_config&.billing_details_email
+    @quote.from_tax_number = global_config&.billing_details_tax_number
     @quote.compute_totals!
 
     if @quote.save
@@ -70,6 +80,14 @@ class QuotesController < ApplicationController
                         else
                           @quote.account.global_config.live_stripe_account_api_key
                         end
+  end
+
+  def checkout_type
+    'direct'
+  end
+
+  def checkout_mode
+    'quote'
   end
 
   def quote_params

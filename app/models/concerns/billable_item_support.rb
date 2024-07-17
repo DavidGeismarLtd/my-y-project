@@ -25,6 +25,22 @@ module BillableItemSupport
     end
   end
 
+  def to_deliverable_full_name
+    if billable_kind_individual?
+      "#{to_first_name} #{to_last_name}"
+    else
+      "#{to_contact_first_name} #{to_contact_last_name}"
+    end
+  end
+
+  def to_deliverable_email
+    if billable_kind_individual?
+      to_email
+    else
+      to_contact_email
+    end
+  end
+
   def update_billing_detail
     billable.billing_detail.update!(
       billable_kind:,

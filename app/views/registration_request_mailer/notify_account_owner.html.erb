@@ -1,5 +1,5 @@
 <body>
-  <p><%= t('registration_request_mailer.notify_account_owner.greeting', customer_name: @quote.customer_full_name) %></p>
+  <p><%= t('registration_request_mailer.notify_account_owner.greeting', customer_name: @quote.to_deliverable_full_name) %></p>
   <p><%= t('registration_request_mailer.notify_account_owner.message') %></p>
   
 </body>

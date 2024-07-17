@@ -66,13 +66,6 @@ class Quote < ApplicationRecord
   include Tenantable
   include LineItemableSupport
   include BillableItemSupport
-  # validates :first_name, presence: true
-  # validates :last_name, presence: true
-  # validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :phone, presence: true
-  # validates :company_name, presence: true
-  # belongs_to :user
-  # belongs_to :organization, optional: true
   has_one :invoice, dependent: :destroy, as: :originator
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 

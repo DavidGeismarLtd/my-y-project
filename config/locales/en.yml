@@ -280,6 +280,29 @@ en:
       to_country: "Country"
       to_postal_code: "Postal Code"
     quote:
+      billable_kind:
+        individual: Individual
+        company: Company
+      to_tax_number: Tax number
+      user: Customer
+      pdf_record: PDF
+      number: Number
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_first_name: First name
+      to_last_name: Last name
+      to_contact_first_name: Contact First name
+      to_contact_last_name: Contact Last name
+      to_contact_email: Contact Email
+      to_contact_phone: Contact Phone
+      line_items: Line items
+      pdf: PDF 
       city: City
       country: Country
       line_1: Line 1
@@ -453,7 +476,7 @@ en:
       to_contact_last_name: Contact Last name
       to_contact_email: Contact Email
       to_contact_phone: Contact Phone
-      invoice_items: Line items
+      line_items: Line items
       pdf: PDF 
     billing_detail:
       next_invoice_number: Next invoice number
@@ -1246,10 +1269,12 @@ en:
         get_back: Back
         title: Create a quote
         description: Please fill out the form below to create a quote
-        personal_information:
+        company_or_individual:
+          title: "Are you a company or an individual?"
+        personal_informations:
           title: "Personal Information"
           description: "Please fill out your personal information"
-        company_information:
+        company_informations:
           title: "Company Information"
           description: "Please fill out your company information"
         address:

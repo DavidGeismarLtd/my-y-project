@@ -531,14 +531,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "currency"
     t.integer "quantity"
     t.decimal "vat_rate"
-    t.bigint "invoice_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "product_id"
     t.string "line_itemable_type"
     t.bigint "line_itemable_id"
     t.bigint "account_id", null: false
-    t.index ["invoice_id"], name: "index_line_items_on_invoice_id"
     t.index ["line_itemable_type", "line_itemable_id"], name: "index_invoice_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
   end
@@ -1644,7 +1642,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "learning_items_payment_links", "payment_links"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
-  add_foreign_key "line_items", "invoices"
   add_foreign_key "line_items", "products"
   add_foreign_key "magic_forms_form_results", "accounts"
   add_foreign_key "magic_forms_form_results", "magic_forms_forms", column: "form_id"

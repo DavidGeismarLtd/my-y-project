@@ -12,19 +12,16 @@
 #  created_at              :datetime         not null
 #  updated_at              :datetime         not null
 #  account_id              :bigint           not null
-#  invoice_id              :bigint           not null
 #  line_itemable_id        :bigint
 #  product_id              :bigint
 #
 # Indexes
 #
 #  index_invoice_items_on_line_itemable  (line_itemable_type,line_itemable_id)
-#  index_line_items_on_invoice_id        (invoice_id)
 #  index_line_items_on_product_id        (product_id)
 #
 # Foreign Keys
 #
-#  fk_rails_...  (invoice_id => invoices.id)
 #  fk_rails_...  (product_id => products.id)
 #
 require 'rails_helper'
