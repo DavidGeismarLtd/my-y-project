@@ -63,7 +63,7 @@ class QuotesController < ApplicationController
       stripe_account_api_key:
     )
     @quote.reload
-    redirect_to invoice_path(@quote.invoice), success: I18n.t('flash.quotes.accept.success')
+    redirect_to invoice_path(I18n.locale, @quote.invoice), success: I18n.t('flash.quotes.accept.success')
   rescue Stripe::StripeError => e
     Sentry.capture_exception(e)
     # Log the error for debugging purposes

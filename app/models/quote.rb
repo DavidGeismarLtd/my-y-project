@@ -77,4 +77,68 @@ class Quote < ApplicationRecord
   def customer_full_name
     "#{first_name} #{last_name}"
   end
+
+  def create_invoice_from_quote
+    Invoice.transaction do
+      invoice = Invoice.create!(
+        billable_kind:,
+        billable_type:,
+        billable_id:,
+        currency:,
+        from_city:,
+        from_company_name:,
+        from_company_number:,
+        from_country:,
+        from_email:,
+        from_line_1:,
+        from_line_2:,
+        from_postal_code:,
+        from_tax_number:,
+        number:,
+        to_city:,
+        to_company_name:,
+        to_company_number:,
+        to_contact_email:,
+        to_contact_first_name:,
+        to_contact_last_name:,
+        to_contact_phone:,
+        to_country:,
+        to_email:,
+        to_first_name:,
+        to_last_name:,
+        to_line_1:,
+        to_line_2:,
+        to_phone:,
+        to_postal_code:,
+        to_tax_number:,
+        total_discount_cents:,
+        total_tax_cents:,
+        total_with_tax_and_discount_cents:,
+        total_with_tax_cents:,
+        total_without_tax_cents:,
+        account_id:,
+        user_id:,
+        originator: self
+      )
+
+      # Copy line items
+      line_items.each do |line_item|
+        LineItem.create!(
+          line_itemable: invoice,
+          currency: line_item.currency,
+          description: line_item.description,
+          quantity: line_item.quantity,
+          total_without_tax_cents: line_item.total_without_tax_cents,
+          vat_rate: line_item.vat_rate,
+          account_id: line_item.account_id,
+          product_id: line_item.product_id
+        )
+      end
+      invoice
+    end
+  rescue StandardError => e
+    # Handle any exceptions and roll back the transaction if necessary
+    Rails.logger.error("Failed to create invoice from quote: #{e.message}")
+    raise ActiveRecord::Rollback
+  end
 end

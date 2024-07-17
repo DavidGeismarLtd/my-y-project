@@ -14,6 +14,8 @@ module Quotes
       ActiveRecord::Base.transaction do
         @stripe_quote = accept_stripe_quote
         update_quote_record
+        invoice = quote.create_invoice_from_quote
+        invoice.update(stripe_invoice_id: @stripe_quote.invoice)
         stripe_invoice = create_and_finalize_invoice
         Invoices::UpsertFromStripeService.call(
           stripe_invoice_id: stripe_invoice.id,

@@ -65,8 +65,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "riseup_mode", default: "production"
     t.string "payment_processor", default: "stripe"
     t.string "rise_up_session_mode", default: "session_group", null: false
-    t.string "llm_provider"
-    t.string "openai_api_key"
+    t.string "invoicing_service", default: "stripe"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -244,13 +243,19 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "tax_number"
     t.string "invoice_prefix"
     t.integer "current_increment", default: 0
-    t.bigint "user_id"
-    t.bigint "organization_id"
     t.string "phone"
     t.string "name"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "contact_first_name"
+    t.string "contact_last_name"
+    t.string "billable_kind", default: "individual"
+    t.string "contact_email"
+    t.string "contact_phone"
+    t.string "billable_type"
+    t.bigint "billable_id"
     t.index ["account_id"], name: "index_billing_details_on_account_id"
-    t.index ["organization_id"], name: "index_billing_details_on_organization_id"
-    t.index ["user_id"], name: "index_billing_details_on_user_id"
+    t.index ["billable_type", "billable_id"], name: "index_billing_details_on_billable"
   end
 
   create_table "catalogs", force: :cascade do |t|
@@ -384,7 +389,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "support_phone_number"
     t.boolean "show_filters_on_homepage", default: false, null: false
     t.boolean "enable_search", default: false, null: false
-    t.boolean "stripe_invoicing", default: false, null: false
     t.text "moodle_api_key_ciphertext"
     t.string "moodle_lms_base_url"
     t.text "rise_up_public_api_key_ciphertext"
@@ -417,6 +421,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
     t.string "timezone", default: "UTC", null: false
+    t.string "iban"
+    t.string "bic"
+    t.string "bank_account_name"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -473,6 +480,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.bigint "subscription_id"
     t.string "originator_type"
     t.bigint "originator_id"
+    t.string "to_first_name"
+    t.string "to_last_name"
+    t.string "to_company_name"
+    t.string "to_contact_first_name"
+    t.string "to_contact_last_name"
+    t.string "billable_kind", default: "individual"
+    t.string "to_contact_email"
+    t.string "to_contact_phone"
+    t.string "to_company_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
@@ -901,6 +917,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.boolean "allow_registration_request", default: false, null: false
     t.boolean "allow_online_payment", default: false, null: false
     t.boolean "show_price_details", default: true, null: false
+    t.boolean "invoice_request", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1612,8 +1629,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "authors", "accounts"
   add_foreign_key "authors_authorables", "authors"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "billing_details", "organizations"
-  add_foreign_key "billing_details", "users"
   add_foreign_key "catalogs", "accounts"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
