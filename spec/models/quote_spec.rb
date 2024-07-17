@@ -2,35 +2,54 @@
 #
 # Table name: quotes
 #
-#  id                   :bigint           not null, primary key
-#  billable_type        :string           not null
-#  city                 :string
-#  company_name         :string
-#  country              :string
-#  currency             :string
-#  email                :string
-#  expires_at           :datetime
-#  first_name           :string
-#  last_name            :string
-#  line_1               :string
-#  line_2               :string
-#  number               :string
-#  phone                :string           not null
-#  phone_number         :string
-#  postal_code          :string
-#  status               :string           default("draft")
-#  stripe_data          :jsonb
-#  subtotal_cents       :integer
-#  tax_number           :string
-#  total_cents          :integer
-#  total_discount_cents :integer
-#  total_tax_cents      :integer
-#  created_at           :datetime         not null
-#  updated_at           :datetime         not null
-#  account_id           :bigint           not null
-#  billable_id          :bigint           not null
-#  stripe_quote_id      :string
-#  user_id              :bigint           not null
+#  id                                :bigint           not null, primary key
+#  billable_kind                     :string           default("individual")
+#  billable_type                     :string           not null
+#  city                              :string
+#  currency                          :string
+#  expires_at                        :datetime
+#  from_city                         :string
+#  from_company_name                 :string
+#  from_company_number               :string
+#  from_country                      :string
+#  from_email                        :string
+#  from_line_1                       :string
+#  from_line_2                       :string
+#  from_postal_code                  :string
+#  from_tax_number                   :string
+#  number                            :string
+#  phone_number                      :string
+#  status                            :string           default("draft")
+#  stripe_data                       :jsonb
+#  subtotal_cents                    :integer
+#  to_city                           :string
+#  to_company_name                   :string
+#  to_company_number                 :string
+#  to_contact_email                  :string
+#  to_contact_first_name             :string
+#  to_contact_last_name              :string
+#  to_contact_phone                  :string
+#  to_country                        :string
+#  to_email                          :string
+#  to_first_name                     :string
+#  to_last_name                      :string
+#  to_line_1                         :string
+#  to_line_2                         :string
+#  to_phone                          :string           not null
+#  to_postal_code                    :string
+#  to_tax_number                     :string
+#  total_cents                       :integer
+#  total_discount_cents              :integer
+#  total_tax_cents                   :integer
+#  total_with_tax_and_discount_cents :integer          default(0), not null
+#  total_with_tax_cents              :integer
+#  total_without_tax_cents           :integer
+#  created_at                        :datetime         not null
+#  updated_at                        :datetime         not null
+#  account_id                        :bigint           not null
+#  billable_id                       :bigint           not null
+#  stripe_quote_id                   :string
+#  user_id                           :bigint           not null
 #
 # Indexes
 #

@@ -71,20 +71,16 @@
 #
 class Invoice < ApplicationRecord
   include Tenantable
+  # time to move invoice_items to line_items
+  include LineItemableSupport
+  include BillableItemSupport
 
   # associations
-  has_one_attached :pdf_record, dependent: :detach
-  has_many :invoice_items, dependent: :destroy
+  # has_many :invoice_items, dependent: :destroy
   has_many :organization_credits, dependent: :nullify
   has_many :registrations, dependent: :nullify
   has_many :stripe_events, dependent: :destroy
-  belongs_to :billable, polymorphic: true
-  belongs_to :user
   enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
-  enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
-  # money rails
-  monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
-           :total_with_tax_and_discount_cents
 
   belongs_to :originator, polymorphic: true, optional: true
   has_one :self_ref, class_name: 'Invoice', foreign_key: :id
@@ -99,23 +95,6 @@ class Invoice < ApplicationRecord
 
   # Validation to ensure presence
   validate :validate_unique_originator_for_transactions_and_quotes
-
-  validates :to_country, :to_line_1, :to_city, :to_postal_code, presence: true
-
-  with_options if: -> { billable_kind_individual? } do
-    validates :to_first_name, :to_last_name, :to_email, :to_phone, presence: true
-  end
-
-  with_options if: -> { billable_kind_company? } do
-    validates :to_company_name, :to_contact_email, :to_contact_first_name, :to_contact_last_name, :to_contact_phone,
-              presence: true
-  end
-
-  accepts_nested_attributes_for :invoice_items, allow_destroy: true
-
-  after_create :update_billing_detail
-  # alias
-  alias line_items invoice_items
 
   def addressable_name
     if billable_kind_company?
@@ -152,38 +131,6 @@ class Invoice < ApplicationRecord
   # compute totals dont calculate the taxes at the moment
   # if we have stripe_tax active
   # we should call it to compute the tax details
-  def compute_totals!
-    invoice_items.each(&:compute_total!)
-    total = invoice_items.sum(&:total_without_tax_cents)
-    self.total_without_tax_cents = total
-    self.total_with_tax_cents = total
-    self.total_with_tax_and_discount_cents = total
-    self.total_tax_cents = 0
-    self.total_discount_cents = 0
-  end
-
-  def update_billing_detail
-    billable.billing_detail.update!(
-      billable_kind:,
-      city: to_city,
-      company_name: to_company_name,
-      company_number: to_company_number,
-      contact_email: to_contact_email,
-      contact_first_name: to_contact_first_name,
-      contact_last_name: to_contact_last_name,
-      contact_phone: to_contact_phone,
-      country: to_country,
-      email: to_email,
-      first_name: to_first_name,
-      last_name: to_last_name,
-      line_1: to_line_1,
-      line_2: to_line_2,
-      company_name: to_company_name,
-      phone: to_phone,
-      postal_code: to_postal_code,
-      tax_number: to_tax_number
-    )
-  end
 
   private
 

@@ -432,20 +432,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.index ["user_id"], name: "index_import_jobs_on_user_id"
   end
 
-  create_table "invoice_items", force: :cascade do |t|
-    t.string "description"
-    t.integer "total_without_tax_cents"
-    t.string "currency"
-    t.integer "quantity"
-    t.decimal "vat_rate"
-    t.bigint "invoice_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "product_id"
-    t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
-    t.index ["product_id"], name: "index_invoice_items_on_product_id"
-  end
-
   create_table "invoices", force: :cascade do |t|
     t.string "from_company_name"
     t.string "from_tax_number"
@@ -540,15 +526,20 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   end
 
   create_table "line_items", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "product_id", null: false
-    t.integer "quantity", null: false
+    t.string "description"
+    t.integer "total_without_tax_cents"
+    t.string "currency"
+    t.integer "quantity"
+    t.decimal "vat_rate"
+    t.bigint "invoice_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "line_itemable_type", null: false
-    t.bigint "line_itemable_id", null: false
-    t.index ["account_id"], name: "index_line_items_on_account_id"
-    t.index ["line_itemable_type", "line_itemable_id"], name: "index_line_items_on_line_itemable"
+    t.bigint "product_id"
+    t.string "line_itemable_type"
+    t.bigint "line_itemable_id"
+    t.bigint "account_id", null: false
+    t.index ["invoice_id"], name: "index_line_items_on_invoice_id"
+    t.index ["line_itemable_type", "line_itemable_id"], name: "index_invoice_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
   end
 
@@ -937,10 +928,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
 
   create_table "quotes", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "company_name"
-    t.string "first_name"
-    t.string "last_name"
-    t.string "email"
+    t.string "to_company_name"
+    t.string "to_first_name"
+    t.string "to_last_name"
+    t.string "to_email"
     t.string "stripe_quote_id"
     t.string "phone_number"
     t.datetime "created_at", null: false
@@ -949,12 +940,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "status", default: "draft"
     t.bigint "user_id", null: false
     t.string "city"
-    t.string "country"
-    t.string "line_1"
-    t.string "line_2"
-    t.string "phone", null: false
-    t.string "postal_code"
-    t.string "tax_number"
+    t.string "to_country"
+    t.string "to_line_1"
+    t.string "to_line_2"
+    t.string "to_phone", null: false
+    t.string "to_postal_code"
+    t.string "to_tax_number"
     t.string "billable_type", null: false
     t.bigint "billable_id", null: false
     t.string "number"
@@ -964,6 +955,25 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.integer "total_discount_cents"
     t.integer "subtotal_cents"
     t.string "currency"
+    t.string "billable_kind", default: "individual"
+    t.string "to_city"
+    t.string "to_company_number"
+    t.string "to_contact_email"
+    t.string "to_contact_first_name"
+    t.string "to_contact_last_name"
+    t.string "to_contact_phone"
+    t.string "from_city"
+    t.string "from_company_name"
+    t.string "from_company_number"
+    t.string "from_country"
+    t.string "from_email"
+    t.string "from_line_1"
+    t.string "from_line_2"
+    t.string "from_postal_code"
+    t.string "from_tax_number"
+    t.integer "total_without_tax_cents"
+    t.integer "total_with_tax_cents"
+    t.integer "total_with_tax_and_discount_cents", default: 0, null: false
     t.index ["account_id"], name: "index_quotes_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_quotes_on_billable"
     t.index ["user_id"], name: "index_quotes_on_user_id"
@@ -1624,8 +1634,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "global_configs", "accounts"
   add_foreign_key "import_jobs", "organizations"
   add_foreign_key "import_jobs", "users"
-  add_foreign_key "invoice_items", "invoices"
-  add_foreign_key "invoice_items", "products"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "quotes"
@@ -1636,7 +1644,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "learning_items_payment_links", "payment_links"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
-  add_foreign_key "line_items", "accounts"
+  add_foreign_key "line_items", "invoices"
   add_foreign_key "line_items", "products"
   add_foreign_key "magic_forms_form_results", "accounts"
   add_foreign_key "magic_forms_form_results", "magic_forms_forms", column: "form_id"
