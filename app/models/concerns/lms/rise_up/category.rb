@@ -20,6 +20,8 @@ module Lms
 
           if existing_category
             existing_category.update_columns(base_attributes)
+          elsif find_by(identifier: base_attributes[:identifier], account_id: account.id)
+            Rails.logger.warn("Category with identifier #{base_attributes[:identifier]} already exists for account #{account.id}")
           else
             new(base_attributes.merge(rise_up_translatable_attributes(lms_category, account))).save(validate: false)
           end

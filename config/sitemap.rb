@@ -99,9 +99,11 @@ Account.find_each do |account|
 
           # add /locale
           add root_path(locale: language.code), priority: 1, changefreq: 'daily'
-          # Add all products:
-          account.default_catalog.products.published_in_all_given_locales([language.code]).each do |product|
-            add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
+          if account.default_catalog
+            # Add all products:
+            account.default_catalog.products.published_in_all_given_locales([language.code]).each do |product|
+              add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
+            end
           end
           # Add all skills
           account.skills.visible_in_published_products(language.code).each do |skill|

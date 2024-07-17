@@ -856,6 +856,21 @@ en:
       moodle/tenant:
         one: Tenant
         other: Tenants
+      rise_up/session_group:
+        one: Rise Up Session Group
+        other: Rise Up Session Groups
+      rise_up/group:
+        one: Rise Up Groupe
+        other: Rise Up Groupes
+      rise_up/training:
+        one: Training Rise Up
+        other: Training Rise Up
+      rise_up/training_path:
+        one: Rise Up Path
+        other: Rise Up Paths
+      rise_up/session:
+        one: Rise Up Session
+        other: Rise Up Sessions 
       courses_program:
         one: Course
         other: Course
