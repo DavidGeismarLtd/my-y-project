@@ -70,6 +70,7 @@
             </dd>
           </div>
         <% end %>
+        <%= render "quotes"  if current_user.quotes.present? %>
         <% if current_user.customer? %>
           <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
             <dt class="text-sm font-medium text-gray-500">
@@ -80,7 +81,6 @@
             </dd>
           </div>
         <% end %>
-        <%= render "quotes"  if current_user.quotes.present? %>
         <%= render "registration_requests"  if current_user.registration_requests.present? %>
       </dl>
     </div>

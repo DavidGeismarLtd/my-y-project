@@ -1473,10 +1473,10 @@ fr:
           add_item: Ajouter un article
         company_or_individual:
           title: "Etes vous un particulier ou une entreprise ?" 
-        personal_information:
+        personal_informations:
           title: "Informations personnelles"
           description: "Veuillez remplir vos informations personnelles"
-        company_information:
+        company_informations:
           title: "Informations sur l'entreprise"
           description: "Veuillez remplir les informations de votre entreprise"
         address:
@@ -2070,7 +2070,7 @@ fr:
           submit: Sauvegarder
       show:
         organization: Organisation
-        quotes: "Devis"
+        quotes: "Vos Devis"
         pdf_link: "Lien PDF"
         status: "Statut"
         creation_date: "Date de Création"

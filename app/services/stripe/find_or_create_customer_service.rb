@@ -85,10 +85,10 @@ module Stripe
 
     def base_stripe_customer_params
       {
-        email: billable_email,
-        name: customer_name,
+        email: billing_detail&.billable_email,
+        name: billing_detail&.billable_name,
         preferred_locales: [account.default_language_code],
-        phone: billable_phone,
+        phone: billing_detail&.billable_phone,
         address: {
           line1: billing_detail&.line_1,
           line2: billing_detail&.line_2,
@@ -120,30 +120,6 @@ module Stripe
           ]
         }
       }
-    end
-
-    def billable_phone
-      if billing_detail.billable_kind_company?
-        billing_detail.contact_phone
-      else
-        billing_detail.phone
-      end
-    end
-
-    def billable_email
-      if billing_detail.billable_kind_company?
-        billing_detail.contact_email
-      else
-        billing_detail.email
-      end
-    end
-
-    def customer_name
-      if billing_detail.billable_kind_company?
-        billing_detail.company_name
-      else
-        "#{billing_detail.first_name} #{billing_detail.last_name}"
-      end
     end
   end
 end

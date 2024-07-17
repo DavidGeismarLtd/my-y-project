@@ -27,6 +27,10 @@ module Stripe
           invoice_item_params(invoice_item),
           stripe_headers(account:, requested_mode: stripe_mode)
         )
+      rescue ::Stripe::InvalidRequestError => e
+        unless e.message.include?('The price specified is set to `type=recurring` but this field only accepts prices')
+          raise e
+        end
       end
 
       def invoice_item_params(invoice_item)

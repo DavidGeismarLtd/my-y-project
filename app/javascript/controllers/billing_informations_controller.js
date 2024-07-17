@@ -2,7 +2,7 @@ import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
   // Define the targets used in the controller
-  static targets = ["companyInfo", "individualInfo"];
+  static targets = ["companyInfo", "individualInfo", "billableKindIndividualCheckbox", "billableKindCompanyCheckbox"];
 
 
   // Connect method called when the controller is instantiated
@@ -16,9 +16,7 @@ export default class extends Controller {
     if (event) {
       selectedValue = event.target.value;
     } else {
-      // Get the value of the currently checked radio button
-      const checkedRadio = this.element.querySelector('input[name="invoice[billable_kind]"]:checked');
-      selectedValue = checkedRadio ? checkedRadio.value : null;
+      selectedValue = this.billableKindIndividualCheckboxTarget.value
     }
     // Show or hide the sections based on the selected value
     if (selectedValue === "individual") {
@@ -32,8 +30,7 @@ export default class extends Controller {
 
   initializeBillingInformations(){
     // Get the value of the currently checked radio button
-    const checkedRadio = this.element.querySelector('input[name="invoice[billable_kind]"]:checked');
-    const selectedValue = checkedRadio ? checkedRadio.value : null;
+    const selectedValue = this.billableKindIndividualCheckboxTarget.value
     this.toggle({ target: { value: selectedValue } });
   }
 }

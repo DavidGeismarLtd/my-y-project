@@ -62,7 +62,8 @@ class QuotesController < ApplicationController
       quote: @quote,
       stripe_account_api_key:
     )
-    flash[:success] = I18n.t('flash.quotes.accept.success')
+    @quote.reload
+    redirect_to invoice_path(@quote.invoice), success: I18n.t('flash.quotes.accept.success')
   rescue Stripe::StripeError => e
     Sentry.capture_exception(e)
     # Log the error for debugging purposes
@@ -70,7 +71,6 @@ class QuotesController < ApplicationController
 
     # Display a user-friendly error message
     flash[:error] = 'There was a problem processing your request. Please try again later.'
-  ensure
     redirect_to quote_path(@quote)
   end
 

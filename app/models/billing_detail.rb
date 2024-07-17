@@ -104,4 +104,28 @@ class BillingDetail < ApplicationRecord
   def contact_full_name
     "#{contact_first_name} #{contact_last_name}"
   end
+
+  def billable_phone
+    if billable_kind_company?
+      contact_phone
+    else
+      phone
+    end
+  end
+
+  def billable_email
+    if billable_kind_company?
+      contact_email
+    else
+      email
+    end
+  end
+
+  def billable_name
+    if billable_kind_company?
+      company_name
+    else
+      "#{first_name} #{last_name}"
+    end
+  end
 end
