@@ -197,3 +197,11 @@ catalogs_product:
   index: true
   show: true
   destroy: true
+organizations_user:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true
+  destroy: true
