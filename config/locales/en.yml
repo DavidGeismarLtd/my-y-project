@@ -1267,7 +1267,7 @@ en:
           canceled: You have canceled this quote and it is now no longer valid
       new:
         get_back: Back
-        title: Create a quote
+        title: Request a quote
         description: Please fill out the form below to create a quote
         company_or_individual:
           title: "Are you a company or an individual?"

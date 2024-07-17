@@ -16,7 +16,7 @@ export default class extends Controller {
     if (event) {
       selectedValue = event.target.value;
     } else {
-      selectedValue = this.billableKindIndividualCheckboxTarget.value
+      selectedValue = this.billableKindIndividualCheckboxTarget.checked ? "individual" : "company";
     }
     // Show or hide the sections based on the selected value
     if (selectedValue === "individual") {
@@ -30,7 +30,8 @@ export default class extends Controller {
 
   initializeBillingInformations(){
     // Get the value of the currently checked radio button
-    const selectedValue = this.billableKindIndividualCheckboxTarget.value
+    const selectedValue = this.billableKindIndividualCheckboxTarget.checked ? "individual" : "company";
+
     this.toggle({ target: { value: selectedValue } });
   }
 }
