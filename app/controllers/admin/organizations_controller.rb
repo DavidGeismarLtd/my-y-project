@@ -102,7 +102,7 @@ module Admin
         admin_edit_organization_path(params[:id]),
         error: I18n.t(
           'organizations_controller.upload_collaborators.error_message',
-          errors: import_job.errors.full_messages.join(', ')
+          errors: import_collaborators_job.errors.full_messages.join(', ')
         )
       )
     end
