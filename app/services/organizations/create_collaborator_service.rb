@@ -64,7 +64,11 @@ module Organizations
       # creating collaborator on lms
       # and in organization (extract to service)
       ActiveRecord::Base.transaction do
-        organization.users << collaborator
+        OrganizationsUser.create!(
+          organization:,
+          user: collaborator,
+          account:
+        )
         # if collaborator already exists on 360Learning we stop here
         next if collaborator.lms_id
 
