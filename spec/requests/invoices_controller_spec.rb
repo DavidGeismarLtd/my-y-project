@@ -27,7 +27,7 @@ RSpec.describe 'Invoices', type: :request do
       to_contact_last_name: 'Doe',
       to_contact_email: 'contact@example.com',
       billable_kind: 'company',
-      invoice_items_attributes: [
+      line_items_attributes: [
         { product_id: product.id, quantity: 2 }
       ],
       billing_detail_attributes: {
@@ -59,7 +59,7 @@ RSpec.describe 'Invoices', type: :request do
 
   let(:invalid_invoice_params) do
     {
-      invoice_items_attributes: [
+      line_items_attributes: [
         { product_id: product.id, quantity: 2 }
       ]
     }

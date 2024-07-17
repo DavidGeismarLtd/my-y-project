@@ -25,9 +25,18 @@
 # spec/factories/line_items.rb
 FactoryBot.define do
   factory :line_item do
+    # polymorphic line_itemable association
     association :product
     association :account
     quantity { 1 }
+
+    trait :with_invoice do
+      association :line_itemable, factory: :invoice
+    end
+
+    trait :with_quote do
+      association :line_itemable, factory: :quote
+    end
 
     after(:build) do |line_item|
       line_item.line_itemable ||= build(:quote, account: line_item.account)

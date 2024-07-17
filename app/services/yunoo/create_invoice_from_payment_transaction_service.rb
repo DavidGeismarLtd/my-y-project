@@ -107,7 +107,7 @@ module Yunoo
     end
 
     def create_invoice_item(line_item)
-      invoice.invoice_items.create!(
+      invoice.line_items.create!(
         product: product_for_line_item(line_item),
         total_without_tax_cents: line_item['amount_subtotal'],
         description: line_item['description'],

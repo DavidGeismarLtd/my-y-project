@@ -139,7 +139,7 @@ class Product < ApplicationRecord
 
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
-  has_many :invoice_items, dependent: :nullify
+  has_many :line_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products
   has_many :registrations, dependent: :nullify

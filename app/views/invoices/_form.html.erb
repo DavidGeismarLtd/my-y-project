@@ -166,7 +166,7 @@
 
             </div>
             <template data-line-items-target="template" class="col-span-6 hidden">
-              <%= form.fields_for :invoice_items, InvoiceItem.new(quantity: 1), child_index: "NEW_RECORD" do |line_item_form| %>
+              <%= form.fields_for :line_items, LineItem.new(quantity: 1), child_index: "NEW_RECORD" do |line_item_form| %>
                 <%= render partial: 'invoices/invoice_item_fields', locals: { form: line_item_form } %>
               <% end %>
             </template>
@@ -177,8 +177,8 @@
                   cursor: not-allowed;
                 }
             </style>
-            <% invoice.invoice_items.each do |line_item| %>
-              <%= form.fields_for :invoice_items, line_item do |line_item_form| %>
+            <% invoice.line_items.each do |line_item| %>
+              <%= form.fields_for :line_items, line_item do |line_item_form| %>
                 <%= render partial: 'invoices/invoice_item_fields', locals: { form: line_item_form } %>
               <% end %>
             <% end %>

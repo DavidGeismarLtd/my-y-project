@@ -15,7 +15,7 @@ module Stripe
       end
 
       def call
-        invoice.invoice_items.each do |invoice_item|
+        invoice.line_items.each do |invoice_item|
           create_stripe_invoice_item(invoice_item)
         end
       end

@@ -66,7 +66,7 @@ namespace :invoices do
         puts "inpecting invoice #{invoice.id}"
         puts "----------------------------------------------------------------------------"
         stripe_line_items.each do |line_item|
-          item = invoice.invoice_items.find_by(
+          item = invoice.line_items.find_by(
             description: line_item['description']
           )
           if item.nil?

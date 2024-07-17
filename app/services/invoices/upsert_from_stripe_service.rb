@@ -97,7 +97,7 @@ module Invoices
 
     def create_or_update_invoice_items!(invoice)
       stripe_invoice['lines']['data'].each do |line_item|
-        invoice_item = invoice.invoice_items.find_or_initialize_by(product_id: product_for_line_item(line_item['price']['product']).id)
+        invoice_item = invoice.line_items.find_or_initialize_by(product_id: product_for_line_item(line_item['price']['product']).id)
         invoice_item.assign_attributes(
           description: line_item['description'],
           quantity: line_item['quantity'],

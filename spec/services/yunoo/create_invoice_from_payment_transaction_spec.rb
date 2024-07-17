@@ -231,12 +231,12 @@ RSpec.describe Yunoo::CreateInvoiceFromPaymentTransactionService do
 
       it 'creates correct invoice items' do
         subject
-        invoice_item = Invoice.last.invoice_items.first
-        expect(invoice_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
-        expect(invoice_item.total_without_tax_cents).to eq(4900)
-        expect(invoice_item.currency).to eq('eur')
-        expect(invoice_item.quantity).to eq(1)
-        expect(invoice_item.vat_rate).to eq(nil)
+        invoice_item = Invoice.last.line_items.first
+        expect(line_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
+        expect(line_item.total_without_tax_cents).to eq(4900)
+        expect(line_item.currency).to eq('eur')
+        expect(line_item.quantity).to eq(1)
+        expect(line_item.vat_rate).to eq(nil)
       end
     end
   end

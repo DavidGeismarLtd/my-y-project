@@ -76,7 +76,6 @@ class Invoice < ApplicationRecord
   include BillableItemSupport
 
   # associations
-  # has_many :invoice_items, dependent: :destroy
   has_many :organization_credits, dependent: :nullify
   has_many :registrations, dependent: :nullify
   has_many :stripe_events, dependent: :destroy

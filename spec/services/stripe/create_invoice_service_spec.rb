@@ -8,7 +8,7 @@ RSpec.describe Stripe::CreateInvoiceService, type: :service do
   let(:organization) { create(:organization, account:) }
   let(:invoice) { create(:invoice, user:, account:, billable: organization) }
   let(:product) { create(:product, account:, stripe_test_price_id: 'test_price_id') }
-  let!(:invoice_item) { create(:invoice_item, invoice:, product:, quantity: 2) }
+  let!(:line_item) { create(:line_item, line_itemable: invoice, product:, quantity: 2) }
   let(:stripe_invoice) { double('Stripe::Invoice', id: 'stripe_invoice_id', customer: 'stripe_customer_id') }
   let(:stripe_mode) { 'test' }
 
