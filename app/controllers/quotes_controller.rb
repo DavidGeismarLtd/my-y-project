@@ -13,6 +13,18 @@ class QuotesController < ApplicationController
     global_config = current_tenant.global_config
     @quote = Quote.new(quote_params)
     authorize @quote
+    set_quote_details
+
+    if @quote.save
+      generate_quote
+      redirect_to quote_path(@quote), success: I18n.t('flash.quotes.create.success')
+    else
+      @billing_detail = current_billable.billing_detail
+      render :new
+    end
+  end
+
+  def set_quote_details
     @quote.user = current_user
     @quote.billable = current_billable
     @quote.from_company_name = global_config&.billing_details_company_name
@@ -25,18 +37,10 @@ class QuotesController < ApplicationController
     @quote.from_email = global_config&.billing_details_email
     @quote.from_tax_number = global_config&.billing_details_tax_number
     @quote.compute_totals!
-
-    if @quote.save
-      generate_quote
-      redirect_to quote_path(@quote), success: I18n.t('flash.quotes.create.success')
-    else
-      @billing_detail = current_billable.billing_detail
-      render :new
-    end
   end
 
   def generate_quote
-    Stripe::CreateQuoteJob.perform_now(@quote.id)
+    Stripe::CreateQuoteJob.perform_later(@quote.id)
   end
 
   def show
@@ -46,14 +50,9 @@ class QuotesController < ApplicationController
 
   def cancel_quote
     @quote = Quote.find(params[:id])
-    stripe_quote = Stripe::Quote.cancel(
-      @quote.stripe_quote_id,
-      {},
-      { api_key: stripe_account_api_key }
-    )
-    @quote.update(stripe_data: stripe_quote, status: stripe_quote.status)
-    flash[:success] = 'Quote canceled successfully'
-    redirect_to root_path
+    authorize @quote
+    Quotes::Stripe::CancelQuoteService.call(quote: @quote, stripe_account_api_key:)
+    redirect_to quote_patht(@quote), success: I18n.t('flash.quotes.cancel.success')
   end
 
   def accept_quote
