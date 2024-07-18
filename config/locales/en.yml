@@ -273,6 +273,7 @@ en:
       product_id: Product
       quantity: Quantity
     registration_request:
+      created_at: Created at
       status: Status
       data: Data
       organization: Organization
@@ -1715,6 +1716,7 @@ en:
           message: Message
           submit: Save
       show:
+        registration_request: Registration Requests
         organization: Organization
         quotes: "Quotes"
         pdf_link: "PDF Link"
@@ -1733,7 +1735,7 @@ en:
         edit: Edit
         no_registrations: You haven't purchased any courses.
         cta_text: 'Access'
-        heading: Profil
+        heading: My profile
         courses: Your courses
         download: Download
         full_name: Full name
@@ -1741,7 +1743,7 @@ en:
         subtitle: Personal details, invoices and courses
         invoices: Invoices
         download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
-        access_catalog: Access our courses' catalog
+        access_catalog: Access the course catalog
         no_invoices: You don't have any invoices.
     contact:
       submit: Submit
