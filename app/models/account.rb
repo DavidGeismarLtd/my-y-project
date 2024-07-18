@@ -95,7 +95,7 @@ class Account < ApplicationRecord
   enum default_catalog_entity: {
     product: 'product',
     moodle_course: 'moodle_course'
-  }
+  }, _prefix: :default_catalog_entity
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
