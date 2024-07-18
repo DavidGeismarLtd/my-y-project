@@ -315,6 +315,7 @@ en:
       email: Manager email
       allow_buy_budget: Enable budget mode
       enable_collaborator_upload: Enable collaborators upload
+      organization_owner: Organization manager
     organization_credit:
       swappable: Swappable
       organization: Organization
@@ -368,8 +369,8 @@ en:
       enable_sign_ups: Show enterprise banner
       default_currency_code: Default currency
       default_language_code: Langue par défaut
-      present_alternate_currencies_codes: Devises alternatives
-      present_alternate_languages_codes: Langues alternatives
+      present_alternate_currencies_codes: Alternate currencies
+      present_alternate_languages_codes: Alternate languages
       activate_authors_module: Activate authors module
       enable_search: Activate search
       show_filters_on_homepage: Show filters on homepage
@@ -590,6 +591,10 @@ en:
       total_amount_tax: Tax amount
       total_amount_discount: Total Discount
       created_at: Date
+      total_with_tax: Total with tax
+      total_without_tax: Total without tax
+      total_tax: Total tax
+      total_discount: Total discount
     registration:
       learning_item: Training
       user_id: Learner
@@ -636,6 +641,7 @@ en:
       user: Buyer
       registrations: Registrations
       access_histories: Access histories
+      start_date: Start date
     manager:
       email: Email
       access_control_list: Permissions
