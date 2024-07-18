@@ -1509,7 +1509,14 @@ en:
         message: Sorry for the inconvenience but we're performing some maintenance at the moment. We'll be back online shortly!
         team: '%{account_name} team.'
     invoices:
+      line_items:
+        add_item: Add a product
+        partials: 
+          line_item_fields:
+            remove: Remove product
       new:
+        line_items:
+          add_item: Add a product
         title: Request an invoice 
         description: Please fill out the form below to create an invoice - you will be able to pay it later online or by wiretransfer
         finalize_invoice_billing_detail_form:
@@ -1544,6 +1551,9 @@ en:
         support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
         subtotal: Total (HT)
         title:
+          draft: Please wait, your invoice is being generated...
+          open: Your invoice is ready
+          paid: Thank you for your payment
           generating: Please wait, your invoice is being generated...
           generated: Your invoice is ready
         subtitle:
@@ -1635,6 +1645,7 @@ en:
             payment: To complete your purchase, please <strong>Create an account</strong>
             tiered: To complete your purchase, please <strong>Create an account</strong>
             invoice: To complete your invoice request, please <strong>Create an account</strong>
+            quote: To complete your quote request, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
           last_name: Last name

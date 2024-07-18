@@ -1,5 +1,6 @@
 class QuotesController < ApplicationController
   include IdentifyUserSupport
+  skip_before_action :verify_authenticity_token, only: %i[accept_quote cancel_quote]
 
   def new
     @quote = Quote.new
@@ -10,7 +11,6 @@ class QuotesController < ApplicationController
   # we need to find a way to reinject the billing details with errors into the invoice form
   # in case of failures
   def create
-    global_config = current_tenant.global_config
     @quote = Quote.new(quote_params)
     authorize @quote
     set_quote_details
@@ -25,6 +25,7 @@ class QuotesController < ApplicationController
   end
 
   def set_quote_details
+    global_config = current_tenant.global_config
     @quote.user = current_user
     @quote.billable = current_billable
     @quote.from_company_name = global_config&.billing_details_company_name

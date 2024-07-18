@@ -9,7 +9,7 @@ module Quotes
     end
 
     def call
-      Stripe::Invoice.update(
+      ::Stripe::Invoice.update(
         stripe_invoice_id,
         invoice_update_params,
         { api_key: stripe_account_api_key }

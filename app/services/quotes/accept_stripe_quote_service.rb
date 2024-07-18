@@ -11,9 +11,8 @@ module Quotes
     def call
       ActiveRecord::Base.transaction do
         quote.update!(stripe_data: @stripe_quote, status: :accepted)
-        stripe_quote = Stripe::Quote.accept(quote.stripe_quote_id, {}, { api_key: stripe_account_api_key })
+        ::Stripe::Quote.accept(quote.stripe_quote_id, {}, { api_key: stripe_account_api_key })
       end
-      stripe_quote
     end
   end
 end

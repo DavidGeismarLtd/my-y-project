@@ -1,15 +1,25 @@
 
 
+<% pdf_status = invoice.pdf_record.attached? ? "generated" : "generating" %>
+
 <div class="flex flex-col items-center justify-center mt-8 h-full">
-  <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center">
-    <% status = invoice.pdf_record.attached? ? "generated" : "generating" %>
-    <i class="fa fa-file-text-o"></i> <%= t("views.invoices.show.title.#{status}") %>
+  <div class="my-6">
+    <% if invoice.status_draft? %>
+      <i class="far fa-handshake text-5xl text-orange-500"></i>
+    <% elsif invoice.status_open? %>
+      <i class="fas fa-file-contract text-5xl text-green-500"></i>
+    <% elsif invoice.status_paid? %>
+      <i class="far fa-handshake text-5xl text-green-500"></i>
+    <% end %>
+  </div>
+  <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center"> 
+    <%= t("views.invoices.show.title.#{invoice.status}") %>
   </h1>
   <% if invoice.pdf_record.attached? %>
     <div class="text-5xl text-center my-4">🎉</div>
   <% end %>
   <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center">
-    <p class="mt-4"> <%= t("views.invoices.show.subtitle.#{status}") %></p>
+    <p class="mt-4"> <%= t("views.invoices.show.subtitle.#{pdf_status}") %></p>
     <% if !invoice.pdf_record.attached? %>
       <div class="mt-4"><i class="fas fa-spinner fa-spin text-6xl"></i></div>
     <% end %>

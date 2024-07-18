@@ -43,7 +43,7 @@ module Quotes
     end
 
     def finalize_stripe_invoice
-      Stripe::Invoice.finalize_invoice(
+      ::Stripe::Invoice.finalize_invoice(
         stripe_invoice_id,
         {},
         { api_key: stripe_account_api_key }
@@ -51,7 +51,7 @@ module Quotes
     end
 
     def update_invoice_from_stripe
-      Invoices::UpsertFromStripeService.call(
+      ::Invoices::UpsertFromStripeService.call(
         stripe_invoice_id:,
         originator: quote,
         livemode:
@@ -59,7 +59,7 @@ module Quotes
     end
 
     def stripe_invoice_id
-      @stripe_invoice_id ||= @stripe_quote.invoice.id
+      @stripe_invoice_id ||= @stripe_quote.invoice
     end
   end
 end

@@ -27,11 +27,11 @@
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <div class="col-span-3 flex">
           <div class="flex items-center mr-2">
-            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: @invoice.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: { action: "click->billing-informations#toggle" } %>
+            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: @invoice.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: {billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
             <%= form.label :billable_kind, I18n.t('activemodel.attributes.invoice.billable_kind.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
           </div>
           <div class="flex items-center">
-            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: @invoice.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: { action: "click->billing-informations#toggle" } %>
+            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: @invoice.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: {billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
             <%= form.label :billable_kind, I18n.t('activemodel.attributes.invoice.billable_kind.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
           </div>
         </div>

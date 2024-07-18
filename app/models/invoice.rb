@@ -16,7 +16,7 @@
 #  from_tax_number                      :string
 #  number                               :string
 #  originator_type                      :string
-#  status                               :string
+#  status                               :string           default("draft")
 #  stripe_data                          :jsonb
 #  to_city                              :string
 #  to_company_name                      :string

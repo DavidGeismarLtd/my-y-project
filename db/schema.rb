@@ -456,7 +456,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "to_postal_code"
     t.string "to_email"
     t.string "to_phone"
-    t.string "status"
+    t.string "status", default: "draft"
     t.string "to_tax_number"
     t.integer "total_tax_cents"
     t.integer "total_without_tax_cents"

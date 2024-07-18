@@ -38,7 +38,7 @@ module Stripe
     private
 
     def finalize_stripe_invoice(stripe_invoice)
-      Stripe::Invoice.finalize_invoice(
+      ::Stripe::Invoice.finalize_invoice(
         stripe_invoice.id,
         {},
         stripe_headers(account:, requested_mode: stripe_mode)

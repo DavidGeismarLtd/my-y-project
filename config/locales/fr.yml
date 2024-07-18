@@ -1717,7 +1717,13 @@ fr:
         message: Nous sommes désolé du désagrément. Nous serons de retour en ligne très prochainement.
         team: "L'équipe %{account_name}"
     invoices:
+      line_items:
+        partials: 
+          line_item_fields:
+            remove: Supprimer l'article
       new:
+        line_items:
+          add_item: Ajouter un article
         title: Demande de facture
         description: Veuillez remplir le formulaire pour faire votre demande de facture - vous pourrez la payer plus tard en ligne ou par virement bancaire
         finalize_invoice_billing_detail_form:
@@ -1750,6 +1756,9 @@ fr:
           bic: BIC
           bank_account_name: Nom du compte
         title:
+          draft: Votre facture est en cours de génération
+          open: Votre facture est prête !
+          paid: Merci pour votre paiement
           generating: Votre facture est en cours de génération
           generated: Votre facture est prête ! 
         subtitle:
@@ -1842,6 +1851,7 @@ fr:
             free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
             tiered: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
             invoice: 'Pour finaliser votre demande de facture, veuillez <strong>Créer un compte</strong>'
+            quote: 'Pour finaliser votre demande de devis, veuillez <strong>Créer un compte</strong>'
           title: Créer un compte
           first_name: Prénom
           last_name: Nom
