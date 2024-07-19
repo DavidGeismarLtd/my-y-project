@@ -456,6 +456,11 @@ class Product < ApplicationRecord
     Rails.cache.delete_matched("*products/#{id}*")
     Rails.cache.delete_matched("*product_id=#{id}/*")
     Rails.cache.delete_matched("*accounts/#{account_id}*filter_product*")
+    # Clear cache for all catalogs this product belongs to, regardless of locale
+    catalog_ids = catalogs.pluck(:id)
+    return if catalog_ids.empty?
+
+    Rails.cache.delete_matched("*/catalogs/{#{catalog_ids.join(',')}}/*")
   end
 
   def at_least_one_tier
