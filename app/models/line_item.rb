@@ -30,6 +30,8 @@ class LineItem < ApplicationRecord
   belongs_to :line_itemable, polymorphic: true
   validates :quantity, presence: true, numericality: { greater_than: 0 }
 
+  monetize :total_without_tax_cents, allow_nil: true
+
   def compute_total!
     self.total_without_tax_cents = product.default_price_without_tax_cents * quantity
   end

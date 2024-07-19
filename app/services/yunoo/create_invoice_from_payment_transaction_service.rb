@@ -112,7 +112,8 @@ module Yunoo
         total_without_tax_cents: line_item['amount_subtotal'],
         description: line_item['description'],
         currency: line_item['currency'],
-        quantity: line_item['quantity']
+        quantity: line_item['quantity'],
+        account_id: global_config.account_id
       )
     end
 

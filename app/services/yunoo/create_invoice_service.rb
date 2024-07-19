@@ -1,3 +1,4 @@
+# creates the pdf to attach to the invoice
 module Yunoo
   class CreateInvoiceService < ApplicationService
     attr_accessor :invoice, :account

@@ -180,6 +180,7 @@ RSpec.describe Yunoo::CreateInvoiceFromPaymentTransactionService do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(Stripe::Checkout::Session).to receive(:list_line_items).and_return(line_items)
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
+      allow(Yunoo::CreateInvoiceService).to receive(:call).and_return(true)
       Yunoo::CreateInvoiceFromPaymentTransactionService.call(
         payment_transaction.id
       )
@@ -232,11 +233,11 @@ RSpec.describe Yunoo::CreateInvoiceFromPaymentTransactionService do
       it 'creates correct invoice items' do
         subject
         invoice_item = Invoice.last.line_items.first
-        expect(line_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
-        expect(line_item.total_without_tax_cents).to eq(4900)
-        expect(line_item.currency).to eq('eur')
-        expect(line_item.quantity).to eq(1)
-        expect(line_item.vat_rate).to eq(nil)
+        expect(invoice_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
+        expect(invoice_item.total_without_tax_cents).to eq(4900)
+        expect(invoice_item.currency).to eq('eur')
+        expect(invoice_item.quantity).to eq(1)
+        expect(invoice_item.vat_rate).to eq(nil)
       end
     end
   end
