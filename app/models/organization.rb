@@ -51,7 +51,6 @@ class Organization < ApplicationRecord
   validate :enable_buy_budget_if_budget_mode
   has_one_attached :logo, dependent: :detach
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
-  has_one :billing_detail, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :organizations_users, dependent: :destroy
   has_many :payment_transactions, dependent: :nullify

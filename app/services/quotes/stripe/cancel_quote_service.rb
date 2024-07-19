@@ -10,10 +10,15 @@ module Quotes
 
       def call
         ActiveRecord::Base.transaction do
-          stripe_quote = Stripe::Quote.cancel(quote.stripe_quote_id, {}, { api_key: stripe_account_api_key })
           quote.update!(stripe_data: stripe_quote, status: stripe_quote.status)
         end
         stripe_quote
+      end
+
+      private
+
+      def stripe_quote
+        @stripe_quote ||= ::Stripe::Quote.cancel(quote.stripe_quote_id, {}, { api_key: stripe_account_api_key })
       end
     end
   end

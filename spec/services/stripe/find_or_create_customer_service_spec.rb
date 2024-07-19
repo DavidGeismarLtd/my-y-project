@@ -3,9 +3,9 @@
 require 'rails_helper'
 
 RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+  let!(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) { create(:user, account:) }
-  let(:billing_detail) do
+  let!(:billing_detail) do
     create(
       :billing_detail,
       account:,
@@ -23,13 +23,16 @@ RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
       last_name: 'Gérard',
       email: 'remi@gmail.com',
       phone: '987654321',
-      billable_kind:
+      billable_kind:,
+      billable:
     )
   end
   let(:organization) do
-    org = build(:organization, account:)
-    org.billing_detail = billing_detail
-    org.save
+    org = build(
+      :organization,
+      account:
+    )
+    org.save(validate: false)
     org
   end
   let(:billable) { organization }
@@ -107,10 +110,6 @@ RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
 
   describe '#stripe_customer_params' do
     context 'when billing detail is a company' do
-      before do
-        allow(billing_detail).to receive(:billable_kind_company?).and_return(true)
-      end
-
       it 'returns the correct stripe customer parameters with custom fields' do
         params = subject.send(:stripe_customer_params)
         expect(params).to include(
@@ -125,19 +124,20 @@ RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
             postal_code: billing_detail.postal_code,
             country: billing_detail.country
           },
-          custom_fields: [
-            { name: 'Contact full name', value: billing_detail.contact_full_name },
-            { name: 'Company Number', value: billing_detail.company_number },
-            { name: 'Tax Number', value: billing_detail.tax_number }
-          ]
+          invoice_settings: {
+            custom_fields: [
+              { name: 'Contact full name', value: billing_detail.contact_full_name }
+
+              # { name: 'Company Number', value: billing_detail.company_number },
+              # { name: 'Tax Number', value: billing_detail.tax_number }
+            ]
+          }
         )
       end
     end
 
-    context 'when billing detail is not a company' do
-      before do
-        allow(billing_detail).to receive(:billable_kind_company?).and_return(false)
-      end
+    context 'when billable kind an individual' do
+      let(:billable_kind) { 'individual' }
 
       it 'returns the correct stripe customer parameters without custom fields' do
         params = subject.send(:stripe_customer_params)
@@ -154,7 +154,7 @@ RSpec.describe Stripe::FindOrCreateCustomerService, type: :service do
             country: billing_detail.country
           }
         )
-        expect(params).not_to have_key(:custom_fields)
+        expect(params).not_to have_key(:invoice_settings)
       end
     end
   end

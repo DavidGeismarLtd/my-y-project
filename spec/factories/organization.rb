@@ -8,9 +8,15 @@ FactoryBot.define do
 
     after(:build) do |organization|
       account = organization.account
-      default_catalog = Catalog.find_by(account:, is_default: true)
+      default_catalog = account.default_catalog
       organization.catalog = default_catalog || create(:catalog, account: organization.account,
                                                                  is_default: true)
+    end
+
+    trait :with_billing_detail do
+      after(:create) do |organization|
+        create(:billing_detail, billable: organization, account: organization.account)
+      end
     end
 
     trait :with_organization_owner do

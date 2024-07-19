@@ -5,9 +5,8 @@ require 'rails_helper'
 RSpec.describe Stripe::Invoices::BuildParamsService, type: :service do
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) { create(:user, account:) }
-  let(:organization) { create(:organization, account:) }
+  let(:organization) { create(:organization, :with_billing_detail, account:) }
   let(:billable) { organization }
-  let(:billing_detail) { create(:billing_detail, billable:) }
   let(:invoice) { create(:invoice, user:, account:, billable:) }
   let(:stripe_mode) { 'test' }
   let(:stripe_customer_id) { 'cus_12345' }
