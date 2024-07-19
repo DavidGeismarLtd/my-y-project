@@ -32,6 +32,7 @@
 #  to_country                        :string
 #  to_email                          :string
 #  to_first_name                     :string
+#  to_full_name                      :string
 #  to_last_name                      :string
 #  to_line_1                         :string
 #  to_line_2                         :string

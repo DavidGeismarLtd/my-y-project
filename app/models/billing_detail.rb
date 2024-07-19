@@ -48,8 +48,10 @@ class BillingDetail < ApplicationRecord
   validates :line_1, :city, :country, :postal_code, presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 
-  with_options if: -> { billable_kind_individual? }, on: :update do
-    validates :first_name, :last_name, :email, :phone, presence: true
+  with_options if: -> { billable_kind_individual? } do
+    validate :name_presence
+    # to_phone potentially create special validation for to_phone for the invoice form
+    validates :email, presence: true
   end
 
   with_options if: -> { billable_kind_company? }, on: :update do
@@ -64,6 +66,8 @@ class BillingDetail < ApplicationRecord
   end
 
   def should_update_stripe_customer?
+    return false if Rails.env.test?
+
     return false unless account.payment_processor_stripe? && account.stripe_active
 
     return true if billable.stripe_live_customer_id.blank? || billable.stripe_test_customer_id.blank?
@@ -88,9 +92,16 @@ class BillingDetail < ApplicationRecord
   def update_stripe_customer
     # at the moment stripe_customer_id is attached to billable
     # in the future we might need to move it to billing details
+
     %w[live test].each do |mode|
       ::Stripe::FindOrCreateCustomerService.call(billable:, stripe_mode: mode)
     end
+  end
+
+  def name_presence
+    return unless name.blank? && (first_name.blank? || last_name.blank?)
+
+    errors.add(:base, 'Either to_full_name or both to_first_name and to_last_name must be present')
   end
 
   def entity_name

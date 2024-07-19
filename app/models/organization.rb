@@ -34,6 +34,9 @@
 #
 
 # problem of collaborators when archiving an organization
+# we dont set_billing_detail like we do in customer
+# because it is done in the organization form
+# we should probably rethink this
 class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport

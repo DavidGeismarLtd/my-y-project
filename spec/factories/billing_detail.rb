@@ -43,34 +43,34 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (organization_id => organizations.id)
 #  fk_rails_...  (user_id => users.id)
-unless FactoryBot.factories.registered?(:billing_detail)
-  FactoryBot.define do
-    factory :billing_detail do
-      association :account
-      send_invoice_after_checkout { false }
-      contact_email { FFaker::Internet.email }
-      contact_first_name { FFaker::Name.first_name }
-      contact_last_name { FFaker::Name.last_name }
-      contact_phone { FFaker::PhoneNumber.phone_number }
-      company_name { FFaker::Company.bs }
-      line_1 { FFaker::Address.street_address }
-      line_2 { FFaker::Address.street_name }
-      city { FFaker::Address.city }
-      country { FFaker::Address.country }
-      email { FFaker::Internet.email }
-      postal_code { FFaker::Address.uk_postcode }
-      company_number { '12345678' }
-      tax_number { 'TAX123456789' }
-      invoice_prefix { 'ECO' }
-      current_increment { 0 }
+FactoryBot.define do
+  factory :billing_detail do
+    association :account
+    send_invoice_after_checkout { false }
+    contact_email { FFaker::Internet.email }
+    contact_first_name { FFaker::Name.first_name }
+    contact_last_name { FFaker::Name.last_name }
+    first_name { FFaker::Name.first_name }
+    last_name { FFaker::Name.last_name }
+    contact_phone { FFaker::PhoneNumber.phone_number }
+    company_name { FFaker::Company.bs }
+    line_1 { FFaker::Address.street_address }
+    line_2 { FFaker::Address.street_name }
+    city { FFaker::Address.city }
+    country { FFaker::Address.country }
+    email { FFaker::Internet.email }
+    postal_code { FFaker::Address.uk_postcode }
+    company_number { '12345678' }
+    tax_number { 'TAX123456789' }
+    invoice_prefix { 'ECO' }
+    current_increment { 0 }
 
-      trait :company do
-        billable_kind { 'company' }
-      end
+    trait :company do
+      billable_kind { 'company' }
+    end
 
-      trait :individual do
-        billable_kind { 'individual' }
-      end
+    trait :individual do
+      billable_kind { 'individual' }
     end
   end
 end

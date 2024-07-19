@@ -989,6 +989,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.integer "total_without_tax_cents"
     t.integer "total_with_tax_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
+    t.string "to_full_name"
     t.index ["account_id"], name: "index_quotes_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_quotes_on_billable"
     t.index ["user_id"], name: "index_quotes_on_user_id"
@@ -1746,7 +1747,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
-  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1756,7 +1756,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
-  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

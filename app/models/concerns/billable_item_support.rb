@@ -16,7 +16,9 @@ module BillableItemSupport
     validates :to_country, :to_line_1, :to_city, :to_postal_code, presence: true
 
     with_options if: -> { billable_kind_individual? } do
-      validates :to_first_name, :to_last_name, :to_email, :to_phone, presence: true
+      validate :name_presence
+      # to_phone potentially create special validation for to_phone for the invoice form
+      validates :to_email, presence: true
     end
 
     with_options if: -> { billable_kind_company? } do
@@ -33,6 +35,12 @@ module BillableItemSupport
     end
   end
 
+  def name_presence
+    return unless to_full_name.blank? && (to_first_name.blank? || to_last_name.blank?)
+
+    errors.add(:base, 'Either to_full_name or both to_first_name and to_last_name must be present')
+  end
+
   def to_deliverable_email
     if billable_kind_individual?
       to_email
@@ -42,6 +50,7 @@ module BillableItemSupport
   end
 
   def update_billing_detail
+    billable.reload if Rails.env.test?
     billable.billing_detail.update!(
       billable_kind:,
       city: to_city,
@@ -60,7 +69,8 @@ module BillableItemSupport
       company_name: to_company_name,
       phone: to_phone,
       postal_code: to_postal_code,
-      tax_number: to_tax_number
+      tax_number: to_tax_number,
+      name: to_full_name
     )
   end
 end

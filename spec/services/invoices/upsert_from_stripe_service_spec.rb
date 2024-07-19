@@ -4,7 +4,8 @@ require 'rails_helper'
 RSpec.describe Invoices::UpsertFromStripeService, type: :service do
   let(:account) { create(:account, :with_global_config, :with_default_language_fr, :with_default_currency_eur) }
   let(:stripe_invoice_id) { 'inv_123' }
-  let(:user) { create(:user, account:, stripe_live_customer_id: 'cus_123') }
+  let!(:user) { create(:user, first_name: 'Ramon', account:, stripe_live_customer_id: 'cus_123') }
+  let(:invoice) { create(:invoice, account:, user:, stripe_invoice_id:, billable: user) }
   let!(:originator) { create(:quote, account:, user:) }
   let!(:product) { create(:product, stripe_live_product_id: 'prod_123', account:) }
   let(:livemode) { true }
@@ -63,7 +64,7 @@ RSpec.describe Invoices::UpsertFromStripeService, type: :service do
     end
 
     it 'creates invoice items' do
-      expect { service.call }.to change(InvoiceItem, :count).by(1)
+      expect { service.call }.to change(LineItem, :count).by(1)
     end
 
     context 'when the invoice already exists' do
@@ -74,7 +75,7 @@ RSpec.describe Invoices::UpsertFromStripeService, type: :service do
       end
 
       it 'creates invoice items' do
-        expect { service.call }.to change(InvoiceItem, :count).by(1)
+        expect { service.call }.to change(LineItem, :count).by(1)
       end
     end
 

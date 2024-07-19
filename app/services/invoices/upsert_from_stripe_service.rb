@@ -1,3 +1,5 @@
+# generally speaking dont avoid setting the account for objects
+# because things might fail in spec environments
 module Invoices
   class UpsertFromStripeService < ApplicationService
     include StripeSupport
@@ -102,7 +104,8 @@ module Invoices
           description: line_item['description'],
           quantity: line_item['quantity'],
           total_without_tax_cents: line_item['amount_excluding_tax'],
-          currency: line_item['currency']
+          currency: line_item['currency'],
+          account_id: global_config&.account_id
         )
         invoice_item.save!
       end
