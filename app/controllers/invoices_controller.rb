@@ -29,7 +29,7 @@ class InvoicesController < ApplicationController
 
     if @invoice.save
       generate_invoice
-      redirect_to @invoice, success: I18n.t('flash.invoices.create.success')
+      redirect_to @invoice
     else
       @billing_detail = current_billable.billing_detail
       render :new

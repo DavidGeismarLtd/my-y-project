@@ -100,6 +100,7 @@ class Customer < User
       last_name:,
       name: full_name
     )
+    reload if Rails.env.test?
   end
 
   def find_or_create_on_lms
