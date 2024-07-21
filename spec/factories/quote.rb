@@ -77,6 +77,15 @@ FactoryBot.define do
     trait :with_billable_kind_company do
       billable_kind { 'company' }
     end
+
+    trait :with_invoice do
+      after(:create) do |quote|
+        invoice = build(:invoice, account: quote.account, user: quote.user, billable: quote.billable, quote:)
+        invoice.originator = quote
+        invoice.save!
+      end
+    end
+
     trait :with_billable_organization do
       after(:build) do |quote|
         quote.billable = build(:organization, account: quote.account)

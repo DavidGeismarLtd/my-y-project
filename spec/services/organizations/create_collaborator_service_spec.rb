@@ -42,7 +42,8 @@ RSpec.describe Organizations::CreateCollaboratorService do
       create(
         :organizations_user,
         user: collaborator,
-        organization:
+        organization:,
+        account:
       )
     end
     it 'raises an error' do

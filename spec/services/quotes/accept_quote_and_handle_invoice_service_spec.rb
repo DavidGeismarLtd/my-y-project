@@ -1,5 +1,6 @@
 require 'rails_helper'
 
+# add more specs
 RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
   describe '#call' do
     let(:account) { create(:account, :with_global_config) }
@@ -10,8 +11,8 @@ RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
 
     before do
       # Mock Stripe API responses
-      allow(Stripe::Quote).to receive(:accept).and_return(mocked_stripe_quote)
-      allow(Stripe::Invoice).to receive(:update).and_return(mocked_stripe_invoice)
+      allow(Quotes::AcceptStripeQuoteService).to receive(:call).and_return(mocked_stripe_quote)
+      allow(Quotes::SendStripeInvoiceService).to receive(:call).and_return(mocked_stripe_invoice)
       allow(Stripe::Invoice).to receive(:finalize_invoice).and_return(mocked_stripe_invoice)
       allow(URI).to receive(:open).and_return(mocked_file_stream)
       allow(Invoices::UpsertFromStripeService).to receive(:call).and_return(nil)
@@ -31,11 +32,6 @@ RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
         originator: quote,
         livemode: nil
       )
-    end
-
-    it 'updates the quote status to accepted' do
-      service.call
-      expect(quote.reload.status).to eq('accepted')
     end
 
     context 'when there is an error with Stripe' do

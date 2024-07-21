@@ -53,7 +53,8 @@ class QuotesController < ApplicationController
     @quote = Quote.find(params[:id])
     authorize @quote
     Quotes::Stripe::CancelQuoteService.call(quote: @quote, stripe_account_api_key:)
-    redirect_to quote_patht(@quote), success: I18n.t('flash.quotes.cancel.success')
+    binding.pry
+    redirect_to quote_path(@quote), success: I18n.t('flash.quotes.cancel.success')
   end
 
   def accept_quote

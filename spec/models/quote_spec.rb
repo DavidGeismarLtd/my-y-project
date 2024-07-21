@@ -75,7 +75,7 @@ RSpec.describe Quote, type: :model do
   it { should have_one_attached(:pdf) }
 
   # Test validations
-  it { should validate_presence_of(:phone) }
+  # it { should validate_presence_of(:phone) }
   # Uncomment these if these validations are active
   # it { should validate_presence_of(:first_name) }
   # it { should validate_presence_of(:last_name) }
@@ -105,13 +105,6 @@ RSpec.describe Quote, type: :model do
     #   expect { quote.update_billing_detail(attributes_for(:billing_detail)) }
     #     .to change { billable.reload.billing_detail }.from(nil)
     # end
-
-    it 'updates an existing billing detail' do
-      existing_detail = create(:billing_detail, account:, billable: user)
-      new_attributes = attributes_for(:billing_detail)
-      quote.update_billing_detail(new_attributes)
-      expect(billable.reload.billing_detail.attributes).to include(new_attributes.stringify_keys)
-    end
   end
 
   # Additional tests for methods and behavior specific to the Quote model

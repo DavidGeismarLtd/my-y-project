@@ -5,10 +5,10 @@ require 'rails_helper'
 RSpec.describe Stripe::CreateInvoiceService, type: :service do
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) { create(:user, account:) }
-  let(:organization) { create(:organization, account:) }
+  let(:organization) { create(:organization, :with_billing_detail, account:) }
   let(:invoice) { create(:invoice, user:, account:, billable: organization) }
   let(:product) { create(:product, account:, stripe_test_price_id: 'test_price_id') }
-  let!(:line_item) { create(:line_item, line_itemable: invoice, product:, quantity: 2) }
+  let!(:line_item) { create(:line_item, account:, line_itemable: invoice, product:, quantity: 2) }
   let(:stripe_invoice) { double('Stripe::Invoice', id: 'stripe_invoice_id', customer: 'stripe_customer_id') }
   let(:stripe_mode) { 'test' }
 

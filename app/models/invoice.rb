@@ -65,7 +65,6 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
-#  fk_rails_...  (quote_id => quotes.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #

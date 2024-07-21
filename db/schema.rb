@@ -1650,7 +1650,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "import_jobs", "users"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
-  add_foreign_key "invoices", "quotes"
   add_foreign_key "invoices", "subscriptions"
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
