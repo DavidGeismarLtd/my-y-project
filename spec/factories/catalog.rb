@@ -2,6 +2,7 @@
 
 FactoryBot.define do
   factory :catalog do
+    association :account
     sequence(:name) { |n| "Catalog #{n}" }
     description { 'A description of the catalog.' }
     is_default { false }
@@ -9,7 +10,6 @@ FactoryBot.define do
     active_fundings_filter { false }
     active_languages_filter { true }
     active_skills_filter { true }
-    association :account
 
     trait :with_products do
       after(:create) do |catalog|

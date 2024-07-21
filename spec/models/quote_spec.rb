@@ -91,7 +91,7 @@ RSpec.describe Quote, type: :model do
 
   describe '#customer_full_name' do
     it 'returns the full name of the customer' do
-      quote = build(:quote, first_name: 'John', last_name: 'Doe')
+      quote = build(:quote, to_first_name: 'John', to_last_name: 'Doe')
       expect(quote.customer_full_name).to eq('John Doe')
     end
   end

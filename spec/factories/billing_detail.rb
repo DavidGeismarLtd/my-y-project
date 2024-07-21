@@ -72,5 +72,13 @@ FactoryBot.define do
     trait :individual do
       billable_kind { 'individual' }
     end
+
+    trait :with_billable_customer do
+      association :billable, account:, factory: :customer
+    end
+
+    trait :with_billable_organization do
+      association :billable, account:, factory: :organization
+    end
   end
 end

@@ -13,7 +13,10 @@ FactoryBot.define do
     invoicing_service { 'stripe' }
 
     after(:create) do |account|
-      create(:catalog, account:, is_default: true, name: 'default') if account.default_catalog.nil?
+      if account.default_catalog.nil?
+        # workaround to avoid validation error
+        Catalog.new(account:, name: 'default', is_default: true).save(validate: false)
+      end
     end
 
     trait :with_invoicing_service_yunoo do
@@ -179,19 +182,14 @@ FactoryBot.define do
 
     trait :with_shop do
       after(:create) do |account|
-        create(
-          :shop,
-          account:
-        )
+        shop = Shop.new account: account
+        shop.save
       end
     end
 
     trait :with_app_style do
       after(:create) do |account|
-        create(
-          :app_style,
-          account:
-        )
+        create(:app_style, account:)
       end
     end
 

@@ -76,7 +76,7 @@ class Quote < ApplicationRecord
   present_select_options(:status)
 
   def customer_full_name
-    "#{first_name} #{last_name}"
+    "#{to_first_name} #{to_last_name}"
   end
 
   def create_invoice_from_quote

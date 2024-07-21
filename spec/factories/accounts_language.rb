@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :accounts_language do
     association :account
-    association :language
+    language { association :language, account: }
     is_default { false }
   end
 end
