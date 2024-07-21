@@ -22,7 +22,6 @@ class OrderFulfillment < ApplicationService
     I18n.locale = user_locale
 
     update_tax_number if tax_number.present?
-
     create_invoice! if account.yunoo_invoicing_active?
 
     refund_partially_application_fee! if should_refund_application_fee?

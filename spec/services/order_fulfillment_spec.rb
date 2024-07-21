@@ -2,9 +2,8 @@ require 'rails_helper'
 
 RSpec.describe OrderFulfillment do
   describe '.call' do
-    let(:yunoo_invoicing_active) { false }
-    let(:account) { create(:account) }
-    let!(:global_config) { create(:global_config, account:) }
+    let(:invoicing_service) { 'yunoo' }
+    let(:account) { create(:account, :with_global_config, invoicing_service:) }
     let(:stripe_checkout_session) do
       build(:stripe_checkout_session)
     end
@@ -23,7 +22,6 @@ RSpec.describe OrderFulfillment do
     end
 
     before do
-      allow(account).to receive(:yunoo_invoicing_active?).and_return(yunoo_invoicing_active)
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(::Yunoo::CreateInvoiceFromPaymentTransactionJob).to receive(:perform_later).and_return(nil)
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
@@ -32,7 +30,9 @@ RSpec.describe OrderFulfillment do
     let(:subject) { OrderFulfillment.call(payment_transaction:, user:) }
 
     context 'Automatic invoicing is not activated' do
-      let(:yunoo_invoicing_active) { false }
+      before do
+        account.global_config.update(billing_details_send_invoice_after_checkout: false)
+      end
       it 'should not call ::Yunoo::CreateInvoiceFromPaymentTransactionJob' do
         expect(::Yunoo::CreateInvoiceFromPaymentTransactionJob).not_to receive(:perform_later)
         subject
@@ -40,7 +40,9 @@ RSpec.describe OrderFulfillment do
     end
 
     context 'Automatic invoicing is activated' do
-      let(:yunoo_invoicing_active) { true }
+      before do
+        account.global_config.update(billing_details_send_invoice_after_checkout: true)
+      end
       it 'should call ::Yunoo::CreateInvoiceFromPaymentTransactionJob' do
         expect(::Yunoo::CreateInvoiceFromPaymentTransactionJob).to receive(:perform_later).with(payment_transaction.id)
         subject

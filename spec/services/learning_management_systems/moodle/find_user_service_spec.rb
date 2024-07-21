@@ -12,13 +12,16 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
   describe '.call' do
     context 'when user has a lms_id set' do
       let(:lms_id) { '1234' }
+      before do
+        allow_any_instance_of(MoodleRb::Users).to receive(:show).and_return({ 'id' => 'random-id' })
+        # allow(account).to receive(:lms_client).and_return(
+        #   double(
+        #     users: double(show: { 'id' => 'random-id' })
+        #   )
+        # )
+      end
 
       it 'should return the user' do
-        allow(account).to receive(:lms_client).and_return(
-          double(
-            users: double(show: { 'id' => 'random-id' })
-          )
-        )
         expect(subject).to eq({ 'id' => 'random-id' })
       end
     end
@@ -26,12 +29,15 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
     context 'when user doesnt have a lms_id but is found by email' do
       let(:lms_id) { nil }
       before do
-        allow(account).to receive(:lms_client).and_return(
-          double(users: double(show: nil))
-        )
-        allow(account).to receive(:lms_client).and_return(
-          double(users: double(search: [{ 'id' => 'random-id' }]))
-        )
+        allow_any_instance_of(MoodleRb::Users).to receive(:show).and_return(nil)
+        allow_any_instance_of(MoodleRb::Users).to receive(:search).and_return([{ 'id' => 'random-id' }])
+
+        # allow(account).to receive(:lms_client).and_return(
+        #   double(users: double(show: nil))
+        # )
+        # allow(account).to receive(:lms_client).and_return(
+        #   double(users: double(search: [{ 'id' => 'random-id' }]))
+        # )
       end
       it 'should update the user lms_id' do
         subject
@@ -42,11 +48,12 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
       end
     end
     context 'when user doesnt have a lms_id and is not found by email' do
+      before do
+        allow_any_instance_of(MoodleRb::Users).to receive(:show).and_return(nil)
+        allow_any_instance_of(MoodleRb::Users).to receive(:search).and_return([])
+      end
       let(:lms_id) { nil }
       it 'should update the user lms_id' do
-        allow(account).to receive(:lms_client).and_return(double(users: double(show: nil)))
-        allow(account).to receive(:lms_client).and_return(double(users: double(search: nil)))
-
         expect(subject).to eq(nil)
       end
     end
