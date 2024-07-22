@@ -9,13 +9,13 @@ class CustomerPortalSessionsController < ApplicationController
   def stripe_portal_session
     Stripe::BillingPortal::Session.create(
       stripe_billing_portals_params,
-      stripe_headers(account: current_user.account, requested_mode: 'test')
+      stripe_headers(account: current_user.account)
     )
   end
 
   def stripe_billing_portals_params
     {
-      customer: current_user.stripe_test_customer_id,
+      customer: stripe_customer_id,
       return_url: profile_url,
       locale: I18n.locale.to_s
     }.merge(stripe_portal_configuration_params)

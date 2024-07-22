@@ -12,20 +12,9 @@ class InvoicesController < ApplicationController
   # we need to find a way to reinject the billing details with errors into the invoice form
   # in case of failures
   def create
-    global_config = current_tenant.global_config
     @invoice = Invoice.new(invoice_params)
-    @invoice.user = current_user
-    @invoice.billable = current_billable
-    @invoice.from_company_name = global_config&.billing_details_company_name
-    @invoice.from_company_number = global_config&.billing_details_company_number
-    @invoice.from_line_1 = global_config&.billing_details_line_1
-    @invoice.from_line_2 = global_config&.billing_details_line_2
-    @invoice.from_city = global_config&.billing_details_city
-    @invoice.from_postal_code = global_config&.billing_details_zip_code
-    @invoice.from_country = global_config&.billing_details_country
-    @invoice.from_email = global_config&.billing_details_email
-    @invoice.from_tax_number = global_config&.billing_details_tax_number
-    @invoice.compute_totals!
+    # authorize @invoice
+    set_invoice_details
 
     if @invoice.save
       generate_invoice
@@ -41,6 +30,22 @@ class InvoicesController < ApplicationController
   end
 
   private
+
+  def set_invoice_details
+    global_config = current_tenant.global_config
+    @invoice.user = current_user
+    @invoice.billable = current_billable
+    @invoice.from_company_name = global_config&.billing_details_company_name
+    @invoice.from_company_number = global_config&.billing_details_company_number
+    @invoice.from_line_1 = global_config&.billing_details_line_1
+    @invoice.from_line_2 = global_config&.billing_details_line_2
+    @invoice.from_city = global_config&.billing_details_city
+    @invoice.from_postal_code = global_config&.billing_details_zip_code
+    @invoice.from_country = global_config&.billing_details_country
+    @invoice.from_email = global_config&.billing_details_email
+    @invoice.from_tax_number = global_config&.billing_details_tax_number
+    @invoice.compute_totals!
+  end
 
   def generate_invoice
     "#{current_tenant.invoicing_service.classify}::CreateInvoiceJob".constantize.perform_later(@invoice.id)

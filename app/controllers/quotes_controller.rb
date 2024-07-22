@@ -24,26 +24,6 @@ class QuotesController < ApplicationController
     end
   end
 
-  def set_quote_details
-    global_config = current_tenant.global_config
-    @quote.user = current_user
-    @quote.billable = current_billable
-    @quote.from_company_name = global_config&.billing_details_company_name
-    @quote.from_company_number = global_config&.billing_details_company_number
-    @quote.from_line_1 = global_config&.billing_details_line_1
-    @quote.from_line_2 = global_config&.billing_details_line_2
-    @quote.from_city = global_config&.billing_details_city
-    @quote.from_postal_code = global_config&.billing_details_zip_code
-    @quote.from_country = global_config&.billing_details_country
-    @quote.from_email = global_config&.billing_details_email
-    @quote.from_tax_number = global_config&.billing_details_tax_number
-    @quote.compute_totals!
-  end
-
-  def generate_quote
-    Stripe::CreateQuoteJob.perform_later(@quote.id)
-  end
-
   def show
     @quote = Quote.find(params[:id])
     authorize @quote
@@ -82,12 +62,34 @@ class QuotesController < ApplicationController
                         end
   end
 
+  private
+
   def checkout_type
     'direct'
   end
 
   def checkout_mode
     'quote'
+  end
+
+  def set_quote_details
+    global_config = current_tenant.global_config
+    @quote.user = current_user
+    @quote.billable = current_billable
+    @quote.from_company_name = global_config&.billing_details_company_name
+    @quote.from_company_number = global_config&.billing_details_company_number
+    @quote.from_line_1 = global_config&.billing_details_line_1
+    @quote.from_line_2 = global_config&.billing_details_line_2
+    @quote.from_city = global_config&.billing_details_city
+    @quote.from_postal_code = global_config&.billing_details_zip_code
+    @quote.from_country = global_config&.billing_details_country
+    @quote.from_email = global_config&.billing_details_email
+    @quote.from_tax_number = global_config&.billing_details_tax_number
+    @quote.compute_totals!
+  end
+
+  def generate_quote
+    Stripe::CreateQuoteJob.perform_later(@quote.id)
   end
 
   def quote_params
