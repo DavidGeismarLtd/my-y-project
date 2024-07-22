@@ -10,6 +10,7 @@ module LearningManagementSystems
         category
         skill
         rise_up/training
+        rise_up/training_path
         rise_up/module
         rise_up/group
         rise_up/session
