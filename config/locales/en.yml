@@ -867,11 +867,11 @@ en:
         one: Rise Up Session Group
         other: Rise Up Session Groups
       rise_up/group:
-        one: Rise Up Groupe
-        other: Rise Up Groupes
+        one: Rise Up Group
+        other: Rise Up Groups
       rise_up/training:
-        one: Training Rise Up
-        other: Training Rise Up
+        one: Rise Up Training 
+        other: Rise Up Training 
       rise_up/training_path:
         one: Rise Up Path
         other: Rise Up Paths
