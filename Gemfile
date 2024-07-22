@@ -125,7 +125,7 @@ end
 
 group :test do
   gem 'ffaker', "~> 2.21.0"
-  gem 'factory_bot_rails', "~> 6.2.0"
+  gem 'factory_bot_rails', "~> 6.4.0"
   gem 'simplecov', "~> 0.21.2"
   gem 'capybara', '~> 3.39', '>= 3.39.2'
   gem 'shoulda-matchers', '~> 4.5.1'

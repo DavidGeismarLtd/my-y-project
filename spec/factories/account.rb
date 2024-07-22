@@ -148,8 +148,7 @@ FactoryBot.define do
 
     trait :with_global_config do
       after(:create) do |account|
-        gc = GlobalConfig.new attributes_for(:global_config).merge(account: account)
-        gc.save
+        create(:global_config, account:)
       end
     end
 
