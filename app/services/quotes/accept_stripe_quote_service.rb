@@ -12,6 +12,7 @@ module Quotes
       ActiveRecord::Base.transaction do
         quote.update!(stripe_data: stripe_quote, status: :accepted)
       end
+      stripe_quote
     end
 
     private

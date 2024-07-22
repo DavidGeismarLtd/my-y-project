@@ -1,6 +1,7 @@
 <%= form_tag(direct_checkouts_path) do %>
   <%= hidden_field_tag "checkout[product_id]", product.id %>
-  <%= hidden_field_tag "checkout[learning_item_global_id]", product.learning_item.to_global_id.to_s %>
+  <% if product.learning_item %>
+    <%= hidden_field_tag "checkout[learning_item_global_id]", product.learning_item.to_global_id.to_s %>
     <!-- Modal content -->
     <div class="relative bg-white rounded-lg  dark:bg-gray-700 w-full">
       <!-- Modal body -->
@@ -8,4 +9,5 @@
       <!-- Modal footer -->
       <%= render 'organizations/select_quantity/modal_footer', product:, with_cancel_button:, with_add_to_cart: %>
     </div>
+  <% end %>
 <% end %>

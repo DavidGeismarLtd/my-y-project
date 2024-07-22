@@ -108,6 +108,8 @@ group :development, :test do
 end
 
 gem 'parallel_tests', group: [:development, :test]
+gem 'factory_bot_rails', "~> 6.4.0", group: [:development, :test]
+gem 'ffaker', "~> 2.21.0", group: [:development, :test]
 
 
 group :development do
@@ -124,8 +126,6 @@ group :development do
 end
 
 group :test do
-  gem 'ffaker', "~> 2.21.0"
-  gem 'factory_bot_rails', "~> 6.4.0"
   gem 'simplecov', "~> 0.21.2"
   gem 'capybara', '~> 3.39', '>= 3.39.2'
   gem 'shoulda-matchers', '~> 4.5.1'

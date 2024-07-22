@@ -30,6 +30,7 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (program_id => three_sixty_learning_programs.id)
+#  fk_rails_...  (program_id => three_sixty_learning_programs.id)
 #
 module ThreeSixtyLearning
   class Session < ApplicationRecord

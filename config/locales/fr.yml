@@ -836,6 +836,7 @@ fr:
       access_control_list: Permissions
       invitation_sent_at: Invitation envoyée le
     product:
+      invoice_request: Autoriser les Demandes de facture
       catalogs: Catalogues
       stripe_live_product_id: Id Produit Stripe de production
       stripe_test_product_id: Id Produit Stripe de test
@@ -1764,7 +1765,7 @@ fr:
         subtitle:
           generating: Veuillez patienter, votre facture est en cours de génération...
           generated: "Vous pouvez la télécharger votre facture en cliquant sur le bouton ci-dessous."
-        support_details: En cas de problème avec votre facture, vous pouvez nous contacter via notr
+        support_details:  En cas de problème avec votre facture, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
       yunoo_invoice:
         title: Facture
         subtotal: Total (HT)
