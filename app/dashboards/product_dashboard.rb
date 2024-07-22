@@ -32,7 +32,6 @@ class ProductDashboard < Administrate::BaseDashboard
         ThreeSixtyLearning::Group,
         ThreeSixtyLearning::Path,
         RiseUp::Training,
-        RiseUp::Group,
         RiseUp::TrainingPath,
         Moodle::Group,
         Moodle::Course,
