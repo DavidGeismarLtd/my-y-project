@@ -1,7 +1,7 @@
 # # frozen_string_literal: true
 require 'rails_helper'
 
-describe LearningManagementSystems::Moodle::SyncService do
+describe LearningManagementSystems::Moodle::SyncService, use_truncation: true do
   context 'resources dont exist' do
     let(:account) { create(:account, :moodle, :with_global_config) }
     let(:moodle_courses) do

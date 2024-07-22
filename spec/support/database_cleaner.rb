@@ -13,4 +13,12 @@ RSpec.configure do |config|
       example.run
     end
   end
+
+  config.before(:each, use_truncation: true) do
+    DatabaseCleaner.strategy = :truncation
+  end
+
+  config.after(:each, use_truncation: true) do
+    DatabaseCleaner.strategy = :transaction
+  end
 end

@@ -1,7 +1,7 @@
 # spec/services/invoices/create_from_stripe_service_spec.rb
 require 'rails_helper'
 
-RSpec.describe Invoices::UpsertFromStripeService, type: :service do
+RSpec.describe Invoices::UpsertFromStripeService, type: :service, use_truncation: true do
   let(:account) { create(:account, :with_global_config, :with_default_language_fr, :with_default_currency_eur) }
   let(:stripe_invoice_id) { 'inv_123' }
   let!(:user) { create(:user, first_name: 'Ramon', account:, stripe_live_customer_id: 'cus_123') }
