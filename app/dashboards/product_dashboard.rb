@@ -375,8 +375,8 @@ class ProductDashboard < Administrate::BaseDashboard
         ThreeSixtyLearning::Program.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
         ThreeSixtyLearning::Path.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql)
     when 'rise_up'
-      RiseUp::Group.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
-        RiseUp::Training.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+      # RiseUp::Group.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
+      RiseUp::Training.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
         RiseUp::TrainingPath.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql)
     when 'moodle'
       Moodle::Group.where(lifecycle: 'live').order("lms_data->'name' ASC".arel_sql) +
