@@ -59,22 +59,22 @@ RSpec.describe Invoices::UpsertFromStripeService, type: :service, use_truncation
       described_class.new(stripe_invoice_id:, originator:, livemode:)
     end
 
-    it 'creates an invoice' do
+    it 'creates an invoice', :clean_db do
       expect { service.call }.to change(Invoice, :count).by(1)
     end
 
-    it 'creates invoice items' do
+    it 'creates invoice items', :clean_db do
       expect { service.call }.to change(LineItem, :count).by(1)
     end
 
     context 'when the invoice already exists' do
       before { create(:invoice, account:, user:, stripe_invoice_id:, originator:) }
 
-      it 'does not create a new invoice' do
+      it 'does not create a new invoice', :clean_db do
         expect { service.call }.not_to change(Invoice, :count)
       end
 
-      it 'creates invoice items' do
+      it 'creates invoice items', :clean_db do
         expect { service.call }.to change(LineItem, :count).by(1)
       end
     end
@@ -85,7 +85,7 @@ RSpec.describe Invoices::UpsertFromStripeService, type: :service, use_truncation
                                                                                                'invoice'))
       end
 
-      it 'raises an error' do
+      it 'raises an error', :clean_db do
         expect { service.call }.to raise_error(Stripe::InvalidRequestError)
       end
     end
@@ -96,7 +96,7 @@ RSpec.describe Invoices::UpsertFromStripeService, type: :service, use_truncation
         allow(Organization).to receive(:find_by).and_return(nil)
       end
 
-      it 'raises an ActiveRecord::RecordNotFound error' do
+      it 'raises an ActiveRecord::RecordNotFound error', :clean_db do
         expect { service.call }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end

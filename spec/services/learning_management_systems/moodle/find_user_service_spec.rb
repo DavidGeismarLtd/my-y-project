@@ -39,7 +39,7 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
         #   double(users: double(search: [{ 'id' => 'random-id' }]))
         # )
       end
-      it 'should update the user lms_id' do
+      it 'should update the user lms_id', :clean_db do
         subject
         expect(user.reload.lms_id).to eq('random-id')
       end
@@ -53,7 +53,7 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
         allow_any_instance_of(MoodleRb::Users).to receive(:search).and_return([])
       end
       let(:lms_id) { nil }
-      it 'should update the user lms_id' do
+      it 'should update the user lms_id', :clean_db do
         expect(subject).to eq(nil)
       end
     end

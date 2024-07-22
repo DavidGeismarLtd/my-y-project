@@ -16,11 +16,11 @@ RSpec.describe LearningManagementSystems::Moodle::FindOrCreateUserService do
   describe '.call' do
     context 'when user already present on LMS' do
       let(:user_found) { true }
-      it 'should call FindUserService' do
+      it 'should call FindUserService', :clean_db do
         expect(LearningManagementSystems::Moodle::FindUserService).to receive(:call).with(user:)
         subject
       end
-      it 'should not call CreateUserService' do
+      it 'should not call CreateUserService', :clean_db do
         expect(LearningManagementSystems::Moodle::CreateUserService).not_to receive(:call).with(user:)
         subject
       end
@@ -28,11 +28,11 @@ RSpec.describe LearningManagementSystems::Moodle::FindOrCreateUserService do
 
     context 'when user already not found on LMS' do
       let(:user_found) { false }
-      it 'should call FindUserService' do
+      it 'should call FindUserService', :clean_db do
         expect(LearningManagementSystems::Moodle::FindUserService).to receive(:call).with(user:)
         subject
       end
-      it 'should call CreateUserService' do
+      it 'should call CreateUserService', :clean_db do
         expect(LearningManagementSystems::Moodle::CreateUserService).to receive(:call).with(user:)
         subject
       end

@@ -16,7 +16,7 @@ RSpec.describe LearningManagementSystems::RiseUp::CreateUserService do
 
   describe '.call' do
     context 'when email is available' do
-      it 'should update the user with the lms_id and the response status' do
+      it 'should update the user with the lms_id and the response status', :clean_db do
         allow_any_instance_of(RiseUp::Client).to receive(:create_user).and_return(OpenStruct.new(
                                                                                     email: 'remigaillard@gmail.com',
                                                                                     id: 'unique-lms-id-for-alias-spec'
