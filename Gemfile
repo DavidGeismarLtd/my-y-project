@@ -117,7 +117,7 @@ group :development do
   gem 'rails-erd', "~> 1.7.2"
   gem 'listen', '~> 3.7.1'
   # might need to comment that to run tes in parallel
-  gem 'web-console', '~> 4.2.0'
+  # gem 'web-console', '~> 4.2.0'
   gem 'bullet', "~> 7.0.4"
   gem 'better_errors', '~> 2.9.1'
   gem 'binding_of_caller', "~> 1.0.0"
