@@ -13,13 +13,22 @@ module SingleSignOn
 
       def call
         if learning_item
-          "#{lms_base_url}Training/view/#{learning_item_id}?jwttoken=#{token}"
+          case learning_item_type
+          when 'RiseUp::Training', 'RiseUp::SessionGroup'
+            "#{lms_base_url}Training/view/#{learning_item_id}?jwttoken=#{token}"
+          when 'RiseUp::TrainingPath'
+            "#{lms_base_url}TrainingPath/view/#{learning_item_id}?jwttoken=#{token}"
+          end
         else
           "#{lms_base_url}?jwttoken=#{token}"
         end
       end
 
       private
+
+      def learning_item_type
+        learning_item.class.to_s
+      end
 
       def learning_item_id
         return learning_item.training.lms_id if learning_item.is_a?(::RiseUp::SessionGroup)
