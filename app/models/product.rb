@@ -13,7 +13,6 @@
 #  display_price_kind                        :string           default("price_without_tax")
 #  duration_in_minutes                       :integer          default(0)
 #  funding                                   :string
-#  invoice_request                           :boolean          default(FALSE)
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
 #  order                                     :integer          default(0)
@@ -289,7 +288,7 @@ class Product < ApplicationRecord
       next_open_for_registrations_session&.to_global_id&.to_s
     when 'ThreeSixtyLearning::Group', 'Moodle::Course', 'Yunoo::Path', 'Yunoo::Course', 'Moodle::Tenant'
       learning_item.to_global_id.to_s
-    when 'RiseUp::Training', 'RiseUp::Group'
+    when 'RiseUp::Training', 'RiseUp::Group', 'RiseUp::TrainingPath'
       if next_open_for_registrations_session
         next_open_for_registrations_session&.to_global_id&.to_s
       else
