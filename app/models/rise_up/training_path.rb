@@ -28,6 +28,24 @@ module RiseUp
     include Lms::RiseUp::TrainingPath
     # include SessionableSupport
 
+    store_accessor :lms_data
+
+    has_many :trainings_training_paths, dependent: :destroy
+
+    has_many :trainings, through: :trainings_training_paths, dependent: :destroy, class_name: 'RiseUp::Training'
+
+    has_many :visible_trainings_training_paths, -> { where(visible: true) }, class_name: 'TrainingTrainingPath'
+
+    def visible_trainings
+      Training.joins(:trainings_training_paths)
+              .where(
+                trainings_training_paths: {
+                  visible: true,
+                  training_path_id: id
+                }
+              ).distinct
+    end
+
     def sessionable?
       false
     end

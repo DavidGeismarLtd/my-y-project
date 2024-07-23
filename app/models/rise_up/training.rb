@@ -29,10 +29,27 @@ module RiseUp
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::Training
     include SessionableSupport
-    store_accessor :lms_data, :title, :banner, :img
+    store_accessor :lms_data, :title, :banner, :img, :eduduration
     has_many :rise_up_session_groups, class_name: 'RiseUp::SessionGroup', dependent: :destroy,
                                       foreign_key: 'rise_up_training_id'
     has_many :modules, class_name: 'RiseUp::Module', dependent: :destroy, foreign_key: 'rise_up_training_id'
+
+    has_many :trainings_training_paths, dependent: :destroy
+
+    has_many :trainings, through: :trainings_training_paths, dependent: :destroy, class_name: 'RiseUp::Trainings'
+
+    #  Comes from the moduleSupport Interface
+    # has training_path can have many trainings
+    # this object is kind of hybrid
+
+    validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
+    # translations
+    translates :preview_video_url, :yunoo_title, type: :string
+    translates :description, type: :text
+    # validations
+    validates_with EmbeddedVideoValidator
+
+    after_commit :reset_cache
 
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE
@@ -40,6 +57,13 @@ module RiseUp
         - #{lms_name.truncate(50)}
       SHORT_YUNOO_TITLE
     end
-    # include SessionableSupport
+
+    def reset_cache
+      Rails.cache.delete_matched("*#{self.class.name.underscore.pluralize}/#{id}*")
+    end
+
+    def duration_in_minutes
+      eduduration
+    end
   end
 end

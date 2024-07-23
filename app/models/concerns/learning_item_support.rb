@@ -30,6 +30,8 @@ module LearningItemSupport
     case self.class.to_s
     when 'RiseUp::Training'
       modules
+    when 'RiseUp::TrainingPath'
+      visible_trainings
     when 'ThreeSixtyLearning::Program'
       visible_courses
     when 'ThreeSixtyLearning::Path'

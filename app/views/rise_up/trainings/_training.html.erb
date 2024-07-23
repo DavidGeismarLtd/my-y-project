@@ -1,0 +1,33 @@
+<% cache([item, I18n.locale]) do %>
+  <% learning_item_element = LearningItemElementPresenter.new(
+    learning_item_element: item
+  ) %>
+  <%= content_tag(
+      :div,
+      class: learning_item_element.wrapper_classes,
+      data: learning_item_element.data_attributes
+    ) do %>
+      <div class="w-full program-item my-2 small p-2 flex justify-between items-center">
+        <div>
+          <%= learning_item_element.title_and_duration %>
+        </div>
+        <div class="flex">
+          <% if item.description.present? %>
+            <div>
+              <i data-expand-target="caret"
+                class="show-description-caret-<%= item.id %> sessions-caret fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300">
+              </i>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+    <% if item.description.present? %>
+      <div data-expand-target="expandable" class="max-h-0 overflow-hidden description-for-item-<%= item.id %>">
+        <div class="p-2 text-sm">
+          <%= item.description %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

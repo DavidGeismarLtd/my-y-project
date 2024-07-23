@@ -22,6 +22,8 @@ module Learnable
                                     source_type: RiseUp::SessionGroup.name, class_name: RiseUp::SessionGroup.name
     has_one :rise_up_group, through: :self_ref, source: :learning_item,
                             source_type: RiseUp::Group.name, class_name: RiseUp::Group.name
+    has_one :rise_up_training_path, through: :self_ref, source: :learning_item, source_type: RiseUp::TrainingPath.name,
+                                    class_name: RiseUp::TrainingPath.name
 
     has_one :moodle_group, through: :self_ref, source: :learning_item, source_type: Moodle::Group.name
     has_one :yunoo_path, through: :self_ref, source: :learning_item, source_type: Yunoo::Path.name
