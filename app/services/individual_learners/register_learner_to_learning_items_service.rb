@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 module IndividualLearners
+  class LearningItemNotFoundError < StandardError; end
+  class ProductNotFoundError < StandardError; end
+
   class RegisterLearnerToLearningItemsService < ApplicationService
     attr_accessor :products_learning_items, :learner, :payment_transaction, :organization_credit, :account,
                   :subscription, :invoice
@@ -22,9 +25,18 @@ module IndividualLearners
       products_learning_items.each do |product_learning_item|
         product = Product.find(product_learning_item[:product_id])
         learning_item = GlobalID::Locator.locate product_learning_item[:learning_item_global_id]
-        next unless learning_item && product
+        unless product
+          raise ProductNotFoundError,
+                "Product with id #{product_learning_item[:product_id]} not found for account #{account.id}"
+        end
+        unless learning_item
+          raise LearningItemNotFoundError,
+                "Learning item with id #{product_learning_item[:learning_item_global_id]} not found for account #{account.id}"
+        end
 
         register_user_to_learning_item!(product, learning_item)
+      rescue ProductNotFoundError, LearningItemNotFoundError => e
+        Sentry.capture_exception(e)
       end
     end
 
