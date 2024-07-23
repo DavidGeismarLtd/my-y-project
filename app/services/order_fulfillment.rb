@@ -32,6 +32,7 @@ class OrderFulfillment < ApplicationService
     if user.organization_owner?
       create_organization_credits!
     elsif account.has_lms?
+      binding.pry
       register_customer_to_learning_items!
     end
     OrderFulfillmentMailer.with(user:, payment_transaction:).new_order_fulfilled.deliver_later

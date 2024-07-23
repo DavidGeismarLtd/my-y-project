@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_07_17_125055) do
+ActiveRecord::Schema[7.0].define(version: 2024_07_23_095141) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1189,6 +1189,19 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_17_125055) do
     t.index ["account_id"], name: "index_rise_up_trainings_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_trainings_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_trainings_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "rise_up_trainings_training_paths", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.boolean "visible", default: true, null: false
+    t.bigint "training_id", null: false
+    t.bigint "training_path_id", null: false
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_trainings_training_paths_on_account_id"
+    t.index ["training_id"], name: "index_rise_up_trainings_training_paths_on_training_id"
+    t.index ["training_path_id"], name: "index_rise_up_trainings_training_paths_on_training_path_id"
   end
 
   create_table "roles", force: :cascade do |t|

@@ -3,7 +3,6 @@
 # Table name: invoices
 #
 #  id                                   :bigint           not null, primary key
-#  billable_kind                        :string           default("individual")
 #  billable_type                        :string           not null
 #  currency                             :string
 #  from_city                            :string
@@ -20,16 +19,9 @@
 #  status                               :string
 #  stripe_data                          :jsonb
 #  to_city                              :string
-#  to_company_name                      :string
-#  to_contact_email                     :string
-#  to_contact_first_name                :string
-#  to_contact_last_name                 :string
-#  to_contact_phone                     :string
 #  to_country                           :string
 #  to_email                             :string
-#  to_first_name                        :string
 #  to_full_name                         :string
-#  to_last_name                         :string
 #  to_line_1                            :string
 #  to_line_2                            :string
 #  to_phone                             :string
@@ -38,7 +30,7 @@
 #  total_discount_cents                 :integer
 #  total_tax_cents                      :integer
 #  total_with_tax_and_discount_cents    :integer          default(0), not null
-#  total_with_tax_and_discount_currency :string           default("USD"), not null
+#  total_with_tax_and_discount_currency :string           default("EUR"), not null
 #  total_with_tax_cents                 :integer
 #  total_without_tax_cents              :integer
 #  created_at                           :datetime         not null
@@ -56,7 +48,7 @@
 #
 #  index_invoices_on_account_id                         (account_id)
 #  index_invoices_on_billable                           (billable_type,billable_id)
-#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))
+#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))
 #  index_invoices_on_originator_type_and_originator_id  (originator_type,originator_id)
 #  index_invoices_on_payment_transaction_id             (payment_transaction_id) UNIQUE
 #  index_invoices_on_quote_id                           (quote_id)

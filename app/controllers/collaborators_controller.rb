@@ -10,6 +10,26 @@ class CollaboratorsController < ApplicationController
     redirect_to organization_path(params[:organization_id])
   end
 
+  def edit
+    @collaborator = Collaborator.find(params[:id])
+  end
+
+  def update
+    @collaborator = Collaborator.find(params[:id])
+    # authorize @collaborator
+    if @collaborator.update(collaborator_params)
+      flash[:success] = I18n.t('collaborators_controller.update.success')
+      redirect_to collaborator_path(I18n.locale, @collaborator)
+    else
+      flash[:error] = I18n.t('collaborators_controller.update.failure')
+      render :edit
+    end
+  end
+
+  def show
+    @collaborator = Collaborator.find(params[:id])
+  end
+
   def upload_list
     authorize organization
     if import_collaborators_job.save
@@ -78,7 +98,8 @@ class CollaboratorsController < ApplicationController
           .permit(
             :first_name,
             :last_name,
-            :email
+            :email,
+            :avatar
           )
   end
 end
