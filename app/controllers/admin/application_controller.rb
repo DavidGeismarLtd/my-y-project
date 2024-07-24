@@ -49,7 +49,7 @@ module Admin
     # change to import_lms
     def import_from_lms
       if current_tenant.lms_credentials_present?
-        ImportLmsResourcesJob.perform_now(
+        ImportLmsResourcesJob.perform_later(
           current_tenant.id
         )
         flash[:alert] = I18n.t('admin.programs.import.wait')
