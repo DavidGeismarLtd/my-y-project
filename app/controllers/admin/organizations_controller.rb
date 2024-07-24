@@ -24,7 +24,7 @@ module Admin
       organization = Organization.find(params[:id])
       organization_owner = organization.organization_owner
       if organization_owner.destroy
-        flash[:notice] = I18n.t('organizations_controller.remove_organization_owner.success_message')
+        flash[:notice] = I18n.t('admin.organizations.remove_organization_owner.success')
         redirect_to admin_organization_path(organization)
       else
         flash[:error] = organization.errors.full_messages.join(', ')

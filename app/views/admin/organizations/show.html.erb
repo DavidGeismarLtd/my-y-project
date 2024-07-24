@@ -51,10 +51,9 @@ as well as a link to its edit page.
               <dd class="attribute-data attribute-data--<%=attribute.html_class%>" style="display: flex; justify-content: space-around"
                   ><%= render_field attribute, page: page %>
                   <% if page.resource.organization_owner %>
-                    <%= button_to "Remove organization manager", remove_organization_owner_admin_organization_path(page.resource.id), method: :patch, data: { confirm: "Are you sure" }, class: "button red", style: "background-color: red" %>
+                    <%= button_to I18n.t("admin.organizations.buttons.remove_organization_owner"), remove_organization_owner_admin_organization_path(page.resource.id), method: :patch, data: { confirm: I18n.t("popup.confirm") }, class: "button red", style: "background-color: red" %>
                   <% else %>
-                    <%= link_to "Add organization manager", new_admin_organization_owner_path(organization_id: page.resource.id), class: "button" %>
-
+                    <%= link_to I18n.t("admin.organizations.buttons.add_organization_owner"), new_admin_organization_owner_path(organization_id: page.resource.id), class: "button" %>
                   <% end %>
 
               </dd>

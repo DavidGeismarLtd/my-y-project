@@ -1988,6 +1988,12 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    organizations:
+      buttons:
+        add_organization_owner: Ajouter le responsable
+        remove_organization_owner: Supprimer le responsable
+      remove_organization_owner:
+        success: Le responsable a bien été supprimé
     page_builder: CMS
     activate_stripe: Activer Stripe
     translatable_attributes:
