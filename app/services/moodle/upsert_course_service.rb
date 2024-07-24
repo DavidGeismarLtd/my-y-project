@@ -18,20 +18,32 @@ module Moodle
     end
 
     def create_authors(course)
-      # Fetch enrolled users with specific roles from Moodle
-      enrolled_users_in_course = fetch_enrolled_users_with_roles(course.lms_id)
+      # Fetch enrolled users with specific roles from Moodle (trainers)
+      trainers = fetch_enrolled_users_with_trainer_role(course.lms_id)
 
+      remove_trainers_not_in_course(course, trainers)
       # Process each Moodle user to create or update corresponding author records
-      enrolled_users_in_course.each do |moodle_user|
+      trainers.each do |moodle_user|
         process_moodle_user(moodle_user, course)
       end
     end
 
-    def fetch_enrolled_users_with_roles(lms_id)
+    def remove_trainers_not_in_course(course, trainers)
+      course.authors.each do |author|
+        # Check if the trainer is still enrolled in the course
+        next if trainers.any? { |trainer| trainer['id'].to_s == author.lms_id }
+
+        # Remove the trainer from the course
+        course.authors.delete(author)
+      end
+    end
+
+    # fetch the trainers from the course
+    def fetch_enrolled_users_with_trainer_role(lms_id)
       enrolled_users = account.lms_client.courses.enrolled_users(lms_id)
       enrolled_users.select do |user|
         user_roles = user['roles'].map { |role| role['shortname'] }
-        user_roles.include?('trainer') || user_roles.include?('editingteacher')
+        user_roles.include?('trainer')
       end
     end
 
