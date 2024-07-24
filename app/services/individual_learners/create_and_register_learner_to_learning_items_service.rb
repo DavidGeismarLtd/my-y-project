@@ -36,7 +36,6 @@ module IndividualLearners
 
       find_or_create_user_on_lms
       perform_custom_account_actions
-      binding.pry
       register_customer_to_learning_items
     end
 
