@@ -20,6 +20,18 @@ module Admin
       end
     end
 
+    def remove_organization_owner
+      organization = Organization.find(params[:id])
+      organization_owner = organization.organization_owner
+      if organization_owner.destroy
+        flash[:notice] = I18n.t('organizations_controller.remove_organization_owner.success_message')
+        redirect_to admin_organization_path(organization)
+      else
+        flash[:error] = organization.errors.full_messages.join(', ')
+        redirect_to admin_organization_path(organization)
+      end
+    end
+
     def update
       if requested_resource.update(resource_params)
         if params[:organization][:collaborators_file]

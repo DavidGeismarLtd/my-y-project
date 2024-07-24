@@ -139,6 +139,10 @@ collaborator:
   create: true
   show: true
   index: true
+  new: true
+  edit: true
+  update: true
+  destroy: true
 quote:
   new: true
   create: true

@@ -302,6 +302,14 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    collaborator:
+      email: Email
+      first_name: Prénom
+      last_name: Nom de famille
+      organization: Organisation
+      user: Utilisateur
+      full_name: Nom complet
+      avatar: Photo de profil
     registration_request:
       created_at: Date de création
       status: Status
@@ -1351,6 +1359,10 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    learners:
+      learner:
+        organization_owner: Responsable d'organisation
+        created_on_lms: Créé sur le LMS
     accounts:
       new:
         title: Nous allons vous aider à créer votre boutique de formations en ligne en quelques minutes. C'est parti !
@@ -1479,6 +1491,16 @@ fr:
     authors:
       show:
         discover_trainings: Découvrir ses formations
+    collaborators:
+      show:
+        back_to_organization: Retour à l'organisation
+      edit:
+        personal_informations:
+          title: Informations personnelles
+          description: "Veullez noter que une fois l'apprenant créé sur le LMS, vous ne pouvez pas changer son adresse e-mail. De plus, les informations mises à jour ici ne seront pas mises à jour sur le LMS si l'apprenant est déjà créé."
+      action:
+        update: Mettre à jour
+        cancel: Annuler
     organizations:
       sessionable_sessions_details:
         no_available_sessions: Pas de sessions disponibles
@@ -1495,8 +1517,12 @@ fr:
         registrations_for_user:
           title: Détails Apprenant
       collaborators:
+        action:
+          update: Mettre à jour
+          cancel: Annuler
         table:
           header:
+            edit: Modifier
             collaborator: Collaborateur
             action: Action
           row:
@@ -1998,6 +2024,10 @@ fr:
     administrators:
       errors:
         invalid_email: Merci d'indiquer un email valide
+    organizations_owners:
+      errors:
+        invalid_email: Merci d'indiquer un email valide
+        organization_owner_already_exists: Un compte existe déjà avec cet email
     users:
       errors:
         invalid_email: Merci d'indiquer un email valide

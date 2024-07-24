@@ -11,15 +11,16 @@ class CollaboratorsController < ApplicationController
   end
 
   def edit
+    authorize Collaborator.find(params[:id])
     @collaborator = Collaborator.find(params[:id])
   end
 
   def update
     @collaborator = Collaborator.find(params[:id])
-    # authorize @collaborator
+    authorize @collaborator
     if @collaborator.update(collaborator_params)
       flash[:success] = I18n.t('collaborators_controller.update.success')
-      redirect_to collaborator_path(I18n.locale, @collaborator)
+      redirect_to organization_collaborator_path(I18n.locale, params[:organization_id], @collaborator)
     else
       flash[:error] = I18n.t('collaborators_controller.update.failure')
       render :edit

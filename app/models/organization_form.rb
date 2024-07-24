@@ -87,11 +87,7 @@ class OrganizationForm
   def create_organization_owner
     create_or_invite_organization_owner
     create_organization_user
-    # remove self referential
     self.organization_owner = organization_owner
-    organization.update!(
-      organization_owner_id: organization_owner.id
-    )
   end
 
   def create_or_invite_organization_owner

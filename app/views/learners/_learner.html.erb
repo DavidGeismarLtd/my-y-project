@@ -5,6 +5,17 @@
     <div class="ml-4">
       <div class="text-sm font-medium text-gray-900">
         <%= learner.full_name %>
+        <% if learner.is_a?(OrganizationOwner) %>
+          <span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
+            <%= I18n.t("views.learners.learner.organization_owner") %>
+          </span>
+        <% end %>
+
+        <% if learner.lms_id %>
+           <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-700">
+            <%= I18n.t("views.learners.learner.created_on_lms") %>
+          </span>
+        <% end %>
       </div>
       <div class="text-sm text-gray-500">
         <%= learner.email %>
