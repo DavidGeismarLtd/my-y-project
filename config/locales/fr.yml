@@ -1526,6 +1526,7 @@ fr:
             collaborator: Collaborateur
             action: Action
           row:
+            edit: Modifier
             remove_collaborator_from_organization:
               confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
               remove: Supprimer
