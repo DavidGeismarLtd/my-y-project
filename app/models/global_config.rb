@@ -54,6 +54,7 @@
 #  three_sixty_learning_base_url               :string
 #  three_sixty_learning_company_id_ciphertext  :text
 #  three_sixty_learning_sso_secret_ciphertext  :text
+#  timezone                                    :string           default("UTC"), not null
 #  account_id                                  :bigint           not null
 #  google_tag_manager_container_id             :string
 #  rise_up_partner_id                          :string
@@ -123,6 +124,13 @@ class GlobalConfig < ApplicationRecord
 
   def should_regenerate_rise_up_access_token?
     saved_change_to_rise_up_private_api_key? || saved_change_to_rise_up_public_api_key?
+  end
+
+  def human_timezone
+    active_support_timezone = ActiveSupport::TimeZone[timezone]
+    return 'Timezone not found' unless active_support_timezone
+
+    active_support_timezone.tzinfo.name
   end
 
   private

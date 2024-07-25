@@ -11,6 +11,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     # INSERT_NEW_LMS_CREDENTIALS
+    timezone: Field::Select.with_options(
+      collection: ActiveSupport::TimeZone.all.map { |timezone| [timezone.tzinfo.name, timezone.name] }
+    ),
     active_google_login: Field::Boolean,
     active_facebook_login: Field::Boolean,
     stripe_tax: Field::Boolean,
@@ -110,6 +113,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    timezone
     billing_details_city
     billing_details_company_name
     billing_details_company_number
@@ -157,6 +161,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    timezone
     billing_details_city
     billing_details_company_name
     billing_details_company_number
