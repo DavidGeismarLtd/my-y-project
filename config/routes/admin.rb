@@ -63,12 +63,15 @@ namespace :admin do
     get 'regenerate_invoice', action: :regenerate_invoice
   end
   resources :languages, except: :index
-  resources :organization_owners, only: :show
   resources :categories_products, except: [:index, :edit]
   resources :learning_items_skills, only: [:show]
   resources :tickets
   resources :training_budget_transactions, only: [:show, :new, :create]
-  resources :organizations
+  resources :pages, except: [:create, :new, :destroy]
+
+  resources :organizations do
+    patch :remove_organization_owner, on: :member
+  end
   resources :organization_credits, only: [:show, :new, :create]
   resources :collaborators, only: :show
   resources :registrations, except: [:index, :edit, :update] do
@@ -79,7 +82,6 @@ namespace :admin do
   post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
   resources :managers
-  resources :pages, except: [:create, :new, :destroy]
-  resources :organization_owners, only: [:new, :create]
+  resources :organization_owners, only: [:new, :create,  :show]
   resources :invoices, except: [:index, :edit, :update, :destroy]
 end

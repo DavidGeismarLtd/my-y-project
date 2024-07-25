@@ -4,7 +4,7 @@
 #
 #  id                     :bigint           not null, primary key
 #  total_cents            :integer          default(0), not null
-#  total_currency         :string           default("USD"), not null
+#  total_currency         :string           default("EUR"), not null
 #  account_id             :bigint           not null
 #  organization_id        :bigint           not null
 #  payment_transaction_id :bigint

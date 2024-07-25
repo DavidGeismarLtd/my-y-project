@@ -2,7 +2,64 @@ module Admin
   class OrganizationOwnersController < Admin::ApplicationController
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
-    #
+
+    def create
+      resource = resource_class.new(resource_params)
+      authorize_resource(resource)
+
+      organization = Organization.find_by(id: resource_params[:organization_id])
+      if organization.nil?
+        resource.errors.add(
+          :base,
+          I18n.t('admin.users.errors.organization_not_found')
+        )
+        return render :new, locals: {
+          page: Administrate::Page::Form.new(
+            dashboard,
+            resource
+          )
+        }
+      end
+
+      if organization.organization_owner
+        resource.errors.add(
+          :base,
+          I18n.t('admin.organizations_owners.errors.organization_owner_already_exists')
+        )
+        return render :new, locals: {
+          page: Administrate::Page::Form.new(
+            dashboard,
+            resource
+          )
+        }
+      end
+      if valid_email(resource.email)
+        OrganizationOwner.invite!(resource_params)
+        redirect_to(
+          admin_organization_path(organization),
+          notice: translate_with_resource('create.success')
+        )
+      else
+        resource.errors.add(
+          :base,
+          I18n.t('admin.users.errors.invalid_email')
+        )
+        render :new, locals: {
+          page: Administrate::Page::Form.new(
+            dashboard,
+            resource
+          )
+        }
+      end
+    end
+
+    def scoped_resource
+      resource_class.includes(:account)
+    end
+
+    def valid_email(email)
+      email.match(Devise.email_regexp)
+    end
     # def update
     #   super
     #   send_foo_updated_email(requested_resource)

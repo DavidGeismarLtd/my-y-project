@@ -96,6 +96,7 @@ class User < ApplicationRecord
   validates :invitation_token, uniqueness: true, allow_nil: true
   validates :lms_id, uniqueness: { scope: :account_id }, allow_nil: true
   validates :reset_password_token, uniqueness: true, allow_nil: true
+  validate :no_email_update_after_lms_creation, on: :update
 
   # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|
@@ -215,5 +216,13 @@ class User < ApplicationRecord
     return false if skip_password_validation
 
     super
+  end
+
+  private
+
+  def no_email_update_after_lms_creation
+    return unless lms_id
+
+    errors.add(:email, :cannot_be_updated_after_lms_creation) if email_changed?
   end
 end

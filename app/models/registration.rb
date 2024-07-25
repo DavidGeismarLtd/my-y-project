@@ -20,7 +20,7 @@
 #  organization_id                :bigint
 #  payment_transaction_id         :bigint
 #  product_id                     :bigint
-#  stripe_revocation_event_id     :bigint
+#  stripe_revokation_event_id     :bigint
 #  stripe_subscription_id         :string
 #  subscription_id                :bigint
 #  training_budget_transaction_id :bigint
@@ -36,7 +36,7 @@
 #  index_registrations_on_organization_id                 (organization_id)
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
-#  index_registrations_on_stripe_revocation_event_id      (stripe_revocation_event_id)
+#  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
 #  index_registrations_on_user_and_learning_item          (user_id,learning_item_type,learning_item_id)
@@ -48,7 +48,6 @@
 #  fk_rails_...  (invoice_id => invoices.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #  fk_rails_...  (product_id => products.id)
-#  fk_rails_...  (stripe_revocation_event_id => stripe_events.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #
@@ -196,6 +195,8 @@ class Registration < ApplicationRecord
       remove_user_from_three_sixty_learning_session
     when 'RiseUp::Training'
       remove_user_from_rise_up_training
+    when 'RiseUp::TrainingPath'
+      remove_user_from_rise_up_training_path
     when 'RiseUp::Group'
       remove_user_from_rise_up_group
     when 'RiseUp::SessionGroup'
@@ -238,6 +239,10 @@ class Registration < ApplicationRecord
 
   def remove_user_from_rise_up_training
     lms_client.delete_training_subscription(lms_id)
+  end
+
+  def remove_user_from_rise_up_training_path
+    lms_client.delete_training_path_subscription(lms_id)
   end
 
   def remove_user_from_three_sixty_learning_group

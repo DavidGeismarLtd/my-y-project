@@ -12,9 +12,11 @@ scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { magle
     end
     post 'add-budget', to: 'organizations#add_budget', as: :add_budget
     post 'add-collaborators', to: 'collaborators#upload_list', as: :add_collaborators
-    resources :collaborators, only: %i[create]
-    resources :organizations_users, only: :destroy
+    resources :collaborators, only: %i[create edit update show]
+    resources :organizations_users, only: %i[destroy edit update]
   end
+
+  resources :collaborators, only: %i[edit update show]
 end
 
 

@@ -249,6 +249,14 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    collaborator:
+      email: Email
+      first_name: First name
+      last_name: Last name
+      organization: Organization
+      user: User
+      full_name: Full name
+      avatar: Profile Picture
     quote:
       city: City
       country: Country
@@ -1155,6 +1163,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    learners:
+      learner:
+        organization_owner: Team leader
+        created_on_lms: Created on LMS
     accounts:
       new:
         title: Let's get started. We'll set up your account in a few steps. Ready ?
@@ -1277,6 +1289,16 @@ en:
         placeholder: Search collaborators
       products:
         placeholder: Search trainings
+    collaborators:
+      show:
+        back_to_organization: Back to organization
+      edit:
+        personal_informations:
+          title: Personal Informations
+          description: Please note that once the learner is created on the LMS, you can't change it's email address. Also the information updated here won't be updated on the LMS if the learner is already created there.
+      action:
+        update: Update
+        cancel: Cancel
     organizations:
       sessionable_sessions_details:
         no_available_sessions: No available sessions
@@ -1293,11 +1315,15 @@ en:
         registrations_for_user:
           title: Learner personal details
       collaborators:
+        action:
+          update: Update
+          cancel: Cancel
         table:
           header:
             collaborator: Collaborator
             action: Action
           row:
+            edit: Edit
             remove_collaborator_from_organization:
               confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
               remove: Remove
@@ -1750,6 +1776,12 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    organizations:
+      buttons:
+        add_organization_owner: Add organization owner
+        remove_organization_owner: Remove organization owner
+      remove_organization_owner:
+        success: Le responsable a bien été supprimé
     page_builder: CMS
     activate_stripe: Activate Stripe
     translatable_attributes:
@@ -1784,6 +1816,10 @@ en:
     users:
       errors:
         invalid_email: This is not a valid email
+    organizations_owners:
+      errors:
+        invalid_email: Merci d'indiquer un email valide
+        organization_owner_already_exists: Un compte existe déjà avec cet email
     mobility_translations:
       title_form: Translation for
       title_form_in: in

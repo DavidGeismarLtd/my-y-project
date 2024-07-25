@@ -46,6 +46,13 @@
           method: :delete,
           confirm: I18n.t('remove_collaborator_from_organization.confirm', scope: i18n_scope)
         }) %>
+      <% if collaborator.is_a?(Collaborator) %>
+        <%= link_to(
+          I18n.t('edit', scope: i18n_scope),
+          edit_organization_collaborator_path(organization, collaborator),
+          class: "ml-4 text-red-500 hover:text-indigo-900 enroll-collaborator-to-learning-items",
+        ) %>
+      <% end %>
     </td>
   <% end %>
 </tr>
