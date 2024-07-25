@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_07_24_112009) do
+ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -416,6 +416,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_24_112009) do
     t.boolean "active_google_login", default: false, null: false
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
+    t.string "timezone", default: "UTC", null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1651,7 +1652,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_24_112009) do
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
   add_foreign_key "organization_credits", "subscriptions"
-  add_foreign_key "organizations", "catalogs"
+  add_foreign_key "organizations", "catalogs", on_delete: :nullify
   add_foreign_key "organizations_users", "accounts"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links", "organizations"

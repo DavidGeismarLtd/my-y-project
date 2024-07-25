@@ -30,7 +30,7 @@
 #
 # Foreign Keys
 #
-#  fk_rails_...  (catalog_id => catalogs.id)
+#  fk_rails_...  (catalog_id => catalogs.id) ON DELETE => nullify
 #
 
 # problem of collaborators when archiving an organization
@@ -57,7 +57,7 @@ class Organization < ApplicationRecord
   has_many :registrations, dependent: :nullify
   has_many :import_jobs, dependent: :destroy
   has_many :users, through: :organizations_users
-  belongs_to :catalog
+  belongs_to :catalog, optional: true
   has_many :used_credits, -> { where(status: 'used') }, class_name: 'OrganizationCredit'
   has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
   has_many :valid_universal_credits, -> { where(status: 'valid', kind: 'universal') }, class_name: 'OrganizationCredit'

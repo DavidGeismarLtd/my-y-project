@@ -36,8 +36,6 @@ module RiseUp
 
     has_many :trainings_training_paths, dependent: :destroy
 
-    has_many :trainings, through: :trainings_training_paths, dependent: :destroy, class_name: 'RiseUp::Trainings'
-
     #  Comes from the moduleSupport Interface
     # has training_path can have many trainings
     # this object is kind of hybrid

@@ -30,7 +30,7 @@
 #
 # Foreign Keys
 #
-#  fk_rails_...  (catalog_id => catalogs.id)
+#  fk_rails_...  (catalog_id => catalogs.id) ON DELETE => nullify
 #
 require 'rails_helper'
 
