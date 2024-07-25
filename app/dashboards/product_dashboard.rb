@@ -38,7 +38,7 @@ class ProductDashboard < Administrate::BaseDashboard
         Moodle::Tenant
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
-      scope: -> { learning_item_scope },
+      # scope: -> { learning_item_scope },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }
     ),
     rise_up_sessions: Field::HasMany.with_options(

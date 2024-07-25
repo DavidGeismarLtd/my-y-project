@@ -12,22 +12,22 @@ Administrate::Field::Polymorphic.class_eval do
      end
   end
 
-  def candidate_resources_for(klass)
-    # TODO: remove this hack order by identifier
-    return klass.all if [Yunoo::Path, Yunoo::Course].include?(klass)
+  # def candidate_resources_for(klass)
+  #   # TODO: remove this hack order by identifier
+  #   return klass.all if [Yunoo::Path, Yunoo::Course].include?(klass)
     
-    return options[:scope].call if options.key?(:scope)
+  #   return options[:scope].call if options.key?(:scope)
 
-    if order
-      if order.is_a?(Hash)
-        klass.order(order[klass.to_s.underscore.to_sym])
-      else
-        klass.order(order)
-      end
-    else
-      klass.all
-    end
-  end
+  #   if order
+  #     if order.is_a?(Hash)
+  #       klass.order(order[klass.to_s.underscore.to_sym])
+  #     else
+  #       klass.order(order)
+  #     end
+  #   else
+  #     klass.all
+  #   end
+  # end
 end
 
 Administrate::Field::HasMany.class_eval do
