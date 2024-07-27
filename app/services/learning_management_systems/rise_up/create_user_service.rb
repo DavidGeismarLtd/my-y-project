@@ -87,7 +87,7 @@ module LearningManagementSystems
           lastname: user.last_name,
           language:,
           sendemail: true,
-          timezone: account.human_timezone,
+          # timezone: account.human_timezone,
           role: 'user',
           sso: true
         }
