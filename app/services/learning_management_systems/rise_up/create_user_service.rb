@@ -69,7 +69,7 @@ module LearningManagementSystems
       def rise_up_user_params(retry_count = 0)
         base_params = rise_up_user_base_params(retry_count)
         if account.global_config.rise_up_partner_id.present?
-          base_params.merge!({ idpartner: account.global_config.rise_up_partner_id })
+          base_params.merge!({ idpartner: account.global_config.rise_up_partner_id, type: 'external' })
         end
 
         base_params
