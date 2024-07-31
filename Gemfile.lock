@@ -160,9 +160,9 @@ GEM
       kaminari (>= 1.0)
       sassc-rails (~> 2.1)
       selectize-rails (~> 0.6)
-    administrate-field-active_storage (0.3.8)
+    administrate-field-active_storage (1.0.3)
       administrate (>= 0.2.2)
-      rails (>= 6.0)
+      rails (>= 7.0)
     administrate-field-jsonb (0.4.6)
       administrate (< 1.0.0)
       rails (>= 4.2)
@@ -465,7 +465,7 @@ GEM
       nio4r (~> 2.0)
     pundit (2.2.0)
       activesupport (>= 3.0.0)
-    racc (1.8.0)
+    racc (1.8.1)
     rack (2.2.9)
     rack-protection (3.2.0)
       base64 (>= 0.1.0)
@@ -711,7 +711,7 @@ GEM
       nokogiri (~> 1.8)
     yt (0.32.6)
       activesupport
-    zeitwerk (2.6.16)
+    zeitwerk (2.6.17)
 
 PLATFORMS
   x86_64-darwin-21
@@ -723,7 +723,7 @@ DEPENDENCIES
   acts_as_list
   acts_as_tenant (~> 0.5.3)
   administrate (~> 0.18.0)
-  administrate-field-active_storage (~> 0.3.8)
+  administrate-field-active_storage
   administrate-field-jsonb
   administrate-field-mobility (= 0.0.1)
   administrate-field-trix (~> 0.0.3)

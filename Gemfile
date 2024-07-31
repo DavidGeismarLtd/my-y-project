@@ -41,7 +41,7 @@ gem 'omniauth-facebook', "~> 9.0.0"
 gem 'omniauth-rails_csrf_protection', "~> 1.0.1"
 gem 'administrate', '~> 0.18.0'
 gem 'administrate-field-jsonb'
-gem 'administrate-field-active_storage', "~> 0.3.8"
+gem 'administrate-field-active_storage'
 gem 'administrate-field-trix', "~> 0.0.3"
 gem "administrate-field-mobility", "0.0.1"
 gem 'devise_invitable', '~> 2.0.6'
