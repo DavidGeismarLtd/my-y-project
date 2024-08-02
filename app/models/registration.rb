@@ -177,7 +177,6 @@ class Registration < ApplicationRecord
         last_granted_at: Time.now,
         access_status: 'granted'
       )
-      binding.pry
       add_user_to_learning_item_on_lms
     end
   end
@@ -280,7 +279,6 @@ class Registration < ApplicationRecord
     when 'RiseUp::SessionGroup'
       add_user_to_rise_up_session_group
     when 'RiseUp::TrainingPath'
-      binding.pry
       add_user_to_rise_up_training_path
     when 'Moodle::Group'
       add_user_to_moodle_group
