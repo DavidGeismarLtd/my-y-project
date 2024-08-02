@@ -177,6 +177,7 @@ class Registration < ApplicationRecord
         last_granted_at: Time.now,
         access_status: 'granted'
       )
+      binding.pry
       add_user_to_learning_item_on_lms
     end
   end
@@ -279,6 +280,7 @@ class Registration < ApplicationRecord
     when 'RiseUp::SessionGroup'
       add_user_to_rise_up_session_group
     when 'RiseUp::TrainingPath'
+      binding.pry
       add_user_to_rise_up_training_path
     when 'Moodle::Group'
       add_user_to_moodle_group
@@ -350,11 +352,21 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_training_path
-    response = lms_client.create_training_path_subscription(
-      user.lms_id,
-      learning_item.lms_id
-    )
-    update(lms_data: response, lms_id: response.id)
+    begin
+      response = lms_client.create_training_path_subscription(
+        user.lms_id,
+        learning_item.lms_id
+      )
+    rescue RiseUp::ApiResponseError => e
+      raise e unless e.message.include?('Training path subscription already exists')
+
+      response = lms_client.retrieve_training_path_subscriptions({ iduser: user.lms_id,
+                                                                   idpath: learning_item.lms_id })
+      raise e unless response.present?
+
+      response = response.first
+    end
+    update!(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_session_group
