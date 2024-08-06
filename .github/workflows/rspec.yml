@@ -70,6 +70,14 @@ jobs:
           yarn install
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
+      - name: Setup Node.js 16 and Compile Webpacker
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16.13.1'
+      - name: Setup Node.js 18 and Precompile Assets
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
       - run: |
           bundle exec rails webpacker:compile
       - name: Precompile Assets
