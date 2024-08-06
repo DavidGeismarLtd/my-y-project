@@ -74,12 +74,12 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '16.13.1'
+      - run: |
+          bundle exec rails webpacker:compile
       - name: Setup Node.js 18 and Precompile Assets
         uses: actions/setup-node@v3
         with:
           node-version: '18'
-      - run: |
-          bundle exec rails webpacker:compile
       - name: Precompile Assets
         run: bundle exec rails assets:precompile
       - name: Setup Database
