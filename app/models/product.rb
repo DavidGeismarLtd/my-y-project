@@ -463,7 +463,7 @@ class Product < ApplicationRecord
       return if catalog_ids.empty?
 
       catalog_ids.each do |id|
-        Rails.cache.delete_matched("views/catalogs/#{id}-*")
+        Rails.cache.delete_matched("*catalogs/#{id}*")
       end
     rescue Redis::ConnectionError => e
       retry_count += 1
