@@ -452,14 +452,26 @@ class Product < ApplicationRecord
   private
 
   def reset_cache
-    Rails.cache.delete_matched("*products/#{id}*")
-    Rails.cache.delete_matched("*product_id=#{id}/*")
-    Rails.cache.delete_matched("*accounts/#{account_id}*filter_product*")
-    # Clear cache for all catalogs this product belongs to, regardless of locale
-    catalog_ids = catalogs.pluck(:id)
-    return if catalog_ids.empty?
+    retry_count = 0
+    max_retries = 3
+    begin
+      Rails.cache.delete_matched("*products/#{id}*")
+      Rails.cache.delete_matched("*product_id=#{id}/*")
+      Rails.cache.delete_matched("*accounts/#{account_id}*filter_product*")
+      # Clear cache for all catalogs this product belongs to, regardless of locale
+      catalog_ids = catalogs.pluck(:id)
+      return if catalog_ids.empty?
 
-    Rails.cache.delete_matched("*/catalogs/{#{catalog_ids.join(',')}}/*")
+      catalog_ids.each do |id|
+        Rails.cache.delete_matched("views/catalogs/#{id}-*")
+      end
+    rescue Redis::ConnectionError => e
+      retry_count += 1
+      raise e unless retry_count <= max_retries
+
+      sleep(1) # Optional: wait a moment before retrying
+      retry
+    end
   end
 
   def at_least_one_tier
