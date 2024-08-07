@@ -53,8 +53,14 @@ module ThreeSixtyLearning
             ).distinct
     end
 
+    alias visible_courses visible_elements
+
     def fully_booked_on_lms?
       false
+    end
+
+    def preload_course_content_associations
+      { visible_courses_programs: { course: %i[string_translations text_translations] } }
     end
   end
 end

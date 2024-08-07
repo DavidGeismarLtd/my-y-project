@@ -24,10 +24,12 @@
 #
 module Moodle
   class Group < ApplicationRecord
-    include Tenantable
     include LearningItemSupport
     include Lms::Moodle::Group
 
-    # associations
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+    end
   end
 end

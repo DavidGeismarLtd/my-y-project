@@ -51,11 +51,17 @@ module RiseUp
 
     after_commit :reset_cache
 
+    alias modules visible_elements
+
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE
         #{I18n.t('activerecord.models.rise_up/training.one')} \
         - #{lms_name.truncate(50)}
       SHORT_YUNOO_TITLE
+    end
+
+    def preload_course_content_associations
+      { modules: %i[string_translations text_translations] }
     end
 
     def reset_cache

@@ -44,8 +44,13 @@ module ThreeSixtyLearning
       visible
     }, class_name: 'ThreeSixtyLearning::Step'
 
+    alias visible_steps visible_elements
     def available_seats_count
       nil
+    end
+
+    def preload_course_content_associations
+      { three_sixty_learning_steps: :string_translations }
     end
   end
 end

@@ -40,6 +40,7 @@ module ThreeSixtyLearning
     scope :available_seats, -> { self }
     has_many :three_sixty_learning_products_path_sessions, class_name: 'ThreeSixtyLearning::ProductsPathSession',
                                                            dependent: :destroy
+    alias path sessionable
 
     def _id
       sessionId

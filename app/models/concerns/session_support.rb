@@ -17,11 +17,7 @@ module SessionSupport
   end
 
   def sessionable
-    return program if is_a?(ThreeSixtyLearning::Session)
-
-    return path if is_a?(ThreeSixtyLearning::PathSession)
-
-    return training if is_a?(RiseUp::Session) || is_a?(RiseUp::SessionGroup)
+    raise 'Method not implemented'
   end
 
   def short_yunoo_title

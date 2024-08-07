@@ -48,6 +48,8 @@ module RiseUp
               ).distinct
     end
 
+    alias visible_trainings visible_elements
+
     def sessionable?
       false
     end
