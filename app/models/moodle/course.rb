@@ -31,7 +31,7 @@
 module Moodle
   class Course < ApplicationRecord
     include Lms::Moodle::Course
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
 
@@ -39,7 +39,7 @@ module Moodle
     has_many :sections, class_name: 'Moodle::Section', dependent: :destroy, foreign_key: 'course_id'
     scope :visible, -> { where("lms_data ->> 'visible' = '1'") }
 
-    alias sections visible_elements
+    alias visible_elements sections
 
     def preload_course_content_associations
       { modules: :string_translations }

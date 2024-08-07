@@ -17,7 +17,7 @@
 #
 module ThreeSixtyLearning
   class CustomField < ApplicationRecord
-    inclue LmsObjectSupport
+    include Lms::BaseObjectSupport
     include Lms::ThreeSixtyLearning::CustomField
   end
 end

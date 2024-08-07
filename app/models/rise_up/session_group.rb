@@ -32,11 +32,10 @@
 #
 module RiseUp
   class SessionGroup < ApplicationRecord
+    include Lms::LearningItemSupport
     include SessionSupport
-    include LearningItemSupport
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::SessionGroup
-    # include SessionSupport
     store_accessor :lms_data, :seats
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
     has_many :products_session_groups, foreign_key: 'rise_up_session_group_id'
@@ -45,6 +44,13 @@ module RiseUp
                                        foreign_key: 'rise_up_session_group_id'
     has_many :sessions, class_name: 'RiseUp::Session', through: :sessions_session_groups, source: :session
 
-    alias training sessionable
+    def sessionable
+      training
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+    end
   end
 end

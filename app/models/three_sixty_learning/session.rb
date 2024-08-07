@@ -36,13 +36,20 @@
 #
 module ThreeSixtyLearning
   class Session < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include Lms::ThreeSixtyLearning::Session
     include SessionSupport
     belongs_to :program, optional: true
     has_many :three_sixty_learning_products_sessions, class_name: 'ThreeSixtyLearning::ProductsSession',
                                                       dependent: :destroy
 
-    alias program sessionable
+    def sessionable
+      program
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+    end
   end
 end

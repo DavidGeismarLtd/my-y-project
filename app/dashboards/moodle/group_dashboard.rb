@@ -11,6 +11,7 @@ module Moodle
     # which determines how the attribute is displayed
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
+      slug: Field::String,
       name: Field::String,
       lms_id: Field::String
     }.freeze

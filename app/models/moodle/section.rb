@@ -27,22 +27,10 @@
 #
 module Moodle
   class Section < ApplicationRecord
-    include LearningItemSupport
-    include Lms::Moodle::Section
     include Lms::ModuleSupport
+    include Lms::Moodle::Section
     belongs_to :course, foreign_key: 'course_id', class_name: 'Moodle::Course'
     has_many :modules, class_name: 'Moodle::Module', dependent: :destroy, foreign_key: 'section_id'
     validates :course, presence: true
-
-    alias modules visible_elements
-
-    def preload_course_content_associations
-      { modules: :string_translations }
-    end
-
-    def to_param
-      # the expression (id && id.to_s) is the original active record implementation
-      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
-    end
   end
 end

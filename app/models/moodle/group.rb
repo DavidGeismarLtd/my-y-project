@@ -24,7 +24,7 @@
 #
 module Moodle
   class Group < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include Lms::Moodle::Group
 
     def to_param

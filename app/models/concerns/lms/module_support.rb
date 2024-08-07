@@ -6,16 +6,13 @@ module Lms
     extend ActiveSupport::Concern
 
     included do
-      include Tenantable
-      include LifecycleSupport
-      # not necessary
-      include LmsBaseValidations
-      validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
+      include BaseObjectSupport
       # translations
       translates :preview_video_url, :yunoo_title, type: :string
       translates :description, type: :text
       # validations
       validates_with EmbeddedVideoValidator
+      validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
 
       after_commit :reset_cache
     end

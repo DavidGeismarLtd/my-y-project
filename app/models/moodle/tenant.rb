@@ -24,7 +24,7 @@
 #
 module Moodle
   class Tenant < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include Lms::Moodle::Tenant
 
     def short_yunoo_title

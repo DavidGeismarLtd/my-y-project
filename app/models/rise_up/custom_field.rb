@@ -25,7 +25,7 @@
 module RiseUp
   class CustomField < ApplicationRecord
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
-    inclue LmsObjectSupport
+    include Lms::BaseObjectSupport
     include Lms::RiseUp::CustomField
 
     validates :lms_name, uniqueness: { scope: :account_id }

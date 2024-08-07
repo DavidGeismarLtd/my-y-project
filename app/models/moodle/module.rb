@@ -27,9 +27,8 @@
 #
 module Moodle
   class Module < ApplicationRecord
-    include LearningItemSupport
-    include Lms::Moodle::Module
     include Lms::ModuleSupport
+    include Lms::Moodle::Module
     belongs_to :section, foreign_key: 'section_id', class_name: 'Moodle::Section'
     validates :section, presence: true
 

@@ -31,7 +31,7 @@
 #
 module ThreeSixtyLearning
   class PathSession < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include Lms::ThreeSixtyLearning::PathSession
     include SessionSupport
 
@@ -40,10 +40,18 @@ module ThreeSixtyLearning
     scope :available_seats, -> { self }
     has_many :three_sixty_learning_products_path_sessions, class_name: 'ThreeSixtyLearning::ProductsPathSession',
                                                            dependent: :destroy
-    alias path sessionable
 
     def _id
       sessionId
+    end
+
+    def sessionable
+      path
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end

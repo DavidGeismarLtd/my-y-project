@@ -23,7 +23,7 @@
 #
 module ThreeSixtyLearning
   class Group < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include SkillsSupport
     include Lms::ThreeSixtyLearning::Group
     # associations

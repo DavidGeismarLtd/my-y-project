@@ -25,7 +25,7 @@
 #
 module RiseUp
   class Training < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     SESSION_CLASS = 'RiseUp::Session'
     SESSION_FOREIGN_KEY = 'rise_up_training_id'
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
@@ -51,7 +51,7 @@ module RiseUp
 
     after_commit :reset_cache
 
-    alias modules visible_elements
+    alias visible_elements modules
 
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE
@@ -70,6 +70,11 @@ module RiseUp
 
     def duration_in_minutes
       eduduration
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end
