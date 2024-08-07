@@ -10,10 +10,16 @@
 #  city                        :string
 #  company_name                :string
 #  company_number              :string
+#  contact_email               :string
+#  contact_first_name          :string
+#  contact_last_name           :string
+#  contact_phone               :string
 #  country                     :string
 #  current_increment           :integer          default(0)
 #  email                       :string
+#  first_name                  :string
 #  invoice_prefix              :string
+#  last_name                   :string
 #  line_1                      :string
 #  line_2                      :string
 #  name                        :string

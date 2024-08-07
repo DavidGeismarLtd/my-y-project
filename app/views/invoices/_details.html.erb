@@ -26,13 +26,20 @@
   </h2>
 </div>
 <% if invoice.pdf_record.attached? %>
-  <div class='flex flex-col px-4 w-full md:px-12' id="invoice_details">
-      <!-- Embed the PDF in the page -->
-      <%= link_to "Download PDF", rails_blob_path(invoice.pdf_record, disposition: 'attachment'), target: "_blank" %>
-      <!-- Provide a download button -->
+  <div class='flex flex-col px-4 w-full md:px-1 items-center' id="invoice_details">
+    <!-- Embed the PDF in the page -->
+    <%= link_to rails_blob_path(invoice.pdf_record, disposition: 'attachment'), target: "_blank", class: "font-bold text-lg" do %>
+      <i class="fas fa-file-pdf text-xl text-blue-500"></i>
+        <%= I18n.t('views.users.show.download_invoice') %>
+    <% end %>
+    <!-- Provide a download button -->
   </div>
   <% if invoice.account.invoicing_service_stripe? %>
-    <div class="flex flex-col items-center mt-4 space-y-8">
+    <div class="flex flex-col items-center bg-yellow-100 mt-4 p-3 space-y-8">
+      <div class="text-xl font-bold">
+        YOU CAN EITHER
+        <%# I18n.t("views.invoices.show.pay_by_credit_card") %>
+      </div>
       <div>
         <%= link_to(
             I18n.t('views.users.show.pay_invoice'), 
@@ -95,7 +102,7 @@
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
           <!-- Selected: "bg-gray-50" -->
-          <tr>
+          <tr class="p-2">
             <!-- Selected: "text-indigo-600", Not Selected: "text-gray-900" -->
             <td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900"><%= invoice.account.bic %></td>
             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.iban %></td>
