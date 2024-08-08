@@ -172,7 +172,14 @@ class User < ApplicationRecord
   end
 
   def moodle_username
-    "#{id}#{full_name.downcase.gsub(' ', '')}"[0..14]
+    # Transliterate to remove accents
+    transliterated_name = I18n.transliterate(full_name)
+
+    # Remove special characters and convert to lowercase
+    sanitized_name = transliterated_name.downcase.gsub(/[^a-z0-9\s]/i, '').gsub(' ', '')
+
+    # Generate username and limit to 15 characters
+    "#{id}#{sanitized_name}"[0..14]
   end
 
   # Helper method to check if a user has a specific role
