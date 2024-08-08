@@ -169,6 +169,11 @@ class User < ApplicationRecord
     where(email: warden_conditions[:email], account_id: account.id).first
   end
 
+  # The user will use this username to log in to the Moodle instance.
+  # It needs to be unique. This may be changed.
+  # A user's name can only contain alphabetical letters in lowercase, numbers, hyphen '-', underscore '_', period '.',
+  # or an at character '@' - unless you enable '
+  # Allow extended characters in usernames' ( Site Administration > Security > Site Policies)
   def moodle_username
     # Transliterate to remove accents
     transliterated_name = I18n.transliterate(full_name)
