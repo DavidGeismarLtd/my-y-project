@@ -23,7 +23,7 @@ RSpec.describe 'OrganizationsController', type: :request do
     )
   end
 
-  let(:organization_owner) { create(:organization_owner, account:) }
+  let(:organization_owner) { create(:organization_owner, account:, organization:) }
   before do
     create_page('all', account)
     create_page('catalogue', account)

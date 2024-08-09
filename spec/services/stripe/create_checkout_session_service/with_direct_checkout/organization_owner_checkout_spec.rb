@@ -4,6 +4,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
   let(:checkout_type) { 'direct' }
   let(:acquisition_mode) { 'payment' }
   let(:price_recurring_interval) { nil }
+  let(:organization) { create(:organization, account:) }
   let(:user_type) { :organization_owner }
   context 'one time payment' do
     it 'calls Stripe::Checkout::Session#create with adjustable quantity' do

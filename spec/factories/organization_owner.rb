@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :organization_owner do
     association :account
+    association :organization
     email = FFaker::Internet.email
     email { email }
     lms_email { email }

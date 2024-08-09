@@ -13,7 +13,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
   let(:shop) { create(:shop, account:) }
   let(:organization) { create(:organization, account:) }
   let(:organization_id) { organization.id }
-  let(:organization_owner) { create(:organization_owner, account:) }
+  let(:organization_owner) { create(:organization_owner, account:, organization:) }
   let(:organization_owner_id) { organization_owner.id }
   let(:requested_budget) { 1000 }
   let(:organization_id) { organization.id }
