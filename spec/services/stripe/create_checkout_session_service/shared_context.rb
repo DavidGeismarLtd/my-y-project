@@ -9,8 +9,14 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
   let!(:global_config) { create(:global_config, account:) }
   let!(:shop) { create(:shop, account:) }
   let(:user_type) { :customer }
-  let(:organization) { nil }
-  let(:user) { create(:user, user_type, lms_id: 'some_random_id', account:, organization:) }
+  let(:user) do
+    if user_type == :organization_owner
+      create(:user, user_type, lms_id: 'some_random_id', account:, organization:)
+    else
+      create(:user, user_type, lms_id: 'some_random_id', account:)
+    end
+  end
+
   let(:locale) { :en }
   let(:program) { create(:three_sixty_learning_program, account:, author:) }
   let(:checkout_type) { 'direct' }
