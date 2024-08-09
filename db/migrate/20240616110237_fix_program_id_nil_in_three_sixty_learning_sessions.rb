@@ -21,12 +21,12 @@ class FixProgramIdNilInThreeSixtyLearningSessions < ActiveRecord::Migration[7.0]
     change_column_null :three_sixty_learning_sessions, :program_id, false
 
     # Adding the foreign key constraint
-    add_foreign_key :three_sixty_learning_sessions, :three_sixty_learning_programs, column: :program_id
+    # add_foreign_key :three_sixty_learning_sessions, :three_sixty_learning_programs, column: :program_id
   end
 
   def down
     # If rolling back the migration, remove the foreign key first
-    remove_foreign_key :three_sixty_learning_sessions, column: :program_id
+    # remove_foreign_key :three_sixty_learning_sessions, column: :program_id
 
     # Remove the not null constraint to allow null values again
     change_column_null :three_sixty_learning_sessions, :program_id, true
