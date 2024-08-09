@@ -1539,6 +1539,7 @@ fr:
           payment: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
           free: 'Pour finaliser votre inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
           invoice: 'Pour finaliser votre demande de facture, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          quote:  'Pour finaliser votre demande de devis, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
       individual_account:
         title: Créer un compte individuel
         description: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
@@ -1750,6 +1751,8 @@ fr:
         actions:
           create_invoice: "Créer une facture"
       show:
+        pay_invoice_now: Vous pouvez payer votre facture maintenant en cliquant sur le bouton ci-dessous
+        download_invoice: Télécharger la facture
         or: OU
         pay_by_wire_transfer: Vous pouvez payer par virement sur le compte suivant
         table:

@@ -9,6 +9,7 @@
 #  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
 #  lms_name              :string
+#  slug                  :string
 #  start_date            :datetime
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
@@ -22,6 +23,7 @@
 #  index_rise_up_session_groups_on_lms_data               (lms_data) USING gin
 #  index_rise_up_session_groups_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #  index_rise_up_session_groups_on_rise_up_training_id    (rise_up_training_id)
+#  index_rise_up_session_groups_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #

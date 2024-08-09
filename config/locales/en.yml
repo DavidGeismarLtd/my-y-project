@@ -1331,6 +1331,7 @@ en:
           free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
           payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
           invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
+          quote:  To complete your quote request, please <strong>Please select the type of account you wish to create</strong>
       individual_account:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
@@ -1543,6 +1544,8 @@ en:
         actions:
           create_invoice: "Create Invoice"
       show:
+        download_invoice: Download your invoice
+        pay_invoice_now: You can pay your invoice online by clicking the following button
         or: OR
         pay_by_wire_transfer: "you can pay by wire transfer to the following bank account:"
         table:

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -693,8 +693,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_moodle_groups_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_moodle_groups_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_moodle_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "moodle_modules", force: :cascade do |t|
@@ -737,8 +739,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug"
     t.index ["account_id"], name: "index_moodle_tenants_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_moodle_tenants_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_moodle_tenants_on_slug_and_account_id", unique: true
   end
 
   create_table "organization_credits", force: :cascade do |t|
@@ -1103,9 +1107,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_groups_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_groups_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_rise_up_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_modules", force: :cascade do |t|
@@ -1159,10 +1165,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.boolean "fully_booked", default: false, null: false
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_session_groups_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_session_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_session_groups_on_lms_id_and_account_id", unique: true
     t.index ["rise_up_training_id"], name: "index_rise_up_session_groups_on_rise_up_training_id"
+    t.index ["slug", "account_id"], name: "index_rise_up_session_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_sessions", force: :cascade do |t|
@@ -1178,10 +1186,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.integer "available_seats_count"
     t.string "lifecycle", default: "live"
     t.string "lms_name"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_sessions_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_sessions_on_lms_id_and_account_id", unique: true
     t.index ["rise_up_training_id"], name: "index_rise_up_sessions_on_rise_up_training_id"
+    t.index ["slug", "account_id"], name: "index_rise_up_sessions_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_sessions_session_groups", force: :cascade do |t|
@@ -1200,9 +1210,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_training_paths_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_training_paths_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_training_paths_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_rise_up_training_paths_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_trainings", force: :cascade do |t|
@@ -1213,9 +1225,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_trainings_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_trainings_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_trainings_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_rise_up_trainings_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_trainings_training_paths", force: :cascade do |t|
@@ -1330,6 +1344,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "lms_id"
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_courses_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_courses_on_lms_id_and_account_id", unique: true
@@ -1396,10 +1411,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_path_sessions_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_path_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_360_path_sessions_on_lms_id_account_id", unique: true
     t.index ["path_id"], name: "index_three_sixty_learning_path_sessions_on_path_id"
+    t.index ["slug", "account_id"], name: "index_tsl_path_sessions_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_paths", force: :cascade do |t|
@@ -1412,10 +1429,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.bigint "author_id"
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_paths_on_account_id"
     t.index ["author_id"], name: "index_three_sixty_learning_paths_on_author_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_paths_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_paths_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_tsl_paths_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_products_path_sessions", force: :cascade do |t|
@@ -1450,10 +1469,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "lms_name"
     t.string "lms_id", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_programs_on_account_id"
     t.index ["author_id"], name: "index_three_sixty_learning_programs_on_author_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_programs_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_programs_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_tsl_programs_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_sessions", force: :cascade do |t|
@@ -1469,11 +1490,13 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "end_date", precision: nil
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_sessions_on_account_id"
     t.index ["fully_booked"], name: "index_three_sixty_learning_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_three_sixty_learning_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_sessions_on_lms_id_and_account_id", unique: true
     t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
+    t.index ["slug", "account_id"], name: "index_tsl_sessions_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_steps", force: :cascade do |t|
@@ -1746,6 +1769,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1755,6 +1779,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

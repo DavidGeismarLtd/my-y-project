@@ -7,6 +7,7 @@
 #  lifecycle           :string           default("live")
 #  lms_data            :jsonb            not null
 #  lms_name            :string
+#  slug                :string
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  account_id          :bigint

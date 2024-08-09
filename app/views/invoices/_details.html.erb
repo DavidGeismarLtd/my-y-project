@@ -30,14 +30,14 @@
     <!-- Embed the PDF in the page -->
     <%= link_to rails_blob_path(invoice.pdf_record, disposition: 'attachment'), target: "_blank", class: "font-bold text-lg" do %>
       <i class="fas fa-file-pdf text-xl text-blue-500"></i>
-        <%= I18n.t('views.users.show.download_invoice') %>
+        <%= I18n.t('views.invoices.show.download_invoice') %>
     <% end %>
     <!-- Provide a download button -->
   </div>
   <% if invoice.account.invoicing_service_stripe? %>
     <div class="flex flex-col items-center bg-yellow-100 mt-4 p-3 space-y-8">
       <div class="text-xl font-bold">
-        YOU CAN EITHER
+        <%= I18n.t('views.invoices.show.pay_invoice_now') %>
         <%# I18n.t("views.invoices.show.pay_by_credit_card") %>
       </div>
       <div>

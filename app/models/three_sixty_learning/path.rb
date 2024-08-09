@@ -7,6 +7,7 @@
 #  lifecycle         :string           default("live")
 #  lms_data          :jsonb            not null
 #  lms_name          :string
+#  slug              :string
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  account_id        :bigint           not null
@@ -19,6 +20,7 @@
 #  index_three_sixty_learning_paths_on_author_id              (author_id)
 #  index_three_sixty_learning_paths_on_lms_data               (lms_data) USING gin
 #  index_three_sixty_learning_paths_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_tsl_paths_on_slug_and_account_id                     (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
