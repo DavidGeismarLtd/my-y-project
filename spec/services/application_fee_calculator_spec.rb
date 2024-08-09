@@ -3,16 +3,16 @@ require 'rails_helper'
 RSpec.describe ApplicationFeeCalculator do
   describe '.perform' do
     let(:account) do
-      create(
+      build_stubbed(
         :account
       )
     end
 
     let(:shop) do
-      create(
+      build_stubbed(
         :shop,
-        account: account,
-        current_month_revenue: current_month_revenue
+        account:,
+        current_month_revenue:
       )
     end
 
@@ -50,17 +50,17 @@ RSpec.describe ApplicationFeeCalculator do
 
     context 'with custom payment_configuration' do
       let(:shop) do
-        create(:shop,
-               current_month_revenue: current_month_revenue,
-               account: account,
-               payment_config: {
-                 first_tier_percentage: 7.5,
-                 second_tier_percentage: 7.5,
-                 third_tier_percentage: 5,
-                 fixed_fee: 25,
-                 low_monthly_revenue_limit: 1000 * 100,
-                 high_monthly_revenue_limit: 10_000 * 100
-               })
+        build_stubbed(:shop,
+                      current_month_revenue:,
+                      account:,
+                      payment_config: {
+                        first_tier_percentage: 7.5,
+                        second_tier_percentage: 7.5,
+                        third_tier_percentage: 5,
+                        fixed_fee: 25,
+                        low_monthly_revenue_limit: 1000 * 100,
+                        high_monthly_revenue_limit: 10_000 * 100
+                      })
       end
       context 'the post transaction current month revenue is < 1000 €' do
         let(:current_month_revenue) { 100 * 100 }
