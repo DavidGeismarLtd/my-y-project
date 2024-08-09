@@ -7,13 +7,14 @@ RSpec.describe Organizations::CreateCollaboratorService do
   context 'when collaborator already in organization' do
     let(:create_collaborator_on_lms_from_import) { false }
     let(:collaborator) do
-      create(:collaborator, email: 'dageismar@gmail.com', account: account)
+      create(:collaborator, email: 'dageismar@gmail.com', account:)
     end
     let!(:collaborator_organization) do
       create(
         :organizations_user,
         user: collaborator,
-        organization: organization
+        organization:,
+        account:
       )
     end
     it 'raises an error' do

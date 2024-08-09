@@ -25,10 +25,13 @@ export default class extends Controller {
     "stripeProductDescription",
     "showPriceDetails",
     "allowRegistrationRequest",
-    "quoteRequest"
+    "quoteRequest",
+    "invoiceRequest"
   ]
   static values = {
     lmsType: String,
+    paymentProcessor: String,
+    invoicingService: String,
     translations: Object,
     defaultLocale: String
   }
@@ -44,25 +47,33 @@ export default class extends Controller {
     this.handleCheckoutTypeUI()
     this.handleCustomSessionsSelectionFieldsUI()
     this.handleSessionSelectionModeUI()
+    this.invoiceRequestCheckbox = document.getElementById('product_invoice_request')
+    if (this.hasAllowOnlinePaymentTarget) {
+      this.allowOnlinePaymentCheckbox = document.getElementById('product_allow_online_payment')
+    }
     this.handleStripeUI()
+    this.handleInvoiceRequestUI()
   }
 
+  handleInvoiceRequestUI(){
+    if (this.invoicingServiceValue == "stripe") {
+      this.invoiceRequestCheckbox.addEventListener('change', () => this.handleDisplayFieldsStripe())
+    }
+  }
 
   handleStripeUI(){
     if (!this.hasAllowOnlinePaymentTarget) {
       return
-    }
-    
-    this.allowOnlinePaymentCheckbox = document.getElementById('product_allow_online_payment')
+    }    
     this.handleDisplayFieldsStripe()
     this.allowOnlinePaymentCheckbox.addEventListener('change', () => this.handleDisplayFieldsStripe())
   }
 
   handleDisplayFieldsStripe(){
-    if (!this.allowOnlinePaymentCheckbox) {
+    if (!this.allowOnlinePaymentCheckbox && !this.invoiceRequestCheckbox) {
       return
     }
-    if (this.allowOnlinePaymentCheckbox.checked) {
+    if (this.allowOnlinePaymentCheckbox.checked || this.invoiceRequestCheckbox.checked) {
       this.showStripeFields()
     } else {
       this.hideStripeFields()

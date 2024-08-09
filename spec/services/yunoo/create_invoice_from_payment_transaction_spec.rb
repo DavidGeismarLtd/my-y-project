@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe InvoiceCreationService do
+RSpec.describe Yunoo::CreateInvoiceFromPaymentTransactionService do
   describe '.call' do
     let(:account) do
       create(
@@ -180,7 +180,8 @@ RSpec.describe InvoiceCreationService do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(Stripe::Checkout::Session).to receive(:list_line_items).and_return(line_items)
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
-      InvoiceCreationService.call(
+      allow(Yunoo::CreateInvoiceService).to receive(:call).and_return(true)
+      Yunoo::CreateInvoiceFromPaymentTransactionService.call(
         payment_transaction.id
       )
     end
@@ -231,7 +232,7 @@ RSpec.describe InvoiceCreationService do
 
       it 'creates correct invoice items' do
         subject
-        invoice_item = Invoice.last.invoice_items.first
+        invoice_item = Invoice.last.line_items.first
         expect(invoice_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
         expect(invoice_item.total_without_tax_cents).to eq(4900)
         expect(invoice_item.currency).to eq('eur')

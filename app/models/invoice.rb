@@ -3,6 +3,7 @@
 # Table name: invoices
 #
 #  id                                   :bigint           not null, primary key
+#  billable_kind                        :string           default("individual")
 #  billable_type                        :string           not null
 #  currency                             :string
 #  from_city                            :string
@@ -16,12 +17,20 @@
 #  from_tax_number                      :string
 #  number                               :string
 #  originator_type                      :string
-#  status                               :string
+#  status                               :string           default("draft")
 #  stripe_data                          :jsonb
 #  to_city                              :string
+#  to_company_name                      :string
+#  to_company_number                    :string
+#  to_contact_email                     :string
+#  to_contact_first_name                :string
+#  to_contact_last_name                 :string
+#  to_contact_phone                     :string
 #  to_country                           :string
 #  to_email                             :string
+#  to_first_name                        :string
 #  to_full_name                         :string
+#  to_last_name                         :string
 #  to_line_1                            :string
 #  to_line_2                            :string
 #  to_phone                             :string
@@ -59,26 +68,22 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
-#  fk_rails_...  (quote_id => quotes.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Invoice < ApplicationRecord
   include Tenantable
+  # time to move invoice_items to line_items
+  include LineItemableSupport
+  include BillableItemSupport
+
   # associations
-  has_one_attached :pdf_record, dependent: :detach
-  has_many :invoice_items, dependent: :destroy
   has_many :organization_credits, dependent: :nullify
   has_many :registrations, dependent: :nullify
   has_many :stripe_events, dependent: :destroy
-  belongs_to :billable, polymorphic: true
-  belongs_to :user
   enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
-  # money rails
-  monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
-           :total_with_tax_and_discount_cents
 
-  belongs_to :originator, polymorphic: true
+  belongs_to :originator, polymorphic: true, optional: true
   has_one :self_ref, class_name: 'Invoice', foreign_key: :id
   # prefix all those association with the LMS
   # originator can be subscription quote or payment transaction
@@ -90,8 +95,15 @@ class Invoice < ApplicationRecord
                                 class_name: PaymentTransaction.name
 
   # Validation to ensure presence
-  validates :originator, presence: true
   validate :validate_unique_originator_for_transactions_and_quotes
+
+  def addressable_name
+    if billable_kind_company?
+      to_company_name
+    else
+      "#{to_first_name} #{to_last_name}"
+    end
+  end
 
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"
@@ -105,6 +117,10 @@ class Invoice < ApplicationRecord
     end
   end
 
+  def full_name
+    "#{to_first_name} #{to_last_name}"
+  end
+
   def to_line_1_2
     "#{to_line_1} #{to_line_2}"
   end
@@ -112,6 +128,10 @@ class Invoice < ApplicationRecord
   def from_address
     "#{from_line_1} #{from_line_2} #{from_postal_code} #{from_city}"
   end
+
+  # compute totals dont calculate the taxes at the moment
+  # if we have stripe_tax active
+  # we should call it to compute the tax details
 
   private
 

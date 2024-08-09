@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -65,8 +65,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "riseup_mode", default: "production"
     t.string "payment_processor", default: "stripe"
     t.string "rise_up_session_mode", default: "session_group", null: false
-    t.string "llm_provider"
-    t.string "openai_api_key"
+    t.string "invoicing_service", default: "stripe"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -244,13 +243,19 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "tax_number"
     t.string "invoice_prefix"
     t.integer "current_increment", default: 0
-    t.bigint "user_id"
-    t.bigint "organization_id"
     t.string "phone"
     t.string "name"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "contact_first_name"
+    t.string "contact_last_name"
+    t.string "billable_kind", default: "individual"
+    t.string "contact_email"
+    t.string "contact_phone"
+    t.string "billable_type"
+    t.bigint "billable_id"
     t.index ["account_id"], name: "index_billing_details_on_account_id"
-    t.index ["organization_id"], name: "index_billing_details_on_organization_id"
-    t.index ["user_id"], name: "index_billing_details_on_user_id"
+    t.index ["billable_type", "billable_id"], name: "index_billing_details_on_billable"
   end
 
   create_table "catalogs", force: :cascade do |t|
@@ -384,7 +389,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "support_phone_number"
     t.boolean "show_filters_on_homepage", default: false, null: false
     t.boolean "enable_search", default: false, null: false
-    t.boolean "stripe_invoicing", default: false, null: false
     t.text "moodle_api_key_ciphertext"
     t.string "moodle_lms_base_url"
     t.text "rise_up_public_api_key_ciphertext"
@@ -417,6 +421,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
     t.string "timezone", default: "UTC", null: false
+    t.string "iban"
+    t.string "bic"
+    t.string "bank_account_name"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -430,20 +437,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "updated_at", null: false
     t.index ["organization_id"], name: "index_import_jobs_on_organization_id"
     t.index ["user_id"], name: "index_import_jobs_on_user_id"
-  end
-
-  create_table "invoice_items", force: :cascade do |t|
-    t.string "description"
-    t.integer "total_without_tax_cents"
-    t.string "currency"
-    t.integer "quantity"
-    t.decimal "vat_rate"
-    t.bigint "invoice_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "product_id"
-    t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
-    t.index ["product_id"], name: "index_invoice_items_on_product_id"
   end
 
   create_table "invoices", force: :cascade do |t|
@@ -463,7 +456,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "to_postal_code"
     t.string "to_email"
     t.string "to_phone"
-    t.string "status"
+    t.string "status", default: "draft"
     t.string "to_tax_number"
     t.integer "total_tax_cents"
     t.integer "total_without_tax_cents"
@@ -487,6 +480,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.bigint "subscription_id"
     t.string "originator_type"
     t.bigint "originator_id"
+    t.string "to_first_name"
+    t.string "to_last_name"
+    t.string "to_company_name"
+    t.string "to_contact_first_name"
+    t.string "to_contact_last_name"
+    t.string "billable_kind", default: "individual"
+    t.string "to_contact_email"
+    t.string "to_contact_phone"
+    t.string "to_company_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
@@ -540,15 +542,18 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   end
 
   create_table "line_items", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "product_id", null: false
-    t.integer "quantity", null: false
+    t.string "description"
+    t.integer "total_without_tax_cents"
+    t.string "currency"
+    t.integer "quantity"
+    t.decimal "vat_rate"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "line_itemable_type", null: false
-    t.bigint "line_itemable_id", null: false
-    t.index ["account_id"], name: "index_line_items_on_account_id"
-    t.index ["line_itemable_type", "line_itemable_id"], name: "index_line_items_on_line_itemable"
+    t.bigint "product_id"
+    t.string "line_itemable_type"
+    t.bigint "line_itemable_id"
+    t.bigint "account_id", null: false
+    t.index ["line_itemable_type", "line_itemable_id"], name: "index_invoice_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
   end
 
@@ -688,8 +693,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_moodle_groups_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_moodle_groups_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_moodle_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "moodle_modules", force: :cascade do |t|
@@ -732,8 +739,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug"
     t.index ["account_id"], name: "index_moodle_tenants_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_moodle_tenants_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_moodle_tenants_on_slug_and_account_id", unique: true
   end
 
   create_table "organization_credits", force: :cascade do |t|
@@ -912,6 +921,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.boolean "allow_registration_request", default: false, null: false
     t.boolean "allow_online_payment", default: false, null: false
     t.boolean "show_price_details", default: true, null: false
+    t.boolean "invoice_request", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -937,10 +947,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
 
   create_table "quotes", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "company_name"
-    t.string "first_name"
-    t.string "last_name"
-    t.string "email"
+    t.string "to_company_name"
+    t.string "to_first_name"
+    t.string "to_last_name"
+    t.string "to_email"
     t.string "stripe_quote_id"
     t.string "phone_number"
     t.datetime "created_at", null: false
@@ -949,12 +959,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "status", default: "draft"
     t.bigint "user_id", null: false
     t.string "city"
-    t.string "country"
-    t.string "line_1"
-    t.string "line_2"
-    t.string "phone", null: false
-    t.string "postal_code"
-    t.string "tax_number"
+    t.string "to_country"
+    t.string "to_line_1"
+    t.string "to_line_2"
+    t.string "to_phone", null: false
+    t.string "to_postal_code"
+    t.string "to_tax_number"
     t.string "billable_type", null: false
     t.bigint "billable_id", null: false
     t.string "number"
@@ -964,6 +974,26 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.integer "total_discount_cents"
     t.integer "subtotal_cents"
     t.string "currency"
+    t.string "billable_kind", default: "individual"
+    t.string "to_city"
+    t.string "to_company_number"
+    t.string "to_contact_email"
+    t.string "to_contact_first_name"
+    t.string "to_contact_last_name"
+    t.string "to_contact_phone"
+    t.string "from_city"
+    t.string "from_company_name"
+    t.string "from_company_number"
+    t.string "from_country"
+    t.string "from_email"
+    t.string "from_line_1"
+    t.string "from_line_2"
+    t.string "from_postal_code"
+    t.string "from_tax_number"
+    t.integer "total_without_tax_cents"
+    t.integer "total_with_tax_cents"
+    t.integer "total_with_tax_and_discount_cents", default: 0, null: false
+    t.string "to_full_name"
     t.index ["account_id"], name: "index_quotes_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_quotes_on_billable"
     t.index ["user_id"], name: "index_quotes_on_user_id"
@@ -1077,9 +1107,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_groups_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_groups_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_rise_up_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_modules", force: :cascade do |t|
@@ -1133,10 +1165,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.boolean "fully_booked", default: false, null: false
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_session_groups_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_session_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_session_groups_on_lms_id_and_account_id", unique: true
     t.index ["rise_up_training_id"], name: "index_rise_up_session_groups_on_rise_up_training_id"
+    t.index ["slug", "account_id"], name: "index_rise_up_session_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_sessions", force: :cascade do |t|
@@ -1152,10 +1186,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.integer "available_seats_count"
     t.string "lifecycle", default: "live"
     t.string "lms_name"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_sessions_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_sessions_on_lms_id_and_account_id", unique: true
     t.index ["rise_up_training_id"], name: "index_rise_up_sessions_on_rise_up_training_id"
+    t.index ["slug", "account_id"], name: "index_rise_up_sessions_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_sessions_session_groups", force: :cascade do |t|
@@ -1174,9 +1210,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_training_paths_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_training_paths_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_training_paths_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_rise_up_training_paths_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_trainings", force: :cascade do |t|
@@ -1187,9 +1225,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_rise_up_trainings_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_trainings_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_trainings_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_rise_up_trainings_on_slug_and_account_id", unique: true
   end
 
   create_table "rise_up_trainings_training_paths", force: :cascade do |t|
@@ -1304,6 +1344,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "lms_id"
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_courses_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_courses_on_lms_id_and_account_id", unique: true
@@ -1370,10 +1411,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_path_sessions_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_path_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_360_path_sessions_on_lms_id_account_id", unique: true
     t.index ["path_id"], name: "index_three_sixty_learning_path_sessions_on_path_id"
+    t.index ["slug", "account_id"], name: "index_tsl_path_sessions_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_paths", force: :cascade do |t|
@@ -1386,10 +1429,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.bigint "author_id"
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_paths_on_account_id"
     t.index ["author_id"], name: "index_three_sixty_learning_paths_on_author_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_paths_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_paths_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_tsl_paths_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_products_path_sessions", force: :cascade do |t|
@@ -1424,10 +1469,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.string "lms_name"
     t.string "lms_id", null: false
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_programs_on_account_id"
     t.index ["author_id"], name: "index_three_sixty_learning_programs_on_author_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_programs_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_programs_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_tsl_programs_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_sessions", force: :cascade do |t|
@@ -1443,11 +1490,13 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
     t.datetime "end_date", precision: nil
     t.string "lms_name"
     t.string "lifecycle", default: "live"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_sessions_on_account_id"
     t.index ["fully_booked"], name: "index_three_sixty_learning_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_three_sixty_learning_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_sessions_on_lms_id_and_account_id", unique: true
     t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
+    t.index ["slug", "account_id"], name: "index_tsl_sessions_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_steps", force: :cascade do |t|
@@ -1604,8 +1653,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "authors", "accounts"
   add_foreign_key "authors_authorables", "authors"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "billing_details", "organizations"
-  add_foreign_key "billing_details", "users"
   add_foreign_key "catalogs", "accounts"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
@@ -1624,11 +1671,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "global_configs", "accounts"
   add_foreign_key "import_jobs", "organizations"
   add_foreign_key "import_jobs", "users"
-  add_foreign_key "invoice_items", "invoices"
-  add_foreign_key "invoice_items", "products"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
-  add_foreign_key "invoices", "quotes"
   add_foreign_key "invoices", "subscriptions"
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
@@ -1636,7 +1680,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "learning_items_payment_links", "payment_links"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
-  add_foreign_key "line_items", "accounts"
   add_foreign_key "line_items", "products"
   add_foreign_key "magic_forms_form_results", "accounts"
   add_foreign_key "magic_forms_form_results", "magic_forms_forms", column: "form_id"
@@ -1726,7 +1769,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
-  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1736,7 +1778,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_07_25_112252) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
-  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

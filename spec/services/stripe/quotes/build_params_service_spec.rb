@@ -11,8 +11,8 @@ RSpec.describe Stripe::Quotes::BuildParamsService do
     subject { service.call }
 
     before do
-      allow(Stripe::Quotes::BuildLineItemsService).to receive(:call).and_return(line_items)
-      allow(Stripe::Quotes::BuildMetadataService).to receive(:call).and_return(products_metadata)
+      allow(Stripe::BuildLineItemsService).to receive(:call).and_return(line_items)
+      allow(Stripe::BuildProductsMetadataService).to receive(:call).and_return(products_metadata)
       allow(Stripe::FindOrCreateCustomerService).to receive(:call).and_return(customer)
     end
 

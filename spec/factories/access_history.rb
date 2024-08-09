@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :access_history do
     association :account
-    registration { create(:registration, account:) }
-    stripe_event { create(:stripe_event, account:) }
+    registration { association :registration, account: }
+    stripe_event { association :stripe_event, account: }
 
     status { 'granted' }
     rationale { 'credit_expiration' }

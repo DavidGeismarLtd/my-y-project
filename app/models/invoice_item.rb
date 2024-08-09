@@ -27,4 +27,8 @@ class InvoiceItem < ApplicationRecord
   belongs_to :invoice
   belongs_to :product
   monetize :total_without_tax_cents
+
+  def compute_total!
+    self.total_without_tax_cents = product.default_price_without_tax_cents * quantity
+  end
 end

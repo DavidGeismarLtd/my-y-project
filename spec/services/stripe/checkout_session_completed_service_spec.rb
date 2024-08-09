@@ -45,7 +45,7 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(OrderFulfillment).to receive(:call).and_return(nil)
       allow(Stripe::Checkout::Session).to receive(:retrieve).and_return(expanded_checkout_session)
-      allow(Invoices::CreateFromStripeService).to receive(:call).and_return(nil)
+      allow(Invoices::UpsertFromStripeService).to receive(:call).and_return(nil)
     end
     let(:subject) do
       Stripe::CheckoutSessionCompletedService.call(

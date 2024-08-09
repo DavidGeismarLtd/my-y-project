@@ -1,5 +1,6 @@
 module Stripe
   # retrieving or creating stripe customers whichever mode TEST or live
+  # might update the customer with the billing details
   class FindOrCreateCustomerService < ApplicationService
     include StripeSupport
     attr_accessor(
@@ -9,9 +10,10 @@ module Stripe
       :billing_detail
     )
 
-    def initialize(billable:, stripe_mode:, billing_detail: nil)
+    # passing the billing details here means you want to update the stripe customer with the new billing details
+    def initialize(billable:, stripe_mode:)
       self.billable = billable
-      self.billing_detail = billing_detail
+      self.billing_detail = billable.billing_detail
       self.account = billable.account
       self.stripe_mode = stripe_mode
       super()
@@ -76,16 +78,46 @@ module Stripe
     end
 
     def stripe_customer_params
+      stripe_params = base_stripe_customer_params
+      stripe_params.merge!(custom_fields_customer_params) if billing_detail.billable_kind_company?
+      stripe_params
+    end
+
+    def base_stripe_customer_params
       {
-        email: billable.email,
-        name: billable.full_name,
+        email: billing_detail&.billable_email,
+        name: billing_detail&.billable_name,
         preferred_locales: [account.default_language_code],
+        phone: billing_detail&.billable_phone,
         address: {
           line1: billing_detail&.line_1,
           line2: billing_detail&.line_2,
           city: billing_detail&.city,
           postal_code: billing_detail&.postal_code,
           country: billing_detail&.country
+        }
+      }
+    end
+
+    # company details as custom fields
+
+    def custom_fields_customer_params
+      {
+        invoice_settings: {
+          custom_fields: [
+            {
+              name: 'Contact full name',
+              value: billing_detail.contact_full_name
+            }
+            # {
+            #   name: 'Company Number',
+            #   value: billing_detail.company_number || ' '
+            # },
+            # {
+            #   name: 'Tax Number',
+            #   value: billing_detail.tax_number
+            # }
+          ]
         }
       }
     end

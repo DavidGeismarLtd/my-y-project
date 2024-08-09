@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:organization) { create(:organization, account:) }
-  let(:organization_owner) { create(:organization_owner, account:) }
+  let(:organization_owner) { create(:organization_owner, account:, organization:) }
   let(:collaborator) { create(:collaborator, account:) }
   let(:product1) { create(:product, account:) }
   let(:product2) { create(:product, account:) }

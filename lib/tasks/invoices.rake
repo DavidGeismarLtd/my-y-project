@@ -66,7 +66,7 @@ namespace :invoices do
         puts "inpecting invoice #{invoice.id}"
         puts "----------------------------------------------------------------------------"
         stripe_line_items.each do |line_item|
-          item = invoice.invoice_items.find_by(
+          item = invoice.line_items.find_by(
             description: line_item['description']
           )
           if item.nil?
@@ -100,10 +100,7 @@ namespace :invoices do
           puts "invoice #{invoice.id} item #{item.id} was successfully updated"
         end
         puts "inpecting pt #{pt.id}"
-        PdfCreationService.call(
-          invoice.reload,
-          'invoices/show.html.erb'
-        )
+        Yunoo::CreateInvoiceService.call(invoice)
         @successfull_pts.push(pt.id)
       end
       puts '--------------------------------------'

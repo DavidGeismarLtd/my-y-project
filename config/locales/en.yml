@@ -64,6 +64,9 @@ en:
       next: Next
       previous: Previous
   flash:
+    invoices: 
+      create: 
+        success: "Your invoice is being generated"
     quotes:
       create:
         success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
@@ -257,7 +260,49 @@ en:
       user: User
       full_name: Full name
       avatar: Profile Picture
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: 'Individual'
+        company: 'Company'
+      to_first_name: "First Name"
+      to_last_name: "Last Name"
+      to_email: "Email"
+      to_phone: "Phone"
+      to_contact_first_name: "Contact First Name"
+      to_contact_last_name: "Contact Last Name"
+      to_contact_email: "Contact Email"
+      to_contact_phone: "Contact Phone"
+      to_company_name: "Company Name"
+      to_tax_number: "Tax Number"
+      to_line_1: "Address Line 1"
+      to_line_2: "Address Line 2"
+      to_city: "City"
+      to_country: "Country"
+      to_postal_code: "Postal Code"
     quote:
+      billable_kind:
+        individual: Individual
+        company: Company
+      to_tax_number: Tax number
+      user: Customer
+      pdf_record: PDF
+      number: Number
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_first_name: First name
+      to_last_name: Last name
+      to_contact_first_name: Contact First name
+      to_contact_last_name: Contact Last name
+      to_contact_email: Contact Email
+      to_contact_phone: Contact Phone
+      line_items: Line items
+      pdf: PDF 
       city: City
       country: Country
       line_1: Line 1
@@ -410,9 +455,29 @@ en:
       three_sixty_learning_company_id: Organisation Id 360Learning
       three_sixty_learning_sso_secret: Secret SSO
     invoice:
+      billable_kind:
+        individual: Individual
+        company: Company
+      to_tax_number: Tax number
       user: Customer
       pdf_record: PDF
       number: Number
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_first_name: First name
+      to_last_name: Last name
+      to_contact_first_name: Contact First name
+      to_contact_last_name: Contact Last name
+      to_contact_email: Contact Email
+      to_contact_phone: Contact Phone
+      line_items: Line items
+      pdf: PDF 
     billing_detail:
       next_invoice_number: Next invoice number
       invoice_prefix: Invoice name prefix
@@ -655,6 +720,7 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment
       allow_registration_request: Allow registration request
@@ -1202,12 +1268,14 @@ en:
           canceled: You have canceled this quote and it is now no longer valid
       new:
         get_back: Back
-        title: Create a quote
+        title: Request a quote
         description: Please fill out the form below to create a quote
-        personal_information:
+        company_or_individual:
+          title: "Are you a company or an individual?"
+        personal_informations:
           title: "Personal Information"
           description: "Please fill out your personal information"
-        company_information:
+        company_informations:
           title: "Company Information"
           description: "Please fill out your company information"
         address:
@@ -1262,6 +1330,8 @@ en:
           default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
           free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
           payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
+          quote:  To complete your quote request, please <strong>Please select the type of account you wish to create</strong>
       individual_account:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
@@ -1441,9 +1511,60 @@ en:
         message: Sorry for the inconvenience but we're performing some maintenance at the moment. We'll be back online shortly!
         team: '%{account_name} team.'
     invoices:
+      line_items:
+        add_item: Add a product
+        partials: 
+          line_item_fields:
+            remove: Remove product
+      new:
+        line_items:
+          add_item: Add a product
+        title: Request an invoice 
+        description: Please fill out the form below to create an invoice - you will be able to pay it later online or by wiretransfer
+        finalize_invoice_billing_detail_form:
+          title: "Finalize the creation of your invoice"
+          description: "Click the button below to finalize the creation of your invoice"
+        company_or_individual:
+          title: "Are you a company or an individual ?"
+        personal_informations:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_informations:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Address"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your invoice"
+        finalize_invoice:
+          title: "Finalize your invoice"
+          description: "Please fill out your company information"
+        actions:
+          create_invoice: "Create Invoice"
       show:
+        download_invoice: Download your invoice
+        pay_invoice_now: You can pay your invoice online by clicking the following button
+        or: OR
+        pay_by_wire_transfer: "you can pay by wire transfer to the following bank account:"
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_account_name: Bank account name
+        support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
         subtotal: Total (HT)
-        title: Invoice
+        title:
+          draft: Please wait, your invoice is being generated...
+          open: Your invoice is ready
+          paid: Thank you for your payment
+          generating: Please wait, your invoice is being generated...
+          generated: Your invoice is ready
+        subtitle:
+          generating: "Please wait while we generate your invoice."
+          generated: "You can download your invoice by clicking on the button below. You will also receive it by email."
+      yunoo_invoice:
+        title: Your invoice
         created_at: Created on
         tax_number: VAT number
         payment_method:
@@ -1451,7 +1572,7 @@ en:
           card: Card
         header:
           item:
-            designation: Désignation
+            designation: Designation
             quantity: Quantity
             total_with_tax: Total (including tax)
             total_without_tax: Total (excluding tax)
@@ -1527,6 +1648,8 @@ en:
             free: To complete your registration, please <strong>Create an account</strong>
             payment: To complete your purchase, please <strong>Create an account</strong>
             tiered: To complete your purchase, please <strong>Create an account</strong>
+            invoice: To complete your invoice request, please <strong>Create an account</strong>
+            quote: To complete your quote request, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
           last_name: Last name
@@ -1601,6 +1724,7 @@ en:
           free: Free Courses
       show:
         registration_request: Register
+        invoice_request: Request an invoice
         request_quote: Request a quote
         register: Register
         duration:
@@ -1753,7 +1877,7 @@ en:
         no_pdf_attached: "No PDF attached"
         accept: "Accept"
         cancel: "Cancel"
-        pay_invoice: "Pay invoice"
+        pay_invoice: "Pay invoice online"
         see_invoice: "See invoice"
         are_you_sure: "Are you sure?"
         handle_subscriptions: '-> Manage your subscriptions and related invoices'
@@ -1771,6 +1895,8 @@ en:
         download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
         access_catalog: Access the course catalog
         no_invoices: You don't have any invoices.
+        stripe_invoicing:
+          access: Access your invoices
     contact:
       submit: Submit
       optional: Optional

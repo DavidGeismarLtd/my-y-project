@@ -2,35 +2,55 @@
 #
 # Table name: quotes
 #
-#  id                   :bigint           not null, primary key
-#  billable_type        :string           not null
-#  city                 :string
-#  company_name         :string
-#  country              :string
-#  currency             :string
-#  email                :string
-#  expires_at           :datetime
-#  first_name           :string
-#  last_name            :string
-#  line_1               :string
-#  line_2               :string
-#  number               :string
-#  phone                :string           not null
-#  phone_number         :string
-#  postal_code          :string
-#  status               :string           default("draft")
-#  stripe_data          :jsonb
-#  subtotal_cents       :integer
-#  tax_number           :string
-#  total_cents          :integer
-#  total_discount_cents :integer
-#  total_tax_cents      :integer
-#  created_at           :datetime         not null
-#  updated_at           :datetime         not null
-#  account_id           :bigint           not null
-#  billable_id          :bigint           not null
-#  stripe_quote_id      :string
-#  user_id              :bigint           not null
+#  id                                :bigint           not null, primary key
+#  billable_kind                     :string           default("individual")
+#  billable_type                     :string           not null
+#  city                              :string
+#  currency                          :string
+#  expires_at                        :datetime
+#  from_city                         :string
+#  from_company_name                 :string
+#  from_company_number               :string
+#  from_country                      :string
+#  from_email                        :string
+#  from_line_1                       :string
+#  from_line_2                       :string
+#  from_postal_code                  :string
+#  from_tax_number                   :string
+#  number                            :string
+#  phone_number                      :string
+#  status                            :string           default("draft")
+#  stripe_data                       :jsonb
+#  subtotal_cents                    :integer
+#  to_city                           :string
+#  to_company_name                   :string
+#  to_company_number                 :string
+#  to_contact_email                  :string
+#  to_contact_first_name             :string
+#  to_contact_last_name              :string
+#  to_contact_phone                  :string
+#  to_country                        :string
+#  to_email                          :string
+#  to_first_name                     :string
+#  to_full_name                      :string
+#  to_last_name                      :string
+#  to_line_1                         :string
+#  to_line_2                         :string
+#  to_phone                          :string           not null
+#  to_postal_code                    :string
+#  to_tax_number                     :string
+#  total_cents                       :integer
+#  total_discount_cents              :integer
+#  total_tax_cents                   :integer
+#  total_with_tax_and_discount_cents :integer          default(0), not null
+#  total_with_tax_cents              :integer
+#  total_without_tax_cents           :integer
+#  created_at                        :datetime         not null
+#  updated_at                        :datetime         not null
+#  account_id                        :bigint           not null
+#  billable_id                       :bigint           not null
+#  stripe_quote_id                   :string
+#  user_id                           :bigint           not null
 #
 # Indexes
 #
@@ -55,7 +75,7 @@ RSpec.describe Quote, type: :model do
   it { should have_one_attached(:pdf) }
 
   # Test validations
-  it { should validate_presence_of(:phone) }
+  # it { should validate_presence_of(:phone) }
   # Uncomment these if these validations are active
   # it { should validate_presence_of(:first_name) }
   # it { should validate_presence_of(:last_name) }
@@ -71,7 +91,7 @@ RSpec.describe Quote, type: :model do
 
   describe '#customer_full_name' do
     it 'returns the full name of the customer' do
-      quote = build(:quote, first_name: 'John', last_name: 'Doe')
+      quote = build(:quote, to_first_name: 'John', to_last_name: 'Doe')
       expect(quote.customer_full_name).to eq('John Doe')
     end
   end
@@ -85,13 +105,6 @@ RSpec.describe Quote, type: :model do
     #   expect { quote.update_billing_detail(attributes_for(:billing_detail)) }
     #     .to change { billable.reload.billing_detail }.from(nil)
     # end
-
-    it 'updates an existing billing detail' do
-      existing_detail = create(:billing_detail, account:)
-      new_attributes = attributes_for(:billing_detail)
-      quote.update_billing_detail(new_attributes)
-      expect(billable.reload.billing_detail.attributes).to include(new_attributes.stringify_keys)
-    end
   end
 
   # Additional tests for methods and behavior specific to the Quote model

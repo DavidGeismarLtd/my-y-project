@@ -45,17 +45,46 @@
 #
 FactoryBot.define do
   factory :quote do
-    association :account
     association :user
-    phone { FFaker::PhoneNumber.phone_number }
-    company_name { FFaker::Company.bs }
-    line_1 { FFaker::Address.street_address }
-    line_2 { FFaker::Address.street_name }
-    city { FFaker::Address.city }
-    country { FFaker::Address.country }
-    email { FFaker::Internet.email }
-    postal_code { FFaker::Address.uk_postcode }
+    association :account
+    billable_kind { 'individual' }
+    total_without_tax_cents { 1000 }
+    total_discount_cents { 0 }
+    total_tax_cents { 100 }
+    total_with_tax_cents { 1200 }
+    currency { 'eur' }
+    from_city { 'london' }
+    from_company_name { 'My company' }
+    from_company_number { 'My company number' }
+    from_country { 'France' }
+    from_email { 'mycompany@gmail.com' }
+    from_line_1 { 'address' }
+    from_postal_code { '92200' }
+    from_tax_number { '123456789' }
+    number { 'ECO-1' }
+    status { 'open' }
+    to_city { 'Paris' }
+    to_country { 'France' }
+    to_email { 'customer@yunoo.io' }
+    to_line_1 { 'address' }
+    to_phone { '012389383838' }
+    to_postal_code { 'W69LH' }
+    to_tax_number { '67489932' }
+    to_first_name { 'David' }
+    to_last_name { 'GEISMAR' }
     billable { user }
+
+    trait :with_billable_kind_company do
+      billable_kind { 'company' }
+    end
+
+    trait :with_invoice do
+      after(:create) do |quote|
+        invoice = build(:invoice, account: quote.account, user: quote.user, billable: quote.billable, quote:)
+        invoice.originator = quote
+        invoice.save!
+      end
+    end
 
     trait :with_billable_organization do
       after(:build) do |quote|

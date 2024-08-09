@@ -13,7 +13,7 @@ class RegenerateInvoicesForAccountJob < ApplicationJob
       locale = transaction_locale || account.default_locale
 
       I18n.locale = locale
-      PdfCreationService.call(invoice, 'invoices/show.html.erb')
+      Yunoo::CreateInvoiceService.call(invoice)
     end
   end
 end

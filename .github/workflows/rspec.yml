@@ -62,28 +62,24 @@ jobs:
         with:
           bundler-cache: true
       - name: Setup Node.js 18 and Install Dependencies
-        run: |
-          curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
-          export NVM_DIR="$HOME/.nvm"
-          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-          nvm install 18.0.0
-          nvm use 18.0.0
-          node -v
-          npm -v
-          yarn -v
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - run: |  
+          npm install -g yarn
           yarn install
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
       - name: Setup Node.js 16 and Compile Webpacker
-        run: |
-          export NVM_DIR="$HOME/.nvm"
-          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-          nvm install 16.13.1
-          nvm use 16.13.1
-          node -v
-          npm -v
-          yarn -v
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16.13.1'
+      - run: |
           bundle exec rails webpacker:compile
+      - name: Setup Node.js 18 and Precompile Assets
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
       - name: Precompile Assets
         run: bundle exec rails assets:precompile
       - name: Setup Database

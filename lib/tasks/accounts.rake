@@ -120,6 +120,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["axian-group","davidgeismar@yunoo.io","false","fr","en","EUR","USD","moodle","true","true","axian-group.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   
   # bundle exec rake accounts:create_demo_account\["axian-group","davidgeismar@yunoo.io","false","fr","en","EUR","USD","moodle","true","true","nil","https://www.labrador-transparency.com/wp-content/uploads/sites/3/elementor/thumbs/labrador-logo-header-900x214-1-q8oa57fqpwm09n2avny1pg476rd1jqi1nns46nmriu.png","true","Labrador works with legal counsels, corporate secretaries, human resources and accounting departments of the world’s leading companies with this mission in mind. We produce well designed and innovative disclosure documents that encourage constructive interaction with shareholders, reinforce their investment decisions and tell your story.","Services et conseil aux entreprises"\]
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["baudouin","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","baudouin.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account, %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                               []

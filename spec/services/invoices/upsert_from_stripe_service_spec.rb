@@ -1,10 +1,11 @@
 # spec/services/invoices/create_from_stripe_service_spec.rb
 require 'rails_helper'
 
-RSpec.describe Invoices::CreateFromStripeService, type: :service do
+RSpec.describe Invoices::UpsertFromStripeService, type: :service, use_truncation: true do
   let(:account) { create(:account, :with_global_config, :with_default_language_fr, :with_default_currency_eur) }
   let(:stripe_invoice_id) { 'inv_123' }
-  let(:user) { create(:user, account:, stripe_live_customer_id: 'cus_123') }
+  let!(:user) { create(:user, first_name: 'Ramon', account:, stripe_live_customer_id: 'cus_123') }
+  let(:invoice) { create(:invoice, account:, user:, stripe_invoice_id:, billable: user) }
   let!(:originator) { create(:quote, account:, user:) }
   let!(:product) { create(:product, stripe_live_product_id: 'prod_123', account:) }
   let(:livemode) { true }
@@ -48,9 +49,9 @@ RSpec.describe Invoices::CreateFromStripeService, type: :service do
 
   before do
     allow(Stripe::Invoice).to receive(:retrieve).with(stripe_invoice_id, stripe_headers).and_return(stripe_invoice)
-    allow_any_instance_of(Invoices::CreateFromStripeService).to receive(:stripe_headers).and_return(stripe_headers)
+    allow_any_instance_of(Invoices::UpsertFromStripeService).to receive(:stripe_headers).and_return(stripe_headers)
     allow(URI).to receive(:open).and_return(StringIO.new('PDF content'))
-    allow_any_instance_of(Invoices::CreateFromStripeService).to receive(:global_config).and_return(originator.account.global_config)
+    allow_any_instance_of(Invoices::UpsertFromStripeService).to receive(:global_config).and_return(originator.account.global_config)
   end
 
   describe '#call' do
@@ -58,23 +59,23 @@ RSpec.describe Invoices::CreateFromStripeService, type: :service do
       described_class.new(stripe_invoice_id:, originator:, livemode:)
     end
 
-    it 'creates an invoice' do
+    it 'creates an invoice', :clean_db do
       expect { service.call }.to change(Invoice, :count).by(1)
     end
 
-    it 'creates invoice items' do
-      expect { service.call }.to change(InvoiceItem, :count).by(1)
+    it 'creates invoice items', :clean_db do
+      expect { service.call }.to change(LineItem, :count).by(1)
     end
 
     context 'when the invoice already exists' do
       before { create(:invoice, account:, user:, stripe_invoice_id:, originator:) }
 
-      it 'does not create a new invoice' do
+      it 'does not create a new invoice', :clean_db do
         expect { service.call }.not_to change(Invoice, :count)
       end
 
-      it 'creates invoice items' do
-        expect { service.call }.to change(InvoiceItem, :count).by(1)
+      it 'creates invoice items', :clean_db do
+        expect { service.call }.to change(LineItem, :count).by(1)
       end
     end
 
@@ -84,7 +85,7 @@ RSpec.describe Invoices::CreateFromStripeService, type: :service do
                                                                                                'invoice'))
       end
 
-      it 'raises an error' do
+      it 'raises an error', :clean_db do
         expect { service.call }.to raise_error(Stripe::InvalidRequestError)
       end
     end
@@ -95,7 +96,7 @@ RSpec.describe Invoices::CreateFromStripeService, type: :service do
         allow(Organization).to receive(:find_by).and_return(nil)
       end
 
-      it 'raises an ActiveRecord::RecordNotFound error' do
+      it 'raises an ActiveRecord::RecordNotFound error', :clean_db do
         expect { service.call }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end

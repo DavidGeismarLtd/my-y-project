@@ -130,8 +130,10 @@ FactoryBot.define do
         }
       }
     end
-    stripe_invoicing { false }
     stripe_account_link { 'premium' }
+
+    test_stripe_account_api_key { 'sk_test_4eC39HqLyjWDarjtT1zdp7dc' }
+    live_stripe_account_api_key { 'sk_test_4eC39HqLyjWDarjtT1zdp7dc' }
 
     trait :rise_up_access_token_details do
       rise_up_access_token_details do

@@ -7,7 +7,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
       create(:rise_up_training, account:,
                                 lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, skills: [], categories: [] })
     end
-    it 'returns a hash with base info' do
+    it 'returns a hash with base info', :clean_db do
       expect(described_class.call(learning_item: rise_up_training)).to eq({
                                                                             yunoo_title: 'Some training',
                                                                             description: 'Some description',
@@ -24,7 +24,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
         create(:rise_up_training, account:,
                                   lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, skills: [], categories: [] })
       end
-      it 'returns a hash with author_id' do
+      it 'returns a hash with author_id', :clean_db do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
                                                                               yunoo_title: 'Some training',
                                                                               description: 'Some description',
@@ -42,7 +42,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
         create(:rise_up_training, account:,
                                   lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, skills: [skill.lms_id], categories: [] })
       end
-      it 'returns a hash with skill_ids' do
+      it 'returns a hash with skill_ids', :clean_db do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
                                                                               yunoo_title: 'Some training',
                                                                               description: 'Some description',
@@ -61,7 +61,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
         create(:rise_up_training, account:,
                                   lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, language: language.code, skills: [], categories: [] })
       end
-      it 'returns a hash with language_id' do
+      it 'returns a hash with language_id', :clean_db do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
                                                                               yunoo_title: 'Some training',
                                                                               description: 'Some description',
@@ -79,7 +79,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
         create(:rise_up_training, account:,
                                   lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, categories: [category.lms_id], skills: [] })
       end
-      it 'returns a hash with category_ids' do
+      it 'returns a hash with category_ids', :clean_db do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
                                                                               yunoo_title: 'Some training',
                                                                               description: 'Some description',

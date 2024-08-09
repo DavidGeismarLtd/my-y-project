@@ -13,15 +13,11 @@ RSpec.describe 'Visit product page', type: :feature do
   context 'general' do
     it 'shows customer personal informations' do
     end
-  end
 
-  context 'when stripe_invoicing is activated' do
-    it 'shows a link to redirect to stripe customer portal' do
+    it 'shows the invoice' do
     end
-  end
 
-  context 'when stripe_invoicing is not activated' do
-    it 'shows customer invoices' do
+    it 'shows the link to handle subscriptions' do
     end
   end
 end

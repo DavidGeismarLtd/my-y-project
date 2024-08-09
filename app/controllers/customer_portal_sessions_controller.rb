@@ -29,6 +29,16 @@ class CustomerPortalSessionsController < ApplicationController
     {}
   end
 
+  def requested_mode
+    if current_user.respond_to?(:organization) && (current_user.organization && current_user.organization.stripe_live_customer_id)
+      return 'live'
+    end
+
+    return 'live' if current_user.stripe_live_customer_id
+
+    'test'
+  end
+
   def stripe_customer_id
     if current_user.respond_to?(:organization) && (current_user.organization && current_user.organization.stripe_live_customer_id)
       return current_user.organization.stripe_live_customer_id

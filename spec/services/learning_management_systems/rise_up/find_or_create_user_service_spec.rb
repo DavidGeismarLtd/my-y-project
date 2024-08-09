@@ -21,19 +21,19 @@ RSpec.describe LearningManagementSystems::RiseUp::FindOrCreateUserService do
       before do
         allow(LearningManagementSystems::RiseUp::FindUserService).to receive(:call).with(user:).and_return({ id: '1' })
       end
-      it 'should not call CreateUserService' do
+      it 'should not call CreateUserService', :clean_db do
         expect(LearningManagementSystems::RiseUp::CreateUserService).not_to receive(:call)
         subject
       end
     end
 
-    context 'user doesnt exist on RiseUp' do
+    context 'user doesnt exist on RiseUp', :clean_db do
       let(:lms_id) { nil }
       before do
         allow(LearningManagementSystems::RiseUp::FindUserService).to receive(:call).and_return(nil)
       end
 
-      it 'should call CreateUserService' do
+      it 'should call CreateUserService', :clean_db do
         expect(LearningManagementSystems::RiseUp::CreateUserService).to receive(:call).with(
           user:
         )

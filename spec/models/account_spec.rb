@@ -11,12 +11,11 @@
 #  email                                              :string
 #  end_free_trial_date                                :date
 #  human_name                                         :string
+#  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
-#  llm_provider                                       :string
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
-#  openai_api_key                                     :string
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)

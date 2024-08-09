@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :categories_product do
     association :account
-    association :category
-    association :product
+    category { association account: }
+    product { association account: }
   end
 end

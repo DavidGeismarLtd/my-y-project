@@ -52,7 +52,8 @@ RSpec.describe Stripe::CreateQuoteService do
       end
 
       it 'finalizes the stripe quote' do
-        expect(Stripe::Quote).to have_received(:finalize_quote).with(mocked_stripe_quote.id, {}, { api_key: nil })
+        expect(Stripe::Quote).to have_received(:finalize_quote).with(mocked_stripe_quote.id, {},
+                                                                     { api_key: an_instance_of(String) })
       end
 
       it 'updates the quote with stripe data' do

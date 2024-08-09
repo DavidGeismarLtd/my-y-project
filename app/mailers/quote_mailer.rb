@@ -7,7 +7,7 @@ class QuoteMailer < ApplicationMailer
     Mobility.with_locale(@account.default_language_code) do
       mail(
         from: @account.account_mailer_from,
-        to: @quote.email,
+        to: @quote.to_deliverable_email,
         subject: I18n.t(
           'mailers.quote_mailer.send_quote.subject', account_name: @account.human_name
         )

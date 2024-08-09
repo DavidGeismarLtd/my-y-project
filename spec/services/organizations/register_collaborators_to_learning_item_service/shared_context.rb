@@ -2,7 +2,7 @@ RSpec.shared_context 'register_collaborators_to_learning_item_context', shared_c
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:organization) { create(:organization, account:) }
   let(:organization_id) { organization.id }
-  let(:organization_owner) { create(:organization_owner, account:) }
+  let(:organization_owner) { create(:organization_owner, account:, organization:) }
   let(:organization_owner_id) { organization_owner.id }
   let(:collaborator1) { create(:collaborator, email: 'collab1@gmail.com', account:) }
   let(:collaborator2) { create(:collaborator, email: 'collab2@gmail.com', account:) }

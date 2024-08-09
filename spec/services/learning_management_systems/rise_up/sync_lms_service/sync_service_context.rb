@@ -46,6 +46,10 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
     ]
   end
 
+  let(:rise_up_training_paths) do
+    []
+  end
+
   let(:rise_up_modules) do
     [
       RiseUp::ApiResource::Module.new(
@@ -142,6 +146,7 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
       retrieve_categories: rise_up_training_categories,
       retrieve_skills: rise_up_skills,
       retrieve_trainings: rise_up_trainings,
+      retrieve_training_paths: rise_up_training_paths,
       retrieve_groups: rise_up_groups,
       retrieve_modules: rise_up_modules,
       retrieve_session_groups: rise_up_sessions_groups,

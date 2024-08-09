@@ -150,7 +150,7 @@ Rails.application.routes.draw do
     end
     get 'products/search', to: "products#search", as: :search_products
     
-    resources :invoices, only: [:index, :show]
+    resources :invoices, only: [:index, :show, :create, :new]
     root to: 'catalogs#default', constraints: Constraint::LegacySiteConstraint.new
     get '/profile', to: 'users#show', as: :profile
     resources :groups, only: %i[index show]

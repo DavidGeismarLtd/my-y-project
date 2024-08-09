@@ -2,35 +2,55 @@
 #
 # Table name: quotes
 #
-#  id                   :bigint           not null, primary key
-#  billable_type        :string           not null
-#  city                 :string
-#  company_name         :string
-#  country              :string
-#  currency             :string
-#  email                :string
-#  expires_at           :datetime
-#  first_name           :string
-#  last_name            :string
-#  line_1               :string
-#  line_2               :string
-#  number               :string
-#  phone                :string           not null
-#  phone_number         :string
-#  postal_code          :string
-#  status               :string           default("draft")
-#  stripe_data          :jsonb
-#  subtotal_cents       :integer
-#  tax_number           :string
-#  total_cents          :integer
-#  total_discount_cents :integer
-#  total_tax_cents      :integer
-#  created_at           :datetime         not null
-#  updated_at           :datetime         not null
-#  account_id           :bigint           not null
-#  billable_id          :bigint           not null
-#  stripe_quote_id      :string
-#  user_id              :bigint           not null
+#  id                                :bigint           not null, primary key
+#  billable_kind                     :string           default("individual")
+#  billable_type                     :string           not null
+#  city                              :string
+#  currency                          :string
+#  expires_at                        :datetime
+#  from_city                         :string
+#  from_company_name                 :string
+#  from_company_number               :string
+#  from_country                      :string
+#  from_email                        :string
+#  from_line_1                       :string
+#  from_line_2                       :string
+#  from_postal_code                  :string
+#  from_tax_number                   :string
+#  number                            :string
+#  phone_number                      :string
+#  status                            :string           default("draft")
+#  stripe_data                       :jsonb
+#  subtotal_cents                    :integer
+#  to_city                           :string
+#  to_company_name                   :string
+#  to_company_number                 :string
+#  to_contact_email                  :string
+#  to_contact_first_name             :string
+#  to_contact_last_name              :string
+#  to_contact_phone                  :string
+#  to_country                        :string
+#  to_email                          :string
+#  to_first_name                     :string
+#  to_full_name                      :string
+#  to_last_name                      :string
+#  to_line_1                         :string
+#  to_line_2                         :string
+#  to_phone                          :string           not null
+#  to_postal_code                    :string
+#  to_tax_number                     :string
+#  total_cents                       :integer
+#  total_discount_cents              :integer
+#  total_tax_cents                   :integer
+#  total_with_tax_and_discount_cents :integer          default(0), not null
+#  total_with_tax_cents              :integer
+#  total_without_tax_cents           :integer
+#  created_at                        :datetime         not null
+#  updated_at                        :datetime         not null
+#  account_id                        :bigint           not null
+#  billable_id                       :bigint           not null
+#  stripe_quote_id                   :string
+#  user_id                           :bigint           not null
 #
 # Indexes
 #
@@ -46,15 +66,7 @@
 class Quote < ApplicationRecord
   include Tenantable
   include LineItemableSupport
-  # validates :first_name, presence: true
-  # validates :last_name, presence: true
-  # validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :phone, presence: true
-  # validates :company_name, presence: true
-  # belongs_to :user
-  # belongs_to :organization, optional: true
-  belongs_to :billable, polymorphic: true
-  belongs_to :user
+  include BillableItemSupport
   has_one :invoice, dependent: :destroy, as: :originator
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 
@@ -64,11 +76,70 @@ class Quote < ApplicationRecord
   present_select_options(:status)
 
   def customer_full_name
-    "#{first_name} #{last_name}"
+    "#{to_first_name} #{to_last_name}"
   end
 
-  def update_billing_detail(attributes)
-    billable.create_billing_detail(attributes) unless billable.billing_detail
-    billable.billing_detail.update(attributes)
+  def create_invoice_from_quote
+    Invoice.transaction do
+      invoice = Invoice.create!(
+        billable_kind:,
+        billable_type:,
+        billable_id:,
+        currency:,
+        from_city:,
+        from_company_name:,
+        from_company_number:,
+        from_country:,
+        from_email:,
+        from_line_1:,
+        from_line_2:,
+        from_postal_code:,
+        from_tax_number:,
+        number:,
+        to_city:,
+        to_company_name:,
+        to_company_number:,
+        to_contact_email:,
+        to_contact_first_name:,
+        to_contact_last_name:,
+        to_contact_phone:,
+        to_country:,
+        to_email:,
+        to_first_name:,
+        to_last_name:,
+        to_line_1:,
+        to_line_2:,
+        to_phone:,
+        to_postal_code:,
+        to_tax_number:,
+        total_discount_cents:,
+        total_tax_cents:,
+        total_with_tax_and_discount_cents:,
+        total_with_tax_cents:,
+        total_without_tax_cents:,
+        account_id:,
+        user_id:,
+        originator: self
+      )
+
+      # Copy line items
+      line_items.each do |line_item|
+        LineItem.create!(
+          line_itemable: invoice,
+          currency: line_item.currency,
+          description: line_item.description,
+          quantity: line_item.quantity,
+          total_without_tax_cents: line_item.total_without_tax_cents,
+          vat_rate: line_item.vat_rate,
+          account_id: line_item.account_id,
+          product_id: line_item.product_id
+        )
+      end
+      invoice
+    end
+  rescue StandardError => e
+    # Handle any exceptions and roll back the transaction if necessary
+    Rails.logger.error("Failed to create invoice from quote: #{e.message}")
+    raise ActiveRecord::Rollback
   end
 end

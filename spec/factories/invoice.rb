@@ -21,6 +21,8 @@ FactoryBot.define do
     to_country { 'France' }
     to_email { 'customer@yunoo.io' }
     to_full_name { 'David GEISMAR' }
+    to_first_name { 'David' }
+    to_last_name { 'GEISMAR' }
     to_line_1 { 'address' }
     to_phone { '012389383838' }
     to_postal_code { 'W69LH' }

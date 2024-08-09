@@ -3,8 +3,8 @@ require_relative 'shared_context'
 
 RSpec.describe RegistrationsController, type: :request do
   include_context 'requests_context'
-  let(:organization_owner) { create(:organization_owner, account:) }
-  let(:organization) { create(:organization, account:, organization_owner:) }
+  let(:organization_owner) { create(:organization_owner, account:, organization:) }
+  let(:organization) { create(:organization, account:) }
   let(:registration) { create(:registration, organization:, account:) }
 
   before do

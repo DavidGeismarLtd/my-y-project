@@ -34,11 +34,14 @@
 #
 
 # problem of collaborators when archiving an organization
+# we dont set_billing_detail like we do in customer
+# because it is done in the organization form
+# we should probably rethink this
 class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
-  after_create :set_billing_detail
+  include BillableSupport
   before_validation do
     set_catalog if catalog_id.nil?
   end
@@ -48,7 +51,6 @@ class Organization < ApplicationRecord
   validate :enable_buy_budget_if_budget_mode
   has_one_attached :logo, dependent: :detach
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
-  has_one :billing_detail, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :organizations_users, dependent: :destroy
   has_many :payment_transactions, dependent: :nullify
@@ -65,6 +67,7 @@ class Organization < ApplicationRecord
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :training_budget_transactions
+  has_one :billing_detail, dependent: :destroy, as: :billable
   belongs_to :catalog
   accepts_nested_attributes_for :organization_owner
   enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode
@@ -92,21 +95,6 @@ class Organization < ApplicationRecord
 
   def collaborators_count
     collaborators.count
-  end
-
-  def set_billing_detail
-    return if billing_detail.present?
-
-    create_billing_detail(
-      account:,
-      name:,
-      company_name: name,
-      email: if email.present?
-               email
-             elsif organization_owner.email.present?
-               organization_owner.email
-             end
-    )
   end
 
   def collaborator_registrations_for(learning_item)

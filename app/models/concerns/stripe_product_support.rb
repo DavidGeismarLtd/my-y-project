@@ -27,9 +27,11 @@ module StripeProductSupport
   def should_sync_stripe_product?
     return false if skip_sync_stripe
 
-    return false if acquisition_mode_no_payment?
+    return false unless account.payment_processor_stripe? && account.stripe_active
 
-    stripe_product_name.present? && stripe_product_description.present? && account.stripe_active && allow_online_payment
+    return false if acquisition_mode_no_payment? && !invoice_request
+
+    stripe_product_name.present? && stripe_product_description.present? && (allow_online_payment || invoice_request)
   end
 
   def should_have_stripe_product?

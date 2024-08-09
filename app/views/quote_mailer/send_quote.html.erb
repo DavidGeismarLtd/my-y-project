@@ -36,7 +36,7 @@
   </style>
 </head>
 <body>
-  <p><%= t('mailers.quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %></p>
+  <p><%= t('mailers.quote_mailer.send_quote.greeting', customer_name: @quote.to_deliverable_full_name) %></p>
   <p><%= t('mailers.quote_mailer.send_quote.message') %></p>
 
   <%= link_to(

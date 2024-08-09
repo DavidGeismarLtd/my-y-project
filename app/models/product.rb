@@ -13,6 +13,7 @@
 #  display_price_kind                        :string           default("price_without_tax")
 #  duration_in_minutes                       :integer          default(0)
 #  funding                                   :string
+#  invoice_request                           :boolean          default(FALSE)
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
 #  order                                     :integer          default(0)
@@ -50,6 +51,9 @@
 #
 #  fk_rails_...  (author_id => authors.id)
 #
+
+# TO DO add validation
+# if stripe invoicing system you are not allowed to request_for_invoice
 class Product < ApplicationRecord
   include ProductRecommendationsSupport
   include MulticurrencySupport
@@ -136,7 +140,7 @@ class Product < ApplicationRecord
 
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
-  has_many :invoice_items, dependent: :nullify
+  has_many :line_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products
   has_many :registrations, dependent: :nullify
@@ -145,7 +149,6 @@ class Product < ApplicationRecord
   has_many :products_testimonials, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
-  has_many :line_items, dependent: :destroy
   belongs_to :author, optional: true
   enum acquisition_mode: { no_payment: 'no_payment', payment: 'payment', subscription: 'subscription', free: 'free', tiered_with_subscription: 'tiered_with_subscription', tiered: 'tiered' },
        _prefix: :acquisition_mode
@@ -171,6 +174,14 @@ class Product < ApplicationRecord
   scope :with_paths_with_future_end_date_sessions, -> { joins(three_sixty_learning_path: :future_end_date_sessions) }
 
   scope :allow_online_payment, -> { where(allow_online_payment: true) }
+  scope :available_for_invoicing, lambda { |invoicing_service|
+    case invoicing_service
+    when 'stripe'
+      with_stripe_data.published_in_current_locale
+    else
+      published_in_current_locale
+    end
+  }
   # INSERT_NEW_LMS_SCOPE
 
   scope :funded, -> { where.not(funding: nil) }

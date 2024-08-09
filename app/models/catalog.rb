@@ -71,6 +71,8 @@ class Catalog < ApplicationRecord
   end
 
   def only_one_default_per_account
+    # necessary for tests
+    # current_account = Account.find(account_id)
     return unless is_default && account.catalogs.where(is_default: true).where.not(id:).exists?
 
     errors.add(:is_default, 'can only have one default per account')

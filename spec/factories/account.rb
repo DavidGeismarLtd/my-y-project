@@ -10,9 +10,17 @@ FactoryBot.define do
     lms_type { %w[moodle three_sixty_learning].sample }
     email { FFaker::Internet.email }
     stripe_active { true }
+    invoicing_service { 'stripe' }
 
     after(:create) do |account|
-      create(:catalog, account:, is_default: true, name: 'default') if account.default_catalog.nil?
+      if account.default_catalog.nil?
+        # workaround to avoid validation error
+        Catalog.new(account:, name: 'default', is_default: true).save(validate: false)
+      end
+    end
+
+    trait :with_invoicing_service_yunoo do
+      invoicing_service { 'yunoo' }
     end
 
     trait :with_default_currency_eur do
@@ -140,10 +148,7 @@ FactoryBot.define do
 
     trait :with_global_config do
       after(:create) do |account|
-        create(
-          :global_config,
-          account:
-        )
+        create(:global_config, account:)
       end
     end
 
@@ -163,15 +168,6 @@ FactoryBot.define do
       end
     end
 
-    trait :with_billing_detail do
-      after(:create) do |account|
-        create(
-          :billing_detail,
-          account:
-        )
-      end
-    end
-
     trait :with_organizations do
       after(:create) do |account|
         create(
@@ -183,19 +179,14 @@ FactoryBot.define do
 
     trait :with_shop do
       after(:create) do |account|
-        create(
-          :shop,
-          account:
-        )
+        shop = Shop.new account: account
+        shop.save
       end
     end
 
     trait :with_app_style do
       after(:create) do |account|
-        create(
-          :app_style,
-          account:
-        )
+        create(:app_style, account:)
       end
     end
 

@@ -1,6 +1,6 @@
 require 'rails_helper'
 require_relative 'shared_context'
-RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
+RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService, use_truncation: true do
   include_context 'register_learner_to_learning_items_context'
   describe '.call' do
     context 'with one product associated to a group' do

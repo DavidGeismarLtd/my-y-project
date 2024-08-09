@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :app_options_subscription do
     association :account
-    association :app_option
+    app_option { association :app_option, account: }
     trait :active do
       status { 'active' }
     end

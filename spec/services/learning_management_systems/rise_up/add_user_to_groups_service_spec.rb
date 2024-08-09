@@ -12,7 +12,7 @@ RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
   describe '.call' do
     context 'with no groups' do
       let(:groups) { [] }
-      it 'should return the nil' do
+      it 'should return the nil', clean_db: true do
         expect(subject).to eq(nil)
       end
     end
@@ -27,7 +27,7 @@ RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
         allow_any_instance_of(RiseUp::Client).to receive(:authenticate).and_return(true)
         allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group)
       end
-      it 'should rexevie register_users_to_group one time' do
+      it 'should rexevie register_users_to_group one time', clean_db: true do
         expect_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).once.with(
           'group-1',
           [
@@ -49,7 +49,7 @@ RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
       before do
         allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group)
       end
-      it 'should rexevie register_users_to_group two times' do
+      it 'should rexevie register_users_to_group two times', clean_db: true do
         allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).with(
           'group-1',
           [

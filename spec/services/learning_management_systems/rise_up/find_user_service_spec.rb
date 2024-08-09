@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe LearningManagementSystems::RiseUp::FindUserService do
+RSpec.describe LearningManagementSystems::RiseUp::FindUserService, :clean_db do
   include_context 'rise_up_account_context'
 
   describe '.call' do
@@ -22,11 +22,11 @@ RSpec.describe LearningManagementSystems::RiseUp::FindUserService do
         before do
           allow_any_instance_of(RiseUp::Client).to receive(:get_user).and_return(OpenStruct.new(id: 'lms-id'))
         end
-        it 'calls RiseUp get_user with lms_id' do
+        it 'calls RiseUp get_user with lms_id', :clean_db do
           expect_any_instance_of(RiseUp::Client).to receive(:get_user).with('lms-id')
           subject
         end
-        it 'returns a rise_up user' do
+        it 'returns a rise_up user', :clean_db do
           expect(subject.id).to eq('lms-id')
         end
       end
@@ -35,16 +35,16 @@ RSpec.describe LearningManagementSystems::RiseUp::FindUserService do
         before do
           allow_any_instance_of(RiseUp::Client).to receive(:get_user).and_raise(RiseUp::ApiResponseError, 'not_found')
         end
-        it 'calls RiseUp get_user with lms_id' do
+        it 'calls RiseUp get_user with lms_id', :clean_db do
           expect_any_instance_of(RiseUp::Client).to receive(:get_user).with('lms-id')
           subject
         end
-        it 'calls RiseUp retrieve_users with email' do
+        it 'calls RiseUp retrieve_users with email', :clean_db do
           expect_any_instance_of(RiseUp::Client).to receive(:retrieve_users).with(email:)
           subject
         end
 
-        it 'returns a rise_up user' do
+        it 'returns a rise_up user', :clean_db do
           expect(subject.id).to eq('lms-id')
         end
       end
@@ -62,7 +62,7 @@ RSpec.describe LearningManagementSystems::RiseUp::FindUserService do
       context 'with lms_email' do
         let(:email) { 'remigaillard@gmail.com' }
         let(:lms_email) { 'remigaillard@gmail.com' }
-        it 'shoul call the riseUp api and update the user lms_id' do
+        it 'shoul call the riseUp api and update the user lms_id', :clean_db do
           expect { subject }.to change(user, :lms_id).from(nil).to('lms-id')
         end
       end

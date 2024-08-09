@@ -10,7 +10,7 @@ class InvoicePolicy < AdministrationPolicy
   end
 
   def new?
-    false
+    !user.admin?
   end
 
   def index?

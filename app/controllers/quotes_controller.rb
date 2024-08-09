@@ -1,42 +1,26 @@
 class QuotesController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: :accept_quote
-  include StripeSupport
-  skip_before_action :authenticate_user!
+  include IdentifyUserSupport
+  skip_before_action :verify_authenticity_token, only: %i[accept_quote cancel_quote]
 
   def new
-    # @hide_header = true
-    unless current_user
-      store_user_location!
-      redirect_to identify_user_path
-    end
     @quote = Quote.new
     authorize @quote
+    @billing_detail = current_billable.billing_detail
   end
 
-  def identify_user_path
-    return new_organization_path({ checkout_type: 'quote' }) if current_tenant.has_enterprise_features
-
-    new_user_registration_path({ checkout_type: 'quote' })
-  end
-
+  # we need to find a way to reinject the billing details with errors into the invoice form
+  # in case of failures
   def create
     @quote = Quote.new(quote_params)
     authorize @quote
-    @quote.user = current_user
-    @quote.billable = determine_billable
+    set_quote_details
 
-    billing_detail = @quote.billable.billing_detail || @quote.billable.build_billing_detail
-    billing_detail.assign_attributes(billing_detail_params)
-
-    if @quote.valid? && billing_detail.valid?
-      @quote.save
-      billing_detail.save
-      Stripe::CreateQuoteJob.perform_later(@quote.id)
-      flash[:success] = I18n.t('flash.quotes.create.success')
-      redirect_to quote_path(@quote), status: :see_other
+    if @quote.save
+      generate_quote
+      redirect_to quote_path(@quote), success: I18n.t('flash.quotes.create.success')
     else
-      @errors = @quote.errors.full_messages + billing_detail.errors.full_messages
-      render :new, status: :unprocessable_entity
+      @billing_detail = current_billable.billing_detail
+      render :new
     end
   end
 
@@ -45,24 +29,11 @@ class QuotesController < ApplicationController
     authorize @quote
   end
 
-  def determine_billable
-    if current_user.respond_to?(:organization)
-      current_user.organization
-    else
-      current_user
-    end
-  end
-
   def cancel_quote
     @quote = Quote.find(params[:id])
-    stripe_quote = Stripe::Quote.cancel(
-      @quote.stripe_quote_id,
-      {},
-      { api_key: stripe_account_api_key }
-    )
-    @quote.update(stripe_data: stripe_quote, status: stripe_quote.status)
-    flash[:success] = 'Quote canceled successfully'
-    redirect_to root_path
+    authorize @quote
+    Quotes::Stripe::CancelQuoteService.call(quote: @quote, stripe_account_api_key:)
+    redirect_to quote_path(@quote), success: I18n.t('flash.quotes.cancel.success')
   end
 
   def accept_quote
@@ -71,7 +42,8 @@ class QuotesController < ApplicationController
       quote: @quote,
       stripe_account_api_key:
     )
-    flash[:success] = I18n.t('flash.quotes.accept.success')
+    @quote.reload
+    redirect_to invoice_path(I18n.locale, @quote.invoice), success: I18n.t('flash.quotes.accept.success')
   rescue Stripe::StripeError => e
     Sentry.capture_exception(e)
     # Log the error for debugging purposes
@@ -79,7 +51,6 @@ class QuotesController < ApplicationController
 
     # Display a user-friendly error message
     flash[:error] = 'There was a problem processing your request. Please try again later.'
-  ensure
     redirect_to quote_path(@quote)
   end
 
@@ -91,35 +62,57 @@ class QuotesController < ApplicationController
                         end
   end
 
-  def billing_detail_params
-    params.require(:quote).permit(
-      :company_name,
-      :tax_number,
-      :email,
-      :line_1,
-      :line_2,
-      :city,
-      :postal_code,
-      :country,
-      :phone
-    )
+  private
+
+  def checkout_type
+    'direct'
+  end
+
+  def checkout_mode
+    'quote'
+  end
+
+  def set_quote_details
+    global_config = current_tenant.global_config
+    @quote.user = current_user
+    @quote.billable = current_billable
+    @quote.from_company_name = global_config&.billing_details_company_name
+    @quote.from_company_number = global_config&.billing_details_company_number
+    @quote.from_line_1 = global_config&.billing_details_line_1
+    @quote.from_line_2 = global_config&.billing_details_line_2
+    @quote.from_city = global_config&.billing_details_city
+    @quote.from_postal_code = global_config&.billing_details_zip_code
+    @quote.from_country = global_config&.billing_details_country
+    @quote.from_email = global_config&.billing_details_email
+    @quote.from_tax_number = global_config&.billing_details_tax_number
+    @quote.compute_totals!
+  end
+
+  def generate_quote
+    Stripe::CreateQuoteJob.perform_later(@quote.id)
   end
 
   def quote_params
     params
       .require(:quote)
       .permit(
-        :phone,
-        :email,
-        :first_name,
-        :last_name,
-        :company_name,
-        :tax_number,
-        :line_1,
-        :line_2,
-        :city,
-        :postal_code,
-        :country,
+        :billable_kind,
+        :to_country,
+        :to_first_name,
+        :to_last_name,
+        :to_email,
+        :to_phone,
+        :to_line_1,
+        :to_line_2,
+        :to_city,
+        :to_postal_code,
+        :to_country,
+        :to_company_name,
+        :to_tax_number,
+        :to_contact_first_name,
+        :to_contact_last_name,
+        :to_contact_email,
+        :to_contact_phone,
         line_items_attributes: %i[id _destroy product_id quantity],
         line_items: %i[id _destroy product_id quantity]
       )

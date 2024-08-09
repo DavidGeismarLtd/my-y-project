@@ -11,6 +11,7 @@
 #  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
 #  lms_name              :string
+#  slug                  :string
 #  start_date            :datetime
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
@@ -25,6 +26,7 @@
 #  index_three_sixty_learning_sessions_on_lms_data               (lms_data) USING gin
 #  index_three_sixty_learning_sessions_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #  index_three_sixty_learning_sessions_on_program_id             (program_id)
+#  index_tsl_sessions_on_slug_and_account_id                     (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #

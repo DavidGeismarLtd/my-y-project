@@ -21,7 +21,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
       let(:subscription) do
         create(:subscription, account:, user: learner, payment_transaction:, stripe_id: 'stripe_subscription_id')
       end
-      it 'creates a new registration with a payment transaction and a stripe_subscription_id' do
+      it 'creates a new registration with a payment transaction and a stripe_subscription_id', :clean_db do
         subject
         expect(Registration.last.user.id).to eq(learner.id)
         expect(Registration.last.three_sixty_learning_group.id).to eq(learning_item.id)

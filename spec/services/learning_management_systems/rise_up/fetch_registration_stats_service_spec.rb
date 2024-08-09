@@ -35,7 +35,7 @@ RSpec.describe LearningManagementSystems::RiseUp::FetchRegistrationStatsService 
       let(:learning_item) do
         create(:rise_up_training, account:)
       end
-      it 'returns the stats' do
+      it 'returns the stats', :clean_db do
         expect(subject).to eq(
           progress: 200,
           score: 100,
@@ -43,11 +43,11 @@ RSpec.describe LearningManagementSystems::RiseUp::FetchRegistrationStatsService 
         )
       end
     end
-    context 'learning item is a group' do
+    context 'learning item is a group', :clean_db do
       let(:learning_item) do
         create(:rise_up_group, account:)
       end
-      it 'returns the stats' do
+      it 'returns the stats', :clean_db do
         expect(subject).to eq({})
       end
     end
@@ -58,7 +58,7 @@ RSpec.describe LearningManagementSystems::RiseUp::FetchRegistrationStatsService 
       let(:learning_item) do
         create(:rise_up_session_group, account:, training:)
       end
-      it 'returns the stats' do
+      it 'returns the stats', :clean_db do
         expect(subject).to eq({
                                 progress: 200,
                                 score: 100,

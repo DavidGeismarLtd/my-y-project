@@ -1,0 +1,204 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'/>
+  <style>
+    .mb-10px {
+      margin-bottom: 10px;
+    }
+
+    .mb-50px {
+      margin-bottom: 50px;
+    }
+
+    .ml-70 {
+      margin-left: 70%;
+    }
+
+    .ml-35 {
+      margin-left: 35%;
+    }
+
+    .px-auto {
+      padding: 0 auto
+    }
+
+    .text-center {
+      text-align: center
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    table:not(.company), tbody:not(.company), tr:not(.company), th, td:not(.company), .table th, .table td:not(.company) {
+      border: 1px solid black;
+    }
+
+    thead, th {
+      background-color: lightgrey;
+    }
+
+    .table {
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    .table-50 {
+      table-layout: fixed;
+      width: 50%;
+    }
+
+    td:not(.company), th {
+      padding: 10px 20px;
+    }
+
+    th {
+      font-size: 18px;
+    }
+
+    td:not(.company) {
+      font-size: 18px;
+    }
+
+    .company p, .company h4 {
+      margin-bottom: 0px;
+    }
+  </style>
+</head>
+<body onload='number_pages' style="padding: 60px;">
+<header>
+  <!-- Title Logo -->
+  <div class="mb-50px" style="position: relative;">
+    <!-- Logo -->
+    <!-- Title -->
+    <div class="text-center">
+      <% if invoice.account.app_style&.app_logo&.attached? %>
+        <%= wicked_pdf_image_tag(cl_image_path(invoice.account.app_style.app_logo.key, secure: true), style: "width: 120px") %>
+      <% end %>
+    </div>
+  </div>
+</header>
+
+<table class="table company mb-50px">
+  <tbody class="company">
+  <tr class="company">
+    <td class="company">
+      <h4><%= invoice.from_company_name%></h4>
+    </td>
+    <td class="company">
+      <h4 class="text-right"><%= invoice.addressable_name %></h4>
+    </td>
+  </tr>
+  <tr class="company">
+    <td class="company">
+      <p><%= invoice.from_company_number %></p>
+    </td>
+    <% if invoice.to_tax_number.present? %>
+      <td class="company">
+        <p class="text-right"><%= I18n.t('views.invoices.yunoo_invoice.tax_number')  %> : <%= invoice.to_tax_number %></p>
+      </td>
+    <% end %>
+  </tr>
+  <tr class="company">
+    <td class="company">
+      <p><%= I18n.t('views.invoices.yunoo_invoice.tax_number')  %>: <%= invoice.from_tax_number %></p>
+    </td>
+    <td class="company">
+      <p class="text-right"><%= invoice.to_line_1_2 %></p>
+    </td>
+  </tr>
+  <tr class="company">
+    <td class="company">
+      <p><%= invoice.from_address %></p>
+    </td>
+    <td class="company">
+      <p class="text-right"><%= invoice.to_city %></p>
+    </td>
+  </tr>
+  <tr class="company">
+    <td class="company">
+      <p><%= invoice.from_country %></p>
+    </td>
+    <td class="company">
+      <p class="text-right"><%= invoice.to_country %></p>
+    </td>
+  </tr>
+  <tr class="company">
+    <td class="company">
+      <p><%= I18n.t('views.invoices.yunoo_invoice.title') %> <%= invoice.number %></p>
+    </td>
+    <td class="company">
+    </td>
+  </tr>
+</table>
+
+<!-- Items Table -->
+<div class="mb-50px">
+  <table class="table">
+    <thead>
+    <tr>
+      <th><%= I18n.t('views.invoices.yunoo_invoice.header.item.designation') %></th>
+      <th><%= I18n.t('views.invoices.yunoo_invoice.header.item.quantity') %></th>
+      <th><%= I18n.t('views.invoices.yunoo_invoice.header.item.total_without_tax') %></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% invoice.line_items.each do |invoice_item| %>
+      <tr class="text-center">
+        <td><%= invoice_item.product.yunoo_title %></td>
+        <td><%= invoice_item.quantity %></td>
+        <td><%= humanized_money_with_symbol(invoice_item.total_without_tax) %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>
+<!-- Informations + Total Price table -->
+<div class="mb-50px" style="position: relative;">
+  <!-- Informations -->
+  <div style="position: absolute; bottom: 0; width: 45%">
+    <p style="margin: 0; padding: 0; overflow: hidden;"><%# invoice.description %></p>
+  </div>
+  <!-- Total Price table -->
+  <div style="margin-left:50%">
+    <table class="table">
+      <tbody>
+      <tr>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_without_tax') %></th>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_without_tax) %></td>
+      </tr>
+      <tr>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_discount') %></th>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_discount) %></td>
+      </tr>
+      <tr>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_tax') %></th>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_tax) %></td>
+      </tr>
+      <tr>
+        <th><%= I18n.t('views.invoices.yunoo_invoice.header.total_with_tax') %></th>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.total_with_tax) %></td>
+      </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="mb-50px">
+  <p><strong><%= I18n.t('views.invoices.yunoo_invoice.created_at') %></strong>
+    <% if invoice.created_at.present? %>
+      <%= l invoice.created_at, format: :long %>
+    <% end %>
+  </p>
+</div>
+</body>
+</html>

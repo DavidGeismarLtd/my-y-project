@@ -37,4 +37,10 @@ module ProductHelper
   def present_duration(product)
     distance_of_time_in_words(product.duration_in_minutes.minutes)
   end
+
+  def available_products_for_invoicing
+    Product.available_for_invoicing(current_tenant.invoicing_service).map do |product|
+      { id: product.id, yunoo_title: product.yunoo_title }
+    end
+  end
 end

@@ -10,6 +10,7 @@ class ApplicationController < ActionController::Base
   include DomainIdentification
   include RedirectHelper
   include MaglevSiteSupport
+  include BillableHelper
 
   # around_action :global_request_logging
   before_action :set_variant_based_on_account

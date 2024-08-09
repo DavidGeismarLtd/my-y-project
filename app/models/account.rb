@@ -13,12 +13,11 @@
 #  email                                              :string
 #  end_free_trial_date                                :date
 #  human_name                                         :string
+#  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
-#  llm_provider                                       :string
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
-#  openai_api_key                                     :string
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
@@ -88,6 +87,12 @@ class Account < ApplicationRecord
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
   # validates inclusion of lms_type
+
+  enum invoicing_service: {
+    stripe: 'stripe',
+    yunoo: 'yunoo'
+  }, _prefix: :invoicing_service
+
   validates :lms_type, presence: true, inclusion: { in: lms_types.keys }, if: :active_or_lms_type?
 
   enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
@@ -164,9 +169,10 @@ class Account < ApplicationRecord
            :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
-           :email_recipient, :support_phone_number, :support_email, :stripe_invoicing, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
+           :email_recipient, :support_phone_number, :support_email, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
            :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module, :enable_sign_ups, :show_enterprise_banner,
-           :active_google_login, :active_facebook_login, :google_map_api_key, :timezone, :human_timezone,
+           :active_google_login, :active_facebook_login, :google_map_api_key, :bank_details,
+           :timezone, :human_timezone, :bic, :iban, :bank_account_name,
            to: :global_config
 
   after_save :reset_cache
@@ -330,7 +336,7 @@ class Account < ApplicationRecord
   end
 
   def yunoo_invoicing_active?
-    global_config.billing_details_send_invoice_after_checkout && !stripe_invoicing
+    global_config.billing_details_send_invoice_after_checkout && invoicing_service_yunoo?
   end
 
   def has_enterprise_features

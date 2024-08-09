@@ -26,7 +26,6 @@ RSpec.shared_context 'register_learner_to_learning_items_context', shared_contex
     )
   end
   before do
-    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     allow_any_instance_of(Learning360::Client).to receive(:update_user).and_return(nil)
   end
 end

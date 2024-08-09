@@ -20,7 +20,7 @@ class UpdateInvoiceService < ApplicationService
     I18n.locale = transaction_locale
     MoneyRails.default_currency = account.default_currency_code
     invoice.update(invoice_params)
-    PdfCreationService.call(invoice, 'invoices/show')
+    Yunoo::CreateInvoiceService.call(invoice)
     OrderFulfillmentMailer.with(invoice:).confirm.deliver_later
   end
 

@@ -1,11 +1,11 @@
 require 'rails_helper'
 
-RSpec.describe Stripe::Quotes::BuildMetadataService do
+RSpec.describe Stripe::BuildProductsMetadataService do
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) { create(:user, account:) }
   let(:quote) { create(:quote, account:, user:) }
   let(:stripe_mode) { :test }
-  let(:service) { described_class.new(quote:, stripe_mode:) }
+  let(:service) { described_class.new(line_itemable: quote, stripe_mode:) }
 
   describe '#call' do
     subject { service.call }
@@ -36,7 +36,7 @@ RSpec.describe Stripe::Quotes::BuildMetadataService do
       end
 
       it 'raises MissingStripeInformationForProduct error' do
-        expect { subject }.to raise_error(Stripe::Quotes::MissingStripeInformationForProduct)
+        expect { subject }.to raise_error(::Stripe::MissingStripeInformationForProduct)
       end
     end
   end

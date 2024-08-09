@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :accounts_currency do
     association :account
-    association :currency
+    currency { association :currency, account: }
     default { true }
   end
 end
