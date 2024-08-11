@@ -70,7 +70,7 @@ class Quote < ApplicationRecord
   has_one :invoice, dependent: :destroy, as: :originator
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 
-  present_select_options(:status)
+  present_select_options(:status, :billable_kinds)
 
   def customer_full_name
     "#{to_first_name} #{to_last_name}"

@@ -58,7 +58,7 @@ class QuoteDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     stripe_quote_id: Field::String,
     id: Field::Number,
-    status: Field::String,
+    status: ImprovedSelectField.with_options(collection: Quote.present_statuses),
     from_company_name: Field::String,
     from_email: Field::String,
     from_line_1: Field::String,
@@ -91,7 +91,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     billable: Field::Polymorphic,
-    billable_kind: Field::String,
+    billable_kind: ImprovedSelectField.with_options(collection: Quote.present_billable_kinds),
     number: Field::String,
     invoice: Field::HasOne,
     pdf_record: Field::ActiveStorage
@@ -103,7 +103,6 @@ class QuoteDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    stripe_quote_id
     status
     billable
     billable_kind
@@ -112,7 +111,6 @@ class QuoteDashboard < Administrate::BaseDashboard
     to_contact_first_name
     to_contact_last_name
     to_company_name
-    to_email
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
