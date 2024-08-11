@@ -280,9 +280,10 @@ en:
       to_country: "Country"
       to_postal_code: "Postal Code"
     quote:
-      billable_kind:
-        individual: Individual
-        company: Company
+      billable_kind: Billable kind
+      # billable_kind:
+      #   individual: Individual
+      #   company: Company
       to_tax_number: Tax number
       user: Customer
       pdf_record: PDF
@@ -883,9 +884,6 @@ en:
             email:
               not_found: Email not found
     models:
-      catalog:
-        one: Catalog
-        other: Catalogs
       catalogs_product:
         one: Produit
         other: Produits
@@ -1034,6 +1032,9 @@ en:
       organization:
         one: Organization
         other: Organizations
+      quote:
+        one: Quote
+        other: Quotes
     attributes:
        <<: *commons
   menu:

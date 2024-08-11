@@ -327,9 +327,10 @@ fr:
       product_id: Produit
       quantity: Quantité
     quote:
-      billable_kind:
-        individual: Particulier
-        company: Entreprise
+      billable_kind: Type de facturable
+      # billable_kind:
+      #   individual: Particulier
+      #   company: Entreprise
       to_tax_number: Numéro de TVA
       to_contact_first_name: Prénom du contact
       to_contact_last_name: Nom du contact

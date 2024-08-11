@@ -70,9 +70,6 @@ class Quote < ApplicationRecord
   has_one :invoice, dependent: :destroy, as: :originator
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 
-  # attach pdf
-  has_one_attached :pdf
-
   present_select_options(:status)
 
   def customer_full_name
