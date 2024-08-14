@@ -1,6 +1,45 @@
 namespace :accounts do
   desc 'add languages'
 
+  task :generate_slugs => [:environment] do
+    RiseUp::Training.find_each do |training|
+      training.save
+    end
+
+    RiseUp::TrainingPath.find_each do |training_path|
+      training_path.save
+    end
+
+    RiseUp::Group.find_each do |group|
+      group.save
+    end
+
+    RiseUp::Session.find_each do |session|
+      session.save
+    end
+
+    RiseUp::SessionGroup.find_each do |session_group|
+      session_group.save
+    end
+
+
+    ThreeSixtyLearning::Program.find_each do |program|
+      program.save
+    end
+
+    ThreeSixtyLearning::Path.find_each do |path|
+      path.save
+    end
+
+    ThreeSixtyLearning::PathSession.find_each do |path_session|
+      path_session.save
+    end
+
+    ThreeSixtyLearning::Session.find_each do |session|
+      session.save
+    end
+  end
+
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     language_codes = args[:languages].split ' '
