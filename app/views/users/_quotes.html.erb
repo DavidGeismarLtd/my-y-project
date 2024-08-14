@@ -25,8 +25,8 @@
           <% current_user.quotes.each do |quote| %>
             <tr class="hover:bg-gray-50">
               <td class="py-2 px-4 border-b border-gray-200">
-                <% if quote.pdf.attached? %>
-                  <%= link_to I18n.t('views.users.show.view_pdf'), rails_blob_path(quote.pdf, disposition: "attachment"), target: '_blank', class: "text-blue-600 hover:text-blue-800" %>
+                <% if quote.pdf_record.attached? %>
+                  <%= link_to I18n.t('views.users.show.view_pdf'), rails_blob_path(quote.pdf_record, disposition: "attachment"), target: '_blank', class: "text-blue-600 hover:text-blue-800" %>
                 <% else %>
                   <span class="text-gray-500"><%= I18n.t('views.users.show.no_pdf_attached') %></span>
                 <% end %>

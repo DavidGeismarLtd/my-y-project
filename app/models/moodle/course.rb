@@ -32,6 +32,7 @@ module Moodle
   class Course < ApplicationRecord
     include Lms::Moodle::Course
     include Lms::LearningItemSupport
+    # unclear why Moodle course should need session support
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
 
@@ -45,8 +46,8 @@ module Moodle
       { modules: :string_translations }
     end
 
-    def sessionable?
-      false
+    def sessionable
+      nil
     end
 
     def summary

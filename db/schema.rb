@@ -1395,9 +1395,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
     t.string "lms_id"
     t.string "lifecycle", default: "live"
     t.string "lms_name"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_groups_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_groups_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_tsl_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_path_sessions", force: :cascade do |t|

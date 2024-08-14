@@ -318,7 +318,7 @@ en:
       phone_number: Phone number
       stripe_quote: Stripe quote
       invoice: Invoice
-      pdf: PDF
+      pdf_record: PDF
       statuses:
         open: Open
         accepted: Accepted
