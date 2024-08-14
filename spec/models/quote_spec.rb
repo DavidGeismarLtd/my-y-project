@@ -72,7 +72,7 @@ RSpec.describe Quote, type: :model do
   it { should belong_to(:billable) }
   it { should belong_to(:user) }
   it { should have_one(:invoice).dependent(:destroy) }
-  it { should have_one_attached(:pdf) }
+  it { should have_one_attached(:pdf_record) }
 
   # Test validations
   # it { should validate_presence_of(:phone) }
