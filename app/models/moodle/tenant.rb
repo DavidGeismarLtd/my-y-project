@@ -24,25 +24,16 @@
 #
 module Moodle
   class Tenant < ApplicationRecord
-    include Tenantable
+    include Lms::LearningItemSupport
     include Lms::Moodle::Tenant
-
-    validates :lms_id, uniqueness: { scope: :account_id }
-
-    def has_image_from_lms?
-      false
-    end
-
-    def sessionable?
-      false
-    end
-
-    def has_course_content?
-      false
-    end
 
     def short_yunoo_title
       lms_name
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end

@@ -25,7 +25,7 @@
 #
 module RiseUp
   class TrainingPath < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::TrainingPath
     # include SessionableSupport
@@ -48,8 +48,15 @@ module RiseUp
               ).distinct
     end
 
+    alias visible_elements visible_trainings
+
     def sessionable?
       false
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end

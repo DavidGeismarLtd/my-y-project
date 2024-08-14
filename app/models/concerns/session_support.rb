@@ -1,5 +1,6 @@
 module SessionSupport
   extend ActiveSupport::Concern
+  include Lms::BaseValidations
   include Argumentable
   include DatetimeScopeSupport
   include ActionView::Helpers::DateHelper
@@ -7,21 +8,15 @@ module SessionSupport
   included do
     has_many :products, dependent: :destroy, as: :learning_item
     has_many :registrations, as: :learning_item, dependent: :destroy
-    store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName, :sessionId
     # max 200 caracteres
     translates :details, type: :text
     validates :details, length: { minimum: 5, maximum: 200 }, allow_blank: true
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     scope :available_seats, -> { where(fully_booked: false) }
     scope :fully_booked, -> { where(fully_booked: true) }
   end
 
   def sessionable
-    return program if is_a?(ThreeSixtyLearning::Session)
-
-    return path if is_a?(ThreeSixtyLearning::PathSession)
-
-    return training if is_a?(RiseUp::Session) || is_a?(RiseUp::SessionGroup)
+    raise 'Method not implemented'
   end
 
   def short_yunoo_title
@@ -67,8 +62,4 @@ module SessionSupport
   def sessionable?
     false
   end
-
-  # def available_seats_count
-  #   nil
-  # end
 end

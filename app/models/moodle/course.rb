@@ -30,29 +30,24 @@
 #
 module Moodle
   class Course < ApplicationRecord
-    extend FriendlyId
     include Lms::Moodle::Course
-    include LearningItemSupport
+    include Lms::LearningItemSupport
+    # unclear why Moodle course should need session support
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
-    # lms_data accessors
-    has_many :authors_authorables, as: :authorable, dependent: :destroy, class_name: 'AuthorsAuthorable'
-    has_many :authors, through: :authors_authorables, source: :author
-    has_one_attached :image_cover, dependent: :detach
-    friendly_id :lms_name, use: :scoped, scope: :account_id
 
     # associations
     has_many :sections, class_name: 'Moodle::Section', dependent: :destroy, foreign_key: 'course_id'
     scope :visible, -> { where("lms_data ->> 'visible' = '1'") }
 
-    validates :slug, uniqueness: { scope: :account_id }
-    def sessionable?
-      false
+    alias visible_elements sections
+
+    def preload_course_content_associations
+      { modules: :string_translations }
     end
 
-    # TODO: extract in concern for all productable ?
-    def default_lms_image
-      {}
+    def sessionable
+      nil
     end
 
     def summary
@@ -71,15 +66,6 @@ module Moodle
     end
 
     def maglev_image
-      Product::DEFAULT_IMG_COVER
-    end
-
-    def image_cover_url_with_fallbacks(options = {})
-      if image_cover.attached?
-        return ActionController::Base.helpers.cl_image_path(image_cover.key,
-                                                            options.merge!(secure: true))
-      end
-
       Product::DEFAULT_IMG_COVER
     end
 

@@ -58,7 +58,7 @@ module Stripe
         tempfile.write(chunk)
       end
       tempfile.rewind
-      quote.pdf.attach(io: tempfile, filename: 'quote.pdf', content_type: 'application/pdf')
+      quote.pdf_record.attach(io: tempfile, filename: 'quote.pdf', content_type: 'application/pdf')
       tempfile.close
       tempfile.unlink
     end

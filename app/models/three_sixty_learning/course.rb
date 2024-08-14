@@ -21,8 +21,8 @@
 #
 module ThreeSixtyLearning
   class Course < ApplicationRecord
-    include Lms::ThreeSixtyLearning::Course
     include Lms::ModuleSupport
+    include Lms::ThreeSixtyLearning::Course
     after_save :reset_product_cache
     after_destroy :reset_product_cache
     # associations

@@ -27,10 +27,14 @@
 #
 module Moodle
   class Module < ApplicationRecord
-    include Tenantable
-    include Lms::Moodle::Module
     include Lms::ModuleSupport
+    include Lms::Moodle::Module
     belongs_to :section, foreign_key: 'section_id', class_name: 'Moodle::Section'
     validates :section, presence: true
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+    end
   end
 end

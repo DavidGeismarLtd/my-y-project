@@ -33,7 +33,7 @@ RSpec.describe Stripe::CreateQuoteService do
     allow(Stripe::Quote).to receive(:create).and_return(mocked_stripe_quote)
     allow(Stripe::Quote).to receive(:finalize_quote).and_return(mocked_finalized_stripe_quote)
     allow(Tempfile).to receive(:new).and_return(mocked_tempfile)
-    allow(quote).to receive(:pdf).and_return(double(attached?: true))
+    allow(quote).to receive(:pdf_record).and_return(double(attached?: true))
     allow(QuoteMailer).to receive_message_chain(:with, :send_quote, :deliver_now)
   end
 

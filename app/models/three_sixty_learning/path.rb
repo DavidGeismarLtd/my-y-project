@@ -28,7 +28,7 @@
 #
 module ThreeSixtyLearning
   class Path < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include ThreeSixtyLearning::ImageProcessing
     BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'.freeze
     SESSION_CLASS = 'ThreeSixtyLearning::PathSession'.freeze
@@ -44,8 +44,18 @@ module ThreeSixtyLearning
       visible
     }, class_name: 'ThreeSixtyLearning::Step'
 
+    alias visible_elements visible_steps
     def available_seats_count
       nil
+    end
+
+    def preload_course_content_associations
+      { three_sixty_learning_steps: :string_translations }
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end

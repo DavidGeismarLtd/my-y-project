@@ -1395,9 +1395,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
     t.string "lms_id"
     t.string "lifecycle", default: "live"
     t.string "lms_name"
+    t.string "slug"
     t.index ["account_id"], name: "index_three_sixty_learning_groups_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_groups_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_tsl_groups_on_slug_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_path_sessions", force: :cascade do |t|
@@ -1769,7 +1771,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
-  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1779,7 +1780,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
-  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

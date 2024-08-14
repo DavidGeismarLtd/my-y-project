@@ -32,7 +32,7 @@
 #
 module RiseUp
   class Session < ApplicationRecord
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include Lms::RiseUp::Session
     include SessionSupport
     store_accessor :lms_data, :seats, :location, :room
@@ -41,9 +41,19 @@ module RiseUp
                                        foreign_key: 'rise_up_session_id'
     has_many :session_groups, through: :sessions_session_groups, class_name: 'RiseUp::SessionGroup',
                               source: :session_group
+    # alias training sessionable
+
+    def sessionable
+      training
+    end
 
     def build_lms_name
       "#{training.lms_name} - #{start_date&.strftime('%d/%m/%Y')} - #{end_date&.strftime('%d/%m/%Y')} - #{location} - room #{room}"
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end

@@ -10,7 +10,7 @@ RSpec.describe CheckoutService do
     )
   end
   let(:user) { nil }
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+  let(:account) { build_stubbed(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:session) { { "direct_buy_#{account.id}" => [{ 'product_id' => 1 }], "tenant_#{account.id}_currency" => 'EUR' } }
   before do
     allow_any_instance_of(described_class).to receive(:stripe_payment_mode).and_return('test')
@@ -35,7 +35,7 @@ RSpec.describe CheckoutService do
     end
 
     context 'with user' do
-      let(:user) { create(:user, account:) }
+      let(:user) { build_stubbed(:user, account:) }
       it 'should return ready_to_checkout' do
         expect(subject.current_step).to eq(:ready_to_checkout)
       end

@@ -26,7 +26,7 @@
 module RiseUp
   class Group < ApplicationRecord
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
-    include LearningItemSupport
+    include Lms::LearningItemSupport
     include Lms::RiseUp::Group
     # include SessionableSupport
     store_accessor :lms_data, :name
@@ -38,6 +38,11 @@ module RiseUp
 
     def short_yunoo_title
       name.truncate(69)
+    end
+
+    def to_param
+      # the expression (id && id.to_s) is the original active record implementation
+      ::FriendlyId::Disabler.disabled? ? id&.to_s : super
     end
   end
 end
