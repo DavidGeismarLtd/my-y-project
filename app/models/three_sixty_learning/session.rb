@@ -39,6 +39,8 @@ module ThreeSixtyLearning
     include Lms::LearningItemSupport
     include Lms::ThreeSixtyLearning::Session
     include SessionSupport
+    store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName, :sessionId
+
     belongs_to :program, optional: true
     has_many :three_sixty_learning_products_sessions, class_name: 'ThreeSixtyLearning::ProductsSession',
                                                       dependent: :destroy
