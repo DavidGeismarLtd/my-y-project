@@ -1,4 +1,12 @@
 GIT
+  remote: https://github.com/DavidGeismarLtd/canvas-instructure.git
+  revision: f24f80bdcb6338bd8e6e463f55e3f68eb47e080a
+  branch: master
+  specs:
+    canvas_instructure (0.1.0)
+      httparty
+
+GIT
   remote: https://github.com/DavidGeismarLtd/learning_360.git
   revision: 8963bd520d397e83378c0e9149e23c2f52ba638a
   branch: master
@@ -728,6 +736,7 @@ DEPENDENCIES
   binding_of_caller (~> 1.0.0)
   bootsnap (~> 1.15.0)
   bullet (~> 7.0.4)
+  canvas_instructure!
   capybara (~> 3.39, >= 3.39.2)
   clearbit
   cloudinary (~> 1.23.0)
