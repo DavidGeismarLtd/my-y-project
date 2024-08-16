@@ -109,6 +109,7 @@ fr:
     three_sixty_learning: "360Learning"
     rise_up: "Riseup"
     yunoo: Yunoo
+    canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.

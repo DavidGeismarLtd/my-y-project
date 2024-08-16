@@ -111,6 +111,7 @@ en:
     moodle: Moodle
     three_sixty_learning: "360Learning"
     rise_up: RiseUp
+    canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
       message: You have already registered for this course. To access it click on 'Access the course'.
