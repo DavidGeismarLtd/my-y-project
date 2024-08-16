@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+module SingleSignOn
+  module CanvasInstructure
+    # generates the sso redirect url
+    class BuildRedirectUrlService < ApplicationService
+      attr_accessor :user, :learning_item
+
+      def initialize(user:, learning_item:)
+        self.user = user
+        self.learning_item = learning_item
+      end
+
+      def call
+        if learning_item
+          "#{lms_base_url}?jwttoken=#{token}"
+        else
+          "#{lms_base_url}?jwttoken=#{token}"
+        end
+      end
+
+      private
+
+      def lms_base_url
+        global_config.canvas_instructure_base_url
+      end
+
+      def sso_secret
+        global_config.canvas_instructure_sso_secret
+      end
+
+      def global_config
+        @global_config ||= user.account.global_config
+      end
+
+      def token
+        exp = Time.now.to_i + (4 * 3600)
+        payload = {
+          # compusory fields
+          iat: DateTime.now.to_i,
+          jti: user.id,
+          email: user.lms_email,
+          firstname: user.first_name,
+          lastname: user.last_name,
+          username: user.lms_email,
+          expiresIn: exp
+        }
+        JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }
+      end
+    end
+  end
+end

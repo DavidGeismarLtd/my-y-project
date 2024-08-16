@@ -83,7 +83,8 @@ class Account < ApplicationRecord
     no_lms: 'no_lms',
     three_sixty_learning: 'three_sixty_learning',
     moodle: 'moodle',
-    rise_up: 'rise_up'
+    rise_up: 'rise_up',
+    canvas_instructure: 'canvas_instructure'
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
   # validates inclusion of lms_type
@@ -373,6 +374,9 @@ class Account < ApplicationRecord
   end
 
   # INSERT_NEW_LMS_CREDENTIALS_METHOD
+  def canvas_instructure_credentials_present?
+    global_config.canvas_instructure_public_api_key.present? && global_config.canvas_instructure_private_api_key.present?
+  end
 
   def lms_credentials_present?
     case lms_type

@@ -99,6 +99,12 @@ class DemoAccountCreationService < AccountCreationService
       rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
       rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
       rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
+      canvas_instructure_public_api_key: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_PUBLIC_API_KEY', nil),
+      canvas_instructure_private_api_key: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_PRIVATE_API_KEY', nil),
+      canvas_instructure_base_url: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_BASE_URL', nil),
+      canvas_oauth_token: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_OAUTH_TOKEN', nil),
+      default_canvas_instructure_account_id: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_ACCOUNT_ID', nil),
+      # INSERT_NEW_LMS_CREDENTIALS
       test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
       live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
       google_map_api_key: ENV.fetch('DEMO_GOOGLE_MAP_API_KEY', nil),

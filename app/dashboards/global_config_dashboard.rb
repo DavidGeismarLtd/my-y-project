@@ -10,6 +10,21 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
+    canvas_instructure_public_api_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
+    canvas_instructure_private_api_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
+    canvas_instructure_base_url: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
+    canvas_instructure_sso_secret: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
+    default_canvas_instructure_account_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
     # INSERT_NEW_LMS_CREDENTIALS
     timezone: Field::Select.with_options(
       collection: ActiveSupport::TimeZone.all.map { |timezone| [timezone.tzinfo.name, timezone.name] }
@@ -167,7 +182,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    timezone
+    canvas_instructure_public_api_key
+    canvas_instructure_private_api_key
+    canvas_instructure_base_url timezone
     billing_details_city
     billing_details_company_name
     billing_details_company_number

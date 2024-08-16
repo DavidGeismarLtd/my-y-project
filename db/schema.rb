@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_15_225557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -424,6 +424,13 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
     t.string "iban"
     t.string "bic"
     t.string "bank_account_name"
+    t.text "canvas_instructure_public_api_key_ciphertext"
+    t.text "canvas_instructure_private_api_key_ciphertext"
+    t.string "canvas_instructure_base_url"
+    t.text "canvas_instructure_sso_secret_ciphertext"
+    t.text "canvas_instructure_refresh_token_ciphertext"
+    t.string "default_canvas_instructure_account_id"
+    t.text "canvas_oauth_token_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1790,6 +1797,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1799,6 +1807,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

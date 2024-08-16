@@ -64,6 +64,8 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
+  
+  get 'canvas_instructure/oauth2', to: 'canvas_instructure#oauth_2_response', as: :canvas_instructure_oauth_2_response
 
   post 'swap-registration/:registration_id', to: 'registrations#swap', as: :swap_registration
   post 'registrations/:registration_id/statistics', to: 'registrations#statistics', as: :registration_statistics

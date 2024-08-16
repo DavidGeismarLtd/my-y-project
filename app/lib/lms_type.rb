@@ -9,6 +9,8 @@ class LmsType
       LearningManagementSystems::Moodle
     when 'yunoo'
       LearningManagementSystems::Yunoo
+    when 'canvas_instructure'
+      LearningManagementSystems::CanvasInstructure
       # INSERT_NEW_LMS_TYPE
     end
   end
