@@ -7,13 +7,7 @@ module LearningManagementSystems
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
-        three_sixty_learning/course
         three_sixty_learning/group
-        three_sixty_learning/program
-        three_sixty_learning/session
-        three_sixty_learning/custom_field
-        three_sixty_learning/paths
-        three_sixty_learning/path_sessions
       ].freeze
 
       def initialize(account:)

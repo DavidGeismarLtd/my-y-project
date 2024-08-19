@@ -103,13 +103,6 @@ class Customer < User
   end
 
   def find_or_create_on_lms
-    case account.lms_type
-    when 'moodle'
-      LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: self)
-    when 'three_sixty_learning'
-      LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(user: self)
-    when 'rise_up'
-      LearningManagementSystems::RiseUp::FindOrCreateUserService.call(user: self)
-    end
+    ::LearningManagementSystems::FindOrCreateUserService.call(user: self, locale: account.default_locale)
   end
 end

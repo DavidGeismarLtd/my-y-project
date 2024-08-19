@@ -1332,6 +1332,10 @@ fr:
     thank_you: Merci et à très vite,
     invoice:
       subject: Votre facture pour votre formation avec %{account_name}
+    user_creation_failure:
+      subject: "Création de compte sur votre LMS pour %{customer_email} a échoué"
+      recap:
+        content_html: "<p>La création de compte sur votre LMS pour %{customer_email} a échoué pour la raison suivante : %{failure_reason}</p>"
     registration_failure:
       subject: "Inscription de %{customer_email} pour %{learning_item_title} a échoué"
       recap:

@@ -13,15 +13,57 @@ namespace :products do
 
   desc 'Products published in test mode'
   task alert_products_published_in_test_mode: :environment do
-    alert_accounts = Account.where(human_name: ["Prestashop Academy", "Ecocert", "tip-academy"])
     # except demos
-    alert_accounts.each do |account|
+    Account.find_each do |account|
+      next if account.demo?
       problematic_products = account.products.where(is_published: true, stripe_payment_mode: "test", acquisition_mode: ["payment", "subscription"])
       if problematic_products.present?
-        ProductsMailer.with(products: problematic_products, account: account).alert_product_published_in_test_mode.deliver_now
+        ProductsMailer.with(products: problematic_products, account: account).alert_products_published_in_test_mode.deliver_now
       end
     end
   end
+
+  task alert_products_with_archived_related_lms_objects: :environment do
+    Account.find_each do |account|
+      next if account.demo?
+      possible_problematic_products = account.products.where(is_published: true)
+      real_problematic_products = []
+      possible_problematic_products.each do |product|
+        archived_learning_item = nil
+        archived_groups = []
+        if product.learning_item&.archived?
+          archived_learning_item = product.learning_item
+        end
+
+        case account.lms_type
+        when 'three_sixty_learning'
+          product.three_sixty_learning_groups.each do |group|
+            archived_groups << group if group.archived?
+          end
+        when 'rise_up'
+          product.rise_up_groups.each do |group|
+            archived_groups << group if group.archived?
+          end
+        when 'moodle'
+          product.moodle_groups.each do |group|
+            archived_groups << group if group.archived?
+          end
+        end
+
+
+        
+        # we should also do it for archived sessions and session groups...
+
+        if archived_learning_item || archived_groups.present?
+          real_problematic_products << {
+            product: product,
+            archived_learning_item: archived_learning_item,
+            archived_groups: archived_groups
+          }
+          ProductsMailer.with(products: real_problematic_products, account: account.alert_products_with_archived_related_lms_objects.deliver_now
+        end
+      end
+    end
 
 
   desc 'update learning_items'

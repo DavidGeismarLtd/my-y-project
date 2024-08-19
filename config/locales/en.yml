@@ -1153,6 +1153,10 @@ en:
     thank_you: Thank you
     invoice:
       subject: Your invoice for your training with %{account_name}
+    user_creation_failure:
+      subject: "Account creation on LMS for %{customer_email} failed"
+      recap:
+        content_html: "<p>A user account on your LMS could not be created for the following reason : %{failure_reason}</p>"
     registration_failure:
       subject: "Subscription of %{customer_email} for %{learning_item_title} failed"
       recap:
