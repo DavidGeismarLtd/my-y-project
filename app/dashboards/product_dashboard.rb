@@ -44,6 +44,7 @@ class ProductDashboard < Administrate::BaseDashboard
     rise_up_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::Session',
+      scope: -> { RiseUp::Session.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: lambda { |_resource|
                               ActsAsTenant.current_tenant.lms_type_rise_up? && ActsAsTenant.current_tenant.rise_up_session_mode_session?
                             }
@@ -51,6 +52,7 @@ class ProductDashboard < Administrate::BaseDashboard
     rise_up_session_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::SessionGroup',
+      scope: -> { RiseUp::SessionGroup.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: lambda { |_resource|
                               ActsAsTenant.current_tenant.lms_type_rise_up? && ActsAsTenant.current_tenant.rise_up_session_mode_session_group?
                             }
@@ -58,6 +60,7 @@ class ProductDashboard < Administrate::BaseDashboard
     rise_up_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::Group',
+      scope: -> { RiseUp::Group.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_products_session_groups: Field::HasMany.with_options(
@@ -68,16 +71,19 @@ class ProductDashboard < Administrate::BaseDashboard
     three_sixty_learning_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::Group',
+      scope: -> { ThreeSixtyLearning::Group.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::Session',
+      scope: -> { ThreeSixtyLearning::Session.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_path_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::PathSession',
+      scope: -> { ThreeSixtyLearning::PathSession.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     products_three_sixty_learning_path_sessions: Field::HasMany.with_options(
