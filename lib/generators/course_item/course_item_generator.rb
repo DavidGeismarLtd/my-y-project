@@ -14,7 +14,6 @@ module CourseItem
       add_belongs_to_association_to_course_model
       generate_migration
       generate_concern
-      update_learning_item_support 
       generate_html_view
     end
 
