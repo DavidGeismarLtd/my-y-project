@@ -20,7 +20,7 @@ module LearningManagementSystems
       end
 
       class Synchronizer
-        attr_accessor :account, :lms_client, :resource_name
+        attr_accessor :account, :resource_name, :items, :lms_client
 
         def initialize(account, resource_name)
           # model is the account
@@ -30,19 +30,38 @@ module LearningManagementSystems
         end
 
         def synchronize!
-          account.lms_client.send("retrieve_#{pluralized_resource}").each do |course|
-            upsert_resource(course)
-            # for each course retrieve modules and create them
-          end
+          absent_from_lms_scope.update_all(lifecycle: 'archived')
 
-          # account.lms_client.retrieve_courses.each do |course|
-          #   upsert_resource(course)
-          #   # for each course retrieve modules and create them
-          # end
-          # account.lms_client.retrieve_groups.each do |group|
-          #   upsert_resource(group)
-          # end
-          # your sync logic goes here
+          all_remote_data.map(
+            &method(:upsert_resource)
+          )
+        end
+
+        def all_remote_data
+          return items if items
+
+          self.items = lms_client.send(retrieve_from_canvas_instructure_method)
+          items
+        end
+
+        def plural_resource_name
+          @plural_resource_name ||= resource_name.tr('/', '_').pluralize
+        end
+
+        def retrieve_from_canvas_instructure_method
+          "retrieve_#{plural_resource_name}".gsub('_canvas_instructure', '')
+        end
+
+        def absent_from_lms_scope
+          account.send(
+            plural_resource_name
+          ).where.not(
+            lms_id: remote_data_ids
+          )
+        end
+
+        def remote_data_ids
+          all_remote_data.map(&:id)
         end
 
         def pluralized_resource
