@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_19_210524) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_20_135007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -270,6 +270,23 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_19_210524) do
     t.index ["account_id"], name: "index_canvas_instructure_courses_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_canvas_instructure_courses_on_lms_id_and_account_id", unique: true
     t.index ["slug", "account_id"], name: "index_canvas_courses_on_slug_and_account_id", unique: true
+  end
+
+  create_table "canvas_instructure_modules", force: :cascade do |t|
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.integer "duration_in_minutes", default: 0
+    t.integer "position"
+    t.string "slug"
+    t.bigint "course_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_modules_on_account_id"
+    t.index ["course_id"], name: "index_canvas_instructure_modules_on_course_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_modules_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_canvas_instructure_modules_on_slug_and_account_id", unique: true
   end
 
   create_table "catalogs", force: :cascade do |t|
@@ -1697,6 +1714,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_19_210524) do
   add_foreign_key "authors_authorables", "authors"
   add_foreign_key "billing_details", "accounts"
   add_foreign_key "canvas_instructure_courses", "accounts"
+  add_foreign_key "canvas_instructure_modules", "accounts"
+  add_foreign_key "canvas_instructure_modules", "canvas_instructure_courses", column: "course_id"
   add_foreign_key "catalogs", "accounts"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
