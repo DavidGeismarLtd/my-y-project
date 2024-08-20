@@ -101,6 +101,7 @@ class DemoAccountCreationService < AccountCreationService
       rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
       canvas_instructure_public_api_key: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_PUBLIC_API_KEY', nil),
       canvas_instructure_private_api_key: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_PRIVATE_API_KEY', nil),
+      canvas_api_access_token: ENV.fetch('DEMO_CANVAS_API_ACCESS_TOKEN', nil),
       canvas_instructure_base_url: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_BASE_URL', nil),
       canvas_oauth_token: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_OAUTH_TOKEN', nil),
       default_canvas_instructure_account_id: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_ACCOUNT_ID', nil),

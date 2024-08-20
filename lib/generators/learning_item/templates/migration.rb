@@ -5,8 +5,10 @@ class Create<%= @lms_name.classify %><%= name.classify.pluralize %> < ActiveReco
       t.string :lms_name
       t.jsonb :lms_data
       t.string :lifecycle, default: 'live'
-      t.references :account, null: false, foreign_key: true
+      t.string :slug
 
+      t.references :account, null: false, foreign_key: true
+      t.index %i[slug account_id], unique: true
       t.timestamps
     end
 

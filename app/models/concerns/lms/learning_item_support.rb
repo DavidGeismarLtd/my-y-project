@@ -8,6 +8,10 @@ module Lms
       include ::AuthorableSupport
     end
 
+    def short_yunoo_title
+      lms_name.truncate(69)
+    end
+
     def visible_elements
       []
     end

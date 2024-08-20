@@ -5,7 +5,6 @@ module LearningManagementSystems
 
       REMOTE_RESOURCES = %w[
         canvas_instructure/course
-        canvas_instructure/group
       ].freeze
 
       def initialize(account:)

@@ -1,4 +1,6 @@
 # module Generators
+# rails generate learning_item:learning_item Course --lms_name=canvas_instructure
+
 module LearningItem
   class LearningItemGenerator < Rails::Generators::NamedBase
     source_root File.expand_path('templates', __dir__)

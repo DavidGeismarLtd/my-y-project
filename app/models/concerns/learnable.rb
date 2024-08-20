@@ -28,6 +28,8 @@ module Learnable
     has_one :moodle_group, through: :self_ref, source: :learning_item, source_type: Moodle::Group.name
     has_one :yunoo_path, through: :self_ref, source: :learning_item, source_type: Yunoo::Path.name
     has_one :yunoo_course, through: :self_ref, source: :learning_item, source_type: Yunoo::Course.name
+    has_one :canvas_instructure_course, through: :self_ref, source: :learning_item,
+                                        source_type: CanvasInstructure::Course.name
     # INSERT_NEW_LMS_ASSOCIATION
   end
 end

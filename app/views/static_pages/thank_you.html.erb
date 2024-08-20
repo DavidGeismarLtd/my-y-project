@@ -14,27 +14,33 @@
       <div class="text-center px-8 py-4">
         <h3 class="text-2xl lg:text-3xl font-bold leading-none mb-4 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
         <div class='text-red-800'>
-          <% if current_tenant.lms_type_no_lms? %>
-            <%= I18n.t("views.thank_you.no_lms") %>
-          <% elsif current_user&.customer? %>
-            <% if @accessible_learning_item %>
-              <%= I18n.t("views.thank_you.about_training.access_training_button", account_name: current_tenant.name.capitalize) %>
-            <% else %>
-              <%= I18n.t("views.thank_you.about_training.no_access_training_button", account_name: current_tenant.name.capitalize) %>
+          <% if current_tenant.sso_active? %>
+            <% if current_tenant.lms_type_no_lms? %>
+              <%= I18n.t("views.thank_you.no_lms") %>
+            <% elsif current_user&.customer? %>
+              <% if @accessible_learning_item %>
+                <%= I18n.t("views.thank_you.about_training.access_training_button", account_name: current_tenant.name.capitalize) %>
+              <% else %>
+                <%= I18n.t("views.thank_you.about_training.no_access_training_button", account_name: current_tenant.name.capitalize) %>
+              <% end %>
+            <% elsif current_user&.organization_owner? %>
+              <%= I18n.t("views.thank_you.about_enterprise_training") %>
             <% end %>
-          <% elsif current_user&.organization_owner? %>
-            <%= I18n.t("views.thank_you.about_enterprise_training") %>
+          <% else %>
+            <%= I18n.t("views.thank_you.no_sso") %>
           <% end %>
         </div>
       </div>
     </div>
-    <% if current_user&.customer? && current_tenant.has_lms? && params[:checkout_session_id] %>
-      <%= turbo_frame_tag "registration_created_#{params[:checkout_session_id]}" do %>
-        <%= render "link_to_learning_item", registration: @registration %>
+    <% if current_tenant.sso_active? %>
+      <% if current_user&.customer? && current_tenant.has_lms? && params[:checkout_session_id] %>
+        <%= turbo_frame_tag "registration_created_#{params[:checkout_session_id]}" do %>
+          <%= render "link_to_learning_item", registration: @registration %>
+        <% end %>
+      <% elsif current_user&.customer? && current_tenant.has_lms? && @free_product && @registration %>
+          <%= render "link_to_learning_item", registration: @registration %>
       <% end %>
-    <% elsif current_user&.customer? && current_tenant.has_lms? && @free_product && @registration %>
-        <%= render "link_to_learning_item", registration: @registration %>
-    <% end %>
+    <% end %>      
 
     <% if current_user&.organization_owner? && current_tenant.has_lms? %>
       <%= link_to(

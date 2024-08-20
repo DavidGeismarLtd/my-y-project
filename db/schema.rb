@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_15_225557) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_19_210524) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -258,6 +258,20 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_15_225557) do
     t.index ["billable_type", "billable_id"], name: "index_billing_details_on_billable"
   end
 
+  create_table "canvas_instructure_courses", force: :cascade do |t|
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data"
+    t.string "lifecycle", default: "live"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "slug"
+    t.index ["account_id"], name: "index_canvas_instructure_courses_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_courses_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_canvas_courses_on_slug_and_account_id", unique: true
+  end
+
   create_table "catalogs", force: :cascade do |t|
     t.string "name"
     t.string "slug"
@@ -431,6 +445,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_15_225557) do
     t.text "canvas_instructure_refresh_token_ciphertext"
     t.string "default_canvas_instructure_account_id"
     t.text "canvas_oauth_token_ciphertext"
+    t.text "canvas_api_access_token_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1681,6 +1696,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_15_225557) do
   add_foreign_key "authors", "accounts"
   add_foreign_key "authors_authorables", "authors"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "canvas_instructure_courses", "accounts"
   add_foreign_key "catalogs", "accounts"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"

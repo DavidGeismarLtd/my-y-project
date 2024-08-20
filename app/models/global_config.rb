@@ -27,6 +27,7 @@
 #  billing_details_send_invoice_after_checkout   :boolean          default(FALSE), not null
 #  billing_details_tax_number                    :string
 #  billing_details_zip_code                      :string
+#  canvas_api_access_token_ciphertext            :text
 #  canvas_instructure_base_url                   :string
 #  canvas_instructure_private_api_key_ciphertext :text
 #  canvas_instructure_public_api_key_ciphertext  :text
@@ -88,6 +89,7 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :canvas_instructure_sso_secret
   has_encrypted :canvas_oauth_token
   has_encrypted :canvas_instructure_refresh_token
+  has_encrypted :canvas_api_access_token
   has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
   has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'
   has_encrypted :three_sixty_learning_sso_secret, key_attribute: 'learning_sso_secret_ciphertext'

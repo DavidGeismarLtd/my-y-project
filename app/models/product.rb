@@ -64,6 +64,7 @@ class Product < ApplicationRecord
   include Moodle::ProductRepository
   include RiseUp::ProductRepository
   include Moodle::ProductRepository
+  include CanvasInstructure::ProductRepository
   # INSERT_NEW_LMS_REPOSITORY
   include ProductRepository
   include Argumentable
@@ -182,7 +183,6 @@ class Product < ApplicationRecord
       published_in_current_locale
     end
   }
-  # INSERT_NEW_LMS_SCOPE
 
   scope :funded, -> { where.not(funding: nil) }
   scope :with_paths_or_programs_with_future_end_date_sessions, lambda {
@@ -297,7 +297,7 @@ class Product < ApplicationRecord
     case learning_item_type
     when 'ThreeSixtyLearning::Program', 'ThreeSixtyLearning::Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'ThreeSixtyLearning::Group', 'Moodle::Course', 'Yunoo::Path', 'Yunoo::Course', 'Moodle::Tenant'
+    when 'ThreeSixtyLearning::Group', 'Moodle::Course', 'Yunoo::Path', 'Yunoo::Course', 'Moodle::Tenant', 'CanvasInstructure::Course'
       learning_item.to_global_id.to_s
     when 'RiseUp::Training', 'RiseUp::Group', 'RiseUp::TrainingPath'
       if next_open_for_registrations_session

@@ -15,6 +15,7 @@ module LearningManagementSystems
           learning_client.client_secret = global_config.canvas_instructure_private_api_key
           learning_client.access_token = global_config.canvas_oauth_token
           learning_client.token_storage = global_config
+          learning_client.api_access_token = global_config.canvas_api_access_token
         end.init!
       end
     end

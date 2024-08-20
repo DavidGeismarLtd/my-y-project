@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/DavidGeismarLtd/canvas-instructure.git
-  revision: f24f80bdcb6338bd8e6e463f55e3f68eb47e080a
+  revision: 021f4ca5316a12d5172251563bc2a833103111e5
   branch: master
   specs:
     canvas_instructure (0.1.0)
@@ -370,7 +370,7 @@ GEM
     method_source (1.1.0)
     mime-types (3.5.2)
       mime-types-data (~> 3.2015)
-    mime-types-data (3.2024.0702)
+    mime-types-data (3.2024.0806)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
     minitest (5.24.1)

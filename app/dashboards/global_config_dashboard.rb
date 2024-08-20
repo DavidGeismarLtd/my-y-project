@@ -76,6 +76,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     default_canvas_instructure_account_id: Field::String.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
     ),
+    canvas_api_access_token: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
     # INSERT_NEW_LMS_CREDENTIALS
     show_enterprise_banner: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
@@ -180,7 +183,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     canvas_oauth_token
-    canvas_instructure_base_url timezone
+    canvas_instructure_base_url
+    canvas_api_access_token
+    default_canvas_instructure_account_id
+    timezone
     billing_details_city
     billing_details_company_name
     billing_details_company_number
