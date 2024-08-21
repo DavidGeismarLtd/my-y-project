@@ -30,6 +30,8 @@ module Learnable
     has_one :yunoo_course, through: :self_ref, source: :learning_item, source_type: Yunoo::Course.name
     has_one :canvas_instructure_course, through: :self_ref, source: :learning_item,
                                         source_type: CanvasInstructure::Course.name
+    has_one :canvas_instructure_section, through: :self_ref, source: :learning_item,
+                                         source_type: CanvasInstructure::Section.name
     # INSERT_NEW_LMS_ASSOCIATION
   end
 end

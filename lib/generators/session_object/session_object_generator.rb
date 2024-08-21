@@ -106,7 +106,7 @@ module SessionObject
       new_class_line = <<-RUBY
         #{@lms_name}_#{name.underscore.pluralize}: Field::HasMany.with_options(
           export: false,
-          class_name: '#{ @lms_name }::#{ name }', 
+          class_name: '#{ @lms_name.classify }::#{ name.classify }', 
           display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_#{ @lms_name }? }
         ),
       RUBY

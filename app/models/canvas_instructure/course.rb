@@ -26,12 +26,15 @@ module CanvasInstructure
   class Course < ApplicationRecord
     include Lms::LearningItemSupport
     include Lms::CanvasInstructure::Course
+    SESSION_CLASS = 'CanvasInstructure::Section'
+    SESSION_FOREIGN_KEY = 'course_id'
+    include SessionableSupport
     # associations
     has_many :modules, class_name: 'CanvasInstructure::Module', dependent: :destroy, foreign_key: 'course_id'
 
     alias visible_elements modules
     def sessionable?
-      false
+      true
     end
 
     def self.table_name_prefix

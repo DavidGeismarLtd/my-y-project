@@ -149,6 +149,8 @@ class Account < ApplicationRecord
   has_many :moodle_groups, class_name: Moodle::Group.name, dependent: :destroy
   has_many :canvas_instructure_courses, class_name: CanvasInstructure::Course.name, dependent: :destroy
   has_many :canvas_instructure_modules, class_name: CanvasInstructure::Module.name, dependent: :destroy
+  has_many :canvas_instructure_sections, class_name: CanvasInstructure::Section.name,
+                                         dependent: :destroy
   # INSERT_NEW_LMS_MODEL
   has_many :arguments, dependent: :destroy
   has_many :stripe_events, dependent: :destroy

@@ -12,7 +12,7 @@ module <%= @lms_name.classify %>
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
       lms_name: Field::String,
-      lms_id: Field::String
+      lms_id: Field::String,
       <%=  options[:belongs_to].underscore %>: Field::BelongsTo.with_options(
         searchable: true,
         searchable_fields: ['title']

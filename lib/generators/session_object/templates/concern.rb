@@ -30,7 +30,7 @@ module Lms
         def upsert_from_<%= @lms_name.underscore %>(lms_<%= name.underscore %>, account)
 
           <%= options[:belongs_to] %> = ::<%= @lms_name.classify %>::<%= options[:belongs_to].classify %>.find_by(
-            lms_id: lms_<%= name.underscore %>.<%= options[:belongs_to].underscore %>_id,
+            lms_id: lms_<%= name.underscore %>.<%= options[:belongs_to].underscore %>_id.to_s,
             account_id: account.id
           )
 

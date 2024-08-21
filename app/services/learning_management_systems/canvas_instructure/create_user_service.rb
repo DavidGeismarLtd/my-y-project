@@ -24,7 +24,7 @@ module LearningManagementSystems
 
       def canvas_instructure_user
         @canvas_instructure_user ||= account.lms_client.create_user(
-          account.global_config.default_canvas_instructure_account_id,
+          '1',
           canvas_instructure_user_params
         )
       end

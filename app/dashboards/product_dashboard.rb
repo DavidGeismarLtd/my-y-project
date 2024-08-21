@@ -83,6 +83,11 @@ class ProductDashboard < Administrate::BaseDashboard
       class_name: 'ThreeSixtyLearning::PathSession',
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
+    canvas_instructure_sections: Field::HasMany.with_options(
+      export: false,
+      class_name: 'CanvasInstructure::Section',
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
+    ),
     # INSERT_NEW_LMS_SESSION_OBJECT
     products_skills: Field::HasMany.with_options(export: false),
     skills: Field::HasMany.with_options(export: false),
@@ -162,7 +167,7 @@ class ProductDashboard < Administrate::BaseDashboard
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
       display_attribute_if: lambda { |_resource|
-                              ActsAsTenant.current_tenant.lms_type_three_sixty_learning? || ActsAsTenant.current_tenant.lms_type_rise_up?
+                              ActsAsTenant.current_tenant.lms_type_three_sixty_learning? || ActsAsTenant.current_tenant.lms_type_rise_up? || ActsAsTenant.current_tenant.lms_type_canvas_instructure?
                             },
       include_blank: I18n.t('activerecord.attributes.product.sessions_selection_modes.not_applicable')
     ),
@@ -330,6 +335,7 @@ class ProductDashboard < Administrate::BaseDashboard
     rise_up_session_groups
     rise_up_sessions
     rise_up_groups
+    canvas_instructure_sections
     funding
     cpf_training_url
     redirect_to_contact_form_for_registration

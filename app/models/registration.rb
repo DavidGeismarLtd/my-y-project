@@ -209,6 +209,8 @@ class Registration < ApplicationRecord
       remove_user_from_moodle_tenant
     when 'CanvasInstructure::Course'
       remove_user_from_canvas_instructure_course
+    when 'CanvasInstructure::Section'
+      remove_user_from_canvas_instructure_section
       # INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item
     end
   end
@@ -269,6 +271,10 @@ class Registration < ApplicationRecord
       lms_id
     )
   end
+
+  def remove_user_from_canvas_instructure_section
+    # Logic to remove user from CanvasInstructure::Section
+  end
   # INSERT_NEW_METHOD_remove_user_from_learning_item_method
 
   def add_user_to_learning_item_on_lms
@@ -297,6 +303,8 @@ class Registration < ApplicationRecord
       add_user_to_yunoo_path
     when 'CanvasInstructure::Course'
       add_user_to_canvas_instructure_course
+    when 'CanvasInstructure::Section'
+      add_user_to_canvas_instructure_section
       # INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item
     end
   end
@@ -405,6 +413,13 @@ class Registration < ApplicationRecord
     update(lms_data: response, lms_id: response.id)
   end
 
+  def add_user_to_canvas_instructure_section
+    response = lms_client.create_section_enrollment(
+      user.lms_id,
+      learning_item.lms_id
+    )
+    update(lms_data: response, lms_id: response.id)
+  end
   # INSERT_NEW_METHOD_add_user_to_learning_item_method
 
   def lms_client

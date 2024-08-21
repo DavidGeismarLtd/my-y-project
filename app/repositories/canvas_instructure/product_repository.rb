@@ -8,11 +8,11 @@ module CanvasInstructure
           .published_in_current_locale
       }
 
-      scope :canvas_instructure_product_credit_count, lambda { |_organization|
+      scope :canvas_instructure_product_credit_count, lambda { |organization|
                                                         Product
                                                           .select('products.*, COUNT(DISTINCT organization_credits.id)')
                                                           .joins(:canvas_instructure_course)
-                                                          .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = \#{organization.id} AND organization_credits.status = 'valid'")
+                                                          .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
                                                           .published_in_current_locale
                                                           .group(:'products.id')
                                                           .map do |p|
