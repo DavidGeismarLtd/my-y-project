@@ -7,11 +7,11 @@ class Create<%= @lms_name.classify %><%= name.classify.pluralize %> < ActiveReco
       t.jsonb :lms_data
       t.string :lifecycle, default: 'live'
       t.boolean :fully_booked, default: false
-      t.start_date :datetime
-      t.end_date :datetime
+      t.datetime :start_date
+      t.datetime :end_date
       t.string :slug
       t.integer :available_seats_count
-      t.belongs_to :<%= options[:belongs_to].underscore %>, null: false, foreign_key: true
+      t.belongs_to :<%= options[:belongs_to].underscore %>, null: false, foreign_key: { to_table: :<%= @lms_name %>_<%= options[:belongs_to].underscore.pluralize %> }
       t.index %i[slug account_id], unique: true
       t.timestamps
     end
