@@ -60,8 +60,8 @@ module SessionObject
     end
 
     def generate_products_session_object_model
-      template "products_session_object.rb", "app/models/#{@lms_name}/products_#{name}.rb"
-    end
+      template "products_session_object_model.rb", "app/models/#{@lms_name}/products_#{name}.rb"
+    end 
 
     def generate_migration
       migration_name = "create_#{@lms_name.underscore}_#{name.underscore.pluralize}"
