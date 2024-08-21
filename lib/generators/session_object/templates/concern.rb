@@ -41,7 +41,7 @@ module Lms
               lms_name: lms_<%= name %>.name,
               lms_id: lms_<%= name %>.id,
               lms_data: lms_<%= name %>,
-              <%= option[:belongs_to] %>._id: <%= option[:belongs_to] %>.id,
+              <%= options[:belongs_to] %>_id: <%= options[:belongs_to] %>.id,
               account_id: account.id
               }, 
               unique_by: %i[lms_id account_id]
