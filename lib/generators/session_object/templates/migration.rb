@@ -16,7 +16,7 @@ class Create<%= @lms_name.classify %><%= name.classify.pluralize %> < ActiveReco
       t.timestamps
     end
 
-    add_index :<%= @lms_name.underscore %>_<%= name.underscore.pluralize %>, [:lms_id, :account_id], unique: true
+    add_index :<%= @lms_name.underscore %>_<%= name.underscore.pluralize %>, [:lms_id, :account_id], unique: true, name: 'index_<%= @lms_name.underscore.first(3) %>_<%= name.underscore.pluralize %>_on_lms_id_and_account_id'
 
     create_table :<%= @lms_name.underscore %>_products_<%= name.underscore.pluralize %> do |t|
       t.references :account, null: false, foreign_key: true
