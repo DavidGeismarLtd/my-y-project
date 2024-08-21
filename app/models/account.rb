@@ -378,7 +378,7 @@ class Account < ApplicationRecord
 
   # INSERT_NEW_LMS_CREDENTIALS_METHOD
   def canvas_instructure_credentials_present?
-    global_config.canvas_oauth_token.present?
+    global_config.canvas_api_access_token
   end
 
   def canvas_instructure_oauth_path
@@ -398,6 +398,8 @@ class Account < ApplicationRecord
       three_sixty_credentials_present?
     when 'rise_up'
       rise_up_credentials_present?
+    when 'canvas_instructure'
+      canvas_instructure_credentials_present?
       # INSERT_NEW_LMS_CREDENTIALS
     end
   end
@@ -413,6 +415,8 @@ class Account < ApplicationRecord
       global_config.rise_up_sso_secret.present? &&
         global_config.rise_up_base_url.present?
       # INSERT_NEW_LMS_SSO_ACTIVE
+    when 'canvas_instructure'
+      global_config.canvas_instructure_base_url.present?
     end
   end
 

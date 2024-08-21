@@ -37,14 +37,14 @@ module LearningManagementSystems
             name: user.full_name,
             short_name: user.full_name,
             locale:,
-            timezone: Time.zone.name
-            # skip_registration: true,
+            timezone: Time.zone.name,
+            skip_registration: true
           },
           pseudonym: {
             # skip_registration: true,
             unique_id: user.email,
-            send_confirmation: true
-            # password: SecureRandom.hex(8)
+            send_confirmation: true,
+            password: SecureRandom.hex(8)
           }
         }
       end
