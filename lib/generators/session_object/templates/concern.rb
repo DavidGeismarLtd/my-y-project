@@ -50,6 +50,7 @@ module Lms
             Sentry.capture_message(
               "No corresponding <%= options[:belongs_to] %> found for session lms_<%= name.underscore %>.id",
             )
+          end
         end
       end
     end
