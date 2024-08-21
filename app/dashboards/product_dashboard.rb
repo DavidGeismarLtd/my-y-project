@@ -83,6 +83,7 @@ class ProductDashboard < Administrate::BaseDashboard
       class_name: 'ThreeSixtyLearning::PathSession',
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
+    # INSERT_NEW_LMS_SESSION_OBJECT
     products_skills: Field::HasMany.with_options(export: false),
     skills: Field::HasMany.with_options(export: false),
     author: Field::BelongsTo,

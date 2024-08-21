@@ -130,6 +130,8 @@ class Product < ApplicationRecord
                                                          class_name: 'ThreeSixtyLearning::ProductsPathSession'
   has_many :three_sixty_learning_path_sessions, through: :three_sixty_learning_products_path_sessions,
                                                 source: 'path_session', class_name: 'ThreeSixtyLearning::PathSession'
+
+  # INSERT_NEW_LMS_SESSION_OBJECT_ASSOCIATION
   has_many :three_sixty_learning_steps, through: :three_sixty_learning_products_paths,
                                         source: 'path', class_name: 'ThreeSixtyLearning::Step'
 
