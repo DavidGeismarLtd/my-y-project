@@ -6,7 +6,7 @@ module Lms
 
       def retrieve_from_lms
         # method tor retrieve session_object from LMS
-        account.lms_client.<%= name.undescore %>(lms_id)
+        account.lms_client.<%= name.underscore %>(lms_id)
       end
 
       def learners_from_lms
@@ -48,7 +48,7 @@ module Lms
             )
           else
             Sentry.capture_message(
-              "No corresponding <%= options[:belongs_to] found for session lms_<%= name.underscore %>.id}",
+              "No corresponding <%= options[:belongs_to] %> found for session lms_<%= name.underscore %>.id",
             )
         end
       end
