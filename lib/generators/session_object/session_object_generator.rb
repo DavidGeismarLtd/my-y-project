@@ -15,6 +15,8 @@ module SessionObject
       generate_migration
       generate_concern
       generate_dashboard
+      generate_specific_fetch_available_sessions_service
+      generate_view
       update_product_dashboard
       generate_policy
       update_learnable_concern
@@ -25,27 +27,16 @@ module SessionObject
 
     private
 
-
-    def add_new_learning_item_to_product_seed
-      service_path = "app/services/seed/#{@lms_name}/create_products_service.rb"
-      insert_into_file service_path, before: "# INSERT_LEARNING_ITEM_SEED" do
-        <<-RUBY
-        #{name.underscore}
-        RUBY
-      end
-
-      insert_into_file service_path, before: "# INSERT_LEARNING_ITEM_SEED_method" do
-        <<-RUBY
-          def #{name.underscore}
-            @#{name.underscore} ||= ::#{@lms_name.classify}::#{name.classify}.first
-          end
-        RUBY
-      end
-
-    end
-
     def generate_factory
       template "factory.rb", "spec/factories/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def generate_specific_fetch_available_sessions_service
+      template "fetch_available_sessions_for_product.rb", "app/services/learning_management_systems/#{@lms_name}/fetch_available_sessions_for_product.rb"
+    end
+
+    def generate_view
+      template "view.html.erb", "app/views/#{@lms_name.underscore}/#{name.underscore.pluralize}/_#{name.underscore}.html.erb"
     end
 
     def add_to_product_model_new_learning_item
@@ -197,9 +188,9 @@ module SessionObject
       insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_SESSION_OBJECT_ASSOCIATION" do
         <<-RUBY
           has_many :#{ @lms_name }_products_#{ name }s, dependent: :destroy,
-          class_name: '#{ @lms_name }::Products#{ name }'
+          class_name: '#{ @lms_name.classify }::Products#{ name.classify }'
           has_many :#{ @lms_name }_#{ name }s, through: :#{ @lms_name }_products_#{ name }s, source: '#{ name.underscore }',
-          source: '#{ name.underscore }', class_name: '#{ @lms_name }::#{ name }'
+          source: '#{ name.underscore }', class_name: '#{ @lms_name.classify }::#{ name.classify }'
         RUBY
       end
     end  

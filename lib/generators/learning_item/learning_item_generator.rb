@@ -30,25 +30,6 @@ module LearningItem
 
     private
 
-
-    def add_new_learning_item_to_product_seed
-      service_path = "app/services/seed/#{@lms_name}/create_products_service.rb"
-      insert_into_file service_path, before: "# INSERT_LEARNING_ITEM_SEED" do
-        <<-RUBY
-        #{name.underscore}
-        RUBY
-      end
-
-      insert_into_file service_path, before: "# INSERT_LEARNING_ITEM_SEED_method" do
-        <<-RUBY
-          def #{name.underscore}
-            @#{name.underscore} ||= ::#{@lms_name.classify}::#{name.classify}.first
-          end
-        RUBY
-      end
-
-    end
-
     def generate_factory
       template "factory.rb", "spec/factories/#{@lms_name}/#{name.underscore}.rb"
     end
