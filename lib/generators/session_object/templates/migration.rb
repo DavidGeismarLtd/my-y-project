@@ -21,7 +21,7 @@ class Create<%= @lms_name.classify %><%= name.classify.pluralize %> < ActiveReco
     create_table :<%= @lms_name.underscore %>_products_<%= name.underscore.pluralize %> do |t|
       t.references :account, null: false, foreign_key: true
       t.belongs_to :product, null: false, foreign_key: true
-      t.belongs_to :<%= @lms_name.underscore %>_<%= name.underscore %>, null: false, foreign_key: true
+      t.belongs_to :<%= name.underscore %>, null: false, foreign_key: { to_table: :<%= @lms_name %>_<%= name.underscore.pluralize %> }
 
       t.timestamps
     end
