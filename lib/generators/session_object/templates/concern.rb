@@ -36,19 +36,19 @@ module Lms
 
           if <%= options[:belongs_to] %>
             upsert({
-              start_date: lms_session.startDate,
-              end_date: lms_session.endDate,
-              lms_name: lms_session.name,
-              lms_id: lms_session._id,
-              lms_data: lms_session,
-              program_id: program.id,
+              start_date: lms_<%= name %>.start_date,
+              end_date: lms_<%= name %>.end_date,
+              lms_name: lms_<%= name %>.name,
+              lms_id: lms_<%= name %>.id,
+              lms_data: lms_<%= name %>,
+              <%= option[:belongs_to] %>._id: <%= option[:belongs_to] %>.id,
               account_id: account.id
               }, 
               unique_by: %i[lms_id account_id]
             )
           else
             Sentry.capture_message(
-              "No corresponding <%= options[:belongs_to] %> found for session lms_<%= name.underscore %>.id",
+              "No corresponding <%= options[:belongs_to] %> found for <%=  name.underscore  %>. lms_<%= name.underscore %>.id",
             )
           end
         end
