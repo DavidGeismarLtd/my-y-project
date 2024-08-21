@@ -10,6 +10,7 @@ module SessionObject
     def generate_files
       @lms_name = options[:lms_name]
       generate_model
+      generate_products_session_object_model
       generate_factory
       generate_model_spec
       generate_migration
@@ -34,6 +35,7 @@ module SessionObject
     def generate_specific_fetch_available_sessions_service
       template "fetch_available_sessions_for_product.rb", "app/services/learning_management_systems/#{@lms_name}/fetch_available_sessions_for_product.rb"
     end
+    
 
     def generate_view
       template "view.html.erb", "app/views/#{@lms_name.underscore}/#{name.underscore.pluralize}/_#{name.underscore}.html.erb"
@@ -55,6 +57,10 @@ module SessionObject
     
     def generate_model
       template "model.rb", "app/models/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def generate_products_session_object_model
+      template "products_session_object.rb", "app/models/#{@lms_name}/products_#{name}.rb"
     end
 
     def generate_migration
