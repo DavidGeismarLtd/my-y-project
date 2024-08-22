@@ -18,7 +18,8 @@
 module Yunoo
   class CustomFieldValue < ActiveRecord::Base
     include Tenantable
-    belongs_to :yunoo_custom_field_definition, class_name: 'Yunoo::CustomFieldDefinition'
+    belongs_to :custom_field_definition, class_name: 'Yunoo::CustomFieldDefinition',
+                                         foreign_key: 'yunoo_custom_field_definition_id'
     belongs_to :entity, polymorphic: true
 
     def self.table_name_prefix

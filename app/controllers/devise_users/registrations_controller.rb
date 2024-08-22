@@ -67,10 +67,12 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
       :company,
       :phone,
       :type,
-      { yunoo_custom_field_values_attributes: %i[
-        value
-        custom_field_definition_id
-      ] }
+      {
+        custom_field_values_attributes: %i[
+          value
+          custom_field_definition_id
+        ]
+      }
     ]
   end
 

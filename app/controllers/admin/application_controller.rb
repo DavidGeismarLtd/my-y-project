@@ -15,7 +15,7 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
-    include Admin::CustomFieldSupport
+    # include Admin::CustomFieldSupport
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
     helper 'admin/translations'

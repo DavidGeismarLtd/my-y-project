@@ -2,7 +2,7 @@
   <%= render 'oauth_buttons' %>
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false }) do |f| %>
     <div>
-      <%= f.fields_for :yunoo_custom_field_values do |cf_form| %>
+      <%= f.fields_for :custom_field_values_attributes, resource.custom_field_values.build, index: 0 do |cf_form| %>
         <div class="mb-3 md:mb-5">
           <%# cf_form.label "Gender" %>
           <%= cf_form.hidden_field :custom_field_definition_id, value: Yunoo::CustomFieldDefinition.find_by(name: "gender").id %>

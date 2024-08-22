@@ -10,7 +10,8 @@ class YunooCustomFields < ActiveRecord::Migration[7.0]
 
     create_table :yunoo_custom_field_values do |t|
       t.belongs_to :account, null: false
-      t.belongs_to :yunoo_custom_field_definition, null: false, index: { name: 'index_ycfd_on_ycfd_id' }
+      # is this valid ?
+      t.belongs_to :custom_field_definition, null: false, index: { name: 'index_ycfd_on_ycfd_id' },  foreign_key: { to_table: :yunoo_custom_field_definitions }
       t.belongs_to :entity, polymorphic: true, null: false, index: { name: 'index_ycfv_on_entity_id' }
       t.text :value
     end
