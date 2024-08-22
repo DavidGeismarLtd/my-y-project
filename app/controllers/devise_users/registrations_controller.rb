@@ -48,7 +48,6 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
-    binding.pry
     params[:user][:lms_email] = params[:user][:email]
     devise_parameter_sanitizer.permit(
       :sign_up,

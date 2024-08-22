@@ -15,8 +15,24 @@
 module Yunoo
   class CustomFieldDefinition < ActiveRecord::Base
     include Tenantable
-    enum field_type: %i[string text integer float boolean date datetime], _prefix: true
-    enum entity_type: %i[product user], _prefix: true
+
+    validates :name, uniqueness: { scope: %i[account_id entity_type] }
+    validates :field_type, presence: true
+    validates :entity_type, presence: true
+    enum field_type: {
+      string: 'string',
+      text: 'text',
+      integer: 'integer',
+      float: 'float',
+      boolean: 'boolean',
+      date: 'date',
+      datetime: 'datetime'
+    }, _prefix: true
+
+    enum entity_type: {
+      product: 'product',
+      user: 'user'
+    }, _prefix: true
 
     def self.table_name_prefix
       'yunoo_'

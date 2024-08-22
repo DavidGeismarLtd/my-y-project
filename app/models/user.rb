@@ -142,8 +142,6 @@ class User < ApplicationRecord
   end
 
   def self.new_with_session(params, session)
-    # replace
-    binding.pry
     super.tap do |user|
       if data = session['devise.google_oauth2'] && session['devise.google_oauth2_data']['extra']['raw_info'] && user.email.blank?
         user.email = data['email']
