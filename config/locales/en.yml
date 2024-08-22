@@ -252,6 +252,20 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    custom_field_definition:
+      name: Name
+      description: Description
+      field_type: Type
+      field_types:
+        text: Text
+        integer: Integer
+        date: Date
+        boolean: Boolean
+      required: Required
+    custom_field_value:
+      value: Value
+      entity: Entity
+      custom_field_definition: Definition
     collaborator:
       email: Email
       first_name: First name
@@ -654,6 +668,7 @@ en:
       accepted_legal_notice_at: Legal notice
       first_name: First name
       last_name: Last name
+      custom_field_values: Custom field values
     payment_transaction:
       invoice: Invoice
       stripe_charge_ids: Stripe charge Ids
@@ -884,6 +899,12 @@ en:
             email:
               not_found: Email not found
     models:
+      yunoo/custom_field_values:
+        one: Custom field value
+        other: Custom field values
+      yunoo/custom_field_definitions:
+        one: Custom field definition
+        other: Custom field definitions
       catalogs_product:
         one: Produit
         other: Produits
