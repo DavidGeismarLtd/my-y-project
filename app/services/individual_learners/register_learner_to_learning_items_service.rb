@@ -24,7 +24,9 @@ module IndividualLearners
     def call
       ActsAsTenant.without_tenant do
         products_learning_items.each do |product_learning_item|
-          product_learning_item.symbolize_keys!
+          unless product_learning_item.is_a?(ActiveSupport::HashWithIndifferentAccess)
+            product_learning_item.symbolize_keys!
+          end
           product_learning_item.with_indifferent_access
           product = Product.find_by(id: product_learning_item[:product_id])
           learning_item = GlobalID::Locator.locate product_learning_item[:learning_item_global_id]
