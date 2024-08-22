@@ -1,15 +1,6 @@
 <div>
   <%= render 'oauth_buttons' %>
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false }) do |f| %>
-    <div>
-      <%= f.fields_for :custom_field_values_attributes, resource.custom_field_values.build, index: 0 do |cf_form| %>
-        <div class="mb-3 md:mb-5">
-          <%# cf_form.label "Gender" %>
-          <%= cf_form.hidden_field :custom_field_definition_id, value: Yunoo::CustomFieldDefinition.find_by(name: "gender").id %>
-          <%= cf_form.select :value, [["Mr", "male"], ["Mme", "female"]], class: "font-bold tracking-wide p-2 md:px-5 md:py-3 w-full rounded-lg p-2 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide" %>
-        </div>
-      <% end %>
-    </div>
     <div class="mb-3 md:mb-5">
       <%= f.text_field(
         :first_name,
