@@ -16,6 +16,7 @@ module Yunoo
   class CustomFieldDefinition < ActiveRecord::Base
     include Tenantable
 
+    validates :name, presence: true
     validates :name, uniqueness: { scope: %i[account_id entity_type] }
     validates :field_type, presence: true
     validates :entity_type, presence: true
