@@ -22,10 +22,6 @@ module Alerts
           product.rise_up_groups.each do |group|
             archived_groups << group if group.lifecycle_archived?
           end
-        when 'moodle'
-          product.moodle_groups.each do |group|
-            archived_groups << group if group.lifecycle_archived?
-          end
         end
 
         next unless archived_learning_item || archived_groups.present?
