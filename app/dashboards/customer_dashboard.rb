@@ -26,7 +26,8 @@ class CustomerDashboard < Administrate::BaseDashboard
     updated_at: Field::DateTime,
     invitation_sent_at: Field::DateTime,
     stripe_live_customer_id: Field::String,
-    stripe_test_customer_id: Field::String
+    stripe_test_customer_id: Field::String,
+    custom_field_values: Field::HasMany
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -54,6 +55,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     registrations
     stripe_live_customer_id
     stripe_test_customer_id
+    custom_field_values
   ].freeze
 
   # FORM_ATTRIBUTES

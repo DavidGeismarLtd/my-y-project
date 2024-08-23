@@ -1615,6 +1615,25 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
     t.index ["identifier", "account_id"], name: "index_courses_on_identifier_and_account_id", unique: true
   end
 
+  create_table "yunoo_custom_field_definitions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "entity_type", null: false
+    t.string "field_type", null: false
+    t.string "name", null: false
+    t.index ["account_id"], name: "index_yunoo_custom_field_definitions_on_account_id"
+  end
+
+  create_table "yunoo_custom_field_values", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "custom_field_definition_id", null: false
+    t.string "entity_type", null: false
+    t.bigint "entity_id", null: false
+    t.text "value"
+    t.index ["account_id"], name: "index_yunoo_custom_field_values_on_account_id"
+    t.index ["custom_field_definition_id"], name: "index_ycfd_on_ycfd_id"
+    t.index ["entity_type", "entity_id"], name: "index_ycfv_on_entity_id"
+  end
+
   create_table "yunoo_paths", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -1790,6 +1809,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_07_084550) do
   add_foreign_key "user_roles", "roles"
   add_foreign_key "user_roles", "users"
   add_foreign_key "yunoo_courses", "accounts"
+  add_foreign_key "yunoo_custom_field_values", "yunoo_custom_field_definitions", column: "custom_field_definition_id"
   add_foreign_key "yunoo_paths", "accounts"
   add_foreign_key "yunoo_paths_steps", "accounts"
   add_foreign_key "yunoo_paths_steps", "yunoo_paths"

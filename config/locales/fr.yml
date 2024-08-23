@@ -305,6 +305,21 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    yunoo/custom_field_definition:
+      name: Nom
+      description: Description
+      field_type: Type
+      field_types:
+        text: Texte
+        textarea: Texte long
+        number: Nombre
+        date: Date
+        boolean: Booléen
+      required: Requis
+    yunoo/custom_field_value:
+      value: Valeur
+      entity: Entité
+      custom_field_definition: Définition
     collaborator:
       email: Email
       first_name: Prénom
@@ -758,6 +773,7 @@ fr:
       last_name: Nom de famille
       stripe_live_customer_id: Id Client Stripe (production)
       stripe_test_customer_id: Id Client Stripe de test
+      custom_field_values: Valeurs des champs personnalisés
     skill:
       identifier: Identifiant
       slug: Identifiant
@@ -1019,6 +1035,12 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      custom_field_values:
+        one: Valeur de champ personnalisé
+        other: Valeurs de champ personnalisé
+      custom_field_definitions:
+        one: Définition de champ personnalisé
+        other: Définitions de champ personnalisé
       registration_request:
         one: Demande d'inscription
         other: Demandes d'inscription

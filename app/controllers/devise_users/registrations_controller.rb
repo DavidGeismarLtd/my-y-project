@@ -51,18 +51,28 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
     params[:user][:lms_email] = params[:user][:email]
     devise_parameter_sanitizer.permit(
       :sign_up,
-      keys: %i[
-        first_name
-        last_name
-        password
-        email
-        lms_email
-        role
-        company
-        phone
-        type
-      ]
+      keys: permitted_attributes
     )
+  end
+
+  def permitted_attributes
+    [
+      :first_name,
+      :last_name,
+      :password,
+      :email,
+      :lms_email,
+      :role,
+      :company,
+      :phone,
+      :type,
+      {
+        custom_field_values_attributes: %i[
+          value
+          custom_field_definition_id
+        ]
+      }
+    ]
   end
 
   # If you have extra params to permit, append them to the sanitizer.

@@ -28,6 +28,7 @@ Rails.application.configure do
   config.hosts << "lifecycle.lvh.me:3000"
   config.hosts << "all_in_shop.lvh.me"
   config.hosts << "cloud-academy.lvh.me"
+  config.hosts << "forma_vision.lvh.me:3000"
   config.hosts << "kumullus.lvh.me"
   config.hosts << "remoi.lvh.me"
   config.hosts << "aptilink.lvh.me"
@@ -71,6 +72,10 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+  config.hosts << "riseup-fr-eur-nomaglev-with-stripe-no-enterprise.lvh.me"
+  config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+  config.hosts << "360l-fr-eur-nomaglev-with-stripe-no-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-eur-nomaglev-with-stripe-no-enterprise.lvh.me"
   config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"

@@ -51,6 +51,7 @@
 #
 class Customer < User
   include BillableSupport
+  include CustomFieldSupport
   attr_accessor :skip_admin_notification
 
   after_create :notify_admin
@@ -59,8 +60,6 @@ class Customer < User
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
-  has_many :programs, through: :registrations
-  has_many :groups, through: :registrations
 
   def registration_for_product(product)
     registrations.where(
