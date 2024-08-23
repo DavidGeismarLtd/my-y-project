@@ -4,6 +4,7 @@ module LearningManagementSystems
       @user = params[:user]
       @failure_reason = params[:failure_reason]
       @account = @user.account
+      @account_owner = @account.account_owner
       @locale = @account.default_locale
 
       Mobility.with_locale(@account.default_language_code) do
