@@ -1,9 +1,10 @@
 module LearningManagementSystems
   class FindOrCreateUserService < ApplicationService
-    attr_accessor :account, :locale, :groups
+    attr_accessor :account, :locale, :groups, :user
 
     def initialize(user:, groups: [], locale: 'fr')
       self.account = user.account
+      self.user = user
       self.locale = locale
       self.groups = groups
       super()
@@ -26,14 +27,14 @@ module LearningManagementSystems
         )
       end
     rescue *rescued_lms_api_errors => e
-      send_registration_failure_email(e)
+      send_user_creation_failure_email(e)
       Sentry.capture_exception(e)
       raise e
     end
 
     private
 
-    def send_registration_failure_email(error)
+    def send_user_creation_failure_email(error)
       ::LearningManagementSystems::UserCreationFailureMailer.with(
         user:,
         failure_reason: error.message
