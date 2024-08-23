@@ -79,28 +79,9 @@ RSpec.describe Customer, type: :model do
     end
 
     describe '#find_or_create_on_lms' do
-      context 'when account lms_type is moodle' do
-        it 'calls the Moodle FindOrCreateUserService' do
-          customer.account.update(lms_type: 'moodle')
-          expect(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with(user: customer)
-          customer.find_or_create_on_lms
-        end
-      end
-
-      context 'when account lms_type is three_sixty_learning' do
-        it 'calls the ThreeSixtyLearning FindOrCreateUserService' do
-          customer.account.update(lms_type: 'three_sixty_learning')
-          expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(user: customer)
-          customer.find_or_create_on_lms
-        end
-      end
-
-      context 'when account lms_type is rise_up' do
-        it 'calls the RiseUp FindOrCreateUserService' do
-          customer.account.update(lms_type: 'rise_up')
-          expect(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with(user: customer)
-          customer.find_or_create_on_lms
-        end
+      it 'calls the Moodle FindOrCreateUserService' do
+        expect(LearningManagementSystems::FindOrCreateUserService).to receive(:call).with(user: customer)
+        customer.find_or_create_on_lms
       end
     end
   end
