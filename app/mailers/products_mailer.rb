@@ -15,10 +15,8 @@ class ProductsMailer < ApplicationMailer
   end
 
   def alert_products_with_archived_related_lms_objects
-    @product = params[:product]
+    @problematic_products = params[:problematic_products]
     @account = params[:account]
-    @archived_learning_item = params[:archived_learning_item]
-    @archived_groups = params[:archived_groups]
 
     Mobility.with_locale(@account.default_language_code) do
       mail(

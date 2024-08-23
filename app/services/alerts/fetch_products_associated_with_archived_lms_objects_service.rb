@@ -11,20 +11,20 @@ module Alerts
       account.products.each do |product|
         archived_learning_item = nil
         archived_groups = []
-        archived_learning_item = product.learning_item if product.learning_item&.archived?
+        archived_learning_item = product.learning_item if product.learning_item&.lifecycle_archived?
 
         case account.lms_type
         when 'three_sixty_learning'
           product.three_sixty_learning_groups.each do |group|
-            archived_groups << group if group.archived?
+            archived_groups << group if group.lifecycle_archived?
           end
         when 'rise_up'
           product.rise_up_groups.each do |group|
-            archived_groups << group if group.archived?
+            archived_groups << group if group.lifecycle_archived?
           end
         when 'moodle'
           product.moodle_groups.each do |group|
-            archived_groups << group if group.archived?
+            archived_groups << group if group.lifecycle_archived?
           end
         end
 

@@ -30,7 +30,7 @@ namespace :products do
       
       next if problematic_products.blank?
 
-      ProductsMailer.with(products: problematic_products, account: account).alert_products_with_archived_related_lms_objects.deliver_now
+      ProductsMailer.with(problematic_products: problematic_products, account: account).alert_products_with_archived_related_lms_objects.deliver_now
     end
   end
 

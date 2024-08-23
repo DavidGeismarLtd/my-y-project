@@ -1,19 +1,24 @@
 <%= I18n.with_locale @account.default_language_code do %>
   <p><%= I18n.t('mailers.hello', identifier: @account.email_delivery) %></p>
   <ul>
-    <% @products.each do |product|  %>
+    <% @problematic_products.each do |problematic_product|  %>
+      <% product = problematic_product[:product] %>
+      <% learning_item = problematic_product[:archived_learning_item] || [] %>
+      <% groups = problematic_product[:archived_groups] || [] %>
       <li>
-      <%= raw I18n.t(
-          "mailers.products.alert_product.with_archived_related_lms_objects.content_html", 
-          product_slug: product.slug,
-          product_url: edit_admin_product_url(
-              product.id,
-              port: Rails.env.development? ? 3000 : nil,
-              host: @account.domain,
-              subdomain: @account.subdomain,
-            ) 
-          ) %>
+        <%= raw I18n.t(
+            "mailers.products.alert_products_with_archived_related_lms_objects.content_html", 
+            product_slug: product.slug,
+            archived_items: [[learning_item] + groups].flatten.map(&:lms_name).join(', '),
+            product_url: edit_admin_product_url(
+                product.id,
+                port: Rails.env.development? ? 3000 : nil,
+                host: @account.domain,
+                subdomain: @account.subdomain,
+              ) 
+            ) %>
         </li>
+
   <% end %>
   </ul>
   <%= render 'shared/mailers/account_signature' %>
