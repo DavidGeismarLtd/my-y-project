@@ -74,10 +74,6 @@ module Admin
       true
     end
 
-    def custom_field_attributes(page)
-      CustomFieldDefinition.where(entity_type: page.resource.class.underscore)
-    end
-
     def normal_attributes(page)
       page.attributes.reject { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
     end
