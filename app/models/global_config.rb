@@ -84,11 +84,6 @@
 class GlobalConfig < ApplicationRecord
   include Tenantable
   # INSERT_NEW_LMS_SECRETS
-  has_encrypted :canvas_instructure_public_api_key
-  has_encrypted :canvas_instructure_private_api_key
-  has_encrypted :canvas_instructure_sso_secret
-  has_encrypted :canvas_oauth_token
-  has_encrypted :canvas_instructure_refresh_token
   has_encrypted :canvas_api_access_token
   has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
   has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'

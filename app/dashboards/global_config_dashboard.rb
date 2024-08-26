@@ -64,13 +64,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     rise_up_partner_id: Field::String.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
-    canvas_oauth_token: Field::Password.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
-    ),
     canvas_instructure_base_url: Field::String.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
-    ),
-    canvas_instructure_sso_secret: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
     ),
     default_canvas_instructure_account_id: Field::String.with_options(
