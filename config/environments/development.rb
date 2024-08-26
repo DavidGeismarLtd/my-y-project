@@ -14,7 +14,7 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "riseup.lvh.me:3000"
   config.hosts << "alfa.lvh.me:3000"
-
+  config.hosts << "ctiserv.lvh.me:3000"
   config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000"
   config.hosts << "bpi_france.lvh.me:3000"

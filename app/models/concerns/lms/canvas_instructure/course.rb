@@ -21,7 +21,7 @@ module Lms
             course = new(base_attributes)
             course.save!
             create_modules(course, account)
-            create_sections(existing_course, account)
+            create_sections(course, account)
           end
         end
 
