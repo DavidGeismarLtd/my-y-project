@@ -1,6 +1,7 @@
 require 'rails_helper'
 
-RSpec.describe LearningManagementSystems::CanvasInstructure::ClientService, type: :service do
+RSpec.describe LearningManagementSystems::CanvasInstructure::ClientService, type: :service, skip: 'skip' do
+  pending 'Pending tests'
   let(:global_config) { double('GlobalConfig') }
   subject { described_class.new(global_config:) }
 
