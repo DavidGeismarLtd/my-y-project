@@ -2,7 +2,7 @@
 require 'rails_helper'
 
 RSpec.describe Customer, type: :model do
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:customer) { create(:customer, account:) }
 
   describe 'associations' do
@@ -80,7 +80,7 @@ RSpec.describe Customer, type: :model do
 
     describe '#find_or_create_on_lms' do
       it 'calls the Moodle FindOrCreateUserService' do
-        expect(LearningManagementSystems::FindOrCreateUserService).to receive(:call).with(user: customer)
+        expect(LearningManagementSystems::FindOrCreateUserService).to receive(:call).with(user: customer, locale: 'fr')
         customer.find_or_create_on_lms
       end
     end
