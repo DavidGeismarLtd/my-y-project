@@ -16,6 +16,8 @@ class FindGroupAutomationsService < ApplicationService
     when 'rise_up'
       groups = organization&.groups || []
       products.map(&:rise_up_groups).flatten.uniq + groups
+    else
+      []
     end.compact.uniq
   end
 end

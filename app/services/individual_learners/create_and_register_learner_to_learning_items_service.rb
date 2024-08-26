@@ -61,21 +61,11 @@ module IndividualLearners
     end
 
     def find_or_create_user_on_lms
-      case account.lms_type
-      when 'moodle'
-        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: learner)
-      when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
-          user: learner,
-          groups:,
-          locale:
-        )
-      when 'rise_up'
-        LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
-          user: learner,
-          groups:
-        )
-      end
+      ::LearningManagementSystems::FindOrCreateUserService.call(
+        user: learner,
+        groups:,
+        locale:
+      )
     end
 
     def groups

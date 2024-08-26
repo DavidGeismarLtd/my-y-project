@@ -13,13 +13,24 @@ namespace :products do
 
   desc 'Products published in test mode'
   task alert_products_published_in_test_mode: :environment do
-    alert_accounts = Account.where(human_name: ["Prestashop Academy", "Ecocert", "tip-academy"])
     # except demos
-    alert_accounts.each do |account|
+    Account.find_each do |account|
+      next if account.demo?
       problematic_products = account.products.where(is_published: true, stripe_payment_mode: "test", acquisition_mode: ["payment", "subscription"])
       if problematic_products.present?
-        ProductsMailer.with(products: problematic_products, account: account).alert_product_published_in_test_mode.deliver_now
+        ProductsMailer.with(products: problematic_products, account: account).alert_products_published_in_test_mode.deliver_now
       end
+    end
+  end
+
+  task alert_products_with_archived_related_lms_objects: :environment do
+    Account.find_each do |account|
+      next if account.demo?
+      problematic_products = Alerts::FetchProductsAssociatedWithArchivedLmsObjectsService.call(account: account)
+      
+      next if problematic_products.blank?
+
+      ProductsMailer.with(problematic_products: problematic_products, account: account).alert_products_with_archived_related_lms_objects.deliver_now
     end
   end
 

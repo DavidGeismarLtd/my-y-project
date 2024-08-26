@@ -1318,6 +1318,9 @@ fr:
         content_html: "Suite à la modification de votre abonnement %{subscription_title} (diminution du nombre de places), vous devez désormais révoquer %{count} inscriptions actives. Merci de suivre ce <a href=\"%{link}\">lien</a> pour révoquer les inscriptions"
     yunoo_name: L'équipe Yunoo
     products:
+      alert_products_with_archived_related_lms_objects:
+        subject: Attention, vous avez des produits liés à des objets LMS archivés sur votre boutique Yunoo
+        content_html: Le produit <strong>%{product_slug}</strong> est lié à un objet LMS archivé. Les éléments archivés sont les suivants - %{archived_items}. Les inscriptions sur le LMS ne pourrons pas aboutir <a href="%{product_url}">Voir le produit</a>.
       alert_products_published_in_test_mode:
         subject: Attention, vous avez des produits publiés en mode "test" sur votre boutique Yunoo
         content_html: Le produit <strong>%{product_slug}</strong> est publié en mode test et ne peut donc pas encore être acheté. Si c'est une erreur, veuillez le passer en mode "live", pour pouvoir commencer à le vendre. <a href="%{product_url}">Voir le produit</a>
@@ -1332,6 +1335,10 @@ fr:
     thank_you: Merci et à très vite,
     invoice:
       subject: Votre facture pour votre formation avec %{account_name}
+    user_creation_failure:
+      subject: "Création de compte sur votre LMS pour %{customer_email} a échoué"
+      recap:
+        content_html: "<p>La création de compte sur votre LMS pour %{customer_email} a échoué pour la raison suivante : %{failure_reason}</p>"
     registration_failure:
       subject: "Inscription de %{customer_email} pour %{learning_item_title} a échoué"
       recap:
