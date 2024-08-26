@@ -383,15 +383,6 @@ class Account < ApplicationRecord
     global_config.canvas_api_access_token
   end
 
-  def canvas_instructure_oauth_path
-    lms_client.authorization_url(
-      Rails.application.routes.url_helpers.canvas_instructure_oauth_2_response_url(
-        host: full_domain,
-        port: Rails.env.development? ? 3000 : nil
-      ), nil
-    )
-  end
-
   def lms_credentials_present?
     case lms_type
     when 'moodle'
