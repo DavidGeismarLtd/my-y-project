@@ -486,13 +486,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_21_151555) do
     t.string "iban"
     t.string "bic"
     t.string "bank_account_name"
-    t.text "canvas_instructure_public_api_key_ciphertext"
-    t.text "canvas_instructure_private_api_key_ciphertext"
     t.string "canvas_instructure_base_url"
-    t.text "canvas_instructure_sso_secret_ciphertext"
-    t.text "canvas_instructure_refresh_token_ciphertext"
     t.string "default_canvas_instructure_account_id"
-    t.text "canvas_oauth_token_ciphertext"
     t.text "canvas_api_access_token_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin

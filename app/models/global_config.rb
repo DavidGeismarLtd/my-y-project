@@ -29,11 +29,6 @@
 #  billing_details_zip_code                      :string
 #  canvas_api_access_token_ciphertext            :text
 #  canvas_instructure_base_url                   :string
-#  canvas_instructure_private_api_key_ciphertext :text
-#  canvas_instructure_public_api_key_ciphertext  :text
-#  canvas_instructure_refresh_token_ciphertext   :text
-#  canvas_instructure_sso_secret_ciphertext      :text
-#  canvas_oauth_token_ciphertext                 :text
 #  email_recipient                               :string
 #  enable_search                                 :boolean          default(FALSE), not null
 #  enable_sign_ups                               :boolean          default(TRUE), not null
