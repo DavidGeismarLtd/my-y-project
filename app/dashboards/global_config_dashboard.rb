@@ -176,7 +176,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    canvas_oauth_token
     canvas_instructure_base_url
     canvas_api_access_token
     default_canvas_instructure_account_id
