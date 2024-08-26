@@ -25,6 +25,11 @@ module LearningManagementSystems
           user:,
           groups:
         )
+      when 'canvas_instructure'
+        ::LearningManagementSystems::CanvasInstructure::FindOrCreateUserService.call(
+          user:,
+          locale:
+        )
       end
     rescue *rescued_lms_api_errors => e
       send_user_creation_failure_email(e)
