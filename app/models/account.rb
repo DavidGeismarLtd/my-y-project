@@ -83,7 +83,8 @@ class Account < ApplicationRecord
     no_lms: 'no_lms',
     three_sixty_learning: 'three_sixty_learning',
     moodle: 'moodle',
-    rise_up: 'rise_up'
+    rise_up: 'rise_up',
+    canvas_instructure: 'canvas_instructure'
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
   # validates inclusion of lms_type
@@ -146,6 +147,10 @@ class Account < ApplicationRecord
                             dependent: :destroy
   has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
   has_many :moodle_groups, class_name: Moodle::Group.name, dependent: :destroy
+  has_many :canvas_instructure_courses, class_name: CanvasInstructure::Course.name, dependent: :destroy
+  has_many :canvas_instructure_modules, class_name: CanvasInstructure::Module.name, dependent: :destroy
+  has_many :canvas_instructure_sections, class_name: CanvasInstructure::Section.name,
+                                         dependent: :destroy
   # INSERT_NEW_LMS_MODEL
   has_many :arguments, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
@@ -171,9 +176,10 @@ class Account < ApplicationRecord
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
            :email_recipient, :support_phone_number, :support_email, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
+           :canvas_instructure_base_url, :canvas_instructure_public_api_key, :canvas_instructure_private_api_key,
            :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module, :enable_sign_ups, :show_enterprise_banner,
            :active_google_login, :active_facebook_login, :google_map_api_key, :bank_details,
-           :timezone, :human_timezone, :bic, :iban, :bank_account_name,
+           :timezone, :human_timezone, :bic, :iban, :bank_account_name, :canvas_api_access_token,
            to: :global_config
 
   after_save :reset_cache
@@ -373,6 +379,9 @@ class Account < ApplicationRecord
   end
 
   # INSERT_NEW_LMS_CREDENTIALS_METHOD
+  def canvas_instructure_credentials_present?
+    global_config.canvas_api_access_token
+  end
 
   def lms_credentials_present?
     case lms_type
@@ -382,6 +391,8 @@ class Account < ApplicationRecord
       three_sixty_credentials_present?
     when 'rise_up'
       rise_up_credentials_present?
+    when 'canvas_instructure'
+      canvas_instructure_credentials_present?
       # INSERT_NEW_LMS_CREDENTIALS
     end
   end
@@ -397,6 +408,8 @@ class Account < ApplicationRecord
       global_config.rise_up_sso_secret.present? &&
         global_config.rise_up_base_url.present?
       # INSERT_NEW_LMS_SSO_ACTIVE
+    when 'canvas_instructure'
+      global_config.canvas_instructure_base_url.present?
     end
   end
 

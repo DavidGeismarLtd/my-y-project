@@ -16,6 +16,7 @@ export default class extends Controller {
     "riseUpSessions",
     "threeSixtyLearningSessions",
     "threeSixtyLearningPathSessions",
+    "canvasInstructureSections",
     "learningItem",
     "priceTiers",
     "priceCentsCurrencies",
@@ -278,7 +279,11 @@ export default class extends Controller {
       } else if (this.hasRiseUpSessionsTarget) {
         this.riseUpSessionsTarget.classList.remove('hidden')
       }
-    } else {
+    } 
+    else if (this.canvasInstructureCourseCustomSelectionSessions()) {
+      this.canvasInstructureSectionsTarget.classList.remove('hidden')
+    }
+    else {
       if (this.lmsTypeValue == 'ThreeSixtyLearning') {
         this.threeSixtyLearningSessionsTarget.classList.add('hidden')
         this.threeSixtyLearningPathSessionsTarget.classList.add('hidden')
@@ -290,11 +295,19 @@ export default class extends Controller {
           this.riseUpSessionsTarget.classList.add('hidden')
         }
       }
+      debugger
+      if (this.lmsTypeValue == 'CanvasInstructure') {
+        this.canvasInstructureSectionsTarget.classList.add('hidden')
+      }
     }
   }
 
   riseUpTrainingCustomSelectionSessions(){
     return this.learningItemSelector.value.includes('RiseUp::Training') && this.sessionSelectionMode.value == 'custom'
+  }
+
+  canvasInstructureCourseCustomSelectionSessions(){
+    return this.learningItemSelector.value.includes('CanvasInstructure::Course') && this.sessionSelectionMode.value == 'custom'
   }
 
   threeSixtyLearningPathCustomSelectionSessions(){
@@ -316,7 +329,7 @@ export default class extends Controller {
 
   handleDisplayFieldsSessionSelectionMode(){
     let value = this.learningItemSelector.value
-    if (value.includes('ThreeSixtyLearning::Program') || value.includes('ThreeSixtyLearning::Path') || value.includes('RiseUp::Training')) {
+    if (value.includes('ThreeSixtyLearning::Program') || value.includes('ThreeSixtyLearning::Path') || value.includes('RiseUp::Training') || value.includes('CanvasInstructure::Course')) {
       this.sessionsSelectionModeTarget.classList.remove('hidden')
     } else {
       this.sessionSelectionMode.selectize.setValue("")

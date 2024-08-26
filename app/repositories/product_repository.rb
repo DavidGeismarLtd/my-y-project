@@ -22,6 +22,8 @@ module ProductRepository
         ::Product.rise_up_organization_products_published_in_current_locale
       when 'moodle'
         ::Product.moodle_organization_products_published_in_current_locale
+      when 'canvas_instructure'
+        ::Product.canvas_instructure_organization_products_published_in_current_locale
         # INSERT_ADDITIONAL_LMS_CASE_FOR_organization_products_published_in_current_locale
       end
     }
@@ -36,6 +38,8 @@ module ProductRepository
         rise_up_product_credit_count(organization)
       when 'moodle'
         moodle_product_credit_count(organization)
+      when 'canvas_instructure'
+        canvas_instructure_product_credit_count(organization)
         # INSERT_ADDITIONAL_LMS_CASE_FOR_product_credit_count
       end
     }

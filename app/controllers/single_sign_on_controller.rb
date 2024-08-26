@@ -19,6 +19,9 @@ class SingleSignOnController < ApplicationController
       current_tenant.rise_up_base_url
     when 'yunoo'
       yunoo_paths_path
+    # ADD NEW LMS HERE
+    when 'canvas_instructure'
+      current_tenant.canvas_instructure_base_url
     end
   end
 

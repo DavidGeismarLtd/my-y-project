@@ -64,7 +64,7 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
-
+  
   post 'swap-registration/:registration_id', to: 'registrations#swap', as: :swap_registration
   post 'registrations/:registration_id/statistics', to: 'registrations#statistics', as: :registration_statistics
   post '/reset-cart', to: 'carts#reset', as: :reset_cart

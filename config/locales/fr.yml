@@ -109,6 +109,7 @@ fr:
     three_sixty_learning: "360Learning"
     rise_up: "Riseup"
     yunoo: Yunoo
+    canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
@@ -1107,6 +1108,9 @@ fr:
       moodle/tenant:
         one: Entité
         other: Entités
+      canvas_instructure/course:
+        one: Cours
+        other: Cours
       organization:
         one: Organisation
         other: Organisations
@@ -1821,6 +1825,7 @@ fr:
           total_with_tax_and_discount: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
+      no_sso: Le suivi de votre formation se déroule sur notre espace e-learning. Veuillez vérifier vos emails pour accéder à votre formation.
       no_lms: Vous allez être recontacté rapidement par un membre de notre équipe qui vous donnera accès à votre formation
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance

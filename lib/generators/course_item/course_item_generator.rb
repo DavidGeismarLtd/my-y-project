@@ -12,10 +12,8 @@ module CourseItem
       generate_factory
       generate_model_spec
       add_belongs_to_association_to_course_model
-      add_course_content_class_to_learning_item_support
       generate_migration
       generate_concern
-      update_learning_item_support 
       generate_html_view
     end
 
@@ -48,32 +46,6 @@ module CourseItem
 
     def generate_concern
       template "concern.rb", "app/models/concerns/lms/#{@lms_name}/#{name.underscore}.rb"
-    end
-
-    def update_learning_item_support
-      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_PRELOAD_ASSOCIATION" do
-        <<-RUBY
-        when '#{@lms_name.classify}::#{options[:belongs_to].classify}'
-          { #{name.underscore.pluralize}: :string_translations }
-        RUBY
-      end    
-      
-      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_ASSOCIATION" do
-        <<-RUBY
-        when '#{@lms_name.classify}::#{options[:belongs_to].classify}'
-           #{name.underscore.pluralize}
-        RUBY
-      end
-      # Code for the above three steps
-    end
-
-    def add_course_content_class_to_learning_item_support
-      file = "app/models/concerns/learning_item_support.rb"
-      insert_into_file file, before: "# INSERT_NEW_COURSE_CONTENT_CLASS" do
-        <<-RUBY
-        '#{options[:belongs_to].classify}',
-        RUBY
-      end
     end
 
     def generate_html_view

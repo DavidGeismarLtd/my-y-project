@@ -27,7 +27,7 @@ module LmsIntegration
       skip_sso = options[:skip_sso]
       with_skill = options[:with_skill]
       with_category = options[:with_category]
-      modify_demo_account_creation_service
+      # modify_demo_account_creation_service
       add_new_lms_namespace
       create_auth_migration(skip_sso)
       modify_global_config_model(skip_sso)
@@ -47,7 +47,7 @@ module LmsIntegration
         insert_category_concern_into_category_model
       end
       create_lms_services_files
-      add_new_lms_to_individual_learner_find_or_create_user_service
+      # add_new_lms_to_individual_learner_find_or_create_user_service
       create_product_seed_service
     end
 

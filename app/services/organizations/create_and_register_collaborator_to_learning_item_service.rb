@@ -40,6 +40,11 @@ module Organizations
         LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
           user: collaborator
         )
+      when 'canvas_instructure'
+        LearningManagementSystems::CanvasInstructure::FindOrCreateUserService.call(
+          user: collaborator,
+          locale:
+        )
       when 'yunoo'
         LearningManagementSystems::Yunoo::InviteUserService.call(
           user: collaborator

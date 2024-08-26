@@ -21,7 +21,8 @@ module SingleSignOn
         SingleSignOn::RiseUp::BuildRedirectUrlService.call(user:, learning_item:)
       when 'yunoo'
         SingleSignOn::Yunoo::BuildRedirectUrlService.call(learning_item:)
-        # INSERT_NEW_LMS_TYPE
+      when 'canvas_instructure'
+        user.lms_data['destination']
       end
     end
   end

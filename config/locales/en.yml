@@ -111,6 +111,7 @@ en:
     moodle: Moodle
     three_sixty_learning: "360Learning"
     rise_up: RiseUp
+    canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
       message: You have already registered for this course. To access it click on 'Access the course'.
@@ -970,7 +971,10 @@ en:
         other: Rise Up Paths
       rise_up/session:
         one: Rise Up Session
-        other: Rise Up Sessions 
+        other: Rise Up Sessions
+      canvas_instructure/course:
+        one: Course
+        other: Courses
       courses_program:
         one: Course
         other: Course
@@ -1612,6 +1616,7 @@ en:
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Privacy policy
     thank_you:
+      no_sso: Please check your email to access your training on our training platform.
       no_lms: You will be contacted shortly by a member of our team who will give you access to your training
       about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
