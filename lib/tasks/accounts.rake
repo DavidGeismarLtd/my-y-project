@@ -1,5 +1,19 @@
 namespace :accounts do
-  desc 'add languages'
+  desc "Destroys previous account owner and creates a new one"
+  task :switch_account_owner, %i[account_name account_owner_email] => [:environment]  do |_task, args|
+    account = Account.find_by_name(args[:account_name])
+    account_owner_email = args[:account_owner_email]
+    account.account_owner.destroy
+    # invites a new account_owner
+    account_owner = AccountOwner.new(
+      email: account_owner_email,
+      account: account
+    )
+    account_owner.save(validate: false)
+
+    account.update!(account_owner_id: account_owner.id)
+    account.account_owner.invite!
+  end
 
   task :generate_slugs => [:environment] do
     RiseUp::Training.find_each do |training|
@@ -40,6 +54,7 @@ namespace :accounts do
     end
   end
 
+  desc 'Add Languags'
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     language_codes = args[:languages].split ' '
