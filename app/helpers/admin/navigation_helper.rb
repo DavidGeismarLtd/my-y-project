@@ -26,6 +26,8 @@ module Admin
         'background-color: #18575D; color: white;'
       when 'moodle'
         'background-color: #F27E22; color: #F5F5F5'
+      when 'canvas_instructure'
+        'background-color: #E62328; color: #FFFFFF'
       end
     end
 
