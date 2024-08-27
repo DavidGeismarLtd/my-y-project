@@ -113,7 +113,8 @@ class DemoAccountCreationService < AccountCreationService
       active_fundings_filter: true,
       active_languages_filter: true,
       active_skills_filter: true,
-      enable_search: true
+      enable_search: true,
+      email_notifications_activated: false
     )
     AccountsCurrency.create(
       currency: Currency.find_by(code: default_currency_code),

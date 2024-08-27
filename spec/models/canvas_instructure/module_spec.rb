@@ -23,10 +23,8 @@
 #
 # Foreign Keys
 #
-#  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (course_id => canvas_instructure_courses.id)
 #
-# spec/models/canvas_instructure/module_spec.rb
 require 'rails_helper'
 
 RSpec.describe CanvasInstructure::Module, type: :model, skip: 'skip' do

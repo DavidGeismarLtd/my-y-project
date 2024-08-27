@@ -18,11 +18,6 @@
 #  index_canvas_instructure_courses_on_account_id             (account_id)
 #  index_canvas_instructure_courses_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
-# Foreign Keys
-#
-#  fk_rails_...  (account_id => accounts.id)
-#
-# spec/models/canvas_instructure/course_spec.rb
 require 'rails_helper'
 
 RSpec.describe CanvasInstructure::Course, type: :model, skip: 'skip' do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_08_21_151555) do
+ActiveRecord::Schema[7.0].define(version: 2024_08_27_110948) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -486,9 +486,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_21_151555) do
     t.string "iban"
     t.string "bic"
     t.string "bank_account_name"
-    t.string "canvas_instructure_base_url"
-    t.string "default_canvas_instructure_account_id"
-    t.text "canvas_api_access_token_ciphertext"
+    t.boolean "email_notifications_activated", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1739,13 +1737,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_08_21_151555) do
   add_foreign_key "authors", "accounts"
   add_foreign_key "authors_authorables", "authors"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "canvas_instructure_courses", "accounts"
-  add_foreign_key "canvas_instructure_modules", "accounts"
   add_foreign_key "canvas_instructure_modules", "canvas_instructure_courses", column: "course_id"
-  add_foreign_key "canvas_instructure_products_sections", "accounts"
   add_foreign_key "canvas_instructure_products_sections", "canvas_instructure_sections", column: "section_id"
-  add_foreign_key "canvas_instructure_products_sections", "products"
-  add_foreign_key "canvas_instructure_sections", "accounts"
   add_foreign_key "canvas_instructure_sections", "canvas_instructure_courses", column: "course_id"
   add_foreign_key "catalogs", "accounts"
   add_foreign_key "categories", "accounts"

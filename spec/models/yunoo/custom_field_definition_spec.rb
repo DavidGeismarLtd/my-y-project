@@ -1,3 +1,17 @@
+# == Schema Information
+#
+# Table name: yunoo_custom_field_definitions
+#
+#  id          :bigint           not null, primary key
+#  entity_type :string           not null
+#  field_type  :string           not null
+#  name        :string           not null
+#  account_id  :bigint           not null
+#
+# Indexes
+#
+#  index_yunoo_custom_field_definitions_on_account_id  (account_id)
+#
 # spec/models/yunoo/custom_field_definition_spec.rb
 require 'rails_helper'
 

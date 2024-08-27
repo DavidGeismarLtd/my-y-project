@@ -4,65 +4,63 @@
 #
 # Table name: global_configs
 #
-#  id                                            :bigint           not null, primary key
-#  activate_authors_module                       :boolean          default(FALSE), not null
-#  active_checkout_types_filter                  :boolean          default(FALSE), not null
-#  active_facebook_login                         :boolean          default(FALSE), not null
-#  active_fundings_filter                        :boolean          default(FALSE), not null
-#  active_google_login                           :boolean          default(FALSE), not null
-#  active_languages_filter                       :boolean          default(FALSE), not null
-#  active_skills_filter                          :boolean          default(FALSE), not null
-#  backoffice_language                           :string           default("fr")
-#  bank_account_name                             :string
-#  bic                                           :string
-#  billing_details_city                          :string
-#  billing_details_company_name                  :string
-#  billing_details_company_number                :string
-#  billing_details_country                       :string
-#  billing_details_current_increment             :integer          default(0)
-#  billing_details_email                         :string
-#  billing_details_invoice_prefix                :string
-#  billing_details_line_1                        :string
-#  billing_details_line_2                        :string
-#  billing_details_send_invoice_after_checkout   :boolean          default(FALSE), not null
-#  billing_details_tax_number                    :string
-#  billing_details_zip_code                      :string
-#  canvas_api_access_token_ciphertext            :text
-#  canvas_instructure_base_url                   :string
-#  email_recipient                               :string
-#  enable_search                                 :boolean          default(FALSE), not null
-#  enable_sign_ups                               :boolean          default(TRUE), not null
-#  google_map_api_key_ciphertext                 :text
-#  iban                                          :string
-#  live_stripe_account_api_key_ciphertext        :text
-#  maintenance_mode                              :boolean          default(FALSE), not null
-#  moodle_api_key_ciphertext                     :text
-#  moodle_lms_base_url                           :string
-#  revocation_notice_period_in_days              :integer          default(5)
-#  rise_up_access_token_details                  :jsonb
-#  rise_up_base_url                              :string
-#  rise_up_private_api_key_ciphertext            :text
-#  rise_up_public_api_key_ciphertext             :text
-#  rise_up_sso_secret_ciphertext                 :text
-#  send_customer_confirmation_email              :boolean          default(FALSE), not null
-#  show_enterprise_banner                        :boolean          default(FALSE), not null
-#  show_filters_on_homepage                      :boolean          default(FALSE), not null
-#  stripe_account                                :jsonb            not null
-#  stripe_account_link                           :jsonb
-#  stripe_tax                                    :boolean          default(FALSE), not null
-#  subscription_grace_period_in_days             :integer          default(0)
-#  support_email                                 :string
-#  support_phone_number                          :string
-#  test_stripe_account_api_key_ciphertext        :text
-#  three_sixty_learning_api_key_ciphertext       :text
-#  three_sixty_learning_base_url                 :string
-#  three_sixty_learning_company_id_ciphertext    :text
-#  three_sixty_learning_sso_secret_ciphertext    :text
-#  timezone                                      :string           default("UTC"), not null
-#  account_id                                    :bigint           not null
-#  default_canvas_instructure_account_id         :string
-#  google_tag_manager_container_id               :string
-#  rise_up_partner_id                            :string
+#  id                                          :bigint           not null, primary key
+#  activate_authors_module                     :boolean          default(FALSE), not null
+#  active_checkout_types_filter                :boolean          default(FALSE), not null
+#  active_facebook_login                       :boolean          default(FALSE), not null
+#  active_fundings_filter                      :boolean          default(FALSE), not null
+#  active_google_login                         :boolean          default(FALSE), not null
+#  active_languages_filter                     :boolean          default(FALSE), not null
+#  active_skills_filter                        :boolean          default(FALSE), not null
+#  backoffice_language                         :string           default("fr")
+#  bank_account_name                           :string
+#  bic                                         :string
+#  billing_details_city                        :string
+#  billing_details_company_name                :string
+#  billing_details_company_number              :string
+#  billing_details_country                     :string
+#  billing_details_current_increment           :integer          default(0)
+#  billing_details_email                       :string
+#  billing_details_invoice_prefix              :string
+#  billing_details_line_1                      :string
+#  billing_details_line_2                      :string
+#  billing_details_send_invoice_after_checkout :boolean          default(FALSE), not null
+#  billing_details_tax_number                  :string
+#  billing_details_zip_code                    :string
+#  email_notifications_activated               :boolean          default(FALSE)
+#  email_recipient                             :string
+#  enable_search                               :boolean          default(FALSE), not null
+#  enable_sign_ups                             :boolean          default(TRUE), not null
+#  google_map_api_key_ciphertext               :text
+#  iban                                        :string
+#  live_stripe_account_api_key_ciphertext      :text
+#  maintenance_mode                            :boolean          default(FALSE), not null
+#  moodle_api_key_ciphertext                   :text
+#  moodle_lms_base_url                         :string
+#  revocation_notice_period_in_days            :integer          default(5)
+#  rise_up_access_token_details                :jsonb
+#  rise_up_base_url                            :string
+#  rise_up_private_api_key_ciphertext          :text
+#  rise_up_public_api_key_ciphertext           :text
+#  rise_up_sso_secret_ciphertext               :text
+#  send_customer_confirmation_email            :boolean          default(FALSE), not null
+#  show_enterprise_banner                      :boolean          default(FALSE), not null
+#  show_filters_on_homepage                    :boolean          default(FALSE), not null
+#  stripe_account                              :jsonb            not null
+#  stripe_account_link                         :jsonb
+#  stripe_tax                                  :boolean          default(FALSE), not null
+#  subscription_grace_period_in_days           :integer          default(0)
+#  support_email                               :string
+#  support_phone_number                        :string
+#  test_stripe_account_api_key_ciphertext      :text
+#  three_sixty_learning_api_key_ciphertext     :text
+#  three_sixty_learning_base_url               :string
+#  three_sixty_learning_company_id_ciphertext  :text
+#  three_sixty_learning_sso_secret_ciphertext  :text
+#  timezone                                    :string           default("UTC"), not null
+#  account_id                                  :bigint           not null
+#  google_tag_manager_container_id             :string
+#  rise_up_partner_id                          :string
 #
 # Indexes
 #

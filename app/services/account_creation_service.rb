@@ -110,7 +110,8 @@ class AccountCreationService < ApplicationService
       active_checkout_types_filter: true,
       active_fundings_filter: true,
       active_languages_filter: true,
-      active_skills_filter: true
+      active_skills_filter: true,
+      email_notifications_activated: true
     )
     unless @account.self_register
       create_default_language

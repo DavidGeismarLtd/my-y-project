@@ -25,7 +25,7 @@ namespace :products do
 
   task alert_products_with_archived_related_lms_objects: :environment do
     Account.find_each do |account|
-      next if account.demo?
+      next if !account.email_notifications_activated
       problematic_products = Alerts::FetchProductsAssociatedWithArchivedLmsObjectsService.call(account: account)
       
       next if problematic_products.blank?
