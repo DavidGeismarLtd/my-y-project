@@ -26,7 +26,13 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item: Field::Polymorphic.with_options(
       export: false,
       classes: [
-
+        ThreeSixtyLearning::Group,
+        ThreeSixtyLearning::Program,
+        ThreeSixtyLearning::Path,
+        RiseUp::Training,
+        RiseUp::TrainingPath,
+        Moodle::Group,
+        Moodle::Course,
         CanvasInstructure::Course
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
