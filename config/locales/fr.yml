@@ -1785,6 +1785,7 @@ fr:
         actions:
           create_invoice: "Créer une facture"
       show:
+        access_trainings: Accéder à vos formations
         pay_invoice_now: Vous pouvez payer votre facture maintenant en cliquant sur le bouton ci-dessous
         download_invoice: Télécharger la facture
         or: OU

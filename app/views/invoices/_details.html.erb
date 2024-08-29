@@ -35,13 +35,16 @@
     <!-- Provide a download button -->
   </div>
   <% if invoice.status_paid? %>
-    <div>
-      <p>
-        <%= I18n.t("views.invoices.show.invoice_paid") %>
-      </p>
-      <p>
-        <%= I18n.t("views.invoices.show.access_training_platform") %>
-      </p>
+    <div class="flex flex-col items-center mt-4 p-3 space-y-8">
+      <%= link_to(
+            I18n.t('views.invoices.show.access_trainings'),
+            pedagogical_space_path,
+            data: {
+              confirm: I18n.t("views.products.show.access_course.confirm_redirection")
+            },
+            class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
+            target: '_blank'
+        ) %>
     </div>
   <% else %>
     <% if invoice.account.invoicing_service_stripe? %>
