@@ -13,6 +13,7 @@ module LearningManagementSystems
           learning_client.host = global_config.canvas_instructure_base_url
           learning_client.token_storage = global_config
           learning_client.api_access_token = global_config.canvas_api_access_token
+          learning_client.account_id = global_config.default_canvas_instructure_account_id.blank? ? 1 : global_config.default_canvas_instructure_account_id
         end.init!
       end
     end

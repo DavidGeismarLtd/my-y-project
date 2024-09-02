@@ -31,7 +31,6 @@ module LearningManagementSystems
 
         def synchronize!
           absent_from_lms_scope.update_all(lifecycle: 'archived')
-
           all_remote_data.map(
             &method(:upsert_resource)
           )
@@ -49,7 +48,7 @@ module LearningManagementSystems
         end
 
         def retrieve_from_canvas_instructure_method
-          "retrieve_#{plural_resource_name}".gsub('_canvas_instructure', '')
+          "retrieve_active_#{plural_resource_name}".gsub('_canvas_instructure', '')
         end
 
         def absent_from_lms_scope
