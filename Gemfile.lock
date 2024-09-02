@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/DavidGeismarLtd/canvas-instructure.git
-  revision: 353c8dfb67c1b3310ca3467a99efa2601729a0a1
+  revision: ff0bce1b9d2da6fe2c03e126da7034b53338503e
   branch: master
   specs:
     canvas_instructure (0.1.0)
