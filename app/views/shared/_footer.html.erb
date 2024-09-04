@@ -12,9 +12,9 @@
         <div class="font-light text-md md:text-lg text-color-gradient-bg" <%= data_editables @global_editables['footer_catch_phrase']  %>><%= sanitize @global_editables['footer_catch_phrase'].value %></div>
       </div>
       <div class="z-30 col-span-1  lg:col-span-4 text-center space-x-4">
-        <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'block lg:inline underline text-color-gradient-bg mb-6', data: { turbo: false } %>
-        <%= link_to I18n.t('views.terms_and_conditions'), terms_path, class: 'block lg:inline underline text-color-gradient-bg mb-6', data: { turbo: false }  %>
-        <%= link_to I18n.t('views.privacy_policy'), privacy_policy_path, class: 'block lg:inline underline text-color-gradient-bg mb-6', data: { turbo: false }  %>
+        <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'block lg:inline underline text-color-gradient-bg mb-6' %>
+        <%= link_to I18n.t('views.terms_and_conditions'), terms_path, class: 'block lg:inline underline text-color-gradient-bg mb-6' %>
+        <%= link_to I18n.t('views.privacy_policy'), privacy_policy_path, class: 'block lg:inline underline text-color-gradient-bg mb-6' %>
       </div>
     </div>
   </div>

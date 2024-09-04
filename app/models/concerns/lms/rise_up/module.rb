@@ -31,7 +31,7 @@ module Lms
         def rise_up_translatable_attributes(lms_module, account)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
             hash["yunoo_title_#{language_code}"] = lms_module.title
-            hash["description_#{language_code}"] = lms_module.description
+            hash["description_#{language_code}"] = Nokogiri::HTML(lms_module.description).text
           end
         end
       end
