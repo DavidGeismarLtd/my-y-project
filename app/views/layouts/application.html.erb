@@ -77,7 +77,7 @@
         </div>
       <% end %>
     <% end %>
-    <% if current_user.admin? %>
+    <% if current_user&.admin? %>
       <script>
         document.addEventListener("turbo:load", function() {
           document.querySelectorAll('a').forEach(function(link) {
