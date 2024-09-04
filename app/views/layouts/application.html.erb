@@ -77,6 +77,15 @@
         </div>
       <% end %>
     <% end %>
+    <% if current_user.admin? %>
+      <script>
+        document.addEventListener("turbo:load", function() {
+          document.querySelectorAll('a').forEach(function(link) {
+            link.setAttribute('data-turbo', 'false');
+          });
+        });
+      </script>
+    <% end %>
     <%# render "shared/zendesk_script" %>
   </body>
 </html>
