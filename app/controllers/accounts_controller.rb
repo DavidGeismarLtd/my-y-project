@@ -2,21 +2,23 @@ require 'httparty'
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
-  before_action :authenticate_request, only: [:create_demo_account]
+  before_action :authenticate_request, only: %i[create_demo_account create_rise_up_account]
   skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
-                                                              only: %i[validate_email validate_subdomain create_demo_account create]
+                                                              only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account]
   skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
-                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+                                                         only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account]
   skip_before_action :authenticate_user!, raise: false
-  skip_before_action :set_locale, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_locale,
+                     only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
   skip_before_action :set_global_editables, raise: false,
-                                            only: %i[validate_email validate_subdomain create_demo_account create]
+                                            only: %i[validate_email validate_subdomain create_rise_up_account create_demo_account create]
   skip_before_action :set_datalayer_actions, raise: false
   skip_before_action :set_currency, raise: false
   skip_before_action :verify_authenticity_token, raise: false
-  skip_before_action :set_locale, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_locale, raise: false,
+                                  only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
   skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false,
-                                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+                                                                         only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
   # skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
   skip_before_action :reset_direct_checkout_session, raise: false
 
@@ -32,6 +34,66 @@ class AccountsController < ApplicationController
   def validate_subdomain
     subdomain_taken = Account.unscoped.exists?(subdomain: params[:account][:subdomain])
     render json: { isValid: !subdomain_taken }
+  end
+
+  # partner ID
+
+  def create_rise_up_account
+    ActsAsTenant.without_tenant do
+      DemoAccountMailer.with(request_body: request.body.read).new_rise_up_demo_account_attempt_creation.deliver_later
+
+      subdomain = params['yunoo_subdomain'].downcase
+      existing_account = Account.find_by(subdomain:, domain: ENV.fetch('APP_DOMAIN'))
+      # decode rise_up_base_url rise_up_private_api_key rise_up_public_api_key rise_up_sso_secret
+      # with ENV.fetch('RISE_UP_ENCRYPTION_KEY')
+
+      rise_up_base_url = params['rise_up_base_url']
+      rise_up_private_api_key = params['rise_up_private_api_key']
+      rise_up_public_api_key = params['rise_up_public_api_key']
+      rise_up_sso_secret = params['rise_up_sso_secret']
+
+      #  check if the domain exists before launching the account creation
+      account = if existing_account.present?
+                  existing_account
+                else
+                  AccountCreationService.call(
+                    subdomain:,
+                    account_owner_email: params['account_owner_email'],
+                    default_language_code: determine_default_language_code,
+                    default_currency_code: determine_default_currency,
+                    with_lms_sync: true,
+                    lms_type: 'rise_up',
+                    with_maglev: false,
+                    enterprise_features: false,
+                    with_stripe_sync: false,
+                    logo_url: params['logo_url'] || nil,
+                    rise_up_base_url: params['rise_up_base_url'],
+                    rise_up_private_api_key:,
+                    rise_up_public_api_key:,
+                    rise_up_sso_secret:,
+                    rise_up_session_mode: params['rise_up_session_mode'] || 'session_group',
+                    extra_language_codes: params['extra_language_codes'] || [],
+                    extra_currency_codes: params['extra_currency_codes'] || []
+                  )
+                end
+
+      if account.persisted?
+        # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
+        # perform an patch call to this endpoint to update the campaign with the new email
+        # and the new first name
+        if params['campaignId'].present? && params['email'].present?
+          update_lead_with_yunoo_demo_account_url_on_lemlist(
+            params['campaignId'],
+            params['email'],
+            account.full_domain_with_protocol
+          )
+        end
+
+        render json: { status: 'success', message: 'Demo account created' }, status: :ok
+      else
+        render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+      end
+    end
   end
 
   def create_demo_account
@@ -188,6 +250,16 @@ class AccountsController < ApplicationController
   def thank_you; end
 
   private
+
+  def decrypt_data(encrypted_data, iv, tag, secret)
+    decipher = OpenSSL::Cipher.new('aes-256-gcm')
+    decipher.decrypt
+    decipher.iv = Base64.decode64(iv)
+    decipher.key = secret
+    decipher.auth_tag = Base64.decode64(tag)
+
+    decipher.update(Base64.decode64(encrypted_data)) + decipher.final
+  end
 
   def render_registration_form
     @hide_footer = true
