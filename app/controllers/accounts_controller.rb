@@ -2,23 +2,25 @@ require 'httparty'
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
-  before_action :authenticate_request, only: %i[create_demo_account create_rise_up_account]
+  before_action :authenticate_request,
+                only: %i[create_demo_account create_rise_up_account create_rise_up_account_test_payload]
   skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
-                                                              only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account]
+                                                              only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account create_rise_up_account_test_payload]
   skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
-                                                         only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account]
+                                                         only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account create_rise_up_account_test_payload]
   skip_before_action :authenticate_user!, raise: false
   skip_before_action :set_locale,
-                     only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
+                     only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account
+                              create_rise_up_account_test_payload create]
   skip_before_action :set_global_editables, raise: false,
-                                            only: %i[validate_email validate_subdomain create_rise_up_account create_demo_account create]
+                                            only: %i[validate_email validate_subdomain create_rise_up_account create_rise_up_account_test_payload create_demo_account create]
   skip_before_action :set_datalayer_actions, raise: false
   skip_before_action :set_currency, raise: false
   skip_before_action :verify_authenticity_token, raise: false
   skip_before_action :set_locale, raise: false,
-                                  only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
+                                  only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create_rise_up_account_test_payload create]
   skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false,
-                                                                         only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
+                                                                         only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create_rise_up_account_test_payload create]
   # skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
   skip_before_action :reset_direct_checkout_session, raise: false
 
@@ -34,6 +36,11 @@ class AccountsController < ApplicationController
   def validate_subdomain
     subdomain_taken = Account.unscoped.exists?(subdomain: params[:account][:subdomain])
     render json: { isValid: !subdomain_taken }
+  end
+
+  def create_rise_up_account_test_payload
+    result = RiseUp::CreateAccountTestPayloadService.call(params[:style_type])
+    render json: result, status: :ok
   end
 
   # partner ID
