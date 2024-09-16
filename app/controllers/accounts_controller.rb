@@ -39,7 +39,7 @@ class AccountsController < ApplicationController
   end
 
   def create_rise_up_account_test_payload
-    result = RiseUp::CreateAccountTestPayloadService.call(params[:style_type])
+    result = RiseUp::CreateAccountTestPayloadService.call(style_type: params[:style_type], email: params[:email])
     render json: result, status: :ok
   end
 

@@ -4,10 +4,11 @@ require 'json'
 
 module RiseUp
   class CreateAccountTestPayloadService < ApplicationService
-    attr_accessor :style_type
+    attr_accessor :style_type, :email
 
-    def initialize(style_type = nil)
+    def initialize(style_type: nil, email: nil)
       self.style_type = style_type
+      self.email = email
     end
 
     def call
@@ -15,7 +16,7 @@ module RiseUp
 
       # Generate random subdomain and email
       random_subdomain = "test_#{SecureRandom.hex(4)}"
-      random_email = "user_#{SecureRandom.hex(4)}@example.com"
+      random_email = email || "user_#{SecureRandom.hex(4)}@example.com"
 
       # Simulated parameters for encryption
       params = {

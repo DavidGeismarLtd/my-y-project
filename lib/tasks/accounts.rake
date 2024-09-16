@@ -1,8 +1,9 @@
 namespace :accounts do
   desc "create riseup test data"
-  task :create_riseup_test_data, %i[style_type] => [:environment] do |_task, args|
+  task :create_riseup_test_data, %i[style_type email] => [:environment] do |_task, args|
     style_type = args[:style_type] || nil
-    puts RiseUp::CreateAccountTestPayloadService.call(style_type)
+    email = args[:email] || nil
+    puts RiseUp::CreateAccountTestPayloadService.call(style_type: style_type, email: email)
   end
 
   desc "Destroys previous account owner and creates a new one"
