@@ -68,10 +68,10 @@ module RiseUp
       colors = Array.new(10) { format('#%06x', SecureRandom.random_number(0xffffff)) }
 
       if style_type == 'logo'
-        { logo: random_logo_url }
+        { logo_url: random_logo_url }
       else
         {
-          logo: random_logo_url,
+          logo_url: random_logo_url,
           background_gradient_end: colors.sample,
           background_gradient_start: colors.sample,
           base_text_color: colors.sample,

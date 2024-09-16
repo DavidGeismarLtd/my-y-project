@@ -19,7 +19,7 @@ module RiseUp
       account = create_new_account(decrypted_params)
 
       if account.persisted?
-        { status: 'success', message: 'Demo account created' }
+        { status: 'success', message: 'Demo account created', decrypted_params: }
       else
         { status: 'error', message: 'Failed to create account' }
       end
