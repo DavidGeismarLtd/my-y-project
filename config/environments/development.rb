@@ -72,6 +72,13 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "test_878d7ad4.lvh.me"
+  config.hosts << "test_0befa1c7.lvh.me"
+  config.hosts << "test_fa54d7b2.lvh.me"
+  config.hosts << "test_8ef6c0a2.lvh.me"
+  config.hosts << "test_ae1a3b8a.lvh.me"
+  config.hosts << "test_subdomain.lvh.me"
+  config.hosts << "test_subdomain.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-eur-nomaglev-with-stripe-no-enterprise.lvh.me"
   config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
@@ -348,6 +355,12 @@ Rails.application.configure do
   config.hosts << "classic.lvh.me"
   config.hosts << "yallah.lvh.me:3000"
   config.hosts << "360l-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000"
+  config.hosts << "test_ae1a3b8a.lvh.me:3000"
+  config.hosts << "test_fa54d7b2.lvh.me:3000"
+  config.hosts << "test_878d7ad4.lvh.me:3000"
+
+
+
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

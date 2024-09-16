@@ -625,4 +625,7 @@ tool_tenant_allocate_users
 core_competency_list_course_competencies
 
 
+# chromedriver
+
+brew install --cask chromedriver # Mac
 

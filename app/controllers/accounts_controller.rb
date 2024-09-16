@@ -2,21 +2,23 @@ require 'httparty'
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
-  before_action :authenticate_request, only: [:create_demo_account]
+  before_action :authenticate_request, only: %i[create_demo_account create_rise_up_account]
   skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
-                                                              only: %i[validate_email validate_subdomain create_demo_account create]
+                                                              only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account]
   skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
-                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+                                                         only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account]
   skip_before_action :authenticate_user!, raise: false
-  skip_before_action :set_locale, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_locale,
+                     only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
   skip_before_action :set_global_editables, raise: false,
-                                            only: %i[validate_email validate_subdomain create_demo_account create]
+                                            only: %i[validate_email validate_subdomain create_rise_up_account create_demo_account create]
   skip_before_action :set_datalayer_actions, raise: false
   skip_before_action :set_currency, raise: false
   skip_before_action :verify_authenticity_token, raise: false
-  skip_before_action :set_locale, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
+  skip_before_action :set_locale, raise: false,
+                                  only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
   skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false,
-                                                                         only: %i[validate_email validate_subdomain create_demo_account create]
+                                                                         only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create]
   # skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
   skip_before_action :reset_direct_checkout_session, raise: false
 
@@ -32,6 +34,23 @@ class AccountsController < ApplicationController
   def validate_subdomain
     subdomain_taken = Account.unscoped.exists?(subdomain: params[:account][:subdomain])
     render json: { isValid: !subdomain_taken }
+  end
+
+  # partner ID
+
+  def create_rise_up_account
+    ActsAsTenant.without_tenant do
+      # DemoAccountMailer.with(request_body: request.body.read).new_rise_up_demo_account_attempt_creation.deliver_later
+
+      result = RiseUp::CreateAccountFromLmsService.call(params)
+
+      if result[:status] == 'success'
+        render json: { status: result[:status], message: result[:message] }, status: :ok
+      else
+        render json: { status: result[:status], message: result[:message], error: result[:error] },
+               status: :unprocessable_entity
+      end
+    end
   end
 
   def create_demo_account
@@ -188,6 +207,27 @@ class AccountsController < ApplicationController
   def thank_you; end
 
   private
+
+  # Fetch and decrypt parameters from the request
+  def fetch_and_decrypt_params(params)
+    encrypted_data = params['encrypted_data']
+    iv = params['iv']
+    tag = params['tag']
+    shared_secret = ENV.fetch('RISE_UP_ENCRYPTION_KEY')
+
+    decrypted_data = decrypt_data(encrypted_data, iv, tag, shared_secret)
+    JSON.parse(decrypted_data)
+  end
+
+  def decrypt_data(encrypted_data, iv, tag, secret)
+    decipher = OpenSSL::Cipher.new('aes-256-gcm')
+    decipher.decrypt
+    decipher.iv = Base64.decode64(iv)
+    decipher.key = secret
+    decipher.auth_tag = Base64.decode64(tag)
+
+    decipher.update(Base64.decode64(encrypted_data)) + decipher.final
+  end
 
   def render_registration_form
     @hide_footer = true

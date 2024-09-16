@@ -326,6 +326,8 @@ presets:
       - type: 'footer_01'
         settings: &shared_footer_settings
           catch_phrase: "{{ legacy_pages.all.footer_catch_phrase }}"
+          gradient_start: "{{ legacy_app_style.background_gradient_start }}"
+          gradient_end: "{{ legacy_app_style.background_gradient_end }}"
           logo: "{{ assets.footer_logo }}"
         blocks: &shared_footer_blocks
 
