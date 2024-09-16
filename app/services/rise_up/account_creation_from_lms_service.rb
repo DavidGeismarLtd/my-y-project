@@ -136,6 +136,7 @@ module RiseUp
       {
         background_gradient_end:,
         background_gradient_start:,
+        text_color_on_gradient:,
         base_text_color:,
         btn_primary_background_color:,
         btn_primary_text_color:,
@@ -144,11 +145,10 @@ module RiseUp
         btn_tertiary_background_color:,
         btn_tertiary_text_color:,
         callback_modal_background:,
-        # font_css_rule: font_css_rule,
-        # font_href: font_href,
         tag_background_color:,
         tag_text_color:,
-        text_color_on_gradient:
+        font_css_rule:,
+        font_href:
       }
     end
 
