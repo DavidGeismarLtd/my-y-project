@@ -25,6 +25,7 @@ class AccountCreationService < ApplicationService
     extra_currency_codes: [],
     with_stripe_account: true,
     theme: nil,
+    with_lms_sync: false,
     rise_up_session_mode: 'session_group'
   )
     @account = account # Set the provided account

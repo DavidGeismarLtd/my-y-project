@@ -40,58 +40,15 @@ class AccountsController < ApplicationController
 
   def create_rise_up_account
     ActsAsTenant.without_tenant do
-      DemoAccountMailer.with(request_body: request.body.read).new_rise_up_demo_account_attempt_creation.deliver_later
+      # DemoAccountMailer.with(request_body: request.body.read).new_rise_up_demo_account_attempt_creation.deliver_later
 
-      subdomain = params['yunoo_subdomain'].downcase
-      existing_account = Account.find_by(subdomain:, domain: ENV.fetch('APP_DOMAIN'))
-      # decode rise_up_base_url rise_up_private_api_key rise_up_public_api_key rise_up_sso_secret
-      # with ENV.fetch('RISE_UP_ENCRYPTION_KEY')
+      result = RiseUp::CreateAccountFromLmsService.call(params)
 
-      rise_up_base_url = params['rise_up_base_url']
-      rise_up_private_api_key = params['rise_up_private_api_key']
-      rise_up_public_api_key = params['rise_up_public_api_key']
-      rise_up_sso_secret = params['rise_up_sso_secret']
-
-      #  check if the domain exists before launching the account creation
-      account = if existing_account.present?
-                  existing_account
-                else
-                  AccountCreationService.call(
-                    subdomain:,
-                    account_owner_email: params['account_owner_email'],
-                    default_language_code: determine_default_language_code,
-                    default_currency_code: determine_default_currency,
-                    with_lms_sync: true,
-                    lms_type: 'rise_up',
-                    with_maglev: false,
-                    enterprise_features: false,
-                    with_stripe_sync: false,
-                    logo_url: params['logo_url'] || nil,
-                    rise_up_base_url: params['rise_up_base_url'],
-                    rise_up_private_api_key:,
-                    rise_up_public_api_key:,
-                    rise_up_sso_secret:,
-                    rise_up_session_mode: params['rise_up_session_mode'] || 'session_group',
-                    extra_language_codes: params['extra_language_codes'] || [],
-                    extra_currency_codes: params['extra_currency_codes'] || []
-                  )
-                end
-
-      if account.persisted?
-        # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
-        # perform an patch call to this endpoint to update the campaign with the new email
-        # and the new first name
-        if params['campaignId'].present? && params['email'].present?
-          update_lead_with_yunoo_demo_account_url_on_lemlist(
-            params['campaignId'],
-            params['email'],
-            account.full_domain_with_protocol
-          )
-        end
-
-        render json: { status: 'success', message: 'Demo account created' }, status: :ok
+      if result[:status] == 'success'
+        render json: { status: result[:status], message: result[:message] }, status: :ok
       else
-        render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
+        render json: { status: result[:status], message: result[:message], error: result[:error] },
+               status: :unprocessable_entity
       end
     end
   end
@@ -250,6 +207,17 @@ class AccountsController < ApplicationController
   def thank_you; end
 
   private
+
+  # Fetch and decrypt parameters from the request
+  def fetch_and_decrypt_params(params)
+    encrypted_data = params['encrypted_data']
+    iv = params['iv']
+    tag = params['tag']
+    shared_secret = ENV.fetch('RISE_UP_ENCRYPTION_KEY')
+
+    decrypted_data = decrypt_data(encrypted_data, iv, tag, shared_secret)
+    JSON.parse(decrypted_data)
+  end
 
   def decrypt_data(encrypted_data, iv, tag, secret)
     decipher = OpenSSL::Cipher.new('aes-256-gcm')

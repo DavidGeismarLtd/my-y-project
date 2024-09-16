@@ -20,6 +20,7 @@ Rails.application.routes.draw do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+      post 'create-riseup-account', to: 'accounts#create_rise_up_account'
       post 'create-demo-account', to: 'accounts#create_demo_account'
       get '/', to: 'accounts#new', as: :yunoo_root
       get 'accounts/building/confirm', to: 'accounts/build#confirm_account_creation', as: :confirm_account_creation
