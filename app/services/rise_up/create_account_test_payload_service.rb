@@ -15,7 +15,7 @@ module RiseUp
       app_styles = generate_random_app_styles(style_type)
 
       # Generate random subdomain and email
-      random_subdomain = "test_#{SecureRandom.hex(4)}"
+      random_subdomain = "test#{SecureRandom.hex(4)}"
       random_email = email || "user_#{SecureRandom.hex(4)}@example.com"
 
       # Simulated parameters for encryption
