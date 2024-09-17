@@ -64,7 +64,12 @@ module RiseUp
     end
 
     def generate_random_app_styles(style_type)
-      random_logo_url = "https://picsum.photos/seed/#{SecureRandom.hex(8)}/200/200"
+      # Generate random background and font colors
+      background_color = format('%06x', SecureRandom.random_number(0xffffff))
+      font_color = format('%06x', SecureRandom.random_number(0xffffff))
+
+      # Use the generated colors in the placeholder URL
+      random_logo_url = "https://placehold.jp/#{background_color}/#{font_color}/150x100.png"
 
       colors = Array.new(10) { format('#%06x', SecureRandom.random_number(0xffffff)) }
 
