@@ -4,35 +4,36 @@ require 'json'
 
 module RiseUp
   class CreateAccountTestPayloadService < ApplicationService
-    attr_accessor :style_type, :email
+    attr_accessor :params
 
-    def initialize(style_type: nil, email: nil)
-      self.style_type = style_type
-      self.email = email
+    def initialize(params: {})
+      self.params = params
     end
 
     def call
-      app_styles = generate_random_app_styles(style_type)
+      app_styles = generate_random_app_styles
 
       # Generate random subdomain and email
-      random_subdomain = "test#{SecureRandom.hex(4)}"
-      random_email = email || "user_#{SecureRandom.hex(4)}@example.com"
+      subdomain = params[:subdomain] || "test#{SecureRandom.hex(4)}"
+      email = params[:email] || "user_#{SecureRandom.hex(4)}@example.com"
 
       # Simulated parameters for encryption
-      params = {
-        yunoo_subdomain: random_subdomain,
-        account_owner_email: random_email,
-        rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
-        rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
-        rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
-        rise_up_sso_secret: ENV.fetch('DEMO_RISE_UP_SSO_SECRET', nil),
-        rise_up_session_mode: 'session_group',
-        extra_language_codes: %w[en fr],
-        extra_currency_codes: %w[USD EUR]
+      new_params = {
+        yunoo_subdomain: subdomain,
+        account_owner_email: email,
+        default_language_code: params[:default_language_code] || 'fr',
+        default_currency_code: params[:default_currency_code] || 'EUR',
+        rise_up_base_url: params[:rise_up_base_url] || ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
+        rise_up_private_api_key: params[:rise_up_private_api_key] || ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
+        rise_up_public_api_key: params[:rise_up_public_api_key] || ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
+        rise_up_sso_secret: params[:rise_up_sso_secret] || ENV.fetch('DEMO_RISE_UP_SSO_SECRET', nil),
+        rise_up_session_mode: params[:rise_up_session_mode] || 'session_group',
+        extra_language_codes: params[:extra_language_codes] || %w[en],
+        extra_currency_codes: params[:extra_currency_codes] || %w[USD]
       }.merge(app_styles).to_json
 
       # Encrypt the payload
-      encrypted_payload = encrypt_data(params, ENV.fetch('RISE_UP_ENCRYPTION_KEY', nil))
+      encrypted_payload = encrypt_data(new_params, ENV.fetch('RISE_UP_ENCRYPTION_KEY', nil))
 
       # Prepare the final payload to send via Postman
       postman_payload = {
@@ -63,34 +64,34 @@ module RiseUp
       }
     end
 
-    def generate_random_app_styles(style_type)
+    def generate_random_app_styles
       # Generate random background and font colors
       background_color = format('%06x', SecureRandom.random_number(0xffffff))
       font_color = format('%06x', SecureRandom.random_number(0xffffff))
 
       # Use the generated colors in the placeholder URL
-      random_logo_url = "https://placehold.jp/#{background_color}/#{font_color}/150x100.png"
+      logo_url = params[:logo_url] || "https://placehold.jp/#{background_color}/#{font_color}/150x100.png"
 
       colors = Array.new(10) { format('#%06x', SecureRandom.random_number(0xffffff)) }
 
-      if style_type == 'logo'
-        { logo_url: random_logo_url }
+      if params[:style_generation] == 'from_logo'
+        { logo_url: }
       else
         {
-          logo_url: random_logo_url,
-          background_gradient_end: colors.sample,
-          background_gradient_start: colors.sample,
-          base_text_color: colors.sample,
-          btn_primary_background_color: colors.sample,
-          btn_primary_text_color: colors.sample,
-          btn_secondary_background_color: colors.sample,
-          btn_secondary_text_color: colors.sample,
-          btn_tertiary_background_color: colors.sample,
-          btn_tertiary_text_color: colors.sample,
-          callback_modal_background: colors.sample,
-          tag_background_color: colors.sample,
-          tag_text_color: colors.sample,
-          text_color_on_gradient: colors.sample
+          logo_url:,
+          background_gradient_end: params[:background_gradient_end] || colors.sample,
+          background_gradient_start: params[:background_gradient_start] || colors.sample,
+          base_text_color: params[:base_text_color] || colors.sample,
+          btn_primary_background_color: params[:btn_primary_background_color] || colors.sample,
+          btn_primary_text_color: params[:btn_primary_text_color] || colors.sample,
+          btn_secondary_background_color: params[:btn_secondary_background_color] || colors.sample,
+          btn_secondary_text_color: params[:btn_secondary_text_color] || colors.sample,
+          btn_tertiary_background_color: params[:btn_tertiary_background_color] || colors.sample,
+          btn_tertiary_text_color: params[:btn_tertiary_text_color] || colors.sample,
+          callback_modal_background: params[:callback_modal_background] || colors.sample,
+          tag_background_color: params[:tag_background_color] || colors.sample,
+          tag_text_color: params[:tag_text_color] || colors.sample,
+          text_color_on_gradient: params[:text_color_on_gradient] || colors.sample
         }
       end
     end

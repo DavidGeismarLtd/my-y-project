@@ -39,7 +39,9 @@ class AccountsController < ApplicationController
   end
 
   def create_rise_up_account_test_payload
-    result = RiseUp::CreateAccountTestPayloadService.call(style_type: params[:style_type], email: params[:email])
+    result = RiseUp::CreateAccountTestPayloadService.call(
+      params: create_rise_up_account_test_payload_params
+    )
     render json: result, status: :ok
   end
 
@@ -215,6 +217,40 @@ class AccountsController < ApplicationController
   def thank_you; end
 
   private
+
+  def create_rise_up_account_test_payload_params
+    params.permit(
+      :email,
+      :style_generation,
+      :yunoo_subdomain,
+      :account_owner_email,
+      :rise_up_base_url,
+      :rise_up_private_api_key,
+      :rise_up_public_api_key,
+      :rise_up_sso_secret,
+      :rise_up_session_mode,
+      :logo_url,
+      :background_gradient_end,
+      :background_gradient_start,
+      :base_text_color,
+      :btn_primary_background_color,
+      :btn_primary_text_color,
+      :btn_secondary_background_color,
+      :btn_secondary_text_color,
+      :btn_tertiary_background_color,
+      :btn_tertiary_text_color,
+      :callback_modal_background,
+      :font_css_rule,
+      :font_href,
+      :tag_background_color,
+      :tag_text_color,
+      :text_color_on_gradient,
+      :default_language_code,
+      :default_currency_code,
+      extra_language_codes: [],
+      extra_currency_codes: []
+    )
+  end
 
   # Fetch and decrypt parameters from the request
   def fetch_and_decrypt_params(params)
