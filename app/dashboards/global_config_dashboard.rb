@@ -77,8 +77,24 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_enterprise_banner: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
     ),
-    test_stripe_account_api_key: Field::Password,
-    live_stripe_account_api_key: Field::Password,
+    test_stripe_account_api_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
+    ),
+    live_stripe_account_api_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
+    ),
+    test_paystack_private_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    test_paystack_public_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    live_paystack_private_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    live_paystack_public_key: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
     google_map_api_key: Field::Password,
     default_currency_code: Field::String,
     default_language_code: Field::String,

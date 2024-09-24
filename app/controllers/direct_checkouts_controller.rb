@@ -28,7 +28,7 @@ class DirectCheckoutsController < ApplicationController
 
       return subscribe_user_to_free_product_and_redirect_to_thank_you_page if current_product.acquisition_mode_free?
 
-      update_session_and_redirect_to_stripe_checkout
+      update_session_and_redirect_to_payment_processor_checkout
     end
   end
 
@@ -44,9 +44,9 @@ class DirectCheckoutsController < ApplicationController
       current_learning_item.is_a?(RiseUp::SessionGroup)
   end
 
-  def update_session_and_redirect_to_stripe_checkout
+  def update_session_and_redirect_to_payment_processor_checkout
     session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
-    redirect_to_stripe_checkout
+    redirect_to_payment_processor_checkout
   end
 
   def identify_user_path

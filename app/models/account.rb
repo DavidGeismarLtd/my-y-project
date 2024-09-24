@@ -62,6 +62,7 @@ class Account < ApplicationRecord
   include Lms::Resources
   include EditablePageSupport
   include MaglevSupport
+  include PaystackValidations
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, if: :active_or_domain?
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
                         uniqueness: { scope: :domain }, if: :active_or_subdomain?
@@ -78,7 +79,8 @@ class Account < ApplicationRecord
     session: 'session'
   }, _prefix: :rise_up_session_mode
   enum payment_processor: {
-    stripe: 'stripe'
+    stripe: 'stripe',
+    paystack: 'paystack'
   }, _prefix: :payment_processor
   enum lms_type: {
     yunoo: 'yunoo',
@@ -462,6 +464,15 @@ class Account < ApplicationRecord
 
   def multilingual?
     alternate_languages.any?
+  end
+
+  def payment_processor_active?
+    (payment_processor_stripe? && stripe_active) || (payment_processor_paystack? && paystack_active)
+  end
+
+  # add as attribute to account
+  def paystack_active
+    true
   end
 
   private

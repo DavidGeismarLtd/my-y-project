@@ -17,10 +17,10 @@ module LocaleHandler
 
   def set_locale
     # don't set the locale for the Maglev API/Editor routes
-    return if within_maglev_engine? && !maglev_preview?
 
+    return if within_maglev_engine? && !maglev_preview?
     if !maglev_preview? && !url_locale && request.get? && is_multilingual_account?
-      redirect_to_referer_with_default_locale
+      return redirect_to_referer_with_default_locale
     end
 
     if maglev_site_enabled?
@@ -51,10 +51,11 @@ module LocaleHandler
   end
 
   def redirect_to_referer_with_default_locale
+    binding.pry
     redirect_to url_with_selected_locale(
       request.url,
       default_locale
-    ) and return
+    )
   end
 
   def default_locale

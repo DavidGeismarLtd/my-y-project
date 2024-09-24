@@ -23,6 +23,15 @@ GIT
       httparty (>= 0.11.0)
 
 GIT
+  remote: https://github.com/DavidGeismarLtd/paystack-ruby.git
+  revision: 67036bb689bc7c5556df982866278d6dcadcd5fd
+  branch: master
+  specs:
+    paystack (0.1.10)
+      httparty
+      rest-client (~> 2.0)
+
+GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
   revision: 886a3a867d98ec5c728fe8155b968d09063ee7f6
   branch: master
@@ -312,7 +321,7 @@ GEM
       stimulus-rails
       turbo-rails
     http-accept (1.7.0)
-    http-cookie (1.0.6)
+    http-cookie (1.0.7)
       domain_name (~> 0.5)
     httparty (0.20.0)
       mime-types (~> 3.0)
@@ -784,6 +793,7 @@ DEPENDENCIES
   omniauth-google-oauth2 (~> 1.1.1)
   omniauth-rails_csrf_protection (~> 1.0.1)
   parallel_tests
+  paystack!
   pg (~> 1.4.5, < 2.0)
   pg_search
   platform-api

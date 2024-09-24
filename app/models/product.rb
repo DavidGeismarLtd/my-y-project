@@ -17,6 +17,8 @@
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
 #  order                                     :integer          default(0)
+#  paystack_product_description              :string
+#  paystack_product_name                     :string
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
@@ -36,6 +38,8 @@
 #  account_id                                :bigint           not null
 #  author_id                                 :bigint
 #  learning_item_id                          :integer
+#  paystack_live_product_id                  :string
+#  paystack_test_product_id                  :string
 #  stripe_live_price_id                      :string
 #  stripe_live_product_id                    :string
 #  stripe_test_price_id                      :string
@@ -74,7 +78,9 @@ class Product < ApplicationRecord
   include ProductInformationsSupport
   include SeoSupport
   include Learnable
+  # those next two should be merged
   include StripeProductSupport
+  include PaystackProductSupport
   include ProductGtmSupport
   include Tenantable
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze

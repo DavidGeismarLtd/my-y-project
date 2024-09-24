@@ -15,6 +15,27 @@ module CheckoutSupport
     products_path(I18n.locale)
   end
 
+  def redirect_to_payment_processor_checkout
+    case ActsAsTenant.current_tenant.payment_processor
+    when 'stripe' then redirect_to_stripe_checkout
+    when 'paystack' then redirect_to_paystack_checkout
+    end
+  end
+
+  def redirect_to_paystack_checkout
+    redirect_to(paystack_checkout_url, allow_other_host: true)
+  end
+
+  def paystack_checkout_url
+    Paystack::CheckoutService.call(
+      user: current_user,
+      cart: session["#{checkout_type}_#{ActsAsTenant.current_tenant.id}"].map(&:symbolize_keys),
+      checkout_type:,
+      currency: session["tenant_#{ActsAsTenant.current_tenant.id}_currency"],
+      payment_mode: 'test'
+    )
+  end
+
   def redirect_to_stripe_checkout
     redirect_path = current_tenant.stripe_checkout_ui_mode_embedded? ? stripe_embedded_checkout_path(checkout_type:) : stripe_session.url
     redirect_to(redirect_path, allow_other_host: true)

@@ -13,10 +13,10 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::String,
     allow_online_payment: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_active? }
     ),
     quote_request: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_active? }
     ),
     redirect_to_contact_form_for_registration: Field::Boolean,
     categories_products: Field::HasMany.with_options(export: false),
@@ -136,15 +136,35 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     allow_registration_request: Field::Boolean,
     show_price_details: Field::Boolean,
-    stripe_live_product_id: Field::String,
-    stripe_test_product_id: Field::String,
-    stripe_live_price_id: Field::String,
-    stripe_test_price_id: Field::String,
+    stripe_live_product_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
+    stripe_test_product_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
+    stripe_live_price_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
+    stripe_test_price_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
     stripe_product_name: Field::String.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
     ),
     stripe_product_description: Field::Text.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+    ),
+    paystack_product_name: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    paystack_product_description: Field::Text.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    paystack_live_product_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    paystack_test_product_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
     ),
     learning_item_type: Field::String.with_options(
       export: false,
@@ -325,6 +345,12 @@ class ProductDashboard < Administrate::BaseDashboard
       stripe_live_price_id
       stripe_test_price_id
     ],
+    paystack_integration: %i[
+      aystack_live_product_id
+      paystack_test_product_id
+      paystack_product_name
+      paystack_product_description
+    ],
     publication_configuration: %i[
       catalogs
       categories_products
@@ -399,6 +425,8 @@ class ProductDashboard < Administrate::BaseDashboard
       price_tiers
       display_price_kind
       price_recurring_interval
+      paystack_product_name
+      paystack_product_description
     ],
     publication_configuration: %i[
       order

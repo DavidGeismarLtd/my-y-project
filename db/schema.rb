@@ -492,6 +492,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.text "canvas_api_access_token_ciphertext"
     t.boolean "email_notifications_activated", default: false
     t.string "admin_primary_color", default: "#2E3463"
+    t.text "live_paystack_public_key_ciphertext"
+    t.text "live_paystack_private_key_ciphertext"
+    t.text "test_paystack_public_key_ciphertext"
+    t.text "test_paystack_private_key_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -986,6 +990,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.boolean "allow_online_payment", default: false, null: false
     t.boolean "show_price_details", default: true, null: false
     t.boolean "invoice_request", default: false
+    t.string "paystack_test_product_id"
+    t.string "paystack_live_product_id"
+    t.string "paystack_product_name"
+    t.string "paystack_product_description"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1882,6 +1890,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1891,6 +1900,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
