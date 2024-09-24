@@ -296,9 +296,9 @@ en:
       to_postal_code: "Postal Code"
     quote:
       billable_kind: Billable kind
-      # billable_kind:
-      #   individual: Individual
-      #   company: Company
+      billable_kinds:
+        individual: Individual
+        company: Company
       to_tax_number: Tax number
       user: Customer
       pdf_record: PDF
