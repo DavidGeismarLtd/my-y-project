@@ -556,7 +556,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_01_090431) do
     t.string "to_company_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
