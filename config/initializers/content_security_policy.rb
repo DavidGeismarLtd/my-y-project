@@ -24,8 +24,8 @@
 #   # config.content_security_policy_report_only = true
 # end
 # config/initializers/content_security_policy.rb
-# Rails.application.config.content_security_policy do |policy|
-#   # Allow all subdomains of riseup.a to embed your app
-#   policy.frame_ancestors "*.riseup.ai"
-# end
+Rails.application.config.content_security_policy do |policy|
+  # Allow all subdomains of riseup.a to embed your app
+  policy.frame_ancestors :self, "*.riseup.ai"
+end
 

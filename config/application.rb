@@ -42,9 +42,8 @@ module Yunoo
       g.assets     false
       g.rspec      false
     end
-    config.action_dispatch.default_headers = {
-      'X-Frame-Options' => 'ALLOWALL' # Allow specific domains
-    }
+    config.action_dispatch.default_headers.delete('X-Frame-Options')
+
 
 
     # https://guides.rubyonrails.org/engines.html#improving-engine-functionality
