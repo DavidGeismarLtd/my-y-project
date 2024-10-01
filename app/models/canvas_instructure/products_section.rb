@@ -17,6 +17,8 @@
 #
 # Foreign Keys
 #
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (product_id => products.id)
 #  fk_rails_...  (section_id => canvas_instructure_sections.id)
 #
 module CanvasInstructure

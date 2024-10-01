@@ -75,6 +75,8 @@ Rails.application.routes.draw do
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
   get '/switch-currency/:currency', to: 'application#switch_currency', as: :switch_currency
   get '/sso', to: 'single_sign_on#create', as: :sso
+  get '/yunoo-sso', to: 'single_sign_on#sign_in_yunoo', as: :yunoo_sso
+
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :tickets, only: :create
   post '/sessionable-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details

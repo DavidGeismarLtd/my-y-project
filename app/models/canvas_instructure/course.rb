@@ -18,6 +18,10 @@
 #  index_canvas_instructure_courses_on_account_id             (account_id)
 #  index_canvas_instructure_courses_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
 module CanvasInstructure
   class Course < ApplicationRecord
     include Lms::LearningItemSupport
