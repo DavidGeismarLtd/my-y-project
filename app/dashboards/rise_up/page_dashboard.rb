@@ -15,7 +15,9 @@ module RiseUp
       id: Field::Number,
       path: Field::String,
       tab_name: Field::String,
-      rise_up_id: Field::String,
+      parent: Field::BelongsTo.with_options(class_name: 'RiseUp::Page'),
+      rise_up_groups: Field::HasMany,
+      rise_up_id: Field::String
     }.freeze
 
     # COLLECTION_ATTRIBUTES
@@ -25,6 +27,7 @@ module RiseUp
     COLLECTION_ATTRIBUTES = %i[
       path
       tab_name
+      rise_up_groups
       rise_up_id
     ].freeze
 
@@ -33,6 +36,7 @@ module RiseUp
     SHOW_PAGE_ATTRIBUTES = %i[
       path
       tab_name
+      rise_up_groups
       rise_up_id
     ].freeze
 
@@ -42,6 +46,7 @@ module RiseUp
     FORM_ATTRIBUTES = %i[
       path
       tab_name
+      rise_up_groups
     ].freeze
     # COLLECTION_FILTERS
     # a hash that defines filters that can be used while searching via the search

@@ -24,26 +24,33 @@
 module RiseUp
   class Page < ApplicationRecord
     include Tenantable
+    include AssociatedGroupsSupport
+    # # Self-referential associations
+    # belongs_to :parent, class_name: 'RiseUp::Page', optional: true
+    # has_many :children, class_name: 'RiseUp::Page', foreign_key: :parent_id, dependent: :nullify
     # Validations
     validates :path, presence: true
     validates :tab_name, presence: true
     validates :account_id, presence: true
     validates :rise_up_id, uniqueness: true, allow_nil: true # Ensures rise_up_id is unique
 
-    # Callbacks for interacting with the Custom Header API on RiseUp
-    after_commit :create_on_riseup, on: :create
-    after_commit :update_on_riseup, on: :update
-    after_commit :delete_on_riseup, on: :destroy
+    # Callbacks to interact with the Custom Header API as part of the transaction
+    after_save :sync_create_or_update_on_riseup # Handle both create and update
+    before_destroy :delete_on_riseup # Handle delete
+
+    def sync_create_or_update_on_riseup
+      if rise_up_id.present?
+        update_on_riseup  # Update if rise_up_id exists
+      else
+        create_on_riseup  # Otherwise, create
+      end
+    end
 
     def create_on_riseup
       return if rise_up_id.present? # Prevent duplicate creation
 
       response = rise_up_client.create_custom_header(
-        link_name: tab_name || path,  # Use tab_name if available, otherwise use path
-        link_url: path,
-        user_group_ids: [],           # Adjust if needed
-        jwt_secret_key: account.rise_up_sso_secret, # Replace with actual JWT key
-        external: true # Adjust if needed
+        custom_header_params
       )
 
       if response
@@ -53,19 +60,23 @@ module RiseUp
       end
     end
 
+    def custom_header_params
+      {
+        link_name: tab_name || path,
+        link_url: path,
+        # user_group_ids: groups.pluck(:lms_id),
+        jwt_secret_key: account.rise_up_sso_secret,
+        external: true
+      }
+    end
+
     # Method to handle the update of a custom header on the RiseUp API
     def update_on_riseup
       return unless rise_up_id.present? # Only update if rise_up_id exists
 
       response = rise_up_client.update_custom_header(
         rise_up_id,
-        {
-          link_name: tab_name || path,
-          link_url: path,
-          user_group_ids: [],
-          jwt_secret_key: account.rise_up_sso_secret,
-          external: true
-        }
+        custom_header_params
       )
 
       return if response
@@ -75,13 +86,12 @@ module RiseUp
 
     # Method to handle the deletion of a custom header on the RiseUp API
     def delete_on_riseup
-      return unless rise_up_id.present?  # Only delete if rise_up_id exists
-
       response = rise_up_client.delete_custom_header(rise_up_id)
 
-      return if response
+      return unless response.nil?
 
       Rails.logger.error 'Error deleting custom header on RiseUp'
+      raise ActiveRecord::Rollback  # Abort transaction if API call fails
     end
 
     private

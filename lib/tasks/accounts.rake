@@ -1,20 +1,20 @@
 namespace :accounts do
-  desc "create riseup test data"
+  desc 'create riseup test data'
   task :create_riseup_test_data, %i[style_type email] => [:environment] do |_task, args|
     style_type = args[:style_type] || nil
     email = args[:email] || nil
-    puts RiseUp::CreateAccountTestPayloadService.call(style_type: style_type, email: email)
+    puts RiseUp::CreateAccountTestPayloadService.call(style_type:, email:)
   end
 
-  desc "Destroys previous account owner and creates a new one"
-  task :switch_account_owner, %i[account_name account_owner_email] => [:environment]  do |_task, args|
+  desc 'Destroys previous account owner and creates a new one'
+  task :switch_account_owner, %i[account_name account_owner_email] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     account_owner_email = args[:account_owner_email]
     account.account_owner.destroy
     # invites a new account_owner
     account_owner = AccountOwner.new(
       email: account_owner_email,
-      account: account
+      account:
     )
     account_owner.save(validate: false)
 
@@ -22,7 +22,7 @@ namespace :accounts do
     account.account_owner.invite!
   end
 
-  task :generate_slugs => [:environment] do
+  task generate_slugs: [:environment] do
     RiseUp::Training.find_each do |training|
       training.save
     end
@@ -42,7 +42,6 @@ namespace :accounts do
     RiseUp::SessionGroup.find_each do |session_group|
       session_group.save
     end
-
 
     ThreeSixtyLearning::Program.find_each do |program|
       program.save
@@ -79,12 +78,12 @@ namespace :accounts do
     end
   end
 
-  task :update_stripe_customer_portal => [:environment] do
+  task update_stripe_customer_portal: [:environment] do
     include StripeSupport
     Account.find_each do |account|
       individual_customer_portal_config = Stripe::BillingPortal::Configuration.create(
         INDIVIDUAL_STRIPE_CUSTOMER_PORTAL_CONFIGURATION,
-        stripe_headers(account: account)
+        stripe_headers(account:)
       )
       account.update(
         individual_stripe_customer_portal_configuration_id: individual_customer_portal_config.id
@@ -92,12 +91,10 @@ namespace :accounts do
     end
   end
 
-
   desc 'resets all accounts last_lms_sync_date'
   task reset_last_lms_sync_date: :environment do
     Account.update_all(last_lms_sync_date: nil)
   end
-
 
   desc 'add auto_sync to prod accounts'
   task auto_sync_accounts: :environment do
@@ -179,40 +176,42 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["getbridge","davidgeismar@yunoo.io","false","en","","GBP","","three_sixty_learning","true","true","getbridge.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["ifpass-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","ifpass.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["cerbahealthcare","davidgeismar@yunoo.io","false","fr","en","EUR","USD","three_sixty_learning","true","true","cerbahealthcare.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
-  
+
   # bundle exec rake accounts:create_demo_account\["axian-group","davidgeismar@yunoo.io","false","fr","en","EUR","USD","moodle","true","true","nil","https://www.labrador-transparency.com/wp-content/uploads/sites/3/elementor/thumbs/labrador-logo-header-900x214-1-q8oa57fqpwm09n2avny1pg476rd1jqi1nns46nmriu.png","true","Labrador works with legal counsels, corporate secretaries, human resources and accounting departments of the world’s leading companies with this mission in mind. We produce well designed and innovative disclosure documents that encourage constructive interaction with shareholders, reinforce their investment decisions and tell your story.","Services et conseil aux entreprises"\]
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["baudouin","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","baudouin.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
-  task :create_demo_account, %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["formation-sophia","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","formation-sophia.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  task :create_demo_account,
+       %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
+          extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
-                              []
-                            else
-                              args[:extra_language_codes].split(' ')
-                            end
+                             []
+                           else
+                             args[:extra_language_codes].split(' ')
+                           end
     extra_currency_codes = if args[:extra_currency_codes].blank?
-                              []
-                            else
-                              args[:extra_currency_codes].split(' ')
-                            end
+                             []
+                           else
+                             args[:extra_currency_codes].split(' ')
+                           end
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
       default_language_code: args[:default_language_code],
-      extra_language_codes: extra_language_codes,
+      extra_language_codes:,
       default_currency_code: args[:default_currency_code],
-      extra_currency_codes: extra_currency_codes,
+      extra_currency_codes:,
       lms_type: args[:lms_type],
       with_maglev: args[:with_maglev] == 'true',
       enterprise_features: args[:enterprise_features] == 'true',
-      logo_url: args[:logo_url] == "nil" ? nil : args[:logo_url],
-      company_domain: args[:company_domain] == "nil" ? nil : args[:company_domain],
+      logo_url: args[:logo_url] == 'nil' ? nil : args[:logo_url],
+      company_domain: args[:company_domain] == 'nil' ? nil : args[:company_domain],
       with_stripe_sync: args[:with_stripe_sync] == 'true',
       openai: args[:openai] == 'true',
-      context: args[:context] == "nil" ? nil : args[:context],
-      industry: args[:industry] == "nil" ? nil : args[:industry]
+      context: args[:context] == 'nil' ? nil : args[:context],
+      industry: args[:industry] == 'nil' ? nil : args[:industry]
     )
   end
 
-  task :cleanup => [:environment] do
+  task cleanup: [:environment] do
     # Find all the accounts older than yesterday, that are not status deployed or created
     # Destroy them
     Account.where('created_at < ?', 1.day.ago).where.not(status: %w[deployed created]).destroy_all
@@ -222,19 +221,21 @@ namespace :accounts do
     subdomains = args[:subdomains].split ' '
     subdomains.each do |subdomain|
       DemoAccountCreationService.call(
-        subdomain: subdomain,
-        account_owner_email: "davidgeismar+#{subdomain}@yunoo.io",
+        subdomain:,
+        account_owner_email: "davidgeismar+#{subdomain}@yunoo.io"
       )
     end
   end
 
-  task :block_accounts_with_expired_free_trial_and_unsubscribed => [:environment] do
+  task block_accounts_with_expired_free_trial_and_unsubscribed: [:environment] do
     Account.where('end_free_trial_date < ?', Date.today).where(subscription_active: false).update_all(blocked: true)
   end
 
   # heroku run bundle exec rake accounts:create_account\["test-self-register","davidgeismar+my@yunoo.io","fr","EUR","three_sixty_learning","true","false"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_account\["leadershipandco","steph.auping@leadershipandco.com","en","USD","rise_up","true","false"\] --app yunoo-b2c-prod
-  task :create_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features self_register] => [:environment] do |_task, args|
+  task :create_account,
+       %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features
+          self_register] => [:environment] do |_task, args|
     AccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
@@ -252,8 +253,8 @@ namespace :accounts do
     currencies = Currency.where(code: currency_codes)
     currencies.each do |currency|
       AccountsCurrency.create!(
-        currency: currency,
-        account: account
+        currency:,
+        account:
       )
     end
   end
