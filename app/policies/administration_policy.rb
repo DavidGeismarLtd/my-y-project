@@ -9,6 +9,7 @@ class AdministrationPolicy < ApplicationPolicy
 
   %i[new create edit show update destroy index export].each do |method|
     define_method("#{method}?") do
+      # return false if ActsAsTenant.current_tenant.riseup_page_only
       return true if current_account_owner?
 
       current_account_owner_or_manager_has_access_to?(method)

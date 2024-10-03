@@ -13,9 +13,14 @@ module RiseUp
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
       id: Field::Number,
-      path: Field::String,
+      kind: ImprovedSelectField.with_options(
+        collection: RiseUp::Page.present_kinds
+      ),
+      path: Field::String.with_options,
       tab_name: Field::String,
-      parent: Field::BelongsTo.with_options(class_name: 'RiseUp::Page'),
+      parent: Field::BelongsTo.with_options(
+        class_name: 'RiseUp::Page'
+      ),
       rise_up_groups: Field::HasMany,
       rise_up_id: Field::String
     }.freeze
@@ -25,8 +30,10 @@ module RiseUp
     # By default, it's limited to four items to reduce clutter on index pages.
     # Feel free to add, remove, or rearrange items.
     COLLECTION_ATTRIBUTES = %i[
-      path
+      kind
+      parent
       tab_name
+      path
       rise_up_groups
       rise_up_id
     ].freeze
@@ -34,8 +41,10 @@ module RiseUp
     # SHOW_PAGE_ATTRIBUTES
     # an array of attributes that will be displayed on the model's show page.
     SHOW_PAGE_ATTRIBUTES = %i[
-      path
+      kind
+      parent
       tab_name
+      path
       rise_up_groups
       rise_up_id
     ].freeze
@@ -44,8 +53,10 @@ module RiseUp
     # an array of attributes that will be displayed
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
-      path
+      kind
+      parent
       tab_name
+      path
       rise_up_groups
     ].freeze
     # COLLECTION_FILTERS
@@ -64,7 +75,7 @@ module RiseUp
     # across all pages of the admin dashboard.
 
     def display_resource(resource)
-      resource.path
+      "#{resource.tab_name} - #{resource.rise_up_id}"
     end
   end
 end

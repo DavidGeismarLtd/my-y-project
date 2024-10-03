@@ -21,7 +21,8 @@ module Admin
     helper 'admin/errors'
     helper 'language'
     helper 'tours'
-    helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes, :normal_attributes
+    helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes,
+                  :normal_attributes, :stimulus_controller_name
 
     def scoped_resource
       # def scoped_resource
@@ -32,6 +33,10 @@ module Admin
       else
         resource_class.includes([:account])
       end
+    end
+
+    def stimulus_controller_name(klass)
+      klass.to_s.gsub('::', '--').underscore.dasherize
     end
 
     def create

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_10_01_090431) do
+ActiveRecord::Schema[7.0].define(version: 2024_10_03_105445) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -65,6 +65,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_01_090431) do
     t.string "payment_processor", default: "stripe"
     t.string "rise_up_session_mode", default: "session_group", null: false
     t.string "invoicing_service", default: "stripe"
+    t.boolean "riseup_page_only", default: false, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -1200,7 +1201,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_01_090431) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "rise_up_id"
+    t.string "kind", default: "standalone", null: false
+    t.bigint "parent_id"
     t.index ["account_id"], name: "index_rise_up_pages_on_account_id"
+    t.index ["parent_id"], name: "index_rise_up_pages_on_parent_id"
     t.index ["rise_up_id"], name: "index_rise_up_pages_on_rise_up_id", unique: true
   end
 
@@ -1837,6 +1841,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_01_090431) do
   add_foreign_key "rise_up_modules", "accounts"
   add_foreign_key "rise_up_modules", "rise_up_trainings"
   add_foreign_key "rise_up_pages", "accounts"
+  add_foreign_key "rise_up_pages", "rise_up_pages", column: "parent_id", on_delete: :nullify
   add_foreign_key "rise_up_products_session_groups", "accounts"
   add_foreign_key "rise_up_products_session_groups", "products"
   add_foreign_key "rise_up_products_session_groups", "rise_up_session_groups"

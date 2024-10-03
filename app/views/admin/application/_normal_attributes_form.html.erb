@@ -1,6 +1,6 @@
   <% normal_attributes.each do |attribute| -%>
     <% if should_display_attribute?(attribute, f.object) %>
-      <div data-<%= f.object.class.to_s.pluralize.parameterize %>-target="<%= attribute.name.camelize(:lower) %>" class="<%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+      <div data-<%= stimulus_controller_name(f.object.class) %>-target="<%= attribute.name.camelize(:lower) %>" class="<%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
       </div>
       <% if f.object.errors[attribute.name.to_sym].any? %>

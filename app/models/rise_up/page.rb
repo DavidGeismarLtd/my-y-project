@@ -3,21 +3,25 @@
 # Table name: rise_up_pages
 #
 #  id         :bigint           not null, primary key
+#  kind       :string           default("standalone"), not null
 #  path       :string           not null
 #  tab_name   :string           not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
+#  parent_id  :bigint
 #  rise_up_id :string
 #
 # Indexes
 #
 #  index_rise_up_pages_on_account_id  (account_id)
+#  index_rise_up_pages_on_parent_id   (parent_id)
 #  index_rise_up_pages_on_rise_up_id  (rise_up_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (parent_id => rise_up_pages.id) ON DELETE => nullify
 #
 
 # require lib custom_header_api
@@ -26,17 +30,24 @@ module RiseUp
     include Tenantable
     include AssociatedGroupsSupport
     # # Self-referential associations
-    # belongs_to :parent, class_name: 'RiseUp::Page', optional: true
-    # has_many :children, class_name: 'RiseUp::Page', foreign_key: :parent_id, dependent: :nullify
+    belongs_to :parent, class_name: 'RiseUp::Page', optional: true
+    has_many :children, class_name: 'RiseUp::Page', foreign_key: :parent_id, dependent: :nullify
     # Validations
-    validates :path, presence: true
+    # validates path with a valid url
+    validates :path, presence: true,
+                     format: { with: %r{\A(http|https)://[^\s$.?#].[^\s]*\z}i, message: 'must be a valid URL' }, unless: lambda {
+                                                                                                                           kind_parent?
+                                                                                                                         }
     validates :tab_name, presence: true
     validates :account_id, presence: true
     validates :rise_up_id, uniqueness: true, allow_nil: true # Ensures rise_up_id is unique
-
+    validates :kind, presence: true
+    enum kind: { child: 'child', parent: 'parent', standalone: 'standalone' }, _prefix: :kind
     # Callbacks to interact with the Custom Header API as part of the transaction
     after_save :sync_create_or_update_on_riseup # Handle both create and update
     before_destroy :delete_on_riseup # Handle delete
+
+    present_select_options(:kind)
 
     def sync_create_or_update_on_riseup
       if rise_up_id.present?
@@ -63,10 +74,11 @@ module RiseUp
     def custom_header_params
       {
         link_name: tab_name || path,
-        link_url: path,
-        # user_group_ids: groups.pluck(:lms_id),
+        link_url: kind_parent? ? nil : path,
+        user_group_ids: groups.pluck(:lms_id),
+        parent_id: parent&.rise_up_id,
         jwt_secret_key: account.rise_up_sso_secret,
-        external: true
+        external: false
       }
     end
 
