@@ -4,8 +4,8 @@ namespace :jwt do
     JwtTracker.where('used_at < ?', 1.day.ago).destroy_all
   end
 
-  desc "Generate a JWT token for a specific user by email"
-  task :generate_for_user, %i[email] => [:environment] do |t, args|
+  desc 'Generate a JWT token for a specific user by email'
+  task :generate_for_user, %i[email] => [:environment] do |_t, args|
     require 'jwt'
 
     # Get the email argument from the command line
@@ -17,7 +17,7 @@ namespace :jwt do
     end
 
     # Find the user by email
-    user = User.find_by(email: email)
+    user = User.find_by(email:)
     unless user
       puts "User not found with email: #{email}"
       exit 1
@@ -26,12 +26,12 @@ namespace :jwt do
     # Generate the JWT token
     payload = {
       email: user.email,
-      exp: Time.now.to_i + 3600,  # Expiration time (1 hour from now)
-      jti: SecureRandom.uuid       # Unique token ID (prevents replay attacks)
+      exp: Time.now.to_i + 3600, # Expiration time (1 hour from now)
+      jti: SecureRandom.uuid # Unique token ID (prevents replay attacks)
     }
 
     # Shared secret (make sure this matches the secret used in your SSO setup)
-    secret = ENV['YUNOO_SSO_SECRET']
+    secret = ENV.fetch('YUNOO_SSO_SECRET', nil)
 
     # Encode the token
     token = JWT.encode(payload, secret, 'HS256')
@@ -40,5 +40,4 @@ namespace :jwt do
     puts "Generated JWT for user #{user.email}:"
     puts token
   end
-
 end
