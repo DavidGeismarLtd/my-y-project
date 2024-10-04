@@ -11,7 +11,6 @@ class SingleSignOnController < ApplicationController
 
     begin
       # Decode the JWT
-      binding.pry
       decoded_token = JWT.decode(token, secret, true, { algorithm: 'HS256' })
       user_info = decoded_token[0]
 
