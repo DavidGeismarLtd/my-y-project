@@ -27,6 +27,8 @@
 #  billing_details_send_invoice_after_checkout :boolean          default(FALSE), not null
 #  billing_details_tax_number                  :string
 #  billing_details_zip_code                    :string
+#  canvas_api_access_token_ciphertext          :text
+#  canvas_instructure_base_url                 :string
 #  email_notifications_activated               :boolean          default(FALSE)
 #  email_recipient                             :string
 #  enable_search                               :boolean          default(FALSE), not null
@@ -59,6 +61,7 @@
 #  three_sixty_learning_sso_secret_ciphertext  :text
 #  timezone                                    :string           default("UTC"), not null
 #  account_id                                  :bigint           not null
+#  default_canvas_instructure_account_id       :string
 #  google_tag_manager_container_id             :string
 #  rise_up_partner_id                          :string
 #

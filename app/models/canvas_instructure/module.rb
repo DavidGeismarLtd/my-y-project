@@ -23,6 +23,7 @@
 #
 # Foreign Keys
 #
+#  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (course_id => canvas_instructure_courses.id)
 #
 module CanvasInstructure
