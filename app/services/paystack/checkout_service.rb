@@ -48,7 +48,8 @@ class Paystack
       payment_page_client(checkout_type).add_products(
         @payment_page['data']['id'], { products: paystack_product_ids }
       )
-
+      # return the checkout url
+      "https://paystack.com/pay/#{@payment_page['data']['slug']}"
       # build the checkout url based on the response
     end
 
@@ -66,7 +67,7 @@ class Paystack
         # amount: 10000,
         currency:,
         slug: SecureRandom.hex(10),
-        type: 'payment',
+        type: 'product',
         # plan: "",
         fixed_amount: true,
         metadata: base_paystack_metadata,

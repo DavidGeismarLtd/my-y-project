@@ -67,6 +67,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "invoicing_service", default: "stripe"
     t.string "riseup_custom_headers_status", default: "no_custom_header"
     t.string "stripe_checkout_ui_mode", default: "hosted_page"
+    t.boolean "riseup_page_only", default: false, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -1224,6 +1225,20 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.index ["rise_up_training_id"], name: "index_rise_up_modules_on_rise_up_training_id"
   end
 
+  create_table "rise_up_pages", force: :cascade do |t|
+    t.string "path", null: false
+    t.string "tab_name", null: false
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "rise_up_id"
+    t.string "kind", default: "standalone", null: false
+    t.bigint "parent_id"
+    t.index ["account_id"], name: "index_rise_up_pages_on_account_id"
+    t.index ["parent_id"], name: "index_rise_up_pages_on_parent_id"
+    t.index ["rise_up_id"], name: "index_rise_up_pages_on_rise_up_id", unique: true
+  end
+
   create_table "rise_up_products_session_groups", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
@@ -1858,6 +1873,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "rise_up_groups", "accounts"
   add_foreign_key "rise_up_modules", "accounts"
   add_foreign_key "rise_up_modules", "rise_up_trainings"
+  add_foreign_key "rise_up_pages", "accounts"
+  add_foreign_key "rise_up_pages", "rise_up_pages", column: "parent_id", on_delete: :nullify
   add_foreign_key "rise_up_products_session_groups", "accounts"
   add_foreign_key "rise_up_products_session_groups", "products"
   add_foreign_key "rise_up_products_session_groups", "rise_up_session_groups"
@@ -1890,7 +1907,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
-  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -1900,7 +1916,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
-  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

@@ -262,6 +262,27 @@ namespace :accounts do
     end
   end
 
+  task :switch_default_currency, %i[currency_code account_name] => [:environment] do |_task, args|
+    ActiveRecord::Base.transaction do
+      account = Account.find_by_name(args[:account_name])
+      currency = Currency.find_by(code: args[:currency_code])
+      if currency.nil?
+        currency = Currency.create!(
+          code: args[:currency_code],
+          name: args[:currency_code],
+          country_code: args[:currency_code]
+        )
+      end
+      old_default_currency = account.accounts_currencies.find_by(default: true)
+      old_default_currency.update(default: false) if old_default_currency
+      account.accounts_currencies.create!(
+        currency:,
+        account:,
+        default: true
+      )
+    end
+  end
+
   task migrate_lms_id: [:environment] do |_task, _args|
     [
       Course,

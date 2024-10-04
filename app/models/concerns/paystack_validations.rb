@@ -2,7 +2,7 @@ module PaystackValidations
   extend ActiveSupport::Concern
 
   # Allowed currencies when the payment processor is Paystack
-  PAYSTACK_ALLOWED_CURRENCIES = %w[GHS NGN ZAR KES USD].freeze
+  PAYSTACK_ALLOWED_CURRENCIES = %w[GHS NGN ZAR KES USD ZAR].freeze
 
   included do
     # Custom validation for currencies based on payment processor

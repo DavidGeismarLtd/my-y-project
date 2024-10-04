@@ -86,9 +86,7 @@ unless Rails.env.production?
         statement_descriptor_kana: nil,
         statement_descriptor_kanji: nil
       },
-      sepa_debit_payments: {
-
-      }
+      sepa_debit_payments: {}
     },
     type: 'standard'
   }
@@ -97,7 +95,7 @@ unless Rails.env.production?
   %w[fr en de es it pl].each do |locale|
     Language.create!(
       name: locale,
-      code: locale,
+      code: locale
     )
   end
 
@@ -126,6 +124,8 @@ unless Rails.env.production?
   [
     {
       subdomain: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+      name: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+      human_name: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
       default_language_code: 'fr',
       extra_language_codes: [],
@@ -138,6 +138,8 @@ unless Rails.env.production?
     },
     {
       subdomain: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      name: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      human_name: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
       default_language_code: 'fr',
       extra_language_codes: ['en'],
@@ -150,6 +152,8 @@ unless Rails.env.production?
     },
     {
       subdomain: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
+      name: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
+      human_name: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
       default_language_code: 'fr',
       extra_language_codes: [],
@@ -158,10 +162,12 @@ unless Rails.env.production?
       lms_type: 'rise_up',
       with_maglev: false,
       enterprise_features: false,
-      openai: false,
+      openai: false
     },
     {
       subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
       default_language_code: 'fr',
       extra_language_codes: ['en'],
@@ -170,7 +176,7 @@ unless Rails.env.production?
       lms_type: 'rise_up',
       with_maglev: false,
       enterprise_features: true,
-      openai: false,
+      openai: false
     }
   ].each do |account_config|
     DemoAccountCreationService.call(
@@ -188,7 +194,7 @@ unless Rails.env.production?
       with_stripe_sync: account_config[:with_stripe_sync],
       openai: account_config[:openai],
       context: account_config[:context],
-      industry: account_config[:industry],
+      industry: account_config[:industry]
     )
   end
 end
