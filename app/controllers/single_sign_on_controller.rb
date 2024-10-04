@@ -5,22 +5,13 @@ class SingleSignOnController < ApplicationController
 
   # http://riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000/yunoo-sso?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImRhdmlkZ2Vpc21hckB5dW5vby5pbyIsImV4cCI6MTcyNzc3ODY5NCwianRpIjoiZTRiZjMwODEtMTBiZi00OGQ3LWExM2MtODBiZWRhYmUyZmFmIn0.qlnH5p0Ggl6xTGwJsPUaABhkplavxyBcG8gwaaUQAY8
   def sign_in_yunoo
-    # Fetch the token from the Authorization header
-    auth_header = request.headers['Authorization']
-
-    # Check if the header is present and correctly formatted (starts with 'Bearer ')
-    if auth_header.blank? || !auth_header.start_with?('Bearer ')
-      render plain: 'Authorization header missing or malformed', status: :unauthorized
-      return
-    end
-
-    # Extract the token by removing the 'Bearer ' part
-    token = auth_header.split(' ').last
+    token = params[:token]
     route = params[:route] || admin_root_path # Default to root if no route is provided
     secret = ENV.fetch('YUNOO_SSO_SECRET', nil)
 
     begin
       # Decode the JWT
+      binding.pry
       decoded_token = JWT.decode(token, secret, true, { algorithm: 'HS256' })
       user_info = decoded_token[0]
 
