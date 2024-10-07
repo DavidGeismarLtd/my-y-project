@@ -12,6 +12,8 @@ Rails.application.configure do
     Bullet.add_footer    = true
   end
   # Settings specified here will take precedence over those in config/application.rb.
+  config.hosts << /.*\.ngrok\.io/
+  config.hosts << /.*\.ngrok\.app/
   config.hosts << "riseup.lvh.me:3000"
   config.hosts << "alfa.lvh.me:3000"
   config.hosts << "ctiserv.lvh.me:3000"

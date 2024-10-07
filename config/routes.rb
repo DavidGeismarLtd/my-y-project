@@ -57,6 +57,10 @@ Rails.application.routes.draw do
     resources :events, only: [:create]
   end
 
+  namespace :paystack_webhooks do
+    resources :events, only: [:create]
+  end
+
   devise_for(
     :users,
     path: '',

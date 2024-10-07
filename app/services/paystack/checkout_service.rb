@@ -1,5 +1,7 @@
-class Paystack
+module Paystack
   class CheckoutService < ApplicationService
+    include Rails.application.routes.url_helpers
+
     attr_accessor :user, :cart, :checkout_type, :account, :payment_mode, :currency
 
     def initialize(
@@ -15,48 +17,22 @@ class Paystack
       self.cart = cart
       self.checkout_type = checkout_type
       self.account = user.account
-      self.payment_mode = payment_mode
+      self.payment_mode = 'test'
     end
 
     def call
-      # create a checkout page
-      @payment_page = create_paystack_payment_page(checkout_type)
-      #       {
-      #   "status": true,
-      #   "message": "Page created",
-      #   "data": {
-      #     "name": "Onipan and Hassan",
-      #     "description": "",
-      #     "amount": 10000,
-      #     "split_code": "SPL_yqSS1FvrBz",
-      #     "integration": 463433,
-      #     "domain": "test",
-      #     "slug": "1got2y8unp",
-      #     "currency": "NGN",
-      #     "type": "payment",
-      #     "collect_phone": false,
-      #     "active": true,
-      #     "published": true,
-      #     "migrate": false,
-      #     "id": 1308510,
-      #     "createdAt": "2023-03-21T11:44:16.412Z",
-      #     "updatedAt": "2023-03-21T11:44:16.412Z"
-      #   }
-      # }
-      # add products to the checkout page
-
-      payment_page_client(checkout_type).add_products(
-        @payment_page['data']['id'], { products: paystack_product_ids }
+      paystack_client.add_products_to_page(
+        payment_page.id, { products: paystack_product_ids }
       )
       # return the checkout url
-      "https://paystack.com/pay/#{@payment_page['data']['slug']}"
+      "https://paystack.com/pay/#{payment_page.slug}"
       # build the checkout url based on the response
     end
 
     private
 
-    def create_paystack_payment_page(mode)
-      @paystack_payment_page ||= payment_page_client(mode).create(paystack_payment_page_params)
+    def payment_page
+      @payment_page ||= paystack_client.create_page(paystack_payment_page_params)
     end
 
     def paystack_payment_page_params
@@ -71,7 +47,8 @@ class Paystack
         # plan: "",
         fixed_amount: true,
         metadata: base_paystack_metadata,
-        redirect_url: 'https://example.com',
+        redirect_url: "#{thank_you_url(locale: I18n.locale,
+                                       host: account.app_host)}?checkout_session_id={CHECKOUT_SESSION_ID}",
         # split_code: "SPL_yqSS1FvrBz",
         notification_email: user.email,
         collect_phone: true
@@ -100,11 +77,7 @@ class Paystack
       end
     end
 
-    def payment_page_client(_mode)
-      @page_client ||= ::PaystackPaymentPages.new(paystack_client(payment_mode))
-    end
-
-    def paystack_client(_mode)
+    def paystack_client
       @paystack_client ||= ::Paystack::ClientService.call(account, payment_mode)
     end
   end

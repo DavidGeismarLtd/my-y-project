@@ -1,4 +1,4 @@
-class Paystack
+module Paystack
   class ClientService < ApplicationService
     attr_accessor :global_config, :mode
 
@@ -9,7 +9,10 @@ class Paystack
     end
 
     def call
-      Paystack.new(paystack_public_key, paystack_private_key)
+      ::Paystack::Client.new(
+        public_key: paystack_public_key,
+        private_key: paystack_private_key
+      ).init!
     end
 
     private

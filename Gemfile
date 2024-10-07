@@ -50,7 +50,7 @@ gem 'devise_invitable', '~> 2.0.6'
 gem 'devise_masquerade', "~> 2.0.3"
 gem 'pundit', '~> 2.2.0'
 gem 'stripe', "~> 8.0.0"
-gem 'paystack', git: 'https://github.com/DavidGeismarLtd/paystack-ruby.git', branch: 'master'
+gem 'paystack', git: 'https://github.com/YunooEdTech/paystack.git', branch: 'master'
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
 gem 'acts_as_tenant', "~> 0.5.3"
 gem 'lockbox', "~> 1.1.1"

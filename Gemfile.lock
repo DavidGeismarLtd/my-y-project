@@ -23,20 +23,21 @@ GIT
       httparty (>= 0.11.0)
 
 GIT
-  remote: https://github.com/DavidGeismarLtd/paystack-ruby.git
-  revision: 67036bb689bc7c5556df982866278d6dcadcd5fd
+  remote: https://github.com/DavidGeismarLtd/riseup.git
+  revision: e016cec41d7fe0d6a8c2ffd1ccabaf6770f8a25c
   branch: master
   specs:
-    paystack (0.1.10)
+    rise_up (0.1.0)
       httparty
-      rest-client (~> 2.0)
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
   revision: 886a3a867d98ec5c728fe8155b968d09063ee7f6
+  remote: https://github.com/YunooEdTech/paystack.git
+  revision: 318b014d00f4b98c0b678e09bc4606c741501733
   branch: master
   specs:
-    rise_up (0.1.0)
+    paystack (0.1.0)
       httparty
 
 GIT

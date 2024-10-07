@@ -1,4 +1,4 @@
-class Paystack
+module Paystack
   class UpsertProductService < ApplicationService
     MODES = %w[test].freeze
     attr_accessor :product, :account
@@ -29,7 +29,7 @@ class Paystack
     end
 
     def create_paystack_product(mode)
-      paystack_product = product_client(mode).create(paystack_product_params)
+      paystack_product = paystack_client(mode).create_page(paystack_product_params)
       product.update_column("paystack_#{mode}_product_id", paystack_product['data']['id'])
     end
 
@@ -50,10 +50,6 @@ class Paystack
         currency: account.default_currency_code,
         unlimited: true
       }
-    end
-
-    def product_client(mode)
-      @product_client ||= ::PaystackProducts.new(paystack_client(mode))
     end
 
     def paystack_client(mode)
