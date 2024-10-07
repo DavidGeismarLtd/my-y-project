@@ -15,6 +15,7 @@ module LearningManagementSystems
         rise_up/group
         rise_up/session
         rise_up/session_group
+        rise_up/custom_header
       ].freeze
 
       def initialize(account:)

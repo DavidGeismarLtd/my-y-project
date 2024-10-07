@@ -20,8 +20,8 @@
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
 #  rise_up_session_mode                               :string           default("session_group"), not null
+#  riseup_custom_headers_only                         :boolean          default(FALSE), not null
 #  riseup_mode                                        :string           default("production")
-#  riseup_page_only                                   :boolean          default(FALSE), not null
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")

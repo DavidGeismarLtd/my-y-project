@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RiseUp
-  class PagePolicy < BasePolicy
+  class CustomHeaderPolicy < BasePolicy
     def new?
       true
     end

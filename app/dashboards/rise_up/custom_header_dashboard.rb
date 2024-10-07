@@ -4,7 +4,7 @@ require 'administrate/base_dashboard'
 
 module RiseUp
   # TODO: fin a way to enable search on lms_data
-  class PageDashboard < Administrate::BaseDashboard
+  class CustomHeaderDashboard < Administrate::BaseDashboard
     # ATTRIBUTE_TYPES
     # a hash that describes the type of each of the model's fields.
     #

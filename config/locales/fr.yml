@@ -747,7 +747,7 @@ fr:
       session_subscription_modes:
         unique: Session Unique
         selectable: Selectionnable
-    rise_up/page:
+    rise_up/custom_header:
       tab: onglet
       path: Url de la page embedd
       kind: Hiérarchie
@@ -1070,7 +1070,7 @@ fr:
       subscription:
         one: Abonnement
         other: Abonnements
-      rise_up/page:
+      rise_up/custom_header:
         one: Page Rise Up
         other: Pages Rise Up
       rise_up/session_group:

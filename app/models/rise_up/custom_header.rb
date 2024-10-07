@@ -1,34 +1,43 @@
 # == Schema Information
 #
-# Table name: rise_up_pages
+# Table name: rise_up_custom_headers
 #
-#  id         :bigint           not null, primary key
-#  kind       :string           default("standalone"), not null
-#  path       :string           not null
-#  tab_name   :string           not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  parent_id  :bigint
-#  rise_up_id :string
+#  id           :bigint           not null, primary key
+#  embedded_url :string           not null
+#  kind         :string           default("standalone"), not null
+#  lifecycle    :string           default("live")
+#  lms_data     :jsonb            not null
+#  lms_name     :string
+#  slug         :string
+#  string       :string           default("standalone"), not null
+#  tab_name     :string           not null
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#  account_id   :bigint           not null
+#  lms_id       :string           not null
+#  parent_id    :bigint
 #
 # Indexes
 #
-#  index_rise_up_pages_on_account_id  (account_id)
-#  index_rise_up_pages_on_parent_id   (parent_id)
-#  index_rise_up_pages_on_rise_up_id  (rise_up_id) UNIQUE
+#  index_rise_up_custom_headers_on_account_id             (account_id)
+#  index_rise_up_custom_headers_on_lms_data               (lms_data) USING gin
+#  index_rise_up_custom_headers_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_rise_up_custom_headers_on_parent_id              (parent_id)
+#  index_rise_up_custom_headers_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (parent_id => rise_up_pages.id) ON DELETE => nullify
+#  fk_rails_...  (parent_id => rise_up_custom_headers.id) ON DELETE => nullify
 #
 
 # require lib custom_header_api
 module RiseUp
-  class Page < ApplicationRecord
+  class CustomHeader < ApplicationRecord
     include Tenantable
+    include Lms::BaseObjectSupport
     include AssociatedGroupsSupport
+    include Lms::RiseUp::CustomHeader
     # # Self-referential associations
     belongs_to :parent, class_name: 'RiseUp::Page', optional: true
     has_many :children, class_name: 'RiseUp::Page', foreign_key: :parent_id, dependent: :nullify
