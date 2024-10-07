@@ -25,7 +25,7 @@ class FetchDisplayPriceService < ApplicationService
 
     if selected_currency_code == default_currency_code
       product.default_display_price_cents
-    elsif price_currency.price_without_tax_cents&.positive?
+    elsif price_currency&.price_without_tax_cents&.positive?
       if product.display_price_kind == 'price_with_tax' && price_currency.price_with_tax_cents&.positive?
         return price_currency.price_with_tax_cents
       end

@@ -135,6 +135,7 @@ class Account < ApplicationRecord
   has_many :rise_up_modules, class_name: RiseUp::Module.name, dependent: :destroy
   has_many :rise_up_training_paths, class_name: RiseUp::TrainingPath.name, dependent: :destroy
   has_many :rise_up_trainings, class_name: RiseUp::Training.name, dependent: :destroy
+  has_many :rise_up_custom_headers, class_name: RiseUp::CustomHeader.name, dependent: :destroy
   has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
   has_many :three_sixty_learning_sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
   has_many :three_sixty_learning_group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy

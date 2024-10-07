@@ -749,7 +749,7 @@ fr:
         selectable: Selectionnable
     rise_up/custom_header:
       tab: onglet
-      path: Url de la page embedd
+      embedded_url: Url de la page embedd
       kind: Hiérarchie
       rise_up_groups: Groupes associés
       rise_up_id: Id Riseup

@@ -8,12 +8,20 @@ module Lms
             {
               lms_id: lms_custom_header.id,
               lms_data: lms_custom_header,
-              lms_name: lms_custom_header.name,
-              tab_name: lms_custom_header.tab_name,
+              parent_id: fetch_parent_id(lms_custom_header),
+              lms_name: lms_custom_header.link_name,
+              embedded_url: lms_custom_header.link_url,
+              tab_name: lms_custom_header.link_name,
               account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )
+        end
+
+        def fetch_parent_id(lms_custom_header)
+          return if lms_custom_header.parent_id.nil?
+
+          find_by(lms_id: lms_custom_header.parent_id)&.id
         end
       end
     end

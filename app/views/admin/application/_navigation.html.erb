@@ -61,14 +61,14 @@ as defined by the routes in the `admin/` namespace
 
   <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
     <% if accessible_action?(model_from_resource(resource), :index) %>
-      <% next if ActsAsTenant.current_tenant.riseup_page_only && resource != "rise_up/pages" %>
+      <% next if ActsAsTenant.current_tenant.riseup_custom_headers_only && resource != "rise_up/custom_headers" %>
       <% next if resource == "app_styles" && @current_account.maglev_site %>
       <%= link_to(
         resource_index_route(resource),
         class: "navigation__link navigation__link--#{nav_link_state(resource)}",
         id: "nav-#{resource.to_s.dasherize}"
       ) do %>
-        <% if resource == "rise_up/pages"%>
+        <% if resource == "rise_up/custom_headers"%>
           <img src="https://www.riseup.ai/hubfs/LOGO_RVB_INSIGNE_Pastille-Coloree-Jun-03-2022-04-05-49-20-PM.png" alt="" height= "30px">
         <% else %>
           <i style="margin-right: 5px;" class=" <%= admin_resource_icons(resource) %>"></i>

@@ -1144,7 +1144,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_03_105445) do
 
   create_table "rise_up_custom_headers", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "embedded_url", null: false
+    t.string "embedded_url"
     t.string "tab_name", null: false
     t.string "lms_name"
     t.jsonb "lms_data", default: "{}", null: false
@@ -1152,7 +1152,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_03_105445) do
     t.string "slug"
     t.string "lifecycle", default: "live"
     t.string "kind", default: "standalone", null: false
-    t.string "string", default: "standalone", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "parent_id"
