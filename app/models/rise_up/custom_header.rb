@@ -52,34 +52,26 @@ module RiseUp
     validates :kind, presence: true
     enum kind: { child: 'child', parent: 'parent', standalone: 'standalone' }, _prefix: :kind
     # Callbacks to interact with the Custom Header API as part of the transaction
-    after_save :sync_create_or_update_on_riseup # Handle both create and update
+    before_create :create_on_riseup # Move the creation API call to before_create
+    before_update :update_on_riseup  # Update API call before updating the record
     before_destroy :delete_on_riseup # Handle delete
 
     present_select_options(:kind)
 
-    def sync_create_or_update_on_riseup
-      if lms_id.present?
-        update_on_riseup  # Update if lms_id exists
-      else
-        create_on_riseup  # Otherwise, create
-      end
-    end
-
     def create_on_riseup
       return if lms_id.present? # Prevent duplicate creation
 
-      self.skip_uniqueness_validation = true # Skip uniqueness validation for this transaction
       response = rise_up_client.create_custom_header(
         custom_header_params
       )
 
-      if response
-        update_columns(
-          lms_id: response.id,
-          lms_name: response.link_name
-        ) # Store the lms_id from the API response
+      if response.id
+        # Directly set lms_id and lms_name without validation
+        self.lms_id = response.id
+        self.lms_name = response.link_name
       else
         Rails.logger.error 'Error creating custom header on RiseUp'
+        throw(:abort) # Abort the creation if API fails
       end
     end
 
@@ -94,22 +86,22 @@ module RiseUp
       }
     end
 
-    # Method to handle the update of a custom header on the RiseUp API
+    # Updates the custom header on RiseUp before saving the updated record in DB
     def update_on_riseup
-      return unless lms_id.present? # Only update if lms_id exists
+      return unless lms_id.present? # Ensure lms_id exists before updating
 
       response = rise_up_client.update_custom_header(
         lms_id,
         custom_header_params
       )
 
-      if response
-        update_columns(
-          lms_name: response.link_name
-        )
-        return
+      if response.link_name
+        # Update local attributes from the API response if needed
+        update_columns(lms_name: response.link_name)
+      else
+        Rails.logger.error 'Error updating custom header on RiseUp'
+        throw(:abort) # Abort the update if API call fails
       end
-      Rails.logger.error 'Error updating custom header on RiseUp'
     end
 
     # Method to handle the deletion of a custom header on the RiseUp API
