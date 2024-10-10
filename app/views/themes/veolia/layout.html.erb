@@ -32,6 +32,12 @@
   <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
 
   <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+  <script>
+    window.onload = function() {
+      var height = document.body.scrollHeight;
+      window.parent.postMessage(height, "*");
+    };
+  </script>
 </head>
 <body class="bg-white" data-controller='lazyload'>
   <%= render 'shared/google_tag_manager_no_script' %>
