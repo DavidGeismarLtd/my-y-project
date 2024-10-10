@@ -30,7 +30,7 @@ module Paystack
 
     def create_paystack_product(mode)
       paystack_product = paystack_client(mode).create_page(paystack_product_params)
-      product.update_column("paystack_#{mode}_product_id", paystack_product['data']['id'])
+      product.update_column("paystack_#{mode}_product_id", paystack_product.id)
     end
 
     def update_paystack_product(mode)

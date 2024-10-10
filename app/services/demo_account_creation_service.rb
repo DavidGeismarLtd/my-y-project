@@ -108,8 +108,10 @@ class DemoAccountCreationService < AccountCreationService
       # INSERT_NEW_LMS_CREDENTIALS
       test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
       live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
-      live_paystack_private_key: ENV.fetch('DEMO_LIVE_PAYSTACK_PRIVATE_KEY', nil),
-      live_paystack_public_key: ENV.fetch('DEMO_LIVE_PAYSTACK_PUBLIC_KEY', nil),
+      test_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
+      test_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
+      live_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
+      live_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
       google_map_api_key: ENV.fetch('DEMO_GOOGLE_MAP_API_KEY', nil),
       iban: ENV.fetch('DEMO_IBAN', nil),
       bic: ENV.fetch('DEMO_BIC', nil),
