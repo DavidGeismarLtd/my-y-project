@@ -197,9 +197,9 @@ export default class extends Controller {
 
   // shows or hide cpf link based on the type of product funding selected
   handleDisplayFieldsProductFunding(){
-    if (this.productFundingInput.value == 'cpf') {
+    if (this.productFundingInput.value == 'cpf' && this.hascpfTrainingUrlTarget) {
       this.cpfTrainingUrlTarget.classList.remove('hidden')
-    } else {
+    } else if (this.hascpfTrainingUrlTarget) {
       this.cpfTrainingUrlTarget.classList.add('hidden')
     }
   }
@@ -295,7 +295,7 @@ export default class extends Controller {
           this.riseUpSessionsTarget.classList.add('hidden')
         }
       }
-      debugger
+
       if (this.lmsTypeValue == 'CanvasInstructure') {
         this.canvasInstructureSectionsTarget.classList.add('hidden')
       }
@@ -333,13 +333,22 @@ export default class extends Controller {
       this.sessionsSelectionModeTarget.classList.remove('hidden')
     } else {
       this.sessionSelectionMode.selectize.setValue("")
-      this.sessionsSelectionModeTarget.classList.add('hidden')
+      if (this.hasSessionSelectionModeTarget) {
+        this.sessionsSelectionModeTarget.classList.add('hidden')
+      }
     }
   }
 
   tieredFields(){
-    let fields =  [this.priceTiersTarget, this.showPriceDetailsTarget]
+    let fields =  []
 
+    if (this.hasPriceTiersTarget) {
+      fields.push(this.priceTiersTarget)
+    }
+
+    if (this.hasShowPriceDetailsTarget) {
+      fields.push(this.showPriceDetailsTarget)
+    }
     if (this.hasAllowOnlinePaymentTarget) {
       fields.push(this.allowOnlinePaymentTarget);
     }
@@ -363,7 +372,16 @@ export default class extends Controller {
   }
 
   tieredWithSubscriptionFields(){
-    let fields = [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.showPriceDetailsTarget]
+    let fields = []
+    if (this.hasPriceTiersTarget) {
+      fields.push(this.priceTiersTarget)
+    }
+    if (this.hasPriceRecurringIntervalTarget) {
+      fields.push(this.priceRecurringIntervalTarget)
+    }
+    if (this.hasShowPriceDetailsTarget) {
+      fields.push(this.showPriceDetailsTarget)
+    }
 
     if (this.hasQuoteRequestTarget) {
       fields.push(this.quoteRequestTarget)
@@ -381,7 +399,23 @@ export default class extends Controller {
   }
 
   paymentFields() {
-    let fields = [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.showPriceDetailsTarget];
+    let fields = [];
+    if (this.hasDefaultPriceWithoutTaxCentsTarget) {
+      fields.push(this.defaultPriceWithoutTaxCentsTarget);
+    }
+
+    if (this.hasDefaultPriceWithTaxCentsTarget) {
+      fields.push(this.defaultPriceWithTaxCentsTarget);
+    }
+
+    if (this.hasDisplayPriceKindTarget) {
+      fields.push(this.displayPriceKindTarget);
+    }
+
+    if (this.hasShowPriceDetailsTarget) {
+      fields.push(this.showPriceDetailsTarget);
+    }
+
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
     }
@@ -401,7 +435,28 @@ export default class extends Controller {
   }
   
   subscriptionFields() {
-    let fields = [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.showPriceDetailsTarget];
+    let fields = [];
+    
+    if (this.hasPriceRecurringIntervalTarget) {
+      fields.push(this.priceRecurringIntervalTarget);
+    }
+
+    if (this.hasDefaultPriceWithoutTaxCentsTarget) {
+      fields.push(this.defaultPriceWithoutTaxCentsTarget);
+    }
+
+    if (this.hasDefaultPriceWithTaxCentsTarget) {
+      fields.push(this.defaultPriceWithTaxCentsTarget);
+    }
+
+    if (this.hasShowPriceDetailsTarget) {
+      fields.push(this.showPriceDetailsTarget);
+    }
+
+    if (this.hasDisplayPriceKindTarget) {
+      fields.push(this.displayPriceKindTarget);
+    }
+    
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
     }
