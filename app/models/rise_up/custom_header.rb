@@ -50,6 +50,8 @@ module RiseUp
     validates :tab_name, presence: true
     validates :account_id, presence: true
     validates :kind, presence: true
+    # Validate lms_id only on update
+    validates :lms_id, presence: true, uniqueness: { scope: :account_id }, on: :update
     enum kind: { child: 'child', parent: 'parent', standalone: 'standalone' }, _prefix: :kind
     # Callbacks to interact with the Custom Header API as part of the transaction
     after_save :sync_create_or_update_on_riseup # Handle both create and update
