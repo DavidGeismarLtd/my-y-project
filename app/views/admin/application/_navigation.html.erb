@@ -61,7 +61,7 @@ as defined by the routes in the `admin/` namespace
 
   <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
     <% if accessible_action?(model_from_resource(resource), :index) %>
-      <% next if ActsAsTenant.current_tenant.riseup_custom_headers_only && resource != "rise_up/custom_headers" %>
+  
       <% next if resource == "app_styles" && @current_account.maglev_site %>
       <%= link_to(
         resource_index_route(resource),

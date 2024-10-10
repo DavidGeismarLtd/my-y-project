@@ -22,7 +22,7 @@
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
 #  rise_up_session_mode                               :string           default("session_group"), not null
-#  riseup_custom_headers_only                         :boolean          default(FALSE), not null
+#  riseup_custom_headers_status                       :string           default("no_custom_header")
 #  riseup_mode                                        :string           default("production")
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
@@ -89,7 +89,11 @@ class Account < ApplicationRecord
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
   # validates inclusion of lms_type
-
+  enum riseup_custom_headers_status: {
+    no_custom_header: 'no_custom_header',
+    custom_header_only: 'custom_header_only',
+    with_custom_header: 'with_custom_header'
+  }, _prefix: :riseup_custom_headers_status
   enum invoicing_service: {
     stripe: 'stripe',
     yunoo: 'yunoo'
