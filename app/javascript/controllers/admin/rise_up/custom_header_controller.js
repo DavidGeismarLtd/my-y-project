@@ -13,18 +13,18 @@ export default class extends Controller {
   }
 
   handleKindUI(){
-    this.pageKindSelector = document.getElementById('rise_up_page_kind')
-    this.handleDisplayPageKindUI()
-    this.pageKindSelector.selectize.on('change', () => this.handleDisplayPageKindUI());
+    this.customHeaderKindSelector = document.getElementById('rise_up_custom_header_kind')
+    this.handleDisplaycustomHeaderKindUI()
+    this.customHeaderKindSelector.selectize.on('change', () => this.handleDisplaycustomHeaderKindUI());
   }
 
-  handleDisplayPageKindUI(){
+  handleDisplaycustomHeaderKindUI(){
     this.handleDisplayPathSelector();
     this.handleDisplayParentSelector();
   }
 
   handleDisplayPathSelector(){
-    let value = this.pageKindSelector.value
+    let value = this.customHeaderKindSelector.value
     if (value == 'parent'){
       this.pathTarget.classList.add('hidden')
     } else {
@@ -36,7 +36,7 @@ export default class extends Controller {
   }
 
   handleDisplayParentSelector(){
-    let value = this.pageKindSelector.value
+    let value = this.customHeaderKindSelector.value
     if (value == 'parent'){
       if (this.hasParentTarget){
         this.parentTarget.classList.add('hidden')
