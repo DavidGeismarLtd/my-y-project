@@ -22,6 +22,7 @@
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
 #  rise_up_session_mode                               :string           default("session_group"), not null
+#  riseup_custom_headers_status                       :string           default("no_custom_header")
 #  riseup_mode                                        :string           default("production")
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
@@ -88,7 +89,11 @@ class Account < ApplicationRecord
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
   # validates inclusion of lms_type
-
+  enum riseup_custom_headers_status: {
+    no_custom_header: 'no_custom_header',
+    custom_header_only: 'custom_header_only',
+    with_custom_header: 'with_custom_header'
+  }, _prefix: :riseup_custom_headers_status
   enum invoicing_service: {
     stripe: 'stripe',
     yunoo: 'yunoo'
@@ -134,6 +139,7 @@ class Account < ApplicationRecord
   has_many :rise_up_modules, class_name: RiseUp::Module.name, dependent: :destroy
   has_many :rise_up_training_paths, class_name: RiseUp::TrainingPath.name, dependent: :destroy
   has_many :rise_up_trainings, class_name: RiseUp::Training.name, dependent: :destroy
+  has_many :rise_up_custom_headers, class_name: RiseUp::CustomHeader.name, dependent: :destroy
   has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
   has_many :three_sixty_learning_sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
   has_many :three_sixty_learning_group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy

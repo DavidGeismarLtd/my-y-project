@@ -747,6 +747,16 @@ fr:
       session_subscription_modes:
         unique: Session Unique
         selectable: Selectionnable
+    rise_up/custom_header:
+      tab: onglet
+      embedded_url: Url de la page embedd
+      kind: Hiérarchie
+      rise_up_groups: Groupes associés
+      rise_up_id: Id Riseup
+      kinds:
+        parent: Parent
+        child: Enfant
+        standalone: Page seule
     shop:
       currency: Devise
       locale: Langue
@@ -1060,6 +1070,9 @@ fr:
       subscription:
         one: Abonnement
         other: Abonnements
+      rise_up/custom_header:
+        one: Page Rise Up
+        other: Pages Rise Up
       rise_up/session_group:
         one: Rise Up Groupe de sessions
         other: Rise Up Groupes de sessions

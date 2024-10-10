@@ -15,6 +15,7 @@ module LearningManagementSystems
         rise_up/group
         rise_up/session
         rise_up/session_group
+        rise_up/custom_header
       ].freeze
 
       def initialize(account:)
@@ -24,6 +25,7 @@ module LearningManagementSystems
       def call
         last_lms_sync_date = Time.now
         REMOTE_RESOURCES.each do |resource|
+          next if resource == 'rise_up/custom_header' && account.riseup_custom_headers_status_no_custom_header?
           next if resource == 'rise_up/session' && account.rise_up_session_groups_enabled
           next if resource == 'rise_up/session_group' && !account.rise_up_session_groups_enabled
 
@@ -50,6 +52,16 @@ module LearningManagementSystems
             all_remote_data.map(
               &method(:upsert_resource)
             )
+          when 'rise_up/custom_header'
+            all_remote = all_remote_data
+            parents = all_remote.select { |item| item.parent_id.present? }
+            parents.each do |parent|
+              upsert_resource(parent)
+            end
+            children = all_remote - parents
+            children.each do |child|
+              upsert_resource(child)
+            end
           else # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
             updated_since_last_sync_remote_data.map(
               &method(:upsert_resource)

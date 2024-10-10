@@ -46,6 +46,7 @@ module Yunoo
 
 
 
+    
     # https://guides.rubyonrails.org/engines.html#improving-engine-functionality
     overrides = "#{Rails.root}/app/overrides"
     Rails.autoloaders.main.ignore(overrides)
