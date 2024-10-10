@@ -1,14 +1,15 @@
 module Seed
   class CreateProductService < ApplicationService
-    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :context, :industry, :product_title,
+    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :sync_paystack, :context, :industry, :product_title,
                   :language_codes, :with_lms_item
 
-    def initialize(product_data:, account_id:, openai:, industry:, language_codes:, sync_stripe: false, context: nil,
+    def initialize(product_data:, account_id:, openai:, industry:, language_codes:, sync_paystack: false, sync_stripe: false, context: nil,
                    product_title: nil, with_lms_item: false)
       self.product_data = product_data
       self.account_id = account_id
       self.openai = openai
       self.sync_stripe = sync_stripe
+      self.sync_paystack = sync_paystack
       self.context = context
       self.industry = industry
       self.product_title = product_title
@@ -62,6 +63,11 @@ module Seed
         product.stripe_live_price_id = nil
         product.stripe_test_product_id = nil
         product.stripe_live_product_id = nil
+      end
+
+      if sync_paystack
+        product.paystack_test_product_id = nil
+        product.paystack_live_product_id = nil
       end
 
       product.save!

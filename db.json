@@ -1,5 +1,5 @@
 {
-  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6NTgwOTY4NCwianRpIjoiNjcwM2I0MTAzNzQ1ODYwMDI4ZmY3ODRjIiwiaWF0IjoxNzI4Mjk1OTUyLCJuYmYiOjE3MjgyOTU5NTIsImV4cCI6MTcyODM4MjM1Mn0.fa6Rc9k3OligGwCss9paKniKLpTUOhBSOcHB0iYZxi4",
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6NTgwOTY4NCwianRpIjoiNjcwODJhZjMwYWI0MzcwMDIzNDMxMjc2IiwiaWF0IjoxNzI4NTg4NTMxLCJuYmYiOjE3Mjg1ODg1MzEsImV4cCI6MTcyODY3NDkzMX0.gQyieOflrpXXXvk_IFgBlgxZDLw3BAy0zmeDVxierpA",
   "user": {
     "integrations": [
       {
@@ -27,7 +27,7 @@
     "area_code": "0",
     "calling_code": "+44",
     "registration_complete": true,
-    "last_login": "2024-10-04T11:17:37.000Z",
+    "last_login": "2024-10-09T13:25:29.000Z",
     "wt_access": "none",
     "is_developer": true,
     "job_title": "",
@@ -40,7 +40,7 @@
     "current_integration": 1285917,
     "passwordLastResetAt": null,
     "createdAt": "2024-09-19T12:41:03.000Z",
-    "updatedAt": "2024-10-04T11:17:37.000Z",
+    "updatedAt": "2024-10-09T13:25:29.000Z",
     "display_state": "test",
     "role": {
       "value": 1759210014507007,
@@ -390,5 +390,5 @@
       "description": "This role grants users the permissions to manage everything on the dashboard"
     }
   },
-  "token_expiry": 1728382352
+  "token_expiry": 1728674931
 }
