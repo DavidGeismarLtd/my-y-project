@@ -435,6 +435,10 @@ class Account < ApplicationRecord
     )
   end
 
+  def stripe_active?
+    stripe_active && payment_processor_stripe?
+  end
+
   def lms_class
     LearningManagementSystems.lms_type.classify.constantize
   end

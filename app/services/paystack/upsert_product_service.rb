@@ -29,12 +29,12 @@ module Paystack
     end
 
     def create_paystack_product(mode)
-      paystack_product = paystack_client(mode).create_page(paystack_product_params)
+      paystack_product = paystack_client(mode).create_product(paystack_product_params)
       product.update_column("paystack_#{mode}_product_id", paystack_product.id)
     end
 
     def update_paystack_product(mode)
-      product_client(mode).update(
+      paystack_client(mode).update_product(
         product.send("paystack_#{mode}_product_id"),
         paystack_product_params
       )
@@ -45,7 +45,7 @@ module Paystack
         name: product.paystack_product_name,
         description: product.paystack_product_description,
         # is it price with or without tax?
-        price: product.default_price_with_tax_cents,
+        price: product.default_price_without_tax_cents,
         # to change when multicurrency
         currency: account.default_currency_code,
         unlimited: true

@@ -137,22 +137,22 @@ class ProductDashboard < Administrate::BaseDashboard
     allow_registration_request: Field::Boolean,
     show_price_details: Field::Boolean,
     stripe_live_product_id: Field::String.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? }
     ),
     stripe_test_product_id: Field::String.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? }
     ),
     stripe_live_price_id: Field::String.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? }
     ),
     stripe_test_price_id: Field::String.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? }
     ),
     stripe_product_name: Field::String.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? }
     ),
     stripe_product_description: Field::Text.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? }
     ),
     paystack_product_name: Field::String.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
@@ -237,7 +237,7 @@ class ProductDashboard < Administrate::BaseDashboard
       hide_attribute_if: ->(product) { !product.subscription_pricing? }
     ),
     stripe_payment_mode: ImprovedSelectField.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active },
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? },
       collection: Product.present_stripe_payment_modes,
       hide_attribute_if: ->(product) { !product.purchasable? }
     ),

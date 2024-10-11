@@ -10,7 +10,7 @@ module Paystack
 
     def call
       @paystack_payment_page ||= paystack_client(payment_mode).retrieve_page(page_id)
-      @paystack_payment_page['metadata']
+      @paystack_payment_page.metadata.with_indifferent_access
     end
 
     def page_id
