@@ -98,6 +98,27 @@ module PaystackWebhooks
       )
     end
 
+    def payment_transaction
+      binding.pry
+      @payment_transaction ||= PaymentTransaction.find_or_create_by!(
+        stripe_checkout_session_id: expanded_checkout_session['id']
+      ) do |pt|
+        pt.account = account
+        pt.user = user
+        pt.shop = account.shop
+        pt.organization_id = organization_id
+        pt.total_with_tax_cents = expanded_checkout_session.amount_total.to_i
+        pt.total_without_tax_cents = expanded_checkout_session.amount_subtotal
+        pt.total_discount_cents = expanded_checkout_session.total_details['amount_discount'].to_i
+        pt.total_tax_cents = expanded_checkout_session.total_details['amount_tax'].to_i
+        pt.application_fee_amount = expanded_checkout_session.payment_intent.try(:[], 'application_fee_amount')&.to_i
+        pt.stripe_payment_intent = expanded_checkout_session.payment_intent
+        pt.stripe_checkout_session = expanded_checkout_session
+        pt.paystack_event = paystack_event
+        pt.mode = payment_transaction_mode
+      end
+    end
+
     # def paystack_event
     #   @stripe_event ||= PaystackEvent.create!(
     #     account:,

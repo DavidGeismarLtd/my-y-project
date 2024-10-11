@@ -937,13 +937,33 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.bigint "organization_id"
     t.string "mode"
     t.bigint "payment_link_id"
+    t.bigint "paystack_event_id"
+    t.jsonb "paystack_data"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
     t.index ["payment_link_id"], name: "index_payment_transactions_on_payment_link_id"
+    t.index ["paystack_event_id"], name: "index_payment_transactions_on_paystack_event_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
     t.index ["stripe_checkout_session_id"], name: "index_payment_transactions_on_stripe_checkout_session_id"
     t.index ["stripe_event_id"], name: "index_payment_transactions_on_stripe_event_id", unique: true
     t.index ["user_id"], name: "index_payment_transactions_on_user_id"
+  end
+
+  create_table "paystack_events", force: :cascade do |t|
+    t.jsonb "data", null: false
+    t.datetime "processed_at"
+    t.bigint "account_id", null: false
+    t.bigint "invoice_id"
+    t.bigint "registration_id"
+    t.bigint "subscription_id"
+    t.string "paystack_event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_paystack_events_on_account_id"
+    t.index ["invoice_id"], name: "index_paystack_events_on_invoice_id"
+    t.index ["paystack_event_id"], name: "index_paystack_events_on_paystack_event_id", unique: true
+    t.index ["registration_id"], name: "index_paystack_events_on_registration_id"
+    t.index ["subscription_id"], name: "index_paystack_events_on_subscription_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -1819,9 +1839,14 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "organizations"
   add_foreign_key "payment_transactions", "payment_links"
+  add_foreign_key "payment_transactions", "paystack_events"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "payment_transactions", "stripe_events"
   add_foreign_key "payment_transactions", "users"
+  add_foreign_key "paystack_events", "accounts"
+  add_foreign_key "paystack_events", "invoices"
+  add_foreign_key "paystack_events", "registrations"
+  add_foreign_key "paystack_events", "subscriptions"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
   add_foreign_key "products_skills", "skills"

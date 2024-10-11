@@ -48,7 +48,7 @@ module Paystack
         fixed_amount: true,
         metadata: base_paystack_metadata,
         redirect_url: "#{thank_you_url(locale: I18n.locale,
-                                       host: account.app_host)}?checkout_session_id={CHECKOUT_SESSION_ID}",
+                                       host: account.app_host)}?",
         # split_code: "SPL_yqSS1FvrBz",
         notification_email: user.email,
         collect_phone: true
