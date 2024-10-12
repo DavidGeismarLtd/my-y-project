@@ -1,5 +1,5 @@
 {
-  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6NTgwOTY4NCwianRpIjoiNjcwODJhZjMwYWI0MzcwMDIzNDMxMjc2IiwiaWF0IjoxNzI4NTg4NTMxLCJuYmYiOjE3Mjg1ODg1MzEsImV4cCI6MTcyODY3NDkzMX0.gQyieOflrpXXXvk_IFgBlgxZDLw3BAy0zmeDVxierpA",
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6NTgwOTY4NCwianRpIjoiNjcwYTRmZTUxMWNkMzMwMDIzMzIxNDcwIiwiaWF0IjoxNzI4NzI5MDYxLCJuYmYiOjE3Mjg3MjkwNjEsImV4cCI6MTcyODgxNTQ2MX0.q5paIEHT8pkk13Y5XgpeBcx6Cfsd6RgdZ5ChrfP_b8w",
   "user": {
     "integrations": [
       {
@@ -27,7 +27,7 @@
     "area_code": "0",
     "calling_code": "+44",
     "registration_complete": true,
-    "last_login": "2024-10-09T13:25:29.000Z",
+    "last_login": "2024-10-10T22:05:07.000Z",
     "wt_access": "none",
     "is_developer": true,
     "job_title": "",
@@ -40,7 +40,7 @@
     "current_integration": 1285917,
     "passwordLastResetAt": null,
     "createdAt": "2024-09-19T12:41:03.000Z",
-    "updatedAt": "2024-10-09T13:25:29.000Z",
+    "updatedAt": "2024-10-10T22:05:07.000Z",
     "display_state": "test",
     "role": {
       "value": 1759210014507007,
@@ -155,7 +155,7 @@
     "transfer_charge": 5000,
     "settlement_schedule": "T2",
     "test_redirect_url": null,
-    "test_webhook_endpoint": "https://06e578d0f7f5.ngrok.app/paystack_webhooks/events",
+    "test_webhook_endpoint": "https://b9d8caeaa227.ngrok.app/paystack_webhooks/events",
     "live_redirect_url": null,
     "live_webhook_endpoint": null,
     "test_integration_url": null,
@@ -222,7 +222,7 @@
     "primary_user": 5809684,
     "organization": 1,
     "createdAt": "2024-09-19T12:41:03.000Z",
-    "updatedAt": "2024-10-04T10:48:15.000Z",
+    "updatedAt": "2024-10-11T10:55:58.000Z",
     "transfer_fees": [
       {
         "fee": 300,
@@ -390,5 +390,5 @@
       "description": "This role grants users the permissions to manage everything on the dashboard"
     }
   },
-  "token_expiry": 1728674931
+  "token_expiry": 1728815461
 }
