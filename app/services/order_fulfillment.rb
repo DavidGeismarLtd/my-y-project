@@ -26,7 +26,7 @@ class OrderFulfillment < ApplicationService
 
     refund_partially_application_fee! if should_refund_application_fee?
 
-    create_subscription if payment_transaction.stripe_checkout_session['subscription']
+    create_subscription if transaction_is_subscription?
     # only organization_owner can buy
     if user.organization_owner?
       create_organization_credits!
@@ -63,11 +63,16 @@ class OrderFulfillment < ApplicationService
   end
 
   def should_refund_application_fee?
-    total_discount.positive? && payment_transaction.stripe_checkout_session['payment_intent']['application_fee_amount'].positive?
+    total_discount.positive? && application_fee_amount.positive?
   end
 
   def tax_number
-    @tax_number ||= payment_transaction.stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value')
+    if account.payment_processor_stripe?
+      @tax_number ||= payment_transaction.stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[],
+                                                                                                            'value')
+    elsif account.payment_processor_paystack?
+      nil
+    end
   end
 
   def refund_partially_application_fee!
@@ -75,10 +80,14 @@ class OrderFulfillment < ApplicationService
   end
 
   def total_discount
-    payment_transaction
-      .stripe_checkout_session
-      .try(:[], 'total_details')
-      .try(:[], 'amount_discount')
+    if account.payment_processor_stripe?
+      payment_transaction
+        .stripe_checkout_session
+        .try(:[], 'total_details')
+        .try(:[], 'amount_discount')
+    elsif account.payment_processor_paystack?
+      0
+    end
   end
 
   def register_customer_to_learning_items!
@@ -108,17 +117,41 @@ class OrderFulfillment < ApplicationService
   end
 
   def products_learning_items
-    @products_learning_items ||= Stripe::ReconcileProductsLearningItemsService.call(
-      JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access),
-      payment_transaction.stripe_checkout_session['line_items']['data']
-    )
+    @products_learning_items ||= if account.payment_processor_stripe?
+                                   Stripe::ReconcileProductsLearningItemsService.call(
+                                     JSON.parse(payment_metadata['products']).map(&:with_indifferent_access),
+                                     payment_transaction.stripe_checkout_session['line_items']['data']
+                                   )
+                                 elsif account.payment_processor_paystack?
+                                   payment_metadata['products'].map(&:with_indifferent_access)
+                                 end
   end
 
   def user_locale
-    stripe_metadata['user_locale']
+    payment_metadata['user_locale']
   end
 
-  def stripe_metadata
-    @stripe_metadata ||= @payment_transaction.stripe_checkout_session['metadata']
+  def application_fee_amount
+    if account.payment_processor_stripe?
+      payment_transaction.stripe_checkout_session['payment_intent']['application_fee_amount']
+    elsif account.payment_processor_paystack?
+      0
+    end
+  end
+
+  def transaction_is_subscription?
+    if account.payment_processor_stripe?
+      payment_transaction.stripe_checkout_session['subscription'].present?
+    elsif account.payment_processor_paystack?
+      false
+    end
+  end
+
+  def payment_metadata
+    if account.payment_processor_stripe?
+      @payment_metadata ||= @payment_transaction.stripe_checkout_session['metadata']
+    elsif account.payment_processor_paystack?
+      @payment_metadata ||= @payment_transaction.paystack_payment_page['metadata']
+    end
   end
 end

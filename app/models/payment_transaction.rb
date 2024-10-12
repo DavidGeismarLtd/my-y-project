@@ -6,6 +6,7 @@
 #  application_fee_amount            :integer
 #  mode                              :string
 #  paystack_data                     :jsonb
+#  paystack_payment_page             :jsonb
 #  stripe_checkout_session           :jsonb            not null
 #  stripe_payment_intent             :jsonb
 #  total_discount_cents              :integer          default(0), not null
@@ -57,7 +58,8 @@ class PaymentTransaction < ApplicationRecord
   )
   belongs_to :shop
   belongs_to :user, optional: true
-  belongs_to :stripe_event
+  belongs_to :stripe_event, optional: true
+  belongs_to :paystack_event, optional: true
   belongs_to :organization, optional: true
   belongs_to :payment_link, optional: true
   has_one :invoice, dependent: :destroy, as: :originator
@@ -69,7 +71,8 @@ class PaymentTransaction < ApplicationRecord
   enum mode: { test: 'test', live: 'live' }, _prefix: :mode
   scope :live, -> { where(mode: 'live') }
 
-  validates :stripe_event_id, uniqueness: true
+  validates :stripe_event_id, uniqueness: true, allow_nil: true
+  validates :paystack_event_id, uniqueness: true, allow_nil: true
 
   def self.avg_total_with_tax
     live.pluck(:total_with_tax_cents).reduce(:+) / live.count

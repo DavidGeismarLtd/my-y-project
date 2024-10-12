@@ -939,6 +939,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.bigint "payment_link_id"
     t.bigint "paystack_event_id"
     t.jsonb "paystack_data"
+    t.jsonb "paystack_payment_page", default: {}
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
     t.index ["payment_link_id"], name: "index_payment_transactions_on_payment_link_id"

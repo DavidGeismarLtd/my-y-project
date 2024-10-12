@@ -1,5 +1,5 @@
 module Paystack
-  class FetchPageMetadataService < ApplicationService
+  class FetchPaymentPageService < ApplicationService
     attr_accessor :page_url, :payment_mode, :account
 
     def initialize(account:, page_url:, payment_mode:)
@@ -9,8 +9,7 @@ module Paystack
     end
 
     def call
-      @paystack_payment_page ||= paystack_client(payment_mode).retrieve_page(page_id)
-      @paystack_payment_page.metadata.with_indifferent_access
+      paystack_client(payment_mode).retrieve_page(page_id)
     end
 
     def page_id

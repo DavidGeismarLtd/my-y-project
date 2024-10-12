@@ -1,0 +1,60 @@
+# #<Paystack::ApiResource::PaymentPage:0x0000000113db8d50
+# @active=true,
+# @amount=nil,
+# @collect_phone=true,
+# @createdAt="2024-10-12T12:23:41.000Z",
+# @currency="ZAR",
+# @custom_fields=nil,
+# @description="Some checkout page",
+# @domain="test",
+# @id=1629686,
+# @integration=1285917,
+# @logger=
+#  #<Logger:0x0000000114f9f730
+#   @default_formatter=#<Logger::Formatter:0x0000000117cd08a8 @datetime_format=nil>,
+#   @formatter=nil,
+#   @level=0,
+#   @level_override={},
+#   @logdev=
+#    #<Logger::LogDevice:0x0000000113b599d8
+#     @binmode=false,
+#     @dev=#<IO:<STDOUT>>,
+#     @filename=nil,
+#     @mon_data=#<Monitor:0x0000000117cd0830>,
+#     @mon_data_owner_object_id=300540,
+#     @reraise_write_errors=[],
+#     @shift_age=nil,
+#     @shift_period_suffix=nil,
+#     @shift_size=nil>,
+#   @progname=nil>,
+# @metadata={"user_locale"=>"en", "user_id"=>96, "products"=>"[{\"product_id\":\"79\",\"learning_item_global_id\":\"gid://yunoo/RiseUp::Training/202\",\"paystack_product_id\":\"1734645\"}]", "account_id"=>82},
+# @migrate=false,
+# @name="Checkout Page",
+# @notification_email="dagei@gmail.com",
+# @products=
+#  [{"product_id"=>1734645,
+#    "name"=>"Introduction to data science",
+#    "description"=>"Master the intricacies of CSS for modern web design.",
+#    "product_code"=>"PROD_8yvfait0qifp4lz",
+#    "page"=>1629686,
+#    "price"=>15000,
+#    "currency"=>"ZAR",
+#    "quantity"=>0,
+#    "type"=>"good",
+#    "features"=>nil,
+#    "is_shippable"=>0,
+#    "domain"=>"test",
+#    "integration"=>1285917,
+#    "active"=>1,
+#    "in_stock"=>1}],
+# @published=true,
+# @redirect_url="http://riseup-en-zar-maglev-with-paystack-enterprise.lvh.me:3000/en/thank-you?",
+# @slug="387ba200f7d62a783e3b",
+# @split_code=nil,
+# @success_message=nil,
+# @type="product",
+# @updatedAt="2024-10-12T12:23:41.000Z">
+FactoryBot.define do
+  factory :paystack_payment_page, class: 'Paystack::PaymentPage' do
+  end
+end

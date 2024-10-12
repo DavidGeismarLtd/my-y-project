@@ -25,6 +25,7 @@ class StaticPagesController < ApplicationController
       @registration = Registration.find_by(product_id: @free_product.id, user_id: current_user.id)
       @accessible_learning_item = @registration.learning_item
     end
+
     if params[:checkout_session_id] && current_tenant.payment_processor_stripe?
       @payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
       @registration = @payment_transaction&.registrations&.last

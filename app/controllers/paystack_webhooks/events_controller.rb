@@ -37,7 +37,6 @@ module PaystackWebhooks
     skip_before_action :reset_direct_checkout_session, raise: false
 
     def create
-      binding.pry
       return render status: 200, json: { info: 'unsupported_event' } unless SUPPORTED_EVENTS.include?(event_type)
 
       return render status: 200, json: { info: 'event_already_processed' } if paystack_event_exists?
@@ -117,7 +116,7 @@ module PaystackWebhooks
     def handle_charge_succeeded
       Paystack::HandleChargeSucceededService.call(
         paystack_event:,
-        payment_metadata: page_metadata,
+        payment_page:,
         account:
       )
     end
@@ -130,12 +129,20 @@ module PaystackWebhooks
       )
     end
 
-    def page_metadata
-      @page_metadata ||= Paystack::FetchPageMetadataService.call(
+    def payment_page
+      @payment_page ||= Paystack::FetchPaymentPageService.call(
         account:,
         page_url: event_data['metadata']['referrer'],
         payment_mode: 'test'
       )
+    end
+
+    def account
+      @account ||= if Rails.env.development?
+                     Account.find_by_subdomain('riseup-en-zar-maglev-with-paystack-enterprise')
+                   else
+                     ActsAsTenant.current_tenant
+                   end
     end
 
     def event_data

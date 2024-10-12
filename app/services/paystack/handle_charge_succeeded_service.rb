@@ -5,12 +5,12 @@ module Paystack
   class HandleChargeSucceededService < ApplicationService
     include StripeSupport
 
-    attr_accessor :account, :paystack_event, :payment_metadata
+    attr_accessor :account, :paystack_event, :payment_page
 
-    def initialize(paystack_event:, account:, payment_metadata:)
+    def initialize(paystack_event:, account:, payment_page:)
       self.paystack_event = paystack_event
       self.account = account
-      self.payment_metadata = payment_metadata
+      self.payment_page = payment_page
       super()
     end
 
@@ -31,6 +31,14 @@ module Paystack
 
     private
 
+    def payment_metadata
+      @payment_metadata ||= payment_page.metadata.with_indifferent_access
+    end
+
+    def checkout_kind
+      @checkout_kind ||= payment_metadata[:kind]
+    end
+
     def create_training_budget_transaction!
       TrainingBudgetTransaction.create!(
         account:,
@@ -48,9 +56,8 @@ module Paystack
     end
 
     def update_shop_revenue
-      binding.pry
       current_shop.update_revenue(
-        transaction_data['amount_total'],
+        transaction_data['amount'].to_i,
         0
       )
     end
@@ -64,7 +71,6 @@ module Paystack
     end
 
     def payment_transaction
-      binding.pry
       @payment_transaction ||= PaymentTransaction.find_or_create_by!(
         stripe_checkout_session_id: transaction_data['id']
       ) do |pt|
@@ -78,6 +84,7 @@ module Paystack
         pt.total_tax_cents = 0
         pt.application_fee_amount = 0
         pt.paystack_event = paystack_event
+        pt.paystack_payment_page = payment_page
         pt.mode = payment_transaction_mode
       end
     end
