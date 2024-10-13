@@ -116,7 +116,6 @@ module PaystackWebhooks
     def handle_charge_succeeded
       Paystack::HandleChargeSucceededService.call(
         paystack_event:,
-        payment_page:,
         account:
       )
     end
@@ -126,14 +125,6 @@ module PaystackWebhooks
         account:,
         paystack_event_id: event_data['id'],
         data: current_event
-      )
-    end
-
-    def payment_page
-      @payment_page ||= Paystack::FetchPaymentPageService.call(
-        account:,
-        page_url: event_data['metadata']['referrer'],
-        payment_mode: 'test'
       )
     end
 

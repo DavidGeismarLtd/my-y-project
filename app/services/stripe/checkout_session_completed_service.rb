@@ -28,7 +28,7 @@ module Stripe
       elsif checkout_session[:metadata][:payment_link_id]
         ::HandlePostPaymentLinkService.call(
           payment_link_id: checkout_session[:metadata][:payment_link_id],
-          payment_transaction: payment_transaction
+          payment_transaction:
         )
       else
         fulfill_order!
@@ -56,7 +56,7 @@ module Stripe
     end
 
     def fulfill_order!
-      OrderFulfillment.call(
+      OrderFulfillmentService.call(
         payment_transaction:,
         user:
       )
@@ -102,9 +102,7 @@ module Stripe
     end
 
     def user
-      @user ||= if checkout_session.metadata[:user_id]
-        ::User.find(checkout_session.metadata[:user_id])
-      end
+      @user ||= (::User.find(checkout_session.metadata[:user_id]) if checkout_session.metadata[:user_id])
     end
 
     def organization_id

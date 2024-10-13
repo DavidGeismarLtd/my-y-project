@@ -18,7 +18,7 @@ class CartCheckoutsController < ApplicationController
         flash[:error] = cart.errors.full_message.join(', ')
         return redirect_to cart_path
       end
-      redirect_to_stripe_checkout
+      redirect_to_payment_processor_checkout
     end
   end
 

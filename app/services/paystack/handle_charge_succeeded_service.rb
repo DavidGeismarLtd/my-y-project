@@ -5,12 +5,11 @@ module Paystack
   class HandleChargeSucceededService < ApplicationService
     include StripeSupport
 
-    attr_accessor :account, :paystack_event, :payment_page
+    attr_accessor :account, :paystack_event
 
-    def initialize(paystack_event:, account:, payment_page:)
+    def initialize(paystack_event:, account:)
       self.paystack_event = paystack_event
       self.account = account
-      self.payment_page = payment_page
       super()
     end
 
@@ -32,7 +31,7 @@ module Paystack
     private
 
     def payment_metadata
-      @payment_metadata ||= payment_page.metadata.with_indifferent_access
+      @payment_metadata ||= transaction_data['metadata'].with_indifferent_access
     end
 
     def checkout_kind
@@ -49,7 +48,7 @@ module Paystack
     end
 
     def fulfill_order!
-      OrderFulfillment.call(
+      OrderFulfillmentService.call(
         payment_transaction:,
         user:
       )
@@ -72,6 +71,7 @@ module Paystack
 
     def payment_transaction
       @payment_transaction ||= PaymentTransaction.find_or_create_by!(
+        # paystack_charge_id
         stripe_checkout_session_id: transaction_data['id']
       ) do |pt|
         pt.account = account
@@ -84,7 +84,7 @@ module Paystack
         pt.total_tax_cents = 0
         pt.application_fee_amount = 0
         pt.paystack_event = paystack_event
-        pt.paystack_payment_page = payment_page
+        pt.paystack_data = transaction_data
         pt.mode = payment_transaction_mode
       end
     end

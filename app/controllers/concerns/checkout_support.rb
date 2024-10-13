@@ -27,10 +27,10 @@ module CheckoutSupport
   end
 
   def paystack_checkout_url
-    Paystack::CheckoutService.call(
+    Paystack::Transactions::InitializeService.call(
       user: current_user,
+      account: ActsAsTenant.current_tenant,
       cart: session["#{checkout_type}_#{ActsAsTenant.current_tenant.id}"].map(&:symbolize_keys),
-      checkout_type:,
       currency: session["tenant_#{ActsAsTenant.current_tenant.id}_currency"],
       payment_mode: 'test'
     )

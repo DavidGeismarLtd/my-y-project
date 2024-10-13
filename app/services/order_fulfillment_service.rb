@@ -8,7 +8,7 @@
 # - 360 learning user registration
 
 # TODO: should be completely rethought to handle product session and default product
-class OrderFulfillment < ApplicationService
+class OrderFulfillmentService < ApplicationService
   attr_accessor :payment_transaction, :user, :account
 
   def initialize(payment_transaction:, user:)
@@ -26,32 +26,34 @@ class OrderFulfillment < ApplicationService
 
     refund_partially_application_fee! if should_refund_application_fee?
 
-    create_subscription if transaction_is_subscription?
-    # only organization_owner can buy
-    if user.organization_owner?
-      create_organization_credits!
-    elsif account.has_lms?
-      register_customer_to_learning_items!
-    end
+    deliver_access_or_seats!
+
     OrderFulfillmentMailer.with(user:, payment_transaction:).new_order_fulfilled.deliver_later
   end
 
   private
 
-  def create_subscription
-    # current_period_start is nil ?
-    @subscription = Subscription.create!(
+  def deliver_access_or_seats!
+    DeliverConsiderationForPaymentService.call(
       user:,
       account:,
-      stripe_id: payment_transaction.stripe_checkout_session['subscription']['id'],
-      stripe_data: payment_transaction.stripe_checkout_session['subscription'],
-      current_period_start: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_start']),
-      current_period_end: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_end']),
-      status: payment_transaction.stripe_checkout_session['subscription']['status'],
-      start_date: Time.at(payment_transaction.stripe_checkout_session['subscription']['start_date']),
-      payment_transaction:
+      products_learning_items:,
+      locale: user_locale,
+      payment_transaction:,
+      subscription:
     )
-    payment_transaction.stripe_event.update(subscription: @subscription)
+  end
+
+  def subscription
+    # current_period_start is nil ?
+    @subscription ||= if transaction_is_subscription?
+                        Stripe::Subscriptions::CreateFromCheckoutSessionService.call(
+                          user:,
+                          account:,
+                          checkout_session: payment_transaction.stripe_checkout_session,
+                          stripe_event: payment_transaction.stripe_event
+                        )
+                      end
   end
 
   def update_tax_number
@@ -71,7 +73,7 @@ class OrderFulfillment < ApplicationService
       @tax_number ||= payment_transaction.stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[],
                                                                                                             'value')
     elsif account.payment_processor_paystack?
-      nil
+      @tax_number ||= nil
     end
   end
 
@@ -90,26 +92,6 @@ class OrderFulfillment < ApplicationService
     end
   end
 
-  def register_customer_to_learning_items!
-    IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
-      learner: user,
-      products_learning_items:,
-      locale: user_locale,
-      payment_transaction:,
-      subscription: @subscription
-    )
-  end
-
-  def create_organization_credits!
-    Organizations::CreditsCreationService.call(
-      organization_owner: user,
-      products_learning_items:,
-      locale: user_locale,
-      payment_transaction:,
-      subscription: @subscription
-    )
-  end
-
   def create_invoice!
     ::Yunoo::CreateInvoiceFromPaymentTransactionJob.perform_later(
       payment_transaction.id
@@ -119,16 +101,20 @@ class OrderFulfillment < ApplicationService
   def products_learning_items
     @products_learning_items ||= if account.payment_processor_stripe?
                                    Stripe::ReconcileProductsLearningItemsService.call(
-                                     JSON.parse(payment_metadata['products']).map(&:with_indifferent_access),
+                                     products_from_metadata,
                                      payment_transaction.stripe_checkout_session['line_items']['data']
                                    )
                                  elsif account.payment_processor_paystack?
-                                   payment_metadata['products'].map(&:with_indifferent_access)
+                                   products_from_metadata
                                  end
   end
 
   def user_locale
     payment_metadata['user_locale']
+  end
+
+  def products_from_metadata
+    @products_from_metadata ||= JSON.parse(payment_metadata['products']).map(&:with_indifferent_access)
   end
 
   def application_fee_amount
@@ -151,7 +137,7 @@ class OrderFulfillment < ApplicationService
     if account.payment_processor_stripe?
       @payment_metadata ||= @payment_transaction.stripe_checkout_session['metadata']
     elsif account.payment_processor_paystack?
-      @payment_metadata ||= @payment_transaction.paystack_payment_page['metadata']
+      @payment_metadata ||= @payment_transaction.paystack_data['metadata']
     end
   end
 end

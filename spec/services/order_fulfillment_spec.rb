@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe OrderFulfillment do
+RSpec.describe OrderFulfillmentService do
   describe '.call' do
     let(:invoicing_service) { 'yunoo' }
     let(:account) { create(:account, :with_global_config, invoicing_service:) }
@@ -27,7 +27,7 @@ RSpec.describe OrderFulfillment do
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
     end
 
-    let(:subject) { OrderFulfillment.call(payment_transaction:, user:) }
+    let(:subject) { OrderFulfillmentService.call(payment_transaction:, user:) }
 
     context 'Automatic invoicing is not activated' do
       before do
