@@ -27,7 +27,8 @@ module Paystack
       def paystack_transaction_params
         # https://paystack.com/docs/api/transaction/#initialize
         {
-          amount:,
+          amount: paystack_acquisition_mode == 'payment' ? amount : nil,
+          plan: paystack_acquisition_mode == 'plan' ? fetch_plan_code : nil,
           email: user.email,
           currency:,
           metadata:,
@@ -40,6 +41,23 @@ module Paystack
                          host: account.app_host)}"
       end
 
+      def fetch_plan_code
+        product = products.first
+        paystack_plan = paystack_client.retrieve_plan(product.paystack_test_plan_id)
+        paystack_plan.plan_code
+      end
+
+      def paystack_acquisition_mode
+        product_modes = products.pluck(:acquisition_mode)
+        @paystack_acquisition_mode ||= if product_modes.any? do |mode|
+                                            %w[subscription].include?(mode)
+                                          end
+                                         'plan'
+                                       else
+                                         'payment'
+                                       end
+      end
+
       def metadata
         {
           user_locale: I18n.locale,
@@ -47,6 +65,14 @@ module Paystack
           products: cart.to_json,
           account_id: account.id
         }
+      end
+
+      def products
+        @products ||= ::Product.where(id: product_ids)
+      end
+
+      def product_ids
+        @product_ids ||= cart.pluck(:product_id)
       end
 
       # check what to do if plan

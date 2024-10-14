@@ -71,6 +71,7 @@ class AccountCreationService < ApplicationService
       stripe_payment_data:,
       subdomain:,
       payment_processor:,
+      invoicing_service:,
       domain: ENV.fetch('APP_DOMAIN', nil),
       email: account_owner_email,
       name: subdomain,
@@ -88,6 +89,14 @@ class AccountCreationService < ApplicationService
     return unless self_register
 
     Time.zone.now + 30.days
+  end
+
+  def invoicing_service
+    if payment_processor == 'stripe'
+      'stripe'
+    else
+      'yunoo'
+    end
   end
 
   def add_tutorial_products

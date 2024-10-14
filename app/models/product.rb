@@ -86,6 +86,8 @@ class Product < ApplicationRecord
   include ProductGtmSupport
   include Tenantable
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
+  PAYSTACK_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription].freeze
+  STRIPE_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription tiered_with_subscription tiered].freeze
 
   attr_accessor :valid_credits_count
 
@@ -216,6 +218,25 @@ class Product < ApplicationRecord
 
   after_commit :reset_cache
 
+  def self.present_acquisition_modes_based_on_payment_processor(account)
+    supported_modes =
+      case account.payment_processor
+      when 'paystack'
+        PAYSTACK_SUPPORTED_ACQUISITION_MODES
+      when 'stripe'
+        STRIPE_SUPPORTED_ACQUISITION_MODES
+      else
+        [] # Handle the case when there's an unsupported payment processor
+      end
+
+    # Filter the acquisition modes to only include supported ones
+    present_acquisition_modes.select { |mode| supported_modes.include?(mode.instance_variable_get(:@key)) }
+  end
+
+  def self.translatable_attachement_attributes
+    %w[course_program_pdf]
+  end
+
   def sessions
     case account.lms_type
     when 'rise_up'
@@ -226,10 +247,6 @@ class Product < ApplicationRecord
 
       []
     end
-  end
-
-  def self.translatable_attachement_attributes
-    %w[course_program_pdf]
   end
 
   def payment_link

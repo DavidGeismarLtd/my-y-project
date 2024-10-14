@@ -187,6 +187,7 @@ class ProductDashboard < Administrate::BaseDashboard
       hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) }
     ),
     price_tiers: PriceTiersField.with_options(
+      display_attribute_if: ->(product) { product.price_tiers_supported? },
       hide_attribute_if: ->(product) { !product.tiered_pricing? }
     ),
     price_cents_currencies: PriceCurrenciesField.with_options(
@@ -222,7 +223,7 @@ class ProductDashboard < Administrate::BaseDashboard
       # scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
-      collection: Product.present_acquisition_modes
+      collection: Product.present_acquisition_modes_based_on_payment_processor(ActsAsTenant.current_tenant)
     ),
     meta_description: Field::Mobility::Text,
     headline: Field::Mobility::String,
@@ -352,6 +353,8 @@ class ProductDashboard < Administrate::BaseDashboard
       stripe_test_price_id
     ],
     paystack_integration: %i[
+      paystack_test_plan_id
+      paystack_live_plan_id
       paystack_live_product_id
       paystack_test_product_id
       paystack_product_name
