@@ -109,7 +109,12 @@ config.cache_store = :redis_cache_store, {
 
   config.action_mailer.default_url_options = { host: 'http://app.yunoo.io/' }
 
-  config.session_store :cookie_store, domain: '.yunoo.io'
+  config.session_store(
+    :cookie_store, 
+    domain: '.yunoo.io',
+    same_site: :none, # Allow cross-origin usage (necessary for embedding)
+    secure: true      # Requires HTTPS for SameSite=None
+  )
 
   # https://github.com/thoughtbot/administrate/issues/2091#issuecomment-1705118174
   config.assets.css_compressor = nil
