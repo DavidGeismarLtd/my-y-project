@@ -30,6 +30,7 @@ gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'ma
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'canvas_instructure', git: 'https://github.com/DavidGeismarLtd/canvas-instructure.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"
+gem 'rack-cors'
 gem 'sentry-rails', "~> 5.7.0"
 gem 'fastimage', "~> 2.2.6"
 gem 'wicked_pdf', "~> 2.6.3"

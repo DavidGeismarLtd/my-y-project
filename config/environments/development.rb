@@ -401,8 +401,7 @@ Rails.application.configure do
   config.hosts << "test_ae1a3b8a.lvh.me:3000"
   config.hosts << "test_fa54d7b2.lvh.me:3000"
   config.hosts << "test_878d7ad4.lvh.me:3000"
-
-
+  config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me:3000"
 
 
   # In the development environment your application's code is reloaded on
