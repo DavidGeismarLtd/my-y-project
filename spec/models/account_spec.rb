@@ -16,6 +16,7 @@
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
+#  payment_mode                                       :string           default("test")
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)

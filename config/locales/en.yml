@@ -909,8 +909,8 @@ en:
         month: Monthly
         year: Yearly
       acquisition_mode: Checkout mode
-      stripe_payment_mode: Payment mode
-      stripe_payment_modes:
+      payment_mode: Payment mode
+      payment_modes:
         live: Live
         test: Test
       acquisition_modes:

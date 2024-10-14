@@ -242,9 +242,9 @@ class ProductDashboard < Administrate::BaseDashboard
       collection: Product.present_price_recurring_intervals,
       hide_attribute_if: ->(product) { !product.subscription_pricing? }
     ),
-    stripe_payment_mode: ImprovedSelectField.with_options(
+    payment_mode: ImprovedSelectField.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active? },
-      collection: Product.present_stripe_payment_modes,
+      collection: Product.present_payment_modes,
       hide_attribute_if: ->(product) { !product.purchasable? }
     ),
     order: Field::Number,
@@ -269,7 +269,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     acquisition_mode
     allow_online_payment
-    stripe_payment_mode
+    payment_mode
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -352,7 +352,7 @@ class ProductDashboard < Administrate::BaseDashboard
       stripe_test_price_id
     ],
     paystack_integration: %i[
-      aystack_live_product_id
+      paystack_live_product_id
       paystack_test_product_id
       paystack_product_name
       paystack_product_description

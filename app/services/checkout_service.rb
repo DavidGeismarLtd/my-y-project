@@ -27,7 +27,7 @@ class CheckoutService
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),
       checkout_type:,
       currency: session["tenant_#{account.id}_currency"],
-      stripe_payment_mode:
+      payment_mode:
     )
   end
 
@@ -37,7 +37,7 @@ class CheckoutService
     user.organization_owner? && checkout_type == :direct_buy && session["#{checkout_type}_#{account.id}"].first&.try(:[], :quantity).nil?
   end
 
-  def stripe_payment_mode
+  def payment_mode
     Stripe::PaymentModeService.call(
       cart_products
     )

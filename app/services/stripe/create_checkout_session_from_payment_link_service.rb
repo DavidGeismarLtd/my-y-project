@@ -63,26 +63,26 @@ module Stripe
       :payment_link,
       :currency,
       :account,
-      :stripe_payment_mode,
+      :payment_mode,
       :shop
     )
 
     def initialize(
       payment_link:,
-      stripe_payment_mode:
+      payment_mode:
     )
       self.payment_link = payment_link
       self.account = payment_link.account
       self.shop = account.shop
       self.currency = payment_link.account.default_currency.code
-      self.stripe_payment_mode = stripe_payment_mode
+      self.payment_mode = payment_mode
       super()
     end
 
     def call
       Stripe::Checkout::Session.create(
         stripe_checkout_session_params,
-        stripe_headers(account:, requested_mode: stripe_payment_mode)
+        stripe_headers(account:, requested_mode: payment_mode)
       )
     end
 
@@ -198,7 +198,7 @@ module Stripe
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
         billable:,
-        stripe_mode: stripe_payment_mode
+        stripe_mode: payment_mode
       )
     end
 
@@ -251,7 +251,7 @@ module Stripe
         quantity: item[:quantity],
         price_data: {
           currency: checkout_currency,
-          product: item.product.send("stripe_#{stripe_payment_mode}_product_id"),
+          product: item.product.send("stripe_#{payment_mode}_product_id"),
           unit_amount: item.product.tier_for_quantity(item[:quantity]).price_without_tax_cents,
           tax_behavior: 'exclusive'
         }
@@ -260,7 +260,7 @@ module Stripe
 
     def build_stripe_default_item(item)
       {
-        price: item.product.send("stripe_#{stripe_payment_mode}_price_id"),
+        price: item.product.send("stripe_#{payment_mode}_price_id"),
         quantity: item.quantity
       }
     end

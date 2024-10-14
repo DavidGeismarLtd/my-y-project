@@ -38,7 +38,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "stripe_payment_mode", default: "test"
+    t.string "payment_modeult: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -985,7 +985,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.integer "ranking_percentage"
     t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
-    t.string "stripe_payment_mode", default: "test"
+    t.string "payment_mode", default: "test"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"

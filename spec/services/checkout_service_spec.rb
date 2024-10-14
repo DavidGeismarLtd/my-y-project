@@ -13,7 +13,7 @@ RSpec.describe CheckoutService do
   let(:account) { build_stubbed(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:session) { { "direct_buy_#{account.id}" => [{ 'product_id' => 1 }], "tenant_#{account.id}_currency" => 'EUR' } }
   before do
-    allow_any_instance_of(described_class).to receive(:stripe_payment_mode).and_return('test')
+    allow_any_instance_of(described_class).to receive(:payment_mode).and_return('test')
   end
   describe '#stripe_session' do
     it 'should call Stripe::CreateCheckoutSessionService' do
@@ -21,7 +21,7 @@ RSpec.describe CheckoutService do
                                                                             user:,
                                                                             cart: [{ product_id: 1 }],
                                                                             checkout_type: 'direct_buy',
-                                                                            stripe_payment_mode: 'test',
+                                                                            payment_mode: 'test',
                                                                             currency: 'EUR'
                                                                           })
       subject.stripe_session

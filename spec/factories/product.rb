@@ -201,11 +201,11 @@ FactoryBot.define do
     end
 
     trait :test_payment_mode do
-      stripe_payment_mode { 'test' }
+      payment_mode { 'test' }
     end
 
     trait :live_payment_mode do
-      stripe_payment_mode { 'live' }
+      payment_mode { 'live' }
     end
 
     trait :with_price_cents_curencies_in_usd do

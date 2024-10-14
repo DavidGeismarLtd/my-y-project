@@ -134,11 +134,11 @@ namespace :products do
   end
 
   desc 'migrate products to live mode'
-  task migrate_stripe_payment_mode_to_live: :environment do
-    Account.stripe_payment_mode_live.find_each do |account_live|
+  task migrate_payment_mode_to_live: :environment do
+    Account.payment_mode_live.find_each do |account_live|
       account_live.products.each do |product|
         product.skip_sync_stripe = true
-        product.stripe_payment_mode = 'live'
+        product.payment_mode = 'live'
         product.save(validate: false)
       end
     end

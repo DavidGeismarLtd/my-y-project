@@ -67,7 +67,7 @@ module Stripe
       :cart,
       :cancel_url,
       :success_url,
-      :stripe_payment_mode,
+      :payment_mode,
       :currency
     )
 
@@ -75,7 +75,7 @@ module Stripe
       user:,
       cart:,
       checkout_type:,
-      stripe_payment_mode:,
+      payment_mode:,
       currency: nil,
       cancel_url: nil,
       success_url: nil
@@ -88,14 +88,14 @@ module Stripe
       self.cart = cart
       self.cancel_url = cancel_url
       self.success_url = success_url
-      self.stripe_payment_mode = stripe_payment_mode
+      self.payment_mode = payment_mode
       super()
     end
 
     def call
       Stripe::Checkout::Session.create(
         stripe_checkout_session_params,
-        stripe_headers(account:, requested_mode: stripe_payment_mode)
+        stripe_headers(account:, requested_mode: payment_mode)
       )
     end
 
@@ -243,7 +243,7 @@ module Stripe
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
         billable:,
-        stripe_mode: stripe_payment_mode
+        stripe_mode: payment_mode
       )
     end
 
@@ -284,7 +284,7 @@ module Stripe
         quantity: item[:quantity],
         price_data: {
           currency: checkout_currency,
-          product: item[:product].send("stripe_#{stripe_payment_mode}_product_id"),
+          product: item[:product].send("stripe_#{payment_mode}_product_id"),
           unit_amount: item[:product].tier_for_quantity(item[:quantity]).price_without_tax_cents,
           tax_behavior: 'exclusive'
         }
@@ -293,7 +293,7 @@ module Stripe
 
     def build_stripe_default_item(item)
       {
-        price: item[:product].send("stripe_#{stripe_payment_mode}_price_id"),
+        price: item[:product].send("stripe_#{payment_mode}_price_id"),
         quantity: item[:quantity],
         adjustable_quantity:
       }
@@ -306,7 +306,7 @@ module Stripe
     def cart_with_stripe_prices
       @cart_with_stripe_prices ||= cart.map do |item|
         item.merge(
-          stripe_price_id: ::Product.find(item[:product_id]).send("stripe_#{stripe_payment_mode}_price_id")
+          stripe_price_id: ::Product.find(item[:product_id]).send("stripe_#{payment_mode}_price_id")
         )
       end
     end

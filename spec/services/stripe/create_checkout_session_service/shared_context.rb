@@ -65,7 +65,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
       cart:,
       checkout_type:,
       currency:,
-      stripe_payment_mode: 'test',
+      payment_mode: 'test',
       cancel_url: nil,
       success_url: nil
     )

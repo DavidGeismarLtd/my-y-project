@@ -29,7 +29,7 @@
 #  sessions_selection_mode                   :string
 #  show_price_details                        :boolean          default(TRUE), not null
 #  slug                                      :string
-#  stripe_payment_mode                       :string           default("test")
+#  payment_mode                       :string           default("test")
 #  stripe_product_description                :string
 #  stripe_product_name                       :string
 #  user_deactivation_period_in_days          :integer

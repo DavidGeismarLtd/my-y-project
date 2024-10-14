@@ -16,7 +16,7 @@ class AccountDashboard < Administrate::BaseDashboard
     subdomain: Field::String,
     domain: Field::String,
     status: Field::String,
-    stripe_payment_mode: Field::String,
+    payment_mode: Field::String,
     stripe_account_mode: Field::String,
     shop: Field::HasOne
   }.freeze
@@ -32,7 +32,7 @@ class AccountDashboard < Administrate::BaseDashboard
     subdomain
     domain
     status
-    stripe_payment_mode
+    payment_mode
     stripe_account_mode
   ].freeze
 
@@ -44,7 +44,7 @@ class AccountDashboard < Administrate::BaseDashboard
     subdomain
     domain
     status
-    stripe_payment_mode
+    payment_mode
     stripe_account_mode
     shop
   ].freeze
@@ -56,7 +56,7 @@ class AccountDashboard < Administrate::BaseDashboard
     subdomain
     domain
     status
-    stripe_payment_mode
+    payment_mode
     stripe_account_mode
   ].freeze
 

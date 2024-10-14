@@ -18,6 +18,7 @@
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
+#  payment_mode                                       :string           default("test")
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
@@ -111,7 +112,7 @@ class Account < ApplicationRecord
 
   enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
        _prefix: :status
-  enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
+  enum payment_mode: { test: 'test', live: 'live' }, _prefix: :payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum default_catalog_entity: {
     product: 'product',
@@ -445,13 +446,13 @@ class Account < ApplicationRecord
   def stripe_platform_test_secret_key?
     return true if stripe_account_mode_test?
 
-    stripe_payment_mode_test?
+    payment_mode_test?
   end
 
   def stripe_platform_live_secret_key?
     return false if stripe_account_mode_test?
 
-    stripe_payment_mode_live?
+    payment_mode_live?
   end
 
   def demo?

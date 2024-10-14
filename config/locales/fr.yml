@@ -1024,8 +1024,8 @@ fr:
       default_price_without_tax_cents: Prix HT dans devise par défaut
       price_currency: Devise
       acquisition_mode: Modèle économique
-      stripe_payment_mode: Mode Paiement
-      stripe_payment_modes:
+      payment_mode: Mode Paiement
+      payment_modes:
         live: production
         test: test
       price_without_tax_cents: Prix HT (en centimes)

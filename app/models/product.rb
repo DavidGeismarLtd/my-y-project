@@ -29,7 +29,7 @@
 #  sessions_selection_mode                   :string
 #  show_price_details                        :boolean          default(TRUE), not null
 #  slug                                      :string
-#  stripe_payment_mode                       :string           default("test")
+#  payment_mode                       :string           default("test")
 #  stripe_product_description                :string
 #  stripe_product_name                       :string
 #  user_deactivation_period_in_days          :integer
@@ -95,7 +95,7 @@ class Product < ApplicationRecord
     :display_price_kind,
     :acquisition_mode,
     :price_recurring_interval,
-    :stripe_payment_mode,
+    :payment_mode,
     :publication_status
   )
 
@@ -173,8 +173,8 @@ class Product < ApplicationRecord
        _prefix: :price_recurring_interval
 
   # change to payment_processor_payment_mode
-  enum stripe_payment_mode: { test: 'test', live: 'live' },
-       _prefix: :stripe_payment_mode
+  enum payment_mode: { test: 'test', live: 'live' },
+       _prefix: :payment_mode
   enum sessions_selection_mode: {
     automatic_earliest_start_date_with_future_end_date: 'automatic_earliest_start_date_with_future_end_date',
     automatic_next_earliest_future_start_date: 'automatic_next_earliest_future_start_date',

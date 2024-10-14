@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :account do
     name { FFaker::Company.bs }
-    stripe_payment_mode { 'test' }
+    payment_mode { 'test' }
     stripe_account_mode { 'live' }
     subdomain { 'subdomain' }
     yunoo_subscription_model { 'tokens' }
