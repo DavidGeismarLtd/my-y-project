@@ -26,10 +26,7 @@ module Stripe
       if checkout_kind == 'budget_addition'
         create_training_budget_transaction!
       elsif checkout_session[:metadata][:payment_link_id]
-        ::HandlePostPaymentLinkService.call(
-          payment_link_id: checkout_session[:metadata][:payment_link_id],
-          payment_transaction:
-        )
+        handle_post_payment_link
       else
         fulfill_order!
       end
@@ -37,6 +34,13 @@ module Stripe
     end
 
     private
+
+    def handle_post_payment_link
+      ::HandlePostPaymentLinkService.call(
+        payment_link_id: checkout_session[:metadata][:payment_link_id],
+        payment_transaction:
+      )
+    end
 
     def should_update_shop_revenue?
       PaymentTransaction.find_by(

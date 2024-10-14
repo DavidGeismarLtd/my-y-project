@@ -67,11 +67,19 @@ module LearningManagementSystems
 
     def broadcast_registration_for_payment_transaction
       Turbo::StreamsChannel.broadcast_replace_to(
-        "payment_transaction_#{payment_transaction.stripe_checkout_session['id']}",
-        target: "registration_created_#{payment_transaction.stripe_checkout_session['id']}",
+        "payment_transaction_#{transaction_reference}",
+        target: "registration_created_#{transaction_reference}",
         partial: 'static_pages/link_to_learning_item',
         locals: { registration: }
       )
+    end
+
+    def transaction_reference
+      @transaction_reference ||= if account.payment_processor_stripe?
+                                   payment_transaction.stripe_checkout_session['id']
+                                 elsif account.payment_processor_paystack?
+                                   payment_transaction.paystack_data['reference']
+                                 end
     end
 
     def send_registration_failure_email(error)

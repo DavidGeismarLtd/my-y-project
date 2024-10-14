@@ -79,19 +79,35 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def total_amount_with_tax
-    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_total'].to_i / 100)
+    if account.payment_processor_stripe?
+      ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_total'].to_i / 100)
+    elsif account.payment_processor_paystack?
+      ActionController::Base.helpers.humanized_money_with_symbol(paystack_data['amount'] / 100)
+    end
   end
 
   def total_amount_without_tax
-    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_subtotal'].to_i / 100)
+    if account.payment_processor_stripe?
+      ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_subtotal'].to_i / 100)
+    elsif account.payment_processor_paystack?
+      ActionController::Base.helpers.humanized_money_with_symbol(paystack_data['amount'] / 100)
+    end
   end
 
   def total_amount_tax
-    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_tax'].to_i / 100)
+    if account.payment_processor_stripe?
+      ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_tax'].to_i / 100)
+    elsif account.payment_processor_paystack?
+      ActionController::Base.helpers.humanized_money_with_symbol(0)
+    end
   end
 
   def total_amount_discount
-    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_discount'].to_i / 100)
+    if account.payment_processor_stripe?
+      ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_discount'].to_i / 100)
+    elsif account.payment_processor_paystack?
+      ActionController::Base.helpers.humanized_money_with_symbol(0)
+    end
   end
 
   def build_products_for_gtm
@@ -109,16 +125,20 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def discount_coupons
-    return unless stripe_checkout_session['line_items']
+    if account.payment_processor_stripe?
+      return unless stripe_checkout_session['line_items']
 
-    stripe_checkout_session['line_items']['data'].map do |line_item|
-      next unless line_item['discounts']
+      stripe_checkout_session['line_items']['data'].map do |line_item|
+        next unless line_item['discounts']
 
-      line_item['discounts'].map do |discount|
-        coupon = discount['discount'].try(:[], 'coupon')
-        "name: #{coupon['name']}, duration : #{coupon['duration']}, id: #{coupon['id']}" if coupon
-      end
-    end.join(', ')
+        line_item['discounts'].map do |discount|
+          coupon = discount['discount'].try(:[], 'coupon')
+          "name: #{coupon['name']}, duration : #{coupon['duration']}, id: #{coupon['id']}" if coupon
+        end
+      end.join(', ')
+    elsif account.payment_processor_paystack?
+      'NOT IMPLEMENTED'
+    end
   end
 
   def lms_learning_item_names
@@ -128,19 +148,31 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def stripe_charge_ids
-    return unless stripe_payment_intent.try(:[], 'charges')
+    if account.payment_processor_stripe?
+      return unless stripe_payment_intent.try(:[], 'charges')
 
-    stripe_payment_intent['charges']['data'].map do |charge|
-      charge['id']
-    end.join(', ')
+      stripe_payment_intent['charges']['data'].map do |charge|
+        charge['id']
+      end.join(', ')
+    elsif account.payment_processor_paystack?
+      'NOT IMPLEMENTED'
+    end
   end
 
   def mode
-    if stripe_checkout_session['id'].starts_with?('cs_live')
-      'live'
-    else
+    if account.payment_processor_stripe?
+      if stripe_checkout_session['id'].starts_with?('cs_live')
+        'live'
+      else
+        'test'
+      end
+    elsif account.payment_processor_paystack?
       'test'
     end
+  end
+
+  def product_names
+    products.map(&:yunoo_title).join(', ')
   end
 
   def products
@@ -149,14 +181,18 @@ class PaymentTransaction < ApplicationRecord
     )
   end
 
-  def product_names
-    products.map(&:yunoo_title).join(', ')
-  end
-
   def product_ids
-    return unless stripe_checkout_session['metadata']['product_ids'] || stripe_checkout_session['metadata']['products']
+    if account.payment_processor_stripe?
+      unless stripe_checkout_session['metadata']['product_ids'] || stripe_checkout_session['metadata']['products']
+        return
+      end
 
-    stripe_checkout_session['metadata']['product_ids'] || JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id').join(', ')
+      stripe_checkout_session['metadata']['product_ids'] || JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id').join(', ')
+    elsif account.payment_processor_paystack?
+      return unless paystack_data['metadata']['product_ids'] || paystack_data['metadata']['products']
+
+      paystack_data['metadata']['product_ids'] || JSON.parse(paystack_data['metadata']['products']).pluck('product_id').join(', ')
+    end
   end
 
   def formatted_general_details
@@ -164,6 +200,10 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def line_items
-    stripe_checkout_session['line_items']['data']
+    if account.payment_processor_stripe?
+      stripe_checkout_session['line_items']['data']
+    elsif account.payment_processor_paystack?
+      []
+    end
   end
 end
