@@ -22,6 +22,8 @@ module PaystackProductSupport
     return false if paystack_product_name.blank? || paystack_product_description.blank? || !account.paystack_active
 
     create_or_update_paystack_product if should_touch_paystack_product?
+
+    create_or_update_paystack_plan if should_touch_paystack_plan?
   end
 
   def should_sync_paystack_product?
@@ -32,6 +34,10 @@ module PaystackProductSupport
     return false if acquisition_mode_no_payment? && !invoice_request
 
     paystack_product_name.present? && paystack_product_description.present? && (allow_online_payment || invoice_request)
+  end
+
+  def should_touch_paystack_plan?
+    account.paystack_active && allow_online_payment && acquisition_mode_subscription?
   end
 
   def should_have_paystack_product?
@@ -62,6 +68,12 @@ module PaystackProductSupport
 
   def create_or_update_paystack_product
     Paystack::UpsertProductService.call(
+      product: self
+    )
+  end
+
+  def create_or_update_paystack_plan
+    Paystack::UpsertPlanService.call(
       product: self
     )
   end

@@ -1009,6 +1009,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "paystack_live_product_id"
     t.string "paystack_product_name"
     t.string "paystack_product_description"
+    t.string "paystack_test_plan_id"
+    t.string "paystack_live_plan_id"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true

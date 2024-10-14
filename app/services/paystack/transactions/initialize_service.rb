@@ -49,6 +49,8 @@ module Paystack
         }
       end
 
+      # check what to do if plan
+
       def amount
         @amount ||= cart.map do |item|
           Product.find(item[:product_id]).default_price_without_tax_cents * (item[:quantity] || 1)

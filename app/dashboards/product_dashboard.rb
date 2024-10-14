@@ -166,6 +166,12 @@ class ProductDashboard < Administrate::BaseDashboard
     paystack_test_product_id: Field::String.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
     ),
+    paystack_test_plan_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
+    paystack_live_plan_id: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
+    ),
     learning_item_type: Field::String.with_options(
       export: false,
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_lms? }

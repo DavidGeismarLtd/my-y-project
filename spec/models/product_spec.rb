@@ -38,7 +38,9 @@
 #  account_id                                :bigint           not null
 #  author_id                                 :bigint
 #  learning_item_id                          :integer
+#  paystack_live_plan_id                     :string
 #  paystack_live_product_id                  :string
+#  paystack_test_plan_id                     :string
 #  paystack_test_product_id                  :string
 #  stripe_live_price_id                      :string
 #  stripe_live_product_id                    :string

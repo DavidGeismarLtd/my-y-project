@@ -38,7 +38,9 @@
 #  account_id                                :bigint           not null
 #  author_id                                 :bigint
 #  learning_item_id                          :integer
+#  paystack_live_plan_id                     :string
 #  paystack_live_product_id                  :string
+#  paystack_test_plan_id                     :string
 #  paystack_test_product_id                  :string
 #  stripe_live_price_id                      :string
 #  stripe_live_product_id                    :string
@@ -170,6 +172,7 @@ class Product < ApplicationRecord
   enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
        _prefix: :price_recurring_interval
 
+  # change to payment_processor_payment_mode
   enum stripe_payment_mode: { test: 'test', live: 'live' },
        _prefix: :stripe_payment_mode
   enum sessions_selection_mode: {
