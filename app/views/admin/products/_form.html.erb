@@ -3,10 +3,10 @@
     data: { 
       controller: 'product nested-form',  
       nested_form_wrapper_selector_value: '.nested-form-wrapper', 
-      products_default_locale_value: current_tenant.default_language_code.downcase, 
-      products_lms_type_value: current_tenant.lms_type.camelize,
-      products_invoicing_service_value: current_tenant.invoicing_service, 
-      products_translations_value: translations_as_json('products') 
+      product_default_locale_value: current_tenant.default_language_code.downcase, 
+      product_lms_type_value: current_tenant.lms_type.camelize,
+      product_invoicing_service_value: current_tenant.invoicing_service, 
+      product_translations_value: translations_as_json('products') 
     }
   }) do |f| %>
     <% if page.resource.errors.any? %>
