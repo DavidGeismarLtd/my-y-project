@@ -68,7 +68,11 @@ class BillingDetail < ApplicationRecord
 
   after_update do
     # if changes to billing details let's update stripe customer
-    update_stripe_customer if should_update_stripe_customer?
+    if account.payment_processor_stripe?
+      update_stripe_customer if should_update_stripe_customer?
+    elsif account.payment_processor_paystack?
+      update_paystack_customer if should_update_paystack_customer?
+    end
   end
 
   def should_update_stripe_customer?
@@ -93,6 +97,36 @@ class BillingDetail < ApplicationRecord
       saved_change_to_contact_phone? ||
       saved_change_to_tax_number? ||
       saved_change_to_company_number?
+  end
+
+  def should_update_paystack_customer?
+    return false if Rails.env.test?
+
+    return false unless account.payment_processor_paystack? && account.paystack_active
+
+    return true if billable.paystack_live_customer_id.blank? || billable.paystack_test_customer_id.blank?
+
+    saved_change_to_line_1? ||
+      saved_change_to_city? ||
+      saved_change_to_country? ||
+      saved_change_to_postal_code? ||
+      saved_change_to_phone? ||
+      saved_change_to_email? ||
+      saved_change_to_first_name? ||
+      saved_change_to_last_name? ||
+      saved_change_to_company_name? ||
+      saved_change_to_contact_email? ||
+      saved_change_to_contact_first_name? ||
+      saved_change_to_contact_last_name? ||
+      saved_change_to_contact_phone? ||
+      saved_change_to_tax_number? ||
+      saved_change_to_company_number?
+  end
+
+  def update_paystack_customer
+    %w[test].each do |mode|
+      ::Paystack::FindOrCreateCustomerService.call(billable:, paystack_mode: mode)
+    end
   end
 
   def update_stripe_customer

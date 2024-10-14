@@ -34,7 +34,7 @@ GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
   revision: 886a3a867d98ec5c728fe8155b968d09063ee7f6
   remote: https://github.com/YunooEdTech/paystack.git
-  revision: 0b237a2f016be123abd6be02560a47dc714c5c49
+  revision: 472f7c0c8099d9635786287463588e19d972d7c8
   branch: master
   specs:
     paystack (0.1.0)

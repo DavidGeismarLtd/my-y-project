@@ -79,7 +79,7 @@ module Paystack
 
       def amount
         @amount ||= cart.map do |item|
-          Product.find(item[:product_id]).default_price_without_tax_cents * (item[:quantity].to_i || 1)
+          Product.find(item[:product_id]).default_price_without_tax_cents * (item[:quantity]&.to_i || 1)
         end.reduce(:+)
       end
 

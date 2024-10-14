@@ -23,7 +23,23 @@ module CheckoutSupport
   end
 
   def redirect_to_paystack_checkout
+    find_or_create_paystack_customer
     redirect_to(paystack_checkout_url, allow_other_host: true)
+  end
+
+  def find_or_create_paystack_customer
+    Paystack::FindOrCreateCustomerService.call(
+      billable:,
+      paystack_mode: 'test'
+    )
+  end
+
+  def billable
+    if current_user.respond_to?(:organization) && current_user.organization
+      current_user.organization
+    else
+      current_user
+    end
   end
 
   def paystack_checkout_url

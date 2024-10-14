@@ -38,7 +38,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "payment_modeult: "test"
+    t.string "payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -562,6 +562,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "to_contact_email"
     t.string "to_contact_phone"
     t.string "to_company_number"
+    t.string "paystack_invoice_id"
+    t.jsonb "paystack_data"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
@@ -867,6 +869,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "email"
     t.boolean "allow_quote_requests", default: false, null: false
     t.bigint "catalog_id"
+    t.string "paystack_live_customer_id"
+    t.string "paystack_test_customer_id"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["catalog_id"], name: "index_organizations_on_catalog_id"
   end
@@ -1704,6 +1708,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.jsonb "stripe_data", default: {}
     t.integer "onboarding_tour_current_step", default: 0
     t.boolean "onboarding_tour_completed", default: false, null: false
+    t.string "paystack_live_customer_id"
+    t.string "paystack_test_customer_id"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
