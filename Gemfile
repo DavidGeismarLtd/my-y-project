@@ -13,7 +13,7 @@ gem 'tailwindcss-rails', '~> 2.0'
 # potentially remove if unused
 gem 'jbuilder', '~> 2.11.5'
 gem 'rails-i18n', '~> 7.0.6'
-gem 'redis', "~> 5.0.5"
+gem 'redis'
 gem 'mobility', '~> 1.2.9'
 gem 'cloudinary', "~> 1.23.0"
 gem 'mobility-ransack', '~> 1.2.1'
