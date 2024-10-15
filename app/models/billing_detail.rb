@@ -124,7 +124,9 @@ class BillingDetail < ApplicationRecord
   end
 
   def update_paystack_customer
-    %w[test].each do |mode|
+    %w[test live].each do |mode|
+      next unless account.global_config.payment_processor_credentials_present?('paystack', mode)
+
       ::Paystack::FindOrCreateCustomerService.call(billable:, paystack_mode: mode)
     end
   end

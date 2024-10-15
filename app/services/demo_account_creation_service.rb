@@ -16,7 +16,7 @@ class DemoAccountCreationService < AccountCreationService
     subdomain:,
     account_owner_email:,
     default_language_code:,
-    default_currency_code:, lms_type:, enterprise_features:, payment_processor: 'stripe', extra_language_codes: [],
+    default_currency_code:, lms_type:, enterprise_features:, payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
     extra_currency_codes: [],
     logo_url: nil,
     with_stripe_account: true,
@@ -43,6 +43,7 @@ class DemoAccountCreationService < AccountCreationService
       with_stripe_account:,
       rise_up_session_mode:,
       payment_processor:,
+      invoice_service:,
       theme: with_maglev ? 'classic' : nil
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass

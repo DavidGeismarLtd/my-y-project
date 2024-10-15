@@ -51,7 +51,6 @@ module LocaleHandler
   end
 
   def redirect_to_referer_with_default_locale
-    binding.pry
     redirect_to url_with_selected_locale(
       request.url,
       default_locale

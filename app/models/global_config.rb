@@ -122,6 +122,15 @@ class GlobalConfig < ApplicationRecord
     set_lms_client
   end
 
+  def payment_processor_credentials_present?(payment_processor, mode)
+    case payment_processor
+    when 'stripe'
+      send("#{mode}_stripe_account_api_key").present?
+    when 'paystack'
+      send("#{mode}_paystack_private_key").present? && send("#{mode}_paystack_public_key").present?
+    end
+  end
+
   def next_invoice_number
     "#{billing_details_invoice_prefix}#{billing_details_current_increment + 1}"
   end

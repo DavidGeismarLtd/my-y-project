@@ -48,8 +48,7 @@ class InvoicesController < ApplicationController
   end
 
   def generate_invoice
-    Paystack::CreateInvoiceJob.perform_now(@invoice.id)
-    # "#{current_tenant.invoicing_service.classify}::CreateInvoiceJob".constantize.perform_later(@invoice.id)
+    "#{current_tenant.invoicing_service.classify}::CreateInvoiceJob".constantize.perform_later(@invoice.id)
   end
 
   def checkout_type

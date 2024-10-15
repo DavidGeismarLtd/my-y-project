@@ -16,7 +16,8 @@ class AccountCreationService < ApplicationService
     :payment_processor,
     :with_stripe_account,
     :theme,
-    :rise_up_session_mode
+    :rise_up_session_mode,
+    :invoicing_service
   )
 
   # should only specify if account has enterprise features or not
@@ -25,6 +26,7 @@ class AccountCreationService < ApplicationService
     self_register: false, extra_language_codes: [],
     extra_currency_codes: [],
     payment_processor: 'stripe',
+    invoicing_service: 'stripe',
     with_stripe_account: true,
     theme: nil,
     with_lms_sync: false,
@@ -32,6 +34,7 @@ class AccountCreationService < ApplicationService
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
+    self.invoicing_service = invoicing_service
     self.subdomain = subdomain.parameterize
     self.stripe_payment_data = stripe_payment_data
     self.self_register = self_register

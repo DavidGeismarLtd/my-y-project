@@ -16,7 +16,9 @@ class ProductDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_active? }
     ),
     quote_request: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_active? }
+      display_attribute_if: lambda { |_resource|
+                              ActsAsTenant.current_tenant.payment_processor_active? && ActsAsTenant.current_tenant.payment_processor_stripe?
+                            }
     ),
     redirect_to_contact_form_for_registration: Field::Boolean,
     categories_products: Field::HasMany.with_options(export: false),
