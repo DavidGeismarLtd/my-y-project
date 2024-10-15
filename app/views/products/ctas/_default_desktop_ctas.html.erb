@@ -25,6 +25,11 @@
         learning_item_global_id: product.learning_item_global_id 
       }
     ),
-    data: { turbo: false }
+    data: {
+      turbo: false,
+      controller: "checkout",  # Connect the Stimulus controller
+      action: "click->checkout#redirectToCheckout"  # Bind the click event to the method
+    },
+    id: "checkout-button"
   ) %>
 </div>
