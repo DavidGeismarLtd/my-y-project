@@ -49,6 +49,8 @@ module MaglevSiteSupport
   end
 
   def hybrid_maglev_page?
+    # maglev page can fails withs split error
+    # this means your new page was not spaced in locale
     maglev_site_enabled? && maglev_page && !maglev_page.visible?
   end
 
