@@ -29,6 +29,7 @@
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
 #  stripe_active                                      :boolean          default(FALSE), not null
+#  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
@@ -98,6 +99,11 @@ class Account < ApplicationRecord
     stripe: 'stripe',
     yunoo: 'yunoo'
   }, _prefix: :invoicing_service
+
+  enum stripe_checkout_ui_mode: {
+    hosted_page: 'hosted_page',
+    embedded: 'embedded'
+  }, _prefix: :stripe_checkout_ui_mode
 
   validates :lms_type, presence: true, inclusion: { in: lms_types.keys }, if: :active_or_lms_type?
 

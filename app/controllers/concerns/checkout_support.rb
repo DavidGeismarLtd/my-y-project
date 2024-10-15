@@ -1,3 +1,7 @@
+module Stripe
+  class PaymentModeMismatchError < StandardError; end
+end
+
 module CheckoutSupport
   extend ActiveSupport::Concern
   def on_error_path
@@ -12,7 +16,8 @@ module CheckoutSupport
   end
 
   def redirect_to_stripe_checkout
-    redirect_to(stripe_session.url, allow_other_host: true)
+    redirect_path = current_tenant.stripe_checkout_ui_mode_embedded? ? stripe_embedded_checkout_path(checkout_type:) : stripe_session.url
+    redirect_to(redirect_path, allow_other_host: true)
   rescue Stripe::APIError => e
     flash[:error] = I18n.t('checkout.errors.stripe.api_error')
     Sentry.capture_exception(e)

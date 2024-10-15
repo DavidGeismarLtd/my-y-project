@@ -468,6 +468,11 @@ export default class extends Controller {
     if (this.hasStripePaymentModeTarget) {
       fields.push(this.stripePaymentModeTarget)
     }
+
+    if (this.hasAllowOnlinePaymentTarget) {
+      fields.push(this.allowOnlinePaymentTarget);
+    }
+    
     return fields;
   }
 

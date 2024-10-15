@@ -104,6 +104,10 @@ module Stripe
     def stripe_checkout_session_params
       params = base_stripe_params
 
+      params.merge!(embedded_params) if account.stripe_checkout_ui_mode_embedded?
+
+      params.merge!(hosted_page_params) if account.stripe_checkout_ui_mode_hosted_page?
+
       params.merge!(subscription_params) if %w[subscription tiered_with_subscription].include?(acquisition_mode)
 
       params.merge!(payment_params) if acquisition_mode == 'payment'
@@ -121,8 +125,6 @@ module Stripe
         currency: checkout_currency,
         line_items: stripe_line_items,
         mode: acquisition_mode,
-        success_url: success_url_with_default,
-        cancel_url: cancel_url_with_default,
         locale: I18n.locale.to_s,
         metadata: stripe_metadata,
         allow_promotion_codes: true,
@@ -132,6 +134,20 @@ module Stripe
         automatic_tax: {
           enabled: account.global_config.stripe_tax
         }
+      }
+    end
+
+    def hosted_page_params
+      {
+        success_url: success_url_with_default,
+        cancel_url: cancel_url_with_default
+      }
+    end
+
+    def embedded_params
+      {
+        ui_mode: 'embedded',
+        return_url: success_url_with_default
       }
     end
 

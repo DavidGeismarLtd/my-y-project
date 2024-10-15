@@ -27,6 +27,7 @@
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
 #  stripe_active                                      :boolean          default(FALSE), not null
+#  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
 #  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
