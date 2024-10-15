@@ -51,6 +51,8 @@ class StaticPagesController < ApplicationController
     render_maglev_page('terms') if maglev_site_enabled?
   end
 
+  def checkout; end
+
   private
 
   def editables
