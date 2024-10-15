@@ -91,7 +91,7 @@ module Paystack
 
     def payment_transaction_mode
       # not sure how to know that from webhook data
-      'test'
+      @payment_transaction_mode ||= paystack_event.data['data']['domain']
     end
 
     def user
