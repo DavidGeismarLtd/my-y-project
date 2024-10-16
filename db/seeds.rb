@@ -210,6 +210,7 @@ unless Rails.env.production?
     #   extra_language_codes: [],
     #   default_currency_code: 'ZAR',
     #   extra_currency_codes: [],
+    #   with_paystack_sync: true,
     #   payment_processor: 'paystack',
     #   lms_type: 'canvas_instructure',
     #   with_maglev: true,

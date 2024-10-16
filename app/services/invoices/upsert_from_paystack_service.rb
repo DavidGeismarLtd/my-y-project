@@ -87,7 +87,11 @@ module Invoices
       end
       invoice.user_id = originator&.user_id
       invoice.save!
-      attach_pdf_from_paystack(invoice) if paystack_invoice.pdf_url
+      if paystack_invoice.pdf_url
+        attach_pdf_from_paystack(invoice)
+      else
+        ::Yunoo::CreateInvoiceService.call(invoice)
+      end
       invoice
     end
 

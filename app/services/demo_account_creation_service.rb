@@ -43,7 +43,7 @@ class DemoAccountCreationService < AccountCreationService
       with_stripe_account:,
       rise_up_session_mode:,
       payment_processor:,
-      invoice_service:,
+      invoicing_service:,
       theme: with_maglev ? 'classic' : nil
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass

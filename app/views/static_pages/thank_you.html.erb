@@ -1,6 +1,6 @@
 <%= render 'metas', page: page %>
-<% if params[:checkout_session_id] && @accessible_learning_item.nil? %>
-  <%= turbo_stream_from "payment_transaction_#{params[:checkout_session_id]}" %>
+<% if @reference && @accessible_learning_item.nil? %>
+  <%= turbo_stream_from "payment_transaction_#{@reference}" %>
 <% end %>
 
 <div class="w-full lg:w-1/2 mx-auto">

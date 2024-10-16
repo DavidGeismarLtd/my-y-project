@@ -14,6 +14,7 @@ module PaystackWebhooks
 
   class EventsController < ApplicationController
     CHARGE_SUCCEEDED_EVENT_TYPE = 'charge.success'
+    PAYMENT_REQUEST_PENING = 'paymentrequest.pending'
 
     SUPPORTED_EVENTS = [
       CHARGE_SUCCEEDED_EVENT_TYPE

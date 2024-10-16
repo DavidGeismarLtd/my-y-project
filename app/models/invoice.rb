@@ -113,10 +113,14 @@ class Invoice < ApplicationRecord
   end
 
   def hosted_invoice_url
-    if stripe_data.is_a?(Hash)
-      stripe_data['hosted_invoice_url']
-    else
-      JSON.parse(stripe_data)['hosted_invoice_url']
+    if account.invoicing_service_stripe?
+      if stripe_data.is_a?(Hash)
+        stripe_data['hosted_invoice_url']
+      else
+        JSON.parse(stripe_data)['hosted_invoice_url']
+      end
+    elsif account.invoicing_service_paystack?
+      "https://paystack.com/pay/#{paystack_data['request_code']}"
     end
   end
 

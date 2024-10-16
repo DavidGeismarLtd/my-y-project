@@ -1675,6 +1675,9 @@ en:
         actions:
           create_invoice: "Create Invoice"
       show:
+        bic: BIC
+        iban: IBAN
+        bank_account_name: Bank account name
         access_trainings: Access your trainings
         download_invoice: Download your invoice
         pay_invoice_now: You can pay your invoice online by clicking the following button

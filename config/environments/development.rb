@@ -76,6 +76,11 @@ Rails.application.configure do
   # INSERT_NEW_HOST
   config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"
   config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"
+  config.hosts << "canvas-en-zar-maglev-with-paystack-enterprise.lvh.me"
+  config.hosts << "canvas-en-zar-maglev-with-paystack-enterprise.lvh.me"
+  config.hosts << "canvas-en-zar-maglev-with-paystack-enterprise.lvh.me"
+  config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"
+  config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"
   config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"
   config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"
   config.hosts << "riseup-en-zar-maglev-with-paystack-enterprise.lvh.me"

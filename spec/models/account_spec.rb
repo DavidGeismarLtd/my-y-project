@@ -30,7 +30,6 @@
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
-#  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                 :boolean          default(FALSE), not null

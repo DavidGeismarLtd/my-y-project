@@ -32,7 +32,6 @@
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
-#  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                 :boolean          default(FALSE), not null
@@ -100,7 +99,8 @@ class Account < ApplicationRecord
   }, _prefix: :riseup_custom_headers_status
   enum invoicing_service: {
     stripe: 'stripe',
-    yunoo: 'yunoo'
+    yunoo: 'yunoo',
+    paystack: 'paystack'
   }, _prefix: :invoicing_service
 
   enum stripe_checkout_ui_mode: {
@@ -478,6 +478,10 @@ class Account < ApplicationRecord
   # add as attribute to account
   def paystack_active
     true
+  end
+
+  def invoice_payable_online?
+    invoicing_service_stripe? || invoicing_service_paystack?
   end
 
   private

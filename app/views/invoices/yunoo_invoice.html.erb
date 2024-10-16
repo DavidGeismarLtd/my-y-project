@@ -109,9 +109,11 @@
     <% end %>
   </tr>
   <tr class="company">
-    <td class="company">
-      <p><%= I18n.t('views.invoices.yunoo_invoice.tax_number')  %>: <%= invoice.from_tax_number %></p>
-    </td>
+    <% if invoice.from_tax_number.present? %>
+      <td class="company">
+        <p><%= I18n.t('views.invoices.yunoo_invoice.tax_number')  %>: <%= invoice.from_tax_number %></p>
+      </td>
+    <% end %>
     <td class="company">
       <p class="text-right"><%= invoice.to_line_1_2 %></p>
     </td>
