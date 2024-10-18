@@ -33,24 +33,29 @@
 
   <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
 <script>
-  function postHeight() {
+   function postHeight() {
     var height = document.body.scrollHeight;
     window.parent.postMessage(height, "*");
   }
 
-  // Post height on window resize
-  window.onresize = postHeight;
-
-  // Post height when the DOM changes (e.g., elements added/removed)
-  var observer = new MutationObserver(function(mutations) {
+  window.onload = function() {
+    // Post the height when the page initially loads
     postHeight();
-  });
 
-  // Observe changes in the body and subtree (all child elements)
-  observer.observe(document.body, { childList: true, subtree: true });
+    // Post height on window resize
+    window.onresize = postHeight;
 
-  // Post the height when the page initially loads
-  window.onload = postHeight;
+    // Ensure the body element exists before observing
+    if (document.body) {
+      // Post height when the DOM changes (e.g., elements added/removed)
+      var observer = new MutationObserver(function(mutations) {
+        postHeight();
+      });
+
+      // Observe changes in the body and its subtree
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  };
 </script>
 
 </head>
