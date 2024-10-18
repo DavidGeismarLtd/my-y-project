@@ -1,0 +1,62 @@
+# Name of the section displayed in the editor UI
+name: "Hero with background image"
+id: hero_with_background_image
+
+# Category of the section in the editor UI (headers, heroes, features, ...etc)
+category: heroes
+
+
+
+# Insert this section at the top or the bottom of the page (default: nil)
+insert_at: top
+
+# one single instance per page?
+singleton: true
+
+# Definition of the settings:
+settings:
+- label: "Background Image"
+  id: background_image
+  type: image
+  default: "https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
+
+- label: "Overlay Opacity"
+  id: overlay_opacity
+  type: text
+  default: "0.4"
+  advanced: true
+
+- label: "Title"
+  id: title
+  type: text
+  default: "Vichy Laboratoires"
+
+- label: "Subtitle"
+  id: subtitle
+  type: text
+  default: "Health is vital. Start with your skin."
+
+- label: "Button Text"
+  id: button_text
+  type: text
+  default: "Visit vichy.com"
+
+- label: "Button URL"
+  id: button_url
+  type: link
+  default:
+    href: "https://www.vichy.com"
+
+# Definition of the blocks.
+# No blocks for this section
+blocks: []
+
+# Default content of a new instance of this section.
+default:
+  settings:
+    background_image_url: "https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
+    title: "Vichy Laboratoires"
+    subtitle: "Health is vital. Start with your skin."
+    button_text: "Visit vichy.com"
+    button_url:
+      href: "https://www.vichy.com"

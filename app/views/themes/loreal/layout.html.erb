@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <%= render 'shared/google_tag_manager' %>
+
+  <title><%= maglev_page.seo_title.presence || maglev_site.name %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <%= render_maglev_alternate_links %>
+  <%= maglev_live_preview_client_javascript_tag %>
+
+  <%= stylesheet_pack_tag 'application' %>
+  <%= javascript_pack_tag 'application' %>
+
+  <%= preload_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>  
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="preload" as="style">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+   
+  <meta name="description" content="<%= maglev_page.meta_description %>" />
+  <meta property="og:title" content="<%= maglev_page.og_title %>" />
+  <meta property="og:description" content="<%= maglev_page.og_description %>" />
+  <meta property="og:image" content="<%= maglev_page.og_image_url %>" />
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= render 'themes/classic/style_config' %>
+
+  <%= render 'shared/favicon' %>
+
+  <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+  <script>
+    window.onload = function() {
+      var height = document.body.scrollHeight;
+      window.parent.postMessage(height, "*");
+    };
+  </script>
+</head>
+<body class="bg-white" data-controller='lazyload'>
+  <%= render 'shared/google_tag_manager_no_script' %>
+  <%= render 'shared/flash', flash: flash %>
+  <%= render_tour('onboarding_with_cms') if should_render_onboarding_tour? %>
+  <main data-maglev-dropzone>
+    <%= raw render_maglev_sections %>
+  </main>
+  <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
+  <%# render "shared/zendesk_script" %>
+</body>
+</html>

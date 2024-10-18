@@ -1,0 +1,30 @@
+<%= maglev_section.wrapper_tag.section class: 'py-12', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <!-- Title -->
+    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-3xl font-semibold leading-8 text-gray-900 mb-6" %>
+    
+    <!-- Grid Container for Cards -->
+    <div class="mx-auto mt-10 grid max-w-lg grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:gap-x-10 lg:mx-0 lg:max-w-none">
+      <% maglev_section.blocks.each do |block| %>
+          <%= maglev_block.wrapper_tag.a do %>
+
+        <!-- Individual Highlight Card -->
+        <a href="#" class="p-6 rounded-tr-xl rounded-bl-xl  flex flex-col justify-between h-full w-full" style="background-color: <%= block.settings.background_color %>;">
+          <div>
+            <!-- Icon -->
+            <%= block.setting_tag :image, class: "w-24 h-24 mb-4" %>
+            <!-- Title -->
+            <%= block.setting_tag :title, html_tag: "h3", class: "text-lg font-bold mb-2" %>
+          </div>
+          
+          <!-- Circle Button with Carret -->
+          <div class="flex items-center">
+            <span class="w-8 h-8 flex items-center justify-center bg-white rounded-full">
+              <span class="text-lg">&gt;</span>
+            </span>
+          </div>
+        </a>
+      <% end %>
+    </div>
+  </div>
+<% end %>

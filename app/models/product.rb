@@ -133,7 +133,7 @@ class Product < ApplicationRecord
 
   has_many :canvas_instructure_products_sections, dependent: :destroy,
                                                   class_name: 'CanvasInstructure::ProductsSection'
-  has_many :canvas_instructure_sections, through: :canvas_instructure_products_sections, source: 'section',
+  has_many :canvas_instructure_sections, through: :canvas_instructure_products_sections,
                                          source: 'section', class_name: 'CanvasInstructure::Section'
   # INSERT_NEW_LMS_SESSION_OBJECT_ASSOCIATION
   has_many :three_sixty_learning_steps, through: :three_sixty_learning_products_paths,

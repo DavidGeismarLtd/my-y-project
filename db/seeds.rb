@@ -115,12 +115,12 @@ unless Rails.env.production?
     name: 'enterprise'
   )
 
-  FactoryBot.create(
-    :account,
-    :with_page_and_fields,
-    subdomain: 'app',
+  Account.create!(
+    subdomain: 'main_app',
     name: 'main_app',
-    human_name: 'main_app'
+    human_name: 'main_app',
+    lms_type: 'no_lms',
+    email: 'davidgeismar@yunoo.io'
   )
 
   [

@@ -1,0 +1,12 @@
+<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-24" : "py-4" %>
+<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-4xl lg:text-6xl" : "text-3xl lg:text-6xl"  %>
+<% body_klasses = maglev_section.settings.with_large_padding.true? ? "text-xl" : "text-lg"  %>
+
+
+<%= maglev_section.wrapper_tag.div  class: "bg-white px-6 lg:px-8 #{wrapper_klasses} relative", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;" do %>
+  <div class="absolute inset-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
+  <div class="xl:max-w-7xl xl:mx-auto">
+      <%= maglev_section.setting_tag :title, html_tag: "h1", class:"font-bold my-12 leading-none #{title_klasses}", style: "color: #{section.settings.title_color};"  %>
+      <%= maglev_section.setting_tag :body, html_tag: 'p', class: body_klasses, style: "color: #{section.settings.body_color}; overflow-wrap: break-word;"  %>
+  </div>
+<% end %>
