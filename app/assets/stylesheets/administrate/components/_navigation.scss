@@ -1,0 +1,166 @@
+$_navigation-link-padding: 0.6em;
+
+.navigation {
+  // flex: 1 0 10rem;
+  width: 21rem;
+  // padding-left: 0;
+}
+
+.side-nav {
+  display: none !important;
+  height: 100vh;
+  position: fixed;
+  background: #fff;
+  z-index: 2000;
+  width: 21rem;
+  overflow-y: auto;
+  background: var(--primary-color-500);
+  scrollbar-width: thin;
+}
+
+.sidenav.active {
+  top: 0;
+  left: 0;
+  animation: .1s ease-in-out 0s 1 slideInFromLeft;
+}
+.navbar.navbar-white {
+  height: 61px;
+  padding-bottom: 12px !important;
+  background-color: #fff;
+  background-image: none;
+}
+
+.navbar {
+  height: 59px;
+  background: var(--primary-color-500);
+  box-shadow: none;
+  padding: 10px 30px;
+  color: #fff;
+  flex-wrap: inherit;
+}
+
+.fixed-top {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+}
+
+@media (min-width: 992px) {
+  .navbar-expand-lg {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+  }
+}
+
+.navbar .navbar-button-burger {
+  cursor: pointer;
+  color: #fff;
+  margin-right: 10px;
+  font-size: 1rem;
+}
+
+.navbar.navbar-white .navbar-button-burger {
+  color: #8898aa;
+}
+
+
+.side-nav.sidenav--block {
+  display: block !important;
+}
+
+.navigation__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: .625rem 2.375rem .625rem 1.375rem;
+  width: 100%;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none !important;
+  font-size: .875rem;
+  font-weight: 400;
+
+  &:hover {
+    background-color: mix($black, $base-background-color, 5%);
+    border-radius: $base-border-radius;
+    color: $base-font-color;
+  }
+}
+
+.navigation__link--active {
+  font-weight: $bold-font-weight;
+}
+
+.my-2 {
+  margin-top: .5rem !important;
+  margin-bottom: .5rem !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.user-information {
+  column-gap: 3.75rem;
+  row-gap: 1.5rem;
+}
+
+.user-avatar {
+  display: flex;
+  justify-content: center;
+}
+
+
+.mb-2 {
+  margin-bottom: .5rem !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+.user-information-text {
+  color: #fff;
+}
+
+.h5 {
+  font-size: 1.25rem;
+}
+
+.image-lg {
+  width: 5.125rem;
+  height: 5.125rem;
+  font-size: 2rem;
+  background-size: 5.125rem;
+}
+
+.entity-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: auto;
+}
+
+.rounded {
+  border-radius: 50% !important;
+}
+
+.entity-image .avatar-initials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  font-weight: 700;
+}
+
+.bg-grey-900 {
+  background-color: #607d8b;
+}

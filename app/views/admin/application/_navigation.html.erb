@@ -21,12 +21,28 @@ By default, the navigation contains navigation links
 for all resources in the admin dashboard,
 as defined by the routes in the `admin/` namespace
 %>
-
-<nav class="navigation" role="navigation">
-  <%= link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
-  <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
+<nav class="navbar navbar-light navbar-expand-lg fixed-top navbar-white">
+  <span class="navbar-button-burger">
+    <i class="fa fa-bars"></i>
+  </span>
+  <a href="/Homepage" class="navbar-brand">
+    <img class="company-logo" src="" alt="Company logo">
+  </a>
+</nav>
+<nav class="navigation side-nav side-nav-scrollbar" role="navigation" style='background-color: <%= current_tenant.global_config.admin_primary_color %>;'>
+  <div class="text-center user-information my-2">
+    <div class="user-avatar mt-3 mb-2">
+      <div class="entity-image image-lg rounded">
+        <div class="avatar-initials bg-grey-900">GD</div>
+        </div>
+      </div>
+      <span class="h5 user-information-text"><%= current_user.email %></span>
+      <div class="user-information-text user-role">Administrateur</div>
+    </div>
+  <%# link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
+  <%# link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
   <% if should_display_sync_lms_button? %>
-    <%= link_to(
+    <%# link_to(
         t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
         admin_import_from_lms_path,
         method: :post,
@@ -79,3 +95,14 @@ as defined by the routes in the `admin/` namespace
   <% end %>
   
 </nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const burger = document.querySelector('.navbar-button-burger');
+    const sideNav = document.querySelector('.side-nav');
+    burger.addEventListener('click', function() {
+      sideNav.classList.toggle('active');
+      sideNav.classList.toggle('sidenav--block');
+    });
+  });
+</script>

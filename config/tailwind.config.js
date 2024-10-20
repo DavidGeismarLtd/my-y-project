@@ -7,7 +7,9 @@ module.exports = {
     './app/helpers/**/*.rb',
     './app/javascript/**/*.js',
     './app/views/**/*.{erb,haml,html,slim}',
-    './node_modules/tailwindcss-stimulus-components/dist/*.js'
+    './node_modules/tailwindcss-stimulus-components/dist/*.js',
+    './app/assets/stylesheets/**/*.css',
+    './app/assets/stylesheets/administrate/**/*.css',  // Add this line for custom administrate styles
   ],
   plugins: [
     require('@tailwindcss/forms'),

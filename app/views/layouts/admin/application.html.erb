@@ -35,6 +35,7 @@ By default, it renders:
 
     <meta name="turbolinks-root" content="/admin">
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+    <%= stylesheet_link_tag "administrate_tailwind", media: "all", "data-turbo-track": "reload" %>
 
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
@@ -42,7 +43,7 @@ By default, it renders:
         <div class="app-container" data-controller='administrate'>
           <%= render "navigation" -%>
 
-          <main class="main-content" role="main">
+          <main class="container mx-auto bg-test" role="main">
             <%= render "flashes" -%>
             <%= yield %>
           </main>

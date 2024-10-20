@@ -1,0 +1,89 @@
+.btn {
+  font-size: .875rem;
+  font-weight: 700;
+  box-shadow: none;
+  border-radius: 48px;
+  text-transform: uppercase;
+  padding: .75rem 1.5rem;
+  border-color: transparent;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background: #104C81 !important;
+  color: white;
+  border: 1px solid transparent !important;
+}
+
+.btn-outline-primary {
+  color: #104C81 !important;
+  border: 1px solid #104C81 !important;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"],
+.button {
+  appearance: none;
+  background-color: $action-color;
+  border: 0;
+  border-radius: $base-border-radius;
+  color: $white;
+  cursor: pointer;
+  display: inline-block;
+  font-family: $base-font-family;
+  font-size: $base-font-size;
+  -webkit-font-smoothing: antialiased;
+  font-weight: $bold-font-weight;
+  line-height: 1;
+  padding: $small-spacing $base-spacing;
+  text-decoration: none;
+  transition: background-color $base-duration $base-timing;
+  user-select: none;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:not(.link):hover {
+    background-color: mix($black, $action-color, 20%);
+    color: $white;
+  }
+
+  &:not(.link):focus {
+    outline: $focus-outline;
+    outline-offset: $focus-outline-offset;
+  }
+
+  &:not(.link):disabled:hover {
+    background-color: $action-color;
+  }
+}
+
+.button--alt {
+  background-color: transparent;
+  border: $base-border;
+  border-color: $blue;
+  color: $blue;
+}
+
+.button--danger {
+  background-color: $red;
+
+  &:hover {
+    background-color: mix($black, $red, 20%);
+    color: $white;
+  }
+}
+
+.button--nav {
+  margin-bottom: $base-spacing;
+}
