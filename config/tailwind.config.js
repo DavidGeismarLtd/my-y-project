@@ -54,6 +54,11 @@ module.exports = {
         transparent: 'transparent',
         current: 'currentColor',
         error: '#FF0034',
+        riseup:  {
+          gray: '#607D8B',
+          primary: '#104C81',
+          accent: '#0E416D',
+        },
         gray: {
           100: '#FAFAFA'
         },

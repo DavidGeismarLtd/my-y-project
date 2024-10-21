@@ -16,6 +16,8 @@ module Admin
     include Administrate::Punditize
     include AdminLocaleHandler
     before_action :set_translation_locale, only: %i[show edit update]
+    helper 'svg_icon'
+    helper 'app_styles'
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'admin/errors'

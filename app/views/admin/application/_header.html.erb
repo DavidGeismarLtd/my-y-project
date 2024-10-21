@@ -1,0 +1,22 @@
+
+
+<!-- Header with Burger Button -->
+<header class="bg-gray-800 text-white p-4 flex justify-between items-center">
+  <!-- Burger button for toggling sidebar -->
+  <span class="navbar-button-burger cursor-pointer" data-action="click->sidebar#toggleSidebar">
+    <i class="fa fa-bars text-white"></i>
+  </span>
+      <!-- Logo -->
+  <div class="text-white text-2xl font-semibold">
+    <%= logo(raw_transformation: 'h_66', class: 'sm:hidden md:hidden lg:block', style: "height: 66px; width: auto") %>
+    <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>
+  </div>
+</header>
+<%# <script>
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  menuButton.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script> %>

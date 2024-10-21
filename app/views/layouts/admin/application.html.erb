@@ -35,23 +35,27 @@ By default, it renders:
 
     <meta name="turbolinks-root" content="/admin">
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
-    <%= stylesheet_link_tag "administrate_tailwind", media: "all", "data-turbo-track": "reload" %>
+    <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
 
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
       <body>
-        <div class="app-container" data-controller='administrate'>
-          <%= render "navigation" -%>
+        <div class="min-h-screen flex flex-col relative" data-controller='administrate sidebar'>
 
-          <main class="container mx-auto bg-test" role="main">
-            <%= render "flashes" -%>
-            <%= yield %>
+          <%= render "header" %>
+          <%# render "navigation" -%>
+
+          <!-- Main Content Area (Sidebar + Content) -->
+          <main class="flex flex-grow" role="main">
+            <%= render "sidebar_navigation" -%>
+            <!-- Overlay for when the sidebar is active -->
+            <div class="sidebar-overlay fixed inset-0 bg-black bg-opacity-50 hidden" data-sidebar-target="overlay" data-action="click->sidebar#hideSidebar"></div>
+
+            <%# render "flashes" -%>
+            <%# yield %>
           </main>
         </div>
-
-      <div style="display: none; width: 0; height: 0; overflow: hidden; position: absolute">
-        <%= render "icons" %>
-      </div>
       <%= render "javascript" %>
       <%# render "shared/zendesk_script" %>
     </body>
