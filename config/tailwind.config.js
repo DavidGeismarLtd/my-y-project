@@ -28,7 +28,6 @@ module.exports = {
           '-moz-appearance': 'textfield',
         }
       }
-
       addUtilities(newUtilities, ['responsive'])
     }
   ],
