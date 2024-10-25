@@ -1,0 +1,52 @@
+.bg-test {
+  @apply bg-red-500; /* This uses Tailwind's @apply directive */
+}
+
+.sidebar-right {
+  position: absolute;
+  top: 59px;
+  right: 0;
+  width: 350px;
+  min-height: calc(100% - 59px);
+  box-shadow: none;
+  background-color: #fff;
+  padding-bottom: 5rem; /* 80px */
+}
+
+/* Base button styles */
+.btn-riseup {
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 700; /* font-bold */
+  box-shadow: none; /* shadow-none */
+  border-radius: 9999px; /* rounded-full */
+  text-transform: uppercase; /* uppercase */
+  padding-left: 1.5rem; /* px-6 */
+  padding-right: 1.5rem; /* px-6 */
+  padding-top: 0.75rem; /* py-3 */
+  padding-bottom: 0.75rem; /* py-3 */
+  align-items: center; /* items-center */
+  cursor: pointer; /* cursor-pointer */
+  text-align: center; /* text-center */
+  transition: all 150ms ease-in-out; /* transition duration-150 ease-in-out */
+  vertical-align: middle;
+  text-align: center;
+  border-color: transparent; /* Custom */
+}
+
+/* Primary button styles */
+.btn-riseup-primary {
+  background-color: #104C81; /* bg-blue-600 equivalent */
+  color: #ffffff; /* text-white */
+  border: 1px solid transparent; /* border border-transparent */
+}
+
+/* Hover state for primary button */
+.btn-riseup-primary:hover {
+  background-color: #0b5ed7; /* bg-blue-700 */
+}
+
+/* Focus state for primary button */
+.btn-riseup-primary:focus {
+  outline: none; /* focus:outline-none */
+  box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.5); /* focus:ring focus:ring-blue-300 */
+}

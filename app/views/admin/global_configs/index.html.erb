@@ -1,0 +1,17 @@
+ 
+ <%# should only display edit form and not accessible from sidebar but from header menu roue cranté %>
+ <% resource = resources.first %>
+ <% page.attributes_for(resource).each do |attribute| %>
+    <td class="cell-data cell-data--<%= attribute.html_class %>">
+      <% if show_action? :show, resource -%>
+        <a href="<%= polymorphic_path([namespace, resource]) -%>"
+            tabindex="-1"
+            class="action-show"
+            >
+          <%= render_field attribute %>
+        </a>
+      <% else %>
+        <%= render_field attribute %>
+      <% end -%>
+    </td>
+  <% end %>

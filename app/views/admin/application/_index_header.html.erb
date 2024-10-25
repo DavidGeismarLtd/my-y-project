@@ -2,31 +2,22 @@
   <%= display_resource_name(page.resource_name) %>
 <% end %>
 
-<header class="main-content__header">
-  <h1 class="main-content__page-title" id="page-title">
-    <%= content_for(:title) %>
-  </h1>
 
-  <%= content_for(:header_middle) %>
-
-  <% if show_search_bar %>
-    <%= render(
-      "search",
-      search_term: search_term,
-      resource_name: display_resource_name(page.resource_name)
-    ) %>
-  <% end %>
-
-  <div>
-    <%= link_to(
-      t(
-        "administrate.actions.new_resource",
-        name: display_resource_name(page.resource_name, singular: true).downcase
-      ),
-      [:new, namespace, page.resource_path.to_sym],
-      class: "btn btn-primary",
-    ) if accessible_action?(new_resource, :new) %>
-  </div>
-
-  <%= content_for(:header_last) %>
-</header>
+<div class="flex justify-between items-center w-full py-2.5 bg-transparent">
+  <nav class="flex items-center space-x-2">
+    <!-- Home Breadcrumb Item -->
+    <div class="flex items-center text-gray-800 font-normal px-1">
+      <a href="/admin">
+        <i class="fas fa-home text-riseup-dark-blue"></i>
+      </a>
+    </div>
+    <!-- Divider -->
+    <div class="px-1">
+      <i class="fas fa-chevron-right text-xs text-riseup-light-gray"></i>
+    </div>
+    <!-- Active Breadcrumb Item -->
+    <div class="flex items-center text-gray-800 text-lg font-semibol text-riseup-dark-blue px-1 font-bold">
+      <%= display_resource_name(page.resource_name) %>
+    </div>
+  </nav>
+</div>

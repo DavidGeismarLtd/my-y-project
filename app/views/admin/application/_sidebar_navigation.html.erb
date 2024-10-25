@@ -1,4 +1,4 @@
-<%#
+  <%#
 # Navigation
 
 This partial is used to display the navigation in Administrate.
@@ -66,6 +66,7 @@ as defined by the routes in the `admin/` namespace
   <!-- Sidebar Navigation Links with Collapse -->
   <nav>
     <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
+      <% next if %w(global_configs app_styles).include?(resource) %>
       <% if accessible_action?(model_from_resource(resource), :index) || accessible_action?(model_from_resource(resource), :new) %>
         
         <!-- Sidebar Link with collapsible toggle -->

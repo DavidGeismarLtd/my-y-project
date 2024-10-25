@@ -23,10 +23,8 @@ By default, it renders:
     </title>
 
     <%= csp_meta_tag %>
-    <%# this loads through webpack JS from javascript/aministrate/webpack %>
-    <%= javascript_pack_tag 'administrate' %>
+
     <%# this is a stylesheet %>
-    <%= stylesheet_pack_tag 'administrate' %>
     <%# renders every stylesheet from engines %>
     <%# base application stylesheet, trix stylesheet... %>
     <%= render "stylesheet" %>
@@ -37,7 +35,8 @@ By default, it renders:
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
     <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
-
+        <%# this loads through webpack JS from javascript/aministrate/webpack %>
+    <%= javascript_pack_tag 'administrate' %>
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
       <body>
@@ -50,10 +49,10 @@ By default, it renders:
           <main class="flex flex-grow" role="main">
             <%= render "sidebar_navigation" -%>
             <!-- Overlay for when the sidebar is active -->
-            <div class="sidebar-overlay fixed inset-0 bg-black bg-opacity-50 hidden" data-sidebar-target="overlay" data-action="click->sidebar#hideSidebar"></div>
+            <div class="sidebar-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-30" data-sidebar-target="overlay" data-action="click->sidebar#hideSidebar"></div>
 
             <%# render "flashes" -%>
-            <%# yield %>
+            <%= yield %>
           </main>
         </div>
       <%= render "javascript" %>

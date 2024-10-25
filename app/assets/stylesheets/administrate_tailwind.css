@@ -1,7 +1,0 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
-
-.bg-test {
-  @apply bg-red-500; /* This uses Tailwind's @apply directive */
-}
