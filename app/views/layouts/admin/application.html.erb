@@ -39,22 +39,20 @@ By default, it renders:
     <%= javascript_pack_tag 'administrate' %>
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
-      <body>
-        <div class="min-h-screen flex flex-col relative" data-controller='administrate sidebar'>
-
+      <body class="<%= current_tenant.lms_type %>">
+        <main class="mt-[59px] pt-5 flex-grow flex-shrink-0 basis-auto mb-[80px] bg-riseup-light-primary min-h-screen <% action_name == 'index' ? 'mr-[350px]' : nil %>" data-controller='administrate sidebar'>
           <%= render "header" %>
           <%# render "navigation" -%>
 
           <!-- Main Content Area (Sidebar + Content) -->
-          <main class="flex flex-grow" role="main">
-            <%= render "sidebar_navigation" -%>
+          <main class="max-w-riseup-container px-10 block <%= action_name != "index" ? "m-auto" : nil %>" role="main">
             <!-- Overlay for when the sidebar is active -->
             <div class="sidebar-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-30" data-sidebar-target="overlay" data-action="click->sidebar#hideSidebar"></div>
 
             <%# render "flashes" -%>
             <%= yield %>
           </main>
-        </div>
+        </main>
       <%= render "javascript" %>
       <%# render "shared/zendesk_script" %>
     </body>

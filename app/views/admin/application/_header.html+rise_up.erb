@@ -1,0 +1,19 @@
+
+
+<!-- Header with Burger Button -->
+<header class="block">
+  <nav class="fixed top-0 left-0 right-0 z-30 bg-white h-[61px] lg:h-[59px] lg:bg-primary-500 text-white shadow-none px-8 py-2.5 lg:flex lg:items-center lg:justify-start" style="height: 61px;"s>
+    <!-- Burger button for toggling sidebar -->
+    <span class="navbar-button-burger cursor-pointer" data-action="click->sidebar#toggleSidebar">
+      <i class="fa fa-bars text-riseup-burger"></i>
+    </span>
+        <!-- Logo -->
+    <div class="text-white text-2xl font-semibold">
+      <%= link_to admin_root_path, class:"mx-2 py-0" , style: "height: 33px" do %>
+        <%= logo(class: 'sm:hidden md:hidden lg:block max-h-full max-w-full align-middle mx-4 py-0') %>
+        <%= logo_mobile(class: 'xl:hidden max-h-full max-w-full align-middle mx-4 py-0') %>
+      <% end %>
+    </div>
+  </nav>
+  <%= render "sidebar_navigation" -%>
+</header>

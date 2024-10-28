@@ -91,3 +91,103 @@ dl:after {
 .hidden {
   display: none !important;
 }
+
+
+/* riseup */
+
+.rise_up input[type=text], input[type=email], input[type=password], input[type=number], input[type=date], input[type=tel], input[type=url], input[type=search], input[type=color], input[type=datetime-local], input[type=month], input[type=week], input[type=time], input[type=datetime], input[type=range], input[type=file], input[type=hidden], select {
+  display: block;
+  width: 100%;
+  min-height: 2.6875rem;
+  background: #f2f7fc;
+  padding: .625rem 1rem;
+  color: #32325d;
+  border-radius: 1.25rem;
+  line-height: 1.3rem;
+  font-size: .875rem;
+  font-weight: 400;
+  border: 1px transparent solid;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  height: auto;
+}
+
+.rise_up input[type=radio], input[type=checkbox] {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.rise_up .field-unit--boolean {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.rise_up .field-unit--boolean label {
+  color: #32325d !important;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.rise_up .field-unit--boolean .field-unit__field {
+  margin-right: 10px;
+}
+
+.rise_up textarea {
+  display: block;
+  width: 100%;
+  background: #f2f7fc;
+  padding: 10px 15px;
+  color: #32325d;
+  border-radius: .25rem;
+  font-size: .875rem;
+  font-weight: 400;
+  border: 1px transparent solid;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  min-height: 80px;
+}
+
+.rise_up .field-unit__label {
+  /* display: flex;
+  justify-content: space-between !important; */
+}
+
+.rise_up .field-unit__label label {
+  color: #b2bbcb;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: .875rem;
+  margin-bottom: .5rem;
+}
+
+
+.rise_up .field-unit {
+  margin-bottom: 1rem !important;
+}
+
+.rise_up .main-content__body {
+  box-shadow: none;
+  background-color: #fff;
+  border-radius: 8px;
+  border: none;
+  padding: 10px 32px;
+}
+
+
+.rise_up .attribute-label {
+  color: #b2bbcb;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: .875rem;
+  margin-bottom: .5rem;
+}
+
+.rise_up .attribute-data {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #32325d;
+  margin-bottom: 1rem;
+}

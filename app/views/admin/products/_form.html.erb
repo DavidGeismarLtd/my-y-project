@@ -42,6 +42,6 @@
   
   <%= render "normal_attributes_form", normal_attributes: normal_attributes(page).reject{|attr| attr.attribute.to_s == "learning_item" }, f: %>
   <div class="form-actions">
-    <%= f.submit %>
+    <%= f.submit class: 'btn btn-riseup-primary' %>
   </div>
 <% end %>

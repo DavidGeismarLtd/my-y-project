@@ -1,5 +1,5 @@
 <% page_resource = stimulus_controller_name(page.resource.class) %>
-<div class="card">
+<div class="shadow-none bg-white rounded-lg border-none">
   <%= form_for([namespace, page.resource], html: { class: "form", data: { controller: page_resource } }) do |f| %>
     <div class="card-body p-6">
       <%= render "form_content", page:, f: %>

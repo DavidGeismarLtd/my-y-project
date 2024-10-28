@@ -1,0 +1,33 @@
+<div class="flex justify-between items-center w-full py-2.5 bg-transparent">
+  <nav class="flex items-center space-x-2">
+    <!-- Home Breadcrumb Item -->
+    <div class="flex items-center text-gray-800 font-normal px-1">
+      <a href="/admin">
+        <i class="fas fa-home text-riseup-dark-blue"></i>
+      </a>
+    </div>
+    <!-- Divider -->
+    <div class="px-1">
+      <i class="fas fa-chevron-right text-xs text-riseup-light-gray"></i>
+    </div>
+    <!-- Active Breadcrumb Item -->
+    <div class="flex items-center text-gray-800 text-lg font-semibol text-riseup-dark-blue px-1 font-bold">
+      <% if %w[edit new show].include?(action_name) %>
+        <%= link_to display_resource_name(page.resource_name).pluralize, polymorphic_path([:admin, page.resource_name.pluralize.to_sym]) %>
+      <% else %> 
+        <%= display_resource_name(page.resource_name) %>
+      <% end %>
+    </div>
+
+    <!-- Edit breadcrumb -->
+
+    <% if %w[edit new show].include?(action_name) %>
+      <div class="px-1">
+        <i class="fas fa-chevron-right text-xs text-riseup-light-gray"></i>
+      </div>
+      <div class="flex items-center text-gray-800 text-lg font-semibol text-riseup-dark-blue px-1 font-bold">
+        <%= t("administrate.actions.#{action_name}_resource", name: page.page_title) %>
+      </div>
+    <% end %>
+  </nav>
+</div>
