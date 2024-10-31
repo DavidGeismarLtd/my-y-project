@@ -12,12 +12,15 @@ class UserDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     type: Field::String,
-    account: Field::BelongsTo,
     email: Field::String,
-    lms_email: Field::String,
     first_name: Field::String,
     last_name: Field::String,
-    tax_number: Field::String,    
+    tax_number: Field::String.with_options(
+      display_attribute_if: ->(resource) { %w[Customer].include?(resource.type) }
+    ),
+    access_control_list: Field::JSONB.with_options(
+      display_attribute_if: ->(resource) { %w[Manager].include?(resource.type) }
+    ),
     created_at: Field::DateTime
   }.freeze
 
@@ -27,10 +30,8 @@ class UserDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    account
     type
     email
-    lms_email
     first_name
     last_name
   ].freeze
@@ -38,10 +39,8 @@ class UserDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    account
     type
     email
-    lms_email
     first_name
     last_name
     tax_number

@@ -1,0 +1,25 @@
+<% if page.resource.errors.any? %>
+  <div id="error_explanation">
+    <h2>
+      <%= t(
+        "administrate.form.errors",
+        pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
+        resource_name: display_resource_name(page.resource_name, singular: true)
+      ) %>
+    </h2>
+
+    <ul>
+      <% page.resource.errors.full_messages.each do |message| %>
+        <li class="flash-error"><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+<% if page_translatable_attributes(page).present? %>
+  <%= render "translatable_attributes_form", translatable_attributes: page_translatable_attributes(page), f: %>
+<% end %>
+<%= render "normal_attributes_form", normal_attributes: normal_attributes(page), f: %>
+
+<div class="form-actions">
+  <%= f.submit %>
+</div>

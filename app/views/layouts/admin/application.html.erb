@@ -23,38 +23,36 @@ By default, it renders:
     </title>
 
     <%= csp_meta_tag %>
-
+    <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%# this loads through webpack JS from javascript/aministrate/webpack %>
+    <%= javascript_pack_tag 'administrate' %>
     <%# this is a stylesheet %>
+    <%= stylesheet_pack_tag 'administrate' %>
     <%# renders every stylesheet from engines %>
     <%# base application stylesheet, trix stylesheet... %>
     <%= render "stylesheet" %>
-    
     <%= csrf_meta_tags %>
 
     <meta name="turbolinks-root" content="/admin">
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
-    <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
-        <%# this loads through webpack JS from javascript/aministrate/webpack %>
-    <%= javascript_pack_tag 'administrate' %>
+
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
-      <body class="<%= current_tenant.lms_type %>">
-        <main class="mt-[59px] pt-5 flex-grow flex-shrink-0 basis-auto mb-[80px] bg-riseup-light-primary min-h-screen <% action_name == 'index' ? 'mr-[350px]' : nil %>" data-controller='administrate sidebar'>
-          <%= render "header" %>
-          <%# render "navigation" -%>
+      <body class="yunoo">
+        <div class="app-container" data-controller='administrate'>
+          <%= render "navigation" -%>
 
-          <!-- Main Content Area (Sidebar + Content) -->
-          <main class="max-w-riseup-container px-10 block <%= action_name != "index" ? "m-auto" : nil %>" role="main">
-            <!-- Overlay for when the sidebar is active -->
-            <div class="sidebar-overlay fixed inset-0 bg-black bg-opacity-50 hidden z-30" data-sidebar-target="overlay" data-action="click->sidebar#hideSidebar"></div>
-
-            <%# render "flashes" -%>
+          <main class="main-content" role="main">
+            <%= render "flashes" -%>
             <%= yield %>
           </main>
-        </main>
+        </div>
+
+      <div style="display: none; width: 0; height: 0; overflow: hidden; position: absolute">
+        <%= render "icons" %>
+      </div>
       <%= render "javascript" %>
-      <%# render "shared/zendesk_script" %>
     </body>
   <% end %>
 </html>

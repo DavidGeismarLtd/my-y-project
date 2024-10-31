@@ -29,7 +29,7 @@
     table_title: field.name,
   ) %>
   <% if field.more_than_limit? %>
-    <%= paginate field.resources(page_number), param_name: "#{field.name}[page]" %>
+    <%= paginate field.resources(page_number), param_name: "#{field.name}[page]", theme: "admin/#{current_tenant.lms_type}" %>
   <% end %>
 
 <% else %>

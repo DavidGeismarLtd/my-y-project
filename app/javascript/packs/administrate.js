@@ -19,7 +19,6 @@ require("../administrate/index")
 import 'controllers/admin'
 
 import '../styles/administrate.css'
-import '../../assets/stylesheets/administrate_riseup.css'  // Add this line for custom administrate styles
 
 // app/javascript/packs/administrate_tailwind.js
 

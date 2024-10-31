@@ -23,25 +23,37 @@ It renders the `_table` partial to display details about the resources.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Collection
 %>
 
-<div class='w-full'>
-  <div class="sidebar-right">
-    <!-- Sidebar content goes here -->
-    <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term %>
-  </div>
-  <div class="flex justify-between mb-4">
-    <%# breadcrumb breadcrumb are hidden under the header %>
-    <%= render("index_header", resources: resources, page: page) %>
-  </div>
-  <section class="shadow-none bg-white rounded-lg border-none">
-    <%= render(
-      "collection",
-      collection_presenter: page,
-      collection_field_name: resource_name,
-      page: page,
-      resources: resources,
-      table_title: "page-title"
-    ) %>
-  </section>
+<% content_for(:right_sidebar) do %>
+  <!-- Sidebar content goes here -->
+  <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term %>
+<% end %>
+<div class="flex justify-between mb-4">
+  <%# breadcrumb breadcrumb are hidden under the header %>
+  <%= render("index_header", resources: resources, page: page) %>
 </div>
+<div class="container-responsive-tabs md:hidden d-block bg-white h-[54px]">
+  <div id="nav-tabs" class="h-full">
+    <a class="nav-item nav-link active border-b border-b-solid border-b-riseup-primary flex w-1/2 items-center justify-center text-center uppercase font-bold cursor-pointer" data-bs-toggle="tab" data-bs-target="#responsive-tab-content" role="tab" aria-selected="true">Contenu</a>
+    <a class="nav-item nav-link" data-bs-toggle="tab" data-bs-target="#responsive-tab-filters" role="tab" aria-selected="false">Filtres</a>
+  </div>
+  <div id="responsive-tabs-content">
+    <div id="responsive-tab-content">
+    </div>
+
+    <div id="responsive-tab-filters">
+    </div>
+  </div>
+</div>
+<section class="shadow-none bg-white rounded-lg border-none mb-8 hidden md:block">
+  <%= render(
+    "collection",
+    collection_presenter: page,
+    collection_field_name: resource_name,
+    page: page,
+    resources: resources,
+    table_title: "page-title"
+  ) %>
+</section>
+
 
   <%= render("pagination", resources: resources) %>

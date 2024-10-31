@@ -21,9 +21,7 @@
 ol > li {
   list-style-type: decimal;
 }
-body {
-  background-color: red;
-}
+
 /* used to target a in i18n in thank-you page */
 .support-details > a {
   @apply font-bold hover:underline;

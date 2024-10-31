@@ -4,6 +4,7 @@ namespace :admin do
     resources :courses
     # resources :paths_steps
   end
+  resources :stats, only: [:index]
   # design and configs
   resources :global_configs, except: [:create, :new, :destroy]
   resources :app_styles, except: [:create, :new, :destroy]
@@ -78,10 +79,12 @@ namespace :admin do
   resources :registrations, except: [:index, :edit, :update] do
     get :export, on: :collection
   end
-  root to: 'customers#index'
+  root to: 'stats#index'
   resources :customers, except: [:new, :create, :index, :destroy]
   post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
+  resources :users, only: [:edit]
+  resources :account_owners, only: [:edit, :update, :show]
   resources :managers
   resources :organization_owners, only: [:new, :create,  :show]
   resources :invoices, except: [:index, :edit, :update, :destroy]

@@ -48,32 +48,42 @@ as defined by the routes in the `admin/` namespace
   <div class="flex flex-col text-center my-4">
     <div class="user-avatar mt-3 mb-2 mx-auto">
       <div class="entity-image image-lg rounded-full bg-riseup-gray w-20 h-20 flex items-center justify-center">
-        <div class="avatar-initials text-white text-3xl font-bold">GD</div>
+        <div class="avatar-initials text-white text-3xl font-bold uppercase"><%= current_user.initials %></div>
       </div>
     </div>
-    <span class="block text-lg  text-white font-semibold"><%= current_user.email %></span>
-    <div class="text-sm text-gray-400 text-white">Administrateur</div>
+    <span class="block text-lg  text-white font-semibold">
+      <% if current_user.full_name.present? %>
+        <%= current_user.full_name %>
+      <% else %>
+        <%= current_user.email %>
+      <% end %>
+    </span>
+    <div class="text-sm text-gray-400 text-white"><%= I18n.t("activemodel.attributes.user.types.#{current_user.type.underscore}") %></div>
   </div>
 
   <!-- Page Builder Link (if available) -->
   <% if @current_account.maglev_site %>
-    <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), target: "_blank", class: "block text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
-      <i class='fa fa-paint-brush mr-2 text-white'></i>
+    <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), target: "_blank", class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
+      <i class='fa fa-paint-brush mr-2 text-white '></i>
       <%= t('admin.page_builder') %>
     <% end %>
   <% end %>
 
   <!-- Sidebar Navigation Links with Collapse -->
   <nav>
+    <%= link_to admin_root_path, class: "sm:hidden relative flex items-center py-2 px-6 w-full text-white hover:text-white overflow-hidden text-ellipsis whitespace-nowrap no-underline transition-all duration-300 ease-in-out hover:bg-[#ffffff26]" do %>
+      <i class="fa fa-fw fa fa-tachometer-alt mr-2 text-white"></i>
+      <%= I18n.t("administrate.rise_up.header.dashboard") %>
+    <% end %>
     <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
-      <% next if %w(global_configs app_styles).include?(resource) %>
+      <% next if %w(global_configs app_styles stats).include?(resource) %>
       <% if accessible_action?(model_from_resource(resource), :index) || accessible_action?(model_from_resource(resource), :new) %>
         
         <!-- Sidebar Link with collapsible toggle -->
         <div data-controller="collapse">
           <%= link_to(
             "#",
-            class: "relative flex items-center py-2 px-6 w-full text-white overflow-hidden text-ellipsis whitespace-nowrap no-underline transition-all duration-300 ease-in-out hover:bg-[#ffffff26]",
+            class: "relative flex items-center py-2 px-6 w-full text-white hover:text-white overflow-hidden text-ellipsis whitespace-nowrap no-underline transition-all duration-300 ease-in-out hover:bg-[#ffffff26]",
             id: "nav-#{resource.to_s.dasherize}",
             data: { action: "click->collapse#toggle" }
           ) do %>
@@ -91,7 +101,7 @@ as defined by the routes in the `admin/` namespace
             <ul class="space-y-2 menu-item-children">
               <% if accessible_action?(resource.singularize.to_sym, :index) %>
                 <li class="menu-item">
-                  <%= link_to(resource_index_route(resource), class: "block py-2 px-6 text-white rounded", title: "Voir") do %>
+                  <%= link_to(resource_index_route(resource), class: "block hover:text-white py-2 px-4 text-white rounded", title: "Voir") do %>
                     Voir
                   <% end %>
                 </li>
@@ -104,7 +114,7 @@ as defined by the routes in the `admin/` namespace
                       name: display_resource_name(resource, singular: true).downcase
                     ),
                     [:new, :admin, resource.singularize.to_sym],
-                    class: "block py-1 px-4 text-white rounded",
+                    class: "block py-1 px-4 text-white rounded hover:text-white",
                   ) %>
                 </li>
               <% end %>

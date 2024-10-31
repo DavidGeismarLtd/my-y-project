@@ -16,6 +16,38 @@ module.exports = {
     require('@tailwindcss/aspect-ratio'),
     require('@tailwindcss/typography'),
     require('@tailwindcss/container-queries'),
+    function({ addComponents }) {
+      addComponents({
+        '.riseup-container': {
+          '--bs-gutter-x': '1.5rem',
+          '--bs-gutter-y': '0',
+          paddingRight: 'calc(var(--bs-gutter-x) * 0.5)',
+          paddingLeft: 'calc(var(--bs-gutter-x) * 0.5)',
+          marginRight: 'auto',
+          marginLeft: 'auto',
+          maxWidth: '100%', // default for small screens
+
+          '@screen sm': {
+            maxWidth: '540px',
+          },
+          '@screen md': {
+            maxWidth: '720px',
+          },
+          '@screen lg': {
+            maxWidth: '960px',
+          },
+          '@screen xl': {
+            maxWidth: '1140px',
+          },
+          '@screen 2xl': {
+            maxWidth: '1320px',
+          },
+          '@media (min-width: 1400px)': {
+            maxWidth: '1320px',
+          }
+        }
+      });
+    },
     function({ addUtilities }) {
       const newUtilities = {
         '.no-spinner::-webkit-inner-spin-button': {
@@ -84,7 +116,6 @@ module.exports = {
             light: '#f2f7fc',
             medium: '#e7edf7',
             dark: '#c9d2e0',
-            darkest: '#8898aa',
           },
           info: {
             50: '#f8fcfd',
@@ -190,7 +221,6 @@ module.exports = {
             warning: '#926F00',
             danger: '#582822',
           },
-          burger: '#8898aa',
           light: {
             gray: '#b2bbcb',
             primary: '#F8F9FC',

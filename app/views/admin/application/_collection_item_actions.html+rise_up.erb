@@ -7,7 +7,16 @@
           [:edit, namespace, resource],
           class: "text-sm h-6 w-6 flex justify-center items-center no-underline",
           ) do %>
-            <i class="fas fa-pen text-xs"></i>
+            <i class="fas fa-pen text-xs text-riseup-contrast-grayLight hover:text-riseup-secondary-900"></i>
+          <% end %> 
+      <% end %>
+
+      <% if existing_action?(collection_presenter.resource_name, :show)  && accessible_action?(resource, :show) %>
+        <%= link_to(
+          [namespace, resource],
+          class: "text-sm h-6 w-6 flex justify-center items-center no-underline",
+          ) do %>
+            <i class="fas fa-eye text-xs text-riseup-contrast-grayLight hover:text-riseup-secondary-900"></i>
           <% end %> 
       <% end %>
 
@@ -18,7 +27,7 @@
             method: :delete,
             data: { confirm: t("administrate.actions.confirm") }
           ) do %> 
-            <i class="fas fa-trash text-xs"></i>
+            <i class="fas fa-trash text-xs text-riseup-contrast-grayLight hover:text-riseup-secondary-900"></i>
         <% end %>
       <% end %>
 

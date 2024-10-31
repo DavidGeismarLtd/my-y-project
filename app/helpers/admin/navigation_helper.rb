@@ -18,6 +18,14 @@ module Admin
       (current_tenant.demo? && current_tenant.has_lms_not_yunoo?) || ((current_tenant.self_register && current_tenant.registrations.empty?) && current_tenant.has_lms?)
     end
 
+    def sidebar_class
+      if controller_name == 'stats' && action_name == 'index'
+        'sidebar-left'
+      else
+        'sidebar-right'
+      end
+    end
+
     def lms_styles(lms)
       case lms
       when 'rise_up'

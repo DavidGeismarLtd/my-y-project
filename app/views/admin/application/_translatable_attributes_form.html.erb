@@ -1,16 +1,16 @@
-<div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
+<div  data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
 
-<% if current_tenant.multilingual? %>
-  <div class="translatable-fields-pane">
-    <div>
-      <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
+  <% if current_tenant.multilingual? %>
+    <div class="translatable-fields-pane">
+      <div>
+        <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
 
-      <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
+        <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
+      </div>
+
+        <%= render "locales_tabs" %>
     </div>
-
-      <%= render "locales_tabs" %>
-  </div>
-<% end %>
+  <% end %>
   <% translatable_attributes.each do |attribute| %>
     <div class="field-unit <%=  error_klass(f.object, attribute) %> field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
       <%= render_field attribute, f: f %>
