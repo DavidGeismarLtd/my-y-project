@@ -47,7 +47,7 @@
         <% collection_presenter.attributes_for(resource).each do |attribute| %>
           <% if should_display_attribute?(attribute, resource) %>
             <td class="px-4 py-4 align-middle border-none">
-              <div class="min-w-[16px] flex items-center">
+              <div class="min-w-4 flex items-center">
                 <div class="flex flex-col overflow-hidden flex-grow  font-normal text-sm">
                   <div class="whitespace-nowrap overflow-hidden text-ellipsis text-left text-riseup-light-gray">
                     <% if accessible_action?(resource, :show) -%>

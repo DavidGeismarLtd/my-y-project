@@ -17,32 +17,31 @@
     </div>
 <% end %>
 
-  <div class="px-10 max-w-[1400px] w-full mt-5">
-    <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
-      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-        <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.customer_count") %></dt>
-        <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:customer_count] %></dd>
-      </div>
-      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-        <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.payment_transaction_count") %></dt>
-        <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:payment_transaction_count] %></dd>
-      </div>
-      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-        <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.total_turnover") %></dt>
-        <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:total_turnover] %></dd>
-      </div>
-      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-        <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_todo_count") %></dt>
-        <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:ticket_todo_count] %></dd>
-      </div>
-      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-        <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_done_count") %></dt>
-        <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:ticket_done_count] %></dd>
-      </div>
-      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-        <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.registration_count") %></dt>
-        <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:registration_count] %></dd>
-      </div>
-    </dl>
-  </div>
+<div class="px-10 max-w-[1400px] w-full mt-5">
+  <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.customer_count") %></dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:customer_count] %></dd>
+    </div>
+    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.payment_transaction_count") %></dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:payment_transaction_count] %></dd>
+    </div>
+    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.total_turnover") %></dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:total_turnover] %></dd>
+    </div>
+    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_todo_count") %></dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:ticket_todo_count] %></dd>
+    </div>
+    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_done_count") %></dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:ticket_done_count] %></dd>
+    </div>
+    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.registration_count") %></dt>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:registration_count] %></dd>
+    </div>
+  </dl>
 </div>

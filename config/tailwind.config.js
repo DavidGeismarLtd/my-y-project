@@ -1,5 +1,7 @@
 const defaultTheme = require('tailwindcss/defaultTheme')
 
+// at the moment it is possible to have only one tailwind.config.js file in the project because the tailwindcss-rails gem does not support multiple files
+// however tailwind supports that https://tailwindcss.com/blog/tailwindcss-v3-2#multiple-config-files-in-one-project-using-config
 module.exports = {
   content: [
     './public/*.html',

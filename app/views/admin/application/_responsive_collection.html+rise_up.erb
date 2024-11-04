@@ -26,7 +26,7 @@
                 ACTIONS
               </div>
               <div>
-                <div class="min-w-[16px] flex items-center gap-1">
+                <div class="min-w-4 flex items-center gap-1">
                   <% if existing_action?(collection_presenter.resource_name, :edit) && accessible_action?(resource, :edit) %>
                     <%= link_to(
                       [:edit, namespace, resource],

@@ -23,9 +23,11 @@ By default, it renders:
     </title>
 
     <%= csp_meta_tag %>
+    <%# this loads tailwind but do we really need tailwind in the base administrate design %>
     <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
     <%# this loads through webpack JS from javascript/aministrate/webpack %>
+    <%# this loads the administrate js which includes the styles so do we really need it here %>
     <%= javascript_pack_tag 'administrate' %>
     <%# this is a stylesheet %>
     <%= stylesheet_pack_tag 'administrate' %>

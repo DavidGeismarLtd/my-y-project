@@ -1,6 +1,6 @@
 
 <td class="px-4 py-4 align-middle border-none">
-  <div class="min-w-[16px] flex items-center gap-1">
+  <div class="min-w-4 flex items-center gap-1">
 
       <% if existing_action?(collection_presenter.resource_name, :edit) && accessible_action?(resource, :edit) %>
         <%= link_to(
@@ -30,7 +30,6 @@
             <i class="fas fa-trash text-xs text-riseup-contrast-grayLight hover:text-riseup-secondary-900"></i>
         <% end %>
       <% end %>
-
   </div>
 </td>
 
