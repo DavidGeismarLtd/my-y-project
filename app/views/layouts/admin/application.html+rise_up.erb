@@ -48,6 +48,7 @@ By default, it renders:
 
           <!-- Main Content Area (Sidebar + Content) -->
           <main class="mt-[59px] flex-grow flex-shrink-0 basis-auto bg-riseup-light-primary min-h-screen <% action_name == 'index' ? 'mr-[350px]' : nil %>" role="main">
+            <%= yield(:responsive_tabs) %>
             <div class="app-layout flex flex-1 h-full mb-15">
               <!-- Left Sidebar (conditionally rendered) -->
               <% if content_for?(:left_sidebar) %>

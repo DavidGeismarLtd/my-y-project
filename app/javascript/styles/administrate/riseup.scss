@@ -224,6 +224,10 @@
     display: none;
   }
 
+  .custom-before::before {
+    content: attr(data-header);
+  }
+
   /* Show on screens 640px and larger (desktop and tablet) */
   @media (min-width: 640px) {
     .logo-desktop {

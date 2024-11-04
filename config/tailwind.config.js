@@ -25,26 +25,7 @@ module.exports = {
           paddingLeft: 'calc(var(--bs-gutter-x) * 0.5)',
           marginRight: 'auto',
           marginLeft: 'auto',
-          maxWidth: '100%', // default for small screens
-
-          '@screen sm': {
-            maxWidth: '540px',
-          },
-          '@screen md': {
-            maxWidth: '720px',
-          },
-          '@screen lg': {
-            maxWidth: '960px',
-          },
-          '@screen xl': {
-            maxWidth: '1140px',
-          },
-          '@screen 2xl': {
-            maxWidth: '1320px',
-          },
-          '@media (min-width: 1400px)': {
-            maxWidth: '1320px',
-          }
+          maxWidth: '100%',
         }
       });
     },

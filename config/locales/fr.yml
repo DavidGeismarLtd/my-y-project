@@ -197,6 +197,12 @@ fr:
       payment_transaction_count: Nombre de transactions
       registration_count: Nombre d'inscriptions
     rise_up:
+      search_results: Les résultats de votre recherche
+      results_count: "%{resources_count} résultats"
+      no_results: Aucun résultats
+      responsive_tabs:
+        content: Contenu
+        filter: Filtres
       header:
         my_account: Mon compte
         dashboard: Tableau de bord
