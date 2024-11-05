@@ -1290,7 +1290,7 @@ en:
           <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
           <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
       administrator:
-        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
+        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from your LMS</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
     confirmation_instructions:
