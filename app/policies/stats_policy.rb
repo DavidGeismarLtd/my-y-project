@@ -2,6 +2,3 @@
 
 class StatsPolicy < AdministrationPolicy
 end
-
-class StatsPolicy < AdministrationPolicy
-end
