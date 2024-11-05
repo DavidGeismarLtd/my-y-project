@@ -33,11 +33,11 @@ RSpec.feature 'admin functionality' do
     end
 
     def admin_can_login
-      visit new_user_session_path
+      visit new_user_session_path(locale: 'fr')
 
-      fill_in 'Email', with: admin.email
-      fill_in 'Mot de passe', with: 'password'
-      click_button 'Se connecter'
+      fill_in 'user[email]', with: admin.email
+      fill_in 'user[password]', with: 'password'
+      find('input[type="submit"]').click
 
       expect(current_path).to eq('/admin')
       expect(page).to have_content('vous êtes bien connecté')

@@ -73,8 +73,7 @@ RSpec.feature 'admin functionality' do
     end
 
     def admin_can_login
-      I18n.locale = :fr
-      visit new_user_session_path
+      visit new_user_session_path(locale: 'fr')
 
       fill_in 'user[email]', with: admin.email
       fill_in 'user[password]', with: 'password'
@@ -82,7 +81,7 @@ RSpec.feature 'admin functionality' do
 
       expect(current_path).to eq('/admin')
       # binding.pry
-      expect(page).to have_content(I18n.t('devise.sessions.signed_in'))
+      expect(page).to have_content(I18n.t('devise.sessions.user.signed_in'))
     end
 
     def admin_visits_page_and_performs_checks(resource, resource_config)

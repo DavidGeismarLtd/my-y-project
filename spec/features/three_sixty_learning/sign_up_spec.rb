@@ -12,14 +12,14 @@ RSpec.feature 'sign up functionality' do
   end
 
   scenario 'customer signs up' do
-    visit new_user_registration_path
+    visit new_user_registration_path(locale: 'fr')
     fill_in 'user_first_name', with: 'John'
     fill_in 'user_last_name', with: 'Wick'
     fill_in 'user_email', with: 'john@wick.com'
     fill_in 'user_password', with: 'password123'
-    click_button 'Créer mon compte'
+    find('input[type="submit"]').click
 
     expect(current_path).to eq('/fr')
-    expect(page).to have_content('Votre compte a bien été')
+    expect(page).to have_content(I18n.t('devise.registrations.user.signed_up'))
   end
 end
