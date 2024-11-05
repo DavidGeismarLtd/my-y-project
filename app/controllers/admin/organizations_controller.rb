@@ -3,7 +3,12 @@ module Admin
     helper_method :learners_count_select_values
 
     def new
+      resource = new_resource
+      authorize_resource(resource)
       @organization_form = OrganizationForm.new
+      render locals: {
+        page: Administrate::Page::Form.new(dashboard, resource)
+      }
     end
 
     def create

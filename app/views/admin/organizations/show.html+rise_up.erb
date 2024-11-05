@@ -1,0 +1,53 @@
+
+<% Mobility.with_locale(@translation_locale) do %>
+   
+  <div class="flex justify-between mb-4">
+    <%# breadcrumb breadcrumb are hidden under the header %>
+    <%= render("breadcrumbs", page: page) %>
+  </div>
+    <div>
+      <% if page.resource.management_mode_budget? %>
+        <%= link_to t("admin.actions.new_training_budget_transaction"), new_admin_training_budget_transaction_path(organization_id: page.resource.id), class: "button"%>
+      <% else %>
+        <%= link_to t("admin.actions.new_organization_credit"), new_admin_organization_credit_path(organization_id: page.resource.id), class: "button"%>
+      <% end %>
+      <%= link_to(
+        t("administrate.actions.edit_resource", name: page.page_title),
+        [:edit, namespace, page.resource],
+        class: "button",
+      ) if valid_action?(:edit) && show_action?(:edit, page.resource) %>
+      <%= link_to t("admin.actions.administer"), organization_path(I18n.locale, page.resource), class: "button"%>
+    </div>
+  </header>
+  <section class="main-content__body mb-16">
+    <% page.attributes.each do |attribute| %>
+      <% if should_display_attribute?(attribute, page.resource) %>
+        <% if attribute.name == "organization_owner" %>
+          <dt class="attribute-label" id="<%= attribute.name %>">
+            <%= t(
+              "helpers.label.#{resource_name}.#{attribute.name}",
+              default: page.resource.class.human_attribute_name(attribute.name),
+            ) %>
+          </dt>
+          <dd style="display: flex; justify-content: space-around"><%= render_field attribute, page: page %>
+            <% if page.resource.organization_owner %>
+              <%= button_to I18n.t("admin.organizations.buttons.remove_organization_owner"), remove_organization_owner_admin_organization_path(page.resource.id), method: :patch, data: { confirm: I18n.t("popup.confirm") }, class: "button red", style: "background-color: red" %>
+            <% else %>
+              <%= link_to I18n.t("admin.organizations.buttons.add_organization_owner"), new_admin_organization_owner_path(organization_id: page.resource.id), class: "button" %>
+            <% end %>
+          </dd>    
+        <% else %>
+          <dt class="attribute-label" id="<%= attribute.name %>">
+            <%= t(
+              "helpers.label.#{resource_name}.#{attribute.name}",
+              default: page.resource.class.human_attribute_name(attribute.name),
+            ) %>
+          </dt>
+          <dd class="attribute-data attribute-data--<%=attribute.html_class%>">
+            <%= render_field attribute, page: page %>
+          </dd>
+        <% end %>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>

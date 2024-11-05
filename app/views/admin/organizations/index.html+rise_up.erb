@@ -1,0 +1,68 @@
+<% content_for(:right_sidebar) do %>
+  <!-- Sidebar content goes here -->
+  <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term %>
+<% end %>
+<div class="flex justify-between mb-4">
+  <%# breadcrumb breadcrumb are hidden under the header %>
+  <%= render("index_header", resources: resources, page: page) %>
+</div>
+
+<%= content_for :responsive_tabs do %>
+  <div class="container-responsive-tabs md:hidden d-block bg-white h-[54px]" data-controller="tabs">
+    <div id="nav-tabs" class="h-full flex flex-wrap pl-0 mb-0">
+      <a class="nav-item nav-link px-2 py-4 active border-b border-b-solid border-b-riseup-primary flex w-1/2 items-center justify-center text-center uppercase font-bold cursor-pointer" 
+        data-action="click->tabs#switchTab" data-tabs-target="tab" role="tab" aria-selected="true"><%= I18n.t("administrate.rise_up.responsive_tabs.content") %></a>
+      <a class="nav-item nav-link px-2 py-4 flex w-1/2 items-center justify-center text-center uppercase text-[#b2bbcb] font-bold border-0 cursor-pointer" 
+        data-action="click->tabs#switchTab" data-tabs-target="tab" role="tab" aria-selected="false"><%= I18n.t("administrate.rise_up.responsive_tabs.filter") %></a>
+    </div>
+    <div id="responsive-tabs-content">
+      <div id="responsive-tab-content" data-tabs-target="content" class="pt-5 px-5">
+        <div class="md:hidden">
+          <%= render "search_meta", resources:, search_term: %>
+        </div>
+        <!-- Content for Contenu -->
+        <%= render(
+          "responsive_collection",
+          collection_presenter: page,
+          collection_field_name: resource_name,
+          page: page,
+          resources: resources,
+          table_title: "page-title"
+        ) %>
+      </div>
+      <div id="responsive-tab-filters" class="hidden" data-tabs-target="content">
+        <%= render "responsive_tab_filters", page:, show_search_bar:, search_term: %>
+      </div>
+    </div>
+  </div>
+<% end %>
+<div class="hidden md:block">
+  <%= render "search_meta", resources:, search_term: %>
+</div>
+<header class="main-content__header" role="banner">
+  <%= link_to(
+    t(
+      "administrate.actions.new_resource",
+      name: display_resource_name(page.resource_name, singular: true).downcase
+    ),
+    [:new, namespace, page.resource_path.to_sym],
+    class: "button",
+  ) if valid_action?(:new) && show_action?(:new, new_resource) %>
+
+</header>
+
+<section class="shadow-none bg-white rounded-lg border-none mb-8 hidden md:block">
+  <% if resources.present? %>
+    <%= render(
+      "collection",
+      collection_presenter: page,
+      collection_field_name: resource_name,
+      page: page,
+      resources: resources,
+      table_title: "page-title"
+    ) %>
+  <% end %>
+</section>
+
+
+<%= render("pagination", resources: resources) %>
