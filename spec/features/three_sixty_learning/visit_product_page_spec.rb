@@ -30,7 +30,7 @@ RSpec.describe 'Visit product page', type: :feature do
     end
     before(:each) do
       create(:page, name: 'product', account:)
-      visit "/products/#{product.id}"
+      visit "/fr/products/#{product.id}"
     end
 
     context 'when display_price_kind is set to "price_without_tax"' do
@@ -84,7 +84,7 @@ RSpec.describe 'Visit product page', type: :feature do
 
     it 'returns a 404' do
       expect do
-        visit "/products/#{product.id}"
+        visit "/fr/products/#{product.id}"
         expect(page).to have_content("Couldn't find program")
       end.to raise_error(ActiveRecord::RecordNotFound)
     end
