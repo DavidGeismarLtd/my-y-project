@@ -37,6 +37,7 @@ By default, it renders:
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
         <%# this loads through webpack JS from javascript/aministrate/webpack %>
     <%= javascript_pack_tag 'administrate' %>
+    <%= stylesheet_pack_tag 'administrate' %>
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
       <body class="<%= current_tenant.lms_type %>">
