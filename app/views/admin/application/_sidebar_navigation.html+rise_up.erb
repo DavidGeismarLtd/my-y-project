@@ -1,34 +1,16 @@
-  <%#
-# Navigation
 
-This partial is used to display the navigation in Administrate.
-By default, the navigation contains navigation links
-for all resources in the admin dashboard,
-as defined by the routes in the `admin/` namespace
-%>
-  <%# link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <%# if should_display_sync_lms_button? %>
-    <%# link_to(
-        t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
-        admin_import_from_lms_path,
-        method: :post,
-        class: "button  mb-1",
-        style: lms_styles(current_tenant.lms_type)
-      )
-    %>
-  <%# end %>
 
-    <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
-    <%= link_to(
-        generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
-        class: "button  mb-1",
-        style: "background-color: #635BFF; color: white;",
-        id: 'activate-stripe-account',
-        target: "_blank"
-      ) do %>
-      <%= t('admin.activate_stripe') %>
-    <% end %>
+<% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
+  <%= link_to(
+      generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
+      class: "button  mb-1",
+      style: "background-color: #635BFF; color: white;",
+      id: 'activate-stripe-account',
+      target: "_blank"
+    ) do %>
+    <%= t('admin.activate_stripe') %>
   <% end %>
+<% end %>
 
 <aside class="w-[21rem] bg-admin-primary text-white side-nav fixed top-0 left-0 h-full z-50 transition-transform duration-300 ease-in-out -translate-x-full overflow-y-auto" role="navigation" data-sidebar-target="sidebar">
   <!-- User Information Section -->
@@ -49,27 +31,26 @@ as defined by the routes in the `admin/` namespace
   </div>
 
 
-
-
-  <!-- Page Builder Link (if available) -->
-
   <!-- Sidebar Navigation Links with Collapse -->
   <nav>
-      <%= link_to root_url, class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
-        <i class="fas fa-magic mr-2 text-white"></i>
-        <%= t('administrate.rise_up.back_to_app') %>
-      <% end %>
+    <%= link_to root_url, class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
+      <i class="fas fa-magic mr-2 text-white"></i>
+      <%= t('administrate.rise_up.back_to_app') %>
+    <% end %>
 
-      <% if @current_account.maglev_site %>
+    <!-- Page Builder Link (if available) -->
+    <% if @current_account.maglev_site %>
       <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), target: "_blank", class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
         <i class='fa fa-paint-brush mr-2 text-white '></i>
         <%= t('admin.page_builder') %>
       <% end %>
     <% end %>
+
     <%= link_to admin_root_path, class: "sm:hidden relative flex items-center py-2 px-6 w-full text-white hover:text-white overflow-hidden text-ellipsis whitespace-nowrap no-underline transition-all duration-300 ease-in-out hover:bg-[#ffffff26]" do %>
       <i class="fa fa-fw fa fa-tachometer-alt mr-2 text-white"></i>
       <%= I18n.t("administrate.rise_up.header.dashboard") %>
     <% end %>
+
     <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
       <% next if %w(global_configs app_styles stats).include?(resource) %>
       <% if accessible_action?(model_from_resource(resource), :index) || accessible_action?(model_from_resource(resource), :new) %>

@@ -16,7 +16,7 @@
   class: "button",
   style: 'float: right;'
 ) if show_has_many_new_button?(field) %>
-
+<% theme_option = Dir.exist?(Rails.root.join("app", "views", "kaminari", "admin", ActsAsTenant.current_tenant.lms_type)) ? { theme: "admin/#{current_tenant.lms_type}" } : {} %>
 <% if field.resources.any? %>
   <% order = field.order_from_params(params.fetch(field.name, {})) %>
   <% page_number = params.fetch(field.name, {}).fetch(:page, nil) %>
@@ -28,8 +28,9 @@
     resources: field.resources(page_number, order),
     table_title: field.name,
   ) %>
+  
   <% if field.more_than_limit? %>
-    <%= paginate field.resources(page_number), param_name: "#{field.name}[page]", theme: "admin/#{current_tenant.lms_type}" %>
+    <%= paginate field.resources(page_number), param_name: "#{field.name}[page]", **theme_option %>
   <% end %>
 
 <% else %>

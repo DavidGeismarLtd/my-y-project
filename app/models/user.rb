@@ -128,7 +128,7 @@ class User < ApplicationRecord
 
   def initials
     if first_name && last_name
-      "#{first_name[0]}#{last_name[0]}"
+      "#{first_name[0]}#{last_name[0]}".upcase
     elsif email
       email[0..1].upcase
     end

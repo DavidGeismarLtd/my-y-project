@@ -195,6 +195,32 @@ en:
     confirm: Are you sure ?
   user_not_authorized: You are not authorized to access this resource
   administrate:
+    stats:
+      customer_count: Number of accounts created
+      total_turnover: Total revenue
+      ticket_todo_count: Number of tickets to process
+      ticket_done_count: Number of tickets processed
+      payment_transaction_count: Number of transactions
+      registration_count: Number of registrations
+    rise_up:
+      collection_header:
+        actions: Actions
+      back_to_app: Back to site
+      search_results: Search results
+      results_count: "%{resources_count} results"
+      no_results: No results
+      responsive_tabs:
+        content: Content
+        filter: Filters
+      header:
+        my_account: My account
+        dashboard: Dashboard
+        security: Security
+      actions:
+        view_resource: View
+        new_resource: Create %{resource}
+        edit_resource: Edit %{resource}
+        show_resource: Details %{resource}
     actions:
       destroy: Delete
       show_resource: Back to %{name}
@@ -423,6 +449,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      admin_primary_color: Admin primary color
       google_map_api_key: Google map api key
       billing_details_company_name: Company name
       billing_details_company_number: Company number
@@ -663,6 +690,14 @@ en:
       first_name: First name
       last_name: Last name
     user:
+      types:
+        collaborator: Collaborator
+        administrator: Administrator
+        manager: Manager
+        account_owner: Account owner
+      created_at: Créé le
+      payment_transactions: Achats
+      registrations: Inscriptions
       email: email
       password: password
       password_confirmation:  Password confirmation
@@ -900,6 +935,15 @@ en:
             email:
               not_found: Email not found
     models:
+      global_config: 
+        one: Global Configuration
+        other: Global Configurations
+      custom_field_value:
+        one: Custom field value
+        other: Custom field value
+      custom_field_definition:
+        one: Custom field definition
+        other: Custom field definition
       yunoo/custom_field_values:
         one: Custom field value
         other: Custom field values

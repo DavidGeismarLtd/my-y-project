@@ -534,6 +534,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      admin_primary_color: Couleur primaire du Backoffice
       google_map_api_key: Clé API Google Map
       billing_details_company_name: Raison Sociale
       billing_details_company_number: SIREN
