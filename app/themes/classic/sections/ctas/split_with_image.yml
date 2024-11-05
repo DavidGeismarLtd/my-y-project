@@ -37,7 +37,12 @@ settings:
   default: '#FFFFFF'
   advanced: true
 
-  
+- label: "Title color"
+  id: title_color
+  type: color
+  default: '#FFFFFF'
+  advanced: true
+
 - label: "Title"
   id: title
   type: text
