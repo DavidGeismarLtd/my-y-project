@@ -49,6 +49,6 @@ module PolicySupport
   end
 
   def requested_resource
-    self.class.to_s.underscore.gsub('_policy', '')
+    self.class.to_s.underscore.gsub('_policy', '').singularize
   end
 end

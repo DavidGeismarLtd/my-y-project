@@ -1,0 +1,16 @@
+<%# Link to the "Next" page
+  - available local variables
+    url:           url to the next page
+    current_page:  a page object for the currently displayed page
+    total_pages:   total number of pages
+    per_page:      number of items to fetch per page
+    remote:        data-remote
+-%>
+
+<% unless current_page.last? %>
+  <%= link_to url, rel: 'next', class: "relative inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50" do %>
+    <span class="sr-only"><%=  t('views.pagination.next').html_safe %></span>
+     <!-- Heroicon name: mini/chevron-right -->
+    <%= svg_icon(name: "tw_chevron_right", classes: "h-5 w-5") %>
+  <% end %>
+<% end %>

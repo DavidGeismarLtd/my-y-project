@@ -9,7 +9,7 @@ RSpec.describe 'Cookie banner', type: :feature do
   let(:lms_type) { 'three_sixty_learning' }
   before do
     create_page('catalogue', account)
-    visit '/'
+    visit '/fr'
     page.driver.browser.manage.delete_all_cookies
   end
 
@@ -17,14 +17,15 @@ RSpec.describe 'Cookie banner', type: :feature do
     yunoo_cookie_preferences = Capybara.current_session.driver.browser.manage.all_cookies.first[:value]
     expect(yunoo_cookie_preferences).to eq(cookie_expectation)
   end
+
   it 'displays the cookie banner if yunoo_cookie_preferences isnt set' do
-    expect(page).to have_content('En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies')
+    expect(page).to have_content(I18n.t('cookie_banner.accept_general'))
   end
 
   it 'doesnt display the cookie banner if yunoo_cookie_preferences is set' do
     page.driver.browser.manage.add_cookie(name: '_yunoo-cookie-preferences', value: 'all')
     visit '/'
-    expect(page).to have_no_content('Nos partenaires et nous déposons des cookies et utilisons des informations non sensibles')
+    expect(page).to have_no_content(I18n.t('cookie_banner.accept_general'))
   end
 
   it 'sets all as yunoo_cookie_preferences when default accept is clicked ' do

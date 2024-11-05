@@ -209,3 +209,5 @@ organizations_user:
   index: true
   show: true
   destroy: true
+stat:
+  index: true

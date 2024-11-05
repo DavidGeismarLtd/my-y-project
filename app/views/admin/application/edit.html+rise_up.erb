@@ -1,0 +1,27 @@
+<%#
+# Edit
+
+This view is the template for the edit page.
+
+It displays a header, and renders the `_form` partial to do the heavy lifting.
+
+## Local variables:
+
+- `page`:
+  An instance of [Administrate::Page::Form][1].
+  Contains helper methods to help display a form,
+  and knows which attributes should be displayed in the resource's form.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
+%>
+
+<div class="w-full">
+
+  <div class="flex justify-between mb-4">
+    <%# breadcrumb breadcrumb are hidden under the header %>
+    <%= render("breadcrumbs", page: page) %>
+  </div>
+  <section>
+    <%= render "form", page: page %>
+  </section>
+</div>

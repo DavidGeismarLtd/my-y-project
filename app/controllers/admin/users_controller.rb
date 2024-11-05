@@ -3,24 +3,25 @@
 module Admin
   # Administration for users
   class UsersController < Admin::ApplicationController
-    helper_method :polymorphic_path
-
-    def scoped_resource
-      ActsAsTenant.without_tenant do
-        User.all
-      end
+    def create
+      resource = resource_class.new(resource_params)
+      authorize_resource(resource)
+      # TODO: add error if email is wrong
+      invite(resource)
+    rescue ActiveRecord::RecordNotUnique => e
+      # redirect back
+      flash[:error] = I18n.t('activerecord.errors.models.user.attributes.email.taken')
+      redirect_to(
+        new_admin_manager_path
+      )
     end
 
-    # WIP
-    def polymorphic_path(array, opts = {})
-      puts "array #{array.size}"
-      puts array
-      puts "opts #{opts}"
-
-      _namespace = array.first
-      resource = array.last
-
-      admin_user_path(resource)
+    def invite(resource)
+      Manager.invite!(resource_params)
+      redirect_to(
+        [namespace, resource],
+        notice: translate_with_resource('create.success')
+      )
     end
   end
 end

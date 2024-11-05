@@ -1,0 +1,33 @@
+<%#
+# Show
+
+This view is the template for the show page.
+It renders the attributes of a resource,
+as well as a link to its edit page.
+
+## Local variables:
+
+- `page`:
+  An instance of [Administrate::Page::Show][1].
+  Contains methods for accessing the resource to be displayed on the page,
+  as well as helpers for describing how each attribute of the resource
+  should be displayed.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Show
+%>
+<% Mobility.with_locale(@translation_locale) do %>
+  
+  <div class="flex justify-between mb-4">
+    <%# breadcrumb breadcrumb are hidden under the header %>
+    <%= render("breadcrumbs", page: page) %>
+  </div>
+  <section class="main-content__body mb-16">
+    <% if page_translatable_attributes(page).present? %>
+      <%= render "translatable_attributes", translatable_attributes: page_translatable_attributes(page), page:%>
+    <% end %>
+    
+    <dl>
+      <%= render "normal_attributes", normal_attributes: normal_attributes(page), page: %>
+    </dl>
+  </section>
+<% end %>

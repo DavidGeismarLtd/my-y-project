@@ -12,6 +12,9 @@ class ManagerDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     email: Field::String,
+    first_name: Field::String,
+    last_name: Field::String,
+    avatar: Field::ActiveStorage,
     encrypted_password: Field::String,
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
@@ -31,12 +34,17 @@ class ManagerDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     email
+    first_name
+    last_name
+    avatar
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     email
+    first_name
+    last_name
     access_control_list
     created_at
     invitation_sent_at
@@ -47,6 +55,8 @@ class ManagerDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     email
+    first_name
+    last_name
     access_control_list
   ].freeze
 

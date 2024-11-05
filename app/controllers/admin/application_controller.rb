@@ -15,7 +15,11 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
+    before_action :set_variant_based_on_lms
     before_action :set_translation_locale, only: %i[show edit update]
+    helper 'svg_icon'
+    helper 'app_styles'
+    helper 'color'
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'admin/errors'
@@ -93,6 +97,16 @@ module Admin
                                    else
                                      []
                                    end
+    end
+
+    def set_variant_based_on_lms
+      account = current_tenant
+      return unless account
+
+      variant_name = account.lms_type
+
+      request.variant = variant_name.to_sym
+      # Rails will use the default `show.html.erb` if the variant template does not exist
     end
 
     protected

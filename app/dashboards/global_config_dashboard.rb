@@ -95,6 +95,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     activate_authors_module: Field::Boolean,
     google_tag_manager_container_id: Field::String,
+    admin_primary_color: ColorField,
     active_languages_filter: Field::Boolean,
     active_skills_filter: Field::Boolean,
     active_checkout_types_filter: Field::Boolean,
@@ -156,6 +157,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     google_tag_manager_container_id
     backoffice_language
     activate_authors_module
+    admin_primary_color
     active_languages_filter
     active_skills_filter
     active_checkout_types_filter
@@ -213,6 +215,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     google_tag_manager_container_id
     backoffice_language
     activate_authors_module
+    admin_primary_color
     active_languages_filter
     active_skills_filter
     active_checkout_types_filter

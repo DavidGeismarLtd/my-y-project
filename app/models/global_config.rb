@@ -12,6 +12,7 @@
 #  active_google_login                         :boolean          default(FALSE), not null
 #  active_languages_filter                     :boolean          default(FALSE), not null
 #  active_skills_filter                        :boolean          default(FALSE), not null
+#  admin_primary_color                         :string           default("#104C81")
 #  backoffice_language                         :string           default("fr")
 #  bank_account_name                           :string
 #  bic                                         :string

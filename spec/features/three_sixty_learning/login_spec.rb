@@ -17,13 +17,13 @@ RSpec.feature 'login functionality' do
       )
     end
     scenario 'customer signs up' do
-      visit new_user_session_path
-      fill_in 'user_email', with: user.email
-      fill_in 'user_password', with: 'password123'
-      click_button 'Se connecter'
+      visit new_user_session_path(locale: 'fr')
+      fill_in 'user[email]', with: user.email
+      fill_in 'user[password]', with: 'password123'
+      find('input[type="submit"]').click
 
       expect(current_path).to eq('/fr')
-      expect(page).to have_content('vous êtes bien connecté')
+      expect(page).to have_content(I18n.t('devise.sessions.user.signed_in'))
     end
   end
 end

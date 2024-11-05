@@ -1,0 +1,7 @@
+<% if existing_action?(collection_presenter.resource_name, :edit) || existing_action?(collection_presenter.resource_name, :destroy) %>
+  <th class="first:pl-4 px-4 py-4 align-middle border-none
+          text-sm font-bold tracking-widest	uppercase text-riseup-light-gray rounded-tl-md cursor-pointer">
+          <%= I18n.t("administrate.rise_up.collection_header.actions") %>
+      </div>
+  </th>
+<% end %>

@@ -23,14 +23,17 @@ By default, it renders:
     </title>
 
     <%= csp_meta_tag %>
+    <%# this loads tailwind but do we really need tailwind in the base administrate design %>
+    <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
     <%# this loads through webpack JS from javascript/aministrate/webpack %>
+    <%# this loads the administrate js which includes the styles so do we really need it here %>
     <%= javascript_pack_tag 'administrate' %>
     <%# this is a stylesheet %>
     <%= stylesheet_pack_tag 'administrate' %>
     <%# renders every stylesheet from engines %>
     <%# base application stylesheet, trix stylesheet... %>
     <%= render "stylesheet" %>
-    
     <%= csrf_meta_tags %>
 
     <meta name="turbolinks-root" content="/admin">
@@ -38,7 +41,7 @@ By default, it renders:
 
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
-      <body>
+      <body class="yunoo">
         <div class="app-container" data-controller='administrate'>
           <%= render "navigation" -%>
 
@@ -52,7 +55,6 @@ By default, it renders:
         <%= render "icons" %>
       </div>
       <%= render "javascript" %>
-      <%# render "shared/zendesk_script" %>
     </body>
   <% end %>
 </html>

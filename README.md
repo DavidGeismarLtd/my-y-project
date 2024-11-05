@@ -275,7 +275,7 @@ Tableau de bord > session de parcours > selectionner votre session > options ava
      --server https://acme-v02.api.letsencrypt.org/directory \
      --agree-tos \
      --manual-public-ip-logging-ok \
-     -d "*.yunoo-staging.com"
+     -d "*.yunoo.io"
 
 
 <a id="orge2c3e98"></a>

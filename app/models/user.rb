@@ -126,6 +126,14 @@ class User < ApplicationRecord
     end
   end
 
+  def initials
+    if first_name && last_name
+      "#{first_name[0]}#{last_name[0]}".upcase
+    elsif email
+      email[0..1].upcase
+    end
+  end
+
   def full_name
     "#{first_name} #{last_name}"
   end

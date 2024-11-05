@@ -189,6 +189,32 @@ fr:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
+    stats:
+      customer_count: Nombre de comptes crées
+      total_turnover: Revenu total
+      ticket_todo_count: Nombre de tickets à traiter
+      ticket_done_count: Nombre de tickets traités
+      payment_transaction_count: Nombre de transactions
+      registration_count: Nombre d'inscriptions
+    rise_up:
+      collection_header:
+        actions: Actions
+      back_to_app: Retour au site
+      search_results: Les résultats de votre recherche
+      results_count: "%{resources_count} résultats"
+      no_results: Aucun résultats
+      responsive_tabs:
+        content: Contenu
+        filter: Filtres
+      header:
+        my_account: Mon compte
+        dashboard: Tableau de bord
+        security: Sécurité
+      actions:
+        view_resource: Voir
+        new_resource: Créer %{resource}
+        edit_resource: Modifier %{resource}
+        show_resource: Détails %{resource}
     actions:
       destroy: Supprimer
       show_resource: Retour à %{name}
@@ -508,6 +534,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      admin_primary_color: Couleur primaire du Backoffice
       google_map_api_key: Clé API Google Map
       billing_details_company_name: Raison Sociale
       billing_details_company_number: SIREN
@@ -772,6 +799,11 @@ fr:
       first_name: Prénom
       last_name: Nom de famille
     user:
+      types:
+        collaborator: Collaborateur
+        administrator: Administrateur
+        manager: Administrateur
+        account_owner: Propriétaire du compte
       created_at: Créé le
       payment_transactions: Achats
       registrations: Inscriptions
@@ -1003,6 +1035,14 @@ fr:
   activerecord:
     errors:
       models:
+        manager:
+          attributes:
+            email:
+              taken: "Email déjà utilisé"
+        user:
+          attributes:
+            email:
+              taken: "Email déjà utilisé"
         ticket:
           attributes:
             contact_kind:
@@ -1046,10 +1086,13 @@ fr:
             email:
               not_found: n'existe pas
     models:
-      custom_field_values:
+      account_owner:
+        one: Propriétaire du compte
+        other: Propriétaires du compte
+      custom_field_value:
         one: Valeur de champ personnalisé
         other: Valeurs de champ personnalisé
-      custom_field_definitions:
+      custom_field_definition:
         one: Définition de champ personnalisé
         other: Définitions de champ personnalisé
       registration_request:
@@ -1172,7 +1215,9 @@ fr:
       app_style:
         one: Styles
         other: Styles
-      global_config: Configuration globale
+      global_config: 
+        one: Configuration globale
+        other: Configurations globales
       mobility_text_translation:
         one: Traduction
         other: Traductions
@@ -1443,7 +1488,7 @@ fr:
           <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>
           <ul>
             <li>Modifier les contenus du site</li>
-            <li>Importer les formations depuis 360</li>
+            <li>Importer les formations depuis votre LMS</li>
             <li>Gérer les prix associés aux formations</li>
             <li>Et bien d'autres choses encore !</li>
           </ul>
