@@ -23,6 +23,6 @@ module ColorHelper
     b = (color[5..6].hex * factor).round
 
     # Ensure values are within 0-255 range and format them back to hex
-    format('#%02X%02X%02X', [r, g, b].map { |c| c.clamp(0, 255) })
+    format('#%02X%02X%02X', *[r, g, b].map { |c| c.clamp(0, 255) })
   end
 end

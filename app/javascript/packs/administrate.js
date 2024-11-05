@@ -20,5 +20,3 @@ import 'controllers/admin'
 
 import '../styles/administrate.css'
 
-// app/javascript/packs/administrate_tailwind.js
-

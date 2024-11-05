@@ -10,7 +10,7 @@ module Admin
       invite(resource)
     rescue ActiveRecord::RecordNotUnique => e
       # redirect back
-      flash[:error] = 'Cet email est déjà utilisé'
+      flash[:error] = I18n.t('activerecord.errors.models.user.attributes.email.taken')
       redirect_to(
         new_admin_manager_path
       )

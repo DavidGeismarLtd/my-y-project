@@ -1034,6 +1034,14 @@ fr:
   activerecord:
     errors:
       models:
+        manager:
+          attributes:
+            email:
+              taken: "Email déjà utilisé"
+        user:
+          attributes:
+            email:
+              taken: "Email déjà utilisé"
         ticket:
           attributes:
             contact_kind:

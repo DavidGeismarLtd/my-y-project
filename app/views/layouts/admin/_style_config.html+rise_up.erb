@@ -1,20 +1,20 @@
 
 <style media="screen">
   .rise_up {
-    --btn-admin-primary-background-color: <%= raw(current_tenant.global_config.admin_primary_color) %>;
+    --btn-admin-primary-background-color: <%= raw(current_tenant.global_config.admin_primary_color) || '2E3463' %>;
     --btn-admin-primary-text-color: '#ffffff'
   }
 
   .rise_up .admin-light-bg-primary {
-    background: <%= hex_color_to_rgba(current_tenant.global_config.admin_primary_color, 0.05) %>
+    background: <%= hex_color_to_rgba(current_tenant.global_config.admin_primary_color || '2E3463', 0.05) %>
   }
 
   .rise_up .admin-medium-bg-primary {
-    background: <%= hex_color_to_rgba(current_tenant.global_config.admin_primary_color, 0.35) %>
+    background: <%= hex_color_to_rgba(current_tenant.global_config.admin_primary_color || '2E3463', 0.35) %>
   }
 
   .rise_up .admin-accent-bg-primary {
-    background: <%= primary_color_accent(current_tenant.global_config.admin_primary_color) %>
+    background: <%= primary_color_accent(current_tenant.global_config.admin_primary_color || '2E3463' ) %>
   }
 </style>
 
