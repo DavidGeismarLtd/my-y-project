@@ -11,7 +11,7 @@
     </div>
     <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
       <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.total_turnover") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:total_turnover] %></dd>
+      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= Money.from_cents(@stats[:total_turnover], current_tenant.default_currency.code).format %></dd>
     </div>
     <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
       <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_todo_count") %></dt>
