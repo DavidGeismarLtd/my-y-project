@@ -64,6 +64,9 @@ module.exports = {
         'height': 'height'
       },
       colors: {
+        "yunoo-primary-orange": "#FFA168",
+        "yunoo-primar-burnt-orange": "#EA6852",
+        "yunoo-primary-aubergine": "#363a71",
         facebookBlue: '#0473E6',
         googleRed: '#E94334',
         transparent: 'transparent',

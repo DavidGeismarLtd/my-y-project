@@ -7,7 +7,7 @@
         name: display_resource_name(page.resource_name, singular: true).downcase
       ),
       [:new, namespace, page.resource_path.to_sym],
-      class: "btn-riseup btn-riseup-primary"
+      class: "btn-riseup btn-admin-primary"
     ) if accessible_action?(new_resource, :new) %>
   </div>
 </div>

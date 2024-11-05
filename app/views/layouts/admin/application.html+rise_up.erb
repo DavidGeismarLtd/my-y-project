@@ -39,14 +39,14 @@ By default, it renders:
     <%= javascript_pack_tag 'administrate' %>
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
-
       <body class="<%= current_tenant.lms_type %>">
+        <%= render 'layouts/admin/style_config' %>
         <div class="main-layout flex flex-col h-full" data-controller='administrate sidebar'>
           <%# header navigation + sidenav navigation %>
           <%= render "header" %>
 
           <!-- Main Content Area (Sidebar + Content) -->
-          <main class="mt-[59px] flex-grow flex-shrink-0 basis-auto bg-riseup-light-primary min-h-screen <% action_name == 'index' ? 'mr-[350px]' : nil %>" role="main">
+          <main class="mt-[59px] flex-grow flex-shrink-0 basis-auto admin-light-bg-primary min-h-screen <% action_name == 'index' ? 'mr-[350px]' : nil %>" role="main">
             <%= yield(:responsive_tabs) %>
             <div class="app-layout flex flex-1 h-full mb-15">
               <!-- Left Sidebar (conditionally rendered) -->

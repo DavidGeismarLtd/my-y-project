@@ -19,6 +19,7 @@ module Admin
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'svg_icon'
     helper 'app_styles'
+    helper 'color'
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'admin/errors'

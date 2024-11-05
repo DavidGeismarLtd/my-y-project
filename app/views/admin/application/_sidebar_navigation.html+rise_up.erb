@@ -6,9 +6,8 @@ By default, the navigation contains navigation links
 for all resources in the admin dashboard,
 as defined by the routes in the `admin/` namespace
 %>
-  <%# link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
   <%# link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <% if should_display_sync_lms_button? %>
+  <%# if should_display_sync_lms_button? %>
     <%# link_to(
         t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
         admin_import_from_lms_path,
@@ -17,7 +16,7 @@ as defined by the routes in the `admin/` namespace
         style: lms_styles(current_tenant.lms_type)
       )
     %>
-  <% end %>
+  <%# end %>
 
     <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
     <%= link_to(
@@ -31,19 +30,7 @@ as defined by the routes in the `admin/` namespace
     <% end %>
   <% end %>
 
-    <%# link_to "https://yunoo.zendesk.com/hc/fr-fr", target: "_blank", class: "button  mb-1", style: "background-color: #FF4D02; color: white" do %>
-    <%# <i class="fas fa-question-circle text-2xl mr-2"></i> %>
-    <%# <span>t('admin.help_center') </span> %>
-  <%# end %>
-<%#
-# Navigation
-
-This partial is used to display the navigation in Administrate.
-By default, the navigation contains navigation links
-for all resources in the admin dashboard,
-as defined by the routes in the `admin/` namespace
-%>
-<aside class="w-[21rem] bg-gray-900 text-white side-nav fixed top-0 left-0 h-full z-50 transition-transform duration-300 ease-in-out -translate-x-full overflow-y-auto" role="navigation" style="background-color: <%= current_tenant.global_config.admin_primary_color %>;" data-sidebar-target="sidebar">
+<aside class="w-[21rem] bg-admin-primary text-white side-nav fixed top-0 left-0 h-full z-50 transition-transform duration-300 ease-in-out -translate-x-full overflow-y-auto" role="navigation" data-sidebar-target="sidebar">
   <!-- User Information Section -->
   <div class="flex flex-col text-center my-4">
     <div class="user-avatar mt-3 mb-2 mx-auto">
@@ -61,16 +48,24 @@ as defined by the routes in the `admin/` namespace
     <div class="text-sm text-gray-400 text-white"><%= I18n.t("activemodel.attributes.user.types.#{current_user.type.underscore}") %></div>
   </div>
 
+
+
+
   <!-- Page Builder Link (if available) -->
-  <% if @current_account.maglev_site %>
-    <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), target: "_blank", class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
-      <i class='fa fa-paint-brush mr-2 text-white '></i>
-      <%= t('admin.page_builder') %>
-    <% end %>
-  <% end %>
 
   <!-- Sidebar Navigation Links with Collapse -->
   <nav>
+      <%= link_to root_url, class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
+        <i class="fas fa-magic mr-2 text-white"></i>
+        <%= t('administrate.rise_up.back_to_app') %>
+      <% end %>
+
+      <% if @current_account.maglev_site %>
+      <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), target: "_blank", class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
+        <i class='fa fa-paint-brush mr-2 text-white '></i>
+        <%= t('admin.page_builder') %>
+      <% end %>
+    <% end %>
     <%= link_to admin_root_path, class: "sm:hidden relative flex items-center py-2 px-6 w-full text-white hover:text-white overflow-hidden text-ellipsis whitespace-nowrap no-underline transition-all duration-300 ease-in-out hover:bg-[#ffffff26]" do %>
       <i class="fa fa-fw fa fa-tachometer-alt mr-2 text-white"></i>
       <%= I18n.t("administrate.rise_up.header.dashboard") %>
@@ -97,12 +92,12 @@ as defined by the routes in the `admin/` namespace
           <% end %>
           
           <!-- Collapsible Menu with smooth animation and custom padding -->
-          <div class="children-wrapper max-h-0 overflow-hidden transition-max-height duration-300 ease-in-out bg-riseup-accent" data-collapse-target="menu">
+          <div class="children-wrapper max-h-0 overflow-hidden transition-max-height duration-300 ease-in-out admin-accent-bg-primary" data-collapse-target="menu">
             <ul class="space-y-2 menu-item-children">
               <% if accessible_action?(resource.singularize.to_sym, :index) %>
                 <li class="menu-item">
                   <%= link_to(resource_index_route(resource), class: "block hover:text-white py-2 px-4 text-white rounded", title: "Voir") do %>
-                    Voir
+                    <%= t("administrate.rise_up.actions.view_resource") %>
                   <% end %>
                 </li>
               <% end %>

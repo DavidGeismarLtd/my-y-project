@@ -1,7 +1,82 @@
-.rise_up {
-   /* CSS rules for the locale switcher */
+.rise_up {  
+  .focus\:bg-admin-primary:focus {
+    background: var(--btn-admin-primary-background-color);
+  }
   
-   .translatable-fields-pane {
+  .active\:bg-admin-primary:active {
+    background: var(--btn-admin-primary-background-color);
+  }
+  
+  .bg-admin-primary {
+    background: var(--btn-admin-primary-background-color);
+  }
+  
+  .hover\:bg-admin-primary:hover {
+    background: var(--btn-admin-primary-background-color);
+  }
+  
+  .hover\:ring-bg-admin-primary:hover {
+    border-width: 2px;
+    border-color: var(--btn-admin-primary-background-color);
+  }
+  
+  .hover\:text-color-admin-primary:hover {
+    color: var(--btn-admin-primary-text-color);
+  }
+  
+  .active\:bg-primary:active {
+    background: var(--btn-admin-primary-background-color);
+  }
+  
+  .active\:text-color-admin-primary:active {
+    color: var(--btn-admin-primary-text-color);
+  }
+  
+  .hover\:text-color-admin-primary:hover > i{
+    color: var(--btn-admin-primary-text-color);
+  }
+  
+  .hover\:bg-admin-primary-as-text:hover {
+    color: var(--btn-admin-primary-background-color);
+  }
+  
+  .border-admin-bg-primary {
+    border-color: var(--btn-admin-primary-background-color);
+  }
+
+  .border-b-admin-primary {
+    border-bottom-color: var(--btn-admin-primary-background-color);
+  }
+  
+  .bg-admin-primary-as-text {
+    color: var(--btn-admin-primary-background-color);
+  }
+  
+  .ring-admin-bg-primary {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: var(--btn-admin-primary-background-color);
+  }
+  
+  .outline-admin-bg-primary {
+    outline-color: var(--btn-admin-primary-background-color);
+  }
+  
+  .focus\:ring-admin-bg-primary:hover {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: var(--btn-admin-primary-background-color);
+  }
+  
+  .text-admin-primary {
+    color: var(--btn-primary-text-color);
+  }
+  
+  .btn-admin-primary {
+    background: var(--btn-admin-primary-background-color);
+    color: var(--btn-primary-text-color);
+  }
+  
+  
+  .translatable-fields-pane {
     top: 0rem;
     position: sticky;
     display: flex; 

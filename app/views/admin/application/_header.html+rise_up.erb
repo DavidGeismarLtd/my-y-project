@@ -3,7 +3,7 @@
 <%# header navigation + sidenav navigation %>
 <!-- Header with Burger Button -->
 <header class="block">
-  <nav class="border border-b border-b-riseup-primary border-b-2 fixed top-0 left-0 right-0 z-30 bg-white h-[61px] lg:h-[59px] lg:bg-primary-500 text-white shadow-none px-8 py-2.5 flex flex-row items-center w-full" style="height: 61px;"s>
+  <nav class="border border-b border-b-admin-primary border-b-2 fixed top-0 left-0 right-0 z-30 bg-white h-[61px] lg:h-[59px] lg:bg-primary-500 text-white shadow-none px-8 py-2.5 flex flex-row items-center w-full" style="height: 61px;"s>
     <!-- Burger button for toggling sidebar -->
     <span class="navbar-button-burger cursor-pointer" data-action="click->sidebar#toggleSidebar">
       <i class="fa fa-bars text-riseup-burger"></i>
@@ -17,7 +17,7 @@
     </div>
     <ul class="hidden sm:block flex flex-row items-center">
       <li class="mx-[10px] block">
-        <%= link_to I18n.t("administrate.rise_up.header.dashboard"), admin_root_path, class: "px-4 py-2 font-semibold  text-sm relative bg-riseup-primary text-white rounded-[19px]" %>
+        <%= link_to I18n.t("administrate.rise_up.header.dashboard"), admin_root_path, class: "px-4 py-2 font-semibold  text-sm relative bg-admin-primary text-white rounded-[19px]" %>
       </li>
     </ul>
     <ul class="flex flex-row items-center ml-auto">
