@@ -14,7 +14,7 @@
 
       <div class="flex items-center text-gray-800 text-sm text-riseup-dark-blue px-1 <%= 'text-lg font-bold' if !%w[edit new show].include?(action_name) %>">
         <% if %w[edit new show].include?(action_name) %>
-          <%= link_to display_resource_name(page.resource_name).pluralize, polymorphic_path([:admin, page.resource_name.pluralize.to_sym]) %>
+          <%= link_to display_resource_name(page.resource_name).pluralize, polymorphic_path([:admin, *page.resource_name.pluralize.split("/").map(&:to_sym)]) %>
         <% else %> 
           <%= display_resource_name(page.resource_name) %>
         <% end %>

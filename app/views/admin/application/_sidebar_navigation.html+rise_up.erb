@@ -53,6 +53,7 @@
 
     <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
       <% next if %w(global_configs app_styles stats).include?(resource) %>
+      <% next if resource == "app_styles" && @current_account.maglev_site %>
       <% if accessible_action?(model_from_resource(resource), :index) || accessible_action?(model_from_resource(resource), :new) %>
         
         <!-- Sidebar Link with collapsible toggle -->
@@ -63,11 +64,7 @@
             id: "nav-#{resource.to_s.dasherize}",
             data: { action: "click->collapse#toggle" }
           ) do %>
-            <% if resource == "rise_up/custom_headers" %>
-              <img src="https://www.riseup.ai/hubfs/LOGO_RVB_INSIGNE_Pastille-Coloree-Jun-03-2022-04-05-49-20-PM.png" alt="Logo" height="30px" class="inline-block mr-2">
-            <% else %>
-              <i class="<%= admin_resource_icons(resource) %> mr-2 text-white"></i>
-            <% end %>
+            <i class="<%= admin_resource_icons(resource) %> mr-2 text-white"></i>
             <%= display_resource_name(resource) %>
             <i class="fa fa-fw fa-angle-down ml-auto text-white transition-transform transform" data-collapse-target="caret"></i>
           <% end %>
@@ -89,7 +86,7 @@
                       "administrate.actions.new_resource",
                       name: display_resource_name(resource, singular: true).downcase
                     ),
-                    [:new, :admin, resource.singularize.to_sym],
+                    [:new, :admin, *resource.singularize.split('/').map(&:to_sym)],
                     class: "block py-1 px-4 text-white rounded hover:text-white",
                   ) %>
                 </li>

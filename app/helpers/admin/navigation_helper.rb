@@ -55,6 +55,7 @@ module Admin
         'three_sixty_learning/courses': 'fa fa-book',
         'three_sixty_learning/sessions': 'fa fa-book',
         'moodle/courses': 'fa fa-book',
+        'rise_up/custom_headers': 'fas fa-pencil-alt',
         group_items: 'fa fa-book',
         courses_programs: 'fa fa-book',
         steps: 'fa fa-book',
