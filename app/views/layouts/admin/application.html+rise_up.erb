@@ -61,15 +61,15 @@ By default, it renders:
               <% end %>
 
 
-              <div id="app-layout-container" class="container w-full flex flex-col mt-5 mb-5 px-10 max-w-[1400px] <%= 'mx-0' if content_for(:right_sidebar) %>">
+              <div id="app-layout-container" class="container w-full flex flex-grow flex-col mt-5 mb-5 px-10 max-w-[1400px] <%= 'mx-0' if content_for(:right_sidebar) %>">
                 <%# breadcrumb + content %>
                 <%= yield %>
               </div>
               
               <!-- Right Sidebar (conditionally rendered) -->
               <% if content_for?(:right_sidebar) %>
-                <div id="app-layout-sidebar" class="hidden md:block">
-                  <div class="fixed w-[350px] min-w-[350px] min-h-screen h-full shadow-none bg-white">
+                <div id="app-layout-sidebar" class="hidden lg:block">
+                  <div class="w-[350px] min-w-[350px] min-h-screen h-full shadow-none bg-white">
                     <!-- Sidebar content goes here -->
                     <%= yield(:right_sidebar)%>
                   </div>
