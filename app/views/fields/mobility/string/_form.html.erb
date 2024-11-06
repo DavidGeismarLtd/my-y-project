@@ -1,11 +1,14 @@
 <div class="field-unit__label field-unit__label--mobility">
   <%= f.label field.attribute %>
-  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
-    <span data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="badge-locale <%= same_lang_as_default?(lang_code) ? '' : 'hidden' %>"><%= lang_code %></span>
+  <% language_codes = ActsAsTenant.current_tenant.available_languages_codes %>
+  <% if language_codes.count > 1 %>
+    <% language_codes.each do |lang_code| %>
+      <span data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="badge-locale <%= same_lang_as_default?(lang_code) ? '' : 'hidden' %>"><%= lang_code %></span>
+    <% end %>
   <% end %>
 </div>
 <div class="field-unit__field">
-  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+  <% language_codes.each do |lang_code| %>
     <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%=  same_lang_as_default?(lang_code) ? '' : 'hidden' %>">
       <%= f.text_field "#{field.attribute}_#{lang_code}".downcase.underscore %>
     </div>

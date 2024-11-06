@@ -80,7 +80,7 @@ namespace :admin do
     get :export, on: :collection
   end
   root to: 'stats#index'
-  resources :customers, except: [:new, :create, :index, :destroy]
+  resources :customers, except: [:new, :create, :destroy]
   post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
   resources :users, only: [:edit]

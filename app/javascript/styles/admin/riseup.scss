@@ -75,7 +75,11 @@
     color: var(--btn-primary-text-color);
   }
   
-  
+    /* jsoneditor */
+  .administrate-jsoneditor textarea {
+    display: none;
+  }
+
   .translatable-fields-pane {
     top: 0rem;
     position: sticky;

@@ -27,7 +27,7 @@
         <% end %>
       </li>
       <li class="mx-[10px] block" data-controller="dropdown" data-action="click@window->dropdown#close">
-        <a id="dropdown-account" class="flex items-center text-[#8898aa] pt-0 pb-0 text-[20px] font-semibold leading-[19px]" data-bs-toggle="dropdown" aria-expanded="false" data-action="click->dropdown#toggle" >
+        <a id="dropdown-account" class="flex items-center text-[#8898aa] pt-0 pb-0 text-[20px] font-semibold leading-[19px] hover:cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false" data-action="click->dropdown#toggle" >
           <div class="font-bold text-center transition-all duration-300">
             <div class="uppercase text-white h-[30px] w-[30px] rounded-full leading-[30px] text-[14px] bg-[length:30px] bg-purple-800 mr-2">
               <%= current_user.initials %>
@@ -41,7 +41,7 @@
             <% end %>
           </div>
         </a>
-        <div data-dropdown-target="menu" class="hidden">
+        <div data-dropdown-target="menu" class="hidden hover:pointer">
           <div class="z-50 bg-white block absolute right-0 left-auto w-64 top-[61px] right-[115px] shadow-none p-1 border border-[#eaecf2]" aria-labelledby="dropdown-account">
             <div class="account-identity flex items-center">
               <div class="w-[2.625rem] h-[2.625rem] text-[1rem] bg-[length:2.625rem] flex items-center justify-center overflow-hidden">

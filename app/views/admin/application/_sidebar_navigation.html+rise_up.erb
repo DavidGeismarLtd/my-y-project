@@ -52,7 +52,7 @@
     <% end %>
 
     <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
-      <% next if %w(global_configs app_styles stats).include?(resource) %>
+      <% next if %w(global_configs stats).include?(resource) %>
       <% next if resource == "app_styles" && @current_account.maglev_site %>
       <% if accessible_action?(model_from_resource(resource), :index) || accessible_action?(model_from_resource(resource), :new) %>
         
