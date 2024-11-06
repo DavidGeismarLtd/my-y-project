@@ -63,6 +63,7 @@ export default {
         'height': 'height'
       },
       colors: {
+        stripe: "#635BFF",
         "yunoo-primary-orange": "#FFA168",
         "yunoo-primar-burnt-orange": "#EA6852",
         "yunoo-primary-aubergine": "#363a71",
