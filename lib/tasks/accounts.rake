@@ -173,7 +173,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["murex","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","murex.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["organisme-formavision","davidgeismar@yunoo.io","false","en","","EUR","","moodle","true","true","organisme-formavision.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["smartch","davidgeismar@yunoo.io","false","en","","EUR","","three_sixty_learning","true","true","smartch.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["getbridge","davidgeismar@yunoo.io","false","en","","GBP","","three_sixty_learning","true","true","getbridge.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["getbridge","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","true","getbridge.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["ifpass-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","ifpass.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["electrolux","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","true","electrolux.co.uk","nil","true","nil","nil"\] --app yunoo-b2c-prod
 
