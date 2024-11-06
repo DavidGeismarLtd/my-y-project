@@ -9,6 +9,8 @@ class AdministrationWithoutAclCheckPolicy < ApplicationPolicy
 
   %i[new create edit show update destroy index export].each do |method|
     define_method("#{method}?") do
+      return false if user.is_a?(Customer)
+
       current_account_owner_or_manager?
     end
   end
