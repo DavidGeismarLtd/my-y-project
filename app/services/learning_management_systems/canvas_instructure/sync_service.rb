@@ -30,6 +30,7 @@ module LearningManagementSystems
         end
 
         def synchronize!
+          binding.pry
           absent_from_lms_scope.update_all(lifecycle: 'archived')
           all_remote_data.map(
             &method(:upsert_resource)

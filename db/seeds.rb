@@ -100,7 +100,7 @@ unless Rails.env.production?
   end
 
   # create currencies
-  %w[EUR USD GBP].each do |currency|
+  %w[EUR USD GBP ZAR].each do |currency|
     Currency.create!(
       code: currency,
       name: currency,
@@ -185,38 +185,38 @@ unless Rails.env.production?
     #   enterprise_features: true,
     #   openai: false
     # },
-    {
-      subdomain: 'riseup-en-zar-maglev-with-paystack-enterprise',
-      name: 'riseup-en-zar-maglev-with-paystack-enterprise',
-      human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-      account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: 'en',
-      extra_language_codes: [],
-      default_currency_code: 'ZAR',
-      extra_currency_codes: [],
-      payment_processor: 'paystack',
-      with_paystack_sync: true,
-      lms_type: 'rise_up',
-      with_maglev: true,
-      enterprise_features: true,
-      openai: false
-    }
     # {
-    #   subdomain: 'canvas-en-zar-maglev-with-paystack-enterprise',
-    #   name: 'canvas-en-zar-maglev-with-paystack-enterprise',
+    #   subdomain: 'riseup-en-zar-maglev-with-paystack-enterprise',
+    #   name: 'riseup-en-zar-maglev-with-paystack-enterprise',
     #   human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
     #   account_owner_email: 'davidgeismar@yunoo.io',
     #   default_language_code: 'en',
     #   extra_language_codes: [],
     #   default_currency_code: 'ZAR',
     #   extra_currency_codes: [],
-    #   with_paystack_sync: true,
     #   payment_processor: 'paystack',
-    #   lms_type: 'canvas_instructure',
+    #   with_paystack_sync: true,
+    #   lms_type: 'rise_up',
     #   with_maglev: true,
     #   enterprise_features: true,
     #   openai: false
     # }
+    {
+      subdomain: 'canvas-en-zar-maglev-with-paystack-enterprise',
+      name: 'canvas-en-zar-maglev-with-paystack-enterprise',
+      human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      default_language_code: 'en',
+      extra_language_codes: [],
+      default_currency_code: 'ZAR',
+      extra_currency_codes: [],
+      with_paystack_sync: true,
+      payment_processor: 'paystack',
+      lms_type: 'canvas_instructure',
+      with_maglev: true,
+      enterprise_features: true,
+      openai: false
+    }
   ].each do |account_config|
     DemoAccountCreationService.call(
       subdomain: account_config[:subdomain],
