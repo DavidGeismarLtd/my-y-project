@@ -19,7 +19,7 @@
       <li class="hidden sm:block mx-[10px]">
         <%= link_to I18n.t("administrate.rise_up.header.dashboard"), admin_root_path, class: "px-4 py-2 font-semibold  text-sm relative bg-admin-primary text-white rounded-[19px]" %>
       </li>
-      <% if true %>
+      <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
         <li class="mx-[10px] block">
           <%= link_to(
               generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
