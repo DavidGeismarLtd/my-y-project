@@ -131,19 +131,18 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     billing_details_company_name
     billing_details_company_number
     billing_details_country
-    billing_details_current_increment
     billing_details_email
-    billing_details_invoice_prefix
     billing_details_line_1
     billing_details_line_2
-    billing_details_send_invoice_after_checkout
     billing_details_tax_number
     billing_details_zip_code
+    billing_details_current_increment
+    billing_details_invoice_prefix
+    billing_details_send_invoice_after_checkout
     default_currency_code
     default_language_code
     present_alternate_currencies_codes
     present_alternate_languages_codes
-    moodle_api_key
     moodle_lms_base_url
     three_sixty_learning_base_url
     rise_up_base_url
@@ -153,8 +152,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     email_recipient
     support_email
     support_phone_number
-    maintenance_mode
-    google_tag_manager_container_id
     backoffice_language
     activate_authors_module
     admin_primary_color
@@ -167,11 +164,13 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     enable_sign_ups
     active_google_login
     active_facebook_login
+    google_tag_manager_container_id
     stripe_tax
     iban
     bic
     bank_account_name
     favicon
+    maintenance_mode
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -186,16 +185,29 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     billing_details_company_name
     billing_details_company_number
     billing_details_country
-    billing_details_current_increment
     billing_details_email
-    billing_details_invoice_prefix
     billing_details_line_1
     billing_details_line_2
+    billing_details_invoice_prefix
+    billing_details_current_increment
     billing_details_send_invoice_after_checkout
     billing_details_tax_number
     billing_details_zip_code
-    test_stripe_account_api_key
-    live_stripe_account_api_key
+    google_map_api_key
+    email_recipient
+    support_email
+    support_phone_number
+    backoffice_language
+    activate_authors_module
+    active_languages_filter
+    active_skills_filter
+    active_checkout_types_filter
+    active_fundings_filter
+    show_filters_on_homepage
+    enable_search
+    enable_sign_ups
+    active_google_login
+    active_facebook_login
     moodle_api_key
     moodle_lms_base_url
     three_sixty_learning_api_key
@@ -207,29 +219,16 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     rise_up_sso_secret
     rise_up_private_api_key
     rise_up_public_api_key
-    google_map_api_key
-    email_recipient
-    support_email
-    support_phone_number
-    maintenance_mode
     google_tag_manager_container_id
-    backoffice_language
-    activate_authors_module
-    admin_primary_color
-    active_languages_filter
-    active_skills_filter
-    active_checkout_types_filter
-    active_fundings_filter
-    show_filters_on_homepage
-    enable_search
-    enable_sign_ups
-    active_google_login
-    active_facebook_login
+    test_stripe_account_api_key
+    live_stripe_account_api_key
     stripe_tax
     iban
     bic
     bank_account_name
+    admin_primary_color
     favicon
+    maintenance_mode
   ].freeze
 
   # COLLECTION_FILTERS

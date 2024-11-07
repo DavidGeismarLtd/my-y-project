@@ -546,8 +546,8 @@ fr:
       billing_details_email: Email
       billing_details_tax_number: Numéro de TVA
       billing_details_invoice_prefix: Préfixe facturation
-      billing_details_send_invoice_after_checkout: Envoie automatique
-      billing_details_current_increment: Point de départ incrémentation
+      billing_details_send_invoice_after_checkout: Envoie automatique des factures
+      billing_details_current_increment: Point de départ numero de facturation
       enable_sign_ups: Autoriser les inscriptions
       default_currency_code: Devise par défaut
       default_language_code: Langue par défaut
