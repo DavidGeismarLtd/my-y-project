@@ -12,8 +12,8 @@
       }
     }) do |f| %>
       <% if page.resource.errors.any? %>
-      <div id="error_explanation">
-        <h2>
+      <div id="error_explanation" class="text-red-500 px-8 py-4">
+        <h2 class="text-red-500 font-bold">
           <%= t(
             "administrate.form.errors",
             pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
@@ -23,7 +23,7 @@
 
         <ul>
           <% page.resource.errors.full_messages.each do |message| %>
-            <li class="flash-error"><%= message %></li>
+            <li class="flash-error text-red-500"><%= message %></li>
           <% end %>
         </ul>
       </div>
