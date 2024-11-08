@@ -46,7 +46,7 @@
             <%= I18n.t('views.users.show.invoices') %>
           </dt>
           <%# TODO reactivate %>
-          <% if current_tenant.invoicing_service_stripe? && current_tenant.stripe_payment_mode_live? %>
+          <% if current_tenant.invoicing_service_stripe? %>
             <%= form_with url: customer_portal_sessions_path, method: :post, data: { turbo: false } do %>
               <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
               <%= submit_tag I18n.t('views.users.show.stripe_invoicing.access'), class: 'text-bold bg-primary-as-text cursor-pointer' %>
@@ -56,7 +56,7 @@
           <% end %>     
         </div>
 
-        <% if current_user.registrations.with_subcriptions.present? && current_tenant.invoicing_service_stripe? && current_tenant.stripe_payment_mode_live?  %>
+        <% if current_user.registrations.with_subcriptions.present? && current_tenant.invoicing_service_stripe?  %>
           <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
             <dt class="text-sm font-medium text-gray-500">
               <%= I18n.t('views.users.show.subscriptions') %>

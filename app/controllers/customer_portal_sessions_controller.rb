@@ -9,7 +9,7 @@ class CustomerPortalSessionsController < ApplicationController
   def stripe_portal_session
     Stripe::BillingPortal::Session.create(
       stripe_billing_portals_params,
-      stripe_headers(account: current_user.account)
+      stripe_headers(account: current_user.account, requested_mode:)
     )
   end
 
