@@ -248,68 +248,83 @@ class ProductDashboard < Administrate::BaseDashboard
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = %i[
-    id
-    slug
-    catalogs
-    categories_products
-    display_image
-    quote_request
-    invoice_request
-    image_cover
-    image_cover_3x1
-    image_cover_2x1
-    image_cover_5x2
-    course_program_pdf
-    funding
-    cpf_training_url
-    order
-    testimonials
-    yunoo_title
-    headline
-    main_video
-    description
-    short_description
-    author
-    prerequisites
-    goals
-    skills
-    languages
-    seo_title
-    og_title
-    meta_description
-    og_description
-    frequently_asked_questions
-    recommended_products
-    arguments
-    learning_item
-    learning_item_type
-    open_for_registrations_session_presenter
-    sessions_selection_mode
-    rise_up_groups
-    three_sixty_learning_groups
-    stripe_live_product_id
-    stripe_test_product_id
-    stripe_live_price_id
-    stripe_test_price_id
-    acquisition_mode
-    allow_online_payment
-    allow_registration_request
-    stripe_payment_mode
-    stripe_product_name
-    stripe_product_description
-    show_price_details
-    price_recurring_interval
-    default_price_without_tax_cents
-    default_price_with_tax_cents
-    price_cents_currencies
-    price_tiers
-    display_price_kind
-    publication_status
-    ranking_percentage
-    duration_in_minutes
-    payment_link
-  ].freeze
+  SHOW_PAGE_ATTRIBUTES = {
+    general_informations: %i[
+      yunoo_title
+      headline
+      main_video
+      description
+      short_description
+      author
+      duration_in_minutes
+      course_program_pdf
+    ],
+    seo_configuration: %i[
+      slug
+      seo_title
+      og_title
+      meta_description
+      og_description
+    ],
+    marketing: %i[
+      arguments
+      testimonials
+      prerequisites
+      goals
+      skills
+      languages
+      frequently_asked_questions
+      recommended_products
+      ranking_percentage
+      display_image
+      image_cover
+      image_cover_3x1
+      image_cover_2x1
+      image_cover_5x2
+    ],
+    learning_configuration: %i[
+      learning_item
+      learning_item
+      learning_item_type
+      open_for_registrations_session_presenter
+      sessions_selection_mode
+      rise_up_groups
+      three_sixty_learning_groups
+      rise_up_sessions
+      rise_up_session_groups
+    ],
+    funding_configuration: %i[
+      funding
+      cpf_training_url
+    ],
+    registration_configuration: %i[
+      quote_request
+      invoice_request
+      stripe_live_product_id
+      stripe_test_product_id
+      stripe_live_price_id
+      stripe_test_price_id
+      acquisition_mode
+      allow_online_payment
+      allow_registration_request
+      stripe_payment_mode
+      stripe_product_name
+      stripe_product_description
+      show_price_details
+      price_recurring_interval
+      display_price_kind
+      default_price_without_tax_cents
+      default_price_with_tax_cents
+      price_cents_currencies
+      price_tiers
+      payment_link
+    ],
+    publication_configuration: %i[
+      catalogs
+      categories_products
+      publication_status
+    ]
+  }.freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
