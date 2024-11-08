@@ -17,6 +17,7 @@
 #  from_tax_number                      :string
 #  number                               :string
 #  originator_type                      :string
+#  paystack_data                        :jsonb
 #  status                               :string           default("draft")
 #  stripe_data                          :jsonb
 #  to_city                              :string
@@ -48,6 +49,7 @@
 #  billable_id                          :bigint           not null
 #  originator_id                        :bigint
 #  payment_transaction_id               :bigint
+#  paystack_invoice_id                  :string
 #  quote_id                             :bigint
 #  stripe_invoice_id                    :string
 #  subscription_id                      :bigint
@@ -57,7 +59,7 @@
 #
 #  index_invoices_on_account_id                         (account_id)
 #  index_invoices_on_billable                           (billable_type,billable_id)
-#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))
+#  index_invoices_on_originator_id_and_originator_type  (originator_id,originator_type) UNIQUE WHERE ((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))
 #  index_invoices_on_originator_type_and_originator_id  (originator_type,originator_id)
 #  index_invoices_on_payment_transaction_id             (payment_transaction_id) UNIQUE
 #  index_invoices_on_quote_id                           (quote_id)

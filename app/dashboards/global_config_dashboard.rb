@@ -125,111 +125,154 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = %i[
-    timezone
-    billing_details_city
-    billing_details_company_name
-    billing_details_company_number
-    billing_details_country
-    billing_details_email
-    billing_details_line_1
-    billing_details_line_2
-    billing_details_tax_number
-    billing_details_zip_code
-    billing_details_current_increment
-    billing_details_invoice_prefix
-    billing_details_send_invoice_after_checkout
-    default_currency_code
-    default_language_code
-    present_alternate_currencies_codes
-    present_alternate_languages_codes
-    moodle_lms_base_url
-    three_sixty_learning_base_url
-    rise_up_base_url
-    account_owner
-    account_name
-    account_subdomain
-    email_recipient
-    support_email
-    support_phone_number
-    backoffice_language
-    activate_authors_module
-    admin_primary_color
-    active_languages_filter
-    active_skills_filter
-    active_checkout_types_filter
-    active_fundings_filter
-    show_filters_on_homepage
-    enable_search
-    enable_sign_ups
-    active_google_login
-    active_facebook_login
-    google_tag_manager_container_id
-    stripe_tax
-    iban
-    bic
-    bank_account_name
-    favicon
-    maintenance_mode
-  ].freeze
+  SHOW_PAGE_ATTRIBUTES = {
+    options: %i[
+      email_recipient
+      backoffice_language
+      activate_authors_module
+      active_languages_filter
+      active_skills_filter
+      active_checkout_types_filter
+      active_fundings_filter
+      show_filters_on_homepage
+      enable_search
+      enable_sign_ups
+      google_map_api_key
+      timezone
+      maintenance_mode
+    ],
+    billing_details: %i[
+      billing_details_company_name
+      billing_details_company_number
+      billing_details_email
+      billing_details_line_1
+      billing_details_line_2
+      billing_details_city
+      billing_details_country
+      billing_details_zip_code
+      billing_details_invoice_prefix
+      billing_details_current_increment
+      billing_details_send_invoice_after_checkout
+      billing_details_tax_number
+    ],
+    support: %i[
+      support_email
+      support_phone_number
+    ],
+    social_logins: %i[
+      active_google_login
+      active_facebook_login
+    ],
+    lms_integration: %i[
+      moodle_api_key
+      moodle_lms_base_url
+      three_sixty_learning_api_key
+      three_sixty_learning_company_id
+      three_sixty_learning_base_url
+      three_sixty_learning_sso_secret
+      rise_up_base_url
+      rise_up_partner_id
+      rise_up_sso_secret
+      rise_up_private_api_key
+      rise_up_public_api_key
+      canvas_instructure_base_url
+      canvas_api_access_token
+      default_canvas_instructure_account_id
+    ],
+    stripe_integration: %i[
+      test_stripe_account_api_key
+      live_stripe_account_api_key
+      stripe_tax
+    ],
+    website_tracking: %i[
+      google_tag_manager_container_id
+    ],
+    bank_account_details: %i[
+      iban
+      bic
+      bank_account_name
+    ],
+    design_settings: %i[
+      admin_primary_color
+      favicon
+    ]
+  }.freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-    canvas_instructure_base_url
-    canvas_api_access_token
-    default_canvas_instructure_account_id
-    timezone
-    billing_details_city
-    billing_details_company_name
-    billing_details_company_number
-    billing_details_country
-    billing_details_email
-    billing_details_line_1
-    billing_details_line_2
-    billing_details_invoice_prefix
-    billing_details_current_increment
-    billing_details_send_invoice_after_checkout
-    billing_details_tax_number
-    billing_details_zip_code
-    google_map_api_key
-    email_recipient
-    support_email
-    support_phone_number
-    backoffice_language
-    activate_authors_module
-    active_languages_filter
-    active_skills_filter
-    active_checkout_types_filter
-    active_fundings_filter
-    show_filters_on_homepage
-    enable_search
-    enable_sign_ups
-    active_google_login
-    active_facebook_login
-    moodle_api_key
-    moodle_lms_base_url
-    three_sixty_learning_api_key
-    three_sixty_learning_company_id
-    three_sixty_learning_base_url
-    three_sixty_learning_sso_secret
-    rise_up_base_url
-    rise_up_partner_id
-    rise_up_sso_secret
-    rise_up_private_api_key
-    rise_up_public_api_key
-    google_tag_manager_container_id
-    test_stripe_account_api_key
-    live_stripe_account_api_key
-    stripe_tax
-    iban
-    bic
-    bank_account_name
-    admin_primary_color
-    favicon
-    maintenance_mode
-  ].freeze
+  FORM_ATTRIBUTES = {
+    options: %i[
+      email_recipient
+      backoffice_language
+      activate_authors_module
+      active_languages_filter
+      active_skills_filter
+      active_checkout_types_filter
+      active_fundings_filter
+      show_filters_on_homepage
+      enable_search
+      enable_sign_ups
+      google_map_api_key
+      timezone
+      maintenance_mode
+    ],
+    billing_details: %i[
+      billing_details_company_name
+      billing_details_company_number
+      billing_details_email
+      billing_details_line_1
+      billing_details_line_2
+      billing_details_city
+      billing_details_country
+      billing_details_zip_code
+      billing_details_invoice_prefix
+      billing_details_current_increment
+      billing_details_send_invoice_after_checkout
+      billing_details_tax_number
+    ],
+    support: %i[
+      support_email
+      support_phone_number
+    ],
+    social_logins: %i[
+      active_google_login
+      active_facebook_login
+    ],
+    lms_integration: %i[
+      moodle_api_key
+      moodle_lms_base_url
+      three_sixty_learning_api_key
+      three_sixty_learning_company_id
+      three_sixty_learning_base_url
+      three_sixty_learning_sso_secret
+      rise_up_base_url
+      rise_up_partner_id
+      rise_up_sso_secret
+      rise_up_private_api_key
+      rise_up_public_api_key
+      canvas_instructure_base_url
+      canvas_api_access_token
+      default_canvas_instructure_account_id
+    ],
+    stripe_integration: %i[
+      test_stripe_account_api_key
+      live_stripe_account_api_key
+      stripe_tax
+    ],
+    website_tracking: %i[
+      google_tag_manager_container_id
+    ],
+    bank_account_details: %i[
+      iban
+      bic
+      bank_account_name
+    ],
+    design_settings: %i[
+      admin_primary_color
+      favicon
+    ]
+  }.freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

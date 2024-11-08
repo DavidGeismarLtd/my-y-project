@@ -28,7 +28,7 @@
   <% end %>
 
   <div class="field-unit field-unit--string">
-    <% learning_item_attr = page.attributes.find { |attr| attr.attribute.to_s == "learning_item" } %>
+    <% learning_item_attr = page.attributes[:learning_object].find { |attr| attr.attribute.to_s == "learning_item" } %>
     <% if should_display_attribute?(learning_item_attr) %>
       <%= render_field learning_item_attr, f: f %>
     <% end %>
@@ -40,7 +40,7 @@
 
   <hr/>
   
-  <%= render "normal_attributes_form", normal_attributes: normal_attributes(page).reject{|attr| attr.attribute.to_s == "learning_item" }, f: %>
+  <%= render "normal_attributes_form", page:, normal_attributes: normal_attributes(page).reject{|attr| attr == "lms_object" }, f: %>
   <div class="form-actions">
     <%= f.submit %>
   </div>

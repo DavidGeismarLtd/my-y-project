@@ -84,11 +84,11 @@ module Admin
     end
 
     def normal_attributes(page)
-      page.attributes.reject { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
+      page.attributes.except(:translatable_attributes)
     end
 
     def page_translatable_attributes(page)
-      page.attributes.select { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
+      page.attributes[:translatable_attributes] || []
     end
 
     def translatable_attributes(resource_class)

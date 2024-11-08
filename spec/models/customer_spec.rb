@@ -35,6 +35,8 @@
 #  invited_by_id                :bigint
 #  lms_id                       :string
 #  organization_id              :bigint
+#  paystack_live_customer_id    :string
+#  paystack_test_customer_id    :string
 #  stripe_live_customer_id      :string
 #  stripe_test_customer_id      :string
 #
@@ -49,7 +51,6 @@
 #  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
-# spec/models/customer_spec.rb
 require 'rails_helper'
 
 RSpec.describe Customer, type: :model do

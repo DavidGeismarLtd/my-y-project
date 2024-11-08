@@ -314,61 +314,77 @@ class ProductDashboard < Administrate::BaseDashboard
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-    learning_item
-    yunoo_title
-    prerequisites
-    headline
-    main_video
-    description
-    short_description
-    goals
-    seo_title
-    og_title
-    meta_description
-    og_description
-    author
-    skills
-    languages
-    categories
-    arguments
-    testimonials
-    frequently_asked_questions
-    sessions_selection_mode
-    three_sixty_learning_sessions
-    three_sixty_learning_path_sessions
-    three_sixty_learning_groups
-    rise_up_session_groups
-    rise_up_sessions
-    rise_up_groups
-    canvas_instructure_sections
-    funding
-    cpf_training_url
-    redirect_to_contact_form_for_registration
-    acquisition_mode
-    show_price_details
-    stripe_payment_mode
-    default_price_without_tax_cents
-    default_price_with_tax_cents
-    price_cents_currencies
-    price_tiers
-    display_price_kind
-    price_recurring_interval
-    allow_online_payment
-    invoice_request
-    quote_request
-    stripe_product_name
-    stripe_product_description
-    allow_registration_request
-    image_cover
-    course_program_pdf
-    recommended_products
-    ranking_percentage
-    duration_in_minutes
-    order
-    publication_status
-    catalogs
-  ].freeze
+  FORM_ATTRIBUTES = {
+    lms_object: %i[learning_item],
+    translatable_attributes: {
+      general_informations: %i[
+        yunoo_title
+        prerequisites
+        headline
+        main_video
+        description
+        short_description
+        goals
+      ],
+      seo_configuration: %i[
+        seo_title
+        og_title
+        meta_description
+        og_description
+      ]
+    },
+    marketing: %i[
+      author
+      skills
+      languages
+      categories
+      arguments
+      testimonials
+      frequently_asked_questions
+      image_cover
+      course_program_pdf
+      recommended_products
+      ranking_percentage
+      duration_in_minutes
+    ],
+    learning_configuration: %i[
+      sessions_selection_mode
+      three_sixty_learning_sessions
+      three_sixty_learning_path_sessions
+      three_sixty_learning_groups
+      rise_up_session_groups
+      rise_up_sessions
+      rise_up_groups
+      canvas_instructure_sections
+    ],
+    funding: %i[
+      funding
+      cpf_training_url
+    ],
+    registration_configuration: %i[
+      redirect_to_contact_form_for_registration
+      acquisition_mode
+      show_price_details
+      stripe_payment_mode
+      default_price_without_tax_cents
+      default_price_with_tax_cents
+      price_cents_currencies
+      price_tiers
+      display_price_kind
+      price_recurring_interval
+      allow_online_payment
+      invoice_request
+      quote_request
+      stripe_product_name
+      stripe_product_description
+      allow_registration_request
+    ],
+    publication_configuration: %i[
+      order
+      publication_status
+      catalogs
+    ]
+  }
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

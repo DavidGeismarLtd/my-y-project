@@ -33,19 +33,18 @@
     <div class="collapse-section border-b border-[#E7EDF7]">
       <div class="collapse-section-body px-8 py-6">
         <div class="field-unit field-unit--string">
-          <% learning_item_attr = page.attributes.find { |attr| attr.attribute.to_s == "learning_item" } %>
+          <% learning_item_attr = page.attributes[:lms_object].find { |attr| attr.attribute.to_s == "learning_item" } %>
           <% if should_display_attribute?(learning_item_attr) %>
             <%= render_field learning_item_attr, f: f %>
           <% end %>
         </div>
 
         <hr/>
-
-        <%= render "translatable_attributes_form", translatable_attributes: page_translatable_attributes(page), f:%>
+        <%= render "translatable_attributes_form", page:, translatable_attributes: page_translatable_attributes(page), f:%>
 
         <hr/>
         
-        <%= render "normal_attributes_form", normal_attributes: normal_attributes(page).reject{|attr| attr.attribute.to_s == "learning_item" }, f: %>
+        <%= render "normal_attributes_form", page:, normal_attributes: normal_attributes(page).reject{|attr| attr.to_s == "lms_object" }, f: %>
       </div>
     </div>
     <div class="card-footer px-8 py-6 bg-white rounded-lg border-0 text-right">

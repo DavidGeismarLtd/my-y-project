@@ -12,7 +12,7 @@
 #  active_google_login                         :boolean          default(FALSE), not null
 #  active_languages_filter                     :boolean          default(FALSE), not null
 #  active_skills_filter                        :boolean          default(FALSE), not null
-#  admin_primary_color                         :string           default("#104C81")
+#  admin_primary_color                         :string           default("#2E3463")
 #  backoffice_language                         :string           default("fr")
 #  bank_account_name                           :string
 #  bic                                         :string
@@ -36,6 +36,8 @@
 #  enable_sign_ups                             :boolean          default(TRUE), not null
 #  google_map_api_key_ciphertext               :text
 #  iban                                        :string
+#  live_paystack_private_key_ciphertext        :text
+#  live_paystack_public_key_ciphertext         :text
 #  live_stripe_account_api_key_ciphertext      :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
@@ -55,6 +57,8 @@
 #  subscription_grace_period_in_days           :integer          default(0)
 #  support_email                               :string
 #  support_phone_number                        :string
+#  test_paystack_private_key_ciphertext        :text
+#  test_paystack_public_key_ciphertext         :text
 #  test_stripe_account_api_key_ciphertext      :text
 #  three_sixty_learning_api_key_ciphertext     :text
 #  three_sixty_learning_base_url               :string

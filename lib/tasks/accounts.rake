@@ -234,6 +234,7 @@ namespace :accounts do
   # heroku run bundle exec rake accounts:create_account\["leadershipandco","steph.auping@leadershipandco.com","en","USD","rise_up","true","false"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_account\["guillaume","guillaume@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_account\["christophe","christophe@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
+  # heroku run bundle exec rake accounts:create_account\["jb","jb@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
 
   task :create_account,
        %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features

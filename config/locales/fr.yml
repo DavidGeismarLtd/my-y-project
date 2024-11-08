@@ -189,6 +189,21 @@ fr:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
+    field_hints:
+      global_config:
+        timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"
+        email_recipient: "Email de réception des notifications (création de comptes, achats, etc)"
+        backoffice_language: "Langue du backoffice"
+        activate_authors_module: "Une page dédiée aux auteurs sera créée dans le catalogue"
+        active_languages_filter: "permet de filtrer les formations par langue"
+        active_skills_filter: "permet de filtrer les formations par compétences"
+        active_checkout_types_filter: "permet de filtrer les formations par modèle économique"
+        active_fundings_filter: "permet de filtrer les formations par financement"
+        show_filters_on_homepage: "permet d'afficher les filtres sur la page d'accueil"
+        enable_search: "permet d'activer la recherche dans le catalogue"
+        enable_sign_ups: "permet d'activer les inscriptions sur le site"
+        google_map_api_key: "Permet d'activer l'auto-complétion des adresses dans vos formulaires (inscription par exemple)"
+        maintenance_mode: "Permet de mettre le site en mode maintenance"
     stats:
       customer_count: Nombre de comptes crées
       total_turnover: Revenu total
@@ -534,6 +549,14 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      options: "Options"
+      billing_details: "Détails de facturation"
+      support: "Support"
+      social_logins: "Connexion via réseaux sociaux"
+      stripe_integration: "Intégration Stripe"
+      website_tracking: "Tracking site web"
+      bank_account_details: "Détails bancaires"
+      design_settings: "Paramètres de design"
       admin_primary_color: Couleur primaire du Backoffice
       google_map_api_key: Clé API Google Map
       billing_details_company_name: Raison Sociale

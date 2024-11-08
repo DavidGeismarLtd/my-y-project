@@ -21,7 +21,7 @@
       <% if page_translatable_attributes(page).present? %>
         <%= render "translatable_attributes_form", translatable_attributes: page_translatable_attributes(page), f: %>
       <% end %>
-      <%= render "normal_attributes_form", normal_attributes: normal_attributes(page), f: %>
+      <%= render "normal_attributes_form", normal_attributes: normal_attributes(page), f:, page: %>
     </div>
   </div>
 </div>
