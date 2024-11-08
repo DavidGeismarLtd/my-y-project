@@ -935,6 +935,9 @@ en:
             email:
               not_found: Email not found
     models:
+      category:
+        one: Category
+        other: Categories
       global_config: 
         one: Global Configuration
         other: Global Configurations
@@ -1129,7 +1132,7 @@ en:
       view_more: View more
     contact_us: Contact
     all_programs: All Courses
-    skills: Catégories
+    skills: Skills
     admin_space: Settings
     trainings: Courses
     profile: Profile
