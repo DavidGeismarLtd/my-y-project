@@ -6,6 +6,9 @@ class CustomerPortalSessionsController < ApplicationController
 
   private
 
+  #  we should have a global param at the account level to determine the configuration
+  #  if test -> stripe_test_customer_id and requested_mode test
+  # if live -> stripe_live_customer_id and requested_mode live
   def stripe_portal_session
     Stripe::BillingPortal::Session.create(
       stripe_billing_portals_params,
