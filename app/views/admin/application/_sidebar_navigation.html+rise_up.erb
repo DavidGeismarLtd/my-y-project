@@ -59,8 +59,10 @@
           <div class="children-wrapper max-h-0 overflow-hidden transition-max-height duration-300 ease-in-out admin-accent-bg-primary" data-collapse-target="menu">
             <ul class="space-y-2 menu-item-children">
               <% if accessible_action?(resource.singularize.to_sym, :index) %>
+                
                 <li class="menu-item">
-                  <%= link_to(resource_index_route(resource), class: "block hover:text-white py-2 px-4 text-white rounded", title: "Voir") do %>
+                  <% route = resource == "app_styles" ? edit_admin_app_style_path(AppStyle.first) : resource_index_route(resource) %>
+                  <%= link_to(route, class: "block hover:text-white py-2 px-4 text-white rounded", title: "Voir") do %>
                     <%= t("administrate.rise_up.actions.view_resource") %>
                   <% end %>
                 </li>

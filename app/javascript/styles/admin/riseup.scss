@@ -74,6 +74,15 @@
     background: var(--btn-admin-primary-background-color);
     color: var(--btn-primary-text-color);
   }
+
+  .btn-admin-secondary {
+    background: transparent;
+    color: var(--btn-admin-primary-background-color);
+    border: 1px solid #b2bbcb !important;
+    &:hover {
+      border: 1px solid var(--btn-admin-primary-background-color) !important;
+    }
+  }
   
     /* jsoneditor */
   .administrate-jsoneditor textarea {

@@ -1,6 +1,13 @@
 <!-- Sidebar Actions -->
 <div class="sidebar-actions px-8 py-6">
   <div class="grid">
+    <% if show_edit_action %>
+      <%= link_to(
+        t("administrate.actions.edit"),
+        [:edit, namespace, page.resource],
+        class: "btn-riseup btn-admin-secondary mb-4"
+      ) %>
+    <% end %>
      <%= link_to(
       t(
         "administrate.actions.new_resource",
@@ -8,7 +15,7 @@
       ),
       [:new, namespace, page.resource_path.to_sym],
       class: "btn-riseup btn-admin-primary"
-    ) if accessible_action?(new_resource, :new) %>
+    ) if show_new_action %>
   </div>
 </div>
 

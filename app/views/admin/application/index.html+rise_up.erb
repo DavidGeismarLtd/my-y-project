@@ -23,9 +23,11 @@ It renders the `_table` partial to display details about the resources.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Collection
 %>
 
-<% content_for(:right_sidebar) do %>
-  <!-- Sidebar content goes here -->
-  <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term %>
+<% if show_search_bar && accessible_action?(new_resource, :new)  %>
+  <% content_for(:right_sidebar) do %>
+    <!-- Sidebar content goes here -->
+    <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term, show_new_action: accessible_action?(new_resource, :new), show_edit_action: false %>
+  <% end %>
 <% end %>
 <div class="flex justify-between mb-4">
   <%# breadcrumb breadcrumb are hidden under the header %>

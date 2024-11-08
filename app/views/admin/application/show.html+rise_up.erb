@@ -15,6 +15,12 @@ as well as a link to its edit page.
 
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Show
 %>
+<% if accessible_action?(page.resource, :edit)  %>
+  <% content_for(:right_sidebar) do %>
+    <!-- Sidebar content goes here -->
+    <%= render "right_sidebar", page: page, show_search_bar: false,  search_term: nil, show_edit_action: accessible_action?(page.resource, :edit), show_new_action: accessible_action?(new_resource, :new) %>
+  <% end %>
+<% end %>
 <% Mobility.with_locale(@translation_locale) do %>
   
   <div class="flex justify-between mb-4">
