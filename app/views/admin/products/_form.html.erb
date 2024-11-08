@@ -35,8 +35,20 @@
   </div>
 
   <hr/>
-  
-  <%= render "grouped_attributes_form", page:, grouped_attributes: page.attributes.reject{|attr| attr.to_s == "lms_object" }, f: %>
+  <div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
+    <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
+      <div class="translatable-fields-pane">
+        <div>
+          <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
+
+          <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
+        </div>
+
+        <%= render "locales_tabs" %>
+      </div>
+    <% end %>
+   <%= render "grouped_attributes_form", page:, grouped_attributes: page.attributes.reject{|attr| attr.to_s == "lms_object" }, f: %>
+  </div>
   <div class="form-actions">
     <%= f.submit %>
   </div>
