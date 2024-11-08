@@ -190,6 +190,14 @@ fr:
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
     field_hints:
+      product:
+        main_video: "Une vidéo youtube ou viméo qui sera affiché en haut de la page produit - récupérer l'url dans youtube -> partager -> intégrer (seulement url)"
+        sessions_selection_mode: Le mode de sélection des sessions détermine si vous voulez laisser le client sélection la session sur laquelle il souhaite s'inscrire
+        rise_up_groups: "Les groupes Riseup associés à cette formation - les apprenants seront automatiquement ajoutés à ces groupes"
+        stripe_payment_mode: "Le mode de paiement pour votre produit. En mode test vous pouvez utiliser une carte de test pour effectuer des achats - 4242424242424242"
+        display_price_kind: "Le type de prix affiché sur la page produit"
+        publication_status: "Les langues dans lesquels le produit sera publié"
+        catalogs: "Les catalogues dans lesquels ce produit sera affiché"
       global_config:
         timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"
         email_recipient: "Email de réception des notifications (création de comptes, achats, etc)"
@@ -928,6 +936,7 @@ fr:
       learning_configuration: Configuration Sessions et Groupes
       funding_configuration: Financements
       registration_configuration: Modes d'inscription
+      pricing_configuration: Modèle économique
       publication_configuration: Détails de publication
       invoice_request: Autoriser les Demandes de facture
       catalogs: Catalogues

@@ -376,6 +376,14 @@ class ProductDashboard < Administrate::BaseDashboard
     ],
     registration_configuration: %i[
       redirect_to_contact_form_for_registration
+      allow_online_payment
+      invoice_request
+      quote_request
+      stripe_product_name
+      stripe_product_description
+      allow_registration_request
+    ],
+    pricing_configuration: %i[
       acquisition_mode
       show_price_details
       stripe_payment_mode
@@ -385,12 +393,6 @@ class ProductDashboard < Administrate::BaseDashboard
       price_tiers
       display_price_kind
       price_recurring_interval
-      allow_online_payment
-      invoice_request
-      quote_request
-      stripe_product_name
-      stripe_product_description
-      allow_registration_request
     ],
     publication_configuration: %i[
       order
