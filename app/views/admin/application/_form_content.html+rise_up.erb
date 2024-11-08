@@ -18,7 +18,7 @@
 <div class="card-body p-0">
   <div class="collapse-section border-b border-[#E7EDF7]">
     <div class="collapse-section-body px-8 py-6"  data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
-      <% if current_tenant.multilingual? %>
+      <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
         <div class="translatable-fields-pane">
           <div>
             <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
@@ -29,7 +29,7 @@
             <%= render "locales_tabs" %>
         </div>
       <% end %>
-      <%= render "normal_attributes_form", normal_attributes: normal_attributes(page), f:, page: %>
+      <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
     </div>
   </div>
 </div>

@@ -1119,6 +1119,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      global_config: 
+        one: Configuration globale
+        other: Configurations globales
       account_owner:
         one: Propriétaire du compte
         other: Propriétaires du compte
@@ -1248,9 +1251,6 @@ fr:
       app_style:
         one: Styles
         other: Styles
-      global_config: 
-        one: Configuration globale
-        other: Configurations globales
       mobility_text_translation:
         one: Traduction
         other: Traductions

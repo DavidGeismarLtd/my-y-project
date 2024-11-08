@@ -291,6 +291,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   #
 
   def display_resource(_resource)
-    I18n.t('activerecord.models.global_config')
+    I18n.t('activerecord.models.global_config.one')
   end
 end
