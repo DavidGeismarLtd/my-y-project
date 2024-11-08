@@ -431,6 +431,9 @@ en:
       product: Product
       organization_credits_count: Number of credits
     app_style:
+      logos: Logos
+      colors: Colors
+      font: Font
       app_logo_footer: Logo desktop (footer)
       app_logo: Logo desktop (header)
       logo_1x1: Logo mobile
@@ -772,6 +775,13 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      general_informations: General informations
+      seo_configuration: SEO Configuration
+      marketing: Marketing
+      learning_configuration: Learning Configuration
+      funding_configuration: Fundings available
+      registration_configuration: Registration Configuration
+      publication_configuration: Publication Configuration
       invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment

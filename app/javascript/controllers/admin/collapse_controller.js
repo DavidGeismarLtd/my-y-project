@@ -4,14 +4,30 @@ import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
   static targets = ["menu", "caret"]
+  static values = { initialOpen: Boolean } // Add a value for initial open state
+
+  connect() {
+    if (this.initialOpenValue) {
+      this.open() // Initialize in open state if true
+    }
+  }
 
   toggle(e) {
     e.preventDefault();
-    // Toggle open/close by controlling max-height
-    const maxHeight = this.menuTarget.style.maxHeight
-    this.menuTarget.style.maxHeight = maxHeight === "0px" || maxHeight === "" ? this.menuTarget.scrollHeight + "px" : "0px"
+    this.isOpen() ? this.close() : this.open();
+  }
 
-    // Rotate caret based on state
-    this.caretTarget.classList.toggle("rotate-180")
+  open() {
+    this.menuTarget.style.maxHeight = this.menuTarget.scrollHeight + "px";
+    this.caretTarget.classList.add("rotate-180");
+  }
+
+  close() {
+    this.menuTarget.style.maxHeight = "0px";
+    this.caretTarget.classList.remove("rotate-180");
+  }
+
+  isOpen() {
+    return this.menuTarget.style.maxHeight !== "0px" && this.menuTarget.style.maxHeight !== "";
   }
 }

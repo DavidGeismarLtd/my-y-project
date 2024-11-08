@@ -1,6 +1,6 @@
 <% content_for(:right_sidebar) do %>
   <!-- Sidebar content goes here -->
-  <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term %>
+  <%= render "right_sidebar", page: page, show_search_bar: show_search_bar, search_term: search_term, show_new_action: accessible_action?(new_resource, :new), show_edit_action: false %>
 <% end %>
 <div class="flex justify-between mb-4">
   <%# breadcrumb breadcrumb are hidden under the header %>

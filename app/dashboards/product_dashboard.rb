@@ -316,23 +316,21 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = {
     lms_object: %i[learning_item],
-    translatable_attributes: {
-      general_informations: %i[
-        yunoo_title
-        prerequisites
-        headline
-        main_video
-        description
-        short_description
-        goals
-      ],
-      seo_configuration: %i[
-        seo_title
-        og_title
-        meta_description
-        og_description
-      ]
-    },
+    general_informations: %i[
+      yunoo_title
+      prerequisites
+      headline
+      main_video
+      description
+      short_description
+      goals
+    ],
+    seo_configuration: %i[
+      seo_title
+      og_title
+      meta_description
+      og_description
+    ],
     marketing: %i[
       author
       skills
@@ -357,7 +355,7 @@ class ProductDashboard < Administrate::BaseDashboard
       rise_up_groups
       canvas_instructure_sections
     ],
-    funding: %i[
+    funding_configuration: %i[
       funding
       cpf_training_url
     ],

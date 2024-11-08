@@ -530,6 +530,9 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
+      logos: Logos
+      colors: Couleurs
+      font: Typographie
       app_logo: Logo
       app_logo_footer: Logo Footer
       app_favicon: Favicon
@@ -919,6 +922,13 @@ fr:
       access_control_list: Permissions
       invitation_sent_at: Invitation envoyée le
     product:
+      general_informations: Informations Générales
+      seo_configuration: Configuration SEO
+      marketing: Marketing
+      learning_configuration: Configuration Sessions et Groupes
+      funding_configuration: Financements
+      registration_configuration: Modes d'inscription
+      publication_configuration: Détails de publication
       invoice_request: Autoriser les Demandes de facture
       catalogs: Catalogues
       stripe_live_product_id: Id Produit Stripe de production

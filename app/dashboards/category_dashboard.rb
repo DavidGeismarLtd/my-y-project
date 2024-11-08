@@ -30,22 +30,30 @@ class CategoryDashboard < Administrate::BaseDashboard
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = %i[
-    identifier
-    name
-    description
-    display_image
-    image
-  ].freeze
+  SHOW_PAGE_ATTRIBUTES = {
+    translatable_attributes: %i[
+      name
+      description
+    ],
+    "": %i[
+      identifier
+      display_image
+      image
+    ]
+  }.freeze
 
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-    identifier
-    name
-    description
-    display_image
-    image
-  ].freeze
+  FORM_ATTRIBUTES = {
+    translatable_attributes: %i[
+      name
+      description
+    ],
+    "": %i[
+      identifier
+      display_image
+      image
+    ]
+  }.freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

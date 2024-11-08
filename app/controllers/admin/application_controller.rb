@@ -84,7 +84,7 @@ module Admin
     end
 
     def normal_attributes(page)
-      page.attributes.except(:translatable_attributes)
+      page.attributes
     end
 
     def page_translatable_attributes(page)
