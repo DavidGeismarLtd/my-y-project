@@ -20,8 +20,6 @@
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint           not null
 #  catalog_id                             :bigint
-#  paystack_live_customer_id              :string
-#  paystack_test_customer_id              :string
 #  stripe_live_customer_id                :string
 #  stripe_test_customer_id                :string
 #

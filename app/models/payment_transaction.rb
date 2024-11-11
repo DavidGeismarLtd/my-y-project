@@ -5,8 +5,6 @@
 #  id                                :bigint           not null, primary key
 #  application_fee_amount            :integer
 #  mode                              :string
-#  paystack_data                     :jsonb
-#  paystack_payment_page             :jsonb
 #  stripe_checkout_session           :jsonb            not null
 #  stripe_payment_intent             :jsonb
 #  total_discount_cents              :integer          default(0), not null
@@ -19,7 +17,6 @@
 #  account_id                        :bigint           not null
 #  organization_id                   :bigint
 #  payment_link_id                   :bigint
-#  paystack_event_id                 :bigint
 #  shop_id                           :bigint           not null
 #  stripe_checkout_session_id        :string
 #  stripe_event_id                   :bigint
@@ -30,7 +27,6 @@
 #  index_payment_transactions_on_account_id                  (account_id)
 #  index_payment_transactions_on_organization_id             (organization_id)
 #  index_payment_transactions_on_payment_link_id             (payment_link_id)
-#  index_payment_transactions_on_paystack_event_id           (paystack_event_id)
 #  index_payment_transactions_on_shop_id                     (shop_id)
 #  index_payment_transactions_on_stripe_checkout_session_id  (stripe_checkout_session_id)
 #  index_payment_transactions_on_stripe_event_id             (stripe_event_id) UNIQUE
@@ -41,7 +37,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (organization_id => organizations.id)
 #  fk_rails_...  (payment_link_id => payment_links.id)
-#  fk_rails_...  (paystack_event_id => paystack_events.id)
 #  fk_rails_...  (shop_id => shops.id)
 #  fk_rails_...  (stripe_event_id => stripe_events.id)
 #  fk_rails_...  (user_id => users.id)
