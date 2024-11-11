@@ -24,10 +24,12 @@ export default class extends Controller {
     "allowOnlinePayment",
     "stripeProductName",
     "stripeProductDescription",
+    "paystackProductName",
+    "paystackProductDescription",
     "showPriceDetails",
     "allowRegistrationRequest",
     "quoteRequest",
-    "invoiceRequest"
+    "invoiceRequest",
   ]
   static values = {
     lmsType: String,
@@ -52,7 +54,11 @@ export default class extends Controller {
     if (this.hasAllowOnlinePaymentTarget) {
       this.allowOnlinePaymentCheckbox = document.getElementById('product_allow_online_payment')
     }
-    this.handleStripeUI()
+    if (this.paymentProcessorValue == "stripe") {
+      this.handleStripeUI()
+    } else if (this.paymentProcessorValue == "paystack") {
+      this.handlePaystackUI()
+    }
     this.handleInvoiceRequestUI()
   }
 
@@ -75,6 +81,17 @@ export default class extends Controller {
       return
     }
     if (this.allowOnlinePaymentCheckbox.checked || this.invoiceRequestCheckbox.checked) {
+      this.showStripeFields()
+    } else {
+      this.hideStripeFields()
+    }
+  }
+
+  handleDisplayFieldsPaystack(){
+    if (!this.allowOnlinePaymentCheckbox) {
+      return
+    }
+    if (this.allowOnlinePaymentCheckbox.checked) {
       this.showStripeFields()
     } else {
       this.hideStripeFields()
@@ -218,32 +235,49 @@ export default class extends Controller {
       this.hideTieredFields()
       this.hideTieredWithSubscriptionFields()
       this.showPaymentFields()
-      this.showStripeFields()
+      if (this.paymentProcessorValue == "stripe") {
+        this.showStripeFields()
+      } else if (this.paymentProcessorValue == "paystack") {
+        this.showPaystackFields()
+      }
     } else if (value == 'subscription') {
       console.log('subscription')
       this.hidePaymentFields()
       this.hideTieredFields()
       this.hideTieredWithSubscriptionFields()
       this.showSubscriptionFields()
-      this.showStripeFields()
+      if (this.paymentProcessorValue == "stripe") {
+        this.showStripeFields()
+      } else if (this.paymentProcessorValue == "paystack") {
+        this.showPaystackFields()
+      }
     } else if (value == 'free') {
-      console.log('free')
+      console.log('value is free')
       this.hidePaymentFields()
       this.hideSubscriptionFields()
       this.hideTieredWithSubscriptionFields()
       this.hideTieredFields()
+      if (this.paymentProcessorValue == "stripe") {
+        this.hideStripeFields()
+      } else if (this.paymentProcessorValue == "paystack") {
+        this.hidePaystackFields()
+      }
     } else if (value == 'tiered') {
       this.hidePaymentFields()
       this.hideSubscriptionFields()
       this.hideTieredWithSubscriptionFields()
       this.showTieredFields()
-      this.showStripeFields()
+      if (this.paymentProcessorValue == "stripe") {
+        this.showStripeFields()
+      }
     } else if (value == 'tiered_with_subscription') {
       this.hidePaymentFields()
       this.hideSubscriptionFields()
       this.hideTieredFields()
       this.showTieredWithSubscriptionFields()
-      this.showStripeFields()
+      if (this.paymentProcessorValue == "stripe") {
+        this.showStripeFields()
+      }
     } else if (value == 'no_payment') {
       this.hidePaymentFields()
       this.hideStripeFields()
@@ -371,6 +405,12 @@ export default class extends Controller {
     return [this.stripeProductNameTarget, this.stripeProductDescriptionTarget]
   }
 
+  paystackFields() {
+    if (!this.hasPaystackProductNameTarget) {
+      return []
+    }
+    return [this.paystackProductNameTarget, this.paystackProductDescriptionTarget]
+  }
   tieredWithSubscriptionFields(){
     let fields = []
     if (this.hasPriceTiersTarget) {
@@ -501,6 +541,14 @@ export default class extends Controller {
 
   hideStripeFields(){
     this.stripeFields().forEach(target => target.classList.add('hidden'))
+  }
+
+  hidePaystackFields(){
+    this.paystackFields().forEach(target => target.classList.add('hidden'))
+  }
+
+  showPaystackFields(){
+    this.paystackFields().forEach(target => target.classList.remove('hidden'))
   }
 
   showStripeFields(){

@@ -1,5 +1,9 @@
 /* errors */
 .yunoo {
+  .hidden {
+    display: none;
+  }
+  
   .field-unit--error input {
     border-color: red;
   }
