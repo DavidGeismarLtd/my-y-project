@@ -22,10 +22,10 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       end
 
       it 'starts the order_fullfillment process' do
-        expect(OrderFulfillment).to receive(:call).with({
-                                                          payment_transaction: an_instance_of(PaymentTransaction),
-                                                          user: customer
-                                                        })
+        expect(OrderFulfillmentService).to receive(:call).with({
+                                                                 payment_transaction: an_instance_of(PaymentTransaction),
+                                                                 user: customer
+                                                               })
 
         subject
       end

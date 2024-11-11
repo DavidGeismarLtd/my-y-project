@@ -220,7 +220,7 @@ class Product < ApplicationRecord
 
   def self.present_acquisition_modes_based_on_payment_processor(account)
     supported_modes =
-      case account.payment_processor
+      case account&.payment_processor
       when 'paystack'
         PAYSTACK_SUPPORTED_ACQUISITION_MODES
       when 'stripe'

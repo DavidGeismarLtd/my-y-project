@@ -3,10 +3,11 @@ require 'rails_helper'
 
 RSpec.describe Invoices::UpsertFromPaystackService do
   let(:paystack_invoice_id) { 'paystack_invoice_123' }
-  let(:livemode) { true }
-  let(:originator) { instance_double('User', user_id: 1) }
-  let(:account) { instance_double('Account') }
-  let(:global_config) { instance_double('GlobalConfig', account:) }
+  let(:livemode) { false }
+  let!(:customer) { create(:user, :customer, paystack_test_customer_id: 'customer_456', account:) }
+  let(:originator) { instance_double('User', id: 1) }
+  let(:account) {  create(:account, payment_processor: 'paystack') }
+  let!(:global_config) { create(:global_config, account:) }
   let(:paystack_invoice) do
     instance_double('PaystackInvoice',
                     id: 'paystack_invoice_123',
@@ -44,18 +45,14 @@ RSpec.describe Invoices::UpsertFromPaystackService do
   end
 
   before do
-    allow(::Paystack::ClientService).to receive(:call).and_return(paystack_client)
-    allow(paystack_client).to receive(:retrieve_payment_request).with(paystack_invoice_id).and_return(paystack_invoice)
-    allow(ActsAsTenant).to receive(:without_tenant).and_yield
+    allow_any_instance_of(Paystack::Client).to receive(:retrieve_payment_request).with(paystack_invoice_id).and_return(paystack_invoice)
     allow(originator).to receive(:account).and_return(account)
-    allow(account).to receive(:global_config).and_return(global_config)
     allow(Invoice).to receive(:find_or_initialize_by).and_return(invoice)
     allow(invoice).to receive(:save!)
     allow(invoice).to receive_message_chain(:pdf_record, :attach)
     allow(::Yunoo::CreateInvoiceService).to receive(:call)
   end
 
-  let(:paystack_client) { instance_double('Paystack::ClientService') }
   let(:invoice) { instance_double('Invoice', pdf_record: double('PDFRecord')) }
 
   context 'when the service is called' do
@@ -69,6 +66,7 @@ RSpec.describe Invoices::UpsertFromPaystackService do
       service_call
 
       expect(invoice).to have_received(:assign_attributes).with(hash_including(
+                                                                  billable: customer,
                                                                   paystack_data: paystack_invoice,
                                                                   originator:,
                                                                   account_id: account.id,

@@ -43,7 +43,7 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
     end
     before do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-      allow(OrderFulfillment).to receive(:call).and_return(nil)
+      allow(OrderFulfillmentService).to receive(:call).and_return(nil)
       allow(Stripe::Checkout::Session).to receive(:retrieve).and_return(expanded_checkout_session)
       allow(Invoices::UpsertFromStripeService).to receive(:call).and_return(nil)
     end
@@ -72,10 +72,10 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       end
 
       it 'starts the order_fullfillment process' do
-        expect(OrderFulfillment).to receive(:call).with({
-                                                          payment_transaction: an_instance_of(PaymentTransaction),
-                                                          user: customer
-                                                        })
+        expect(OrderFulfillmentService).to receive(:call).with({
+                                                                 payment_transaction: an_instance_of(PaymentTransaction),
+                                                                 user: customer
+                                                               })
 
         subject
       end
@@ -90,10 +90,10 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
         expect { subject }.to change { PaymentTransaction.count }.by(1)
       end
       it 'starts the order_fullfillment process' do
-        expect(OrderFulfillment).to receive(:call).with({
-                                                          payment_transaction: an_instance_of(PaymentTransaction),
-                                                          user: customer
-                                                        })
+        expect(OrderFulfillmentService).to receive(:call).with({
+                                                                 payment_transaction: an_instance_of(PaymentTransaction),
+                                                                 user: customer
+                                                               })
 
         subject
       end

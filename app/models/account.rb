@@ -477,7 +477,7 @@ class Account < ApplicationRecord
 
   # add as attribute to account
   def paystack_active
-    true
+    payment_processor_paystack?
   end
 
   def invoice_payable_online?

@@ -2,20 +2,20 @@
 require 'rails_helper'
 
 RSpec.describe Paystack::Transactions::InitializeService do
-  let(:account) { instance_double('Account', app_host: 'example.com', id: 1) }
+  let(:account) { create(:account, :with_default_currency_usd, :with_global_config, payment_processor: 'paystack') }
   let(:user) { instance_double('User', id: 42, email: 'user@example.com') }
   let(:cart) { [{ product_id: 1, quantity: 2 }, { product_id: 2, quantity: 1 }] }
   let(:payment_mode) { 'test' }
   let(:currency) { 'USD' }
-  let(:paystack_client) { instance_double('Paystack::ClientService') }
   let(:transaction) { instance_double('PaystackTransaction', authorization_url: 'https://paystack.com/auth_url') }
   let(:product1) do
-    instance_double('Product', id: 1, paystack_test_plan_id: 'plan_123', acquisition_mode: 'purchase',
-                               default_price_without_tax_cents: 1000)
+    create(:product, account:, paystack_test_plan_id: 'plan_123', acquisition_mode: 'payment',
+                     default_price_without_tax_cents: 1000)
   end
   let(:product2) do
-    instance_double('Product', id: 2, paystack_test_plan_id: nil, acquisition_mode: 'purchase',
-                               default_price_without_tax_cents: 2000)
+    instance_double(:product, account:, paystack_test_plan_id: nil, acquisition_mode: 'payment
+    ',
+                              default_price_without_tax_cents: 2000)
   end
 
   subject(:service_call) do
@@ -29,8 +29,7 @@ RSpec.describe Paystack::Transactions::InitializeService do
   end
 
   before do
-    allow(::Paystack::ClientService).to receive(:call).with(account, payment_mode).and_return(paystack_client)
-    allow(paystack_client).to receive(:initialize_transaction).and_return(transaction)
+    allow_any_instance_of(Paystack::Client).to receive(:initialize_transaction).and_return(transaction)
     allow(::Product).to receive(:where).and_return([product1, product2])
     allow(::Product).to receive(:find).with(1).and_return(product1)
     allow(::Product).to receive(:find).with(2).and_return(product2)

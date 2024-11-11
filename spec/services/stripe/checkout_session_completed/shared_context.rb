@@ -42,7 +42,7 @@ RSpec.shared_context 'checkout_session_completed_context', shared_context: :meta
   end
   before do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-    allow(OrderFulfillment).to receive(:call).and_return(nil)
+    allow(OrderFulfillmentService).to receive(:call).and_return(nil)
     allow(Stripe::Checkout::Session).to receive(:retrieve).and_return(expanded_checkout_session)
   end
 

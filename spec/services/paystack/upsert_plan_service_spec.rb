@@ -14,16 +14,15 @@ RSpec.describe Paystack::UpsertPlanService do
       price_recurring_interval: 'month'
     )
   end
-  let(:account) { instance_double('Account', default_currency_code: 'USD') }
-  let(:paystack_client) { instance_double('Paystack::ClientService') }
+  let(:account) { create(:account, :with_global_config, payment_processor: 'paystack') }
   let(:paystack_plan) { instance_double('PaystackPlan', id: 'plan_123') }
 
   subject(:service_call) { described_class.call(product:) }
 
   before do
-    allow(::Paystack::ClientService).to receive(:call).with(account, 'test').and_return(paystack_client)
-    allow(paystack_client).to receive(:create_plan).and_return(paystack_plan)
-    allow(paystack_client).to receive(:update_plan)
+    allow_any_instance_of(Paystack::Client).to receive(:create_plan).and_return(paystack_plan)
+    allow_any_instance_of(Paystack::Client).to receive(:update_plan)
+    allow(account).to receive(:default_currency_code).and_return('USD')
     allow(product).to receive(:update_column)
   end
 
@@ -31,7 +30,7 @@ RSpec.describe Paystack::UpsertPlanService do
     context 'when the product has no Paystack plan ID for the mode' do
       it 'creates a new Paystack plan and updates the product with the plan ID' do
         service_call
-        expect(paystack_client).to have_received(:create_plan).with(
+        expect_any_instance_of(Paystack::Client).to have_received(:create_plan).with(
           hash_including(name: 'Test Product', amount: 10_000, currency: 'USD', interval: 'monthly')
         )
         expect(product).to have_received(:update_column).with('paystack_test_plan_id', 'plan_123')
@@ -45,7 +44,7 @@ RSpec.describe Paystack::UpsertPlanService do
 
       it 'updates the existing Paystack plan' do
         service_call
-        expect(paystack_client).to have_received(:update_plan).with(
+        expect_any_instance_of(Paystack::Client).to have_received(:update_plan).with(
           'existing_plan_456',
           hash_including(name: 'Test Product', amount: 10_000, currency: 'USD', interval: 'monthly')
         )
