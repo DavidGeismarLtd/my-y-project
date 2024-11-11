@@ -572,6 +572,7 @@ fr:
       billing_details: "Détails de facturation"
       support: "Support"
       social_logins: "Connexion via réseaux sociaux"
+      payment_integration: "Intégration de paiement"
       stripe_integration: "Intégration Stripe"
       website_tracking: "Tracking site web"
       bank_account_details: "Détails bancaires"

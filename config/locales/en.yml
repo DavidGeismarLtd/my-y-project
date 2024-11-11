@@ -488,6 +488,7 @@ en:
       support: "Support"
       social_logins: "Social logins"
       stripe_integration: "Stripe integration"
+      payment_integration: Payment integration
       website_tracking: "Website tracking"
       bank_account_details: "Bank account details"
       design_settings: "Design settings"

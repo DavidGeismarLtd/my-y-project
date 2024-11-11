@@ -345,15 +345,13 @@ class ProductDashboard < Administrate::BaseDashboard
       price_recurring_interval
       payment_link
     ],
-    stripe_integration: %i[
+    payment_integration: %i[
       stripe_product_name
       stripe_product_description
       stripe_live_product_id
       stripe_test_product_id
       stripe_live_price_id
       stripe_test_price_id
-    ],
-    paystack_integration: %i[
       paystack_test_plan_id
       paystack_live_plan_id
       paystack_live_product_id
