@@ -177,7 +177,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["ifpass-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","ifpass.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["electrolux","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","true","electrolux.co.uk","nil","true","nil","nil"\] --app yunoo-b2c-prod
 
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["sja","davidgeismar@yunoo.io","false","en","","GBP","","rise_up","true","true","sja.org.uk","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["bsava","davidgeismar@yunoo.io","false","en","","GBP","","rise_up","true","true","bsava.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
           extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|

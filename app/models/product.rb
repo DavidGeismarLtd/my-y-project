@@ -17,7 +17,6 @@
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
 #  order                                     :integer          default(0)
-#  payment_mode                              :string           default("test")
 #  paystack_product_description              :string
 #  paystack_product_name                     :string
 #  price_cents_currencies                    :jsonb
@@ -30,6 +29,7 @@
 #  sessions_selection_mode                   :string
 #  show_price_details                        :boolean          default(TRUE), not null
 #  slug                                      :string
+#  stripe_payment_mode                       :string           default("test")
 #  stripe_product_description                :string
 #  stripe_product_name                       :string
 #  user_deactivation_period_in_days          :integer

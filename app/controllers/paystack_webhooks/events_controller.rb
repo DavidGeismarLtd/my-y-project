@@ -131,7 +131,7 @@ module PaystackWebhooks
 
     def account
       @account ||= if Rails.env.development?
-                     Account.find_by_subdomain('riseup-en-zar-maglev-with-paystack-enterprise')
+                     Account.find_by_subdomain('canvas-en-zar-maglev-with-paystack-enterprise')
                    else
                      ActsAsTenant.current_tenant
                    end

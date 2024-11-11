@@ -11,7 +11,7 @@ gem 'puma', '~> 6'
 gem 'webpacker', '~> 5.4.3'
 gem 'tailwindcss-rails', '~> 2.0'
 # potentially remove if unused
-gem 'jbuilder', '~> 2.11.5'
+gem 'jbuilder'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis'
 gem 'mobility', '~> 1.2.9'

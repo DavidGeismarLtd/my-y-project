@@ -336,7 +336,7 @@ class ProductDashboard < Administrate::BaseDashboard
     pricing_configuration: %i[
       acquisition_mode
       show_price_details
-      stripe_payment_mode
+      payment_mode
       default_price_without_tax_cents
       default_price_with_tax_cents
       price_cents_currencies
@@ -346,7 +346,6 @@ class ProductDashboard < Administrate::BaseDashboard
       payment_link
     ],
     stripe_integration: %i[
-      stripe_payment_mode
       stripe_product_name
       stripe_product_description
       stripe_live_product_id
@@ -429,7 +428,7 @@ class ProductDashboard < Administrate::BaseDashboard
     pricing_configuration: %i[
       acquisition_mode
       show_price_details
-      stripe_payment_mode
+      payment_mode
       default_price_without_tax_cents
       default_price_with_tax_cents
       price_cents_currencies
