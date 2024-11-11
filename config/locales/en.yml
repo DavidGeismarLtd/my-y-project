@@ -814,6 +814,7 @@ en:
       registration_configuration: Registration Configuration
       pricing_configuration: Pricing Configuration
       publication_configuration: Publication Configuration
+      stripe_integration: Stripe Integration
       invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment

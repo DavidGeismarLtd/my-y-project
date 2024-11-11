@@ -936,6 +936,7 @@ fr:
       learning_configuration: Configuration Sessions et Groupes
       funding_configuration: Financements
       registration_configuration: Modes d'inscription
+      stripe_integration: Intégration Stripe
       pricing_configuration: Modèle économique
       publication_configuration: Détails de publication
       invoice_request: Autoriser les Demandes de facture

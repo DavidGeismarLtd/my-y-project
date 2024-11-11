@@ -300,24 +300,30 @@ class ProductDashboard < Administrate::BaseDashboard
     registration_configuration: %i[
       quote_request
       invoice_request
-      stripe_live_product_id
-      stripe_test_product_id
-      stripe_live_price_id
-      stripe_test_price_id
       acquisition_mode
       allow_online_payment
       allow_registration_request
-      stripe_payment_mode
-      stripe_product_name
-      stripe_product_description
+    ],
+    pricing_configuration: %i[
+      acquisition_mode
       show_price_details
-      price_recurring_interval
-      display_price_kind
+      stripe_payment_mode
       default_price_without_tax_cents
       default_price_with_tax_cents
       price_cents_currencies
       price_tiers
+      display_price_kind
+      price_recurring_interval
       payment_link
+    ],
+    stripe_integration: %i[
+      stripe_payment_mode
+      stripe_product_name
+      stripe_product_description
+      stripe_live_product_id
+      stripe_test_product_id
+      stripe_live_price_id
+      stripe_test_price_id
     ],
     publication_configuration: %i[
       catalogs
