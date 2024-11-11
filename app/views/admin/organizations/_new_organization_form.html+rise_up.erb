@@ -1,10 +1,10 @@
 <div class="shadow-none bg-white rounded-lg border-none mb-16">
 
   <% if @organization_form.errors.any? %>
-    <div id="error_explanation" class='text-error'>
+    <div id="error_explanation" class='text-error p-4'>
       <h2 class='text-error'>
         <%= I18n.t("errors.messages.not_saved",
-                  count: resource.errors.count,
+                  count: @organization_form.errors.count,
                   resource: "organization")
         %>
       </h2>

@@ -1,5 +1,5 @@
 # Place this code in a initializer. E.g: config/initializers/field_error.rb
-
+# check how we could include mobility fields here
 ActionView::Base.field_error_proc = Proc.new do |html_tag, instance_tag|
   fragment = Nokogiri::HTML.fragment(html_tag)
   field = fragment.at('input,select,textarea')

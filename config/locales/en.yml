@@ -413,6 +413,14 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      general_informations: General informations
+      Configuration: Configuration
+      lms_configuration: LMS Configuration
+      consumption: Consumption
+      financials: Financials
+      stripe_configuration: Stripe Configuration
+      billing_details: Billing details
+      catalog_and_collaborators: Catalog and Collaborators
       three_sixty_learning_groups: Associated Groups
       rise_up_groups: Associated Groups
       three_sixty_learning_group_items: Associated Groups

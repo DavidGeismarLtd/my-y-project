@@ -496,6 +496,14 @@ fr:
         used: Utilisé
         canceled: Annulé
     organization:
+      general_informations: Informations Générales
+      Configuration: Configuration
+      lms_configuration: Configuration LMS
+      consumption: Consommation
+      financials: Finances
+      stripe_configuration: Configuration Stripe
+      billing_details: Détails de facturation
+      catalog_and_collaborators: Catalogue et Collaborateurs
       tax_number: Numéro de TVA
       catalog_id: Catalogue
       phone: Téléphone
