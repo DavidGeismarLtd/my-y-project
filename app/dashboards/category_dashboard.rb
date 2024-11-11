@@ -31,18 +31,18 @@ class CategoryDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    identifier
     name
     description
+    identifier
     display_image
     image
   ].freeze
 
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    identifier
     name
     description
+    identifier
     display_image
     image
   ].freeze

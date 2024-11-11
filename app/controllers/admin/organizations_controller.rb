@@ -20,8 +20,9 @@ module Admin
           notice: translate_with_resource('create.success')
         )
       else
-        flash[:error] = @organization_form.errors.full_messages.join(', ')
-        redirect_to new_admin_organization_path
+        render :new, locals: {
+          page: Administrate::Page::Form.new(dashboard, @organization_form)
+        }, status: :unprocessable_entity
       end
     end
 
@@ -32,8 +33,9 @@ module Admin
         flash[:notice] = I18n.t('admin.organizations.remove_organization_owner.success')
         redirect_to admin_organization_path(organization)
       else
-        flash[:error] = organization.errors.full_messages.join(', ')
-        redirect_to admin_organization_path(organization)
+        render :new, locals: {
+          page: Administrate::Page::Form.new(dashboard, resource)
+        }, status: :unprocessable_entity
       end
     end
 

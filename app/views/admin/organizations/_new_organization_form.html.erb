@@ -2,7 +2,7 @@
   <div id="error_explanation" class='text-error'>
     <h2 class='text-error'>
       <%= I18n.t("errors.messages.not_saved",
-                 count: resource.errors.count,
+                 count: @organization_form.errors.count,
                  resource: "organization")
        %>
     </h2>

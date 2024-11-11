@@ -189,6 +189,29 @@ fr:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
+    field_hints:
+      product:
+        main_video: "Une vidéo youtube ou viméo qui sera affiché en haut de la page produit - récupérer l'url dans youtube -> partager -> intégrer (seulement url)"
+        sessions_selection_mode: Le mode de sélection des sessions détermine si vous voulez laisser le client sélection la session sur laquelle il souhaite s'inscrire
+        rise_up_groups: "Les groupes Riseup associés à cette formation - les apprenants seront automatiquement ajoutés à ces groupes"
+        stripe_payment_mode: "Le mode de paiement pour votre produit. En mode test vous pouvez utiliser une carte de test pour effectuer des achats - 4242424242424242"
+        display_price_kind: "Le type de prix affiché sur la page produit"
+        publication_status: "Les langues dans lesquels le produit sera publié"
+        catalogs: "Les catalogues dans lesquels ce produit sera affiché"
+      global_config:
+        timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"
+        email_recipient: "Email de réception des notifications (création de comptes, achats, etc)"
+        backoffice_language: "Langue du backoffice"
+        activate_authors_module: "Une page dédiée aux auteurs sera créée dans le catalogue"
+        active_languages_filter: "permet de filtrer les formations par langue"
+        active_skills_filter: "permet de filtrer les formations par compétences"
+        active_checkout_types_filter: "permet de filtrer les formations par modèle économique"
+        active_fundings_filter: "permet de filtrer les formations par financement"
+        show_filters_on_homepage: "permet d'afficher les filtres sur la page d'accueil"
+        enable_search: "permet d'activer la recherche dans le catalogue"
+        enable_sign_ups: "permet d'activer les inscriptions sur le site"
+        google_map_api_key: "Permet d'activer l'auto-complétion des adresses dans vos formulaires (inscription par exemple)"
+        maintenance_mode: "Permet de mettre le site en mode maintenance"
     stats:
       customer_count: Nombre de comptes crées
       total_turnover: Revenu total
@@ -473,6 +496,14 @@ fr:
         used: Utilisé
         canceled: Annulé
     organization:
+      general_informations: Informations Générales
+      Configuration: Configuration
+      lms_configuration: Configuration LMS
+      consumption: Consommation
+      financials: Finances
+      stripe_configuration: Configuration Stripe
+      billing_details: Détails de facturation
+      catalog_and_collaborators: Catalogue et Collaborateurs
       tax_number: Numéro de TVA
       catalog_id: Catalogue
       phone: Téléphone
@@ -515,6 +546,9 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
+      logos: Logos
+      colors: Couleurs
+      font: Typographie
       app_logo: Logo
       app_logo_footer: Logo Footer
       app_favicon: Favicon
@@ -534,6 +568,14 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      options: "Options"
+      billing_details: "Détails de facturation"
+      support: "Support"
+      social_logins: "Connexion via réseaux sociaux"
+      stripe_integration: "Intégration Stripe"
+      website_tracking: "Tracking site web"
+      bank_account_details: "Détails bancaires"
+      design_settings: "Paramètres de design"
       admin_primary_color: Couleur primaire du Backoffice
       google_map_api_key: Clé API Google Map
       billing_details_company_name: Raison Sociale
@@ -896,6 +938,15 @@ fr:
       access_control_list: Permissions
       invitation_sent_at: Invitation envoyée le
     product:
+      general_informations: Informations Générales
+      seo_configuration: Configuration SEO
+      marketing: Marketing
+      learning_configuration: Configuration Sessions et Groupes
+      funding_configuration: Financements
+      registration_configuration: Modes d'inscription
+      stripe_integration: Intégration Stripe
+      pricing_configuration: Modèle économique
+      publication_configuration: Détails de publication
       invoice_request: Autoriser les Demandes de facture
       catalogs: Catalogues
       stripe_live_product_id: Id Produit Stripe de production
@@ -1086,6 +1137,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      global_config: 
+        one: Configuration globale
+        other: Configurations globales
       account_owner:
         one: Propriétaire du compte
         other: Propriétaires du compte
@@ -1215,9 +1269,6 @@ fr:
       app_style:
         one: Styles
         other: Styles
-      global_config: 
-        one: Configuration globale
-        other: Configurations globales
       mobility_text_translation:
         one: Traduction
         other: Traductions

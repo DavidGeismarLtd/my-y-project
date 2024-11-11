@@ -49,48 +49,58 @@ class AppStyleDashboard < Administrate::BaseDashboard
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = %i[
-    logo_1x1
-    app_logo
-    app_logo_footer
-    app_favicon
-    background_gradient_start
-    background_gradient_end
-    btn_primary_background_color
-    btn_primary_text_color
-    btn_secondary_background_color
-    btn_secondary_text_color
-    base_text_color
-    text_color_on_gradient
-    tag_background_color
-    tag_text_color
-    font_href
-    font_css_rule
-  ].freeze
+  SHOW_PAGE_ATTRIBUTES = {
+    logos: %i[
+      logo_1x1
+      app_logo
+      app_logo_footer
+    ],
+    colors: %i[
+      base_text_color
+      background_gradient_start
+      background_gradient_end
+      text_color_on_gradient
+      btn_primary_background_color
+      btn_primary_text_color
+      btn_secondary_background_color
+      btn_secondary_text_color
+      btn_tertiary_background_color
+      btn_tertiary_text_color
+      tag_background_color
+    ],
+    font: %i[
+      font_href
+      font_css_rule
+    ]
+  }.freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-    logo_1x1
-    app_logo
-    app_logo_footer
-    app_favicon
-    base_text_color
-    background_gradient_start
-    background_gradient_end
-    text_color_on_gradient
-    btn_primary_background_color
-    btn_primary_text_color
-    btn_secondary_background_color
-    btn_secondary_text_color
-    btn_tertiary_background_color
-    btn_tertiary_text_color
-    tag_background_color
-    tag_text_color
-    font_href
-    font_css_rule
-  ].freeze
+  FORM_ATTRIBUTES = {
+    logos: %i[
+      logo_1x1
+      app_logo
+      app_logo_footer
+    ],
+    colors: %i[
+      base_text_color
+      background_gradient_start
+      background_gradient_end
+      text_color_on_gradient
+      btn_primary_background_color
+      btn_primary_text_color
+      btn_secondary_background_color
+      btn_secondary_text_color
+      btn_tertiary_background_color
+      btn_tertiary_text_color
+      tag_background_color
+    ],
+    font: %i[
+      font_href
+      font_css_rule
+    ]
+  }.freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

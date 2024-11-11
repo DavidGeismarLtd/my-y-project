@@ -80,53 +80,75 @@ class OrganizationDashboard < Administrate::BaseDashboard
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = %i[
-    logo
-    name
-    catalog
-    tax_number
-    phone
-    billing_detail
-    management_mode
-    allow_buy_budget
-    allow_quote_requests
-    enable_collaborator_upload
-    create_collaborator_on_lms_from_import
-    organization_owner
-    valid_grouped_organization_credits
-    valid_credits
-    used_grouped_organization_credits
-    used_credits
-    training_budget_total
-    collaborators
-    training_budget_transactions
-    three_sixty_learning_group_items
-    rise_up_group_items
-    payment_transactions
-    registrations
-    quotes
-    invoices
-    stripe_live_customer_id
-    stripe_test_customer_id
-  ].freeze
+  SHOW_PAGE_ATTRIBUTES = {
+    general_informations: %i[
+      logo
+      name
+      tax_number
+      phone
+      organization_owner
+    ],
+    catalog_and_collaborators: %i[
+      catalog
+      collaborators
+    ],
+    billing_details: %i[
+      billing_detail
+    ],
+    configuration: %i[
+      management_mode
+      allow_buy_budget
+      allow_quote_requests
+      enable_collaborator_upload
+      create_collaborator_on_lms_from_import
+    ],
+    lms_configuration: %i[
+      three_sixty_learning_group_items
+      rise_up_group_items
+    ],
+    consumption: %i[
+      valid_grouped_organization_credits
+      valid_credits
+      used_grouped_organization_credits
+      used_credits
+      training_budget_total
+      training_budget_transactions
+    ],
+    financials: %i[
+      payment_transactions
+      registrations
+      quotes
+      invoices
+    ],
+    stripe_configuration: %i[
+      stripe_live_customer_id
+      stripe_test_customer_id
+    ]
+  }.freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-    logo
-    name
-    catalog
-    tax_number
-    phone
-    management_mode
-    allow_buy_budget
-    allow_quote_requests
-    enable_collaborator_upload
-    create_collaborator_on_lms_from_import
-    rise_up_groups
-    three_sixty_learning_groups
-  ].freeze
+  FORM_ATTRIBUTES = {
+    general_informations: %i[
+      logo
+      name
+      tax_number
+      phone
+      catalog
+    ],
+    configuration: %i[
+      management_mode
+      allow_buy_budget
+      allow_quote_requests
+      enable_collaborator_upload
+      create_collaborator_on_lms_from_import
+    ],
+    lms_configuration: %i[
+      rise_up_groups
+      three_sixty_learning_groups
+    ]
+  }.freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

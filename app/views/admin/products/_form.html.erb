@@ -28,19 +28,27 @@
   <% end %>
 
   <div class="field-unit field-unit--string">
-    <% learning_item_attr = page.attributes.find { |attr| attr.attribute.to_s == "learning_item" } %>
+    <% learning_item_attr = page.attributes[:lms_object].find { |attr| attr.attribute.to_s == "learning_item" } %>
     <% if should_display_attribute?(learning_item_attr) %>
       <%= render_field learning_item_attr, f: f %>
     <% end %>
   </div>
 
   <hr/>
+  <div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
+    <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
+      <div class="translatable-fields-pane">
+        <div>
+          <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
 
-  <%= render "translatable_attributes_form", translatable_attributes: page_translatable_attributes(page), f:%>
+          <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
+        </div>
 
-  <hr/>
-  
-  <%= render "normal_attributes_form", normal_attributes: normal_attributes(page).reject{|attr| attr.attribute.to_s == "learning_item" }, f: %>
+        <%= render "locales_tabs" %>
+      </div>
+    <% end %>
+   <%= render "grouped_attributes_form", page:, grouped_attributes: page.attributes.reject{|attr| attr.to_s == "lms_object" }, f: %>
+  </div>
   <div class="form-actions">
     <%= f.submit %>
   </div>

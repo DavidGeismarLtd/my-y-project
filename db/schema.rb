@@ -491,7 +491,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "default_canvas_instructure_account_id"
     t.text "canvas_api_access_token_ciphertext"
     t.boolean "email_notifications_activated", default: false
-    t.string "admin_primary_color", default: "#104C81"
+    t.string "admin_primary_color", default: "#2E3463"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

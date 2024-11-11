@@ -41,7 +41,7 @@ as well as a link to its edit page.
     <% end %>
     
     <dl>
-      <%= render "normal_attributes", normal_attributes: normal_attributes(page), page: %>
+      <%= render "grouped_attributes", grouped_attributes: page.attributes, page: %>
     </dl>
   </section>
 <% end %>

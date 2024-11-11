@@ -26,7 +26,7 @@ module Admin
     helper 'language'
     helper 'tours'
     helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes,
-                  :normal_attributes, :stimulus_controller_name
+                  :stimulus_controller_name, :is_translatable_attribute?
 
     def scoped_resource
       # def scoped_resource
@@ -83,12 +83,19 @@ module Admin
       true
     end
 
-    def normal_attributes(page)
-      page.attributes.reject { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
+    def page_translatable_attributes(page)
+      page.attributes.values.flatten.select do |attr|
+        translatable_attributes(page.resource.class).include?(attr.attribute.to_s)
+      end
     end
 
-    def page_translatable_attributes(page)
-      page.attributes.select { |attr| translatable_attributes(page.resource.class).include?(attr.attribute.to_s) }
+    def is_translatable_attribute?(attribute, resource)
+      attribute = if attribute.respond_to?(:attribute)
+                    attribute.attribute
+                  else
+                    attribute
+                  end
+      translatable_attributes(resource.class).include?(attribute.to_s)
     end
 
     def translatable_attributes(resource_class)

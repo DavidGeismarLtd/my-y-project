@@ -28,12 +28,9 @@ as well as a link to its edit page.
     <%= render("breadcrumbs", page: page) %>
   </div>
   <section class="main-content__body mb-16">
-    <% if page_translatable_attributes(page).present? %>
-      <%= render "translatable_attributes", translatable_attributes: page_translatable_attributes(page), page:%>
-    <% end %>
-    
     <dl>
-      <%= render "normal_attributes", normal_attributes: normal_attributes(page), page: %>
+      <%= render "grouped_attributes", 
+        grouped_attributes: page.attributes, page: %>
     </dl>
   </section>
 <% end %>

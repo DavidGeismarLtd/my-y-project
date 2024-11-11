@@ -293,11 +293,11 @@ presets:
         blocks:
         - type: "menu_link"
           settings:
-            link: 
-              text: 'Nous contacter'
-              href: "#"
-              link_type: 'url'
-              link_id: null
+            - link: 
+                text: 'Nous contacter'
+                href: "#"
+                link_type: 'url'
+                link_id: null
         - type: "menu_link"
           settings:
             link: 
@@ -328,6 +328,7 @@ presets:
           catch_phrase: "{{ legacy_pages.all.footer_catch_phrase }}"
           gradient_start: "{{ legacy_app_style.background_gradient_start }}"
           gradient_end: "{{ legacy_app_style.background_gradient_end }}"
+          text_color: "{{ legacy_app_style.text_color_on_gradient }}"
           logo: "{{ assets.footer_logo }}"
         blocks: &shared_footer_blocks
 

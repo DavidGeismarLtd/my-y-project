@@ -195,6 +195,29 @@ en:
     confirm: Are you sure ?
   user_not_authorized: You are not authorized to access this resource
   administrate:
+    field_hints:
+      product:
+        main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
+        sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
+        rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
+        stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
+        display_price_kind: "The type of price displayed on the product page."
+        publication_status: "The languages in which the product will be published."
+        catalogs: "The catalogs in which this product will be displayed."
+      global_config:
+        timezone: "Timezone - Your learners will be created in the LMS with this timezone."
+        email_recipient: "Notification recipient email (account creation, purchases, etc.)."
+        backoffice_language: "Backoffice language."
+        activate_authors_module: "A dedicated page for authors will be created in the catalog."
+        active_languages_filter: "Allows filtering courses by language."
+        active_skills_filter: "Allows filtering courses by skills."
+        active_checkout_types_filter: "Allows filtering courses by economic model."
+        active_fundings_filter: "Allows filtering courses by funding."
+        show_filters_on_homepage: "Allows displaying filters on the homepage."
+        enable_search: "Enables search in the catalog."
+        enable_sign_ups: "Enables sign-ups on the site."
+        google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
+        maintenance_mode: "Allows setting the site to maintenance mode."
     stats:
       customer_count: Number of accounts created
       total_turnover: Total revenue
@@ -390,6 +413,14 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      general_informations: General informations
+      Configuration: Configuration
+      lms_configuration: LMS Configuration
+      consumption: Consumption
+      financials: Financials
+      stripe_configuration: Stripe Configuration
+      billing_details: Billing details
+      catalog_and_collaborators: Catalog and Collaborators
       three_sixty_learning_groups: Associated Groups
       rise_up_groups: Associated Groups
       three_sixty_learning_group_items: Associated Groups
@@ -431,6 +462,9 @@ en:
       product: Product
       organization_credits_count: Number of credits
     app_style:
+      logos: Logos
+      colors: Colors
+      font: Font
       app_logo_footer: Logo desktop (footer)
       app_logo: Logo desktop (header)
       logo_1x1: Logo mobile
@@ -449,6 +483,14 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      options: "Options"
+      billing_details: "Billing details"
+      support: "Support"
+      social_logins: "Social logins"
+      stripe_integration: "Stripe integration"
+      website_tracking: "Website tracking"
+      bank_account_details: "Bank account details"
+      design_settings: "Design settings"
       admin_primary_color: Admin primary color
       google_map_api_key: Google map api key
       billing_details_company_name: Company name
@@ -772,6 +814,15 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      general_informations: General informations
+      seo_configuration: SEO Configuration
+      marketing: Marketing
+      learning_configuration: Learning Configuration
+      funding_configuration: Fundings available
+      registration_configuration: Registration Configuration
+      pricing_configuration: Pricing Configuration
+      publication_configuration: Publication Configuration
+      stripe_integration: Stripe Integration
       invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment

@@ -49,7 +49,6 @@
 #  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
-# spec/models/customer_spec.rb
 require 'rails_helper'
 
 RSpec.describe Customer, type: :model do
