@@ -229,7 +229,7 @@ class ProductDashboard < Administrate::BaseDashboard
       # scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
-      collection: Product.present_acquisition_modes_based_on_payment_processor(ActsAsTenant.current_tenant)
+      collection: Product.present_acquisition_modes
     ),
     meta_description: Field::Mobility::Text,
     headline: Field::Mobility::String,
