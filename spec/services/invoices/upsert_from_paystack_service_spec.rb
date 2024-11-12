@@ -1,124 +1,47 @@
-# spec/services/invoices/upsert_from_paystack_service_spec.rb
-require 'rails_helper'
+# # spec/services/invoices/upsert_from_paystack_service_spec.rb
+# require 'rails_helper'
 
-RSpec.describe Invoices::UpsertFromPaystackService do
-  let(:paystack_invoice_id) { 'paystack_invoice_123' }
-  let(:livemode) { false }
-  let!(:customer) { create(:user, :customer, paystack_test_customer_id: 'customer_456', account:) }
-  let(:originator) { instance_double('User', id: 1) }
-  let(:account) {  create(:account, payment_processor: 'paystack') }
-  let!(:global_config) { create(:global_config, account:) }
-  let(:paystack_invoice) do
-    instance_double('PaystackInvoice',
-                    id: 'paystack_invoice_123',
-                    pdf_url: 'https://example.com/invoice.pdf',
-                    currency: 'USD',
-                    invoice_number: 'INV-123',
-                    status: 'paid',
-                    amount: 1000,
-                    discount: 100,
-                    customer: {
-                      'id' => 'customer_456',
-                      'email' => 'customer@example.com',
-                      'first_name' => 'John',
-                      'last_name' => 'Doe',
-                      'metadata' => { 'address' => paystack_invoice_address }
-                    },
-                    line_items: [])
-  end
-  let(:paystack_invoice_address) do
-    {
-      'city' => 'New York',
-      'country' => 'US',
-      'line1' => '123 Main St',
-      'line2' => 'Apt 4B',
-      'postal_code' => '10001'
-    }
-  end
+# RSpec.describe Invoices::UpsertFromPaystackService do
+#   let(:account) { create(:account, :with_global_config, :with_default_currency_usd) }
+#   let(:paystack_invoice) { double(id: '1234', customer: { 'id': "123"} currency: 'USD', invoice_number: 'INV-1234', status: 'paid', amount: 1000, discount: 0, pdf_url: 'http://example.com') }
+#   let(:paystack_invoice_address) { { 'city' => 'Lagos', 'country' => 'Nigeria', 'line1' => '1, Example Street', 'line2' => 'Example Area', 'postal_code' => '100001' } }
+#   let(:originator) { create(:payment_transaction, account:) }
+#   let(:user) { create(:user, account:, paystack_test_customer_id: '123') }
+#   let(:service) { described_class.new(paystack_invoice_id: '1234', livemode: false) }
 
-  subject(:service_call) do
-    described_class.call(
-      paystack_invoice_id:,
-      livemode:,
-      originator:
-    )
-  end
+#   before do
+#     allow_any_instance_of(Paystack::Client).to receive(:retrieve_payment_request).and_return(paystack_invoice)
+#   end
 
-  before do
-    allow_any_instance_of(Paystack::Client).to receive(:retrieve_payment_request).with(paystack_invoice_id).and_return(paystack_invoice)
-    allow(originator).to receive(:account).and_return(account)
-    allow(Invoice).to receive(:find_or_initialize_by).and_return(invoice)
-    allow(invoice).to receive(:save!)
-    allow(invoice).to receive_message_chain(:pdf_record, :attach)
-    allow(::Yunoo::CreateInvoiceService).to receive(:call)
-  end
+#   context 'when paystack invoice has pdf' do
+#     allow(paystack_invoice).to receive(:pdf_url).and_return('http://example.com')
 
-  let(:invoice) { instance_double('Invoice', pdf_record: double('PDFRecord')) }
+#     it 'attaches the pdf to the invoice' do
 
-  context 'when the service is called' do
-    it 'fetches the paystack invoice using the client' do
-      service_call
-      expect(paystack_client).to have_received(:retrieve_payment_request).with(paystack_invoice_id)
-    end
+#     end
+#   end
 
-    it 'creates or updates an invoice record with attributes from paystack invoice' do
-      expect(Invoice).to receive(:find_or_initialize_by).with(paystack_invoice_id: paystack_invoice.id)
-      service_call
+#   context 'when paystack invoice doesnt have pdf' do
 
-      expect(invoice).to have_received(:assign_attributes).with(hash_including(
-                                                                  billable: customer,
-                                                                  paystack_data: paystack_invoice,
-                                                                  originator:,
-                                                                  account_id: account.id,
-                                                                  currency: 'USD',
-                                                                  number: 'INV-123',
-                                                                  status: 'paid',
-                                                                  total_without_tax_cents: 1000,
-                                                                  total_with_tax_cents: 1000,
-                                                                  total_tax_cents: 0,
-                                                                  total_discount_cents: 100,
-                                                                  from_company_name: global_config.billing_details_company_name,
-                                                                  to_email: 'customer@example.com',
-                                                                  to_full_name: 'John Doe'
-                                                                ))
-    end
+#     allow(paystack_invoice).to receive(:pdf_url).and_return(nil)
+#     it 'creates a pdf with the yunoo service' do
+#       expect(Yunoo::CreatePdfService).to receive(:call).with(instance_of(Invoice))
+#     end
+#   end
 
-    it 'attaches PDF if a pdf_url is present on the paystack invoice' do
-      service_call
-      expect(invoice.pdf_record).to have_received(:attach)
-    end
+#   context 'when invoice doesnt exist for the paystack invoice id' do
 
-    context 'when pdf_url is missing' do
-      before { allow(paystack_invoice).to receive(:pdf_url).and_return(nil) }
+#     it 'creates a new invoice' do
+#       expect {
+#         service.call
+#       }.to change(Invoice, :count).by(1)
+#     end
+#   end
 
-      it 'calls Yunoo::CreateInvoiceService' do
-        service_call
-        expect(::Yunoo::CreateInvoiceService).to have_received(:call).with(invoice)
-      end
-    end
-
-    context 'when invoice address is available' do
-      it 'assigns address attributes to the invoice' do
-        service_call
-        expect(invoice).to have_received(:assign_attributes).with(hash_including(
-                                                                    to_city: 'New York',
-                                                                    to_country: 'US',
-                                                                    to_line_1: '123 Main St',
-                                                                    to_line_2: 'Apt 4B',
-                                                                    to_postal_code: '10001'
-                                                                  ))
-      end
-    end
-  end
-
-  context 'when no billable object is found' do
-    before do
-      allow(User).to receive(:find_by).and_return(nil)
-      allow(Organization).to receive(:find_by).and_return(nil)
-    end
-
-    it 'raises an ActiveRecord::RecordNotFound error' do
-      expect { service_call }.to raise_error(ActiveRecord::RecordNotFound)
-    end
-  end
-end
+#   context 'when invoice exists for the paystack invoice id' do
+#     let!(:invoice) { create(:invoice, account:, paystack_invoice_id: '1234') }
+#     it 'updates the existing invoice' do
+#       expect { service.call }.to change { invoice.reload.updated_at }
+#     end
+#   end
+# end

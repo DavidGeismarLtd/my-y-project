@@ -16,7 +16,7 @@ namespace :products do
     # except demos
     Account.find_each do |account|
       next if account.demo?
-      problematic_products = account.products.where(is_published: true, stripe_payment_mode: "test", acquisition_mode: ["payment", "subscription"], allow_online_payment: true)
+      problematic_products = account.products.where(is_published: true, payment_mode: "test", acquisition_mode: ["payment", "subscription"], allow_online_payment: true)
       if problematic_products.present?
         ProductsMailer.with(products: problematic_products, account: account).alert_products_published_in_test_mode.deliver_now
       end

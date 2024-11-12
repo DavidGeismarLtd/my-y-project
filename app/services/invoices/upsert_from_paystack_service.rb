@@ -7,7 +7,7 @@ module Invoices
     def initialize(paystack_invoice_id:, livemode:, originator: nil)
       self.livemode = livemode
       self.originator = originator
-      self.paystack_invoice = fetch_paystack_invoice(paystack_invoice_id)
+      self.paystack_invoice = paystack_client.retrieve_payment_request(paystack_invoice_id)
     end
 
     def call
@@ -20,35 +20,6 @@ module Invoices
     end
 
     private
-
-    def fetch_paystack_invoice(paystack_invoice_id)
-      paystack_client.retrieve_payment_request(
-        paystack_invoice_id
-      )
-    end
-
-    def attach_pdf_from_paystack(invoice)
-      pdf_url = paystack_invoice.pdf_url
-
-      begin
-        file = Tempfile.new(['paystack_invoice', '.pdf'])
-        file.binmode # Ensure the file is in binary mode for PDFs
-        file.write(URI.open(pdf_url).read)
-        file.rewind
-
-        invoice.pdf_record.attach(
-          io: File.open(file.path),
-          filename: "paystack_invoice_#{paystack_invoice.id}.pdf",
-          content_type: 'application/pdf'
-        )
-      rescue OpenURI::HTTPError => e
-        Rails.logger.error "There was an error downloading the PDF: #{e.message}"
-        # Handle the error as needed
-      ensure
-        file.close
-        file.unlink # Deletes the Tempfile
-      end
-    end
 
     def create_or_update_invoice!
       invoice = Invoice.find_or_initialize_by(paystack_invoice_id: paystack_invoice.id)
@@ -95,6 +66,29 @@ module Invoices
       invoice
     end
 
+    def attach_pdf_from_paystack(invoice)
+      pdf_url = paystack_invoice.pdf_url
+
+      begin
+        file = Tempfile.new(['paystack_invoice', '.pdf'])
+        file.binmode # Ensure the file is in binary mode for PDFs
+        file.write(URI.open(pdf_url).read)
+        file.rewind
+
+        invoice.pdf_record.attach(
+          io: File.open(file.path),
+          filename: "paystack_invoice_#{paystack_invoice.id}.pdf",
+          content_type: 'application/pdf'
+        )
+      rescue OpenURI::HTTPError => e
+        Rails.logger.error "There was an error downloading the PDF: #{e.message}"
+        # Handle the error as needed
+      ensure
+        file.close
+        file.unlink # Deletes the Tempfile
+      end
+    end
+
     def paystack_invoice_address
       @paystack_invoice_address ||= paystack_invoice.customer['metadata']['address']
     end
@@ -105,28 +99,6 @@ module Invoices
 
     def account
       @account ||= global_config&.account
-    end
-
-    # def create_or_update_invoice_items!(invoice)
-    #   paystack_invoice.line_items.each do |line_item|
-    #     invoice_item = invoice.line_items.find_or_initialize_by(product_id: product_for_line_item(line_item['price']['product']).id)
-    #     invoice_item.assign_attributes(
-    #       description: line_item['name'],
-    #       quantity: line_item['quantity'],
-    #       total_without_tax_cents: line_item['amount'],
-    #       currency: paystack_invoice.currency,
-    #       account_id: global_config&.account_id
-    #     )
-    #     invoice_item.save!
-    #   end
-    # end
-
-    def product_for_line_item(paystack_product_id)
-      product = Product.find_by("paystack_#{mode}_product_id": paystack_product_id)
-
-      return product if product
-
-      raise ActiveRecord::RecordNotFound, "No product found for paystack product id: #{paystack_product_id}"
     end
 
     def mode

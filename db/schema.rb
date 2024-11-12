@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_12_095223) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -38,7 +38,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "stripe_payment_mode", default: "test"
+    t.string "payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -565,7 +565,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.jsonb "paystack_data"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"

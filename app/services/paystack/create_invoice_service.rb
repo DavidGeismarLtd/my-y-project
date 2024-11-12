@@ -54,7 +54,7 @@ module Paystack
     end
 
     def paystack_client
-      @paystack_client ||= ::Paystack::ClientService.call(account, 'test')
+      @paystack_client ||= ::Paystack::ClientService.call(account, account.payment_mode)
     end
   end
 end

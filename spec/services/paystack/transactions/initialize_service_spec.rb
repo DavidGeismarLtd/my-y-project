@@ -2,88 +2,96 @@
 require 'rails_helper'
 
 RSpec.describe Paystack::Transactions::InitializeService do
-  let(:account) { create(:account, :with_default_currency_usd, :with_global_config, payment_processor: 'paystack') }
-  let(:user) { instance_double('User', id: 42, email: 'user@example.com') }
-  let(:cart) { [{ product_id: 1, quantity: 2 }, { product_id: 2, quantity: 1 }] }
-  let(:payment_mode) { 'test' }
-  let(:currency) { 'USD' }
-  let(:transaction) { instance_double('PaystackTransaction', authorization_url: 'https://paystack.com/auth_url') }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_usd) }
+  let(:user) { create(:user, email: 'johndoe@gmail.com', account:) }
   let(:product1) do
-    create(:product, account:, paystack_test_plan_id: 'plan_123', acquisition_mode: 'payment',
-                     default_price_without_tax_cents: 1000)
+    create(:product, account:, default_price_without_tax_cents: 500,
+                     acquisition_mode: product1_acquisition_mode, paystack_test_plan_id: 'PLN_123456')
   end
   let(:product2) do
-    instance_double(:product, account:, paystack_test_plan_id: nil, acquisition_mode: 'payment
-    ',
-                              default_price_without_tax_cents: 2000)
+    create(:product, account:, default_price_without_tax_cents: 400,
+                     acquisition_mode: product2_acquisition_mode)
+  end
+  let(:cart) do
+    [
+      {
+        product_id: product1.id,
+        quantity: 1
+      },
+      {
+        product_id: product2.id,
+        quantity: 1
+      }
+    ]
   end
 
-  subject(:service_call) do
-    described_class.call(
+  let(:product1_acquisition_mode) { 'payment' }
+  let(:product2_acquisition_mode) { 'payment' }
+
+  let(:service) do
+    described_class.new(
       account:,
       user:,
       cart:,
-      payment_mode:,
-      currency:
+      payment_mode: 'test',
+      currency: 'USD'
     )
   end
 
   before do
-    allow_any_instance_of(Paystack::Client).to receive(:initialize_transaction).and_return(transaction)
-    allow(::Product).to receive(:where).and_return([product1, product2])
-    allow(::Product).to receive(:find).with(1).and_return(product1)
-    allow(::Product).to receive(:find).with(2).and_return(product2)
+    I18n.locale = :en
+    allow_any_instance_of(Paystack::Client).to receive(:initialize_transaction).and_return(double(authorization_url: 'https://paystack.com/authorize'))
+  end
+  it 'initializes a paystack transaction' do
+    expect_any_instance_of(Paystack::Client).to receive(:initialize_transaction)
+    service.call
   end
 
-  describe '#call' do
-    it 'returns the authorization URL from the transaction' do
-      expect(service_call).to eq('https://paystack.com/auth_url')
-    end
+  it 'returns the authorization url' do
+    expect(service.call).to eq('https://paystack.com/authorize')
+  end
 
-    it 'initializes a transaction with correct parameters' do
-      service_call
-      expect(paystack_client).to have_received(:initialize_transaction).with(
-        hash_including(amount: 5000, email: 'user@example.com', currency: 'USD')
-      )
+  it 'calls initialize transaction with the right metadata' do
+    expect_any_instance_of(Paystack::Client).to receive(:initialize_transaction).with(hash_including(
+                                                                                        metadata: {
+                                                                                          user_locale: :en,
+                                                                                          user_id: user.id,
+                                                                                          products: cart.to_json,
+                                                                                          account_id: account.id
+                                                                                        }
+                                                                                      ))
+    service.call
+  end
+
+  context "when the acquisition mode is 'payment'" do
+    it 'calls initialize transaction with payment params' do
+      expect_any_instance_of(Paystack::Client).to receive(:initialize_transaction).with(hash_including(
+                                                                                          amount: 900,
+                                                                                          plan: nil,
+                                                                                          email: 'johndoe@gmail.com',
+                                                                                          currency: 'USD'
+                                                                                        ))
+      service.call
     end
   end
 
-  describe 'helper methods' do
-    describe '#paystack_transaction_params' do
-      it 'constructs correct parameters for a one-time payment' do
-        service = described_class.new(account:, user:, cart:, payment_mode:,
-                                      currency:)
-        params = service.send(:paystack_transaction_params)
-
-        expect(params[:amount]).to eq(5000)
-        expect(params[:email]).to eq('user@example.com')
-        expect(params[:currency]).to eq('USD')
-        expect(params[:callback_url]).to include('example.com')
-        expect(params[:metadata]).to include(user_id: 42)
-      end
+  context "when the acquisition mode is 'plan'" do
+    before do
+      allow_any_instance_of(Paystack::Client).to receive(:retrieve_plan).with('PLN_123456').and_return(double(plan_code: 'PLN_123456'))
     end
-
-    describe '#amount' do
-      it 'calculates the correct total amount' do
-        service = described_class.new(account:, user:, cart:, payment_mode:,
-                                      currency:)
-        expect(service.send(:amount)).to eq(5000)
-      end
+    let(:product1_acquisition_mode) { 'subscription' }
+    it 'calls initialize transaction with plan params' do
+      expect_any_instance_of(Paystack::Client).to receive(:initialize_transaction).with(hash_including({
+                                                                                                         amount: nil,
+                                                                                                         plan: 'PLN_123456',
+                                                                                                         email: 'johndoe@gmail.com',
+                                                                                                         currency: 'USD'
+                                                                                                       }))
+      service.call
     end
-
-    describe '#paystack_acquisition_mode' do
-      it 'returns "payment" when all products are one-time purchases' do
-        service = described_class.new(account:, user:, cart:, payment_mode:,
-                                      currency:)
-        expect(service.send(:paystack_acquisition_mode)).to eq('payment')
-      end
-
-      it 'returns "plan" when products include subscriptions' do
-        allow(product1).to receive(:acquisition_mode).and_return('subscription')
-        service = described_class.new(account:, user:, cart:, payment_mode:,
-                                      currency:)
-        expect(service.send(:paystack_acquisition_mode)).to eq('plan')
-      end
+    it 'fetches the plan code' do
+      expect_any_instance_of(Paystack::Client).to receive(:retrieve_plan)
+      service.call
     end
   end
 end

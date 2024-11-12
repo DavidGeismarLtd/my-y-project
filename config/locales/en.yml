@@ -200,6 +200,7 @@ en:
         main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
         sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
         rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
+        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
         stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
         display_price_kind: "The type of price displayed on the product page."
         publication_status: "The languages in which the product will be published."
