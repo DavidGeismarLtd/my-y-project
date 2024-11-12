@@ -34,7 +34,6 @@ module PaystackWebhooks
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
     skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false
-    skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false
     skip_before_action :reset_direct_checkout_session, raise: false
 
     def create
