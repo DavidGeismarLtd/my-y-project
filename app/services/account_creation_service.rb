@@ -15,18 +15,64 @@ class AccountCreationService < ApplicationService
     :extra_language_codes,
     :with_stripe_account,
     :theme,
-    :rise_up_session_mode
+    :rise_up_session_mode,
+    :three_sixty_learning_company_id,
+    :three_sixty_learning_api_key,
+    :three_sixty_learning_sso_secret,
+    :moodle_api_key,
+    :moodle_lms_base_url,
+    :three_sixty_learning_base_url,
+    :rise_up_sso_secret,
+    :rise_up_base_url,
+    :rise_up_private_api_key,
+    :rise_up_public_api_key,
+    :canvas_api_access_token,
+    :canvas_instructure_base_url,
+    :default_canvas_instructure_account_id,
+    :test_stripe_account_api_key,
+    :live_stripe_account_api_key,
+    :google_map_api_key,
+    :iban,
+    :bic,
+    :bank_account_name
   )
 
   # should only specify if account has enterprise features or not
   def initialize(
-    subdomain:, account_owner_email:, default_language_code:, default_currency_code:, lms_type:, enterprise_features:, account: nil, stripe_payment_data: nil,
-    self_register: false, extra_language_codes: [],
+    subdomain:,
+    account_owner_email:,
+    default_language_code:,
+    default_currency_code:,
+    lms_type:,
+    enterprise_features:,
+    account: nil,
+    stripe_payment_data: nil,
+    self_register: false,
+    extra_language_codes: [],
     extra_currency_codes: [],
     with_stripe_account: true,
     theme: nil,
     with_lms_sync: false,
-    rise_up_session_mode: 'session_group'
+    rise_up_session_mode: 'session_group',
+    three_sixty_learning_company_id: nil,
+    three_sixty_learning_api_key: nil,
+    three_sixty_learning_sso_secret: nil,
+    moodle_api_key: nil,
+    moodle_lms_base_url: nil,
+    three_sixty_learning_base_url: nil,
+    rise_up_sso_secret: nil,
+    rise_up_base_url: nil,
+    rise_up_private_api_key: nil,
+    rise_up_public_api_key: nil,
+    canvas_api_access_token: nil,
+    canvas_instructure_base_url: nil,
+    default_canvas_instructure_account_id: nil,
+    test_stripe_account_api_key: nil,
+    live_stripe_account_api_key: nil,
+    google_map_api_key: nil,
+    iban: nil,
+    bic: nil,
+    bank_account_name: nil
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
@@ -40,12 +86,31 @@ class AccountCreationService < ApplicationService
     self.extra_currency_codes = extra_currency_codes
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
+    self.three_sixty_learning_company_id = three_sixty_learning_company_id
+    self.three_sixty_learning_api_key = three_sixty_learning_api_key
+    self.three_sixty_learning_sso_secret = three_sixty_learning_sso_secret
+    self.three_sixty_learning_base_url = three_sixty_learning_base_url
+    self.moodle_api_key = moodle_api_key
+    self.moodle_lms_base_url = moodle_lms_base_url
     self.rise_up_session_mode = rise_up_session_mode
+    self.rise_up_sso_secret = rise_up_sso_secret
+    self.rise_up_sso_secret = rise_up_sso_secret
+    self.rise_up_base_url = rise_up_base_url
+    self.rise_up_private_api_key = rise_up_private_api_key
+    self.rise_up_public_api_key =  rise_up_public_api_key
+    self.canvas_api_access_token = canvas_api_access_token
+    self.canvas_instructure_base_url = canvas_instructure_base_url
+    self.default_canvas_instructure_account_id = default_canvas_instructure_account_id
+    self.test_stripe_account_api_key = test_stripe_account_api_key
+    self.live_stripe_account_api_key = live_stripe_account_api_key
+    self.google_map_api_key = google_map_api_key
+    self.iban = iban
+    self.bic = bic
+    self.bank_account_name = bank_account_name
     self.theme = theme
   end
 
   def call
-    add_contact_to_hubspot_list('2', account_owner_email) if Rails.env.production?
     start_time = Time.now
     I18n.locale = default_language_code
     # ActiveRecord::Base.transaction do
@@ -121,7 +186,26 @@ class AccountCreationService < ApplicationService
       active_fundings_filter: true,
       active_languages_filter: true,
       active_skills_filter: true,
-      email_notifications_activated: true
+      email_notifications_activated: true,
+      three_sixty_learning_company_id:,
+      three_sixty_learning_api_key:,
+      three_sixty_learning_sso_secret:,
+      moodle_api_key:,
+      moodle_lms_base_url:,
+      three_sixty_learning_base_url:,
+      rise_up_sso_secret:,
+      rise_up_base_url:,
+      rise_up_private_api_key:,
+      rise_up_public_api_key:,
+      canvas_api_access_token:,
+      canvas_instructure_base_url:,
+      default_canvas_instructure_account_id:,
+      test_stripe_account_api_key:,
+      live_stripe_account_api_key:,
+      google_map_api_key:,
+      iban:,
+      bic:,
+      bank_account_name:
     )
     unless @account.self_register
       create_default_language
