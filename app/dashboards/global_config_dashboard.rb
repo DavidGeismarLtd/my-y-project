@@ -15,7 +15,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     ),
     active_google_login: Field::Boolean,
     active_facebook_login: Field::Boolean,
-    stripe_tax: Field::Boolean,
+    stripe_tax: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
+    ),
     billing_details_city: Field::String,
     billing_details_company_name: Field::String,
     billing_details_company_number: Field::String,
@@ -195,7 +197,11 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       canvas_api_access_token
       default_canvas_instructure_account_id
     ],
-    stripe_integration: %i[
+    payment_integration: %i[
+      test_paystack_private_key
+      test_paystack_public_key
+      live_paystack_private_key
+      live_paystack_public_key
       test_stripe_account_api_key
       live_stripe_account_api_key
       stripe_tax
@@ -271,7 +277,11 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       canvas_api_access_token
       default_canvas_instructure_account_id
     ],
-    stripe_integration: %i[
+    payment_integration: %i[
+      test_paystack_private_key
+      test_paystack_public_key
+      live_paystack_private_key
+      live_paystack_public_key
       test_stripe_account_api_key
       live_stripe_account_api_key
       stripe_tax
