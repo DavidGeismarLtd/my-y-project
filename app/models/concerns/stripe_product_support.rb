@@ -35,7 +35,7 @@ module StripeProductSupport
   end
 
   def should_have_stripe_product?
-    account.stripe_active &&
+    account.stripe_active? &&
       allow_online_payment &&
       stripe_acquisition_mode?
   end
