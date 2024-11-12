@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_12_095223) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -491,11 +491,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_12_095223) do
     t.string "default_canvas_instructure_account_id"
     t.text "canvas_api_access_token_ciphertext"
     t.boolean "email_notifications_activated", default: false
-    t.string "admin_primary_color", default: "#2E3463"
     t.text "live_paystack_public_key_ciphertext"
     t.text "live_paystack_private_key_ciphertext"
     t.text "test_paystack_public_key_ciphertext"
     t.text "test_paystack_private_key_ciphertext"
+    t.string "admin_primary_color", default: "#2E3463"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -565,7 +565,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_12_095223) do
     t.jsonb "paystack_data"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
@@ -995,7 +995,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_12_095223) do
     t.integer "ranking_percentage"
     t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
-    t.string "stripe_payment_mode", default: "test"
+    t.string "payment_mode", default: "test"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
