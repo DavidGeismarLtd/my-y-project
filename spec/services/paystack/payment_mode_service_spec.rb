@@ -2,42 +2,40 @@
 require 'rails_helper'
 
 RSpec.describe Paystack::PaymentModeService do
-  let(:account) { create(:account, :with_default_currency_usd, :with_global_config, payment_processor: 'paystack') }
-  let(:product1) { create(:product, payment_mode: 'test', acquisition_mode: 'payment', account:) }
-  let(:product2) { create(:product, payment_mode: 'test', acquisition_mode: 'payment', account:) }
-  let(:product3) { create(:product, payment_mode: 'live', acquisition_mode: 'subscription', account:) }
-  let(:products) { [product1, product2] }
+  let(:account)  { create(:account, :with_global_config, :with_default_currency_usd) }
+  let(:product1) do
+    create(:product, payment_mode: payment_mode_product_1, acquisition_mode: acquisition_mode_product_1, account:)
+  end
+  let(:product2) do
+    create(:product, payment_mode: payment_mode_product_2, acquisition_mode: acquisition_mode_product_2, account:)
+  end
 
-  subject(:service_call) { described_class.call(products) }
+  let(:payment_mode_product_1) { 'test' }
+  let(:payment_mode_product_2) { 'test' }
+  let(:acquisition_mode_product_1) { 'payment' }
+  let(:acquisition_mode_product_2) { 'payment' }
+  let(:service) { described_class.new([product1, product2]) }
+  it 'returns the payment mode' do
+    expect(service.call).to eq('test')
+  end
 
-  describe '#call' do
-    context 'when all products have the same payment mode and acquisition mode' do
-      it 'returns the payment mode' do
-        expect(service_call).to eq('payment')
-      end
+  context 'with products with different payment modes' do
+    let(:payment_mode_product_2) { 'live' }
+    it 'raises PaymentModeMismatchError' do
+      expect do
+        service.call
+      end.to raise_error(Paystack::PaymentModeMismatchError,
+                         'you have products in your cart in different payment modes')
     end
+  end
 
-    context 'when products have different payment modes' do
-      let(:products) { [product1, product3] }
-
-      it 'raises a PaymentModeMismatchError for payment mode mismatch' do
-        expect { service_call }.to raise_error(
-          Paystack::PaymentModeMismatchError,
-          'you have products in your cart in different payment modes'
-        )
-      end
-    end
-
-    context 'when products have different acquisition modes' do
-      let(:product2) { create(:product, account:, payment_mode: 'test', acquisition_mode: 'subscription') }
-      let(:products) { [product1, product2] }
-
-      it 'raises a PaymentModeMismatchError for acquisition mode mismatch' do
-        expect { service_call }.to raise_error(
-          Paystack::PaymentModeMismatchError,
-          'you have products in your cart in different acquisition modes'
-        )
-      end
+  context 'with products with different acquisition modes' do
+    let(:acquisition_mode_product_2) { 'subscription' }
+    it 'raises PaymentModeMismatchError' do
+      expect do
+        service.call
+      end.to raise_error(Paystack::PaymentModeMismatchError,
+                         'you have products in your cart in different acquisition modes')
     end
   end
 end
