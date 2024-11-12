@@ -25,7 +25,7 @@ class AccountsCurrency < ApplicationRecord
   belongs_to :currency
   validates :account_id, uniqueness: { scope: :currency_id }
 
-  validate :validate_paystack_currency, if: -> { account.payment_processor_paystack? }
+  validate :validate_paystack_currency, if: -> { account&.payment_processor_paystack? }
 
   private
 
