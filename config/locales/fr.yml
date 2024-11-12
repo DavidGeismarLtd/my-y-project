@@ -1220,6 +1220,9 @@ fr:
       moodle/tenant:
         one: Entité
         other: Entités
+      canvas_instructure/section:
+        one: Section
+        other: Sections
       canvas_instructure/course:
         one: Cours
         other: Cours

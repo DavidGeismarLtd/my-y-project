@@ -1072,6 +1072,9 @@ en:
       rise_up/session:
         one: Rise Up Session
         other: Rise Up Sessions
+      canvas_instructure/section:
+        one: Section
+        other: Sections
       canvas_instructure/course:
         one: Course
         other: Courses

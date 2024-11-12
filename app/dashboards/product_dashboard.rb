@@ -20,7 +20,11 @@ class ProductDashboard < Administrate::BaseDashboard
                               ActsAsTenant.current_tenant.payment_processor_active? && ActsAsTenant.current_tenant.payment_processor_stripe?
                             }
     ),
-    redirect_to_contact_form_for_registration: Field::Boolean,
+    redirect_to_contact_form_for_registration: Field::Boolean.with_options(
+      display_attribute_if: lambda { |_resource|
+                              ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
+                            }
+    ),
     categories_products: Field::HasMany.with_options(export: false),
     categories: Field::HasMany.with_options(export: false),
     slug: Field::String.with_options(searchable: true),
