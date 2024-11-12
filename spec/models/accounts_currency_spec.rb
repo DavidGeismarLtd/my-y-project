@@ -40,4 +40,21 @@ RSpec.describe AccountsCurrency, type: :model do
     expect(duplicate_record).not_to be_valid
     expect(duplicate_record.errors[:account_id]).to include('has already been taken')
   end
+
+  context 'when account uses Paystack as the payment processor' do
+    let(:account) { create(:account, payment_processor: 'paystack') }
+    let(:currency) { create(:currency, code: 'ZAR') } # Assume ZAR is not an allowed Paystack currency
+
+    before do
+      stub_const('Account::PAYSTACK_ALLOWED_CURRENCIES', %w[USD NGN GHS])
+    end
+
+    it 'is invalid if the currency is not allowed by Paystack' do
+      accounts_currency = build(:accounts_currency, account:, currency:)
+      expect(accounts_currency).not_to be_valid
+      expect(accounts_currency.errors[:currency]).to include(
+        'is invalid for Paystack. Only USD, NGN, GHS are allowed.'
+      )
+    end
+  end
 end

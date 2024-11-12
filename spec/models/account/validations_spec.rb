@@ -11,7 +11,7 @@
 #  sitemap_url                           :string
 #  status                                :string           default("created")
 #  stripe_account_mode                   :string           default("live")
-#  stripe_payment_mode                   :string           default("test")
+#  payment_mode                   :string           default("test")
 #  subdomain                             :string
 #  created_at                            :datetime         not null
 #  updated_at                            :datetime         not null

@@ -177,7 +177,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["ifpass-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","ifpass.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["electrolux","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","true","electrolux.co.uk","nil","true","nil","nil"\] --app yunoo-b2c-prod
 
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["sja","davidgeismar@yunoo.io","false","en","","GBP","","rise_up","true","true","sja.org.uk","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["bsava","davidgeismar@yunoo.io","false","en","","GBP","","rise_up","true","true","bsava.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
           extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
@@ -234,7 +234,7 @@ namespace :accounts do
   # heroku run bundle exec rake accounts:create_account\["leadershipandco","steph.auping@leadershipandco.com","en","USD","rise_up","true","false"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_account\["guillaume","guillaume@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_account\["christophe","christophe@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
-  # heroku run bundle exec rake accounts:create_account\["jb","jb@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
+  # heroku run bundle exec rake accounts:create_account\["martin","martin.federspil@riseup.ai","fr","EUR","rise_up","true","false"\] --app yunoo-b2c-prod
 
   task :create_account,
        %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features
@@ -258,6 +258,27 @@ namespace :accounts do
       AccountsCurrency.create!(
         currency:,
         account:
+      )
+    end
+  end
+
+  task :switch_default_currency, %i[currency_code account_name] => [:environment] do |_task, args|
+    ActiveRecord::Base.transaction do
+      account = Account.find_by_name(args[:account_name])
+      currency = Currency.find_by(code: args[:currency_code])
+      if currency.nil?
+        currency = Currency.create!(
+          code: args[:currency_code],
+          name: args[:currency_code],
+          country_code: args[:currency_code]
+        )
+      end
+      old_default_currency = account.accounts_currencies.find_by(default: true)
+      old_default_currency.update(default: false) if old_default_currency
+      account.accounts_currencies.create!(
+        currency:,
+        account:,
+        default: true
       )
     end
   end

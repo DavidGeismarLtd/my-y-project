@@ -17,6 +17,9 @@
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
 #  order                                     :integer          default(0)
+#  payment_mode                              :string           default("test")
+#  paystack_product_description              :string
+#  paystack_product_name                     :string
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
@@ -27,7 +30,6 @@
 #  sessions_selection_mode                   :string
 #  show_price_details                        :boolean          default(TRUE), not null
 #  slug                                      :string
-#  stripe_payment_mode                       :string           default("test")
 #  stripe_product_description                :string
 #  stripe_product_name                       :string
 #  user_deactivation_period_in_days          :integer
@@ -36,6 +38,10 @@
 #  account_id                                :bigint           not null
 #  author_id                                 :bigint
 #  learning_item_id                          :integer
+#  paystack_live_plan_id                     :string
+#  paystack_live_product_id                  :string
+#  paystack_test_plan_id                     :string
+#  paystack_test_product_id                  :string
 #  stripe_live_price_id                      :string
 #  stripe_live_product_id                    :string
 #  stripe_test_price_id                      :string
@@ -74,10 +80,14 @@ class Product < ApplicationRecord
   include ProductInformationsSupport
   include SeoSupport
   include Learnable
+  # those next two should be merged
   include StripeProductSupport
+  include PaystackProductSupport
   include ProductGtmSupport
   include Tenantable
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
+  PAYSTACK_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription].freeze
+  STRIPE_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription tiered_with_subscription tiered].freeze
 
   attr_accessor :valid_credits_count
 
@@ -87,7 +97,7 @@ class Product < ApplicationRecord
     :display_price_kind,
     :acquisition_mode,
     :price_recurring_interval,
-    :stripe_payment_mode,
+    :payment_mode,
     :publication_status
   )
 
@@ -164,8 +174,9 @@ class Product < ApplicationRecord
   enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
        _prefix: :price_recurring_interval
 
-  enum stripe_payment_mode: { test: 'test', live: 'live' },
-       _prefix: :stripe_payment_mode
+  # change to payment_processor_payment_mode
+  enum payment_mode: { test: 'test', live: 'live' },
+       _prefix: :payment_mode
   enum sessions_selection_mode: {
     automatic_earliest_start_date_with_future_end_date: 'automatic_earliest_start_date_with_future_end_date',
     automatic_next_earliest_future_start_date: 'automatic_next_earliest_future_start_date',
@@ -207,6 +218,25 @@ class Product < ApplicationRecord
 
   after_commit :reset_cache
 
+  def self.present_acquisition_modes_based_on_payment_processor(account)
+    supported_modes =
+      case account&.payment_processor
+      when 'paystack'
+        PAYSTACK_SUPPORTED_ACQUISITION_MODES
+      when 'stripe'
+        STRIPE_SUPPORTED_ACQUISITION_MODES
+      else
+        [] # Handle the case when there's an unsupported payment processor
+      end
+
+    # Filter the acquisition modes to only include supported ones
+    present_acquisition_modes.select { |mode| supported_modes.include?(mode.instance_variable_get(:@key)) }
+  end
+
+  def self.translatable_attachement_attributes
+    %w[course_program_pdf]
+  end
+
   def sessions
     case account.lms_type
     when 'rise_up'
@@ -217,10 +247,6 @@ class Product < ApplicationRecord
 
       []
     end
-  end
-
-  def self.translatable_attachement_attributes
-    %w[course_program_pdf]
   end
 
   def payment_link

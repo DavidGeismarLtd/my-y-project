@@ -20,7 +20,7 @@ module Organizations
     def stripe_customer
       Stripe::FindOrCreateCustomerService.call(
         billable: organization,
-        stripe_mode: account.stripe_payment_mode
+        stripe_mode: account.payment_mode
       )
     end
 

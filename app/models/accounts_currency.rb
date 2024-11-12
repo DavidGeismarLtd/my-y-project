@@ -24,4 +24,15 @@ class AccountsCurrency < ApplicationRecord
   belongs_to :account
   belongs_to :currency
   validates :account_id, uniqueness: { scope: :currency_id }
+
+  validate :validate_paystack_currency, if: -> { account&.payment_processor_paystack? }
+
+  private
+
+  def validate_paystack_currency
+    allowed_currencies = Account::PAYSTACK_ALLOWED_CURRENCIES
+    return if allowed_currencies.include?(currency.code)
+
+    errors.add(:currency, "is invalid for Paystack. Only #{allowed_currencies.join(', ')} are allowed.")
+  end
 end

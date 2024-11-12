@@ -194,6 +194,7 @@ fr:
         main_video: "Une vidéo youtube ou viméo qui sera affiché en haut de la page produit - récupérer l'url dans youtube -> partager -> intégrer (seulement url)"
         sessions_selection_mode: Le mode de sélection des sessions détermine si vous voulez laisser le client sélection la session sur laquelle il souhaite s'inscrire
         rise_up_groups: "Les groupes Riseup associés à cette formation - les apprenants seront automatiquement ajoutés à ces groupes"
+        payment_mode: "Le mode de paiement pour votre produit. Si vous utilisez Stripe, en mode test vous pouvez utiliser une carte de test pour effectuer des achats - 4242424242424242"
         stripe_payment_mode: "Le mode de paiement pour votre produit. En mode test vous pouvez utiliser une carte de test pour effectuer des achats - 4242424242424242"
         display_price_kind: "Le type de prix affiché sur la page produit"
         publication_status: "Les langues dans lesquels le produit sera publié"
@@ -572,6 +573,7 @@ fr:
       billing_details: "Détails de facturation"
       support: "Support"
       social_logins: "Connexion via réseaux sociaux"
+      payment_integration: "Intégration de paiement"
       stripe_integration: "Intégration Stripe"
       website_tracking: "Tracking site web"
       bank_account_details: "Détails bancaires"
@@ -1024,8 +1026,8 @@ fr:
       default_price_without_tax_cents: Prix HT dans devise par défaut
       price_currency: Devise
       acquisition_mode: Modèle économique
-      stripe_payment_mode: Mode Paiement
-      stripe_payment_modes:
+      payment_mode: Mode Paiement
+      payment_modes:
         live: production
         test: test
       price_without_tax_cents: Prix HT (en centimes)

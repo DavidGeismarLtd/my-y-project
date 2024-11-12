@@ -9,17 +9,18 @@ require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_stripe_sync, :with_lms_item, :rise_up_session_mode
+                :with_stripe_sync, :with_paystack_sync, :with_lms_item, :rise_up_session_mode
 
   include Rails.application.routes.url_helpers
   def initialize(
     subdomain:,
     account_owner_email:,
     default_language_code:,
-    default_currency_code:, lms_type:, enterprise_features:, extra_language_codes: [],
+    default_currency_code:, lms_type:, enterprise_features:, payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
     extra_currency_codes: [],
     logo_url: nil,
     with_stripe_account: true,
+    with_paystack_sync: true,
     with_stripe_sync: true,
     with_lms_sync: true,
     with_lms_item: false,
@@ -41,6 +42,8 @@ class DemoAccountCreationService < AccountCreationService
       enterprise_features:,
       with_stripe_account:,
       rise_up_session_mode:,
+      payment_processor:,
+      invoicing_service:,
       three_sixty_learning_company_id:,
       three_sixty_learning_api_key:,
       three_sixty_learning_sso_secret:,
@@ -65,6 +68,7 @@ class DemoAccountCreationService < AccountCreationService
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.company_domain = company_domain
     self.with_stripe_sync = with_stripe_sync
+    self.with_paystack_sync = with_paystack_sync
     self.logo_url = logo_url
     self.openai = openai
     self.context = context
@@ -108,6 +112,30 @@ class DemoAccountCreationService < AccountCreationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id, demo_status: true)
     @account.create_global_config!(
+      three_sixty_learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
+      three_sixty_learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
+      three_sixty_learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
+      moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
+      moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
+      three_sixty_learning_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
+      rise_up_sso_secret: ENV.fetch('DEMO_RISE_UP_SSO_SECRET', nil),
+      rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
+      rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
+      rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
+      canvas_api_access_token: ENV.fetch('DEMO_CANVAS_API_ACCESS_TOKEN', nil),
+      canvas_instructure_base_url: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_BASE_URL', nil),
+      default_canvas_instructure_account_id: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_ACCOUNT_ID', nil),
+      # INSERT_NEW_LMS_CREDENTIALS
+      test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
+      live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
+      test_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
+      test_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
+      live_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
+      live_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
+      google_map_api_key: ENV.fetch('DEMO_GOOGLE_MAP_API_KEY', nil),
+      iban: ENV.fetch('DEMO_IBAN', nil),
+      bic: ENV.fetch('DEMO_BIC', nil),
+      bank_account_name: ENV.fetch('DEMO_BANK_ACCOUNT_NAME', nil),
       stripe_account: { id: stripe_account_id },
       show_filters_on_homepage: true,
       activate_authors_module: true,
@@ -302,7 +330,8 @@ class DemoAccountCreationService < AccountCreationService
         account: @account,
         industry: final_industry,
         context: final_context,
-        sync_stripe: with_stripe_sync,
+        sync_stripe: should_sync_stripe?,
+        sync_paystack: should_sync_paystack?,
         language_codes: all_language_codes,
         with_lms_item:
       )
@@ -312,10 +341,19 @@ class DemoAccountCreationService < AccountCreationService
         openai:,
         context: final_context,
         industry: final_industry,
-        sync_stripe: with_stripe_sync,
+        sync_stripe: should_sync_stripe?,
+        sync_paystack: should_sync_paystack?,
         language_codes: all_language_codes
       )
     end
+  end
+
+  def should_sync_stripe?
+    payment_processor == 'stripe' && with_stripe_sync
+  end
+
+  def should_sync_paystack?
+    payment_processor == 'paystack' && with_paystack_sync
   end
 
   def sync_with_lms

@@ -25,11 +25,21 @@ class StaticPagesController < ApplicationController
       @registration = Registration.find_by(product_id: @free_product.id, user_id: current_user.id)
       @accessible_learning_item = @registration.learning_item
     end
-    if params[:checkout_session_id]
+
+    if params[:checkout_session_id] && current_tenant.payment_processor_stripe?
       @payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
       @registration = @payment_transaction&.registrations&.last
+      @reference = params[:checkout_session_id]
       @accessible_learning_item = @registration&.learning_item if @payment_transaction
     end
+
+    if (params[:trxref] || params[:reference]) && current_tenant.payment_processor_paystack?
+      @payment_transaction = PaymentTransaction.where("paystack_data ->> 'reference' = '#{params[:reference]}'")&.first
+      @registration = @payment_transaction&.registrations&.last
+      @accessible_learning_item = @registration&.learning_item if @payment_transaction
+      @reference = params[:trxref] || params[:reference]
+    end
+
     empty_cart
   end
 

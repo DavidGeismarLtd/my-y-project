@@ -36,6 +36,8 @@
 #  enable_sign_ups                             :boolean          default(TRUE), not null
 #  google_map_api_key_ciphertext               :text
 #  iban                                        :string
+#  live_paystack_private_key_ciphertext        :text
+#  live_paystack_public_key_ciphertext         :text
 #  live_stripe_account_api_key_ciphertext      :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
@@ -55,6 +57,8 @@
 #  subscription_grace_period_in_days           :integer          default(0)
 #  support_email                               :string
 #  support_phone_number                        :string
+#  test_paystack_private_key_ciphertext        :text
+#  test_paystack_public_key_ciphertext         :text
 #  test_stripe_account_api_key_ciphertext      :text
 #  three_sixty_learning_api_key_ciphertext     :text
 #  three_sixty_learning_base_url               :string
@@ -91,6 +95,10 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :rise_up_sso_secret
   has_encrypted :test_stripe_account_api_key
   has_encrypted :live_stripe_account_api_key
+  has_encrypted :test_paystack_public_key
+  has_encrypted :test_paystack_private_key
+  has_encrypted :live_paystack_public_key
+  has_encrypted :live_paystack_private_key
   has_encrypted :google_map_api_key
   # assets
   has_one_attached :favicon, dependent: :detach
@@ -112,6 +120,15 @@ class GlobalConfig < ApplicationRecord
     # to reinstantiate the client if token expired
     # Is there a better way to do this? @Benoit
     set_lms_client
+  end
+
+  def payment_processor_credentials_present?(payment_processor, mode)
+    case payment_processor
+    when 'stripe'
+      send("#{mode}_stripe_account_api_key").present?
+    when 'paystack'
+      send("#{mode}_paystack_private_key").present? && send("#{mode}_paystack_public_key").present?
+    end
   end
 
   def next_invoice_number

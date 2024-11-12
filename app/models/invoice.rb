@@ -17,6 +17,7 @@
 #  from_tax_number                      :string
 #  number                               :string
 #  originator_type                      :string
+#  paystack_data                        :jsonb
 #  status                               :string           default("draft")
 #  stripe_data                          :jsonb
 #  to_city                              :string
@@ -48,6 +49,7 @@
 #  billable_id                          :bigint           not null
 #  originator_id                        :bigint
 #  payment_transaction_id               :bigint
+#  paystack_invoice_id                  :string
 #  quote_id                             :bigint
 #  stripe_invoice_id                    :string
 #  subscription_id                      :bigint
@@ -81,7 +83,8 @@ class Invoice < ApplicationRecord
   has_many :organization_credits, dependent: :nullify
   has_many :registrations, dependent: :nullify
   has_many :stripe_events, dependent: :destroy
-  enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
+  enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled', pending: 'pending' },
+       _prefix: true
 
   belongs_to :originator, polymorphic: true, optional: true
   has_one :self_ref, class_name: 'Invoice', foreign_key: :id
@@ -110,10 +113,14 @@ class Invoice < ApplicationRecord
   end
 
   def hosted_invoice_url
-    if stripe_data.is_a?(Hash)
-      stripe_data['hosted_invoice_url']
-    else
-      JSON.parse(stripe_data)['hosted_invoice_url']
+    if account.invoicing_service_stripe?
+      if stripe_data.is_a?(Hash)
+        stripe_data['hosted_invoice_url']
+      else
+        JSON.parse(stripe_data)['hosted_invoice_url']
+      end
+    elsif account.invoicing_service_paystack?
+      "https://paystack.com/pay/#{paystack_data['request_code']}"
     end
   end
 

@@ -11,7 +11,7 @@ gem 'puma', '~> 6'
 gem 'webpacker', '~> 5.4.3'
 gem 'tailwindcss-rails', '~> 2.0'
 # potentially remove if unused
-gem 'jbuilder', '~> 2.11.5'
+gem 'jbuilder'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis'
 gem 'mobility', '~> 1.2.9'
@@ -50,6 +50,7 @@ gem 'devise_invitable', '~> 2.0.6'
 gem 'devise_masquerade', "~> 2.0.3"
 gem 'pundit', '~> 2.2.0'
 gem 'stripe', "~> 8.0.0"
+gem 'paystack', git: 'https://github.com/YunooEdTech/paystack.git', branch: 'master'
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
 gem 'acts_as_tenant', "~> 0.5.3"
 gem 'lockbox', "~> 1.1.1"
@@ -74,6 +75,7 @@ gem 'country_select'
 gem 'yt', '~> 0.32.0'
 gem 'recaptcha', require: 'recaptcha/rails'
 gem 'acts_as_list'
+
 
 
 

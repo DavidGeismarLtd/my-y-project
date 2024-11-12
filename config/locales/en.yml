@@ -200,6 +200,7 @@ en:
         main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
         sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
         rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
+        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
         stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
         display_price_kind: "The type of price displayed on the product page."
         publication_status: "The languages in which the product will be published."
@@ -488,6 +489,7 @@ en:
       support: "Support"
       social_logins: "Social logins"
       stripe_integration: "Stripe integration"
+      payment_integration: Payment integration
       website_tracking: "Website tracking"
       bank_account_details: "Bank account details"
       design_settings: "Design settings"
@@ -909,8 +911,8 @@ en:
         month: Monthly
         year: Yearly
       acquisition_mode: Checkout mode
-      stripe_payment_mode: Payment mode
-      stripe_payment_modes:
+      payment_mode: Payment mode
+      payment_modes:
         live: Live
         test: Test
       acquisition_modes:
@@ -1675,6 +1677,9 @@ en:
         actions:
           create_invoice: "Create Invoice"
       show:
+        bic: BIC
+        iban: IBAN
+        bank_account_name: Bank account name
         access_trainings: Access your trainings
         download_invoice: Download your invoice
         pay_invoice_now: You can pay your invoice online by clicking the following button

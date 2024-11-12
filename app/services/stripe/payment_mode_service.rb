@@ -10,7 +10,7 @@ module Stripe
     end
 
     def call
-      payment_mode = products.pluck(:stripe_payment_mode).uniq
+      payment_mode = products.pluck(:payment_mode).uniq
 
       if payment_mode.count > 1
         raise PaymentModeMismatchError, 'you have products in your cart in different payment modes'

@@ -86,9 +86,7 @@ unless Rails.env.production?
         statement_descriptor_kana: nil,
         statement_descriptor_kanji: nil
       },
-      sepa_debit_payments: {
-
-      }
+      sepa_debit_payments: {}
     },
     type: 'standard'
   }
@@ -97,12 +95,12 @@ unless Rails.env.production?
   %w[fr en de es it pl].each do |locale|
     Language.create!(
       name: locale,
-      code: locale,
+      code: locale
     )
   end
 
   # create currencies
-  %w[EUR USD GBP].each do |currency|
+  %w[EUR USD GBP ZAR].each do |currency|
     Currency.create!(
       code: currency,
       name: currency,
@@ -122,55 +120,102 @@ unless Rails.env.production?
     lms_type: 'no_lms',
     email: 'davidgeismar@yunoo.io'
   )
-
   [
+    # {
+    #   subdomain: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+    #   name: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+    #   human_name: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+    #   account_owner_email: 'davidgeismar@yunoo.io',
+    #   default_language_code: 'fr',
+    #   extra_language_codes: [],
+    #   default_currency_code: 'EUR',
+    #   extra_currency_codes: [],
+    #   payment_processor: 'stripe',
+    #   with_stripe_sync: true,
+    #   lms_type: 'three_sixty_learning',
+    #   with_maglev: false,
+    #   enterprise_features: false,
+    #   openai: false
+    # },
+    # {
+    #   subdomain: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   name: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   human_name: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   account_owner_email: 'davidgeismar@yunoo.io',
+    #   default_language_code: 'fr',
+    #   extra_language_codes: ['en'],
+    #   default_currency_code: 'EUR',
+    #   extra_currency_codes: ['GBP'],
+    #   payment_processor: 'stripe',
+    #   with_stripe_sync: true,
+    #   lms_type: 'three_sixty_learning',
+    #   with_maglev: false,
+    #   enterprise_features: true,
+    #   openai: false
+    # },
+    # {
+    #   subdomain: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
+    #   name: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
+    #   human_name: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
+    #   account_owner_email: 'davidgeismar@yunoo.io',
+    #   default_language_code: 'fr',
+    #   extra_language_codes: [],
+    #   default_currency_code: 'EUR',
+    #   extra_currency_codes: [],
+    #   payment_processor: 'stripe',
+    #   with_stripe_sync: true,
+    #   lms_type: 'rise_up',
+    #   with_maglev: false,
+    #   enterprise_features: false,
+    #   openai: false
+    # },
+    # {
+    #   subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   account_owner_email: 'davidgeismar@yunoo.io',
+    #   default_language_code: 'fr',
+    #   extra_language_codes: ['en'],
+    #   default_currency_code: 'EUR',
+    #   extra_currency_codes: ['GBP'],
+    #   lms_type: 'rise_up',
+    #   with_maglev: false,
+    #   payment_processor: 'stripe',
+    #   with_stripe_sync: true,
+    #   enterprise_features: true,
+    #   openai: false
+    # },
+    # {
+    #   subdomain: 'riseup-en-zar-maglev-with-paystack-enterprise',
+    #   name: 'riseup-en-zar-maglev-with-paystack-enterprise',
+    #   human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   account_owner_email: 'davidgeismar@yunoo.io',
+    #   default_language_code: 'en',
+    #   extra_language_codes: [],
+    #   default_currency_code: 'ZAR',
+    #   extra_currency_codes: [],
+    #   payment_processor: 'paystack',
+    #   with_paystack_sync: true,
+    #   lms_type: 'rise_up',
+    #   with_maglev: true,
+    #   enterprise_features: true,
+    #   openai: false
+    # }
     {
-      subdomain: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
+      subdomain: 'canvas-en-zar-maglev-with-paystack-enterprise',
+      name: 'canvas-en-zar-maglev-with-paystack-enterprise',
+      human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: 'fr',
+      default_language_code: 'en',
       extra_language_codes: [],
-      default_currency_code: 'EUR',
+      default_currency_code: 'ZAR',
       extra_currency_codes: [],
-      lms_type: 'three_sixty_learning',
-      with_maglev: false,
-      enterprise_features: false,
-      openai: false
-    },
-    {
-      subdomain: '360L-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-      account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: 'fr',
-      extra_language_codes: ['en'],
-      default_currency_code: 'EUR',
-      extra_currency_codes: ['GBP'],
-      lms_type: 'three_sixty_learning',
-      with_maglev: false,
+      with_paystack_sync: true,
+      payment_processor: 'paystack',
+      lms_type: 'canvas_instructure',
+      with_maglev: true,
       enterprise_features: true,
       openai: false
-    },
-    {
-      subdomain: 'riseup-fr-eur-nomaglev-with-stripe-no-enterprise',
-      account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: 'fr',
-      extra_language_codes: [],
-      default_currency_code: 'EUR',
-      extra_currency_codes: [],
-      lms_type: 'rise_up',
-      with_maglev: false,
-      enterprise_features: false,
-      openai: false,
-    },
-    {
-      subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-      account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: 'fr',
-      extra_language_codes: ['en'],
-      default_currency_code: 'EUR',
-      extra_currency_codes: ['GBP'],
-      lms_type: 'rise_up',
-      with_maglev: false,
-      enterprise_features: true,
-      openai: false,
     }
   ].each do |account_config|
     DemoAccountCreationService.call(
@@ -185,10 +230,12 @@ unless Rails.env.production?
       enterprise_features: account_config[:enterprise_features],
       logo_url: account_config[:logo_url],
       company_domain: account_config[:company_domain],
+      payment_processor: account_config[:payment_processor],
+      with_paystack_sync: account_config[:with_paystack_sync],
       with_stripe_sync: account_config[:with_stripe_sync],
       openai: account_config[:openai],
       context: account_config[:context],
-      industry: account_config[:industry],
+      industry: account_config[:industry]
     )
   end
 end

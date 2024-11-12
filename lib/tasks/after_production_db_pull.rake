@@ -141,7 +141,7 @@ namespace :after_production_db_pull do
       gc.stripe_account = dev_livemode_stripe_account
       gc.save!
       account.subdomain = account.name.gsub(' ', '').underscore
-      account.stripe_payment_mode = 'test'
+      account.payment_mode = 'test'
       account.stripe_account_mode = 'test'
       account.domain = 'lvh.me'
       account.individual_stripe_customer_portal_configuration_id = ENV['DEMO_CL_LIVE_STAGING_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']

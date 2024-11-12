@@ -21,7 +21,8 @@ module Seed
         end
       end
 
-      def perform(dependency:, account_id:, context:, industry:, sync_stripe:, language_codes:, with_lms_item: false)
+      def perform(dependency:, account_id:, context:, industry:, sync_stripe:, sync_paystack:, language_codes:,
+                  with_lms_item: false)
         account = Account.find(account_id)
         Seed::OpenAi::CreateProductDependencyService.call(
           dependency:,
@@ -29,6 +30,7 @@ module Seed
           context:,
           industry:,
           sync_stripe:,
+          sync_paystack:,
           language_codes:,
           with_lms_item:
         )

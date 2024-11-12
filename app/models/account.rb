@@ -18,6 +18,7 @@
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
+#  payment_mode                                       :string           default("test")
 #  payment_processor                                  :string           default("stripe")
 #  registration_request_data_config                   :jsonb            not null
 #  rise_up_session_groups_enabled                     :boolean          default(FALSE)
@@ -31,7 +32,6 @@
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
-#  stripe_payment_mode                                :string           default("test")
 #  subdomain                                          :string
 #  subscription_active                                :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                 :boolean          default(FALSE), not null
@@ -62,6 +62,7 @@ class Account < ApplicationRecord
   include Lms::Resources
   include EditablePageSupport
   include MaglevSupport
+  include PaystackValidations
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, if: :active_or_domain?
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
                         uniqueness: { scope: :domain }, if: :active_or_subdomain?
@@ -78,7 +79,8 @@ class Account < ApplicationRecord
     session: 'session'
   }, _prefix: :rise_up_session_mode
   enum payment_processor: {
-    stripe: 'stripe'
+    stripe: 'stripe',
+    paystack: 'paystack'
   }, _prefix: :payment_processor
   enum lms_type: {
     yunoo: 'yunoo',
@@ -97,7 +99,8 @@ class Account < ApplicationRecord
   }, _prefix: :riseup_custom_headers_status
   enum invoicing_service: {
     stripe: 'stripe',
-    yunoo: 'yunoo'
+    yunoo: 'yunoo',
+    paystack: 'paystack'
   }, _prefix: :invoicing_service
 
   enum stripe_checkout_ui_mode: {
@@ -109,7 +112,7 @@ class Account < ApplicationRecord
 
   enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
        _prefix: :status
-  enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
+  enum payment_mode: { test: 'test', live: 'live' }, _prefix: :payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum default_catalog_entity: {
     product: 'product',
@@ -432,6 +435,10 @@ class Account < ApplicationRecord
     )
   end
 
+  def stripe_active?
+    stripe_active && payment_processor_stripe?
+  end
+
   def lms_class
     LearningManagementSystems.lms_type.classify.constantize
   end
@@ -439,13 +446,13 @@ class Account < ApplicationRecord
   def stripe_platform_test_secret_key?
     return true if stripe_account_mode_test?
 
-    stripe_payment_mode_test?
+    payment_mode_test?
   end
 
   def stripe_platform_live_secret_key?
     return false if stripe_account_mode_test?
 
-    stripe_payment_mode_live?
+    payment_mode_live?
   end
 
   def demo?
@@ -462,6 +469,19 @@ class Account < ApplicationRecord
 
   def multilingual?
     alternate_languages.any?
+  end
+
+  def payment_processor_active?
+    (payment_processor_stripe? && stripe_active) || (payment_processor_paystack? && paystack_active)
+  end
+
+  # add as attribute to account
+  def paystack_active
+    payment_processor_paystack?
+  end
+
+  def invoice_payable_online?
+    invoicing_service_stripe? || invoicing_service_paystack?
   end
 
   private

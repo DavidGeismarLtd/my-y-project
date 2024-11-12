@@ -21,10 +21,13 @@ FactoryBot.define do
     # true test products on staging stripe account
     stripe_test_product_id { 'prod_MtDCZsqdup6rmp' }
     stripe_test_price_id { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
+
     stripe_live_price_id { nil }
     sessions_selection_mode { nil }
     user_deactivation_period_in_days { 30 }
     stripe_product_description { FFaker::Lorem.sentences(1).first }
+    paystack_product_description { FFaker::Lorem.sentences(1).first }
+    paystack_product_name { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
     price_cents_currencies { [] }
@@ -201,11 +204,11 @@ FactoryBot.define do
     end
 
     trait :test_payment_mode do
-      stripe_payment_mode { 'test' }
+      payment_mode { 'test' }
     end
 
     trait :live_payment_mode do
-      stripe_payment_mode { 'live' }
+      payment_mode { 'live' }
     end
 
     trait :with_price_cents_curencies_in_usd do

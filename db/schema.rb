@@ -38,7 +38,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "stripe_payment_mode", default: "test"
+    t.string "payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -491,6 +491,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "default_canvas_instructure_account_id"
     t.text "canvas_api_access_token_ciphertext"
     t.boolean "email_notifications_activated", default: false
+    t.text "live_paystack_public_key_ciphertext"
+    t.text "live_paystack_private_key_ciphertext"
+    t.text "test_paystack_public_key_ciphertext"
+    t.text "test_paystack_private_key_ciphertext"
     t.string "admin_primary_color", default: "#2E3463"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
@@ -557,6 +561,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "to_contact_email"
     t.string "to_contact_phone"
     t.string "to_company_number"
+    t.string "paystack_invoice_id"
+    t.jsonb "paystack_data"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
@@ -869,6 +875,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "email"
     t.boolean "allow_quote_requests", default: false, null: false
     t.bigint "catalog_id"
+    t.string "paystack_live_customer_id"
+    t.string "paystack_test_customer_id"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["catalog_id"], name: "index_organizations_on_catalog_id"
   end
@@ -939,13 +947,34 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.bigint "organization_id"
     t.string "mode"
     t.bigint "payment_link_id"
+    t.bigint "paystack_event_id"
+    t.jsonb "paystack_data"
+    t.jsonb "paystack_payment_page", default: {}
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
     t.index ["payment_link_id"], name: "index_payment_transactions_on_payment_link_id"
+    t.index ["paystack_event_id"], name: "index_payment_transactions_on_paystack_event_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
     t.index ["stripe_checkout_session_id"], name: "index_payment_transactions_on_stripe_checkout_session_id"
     t.index ["stripe_event_id"], name: "index_payment_transactions_on_stripe_event_id", unique: true
     t.index ["user_id"], name: "index_payment_transactions_on_user_id"
+  end
+
+  create_table "paystack_events", force: :cascade do |t|
+    t.jsonb "data", null: false
+    t.datetime "processed_at"
+    t.bigint "account_id", null: false
+    t.bigint "invoice_id"
+    t.bigint "registration_id"
+    t.bigint "subscription_id"
+    t.string "paystack_event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_paystack_events_on_account_id"
+    t.index ["invoice_id"], name: "index_paystack_events_on_invoice_id"
+    t.index ["paystack_event_id"], name: "index_paystack_events_on_paystack_event_id", unique: true
+    t.index ["registration_id"], name: "index_paystack_events_on_registration_id"
+    t.index ["subscription_id"], name: "index_paystack_events_on_subscription_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -966,7 +995,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.integer "ranking_percentage"
     t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
-    t.string "stripe_payment_mode", default: "test"
+    t.string "payment_mode", default: "test"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
@@ -986,6 +1015,12 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.boolean "allow_online_payment", default: false, null: false
     t.boolean "show_price_details", default: true, null: false
     t.boolean "invoice_request", default: false
+    t.string "paystack_test_product_id"
+    t.string "paystack_live_product_id"
+    t.string "paystack_product_name"
+    t.string "paystack_product_description"
+    t.string "paystack_test_plan_id"
+    t.string "paystack_live_plan_id"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1679,6 +1714,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.jsonb "stripe_data", default: {}
     t.integer "onboarding_tour_current_step", default: 0
     t.boolean "onboarding_tour_completed", default: false, null: false
+    t.string "paystack_live_customer_id"
+    t.string "paystack_test_customer_id"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1817,9 +1854,14 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "organizations"
   add_foreign_key "payment_transactions", "payment_links"
+  add_foreign_key "payment_transactions", "paystack_events"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "payment_transactions", "stripe_events"
   add_foreign_key "payment_transactions", "users"
+  add_foreign_key "paystack_events", "accounts"
+  add_foreign_key "paystack_events", "invoices"
+  add_foreign_key "paystack_events", "registrations"
+  add_foreign_key "paystack_events", "subscriptions"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
   add_foreign_key "products_skills", "skills"

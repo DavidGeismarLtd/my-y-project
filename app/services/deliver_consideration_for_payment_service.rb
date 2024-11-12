@@ -1,0 +1,43 @@
+class DeliverConsiderationForPaymentService < ApplicationService
+  attr_accessor :user, :account, :products_learning_items, :locale, :payment_transaction, :subscription
+
+  def initialize(user:, account:, products_learning_items:, locale:, payment_transaction:, subscription: nil)
+    self.user = user
+    self.account = account
+    self.products_learning_items = products_learning_items
+    self.locale = locale
+    self.payment_transaction = payment_transaction
+    self.subscription = subscription
+  end
+
+  def call
+    # only organization_owner can buy
+    if user.organization_owner?
+      create_organization_credits!
+    elsif account.has_lms?
+      register_customer_to_learning_items!
+    end
+  end
+
+  private
+
+  def create_organization_credits!
+    Organizations::CreditsCreationService.call(
+      organization_owner: user,
+      products_learning_items:,
+      locale:,
+      payment_transaction:,
+      subscription:
+    )
+  end
+
+  def register_customer_to_learning_items!
+    IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
+      learner: user,
+      products_learning_items:,
+      locale:,
+      payment_transaction:,
+      subscription:
+    )
+  end
+end

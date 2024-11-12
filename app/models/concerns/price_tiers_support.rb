@@ -37,6 +37,10 @@ module PriceTiersSupport
     end
   end
 
+  def price_tiers_supported?
+    account&.payment_processor_stripe?
+  end
+
   private
 
   def untouched_default_price_tiers?

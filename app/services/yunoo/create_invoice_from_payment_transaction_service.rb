@@ -63,21 +63,37 @@ module Yunoo
         from_country: global_config.billing_details_country,
         from_email: global_config.billing_details_email,
         from_tax_number: global_config.billing_details_tax_number,
-        to_email: stripe_customer['email'],
-        to_full_name: stripe_customer['name'],
-        to_city: stripe_customer['address']['city'],
-        to_country: stripe_customer['address']['country'],
-        to_line_1: stripe_customer['address']['line1'],
-        to_line_2: stripe_customer['address']['line2'],
-        to_postal_code: stripe_customer['address']['postal_code'],
+        to_email:,
+        to_full_name:,
+        to_city:,
+        to_country:,
+        to_line_1:,
+        to_line_2:,
+        to_postal_code:,
         to_tax_number:,
         total_without_tax_cents: payment_transaction.total_without_tax_cents,
         total_with_tax_cents: payment_transaction.total_with_tax_cents,
         total_tax_cents: payment_transaction.total_tax_cents,
         total_discount_cents: payment_transaction.total_discount_cents,
-        currency: stripe_checkout_session['currency'],
+        currency:,
         billable: user
       }
+    end
+
+    def currency
+      if account.payment_processor_stripe?
+        stripe_checkout_session['currency']
+      elsif account.payment_processor_paystack?
+        payment_transaction.paystack_data['currency']
+      end
+    end
+
+    def to_email
+      if account.payment_processor_stripe?
+        stripe_customer['email']
+      elsif account.payment_processor_paystack?
+        paystack_customer['email']
+      end
     end
 
     def to_tax_number
@@ -86,6 +102,58 @@ module Yunoo
                          else
                            user.tax_number
                          end
+    end
+
+    def to_full_name
+      if account.payment_processor_stripe?
+        stripe_customer['name']
+      elsif account.payment_processor_paystack?
+        "#{paystack_customer['first_name']} #{paystack_customer['last_name']}"
+      end
+    end
+
+    def to_city
+      if account.payment_processor_stripe?
+        stripe_customer['address']['city']
+      elsif account.payment_processor_paystack?
+        ''
+      end
+    end
+
+    def to_country
+      if account.payment_processor_stripe?
+        stripe_customer['address']['country']
+      elsif account.payment_processor_paystack?
+        ''
+      end
+    end
+
+    def to_line_1
+      if account.payment_processor_stripe?
+        stripe_customer['address']['line1']
+      elsif account.payment_processor_paystack?
+        ''
+      end
+    end
+
+    def to_line_2
+      if account.payment_processor_stripe?
+        stripe_customer['address']['line2']
+      elsif account.payment_processor_paystack?
+        ''
+      end
+    end
+
+    def to_postal_code
+      if account.payment_processor_stripe?
+        stripe_customer['address']['postal_code']
+      elsif account.payment_processor_paystack?
+        ''
+      end
+    end
+
+    def paystack_customer
+      @paystack_customer ||= payment_transaction.paystack_data['customer']
     end
 
     def stripe_customer

@@ -1,11 +1,13 @@
 module Seed
   class CreateProductsService < ApplicationService
-    attr_accessor :account_id, :sync_stripe, :openai, :context, :industry, :language_codes, :with_lms_item, :data_folder
+    attr_accessor :account_id, :sync_stripe, :sync_paystack, :openai, :context, :industry, :language_codes,
+                  :with_lms_item, :data_folder
 
-    def initialize(account_id:, language_codes:, sync_stripe: false, openai: false, context: nil, industry: nil,
+    def initialize(account_id:, language_codes:, sync_stripe: false, sync_paystack: false, openai: false, context: nil, industry: nil,
                    with_lms_item: false, data_folder: 'demo_data')
       self.account_id = account_id
       self.sync_stripe = sync_stripe
+      self.sync_paystack = sync_paystack
       self.openai = openai
       self.context = context
       self.industry = industry
@@ -23,6 +25,7 @@ module Seed
           account_id:,
           openai:,
           sync_stripe:,
+          sync_paystack:,
           context:,
           industry:,
           language_codes:,

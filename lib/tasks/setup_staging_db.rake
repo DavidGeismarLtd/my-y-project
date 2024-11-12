@@ -17,7 +17,7 @@ namespace :staging_server do
       account.individual_stripe_customer_portal_configuration_id = ENV['DEMO_CL_LIVE_STAGING_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']
       account.subdomain = account.name.gsub(' ', '').underscore
       account.domain = 'yunoo-staging.com'
-      account.stripe_payment_mode = 'test'
+      account.payment_mode = 'test'
       account.stripe_account_mode = 'live'
       account.save!
       unless User.find_by(email: 'davidgeismar@yunoo.io', account_id: account.id)
@@ -55,7 +55,7 @@ namespace :staging_server do
     gc.maintenance_mode = false
     gc.stripe_account = staging_stripe_account
     gc.save!
-    account.stripe_payment_mode = 'test'
+    account.payment_mode = 'test'
     account.stripe_account_mode = 'live'
     account.save!
   end

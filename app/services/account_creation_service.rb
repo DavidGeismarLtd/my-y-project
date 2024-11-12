@@ -13,9 +13,11 @@ class AccountCreationService < ApplicationService
     :default_currency_code,
     :extra_currency_codes,
     :extra_language_codes,
+    :payment_processor,
     :with_stripe_account,
     :theme,
     :rise_up_session_mode,
+    :invoicing_service,
     :three_sixty_learning_company_id,
     :three_sixty_learning_api_key,
     :three_sixty_learning_sso_secret,
@@ -50,6 +52,8 @@ class AccountCreationService < ApplicationService
     self_register: false,
     extra_language_codes: [],
     extra_currency_codes: [],
+    payment_processor: 'stripe',
+    invoicing_service: 'stripe',
     with_stripe_account: true,
     theme: nil,
     with_lms_sync: false,
@@ -76,6 +80,7 @@ class AccountCreationService < ApplicationService
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
+    self.invoicing_service = invoicing_service
     self.subdomain = subdomain.parameterize
     self.stripe_payment_data = stripe_payment_data
     self.self_register = self_register
@@ -93,6 +98,7 @@ class AccountCreationService < ApplicationService
     self.moodle_api_key = moodle_api_key
     self.moodle_lms_base_url = moodle_lms_base_url
     self.rise_up_session_mode = rise_up_session_mode
+    self.payment_processor = payment_processor
     self.rise_up_sso_secret = rise_up_sso_secret
     self.rise_up_sso_secret = rise_up_sso_secret
     self.rise_up_base_url = rise_up_base_url
@@ -132,6 +138,8 @@ class AccountCreationService < ApplicationService
       self_register:,
       stripe_payment_data:,
       subdomain:,
+      payment_processor:,
+      invoicing_service:,
       domain: ENV.fetch('APP_DOMAIN', nil),
       email: account_owner_email,
       name: subdomain,
@@ -149,6 +157,14 @@ class AccountCreationService < ApplicationService
     return unless self_register
 
     Time.zone.now + 30.days
+  end
+
+  def invoicing_service
+    if payment_processor == 'stripe'
+      'stripe'
+    else
+      'yunoo'
+    end
   end
 
   def add_tutorial_products
@@ -179,7 +195,7 @@ class AccountCreationService < ApplicationService
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
       stripe_account:,
-      stripe_account_link: with_stripe_account ? stripe_account_link : nil,
+      stripe_account_link: should_create_stripe_account? ? stripe_account_link : nil,
       enable_search: true,
       show_filters_on_homepage: true,
       active_checkout_types_filter: true,
@@ -221,6 +237,10 @@ class AccountCreationService < ApplicationService
     @account.account_owner.invite!
     @account.update(status: 'deployed')
     insert_host(subdomain) if Rails.env.development?
+  end
+
+  def should_create_stripe_account?
+    (with_stripe_account && payment_processor == 'stripe')
   end
 
   def default_catalog_params

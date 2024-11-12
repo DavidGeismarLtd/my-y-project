@@ -47,7 +47,7 @@
         ) %>
     </div>
   <% else %>
-    <% if invoice.account.invoicing_service_stripe? %>
+    <% if invoice.account.invoice_payable_online? %>
       <div class="flex flex-col items-center bg-yellow-100 mt-4 p-3 space-y-8">
         <div class="text-xl font-bold">
           <%= I18n.t('views.invoices.show.pay_invoice_now') %>
