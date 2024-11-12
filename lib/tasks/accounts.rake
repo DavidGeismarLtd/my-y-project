@@ -180,7 +180,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["bsava","davidgeismar@yunoo.io","false","en","","GBP","","rise_up","true","true","bsava.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
-          extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
+          extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                              []
                            else
@@ -203,7 +203,8 @@ namespace :accounts do
       enterprise_features: args[:enterprise_features] == 'true',
       logo_url: args[:logo_url] == 'nil' ? nil : args[:logo_url],
       company_domain: args[:company_domain] == 'nil' ? nil : args[:company_domain],
-      with_stripe_sync: args[:with_stripe_sync] == 'true',
+      payment_processor: args[:payment_processor] == 'nil' ? 'stripe' : args[:payment_processor],
+      with_payment_processor_sync: args[:with_payment_processor_sync] == 'true',
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
       industry: args[:industry] == 'nil' ? nil : args[:industry]

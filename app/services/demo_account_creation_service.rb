@@ -9,7 +9,7 @@ require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_stripe_sync, :with_paystack_sync, :with_lms_item, :rise_up_session_mode
+                :with_payment_processor_sync, :with_lms_item, :rise_up_session_mode
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -20,8 +20,7 @@ class DemoAccountCreationService < AccountCreationService
     extra_currency_codes: [],
     logo_url: nil,
     with_stripe_account: true,
-    with_paystack_sync: true,
-    with_stripe_sync: true,
+    with_payment_processor_sync: true,
     with_lms_sync: true,
     with_lms_item: false,
     company_domain: nil,
@@ -67,7 +66,7 @@ class DemoAccountCreationService < AccountCreationService
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.company_domain = company_domain
-    self.with_stripe_sync = with_stripe_sync
+    self.with_payment_processor_sync = with_payment_processor_sync
     self.with_paystack_sync = with_paystack_sync
     self.logo_url = logo_url
     self.openai = openai
@@ -349,11 +348,11 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def should_sync_stripe?
-    payment_processor == 'stripe' && with_stripe_sync
+    payment_processor == 'stripe' && with_payment_processor_sync
   end
 
   def should_sync_paystack?
-    payment_processor == 'paystack' && with_paystack_sync
+    payment_processor == 'paystack' && with_payment_processor_sync
   end
 
   def sync_with_lms
