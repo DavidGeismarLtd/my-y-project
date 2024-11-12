@@ -2,70 +2,58 @@
 require 'rails_helper'
 
 RSpec.describe Paystack::UpsertPlanService do
+  let(:account) { create(:account, :with_global_config, :with_default_currency_usd) }
   let(:product) do
-    instance_double(
-      'Product',
-      id: 1,
-      account:,
-      paystack_test_plan_id: nil,
-      paystack_product_name: 'Test Product',
-      paystack_product_description: 'Test Product Description',
-      default_price_without_tax_cents: 10_000,
-      price_recurring_interval: 'month'
-    )
+    create(:product, paystack_test_plan_id:, account:, price_recurring_interval: 'month',
+                     paystack_product_name: 'My new product', paystack_product_description: 'My product desription', default_price_without_tax_cents: 1000)
   end
-  let(:account) { create(:account, :with_global_config, payment_processor: 'paystack') }
-  let(:paystack_plan) { instance_double('PaystackPlan', id: 'plan_123') }
-
-  subject(:service_call) { described_class.call(product:) }
-
-  before do
-    allow_any_instance_of(Paystack::Client).to receive(:create_plan).and_return(paystack_plan)
-    allow_any_instance_of(Paystack::Client).to receive(:update_plan)
-    allow(account).to receive(:default_currency_code).and_return('USD')
-    allow(product).to receive(:update_column)
+  let(:service) do
+    described_class.new(product:)
   end
 
-  describe '#call' do
-    context 'when the product has no Paystack plan ID for the mode' do
-      it 'creates a new Paystack plan and updates the product with the plan ID' do
-        service_call
-        expect_any_instance_of(Paystack::Client).to have_received(:create_plan).with(
-          hash_including(name: 'Test Product', amount: 10_000, currency: 'USD', interval: 'monthly')
-        )
-        expect(product).to have_received(:update_column).with('paystack_test_plan_id', 'plan_123')
-      end
+  context 'when the product has a paystack_test_plan_id' do
+    let(:paystack_test_plan_id) { 'test_plan_id' }
+    before do
+      allow_any_instance_of(Paystack::Client).to receive(:update_plan).and_return(double(id: 'test_plan_id'))
+    end
+    it 'updates the paystack plan' do
+      service.call
+      expect(product.reload.paystack_test_plan_id).to eq('test_plan_id')
     end
 
-    context 'when the product already has a Paystack plan ID for the mode' do
-      before do
-        allow(product).to receive(:paystack_test_plan_id).and_return('existing_plan_456')
-      end
-
-      it 'updates the existing Paystack plan' do
-        service_call
-        expect_any_instance_of(Paystack::Client).to have_received(:update_plan).with(
-          'existing_plan_456',
-          hash_including(name: 'Test Product', amount: 10_000, currency: 'USD', interval: 'monthly')
-        )
-        expect(product).not_to have_received(:update_column)
-      end
+    it 'calls the update_plan method with the right parameters' do
+      expect_any_instance_of(Paystack::Client).to receive(:update_plan).with('test_plan_id', {
+                                                                               name: 'My new product',
+                                                                               description: 'My product desription',
+                                                                               amount: 1000,
+                                                                               currency: 'USD',
+                                                                               interval: 'monthly',
+                                                                               send_invoices: false
+                                                                             })
+      service.call
     end
   end
 
-  describe 'paystack_plan_params' do
-    it 'builds the correct Paystack plan parameters' do
-      service = described_class.new(product:)
-      expected_params = {
-        name: 'Test Product',
-        description: 'Test Product Description',
-        amount: 10_000,
-        currency: 'USD',
-        interval: 'monthly',
-        send_invoices: false
-      }
+  context 'when the product does not have a paystack_test_plan_id' do
+    let(:paystack_test_plan_id) { nil }
+    before do
+      allow_any_instance_of(Paystack::Client).to receive(:create_plan).and_return(double(id: 'new_plan_id'))
+    end
+    it 'creates the paystack plan' do
+      service.call
+      expect(product.reload.paystack_test_plan_id).to eq('new_plan_id')
+    end
 
-      expect(service.send(:paystack_plan_params)).to eq(expected_params)
+    it 'calls the update_plan method with the right parameters' do
+      expect_any_instance_of(Paystack::Client).to receive(:create_plan).with({
+                                                                               name: 'My new product',
+                                                                               description: 'My product desription',
+                                                                               amount: 1000,
+                                                                               currency: 'USD',
+                                                                               interval: 'monthly',
+                                                                               send_invoices: false
+                                                                             })
+      service.call
     end
   end
 end
