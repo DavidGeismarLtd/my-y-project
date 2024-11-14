@@ -30,7 +30,15 @@ module LearningManagementSystems
           next if resource == 'rise_up/session_group' && !account.rise_up_session_groups_enabled
 
           puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
+          # begin
           RiseUpSynchronizer.new(account, resource).synchronize!
+          # rescue ::RiseUp::ApiResponseError => e
+          #   if e.message == "Unauthorized - Training sessions are disabled try to access classroom sessions endpoint instead"
+          #     next
+          #   else
+          #     raise e
+          #   end
+          # end
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
         account.update(last_lms_sync_date:)

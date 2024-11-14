@@ -28,7 +28,31 @@ class DemoAccountCreationService < AccountCreationService
     openai: false,
     industry: nil,
     with_maglev: false,
-    rise_up_session_mode: 'session_group'
+    rise_up_session_mode: 'session',
+    three_sixty_learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
+    three_sixty_learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
+    three_sixty_learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
+    moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
+    moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
+    three_sixty_learning_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
+    rise_up_sso_secret: ENV.fetch('DEMO_RISE_UP_SSO_SECRET', nil),
+    rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
+    rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
+    rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
+    canvas_api_access_token: ENV.fetch('DEMO_CANVAS_API_ACCESS_TOKEN', nil),
+    canvas_instructure_base_url: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_BASE_URL', nil),
+    default_canvas_instructure_account_id: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_ACCOUNT_ID', nil),
+    # INSERT_NEW_LMS_CREDENTIALS
+    test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
+    live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
+    test_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
+    test_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
+    live_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
+    live_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
+    google_map_api_key: ENV.fetch('DEMO_GOOGLE_MAP_API_KEY', nil),
+    iban: ENV.fetch('DEMO_IBAN', nil),
+    bic: ENV.fetch('DEMO_BIC', nil),
+    bank_account_name: ENV.fetch('DEMO_BANK_ACCOUNT_NAME', nil)
   )
     super(
       subdomain:,
@@ -67,7 +91,6 @@ class DemoAccountCreationService < AccountCreationService
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.company_domain = company_domain
     self.with_payment_processor_sync = with_payment_processor_sync
-    self.with_paystack_sync = with_paystack_sync
     self.logo_url = logo_url
     self.openai = openai
     self.context = context
@@ -111,30 +134,30 @@ class DemoAccountCreationService < AccountCreationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id, demo_status: true)
     @account.create_global_config!(
-      three_sixty_learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
-      three_sixty_learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
-      three_sixty_learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
-      moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
-      moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
-      three_sixty_learning_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
-      rise_up_sso_secret: ENV.fetch('DEMO_RISE_UP_SSO_SECRET', nil),
-      rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
-      rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
-      rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
-      canvas_api_access_token: ENV.fetch('DEMO_CANVAS_API_ACCESS_TOKEN', nil),
-      canvas_instructure_base_url: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_BASE_URL', nil),
-      default_canvas_instructure_account_id: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_ACCOUNT_ID', nil),
+      three_sixty_learning_company_id:,
+      three_sixty_learning_api_key:,
+      three_sixty_learning_sso_secret:,
+      moodle_api_key:,
+      moodle_lms_base_url:,
+      three_sixty_learning_base_url:,
+      rise_up_sso_secret:,
+      rise_up_base_url:,
+      rise_up_private_api_key:,
+      rise_up_public_api_key:,
+      canvas_api_access_token:,
+      canvas_instructure_base_url:,
+      default_canvas_instructure_account_id:,
       # INSERT_NEW_LMS_CREDENTIALS
-      test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
-      live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
-      test_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
-      test_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
-      live_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
-      live_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
-      google_map_api_key: ENV.fetch('DEMO_GOOGLE_MAP_API_KEY', nil),
-      iban: ENV.fetch('DEMO_IBAN', nil),
-      bic: ENV.fetch('DEMO_BIC', nil),
-      bank_account_name: ENV.fetch('DEMO_BANK_ACCOUNT_NAME', nil),
+      test_stripe_account_api_key:,
+      live_stripe_account_api_key:,
+      test_paystack_private_key:,
+      test_paystack_public_key:,
+      live_paystack_private_key:,
+      live_paystack_public_key:,
+      google_map_api_key:,
+      iban:,
+      bic:,
+      bank_account_name:,
       stripe_account: { id: stripe_account_id },
       show_filters_on_homepage: true,
       activate_authors_module: true,

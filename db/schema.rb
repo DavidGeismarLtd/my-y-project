@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_14_125446) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -63,7 +63,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_05_142113) do
     t.string "yunoo_subscription_model", default: "tokens"
     t.string "riseup_mode", default: "production"
     t.string "payment_processor", default: "stripe"
-    t.string "rise_up_session_mode", default: "session_group", null: false
+    t.string "rise_up_session_mode", default: "session", null: false
     t.string "invoicing_service", default: "stripe"
     t.string "riseup_custom_headers_status", default: "no_custom_header"
     t.string "stripe_checkout_ui_mode", default: "hosted_page"
