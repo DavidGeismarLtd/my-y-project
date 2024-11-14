@@ -224,36 +224,6 @@ class DemoAccountCreationService < AccountCreationService
     ENV.fetch('DEMO_LIVE_STAGING_CLIENT_STRIPE_ACCOUNT_ID')
   end
 
-  # def non_prod_env?
-  #   Rails.env.development? || Rails.env.staging? || Rails.env.preview?
-  # end
-  # ActiveRecord::Base.transaction do
-  #   # 1. Generate the Maglev site
-  #   Maglev::Pro::GenerateSite.call(
-  #     siteable: account,
-  #     theme_id: 'classic',
-  #     preset_id: 'import',
-  #     name: "#{account.name}'s site",
-  #     domain: account.full_domain,
-  #     locales: account.languages.map do |language|
-  #       Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
-  #     end.sort_by { |language| language.prefix == account.default_language_code ? 0 : 1 },
-  #     interpolator_context: {
-  #       account: account.slice(:name, :human_name, :email),
-  #       legacy_pages: MaglevLegacySiteImporter::PagesDrop.new(account),
-  #       legacy_app_style: MaglevLegacySiteImporter::StyleDrop.new(account),
-  #       legacy_global_config: MaglevLegacySiteImporter::ConfigDrop.new(account),
-  #       assets: ->(site) { MaglevLegacySiteImporter::Assets.new(account, site).upload! }
-  #     }
-  #   )
-
-  #   # 2. Copy the favicon
-  #   if account.app_style.app_favicon.attached?
-  #     config = account.global_config
-  #     config.favicon.attach account.app_style.app_favicon.blob
-  #     config.save!
-  #   end
-  # end
   def seed_account
     create_pages_and_fields
     create_manager
@@ -347,27 +317,41 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def create_published_products
-    if openai
-      Seed::OpenAi::CreateProductDependenciesService.call(
-        account: @account,
-        industry: final_industry,
-        context: final_context,
-        sync_stripe: should_sync_stripe?,
-        sync_paystack: should_sync_paystack?,
-        language_codes: all_language_codes,
-        with_lms_item:
-      )
+    if riseup_custom_account_provided?
+      add_tutorial_products
+    elsif openai
+      create_demo_products_with_openai
     else
-      Seed::CreateProductDependenciesService.call(
-        account_id: @account.id,
-        openai:,
-        context: final_context,
-        industry: final_industry,
-        sync_stripe: should_sync_stripe?,
-        sync_paystack: should_sync_paystack?,
-        language_codes: all_language_codes
-      )
+      create_products_with_seed
     end
+  end
+
+  def riseup_custom_account_provided?
+    rise_up_base_url != ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL')
+  end
+
+  def create_demo_products_with_openai
+    Seed::OpenAi::CreateProductDependenciesService.call(
+      account: @account,
+      industry: final_industry,
+      context: final_context,
+      sync_stripe: should_sync_stripe?,
+      sync_paystack: should_sync_paystack?,
+      language_codes: all_language_codes,
+      with_lms_item:
+    )
+  end
+
+  def create_products_with_seed
+    Seed::CreateProductDependenciesService.call(
+      account_id: @account.id,
+      openai:,
+      context: final_context,
+      industry: final_industry,
+      sync_stripe: should_sync_stripe?,
+      sync_paystack: should_sync_paystack?,
+      language_codes: all_language_codes
+    )
   end
 
   def should_sync_stripe?

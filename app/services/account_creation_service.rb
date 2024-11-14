@@ -259,8 +259,8 @@ class AccountCreationService < ApplicationService
   def default_catalog_translatable_params
     translatable_attributes = {}
     @account.available_languages_codes.map do |language_code|
-      translatable_attributes["title_#{language_code}"] = 'the default catalog'
-      translatable_attributes["subtitle_#{language_code}"] = 'the default catalog'
+      translatable_attributes["title_#{language_code}"] = 'Your brand new catalog is available'
+      translatable_attributes["subtitle_#{language_code}"] = 'Check out the cards to learn more on how to use it !'
     end
     translatable_attributes
   end
