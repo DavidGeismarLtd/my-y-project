@@ -125,12 +125,19 @@ class DemoAccountCreationService < AccountCreationService
   protected
 
   def create_account_dependencies
-    account_owner = AccountOwner.new(
-      email: account_owner_email,
-      account: @account,
-      password: 'password',
-      password_confirmation: 'password'
-    )
+    account_owner = if account_owner_email == 'davidgeismar@yunoo.io'
+                      AccountOwner.new(
+                        email: account_owner_email,
+                        account: @account,
+                        password: 'password',
+                        password_confirmation: 'password'
+                      )
+                    else
+                      AccountOwner.new(
+                        email: account_owner_email,
+                        account: @account
+                      )
+                    end
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id, demo_status: true)
     @account.create_global_config!(
@@ -185,6 +192,8 @@ class DemoAccountCreationService < AccountCreationService
     customize_styles if company_domain || logo_url
     @account.create_shop!
     @account.update(status: 'deployed')
+
+    @account.account_owner.invite! if account_owner_email != 'davidgeismar@yunoo.io'
     DemoAccountMailer.with(account: @account).new_demo_account_created.deliver_later
     # insert into_file
     insert_host(subdomain) if Rails.env.development?
