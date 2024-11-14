@@ -4,7 +4,11 @@
     <%= render 'devise/mailer/invitation_instructions/customer'%>
   <!-- checking if resource is the creator of the account -->
 <% elsif @resource.account_owner? %>
-  <%= render 'devise/mailer/invitation_instructions/account_owner'%>
+  <% if @resource.account.demo_status %>
+    <%= render 'devise/mailer/invitation_instructions/account_owner_demo'%>
+  <% else %>
+    <%= render 'devise/mailer/invitation_instructions/account_owner'%>
+  <% end %>
   <!-- resource is an invited admin -->
 <% elsif @resource.manager? %>
   <%= render 'devise/mailer/invitation_instructions/manager'%>

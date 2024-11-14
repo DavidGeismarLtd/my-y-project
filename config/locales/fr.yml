@@ -1500,6 +1500,35 @@ fr:
             <li>d'inscrire vos collaborateurs à des formations</li>
           </ul>
           <p>Pour finaliser cette invitation, merci d'%{accept_invitation_link}.</p>"
+      account_owner_demo:
+        congrats_html: |
+          <p>Nous sommes ravis de vous avoir parmi nous. Pour bien démarrer, suivez ces étapes clés :</p>
+          
+          <h3>Étape 1 : Confirmation de Compte et Configuration du Mot de Passe</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirmez Votre Compte</strong></p>
+                  <p>Pour commencer, <a href='%{accept_invitation_url}'>confirmez votre compte</a>. C’est la première étape essentielle pour accéder à nos services.</p>
+              </li>
+              <li>
+                  <p><strong>Créez Votre Mot de Passe Personnel</strong></p>
+                  <p>Après confirmation, créez un mot de passe sécurisé pour protéger votre accès.</p>
+              </li>
+          </ol>
+          
+          <h3>Étape 2 : Visionnez la Vidéo d'Introduction</h3>
+          <p>Nous avons préparé une vidéo pour vous guider dans vos premiers pas avec Yunoo. Elle vous expliquera comment configurer efficacement votre boutique en ligne.</p>
+          <div>
+            <iframe width="640" height="400" src="https://www.loom.com/embed/f887bf88c1d44c6bad03aeca67691248?sid=a2672053-b630-4f53-b3ee-470aaffa44af" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+          <!-- Reste du contenu de l'étape 2 -->
+          <h3> Vous etes connecté à un compte Stripe de Test</h3>
+          <p> Pour tester l'achat de formation, vous pouvez utiliser la carte de test 4242424242424242</p>
+     
+          <!-- Reste du contenu de l'étape 2 -->
+
+          <p>Votre site de catalogue de formations est déjà en ligne et accessible à l'adresse suivante : <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Nous sommes impatients de vous accompagner dans le déploiement de votre catalogue de formations en ligne avec Yunoo.</p>
       account_owner:
         congrats_html: |
           <p>Nous sommes ravis de vous avoir parmi nous. Pour bien démarrer, suivez ces étapes clés :</p>
