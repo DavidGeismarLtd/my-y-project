@@ -111,7 +111,8 @@ class DemoAccountCreationService < AccountCreationService
       # end hack
       create_account
       @account.update(stripe_active: true)
-      @account.update(rise_up_session_mode: determine_rise_up_session_mode)
+      @account.update(rise_up_session_mode: determine_rise_up_session_mode,
+                      rise_up_session_groups_enabled: determine_rise_up_session_groups_enabled)
       create_account_dependencies
       add_enterprise_features if enterprise_features
     end
@@ -124,6 +125,14 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   protected
+
+  def determine_rise_up_session_groups_enabled
+    if riseup_custom_account_provided?
+      false
+    else
+      true
+    end
+  end
 
   def determine_rise_up_session_mode
     if riseup_custom_account_provided?
