@@ -84,7 +84,7 @@ class AccountsController < ApplicationController
                     lms_type: params['lms_type'] || 'three_sixty_learning',
                     with_maglev: params['with_maglev'] || false,
                     enterprise_features: params['enterprise_features'] || false,
-                    with_stripe_sync: params['with_stripe_sync'] || true,
+                    with_payment_processor_sync: params['with_payment_processor_sync'] || true,
                     company_domain:,
                     logo_url: params['logo_url'] || nil,
                     openai: params['openai'] || true,

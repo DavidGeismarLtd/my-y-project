@@ -175,8 +175,20 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["smartch","davidgeismar@yunoo.io","false","en","","EUR","","three_sixty_learning","true","true","smartch.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["getbridge","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","true","getbridge.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["ifpass-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","ifpass.fr","nil","true","nil","nil"\] --app yunoo-b2c-prod
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["electrolux","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","true","electrolux.co.uk","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","en","EUR","","rise_up","true","true","post.lu","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["fred","frederic.hebert@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","47fbc6a58cd523a0669a51c3e8bf61e6","859398200976b1836ac2c5f7f97803d1","https://cpo-internal.riseup.ai/","nil"\] --app yunoo-b2c-prod
+    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["homeric","homeric.desarthe@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","e211000e95573e1f691eacc0c306464a","9fc1d28e4ab33059a69c57a90fc21874","https://homeric-de-sarthe.riseup.ai/","9dfa462a85f7093dd6ef4a4cd07643ea00b428515413b7876f8e744290478df8"\] --app yunoo-b2c-prod
+    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["ando","ando.andriano@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","26f54df1120fa4637352067fada3d92b","e16675c8934b7659f0368b8f82310f46","https://ando.riseup.ai/","a5947c5588e605ca48296b74a0a006e89e9a5c7f1f6355b5f5659069f727a859"\] --app yunoo-b2c-prod
+    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["lorenzo","lorenzo@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","1257443a1cdd71740c19389f2368e4ce","c4a6c8f11273b563a6a2f9253864826b","https://lorenzo.riseup.ai/","N31n7gjIXySNUSkYwK7Dk5Lx4PWYLDHKcvhaFrll6hBJfSXfEhZpVwila3YpcXbg"\] --app yunoo-b2c-prod
+    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["cindy","cindy@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","05d09601740ac9d3067822b0c343d12b","f5c083ef85b7d9ad0b302d074db93cff","https://cindy.riseup.ai/","5c4d1e34c722c98b0ab18a38a45667c7354d3c4558f7e8052c1112ddb650e1c4"\] --app yunoo-b2c-prod
+    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["apinto","a.pinto@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","6620e646f6b225e71db7c5ae7a0500c2","ebe29c03863e430e05e0c5496e04bee9","https://apinto.riseup.ai/","314af256e5a5cd797152aba75dea41bf7c52327c235897972db8f65cb033521f"\] --app yunoo-b2c-prod
+    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["thibaud","thibaud@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","9f329b6bb9a93d458a070ba3b9d2ab31","b4b0a874d3cf183970637218d64cffd2","https://thibaud-demo.riseup.ai/","8THbUUY7aq7dFJqEkI3BGVDKLQ52slPs8qSRPYvCQF1o7akco96QawWKLpU0oiMK"\] --app yunoo-b2c-prod
+      
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","en","EUR","","rise_up","true","stripe","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
+
+
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
+   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
           extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry riseup_public_api_key riseup_private_api_key riseup_base_url riseup_sso_secret] => [:environment] do |_task, args|
@@ -206,7 +218,7 @@ namespace :accounts do
       with_payment_processor_sync: args[:with_payment_processor_sync] == 'true',
       rise_up_public_api_key: args[:riseup_public_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY') : args[:riseup_public_api_key],
       rise_up_private_api_key: args[:riseup_private_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY') : args[:riseup_private_api_key],
-      rise_up_base_url: args[:riseup_base_url] == 'nil' ? ENV.fetch('DEMO_RISE_UP_BASE_URL') : args[:riseup_base_url],
+      rise_up_base_url: args[:riseup_base_url] == 'nil' ? ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL') : args[:riseup_base_url],
       rise_up_sso_secret: args[:riseup_sso_secret] == 'nil' ? ENV.fetch('DEMO_RISE_UP_SSO_SECRET') : args[:riseup_sso_secret],
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
