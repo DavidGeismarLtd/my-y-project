@@ -26,7 +26,11 @@ module LearningManagementSystems
       private
 
       def session_method
-        "rise_up_#{account.rise_up_session_mode.pluralize}"
+        if account.rise_up_session_mode.pluralize == 'sessions'
+          'sessions'
+        elsif account.rise_up_session_mode.pluralize == 'session_groups'
+          'rise_up_session_groups'
+        end
       end
     end
   end
