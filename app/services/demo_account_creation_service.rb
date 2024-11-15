@@ -111,6 +111,7 @@ class DemoAccountCreationService < AccountCreationService
       # end hack
       create_account
       @account.update(stripe_active: true)
+      @account.update(rise_up_session_mode: determine_rise_up_session_mode)
       create_account_dependencies
       add_enterprise_features if enterprise_features
     end
@@ -123,6 +124,14 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   protected
+
+  def determine_rise_up_session_mode
+    if riseup_custom_account_provided?
+      'session'
+    else
+      'session_group'
+    end
+  end
 
   def create_account_dependencies
     account_owner = if account_owner_email == 'davidgeismar@yunoo.io'
