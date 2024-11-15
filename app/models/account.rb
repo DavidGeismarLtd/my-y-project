@@ -78,10 +78,6 @@ class Account < ApplicationRecord
     session_group: 'session_group',
     session: 'session'
   }, _prefix: :rise_up_session_mode
-  enum payment_processor: {
-    stripe: 'stripe',
-    paystack: 'paystack'
-  }, _prefix: :payment_processor
   enum lms_type: {
     yunoo: 'yunoo',
     no_lms: 'no_lms',
@@ -102,11 +98,10 @@ class Account < ApplicationRecord
     yunoo: 'yunoo',
     paystack: 'paystack'
   }, _prefix: :invoicing_service
-
-  enum stripe_checkout_ui_mode: {
-    hosted_page: 'hosted_page',
-    embedded: 'embedded'
-  }, _prefix: :stripe_checkout_ui_mode
+  enum payment_processor: {
+    stripe: 'stripe',
+    paystack: 'paystack'
+  }, _prefix: :payment_processor
 
   validates :lms_type, presence: true, inclusion: { in: lms_types.keys }, if: :active_or_lms_type?
 

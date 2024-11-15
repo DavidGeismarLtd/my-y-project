@@ -4,6 +4,7 @@ namespace :admin do
     resources :courses
     # resources :paths_steps
   end
+  resource :syncs, only: [:index]
   resources :stats, only: [:index]
   # design and configs
   resources :global_configs, except: [:create, :new, :destroy]

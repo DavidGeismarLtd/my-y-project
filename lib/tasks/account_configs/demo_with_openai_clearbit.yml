@@ -1,0 +1,9 @@
+# only need subdomain 
+account_owner_email: davidgeismar@yunoo.io
+default_language_code: fr
+default_currency_code: eur
+lms_type: rise_up
+enterprise_features: true
+payment_processor: stripe
+with_payment_processor_sync: true
+openai: true
