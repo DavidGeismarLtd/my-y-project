@@ -38,7 +38,7 @@ namespace :products do
   desc 'update learning_items'
   task update_learning_items: :environment do
     Product.find_each do |product|
-      product.skip_sync_stripe = true
+      product.skip_sync_payment_processor= true
       if product.learning_item_type
         product.learning_item_type = "ThreeSixtyLearning::#{product.learning_item_type}"
         product.save(validate: false)
@@ -72,7 +72,7 @@ namespace :products do
   desc 'migrate product sessions_selection_mode'
   task migrate_sessions_selection: :environment do
     Product.find_each do |product|
-      product.skip_sync_stripe = true
+      product.skip_sync_payment_processor= true
       if product.learning_item_type == 'Program' && product.learning_item
         product.sessions_selection_mode = if product.learning_item.session_subscription_mode == 'selectable'
           'display_sessions_with_future_end_date'
@@ -88,7 +88,7 @@ namespace :products do
     task switch_products_to_display_price_with_tax: :environment do
       Product.find_each do |product|
         product.display_price_kind = 'price_with_tax'
-        product.skip_sync_stripe = true
+        product.skip_sync_payment_processor= true
         product.save(validate: false)
       end
     end
@@ -109,7 +109,7 @@ namespace :products do
       publication_status = results.first["publication_status"]
       product.account.available_languages_codes.each do |locale|
         Mobility.with_locale locale do
-          product.skip_sync_stripe = true
+          product.skip_sync_payment_processor= true
           if product.account.available_languages_codes.count > 1
             # published && only_show_in_available_languages && current_locale included in available languages
             if product.only_show_in_available_languages
@@ -137,7 +137,7 @@ namespace :products do
   task migrate_payment_mode_to_live: :environment do
     Account.payment_mode_live.find_each do |account_live|
       account_live.products.each do |product|
-        product.skip_sync_stripe = true
+        product.skip_sync_payment_processor= true
         product.payment_mode = 'live'
         product.save(validate: false)
       end

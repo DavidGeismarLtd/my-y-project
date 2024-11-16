@@ -32,12 +32,12 @@
       </div>
     </div>
     <% if current_tenant.global_config.enable_search %>
-      <div class='hidden xl:flex items-center flex-grow max-w-lg duration-150 ease-in-out' id="search-products-desktop">
+      <div class='hidden xl:flex items-center flex-grow max-w-md duration-150 ease-in-out' id="search-products-desktop">
         <%= render 'shared/search_bar' %>
       </div>
     <% end %>
     <!-- only desktop -->
-    <div class="hidden lg:flex justify-around items-center">
+    <div class="hidden lg:flex  items-center">
       <% if current_user&.admin?%>
         <%= link_to(
             I18n.t('menu.admin_space'),
@@ -65,7 +65,7 @@
                 data: {
                   confirm: I18n.t("views.products.show.access_course.confirm_redirection")
                 },
-                class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
+                class: "block text-center uppercase rounded-lg shadow-lg tracking-wide btn-primary px-2 py-2 mx-4 font-semibold ",
                 target: '_blank'
             ) %>
           <% end %>

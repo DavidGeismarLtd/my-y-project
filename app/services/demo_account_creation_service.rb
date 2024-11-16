@@ -362,8 +362,7 @@ class DemoAccountCreationService < AccountCreationService
       account: @account,
       industry: final_industry,
       context: final_context,
-      sync_stripe: should_sync_stripe?,
-      sync_paystack: should_sync_paystack?,
+      sync_payment_processor: with_payment_processor_sync,
       language_codes: all_language_codes,
       with_lms_item:
     )
@@ -375,18 +374,9 @@ class DemoAccountCreationService < AccountCreationService
       openai:,
       context: final_context,
       industry: final_industry,
-      sync_stripe: should_sync_stripe?,
-      sync_paystack: should_sync_paystack?,
+      sync_payment_processor: with_payment_processor_sync,
       language_codes: all_language_codes
     )
-  end
-
-  def should_sync_stripe?
-    payment_processor == 'stripe' && with_payment_processor_sync
-  end
-
-  def should_sync_paystack?
-    payment_processor == 'paystack' && with_payment_processor_sync
   end
 
   def sync_with_lms

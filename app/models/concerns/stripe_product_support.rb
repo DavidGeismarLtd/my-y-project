@@ -1,7 +1,7 @@
 module StripeProductSupport
   extend ActiveSupport::Concern
   included do
-    attr_accessor :skip_sync_stripe
+    attr_accessor :skip_sync_payment_processor
 
     validate :online_payment_allowed_only_if_stripe_active
     after_save :sync_stripe_product_price, if: :should_sync_stripe_product?
@@ -25,7 +25,7 @@ module StripeProductSupport
   end
 
   def should_sync_stripe_product?
-    return false if skip_sync_stripe
+    return false if skip_sync_payment_processor
 
     return false unless account.payment_processor_stripe? && account.stripe_active
 

@@ -2,20 +2,20 @@
 #   account: Account.last,
 #   industry: "automobile",
 #   context: "Automobile moderne, connecté, recyclable, électrique",
-#   sync_stripe: false
+#   sync_payment_processor: false
 # )
 module Seed
   module OpenAi
     class CreateProductsService < ApplicationService
-      attr_accessor :account, :industry, :context, :sync_stripe, :language_codes, :with_lms_item
+      attr_accessor :account, :industry, :context, :sync_payment_processor, :language_codes, :with_lms_item
 
       MAX_RETRIES = 3 # Maximum number of recursive calls allowed
 
-      def initialize(account:, industry:, context:, sync_stripe:, language_codes:, with_lms_item: false)
+      def initialize(account:, industry:, context:, sync_payment_processor:, language_codes:, with_lms_item: false)
         self.account = account
         self.industry = industry
         self.context = context
-        self.sync_stripe = sync_stripe
+        self.sync_payment_processor = sync_payment_processor
         self.language_codes = language_codes
         self.with_lms_item = with_lms_item
       end
@@ -29,7 +29,7 @@ module Seed
             openai: true,
             context:,
             industry:,
-            sync_stripe:,
+            sync_payment_processor:,
             product_title:,
             language_codes:,
             with_lms_item:
