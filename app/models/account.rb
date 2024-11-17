@@ -29,6 +29,7 @@
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
+#  stripe_account_type                                :string           default("connected")
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb

@@ -1,0 +1,2 @@
+class SyncsPolicy < AdministrationPolicy
+end

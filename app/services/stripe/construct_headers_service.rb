@@ -14,7 +14,7 @@ module Stripe
     def call
       {
         stripe_account: account.stripe_account['id'],
-        api_key: ENV.fetch(stripe_platform_secret_key)
+        api_key: stripe_secret_key
       }
     end
 
