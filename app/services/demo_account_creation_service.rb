@@ -14,9 +14,8 @@ class DemoAccountCreationService < AccountCreationService
   include Rails.application.routes.url_helpers
   def initialize(
     subdomain:,
-    account_owner_email:,
-    default_language_code:,
-    default_currency_code:, lms_type:, enterprise_features:, payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
+    default_currency_code:, enterprise_features: true, lms_type: 'rise_up', account_owner_email: 'davidgeismar@yunoo.io',
+    default_language_code: 'fr', payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
     extra_currency_codes: [],
     logo_url: nil,
     with_stripe_account: true,
@@ -111,6 +110,8 @@ class DemoAccountCreationService < AccountCreationService
       # end hack
       create_account
       @account.update(stripe_active: true)
+      @account.update(rise_up_session_mode: determine_rise_up_session_mode,
+                      rise_up_session_groups_enabled: determine_rise_up_session_groups_enabled)
       create_account_dependencies
       add_enterprise_features if enterprise_features
     end
@@ -123,6 +124,22 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   protected
+
+  def determine_rise_up_session_groups_enabled
+    if riseup_custom_account_provided?
+      false
+    else
+      true
+    end
+  end
+
+  def determine_rise_up_session_mode
+    if riseup_custom_account_provided?
+      'session'
+    else
+      'session_group'
+    end
+  end
 
   def create_account_dependencies
     account_owner = if account_owner_email == 'davidgeismar@yunoo.io'
@@ -344,8 +361,7 @@ class DemoAccountCreationService < AccountCreationService
       account: @account,
       industry: final_industry,
       context: final_context,
-      sync_stripe: should_sync_stripe?,
-      sync_paystack: should_sync_paystack?,
+      sync_payment_processor: with_payment_processor_sync,
       language_codes: all_language_codes,
       with_lms_item:
     )
@@ -357,18 +373,9 @@ class DemoAccountCreationService < AccountCreationService
       openai:,
       context: final_context,
       industry: final_industry,
-      sync_stripe: should_sync_stripe?,
-      sync_paystack: should_sync_paystack?,
+      sync_payment_processor: with_payment_processor_sync,
       language_codes: all_language_codes
     )
-  end
-
-  def should_sync_stripe?
-    payment_processor == 'stripe' && with_payment_processor_sync
-  end
-
-  def should_sync_paystack?
-    payment_processor == 'paystack' && with_payment_processor_sync
   end
 
   def sync_with_lms

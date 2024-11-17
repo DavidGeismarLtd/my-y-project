@@ -273,12 +273,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     slug
-    yunoo_title
     publication_status
-    learning_item
     acquisition_mode
-    allow_online_payment
-    payment_mode
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

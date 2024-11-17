@@ -105,6 +105,7 @@ class Product < ApplicationRecord
   monetize :default_price_without_tax_cents, allow_nil: true
   validates :price_recurring_interval, presence: true, if: :subscription_pricing?
   validate :at_least_one_tier, if: :tiered_pricing?
+  validate :not_allow_online_payment_and_allow_registration_request
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
@@ -493,6 +494,12 @@ class Product < ApplicationRecord
   end
 
   private
+
+  def not_allow_online_payment_and_allow_registration_request
+    return unless allow_online_payment && allow_registration_request
+
+    errors.add(:allow_online_payment, :conflict_with_registration_request)
+  end
 
   def reset_cache
     retry_count = 0

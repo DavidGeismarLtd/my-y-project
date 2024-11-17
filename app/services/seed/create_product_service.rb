@@ -1,21 +1,14 @@
-# Seed::CreateProductService.call(
-#   product_data: Seed::FetchProductDataService.call(lms_type: 'rise_up', product_index: 0),
-#   account_id: 80,
-#   language_codes: ['en'],
-#   sync_paystack: true,
-# )
 module Seed
   class CreateProductService < ApplicationService
-    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :sync_paystack, :context, :industry, :product_title,
+    attr_accessor :product_data, :account_id, :openai, :sync_payment_processor, :context, :industry, :product_title,
                   :language_codes, :with_lms_item
 
-    def initialize(product_data:, account_id:, language_codes:, openai: false, industry: nil, sync_paystack: false, sync_stripe: false, context: nil,
+    def initialize(product_data:, account_id:, language_codes:, openai: false, industry: nil, sync_payment_processor: false, context: nil,
                    product_title: nil, with_lms_item: false)
       self.product_data = product_data
       self.account_id = account_id
       self.openai = openai
-      self.sync_stripe = sync_stripe
-      self.sync_paystack = sync_paystack
+      self.sync_payment_processor = sync_payment_processor
       self.context = context
       self.industry = industry
       self.product_title = product_title
@@ -30,7 +23,7 @@ module Seed
       Rails.logger.info("Product data: #{product_data}")
       Rails.logger.info("Account id: #{account_id}")
       Rails.logger.info("Openai: #{openai}")
-      Rails.logger.info("Sync stripe: #{sync_stripe}")
+      Rails.logger.info("Sync Payment processor: #{sync_payment_processor}")
       Rails.logger.info("Context: #{context}")
       Rails.logger.info("Industry: #{industry}")
       Rails.logger.info("Product title: #{product_title}")
@@ -63,9 +56,9 @@ module Seed
       # log product_data after all operations
       Rails.logger.info("Product data after all operations: #{product_data}")
       product = Product.new(product_data)
-      product.skip_sync_stripe = !sync_stripe
+      product.skip_sync_payment_processor = !sync_payment_processor
 
-      if sync_stripe || sync_paystack
+      if sync_payment_processor
         product.paystack_test_product_id = nil
         product.paystack_live_product_id = nil
         product.stripe_test_price_id = nil
@@ -312,7 +305,7 @@ module Seed
         main_video_en: main_youtube_video_embed_url_en
       }
 
-      if sync_stripe
+      if sync_payment_processor
         if language_codes.include?(:en)
           stripe_product_description = results[:short_description_en]
           stripe_product_name = results[:yunoo_title_en]

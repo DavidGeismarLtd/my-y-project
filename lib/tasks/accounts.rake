@@ -187,6 +187,12 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["dorine","dorine.ragoub@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","acff674fb4ffdfed38cb0660206858ab","5a048fc0a67ffd33a3ea87908fca05f4","https://dorine.riseup.ai/","kQV7jibWjlfGUCxhj02hC5Ce5JssftrfnJ0Sv5wgdozK2FXHT4spwTfRRGKiHdcc"\] --app yunoo-b2c-prod
 
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["david-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
+      
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","en","EUR","","rise_up","true","stripe","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
+
+
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
+   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
 
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
@@ -217,11 +223,18 @@ namespace :accounts do
       with_payment_processor_sync: args[:with_payment_processor_sync] == 'true',
       rise_up_public_api_key: args[:riseup_public_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY') : args[:riseup_public_api_key],
       rise_up_private_api_key: args[:riseup_private_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY') : args[:riseup_private_api_key],
-      rise_up_base_url: args[:riseup_base_url] == 'nil' ? ENV.fetch('DEMO_RISE_UP_BASE_URL') : args[:riseup_base_url],
+      rise_up_base_url: args[:riseup_base_url] == 'nil' ? ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL') : args[:riseup_base_url],
       rise_up_sso_secret: args[:riseup_sso_secret] == 'nil' ? ENV.fetch('DEMO_RISE_UP_SSO_SECRET') : args[:riseup_sso_secret],
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
       industry: args[:industry] == 'nil' ? nil : args[:industry]
+    )
+  end
+
+  task :create_demo_account_with_defaults_with_clearbit, %i[subdomain company_domain] => [:environment] do |_task, args|
+    DemoAccountCreationService.call(
+      subdomain: args[:subdomain],
+      company_domain: args[:company_domain],
     )
   end
 

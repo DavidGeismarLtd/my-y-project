@@ -27,8 +27,7 @@ module Stripe
           current_period_start: Time.at(checkout_session['subscription']['current_period_start']),
           current_period_end: Time.at(checkout_session['subscription']['current_period_end']),
           status: checkout_session['subscription']['status'],
-          start_date: Time.at(checkout_session['subscription']['start_date']),
-          payment_transaction:
+          start_date: Time.at(checkout_session['subscription']['start_date'])
         )
       end
     end

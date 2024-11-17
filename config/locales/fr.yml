@@ -173,6 +173,7 @@ fr:
     unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
       blank_in_locale: "ne peut pas être vide"
+      conflict_with_registration_request: "Ne peut pas être actié si 'Autoriser les demandes d'inscription par formulaire' est activé"
       not_saved: Nous n'avons pas pu enregistrer votre compte 
   stripe_account_created:
     success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
@@ -961,7 +962,7 @@ fr:
       payment_link: Lien de paiement
       show_price_details: Afficher les détails de prix
       allow_online_payment: Autoriser le paiement en ligne
-      allow_registration_request: Autoriser les demandes d'inscription
+      allow_registration_request: Autoriser les demandes d'inscription par formulaire
       quote_request: Autoriser les Demandes de devis
       redirect_to_contact_form_for_registration: Rediriger vers le formulaire de contact pour les inscriptions
       price_cents_currencies: Prix dans les devises alternatives

@@ -2,8 +2,6 @@
 module PaystackProductSupport
   extend ActiveSupport::Concern
   included do
-    attr_accessor :skip_sync_paystack
-
     # validate :online_payment_allowed_only_if_paystack_active
     after_save :sync_paystack_product, if: :should_sync_paystack_product?
     validates :paystack_product_description, length: { minimum: 5, maximum: 250 }, allow_blank: false,
@@ -27,7 +25,7 @@ module PaystackProductSupport
   end
 
   def should_sync_paystack_product?
-    return false if skip_sync_paystack
+    return false if skip_sync_payment_processor
 
     return false unless account.payment_processor_paystack? && account.paystack_active
 

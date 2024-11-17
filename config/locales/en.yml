@@ -179,6 +179,7 @@ en:
     missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
     messages:
       blank_in_locale: "can't be blank"
+      conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
       not_saved: We were unable to register your account
   stripe_account_created:
     success: Your stripe account was successfully connected to Yunoo !
@@ -831,7 +832,7 @@ en:
       invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment
-      allow_registration_request: Allow registration request
+      allow_registration_request: Allow registration request through form
       quote_request: Allow quote request
       redirect_to_contact_form_for_registration: Redirect to contact form for registration
       price_cents_currencies: Price in alternate currencies

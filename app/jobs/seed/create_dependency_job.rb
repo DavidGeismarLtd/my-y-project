@@ -13,16 +13,15 @@ module Seed
         openai = job.arguments.second[:openai]
         context = job.arguments.second[:context]
         industry = job.arguments.second[:industry]
-        sync_stripe = job.arguments.second[:sync_stripe]
-        sync_paystack = job.arguments.second[:sync_paystack]
+        sync_payment_processor = job.arguments.second[:sync_payment_processor]
         language_codes = job.arguments.second[:language_codes]
         data_folder = job.arguments.second[:data_folder]
-        CreateProductsJob.perform_later(account_id:, openai:, sync_stripe:, sync_paystack:, context:, industry:, language_codes:,
+        CreateProductsJob.perform_later(account_id:, openai:, sync_payment_processor:, context:, industry:, language_codes:,
                                         data_folder:)
       end
     end
 
-    def perform(dependency, data:, account_id:, openai:, context:, industry:, sync_stripe:, sync_paystack:, language_codes:,
+    def perform(dependency, data:, account_id:, openai:, context:, industry:, sync_payment_processor:, language_codes:,
                 with_lms_item: nil, data_folder: 'demo_data')
       "Seed::Create#{dependency.to_s.classify}Service".constantize.call(
         data:,
@@ -30,8 +29,7 @@ module Seed
         openai:,
         context:,
         industry:,
-        sync_stripe:,
-        sync_paystack:,
+        sync_payment_processor:,
         language_codes:,
         data_folder:
       )
