@@ -5,6 +5,7 @@
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE), not null
 #  blocked                                            :boolean          default(FALSE), not null
+#  catalog_mode                                       :string           default("single")
 #  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE), not null
 #  domain                                             :string           default("lvh.me")

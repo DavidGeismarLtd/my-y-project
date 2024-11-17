@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_17_114146) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_17_135801) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -69,6 +69,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_17_114146) do
     t.string "stripe_checkout_ui_mode", default: "hosted_page"
     t.string "stripe_account_type", default: "connected"
     t.string "lms_sync_status", default: "never_synced"
+    t.string "catalog_mode", default: "single"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true

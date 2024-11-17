@@ -7,6 +7,7 @@
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE), not null
 #  blocked                                            :boolean          default(FALSE), not null
+#  catalog_mode                                       :string           default("single")
 #  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE), not null
 #  domain                                             :string           default("lvh.me")
@@ -71,6 +72,10 @@ class Account < ApplicationRecord
   validates :name, presence: true, uniqueness: true, if: :active_or_name?
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
 
+  enum catalog_mode: {
+    single: 'single',
+    multi: 'multi'
+  }, _prefix: :catalog_mode
   enum yunoo_subscription_model: {
     tokens: 'tokens',
     subscription: 'subscription'

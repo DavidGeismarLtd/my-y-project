@@ -258,7 +258,9 @@ class ProductDashboard < Administrate::BaseDashboard
     invoice_request: Field::Boolean,
     duration_in_minutes: Field::Number,
     ranking_percentage: Field::Number,
-    catalogs: Field::HasMany,
+    catalogs: Field::HasMany.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+    ),
     # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime.with_options(export: false),
     updated_at: Field::DateTime.with_options(export: false)

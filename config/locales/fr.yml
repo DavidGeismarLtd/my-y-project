@@ -172,6 +172,7 @@ fr:
     missing_sessions_selection_mode: "Veuillez sélectionner une valeur pour mode de sélection des sessions"
     unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
+      blank_in_locale: "ne peut pas être vide"
       not_saved: Nous n'avons pas pu enregistrer votre compte 
   stripe_account_created:
     success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
@@ -189,6 +190,8 @@ fr:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
+    syncs:
+      last_lms_sync_date: Dernière synchronisation LMS
     field_hints:
       product:
         main_video: "Une vidéo youtube ou viméo qui sera affiché en haut de la page produit - récupérer l'url dans youtube -> partager -> intégrer (seulement url)"

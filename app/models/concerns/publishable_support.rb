@@ -4,6 +4,7 @@ module PublishableSupport
   PUBLICATION_STATUS_ORDER = %i[published draft]
   included do
     before_save :update_is_published
+    before_save :verify_single_catalog_publication
     scope :published_in_any_locale, -> { where(is_published: true) }
     # find all products that are published in locale AND locale
     scope :published_in_all_given_locales, lambda { |locales|
@@ -36,6 +37,13 @@ module PublishableSupport
   end
 
   private
+
+  def verify_single_catalog_publication
+    binding.pry
+    return unless account.catalog_mode_single?
+
+    self.catalogs = Catalog.where(account:, is_default: true)
+  end
 
   def boolean?(value)
     value.is_a?(TrueClass) || value.is_a?(FalseClass)

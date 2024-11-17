@@ -16,7 +16,7 @@ class PresenceInLocaleValidator < ActiveModel::EachValidator
     iterable.each do |locale, published|
       next unless published && record.send("#{attribute}_#{locale}").blank?
 
-      record.errors.add(attribute, :blank, message: "can't be blank in #{locale} locale")
+      record.errors.add(attribute, :blank, message: I18n.t('errors.messages.blank_in_locale'))
     end
   end
 end

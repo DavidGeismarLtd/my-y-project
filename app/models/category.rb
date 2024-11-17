@@ -52,7 +52,7 @@ class Category < ApplicationRecord
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
 
-  validates :name, presence_in_all_locales: true, length: { maximum: 40 }
+  # validates :name, length: { maximum: 40 }
   # validates :description, presence_in_all_locales: true,  length_in_all_locales: { maximum: 170 }
   validates :slug, uniqueness: { scope: :account_id }
 
