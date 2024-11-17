@@ -41,6 +41,7 @@ module Admin
 
     def admin_resource_icons(resource)
       resources = {
+        syncs: 'fa fa-sync',
         stats: 'fa fa-bar-chart',
         global_configs: 'fa fa-cogs',
         products: 'fa fa-shopping-cart',

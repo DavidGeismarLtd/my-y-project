@@ -15,6 +15,7 @@
 #  human_name                                         :string
 #  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
+#  lms_sync_status                                    :string           default("never_synced")
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
@@ -74,6 +75,13 @@ class Account < ApplicationRecord
     tokens: 'tokens',
     subscription: 'subscription'
   }
+
+  enum lms_sync_status: {
+    never_synced: 'never_synced',
+    completed: 'completed',
+    in_progress: 'in_progress',
+    failed: 'failed'
+  }, _prefix: :lms_sync_status
 
   enum rise_up_session_mode: {
     session_group: 'session_group',

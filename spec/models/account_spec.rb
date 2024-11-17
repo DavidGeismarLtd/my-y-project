@@ -13,6 +13,7 @@
 #  human_name                                         :string
 #  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
+#  lms_sync_status                                    :string           default("never_synced")
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string

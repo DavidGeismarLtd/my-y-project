@@ -41,7 +41,17 @@ module LearningManagementSystems
           # end
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
-        account.update(last_lms_sync_date:)
+        account.update(last_lms_sync_date:, lms_sync_status: 'completed')
+        broadcast_successful_sync
+      end
+
+      def broadcast_successful_sync
+        Turbo::StreamsChannel.broadcast_replace_to(
+          "account_#{account.id}",
+          target: "lms_sync_status_#{account.id}",
+          partial: 'admin/syncs/lms_sync_status',
+          locals: { account: }
+        )
       end
 
       class RiseUpSynchronizer

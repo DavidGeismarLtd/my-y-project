@@ -17,6 +17,7 @@ module LearningManagementSystems
           Synchronizer.new(account, resource).synchronize!
           puts "----------------------------------finished sync \#{resource}-------------------------------------------------------"
         end
+        account.update(lms_sync_status: 'completed', last_lms_sync_date: Time.now)
       end
 
       class Synchronizer

@@ -33,6 +33,7 @@
     "stimulus-validation": "^1.0.1-beta.3",
     "swiper": "^6.1.1",
     "tailwindcss-stimulus-components": "^3.0.4",
+    "toastr": "^2.1.4",
     "trix": "^1.2.0",
     "validate": "^5.2.0",
     "validate.js": "^0.13.1",

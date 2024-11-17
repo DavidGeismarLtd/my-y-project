@@ -1,19 +1,11 @@
+<%= turbo_stream_from "account_#{current_tenant.id}" %>
 
 <div class="px-10 max-w-[1400px] w-full mt-5">
   <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
     <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.syncs.lms.last_sync", lms_type: current_tenant.lms_type) %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @current_tenant.last_lms_sync_date %></dd>
-        <% if should_display_sync_lms_button? %>
-          <%= link_to(
-              t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
-              admin_import_from_lms_path,
-              method: :post,
-              class: "button  mb-1",
-              style: lms_styles(current_tenant.lms_type)
-            )
-          %>
-        <% end %>
+      <%= turbo_frame_tag "lms_sync_status_#{current_tenant.id}" do %>
+        <%= render "sync_status", account: current_tenant %>
+      <% end %>
     </div>
   </dl>
 </div>
