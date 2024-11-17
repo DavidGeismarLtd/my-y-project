@@ -14,9 +14,8 @@ class DemoAccountCreationService < AccountCreationService
   include Rails.application.routes.url_helpers
   def initialize(
     subdomain:,
-    account_owner_email:,
-    default_language_code:,
-    default_currency_code:, lms_type:, enterprise_features:, payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
+    default_currency_code:, enterprise_features: true, lms_type: 'rise_up', account_owner_email: 'davidgeismar@yunoo.io',
+    default_language_code: 'fr', payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
     extra_currency_codes: [],
     logo_url: nil,
     with_stripe_account: true,

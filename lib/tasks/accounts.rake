@@ -226,6 +226,13 @@ namespace :accounts do
     )
   end
 
+  task :create_demo_account_with_defaults_with_clearbit, %i[subdomain company_domain] => [:environment] do |_task, args|
+    DemoAccountCreationService.call(
+      subdomain: args[:subdomain],
+      company_domain: args[:company_domain],
+    )
+  end
+
   task cleanup: [:environment] do
     # Find all the accounts older than yesterday, that are not status deployed or created
     # Destroy them
