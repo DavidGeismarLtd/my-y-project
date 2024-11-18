@@ -439,7 +439,6 @@ class ProductDashboard < Administrate::BaseDashboard
       paystack_product_description
     ],
     publication_configuration: %i[
-      order
       publication_status
       catalogs
     ]
