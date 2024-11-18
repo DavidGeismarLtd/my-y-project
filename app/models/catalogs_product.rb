@@ -9,9 +9,10 @@
 #
 # Indexes
 #
-#  index_catalogs_products_on_account_id  (account_id)
-#  index_catalogs_products_on_catalog_id  (catalog_id)
-#  index_catalogs_products_on_product_id  (product_id)
+#  index_catalogs_products_on_account_id           (account_id)
+#  index_catalogs_products_on_catalog_and_product  (catalog_id,product_id) UNIQUE
+#  index_catalogs_products_on_catalog_id           (catalog_id)
+#  index_catalogs_products_on_product_id           (product_id)
 #
 class CatalogsProduct < ActiveRecord::Base
   include Tenantable
@@ -20,6 +21,8 @@ class CatalogsProduct < ActiveRecord::Base
 
   before_destroy :reset_cache
   after_save :reset_cache
+
+  validates :product_id, uniqueness: { scope: :catalog_id, message: 'should be unique within the same catalog' }
 
   def reset_cache
     catalog_id = catalog.id
