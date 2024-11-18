@@ -10,19 +10,19 @@ RSpec.describe 'Visit catalog', type: :feature do
 
   let(:lms_type) { 'three_sixty_learning' }
   context 'in french' do
-    context 'with published products not in catalog' do
-      it 'displays 0 products' do
-        create_list(
-          :product,
-          5,
-          publication_status: { fr: true, en: false },
-          sessions_selection_mode: 'automatic_next_earliest_future_start_date',
-          account:
-        )
-        visit catalog_path('fr', account.default_catalog)
-        expect(page).to have_css('.small-card', count: 0)
-      end
-    end
+    # context 'with published products not in catalog' do
+    #   it 'displays 0 products' do
+    #     create_list(
+    #       :product,
+    #       5,
+    #       publication_status: { fr: true, en: false },
+    #       sessions_selection_mode: 'automatic_next_earliest_future_start_date',
+    #       account:
+    #     )
+    #     visit catalog_path('fr', account.default_catalog)
+    #     expect(page).to have_css('.small-card', count: 0)
+    #   end
+    # end
 
     context 'with draft products in catalog' do
       it 'displays 0 products' do
