@@ -44,11 +44,11 @@ FactoryBot.define do
       end
     end
 
-    after(:create) do |product, evaluator|
-      evaluator.catalogs.each do |catalog|
-        product.catalogs << catalog
-      end
-    end
+    # after(:create) do |product, evaluator|
+    #   evaluator.catalogs.each do |catalog|
+    #     product.catalogs << catalog
+    #   end
+    # end
 
     after(:build) do |product, _evaluator|
       product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|

@@ -1,7 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe Stripe::ConstructHeadersService do
-  let(:account) { double('Account', stripe_account: { 'id' => 'acc_123' }, stripe_platform_test_secret_key?: false) }
+  let(:account) do
+    double('Account', stripe_account: { 'id' => 'acc_123' }, stripe_platform_test_secret_key?: false,
+                      stripe_account_kind_connected?: true)
+  end
   let(:checkout_session) { { 'id' => 'cs_123' } }
   let(:service) { described_class.new(account:, checkout_session:, requested_mode: 'test') }
 
@@ -41,8 +44,8 @@ RSpec.describe Stripe::ConstructHeadersService do
     end
   end
 
-  describe '#stripe_platform_secret_key' do
-    subject { service.send(:stripe_platform_secret_key) }
+  describe '#stripe_platform_secret_key_env_var' do
+    subject { service.send(:stripe_platform_secret_key_env_var) }
 
     it 'returns correct platform stripe secret key' do
       expect(subject).to eq('STRIPE_PLATFORM_TEST_SECRET_KEY')

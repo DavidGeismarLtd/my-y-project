@@ -10,7 +10,13 @@ module Lms
     end
 
     def synchronise_remote_resources!
-      LmsType.namespace_for(lms_type)::SyncService.call(account: self)
+      update(lms_sync_status: 'in_progress')
+      begin
+        LmsType.namespace_for(lms_type)::SyncService.call(account: self)
+      rescue StandardError => e
+        update(lms_sync_status: 'failed')
+        raise e
+      end
     end
   end
 end

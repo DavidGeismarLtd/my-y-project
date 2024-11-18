@@ -40,6 +40,8 @@
     <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
       <% next if %w(global_configs stats).include?(resource) %>
       <% next if resource == "app_styles" && @current_account.maglev_site %>
+      <% if resource == "catalogs" && current_tenant.catalog_mode_single? %>
+      <% end %>
       <% if accessible_action?(model_from_resource(resource), :index) || accessible_action?(model_from_resource(resource), :new) %>
         
         <!-- Sidebar Link with collapsible toggle -->
@@ -58,7 +60,13 @@
           <!-- Collapsible Menu with smooth animation and custom padding -->
           <div class="children-wrapper max-h-0 overflow-hidden transition-max-height duration-300 ease-in-out admin-accent-bg-primary" data-collapse-target="menu">
             <ul class="space-y-2 menu-item-children">
-              <% if accessible_action?(resource.singularize.to_sym, :index) %>
+              <% if resource == 'catalogs'%>
+                <li class="menu-item">
+                  <%= link_to(edit_admin_catalog_path(Catalog.where(is_default: true).first), class: "block hover:text-white py-2 px-4 text-white rounded", title: "Voir") do %>
+                    <%= t("administrate.rise_up.actions.view_resource") %>
+                  <% end %>
+                </li>
+              <% elsif accessible_action?(resource.singularize.to_sym, :index) %>
                 
                 <li class="menu-item">
                   <% route = resource == "app_styles" ? edit_admin_app_style_path(AppStyle.first) : resource_index_route(resource) %>

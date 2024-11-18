@@ -5,6 +5,7 @@
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE), not null
 #  blocked                                            :boolean          default(FALSE), not null
+#  catalog_mode                                       :string           default("single")
 #  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE), not null
 #  domain                                             :string           default("lvh.me")
@@ -13,6 +14,7 @@
 #  human_name                                         :string
 #  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
+#  lms_sync_status                                    :string           default("never_synced")
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
@@ -26,7 +28,9 @@
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
+#  stripe_account_kind                                :string           default("connected")
 #  stripe_account_mode                                :string           default("live")
+#  stripe_account_type                                :string           default("connected")
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb

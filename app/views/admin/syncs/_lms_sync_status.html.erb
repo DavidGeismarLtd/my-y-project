@@ -1,0 +1,18 @@
+<dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.syncs.last_lms_sync_date", lms_type: account.lms_type) %></dt>
+<dd class="mt-1 text-lg tracking-tight text-gray-900 my-2">  <%= account.last_lms_sync_date.strftime("%B %d, %Y at %I:%M %p") if account.last_lms_sync_date.present? %></dd>
+<% if should_display_sync_lms_button?(account) %>
+  <% case account.lms_sync_status%>
+  <% when 'completed', 'never_synced', 'failed' %>
+    <%= link_to(
+        t('admin.import_cta', lms_name: t("learning_management_systems.#{account.lms_type}")),
+        admin_import_from_lms_path,
+        method: :post,
+        class: "button  mb-1 p-2 text-sm rounded-lg text-white ",
+        style: lms_styles(account.lms_type)
+      )
+    %>
+  <% when 'in_progress' %>
+    <i class="fas fa-sync"></i>
+    <span class="text-sm text-gray-500">Sync in progress</span>
+  <% end %>
+<% end %>

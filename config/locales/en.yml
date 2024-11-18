@@ -178,6 +178,7 @@ en:
     invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
     missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
     messages:
+      blank_in_locale: "can't be blank"
       conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
       not_saved: We were unable to register your account
   stripe_account_created:
@@ -196,6 +197,8 @@ en:
     confirm: Are you sure ?
   user_not_authorized: You are not authorized to access this resource
   administrate:
+    syncs:
+      last_lms_sync_date: Last LMS synchronization
     field_hints:
       product:
         main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."

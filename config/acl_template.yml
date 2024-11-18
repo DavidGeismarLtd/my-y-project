@@ -211,3 +211,5 @@ organizations_user:
   destroy: true
 stat:
   index: true
+sync:
+  index: true

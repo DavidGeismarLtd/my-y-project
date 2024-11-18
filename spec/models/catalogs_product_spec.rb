@@ -9,9 +9,10 @@
 #
 # Indexes
 #
-#  index_catalogs_products_on_account_id  (account_id)
-#  index_catalogs_products_on_catalog_id  (catalog_id)
-#  index_catalogs_products_on_product_id  (product_id)
+#  index_catalogs_products_on_account_id           (account_id)
+#  index_catalogs_products_on_catalog_and_product  (catalog_id,product_id) UNIQUE
+#  index_catalogs_products_on_catalog_id           (catalog_id)
+#  index_catalogs_products_on_product_id           (product_id)
 #
 
 require 'rails_helper'

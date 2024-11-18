@@ -12,6 +12,10 @@ FactoryBot.define do
     email { FFaker::Internet.email }
     stripe_active { true }
     invoicing_service { 'stripe' }
+    stripe_checkout_ui_mode { 'hosted_page' }
+    stripe_account_kind { 'connected' }
+    catalog_mode { 'single' }
+    rise_up_session_mode { 'session_group' }
 
     after(:create) do |account|
       if account.default_catalog.nil?

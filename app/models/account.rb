@@ -7,6 +7,7 @@
 #  id                                                 :bigint           not null, primary key
 #  auto_sync                                          :boolean          default(FALSE), not null
 #  blocked                                            :boolean          default(FALSE), not null
+#  catalog_mode                                       :string           default("single")
 #  default_catalog_entity                             :string           default("product"), not null
 #  demo_status                                        :boolean          default(FALSE), not null
 #  domain                                             :string           default("lvh.me")
@@ -15,6 +16,7 @@
 #  human_name                                         :string
 #  invoicing_service                                  :string           default("stripe")
 #  last_lms_sync_date                                 :datetime
+#  lms_sync_status                                    :string           default("never_synced")
 #  lms_type                                           :string
 #  moodle_competencies_activated                      :boolean          default(TRUE)
 #  name                                               :string
@@ -28,7 +30,9 @@
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
+#  stripe_account_kind                                :string           default("connected")
 #  stripe_account_mode                                :string           default("live")
+#  stripe_account_type                                :string           default("connected")
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
@@ -63,25 +67,33 @@ class Account < ApplicationRecord
   include EditablePageSupport
   include MaglevSupport
   include PaystackValidations
+  include Stripe::AccountSupport
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, if: :active_or_domain?
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
                         uniqueness: { scope: :domain }, if: :active_or_subdomain?
   validates :name, presence: true, uniqueness: true, if: :active_or_name?
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
 
+  enum catalog_mode: {
+    single: 'single',
+    multi: 'multi'
+  }, _prefix: :catalog_mode
   enum yunoo_subscription_model: {
     tokens: 'tokens',
     subscription: 'subscription'
   }
 
+  enum lms_sync_status: {
+    never_synced: 'never_synced',
+    completed: 'completed',
+    in_progress: 'in_progress',
+    failed: 'failed'
+  }, _prefix: :lms_sync_status
+
   enum rise_up_session_mode: {
     session_group: 'session_group',
     session: 'session'
   }, _prefix: :rise_up_session_mode
-  enum payment_processor: {
-    stripe: 'stripe',
-    paystack: 'paystack'
-  }, _prefix: :payment_processor
   enum lms_type: {
     yunoo: 'yunoo',
     no_lms: 'no_lms',
@@ -102,18 +114,16 @@ class Account < ApplicationRecord
     yunoo: 'yunoo',
     paystack: 'paystack'
   }, _prefix: :invoicing_service
-
-  enum stripe_checkout_ui_mode: {
-    hosted_page: 'hosted_page',
-    embedded: 'embedded'
-  }, _prefix: :stripe_checkout_ui_mode
+  enum payment_processor: {
+    stripe: 'stripe',
+    paystack: 'paystack'
+  }, _prefix: :payment_processor
 
   validates :lms_type, presence: true, inclusion: { in: lms_types.keys }, if: :active_or_lms_type?
 
   enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
        _prefix: :status
   enum payment_mode: { test: 'test', live: 'live' }, _prefix: :payment_mode
-  enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum default_catalog_entity: {
     product: 'product',
     moodle_course: 'moodle_course'

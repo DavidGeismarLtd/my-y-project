@@ -22,7 +22,7 @@ RSpec.describe Product, type: :model do
 
       it 'is not valid and produces an appropriate error message' do
         expect(product).not_to be_valid
-        expect(product.errors.full_messages).to include("Headline can't be blank in en locale")
+        expect(product.errors.full_messages).to include("Headline can't be blank")
       end
     end
 

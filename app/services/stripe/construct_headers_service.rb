@@ -14,7 +14,7 @@ module Stripe
     def call
       {
         stripe_account: account.stripe_account['id'],
-        api_key: ENV.fetch(stripe_platform_secret_key)
+        api_key: stripe_secret_key
       }
     end
 
@@ -30,7 +30,19 @@ module Stripe
       ENV.fetch('STRIPE_PLATFORM_ACCOUNT_ID')
     end
 
+    def stripe_secret_key
+      if account.stripe_account_kind_connected?
+        stripe_platform_secret_key
+      else
+        stripe_standard_account_secret_key
+      end
+    end
+
     def stripe_platform_secret_key
+      ENV.fetch(stripe_platform_secret_key_env_var)
+    end
+
+    def stripe_platform_secret_key_env_var
       case payment_mode
       when 'test'
         'STRIPE_PLATFORM_TEST_SECRET_KEY'
@@ -39,6 +51,12 @@ module Stripe
       end
     end
 
+    def stripe_standard_account_secret_key
+      account.global_config.send("#{payment_mode}_stripe_account_api_key")
+    end
+
+    # this is to clarify
+    # should be only requested_mode or account_mode
     def payment_mode
       return requested_mode if requested_mode
 

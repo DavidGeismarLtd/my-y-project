@@ -12,6 +12,7 @@ module LearningManagementSystems
 
       def call
         MoodleSynchronizer.new(account).synchronize!
+        account.update(lms_sync_status: 'completed')
       end
 
       class MoodleSynchronizer

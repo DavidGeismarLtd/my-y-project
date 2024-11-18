@@ -1,4 +1,10 @@
-.rise_up {  
+.rise_up { 
+  #toast-container>div {
+    opacity: 1;
+  }
+  .toast-message {
+    color: unset;
+  }
   .focus\:bg-admin-primary:focus {
     background: var(--btn-admin-primary-background-color);
   }
