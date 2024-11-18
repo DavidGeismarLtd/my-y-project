@@ -21,12 +21,13 @@ module LearningManagementSystems
       end
 
       def call
+        last_lms_sync_date = Time.now
         REMOTE_RESOURCES.each do |resource|
           puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
           ResourceSynchronizer.new(account, resource).synchronize!
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
-        account.update(lms_sync_status: 'completed', last_lms_sync_date: Time.now)
+        account.update(lms_sync_status: 'completed', last_lms_sync_date:)
       end
 
       class ResourceSynchronizer

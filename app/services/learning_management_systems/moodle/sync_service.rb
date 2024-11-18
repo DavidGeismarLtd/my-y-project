@@ -11,8 +11,9 @@ module LearningManagementSystems
       end
 
       def call
+        last_lms_sync_date = Time.now
         MoodleSynchronizer.new(account).synchronize!
-        account.update(lms_sync_status: 'completed')
+        account.update(last_lms_sync_date:, lms_sync_status: 'completed')
       end
 
       class MoodleSynchronizer
