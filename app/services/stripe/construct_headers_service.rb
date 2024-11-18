@@ -31,7 +31,7 @@ module Stripe
     end
 
     def stripe_secret_key
-      if account.stripe_account_kind_connected?
+      if account.stripe_account_mode_connected?
         stripe_platform_secret_key
       else
         stripe_standard_account_secret_key
