@@ -32,7 +32,6 @@
 #  status                                             :string           default("created")
 #  stripe_account_kind                                :string           default("connected")
 #  stripe_account_mode                                :string           default("live")
-#  stripe_account_type                                :string           default("connected")
 #  stripe_active                                      :boolean          default(FALSE), not null
 #  stripe_checkout_ui_mode                            :string           default("hosted_page")
 #  stripe_payment_data                                :jsonb
@@ -67,16 +66,13 @@ class Account < ApplicationRecord
   include EditablePageSupport
   include MaglevSupport
   include PaystackValidations
+  include Stripe::AccountSupport
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, if: :active_or_domain?
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
                         uniqueness: { scope: :domain }, if: :active_or_subdomain?
   validates :name, presence: true, uniqueness: true, if: :active_or_name?
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
 
-  enum stripe_account_kind: {
-    connected: 'connected',
-    standalone: 'standalone'
-  }, _prefix: :stripe_account_kind
   enum catalog_mode: {
     single: 'single',
     multi: 'multi'
@@ -127,7 +123,6 @@ class Account < ApplicationRecord
   enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
        _prefix: :status
   enum payment_mode: { test: 'test', live: 'live' }, _prefix: :payment_mode
-  enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum default_catalog_entity: {
     product: 'product',
     moodle_course: 'moodle_course'

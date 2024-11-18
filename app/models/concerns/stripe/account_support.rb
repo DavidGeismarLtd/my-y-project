@@ -8,10 +8,11 @@ module Stripe
         embedded: 'embedded'
       }, _prefix: :stripe_checkout_ui_mode
 
-      enum stripe_account_type: {
+      enum stripe_account_kind: {
         connected: 'connected',
-        standard: 'standard'
-      }, _prefix: :stripe_account_type
+        standalone: 'standalone'
+      }, _prefix: :stripe_account_kind
+      enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
     end
   end
 end
