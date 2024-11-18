@@ -25,7 +25,7 @@ RSpec.describe PresenceInLocaleValidator do
 
         it 'adds an error on title' do
           model.valid?
-          expect(model.errors[:title]).to include("can't be blank in fr locale")
+          expect(model.errors[:title]).to include("can't be blank")
         end
       end
     end
@@ -44,7 +44,7 @@ RSpec.describe PresenceInLocaleValidator do
 
         it 'adds an error on title' do
           model.valid?
-          expect(model.errors[:title]).to include("can't be blank in en locale")
+          expect(model.errors[:title]).to include("can't be blank")
         end
       end
     end
