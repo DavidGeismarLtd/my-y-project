@@ -39,7 +39,6 @@ module PublishableSupport
   private
 
   def verify_single_catalog_publication
-    binding.pry
     return unless account.catalog_mode_single?
 
     self.catalogs = Catalog.where(account:, is_default: true)

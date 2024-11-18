@@ -30,6 +30,7 @@
 #  self_register                                      :boolean          default(FALSE), not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
+#  stripe_account_kind                                :string           default("connected")
 #  stripe_account_mode                                :string           default("live")
 #  stripe_account_type                                :string           default("connected")
 #  stripe_active                                      :boolean          default(FALSE), not null
@@ -72,6 +73,10 @@ class Account < ApplicationRecord
   validates :name, presence: true, uniqueness: true, if: :active_or_name?
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
 
+  enum stripe_account_kind: {
+    connected: 'connected',
+    standalone: 'standalone'
+  }, _prefix: :stripe_account_kind
   enum catalog_mode: {
     single: 'single',
     multi: 'multi'
