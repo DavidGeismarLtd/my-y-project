@@ -3,6 +3,7 @@
 # Table name: registration_requests
 #
 #  id              :bigint           not null, primary key
+#  billable_kind   :string           default("individual")
 #  billable_type   :string
 #  data            :jsonb            not null
 #  status          :string           default("pending"), not null

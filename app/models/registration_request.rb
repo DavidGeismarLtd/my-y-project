@@ -3,19 +3,23 @@
 # Table name: registration_requests
 #
 #  id              :bigint           not null, primary key
+#  billable_kind   :string           default("individual")
+#  billable_type   :string
 #  data            :jsonb            not null
 #  status          :string           default("pending"), not null
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #  account_id      :bigint           not null
+#  billable_id     :integer
 #  organization_id :bigint
 #  user_id         :bigint           not null
 #
 # Indexes
 #
-#  index_registration_requests_on_account_id       (account_id)
-#  index_registration_requests_on_organization_id  (organization_id)
-#  index_registration_requests_on_user_id          (user_id)
+#  index_registration_requests_on_account_id                     (account_id)
+#  index_registration_requests_on_billable_id_and_billable_type  (billable_id,billable_type)
+#  index_registration_requests_on_organization_id                (organization_id)
+#  index_registration_requests_on_user_id                        (user_id)
 #
 # Foreign Keys
 #
