@@ -1143,6 +1143,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      organization_credit:
+        one: Crédit
+        other: Crédits
       global_config: 
         one: Configuration globale
         other: Configurations globales

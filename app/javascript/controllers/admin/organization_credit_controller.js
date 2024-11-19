@@ -8,7 +8,6 @@ export default class extends Controller {
   ]
 
   connect() {
-
    this.productSelector = document.getElementById('organization_credit_product_id')
    this.handleKindUI()
   }

@@ -992,6 +992,9 @@ en:
             email:
               not_found: Email not found
     models:
+      organization_credit:
+        one: Crédit
+        other: Crédits
       category:
         one: Category
         other: Categories
