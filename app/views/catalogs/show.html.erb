@@ -18,7 +18,7 @@
     <%= render 'catalogs/hero', catalog: @catalog %>
 
     <div class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
-      <% cache([@catalog, I18n.locale]) do %>
+      <% cache([@catalog, I18n.locale, current_currency]) do %>
         <%= render ProductComponent.with_collection(products) %>
       <% end %>
     </div>

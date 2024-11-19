@@ -4,6 +4,7 @@ module LearningManagementSystems
   module RiseUp
     # import/sync methods for groups
     class SyncService < ApplicationService
+      include Rails.application.routes.url_helpers
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
@@ -42,7 +43,8 @@ module LearningManagementSystems
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
         account.update(last_lms_sync_date:, lms_sync_status: 'completed')
-        broadcast_successful_sync
+        # ActionView::Template::Error: undefined method `find_script_name' for nil:NilClass (ActionView::Template::Error)
+        # broadcast_successful_sync
       end
 
       def broadcast_successful_sync
