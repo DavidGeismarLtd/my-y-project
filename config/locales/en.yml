@@ -396,6 +396,42 @@ en:
       product_id: Product
       quantity: Quantity
     registration_request:
+      billable_kind: Billable kind
+      billable_kinds:
+        individual: Individual
+        company: Company
+      to_tax_number: Tax number
+      user: Customer
+      pdf_record: PDF
+      number: Number
+      to_city: City
+      to_country: Country
+      to_line_1: Line 1
+      to_line_2: Line 2
+      to_phone: Phone
+      to_postal_code: Zip code
+      to_company_name: Company name
+      to_email: Email
+      to_first_name: First name
+      to_last_name: Last name
+      to_contact_first_name: Contact First name
+      to_contact_last_name: Contact Last name
+      to_contact_email: Contact Email
+      to_contact_phone: Contact Phone
+      line_items: Line items
+      pdf: PDF 
+      city: City
+      country: Country
+      line_1: Line 1
+      line_2: Line 2
+      phone: Phone
+      postal_code: Zip code
+      company_name: Company name
+      email: Email
+      first_name: First name
+      last_name: Last name
+      line_items: Line items
+      phone_number: Phone number
       created_at: Created at
       status: Status
       data: Data
@@ -1423,6 +1459,30 @@ en:
       new:
         title: Create a registration request
         description: Please fill out the form below to create a registration request
+        get_back: Back
+        title: Registration Request
+        description: Please fill out the form below to request a registration
+        company_or_individual:
+          title: "Are you a company or an individual?"
+        personal_informations:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_informations:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Address"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your request"
+        finalize_quote:
+          title: "Finalize your request"
+          description: "Please fill out your company information"
+        actions:
+          cancel: "Cancel"
+          create_registration_request: "Request Registration"
+          add_line_item: "Add Line Item"
     quotes:
       show:
         accept: Accept the quote
@@ -1575,7 +1635,8 @@ en:
               remove: Remove
             register: Register
       new:
-        title: 
+        title:
+          quote: To complete your quote request, please <strong>Create an account</strong>
           default: Create enterprise account
           registration_request: To complete your registration request, please <strong>Create an account</strong>
           tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
@@ -1768,6 +1829,7 @@ en:
       about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !
+      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
       cta: Access course
       important_informations: Important
       enterprise_space: Access Dashboard
