@@ -7,49 +7,57 @@
   <section class="flex flex-col items-center justify-center">
     <h1 class="text-3xl lg:text-6xl font-bold my-12 leading-none text-center mb-6"><%= I18n.t('views.thank_you.title') %></h1>
     <% unless params[:free_product_id] %>
-      <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center"><%= I18n.t('views.thank_you.subtitle') %></h2>
+      <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center">
+        <% if params[:registration_request_id] %>
+          <%= I18n.t('views.thank_you.subtitle_registration_request') %>
+        <% else %>
+          <%= I18n.t('views.thank_you.subtitle') %>
+        <% end %>
+      </h2>
     <% end %>
-    <div class="flex flex-col items-center bg-yellow-100 p-4 mb-8">
-      <i class="fas fa-exclamation-triangle text-3xl text-red-800"></i>
-      <div class="text-center px-8 py-4">
-        <h3 class="text-2xl lg:text-3xl font-bold leading-none mb-4 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
-        <div class='text-red-800'>
-          <% if current_tenant.sso_active? %>
-            <% if current_tenant.lms_type_no_lms? %>
-              <%= I18n.t("views.thank_you.no_lms") %>
-            <% elsif current_user&.customer? %>
-              <% if @accessible_learning_item %>
-                <%= I18n.t("views.thank_you.about_training.access_training_button", account_name: current_tenant.name.capitalize) %>
-              <% else %>
-                <%= I18n.t("views.thank_you.about_training.no_access_training_button", account_name: current_tenant.name.capitalize) %>
+    <% unless params[:registration_request_id] %>
+      <div class="flex flex-col items-center bg-yellow-100 p-4 mb-8">
+        <i class="fas fa-exclamation-triangle text-3xl text-red-800"></i>
+        <div class="text-center px-8 py-4">
+          <h3 class="text-2xl lg:text-3xl font-bold leading-none mb-4 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
+          <div class='text-red-800'>
+            <% if current_tenant.sso_active? %>
+              <% if current_tenant.lms_type_no_lms? %>
+                <%= I18n.t("views.thank_you.no_lms") %>
+              <% elsif current_user&.customer? %>
+                <% if @accessible_learning_item %>
+                  <%= I18n.t("views.thank_you.about_training.access_training_button", account_name: current_tenant.name.capitalize) %>
+                <% else %>
+                  <%= I18n.t("views.thank_you.about_training.no_access_training_button", account_name: current_tenant.name.capitalize) %>
+                <% end %>
+              <% elsif current_user&.organization_owner? %>
+                <%= I18n.t("views.thank_you.about_enterprise_training") %>
               <% end %>
-            <% elsif current_user&.organization_owner? %>
-              <%= I18n.t("views.thank_you.about_enterprise_training") %>
+            <% else %>
+              <%= I18n.t("views.thank_you.no_sso") %>
             <% end %>
-          <% else %>
-            <%= I18n.t("views.thank_you.no_sso") %>
-          <% end %>
+          </div>
         </div>
       </div>
-    </div>
-    <% if current_tenant.sso_active? %>
-      <% if current_user&.customer? && current_tenant.has_lms? && @reference %>
-        <%= turbo_frame_tag "registration_created_#{@reference}" do %>
-          <%= render "link_to_learning_item", registration: @registration %>
+      <% if current_tenant.sso_active? %>
+        <% if current_user&.customer? && current_tenant.has_lms? && @reference %>
+          <%= turbo_frame_tag "registration_created_#{@reference}" do %>
+            <%= render "link_to_learning_item", registration: @registration %>
+          <% end %>
+        <% elsif current_user&.customer? && current_tenant.has_lms? && @free_product && @registration %>
+            <%= render "link_to_learning_item", registration: @registration %>
         <% end %>
-      <% elsif current_user&.customer? && current_tenant.has_lms? && @free_product && @registration %>
-          <%= render "link_to_learning_item", registration: @registration %>
-      <% end %>
-    <% end %>      
+      <% end %>      
 
-    <% if current_user&.organization_owner? && current_tenant.has_lms? %>
-      <%= link_to(
-            I18n.t('views.thank_you.enterprise_space'),
-            organization_path(
-              current_user.organization
-            ),
-            class: "btn btn-primary px-4",
-        )%>
+      <% if current_user&.organization_owner? && current_tenant.has_lms? %>
+        <%= link_to(
+              I18n.t('views.thank_you.enterprise_space'),
+              organization_path(
+                current_user.organization
+              ),
+              class: "btn btn-primary px-4",
+          )%>
+      <% end %>
     <% end %>
   </section>
 

@@ -170,23 +170,23 @@ unless Rails.env.production?
     #   enterprise_features: false,
     #   openai: false
     # },
-    # {
-    #   subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-    #   name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-    #   human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-    #   account_owner_email: 'davidgeismar@yunoo.io',
-    #   rise_up_session_mode: 'session_group',
-    #   default_language_code: 'fr',
-    #   extra_language_codes: ['en'],
-    #   default_currency_code: 'EUR',
-    #   extra_currency_codes: ['GBP'],
-    #   lms_type: 'rise_up',
-    #   with_maglev: false,
-    #   payment_processor: 'stripe',
-    #   with_payment_processor_sync: true,
-    #   enterprise_features: true,
-    #   openai: false
-    # },
+    {
+      subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      rise_up_session_mode: 'session_group',
+      default_language_code: 'fr',
+      extra_language_codes: ['en'],
+      default_currency_code: 'EUR',
+      extra_currency_codes: ['GBP'],
+      lms_type: 'rise_up',
+      with_maglev: false,
+      payment_processor: 'stripe',
+      with_payment_processor_sync: true,
+      enterprise_features: true,
+      openai: false
+    }
     # {
     #   subdomain: 'riseup-en-zar-maglev-with-paystack-enterprise',
     #   name: 'riseup-en-zar-maglev-with-paystack-enterprise',
@@ -203,22 +203,22 @@ unless Rails.env.production?
     #   enterprise_features: true,
     #   openai: false
     # }
-    {
-      subdomain: 'canvas-en-zar-maglev-with-paystack-enterprise',
-      name: 'canvas-en-zar-maglev-with-paystack-enterprise',
-      human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-      account_owner_email: 'davidgeismar@yunoo.io',
-      default_language_code: 'en',
-      extra_language_codes: [],
-      default_currency_code: 'ZAR',
-      extra_currency_codes: [],
-      with_payment_processor_sync: true,
-      payment_processor: 'paystack',
-      lms_type: 'canvas_instructure',
-      with_maglev: true,
-      enterprise_features: true,
-      openai: false
-    }
+    # {
+    #   subdomain: 'canvas-en-zar-maglev-with-paystack-enterprise',
+    #   name: 'canvas-en-zar-maglev-with-paystack-enterprise',
+    #   human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
+    #   account_owner_email: 'davidgeismar@yunoo.io',
+    #   default_language_code: 'en',
+    #   extra_language_codes: [],
+    #   default_currency_code: 'ZAR',
+    #   extra_currency_codes: [],
+    #   with_payment_processor_sync: true,
+    #   payment_processor: 'paystack',
+    #   lms_type: 'canvas_instructure',
+    #   with_maglev: true,
+    #   enterprise_features: true,
+    #   openai: false
+    # }
   ].each do |account_config|
     DemoAccountCreationService.call(
       subdomain: account_config[:subdomain],

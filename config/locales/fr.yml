@@ -384,6 +384,54 @@ fr:
       full_name: Nom complet
       avatar: Photo de profil
     registration_request:
+      billable_kind: Type
+      billable_kinds:
+        individual: Particulier
+        company: Entreprise
+      to_tax_number: Numéro de TVA
+      to_contact_first_name: Prénom du contact
+      to_contact_last_name: Nom du contact
+      to_contact_email: Email du contact
+      to_contact_phone: Téléphone du contact
+      to_city: Ville
+      to_country: Pays
+      to_line_1: Ligne 1
+      to_line_2: Ligne 2
+      to_phone: Téléphone
+      to_postal_code: Code Postal
+      to_company_name: Nom de la société
+      to_email: Email
+      to_first_name: Prénom
+      to_last_name: Nom de famille
+      line_items: Produits
+      pdf: PDF 
+      hosted_invoice_url: Url Stripe
+      user: Client
+      pdf_record: PDF
+      number: Numéro de facture
+      billable: Entité Facturable
+      organization_credits: Places
+      registrations: Inscriptions
+      tax_number: Numéro de TVA
+      city: Ville
+      country: Pays
+      line_1: Ligne 1
+      line_2: Ligne 2
+      phone: Téléphone
+      postal_code: Code Postal
+      company_name: Nom de la société
+      email: Email
+      first_name: Prénom
+      last_name: Nom de famille
+      line_items: Produits
+      phone_number: Téléphone
+      stripe_quote: Devis Stripe
+      invoice: Facture
+      pdf: PDF
+      statuses:
+        open: En attente
+        accepted: Accepté
+        canceled: Annulé
       created_at: Date de création
       status: Status
       data: Données
@@ -1629,8 +1677,32 @@ fr:
         support: "Vous pouvez nous contacter à <a href='mailto:contact@yunoo.io' style='font-style: large; font-weight: bold; text-decoration: underline'>contact@yunoo.io</a> ou sur le <a href=%{link}> formulaire de contact</a> "
     registration_requests:
       new:
+        get_back: Retour
+        title: Demande de devis
+        description: Veuillez remplir le formulaire pour faire votre demande de devis
+        line_items:
+          add_item: Ajouter un article
+        company_or_individual:
+          title: "Etes vous un particulier ou une entreprise ?" 
+        personal_informations:
+          title: "Informations personnelles"
+          description: "Veuillez remplir vos informations personnelles"
+        company_informations:
+          title: "Informations sur l'entreprise"
+          description: "Veuillez remplir les informations de votre entreprise"
+        address:
+          title: "Adresse"
+          description: "Veuillez remplir les détails de votre adresse"
+        choose_items:
+          title: "Choisissez les articles"
+          description: "Veuillez choisir les articles pour votre devis"
+        finalize_registration_request:
+          title: "Finalisez votre demande d'inscription"
+          description: "Cliquer sur le boutton"
         title: Formulaire d'inscription
         description: Veuillez remplir le formulaire pour faire votre demande d'inscription
+        actions:
+          create_registration_request: "Envoyer la demande d'inscription"
     quotes:
       show:
         accept: Accepter le devis
@@ -1790,7 +1862,8 @@ fr:
               remove: Supprimer
             register: Inscrire
       new:
-        title: 
+        title:
+          quote: Pour finaliser votre demande de devis, veuillez <strong>Créer un compte</strong>
           default: Créer un compte entreprise
           registration_request: "Pour finaliser votre demande d'inscription, veuillez <strong>Créer un compte</strong>"
           tiered_with_subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
@@ -1980,6 +2053,7 @@ fr:
       no_lms: Vous allez être recontacté rapidement par un membre de notre équipe qui vous donnera accès à votre formation
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
+      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
       cta: Accéder à la formation
       enterprise_space: Espace Entreprise
       important_informations: Informations importantes

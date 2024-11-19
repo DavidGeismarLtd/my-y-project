@@ -10,11 +10,12 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     account: Field::BelongsTo,
+    billable: Field::Polymorphic,
+    billable_kind: ImprovedSelectField.with_options(collection: RegistrationRequest.present_billable_kinds),
     line_items: Field::HasMany.with_options(class_name: 'LineItem'),
     data: Field::JSONB.with_options(
       transform: [:parse_json]
     ),
-    organization: Field::BelongsTo,
     status: ImprovedSelectField.with_options(
       collection: RegistrationRequest.present_statuses,
       include_blank: true
@@ -32,7 +33,8 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     status
     data
-    organization
+    billable
+    billable_kind
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -40,7 +42,8 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     status
     data
-    organization
+    billable
+    billable_kind
     user
     line_items
     created_at
@@ -51,7 +54,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    organization
+    billable
     status
     user
   ].freeze

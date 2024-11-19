@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_18_144902) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_19_153219) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1134,7 +1134,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_18_144902) do
     t.jsonb "data", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "billable_id"
+    t.string "billable_type"
     t.index ["account_id"], name: "index_registration_requests_on_account_id"
+    t.index ["billable_id", "billable_type"], name: "index_registration_requests_on_billable_id_and_billable_type"
     t.index ["organization_id"], name: "index_registration_requests_on_organization_id"
     t.index ["user_id"], name: "index_registration_requests_on_user_id"
   end

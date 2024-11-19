@@ -1,0 +1,171 @@
+<%= form_with(
+    model: registration_request, 
+    url: main_app.registration_requests_path, 
+    method: :post, 
+    local: true,
+    data: {
+      turbo: false
+    }) do |form| %>
+  <% if registration_request.errors.any? %>
+    <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
+      <strong class="font-bold"><%= pluralize(registration_request.errors.count, "error") %></strong> prohibited this registration_request from being saved:
+      <ul class="list-disc list-inside">
+        <% registration_request.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-12 container" data-controller="billing-informations">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.registration_requests.new.company_or_individual.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <% registration_request.line_items.each do |line_item| %>
+          <%= form.fields_for :line_items, line_item do |line_item_form| %>
+            <%= render partial: 'registration_requests/line_item_fields', locals: { form: line_item_form } %>
+          <% end %>
+        <% end %>
+        <div class="col-span-3 flex">
+          <div class="flex items-center mr-2">
+            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: @registration_request.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: { billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.registration_request.billable_kinds.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+          </div>
+          <div class="flex items-center">
+            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: @registration_request.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: { billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.registration_request.billable_kinds.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="individualInfo" >
+      <div>
+        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.registration_requests.new.personal_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.personal_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <%= form.label :to_first_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_first_name]", value: @registration_request.data["to_first_name"] || billing_detail.first_name || current_user.first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_last_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_last_name]", value: @registration_request.data["to_last_name"] || billing_detail.last_name || current_user.last_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_email, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_phone, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.telephone_field "data[to_phone]", value: @registration_request.data["to_phone"] || billing_detail.phone, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
+      <div>
+        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.registration_requests.new.company_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.company_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <%= form.label :to_contact_first_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail.contact_first_name || current_user.first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_contact_last_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_contact_email, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_contact_phone, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.telephone_field "data[to_contact_phone]",  value: @registration_request.data["to_contact_phone"] || billing_detail.contact_phone, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+        <div class="col-span-3">
+          <%= form.label :to_company_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-3">
+          <%= form.label :to_tax_number, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_tax_number]", class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-12 container">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.registration_requests.new.address.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.address.description' %></p>
+      </div>
+
+      <%# add google map autocomplete here %>
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="autocomplete">
+          <div class="col-span-6">
+          <%= form.label :to_line_1, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_line_one]", value: registration_request.data["to_line_1"] || billing_detail.line_1, data: { autocomplete_target: "address" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-6">
+          <%= form.label :to_line_2, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field :to_line_2, value: registration_request.data["to_line_2"] || billing_detail.line_2, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+        <div class="col-span-6 md:col-span-3">
+          <%= form.label :to_city, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_city]", value: registration_request.data["to_city"] || billing_detail.city, data: { autocomplete_target: "city" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+        </div>
+
+        <div class="col-span-6 md:col-span-3">
+          <%= form.label :to_country, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.country_select "data[to_country]",
+                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country },
+                        { class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6",
+                          data: { autocomplete_target: "country" } } %>
+
+        </div>
+
+        <div class="col-span-6 md:col-span-3">
+          <%= form.label :to_postal_code, class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <%= form.text_field "data[to_postal_code]", value: registration_request.data["to_postal_code"] || billing_detail.postal_code, data: { autocomplete_target: "postalCode" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6." %>
+        </div>
+      </div>
+    </div>
+    <%= content_tag(
+        :div,
+        class: "space-y-12 container",
+        data: {
+          controller: "line-items",  
+          products: available_products_for_invoicing.to_json
+        }
+      ) do %>
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.registration_requests.new.finalize_registration_request.title' %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.finalize_registration_request.description' %></p>
+        </div>
+        <div class="mt-6 flex items-center justify-end gap-x-6">
+          <%= form.submit t('views.registration_requests.new.actions.create_registration_request'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary", data: { line_items_target: "submitButton" } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
