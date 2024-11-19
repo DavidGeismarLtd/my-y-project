@@ -1,4 +1,4 @@
-<% if registration.learning_item %>
+<% if registration&.learning_item %>
     <%= link_to(
           I18n.t('views.thank_you.cta'),
           pedagogical_space_path(

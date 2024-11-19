@@ -27,7 +27,7 @@
       <%= number_field_tag "organization_credit[quantity]", class: "form-control", min: 0, step: 1 %>
     </div>
   </div>
-  <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f: %>
+  <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
 
   <div class="form-actions">
     <%= f.submit %>

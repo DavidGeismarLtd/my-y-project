@@ -74,6 +74,8 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "canvas-en-zar-maglev-with-paystack-enterprise.lvh.me"
+  config.hosts << "canvas-en-zar-maglev-with-paystack-enterprise.lvh.me"
   config.hosts << "post.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-eur-nomaglev-with-stripe-no-enterprise.lvh.me"
