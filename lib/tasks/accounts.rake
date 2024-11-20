@@ -193,6 +193,7 @@ namespace :accounts do
 
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
    # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
+  #  bundle exec heroku run bundle exec rake accounts:create_demo_account\["bpi-universite","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","universite.bpifrance.fr","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
 
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code

@@ -3,9 +3,13 @@
 <% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "text-xl" : "text-lg"  %>
 
 <%= maglev_section.wrapper_tag.section class: "bg-white px-6 lg:px-8 #{wrapper_klasses} relative", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;" do %>
-  <div class="absolute inset-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
-  <div class="mx-auto max-w-2xl text-center">
+  <!-- Gradient Background -->
+  <div class="absolute inset-0 z-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
+  
+  <!-- Content Wrapper -->
+  <div class="relative z-10 mx-auto max-w-2xl text-center">
     <%= maglev_section.setting_tag :title, html_tag: "h1", class: "font-bold tracking-tight #{title_klasses}" , style: "color: #{section.settings.title_color};"  %>
     <%= maglev_section.setting_tag :body, html_tag: 'p', class: "mt-6 leading-8 #{subtitle_klasses}", style: "color: #{section.settings.body_color};"  %>
   </div>
 <% end %>
+

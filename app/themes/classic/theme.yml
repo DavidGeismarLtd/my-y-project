@@ -20,6 +20,9 @@ section_categories:
 - name: features
 - name: quotes
 - name: ctas
+- name: text_and_images
+- name: highlights
+- name: featured_courses
 
 description: "A theme based on the former Yunoo UI/UX"
 
@@ -290,28 +293,28 @@ presets:
           mobile_logo: "{{ assets.mobile_logo || assets.logo }}"
           with_cart: true
           display_search: "{{ legacy_global_config.enable_search }}"
-        blocks:
-        - type: "menu_link"
-          settings:
-            - link: 
-                text: 'Nous contacter'
-                href: "#"
-                link_type: 'url'
-                link_id: null
-        - type: "menu_link"
-          settings:
-            link: 
-              text: 'Catégories'
-              href: "#"
-              link_type: 'url'
-              link_id: null
-        - type: "menu_link"
-          settings:
-            link: 
-              text: 'Nos formateurs'
-              href: "#"
-              link_type: 'url'
-              link_id: null
+        # blocks:
+        # - type: "menu_link"
+        #   settings:
+        #     - link: 
+        #         text: 'Nous contacter'
+        #         href: "#"
+        #         link_type: 'url'
+        #         link_id: null
+        # - type: "menu_link"
+        #   settings:
+        #     link: 
+        #       text: 'Catégories'
+        #       href: "#"
+        #       link_type: 'url'
+        #       link_id: null
+        # - type: "menu_link"
+        #   settings:
+        #     link: 
+        #       text: 'Nos formateurs'
+        #       href: "#"
+        #       link_type: 'url'
+        #       link_id: null
       - type: 'all_products'
         settings:
           title: "{{ legacy_pages.catalogue.title }}"
