@@ -26,7 +26,7 @@
 
     <!-- Page Builder Link (if available) -->
     <% if @current_account.maglev_site %>
-      <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), target: "_blank", class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
+      <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code), target: "_blank", class: "block text-white hover:text-white py-2 px-4 rounded mb-4 hover:bg-[#ffffff26]" do %>
         <i class='fa fa-paint-brush mr-2 text-white '></i>
         <%= t('admin.page_builder') %>
       <% end %>

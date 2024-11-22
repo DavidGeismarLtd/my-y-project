@@ -55,9 +55,6 @@ settings:
 - label: "Title"
   id: title
   type: text
-  # html: true
-  # line_break: true
-  # nb_rows: 5
   default: "Title"
 
 - label: "Title color"
@@ -65,7 +62,6 @@ settings:
   type: color
   default: "#000000" # Default to black
   advanced: true
-  
 
 - label: "Subtitle"
   id: subtitle

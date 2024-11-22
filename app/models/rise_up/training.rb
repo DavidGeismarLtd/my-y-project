@@ -68,6 +68,19 @@ module RiseUp
       Rails.cache.delete_matched("*#{self.class.name.underscore.pluralize}/#{id}*")
     end
 
+    def maglev_label
+      title
+    end
+
+    def maglev_image
+      img
+    end
+
+    def self.maglev_fetch_rise_up_trainings(site:, keyword:, max_items:)
+      ActsAsTenant.current_tenant.rise_up_trainings.where('lms_name ILIKE ?',
+                                                          "%#{keyword}%").order(:lms_name).limit(max_items)
+    end
+
     def duration_in_minutes
       eduduration
     end
