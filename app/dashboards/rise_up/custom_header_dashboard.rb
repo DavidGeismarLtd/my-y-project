@@ -21,6 +21,9 @@ module RiseUp
       parent: Field::BelongsTo.with_options(
         class_name: 'RiseUp::CustomHeader'
       ),
+      full_width: Field::Boolean,
+      hide_breadcrumb: Field::Boolean,
+      open_in_new_window: Field::Boolean,
       rise_up_groups: Field::HasMany,
       lms_name: Field::String,
       lms_id: Field::String
@@ -46,6 +49,9 @@ module RiseUp
       parent
       tab_name
       embedded_url
+      full_width
+      hide_breadcrumb
+      open_in_new_window
       rise_up_groups
       lms_id
     ].freeze
@@ -57,6 +63,9 @@ module RiseUp
       kind
       parent
       tab_name
+      full_width
+      hide_breadcrumb
+      open_in_new_window
       embedded_url
       rise_up_groups
     ].freeze

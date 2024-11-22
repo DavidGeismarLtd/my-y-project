@@ -307,6 +307,15 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    rise_up/custom_header:
+      tab: Tab name
+      embedded_url: Embedded URL
+      kind: Kind
+      rise_up_groups: Associated groups
+      rise_up_id: RiseUp Id
+      full_width: Full width
+      hide_breadcrumb: Hide breadcrumb
+      open_in_new_window: Open in new window
     custom_field_definition:
       name: Name
       description: Description

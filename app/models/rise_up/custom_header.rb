@@ -2,19 +2,22 @@
 #
 # Table name: rise_up_custom_headers
 #
-#  id           :bigint           not null, primary key
-#  embedded_url :string
-#  kind         :string           default("standalone"), not null
-#  lifecycle    :string           default("live")
-#  lms_data     :jsonb            not null
-#  lms_name     :string
-#  slug         :string
-#  tab_name     :string           not null
-#  created_at   :datetime         not null
-#  updated_at   :datetime         not null
-#  account_id   :bigint           not null
-#  lms_id       :string           not null
-#  parent_id    :bigint
+#  id                 :bigint           not null, primary key
+#  embedded_url       :string
+#  full_width         :boolean          default(FALSE)
+#  hide_breadcrumb    :boolean          default(FALSE)
+#  kind               :string           default("standalone"), not null
+#  lifecycle          :string           default("live")
+#  lms_data           :jsonb            not null
+#  lms_name           :string
+#  open_in_new_window :boolean          default(FALSE)
+#  slug               :string
+#  tab_name           :string           not null
+#  created_at         :datetime         not null
+#  updated_at         :datetime         not null
+#  account_id         :bigint           not null
+#  lms_id             :string           not null
+#  parent_id          :bigint
 #
 # Indexes
 #
@@ -75,17 +78,6 @@ module RiseUp
       end
     end
 
-    def custom_header_params
-      {
-        link_name: tab_name || embedded_url,
-        link_url: kind_parent? ? nil : embedded_url,
-        user_group_ids: groups.pluck(:lms_id),
-        parent_id: parent&.lms_id,
-        jwt_secret_key: account.rise_up_sso_secret,
-        external: false
-      }
-    end
-
     # Updates the custom header on RiseUp before saving the updated record in DB
     def update_on_riseup
       return unless lms_id.present? # Ensure lms_id exists before updating
@@ -102,6 +94,20 @@ module RiseUp
         Rails.logger.error 'Error updating custom header on RiseUp'
         throw(:abort) # Abort the update if API call fails
       end
+    end
+
+    def custom_header_params
+      {
+        link_name: tab_name || embedded_url,
+        link_url: kind_parent? ? nil : embedded_url,
+        user_group_ids: groups.pluck(:lms_id),
+        parent_id: parent&.lms_id,
+        jwt_secret_key: account.rise_up_sso_secret,
+        full_width:,
+        hide_breadcrumb:,
+        open_in_new_window:,
+        external: false
+      }
     end
 
     # Method to handle the deletion of a custom header on the RiseUp API

@@ -876,6 +876,9 @@ fr:
       kind: Hiérarchie
       rise_up_groups: Groupes associés
       rise_up_id: Id Riseup
+      full_width: Pleine largeur
+      hide_breadcrumb: Cacher le fil d'ariane
+      open_in_new_window: Ouvrir dans une nouvelle fenêtre
       kinds:
         parent: Parent
         child: Enfant
