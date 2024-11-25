@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_25_112752) do
+ActiveRecord::Schema[7.0].define(version: 2024_11_25_135435) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -570,6 +570,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_25_112752) do
     t.string "to_company_number"
     t.string "paystack_invoice_id"
     t.jsonb "paystack_data"
+    t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
@@ -1100,6 +1101,9 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_25_112752) do
     t.integer "total_with_tax_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
     t.string "to_full_name"
+    t.string "purchase_order_number"
+    t.datetime "accepted_at"
+    t.datetime "canceled_at"
     t.index ["account_id"], name: "index_quotes_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_quotes_on_billable"
     t.index ["user_id"], name: "index_quotes_on_user_id"

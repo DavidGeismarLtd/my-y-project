@@ -94,6 +94,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     billable_kind: ImprovedSelectField.with_options(collection: Quote.present_billable_kinds),
     number: Field::String,
     invoice: Field::HasOne,
+    purchase_order_number: Field::String,
     pdf_record: Field::ActiveStorage
   }.freeze
 
@@ -153,6 +154,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     billable_kind
     number
     invoice
+    purchase_order_number
     pdf_record
   ].freeze
 

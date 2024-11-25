@@ -18,6 +18,7 @@
 #  number                               :string
 #  originator_type                      :string
 #  paystack_data                        :jsonb
+#  purchase_order_number                :string
 #  status                               :string           default("draft")
 #  stripe_data                          :jsonb
 #  to_city                              :string

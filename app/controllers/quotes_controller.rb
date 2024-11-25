@@ -31,6 +31,7 @@ class QuotesController < ApplicationController
 
   def cancel_quote
     @quote = Quote.find(params[:id])
+    @quote.update(canceled_at: Time.zone.now)
     authorize @quote
     Quotes::Stripe::CancelQuoteService.call(quote: @quote, stripe_account_api_key:)
     redirect_to quote_path(@quote), success: I18n.t('flash.quotes.cancel.success')
@@ -38,6 +39,9 @@ class QuotesController < ApplicationController
 
   def accept_quote
     @quote = Quote.find(params[:id])
+    @quote.accepted_at = Time.zone.now
+    @quote.purchase_order_number = params[:quote][:purchase_order_number] if params[:quote].present?
+    @quote.save!
     Quotes::AcceptQuoteAndHandleInvoiceService.call(
       quote: @quote,
       stripe_account_api_key:

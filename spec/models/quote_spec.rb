@@ -3,8 +3,10 @@
 # Table name: quotes
 #
 #  id                                :bigint           not null, primary key
+#  accepted_at                       :datetime
 #  billable_kind                     :string           default("individual")
 #  billable_type                     :string           not null
+#  canceled_at                       :datetime
 #  city                              :string
 #  currency                          :string
 #  expires_at                        :datetime
@@ -19,6 +21,7 @@
 #  from_tax_number                   :string
 #  number                            :string
 #  phone_number                      :string
+#  purchase_order_number             :string
 #  status                            :string           default("draft")
 #  stripe_data                       :jsonb
 #  subtotal_cents                    :integer

@@ -449,6 +449,7 @@ fr:
       billable_kinds:
         individual: Particulier
         company: Entreprise
+      purchase_order_number: Numéro de bon de commande
       to_tax_number: Numéro de TVA
       to_contact_first_name: Prénom du contact
       to_contact_last_name: Nom du contact
@@ -699,6 +700,7 @@ fr:
       total: Montant (en unité)
       organization: Organisation
     invoice:
+      purchase_order_number: Numéro de bon de commande
       billable_kind:
         individual: Particulier
         company: Entreprise
@@ -1707,6 +1709,8 @@ fr:
         actions:
           create_registration_request: "Envoyer la demande d'inscription"
     quotes:
+      accept_modal:
+        title: Souhaitez vous ajoutter un numéro de bon de commande ?
       show:
         accept: Accepter le devis
         cancel: Annuler le devis
@@ -1993,6 +1997,9 @@ fr:
           description: "Cliquez sur le bouton ci-dessous pour finaliser la création de votre facture"
         company_or_individual:
           title: "Etes vous un particulier ou une entreprise ?"
+        purchase_order:
+          title: "Numéro de bon de commande"
+          description: "Veuillez renseigner votre numéro de bon de commande si vous souhaitez qu'il figure sur la facture"
         personal_informations:
           title: "Informations de facturation"
           description: "Veuillez remplir les informations de facturation"
@@ -2016,10 +2023,9 @@ fr:
         download_invoice: Télécharger la facture
         or: OU
         pay_by_wire_transfer: Vous pouvez payer par virement sur le compte suivant
-        table:
-          iban: IBAN
-          bic: BIC
-          bank_account_name: Nom du compte
+        iban: IBAN
+        bic: BIC
+        bank_name: Banque
         title:
           draft: Votre facture est en cours de génération
           open: Votre facture est prête !

@@ -358,6 +358,7 @@ en:
       to_country: "Country"
       to_postal_code: "Postal Code"
     quote:
+      purchase_order_number: Purchase order number
       billable_kind: Billable kind
       billable_kinds:
         individual: Individual
@@ -591,6 +592,7 @@ en:
       three_sixty_learning_company_id: Organisation Id 360Learning
       three_sixty_learning_sso_secret: Secret SSO
     invoice:
+      purchase_order_number: Purchase order number
       billable_kind:
         individual: Individual
         company: Company
@@ -1493,6 +1495,8 @@ en:
           create_registration_request: "Request Registration"
           add_line_item: "Add Line Item"
     quotes:
+      accept_modal:
+        title: Would you like to add a purchase order number ?
       show:
         accept: Accept the quote
         cancel: Cancel the quote
@@ -1775,6 +1779,9 @@ en:
         personal_informations:
           title: "Personal Information"
           description: "Please fill out your personal information"
+        purchase_order:
+          title: "Numéro de bon de commande"
+          description: "Veuillez renseigner votre numéro de bon de commande si vous souhaitez qu'il figure sur la facture"
         company_informations:
           title: "Company Information"
           description: "Please fill out your company information"
@@ -1792,7 +1799,7 @@ en:
       show:
         bic: BIC
         iban: IBAN
-        bank_account_name: Bank account name
+        bank_name: Bank
         access_trainings: Access your trainings
         download_invoice: Download your invoice
         pay_invoice_now: You can pay your invoice online by clicking the following button
@@ -1801,7 +1808,7 @@ en:
         table:
           iban: IBAN
           bic: BIC
-          bank_account_name: Bank account name
+          bank_name: Bank
         support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
         subtotal: Total (HT)
         title:

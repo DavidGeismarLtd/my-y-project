@@ -1,7 +1,7 @@
 
 <%= turbo_stream_from "invoice_#{@invoice.id}" %>
 
-<div class="container max-w-8xl min-h-screen">
+<div class="container max-w-3xl min-h-screen bg-gray-100 my-4 rounded-xl">
   <section class="flex flex-col items-center justify-center">
     <%= turbo_frame_tag "invoice_details_#{@invoice.id}" do %>
       <%= render partial: "invoices/details", locals: { invoice: @invoice } %>

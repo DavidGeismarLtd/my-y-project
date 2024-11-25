@@ -11,6 +11,15 @@ module Stripe
       end
 
       def call
+        params = base_invoice_params
+        params.merge!(purchase_order_params) if invoice.purchase_order_number.present?
+
+        params
+      end
+
+      private
+
+      def base_invoice_params
         {
           customer: find_or_create_stripe_customer,
           pending_invoice_items_behavior: 'exclude',
@@ -19,7 +28,14 @@ module Stripe
         }
       end
 
-      private
+      def purchase_order_params
+        {
+          custom_fields: {
+            name: 'Purchase Order',
+            value: invoice.purchase_order_number
+          }
+        }
+      end
 
       def build_metadata
         {

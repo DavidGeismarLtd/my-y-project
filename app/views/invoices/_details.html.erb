@@ -12,23 +12,23 @@
       <i class="far fa-handshake text-5xl text-green-500"></i>
     <% end %>
   </div>
-  <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center"> 
+  <h1 class="text-xl lg:text-3xl font-bold leading-none text-center"> 
     <%= t("views.invoices.show.title.#{invoice.status}") %>
-  </h1>
-  <% if invoice.pdf_record.attached? %>
-    <div class="text-5xl text-center my-4">🎉</div>
-  <% end %>
-  <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center">
-    <p class="mt-4"> <%= t("views.invoices.show.subtitle.#{pdf_status}") %></p>
-    <% if !invoice.pdf_record.attached? %>
-      <div class="mt-4"><i class="fas fa-spinner fa-spin text-6xl"></i></div>
+    <% if invoice.pdf_record.attached? %>
+      <span >🎉</span>
     <% end %>
-  </h2>
+  </h1>
+  <% unless pdf_status = "generated" %>
+    <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center"><%= t("views.invoices.show.subtitle.#{pdf_status}") %></h2>
+  <% end %>
+  <% if !invoice.pdf_record.attached? %>
+    <div class="mt-4"><i class="fas fa-spinner fa-spin text-6xl"></i></div>
+  <% end %>
 </div>
 <% if invoice.pdf_record.attached? %>
-  <div class='flex flex-col px-4 w-full md:px-1 items-center' id="invoice_details">
+  <div class='flex flex-col px-4 w-full md:px-1 items-center mt-4' id="invoice_details">
     <!-- Embed the PDF in the page -->
-    <%= link_to rails_blob_path(invoice.pdf_record, disposition: 'attachment'), target: "_blank", class: "font-bold text-lg" do %>
+    <%= link_to invoice.hosted_invoice_url, target: "_blank", class: "font-bold text-lg" do %>
       <i class="fas fa-file-pdf text-xl text-blue-500"></i>
         <%= I18n.t('views.invoices.show.download_invoice') %>
     <% end %>
@@ -48,11 +48,10 @@
     </div>
   <% else %>
     <% if invoice.account.invoice_payable_online? %>
-      <div class="flex flex-col items-center bg-yellow-100 mt-4 p-3 space-y-8">
-        <div class="text-xl font-bold">
+      <div class="flex flex-col items-center bg-yellow-100 mt-4 p-3 space-y-8 rounded">
+        <p class="text-lg font-bold text-center">
           <%= I18n.t('views.invoices.show.pay_invoice_now') %>
-          <%# I18n.t("views.invoices.show.pay_by_credit_card") %>
-        </div>
+        </p>
         <div>
           <%= link_to(
               I18n.t('views.users.show.pay_invoice'), 
@@ -68,29 +67,27 @@
             <%= I18n.t("views.invoices.show.pay_by_wire_transfer") %>
           </p>
         </div>
-        <div class="flex flex-col items-center justify-center">
         
-          <%#  create a table with the BIC IBAN BANK NAME %>
+        <%#  create a table with the BIC IBAN BANK NAME %>
+        <div class="max-w-3xl w-full bg-white rounded-lg shadow-lg p-6">            
+          <div class="space-y-4">
+            <div class="flex justify-between">
+              <span class="text-sm font-medium text-gray-600"><%= I18n.t("views.invoices.show.bic") %></span>
+              <span class="text-sm text-gray-900 font-bold"><%= invoice.account.bic %></span>
+            </div>
+            
+            <div class="flex justify-between">
+              <span class="text-sm font-medium text-gray-600"><%= I18n.t("views.invoices.show.iban") %></span>
+              <span class="text-sm text-gray-900 font-bold"><%= invoice.account.iban %></span>
+            </div>
 
-          <table class= "bg-yellow-100 min-w-full table-fixed divide-y divide-gray-300 w-full">
-            <thead>
-              <tr>
-                <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">BIC</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">IBAN</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Bank Name</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 bg-white">
-              <!-- Selected: "bg-gray-50" -->
-              <tr>
-                <!-- Selected: "text-indigo-600", Not Selected: "text-gray-900" -->
-                <td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900"><%= invoice.account.bic %></td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.iban %></td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"><%= invoice.account.bank_account_name %></td>
-              </tr>
-            </tbody>
-          </table>
+            <div class="flex justify-between">
+              <span class="text-sm font-medium text-gray-600"><%= I18n.t("views.invoices.show.bank_name") %> </span>
+              <span class="text-sm text-gray-900 font-bold" ><%= invoice.account.bank_account_name %></span>
+            </div>
+          </div>
         </div>
+
 
     <% else %>
       <div class="flex flex-col items-center justify-center mt-4">

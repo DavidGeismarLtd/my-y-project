@@ -38,8 +38,15 @@
 
   <% if quote.status_open? %>
     <div class="flex items-center justify-center mt-4">
-      <%= button_to I18n.t('views.quotes.show.accept'), accept_quote_path(quote), method: :patch, class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure'), turbo: false } %>
-      <%= button_to I18n.t('views.quotes.show.cancel'), cancel_quote_path(quote), method: :patch, class: "ml-4 text-white bg-red-500 hover:bg-red-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure'), turbo: false } %>
+    <%= component :modal, title: I18n.t('views.quotes.accept_modal.title') do |c| %>
+      <% c.with_button do %>
+        <%= link_to I18n.t('views.quotes.show.accept'), '#', class: "text-white bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline cursor-pointer", data: { action: 'click->modal#open' } %>
+      <% end %>
+
+      <%= render "quotes/accept_quote_modal", quote: %>
+    <% end %>
+
+      <%= button_to I18n.t('views.quotes.show.cancel'), cancel_quote_path(quote), method: :patch, class: "cursor-pointer ml-4 text-white bg-red-500 hover:bg-red-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure'), turbo: false } %>
     </div>
   <% elsif quote.status_accepted? && quote&.invoice&.status_open? %>
     <div class="flex items-center justify-center mt-4">

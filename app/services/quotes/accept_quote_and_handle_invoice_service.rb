@@ -13,6 +13,7 @@ module Quotes
     def call
       ActiveRecord::Base.transaction do
         accept_stripe_quote
+        update_stripe_invoice_with_purchase_order_number if quote.purchase_order_number.present?
         create_invoice_from_quote
         send_stripe_invoice
         finalize_stripe_invoice
@@ -55,6 +56,19 @@ module Quotes
         stripe_invoice_id:,
         originator: quote,
         livemode:
+      )
+    end
+
+    def update_stripe_invoice_with_purchase_order_number
+      ::Stripe::Invoice.update(
+        stripe_invoice_id,
+        {
+          custom_fields: [{
+            name: 'Purchase Order',
+            value: quote.purchase_order_number
+          }]
+        },
+        { api_key: stripe_account_api_key }
       )
     end
 

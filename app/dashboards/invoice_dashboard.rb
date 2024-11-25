@@ -17,6 +17,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
     organization_credits: Field::HasMany,
     registrations: Field::HasMany,
     quote: Field::BelongsTo,
+    purchase_order_number: Field::String,
     hosted_invoice_url: Field::String
   }.freeze
 
@@ -40,6 +41,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
     organization_credits
     registrations
     quote
+    purchase_order_number
     hosted_invoice_url
   ].freeze
 
