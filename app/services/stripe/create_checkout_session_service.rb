@@ -116,6 +116,8 @@ module Stripe
 
       params.merge!(stripe_customer_params)
 
+      params.merge!(custom_fields_params) if account.stripe_checkout_custom_fields_enabled?
+
       params
     end
 
@@ -189,6 +191,14 @@ module Stripe
           metadata: stripe_metadata
         }
       }
+    end
+
+    def custom_fields_params
+      if user.is_a?(OrganizationOwner)
+        { custom_fields: account.stripe_checkout_custom_fields_company_configuration }
+      else
+        { custom_fields: account.stripe_checkout_custom_fields_indidividual_configuration }
+      end
     end
 
     def subscription_application_fee_percent

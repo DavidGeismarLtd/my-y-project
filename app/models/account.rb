@@ -494,6 +494,11 @@ class Account < ApplicationRecord
     invoicing_service_stripe? || invoicing_service_paystack?
   end
 
+  def stripe_checkout_custom_fields_enabled?
+    stripe_checkout_custom_fields_indidividual_configuration.present? ||
+      stripe_checkout_custom_fields_company_configuration.present?
+  end
+
   private
 
   def reset_cache
