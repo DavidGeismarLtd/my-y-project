@@ -67,7 +67,19 @@ Rails.application.configure do
  # Use a different cache store in production.
 config.cache_store = :redis_cache_store, {
   url: "#{ ENV['REDIS_URL'] }/0",
-  ssl_params: { verify_mode: OpenSSL::SSL::VERIFY_NONE }
+  ssl_params: { verify_mode: OpenSSL::SSL::VERIFY_NONE },
+  timeout: 5, 
+  connect_timeout: 10, 
+  reconnect_attempts: [
+    0, # retry immediately
+    0.25, # retry a second time after 250ms
+    1, # retry a third and final time after another 1s
+  ],
+  error_handler: -> (method:, returning:, exception:) {
+    # Report errors to Sentry as warnings
+    Sentry.capture_exception exception, level: "warning",
+      tags: { method: method, returning: returning }
+  }
 }
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
