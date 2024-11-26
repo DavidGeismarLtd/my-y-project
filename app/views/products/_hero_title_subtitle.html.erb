@@ -16,7 +16,7 @@
   </h1>
   <% if @featured_category.description.present? %>
     <div class="font-light text-md md:text-xl text-color-gradient-bg">
-      <%= @featured_category.description %>
+      <%= Nokogiri::HTML(@featured_category.description).text %>
     </div>
   <% end %>
 <% elsif params[:acquisition_mode] %>
