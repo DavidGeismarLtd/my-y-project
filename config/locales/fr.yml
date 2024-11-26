@@ -2184,7 +2184,7 @@ fr:
         submit: Envoyer
     products:
       search_bar:
-        placeholder: Rechercher une formation...
+        placeholder: Rechercher...
       search:
         without_query:
           result: "%{results_count} résultat"

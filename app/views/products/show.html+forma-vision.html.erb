@@ -1,0 +1,102 @@
+<% title product.seo_title_with_default %>
+<% description product.meta_description_with_default %>
+<% og_title product.og_title_with_default %>
+<% og_description product.og_description_with_default %>
+
+<% if product.display_image %>
+  <% og_image product.og_image_with_default %>
+<% end %>
+
+<% og_type 'article' %>
+<%= render(
+    'shared/alternate_links',
+    account: current_tenant,
+    url_proc: -> (locale) { product_url(product, locale: locale) }
+  )
+%>
+
+<!-- bandeau only mobile -->
+<%= render 'mobile_cta_banner', product: product, cart_has_product: @current_cart_has_product %>
+
+<div class="container md:mt-8">
+  <div class="lg:grid grid-cols-3 gap-4">
+   <!-- Contenu de la formation ---->
+   <div class="col-span-2">
+      <% if product.display_image %>
+      <div class="md:mb-4">
+        <%= render 'header', product: product %>
+      </div>
+      <% end %>
+     <div class="md:mb-4">
+       <%= render 'title_and_headline', product: product %>
+     </div>
+     <div class="block lg:hidden">
+       <%= render 'cta_card', product: product, cart_has_product: @current_cart_has_product %>
+     </div>
+     <% if product.main_video %>
+       <div class="md:mb-4">
+         <%= render 'main_video', product: product %>
+       </div>
+    <% end %>
+    <% { goals: 'light-bg-primary', description: nil }.each do |content_method, klasses| %>
+      <div class="md:mb-4 <%= klasses %>">
+        <%= render(
+            TitleDescriptionComponent.new(
+              title: I18n.t("views.products.show.#{content_method}"),
+              description: product.send(content_method)
+            )
+          )%>
+      </div>
+    <% end %>
+    <% if product.author %>
+      <div class="md:mb-4">
+        <% cache([product.author, I18n.locale]) do %>
+          <div class="w-full bg-gray-100 p-4 rounded-md">
+            <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-4">L'intervenant</h2>
+            <% if current_tenant.activate_authors_module %>
+              <%= link_to author_path(author) do%>
+                <%= render 'authors/full_name_and_avatar', author: product.author %>
+              <% end %>
+            <% else %>
+              <%= render 'authors/full_name_and_avatar', author: product.author %>
+            <% end %>
+            <%= render ReadMoreLessTextComponent.new(text: product.author.bio) %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    <% if product.prerequisites.present? %>
+      <div class="md:mb-4">
+        <%= render 'prerequisites', product: product %>
+      </div>
+    <% end %>
+    <% if product.learning_item&.has_course_content? %>
+      <%= render "learning_item_content", learning_item: product.learning_item, product: %>
+    <% end %>
+    
+    <% if product.testimonials.present?  %>
+      <div class="md:mb-4">
+        <%= render 'testimonials', testimonials: product.testimonials %>
+      </div>
+    <% end %>
+    <% if product.frequently_asked_questions.present? %>
+      <div class="md:mb-4">
+        <div class="p-4">
+          <%= render 'frequently_asked_questions', frequently_asked_questions: product.frequently_asked_questions %>
+        </div>
+      </div>
+    <% end %>
+    <% if @recommendations.present? %>
+      <div class="md:mb-4">
+        <%= render 'recommendations', recommendations: @recommendations %>
+      </div>
+    <% end %>
+   </div>
+   <!-- Arguments et prix de la formation ---->
+   <div class="relative hidden lg:block">
+     <div class="w-full lg:sticky top-2" style="z-index: 9998;">
+       <%= render 'cta_card', product: product, cart_has_product: @current_cart_has_product %>
+     </div>
+   </div>
+ </div>
+</div>
