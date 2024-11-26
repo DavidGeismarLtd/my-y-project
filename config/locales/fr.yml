@@ -2058,18 +2058,18 @@ fr:
           total_with_tax_and_discount: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
-      no_sso: Le suivi de votre formation se déroule sur notre espace e-learning. Veuillez vérifier vos emails pour accéder à votre formation.
+      no_sso: Le suivi de votre cours se déroule sur notre espace e-learning. Veuillez vérifier vos emails pour accéder à votre contenu.
       no_lms: Vous allez être recontacté rapidement par un membre de notre équipe qui vous donnera accès à votre formation
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
       subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
-      cta: Accéder à la formation
+      cta: Accéder au cours
       enterprise_space: Espace Entreprise
       important_informations: Informations importantes
       about_enterprise_training: Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
       about_training: 
-        access_training_button: Le suivi de votre formation se déroule sur notre espace e-learning. Vous pouvez vous connectez directement à cet espace en cliquant sur le bouton ci-dessous. Des identifiants vous ont été également transmis par email.
-        no_access_training_button: Le suivi de votre formation se déroule sur notre espace e-learning. Vous pouvez vous connectez à cet espace en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email.
+        access_training_button: Le suivi de votre cours se déroule sur notre espace e-learning. Vous pouvez vous connectez directement à cet espace en cliquant sur le bouton ci-dessous. Des identifiants vous ont été également transmis par email.
+        no_access_training_button: Le suivi de votre cours se déroule sur notre espace e-learning. Vous pouvez vous connectez à cet espace en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email.
       support: Support
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
     cart:
@@ -2088,7 +2088,7 @@ fr:
           removed_successfully: '%{item_name} a bien été enlevé du panier'
     header:
       search_input:
-        placeholder: Rechercher des formations
+        placeholder: Rechercher
     devise:
       omniauth:
         google_auth: Continuer avec Google
@@ -2294,7 +2294,7 @@ fr:
         goals: Objectifs
         view_more_course_modules: Voir plus
         view_less_course_modules: Voir moins
-        course_modules: Contenu de la formation
+        course_modules: Contenu
         trainer: Le formateur
     programs:
       date:
@@ -2336,7 +2336,7 @@ fr:
         callback_cta: Se faire rappeler
         description: Description
         goals: Objectifs
-        course_modules: Contenu de la formation
+        course_modules: Contenu
         trainer: Le formateur
     users:
       update:
@@ -2371,7 +2371,7 @@ fr:
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'
         heading: Profil
-        courses: Vos formations
+        courses: Vos contenus
         download: Télécharger
         full_name: Nom et Prénom
         email: Email
