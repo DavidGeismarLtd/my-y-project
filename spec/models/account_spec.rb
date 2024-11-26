@@ -34,6 +34,7 @@
 #  stripe_active                                            :boolean          default(FALSE), not null
 #  stripe_checkout_custom_fields_company_configuration      :jsonb
 #  stripe_checkout_custom_fields_indidividual_configuration :jsonb
+#  stripe_checkout_phone_number_collection                  :boolean          default(FALSE)
 #  stripe_checkout_ui_mode                                  :string           default("hosted_page")
 #  stripe_payment_data                                      :jsonb
 #  subdomain                                                :string

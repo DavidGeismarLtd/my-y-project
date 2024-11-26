@@ -118,6 +118,8 @@ module Stripe
 
       params.merge!(custom_fields_params) if account.stripe_checkout_custom_fields_enabled?
 
+      params.merge!(phone_number_collection_params) if account.stripe_checkout_phone_number_collection
+
       params
     end
 
@@ -135,6 +137,14 @@ module Stripe
         },
         automatic_tax: {
           enabled: account.global_config.stripe_tax
+        }
+      }
+    end
+
+    def phone_number_collection_params
+      {
+        phone_number_collection: {
+          enabled: true
         }
       }
     end
