@@ -19,7 +19,7 @@ module Stripe
       private
 
       def subscription
-        @subscription ||= Subscription.create!(
+        @subscription ||= ::Subscription.create!(
           user:,
           account:,
           stripe_id: checkout_session['subscription']['id'],
