@@ -1,13 +1,14 @@
 module Stripe
   module Subscriptions
     class CreateFromCheckoutSessionService < ApplicationService
-      attr_accessor :checkout_session, :stripe_event, :account, :user
+      attr_accessor :checkout_session, :stripe_event, :account, :user, :payment_transaction
 
-      def initialize(checkout_session:, stripe_event:, account:, user:)
+      def initialize(payment_transaction:, checkout_session:, stripe_event:, account:, user:)
         self.checkout_session = checkout_session
         self.stripe_event = stripe_event
         self.account = account
         self.user = user
+        self.payment_transaction = payment_transaction
         super()
       end
 
@@ -22,6 +23,7 @@ module Stripe
         @subscription ||= ::Subscription.create!(
           user:,
           account:,
+          payment_transaction:,
           stripe_id: checkout_session['subscription']['id'],
           stripe_data: checkout_session['subscription'],
           current_period_start: Time.at(checkout_session['subscription']['current_period_start']),

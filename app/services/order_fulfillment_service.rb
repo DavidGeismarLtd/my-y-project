@@ -51,7 +51,8 @@ class OrderFulfillmentService < ApplicationService
                           user:,
                           account:,
                           checkout_session: payment_transaction.stripe_checkout_session,
-                          stripe_event: payment_transaction.stripe_event
+                          stripe_event: payment_transaction.stripe_event,
+                          payment_transaction:
                         )
                       end
   end
