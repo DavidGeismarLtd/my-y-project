@@ -1,0 +1,83 @@
+# Name of the section displayed in the editor UI
+name: "Team Intro"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: onboarding_support
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top 
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+- label: "Title"
+  id: title
+  type: text
+  # html: true
+  # line_break: true
+  # nb_rows: 5
+  default: "Title"
+
+- label: "Subtitle"
+  id: subtitle
+  type: text
+  nb_rows: 3
+  default: "Subtitle goes here"
+
+- label: "Gradient Start"
+  id: gradient_start
+  type: color
+  default: '#FFDFE1'
+  advanced: true
+
+- label: "Gradient End"
+  id: gradient_end
+  type: color
+  default: '#FFFFFF'
+  advanced: true
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+blocks: 
+- name: "Team member"
+  type: team_member
+  settings:
+  - label: "full name"
+    id: full_name
+    type: text
+    default: "Emma Dorsey"
+  - label: "job title"
+    id: job_title
+    type: text
+    default: "Senior Developer"
+  - label: "Description"
+    id: description
+    type: text
+    default: "Praesentium iure error aliquam voluptas ut libero. Commodi placeat sit iure nulla officiis. Ut ex sit repellat tempora. Qui est accusamus exercitationem natus ut voluptas. Officiis velit eos ducimus."
+    html: true
+    nb_rows: 10
+  - label: "image"
+    id: image
+    type: image
+    default: "https://images.unsplash.com/photo-1505840717430-882ce147ef2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=8&w=1024&h=1024&q=80"
+blocks_label: "person"
+
+# In order to get a section with "meaning" content for the editors, 
+# you can set the default content of a new instance of this section.
+# (it's also be useful when taking a screenshot of the section).

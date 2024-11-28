@@ -59,6 +59,14 @@ Maglev.configure do |config|
         image: :maglev_image
       }
     },
+    rise_up_trainings: {
+      model: 'RiseUp::Training',
+      fetch_method_name: :maglev_fetch_rise_up_trainings,
+      fields: {
+        label: :maglev_label,
+        image: :maglev_image
+      }
+    },
     moodle_courses: {
       model: 'Moodle::Course',
       fetch_method_name: :maglev_fetch_courses,

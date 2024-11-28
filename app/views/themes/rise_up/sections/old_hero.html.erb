@@ -1,0 +1,21 @@
+<%= maglev_section.wrapper_tag.section class: "py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+  <div class="relative">
+    <div class="mx-auto max-w-7xl">
+      <div class="relative z-10 pt-14 lg:w-full lg:max-w-2xl">
+        <div class="relative px-6 py-32 sm:py-40 lg:px-8 lg:py-56 lg:pr-0">
+          <div class="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl">
+            <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-4xl font-bold tracking-tight sm:text-6xl", style: "color: #{section.settings.title_color}" %>
+            <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mt-6 text-lg leading-8 text-gray-600"%>
+            <div class="mt-10 flex items-center gap-x-6"> 
+              <%= maglev_section.setting_tag :primary_cta, class: "rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg-primary" if maglev_section.settings.show_primary_cta.true? %>
+              <%= maglev_section.setting_tag :secondary_cta, class: "text-sm font-semibold leading-6 text-gray-900" if maglev_section.settings.show_secondary_cta.true? %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-gray-50 lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+      <%= maglev_section.setting_tag :image, class: "aspect-[3/2] object-cover lg:aspect-auto lg:h-full lg:w-full"%>
+    </div>
+  </div>
+<% end %>
