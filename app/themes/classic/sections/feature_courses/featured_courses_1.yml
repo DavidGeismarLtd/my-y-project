@@ -44,6 +44,12 @@ settings:
   default: "#000000" # Default to black
   advanced: true
 
+- label: "Button color"
+  id: button_color
+  type: color
+  default: "#F40304" # Default to red
+  advanced: true
+
 blocks:
 - name: "highlight"
   type: highlight
