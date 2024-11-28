@@ -3,7 +3,7 @@
     <div class="flow-root">
       <ul role="list" class="-mb-8">
       <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
-          <li>
+          <%= maglev_block.wrapper_tag.li do %>
             <div class="relative pb-8">
               <% unless index == maglev_section.blocks.size - 1 %>
                 <span class="absolute left-4 top-4 -ml-px h-full w-0.5 bg-gray-200" aria-hidden="true"></span>
@@ -24,7 +24,7 @@
                 </div>
               </div>
             </div>
-          </li>
+          <% end %>
         <% end %>
       </ul>
     </div>
