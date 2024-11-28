@@ -20,6 +20,9 @@ singleton: true
 # Definition of the settings:
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
 - label: "Gradient Start"
   id: gradient_start
@@ -44,11 +47,22 @@ settings:
   type: checkbox
   advanced: true
   default: true
+  
+- label: "Primary CTA link"
+  id: primary_cta_link
+  type: link
+  with_text: true
+  default:
+    text: "Get Started"
+    href: "#"
 
-- label: "logo"
-  id: logo
-  type: image
-  default: https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600
+- label: "Secondary CTA link"
+  id: secondary_cta_link
+  type: link
+  with_text: true
+  default:
+    text: "Learn More"
+    href: "#"
 
 - label: "image"
   id: image
@@ -63,43 +77,19 @@ settings:
 - label: "Subtitle"
   id: subtitle
   type: text
-  html: true
-  nb_rows: 3
   default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
 
-- label: "primary_cta"
-  id: primary_cta
-  type: link
-  type: link
-  with_text: true
-  default:
-    text: "Get Started"
-    href: "#"
+- label: "Title color"
+  id: title_color
+  type: color
+  default: '#FFFFFF'
+  advanced: true
 
-- label: "secondary_cta"
-  id: secondary_cta
-  type: link
-  with_text: true
-  default:
-    text: "Learn More"
-    href: "#"
-
-# Definition of the blocks.
-# You can define as many types of blocks as you want.
-# Definition of the blocks.
-# You can define as many types of blocks as you want.
-blocks:
-- name: "Header link"
-  type: header_link
-  settings:
-  - label: "Link"
-    id: link
-    type: link
-    with_text: true
-    default:
-      text: "Link"
-      href: "#"
-blocks_label: "Header Links"
+- label: "Subtitle Color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
 
 # In order to get a section with "meaning" content for the editors, 
 # you can set the default content of a new instance of this section.
