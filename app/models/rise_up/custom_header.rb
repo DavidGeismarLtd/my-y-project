@@ -100,7 +100,7 @@ module RiseUp
       {
         link_name: tab_name || embedded_url,
         link_url: kind_parent? ? nil : embedded_url,
-        user_group_ids: groups.pluck(:lms_id),
+        user_group_ids: groups.map(&:lms_id),
         parent_id: parent&.lms_id,
         jwt_secret_key: account.rise_up_sso_secret,
         full_width:,
