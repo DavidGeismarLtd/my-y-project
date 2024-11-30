@@ -34,6 +34,7 @@
                            size="5" 
                            value="1" 
                            data-select-quantity-target="number"
+                            data-action="input->select-quantity#handleDirectInput"
                            max="<%=  product.max_quantity %>"
                            >
                         <span class="inline-block pt-2 pr-3"><%= I18n.t("views.organizations.select_quantity.modal.learner") %></span>
@@ -65,7 +66,7 @@
                 </div>
                 <b class="flex items-center text-sm text-black ml-auto">
                   <span data-select-quantity-target="total">
-                    <%= humanized_price(@local_price) %> 
+                   &nbsp; <%= humanized_price(@local_price) %> 
                   </span>
                   <% if product.subscription_pricing? %>
                     <span>

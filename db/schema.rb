@@ -67,7 +67,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_26_155400) do
     t.string "invoicing_service", default: "stripe"
     t.string "riseup_custom_headers_status", default: "no_custom_header"
     t.string "stripe_checkout_ui_mode", default: "hosted_page"
-    t.string "stripe_account_type", default: "connected"
     t.string "lms_sync_status", default: "never_synced"
     t.string "catalog_mode", default: "single"
     t.string "stripe_account_kind", default: "connected"

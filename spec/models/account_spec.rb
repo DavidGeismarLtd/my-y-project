@@ -30,7 +30,6 @@
 #  status                                                   :string           default("created")
 #  stripe_account_kind                                      :string           default("connected")
 #  stripe_account_mode                                      :string           default("live")
-#  stripe_account_type                                      :string           default("connected")
 #  stripe_active                                            :boolean          default(FALSE), not null
 #  stripe_checkout_custom_fields_company_configuration      :jsonb
 #  stripe_checkout_custom_fields_indidividual_configuration :jsonb

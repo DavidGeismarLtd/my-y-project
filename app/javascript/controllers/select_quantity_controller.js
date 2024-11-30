@@ -6,8 +6,8 @@ export default class extends Controller {
     currency: String,
     unitPrice: Number,
     priceTiers: Array
-
   }
+
 
   increment() {
     event.preventDefault()
@@ -28,6 +28,20 @@ export default class extends Controller {
     }
   }
 
+  handleDirectInput(event) {
+    const input = event.target;
+    const maxQuantity = this.findMaxQuantity();
+    const value = parseInt(input.value);
+
+    // Validate the input and enforce limits
+    if (isNaN(value) || value < 0) {
+      this.numberTarget.value = 0;
+    } else if (value > maxQuantity) {
+      this.numberTarget.value = maxQuantity;
+    }
+
+    this.updateTotal();
+  }
 
   findMaxQuantity() {
     if (this.priceTiersValue.length === 0) {
@@ -49,7 +63,7 @@ export default class extends Controller {
     const tier = this.findPriceTier(quantity)
     const pricePerUnit = tier ? tier.price_without_tax_cents : this.unitPriceValue
     const totalCents = pricePerUnit * quantity
-    this.totalTarget.textContent = this.priceWithCurrencyInUnits(totalCents, this.currencyValue)
+    this.totalTarget.innerHTML = `&nbsp;${this.priceWithCurrencyInUnits(totalCents, this.currencyValue)}`;
   }
 
   findPriceTier(quantity) {
