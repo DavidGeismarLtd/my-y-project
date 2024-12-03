@@ -89,7 +89,7 @@ class QuotesController < ApplicationController
     @quote.from_country = global_config&.billing_details_country
     @quote.from_email = global_config&.billing_details_email
     @quote.from_tax_number = global_config&.billing_details_tax_number
-    @quote.currency = current_currency.code
+    @quote.currency = Currency.find_by(code: session["tenant_#{current_tenant.id}_currency"])&.code || current_tenant.default_currency.code
     @quote.compute_totals!
   end
 
