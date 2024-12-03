@@ -41,6 +41,8 @@ module Stripe
           account_id: quote.account.id,
           user_locale: I18n.locale,
           user_id: quote.user.id,
+          # iso_currency_code
+          currency: quote.currency,
           products: ::Stripe::BuildProductsMetadataService.call(line_itemable: quote, stripe_mode:)
         }
       end

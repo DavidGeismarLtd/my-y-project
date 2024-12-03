@@ -7,10 +7,6 @@ module ApplicationHelper
     @current_language ||= Language.find_by_code(I18n.locale)
   end
 
-  def current_currency
-    @current_currency ||= current_tenant.default_currency
-  end
-
   def default_description
     'This website sells online trainings to help you improve your professional skills'
   end
