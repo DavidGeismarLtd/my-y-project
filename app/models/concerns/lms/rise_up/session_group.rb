@@ -33,16 +33,24 @@ module Lms
           existing_session_group.lms_data = lms_session_group
           existing_session_group.available_seats_count = lms_session_group.seats
           existing_session_group.lms_name = lms_session_group.title
-          existing_session_group.training = ::RiseUp::Training.find_by(lms_id: lms_session_group.idtraining.to_s,
-                                                                       account_id: account.id)
-          existing_session_group.save!
+          training = ::RiseUp::Training.find_by(lms_id: lms_session_group.idtraining.to_s,
+                                                account_id: account.id)
+          if training
+            existing_session_group.training = training
+            existing_session_group.save!
 
-          upsert_sessions(lms_session_group.sessions, account, existing_session_group)
+            upsert_sessions(lms_session_group.sessions, account, existing_session_group)
 
-          existing_session_group.update!(
-            start_date: existing_session_group.sessions.minimum(:start_date),
-            end_date: existing_session_group.sessions.maximum(:end_date)
-          )
+            existing_session_group.update!(
+              start_date: existing_session_group.sessions.minimum(:start_date),
+              end_date: existing_session_group.sessions.maximum(:end_date)
+            )
+          else
+            Sentry.capture_message(
+              "RU Training not found for session group #{lms_session_group.id}",
+              extra: { lms_session_group: }
+            )
+          end
         end
 
         def upsert_sessions(sessions, account, existing_session_group)
