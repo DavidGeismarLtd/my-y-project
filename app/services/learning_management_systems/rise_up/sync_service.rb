@@ -126,6 +126,8 @@ module LearningManagementSystems
           base_params
         end
 
+        # for session and sessions group maybe only where endDate >= day.today
+        # /sessions?startdate[gt]=2022-01-01
         def created_since_last_sync_params
           base_params = base_request_params
           # if account.global_config.rise_up_partner_id.present?
@@ -141,7 +143,15 @@ module LearningManagementSystems
         end
 
         def retrieve_from_rise_up_method
-          "retrieve_#{plural_resource_name}".gsub('_rise_up', '')
+          "retrieve_all_pages_#{plural_rise_up_resource}".gsub('_rise_up', '')
+        end
+
+        def plural_rise_up_resource
+          if resource_name == 'category'
+            'training_categories'
+          else
+            plural_resource_name
+          end
         end
 
         def base_request_params
@@ -161,7 +171,7 @@ module LearningManagementSystems
         def all_remote_data
           return items if items
 
-          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub('_rise_up', ''))
+          self.items = lms_client.send(retrieve_from_rise_up_method)
           items
         end
 
