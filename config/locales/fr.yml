@@ -1803,6 +1803,7 @@ fr:
           free: 'Pour finaliser votre inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
           invoice: 'Pour finaliser votre demande de facture, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
           quote:  'Pour finaliser votre demande de devis, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
+          tiered: 'Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>'
       individual_account:
         title: Créer un compte individuel
         description: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.

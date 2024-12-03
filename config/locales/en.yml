@@ -1577,6 +1577,7 @@ en:
           tiered_with_subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
           subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
           default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          tiered: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
           free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
           payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
           invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
