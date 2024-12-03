@@ -47,7 +47,7 @@ module Lms
             )
           else
             Sentry.capture_message(
-              "RU Training not found for session group #{lms_session_group.id}",
+              "RU Training #{lms_session_group.idtraining} not found for session group #{lms_session_group.id}",
               extra: { lms_session_group: }
             )
           end
