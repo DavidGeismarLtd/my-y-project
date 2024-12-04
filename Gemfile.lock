@@ -24,7 +24,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: 62b1470d4701412667c6c45b84af9221ed70e249
+  revision: cd5fae0c53d4ebd6d58011d22993834cfb8396f9
   branch: master
   specs:
     rise_up (0.1.0)
@@ -380,7 +380,7 @@ GEM
     mime-types (3.6.0)
       logger
       mime-types-data (~> 3.2015)
-    mime-types-data (3.2024.1105)
+    mime-types-data (3.2024.1203)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
     minitest (5.25.1)
