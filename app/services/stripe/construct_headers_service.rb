@@ -43,6 +43,8 @@ module Stripe
     end
 
     def stripe_platform_secret_key_env_var
+      'STRIPE_PLATFORM_TEST_SECRET_KEY' if account.stripe_account_mode_test?
+
       case payment_mode
       when 'test'
         'STRIPE_PLATFORM_TEST_SECRET_KEY'
