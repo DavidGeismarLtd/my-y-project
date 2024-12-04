@@ -37,7 +37,11 @@ class CustomerPortalSessionsController < ApplicationController
       return 'live'
     end
 
-    return 'live' if current_user.stripe_live_customer_id
+    if current_tenant.stripe_account_mode_live?
+      return 'live' if current_user.stripe_live_customer_id
+    else
+      'test'
+    end
 
     'test'
   end
