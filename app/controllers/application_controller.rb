@@ -192,5 +192,13 @@ class ApplicationController < ActionController::Base
     # Rails will use the default `show.html.erb` if the variant template does not exist
   end
 
+  def default_sorting_attribute
+    :updated_at
+  end
+
+  def default_sorting_direction
+    :desc
+  end
+
   attr_reader :current_account
 end
