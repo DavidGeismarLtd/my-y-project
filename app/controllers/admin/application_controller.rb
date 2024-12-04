@@ -8,6 +8,7 @@ module Admin
   # admin application controller
   class ApplicationController < Administrate::ApplicationController
     before_action :authenticate_user!
+    before_action :check_admin_access
     include FriendlyIdDisabler
     include PunditRescue
     include TenantSetter
@@ -114,6 +115,15 @@ module Admin
 
       request.variant = variant_name.to_sym
       # Rails will use the default `show.html.erb` if the variant template does not exist
+    end
+
+    def check_admin_access
+      if current_user.admin? && current_user.account_id = current_tenant.id
+        true
+      else
+        flash[:error] = I18n.t('admin.errors.access_denied')
+        redirect_to root_path
+      end
     end
 
     protected
