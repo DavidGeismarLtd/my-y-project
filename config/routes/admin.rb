@@ -75,7 +75,7 @@ namespace :admin do
   resources :organizations do
     patch :remove_organization_owner, on: :member
   end
-  resources :organization_credits, only: [:show, :new, :create]
+  resources :organization_credits, only: [:show, :new, :create, :destroy]
   resources :collaborators, only: :show
   resources :registrations, except: [:index, :edit, :update] do
     get :export, on: :collection

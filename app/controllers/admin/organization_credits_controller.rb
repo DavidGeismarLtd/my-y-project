@@ -25,6 +25,16 @@ module Admin
       )
     end
 
+    def destroy
+      organization_id = requested_resource.organization_id
+      if requested_resource.destroy
+        flash[:notice] = translate_with_resource('destroy.success')
+      else
+        flash[:error] = requested_resource.errors.full_messages.join('<br/>')
+      end
+      redirect_to admin_organization_path(organization_id)
+    end
+
     def new_resource
       resource_class.new(organization_id: params[:organization_id])
     end

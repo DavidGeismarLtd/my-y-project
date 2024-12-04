@@ -34,6 +34,6 @@ class OrganizationCreditPolicy < ApplicationPolicy
   end
 
   def destroy?
-    false
+    record.status_valid?
   end
 end
