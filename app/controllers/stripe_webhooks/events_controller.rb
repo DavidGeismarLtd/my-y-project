@@ -398,7 +398,8 @@ module StripeWebhooks
       # Ensures that this is the Stripe Webhook that emited this event
       @current_event = Stripe::ConstructEventService.call(
         request:,
-        connected_account:
+        connected_account:,
+        stripe_account_mode: params[:stripe_account_mode] || 'live'
       )
     end
 
