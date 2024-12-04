@@ -43,7 +43,12 @@ class CustomerPortalSessionsController < ApplicationController
   end
 
   def stripe_customer_id
-    return current_user.stripe_test_customer_id if current_tenant.stripe_account_mode_test?
+    if current_tenant.stripe_account_mode_test?
+      return current_user.organization.stripe_test_customer_id if current_user.respond_to?(:organization)
+
+      return current_user.stripe_test_customer_id
+
+    end
 
     if current_user.respond_to?(:organization) && (current_user.organization && current_user.organization.stripe_live_customer_id)
       return current_user.organization.stripe_live_customer_id
