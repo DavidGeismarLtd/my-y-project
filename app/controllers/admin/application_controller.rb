@@ -118,7 +118,7 @@ module Admin
     end
 
     def check_admin_access
-      if current_user.admin? && current_user.account_id = current_tenant.id
+      if current_user.admin? && current_user.account_id == current_tenant.id
         true
       else
         flash[:error] = I18n.t('admin.errors.access_denied')
