@@ -8,7 +8,6 @@ module Admin
   # admin application controller
   class ApplicationController < Administrate::ApplicationController
     before_action :authenticate_user!
-    before_action :check_admin_access
     include FriendlyIdDisabler
     include PunditRescue
     include TenantSetter
@@ -16,6 +15,7 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
+    before_action :check_admin_access
     before_action :set_variant_based_on_lms
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'svg_icon'
