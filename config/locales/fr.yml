@@ -1,4 +1,8 @@
 fr:
+  demos:
+    catalog:
+      title: "Découvrez votre catalogue de formations"
+      subtitle: Découvrez comment l'utiliser en cliquant sur les vignettes ci-dessous
   account_registration:
     title: Lancez votre catalogue de formations connectées en moins d'une minute !
   build_account:

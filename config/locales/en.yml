@@ -1,4 +1,8 @@
 en:
+  demos:
+    catalog:
+      title: Your brand new catalog is available
+      subtitle: Check out the cards to learn more on how to use it !
   account_registration:
     title: Launch your connected training catalog in less than a minute
   build_account:

@@ -1,5 +1,9 @@
 ---
 de:
+  demos:
+    catalog:
+      title: Your brand new catalog is available
+      subtitle: Check out the cards to learn more on how to use it !
   paths:
     show_step:
       previous: "Zurück"
