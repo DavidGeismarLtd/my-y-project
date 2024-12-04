@@ -208,7 +208,7 @@ class DemoAccountCreationService < AccountCreationService
     @account.create_app_style
     customize_styles if company_domain || logo_url
     @account.create_shop!
-    @account.update(status: 'deployed')
+    @account.update(status: 'deployed', stripe_account_mode: 'test')
 
     @account.account_owner.invite! if account_owner_email != 'davidgeismar@yunoo.io'
     DemoAccountMailer.with(account: @account).new_demo_account_created.deliver_later
@@ -245,7 +245,7 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def stripe_account_id
-    return ENV.fetch('DEMO_LIVE_PROD_CLIENT_STRIPE_ACCOUNT_ID') if Rails.env.production?
+    return ENV.fetch('DEMO_PROD_TEST_CONNECTED_ACCOUNT_ID') if Rails.env.production?
 
     ENV.fetch('DEMO_LIVE_STAGING_CLIENT_STRIPE_ACCOUNT_ID')
   end

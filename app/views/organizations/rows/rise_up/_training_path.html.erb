@@ -25,11 +25,6 @@
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= render('organizations/rows/product/pricing', product: product) %>
       <%= render(
-          'organizations/rows/sessionable/available_sessions_count',
-          show_enroll_button: show_enroll_button,
-          sessionable: learning_item
-        ) %>
-      <%= render(
         'organizations/rows/product/credit_count',
         credit_count: credit_count,
         free: product.acquisition_mode_free?
@@ -40,14 +35,6 @@
         <%= render 'organizations/rows/product/skills', product: product %>
       </div>
     </td>
-    <% if product.available_sessions.count.positive? %>
-      <td class='cursor-pointer text-right pr-4' colspan="2">
-        <%= render(
-          'organizations/rows/sessionable/expand_sessions_caret',
-          product: product
-        ) %>
-      </td>
-    <% else %>
     <td>
       <% if organization.can_spend_on_product(product) && show_enroll_button %>
         <div class="ml-auto py-3.5 p-3 text-right">
@@ -68,20 +55,5 @@
       <% end %>
     </td>
     <% end %>
-  <% end %>
-  <% if product.available_sessions.count.positive? %>
-    <tr>
-      <td colspan="4">
-        <%= content_tag(
-          :div,
-          nil,
-          class: "transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper",
-          data: {
-            remote_ui_target: 'container',
-            expand_target: 'expandable'
-          }
-        ) %>
-      </td>
-    </tr>
   <% end %>
 <% end %>
