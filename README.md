@@ -207,6 +207,24 @@ https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
 
 Configure the behavior of subscriptions in Stripe here : https://dashboard.stripe.com/settings/billing/automatic
 
+#### Configure in the customer portal the behavior for subscription
+1) Allow the user to cancel ?
+2) Allow the user to update ?
+3) When canceled, should the cancelation act right the way ? or only at the end of the period ?
+
+What is the behavior on Yunoo's side ?
+- Yunoo reacts to stripe cancelation events
+    - In B2C it will remove access from the resource on the LMS
+        - Tests 
+            - Subscription is created with the right period attributes
+            - on Cancel event subscription is deleted
+            - on update event subscription is updated (cancel_at attribute should be updated)
+    - In B2B
+        - it will send an email to the organizaiton manager to remove the users
+        - if the users are not removed it will automatically randomly remove them
+
+
+
 #### Reminders to prevent failed payments
 https://stripe.com/docs/billing/revenue-recovery/customer-emails?locale=en-GB#prevent-failed-payments-emails
 Under Prevent failed payments in your Subscriptions and emails settings, you can choose to automatically send your customer an email about upcoming renewals and expiring cards.
