@@ -11,11 +11,11 @@ class SubscriptionDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    current_period_start: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M:%S'),
-    current_period_end: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M:%S'),
-    start_date: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M:%S'),
-    cancel_at: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M:%S'),
-    canceled_at: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M:%S'),
+    current_period_start: Field::DateTime.with_options(format: '%d/%m/%Y'),
+    current_period_end: Field::DateTime.with_options(format: '%d/%m/%Y'),
+    start_date: Field::DateTime.with_options(format: '%d/%m/%Y'),
+    cancel_at: Field::DateTime.with_options(format: '%d/%m/%Y'),
+    canceled_at: Field::DateTime.with_options(format: '%d/%m/%Y'),
     status: Field::String,
     user: Field::BelongsTo,
     registrations: Field::HasMany,
@@ -37,8 +37,6 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     canceled_at
     status
     user
-    registrations
-    access_histories
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
