@@ -5,7 +5,9 @@ namespace :forced_revocation_links do
   desc 'send email to organization manager to ask them to take action on a forced revocation link'
   task notify_organization_manager_action_requested: :environment do
     Account.find_each do |account|
-      Organizations::SendForcedRevocationEmailsService.call(account)
+      if account.global_config
+        Organizations::SendForcedRevocationEmailsService.call(account)
+      end
     end
   end
 

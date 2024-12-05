@@ -1,15 +1,12 @@
 module Organizations
   class SendForcedRevocationEmailsService < ApplicationService
     attr_accessor(
-      :grace_period,
       :revocation_notice_period_in_days,
       :account
     )
 
-    # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
     def initialize(account)
       self.account = account
-      self.grace_period = account.global_config.subscription_grace_period_in_days
       self.revocation_notice_period_in_days = account.global_config.revocation_notice_period_in_days
       super()
     end

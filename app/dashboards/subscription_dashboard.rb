@@ -51,7 +51,6 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     user
     registrations
     access_histories
-    forced_revocation_link
     invoices
   ].freeze
 
