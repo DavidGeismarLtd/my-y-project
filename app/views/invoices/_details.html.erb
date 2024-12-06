@@ -46,11 +46,11 @@
               class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
               target: '_blank'
           ) %>
-      <% else %>
+      <% elsif invoice.billable.is_a?(Organization) %>
         <%= link_to(
           I18n.t('views.thank_you.enterprise_space'),
           organization_path(
-            current_user.organization
+            invoice.billable
           ),
           class: "btn btn-primary px-4",
         )%>
