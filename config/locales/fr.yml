@@ -221,8 +221,8 @@ fr:
         enable_sign_ups: "permet d'activer les inscriptions sur le site"
         google_map_api_key: "Permet d'activer l'auto-complétion des adresses dans vos formulaires (inscription par exemple)"
         maintenance_mode: "Permet de mettre le site en mode maintenance"
-        revocation_notice_period_in_days: Le nombre de jours avant la date de révocation automatique des licences. C'est à partir de ce moment que des notifications seront envoyées au manager de l'organisation pour choisisse les apprenants à révoquer en cas de diminution du nombre de licences dans le cas d'un abonnement B2B. En l'absence de choix, certains apprenants seront automatiquement révoqués.
-        subscription_grace_period_in_days: 'La période de grace avant la révocation automatique des licences. Exemple : si l'abonnement se termine le 10/12 et que la période de grace est de 7 jours, les licences seront révoquées le 17/12'
+        revocation_notice_period_in_days: "Le nombre de jours avant la date de révocation automatique des licences. C'est à partir de ce moment que des notifications seront envoyées au manager de l'organisation pour choisisse les apprenants à révoquer en cas de diminution du nombre de licences dans le cas d'un abonnement B2B. En l'absence de choix, certains apprenants seront automatiquement révoqués."
+        subscription_grace_period_in_days: "La période de grace avant la révocation automatique des licences. Exemple : si l'abonnement se termine le 10/12 et que la période de grace est de 7 jours, les licences seront révoquées le 17/12"
     stats:
       customer_count: Nombre de comptes crées
       total_turnover: Revenu total
