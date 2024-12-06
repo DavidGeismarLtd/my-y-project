@@ -37,6 +37,7 @@ class StripeEvent < ApplicationRecord
   belongs_to :invoice, optional: true
   has_many :access_histories, dependent: :destroy
   has_many :registrations, through: :access_histories
+  has_many :organization_credits, foreign_key: :cancelation_event_id, dependent: :destroy
   # validations
   validates :stripe_event_id, uniqueness: true
 end
