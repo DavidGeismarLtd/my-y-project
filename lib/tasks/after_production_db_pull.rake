@@ -146,8 +146,8 @@ namespace :after_production_db_pull do
       account.domain = 'lvh.me'
       account.individual_stripe_customer_portal_configuration_id = ENV['DEMO_CL_LIVE_STAGING_INDIVIDUAL_CUSTOMER_PORTAL_CONFIGURATION_ID']
       account.global_config.update(
-        live_stripe_account_api_key: ENV['DEMO_LIVE_STRIPE_ACCOUNT_API_KEY'],
-        test_stripe_account_api_key: ENV['DEMO_TEST_STRIPE_ACCOUNT_API_KEY']
+        live_stripe_account_api_key: nil, # test stripe connected account dont have a live key
+        test_stripe_account_api_key: ENV['STRIPE_DEMO_PROD_TEST_CONNECTED_ACCOUNT_TEST_KEY_SECRET_API_KEY']
       )
       unless User.find_by(email: 'davidgeismar@yunoo.io', account_id: account.id)
         manager = Manager.new(

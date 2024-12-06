@@ -42,8 +42,8 @@ class DemoAccountCreationService < AccountCreationService
     canvas_instructure_base_url: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_BASE_URL', nil),
     default_canvas_instructure_account_id: ENV.fetch('DEMO_CANVAS_INSTRUCTURE_ACCOUNT_ID', nil),
     # INSERT_NEW_LMS_CREDENTIALS
-    test_stripe_account_api_key: ENV.fetch('DEMO_TEST_STRIPE_ACCOUNT_API_KEY', nil),
-    live_stripe_account_api_key: ENV.fetch('DEMO_LIVE_STRIPE_ACCOUNT_API_KEY', nil),
+    test_stripe_account_api_key: ENV.fetch('STRIPE_DEMO_PROD_TEST_CONNECTED_ACCOUNT_TEST_KEY_SECRET_API_KEY', nil),
+    live_stripe_account_api_key: nil, # connected account in test mode dont have live key
     test_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),
     test_paystack_public_key: ENV.fetch('DEMO_TEST_PAYSTACK_PUBLIC_KEY', nil),
     live_paystack_private_key: ENV.fetch('DEMO_TEST_PAYSTACK_PRIVATE_KEY', nil),

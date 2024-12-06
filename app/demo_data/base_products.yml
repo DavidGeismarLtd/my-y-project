@@ -27,6 +27,8 @@
   yunoo_title_en: Advanced CSS Techniques
   main_video_fr: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
   main_video_en: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  quote_request: true
+  invoice_request: true
   publication_status:
     en: true
     fr: true
