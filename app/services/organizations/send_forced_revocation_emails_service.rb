@@ -1,13 +1,9 @@
 module Organizations
   class SendForcedRevocationEmailsService < ApplicationService
-    attr_accessor(
-      :revocation_notice_period_in_days,
-      :account
-    )
+    attr_accessor :account
 
     def initialize(account)
       self.account = account
-      self.revocation_notice_period_in_days = account.global_config.revocation_notice_period_in_days
       super()
     end
 

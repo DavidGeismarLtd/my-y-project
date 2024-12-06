@@ -123,7 +123,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage: Field::Boolean,
     enable_search: Field::Boolean,
     enable_sign_ups: Field::Boolean,
-    favicon: Field::ActiveStorage
+    favicon: Field::ActiveStorage,
+    revocation_notice_period_in_days: Field::Number,
+    subscription_grace_period_in_days: Field::Number
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -208,6 +210,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       live_stripe_account_api_key
       stripe_tax
     ],
+    subscription_config: %i[
+      revocation_notice_period_in_days
+      subscription_grace_period_in_days
+    ],
     website_tracking: %i[
       google_tag_manager_container_id
     ],
@@ -287,6 +293,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       test_stripe_account_api_key
       live_stripe_account_api_key
       stripe_tax
+    ],
+    subscription_config: %i[
+      revocation_notice_period_in_days
+      subscription_grace_period_in_days
     ],
     website_tracking: %i[
       google_tag_manager_container_id

@@ -227,6 +227,8 @@ en:
         enable_sign_ups: "Enables sign-ups on the site."
         google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
         maintenance_mode: "Allows setting the site to maintenance mode."
+        revocation_notice_period_in_days: The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked.
+        subscription_grace_period_in_days: 'The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17.'
     stats:
       customer_count: Number of accounts created
       total_turnover: Total revenue
@@ -547,6 +549,7 @@ en:
       website_tracking: "Website tracking"
       bank_account_details: "Bank account details"
       design_settings: "Design settings"
+      subscription_config: "Subscription configuration"
       admin_primary_color: Admin primary color
       google_map_api_key: Google map api key
       billing_details_company_name: Company name
@@ -595,6 +598,8 @@ en:
       three_sixty_learning_api_key: Api key 360Learning
       three_sixty_learning_company_id: Organisation Id 360Learning
       three_sixty_learning_sso_secret: Secret SSO
+      revocation_notice_period_in_days: Revocation notice period in days
+      subscription_grace_period_in_days: Subscription grace period in days
     invoice:
       purchase_order_number: Purchase order number
       billable_kind:
