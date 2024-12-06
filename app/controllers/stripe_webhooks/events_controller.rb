@@ -198,6 +198,8 @@ module StripeWebhooks
     #   GrantAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
     # end
 
+    # on case is not handled here
+    # invoice paid online generated from quote acceptation for individual
     def handle_paid_invoice
       existing_invoice = Invoice.find_by(stripe_invoice_id: payload_object['id'])
 
