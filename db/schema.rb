@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_26_155400) do
+ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -49,7 +49,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_26_155400) do
     t.datetime "last_lms_sync_date"
     t.string "individual_stripe_customer_portal_configuration_id"
     t.boolean "demo_status", default: false, null: false
-    t.jsonb "registration_request_data_config", default: {"steps"=>[{"name"=>{"en"=>"Form Step", "fr"=>"Étape du Formulaire"}, "sections"=>[{"title"=>{"en"=>"Personal Information", "fr"=>"Informations Personnelles"}, "fields"=>[{"name"=>"data[first_name]", "type"=>"text", "label"=>{"en"=>"First Name", "fr"=>"Prénom"}, "validations"=>{"presence"=>{"message"=>"First name can't be blank"}}}, {"name"=>"data[last_name]", "type"=>"text", "label"=>{"en"=>"Last Name", "fr"=>"Nom de Famille"}, "validations"=>{"presence"=>{"message"=>"Last name can't be blank"}}}, {"name"=>"data[phone_number]", "type"=>"tel", "label"=>{"en"=>"Phone Number", "fr"=>"Numéro de Téléphone"}, "validations"=>{"format"=>{"message"=>"Enter a valid phone number", "pattern"=>"\\d+"}}}, {"name"=>"data[email]", "type"=>"email", "label"=>{"en"=>"Email", "fr"=>"E-mail"}, "validations"=>{"email"=>{"message"=>"Enter a valid email"}, "presence"=>{"message"=>"Email can't be blank"}}}], "description"=>{"en"=>"Enter your personal information.", "fr"=>"Entrez vos informations personnelles."}}, {"title"=>{"en"=>"Company Information", "fr"=>"Informations sur l'Entreprise"}, "fields"=>[{"name"=>"data[company_name]", "type"=>"text", "label"=>{"en"=>"Company Name", "fr"=>"Nom de l'Entreprise"}, "validations"=>{"presence"=>{"message"=>"Company name can't be blank"}}}, {"name"=>"data[tax_number]", "type"=>"text", "label"=>{"en"=>"Tax Number", "fr"=>"Numéro de Taxe"}, "validations"=>{"presence"=>{"message"=>"Tax number can't be blank"}}}], "description"=>{"en"=>"Enter your company information.", "fr"=>"Entrez les informations de votre entreprise."}}, {"title"=>{"en"=>"Address", "fr"=>"Adresse"}, "fields"=>[{"name"=>"data[city]", "type"=>"text", "label"=>{"en"=>"City", "fr"=>"Ville"}, "validations"=>{"presence"=>{"message"=>"City can't be blank"}}}, {"name"=>"data[country]", "type"=>"text", "label"=>{"en"=>"Country", "fr"=>"Pays"}, "validations"=>{"presence"=>{"message"=>"Country can't be blank"}}}, {"name"=>"data[line_1]", "type"=>"text", "label"=>{"en"=>"Address Line 1", "fr"=>"Adresse Ligne 1"}, "validations"=>{"presence"=>{"message"=>"Address Line 1 can't be blank"}}}, {"name"=>"data[line_2]", "type"=>"text", "label"=>{"en"=>"Address Line 2", "fr"=>"Adresse Ligne 2"}}, {"name"=>"data[zip_code]", "type"=>"text", "label"=>{"en"=>"Zip Code", "fr"=>"Code Postal"}, "validations"=>{"format"=>{"message"=>"Enter a valid zip code", "pattern"=>"\\d+"}}}], "description"=>{"en"=>"Enter your address details.", "fr"=>"Entrez les détails de votre adresse."}}, {"title"=>{"en"=>"Choose Items", "fr"=>"Choisissez des Articles"}, "partial"=>"line_items_form", "description"=>{"en"=>"Select the items you wish to include.", "fr"=>"Sélectionnez les articles que vous souhaitez inclure."}}], "description"=>{"en"=>"Please fill in the form.", "fr"=>"Veuillez remplir le formulaire."}}], "show_completed_steps"=>true}, null: false
     t.boolean "self_register", default: false, null: false
     t.jsonb "stripe_payment_data"
     t.boolean "stripe_active", default: false, null: false
@@ -573,7 +572,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_26_155400) do
     t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"

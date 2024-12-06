@@ -83,7 +83,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
     ),
     live_stripe_account_api_key: Field::Password.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
+      display_attribute_if: lambda { |_resource|
+                              ActsAsTenant.current_tenant.payment_processor_stripe? && ActsAsTenant.current_tenant.stripe_account_mode_live?
+                            }
     ),
     test_paystack_private_key: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_paystack? }
