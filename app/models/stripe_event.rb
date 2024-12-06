@@ -32,7 +32,7 @@
 class StripeEvent < ApplicationRecord
   include Tenantable
   # associations
-  has_one :payment_transaction, dependent: :destroy
+  has_one :payment_transaction, dependent: :nullify
   belongs_to :subscription, optional: true
   belongs_to :invoice, optional: true
   has_many :access_histories, dependent: :destroy
