@@ -42,6 +42,7 @@ module Stripe
           account_id: invoice.account.id,
           user_locale: I18n.locale,
           user_id: invoice.user.id,
+          billing_reason: 'from_yunoo_invoice_request',
           products: ::Stripe::BuildProductsMetadataService.call(line_itemable: invoice, stripe_mode:)
         }
       end

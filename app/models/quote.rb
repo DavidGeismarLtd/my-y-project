@@ -71,6 +71,7 @@ class Quote < ApplicationRecord
   include LineItemableSupport
   include BillableItemSupport
   has_one :invoice, dependent: :destroy, as: :originator
+  has_many :subscriptions, dependent: :destroy
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 
   present_select_options(:status, :billable_kinds)

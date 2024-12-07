@@ -360,6 +360,8 @@
   headline_fr: Accédez à un monde de connaissances en marketing digital.
   yunoo_title_fr: Abonnement Marketing Digital
   main_video_fr: https://www.youtube.com/embed/bixR-KIJKYM?si=3KLoYgPsD4bCQhs-
+  quote_request: true
+  invoice_request: false
   publication_status:
     en: false
     fr: true

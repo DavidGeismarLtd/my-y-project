@@ -40,6 +40,7 @@
 #   consent_collection: {
 # promotions: 'auto',
 # },
+# 7) adaptive pricig https://docs.stripe.com/payments/checkout/adaptive-pricing
 #
 #   after_expiration: {
 # recovery: {
@@ -191,7 +192,14 @@ module Stripe
     end
 
     def stripe_invoicing_params
-      { invoice_creation: { enabled: true } }
+      {
+        invoice_creation: {
+          enabled: true
+        },
+        invoice_data: {
+          metadata: stripe_metadata.merge(billing_reason: 'yunoo_checkout_session')
+        }
+      }
     end
 
     def subscription_params

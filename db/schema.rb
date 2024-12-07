@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
+ActiveRecord::Schema[7.0].define(version: 2024_12_07_122204) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -555,7 +555,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
     t.string "stripe_invoice_id"
     t.string "billable_type", null: false
     t.bigint "billable_id", null: false
-    t.bigint "subscription_id"
     t.string "originator_type"
     t.bigint "originator_id"
     t.string "to_first_name"
@@ -576,7 +575,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
-    t.index ["subscription_id"], name: "index_invoices_on_subscription_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
@@ -1450,8 +1448,10 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
     t.datetime "start_date"
     t.string "status"
     t.bigint "payment_transaction_id", null: false
+    t.bigint "quote_id"
     t.index ["account_id"], name: "index_subscriptions_on_account_id"
     t.index ["payment_transaction_id"], name: "index_subscriptions_on_payment_transaction_id"
+    t.index ["quote_id"], name: "index_subscriptions_on_quote_id"
     t.index ["stripe_id"], name: "index_subscriptions_on_stripe_id", unique: true
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
   end
@@ -1840,7 +1840,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
   add_foreign_key "import_jobs", "users"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
-  add_foreign_key "invoices", "subscriptions"
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
@@ -1931,6 +1930,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_06_113543) do
   add_foreign_key "stripe_events", "subscriptions"
   add_foreign_key "subscriptions", "accounts"
   add_foreign_key "subscriptions", "payment_transactions"
+  add_foreign_key "subscriptions", "quotes"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "accounts"

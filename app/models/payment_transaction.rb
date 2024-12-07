@@ -68,6 +68,7 @@ class PaymentTransaction < ApplicationRecord
   has_one :refund, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :application_fee_refunds, dependent: :destroy
+  has_many :training_budget_transactions, dependent: :destroy
   enum mode: { test: 'test', live: 'live' }, _prefix: :mode
   scope :live, -> { where(mode: 'live') }
 

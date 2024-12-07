@@ -1,12 +1,12 @@
 module Stripe
   module Quotes
     class BuildParamsService < ApplicationService
-      attr_reader :quote, :account, :stripe_mode
+      attr_accessor :quote, :account, :stripe_mode
 
       def initialize(quote:, stripe_mode:)
-        @quote = quote
-        @account = quote.account
-        @stripe_mode = stripe_mode
+        self.quote = quote
+        self.account = quote.account
+        self.stripe_mode = stripe_mode
         super()
       end
 
@@ -14,7 +14,10 @@ module Stripe
         {
           customer: find_or_create_stripe_customer,
           line_items:,
-          metadata: build_metadata
+          metadata: build_metadata,
+          subscription_data: {
+            metadata: build_metadata
+          }
         }
       end
 

@@ -4,9 +4,20 @@ class InvoicesController < ApplicationController
   before_action :set_invoice, only: %i[show edit update destroy]
 
   def new
-    @invoice = Invoice.new
-    authorize @invoice
-    @billing_detail = current_billable.billing_detail
+    if params[:product_id].present?
+      @product = Product.find(params[:product_id])
+      if @product
+        @invoice = Invoice.new
+        authorize @invoice
+        @billing_detail = current_billable.billing_detail
+      else
+        flash[:error] = 'You must select a product to create an invoice'
+        redirect_back(fallback_location: root_path)
+      end
+    else
+      flash[:error] = 'You must select a product to create an invoice'
+      redirect_back(fallback_location: root_path)
+    end
   end
 
   # we need to find a way to reinject the billing details with errors into the invoice form

@@ -245,9 +245,9 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def stripe_account_id
-    return ENV.fetch('STRIPE_DEMO_PROD_TEST_CONNECTED_ACCOUNT_ID') if Rails.env.production?
+    return ENV.fetch('STRIPE_DEMO_PROD_TEST_CONNECTED_ACCOUNT_ID') if Rails.env.production? || Rails.env.development?
 
-    ENV.fetch('DEMO_LIVE_STAGING_CLIENT_STRIPE_ACCOUNT_ID')
+    ENV.fetch('DEMO_LIVE_STAGING_CLIENT_STRIPE_ACCOUNT_ID') if Rails.env.staging?
   end
 
   def seed_account
