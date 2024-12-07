@@ -54,6 +54,7 @@
 class OrganizationOwner < User
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
+  has_many :subscriptions, dependent: :destroy, foreign_key: 'user_id'
   belongs_to :organization
   # has_one :organization, foreign_key: 'organization_owner_id'
 end

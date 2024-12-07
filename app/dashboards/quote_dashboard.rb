@@ -88,7 +88,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     total_with_tax_and_discount_cents: Field::Number,
     total_with_tax_cents: Field::Number,
     total_without_tax_cents: Field::Number,
-    created_at: Field::DateTime,
+    created_at: Field::DateTime.with_options(format: '%Y-%m-%d'),
     updated_at: Field::DateTime,
     billable: Field::Polymorphic,
     billable_kind: ImprovedSelectField.with_options(collection: Quote.present_billable_kinds),
@@ -104,13 +104,11 @@ class QuoteDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    created_at
     status
-    billable
     billable_kind
     to_first_name
     to_last_name
-    to_contact_first_name
-    to_contact_last_name
     to_company_name
   ].freeze
 

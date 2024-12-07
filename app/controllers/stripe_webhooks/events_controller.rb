@@ -80,8 +80,6 @@ module StripeWebhooks
         when SUBSCRIPTION_DELETED_EVENT_TYPE
           handle_subscription_deleted
         when SUBSCRIPTION_CREATED_EVENT_TYPE
-          # This event type we might not need to handle because
-          # we already open access with session_completed
           handle_subscription_created
         when INVOICE_PAID_EVENT_TYPE
           handle_paid_invoice
@@ -89,11 +87,6 @@ module StripeWebhooks
           handle_subscription_updated
         when CUSTOMER_UPDATED_EVENT_TYPE
           handle_customer_updated
-          # not handling these events for now
-          # when SUBSCRIPTION_PAUSED_EVENT_TYPE
-          #   handle_subscription_paused
-          # when SUBSCRIPTION_RESUMED_EVENT_TYPE
-          #   handle_subscription_resumed
         end
 
         stripe_event.update(processed_at: Time.current)
@@ -164,8 +157,6 @@ module StripeWebhooks
     # can be created through quote acceptation
     def handle_subscription_created
       # maybe create a subscription here to store the object from stripe
-      # link it to the right registration
-      # find the registration by stripe_subscription_id
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
 
       return unless subscription
@@ -178,39 +169,22 @@ module StripeWebhooks
       # update registration with current subscription status
     end
 
-    # def handle_subscription_paused
-    #   # we dont support this out of the box
-    #   subscription = Subscription.find_by(stripe_id: payload_object[:id])
-    #   return unless subscription
-
-    #   subscription.update(status: payload_object[:status])
-    #   stripe_event.update(subscription_id: subscription.id)
-    #   RevokeAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
-    # end
-
-    # we dont support this out of the box
-    # def handle_subscription_resumed
-    #   subscription = Subscription.find_by(stripe_id: payload_object[:id])
-    #   return unless subscription
-
-    #   subscription.update(status: payload_object[:status])
-    #   stripe_event.update(subscription_id: subscription.id)
-    #   GrantAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
-    # end
-
     # on case is not handled here
-    # invoice paid online generated from quote acceptation for individual
+    # invoice paid online generated from quote acceptation for B2B
     def handle_paid_invoice
-      existing_invoice = Invoice.find_by(stripe_invoice_id: payload_object['id'])
-
-      return handle_existing_invoice(existing_invoice) if existing_invoice
-      # update invoice status
-
-      # paid from subscription (we should create the invoice in the db too)
-      return handle_paid_invoice_from_subscription if payload_object[:subscription]
-
-      # paid from payment transaction
-      handle_post_checkout_invoice
+      # the invoice should be created if it does not exist
+      # accesses or organizations_credits should be created
+      if payload_object[:metadata][:billing_reason] == 'yunoo_checkout_session'
+        # just creates the invoice and links it to the right payment transaction
+        # no need to deliver access
+        handle_post_checkout_invoice
+      # invoice request cannot be for a subscription because stripe does not support it
+      # invoice paid online generate from the invoice_request feature
+      elsif %w[from_yunoo_invoice_request
+               from_yunoo_accepted_quote].include?(payload_object[:metadata][:billing_reason])
+        # invoice already exists, we should just deliver access
+        handle_invoice_from_request
+      end
     end
 
     def handle_post_checkout_invoice
@@ -223,6 +197,8 @@ module StripeWebhooks
 
     # we should create the invoice here too
     def handle_paid_invoice_from_subscription
+      # create the invoice and if payload_object[:billing_reason] == 'subscription_create'
+      # we should create the subscription and open access
       Invoices::CreateFromStripeSubscriptionJob.perform_later(
         payload_object[:id],
         payload_object[:subscription],
@@ -232,13 +208,32 @@ module StripeWebhooks
     end
 
     # if there is a subscription in the line_items we should create it
-    def handle_existing_invoice(invoice)
+    def handle_invoice_from_request
+      # should be a find or create
+      invoice = Invoice.find_by(stripe_invoice_id: payload_object['id'])
       stripe_event.update(invoice_id: invoice.id)
       invoice.update(
         stripe_data: payload_object,
         status: payload_object[:status]
       )
       user = User.find(payload_object[:metadata][:user_id])
+      # if invoice is linked to subscription, we should create the subscription
+      if payload_object[:subscription]
+        # creates the subscription and associate it to the invoice
+        ::Stripe::Subscriptions::FindOrCreateFromPaidInvoiceService.call(
+          invoice:
+        )
+      end
+
+      # dont deliver access if the invoice is a subscription update
+      return if payload_object[:subscription] && payload_object[:billing_reason] != 'subscription_create'
+
+      invoice.reload
+      deliver_access_or_credits_from_invoice_payment(invoice, user)
+      broadcast_invoice(invoice)
+    end
+
+    def deliver_access_or_credits_from_invoice_payment(invoice, user)
       if invoice.billable_type == 'Organization'
         create_organization_credits!(invoice, user)
         InvoiceMailer.with(invoice:).invoice_paid_by_organization.deliver_now
@@ -248,12 +243,22 @@ module StripeWebhooks
       end
     end
 
+    def broadcast_invoice(invoice)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "invoice_#{invoice.id}",
+        target: "invoice_details_#{invoice.id}",
+        partial: 'invoices/details',
+        locals: { invoice: }
+      )
+    end
+
     def register_customer_to_learning_items(invoice, user)
       IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
         learner: user,
         products_learning_items: JSON.parse(payload_object[:metadata][:products]),
         locale: payload_object[:metadata][:user_locale],
-        invoice:
+        invoice:,
+        subscription: invoice.subscription
       )
     end
 
@@ -262,7 +267,8 @@ module StripeWebhooks
         organization_owner: user,
         products_learning_items: JSON.parse(payload_object[:metadata][:products]),
         locale: payload_object[:metadata][:user_locale],
-        invoice:
+        invoice:,
+        subscription: invoice.subscription
       )
     end
 
@@ -277,38 +283,6 @@ module StripeWebhooks
       return unless subscription
 
       update_subscription(subscription)
-
-      # case payload_object[:status]
-      # when 'trialing'
-      #   # The subscription is currently in a trial period and it’s safe to provision your product for your customer. The subscription transitions automatically to active when the first payment is made.
-      #   registration.grant_access!
-      # when 'active'
-      #   binding.pry
-      #   # The subscription is in good standing and the most recent payment is successful. It’s safe to provision your product for your customer.
-      #   registration.grant_access!
-      # when 'incomplete'
-      #   # I dont think we should do anything here
-      #   # A successful payment needs to be made within 23 hours to activate the subscription.
-      #   # Or the payment requires action, like customer authentication.
-      #   # Read more about payments that require action.
-      #   # Subscriptions can also be incomplete if there’s a pending payment. In that case, the invoice status would be open_payment_pending and the PaymentIntent status would be processing.
-      # when 'incomplete_expired'
-      #   # The initial payment on the subscription failed and no successful payment was made within 23 hours of creating the subscription.
-      #   # These subscriptions don’t bill customers.
-      #   # This status exists so you can track customers that failed to activate their subscriptions.
-      # when 'past_due'
-      #   # When a subscription changes to past_due, notify the customer directly and ask them to update their payment details.
-      #   # Stripe offers several features that help automate this process-read more about revenue recovery.
-      #   # Payment on the latest finalized invoice either failed or wasn’t attempted.
-      #   # The subscription continues to create invoices. Your subscription settings determine the subscription’s next state. If the invoice is still unpaid after all Smart Retries have been attempted, you can configure the subscription to move to canceled, unpaid, or leave it as past_due. To move the subscription to active, pay the most recent invoice before its due date.
-      # when 'canceled'
-      #   registration.revoke_access!
-      #   # The subscription has been canceled. During cancellation, automatic collection for all unpaid invoices is disabled (auto_advance=false). This is a terminal state that can’t be updated.
-      # when 'unpaid'
-      #   # The latest invoice hasn’t been paid but the subscription remains in place. The latest invoice remains open and invoices continue to be generated but payments aren’t attempted. You should revoke access to your product when the subscription is unpaid since payments were already attempted and retried when it was past_due. To move the subscription to active, pay the most recent invoice before its due date.
-      #   registration.revoke_access!
-      # end
-      # binding.pry
     end
 
     def handle_subscription_deleted
@@ -373,27 +347,27 @@ module StripeWebhooks
 
     def account_id
       case current_event.type
-      when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE
+      when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE, INVOICE_PAID_EVENT_TYPE
         payload_object[:metadata][:account_id]
-      when INVOICE_PAID_EVENT_TYPE
-        return payload_object[:metadata][:account_id] if payload_object[:metadata][:account_id]
-        if payload_object[:lines][:data].first[:metadata][:account_id]
-          return payload_object[:lines][:data].first[:metadata][:account_id]
-        end
-        return account_id_from_invoice_payment_transaction if payload_object[:payment_intent]
-        return account_id_from_subscription if payload_object[:subscription]
+        # when
+        # return payload_object[:metadata][:account_id] if payload_object[:metadata][:account_id]
+        # if payload_object[:lines][:data].first[:metadata][:account_id]
+        #   return payload_object[:lines][:data].first[:metadata][:account_id]
+        # end
+        # return account_id_from_invoice_payment_transaction if payload_object[:payment_intent]
+        # return account_id_from_subscription if payload_object[:subscription]
       when CUSTOMER_UPDATED_EVENT_TYPE
         billable.account.id
       end
     end
 
-    def account_id_from_invoice_payment_transaction
-      PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?", payload_object[:payment_intent]).account_id
-    end
+    # def account_id_from_invoice_payment_transaction
+    #   PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?", payload_object[:payment_intent]).account_id
+    # end
 
-    def account_id_from_subscription
-      Subscription.find_by(stripe_id: payload_object[:subscription]).account_id
-    end
+    # def account_id_from_subscription
+    #   Subscription.find_by(stripe_id: payload_object[:subscription]).account_id
+    # end
 
     def current_event
       connected_account = !(payload_object[:metadata][:checkout_type] == 'yunoo_subscription')

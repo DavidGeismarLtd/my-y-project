@@ -38,7 +38,7 @@ module Quotes
     def send_stripe_invoice
       SendStripeInvoiceService.call(
         stripe_invoice_id:,
-        stripe_invoice_metadata: JSON.parse(@stripe_quote.metadata.to_s),
+        stripe_invoice_metadata: JSON.parse(@stripe_quote.metadata.to_s).merge(billing_reason: 'from_yunoo_accepted_quote'),
         stripe_account_api_key:
       )
     end

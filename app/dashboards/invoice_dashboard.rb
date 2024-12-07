@@ -19,7 +19,8 @@ class InvoiceDashboard < Administrate::BaseDashboard
     registrations: Field::HasMany,
     quote: Field::BelongsTo,
     purchase_order_number: Field::String,
-    hosted_invoice_url: Field::String
+    hosted_invoice_url: Field::String,
+    status: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -28,6 +29,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    status
     created_at
     number
     hosted_invoice_url
@@ -36,6 +38,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    status
     number
     pdf_record
     user

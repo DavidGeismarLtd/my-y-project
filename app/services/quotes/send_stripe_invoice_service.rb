@@ -1,4 +1,5 @@
 module Quotes
+  # why are we using this ?
   class SendStripeInvoiceService < ApplicationService
     attr_accessor :stripe_invoice_id, :stripe_account_api_key, :stripe_invoice_metadata
 

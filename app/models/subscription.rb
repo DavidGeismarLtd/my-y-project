@@ -13,7 +13,7 @@
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  account_id             :bigint           not null
-#  payment_transaction_id :bigint           not null
+#  payment_transaction_id :bigint
 #  quote_id               :bigint
 #  stripe_id              :string           not null
 #  user_id                :bigint           not null

@@ -158,11 +158,7 @@
     </div>
     <%= content_tag(
         :div,
-        class: "space-y-12 container",
-        data: {
-          controller: "line-items",  
-          products: available_products_for_invoicing.to_json
-        }
+        class: "space-y-12 container"
       ) do %>
       <% if current_user.is_customer_or_owns_organization_with_buy_mode? %>
         <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
@@ -185,7 +181,7 @@
           <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.finalize_invoice.description' %></p>
         </div>
         <div class="mt-6 flex items-center justify-end gap-x-6">
-          <%= form.submit t('views.invoices.new.actions.create_invoice'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary", data: { line_items_target: "submitButton" } %>
+          <%= form.submit t('views.invoices.new.actions.create_invoice'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary" %>
         </div>
       </div>
     <% end %>

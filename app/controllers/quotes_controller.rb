@@ -3,9 +3,20 @@ class QuotesController < ApplicationController
   skip_before_action :verify_authenticity_token, only: %i[accept_quote cancel_quote]
 
   def new
-    @quote = Quote.new
-    authorize @quote
-    @billing_detail = current_billable.billing_detail
+    if params[:product_id].present?
+      @product = Product.find(params[:product_id])
+      if @product
+        @quote = Quote.new
+        authorize @quote
+        @billing_detail = current_billable.billing_detail
+      else
+        flash[:error] = 'You must select a product to create a quote'
+        redirect_back(fallback_location: root_path)
+      end
+    else
+      flash[:error] = 'You must select a product to create a quote'
+      redirect_back(fallback_location: root_path)
+    end
   end
 
   # we need to find a way to reinject the billing details with errors into the invoice form
