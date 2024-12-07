@@ -177,6 +177,7 @@ fr:
     unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
       blank_in_locale: "ne peut pas être vide"
+      conflict_with_subscription_pricing: "Ne peut pas être activé avec un prix de type abonnement"
       conflict_with_registration_request: "Ne peut pas être actié si 'Autoriser les demandes d'inscription par formulaire' est activé"
       not_saved: Nous n'avons pas pu enregistrer votre compte 
   stripe_account_created:

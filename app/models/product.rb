@@ -106,6 +106,8 @@ class Product < ApplicationRecord
   validates :price_recurring_interval, presence: true, if: :subscription_pricing?
   validate :at_least_one_tier, if: :tiered_pricing?
   validate :not_allow_online_payment_and_allow_registration_request
+  # stripe doesnt support invoice generation for subscription type prices
+  validate :no_invoice_request_and_subscription_pricing
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
@@ -494,6 +496,12 @@ class Product < ApplicationRecord
   end
 
   private
+
+  def no_invoice_request_and_subscription_pricing
+    return unless invoice_request && subscription_pricing?
+
+    errors.add(:invoice_request, :conflict_with_subscription_pricing)
+  end
 
   def not_allow_online_payment_and_allow_registration_request
     return unless allow_online_payment && allow_registration_request
