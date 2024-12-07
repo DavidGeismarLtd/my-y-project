@@ -57,13 +57,18 @@ export default class extends NestedForm {
     if (productId) {
       // add lien item with product_id selected
       this.add({ target: this.addButtonTarget, preventDefault: () => {} });
-      const productSelect = this.productSelectTargets[this.productSelectTargets.length - 1];
+      const productSelect =  this.productSelectTargets[0];
       productSelect.value = productId;
-      this.addButtonTarget.classList.remove("disabled");
+      productSelect.disabled = true; 
+      this.addButtonTarget.classList.add("hidden"); // Hide the add button
     }
   }
   // Override the add method to update product options after adding a new item
   add(event) {
+    if (this.productSelectTargets.length >= 1) { // Prevent more than one line item
+      event.preventDefault();
+      return;
+    }
     // Prevent adding a new item if the add button is disabled
     if (this.addButtonTarget.classList.contains("disabled")) {
       event.preventDefault();
@@ -75,7 +80,9 @@ export default class extends NestedForm {
     // Re-add the event listener for the new select
     const newSelect = this.productSelectTargets[this.productSelectTargets.length - 1];
     newSelect.addEventListener('change', this.checkAddButtonState.bind(this));
-    this.addButtonTarget.classList.add("disabled");
+    if (this.productSelectTargets.length >= 1) {
+      this.addButtonTarget.classList.add("hidden"); // Hide the add button if max items are added
+    }
   }
 
   // Override the remove method to reintegrate removed options and update product options

@@ -182,10 +182,9 @@
                 <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
               <% end %>
             <% end %>
-            <%# WE are not allow multiple items for quotes or invoices in a first version %>
-            <%# link_to "", data: { action: "line-items#add", line_items_target: "addButton" },  class: "font-bold rounded-full focus:outline-none col-span-2" do %>
-             <%# t('views.quotes.new.line_items.add_item')  %> 
-            <%# end #%>
+            <%= link_to "", data: { action: "line-items#add", line_items_target: "addButton" },  class: "font-bold rounded-full focus:outline-none col-span-2" do %>
+              + <%= t('views.quotes.new.line_items.add_item')  %>
+            <% end %>
           </div>
         </div>
       <% end %>
