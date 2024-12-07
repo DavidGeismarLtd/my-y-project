@@ -11,6 +11,7 @@ class SubscriptionDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
+    created_at: Field::DateTime.with_options(format: '%d/%m/%Y'),
     current_period_start: Field::DateTime.with_options(format: '%d/%m/%Y'),
     current_period_end: Field::DateTime.with_options(format: '%d/%m/%Y'),
     start_date: Field::DateTime.with_options(format: '%d/%m/%Y'),
@@ -30,11 +31,7 @@ class SubscriptionDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    current_period_start
-    current_period_end
-    start_date
-    cancel_at
-    canceled_at
+    created_at
     status
     user
   ].freeze

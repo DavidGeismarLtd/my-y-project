@@ -2,7 +2,7 @@
   <thead class="border-b border-gray-300">
     <tr>
       <% collection_presenter.attribute_types.each do |attr_name, attr_type| %>
-       <th class="first:w-[30%] first:pl-4 px-4 py-4 align-middle border-none
+       <th class="px-4 py-4 align-middle border-none
           text-sm font-bold tracking-widest	uppercase rounded-tl-md cursor-pointer"
               aria-sort="<%= sort_order(collection_presenter.ordered_html_class(attr_name)) %>">
             <%= link_to(sanitized_order_params(page, collection_field_name).merge(
