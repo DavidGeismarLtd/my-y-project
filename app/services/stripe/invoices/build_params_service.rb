@@ -30,10 +30,10 @@ module Stripe
 
       def purchase_order_params
         {
-          custom_fields: {
+          custom_fields: [{
             name: 'Purchase Order',
             value: invoice.purchase_order_number
-          }
+          }]
         }
       end
 

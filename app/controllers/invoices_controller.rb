@@ -93,6 +93,7 @@ class InvoicesController < ApplicationController
       :to_contact_last_name,
       :to_contact_email,
       :to_contact_phone,
+      :purchase_order_number,
       line_items_attributes: %i[id _destroy product_id quantity],
       line_items: %i[id _destroy product_id quantity]
     )

@@ -10,6 +10,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
+    created_at: Field::DateTime,
     number: Field::String,
     pdf_record: Field::ActiveStorage,
     user: Field::BelongsTo,
@@ -27,6 +28,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    created_at
     number
     hosted_invoice_url
   ].freeze
