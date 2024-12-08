@@ -233,6 +233,7 @@ module StripeWebhooks
       broadcast_invoice(invoice)
     end
 
+    # check the case where Customer buys access once then cancels the subscription, then rebuys
     def deliver_access_or_credits_from_invoice_payment(invoice, user)
       if invoice.billable_type == 'Organization'
         create_organization_credits!(invoice, user)

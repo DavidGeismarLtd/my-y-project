@@ -48,7 +48,7 @@ class ForcedRevocationLink < ApplicationRecord
            source: :registration
   enum status: { unfullfilled: 'unfullfilled', fullfilled_by_manager: 'fullfilled_by_manager', auto_forced_fullfilled: 'auto_forced_fullfilled' },
        _prefix: true
-  scope :forced_revocation_date_passed, -> { where('expiration_date < ?', Date.today) }
+  scope :forced_revocation_date_passed, -> { where('forced_revocation_date < ?', Date.today) }
   scope :overdue, -> { status_unfullfilled.forced_revocation_date_passed }
 
   def forced_revocation_due?

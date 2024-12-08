@@ -39,7 +39,7 @@ module Organizations
                                     .users
                                     .left_joins(:registrations)
                                     .where.not(
-                                      id: User.with_registration_to_learning_item(learning_item)
+                                      id: User.with_granted_registration_to_learning_item(learning_item)
                                     ).distinct
     end
 

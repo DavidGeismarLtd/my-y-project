@@ -107,6 +107,24 @@ class User < ApplicationRecord
       )
   }
 
+  scope :with_revoked_registration_to_learning_item, lambda { |learning_item|
+    joins(:registrations)
+      .where(
+        'registrations.learning_item_id': learning_item.id,
+        'registrations.learning_item_type': learning_item.class.to_s,
+        'registrations.access_status': 'revoked'
+      )
+  }
+
+  scope :with_granted_registration_to_learning_item, lambda { |learning_item|
+    joins(:registrations)
+      .where(
+        'registrations.learning_item_id': learning_item.id,
+        'registrations.learning_item_type': learning_item.class.to_s,
+        'registrations.access_status': 'granted'
+      )
+  }
+
   def owns_organization_with_budget_mode?
     respond_to?(:organization) && organization.management_mode_budget?
   end
