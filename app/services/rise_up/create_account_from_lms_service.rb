@@ -9,7 +9,11 @@ module RiseUp
 
     def call
       # Fetch and decrypt parameters
-      decrypted_params = fetch_and_decrypt_params
+      # remove encryption for now
+      decrypted_params = params
+
+      # log the decrypted params
+      Rails.logger.info("Decrypted params: #{decrypted_params}")
       # Find or create the account
       subdomain = decrypted_params['yunoo_subdomain'].downcase
       existing_account = Account.find_by(subdomain:, domain: ENV.fetch('APP_DOMAIN'))
