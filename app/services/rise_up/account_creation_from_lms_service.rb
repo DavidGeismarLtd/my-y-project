@@ -124,6 +124,8 @@ module RiseUp
         ::Seed::BrandDesignConfigService.call(
           logo_url:
         )
+      else
+        {}
       end
     end
 
