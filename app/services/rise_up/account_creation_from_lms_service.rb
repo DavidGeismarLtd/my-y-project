@@ -153,7 +153,7 @@ module RiseUp
     end
 
     def sync_with_lms
-      SyncLmsService.call(@account.id)
+      SyncWithLmsJob.perform_later(@account.id)
     end
   end
 end
