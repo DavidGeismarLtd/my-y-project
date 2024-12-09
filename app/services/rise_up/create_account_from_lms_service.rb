@@ -15,7 +15,7 @@ module RiseUp
       # log the decrypted params
       Rails.logger.info("Decrypted params: #{decrypted_params}")
       # Find or create the account
-      subdomain = decrypted_params['yunoo_subdomain'].downcase
+      subdomain = decrypted_params['subdomain'].downcase
       existing_account = Account.find_by(subdomain:, domain: ENV.fetch('APP_DOMAIN'))
 
       return { status: 'error', message: 'Account already exists' } if existing_account.present?
@@ -66,7 +66,7 @@ module RiseUp
     # Create a new account with the given decrypted parameters
     def create_new_account(decrypted_params)
       ::RiseUp::AccountCreationFromLmsService.call(
-        subdomain: decrypted_params['yunoo_subdomain'].downcase,
+        subdomain: decrypted_params['subdomain'].downcase,
         account_owner_email: decrypted_params['account_owner_email'],
         default_language_code: determine_default_language_code,
         default_currency_code: determine_default_currency,
