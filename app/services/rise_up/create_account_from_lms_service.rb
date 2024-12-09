@@ -23,10 +23,18 @@ module RiseUp
       account = create_new_account(decrypted_params)
 
       if account.persisted?
-        { account_id: account.id, status: 'success', message: 'Demo account created', decrypted_params: }
+        {
+          status: 'success',
+          message: 'Account created successfully',
+          account_id: account.id,
+          decrypted_params:
+        }
       else
-        errors = account.errors.full_messages.join(', ')
-        { errors:, status: 'error', message: 'Failed to create account' }
+        {
+          status: 'error',
+          message: 'Account creation failed',
+          errors: account.errors.full_messages # Detailed error messages from ActiveRecord
+        }
       end
       # rescue OpenSSL::Cipher::CipherError => e
       #   { status: 'error', message: 'Decryption failed', error: e.message }
