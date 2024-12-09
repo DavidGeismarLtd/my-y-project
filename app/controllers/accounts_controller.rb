@@ -52,7 +52,8 @@ class AccountsController < ApplicationController
       # DemoAccountMailer.with(request_body: request.body.read).new_rise_up_demo_account_attempt_creation.deliver_later
 
       result = RiseUp::CreateAccountFromLmsService.call(params)
-
+      # log results
+      Rails.logger.info("Result: #{result}")
       if result[:status] == 'success'
         render json: {
           status: result[:status],
