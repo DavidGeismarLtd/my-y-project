@@ -54,7 +54,7 @@ class AccountsController < ApplicationController
       result = RiseUp::CreateAccountFromLmsService.call(params)
 
       if result[:status] == 'success'
-        render json: { status: result[:status], message: result[:message], params: result[:decrypted_params] },
+        render json: { account_id: result[:account_id], status: result[:status], message: result[:message], params: result[:decrypted_params] },
                status: :ok
       else
         render json: { status: result[:status], message: result[:message], error: result[:error] },
