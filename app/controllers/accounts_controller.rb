@@ -3,7 +3,7 @@ class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
   before_action :authenticate_request,
-                only: %i[create_demo_account create_rise_up_account create_rise_up_account_test_payload]
+                only: %i[create_demo_account create_rise_up_account create_rise_up_account_test_payload show]
   skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
                                                               only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account create_rise_up_account_test_payload]
   skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
@@ -43,6 +43,11 @@ class AccountsController < ApplicationController
       params: create_rise_up_account_test_payload_params
     )
     render json: result, status: :ok
+  end
+
+  def show
+    @account = Account.find(params[:id])
+    render json: @account
   end
 
   # partner ID

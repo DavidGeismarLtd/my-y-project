@@ -28,7 +28,7 @@ Rails.application.routes.draw do
       post '/accounts/building/build', to: 'accounts/build#create', as: :build_account
       put 'accounts/building/deploy', to: 'accounts/build#deploy_self_registered_account', as: :deploy_self_registered_account
       resources :build, controller: 'accounts/build'
-      resources :accounts, only: [:create, :new]
+      resources :accounts, only: [:create, :new, :show]
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you
     end
     post 'accounts/create-demo-account', to: 'accounts#create_demo_account'
