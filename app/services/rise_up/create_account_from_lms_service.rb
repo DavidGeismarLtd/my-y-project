@@ -25,7 +25,8 @@ module RiseUp
       if account.persisted?
         { account_id: account.id, status: 'success', message: 'Demo account created', decrypted_params: }
       else
-        { status: 'error', message: 'Failed to create account' }
+        errors = account.errors.full_messages.join(', ')
+        { errors:, status: 'error', message: 'Failed to create account' }
       end
       # rescue OpenSSL::Cipher::CipherError => e
       #   { status: 'error', message: 'Decryption failed', error: e.message }
