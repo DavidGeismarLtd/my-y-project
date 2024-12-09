@@ -23,6 +23,7 @@ module RiseUp
       account = create_new_account(decrypted_params)
 
       if account.persisted?
+        Rails.logger.info("Account created successfully: #{account.id}")
         {
           status: 'success',
           message: 'Account created successfully',
