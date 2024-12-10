@@ -55,7 +55,6 @@
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord
-  include FormResultableSupport
   PLANS = %w[
     premium
     essential
@@ -204,7 +203,7 @@ class Account < ApplicationRecord
            :email_recipient, :support_phone_number, :support_email, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
            :canvas_instructure_base_url, :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module, :enable_sign_ups, :show_enterprise_banner,
            :active_google_login, :active_facebook_login, :google_map_api_key, :bank_details,
-           :timezone, :human_timezone, :bic, :iban, :bank_account_name, :canvas_api_access_token,
+           :timezone, :human_timezone, :bic, :iban, :bank_account_name, :canvas_api_access_token, :root_redirect_url,
            to: :global_config
 
   after_save :reset_cache
