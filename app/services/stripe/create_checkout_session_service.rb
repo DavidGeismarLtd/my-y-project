@@ -194,10 +194,10 @@ module Stripe
     def stripe_invoicing_params
       {
         invoice_creation: {
-          enabled: true
-        },
-        invoice_data: {
-          metadata: stripe_metadata.merge(billing_reason: 'yunoo_checkout_session')
+          enabled: true,
+          invoice_data: {
+            metadata: stripe_metadata.merge(billing_reason: 'yunoo_checkout_session')
+          }
         }
       }
     end
