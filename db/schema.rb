@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_12_07_163441) do
+ActiveRecord::Schema[7.0].define(version: 2024_12_10_163840) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -502,6 +502,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_07_163441) do
     t.text "test_paystack_public_key_ciphertext"
     t.text "test_paystack_private_key_ciphertext"
     t.string "admin_primary_color", default: "#2E3463"
+    t.string "root_redirect_url"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
