@@ -4,7 +4,7 @@
   <div id="footer" class="relative text-color-gradient-bg items-center pb-12 pt-24 bg-gradient-to-t from-gradient-start to-gradient-end">
     <div class="container mx-auto px-4 grid lg:grid-cols-4 grid-cols-1 gap-8">
       <div id="footer-logo-and-subtitle" class="z-30 mb-12 col-span-1 lg:col-span-3">
-        <%= link_to root_path, class:'block mb-8' do %>
+        <%= link_to current_tenant.root_redirect_url || root_path, class:'block mb-8' do %>
           <div>
             <%= logo_footer(raw_transformation: 'h_122', style: "height: 122px;") %>
           </div>

@@ -3,7 +3,7 @@
 <% else %>
   <div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
     <div class="flex items-center">
-      <%= link_to root_path do %>
+      <%= link_to current_tenant.root_redirect_url || root_path do %>
         <div id='logo-header'>
           <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block', style: "height: 66px; width: auto") %>
           <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>

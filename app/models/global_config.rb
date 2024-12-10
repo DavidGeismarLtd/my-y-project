@@ -48,6 +48,7 @@
 #  rise_up_private_api_key_ciphertext          :text
 #  rise_up_public_api_key_ciphertext           :text
 #  rise_up_sso_secret_ciphertext               :text
+#  root_redirect_url                           :string
 #  send_customer_confirmation_email            :boolean          default(FALSE), not null
 #  show_enterprise_banner                      :boolean          default(FALSE), not null
 #  show_filters_on_homepage                    :boolean          default(FALSE), not null
@@ -106,6 +107,7 @@ class GlobalConfig < ApplicationRecord
   validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :rise_up_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :root_redirect_url, with: %r{.*/\z}, allow_blank: true
 
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular

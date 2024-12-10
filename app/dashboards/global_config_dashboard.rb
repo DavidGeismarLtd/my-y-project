@@ -125,7 +125,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     enable_sign_ups: Field::Boolean,
     favicon: Field::ActiveStorage,
     revocation_notice_period_in_days: Field::Number,
-    subscription_grace_period_in_days: Field::Number
+    subscription_grace_period_in_days: Field::Number,
+    root_redirect_url: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -162,6 +163,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       google_map_api_key
       timezone
       maintenance_mode
+      root_redirect_url
     ],
     billing_details: %i[
       billing_details_company_name
@@ -246,6 +248,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       google_map_api_key
       timezone
       maintenance_mode
+      root_redirect_url
     ],
     billing_details: %i[
       billing_details_company_name

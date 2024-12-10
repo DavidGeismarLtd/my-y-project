@@ -629,6 +629,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      root_redirect_url: URL racine de redirection
       options: "Options"
       billing_details: "Détails de facturation"
       support: "Support"
