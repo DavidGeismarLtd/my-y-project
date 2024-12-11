@@ -1,4 +1,9 @@
 namespace :accounts do
+  desc 'create api'
+  task :create_api => [:environment] do
+    Account.create!(name: 'api', subdomain: 'api', domain: ENV.fetch('APP_DOMAIN'), email: "davidgeismar@yunoo.io", lms_type: "rise_up")
+  end
+
   desc 'create riseup test data'
   task :create_riseup_test_data, %i[style_type email] => [:environment] do |_task, args|
     style_type = args[:style_type] || nil
@@ -200,9 +205,15 @@ namespace :accounts do
   #  bundle exec heroku run bundle exec rake accounts:create_demo_account\["bpi-universite","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","universite.bpifrance.fr","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
   #  bundle exec heroku run bundle exec rake accounts:create_demo_account\["groupe-legendre","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-legendre.com/","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
 
+
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["virginie","virginie.theiss@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","7017b197f4b97457a7345ecda603a32f","f9608b619e6b7ddc84b24bbb1d7f66f5","https://virginie-theiss.riseup.ai/","kQV7jibWjlfGUCxhj02hC5Ce5JssftrfnJ0Sv5wgdozK2FXHT4spwTfRRGKiHdcc"\] --app yunoo-b2c-prod
+
+
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["bpi-univ","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","universite.bpifrance.fr","nil","true","nil","nil","d9be3dd9d8d30ade81f4f3cc125465f5","b3619baef5c2f1b9d9f8d2d860b5f167","https://bpi-test.riseup.ai/","LMrZ7jRnhMVBEXveEA1MyAB08S2ekOdxboNYJjRosUwKGbe0LorWJ8SQackjXvb6"\] --app yunoo-b2c-prod
+
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
-          extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry riseup_public_api_key riseup_private_api_key riseup_base_url riseup_sso_secret] => [:environment] do |_task, args|
+          extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry riseup_public_api_key riseup_private_api_key riseup_mode riseup_sso_secret rise_up_mode] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                              []
                            else
@@ -233,7 +244,8 @@ namespace :accounts do
       rise_up_sso_secret: args[:riseup_sso_secret] == 'nil' ? ENV.fetch('DEMO_RISE_UP_SSO_SECRET') : args[:riseup_sso_secret],
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
-      industry: args[:industry] == 'nil' ? nil : args[:industry]
+      industry: args[:industry] == 'nil' ? nil : args[:industry],
+      riseup_mode: args[:riseup_mode] == 'nil' ? nil : args[:riseup_mode]
     )
   end
 
