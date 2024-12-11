@@ -573,6 +573,7 @@ en:
       present_alternate_languages_codes: Alternate languages
       activate_authors_module: Activate authors module
       enable_search: Activate search
+      enable_contact_page: Activate contact page
       show_filters_on_homepage: Show filters on homepage
       support_email: Support email
       support_phone_number: Support phone number

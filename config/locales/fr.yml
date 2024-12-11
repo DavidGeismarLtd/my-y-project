@@ -662,6 +662,7 @@ fr:
       activate_authors_module: Activer le module auteurs
       enable_search: Activer la recherche
       show_filters_on_homepage: Activer les filtres sur la page d'accueil
+      enable_contact_page: Activer la page contact
       support_email: Email de support
       support_phone_number: Numéro de tel de support
       email_recipient: Email réceptionnaire des notifications
