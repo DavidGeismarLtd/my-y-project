@@ -234,7 +234,7 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     meta_description: Field::Mobility::Text,
     headline: Field::Mobility::String,
-    payment_link: Field::String,
+    payment_url: Field::String,
     description: TrixTranslatableField.with_options(searchable: false),
     prerequisites: TrixTranslatableField.with_options(searchable: false),
     short_description: Field::Mobility::String,
@@ -346,7 +346,7 @@ class ProductDashboard < Administrate::BaseDashboard
       price_tiers
       display_price_kind
       price_recurring_interval
-      payment_link
+      payment_url
     ],
     payment_integration: %i[
       stripe_product_name

@@ -259,6 +259,16 @@ class Product < ApplicationRecord
     )
   end
 
+  def payment_url
+    Rails.application.routes.url_helpers.direct_checkouts_url(
+      checkout: { product_id: id, learning_item_global_id: },
+      subdomain: account.subdomain,
+      host: account.domain,
+      protocol: Rails.env.production? ? 'https' : 'http',
+      port: Rails.env.production? ? nil : 3000
+    )
+  end
+
   def subscription_pricing?
     acquisition_mode_subscription? || acquisition_mode_tiered_with_subscription?
   end
