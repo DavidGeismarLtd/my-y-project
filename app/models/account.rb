@@ -83,6 +83,11 @@ class Account < ApplicationRecord
     subscription: 'subscription'
   }
 
+  enum riseup_mode: {
+    production: 'production',
+    preprod: 'preprod'
+  }, _prefix: :riseup_mode
+
   enum lms_sync_status: {
     never_synced: 'never_synced',
     completed: 'completed',
