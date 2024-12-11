@@ -9,7 +9,7 @@
           <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>
         </div>
       <% end %>
-      <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+      <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.enable_contact_page %>
       <%= link_to  I18n.t('menu.categories'), categories_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if categories.present? %>
       <%= link_to  I18n.t('menu.authors'), authors_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.activate_authors_module %>
     </div>
