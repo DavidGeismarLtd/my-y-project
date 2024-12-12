@@ -1,5 +1,5 @@
 # Name of the section displayed in the editor UI
-name: "Simple Centered On Dark"
+name: "Simple Centered"
 
 # Category of the section in the editor UI (headers, features, testimonials, ...etc)
 category: ctas
@@ -39,10 +39,19 @@ settings:
 - label: "Title"
   id: title
   type: text
-  # html: true
-  # line_break: true
-  # nb_rows: 5
   default: "Title"
+
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Subtitle color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
 
 - label: "Subtitle"
   id: subtitle

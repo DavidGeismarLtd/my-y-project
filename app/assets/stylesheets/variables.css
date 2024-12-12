@@ -103,8 +103,8 @@
 }
 
 .btn-primary {
-  background: var(--btn-primary-background-color);
-  color: var(--btn-primary-text-color);
+  background: var(--btn-primary-background-color) !important;
+  color: var(--btn-primary-text-color) !important;
 }
 
 .active-filter-tag {
@@ -119,6 +119,10 @@
 
 .btn-secondary {
   background: var(--btn-secondary-background-color);
+  color: var(--btn-secondary-text-color);
+}
+
+.btn-secondary > span {
   color: var(--btn-secondary-text-color);
 }
 

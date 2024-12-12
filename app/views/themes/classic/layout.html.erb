@@ -29,6 +29,17 @@
 
   <%= render 'shared/favicon' %>
 
+  <style>
+    /* handles spans in maglev specifically */
+    .btn-primary > span {
+      color: var(--btn-primary-text-color) !important;
+    }
+
+    .btn-secondary > span {
+      color: var(--btn-secondary-text-color) !important;
+    }
+  </style>
+
   <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
 
   <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
