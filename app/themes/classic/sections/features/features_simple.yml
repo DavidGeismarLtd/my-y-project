@@ -69,10 +69,20 @@ blocks:
     id: title
     type: text
     default: "44 million"
+  - label: "title color"
+    id: title_color
+    type: color
+    default: "#000000" # Default to black
+    advanced: true
   - label: "Description"
     id: description
     type: text
     default: "Transactions every 24 hours"
+  - label: "Description color"
+    id: description_color
+    type: color
+    default: "#000000" # Default to black
+    advanced: true
 
 blocks_label: Feature
 # In order to get a section with "meaning" content for the editors, 

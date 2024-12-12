@@ -6,10 +6,10 @@
     </div>
     <dl class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 text-base leading-7 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3">
       <% maglev_section.blocks.each do |maglev_block| %>
-        <div>
-          <%= maglev_block.setting_tag :title, html_tag: "dt", class: "font-semibold text-gray-900" %>
-          <%= maglev_block.setting_tag :description, html_tag: "dd", class: "mt-1 text-gray-600" %>
-        </div>
+        <%= maglev_block.wrapper_tag.div do %>
+          <%= maglev_block.setting_tag :title, html_tag: "dt", class: "font-semibold text-gray-900", style: "color:  #{maglev_block.settings.title_color};" %>
+          <%= maglev_block.setting_tag :description, html_tag: "dd", class: "mt-1 text-gray-600", style: "color:  #{maglev_block.settings.description_color};" %>
+        <% end %>
       <% end %>
     </dl>
   </div>
