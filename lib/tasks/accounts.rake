@@ -209,13 +209,13 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["virginie","virginie.theiss@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","7017b197f4b97457a7345ecda603a32f","f9608b619e6b7ddc84b24bbb1d7f66f5","https://virginie-theiss.riseup.ai/","kQV7jibWjlfGUCxhj02hC5Ce5JssftrfnJ0Sv5wgdozK2FXHT4spwTfRRGKiHdcc"\] --app yunoo-b2c-prod
 
 
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["fosway","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","nil","true","fosway.com","nil","true","nil","nil","nil","nil","nil/","nil","nil"\] --app yunoo-b2c-prod
+
 
   #  heroku run bundle exec rake accounts:create_demo_account\["atlantic","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-atlantic.fr","nil","true","nil","nil","19b244bb14019db9b6f972bfe9cf87f9","9b8781a1ef4d4f6d04030d5ba804fa31","https://campus.groupe-atlantic.com/","jxWBUIZoWaIag085brxLFKGFtlAF11RLqrH0TDsl7i8iXzcgi1UhF4mTB8Eju8Ko","nil"\] --app yunoo-b2c-prod
-
+  # bundle exec rake accounts:create_demo_account\["fosway","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","nil","true","fosway.com","nil","true","nil","nil","nil","nil","nil","nil","nil"\] 
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
-          extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry riseup_public_api_key riseup_private_api_key rise_up_base_url riseup_sso_secret riseup_mode] => [:environment] do |_task, args|
+          extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry rise_up_public_api_key rise_up_private_api_key rise_up_base_url rise_up_sso_secret riseup_mode] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                              []
                            else
@@ -226,7 +226,6 @@ namespace :accounts do
                            else
                              args[:extra_currency_codes].split(' ')
                            end
-                           
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
@@ -241,14 +240,13 @@ namespace :accounts do
       company_domain: args[:company_domain] == 'nil' ? nil : args[:company_domain],
       payment_processor: args[:payment_processor] == 'nil' ? 'stripe' : args[:payment_processor],
       with_payment_processor_sync: args[:with_payment_processor_sync] == 'true',
-      rise_up_public_api_key: args[:riseup_public_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY') : args[:riseup_public_api_key],
-      rise_up_private_api_key: args[:riseup_private_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY') : args[:riseup_private_api_key],
-      rise_up_base_url: args[:riseup_base_url] == 'nil' ? ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL') : args[:riseup_base_url],
-      rise_up_sso_secret: args[:riseup_sso_secret] == 'nil' ? ENV.fetch('DEMO_RISE_UP_SSO_SECRET') : args[:riseup_sso_secret],
+      rise_up_public_api_key: args[:rise_up_public_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY') : args[:rise_up_public_api_key],
+      rise_up_private_api_key: args[:rise_up_private_api_key] == 'nil' ? ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY') : args[:rise_up_private_api_key],
+      rise_up_base_url: args[:rise_up_base_url] == 'nil' ? ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL') : args[:rise_up_base_url],
+      rise_up_sso_secret: args[:rise_up_sso_secret] == 'nil' ? ENV.fetch('DEMO_RISE_UP_SSO_SECRET') : args[:rise_up_sso_secret],
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
       industry: args[:industry] == 'nil' ? nil : args[:industry],
-      rise_up_session_mode: args[:rise_up_base_url] == 'nil' ? "session_group" : "session",
       riseup_mode: args[:riseup_mode] == 'nil' ? nil : args[:riseup_mode]
     )
   end
