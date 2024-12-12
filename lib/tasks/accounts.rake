@@ -209,9 +209,9 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["virginie","virginie.theiss@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","7017b197f4b97457a7345ecda603a32f","f9608b619e6b7ddc84b24bbb1d7f66f5","https://virginie-theiss.riseup.ai/","kQV7jibWjlfGUCxhj02hC5Ce5JssftrfnJ0Sv5wgdozK2FXHT4spwTfRRGKiHdcc"\] --app yunoo-b2c-prod
 
 
-  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["bpi-univ","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","universite.bpifrance.fr","nil","true","nil","nil","d9be3dd9d8d30ade81f4f3cc125465f5","b3619baef5c2f1b9d9f8d2d860b5f167","https://bpi-test.riseup.ai/","LMrZ7jRnhMVBEXveEA1MyAB08S2ekOdxboNYJjRosUwKGbe0LorWJ8SQackjXvb6","preprod"\] --app yunoo-b2c-prod
+  bundle exec heroku run bundle exec rake accounts:create_demo_account\["fosway","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","nil","true","fosway.com","nil","true","nil","nil","nil","nil","nil/","nil","nil"\] --app yunoo-b2c-prod
 
-  #  bundle exec rake accounts:create_demo_account\["atlanticd","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-atlantic.fr","nil","true","nil","nil","19b244bb14019db9b6f972bfe9cf87f9","9b8781a1ef4d4f6d04030d5ba804fa31","https://campus.groupe-atlantic.com/","jxWBUIZoWaIag085brxLFKGFtlAF11RLqrH0TDsl7i8iXzcgi1UhF4mTB8Eju8Ko","nil"\]
+  #  heroku run bundle exec rake accounts:create_demo_account\["atlantic","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-atlantic.fr","nil","true","nil","nil","19b244bb14019db9b6f972bfe9cf87f9","9b8781a1ef4d4f6d04030d5ba804fa31","https://campus.groupe-atlantic.com/","jxWBUIZoWaIag085brxLFKGFtlAF11RLqrH0TDsl7i8iXzcgi1UhF4mTB8Eju8Ko","nil"\] --app yunoo-b2c-prod
 
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
@@ -248,6 +248,7 @@ namespace :accounts do
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
       industry: args[:industry] == 'nil' ? nil : args[:industry],
+      rise_up_session_mode: args[:rise_up_base_url] == 'nil' ? "session_group" : "session",
       riseup_mode: args[:riseup_mode] == 'nil' ? nil : args[:riseup_mode]
     )
   end
