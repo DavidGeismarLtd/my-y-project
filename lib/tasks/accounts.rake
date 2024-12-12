@@ -209,7 +209,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["virginie","virginie.theiss@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","7017b197f4b97457a7345ecda603a32f","f9608b619e6b7ddc84b24bbb1d7f66f5","https://virginie-theiss.riseup.ai/","kQV7jibWjlfGUCxhj02hC5Ce5JssftrfnJ0Sv5wgdozK2FXHT4spwTfRRGKiHdcc"\] --app yunoo-b2c-prod
 
 
-  bundle exec heroku run bundle exec rake accounts:create_demo_account\["fosway","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","nil","true","fosway.com","nil","true","nil","nil","nil","nil","nil/","nil","nil"\] --app yunoo-b2c-prod
+  # bundle exec heroku run bundle exec rake accounts:create_demo_account\["fosway","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","nil","true","fosway.com","nil","true","nil","nil","nil","nil","nil/","nil","nil"\] --app yunoo-b2c-prod
 
   #  heroku run bundle exec rake accounts:create_demo_account\["atlantic","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-atlantic.fr","nil","true","nil","nil","19b244bb14019db9b6f972bfe9cf87f9","9b8781a1ef4d4f6d04030d5ba804fa31","https://campus.groupe-atlantic.com/","jxWBUIZoWaIag085brxLFKGFtlAF11RLqrH0TDsl7i8iXzcgi1UhF4mTB8Eju8Ko","nil"\] --app yunoo-b2c-prod
 
