@@ -15,7 +15,6 @@ Rails.application.routes.draw do
   end
 
   constraints(Constraint::IsYunooPlatform.new) do
-    
     namespace :stripe do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
@@ -51,6 +50,7 @@ Rails.application.routes.draw do
 
   draw(:admin)
   draw(:organizations)
+  draw(:api)
   draw(:ssls)
 
   namespace :stripe_webhooks do

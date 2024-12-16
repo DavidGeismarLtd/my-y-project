@@ -20,7 +20,12 @@ module RiseUp
 
       return { status: 'error', message: 'Account already exists' } if existing_account.present?
 
-      account = create_new_account(decrypted_params)
+      demo_status = decrypted_params['demo_status']
+      account = if demo_status == 'true'
+                  create_demo_account(decrypted_params)
+                else
+                  create_new_account(decrypted_params)
+                end
 
       if account.persisted?
         Rails.logger.info("Account created successfully: #{account.id}")
@@ -64,9 +69,36 @@ module RiseUp
       decipher.update(Base64.decode64(encrypted_data)) + decipher.final
     end
 
+    def create_demo_account
+      ::DemoAccountCreationService.call(
+        account_params.merge(demo_account_params)
+      )
+    end
+
     # Create a new account with the given decrypted parameters
-    def create_new_account(decrypted_params)
+    def create_new_account(_decrypted_params)
       ::RiseUp::AccountCreationFromLmsService.call(
+        account_params
+      )
+    end
+
+    def demo_account_params
+      {
+        industry: decrypted_params['industry'],
+        context: decrypted_params['context'],
+        openai: decrypted_params['openai'],
+        with_payment_processor_sync: decrypted_params['with_payment_processor_sync'] || true,
+        with_lms_sync: decrypted_params['with_lms_sync'] || true,
+        company_domain: decrypted_params['company_domain'],
+        logo_url: decrypted_params['logo_url'],
+        with_lms_item: decrypted_params['with_lms_item'] || false,
+        rise_up_session_mode: decrypted_params['rise_up_session_mode'] || 'session',
+        riseup_mode: decrypted_params['riseup_mode'] || 'production'
+      }
+    end
+
+    def account_params
+      {
         subdomain: decrypted_params['subdomain'].downcase,
         account_owner_email: decrypted_params['account_owner_email'],
         default_language_code: determine_default_language_code,
@@ -98,7 +130,7 @@ module RiseUp
         tag_background_color: decrypted_params['tag_background_color'] || nil,
         tag_text_color: decrypted_params['tag_text_color'] || nil,
         text_color_on_gradient: decrypted_params['text_color_on_gradient'] || nil
-      )
+      }
     end
 
     def determine_default_language_code

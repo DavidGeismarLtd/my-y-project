@@ -114,7 +114,7 @@ unless Rails.env.production?
   )
 
   Account.create!(
-    subdomain: 'main_app',
+    subdomain: 'app',
     name: 'main_app',
     human_name: 'main_app',
     lms_type: 'no_lms',
