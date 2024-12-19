@@ -30,6 +30,7 @@ class QuotesController < ApplicationController
       generate_quote
       redirect_to quote_path(@quote), success: I18n.t('flash.quotes.create.success')
     else
+      @product = Product.find(params[:quote][:product_id])
       @billing_detail = current_billable.billing_detail
       render :new
     end
