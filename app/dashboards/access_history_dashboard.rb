@@ -12,7 +12,9 @@ class AccessHistoryDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     registration: Field::BelongsTo,
-    status: Field::String,
+    status: ImprovedSelectField.with_options(
+      collection: AccessHistory.present_statuses
+    ),
     created_at: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M')
   }.freeze
 

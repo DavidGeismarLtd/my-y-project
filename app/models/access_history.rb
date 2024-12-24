@@ -48,4 +48,6 @@ class AccessHistory < ApplicationRecord
     willfull_revocation: 'willfull_revocation',
     forced_revocation: 'forced_revocation'
   }
+
+  present_select_options(:status)
 end

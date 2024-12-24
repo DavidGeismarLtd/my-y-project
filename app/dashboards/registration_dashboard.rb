@@ -16,7 +16,10 @@ class RegistrationDashboard < Administrate::BaseDashboard
     ),
     product: Field::BelongsTo,
     learning_item: Field::Polymorphic.with_options(
-      classes: [ThreeSixtyLearning::Session, ThreeSixtyLearning::Group]
+      classes: [
+        ThreeSixtyLearning::Session,
+        ThreeSixtyLearning::Group
+      ]
     ),
     payment_transaction_id: Field::String,
     organization: Field::BelongsTo.with_options(
@@ -36,9 +39,9 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    organization
     user
     learning_item
-    organization
     created_at
   ].freeze
 
@@ -57,7 +60,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     user
-    session
+    learning_item
   ].freeze
 
   # COLLECTION_FILTERS

@@ -1048,6 +1048,9 @@ fr:
       registration: Inscription
       status: Statut
       created_at: Date
+      statuses:
+        granted: Autorisé
+        revoked: Révoqué
     product:
       slug: Identifiant
       general_informations: Informations Générales
