@@ -24,7 +24,6 @@ class FrequentlyAskedQuestionDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     identifier
     yunoo_title
-    content
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

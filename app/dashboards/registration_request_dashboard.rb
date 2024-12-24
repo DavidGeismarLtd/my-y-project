@@ -21,8 +21,9 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
       include_blank: true
     ),
     user: Field::BelongsTo,
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime
+    created_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -32,7 +33,6 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     status
-    data
     billable
     billable_kind
   ].freeze
@@ -41,13 +41,12 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     status
-    data
     billable
     billable_kind
     user
+    data
     line_items
     created_at
-    updated_at
   ].freeze
 
   # FORM_ATTRIBUTES

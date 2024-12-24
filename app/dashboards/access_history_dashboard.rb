@@ -13,7 +13,7 @@ class AccessHistoryDashboard < Administrate::BaseDashboard
     id: Field::Number,
     registration: Field::BelongsTo,
     status: Field::String,
-    created_at: Field::DateTime
+    created_at: Field::DateTime.with_options(format: '%d/%m/%Y %H:%M')
   }.freeze
 
   # COLLECTION_ATTRIBUTES

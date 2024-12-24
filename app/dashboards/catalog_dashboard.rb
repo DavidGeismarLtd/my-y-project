@@ -11,13 +11,22 @@ class CatalogDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    name: Field::String,
+    name: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+    ),
     title: Field::Mobility::String,
     subtitle: Field::Mobility::Text,
-    slug: Field::String,
-    is_default: Field::Boolean,
-    catalogs_products: Field::HasMany,
+    slug: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+    ),
+    is_default: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+    ),
+    catalogs_products: Field::HasMany.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+    ),
     products: Field::HasMany.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? },
       scope: -> { Product.published_in_any_locale }
     )
   }.freeze
@@ -29,7 +38,6 @@ class CatalogDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     is_default
-    slug
     name
     products
   ].freeze

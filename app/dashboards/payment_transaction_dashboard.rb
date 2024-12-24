@@ -47,7 +47,10 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     stripe_charge_ids: Field::String.with_options(searchable: false),
     discount_coupons: Field::String.with_options(searchable: false),
     invoice: Field::HasOne.with_options(export: false),
-    created_at: Field::DateTime.with_options(transform_on_export: ->(field) { field.data.strftime('%d/%m/%Y') })
+    created_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M',
+      transform_on_export: ->(field) { field.data.strftime('%d/%m/%Y') }
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -56,15 +59,11 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    id
+    created_at
     mode
     user
     organization
     total_with_tax
-    total_without_tax
-    total_tax
-    total_discount
-    created_at
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -87,8 +86,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-  ].freeze
+  FORM_ATTRIBUTES = %i[].freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

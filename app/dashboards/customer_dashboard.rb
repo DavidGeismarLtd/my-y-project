@@ -12,7 +12,9 @@ class CustomerDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     email: Field::String,
-    lms_email: Field::String,
+    lms_email: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
     first_name: Field::String,
     last_name: Field::String,
     encrypted_password: Field::String,
@@ -37,7 +39,6 @@ class CustomerDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     email
-    lms_email
     first_name
     last_name
   ].freeze

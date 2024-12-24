@@ -1,4 +1,9 @@
 fr:
+  product:
+    tiered_pricing:
+      single_access: "Pour %{min} accès, le prix est %{price}"
+      range_access: "De %{min} à %{max} accès, le prix unitaire est %{price}"
+      open_ended_access: "À partir de %{min} accès, le prix unitaire est %{price}"
   demos:
     catalog:
       title: "Découvrez votre catalogue de formations"
@@ -439,19 +444,22 @@ fr:
         open: En attente
         accepted: Accepté
         canceled: Annulé
+        active: Actif
+        pending: En attente
+        accepted: Accepté
+        rejected: Refusé
       created_at: Date de création
       status: Status
       data: Données
       organization: Organisation
-      user: Utilisateur
-      statuses:
-        pending: En attente
-        accepted: Accepté
-        rejected: Refusé
+      user: Utilisateur     
     line_item:
       product_id: Produit
       quantity: Quantité
     quote:
+      created_at: Date de création
+      updated_at: Date de mise à jour
+      status: Statut
       billable_kind: Type
       billable_kinds:
         individual: Particulier
@@ -497,10 +505,23 @@ fr:
       stripe_quote: Devis Stripe
       invoice: Facture
       pdf: PDF
+      total: Total
+      total_discount: Remise
+      total_tax: Taxe
+      total_with_tax_and_discount: Total avec taxe et remise
+      total_with_tax: Total avec taxe
+      total_without_tax: Total sans taxe
+      total_cents: Total (en centimes)
+      total_discount_cents: Remise (en centimes)
+      total_tax_cents: Taxe (en centimes)
+      total_with_tax_and_discount_cents: Total avec taxe et remise (en centimes)
+      total_with_tax_cents: Total avec taxe (en centimes)
+      total_without_tax_cents: Total sans taxe (en centimes)
       statuses:
         open: En attente
         accepted: Accepté
         canceled: Annulé
+        draft: Brouillon
     forced_revocation_link:
       forced_revocation_date: Date finale avant révocation forcée
       organization: Organisation
@@ -589,7 +610,7 @@ fr:
       training_budget_total: Total Budget
       collaborators_count: Nombre de collaborateurs
       payment_transactions: Achats
-      registrations: Inscriptions
+      registrations: Inscriptions LMS
       management_modes:
         budget: au budget
         buy: à l'achat
@@ -635,6 +656,7 @@ fr:
       support: "Support"
       social_logins: "Connexion via réseaux sociaux"
       payment_integration: "Intégration de paiement"
+      lms_integration: "Intégration LMS"
       stripe_integration: "Intégration Stripe"
       website_tracking: "Tracking site web"
       subscription_config: "Configuration des abonnements"
@@ -741,6 +763,13 @@ fr:
       organization_credits: Places
       registrations: Inscriptions
       quote: Devis
+      created_at: Date de création
+      statuses:
+        open: En attente
+        accepted: Accepté
+        canceled: Annulé
+        draft: Brouillon
+        paid: Payé
     billing_detail:
       next_invoice_number: Prochain numéro de facture
       invoice_prefix: Préfixe facturation
@@ -756,6 +785,7 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      product: Produit Associé
       customer: Client
       kind: Type de demande
       product: Produit
@@ -809,6 +839,7 @@ fr:
       end_date: Date de fin
       argument_ids: Arguments
     frequently_asked_question:
+      identifier: identifiant
       yunoo_title: Question
       content: Réponse
     collaborator:
@@ -993,6 +1024,7 @@ fr:
     learning_items_skill:
       skill: Nom
     subscription:
+      created_at: Date de création
       forced_revocation_link: Lien de révocation forcé
       canceled_at: Date d'annulation
       current_period_end: Fin de la période courante
@@ -1004,16 +1036,26 @@ fr:
       registrations: Inscriptions
       access_histories: Historiques
       stripe_events: Evennements Stripe
+      statuses:
+        active: Actif
+        canceled: Annulé
+        pending: En attente
     manager:
       email: Email
       access_control_list: Permissions
       invitation_sent_at: Invitation envoyée le
+    access_history:
+      registration: Inscription
+      status: Statut
+      created_at: Date
     product:
+      slug: Identifiant
       general_informations: Informations Générales
       seo_configuration: Configuration SEO
       marketing: Marketing
       learning_configuration: Configuration Sessions et Groupes
       funding_configuration: Financements
+      payment_integration: Intégration de paiement
       registration_configuration: Modes d'inscription
       stripe_integration: Intégration Stripe
       pricing_configuration: Modèle économique
@@ -1395,8 +1437,8 @@ fr:
         one: FAQ
         other: FAQs
       registration:
-        one: Inscription
-        other: Inscriptions
+        one: Inscription LMS
+        other: Inscriptions LMS
       payment_transaction:
         one: Achat
         other: Achats

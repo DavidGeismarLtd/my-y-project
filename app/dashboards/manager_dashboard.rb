@@ -17,14 +17,24 @@ class ManagerDashboard < Administrate::BaseDashboard
     avatar: Field::ActiveStorage,
     encrypted_password: Field::String,
     reset_password_token: Field::String,
-    reset_password_sent_at: Field::DateTime,
-    remember_created_at: Field::DateTime,
+    reset_password_sent_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    ),
+    remember_created_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    ),
     access_control_list: Field::JSONB.with_options(
       transform: [:parse_json]
     ),
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime,
-    invitation_sent_at: Field::DateTime
+    created_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    ),
+    updated_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    ),
+    invitation_sent_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -36,7 +46,6 @@ class ManagerDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
-    avatar
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

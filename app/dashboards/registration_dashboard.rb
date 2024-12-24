@@ -25,7 +25,9 @@ class RegistrationDashboard < Administrate::BaseDashboard
     ),
     access_histories: Field::HasMany,
     id: Field::Number,
-    created_at: Field::DateTime
+    created_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES

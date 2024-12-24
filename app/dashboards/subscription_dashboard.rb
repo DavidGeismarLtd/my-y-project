@@ -17,7 +17,7 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     start_date: Field::DateTime.with_options(format: '%d/%m/%Y'),
     cancel_at: Field::DateTime.with_options(format: '%d/%m/%Y'),
     canceled_at: Field::DateTime.with_options(format: '%d/%m/%Y'),
-    status: Field::String,
+    status: ImprovedSelectField,
     user: Field::BelongsTo,
     registrations: Field::HasMany,
     access_histories: Field::HasMany,

@@ -20,7 +20,9 @@ class InvoiceDashboard < Administrate::BaseDashboard
     quote: Field::BelongsTo,
     purchase_order_number: Field::String,
     hosted_invoice_url: Field::String,
-    status: Field::String
+    status: ImprovedSelectField.with_options(
+      collection: Invoice.present_statuses
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES

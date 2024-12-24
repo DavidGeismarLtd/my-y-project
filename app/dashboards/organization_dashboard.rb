@@ -73,9 +73,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     name
-    collaborators_count
     organization_owner
-    management_mode
+    collaborators_count
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

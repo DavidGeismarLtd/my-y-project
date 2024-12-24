@@ -10,7 +10,7 @@ module Constraint
     end
 
     def accepted_subdomains
-      %w[api]
+      %w[api api-yunoo api-yunoo.ngrok]
     end
 
     def accepted_domains

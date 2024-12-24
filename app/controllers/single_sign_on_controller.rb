@@ -22,15 +22,17 @@ class SingleSignOnController < ApplicationController
       end
 
       # Find or create the user
-      user = User.find_or_create_by(email: user_info['email'])
+      user = User.find_by(email: user_info['email'])
+      if user
+        # Sign in the user (using Devise or any other authentication method)
+        sign_in(user)
 
-      # Sign in the user (using Devise or any other authentication method)
-      sign_in(user)
-
-      JwtTracker.create!(jti:, used_at: Time.now)
-
-      # Redirect to the route provided in the URL
-      redirect_to route, notice: 'Successfully logged in!'
+        JwtTracker.create!(jti:, used_at: Time.now)
+        # Redirect to the route provided in the URL
+        redirect_to route, notice: 'Successfully logged in!'
+      else
+        redirect_to new_user_session_path
+      end
     rescue JWT::DecodeError
       render plain: 'Invalid token', status: :unauthorized
     rescue JWT::ExpiredSignature

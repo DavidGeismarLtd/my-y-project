@@ -25,7 +25,6 @@ class SkillDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     identifier
     yunoo_name
-    order
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

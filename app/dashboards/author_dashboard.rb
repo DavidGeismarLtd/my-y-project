@@ -31,8 +31,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     email
-    twitter_url
-    linkedin_url
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

@@ -88,8 +88,21 @@ class QuoteDashboard < Administrate::BaseDashboard
     total_with_tax_and_discount_cents: Field::Number,
     total_with_tax_cents: Field::Number,
     total_without_tax_cents: Field::Number,
+    total_without_tax: Field::Number.with_options(
+      prefix: -> { Utilities.shop_currency_symbol },
+      decimals: 2
+    ),
+    # TO DO prefix is not dynamic based on the account
+    total_tax: Field::Number.with_options(
+      prefix: -> { Utilities.shop_currency_symbol },
+      decimals: 2
+    ),
+    total_discount: Field::Number.with_options(
+      prefix: -> { Utilities.shop_currency_symbol },
+      decimals: 2
+    ),
     created_at: Field::DateTime.with_options(format: '%Y-%m-%d'),
-    updated_at: Field::DateTime,
+    updated_at: Field::DateTime.with_options(format: '%Y-%m-%d'),
     billable: Field::Polymorphic,
     billable_kind: ImprovedSelectField.with_options(collection: Quote.present_billable_kinds),
     number: Field::String,
@@ -140,12 +153,9 @@ class QuoteDashboard < Administrate::BaseDashboard
     to_contact_first_name
     to_contact_last_name
     to_contact_phone
-    total_cents
-    total_discount_cents
-    total_tax_cents
-    total_with_tax_and_discount_cents
-    total_with_tax_cents
-    total_without_tax_cents
+    total_without_tax
+    total_discount
+    total_tax
     created_at
     updated_at
     billable
