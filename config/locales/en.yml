@@ -627,7 +627,13 @@ en:
       to_contact_email: Contact Email
       to_contact_phone: Contact Phone
       line_items: Line items
-      pdf: PDF 
+      pdf: PDF
+      statuses:
+        open: Open
+        accepted: Accepted
+        canceled: Canceled
+        draft: Draft
+        paid: Paid
     billing_detail:
       next_invoice_number: Next invoice number
       invoice_prefix: Invoice name prefix

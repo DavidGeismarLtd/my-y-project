@@ -41,7 +41,7 @@
 #  total_discount_cents                 :integer
 #  total_tax_cents                      :integer
 #  total_with_tax_and_discount_cents    :integer          default(0), not null
-#  total_with_tax_and_discount_currency :string           default("USD"), not null
+#  total_with_tax_and_discount_currency :string           default("EUR"), not null
 #  total_with_tax_cents                 :integer
 #  total_without_tax_cents              :integer
 #  created_at                           :datetime         not null
@@ -97,6 +97,8 @@ class Invoice < ApplicationRecord
 
   # Validation to ensure presence
   validate :validate_unique_originator_for_transactions_and_quotes
+
+  present_select_options(:status)
 
   def addressable_name
     if billable_kind_company?
