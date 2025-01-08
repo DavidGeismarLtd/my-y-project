@@ -415,6 +415,7 @@ class ProductDashboard < Administrate::BaseDashboard
       rise_up_sessions
       rise_up_groups
       canvas_instructure_sections
+      product_access_period_in_days
     ],
     funding_configuration: %i[
       funding

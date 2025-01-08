@@ -1056,7 +1056,7 @@ fr:
       general_informations: Informations Générales
       seo_configuration: Configuration SEO
       marketing: Marketing
-      learning_configuration: Configuration Sessions et Groupes
+      learning_configuration: Configuration  Sessions et Groupes / Accès LMS
       funding_configuration: Financements
       payment_integration: Intégration de paiement
       registration_configuration: Modes d'inscription
@@ -1133,7 +1133,7 @@ fr:
       publication_status: Publié en
       learning_item: Objet LMS lié
       learning_item_type: Type objet LMS
-      user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
+      product_access_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
       default_price_without_tax: Prix HT dans devise par défaut (en unité)
       default_price_with_tax_cents: Prix TTC dans devise par défaut
