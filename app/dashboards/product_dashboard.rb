@@ -262,7 +262,9 @@ class ProductDashboard < Administrate::BaseDashboard
     catalogs: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),
-    product_access_period_in_days: Field::Number,
+    product_access_period_in_days: Field::Number.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
     created_at: Field::DateTime.with_options(export: false),
     updated_at: Field::DateTime.with_options(export: false)
   }.freeze
@@ -324,6 +326,7 @@ class ProductDashboard < Administrate::BaseDashboard
       three_sixty_learning_groups
       rise_up_sessions
       rise_up_session_groups
+      product_access_period_in_days
     ],
     funding_configuration: %i[
       funding
