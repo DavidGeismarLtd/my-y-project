@@ -262,7 +262,7 @@ class ProductDashboard < Administrate::BaseDashboard
     catalogs: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),
-    # user_deactivation_period_in_days: Field::Number,
+    product_access_period_in_days: Field::Number,
     created_at: Field::DateTime.with_options(export: false),
     updated_at: Field::DateTime.with_options(export: false)
   }.freeze

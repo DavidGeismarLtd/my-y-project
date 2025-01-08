@@ -23,6 +23,7 @@
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
+#  product_access_period_in_days             :integer
 #  publication_status                        :jsonb
 #  quote_request                             :boolean          default(FALSE), not null
 #  ranking_percentage                        :integer
@@ -32,7 +33,6 @@
 #  slug                                      :string
 #  stripe_product_description                :string
 #  stripe_product_name                       :string
-#  user_deactivation_period_in_days          :integer
 #  created_at                                :datetime         not null
 #  updated_at                                :datetime         not null
 #  account_id                                :bigint           not null

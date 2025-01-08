@@ -24,7 +24,7 @@ FactoryBot.define do
 
     stripe_live_price_id { nil }
     sessions_selection_mode { nil }
-    user_deactivation_period_in_days { 30 }
+    product_access_period_in_days { 30 }
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     paystack_product_description { FFaker::Lorem.sentences(1).first }
     paystack_product_name { FFaker::Lorem.sentences(1).first }
