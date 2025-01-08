@@ -64,6 +64,35 @@ RSpec.describe Product, type: :model do
     create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, :with_en_language)
   end
 
+  describe 'validations' do
+    context 'product_access_period_in_days' do
+      it 'allows nil' do
+        product = build(:product, account:, product_access_period_in_days: nil)
+        expect(product).to be_valid
+      end
+
+      it 'is valid when greater than or equal to 1' do
+        product = build(:product, account:, product_access_period_in_days: 5)
+        expect(product).to be_valid
+      end
+
+      it 'is not valid when equal to 0' do
+        product = build(:product, account:, product_access_period_in_days: 0)
+        expect(product).not_to be_valid
+      end
+
+      it 'is not valid when negative' do
+        product = build(:product, account:, product_access_period_in_days: -1)
+        expect(product).not_to be_valid
+      end
+
+      it 'is not valid when non-integer' do
+        product = build(:product, account:, product_access_period_in_days: 2.5)
+        expect(product).not_to be_valid
+      end
+    end
+  end
+
   describe 'unpublish!' do
     let(:product) do
       create(:product, account:, publication_status: { 'en' => true })

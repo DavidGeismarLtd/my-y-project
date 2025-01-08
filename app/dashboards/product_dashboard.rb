@@ -263,7 +263,12 @@ class ProductDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),
     product_access_period_in_days: Field::Number.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? },
+      html_attributes: {
+        min: 1,
+        step: 1,
+        placeholder: 'Leave blank if not applicable' # optional
+      }
     ),
     created_at: Field::DateTime.with_options(export: false),
     updated_at: Field::DateTime.with_options(export: false)

@@ -108,6 +108,11 @@ class Product < ApplicationRecord
   validate :not_allow_online_payment_and_allow_registration_request
   # stripe doesnt support invoice generation for subscription type prices
   validate :no_invoice_request_and_subscription_pricing
+  validates :product_access_period_in_days,   numericality: {
+    only_integer: true,
+    greater_than_or_equal_to: 1,
+    allow_nil: true
+  }
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
