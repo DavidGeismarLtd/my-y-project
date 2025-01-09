@@ -1,6 +1,5 @@
 # Name of the section displayed in the editor UI
 name: "Split with image"
-id: hero_split_with_image
 
 # Category of the section in the editor UI (headers, features, testimonials, ...etc)
 category: heroes
