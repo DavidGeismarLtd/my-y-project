@@ -13,7 +13,8 @@ module Lms
             identifier: lms_category.name.parameterize,
             lms_name: lms_category.name,
             lms_data: lms_category,
-            lms_source: 'rise_up'
+            lms_source: 'rise_up',
+            display_image: true
           }
 
           existing_category = find_by(lms_id: lms_category.id.to_s, account_id: account.id)
