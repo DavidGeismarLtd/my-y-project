@@ -52,6 +52,10 @@ blocks:
     id: title
     type: text
     default: "Data to enrich your online business"
+  - label: "Title color"
+    id: title_color
+    type: color
+    default: "#000000" # Default to black
   - label: "Background color"
     id: background_color
     type: color

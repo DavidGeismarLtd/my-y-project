@@ -24,6 +24,7 @@ section_categories:
 - name: highlights
 - name: featured_courses
 - name: feeds
+- name: news
 
 description: "A theme based on the former Yunoo UI/UX"
 

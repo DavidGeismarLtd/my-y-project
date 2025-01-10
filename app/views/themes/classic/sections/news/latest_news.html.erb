@@ -1,0 +1,47 @@
+<%= maglev_section.wrapper_tag.section class: 'py-12 bg-white' do %>
+  <div class="container mx-auto max-w-7xl px-6 lg:px-8">
+    <!-- Title -->
+    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-left text-3xl font-semibold leading-8 text-gray-900 mb-6" %>
+
+    <!-- News Section Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Left Column (Latest News) -->
+      <div class="space-y-6">
+        <% latest_news = maglev_section.blocks.first %>
+        <a href="#" class="block">
+          <div class="w-full h-64 overflow-hidden rounded-lg mb-4">
+            <%= latest_news.setting_tag :image, class: "w-full h-full object-cover" %>
+          </div>
+
+
+          <span class="block text-sm text-gray-500 mb-2">Press Release</span>
+          <h3 class="text-xl font-bold text-gray-900 hover:text-blue-600 mb-2">
+            <%= latest_news.setting_tag :title %>
+          </h3>
+          <time class="block text-gray-500 text-sm"><%= latest_news.settings.date %></time>
+        </a>
+      </div>
+
+      <!-- Right Column (Other News) -->
+      <div class="space-y-8">
+        <% maglev_section.blocks.drop(1).each do |news| %>
+          <a href="#" class="flex space-x-4">
+            <!-- News Image -->
+            <%= news.setting_tag :image, class: "w-32 h-24 object-cover rounded-lg flex-shrink-0" %>
+            
+            <!-- News Content -->
+            <div>
+              <span class="block text-sm text-gray-500 mb-1"><%= news.settings.category %></span>
+              <h3 class="text-lg font-semibold text-gray-900 hover:text-blue-600">
+                <%= news.setting_tag :title %>
+              </h3>
+              <%= news.setting_tag :date, class: "block text-gray-500 text-sm" %>
+            </div>
+          </a>
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+<% end %>
