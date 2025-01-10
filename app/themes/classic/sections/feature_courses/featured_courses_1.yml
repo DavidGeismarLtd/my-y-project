@@ -51,8 +51,8 @@ settings:
   advanced: true
 
 blocks:
-- name: "highlight"
-  type: highlight
+- name: "featured_course"
+  type: featued_course
   settings:
   - label: "Title"
     id: title
