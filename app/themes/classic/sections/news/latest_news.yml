@@ -64,6 +64,14 @@ blocks:
     id: date
     type: text
     default: "23/12/2020"
+  - label: title_color
+    id: title_color
+    type: color
+    default: "#000000" # Default to black
+  - label: "Link"
+    id: link
+    type: link
+    default: "#"
 
 blocks_label: "News"
 
