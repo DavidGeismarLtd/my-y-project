@@ -202,6 +202,7 @@ en:
     confirm: Are you sure ?
   user_not_authorized: You are not authorized to access this resource
   administrate:
+    greetings: "Good morning, %{name}!"
     syncs:
       last_lms_sync_date: Last LMS synchronization
     field_hints:

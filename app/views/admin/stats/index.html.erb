@@ -1,29 +1,28 @@
+<header class="main-content__header" role="banner">
+  <h1 class="main-content__page-title">
+    <%= t('administrate.greetings', name: current_user.first_name) %> 👋
+  </h1>
+</header>
+<div class="px-0 max-w-[1400px] w-full">
+  <dl class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <% stats_data = [
+      { key: :customer_count },
+      { key: :payment_transaction_count },
+      { key: :total_turnover, format: ->(value) { Money.from_cents(value, current_tenant.default_currency.code).format } },
+      { key: :ticket_todo_count },
+      { key: :ticket_done_count },
+      { key: :registration_count }
+    ] %>
 
-<div class="px-10 max-w-[1400px] w-full mt-5">
-  <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
-    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.customer_count") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:customer_count] %></dd>
-    </div>
-    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.payment_transaction_count") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:payment_transaction_count] %></dd>
-    </div>
-    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.total_turnover") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= Money.from_cents(@stats[:total_turnover], current_tenant.default_currency.code).format %></dd>
-    </div>
-    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_todo_count") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:ticket_todo_count] %></dd>
-    </div>
-    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.ticket_done_count") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:ticket_done_count] %></dd>
-    </div>
-    <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
-      <dt class="truncate text-sm font-medium text-gray-500"><%= I18n.t("administrate.stats.registration_count") %></dt>
-      <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @stats[:registration_count] %></dd>
-    </div>
+    <% stats_data.each do |stat| %>
+      <div class="overflow-hidden rounded-lg bg-white px-4 py-5 sm:p-6 border border-riseup-gray-medium">
+        <dt class="truncate text-sm font-medium text-riseup-gray-default">
+          <%= I18n.t("administrate.stats.#{stat[:key]}") %>
+        </dt>
+        <dd class="mt-1 text-3xl font-semibold tracking-tight">
+          <%= stat[:format] ? stat[:format].call(@stats[stat[:key]]) : @stats[stat[:key]] %>
+        </dd>
+      </div>
+    <% end %>
   </dl>
 </div>

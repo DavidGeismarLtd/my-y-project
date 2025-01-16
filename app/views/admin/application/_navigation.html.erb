@@ -17,71 +17,232 @@ as defined by the routes in the `admin/` namespace
 %>
 
 <nav class="navigation" role="navigation">
-  <%= link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
-  <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <% if should_display_sync_lms_button?(current_tenant) %>
-    <%= link_to(
-        t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
-        admin_import_from_lms_path,
-        method: :post,
-        class: "button  mb-1",
-        style: lms_styles(current_tenant.lms_type)
-      )
-    %>
-  <% end %>
-  <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
-    <%= link_to(
-        generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
-        class: "button  mb-1",
-        style: "background-color: #635BFF; color: white;",
-        id: 'activate-stripe-account',
-        target: "_blank"
-      ) do %>
-      <%= t('admin.activate_stripe') %>
-    <% end %>
-  <% end %>
-
+  <div class="navigation__header">
+    <div class="logo">
+      <%= image_tag "logos_monetisation/primary.svg" %>
+    </div>
+  </div>
   <%# link_to "https://yunoo.zendesk.com/hc/fr-fr", target: "_blank", class: "button  mb-1", style: "background-color: #FF4D02; color: white" do %>
     <%# <i class="fas fa-question-circle text-2xl mr-2"></i> %>
     <%# <span>t('admin.help_center') </span> %>
   <%# end %>
-
-  <% if @current_account.maglev_site %>
-    <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), class: 'navigation__link', target: "_blank" do %>
-      <i style="margin-right: 5px;" class='fa fa-paint-brush'></i>
-     <%= t('admin.page_builder') %>
-    <% end %>
-   <% end %>
-
-  <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
-    <% if accessible_action?(model_from_resource(resource), :index) %>
-  
-      <% next if resource == "app_styles" && @current_account.maglev_site %>
-
-      <% if resource == "global_configs" %>
-        <%= link_to(
-          polymorphic_path([namespace, resource.to_sym]),
-          class: "navigation__link navigation__link--#{nav_link_state(resource)}",
-          id: "nav-#{resource.to_s.dasherize}"
-        ) do %>
-          <i style="margin-right: 5px;" class=" <%= admin_resource_icons(resource) %>"></i>
-         <%= I18n.t("activerecord.models.global_config.one") %>
+  <div class="navigation__content">
+    <ul>
+      <li>
+        <%= link_to(root_url, class: "navigation__link navigation__link--back-to-app", title: t('administrate.navigation.back_to_app'), id: "nav-back-to-app", target: "_blank") do %>
+          <i style="margin-right: 12px;" class='fa-fw fa fa-shopping-basket'></i>
+          <span class="navigation__link__title"><%= t('administrate.navigation.back_to_app') %></span>
         <% end %>
-      <% else %>
-        <%= link_to(
-          resource_index_route(resource),
-          class: "navigation__link navigation__link--#{nav_link_state(resource)}",
-          id: "nav-#{resource.to_s.dasherize}"
-        ) do %>
-          <% if resource == "rise_up/custom_headers"%>
-            <img src="https://www.riseup.ai/hubfs/LOGO_RVB_INSIGNE_Pastille-Coloree-Jun-03-2022-04-05-49-20-PM.png" alt="" height= "30px">
+        <% ordered_resources = ['stats'] %>
+        <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+        <% ordered_resources.each do |ordered_resource| %>
+          <% resource = resources.detect { |r| r.to_s == ordered_resource } %>
+          <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+          <%= link_to(
+            resource_index_route(resource),
+            class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+            id: "nav-#{resource.to_s.dasherize}",
+            title: display_resource_name(resource)
+          ) do %>
+          <% if resource == "stats" %>
+              <i style="margin-right: 12px;" class="fa-fw fa fa-home"></i>
           <% else %>
-            <i style="margin-right: 5px;" class=" <%= admin_resource_icons(resource) %>"></i>
+              <i style="margin-right: 12px;" class="fa-fw <%= admin_resource_icons(resource) %>"></i>
           <% end %>
-          <%= display_resource_name(resource) %>
+              <span class="navigation__link__title"><%= display_resource_name(resource) %></span>
+            <% end %>
+          <% end %>
+        <% end %>
+      </li>
+      <li>
+        <span>Marketplace</span>
+          <% if @current_account.maglev_site %>
+            <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), class: 'navigation__link', target: "_blank" do %>
+              <i style="margin-right: 12px;" class='fa fa-paint-brush'></i>
+              <span class="navigation__link__title"><%= t('admin.page_builder') %></span>
+            <% end %>
+          <% end %>
+          <% ordered_resources = ['pages', 'app_styles', 'frequently_asked_questions'] %>
+          <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+          <% ordered_resources.each do |ordered_resource| %>
+            <% resource = resources.detect { |r| r == ordered_resource } %>
+            <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+              <% next if resource == "app_styles" && @current_account.maglev_site %>
+              <%= link_to(
+                resource_index_route(resource),
+                class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+                id: "nav-#{resource.to_s.dasherize}",
+                title: display_resource_name(resource)
+              ) do %>
+                <i style="margin-right: 12px;" class="fa-fw <%= admin_resource_icons(resource) %>"></i>
+                <span class="navigation__link__title"><%= display_resource_name(resource) %></span>
+              <% end %>
+            <% end %>
+          <% end %>
+      </li>
+      <li>
+          <span>Content</span>
+          <% ordered_resources = ['catalogs', 'yunoo/courses', 'yunoo/paths', 'products', 'categories', 'skills', 'syncs', 'testimonials'] %>
+          <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+          <% ordered_resources.each do |ordered_resource| %>
+            <% resource = resources.detect { |r| r.to_s == ordered_resource } %>
+            <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+              <%= link_to(
+                resource_index_route(resource),
+                class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+                id: "nav-#{resource.to_s.dasherize}",
+                title: display_resource_name(resource)
+              ) do %>
+                <i style="margin-right: 12px;" class="fa-fw <%= admin_resource_icons(resource) %>"></i>
+                <span class="navigation__link__title"><%= display_resource_name(resource) %></span>
+              <% end %>
+            <% end %>
+          <% end %>
+      </li>
+      <li>
+        <span>Users & Role</span>
+        <% ordered_resources = ['managers', 'customers', 'authors', 'organizations', 'registrations', 'registration_requests', 'tickets'] %>
+        <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+        <% ordered_resources.each do |ordered_resource| %>
+          <% resource = resources.detect { |r| r.to_s == ordered_resource } %>
+          <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+            <%= link_to(
+              resource_index_route(resource),
+              class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+              id: "nav-#{resource.to_s.dasherize}",
+              title: display_resource_name(resource)
+            ) do %>
+              <i style="margin-right: 12px;" class="fa-fw <%= admin_resource_icons(resource) %>"></i>
+              <span class="navigation__link__title"><%= display_resource_name(resource) %></span>
+            <% end %>
+          <% end %>
+        <% end %>
+          <% if should_display_sync_lms_button?(current_tenant) %>
+          <%= link_to(
+              t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
+              admin_import_from_lms_path,
+              method: :post,
+              class: "button  mb-1",
+              style: lms_styles(current_tenant.lms_type)
+            )
+          %>
+        <% end %>
+        <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
+          <%= link_to(
+              generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
+              class: "button  mb-1",
+              style: "background-color: #635BFF; color: white;",
+              id: 'activate-stripe-account',
+              title: t('admin.activate_stripe'),
+              target: "_blank"
+            ) do %>
+            <%= t('admin.activate_stripe') %>
+          <% end %>
+        <% end %>
+      </li>
+      <li>
+        <span>Sales & Biling</span>
+        <% ordered_resources = ['payment_transactions', 'subscriptions', 'invoices', 'arguments', 'quotes'] %>
+        <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+        <% ordered_resources.each do |ordered_resource| %>
+          <% resource = resources.detect { |r| r.to_s == ordered_resource } %>
+          <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+            <%= link_to(
+              resource_index_route(resource),
+              class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+              id: "nav-#{resource.to_s.dasherize}",
+              title: display_resource_name(resource)
+            ) do %>
+              <i style="margin-right: 12px;" class="fa-fw <%= admin_resource_icons(resource) %>"></i>
+              <span class="navigation__link__title"><%= display_resource_name(resource) %></span>
+            <% end %>
+          <% end %>
+        <% end %>
+      </li>
+      <li>
+        <span>Settings</span>
+        <% ordered_resources = ['global_configs'] %>
+        <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+        <% ordered_resources.each do |ordered_resource| %>
+          <% resource = resources.detect { |r| r.to_s == ordered_resource } %>
+          <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+            <%= link_to(
+              resource_index_route(resource),
+              class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+              id: "nav-#{resource.to_s.dasherize}",
+              title: display_resource_name(resource)
+            ) do %>
+              <i style="margin-right: 12px;" class="fa-fw <%= admin_resource_icons(resource) %>"></i>
+              <span class="navigation__link__title"><%= I18n.t("activerecord.models.global_config.one") %></span>
+            <% end %>
+          <% end %>
+        <% end %>
+      </li>
+    </ul>
+  </div>
+  <div class="navigation__footer">
+    <div class="user-initials-icon">
+      <%= current_user.initials %>
+    </div>
+    <div class="user-info">
+      <span class="user-name" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
+      <span class="user-email" title="<%= current_user.email %>"><%= current_user.email %></span>
+    </div>
+    <div class="user-settings" data-modal-box-trigger="user-settings">
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+      <div class="modal-box closed settings" data-modal-box="user-settings">
+        <ul>
+          <li>
+            <%= link_to edit_admin_user_path(current_user), class: "navigation__link navigation__link--logout" do %>
+              <i style="margin-right: 12px;" class="fas fa-user"></i>
+              <span class="navigation__link__title"><%= I18n.t("administrate.rise_up.header.my_account") %></span>
+            <% end %>
+          </li>
+          <li>
+            <%= link_to "https://helpdesk.riseup.ai/hc/fr", target: "_blank", class: "navigation__link navigation__link--logout", title: "Helpdesk" do %>
+              <i style="margin-right: 12px;" class="fas fa-question-circle"></i>
+              <span class="navigation__link__title">Helpdesk</span>
+            <% end %>
+          </li>
+          <li>
+            <%= link_to(destroy_user_session_path, method: :delete, class: "navigation__link navigation__link--logout", id: "nav-logout", title: t('admin.logout')) do %>
+              <i style="margin-right: 12px;" class='fa-fw fa fa-sign-out'></i>
+              <span class="navigation__link__title"><%= t('admin.logout') %></span>
+            <% end %>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="display: none;">
+   <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
+      <% if accessible_action?(model_from_resource(resource), :index) %>
+        <% next if resource == "app_styles" && @current_account.maglev_site %>
+        <% if resource == "global_configs" %>
+          <%= link_to(
+            polymorphic_path([namespace, resource.to_sym]),
+            class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+            id: "nav-#{resource.to_s.dasherize}"
+          ) do %>
+            <i style="margin-right: 12px;" class=" <%= admin_resource_icons(resource) %>"></i>
+          <%= I18n.t("activerecord.models.global_config.one") %>
+          <% end %>
+        <% else %>
+          <%= link_to(
+            resource_index_route(resource),
+            class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+            id: "nav-#{resource.to_s.dasherize}"
+          ) do %>
+            <% if resource == "rise_up/custom_headers"%>
+              <img src="https://www.riseup.ai/hubfs/LOGO_RVB_INSIGNE_Pastille-Coloree-Jun-03-2022-04-05-49-20-PM.png" alt="" height= "30px">
+            <% else %>
+              <i style="margin-right: 12px;" class=" <%= admin_resource_icons(resource) %>"></i>
+            <% end %>
+            <%= display_resource_name(resource) %>
+          <% end %>
         <% end %>
       <% end %>
     <% end %>
-  <% end %>
+  </div>
   
 </nav>

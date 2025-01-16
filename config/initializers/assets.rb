@@ -9,5 +9,5 @@ Rails.application.config.assets.version = "1.0"
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
 
 
-
-Rails.application.config.assets.precompile += %w( tailwind.css  themes/original.scss)
+Rails.application.config.assets.paths << Rails.root.join('app', 'assets', 'images', 'logos_monetisation')
+Rails.application.config.assets.precompile += %w( tailwind.css themes/original.scss logos_monetisation/primary.svg)
