@@ -73,7 +73,10 @@ blocks:
     id: link
     type: link
     default: "#"
-
+  - label: "CTA text"
+    id: cta_text
+    type: text
+    default: "Learn more"
 blocks_label: "Featured Courses"
 
 
