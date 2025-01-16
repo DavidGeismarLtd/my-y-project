@@ -27,13 +27,21 @@
             <!-- Duration -->
             <div class="flex items-center mb-4">
               <i class="far fa-clock text-gray-500 mr-2"></i>
-              <span class="text-sm text-gray-600"><%= block.settings.duration %> hours</span>
+              <span class="text-sm text-gray-600"><%= block.settings.duration %></span>
+            </div>
+
+            <!-- Progression -->
+            <div class="flex items-center mb-4">
+              <span class="text-sm text-gray-600 mr-2">75%</span>
+              <div class="w-full bg-gray-300 rounded-full h-2 overflow-hidden">
+                <div class="bg-green-500 h-full rounded-full" style="width: 75%;"></div>
+              </div>
             </div>
 
             <!-- Centered See More Button -->
             <div class="mt-6 mb-4 text-center">
               <%= block.setting_tag :link, class: "py-4 px-4 text-white font-bold rounded-3xl", style: "background-color: #{section.settings.button_color}" do %>
-                See more
+                <%= block.settings.cta_text %>
               <% end %>
             </div>
           </div>
