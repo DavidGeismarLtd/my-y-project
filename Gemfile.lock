@@ -24,7 +24,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: a8f3e3d6adfa9f4340d5c63a854d168d645bc2dc
+  revision: cc2e0aada076a337d4d0a7c1d35d974c50231bbf
   branch: master
   specs:
     rise_up (0.1.0)
@@ -364,7 +364,7 @@ GEM
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
     lockbox (1.1.2)
-    logger (1.6.4)
+    logger (1.6.5)
     loofah (2.23.1)
       crass (~> 1.0.2)
       nokogiri (>= 1.12.0)
