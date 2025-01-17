@@ -55,7 +55,7 @@ as defined by the routes in the `admin/` namespace
         <% end %>
       </li>
       <li>
-        <span>Marketplace</span>
+        <%= t('common.product.marketplace') %>
           <% if @current_account.maglev_site %>
             <%= link_to maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), class: 'navigation__link', target: "_blank" do %>
               <i style="margin-right: 12px;" class='fa fa-paint-brush'></i>
@@ -68,8 +68,9 @@ as defined by the routes in the `admin/` namespace
             <% resource = resources.detect { |r| r == ordered_resource } %>
             <% if resource && accessible_action?(model_from_resource(resource), :index) %>
               <% next if resource == "app_styles" && @current_account.maglev_site %>
+              <% route = resource == "app_styles" ? edit_admin_app_style_path(AppStyle.first) : resource_index_route(resource) %>
               <%= link_to(
-                resource_index_route(resource),
+                route,
                 class: "navigation__link navigation__link--#{nav_link_state(resource)}",
                 id: "nav-#{resource.to_s.dasherize}",
                 title: display_resource_name(resource)
@@ -81,8 +82,8 @@ as defined by the routes in the `admin/` namespace
           <% end %>
       </li>
       <li>
-          <span>Content</span>
-          <% ordered_resources = ['catalogs', 'yunoo/courses', 'yunoo/paths', 'products', 'categories', 'skills', 'syncs', 'testimonials'] %>
+          <%= t('common.product.content') %>
+          <% ordered_resources = ['catalogs', 'yunoo/courses', 'yunoo/paths', 'products', 'categories', 'skills', 'syncs', 'testimonials',  'rise_up/custom_headers'] %>
           <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
           <% ordered_resources.each do |ordered_resource| %>
             <% resource = resources.detect { |r| r.to_s == ordered_resource } %>
@@ -100,7 +101,7 @@ as defined by the routes in the `admin/` namespace
           <% end %>
       </li>
       <li>
-        <span>Users & Role</span>
+        <%= t('en.common.product.users_and_role') %>
         <% ordered_resources = ['managers', 'customers', 'authors', 'organizations', 'registrations', 'registration_requests', 'tickets'] %>
         <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
         <% ordered_resources.each do |ordered_resource| %>
@@ -118,30 +119,29 @@ as defined by the routes in the `admin/` namespace
           <% end %>
         <% end %>
           <% if should_display_sync_lms_button?(current_tenant) %>
-          <%= link_to(
-              t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")),
-              admin_import_from_lms_path,
+          <%= link_to(admin_import_from_lms_path,
               method: :post,
-              class: "button  mb-1",
-              style: lms_styles(current_tenant.lms_type)
-            )
-          %>
+              class: "navigation__link navigation__link--#{nav_link_state(admin_import_from_lms_path)}"
+            ) do %>
+            <i style="margin-right: 12px;" class="fa-fw fa-solid fa-cloud"></i>
+            <span class="navigation__link__title"><%= t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")) %></span>
+          <% end %>
         <% end %>
         <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
           <%= link_to(
               generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
-              class: "button  mb-1",
-              style: "background-color: #635BFF; color: white;",
+              class: "navigation__link navigation__link--#{nav_link_state(generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']))}",
               id: 'activate-stripe-account',
               title: t('admin.activate_stripe'),
               target: "_blank"
             ) do %>
-            <%= t('admin.activate_stripe') %>
+            <i style="margin-right: 12px;" class="fa-fw fa-solid fa-circle-check"></i>
+            <span class="navigation__link__title"><%= t('admin.activate_stripe') %></span>
           <% end %>
         <% end %>
       </li>
       <li>
-        <span>Sales & Biling</span>
+        <%= t('common.product.sales_and_billing') %>
         <% ordered_resources = ['payment_transactions', 'subscriptions', 'invoices', 'arguments', 'quotes'] %>
         <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
         <% ordered_resources.each do |ordered_resource| %>
@@ -160,7 +160,7 @@ as defined by the routes in the `admin/` namespace
         <% end %>
       </li>
       <li>
-        <span>Settings</span>
+        <%= t('common.product.settings') %>
         <% ordered_resources = ['global_configs'] %>
         <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
         <% ordered_resources.each do |ordered_resource| %>
