@@ -31,6 +31,12 @@ settings:
   default: '#FFFFFF'
   advanced: true
 
+- label: "with large padding"
+  id: with_large_padding
+  type: checkbox
+  default: false
+  advanced: true
+
 - label: "Content"
   id: content
   type: text
@@ -39,10 +45,6 @@ settings:
   id: avatar
   type: image
   default: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-- label: "company logo"
-  id: company_logo
-  type: image
-  default: "https://tailwindui.com/img/logos/tuple-logo-gray-900.svg" 
 - label: "full name"
   id: full_name
   type: text
