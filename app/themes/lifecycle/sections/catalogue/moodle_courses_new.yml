@@ -45,7 +45,7 @@ settings:
 - label: "Gradient Start"
   id: gradient_start
   type: color
-  default: '#FFDFE1'
+  default: '#ffffff'
 - label: "Gradient End"
   id: gradient_end
   type: color

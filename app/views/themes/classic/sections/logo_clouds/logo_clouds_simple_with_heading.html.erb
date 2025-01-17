@@ -1,6 +1,6 @@
 <%= maglev_section.wrapper_tag.section class: 'py-12', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-lg font-semibold leading-8 text-gray-900", style: "color: #{section.settings.title_color};" %>
+    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-lg font-semibold leading-8 text-gray-900", style: "color: #{section.settings.title_color};" if maglev_section.settings.with_title.true? %>
     <div class="mx-auto mt-10 grid max-w-lg grid-cols-4 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-5">
       <% maglev_section.blocks.each do |block| %>
         <%= block.setting_tag :logo, class: "col-span-2 max-h-12 w-full object-contain lg:col-span-1" %>

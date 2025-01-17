@@ -28,7 +28,7 @@ settings:
 - label: "Gradient Start"
   id: gradient_start
   type: color
-  default: '#FFDFE1'
+  default: '#ffffff'
   advanced: true
 
 - label: "Gradient End"
@@ -37,13 +37,22 @@ settings:
   default: '#FFFFFF'
   advanced: true
 
+- label: "Show primary cta"
+  id: show_primary_cta
+  type: checkbox
+  advanced: true
+  default: true
+
+- label: "Show secondary cta"
+  id: show_secondary_cta
+  type: checkbox
+  advanced: true
+  default: true
+
   
 - label: "Title"
   id: title
   type: text
-  # html: true
-  # line_break: true
-  # nb_rows: 5
   default: "Les meilleurs cours en ligne pour vous."
   
 

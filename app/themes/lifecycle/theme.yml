@@ -53,7 +53,7 @@ style_settings:
 - label: "Background color"
   id: btn_secondary_background_color
   type: color
-  default: '#2e3463'
+  default: '#ffffff'
 - label: "Text color"
   id: btn_secondary_text_color
   type: color
@@ -73,7 +73,7 @@ style_settings:
 - label: "Text color"
   id: btn_tertiary_text_color
   type: color
-  default: '#2e3463'
+  default: '#ffffff'
 
 - label: "Background gradient"
   id: background_gradient_divider

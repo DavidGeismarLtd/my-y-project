@@ -24,7 +24,7 @@ settings:
 - label: "Gradient Start"
   id: gradient_start
   type: color
-  default: '#FFDFE1'
+  default: '#ffffff'
   advanced: true
 
 - label: "Gradient End"
@@ -50,6 +50,18 @@ settings:
   default: "#F40304" # Default to red
   advanced: true
 
+- label: 'With title'
+  id: with_title
+  type: checkbox
+  default: true
+  advanced: true
+
+- label: 'With Progress'
+  id: with_progress
+  type: checkbox
+  default: true
+  advanced: true
+
 blocks:
 - name: "featured_course"
   type: featured_course
@@ -69,14 +81,14 @@ blocks:
   - label: "Image"
     id: image
     type: image
-  - label: "Link"
-    id: link
+  - label: "Cta"
+    id: cta
     type: link
-    default: "#"
-  - label: "CTA text"
-    id: cta_text
-    type: text
-    default: "Learn more"
+    with_text: true
+    default:
+      text: "Découvrir"
+      href: "#"
+
 blocks_label: "Featured Courses"
 
 
