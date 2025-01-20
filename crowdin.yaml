@@ -1,0 +1,24 @@
+#
+# Your Crowdin credentials
+#
+"project_id": "3"
+"api_token": "2fd3a0e09d662668d1bfc32331acc20301ec53077b55cd305657a4ae6f5b67bbe2711d2b47bbb65d"
+"base_path": "."
+"base_url": "https://riseup.crowdin.com"
+
+#
+# Choose file structure in Crowdin
+# e.g. true or false
+#
+"preserve_hierarchy": true
+
+#
+# Files configuration
+#
+files: [
+    {
+        "source": "/config/locales/en.yml",
+        "translation": "/config/locales/%two_letters_code%.yml",
+        "update_option": "update_as_unapproved"
+    }
+]

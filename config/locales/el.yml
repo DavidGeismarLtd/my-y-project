@@ -1,0 +1,4283 @@
+el:
+  demos:
+    catalog:
+      title: Ο ολοκαίνουργιος κατάλογός σας είναι διαθέσιμος
+      subtitle: Δείτε τις κάρτες για να μάθετε περισσότερα σχετικά με τη χρήση του!
+  account_registration:
+    title: Ξεκινήστε τον συνδεδεμένο κατάλογο εκπαίδευσης σε λιγότερο από ένα λεπτό
+  build_account:
+    navigation:
+      previous: Προηγούμενα
+      next: Επόμενο
+      submit: Υποβολή
+    steps:
+      ready_to_start:
+        title: "Ας ξεκινήσουμε. Θα ρυθμίσουμε τον λογαριασμό σας σε μερικά βήματα. Έτοιμοι;"
+        subtitle: "Θα σας βοηθήσουμε να ρυθμίσετε την πλατφόρμα με βάση τις ανάγκες της επιχείρησής σας."
+      account_email:
+        title: "Email λογαριασμού"
+        subtitle: "Παρέχετε τη διεύθυνση του email σας."
+      subdomain_configuration:
+        title: "Διαμόρφωση υποτομέα"
+        subtitle: "Αυτός είναι ο υποτομέας στον οποίο θα εγκατασταθεί ο ιστότοπός σας. Για παράδειγμα: myshop.yunoo.io. Αργότερα θα μπορέσετε να αναπτύξετε τον ιστότοπό σας στο δικό σας όνομα τομέα."
+        site_url: "Ο κατάλογός σας θα είναι διαθέσιμος στο:"
+      language_selection:
+        title: "Επιλογή γλώσσας"
+        subtitle: "Επιλέξτε την κύρια γλώσσα του λογαριασμού σας."
+      currency_selection:
+        title: "Επιλογή νομίσματος"
+        subtitle: "Επιλέξτε το προεπιλεγμένο νόμισμα για συναλλαγές."
+      lms_type_selection:
+        title: "Επιλογή τύπου LMS"
+        subtitle: "Αυτό είναι το LMS που θέλετε να συνδέσετε με το Yunoo. Το LMS σας δεν είναι στη λίστα; <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Επικοινωνήστε μαζί μας για να το προσθέσουμε !</a>"
+      recaptcha:
+        title: "Recaptcha"
+        subtitle: "Επιβεβαιώστε ότι δεν είστε ρομπότ."
+  yunoo_lms:
+    navbar:
+      course_shop: Retour à la boutique
+      courses: Vos cours
+  paths:
+    paths:
+      index:
+        view_path: Έναρξη μαθήματος
+        title: "Όλα τα μαθήματα στα οποία έχετε πρόσβαση:"
+    show:
+      start_course: Έναρξη
+      table_of_content: Πίνακας περιεχομένων
+    show_step:
+      table_of_content: Πίνακας περιεχομένων
+      previous: "Προηγούμενα"
+      next: "Επόμενο"
+      finish: "Τέλος 🎉"
+      no_video: "Δεν υπάρχει διαθέσιμο βίντεο"
+    finish:
+      title: Ο κλάδος ολοκληρώθηκε
+      subtitle: Συγχαρητήρια, έχετε ολοκληρώσει τον κλάδο!
+      link: Βρείτε ένα νέο μάθημα
+  magic_forms:
+    domain: Ο λογαριασμός σας θα αναπτυχθεί στο
+  stripe:
+    connected_accounts:
+      registration_completed: Ο λογαριασμός σας στο Stripe δημιουργήθηκε με επιτυχία
+  register:
+    title: Ξεκινήστε τον συνδεδεμένο κατάλογο εκπαίδευσης σε λιγότερο από ένα λεπτό
+  multi_step_form:
+    navigation_buttons:
+      submit: Υποβολή
+      next: Επόμενο
+      previous: Προηγούμενα
+  flash:
+    invoices:
+      create:
+        success: "Το τιμολόγιό σας δημιουργείται"
+    quotes:
+      create:
+        success: Το αίτημα για προσφορά καταχωρήθηκε με επιτυχία, θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό για να σας κάνουμε μια πρόταση
+      accept:
+        success: Έχετε αποδεχθεί την προσφορά, θα λάβετε ένα τιμολόγιο που πρέπει να πληρωθεί για να ολοκληρωθεί η αγορά σας
+    registrations:
+      swap: "Έχετε αλλάξει επιτυχώς την εγγραφή σας"
+    forced_revocation_links:
+      update:
+        revocation_complete: Ευχαριστούμε, οι ανακλήσεις σας έχουν επεξεργαστεί με επιτυχία, δεν χρειάζεται να κάνετε τίποτα άλλο.
+        revocation_incomplete: Ευχαριστούμε, οι ανακλήσεις σας έχουν επεξεργαστεί με επιτυχία, αλλά έχετε ακόμα να κάνετε %{count} ανακλήσεις.
+        alert_empty: Δεν έχετε επιλέξει καμία εγγραφή για ανάκληση
+        alert_excess: Έχετε επιλέξει πάρα πολλές εγγραφές για ανάκληση
+  languages:
+    fr: 'Γαλλικά'
+    en: 'Αγγλικά'
+    de: 'Γερμανικά'
+    es: 'Ισπανικά'
+    it: 'Ιταλικά'
+    ru: 'Ρωσικά'
+    pt: 'Πορτογαλικά'
+    nl: 'Ολλανδικά'
+    pl: 'Πολωνικά'
+    ja: 'Ιαπωνικά'
+    ko: 'Κορεάτικα'
+    tr: 'Τουρκικά'
+    zh-CN: 'Κινέζικα (Απλοποιημένα)'
+    available_in: Διαθέσιμο σε
+    self_translated:
+      en: 'Αγγλικά'
+      fr: 'Γαλλικά'
+      es: 'Ισπανικά'
+      de: 'Γερμανικά'
+      it: 'Ιταλικά'
+      pl: 'Πολωνικά'
+      ru: 'Ρωσικός'
+      ja: 'Ιαπωνικά'
+      zh: 'Κινεζικά'
+      ar: 'Αραβικά'
+      pt: 'Πορτογαλικά'
+  learning_management_systems:
+    moodle: Moodle
+    three_sixty_learning: "360Learning"
+    rise_up: RiseUp
+    canvas_instructure: Canvas
+  direct_checkouts:
+    already_subscribed:
+      message: Έχετε ήδη εγγραφεί σε αυτό το μάθημα. Για να αποκτήσετε πρόσβαση, κάντε κλικ στο 'Πρόσβαση στο μάθημα'.
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Ο συνεργάτης αφαιρέθηκε με επιτυχία από την οργάνωσή σας
+      error: Παρουσιάστηκε σφάλμα, παρακαλούμε δοκιμάστε ξανά αργότερα ή επικοινωνήστε με τον διαχειριστή του συστήματος
+  collaborators_controller:
+    create:
+      success: 'Ο συνεργάτης δημιουργήθηκε με επιτυχία'
+      failure: 'Δεν ήταν δυνατή η αποθήκευση του συνεργάτη'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "Επεξεργαζόμαστε το αρχείο σας αυτή τη στιγμή, ανανεώστε τη σελίδα σας σε λίγο για να δείτε τους συνεργάτες"
+      error_message: "Προέκυψε σφάλμα κατά την εισαγωγή του αρχείου σας, παρακαλώ δοκιμάστε ξανά αργότερα : %{errors}"
+    create:
+      success_message: 'Σας ευχαριστούμε που δημιουργήσατε επαγγελματικό λογαριασμό. Τώρα μπορείτε να αγοράσετε κατάρτιση για τις ομάδες σας.'
+      error_message: 'Τα παρακάτω σφάλματα απέτρεψαν τη δημιουργία του λογαριασμού σας %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: Οι αναθέσεις σας έχουν σταλεί, ελέγξτε το email σας για τη σύνοψη.
+    register_collaborator_to_learning_items:
+      notice_message: Οι αναθέσεις σας έχουν σταλεί, ελέγξτε το email σας για τη σύνοψη.
+  import_collaborators_mailer:
+    errors:
+      subject: Des collaborateurs n'ont pas pu être créée
+      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      not_registered_header:
+        collaborator: Erreurs
+  register_collaborators_mailer:
+    subject: Ανασκόπηση της ανάθεσής σας
+    recap:
+      successfully_created: Οι παρακάτω υπάλληλοι έχουν καταχωρηθεί για εκπαίδευση
+      registered_header:
+        collaborator: Συνεργάτες
+        learning_item: Εκπαιδευτικά προγράμματα
+      not_created: Οι παρακάτω υπάλληλοι δεν μπορούσαν να καταχωρηθούν για εκπαίδευση
+      not_registered_header:
+        collaborator: Συνεργάτες
+        learning_item: Εκπαιδευτικά προγράμματα
+        error: Μήνυμα λάθους
+  recap:
+    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_registered_header:
+      collaborator: Συνεργάτες
+      learning_item: Formations
+      error: Message d'erreur
+  banner:
+    free_trial_ending: "Η δωρεάν δοκιμή σας λήγει σε <strong style='color: white'> %{remaining_free_trial_days} ημέρες</strong>. Παρακαλώ <a href='https://www.yunoo.io/en/request-a-demo'>επικοινωνήστε μαζί μας</a> για να συνεχίσετε να χρησιμοποιείτε το Yunoo."
+    contact_us: Αυτή είναι μια δοκιμαστική έκδοση, επικοινωνήστε μαζί μας για να αποκτήσετε τη δική σας πλατφόρμα στο contact@yunoo.io ή στο +33622247331
+    training_teams: Εκπαίδευση μιας ομάδας; Αυτός είναι ο τρόπος για να δημιουργήσετε έναν
+    organization_account: Εταιρικός λογαριασμός
+  checkout:
+    organizations:
+      add_budget: 'Αγορά εκπαιδευτικού προϋπολογισμού για αξία:'
+    errors:
+      cart_already_includes_item: Αυτό το προϊόν έχει ήδη προστεθεί στο καλάθι
+      full_session: "%{session details} δεν μπορούν πλέον να φιλοξενήσουν νέους συμμετέχοντες. Παρακαλώ επιλέξτε άλλη συνεδρία."
+      stripe:
+        api_error: 'Παρουσιάστηκε σφάλμα, παρακαλώ δοκιμάστε ξανά σε λίγο'
+        invalid_request: 'Παρουσιάστηκε σφάλμα, επικοινωνήστε με τον διαχειριστή του ιστότοπου : %{error}'
+        live_key_for_test_user_mismatch: Χρησιμοποιείτε έναν δοκιμαστικό χρήστη, αλλά αυτός ο λογαριασμός είναι πλέον ζωντανός.
+        cart_total_max_amount_exceeded: Οι αγορές σας δεν μπορούν να ξεπεράσουν τα €10.000
+  errors:
+    invalid_sessions_selection_mode: "Παρακαλώ επιλέξτε 'μη εφαρμόσιμο' για τη λειτουργία επιλογής συνεδριών"
+    missing_sessions_selection_mode: "Παρακαλώ επιλέξτε μια τιμή για τη λειτουργία επιλογής συνεδριών"
+    messages:
+      blank_in_locale: "δεν μπορεί να είναι κενό"
+      conflict_with_subscription_pricing: "Δεν μπορεί να ενεργοποιηθεί αν η 'επιτρέπεται η online πληρωμή' είναι ενεργοποιημένη"
+      conflict_with_registration_request: "Δεν μπορεί να ενεργοποιηθεί αν το 'επιτρέπεται το αίτημα εγγραφής μέσω φόρμας' είναι ενεργοποιημένο"
+      not_saved: Δεν μπορέσαμε να καταχωρήσουμε τον λογαριασμό σας
+  stripe_account_created:
+    success: Ο λογαριασμός σας στο Stripe συνδέθηκε επιτυχώς με το Yunoo !
+  embedded_videos:
+    wrong_format: 'Μη υποστηριζόμενη μορφή. Οι υποστηριζόμενοι πάροχοι είναι το Youtube ή το Vimeo'
+    youtube:
+      wrong_format: Λάθος μορφή, παρακαλώ ακολουθήστε %{embed_pattern} ή %{watch_pattern}
+    vimeo:
+      wrong_format: Λάθος μορφή, παρακαλώ ακολουθήστε %{embed_pattern} ή %{watch_pattern}
+  user:
+    delete:
+      cta: Διαγραφή του λογαριασμού σας
+      success: Ο λογαριασμός σας διαγράφηκε. Λυπούμαστε που φεύγετε
+  popup:
+    confirm: Είστε σίγουροι;
+  user_not_authorized: Δεν έχετε άδεια για πρόσβαση σε αυτόν τον πόρο
+  administrate:
+    syncs:
+      last_lms_sync_date: Τελευταίος συγχρονισμός LMS
+    field_hints:
+      product:
+        main_video: "Ένα βίντεο YouTube ή Vimeo που θα εμφανίζεται στην κορυφή της σελίδας προϊόντος - ανακτήστε το URL από το YouTube -> Κοινή χρήση -> Ενσωμάτωση (μόνο URL)."
+        sessions_selection_mode: "Η λειτουργία επιλογής συνεδριών καθορίζει αν θέλετε να επιτρέψετε στον πελάτη να επιλέξει τη συνεδρία στην οποία επιθυμεί να εγγραφεί."
+        rise_up_groups: "Οι ομάδες Riseup που σχετίζονται με αυτό το μάθημα - οι μαθητές θα προστεθούν αυτόματα σε αυτές τις ομάδες."
+        payment_mode: "Η λειτουργία πληρωμής για το προϊόν σας. Στη λειτουργία δοκιμής, αν χρησιμοποιείτε το Stripe, μπορείτε να χρησιμοποιήσετε μια δοκιμαστική κάρτα για αγορές - 4242424242424242."
+        stripe_payment_mode: "Η λειτουργία πληρωμής για το προϊόν σας. Στη λειτουργία δοκιμής, μπορείτε να χρησιμοποιήσετε μια δοκιμαστική κάρτα για αγορές - 4242424242424242."
+        display_price_kind: "Ο τύπος τιμής που εμφανίζεται στη σελίδα προϊόντος."
+        publication_status: "Οι γλώσσες στις οποίες θα δημοσιευτεί το προϊόν."
+        catalogs: "Οι κατάλογοι στους οποίους θα εμφανίζεται αυτό το προϊόν."
+      global_config:
+        timezone: "Ζώνη ώρας - Οι μαθητές σας θα δημιουργηθούν στο LMS με αυτήν τη ζώνη ώρας."
+        email_recipient: "Email ειδοποίησης παραλήπτη (δημιουργία λογαριασμού, αγορές κ.λπ.)."
+        backoffice_language: "Γλώσσα backoffice."
+        activate_authors_module: "Μια ειδική σελίδα για συγγραφείς θα δημιουργηθεί στον κατάλογο."
+        active_languages_filter: "Επιτρέπει το φιλτράρισμα κατάρτισης κατά γλώσσα."
+        active_skills_filter: "Επιτρέπει το φιλτράρισμα κατάρτισης κατά δεξιότητες."
+        active_checkout_types_filter: "Επιτρέπει το φιλτράρισμα κατάρτισης κατά οικονομικό μοντέλο."
+        active_fundings_filter: "Επιτρέπει το φιλτράρισμα κατάρτισης κατά χρηματοδότηση."
+        show_filters_on_homepage: "Επιτρέπει την εμφάνιση φίλτρων στην αρχική σελίδα."
+        enable_search: "Ενεργοποιεί την αναζήτηση στον κατάλογο."
+        enable_sign_ups: "Ενεργοποιεί τις εγγραφές στον ιστότοπο."
+        google_map_api_key: "Ενεργοποιεί την αυτόματη συμπλήρωση διεύθυνσης στις φόρμες σας (π.χ., για εγγραφή)."
+        maintenance_mode: "Επιτρέπει τη ρύθμιση του ιστότοπου σε λειτουργία συντήρησης."
+        revocation_notice_period_in_days: "Ο αριθμός ημερών πριν από την αυτόματη ανάκληση των αδειών. Από αυτό το σημείο, θα αποσταλούν ειδοποιήσεις στον διαχειριστή του οργανισμού για την επιλογή των μαθητών που θα ανακληθούν σε περίπτωση μείωσης του αριθμού των αδειών για μια συνδρομή B2B. Αν δεν γίνει κάποια επιλογή, κάποιοι μαθητές θα ανακληθούν αυτόματα."
+        subscription_grace_period_in_days: "Η περίοδος χάριτος πριν από την αυτόματη ανάκληση των αδειών. Παράδειγμα: αν η συνδρομή τελειώνει στις 12/10 και η περίοδος χάριτος είναι 7 ημέρες, οι άδειες θα ανακληθούν στις 12/17."
+    stats:
+      customer_count: Αριθμός λογαριασμών που δημιουργήθηκαν
+      total_turnover: Συνολικά έσοδα
+      ticket_todo_count: Αριθμός εισιτηρίων προς επεξεργασία
+      ticket_done_count: Αριθμός επεξεργασμένων εισιτηρίων
+      payment_transaction_count: Αριθμός συναλλαγών
+      registration_count: Αριθμός εγγραφών
+    rise_up:
+      collection_header:
+        actions: Ενέργειες
+      back_to_app: Επιστροφή στην τοποθεσία
+      search_results: Αποτελέσματα αναζήτησης
+      results_count: "%{resources_count} αποτελέσματα"
+      no_results: Κανένα αποτέλεσμα
+      responsive_tabs:
+        content: Περιεχόμενο
+        filter: Φίλτρα
+      header:
+        my_account: Ο λογαριασμός μου
+        dashboard: πίνακας επισκόπησης
+        security: Ασφάλεια
+      actions:
+        view_resource: Προβολή
+        new_resource: Δημιουργία %{resource}
+        edit_resource: Επεξεργασία πόρου %{resource}
+        show_resource: Λεπτομέρειες %{resource}
+    actions:
+      destroy: Διαγραφή
+      show_resource: Επιστροφή στο %{name}
+    navigation:
+      back_to_app: Επιστροφή στον κατάλογο
+  devise:
+    registrations:
+      alerts:
+        sign_ups_not_enabled: Οι εγγραφές δεν είναι εξουσιοδοτημένες αυτή τη στιγμή
+    collaborators_excluded: Οι λογαριασμοί συνεργατών δεν έχουν πρόσβαση στην πλατφόρμα αγορών, παρακαλώ πηγαίνετε στην εκπαιδευτική πλατφόρμα μας
+    registration:
+      terms_of_use: Όροι χρήσης
+      and: και της
+      accept_terms: Με την εγγραφή, αποδέχεστε τους
+    omniauth_callbacks:
+      user:
+        failure: "Δεν μπορέσαμε να σας πιστοποιήσουμε από το %{kind} γιατί \"%{reason}\"."
+        success: Συνδεθήκατε επιτυχώς
+    failure:
+      administrator:
+        already_authenticated_as_user: Έχετε ήδη συνδεθεί ως χρήστης, παρακαλώ αποσυνδεθείτε πρώτα
+        already_authenticated: Έχετε ήδη πιστοποιηθεί
+        not_found_in_database: Αυτός ο λογαριασμός δεν ταιριάζει με τα αρχεία μας
+        unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
+        unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας πριν συνεχίσετε.
+        locked: Έχετε εγγραφεί επιτυχώς. Ωστόσο, δεν μπορέσαμε να σας συνδεθούμε επειδή ο λογαριασμός σας είναι κλειδωμένος.
+        invalid: Μη έγκυρος %{authentication_keys} ή κωδικός πρόσβασης.
+        invalid_token: Λανθασμένο διακριτικό ταυτοποίησης.
+        timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
+        inactive: Έχετε εγγραφεί επιτυχώς. Ωστόσο, δεν μπορέσαμε να σας συνδεθούμε επειδή ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
+      user:
+        already_authenticated_as_admin: Έχετε ήδη συνδεθεί ως διαχειριστής, παρακαλώ αποσυνδεθείτε
+        already_authenticated: Έχετε ήδη συνδεθεί.
+        not_found_in_database: Μη έγκυρος %{authentication_keys} ή κωδικός πρόσβασης.
+    sessions:
+      user:
+        signed_out: Αποσυνδεθήκατε επιτυχώς.
+        signed_in: Συνδεθήκατε επιτυχώς.
+      administrator:
+        signed_in: Συνδεθήκατε επιτυχώς.
+        signed_out: Αποσυνδεθήκατε επιτυχώς.
+    passwords:
+      edit:
+        change_your_password: Παρακαλώ αλλάξτε τον κωδικό πρόσβασής σας
+        change_my_password: Παρακαλώ αλλάξτε τον κωδικό πρόσβασής σας
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - Οδηγίες επιβεβαίωσης"
+      invitation_instructions:
+        organization_owner:
+          subject: "Συγχαρητήρια για τη δημιουργία του επαγγελματικού σας λογαριασμού στο %{account_name}!"
+        account_owner:
+          subject: "Η συνδρομή σας στο Yunoo είναι πλέον ενεργή! Το %{account_name} αναπτύσσεται και λειτουργεί."
+        user:
+          subject: "Σας προσκαλούμε να συμμετάσχετε στο %{account_name} για να παρακολουθήσετε ένα μάθημα"
+        administrator:
+          subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
+  common:
+    rise_up/custom_header:
+      tab: Όνομα καρτέλας
+      embedded_url: Ενσωματωμένο URL
+      kind: Τύπος
+      rise_up_groups: Συνδεδεμένες ομάδες
+      rise_up_id: Κωδικός RiseUp
+      full_width: Πλήρες πλάτος
+      hide_breadcrumb: Απόκρυψη breadcrumb
+      open_in_new_window: Άνοιγμα σε νέο παράθυρο
+    custom_field_definition:
+      name: Όνομα
+      description: Περιγραφή
+      field_type: Τύπος
+      field_types:
+        text: Κείμενο
+        integer: Ακέραιος αριθμός
+        date: Ημερομηνία
+        boolean: Λογικό
+      required: Απαιτείται
+    custom_field_value:
+      value: Αξία
+      entity: Οντότητα
+      custom_field_definition: Ορισμός
+    collaborator:
+      email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
+      organization: Οργανισμός
+      user: Χρήστης
+      full_name: Πλήρες όνομα
+      avatar: Εικόνα προφίλ
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: 'Ατομικός'
+        company: 'Εταιρεία'
+      to_first_name: "Όνομα"
+      to_last_name: "Επώνυμο"
+      to_email: "Email"
+      to_phone: "Τηλέφωνο"
+      to_contact_first_name: "Όνομα επικοινωνίας"
+      to_contact_last_name: "Επίθετο επικοινωνίας"
+      to_contact_email: "Email επικοινωνίας"
+      to_contact_phone: "Τηλέφωνο επικοινωνίας"
+      to_company_name: "Όνομα εταιρείας"
+      to_tax_number: "Αριθμός φορολογικού μητρώου"
+      to_line_1: "Γραμμή διεύθυνσης 1"
+      to_line_2: "Γραμμή διεύθυνσης 2"
+      to_city: "Πόλη"
+      to_country: "Χώρα"
+      to_postal_code: "Ταχυδρομικός κωδικός"
+    quote:
+      purchase_order_number: Αριθμός παραγγελίας αγοράς
+      billable_kind: Είδος που μπορεί να χρεωθεί
+      billable_kinds:
+        individual: Ατομικός
+        company: Εταιρεία
+      to_tax_number: Αριθμός φορολογικού μητρώου
+      user: Πελάτης
+      pdf_record: PDF
+      number: Αριθμός
+      to_city: Πόλη
+      to_country: Χώρα
+      to_line_1: Γραμμή 1
+      to_line_2: Γραμμή 2
+      to_phone: Τηλέφωνο
+      to_postal_code: Ταχυδρομικός κωδικός
+      to_company_name: Όνομα εταιρείας
+      to_email: Email
+      to_first_name: Όνομα
+      to_last_name: Επώνυμο
+      to_contact_first_name: Όνομα επαφής
+      to_contact_last_name: Επίθετο επαφής
+      to_contact_email: Email επικοινωνίας
+      to_contact_phone: Τηλέφωνο επικοινωνίας
+      line_items: Στοιχεία γραμμής
+      pdf: PDF
+      city: Πόλη
+      country: Χώρα
+      line_1: Γραμμή 1
+      line_2: Γραμμή 2
+      phone: Τηλέφωνο
+      postal_code: Ταχυδρομικός κωδικός
+      company_name: Όνομα εταιρείας
+      email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
+      phone_number: Αριθμός τηλεφώνου
+      stripe_quote: Προσφορά Stripe
+      invoice: Τιμολόγιο
+      statuses:
+        open: Ανοιχτό
+        accepted: Έγινε αποδεκτό
+        canceled: Ακυρώθηκε
+    line_item:
+      product_id: Προϊόν
+      quantity: Ποσότητα
+    registration_request:
+      billable_kind: Τύπος χρέωσης
+      billable_kinds:
+        individual: Ατομικός
+        company: Εταιρεία
+      to_tax_number: Αριθμός φορολογικού μητρώου
+      user: χρήστης
+      pdf_record: PDF
+      number: Αριθμός
+      to_city: Πόλη
+      to_country: Χώρα
+      to_line_1: Γραμμή 1
+      to_line_2: Γραμμή 2
+      to_phone: Τηλέφωνο
+      to_postal_code: Ταχυδρομικός κωδικός
+      to_company_name: Όνομα εταιρείας
+      to_email: Email
+      to_first_name: Όνομα
+      to_last_name: Επώνυμο
+      to_contact_first_name: Όνομα επικοινωνίας
+      to_contact_last_name: Επώνυμο επαφής
+      to_contact_email: Email επικοινωνίας
+      to_contact_phone: Τηλέφωνο επαφής
+      line_items: Είδη γραμμής
+      pdf: PDF
+      city: Πόλη
+      country: Χώρα
+      line_1: Γραμμή 1
+      line_2: Γραμμή 2
+      phone: Τηλέφωνο
+      postal_code: Ταχυδρομικός κωδικός
+      company_name: Όνομα εταιρείας
+      email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
+      phone_number: Αριθμός τηλεφώνου
+      created_at: Δημιουργήθηκε στις
+      status: Κατάσταση
+      data: Δεδομένα
+      organization: Οργανισμός
+      statuses:
+        pending: Εκκρεμεί
+        accepted: Έγινε αποδεκτό
+        rejected: Απορρίφθηκε
+    organization_form:
+      password: Κωδικός πρόσβασης
+      name: Όνομα του οργανισμού
+      learners_count: Αριθμός μαθητών
+      organization_owner_last_name: Επώνυμο διαχειριστή
+      organization_owner_first_name: Όνομα διευθυντή
+      first_name: Όνομα διαχειριστή
+      last_name: Επώνυμο διευθυντή
+      organization_owner_email: Email διαχειριστή
+      email: Email διαχειριστή
+      organization: Οργανισμός
+      organization_owner: Propriétaire du compte
+    organization:
+      general_informations: Γενικές πληροφορίες
+      Configuration: Ρυθμίσεις
+      lms_configuration: Ρυθμίσεις LMS
+      consumption: Κατανάλωση
+      financials: Οικονομικά
+      stripe_configuration: Ρυθμίσεις Stripe
+      billing_details: Στοιχεία χρέωσης
+      catalog_and_collaborators: Κατάλογος και Συνεργάτες
+      three_sixty_learning_groups: Συσχετιζόμενες ομάδες
+      rise_up_groups: Συσχετιζόμενες ομάδες
+      three_sixty_learning_group_items: Συσχετιζόμενες ομάδες
+      rise_up_group_items: Συσχετιζόμενες ομάδες
+      collaborators_count: Αριθμός συνεργατών
+      management_modes:
+        budget: Προϋπολογισμός
+        buy: Πώληση
+      management_mode: Λειτουργία διαχείρισης
+      valid_credits: Έγκυρες μονάδες
+      used_credits: Καταναλωμένες μονάδες
+      valid_grouped_organization_credits: Έγκυρες μονάδες (σύνολο)
+      used_grouped_organization_credits: Καταναλωμένες μονάδες (σύνολο)
+      create_collaborator_on_lms_from_import: Δημιουργία συνεργάτη στο LMS κατά την εισαγωγή (ή δημιουργία)
+      name: Όνομα του οργανισμού
+      learners_count: Αριθμός μαθητών
+      last_name: Επώνυμο διαχειριστή
+      first_name: Όνομα διαχειριστή
+      email: Manager email
+      allow_buy_budget: Ενεργοποίηση λειτουργίας προϋπολογισμού
+      enable_collaborator_upload: Ενεργοποίηση φόρτωσης συνεργατών
+      organization_owner: Διαχειριστής οργανισμού
+    organization_credit:
+      swappable: Ανταλλάξιμο
+      organization: Οργανισμός
+      Product: Προϊόν
+      registration: Εγγραφή
+      quantity: Ποσότητα
+      kind: Τύπος
+      kinds:
+        universal: Καθολικό
+        product: Προϊόν
+      statuses:
+        open: Ανοιχτό
+        used: Χρησιμοποιημένο
+        canceled: Ακυρώθηκε
+    grouped_organization_credit:
+      universal: Καθολικός
+      product: Προϊόν
+      organization_credits_count: Αριθμός μονάδων
+    app_style:
+      logos: Λογότυπα
+      colors: Χρώματα
+      font: Γραμματοσειρά
+      app_logo_footer: Λογότυπο επιτραπέζιου υπολογιστή (υποσέλιδο)
+      app_logo: Λογότυπο επιτραπέζιου υπολογιστή (κεφαλίδα)
+      logo_1x1: Λογότυπο κινητού
+      tag_background_color: Χρώμα φόντου ετικετών (ετικέτα προσεχώς)
+      tag_text_color: Χρώμα κειμένου ετικετών (ετικέτα προσεχώς)
+      base_text_color: Βασικό χρώμα κειμένου
+      text_color_on_gradient: Χρώμα κειμένου σε φόντο κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
+      btn_primary_background_color: Χρώμα φόντου κύριων κουμπιών (Μάθετε περισσότερα, Αγορά τώρα)
+      btn_primary_text_color: Χρώμα κειμένου κύριων κουμπιών (Μάθετε περισσότερα, Αγορά τώρα)
+      btn_secondary_background_color: Χρώμα φόντου δευτερευόντων κουμπιών (Προσθήκη στο καλάθι)
+      btn_secondary_text_color: Χρώμα κειμένου δευτερευόντων κουμπιών (Προσθήκη στο καλάθι)
+      btn_tertiary_background_color: Χρώμα φόντου τριτεύοντων κουμπιών (Πρόσβαση στο καλάθι)
+      btn_tertiary_text_color: Χρώμα κειμένου δευτερεύοντα κουμπιά (Πρόσβαση στο καλάθι)
+      background_gradient_start: Χρώμα εκκίνησης κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
+      background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
+      font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
+      font_href: Σύνδεσμος τυπογραφίας
+    global_config:
+      root_redirect_url: URL racine de redirection
+      options: "Επιλογές"
+      billing_details: "Στοιχεία χρέωσης"
+      support: "Υποστήριξη"
+      social_logins: "Κοινωνικές συνδέσεις"
+      stripe_integration: "Ενσωμάτωση Stripe"
+      payment_integration: Ενσωμάτωση πληρωμών
+      website_tracking: "Παρακολούθηση ιστοσελίδας"
+      bank_account_details: "Στοιχεία τραπεζικού λογαριασμού"
+      design_settings: "Ρυθμίσεις σχεδίασης"
+      subscription_config: "Ρυθμίσεις συνδρομής"
+      admin_primary_color: Κύριο χρώμα διαχείρισης
+      google_map_api_key: Google map api key
+      billing_details_company_name: Όνομα εταιρείας
+      billing_details_company_number: Αριθμός εταιρείας
+      billing_details_line_1: Γραμμή διεύθυνσης 1
+      billing_details_line_2: Γραμμή διεύθυνσης 2
+      billing_details_city: Πόλη
+      billing_details_zip_code: Ταχυδρομικός κωδικός
+      billing_details_country: Χώρα
+      billing_details_email: Email
+      billing_details_tax_number: Αριθμός φορολογικού μητρώου
+      billing_details_invoice_prefix: Πρόθεμα τιμολογίου
+      billing_details_send_invoice_after_checkout: Αποστολή τιμολογίου αυτόματα
+      billing_details_current_increment: Αριθμός εκκίνησης τιμολογίου
+      enable_sign_ups: Εμφάνιση επαγγελματικού banner
+      default_currency_code: Προκαθορισμένο νόμισμα
+      default_language_code: Langue par défaut
+      present_alternate_currencies_codes: Εναλλακτικά νομίσματα
+      present_alternate_languages_codes: Εναλλακτικές γλώσσες
+      activate_authors_module: Ενεργοποίηση ενότητας συγγραφέων
+      enable_search: Ενεργοποίηση αναζήτησης
+      enable_contact_page: Ενεργοποίηση σελίδας επαφής
+      show_filters_on_homepage: Εμφάνιση φίλτρων στην αρχική σελίδα
+      support_email: Email υποστήριξης
+      support_phone_number: Τηλέφωνο υποστήριξης
+      email_recipient: Email παραλήπτη για ειδοποιήσεις
+      active_fundings_filter: Ορατά φίλτρα χρηματοδότησης
+      active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
+      active_languages_filter: Ορατά φίλτρα γλώσσας
+      active_skills_filter: Ορατά φίλτρα δεξιοτήτων
+      google_tag_manager_container_id: GTM container id
+      send_customer_confirmation_email: Αποστολή email επιβεβαίωσης πελάτη
+      maintenance_message: Μήνυμα συντήρησης
+      maintenance_mode: Λειτουργία συντήρησης
+      backoffice_language: Γλώσσα διαχείρισης
+      default_locale: Προεπιλεγμένη γλώσσα
+      program_index_seo_title: SEO Τίτλος σελίδας καταλόγου (index)
+      program_index_meta_description: Μετα περιγραφή σελίδας καταλόγου (ευρετήριο)
+      program_index_og_title: OG τίτλος σελίδας καταλόγου (ευρετήριο)
+      program_index_og_description: OG περιγραφή σελίδας καταλόγου (ευρετήριο)
+      account_name: Όνομα λογαριασμού
+      account_subdomain: Υποτομέας λογαριασμού
+      account_owner: Κάτοχος λογαριασμού
+      locale: Γλώσσα
+      moodle_lms_base_url: Βασική διεύθυνση URL του Moodle LMS
+      three_sixty_learning_base_url: Βασική διεύθυνση URL του 360Learning LMS
+      three_sixty_learning_api_key: Api key 360Learning
+      three_sixty_learning_company_id: Organisation Id 360Learning
+      three_sixty_learning_sso_secret: Μυστικό SSO
+      revocation_notice_period_in_days: Περίοδος ειδοποίησης ανάκλησης σε ημέρες
+      subscription_grace_period_in_days: Περίοδος χάριτος συνδρομής σε ημέρες
+    invoice:
+      purchase_order_number: Αριθμός παραγγελίας αγοράς
+      billable_kind:
+        individual: Ατομικό
+        company: Εταιρεία
+      to_tax_number: Αριθμός φορολογικού μητρώου
+      user: Πελάτης
+      pdf_record: PDF
+      number: Αριθμός
+      to_city: Πόλη
+      to_country: Χώρα
+      to_line_1: Γραμμή 1
+      to_line_2: Γραμμή 2
+      to_phone: Τηλέφωνο
+      to_postal_code: Ταχυδρομικός κωδικός
+      to_company_name: Όνομα εταιρείας
+      to_email: Email
+      to_first_name: Όνομα
+      to_last_name: Επώνυμο
+      to_contact_first_name: Όνομα επαφής
+      to_contact_last_name: Επώνυμο επαφής
+      to_contact_email: E-mail επικοινωνίας
+      to_contact_phone: Τηλέφωνο επαφής
+      line_items: Στοιχεία γραμμής
+      pdf: PDF
+      statuses:
+        open: Ανοιχτό
+        accepted: Έγινε αποδεκτό
+        canceled: Ακυρώθηκε
+        draft: Πρόχειρο
+        paid: Πληρώθηκε
+    billing_detail:
+      next_invoice_number: Επόμενος αριθμός τιμολογίου
+      invoice_prefix: Πρόθεμα ονόματος τιμολογίου
+      current_increment: Αρχικός αριθμός τιμολογίου
+      email: Email
+      send_invoice_after_checkout: Αποστολή τιμολογίου αυτόματα
+      company_name: Όνομα εταιρείας
+      line_1: Γραμμή διεύθυνσης 1
+      line_2: Γραμμή διεύθυνσης 2
+      city: Πόλη
+      country: Χώρα
+      postal_code: Ταχυδρομικός κωδικός
+    argument:
+      description: Περιγραφή
+      icon: Εικονίδιο
+    catalog:
+      slug: URL
+      name: Αναγνωριστικό
+      title: Τίτλος
+      description: Περιγραφή
+      subtitle: Υπότιτλος
+      products: Προϊόντα
+      is_default: Προεπιλογή
+      catalogs_products: Προϊόντα
+    catalogs_product:
+      catalog: Κατάλογος
+      product: Προϊόν
+    training_budget_transaction:
+      total_cents: Ποσό (σε μονάδες)
+      total: Ποσό (σε μονάδες)
+      organization: Οργανισμός
+    ticket:
+      customer: Πελάτης
+      kind: Τύπος αιτήματος
+      product: Προϊόν
+      kinds:
+        cpf_request: Αίτημα CPF
+        generic_request: Γενικό αίτημα
+        training_request: Αίτηση κατάρτισης
+      contact_kind: Είδος επικοινωνίας
+      contact_level: Επίπεδο επαφής
+      sent_at: Εστάλη στις
+      status: Κατάσταση
+      email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
+      message: Μήνυμα
+      company_name: Όνομα εταιρείας
+      phone: Τηλέφωνο
+      phone_number: Τηλέφωνο
+      user: Πελάτης
+      program: Πρόγραμμα
+      learners_count: Πόσα άτομα θέλετε να εκπαιδεύσετε;
+      themes_of_interest: Θέματα ενδιαφέροντος
+      statuses:
+        to_do: Προς εκτέλεση
+        doing: Σε εξέλιξη
+        done: Ολοκληρώθηκε
+      learners_counts:
+        one: '1'
+        two_to_ten: Μεταξύ 2 και 10
+        eleven_to_one_hundred: Μεταξύ 11 και 100
+        more_than_one_hundred: Περισσότερο από 100 προβολή
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Τρέχων υπάλληλος
+        job_seeker: Αναζητητής εργασίας
+        company: Εταιρεία
+        student: Μαθητής
+    session:
+      fully_booked: Πλήρης κράτηση
+      program: Πρόγραμμα
+      hasUserLimit: Έχει όριο χρηστών
+      userLimit: Όριο χρηστών
+      start_date: Ημερομηνία έναρξης
+      end_date: Ημερομηνία λήξης
+      argument_ids: Επιχειρήματα
+    skill:
+      slug: Αναγνωριστικό
+      order: Σειρά
+      yunoo_name: Όνομα Yunoo
+    frequently_asked_question:
+      yunoo_title: Ερώτηση
+      content: Απάντηση
+    yunoo/path:
+      identifer: Αναγνωριστικό
+      name: τίτλος
+      description: Περιγραφή
+      image_cover: Εικόνα εξωφύλλου
+      courses: Ενότητες
+    yunoo/course:
+      identifier: Αναγνωριστικό
+      yunoo_title: Τίτλος
+      description: Περιγραφή
+      embeddable_url: Embedded resource url
+    three_sixty_learning/course:
+      duration_in_minutes: Διάρκεια σε λεπτά
+      preview_video_url: Προεπισκόπηση βίντεο
+      description: Περιγραφή
+      yunoo_title: Τίτλος
+    three_sixty_learning/path_session:
+      lms_name: Τίτλος LMS
+      end_date: Ημερομηνία λήξης
+      details: Λεπτομέρειες
+      lms_id: LMS Id
+    three_sixty_learning/group:
+      name: Τίτλος LMS
+      lms_id: LMS id
+    three_sixty_learning/path:
+      lms_name: Τίτλος LMS
+      author: Συγγραφέας
+      steps: βήματα
+    three_sixty_learning/step:
+      yunoo_title: Τίτλος Yunoo
+      lms_id: LMS Id
+    three_sixty_learning/program:
+      group_items: Συσχετιζόμενες ομάδες
+      best_seller_tag: Ετικέτα best seller
+      short_description: Σύντομη περιγραφή (μέγιστο 120 χαρακτήρες)
+      recommended_programs: Προτεινόμενα προγράμματα
+      og_title: OG τίτλος
+      og_description: OG Περιγραφή
+      meta_description: Μετα Περιγραφή
+      languages: Γλώσσες
+      programs_skills: Δεξιότητες
+      future_sessions: Μελλοντικές συνεδρίες
+      default_lms_image: Προεπιλεγμένη εικόνα από LMS
+      lms_name: Τίτλος LMS
+      courses_programs: Εκπαιδευτικά προγράμματα
+      image_cover: Εξώφυλλο εικόνας
+      upcoming_date: Προσεχής ημερομηνία
+      argument_ids: Επιχειρήματα
+      publication_status: Κατάσταση
+      author: Συγγραφέας
+      category: Κατηγορία
+      goals: Στόχοι
+      yunoo_title: Τίτλος Yunoo
+      headline: Κεφαλίδα
+      description: Περιγραφή
+      created_at: Δημιουργήθηκε στις
+      updated_at: Ενημερώθηκε στις
+      author_id: Συγγραφέας
+      no_available_open_session: Δεν υπάρχουν συνεδρίες που να ταιριάζουν με τη λειτουργία που επιλέξατε
+      open_for_registrations_session_presenter: Οι πελάτες θα προστεθούν στην ακόλουθη συνεδρία
+      session_subscription_modes:
+        unique: Μοναδικό
+        selectable: Επιλέξιμο
+    shop:
+      currency: Νόμισμα
+      locale: Γλώσσα
+      current_month_revenue: Έσοδα τρέχοντος μηνός
+      total_revenue: Συνολικά Έσοδα
+      total_application_fee_amount: Χρέωση Εφαρμογής
+    administrator:
+      email: Email
+      password: Κωδικός πρόσβασης
+      email_recipient: Λήπτης ειδοποιήσεων ηλεκτρονικού ταχυδρομείου
+      password_confirmation: Επιβεβαίωση Κωδικού Πρόσβασης
+      accepted_legal_notice_at: Νομική ειδοποίηση
+      first_name: Όνομα
+      last_name: Επώνυμο
+    user:
+      types:
+        collaborator: Συνεργάτης
+        administrator: Διαχειριστής
+        manager: Υπεύθυνος
+        account_owner: Κάτοχος Λογαριασμού
+      created_at: Δημιουργήθηκε στις
+      payment_transactions: Αγορές
+      registrations: Εγγραφές
+      email: email
+      password: κωδικός πρόσβασης
+      password_confirmation: Επιβεβαίωση Κωδικού Πρόσβασης
+      accepted_legal_notice_at: Νομική ειδοποίηση
+      first_name: Όνομα
+      last_name: Επώνυμο
+      custom_field_values: Τιμές προσαρμοσμένων πεδίων
+    payment_transaction:
+      invoice: Τιμολόγιο
+      stripe_charge_ids: Ταυτότητες χρεώσεων Stripe
+      discount_coupons: Κουπόνια Έκπτωσης
+      lms_learning_item_names: Καταρτίσεις (Τίτλος LMS)
+      user: Πελάτης
+      registrations: Εγγραφές
+      total_amount_with_tax: Συνολική Τιμή
+      total_amount_without_tax: Σύνολο χωρίς φόρους
+      total_amount_tax: Ποσό Φόρου
+      total_amount_discount: Συνολική Έκπτωση
+      created_at: Ημερομηνία
+      total_with_tax: Σύνολο με φόρο
+      total_without_tax: Σύνολο χωρίς φόρο
+      total_tax: Συνολικός φόρος
+      total_discount: Συνολική Έκπτωση
+    registration:
+      learning_item: Εκπαιδευτικό πρόγραμμα
+      user_id: μαθητής
+      user: μαθητής
+      session_id: Συνεδρία
+      created_at: Ημερομηνία
+    faq_item:
+      answer: Απάντηση
+      question: Ερώτηση
+      position: Θέση
+    course:
+      duration_in_minutes: Διάρκεια σε λεπτά
+      preview_video_url: Προεπισκόπηση βίντεο
+      description: Περιγραφή
+      yunoo_title: Τίτλος
+    courses_program:
+      visible: Εμφάνιση
+      program_id: Πρόγραμμα
+      course_id: Κατάρτιση
+      yunoo_title: Τίτλος Yunoo
+      preview_video_url: Προεπισκόπηση βίντεο (URL ενσωματωμένο youtube)
+    testimonial:
+      ranking_percentage: Ποσοστό ικανοποίησης (%)
+      identifier: Αναγνωριστικό
+      content: Περιεχόμενα
+      image: Εικόνα
+      learner_title: Τίτλος μαθητή
+      name: Όνομα
+      learner_full_name: Πλήρες όνομα
+    category:
+      identifier: Αναγνωριστικό
+      slug: Αναγνωριστικό
+      name: Τίτλος
+      description: Περιγραφή
+      image: "Εικόνα (Συνιστώμενες διαστάσεις : 1185 x 396)"
+    learning_items_skill:
+      skill: Όνομα
+    subscription:
+      canceled_at: Ακυρώθηκε στις
+      current_period_end: Τέλος τρέχουσας περιόδου
+      current_period_start: Έναρξη τρέχουσας περιόδου
+      cancel_at: Ακυρώστε στις
+      status: Κατάσταση
+      user: Αγοραστής
+      registrations: Εγγραφές
+      access_histories: Ιστορικό προσβάσεων
+      start_date: Ημερομηνία έναρξης
+    manager:
+      email: Email
+      access_control_list: Άδειες
+    product:
+      general_informations: Γενικές Πληροφορίες
+      seo_configuration: Διαμόρφωση SEO
+      marketing: Μάρκετινγκ
+      learning_configuration: Διαμόρφωση Μάθησης
+      funding_configuration: Διαθέσιμες χρηματοδοτήσεις
+      registration_configuration: Διαμόρφωση Εγγραφών
+      pricing_configuration: Διαμόρφωση Τιμολόγησης
+      publication_configuration: Διαμόρφωση Δημοσίευσης
+      stripe_integration: Ενσωμάτωση Stripe
+      invoice_request: Επιτρέψτε την αίτηση τιμολογίου
+      show_price_details: Εμφάνιση λεπτομερειών τιμής
+      allow_online_payment: Επιτρέψτε την ηλεκτρονική πληρωμή
+      allow_registration_request: Επιτρέψτε το αίτημα εγγραφής μέσω της φόρμας
+      quote_request: Επιτρέψτε την αίτηση προσφοράς
+      redirect_to_contact_form_for_registration: Ανακατεύθυνση στη φόρμα επικοινωνίας για εγγραφή
+      price_cents_currencies: Τιμή σε εναλλακτικά νομίσματα
+      price_tiers: Επίπεδα τιμής
+      price_tiers_attributes:
+        currency: Νόμισμα
+        min: Ελάχιστο
+        max: Μέγιστο
+        price_without_tax_cents: Τιμή χωρίς φόρο
+        price_with_tax_cents: Τιμή με φόρο
+      fundings:
+        cpf: CPF
+      seo_title: Τίτλος SEO
+      og_title: Τίτλος OG
+      arguments: Σημεία Πώλησης
+      meta_description: Περιγραφή Μετα
+      og_description: Περιγραφή OG
+      frequently_asked_questions: Συχνά Ερωτήματα
+      rise_up_groups: Συνδεδεμένες ομάδες LMS
+      three_sixty_learning_groups: Συνδεδεμένες ομάδες LMS
+      three_sixty_learning_sessions: Επιλέξιμες συνεδρίες (εάν επιλέξατε την προσαρμοσμένη λειτουργία στο προηγούμενο βήμα)
+      three_sixty_learning_path_sessions: Επιλέξιμες συνεδρίες διαδρομής (εάν επιλέξατε την προσαρμοσμένη λειτουργία στο προηγούμενο βήμα)
+      group_items: Συνδεδεμένες ομάδες
+      yunoo_title: Τίτλος Yunoo
+      display_image: Εμφάνιση Εικόνας
+      argument_ids: Σημεία Πώλησης
+      author: διευκολυντής
+      publication_status: Δημοσιεύτηκε στο
+      categories: Κατηγορίες
+      author_id: Συγγραφέας
+      skills: Δεξιότητες
+      image_cover: Προεπιλεγμένο εξώφυλλο εικόνας
+      image_cover_2x1: "Εξώφυλλο εικόνας (2x1)  (Συνιστώμενες διαστάσεις: 1920 x 960)"
+      image_cover_3x1: "Εξώφυλλο εικόνας (3x1)  (Συνιστώμενες διαστάσεις: 3057 x 1019)"
+      image_cover_5x2: "Εξώφυλλο εικόνας (5x2) (Συνιστώμενες διαστάσεις: 1821 x 728)"
+      duration_in_minutes: Διάρκεια (λεπτά)
+      groups: Συνδεδεμένες ομάδες
+      products_sessions: Επιλέξιμες Σελλίες (εάν επιλέξετε προσαρμοσμένη λειτουργία)
+      path_sessions: Διαθέσιμες συνεδρίες διαδρομής (εάν επιλέξατε προσαρμοσμένη λειτουργία)
+      sessions_selection_modes:
+        not_applicable: 'Μη εφαρμόσιμο'
+        automatic_earliest_start_date_with_future_end_date: Αυτόματη επιλογή (προγενέστερη ημερομηνία έναρξης - περασμένη ή μελλοντική - και μελλοντική ημερομηνία έναρξης)
+        automatic_next_earliest_future_start_date: Αυτόματη επιλογή (προγενέστερη μελλοντική ημερομηνία έναρξης)
+        display_sessions_with_future_end_date: Εμφάνιση συνεδριών με μελλοντική ημερομηνία λήξης
+        display_sessions_with_future_start_date: Εμφάνιση συνεδριών με μελλοντική ημερομηνία έναρξης
+        custom: Εμφάνιση προσαρμοσμένης συνεδρίας (επιλέξτε από τον επιλογέα συνεδριών)
+      sessions: Διαθέσιμες συνεδρίες για επιλογή (από προεπιλογή - εάν αφεθεί κενό - επιλέγονται όλες οι μελλοντικές συνεδρίες από το επιλεγμένο πρόγραμμα)
+      sessions_selection_mode: Λειτουργία εμφάνισης συνεδριών
+      funding: Τύπος χρηματοδότησης
+      cpf_training_url: Ηλεκτρονική διεύθυνση εκπαίδευσης CPF
+      stripe_product_name: Όνομα προϊόντος Stripe
+      stripe_product_description: Περιγραφή προϊόντος Stripe
+      short_description: Σύντομη Περιγραφή
+      goals: Στόχοι Μάθησης
+      languages: Διαθέσιμες γλώσσες
+      testimonials: Μαρτυρίες
+      ranking_percentage: Ποσοστό ικανοποίησης (%)
+      learning_item: Σχετικό αντικείμενο Lms
+      display_price_kind: Εμφάνιση τιμής
+      display_price_kinds:
+        price_with_tax: Τιμή με φόρο
+        price_without_tax: Τιμή χωρίς φόρο
+      course_program_pdf: Εκπαιδευτικό πρόγραμμα (PDF)
+      prerequisites: Προαπαιτούμενα
+      main_video: Κύριο βίντεο (youtube ή vimeo)
+      price_cents: Τιμή περιλαμβανομένου φόρου (σε λεπτά)
+      default_price_without_tax_cents: Τιμή χωρίς φόρο - σε προεπιλεγμένο νόμισμα
+      default_price_with_tax_cents: Τιμή με φόρο - σε προεπιλεγμένο νόμισμα
+      default_price_with_tax: Τιμή με φόρο - σε προεπιλεγμένο νόμισμα
+      default_price_without_tax: Τιμή χωρίς φόρο - σε προεπιλεγμένο νόμισμα
+      price_currency: Νόμισμα
+      price_in_euros: Τιμή
+      headline: Επικεφαλίδα
+      order: Σειρά
+      price_recurring_interval: Διαστήματα χρέωσης
+      price_recurring_intervals:
+        day: Ημερήσια
+        week: Εβδομαδιαία
+        month: Μηνιαία
+        year: Ετήσια
+      acquisition_mode: Λειτουργία ελέγχου
+      payment_mode: Τρόπος πληρωμής
+      payment_modes:
+        live: Ζωντανά
+        test: Τεστ
+      acquisition_modes:
+        no_payment: Χωρίς πληρωμή
+        free: Δωρεάν
+        payment: Εφάπαξ πληρωμή
+        subscription: Συνδρομή
+        training_request: Αίτηση κατάρτισης
+        tiered: Κλιμακωτή
+        tiered_with_subscription: Κλιμακωτή με συνδρομή
+      publication_statuses:
+        published: Δημοσιεύθηκε
+        draft: Πρόχειρο
+        upcoming: Επερχόμενα
+    author:
+      avatar: Άβαταρ
+      first_name: Όνομα
+      last_name: Επώνυμο
+      headline: Επικεφαλίδα
+    group_item:
+      present_group_name: Όνομα ομάδας
+      item: Αντικείμενο (Προϊόν/Οργανισμός...)
+  helpers:
+    label:
+      rise_up/custom_header:
+        tab: Όνομα καρτέλας
+        embedded_url: Ενσωματωμένο URL
+        kind: Είδος
+        rise_up_groups: Συσχετισμένες ομάδες
+        rise_up_id: RiseUp Id
+        full_width: Πλήρες πλάτος
+        hide_breadcrumb: Απόκρυψη breadcrumb
+        open_in_new_window: Άνοιγμα σε νέο παράθυρο
+      custom_field_definition:
+        name: Όνομα
+        description: Περιγραφή
+        field_type: Τύπος
+        field_types:
+          text: Κείμενο
+          integer: Ακέραιος
+          date: Ημερομηνία
+          boolean: Boolean
+        required: Απαιτείται
+      custom_field_value:
+        value: Αξία
+        entity: Οντότητα
+        custom_field_definition: Ορισμός
+      collaborator:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        organization: Οργανισμός
+        user: Χρήστης
+        full_name: Πλήρες όνομα
+        avatar: Εικόνα προφίλ
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: Ατομικό
+          company: Εταιρεία
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_email: Email
+        to_phone: Τηλέφωνο
+        to_contact_first_name: Όνομα επαφής
+        to_contact_last_name: Επώνυμο επαφής
+        to_contact_email: E-mail επικοινωνίας
+        to_contact_phone: Τηλέφωνο επικοινωνίας
+        to_company_name: Όνομα εταιρείας
+        to_tax_number: Αριθμός φόρου
+        to_line_1: Γραμμή διεύθυνσης 1
+        to_line_2: Γραμμή διεύθυνσης 2
+        to_city: Πόλη
+        to_country: Χώρα
+        to_postal_code: Ταχυδρομικός κωδικός
+      quote:
+        purchase_order_number: Αριθμός παραγγελίας αγοράς
+        billable_kind: Τιμολογήσιμο είδος
+        billable_kinds:
+          individual: Ατομικό
+          company: Εταιρεία
+        to_tax_number: Αριθμός φόρου
+        user: Πελάτης
+        pdf_record: PDF
+        number: Αριθμός
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Γραμμή 1
+        to_line_2: Γραμμή 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Όνομα επαφής
+        to_contact_last_name: Επώνυμο επαφής
+        to_contact_email: E-mail επικοινωνίας
+        to_contact_phone: Τηλέφωνο επικοινωνίας
+        line_items: Στοιχεία γραμμής
+        pdf: PDF
+        city: Πόλη
+        country: Χώρα
+        line_1: Γραμμή 1
+        line_2: Γραμμή 2
+        phone: Τηλέφωνο
+        postal_code: Ταχυδρομικός κωδικός
+        company_name: Όνομα εταιρείας
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        phone_number: Αριθμός τηλεφώνου
+        stripe_quote: Προσφορά Stripe
+        invoice: Τιμολόγιο
+        statuses:
+          open: Ανοιχτό
+          accepted: Έγινε αποδεκτό
+          canceled: Ακυρώθηκε
+      line_item:
+        product_id: Προϊόν
+        quantity: Ποσότητα
+      registration_request:
+        billable_kind: Τιμολογήσιμο είδος
+        billable_kinds:
+          individual: Ατομικό
+          company: Εταιρεία
+        to_tax_number: Αριθμός φόρου
+        user: χρήστης
+        pdf_record: PDF
+        number: Αριθμός
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Γραμμή 1
+        to_line_2: Γραμμή 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Όνομα επαφής
+        to_contact_last_name: Επώνυμο επαφής
+        to_contact_email: E-mail επικοινωνίας
+        to_contact_phone: Τηλέφωνο επικοινωνίας
+        line_items: Στοιχεία γραμμής
+        pdf: PDF
+        city: Πόλη
+        country: Χώρα
+        line_1: Γραμμή 1
+        line_2: Γραμμή 2
+        phone: Τηλέφωνο
+        postal_code: Ταχυδρομικός κωδικός
+        company_name: Όνομα εταιρείας
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        phone_number: Αριθμός τηλεφώνου
+        created_at: Δημιουργήθηκε στις
+        status: Κατάσταση
+        data: Δεδομένα
+        organization: Οργανισμός
+        statuses:
+          pending: Εκκρεμεί
+          accepted: Έγινε αποδεκτό
+          rejected: Απορρίφθηκε
+      organization_form:
+        password: Κωδικός πρόσβασης
+        name: Όνομα του οργανισμού
+        learners_count: Αριθμός μαθητών
+        organization_owner_last_name: Επώνυμο Διευθυντή
+        organization_owner_first_name: Όνομα Διευθυντή
+        first_name: Όνομα Διευθυντή
+        last_name: Επώνυμο Διευθυντή
+        organization_owner_email: E-mail Διευθυντή
+        email: E-mail Διευθυντή
+        organization: Οργανισμός
+        organization_owner: Προϊστάμενος λογαριασμού
+      organization:
+        general_informations: Γενικές πληροφορίες
+        Configuration: Ρυθμίσεις
+        lms_configuration: Διαμόρφωση LMS
+        consumption: Κατανάλωση
+        financials: Οικονομικά στοιχεία
+        stripe_configuration: Διαμόρφωση Stripe
+        billing_details: Στοιχεία χρέωσης
+        catalog_and_collaborators: Κατάλογος και Συνεργάτες
+        three_sixty_learning_groups: Συσχετισμένες ομάδες
+        rise_up_groups: Συσχετισμένες ομάδες
+        three_sixty_learning_group_items: Συσχετισμένες ομάδες
+        rise_up_group_items: Συσχετισμένες ομάδες
+        collaborators_count: Αριθμός συνεργατών
+        management_modes:
+          budget: Προϋπολογισμός
+          buy: Πώληση
+        management_mode: Λειτουργία Διαχείρισης
+        valid_credits: Έγκυρες μονάδες
+        used_credits: Χρησιμοποιημένες μονάδες
+        valid_grouped_organization_credits: Έγκυρες μονάδες (σύνολο)
+        used_grouped_organization_credits: Χρησιμοποιημένες μονάδες (σύνολο)
+        create_collaborator_on_lms_from_import: Δημιουργία συνεργάτη στο LMS κατά την εισαγωγή (ή δημιουργία)
+        name: Όνομα του Οργανισμού
+        learners_count: Αριθμός μαθητών
+        last_name: Επώνυμο Διαχειριστή
+        first_name: Όνομα Διαχειριστή
+        email: Email Διαχειριστή
+        allow_buy_budget: Ενεργοποίηση λειτουργίας προϋπολογισμού
+        enable_collaborator_upload: Ενεργοποίηση ανεβάσματος συνεργατών
+        organization_owner: Διαχειριστής Οργανισμού
+      organization_credit:
+        swappable: Ανταλλάξιμο
+        organization: Οργανισμός
+        Product: Προϊόν
+        registration: Εγγραφή
+        quantity: Ποσότητα
+        kind: Είδος
+        kinds:
+          universal: Καθολικό
+          product: Προϊόν
+        statuses:
+          open: Ανοιχτό
+          used: Χρησιμοποιημένο
+          canceled: Ακυρώθηκε
+      grouped_organization_credit:
+        universal: Καθολικό
+        product: Προϊόν
+        organization_credits_count: Αριθμός μονάδων
+      app_style:
+        logos: Λογότυπα
+        colors: Χρώματα
+        font: Γραμματοσειρά
+        app_logo_footer: Λογότυπο επιφάνειας εργασίας (υποσέλιδο)
+        app_logo: Λογότυπο επιφάνειας εργασίας (επικεφαλίδα)
+        logo_1x1: Λογότυπο για κινητό
+        tag_background_color: Χρώμα φόντου ετικετών (ετικέτα σύντομα)
+        tag_text_color: Χρώμα κειμένου ετικετών (ετικέτα σύντομα)
+        base_text_color: Βασικό χρώμα κειμένου
+        text_color_on_gradient: Χρώμα κειμένου σε φόντο κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
+        btn_primary_background_color: Χρώμα φόντου κύριων κουμπιών (Μάθετε περισσότερα, Αγοράστε τώρα)
+        btn_primary_text_color: Χρώμα κειμένου κύριων κουμπιών (Μάθετε περισσότερα, Αγοράστε τώρα)
+        btn_secondary_background_color: Χρώμα φόντου δευτερευόντων κουμπιών (Προσθήκη στο καλάθι)
+        btn_secondary_text_color: Χρώμα κειμένου δευτερευόντων κουμπιών (Προσθήκη στο καλάθι)
+        btn_tertiary_background_color: Χρώμα φόντου τριτεύοντων κουμπιών (Πρόσβαση στο καλάθι)
+        btn_tertiary_text_color: Χρώμα κειμένου τριτεύοντων κουμπιών (Πρόσβαση στο καλάθι)
+        background_gradient_start: Χρώμα εκκίνησης κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
+        background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
+        font_css_rule: Κανόνας CSS (font-family)
+        font_href: Σύνδεσμος ορθογραφικού λάθους
+      global_config:
+        root_redirect_url: URL ριζικής ανακατεύθυνσης
+        options: Επιλογές
+        billing_details: Λεπτομέρειες χρέωσης
+        support: Υποστήριξη
+        social_logins: Κοινωνικές συνδέσεις
+        stripe_integration: Ενσωμάτωση Stripe
+        payment_integration: Ενσωμάτωση πληρωμής
+        website_tracking: Παρακολούθηση ιστοσελίδας
+        bank_account_details: Λεπτομέρειες τραπεζικού λογαριασμού
+        design_settings: Ρυθμίσεις σχεδιασμού
+        subscription_config: Διαμόρφωση συνδρομής
+        admin_primary_color: Κύριο χρώμα διαχειριστή
+        google_map_api_key: Κλειδί api Χάρτη Google
+        billing_details_company_name: Όνομα εταιρείας
+        billing_details_company_number: Αριθμός εταιρείας
+        billing_details_line_1: Γραμμή διεύθυνσης 1
+        billing_details_line_2: Γραμμή διεύθυνσης 2
+        billing_details_city: Πόλη
+        billing_details_zip_code: Ταχυδρομικός κωδικός
+        billing_details_country: Χώρα
+        billing_details_email: Email
+        billing_details_tax_number: Αριθμός φόρου
+        billing_details_invoice_prefix: Πρόθεμα τιμολογίου
+        billing_details_send_invoice_after_checkout: Αποστολή τιμολογίου αυτόματα
+        billing_details_current_increment: Αριθμός εκκίνησης τιμολογίου
+        enable_sign_ups: Εμφάνιση πανό επιχείρησης
+        default_currency_code: Προεπιλεγμένο νόμισμα
+        default_language_code: Προεπιλεγμένη γλώσσα
+        present_alternate_currencies_codes: Εναλλακτικά νομίσματα
+        present_alternate_languages_codes: Εναλλακτικές γλώσσες
+        activate_authors_module: Ενεργοποίηση ενότητας συγγραφέων
+        enable_search: Ενεργοποίηση αναζήτησης
+        enable_contact_page: Ενεργοποίηση σελίδας επικοινωνίας
+        show_filters_on_homepage: Εμφάνιση φίλτρων στην αρχική σελίδα
+        support_email: Υποστήριξη email
+        support_phone_number: Αριθμός τηλεφώνου υποστήριξης
+        email_recipient: Email παραλήπτη για ειδοποιήσεις
+        active_fundings_filter: Ορατά φίλτρα χρηματοδότησης
+        active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
+        active_languages_filter: Ορατά φίλτρα γλώσσας
+        active_skills_filter: Ορατά φίλτρα δεξιοτήτων
+        google_tag_manager_container_id: ID περιέκτη GTM
+        send_customer_confirmation_email: Send customer confirmation email
+        maintenance_message: Maintenance message
+        maintenance_mode: Maintenance Mode
+        backoffice_language: Backoffice language
+        default_locale: Προεπιλεγμένη γλώσσα
+        program_index_seo_title: SEO Title catalogue page (index)
+        program_index_meta_description: Meta description catalogue page (index)
+        program_index_og_title: OG title catalogue page(index)
+        program_index_og_description: OG description catalogue page (index)
+        account_name: Account name
+        account_subdomain: Account subdomain
+        account_owner: Account owner
+        locale: Γλώσσα
+        moodle_lms_base_url: Moodle LMS base url
+        three_sixty_learning_base_url: 360Learning LMS base url
+        three_sixty_learning_api_key: Api key 360Learning
+        three_sixty_learning_company_id: Organisation Id 360Learning
+        three_sixty_learning_sso_secret: Secret SSO
+        revocation_notice_period_in_days: Revocation notice period in days
+        subscription_grace_period_in_days: Subscription grace period in days
+      invoice:
+        purchase_order_number: Purchase order number
+        billable_kind:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: Customer
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        statuses:
+          open: Open
+          accepted: Έγινε αποδεκτό
+          canceled: Canceled
+          draft: Πρόχειρο
+          paid: Πληρώθηκε
+      billing_detail:
+        next_invoice_number: Next invoice number
+        invoice_prefix: Invoice name prefix
+        current_increment: Invoice starting number
+        email: Email
+        send_invoice_after_checkout: Send Invoice automatically
+        company_name: Company Name
+        line_1: Addresse line 1
+        line_2: Addresse line 2
+        city: Πόλη
+        country: Χώρα
+        postal_code: Zip Code
+      argument:
+        description: Περιγραφή
+        icon: Icon
+      catalog:
+        slug: URL
+        name: Identifier
+        title: Τίτλος
+        description: Περιγραφή
+        subtitle: Subtitle
+        products: Products
+        is_default: Προεπιλογή
+        catalogs_products: Products
+      catalogs_product:
+        catalog: Κατάλογος
+        product: Προϊόν
+      training_budget_transaction:
+        total_cents: Amount (in units)
+        total: Amount (in units)
+        organization: Οργανισμός
+      ticket:
+        customer: Customer
+        kind: Request type
+        product: Προϊόν
+        kinds:
+          cpf_request: CPF Request
+          generic_request: Generic request
+          training_request: Training Request
+        contact_kind: Contact kind
+        contact_level: Contact level
+        sent_at: Sent at
+        status: Κατάσταση
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        message: Μήνυμα
+        company_name: Όνομα εταιρείας
+        phone: Τηλέφωνο
+        phone_number: Τηλέφωνο
+        user: Client
+        program: Πρόγραμμα
+        learners_count: How many people do you wish to train?
+        themes_of_interest: Topics of interest
+        statuses:
+          to_do: Προς εκτέλεση
+          doing: Doing
+          done: Done
+        learners_counts:
+          one: 1
+          two_to_ten: Between 2 and 10
+          eleven_to_one_hundred: Between 11 and 100
+          more_than_one_hundred: More than 100
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: Current employee
+          job_seeker: Job seeker
+          company: Εταιρεία
+          student: Student
+      session:
+        fully_booked: Fully booked
+        program: Πρόγραμμα
+        hasUserLimit: Has user limit
+        userLimit: User limit
+        start_date: Ημερομηνία έναρξης
+        end_date: Ημερομηνία λήξης
+        argument_ids: Arguments
+      skill:
+        slug: Identifier
+        order: Order
+        yunoo_name: Yunoo name
+      frequently_asked_question:
+        yunoo_title: Ερώτηση
+        content: Απάντηση
+      yunoo/path:
+        identifer: Identifier
+        name: τίτλος
+        description: Περιγραφή
+        image_cover: Cover image
+        courses: Ενότητες
+      yunoo/course:
+        identifier: Identifier
+        yunoo_title: Τίτλος
+        description: Περιγραφή
+        embeddable_url: Embedded resource url
+      three_sixty_learning/course:
+        duration_in_minutes: Duration in minutes
+        preview_video_url: Preview video
+        description: Περιγραφή
+        yunoo_title: Τίτλος
+      three_sixty_learning/path_session:
+        lms_name: LMS title
+        end_date: Ημερομηνία λήξης
+        details: Détails
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS title
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS title
+        author: Συγγραφέας
+        steps: βήματα
+      three_sixty_learning/step:
+        yunoo_title: Yunoo title
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: Associated groups
+        best_seller_tag: Best seller tag
+        short_description: Short description (Max 120 c)
+        recommended_programs: Recommended programs
+        og_title: OG title
+        og_description: OG Description
+        meta_description: Meta Description
+        languages: Γλώσσες
+        programs_skills: Δεξιότητες
+        future_sessions: Future Sessions
+        default_lms_image: Default image from LMS
+        lms_name: LMS Title
+        courses_programs: Εκπαιδευτικά προγράμματα
+        image_cover: Image Cover
+        upcoming_date: Upcoming date
+        argument_ids: Arguments
+        publication_status: Κατάσταση
+        author: Συγγραφέας
+        category: Κατηγορία
+        goals: Στόχοι
+        yunoo_title: Yunoo Title
+        headline: Headline
+        description: Περιγραφή
+        created_at: Δημιουργήθηκε στις
+        updated_at: Updated at
+        author_id: Συγγραφέας
+        no_available_open_session: There are no session that match the mode you selected
+        open_for_registrations_session_presenter: Customers will be added to the following session
+        session_subscription_modes:
+          unique: Unique
+          selectable: Selectable
+      shop:
+        currency: Currency
+        locale: Γλώσσα
+        current_month_revenue: Current month revenue
+        total_revenue: Total revenue
+        total_application_fee_amount: Application Fee
+      administrator:
+        email: Email
+        password: Κωδικός πρόσβασης
+        email_recipient: Email notifications receiver
+        password_confirmation: Password confirmation
+        accepted_legal_notice_at: Νομική ειδοποίηση
+        first_name: Όνομα
+        last_name: Επώνυμο
+      user:
+        types:
+          collaborator: Collaborator
+          administrator: Διαχειριστής
+          manager: Υπεύθυνος
+          account_owner: Account owner
+        created_at: Créé le
+        payment_transactions: Achats
+        registrations: Εγγραφές
+        email: email
+        password: κωδικός πρόσβασης
+        password_confirmation: Password confirmation
+        accepted_legal_notice_at: Νομική ειδοποίηση
+        first_name: Όνομα
+        last_name: Επώνυμο
+        custom_field_values: Custom field values
+      payment_transaction:
+        invoice: Τιμολόγιο
+        stripe_charge_ids: Stripe charge Ids
+        discount_coupons: Discount coupons
+        lms_learning_item_names: Trainings (LMS title)
+        user: Client
+        registrations: Εγγραφές
+        total_amount_with_tax: Total Price
+        total_amount_without_tax: Total without taxes
+        total_amount_tax: Tax amount
+        total_amount_discount: Total Discount
+        created_at: Ημερομηνία
+        total_with_tax: Total with tax
+        total_without_tax: Total without tax
+        total_tax: Total tax
+        total_discount: Total discount
+      registration:
+        learning_item: Εκπαιδευτικό πρόγραμμα
+        user_id: μαθητής
+        user: μαθητής
+        session_id: Συνεδρία
+        created_at: Ημερομηνία
+      faq_item:
+        answer: Απάντηση
+        question: Ερώτηση
+        position: Position
+      course:
+        duration_in_minutes: Duration in minutes
+        preview_video_url: Preview video
+        description: Περιγραφή
+        yunoo_title: Τίτλος
+      courses_program:
+        visible: Εμφάνιση
+        program_id: Πρόγραμμα
+        course_id: Κατάρτιση
+        yunoo_title: Yunoo title
+        preview_video_url: Video Preview (URL embedded youtube)
+      testimonial:
+        ranking_percentage: Satisfaction rate (%)
+        identifier: Identifier
+        content: Contents
+        image: Εικόνα
+        learner_title: Learner's Title
+        name: Όνομα
+        learner_full_name: Πλήρες όνομα
+      category:
+        identifier: Identifier
+        slug: Identifier
+        name: Τίτλος
+        description: Περιγραφή
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+      learning_items_skill:
+        skill: Όνομα
+      subscription:
+        canceled_at: Canceled at
+        current_period_end: Current period end
+        current_period_start: Current period start
+        cancel_at: Cancel at
+        status: Κατάσταση
+        user: Buyer
+        registrations: Εγγραφές
+        access_histories: Access histories
+        start_date: Ημερομηνία έναρξης
+      manager:
+        email: Email
+        access_control_list: Άδειες
+      product:
+        general_informations: General informations
+        seo_configuration: SEO Configuration
+        marketing: Marketing
+        learning_configuration: Learning Configuration
+        funding_configuration: Fundings available
+        registration_configuration: Registration Configuration
+        pricing_configuration: Pricing Configuration
+        publication_configuration: Publication Configuration
+        stripe_integration: Stripe Integration
+        invoice_request: Allow invoice request
+        show_price_details: Show price details
+        allow_online_payment: Allow online payment
+        allow_registration_request: Allow registration request through form
+        quote_request: Allow quote request
+        redirect_to_contact_form_for_registration: Redirect to contact form for registration
+        price_cents_currencies: Price in alternate currencies
+        price_tiers: Price tiers
+        price_tiers_attributes:
+          currency: Currency
+          min: Ελάχιστο
+          max: Μέγιστο
+          price_without_tax_cents: Price without tax
+          price_with_tax_cents: Price with tax
+        fundings:
+          cpf: CPF
+        seo_title: SEO Title
+        og_title: OG Title
+        arguments: Selling points
+        meta_description: Meta Description
+        og_description: OG Description
+        frequently_asked_questions: Frequently asked questions
+        rise_up_groups: Associated LMS groups
+        three_sixty_learning_groups: Associated LMS groups
+        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
+        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
+        group_items: Associated groups
+        yunoo_title: Yunoo title
+        display_image: Display Image
+        argument_ids: Selling points
+        author: διευκολυντής
+        publication_status: Published in
+        categories: Κατηγορίες
+        author_id: Συγγραφέας
+        skills: Δεξιότητες
+        image_cover: Default Image cover
+        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
+        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
+        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
+        duration_in_minutes: Duration (minutes)
+        groups: Associated groups
+        products_sessions: Selectable Sessions (if custom mode selected)
+        path_sessions: Available Path sessions (if custom mode chosen)
+        sessions_selection_modes:
+          not_applicable: Not applicable
+          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
+          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
+          display_sessions_with_future_end_date: Display sessions with a future end date
+          display_sessions_with_future_start_date: Display sessions with a future start date
+          custom: Display custom session (pick from sessions selector)
+        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
+        sessions_selection_mode: Sessions display mode
+        funding: Type of funding
+        cpf_training_url: CPF training url
+        stripe_product_name: Stripe product name
+        stripe_product_description: Stripe product description
+        short_description: Short Description
+        goals: Learning Goals
+        languages: Available languages
+        testimonials: Testimonials
+        ranking_percentage: Satisfaction rate (%)
+        learning_item: Related Lms Object
+        display_price_kind: Display price
+        display_price_kinds:
+          price_with_tax: Price with tax
+          price_without_tax: Price without tax
+        course_program_pdf: Training program (PDF)
+        prerequisites: Προαπαιτούμενα
+        main_video: Main video (youtube or vimeo)
+        price_cents: Price tax included (in cents)
+        default_price_without_tax_cents: Price without tax - in default currency
+        default_price_with_tax_cents: Price with tax - in default currency
+        default_price_with_tax: Price with tax - in default currency
+        default_price_without_tax: Price withtout tax - in default currency
+        price_currency: Currency
+        price_in_euros: Τιμή
+        headline: Headline
+        order: Order
+        price_recurring_interval: Billing interval
+        price_recurring_intervals:
+          day: Dayly
+          week: Εβδομαδιαία
+          month: Μηνιαία
+          year: Yearly
+        acquisition_mode: Checkout mode
+        payment_mode: Payment mode
+        payment_modes:
+          live: Live
+          test: Τεστ
+        acquisition_modes:
+          no_payment: No payment
+          free: Δωρεάν
+          payment: One time payment
+          subscription: Συνδρομή
+          training_request: Αίτηση κατάρτισης
+          tiered: Tiered
+          tiered_with_subscription: Tiered with subscription
+        publication_statuses:
+          published: Δημοσιεύθηκε
+          draft: Πρόχειρο
+          upcoming: Επερχόμενα
+      author:
+        avatar: Άβαταρ
+        first_name: Όνομα
+        last_name: Επώνυμο
+        headline: Headline
+      group_item:
+        present_group_name: Όνομα ομάδας
+        item: Item (Product/Organization...)
+  activemodel:
+    attributes:
+      rise_up/custom_header:
+        tab: Tab name
+        embedded_url: Embedded URL
+        kind: Kind
+        rise_up_groups: Associated groups
+        rise_up_id: RiseUp Id
+        full_width: Full width
+        hide_breadcrumb: Hide breadcrumb
+        open_in_new_window: Open in new window
+      custom_field_definition:
+        name: Όνομα
+        description: Περιγραφή
+        field_type: Τύπος
+        field_types:
+          text: Κείμενο
+          integer: Integer
+          date: Ημερομηνία
+          boolean: Boolean
+        required: Απαιτείται
+      custom_field_value:
+        value: Αξία
+        entity: Entity
+        custom_field_definition: Definition
+      collaborator:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        organization: Οργανισμός
+        user: Χρήστης
+        full_name: Πλήρες όνομα
+        avatar: Profile Picture
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: Individual
+          company: Εταιρεία
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_email: Email
+        to_phone: Τηλέφωνο
+        to_contact_first_name: Contact First Name
+        to_contact_last_name: Contact Last Name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        to_company_name: Company Name
+        to_tax_number: Tax Number
+        to_line_1: Address Line 1
+        to_line_2: Address Line 2
+        to_city: Πόλη
+        to_country: Χώρα
+        to_postal_code: Postal Code
+      quote:
+        purchase_order_number: Purchase order number
+        billable_kind: Billable kind
+        billable_kinds:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: Customer
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        city: Πόλη
+        country: Χώρα
+        line_1: Line 1
+        line_2: Line 2
+        phone: Τηλέφωνο
+        postal_code: Ταχυδρομικός κωδικός
+        company_name: Όνομα εταιρείας
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        phone_number: Αριθμός τηλεφώνου
+        stripe_quote: Stripe quote
+        invoice: Τιμολόγιο
+        statuses:
+          open: Open
+          accepted: Έγινε αποδεκτό
+          canceled: Canceled
+      line_item:
+        product_id: Προϊόν
+        quantity: Ποσότητα
+      registration_request:
+        billable_kind: Billable kind
+        billable_kinds:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: χρήστης
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        city: Πόλη
+        country: Χώρα
+        line_1: Line 1
+        line_2: Line 2
+        phone: Τηλέφωνο
+        postal_code: Ταχυδρομικός κωδικός
+        company_name: Όνομα εταιρείας
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        phone_number: Αριθμός τηλεφώνου
+        created_at: Δημιουργήθηκε στις
+        status: Κατάσταση
+        data: Data
+        organization: Οργανισμός
+        statuses:
+          pending: Εκκρεμεί
+          accepted: Έγινε αποδεκτό
+          rejected: Απορρίφθηκε
+      organization_form:
+        password: Κωδικός πρόσβασης
+        name: Name of the organization
+        learners_count: Αριθμός μαθητών
+        organization_owner_last_name: Manager's last name
+        organization_owner_first_name: Manager's first name
+        first_name: Manager's first name
+        last_name: Manager's last name
+        organization_owner_email: Manager's email
+        email: Manager's email
+        organization: Οργανισμός
+        organization_owner: Propriétaire du compte
+      organization:
+        general_informations: General informations
+        Configuration: Ρυθμίσεις
+        lms_configuration: LMS Configuration
+        consumption: Κατανάλωση
+        financials: Financials
+        stripe_configuration: Stripe Configuration
+        billing_details: Billing details
+        catalog_and_collaborators: Catalog and Collaborators
+        three_sixty_learning_groups: Associated Groups
+        rise_up_groups: Associated Groups
+        three_sixty_learning_group_items: Associated Groups
+        rise_up_group_items: Associated Groups
+        collaborators_count: Collaborators count
+        management_modes:
+          budget: Budget
+          buy: Sale
+        management_mode: Management Mode
+        valid_credits: Valid credits
+        used_credits: Used credits
+        valid_grouped_organization_credits: Valid credits (total)
+        used_grouped_organization_credits: Used credits (total)
+        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
+        name: Name of the organization
+        learners_count: Αριθμός μαθητών
+        last_name: Manager's last name
+        first_name: Manager's first name
+        email: Manager email
+        allow_buy_budget: Enable budget mode
+        enable_collaborator_upload: Enable collaborators upload
+        organization_owner: Organization manager
+      organization_credit:
+        swappable: Swappable
+        organization: Οργανισμός
+        Product: Προϊόν
+        registration: Εγγραφή
+        quantity: Ποσότητα
+        kind: Kind
+        kinds:
+          universal: Universal
+          product: Προϊόν
+        statuses:
+          open: Open
+          used: Used
+          canceled: Canceled
+      grouped_organization_credit:
+        universal: Universal
+        product: Προϊόν
+        organization_credits_count: Αριθμός μονάδων
+      app_style:
+        logos: Logos
+        colors: Χρώματα
+        font: Γραμματοσειρά
+        app_logo_footer: Logo desktop (footer)
+        app_logo: Logo desktop (header)
+        logo_1x1: Logo mobile
+        tag_background_color: Tags background color (coming soon tag)
+        tag_text_color: Tags text color (coming soon tag)
+        base_text_color: Base text color
+        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
+        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
+        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
+        btn_secondary_background_color: Background color secondary buttons (Add to cart)
+        btn_secondary_text_color: Text color secondary buttons (Add to cart)
+        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
+        btn_tertiary_text_color: Text color secondary buttons (Access cart)
+        background_gradient_start: Starting gradient color (homepage, goals on training page)
+        background_gradient_end: End gradient color (homepage, goals on training page)
+        font_css_rule: Css rule (font-family)
+        font_href: Typo link
+      global_config:
+        root_redirect_url: URL racine de redirection
+        options: Επιλογές
+        billing_details: Billing details
+        support: Υποστήριξη
+        social_logins: Social logins
+        stripe_integration: Stripe integration
+        payment_integration: Payment integration
+        website_tracking: Website tracking
+        bank_account_details: Bank account details
+        design_settings: Design settings
+        subscription_config: Subscription configuration
+        admin_primary_color: Admin primary color
+        google_map_api_key: Google map api key
+        billing_details_company_name: Όνομα εταιρείας
+        billing_details_company_number: Company number
+        billing_details_line_1: Address line 1
+        billing_details_line_2: Address line 2
+        billing_details_city: Πόλη
+        billing_details_zip_code: Ταχυδρομικός κωδικός
+        billing_details_country: Χώρα
+        billing_details_email: Email
+        billing_details_tax_number: Tax number
+        billing_details_invoice_prefix: Invoice prefix
+        billing_details_send_invoice_after_checkout: Send invoice automatically
+        billing_details_current_increment: Invoice starting number
+        enable_sign_ups: Show enterprise banner
+        default_currency_code: Default currency
+        default_language_code: Langue par défaut
+        present_alternate_currencies_codes: Alternate currencies
+        present_alternate_languages_codes: Alternate languages
+        activate_authors_module: Activate authors module
+        enable_search: Activate search
+        enable_contact_page: Activate contact page
+        show_filters_on_homepage: Show filters on homepage
+        support_email: Support email
+        support_phone_number: Support phone number
+        email_recipient: Recipient email for notifications
+        active_fundings_filter: Visible fundings filters
+        active_checkout_types_filter: Visible business models filters
+        active_languages_filter: Visible language filters
+        active_skills_filter: Visible skills filters
+        google_tag_manager_container_id: GTM container id
+        send_customer_confirmation_email: Send customer confirmation email
+        maintenance_message: Maintenance message
+        maintenance_mode: Maintenance Mode
+        backoffice_language: Backoffice language
+        default_locale: Προεπιλεγμένη γλώσσα
+        program_index_seo_title: SEO Title catalogue page (index)
+        program_index_meta_description: Meta description catalogue page (index)
+        program_index_og_title: OG title catalogue page(index)
+        program_index_og_description: OG description catalogue page (index)
+        account_name: Account name
+        account_subdomain: Account subdomain
+        account_owner: Account owner
+        locale: Γλώσσα
+        moodle_lms_base_url: Moodle LMS base url
+        three_sixty_learning_base_url: 360Learning LMS base url
+        three_sixty_learning_api_key: Api key 360Learning
+        three_sixty_learning_company_id: Organisation Id 360Learning
+        three_sixty_learning_sso_secret: Secret SSO
+        revocation_notice_period_in_days: Revocation notice period in days
+        subscription_grace_period_in_days: Subscription grace period in days
+      invoice:
+        purchase_order_number: Purchase order number
+        billable_kind:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: Customer
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        statuses:
+          open: Open
+          accepted: Έγινε αποδεκτό
+          canceled: Canceled
+          draft: Πρόχειρο
+          paid: Πληρώθηκε
+      billing_detail:
+        next_invoice_number: Next invoice number
+        invoice_prefix: Invoice name prefix
+        current_increment: Invoice starting number
+        email: Email
+        send_invoice_after_checkout: Send Invoice automatically
+        company_name: Company Name
+        line_1: Addresse line 1
+        line_2: Addresse line 2
+        city: Πόλη
+        country: Χώρα
+        postal_code: Zip Code
+      argument:
+        description: Περιγραφή
+        icon: Icon
+      catalog:
+        slug: URL
+        name: Identifier
+        title: Τίτλος
+        description: Περιγραφή
+        subtitle: Subtitle
+        products: Products
+        is_default: Προεπιλογή
+        catalogs_products: Products
+      catalogs_product:
+        catalog: Κατάλογος
+        product: Προϊόν
+      training_budget_transaction:
+        total_cents: Amount (in units)
+        total: Amount (in units)
+        organization: Οργανισμός
+      ticket:
+        customer: Customer
+        kind: Request type
+        product: Προϊόν
+        kinds:
+          cpf_request: CPF Request
+          generic_request: Generic request
+          training_request: Training Request
+        contact_kind: Contact kind
+        contact_level: Contact level
+        sent_at: Sent at
+        status: Κατάσταση
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        message: Μήνυμα
+        company_name: Όνομα εταιρείας
+        phone: Τηλέφωνο
+        phone_number: Τηλέφωνο
+        user: Client
+        program: Πρόγραμμα
+        learners_count: How many people do you wish to train?
+        themes_of_interest: Topics of interest
+        statuses:
+          to_do: Προς εκτέλεση
+          doing: Doing
+          done: Done
+        learners_counts:
+          one: 1
+          two_to_ten: Between 2 and 10
+          eleven_to_one_hundred: Between 11 and 100
+          more_than_one_hundred: More than 100
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: Current employee
+          job_seeker: Job seeker
+          company: Εταιρεία
+          student: Student
+      session:
+        fully_booked: Fully booked
+        program: Πρόγραμμα
+        hasUserLimit: Has user limit
+        userLimit: User limit
+        start_date: Ημερομηνία έναρξης
+        end_date: Ημερομηνία λήξης
+        argument_ids: Arguments
+      skill:
+        slug: Identifier
+        order: Order
+        yunoo_name: Yunoo name
+      frequently_asked_question:
+        yunoo_title: Ερώτηση
+        content: Απάντηση
+      yunoo/path:
+        identifer: Identifier
+        name: τίτλος
+        description: Περιγραφή
+        image_cover: Cover image
+        courses: Ενότητες
+      yunoo/course:
+        identifier: Identifier
+        yunoo_title: Τίτλος
+        description: Περιγραφή
+        embeddable_url: Embedded resource url
+      three_sixty_learning/course:
+        duration_in_minutes: Duration in minutes
+        preview_video_url: Preview video
+        description: Περιγραφή
+        yunoo_title: Τίτλος
+      three_sixty_learning/path_session:
+        lms_name: LMS title
+        end_date: Ημερομηνία λήξης
+        details: Détails
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS title
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS title
+        author: Συγγραφέας
+        steps: βήματα
+      three_sixty_learning/step:
+        yunoo_title: Yunoo title
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: Associated groups
+        best_seller_tag: Best seller tag
+        short_description: Short description (Max 120 c)
+        recommended_programs: Recommended programs
+        og_title: OG title
+        og_description: OG Description
+        meta_description: Meta Description
+        languages: Γλώσσες
+        programs_skills: Δεξιότητες
+        future_sessions: Future Sessions
+        default_lms_image: Default image from LMS
+        lms_name: LMS Title
+        courses_programs: Εκπαιδευτικά προγράμματα
+        image_cover: Image Cover
+        upcoming_date: Upcoming date
+        argument_ids: Arguments
+        publication_status: Κατάσταση
+        author: Συγγραφέας
+        category: Κατηγορία
+        goals: Στόχοι
+        yunoo_title: Yunoo Title
+        headline: Headline
+        description: Περιγραφή
+        created_at: Δημιουργήθηκε στις
+        updated_at: Updated at
+        author_id: Συγγραφέας
+        no_available_open_session: There are no session that match the mode you selected
+        open_for_registrations_session_presenter: Customers will be added to the following session
+        session_subscription_modes:
+          unique: Unique
+          selectable: Selectable
+      shop:
+        currency: Currency
+        locale: Γλώσσα
+        current_month_revenue: Current month revenue
+        total_revenue: Total revenue
+        total_application_fee_amount: Application Fee
+      administrator:
+        email: Email
+        password: Κωδικός πρόσβασης
+        email_recipient: Email notifications receiver
+        password_confirmation: Password confirmation
+        accepted_legal_notice_at: Νομική ειδοποίηση
+        first_name: Όνομα
+        last_name: Επώνυμο
+      user:
+        types:
+          collaborator: Collaborator
+          administrator: Διαχειριστής
+          manager: Υπεύθυνος
+          account_owner: Account owner
+        created_at: Créé le
+        payment_transactions: Achats
+        registrations: Εγγραφές
+        email: email
+        password: κωδικός πρόσβασης
+        password_confirmation: Password confirmation
+        accepted_legal_notice_at: Νομική ειδοποίηση
+        first_name: Όνομα
+        last_name: Επώνυμο
+        custom_field_values: Custom field values
+      payment_transaction:
+        invoice: Τιμολόγιο
+        stripe_charge_ids: Stripe charge Ids
+        discount_coupons: Discount coupons
+        lms_learning_item_names: Trainings (LMS title)
+        user: Client
+        registrations: Εγγραφές
+        total_amount_with_tax: Total Price
+        total_amount_without_tax: Total without taxes
+        total_amount_tax: Tax amount
+        total_amount_discount: Total Discount
+        created_at: Ημερομηνία
+        total_with_tax: Total with tax
+        total_without_tax: Total without tax
+        total_tax: Total tax
+        total_discount: Total discount
+      registration:
+        learning_item: Εκπαιδευτικό πρόγραμμα
+        user_id: μαθητής
+        user: μαθητής
+        session_id: Συνεδρία
+        created_at: Ημερομηνία
+      faq_item:
+        answer: Απάντηση
+        question: Ερώτηση
+        position: Position
+      course:
+        duration_in_minutes: Duration in minutes
+        preview_video_url: Preview video
+        description: Περιγραφή
+        yunoo_title: Τίτλος
+      courses_program:
+        visible: Εμφάνιση
+        program_id: Πρόγραμμα
+        course_id: Κατάρτιση
+        yunoo_title: Yunoo title
+        preview_video_url: Video Preview (URL embedded youtube)
+      testimonial:
+        ranking_percentage: Satisfaction rate (%)
+        identifier: Identifier
+        content: Contents
+        image: Εικόνα
+        learner_title: Learner's Title
+        name: Όνομα
+        learner_full_name: Πλήρες όνομα
+      category:
+        identifier: Identifier
+        slug: Identifier
+        name: Τίτλος
+        description: Περιγραφή
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+      learning_items_skill:
+        skill: Όνομα
+      subscription:
+        canceled_at: Canceled at
+        current_period_end: Current period end
+        current_period_start: Current period start
+        cancel_at: Cancel at
+        status: Κατάσταση
+        user: Buyer
+        registrations: Εγγραφές
+        access_histories: Access histories
+        start_date: Ημερομηνία έναρξης
+      manager:
+        email: Email
+        access_control_list: Άδειες
+      product:
+        general_informations: General informations
+        seo_configuration: SEO Configuration
+        marketing: Marketing
+        learning_configuration: Learning Configuration
+        funding_configuration: Fundings available
+        registration_configuration: Registration Configuration
+        pricing_configuration: Pricing Configuration
+        publication_configuration: Publication Configuration
+        stripe_integration: Stripe Integration
+        invoice_request: Allow invoice request
+        show_price_details: Show price details
+        allow_online_payment: Allow online payment
+        allow_registration_request: Allow registration request through form
+        quote_request: Allow quote request
+        redirect_to_contact_form_for_registration: Redirect to contact form for registration
+        price_cents_currencies: Price in alternate currencies
+        price_tiers: Price tiers
+        price_tiers_attributes:
+          currency: Currency
+          min: Ελάχιστο
+          max: Μέγιστο
+          price_without_tax_cents: Price without tax
+          price_with_tax_cents: Price with tax
+        fundings:
+          cpf: CPF
+        seo_title: SEO Title
+        og_title: OG Title
+        arguments: Selling points
+        meta_description: Meta Description
+        og_description: OG Description
+        frequently_asked_questions: Frequently asked questions
+        rise_up_groups: Associated LMS groups
+        three_sixty_learning_groups: Associated LMS groups
+        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
+        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
+        group_items: Associated groups
+        yunoo_title: Yunoo title
+        display_image: Display Image
+        argument_ids: Selling points
+        author: διευκολυντής
+        publication_status: Published in
+        categories: Κατηγορίες
+        author_id: Συγγραφέας
+        skills: Δεξιότητες
+        image_cover: Default Image cover
+        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
+        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
+        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
+        duration_in_minutes: Duration (minutes)
+        groups: Associated groups
+        products_sessions: Selectable Sessions (if custom mode selected)
+        path_sessions: Available Path sessions (if custom mode chosen)
+        sessions_selection_modes:
+          not_applicable: Not applicable
+          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
+          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
+          display_sessions_with_future_end_date: Display sessions with a future end date
+          display_sessions_with_future_start_date: Display sessions with a future start date
+          custom: Display custom session (pick from sessions selector)
+        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
+        sessions_selection_mode: Sessions display mode
+        funding: Type of funding
+        cpf_training_url: CPF training url
+        stripe_product_name: Stripe product name
+        stripe_product_description: Stripe product description
+        short_description: Short Description
+        goals: Learning Goals
+        languages: Available languages
+        testimonials: Testimonials
+        ranking_percentage: Satisfaction rate (%)
+        learning_item: Related Lms Object
+        display_price_kind: Display price
+        display_price_kinds:
+          price_with_tax: Price with tax
+          price_without_tax: Price without tax
+        course_program_pdf: Training program (PDF)
+        prerequisites: Προαπαιτούμενα
+        main_video: Main video (youtube or vimeo)
+        price_cents: Price tax included (in cents)
+        default_price_without_tax_cents: Price without tax - in default currency
+        default_price_with_tax_cents: Price with tax - in default currency
+        default_price_with_tax: Price with tax - in default currency
+        default_price_without_tax: Price withtout tax - in default currency
+        price_currency: Currency
+        price_in_euros: Τιμή
+        headline: Headline
+        order: Order
+        price_recurring_interval: Billing interval
+        price_recurring_intervals:
+          day: Dayly
+          week: Εβδομαδιαία
+          month: Μηνιαία
+          year: Yearly
+        acquisition_mode: Checkout mode
+        payment_mode: Payment mode
+        payment_modes:
+          live: Live
+          test: Τεστ
+        acquisition_modes:
+          no_payment: No payment
+          free: Δωρεάν
+          payment: One time payment
+          subscription: Συνδρομή
+          training_request: Αίτηση κατάρτισης
+          tiered: Tiered
+          tiered_with_subscription: Tiered with subscription
+        publication_statuses:
+          published: Δημοσιεύθηκε
+          draft: Πρόχειρο
+          upcoming: Επερχόμενα
+      author:
+        avatar: Άβαταρ
+        first_name: Όνομα
+        last_name: Επώνυμο
+        headline: Headline
+      group_item:
+        present_group_name: Όνομα ομάδας
+        item: Item (Product/Organization...)
+  activerecord:
+    errors:
+      models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Contact kind can't be blank
+            contact_level:
+              blank: Contact level can't be blank
+            first_name:
+              blank: First name can't be blank
+            last_name:
+              blank: Last name can't be blank
+            phone_number:
+              blank: Phone number can't be blank
+            email:
+              blank: Email can't be blank
+        file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
+        programs_skill:
+          too_many_visible_skills: You can only have two visible skill per program
+        shop:
+          prevent_update_currency_after_first_transaction: You can't change the Shop currency
+          single_shop_per_account: You can only have one shop per account
+        registration:
+          attributes:
+            user_id:
+              taken: ήδη εγγεγραμμένος
+        administrator:
+          already_email_recipient: You've already defined an email receiver
+          max_reached: You can't have more than 3 admins
+          attributes:
+            email:
+              not_found: Email not found
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: Your email has already been confirmed, you can log in.
+        customer:
+          attributes:
+            email:
+              already_confirmed: Your email has already been confirmed, you can log in.
+        user:
+          attributes:
+            email:
+              not_found: Email not found
+    models:
+      organization_credit:
+        one: Crédit
+        other: Crédits
+      category:
+        one: Κατηγορία
+        other: Κατηγορίες
+      global_config: General Configuration
+      custom_field_value:
+        one: Custom field value
+        other: Custom field value
+      custom_field_definition:
+        one: Custom field definition
+        other: Custom field definition
+      yunoo/custom_field_values:
+        one: Custom field value
+        other: Custom field values
+      yunoo/custom_field_definitions:
+        one: Custom field definition
+        other: Custom field definitions
+      catalogs_product:
+        one: Produit
+        other: Produits
+      registration_request:
+        one: Registration request
+        other: Registration requests
+      catalog:
+        one: Κατάλογος
+        other: Κατάλογοι
+      subscription:
+        one: Συνδρομή
+        other: Εγγραφές
+      three_sixty_learning/session:
+        one: Συνεδρία
+        other: Συνεδρίες
+      three_sixty_learning/step:
+        one: Βήμα
+        other: Βήματα
+      three_sixty_learning/path:
+        one: Διαδρομή
+        other: Paths
+      three_sixty_learning/path_session:
+        one: Path session
+        other: Paths session
+      three_sixty_learning/course:
+        one: Κατάρτιση
+        other: Εκπαιδευτικά προγράμματα
+      skill:
+        one: Δεξιότητα
+        other: Δεξιότητες
+      yunoo/path:
+        one: Path Yunoo
+        other: Paths Yunoo
+      yunoo/course:
+        one: Module Yunoo
+        other: Modules Yunoo
+      three_sixty_learning/group:
+        one: ομάδα
+        other: Ομάδες
+      three_sixty_learning/group_item:
+        one: Group Automation
+        other: Group Automations
+      three_sixty_learning/program:
+        one: Πρόγραμμα
+        other: Programs
+      moodle/course:
+        one: Κατάρτιση
+        other: Εκπαιδευτικά προγράμματα
+      moodle/tenant:
+        one: Tenant
+        other: Tenants
+      rise_up/session_group:
+        one: Rise Up Session Group
+        other: Rise Up Session Groups
+      rise_up/group:
+        one: Rise Up Group
+        other: Rise Up Groups
+      rise_up/training:
+        one: Rise Up Training
+        other: Rise Up Training
+      rise_up/training_path:
+        one: Rise Up Path
+        other: Rise Up Paths
+      rise_up/session:
+        one: Rise Up Session
+        other: Rise Up Sessions
+      canvas_instructure/section:
+        one: Section
+        other: Sections
+      canvas_instructure/course:
+        one: Κατάρτιση
+        other: Μαθήματα
+      courses_program:
+        one: Κατάρτιση
+        other: Εκπαιδευτικά προγράμματα
+      payment_transaction:
+        one: Πληρωμή
+        other: Payments
+      organization_owner:
+        one: Organization owner
+        other: Organization owners
+      frequently_asked_question:
+        one: Frequently asked question
+        other: Frequently asked questions
+      billing_detail:
+        one: Billing Details
+        other: Billing Details
+      shop:
+        one: Shop
+        other: Shops
+      collaborator:
+        one: Collaborator
+        many: Collaborators
+      programs_skill:
+        one: Compétence
+        other: Compétences
+      manager:
+        one: Admin
+        other: Admins
+      user:
+        one: Customer
+        other: Customers
+      app_style:
+        one: Design settings
+        other: Design settings
+      argument:
+        one: Selling point
+        other: Selling points
+      training_budget_transaction:
+        one: Training Budget
+        other: Training Budget
+      testimonial:
+        one: Κριτική
+        other: Κριτικές
+      invoice:
+        one: Τιμολόγιο
+        other: Τιμολόγια
+      categories_products:
+        one: Κατηγορία
+        other: Κατηγορίες
+      categories:
+        one: Κατηγορία
+        other: Κατηγορίες
+      product:
+        one: Προϊόν
+        other: Products
+      author:
+        one: διευκολυντής
+        other: Διευκολυντές
+      faq_item:
+        one: FAQ
+        other: FAQ
+      registration:
+        one: Εγγραφή
+        other: Εγγραφές
+      ticket:
+        one: Αίτημα
+        other: Requests
+      mobility_text_translation:
+        one: Μετάφραση
+        other: Μεταφράσεις
+      mobility_string_translation:
+        one: Μετάφραση
+        other: Μεταφράσεις
+      organization:
+        one: Οργανισμός
+        other: Organizations
+      quote:
+        one: Quote
+        other: Quotes
+    attributes:
+      rise_up/custom_header:
+        tab: Tab name
+        embedded_url: Embedded URL
+        kind: Kind
+        rise_up_groups: Associated groups
+        rise_up_id: RiseUp Id
+        full_width: Full width
+        hide_breadcrumb: Hide breadcrumb
+        open_in_new_window: Open in new window
+      custom_field_definition:
+        name: Όνομα
+        description: Περιγραφή
+        field_type: Τύπος
+        field_types:
+          text: Κείμενο
+          integer: Integer
+          date: Ημερομηνία
+          boolean: Boolean
+        required: Απαιτείται
+      custom_field_value:
+        value: Αξία
+        entity: Entity
+        custom_field_definition: Definition
+      collaborator:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        organization: Οργανισμός
+        user: Χρήστης
+        full_name: Πλήρες όνομα
+        avatar: Profile Picture
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: Individual
+          company: Εταιρεία
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_email: Email
+        to_phone: Τηλέφωνο
+        to_contact_first_name: Contact First Name
+        to_contact_last_name: Contact Last Name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        to_company_name: Company Name
+        to_tax_number: Tax Number
+        to_line_1: Address Line 1
+        to_line_2: Address Line 2
+        to_city: Πόλη
+        to_country: Χώρα
+        to_postal_code: Postal Code
+      quote:
+        purchase_order_number: Purchase order number
+        billable_kind: Billable kind
+        billable_kinds:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: Customer
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        city: Πόλη
+        country: Χώρα
+        line_1: Line 1
+        line_2: Line 2
+        phone: Τηλέφωνο
+        postal_code: Ταχυδρομικός κωδικός
+        company_name: Όνομα εταιρείας
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        phone_number: Αριθμός τηλεφώνου
+        stripe_quote: Stripe quote
+        invoice: Τιμολόγιο
+        statuses:
+          open: Open
+          accepted: Έγινε αποδεκτό
+          canceled: Canceled
+      line_item:
+        product_id: Προϊόν
+        quantity: Ποσότητα
+      registration_request:
+        billable_kind: Billable kind
+        billable_kinds:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: χρήστης
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        city: Πόλη
+        country: Χώρα
+        line_1: Line 1
+        line_2: Line 2
+        phone: Τηλέφωνο
+        postal_code: Ταχυδρομικός κωδικός
+        company_name: Όνομα εταιρείας
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        phone_number: Αριθμός τηλεφώνου
+        created_at: Δημιουργήθηκε στις
+        status: Κατάσταση
+        data: Data
+        organization: Οργανισμός
+        statuses:
+          pending: Εκκρεμεί
+          accepted: Έγινε αποδεκτό
+          rejected: Απορρίφθηκε
+      organization_form:
+        password: Κωδικός πρόσβασης
+        name: Name of the organization
+        learners_count: Αριθμός μαθητών
+        organization_owner_last_name: Manager's last name
+        organization_owner_first_name: Manager's first name
+        first_name: Manager's first name
+        last_name: Manager's last name
+        organization_owner_email: Manager's email
+        email: Manager's email
+        organization: Οργανισμός
+        organization_owner: Propriétaire du compte
+      organization:
+        general_informations: General informations
+        Configuration: Ρυθμίσεις
+        lms_configuration: LMS Configuration
+        consumption: Κατανάλωση
+        financials: Financials
+        stripe_configuration: Stripe Configuration
+        billing_details: Billing details
+        catalog_and_collaborators: Catalog and Collaborators
+        three_sixty_learning_groups: Associated Groups
+        rise_up_groups: Associated Groups
+        three_sixty_learning_group_items: Associated Groups
+        rise_up_group_items: Associated Groups
+        collaborators_count: Collaborators count
+        management_modes:
+          budget: Budget
+          buy: Sale
+        management_mode: Management Mode
+        valid_credits: Valid credits
+        used_credits: Used credits
+        valid_grouped_organization_credits: Valid credits (total)
+        used_grouped_organization_credits: Used credits (total)
+        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
+        name: Name of the organization
+        learners_count: Αριθμός μαθητών
+        last_name: Manager's last name
+        first_name: Manager's first name
+        email: Manager email
+        allow_buy_budget: Enable budget mode
+        enable_collaborator_upload: Enable collaborators upload
+        organization_owner: Organization manager
+      organization_credit:
+        swappable: Swappable
+        organization: Οργανισμός
+        Product: Προϊόν
+        registration: Εγγραφή
+        quantity: Ποσότητα
+        kind: Kind
+        kinds:
+          universal: Universal
+          product: Προϊόν
+        statuses:
+          open: Open
+          used: Used
+          canceled: Canceled
+      grouped_organization_credit:
+        universal: Universal
+        product: Προϊόν
+        organization_credits_count: Αριθμός μονάδων
+      app_style:
+        logos: Logos
+        colors: Χρώματα
+        font: Γραμματοσειρά
+        app_logo_footer: Logo desktop (footer)
+        app_logo: Logo desktop (header)
+        logo_1x1: Logo mobile
+        tag_background_color: Tags background color (coming soon tag)
+        tag_text_color: Tags text color (coming soon tag)
+        base_text_color: Base text color
+        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
+        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
+        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
+        btn_secondary_background_color: Background color secondary buttons (Add to cart)
+        btn_secondary_text_color: Text color secondary buttons (Add to cart)
+        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
+        btn_tertiary_text_color: Text color secondary buttons (Access cart)
+        background_gradient_start: Starting gradient color (homepage, goals on training page)
+        background_gradient_end: End gradient color (homepage, goals on training page)
+        font_css_rule: Css rule (font-family)
+        font_href: Typo link
+      global_config:
+        root_redirect_url: URL racine de redirection
+        options: Επιλογές
+        billing_details: Billing details
+        support: Υποστήριξη
+        social_logins: Social logins
+        stripe_integration: Stripe integration
+        payment_integration: Payment integration
+        website_tracking: Website tracking
+        bank_account_details: Bank account details
+        design_settings: Design settings
+        subscription_config: Subscription configuration
+        admin_primary_color: Admin primary color
+        google_map_api_key: Google map api key
+        billing_details_company_name: Όνομα εταιρείας
+        billing_details_company_number: Company number
+        billing_details_line_1: Address line 1
+        billing_details_line_2: Address line 2
+        billing_details_city: Πόλη
+        billing_details_zip_code: Ταχυδρομικός κωδικός
+        billing_details_country: Χώρα
+        billing_details_email: Email
+        billing_details_tax_number: Tax number
+        billing_details_invoice_prefix: Invoice prefix
+        billing_details_send_invoice_after_checkout: Send invoice automatically
+        billing_details_current_increment: Invoice starting number
+        enable_sign_ups: Show enterprise banner
+        default_currency_code: Default currency
+        default_language_code: Langue par défaut
+        present_alternate_currencies_codes: Alternate currencies
+        present_alternate_languages_codes: Alternate languages
+        activate_authors_module: Activate authors module
+        enable_search: Activate search
+        enable_contact_page: Activate contact page
+        show_filters_on_homepage: Show filters on homepage
+        support_email: Support email
+        support_phone_number: Support phone number
+        email_recipient: Recipient email for notifications
+        active_fundings_filter: Visible fundings filters
+        active_checkout_types_filter: Visible business models filters
+        active_languages_filter: Visible language filters
+        active_skills_filter: Visible skills filters
+        google_tag_manager_container_id: GTM container id
+        send_customer_confirmation_email: Send customer confirmation email
+        maintenance_message: Maintenance message
+        maintenance_mode: Maintenance Mode
+        backoffice_language: Backoffice language
+        default_locale: Προεπιλεγμένη γλώσσα
+        program_index_seo_title: SEO Title catalogue page (index)
+        program_index_meta_description: Meta description catalogue page (index)
+        program_index_og_title: OG title catalogue page(index)
+        program_index_og_description: OG description catalogue page (index)
+        account_name: Account name
+        account_subdomain: Account subdomain
+        account_owner: Account owner
+        locale: Γλώσσα
+        moodle_lms_base_url: Moodle LMS base url
+        three_sixty_learning_base_url: 360Learning LMS base url
+        three_sixty_learning_api_key: Api key 360Learning
+        three_sixty_learning_company_id: Organisation Id 360Learning
+        three_sixty_learning_sso_secret: Secret SSO
+        revocation_notice_period_in_days: Revocation notice period in days
+        subscription_grace_period_in_days: Subscription grace period in days
+      invoice:
+        purchase_order_number: Purchase order number
+        billable_kind:
+          individual: Individual
+          company: Εταιρεία
+        to_tax_number: Tax number
+        user: Customer
+        pdf_record: PDF
+        number: Number
+        to_city: Πόλη
+        to_country: Χώρα
+        to_line_1: Line 1
+        to_line_2: Line 2
+        to_phone: Τηλέφωνο
+        to_postal_code: Ταχυδρομικός κωδικός
+        to_company_name: Όνομα εταιρείας
+        to_email: Email
+        to_first_name: Όνομα
+        to_last_name: Επώνυμο
+        to_contact_first_name: Contact First name
+        to_contact_last_name: Contact Last name
+        to_contact_email: Contact Email
+        to_contact_phone: Contact Phone
+        line_items: Line items
+        pdf: PDF
+        statuses:
+          open: Open
+          accepted: Έγινε αποδεκτό
+          canceled: Canceled
+          draft: Πρόχειρο
+          paid: Πληρώθηκε
+      billing_detail:
+        next_invoice_number: Next invoice number
+        invoice_prefix: Invoice name prefix
+        current_increment: Invoice starting number
+        email: Email
+        send_invoice_after_checkout: Send Invoice automatically
+        company_name: Company Name
+        line_1: Addresse line 1
+        line_2: Addresse line 2
+        city: Πόλη
+        country: Χώρα
+        postal_code: Zip Code
+      argument:
+        description: Περιγραφή
+        icon: Icon
+      catalog:
+        slug: URL
+        name: Identifier
+        title: Τίτλος
+        description: Περιγραφή
+        subtitle: Subtitle
+        products: Products
+        is_default: Προεπιλογή
+        catalogs_products: Products
+      catalogs_product:
+        catalog: Κατάλογος
+        product: Προϊόν
+      training_budget_transaction:
+        total_cents: Amount (in units)
+        total: Amount (in units)
+        organization: Οργανισμός
+      ticket:
+        customer: Customer
+        kind: Request type
+        product: Προϊόν
+        kinds:
+          cpf_request: CPF Request
+          generic_request: Generic request
+          training_request: Training Request
+        contact_kind: Contact kind
+        contact_level: Contact level
+        sent_at: Sent at
+        status: Κατάσταση
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
+        message: Μήνυμα
+        company_name: Όνομα εταιρείας
+        phone: Τηλέφωνο
+        phone_number: Τηλέφωνο
+        user: Client
+        program: Πρόγραμμα
+        learners_count: How many people do you wish to train?
+        themes_of_interest: Topics of interest
+        statuses:
+          to_do: Προς εκτέλεση
+          doing: Doing
+          done: Done
+        learners_counts:
+          one: 1
+          two_to_ten: Between 2 and 10
+          eleven_to_one_hundred: Between 11 and 100
+          more_than_one_hundred: More than 100
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: Current employee
+          job_seeker: Job seeker
+          company: Εταιρεία
+          student: Student
+      session:
+        fully_booked: Fully booked
+        program: Πρόγραμμα
+        hasUserLimit: Has user limit
+        userLimit: User limit
+        start_date: Ημερομηνία έναρξης
+        end_date: Ημερομηνία λήξης
+        argument_ids: Arguments
+      skill:
+        slug: Identifier
+        order: Order
+        yunoo_name: Yunoo name
+      frequently_asked_question:
+        yunoo_title: Ερώτηση
+        content: Απάντηση
+      yunoo/path:
+        identifer: Identifier
+        name: τίτλος
+        description: Περιγραφή
+        image_cover: Cover image
+        courses: Ενότητες
+      yunoo/course:
+        identifier: Identifier
+        yunoo_title: Τίτλος
+        description: Περιγραφή
+        embeddable_url: Embedded resource url
+      three_sixty_learning/course:
+        duration_in_minutes: Duration in minutes
+        preview_video_url: Preview video
+        description: Περιγραφή
+        yunoo_title: Τίτλος
+      three_sixty_learning/path_session:
+        lms_name: LMS title
+        end_date: Ημερομηνία λήξης
+        details: Détails
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS title
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS title
+        author: Συγγραφέας
+        steps: βήματα
+      three_sixty_learning/step:
+        yunoo_title: Yunoo title
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: Associated groups
+        best_seller_tag: Best seller tag
+        short_description: Short description (Max 120 c)
+        recommended_programs: Recommended programs
+        og_title: OG title
+        og_description: OG Description
+        meta_description: Meta Description
+        languages: Γλώσσες
+        programs_skills: Δεξιότητες
+        future_sessions: Future Sessions
+        default_lms_image: Default image from LMS
+        lms_name: LMS Title
+        courses_programs: Μαθήματα
+        image_cover: Image Cover
+        upcoming_date: Upcoming date
+        argument_ids: Arguments
+        publication_status: Κατάσταση
+        author: Συγγραφέας
+        category: Κατηγορία
+        goals: Στόχοι
+        yunoo_title: Yunoo Title
+        headline: Headline
+        description: Περιγραφή
+        created_at: Δημιουργήθηκε στις
+        updated_at: Updated at
+        author_id: Συγγραφέας
+        no_available_open_session: There are no session that match the mode you selected
+        open_for_registrations_session_presenter: Customers will be added to the following session
+        session_subscription_modes:
+          unique: Unique
+          selectable: Selectable
+      shop:
+        currency: Currency
+        locale: Γλώσσα
+        current_month_revenue: Current month revenue
+        total_revenue: Total revenue
+        total_application_fee_amount: Application Fee
+      administrator:
+        email: Email
+        password: Κωδικός πρόσβασης
+        email_recipient: Email notifications receiver
+        password_confirmation: Password confirmation
+        accepted_legal_notice_at: Νομική ειδοποίηση
+        first_name: Όνομα
+        last_name: Επώνυμο
+      user:
+        types:
+          collaborator: Collaborator
+          administrator: Διαχειριστής
+          manager: Υπεύθυνος
+          account_owner: Account owner
+        created_at: Créé le
+        payment_transactions: Achats
+        registrations: Εγγραφές
+        email: email
+        password: κωδικός πρόσβασης
+        password_confirmation: Password confirmation
+        accepted_legal_notice_at: Νομική ειδοποίηση
+        first_name: Όνομα
+        last_name: Επώνυμο
+        custom_field_values: Custom field values
+      payment_transaction:
+        invoice: Τιμολόγιο
+        stripe_charge_ids: Stripe charge Ids
+        discount_coupons: Discount coupons
+        lms_learning_item_names: Trainings (LMS title)
+        user: Client
+        registrations: Εγγραφές
+        total_amount_with_tax: Total Price
+        total_amount_without_tax: Total without taxes
+        total_amount_tax: Tax amount
+        total_amount_discount: Total Discount
+        created_at: Ημερομηνία
+        total_with_tax: Total with tax
+        total_without_tax: Total without tax
+        total_tax: Total tax
+        total_discount: Total discount
+      registration:
+        learning_item: Εκπαιδευτικό πρόγραμμα
+        user_id: μαθητής
+        user: μαθητής
+        session_id: Συνεδρία
+        created_at: Ημερομηνία
+      faq_item:
+        answer: Απάντηση
+        question: Ερώτηση
+        position: Position
+      course:
+        duration_in_minutes: Duration in minutes
+        preview_video_url: Preview video
+        description: Περιγραφή
+        yunoo_title: Τίτλος
+      courses_program:
+        visible: Εμφάνιση
+        program_id: Πρόγραμμα
+        course_id: Κατάρτιση
+        yunoo_title: Yunoo title
+        preview_video_url: Video Preview (URL embedded youtube)
+      testimonial:
+        ranking_percentage: Satisfaction rate (%)
+        identifier: Identifier
+        content: Contents
+        image: Εικόνα
+        learner_title: Learner's Title
+        name: Όνομα
+        learner_full_name: Πλήρες όνομα
+      category:
+        identifier: Identifier
+        slug: Identifier
+        name: Τίτλος
+        description: Περιγραφή
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+      learning_items_skill:
+        skill: Όνομα
+      subscription:
+        canceled_at: Canceled at
+        current_period_end: Current period end
+        current_period_start: Current period start
+        cancel_at: Cancel at
+        status: Κατάσταση
+        user: Buyer
+        registrations: Εγγραφές
+        access_histories: Access histories
+        start_date: Ημερομηνία έναρξης
+      manager:
+        email: Email
+        access_control_list: Άδειες
+      product:
+        general_informations: General informations
+        seo_configuration: SEO Configuration
+        marketing: Marketing
+        learning_configuration: Learning Configuration
+        funding_configuration: Fundings available
+        registration_configuration: Registration Configuration
+        pricing_configuration: Pricing Configuration
+        publication_configuration: Publication Configuration
+        stripe_integration: Stripe Integration
+        invoice_request: Allow invoice request
+        show_price_details: Show price details
+        allow_online_payment: Allow online payment
+        allow_registration_request: Allow registration request through form
+        quote_request: Allow quote request
+        redirect_to_contact_form_for_registration: Redirect to contact form for registration
+        price_cents_currencies: Price in alternate currencies
+        price_tiers: Price tiers
+        price_tiers_attributes:
+          currency: Currency
+          min: Ελάχιστο
+          max: Μέγιστο
+          price_without_tax_cents: Price without tax
+          price_with_tax_cents: Price with tax
+        fundings:
+          cpf: CPF
+        seo_title: SEO Title
+        og_title: OG Title
+        arguments: Selling points
+        meta_description: Meta Description
+        og_description: OG Description
+        frequently_asked_questions: Frequently asked questions
+        rise_up_groups: Associated LMS groups
+        three_sixty_learning_groups: Associated LMS groups
+        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
+        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
+        group_items: Associated groups
+        yunoo_title: Yunoo title
+        display_image: Display Image
+        argument_ids: Selling points
+        author: διευκολυντής
+        publication_status: Published in
+        categories: Κατηγορίες
+        author_id: Συγγραφέας
+        skills: Δεξιότητες
+        image_cover: Default Image cover
+        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
+        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
+        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
+        duration_in_minutes: Duration (minutes)
+        groups: Associated groups
+        products_sessions: Selectable Sessions (if custom mode selected)
+        path_sessions: Available Path sessions (if custom mode chosen)
+        sessions_selection_modes:
+          not_applicable: Not applicable
+          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
+          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
+          display_sessions_with_future_end_date: Display sessions with a future end date
+          display_sessions_with_future_start_date: Display sessions with a future start date
+          custom: Display custom session (pick from sessions selector)
+        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
+        sessions_selection_mode: Sessions display mode
+        funding: Type of funding
+        cpf_training_url: CPF training url
+        stripe_product_name: Stripe product name
+        stripe_product_description: Stripe product description
+        short_description: Short Description
+        goals: Learning Goals
+        languages: Available languages
+        testimonials: Testimonials
+        ranking_percentage: Satisfaction rate (%)
+        learning_item: Related Lms Object
+        display_price_kind: Display price
+        display_price_kinds:
+          price_with_tax: Price with tax
+          price_without_tax: Price without tax
+        course_program_pdf: Training program (PDF)
+        prerequisites: Προαπαιτούμενα
+        main_video: Main video (youtube or vimeo)
+        price_cents: Price tax included (in cents)
+        default_price_without_tax_cents: Price without tax - in default currency
+        default_price_with_tax_cents: Price with tax - in default currency
+        default_price_with_tax: Price with tax - in default currency
+        default_price_without_tax: Price withtout tax - in default currency
+        price_currency: Currency
+        price_in_euros: Τιμή
+        headline: Headline
+        order: Order
+        price_recurring_interval: Billing interval
+        price_recurring_intervals:
+          day: Dayly
+          week: Εβδομαδιαία
+          month: Μηνιαία
+          year: Yearly
+        acquisition_mode: Checkout mode
+        payment_mode: Payment mode
+        payment_modes:
+          live: Live
+          test: Τεστ
+        acquisition_modes:
+          no_payment: No payment
+          free: Δωρεάν
+          payment: One time payment
+          subscription: Συνδρομή
+          training_request: Αίτηση κατάρτισης
+          tiered: Tiered
+          tiered_with_subscription: Tiered with subscription
+        publication_statuses:
+          published: Δημοσιεύθηκε
+          draft: Πρόχειρο
+          upcoming: Επερχόμενα
+      author:
+        avatar: Άβαταρ
+        first_name: Όνομα
+        last_name: Επώνυμο
+        headline: Headline
+      group_item:
+        present_group_name: Όνομα ομάδας
+        item: Item (Product/Organization...)
+  menu:
+    authors: Our facilitators
+    categories: Κατηγορίες
+    admin:
+      organizations: Organizations
+    organization_space: πίνακας επισκόπησης
+    site_currencies: Website Currency
+    site_languages: Website language
+    languages: Γλώσσες
+    submenus:
+      funding:
+        cpf: Courses funded by CPF
+      checkout_mode:
+        payment: Courses on demand
+        subscription: Subscriptions deals
+        free: Free courses
+      courses_in: Courses in
+      browse_languages: Γλώσσες
+      browse_skills: Δεξιότητες
+      title: Κατηγορίες
+      view_more: View more
+    contact_us: Επικοινωνία
+    all_programs: All Courses
+    skills: Δεξιότητες
+    admin_space: Ρυθμίσεις
+    trainings: Μαθήματα
+    profile: Προφίλ
+    logout: logout
+    login: Είσοδος
+    sign_up_business: Register your team
+    sign_up: Εγγραφείτε
+    mission: Our vision
+    contact: Επικοινωνία
+    home: Αρχική σελίδα
+    pedagogical_space: Τα εκπαιδευτικά προγράμματά μου
+    about: Σχετικά
+    help: Βοήθεια
+  product_card:
+    cta_text: Find out more
+    duration_unit:
+      hours: ώρες
+      hour: ώρα
+      minute: λεπτά
+      minutes: λεπτά
+      short_minutes: λεπτά
+  funnels:
+    errors:
+      buy_as_admin: "Admin can't buy courses"
+  path:
+    programs: καταρτίσεις
+  mailers:
+    account_notifications_mailer:
+      new_customer: "New customer registration :"
+      new_organization: "New organization registration :"
+      new_ticket: "New ticket :"
+    quote_mailer:
+      send_quote:
+        subject: "Your quote from %{account_name}"
+        title: "Your Quote"
+        greeting: "Γεια %{customer_name},"
+        message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
+        button_text: "Accept Quote"
+    invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "Thank you for your payment"
+        message: "You have paid the invoice %{invoice_number}. You can now access your training space by clicking <a href='%{customer_space_url}'> here</a>"
+      invoice_paid_by_organization:
+        subject: "Thank you for your payment"
+        message: "You have paid the invoice %{invoice_number}. You can now access your training space by clicking <a href='%{organization_space_url}'> here</a>"
+      send_invoice_from_quote:
+        subject: "Your invoice from %{account_name}"
+        title: "Your Invoice"
+        greeting: "Γεια %{customer_name},"
+        message: "Thank you for accepting the quote. Please review the invoice and pay it if you're ready to proceed."
+        button_text: "Pay Invoice"
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: We have revoked registrations linked to your subscription
+        content_html: "You have not revoked the registrations linked to the subscription %{subscription_name} in time. We have therefore proceeded with the necessary revocations for you. Here are the registrations that have been revoked :"
+    forced_revocation_link_mailer:
+      alert:
+        subject: Please revoke registrations linked to your subscription.
+        content_html: "Following the modification of your subscription %{subscription_title} (reduction in the number of places), you must now revoke %{count} active registrations. Please follow this <a href=\"%{link}\">link</a> to revoke the registrations"
+    yunoo_name: Team @Yunoo
+    products:
+      alert_products_with_archived_related_lms_objects:
+        subject: Please be aware, you have products linked to archived LMS objects on your Yunoo store.
+        content_html: The product <strong>%{product_slug}</strong> is linked to an archived LMS object. The archived items are as follows - %{archived_items}. Registrations on the LMS will not be successful <a href="%{product_url}">View the product</a>.
+      alert_products_published_in_test_mode:
+        subject: Please be aware, you have products published in 'test' mode on your Yunoo store.
+        content_html: The product <strong>%{product_slug}</strong> is published in test mode and therefore cannot be purchased yet. If this is an error, please switch it to 'live' mode, to start selling it. <a href='%{product_url}'>View the product</a>
+    link: σύνδεσμος
+    team_with_name: Team @%{account_name}.
+    team: Team
+    hello: "Hi %{identifier},"
+    thank_you: Ευχαριστούμε
+    invoice:
+      subject: Your invoice for your training with %{account_name}
+    user_creation_failure:
+      subject: "Account creation on LMS for %{customer_email} failed"
+      recap:
+        content_html: "<p>A user account on your LMS could not be created for the following reason : %{failure_reason}</p>"
+    registration_failure:
+      subject: "Subscription of %{customer_email} for %{learning_item_title} failed"
+      recap:
+        account_owner:
+          content_html: "<p>A subscription could not be placed for the following reason : %{failure_reason}</p> <p>Customer %{customer_email}, who bought product %{product_title} could not be subscribed to %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>For your records, this is the stripe checkout session id : %{stripe_checkout_session_id}"
+    order_fulfillment:
+      new_order_fulfilled:
+        subject: "A new order was created on your Yunoo training shop"
+        content_html: "A new order has been fulfilled by %{full_name} - %{email}. Please find the details below :"
+      confirm:
+        customer:
+          content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p> <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p> <p>Please find a recap of your order here and your invoice attached:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p> <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p> <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+    unlock_instructions:
+      unlock: 'Unlock my account'
+      locked_reason: Your account was blocked after too many connection attempts
+      click_to_unlock: Please click to unlock your account
+    email_changed:
+      unconfirmed_email: 'We are contacting you to inform you that your email was changed %{unconfirmed_email}.'
+      confirmed_email: 'We are contacting you to inform you that your email was changed : %{email}'
+    password_change:
+      confirm: This mail is to confirm that your password was changed
+    invitation_instructions:
+      organization_owner:
+        content_html: "<p>Congratulation, you received an invitation as a team manager</p> <p>Please note that by logging in as a team manager, you have the option of:</p> <ul> <li>Assign trainings to your team members</li> </ul> <p>To finalize your registration, please click the following link :%{accept_invitation_link}.</p>"
+      confirm_yunoo_account_html: "<p>Your Yunoo account was successfully created, please accept this invitation %{accept_invitation_link} to start using Yunoo.</p>"
+      accept_invitation: Accept invitation
+      accept_invitation_v2: accept invitation
+      account_owner_demo:
+        congrats_html: |
+          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+
+          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirm Your Account</strong></p>
+                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+              </li>
+              <li>
+                  <p><strong>Create Your Personal Password</strong></p>
+                  <p>After confirming, create a secure password to protect your access.</p>
+              </li>
+          </ol>
+
+          <h3>Step 2: Watch the Introduction Video</h3>
+          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+           <h3>You are already connected to a demo stripe account</h3>
+          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+          </div>
+          <!-- Rest of the content for Step 2 -->
+
+          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+      account_owner:
+        confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
+        congrats_html: |
+          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+
+          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirm Your Account</strong></p>
+                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+              </li>
+              <li>
+                  <p><strong>Create Your Personal Password</strong></p>
+                  <p>After confirming, create a secure password to protect your access.</p>
+              </li>
+          </ol>
+
+          <h3>Step 2: Watch the Introduction Video</h3>
+          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- Rest of the content for Step 2 -->
+
+          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
+          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
+          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <!-- Rest of the content for Step 3 -->
+
+          <h3>Step 4: Schedule a Personalized Demonstration</h3>
+          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <!-- Rest of the content for Step 4 -->
+
+          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+      administrator:
+        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from your LMS</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
+      user:
+        content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
+    confirmation_instructions:
+      main_content_html: "<p>You successfully created an account on %{account_name}.</p><p>Please click the following link to confirm your account.</p>"
+      confirm_account: Confirm account
+    reset_password_instructions:
+      change_password: Αλλαγή κωδικού πρόσβασής
+      click_to_change_password_html: '<p>This mail was sent following a request to change passwords.</p><p>Click the following link to change your password</p>'
+      how_to_change_password_html: '<p></p>'
+  contact_form_submission:
+    success: Your message was successfully sent, we will come back to you shortly
+    error: "Your message couldnt be sent for the following reason : %{error_message}"
+  callback_form_submission:
+    success: Your message was successfully sent, we will come back to you shortly
+  views:
+    learners:
+      learner:
+        organization_owner: Team leader
+        created_on_lms: Created on LMS
+    accounts:
+      new:
+        title: Let's get started. We'll set up your account in a few steps. Ready ?
+    free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
+    register:
+      title: Launch your connected training catalog in less than a minute
+      thank_you:
+        title: Thank you for your registration
+        next_steps: "You will receive a confirmation email in a few minutes. <br> <br> If you don't receive it, please check your spam folder. <br> <br> If you have any questions, please contact us at the following address:"
+        support: You can contact us at contact@yunoo.io or on the <a href=%{link}> contact form </a>
+    registration_requests:
+      new:
+        title: Registration Request
+        description: Please fill out the form below to request a registration
+        get_back: Πίσω
+        company_or_individual:
+          title: "Are you a company or an individual?"
+        personal_informations:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_informations:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Διεύθυνση"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your request"
+        finalize_quote:
+          title: "Finalize your request"
+          description: "Please fill out your company information"
+        actions:
+          cancel: "Ακύρωση"
+          create_registration_request: "Request Registration"
+          add_line_item: "Add Line Item"
+    quotes:
+      accept_modal:
+        title: Would you like to add a purchase order number ?
+      show:
+        accept: Accept the quote
+        cancel: Cancel the quote
+        support_details: If you have any problems with your quote, you can contact us via our <a href=%{contact_page_path}>contact page</a>.
+        title:
+          draft: Please wait, your quote is being generated...
+          open: Your quote is ready!
+          accepted: Thank you for accepting the quote
+          canceled: Quote canceled
+        subtitle:
+          draft: ""
+          accepted: "Here is your invoice (you will also receive it by email). You just have to proceed to the payment to be able to access your training."
+          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
+          canceled: Your quote has been canceled
+        important_informations:
+          draft: Your quote is in the process of finalization. If it does not appear in a few moments, please check your mailbox or contact our support.
+          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
+          canceled: You have canceled this quote and it is now no longer valid
+      new:
+        get_back: Πίσω
+        title: Request a quote
+        description: Please fill out the form below to create a quote
+        company_or_individual:
+          title: "Are you a company or an individual?"
+        personal_informations:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_informations:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Διεύθυνση"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your quote"
+        finalize_quote:
+          title: "Finalize your quote"
+          description: "Please fill out your company information"
+        actions:
+          cancel: "Ακύρωση"
+          create_quote: "Create Quote"
+          add_line_item: "Add Line Item"
+      line_items:
+        add_item: Add item
+        partials:
+          line_item_fields:
+            remove: "Remove Line Item"
+    forced_revocation_links:
+      edit:
+        title: Please choose %{required_revocation_count} registrations to revoke
+        submit: Revoke the required registrations
+    authors:
+      show:
+        discover_trainings: Discover their trainings
+    registration_details:
+      total_time: Συνολικός χρόνος
+      no_data: No data available
+      progress: Πρόοδος
+      global_time: Χρόνος που δαπανήθηκε
+      certifications: Certifications
+      score: Βαθμολογία
+      status: Κατάσταση
+      completed_at: Completed at
+      result: Αποτέλεσμα
+    registration:
+      granted_on: Registered on
+    collaborator_modal:
+      registrations: Εγγραφές
+    collaborator_details:
+      registered_on: Crée le
+      email: Email
+    select_account:
+      select_account_type:
+        title:
+          default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          registration_request: To complete your registration request, please <strong>Please select the type of account you wish to create</strong>
+          tiered_with_subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
+          subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
+          tiered: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
+          payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
+          invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
+          quote: To complete your quote request, please <strong>Please select the type of account you wish to create</strong>
+      individual_account:
+        title: Create an individual account
+        description: The individual account allows you to consult the catalog and buy training courses to train yourself.
+      already_have_account:
+        title: Already have an account ? Login
+        description: ''
+      team_account:
+        title: Create a business account
+        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+    organization_form:
+      submit: Create an enterprise account
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Collaborator
+          learning_item: Training/course
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
+      enroll_collaborators_modal:
+        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborators."
+    search:
+      label: Αναζήτηση
+      collaborators:
+        placeholder: Search collaborators
+      products:
+        placeholder: Αναζήτηση εκπαιδευτικών προγραμμάτων
+    collaborators:
+      show:
+        back_to_organization: Back to organization
+      edit:
+        personal_informations:
+          title: Personal Informations
+          description: Please note that once the learner is created on the LMS, you can't change it's email address. Also the information updated here won't be updated on the LMS if the learner is already created there.
+      action:
+        update: Ενημέρωση
+        cancel: Ακύρωση
+    organizations:
+      sessionable_sessions_details:
+        no_available_sessions: No available sessions
+      select_quantity:
+        modal:
+          title: Select the number of learners you would like to train on this course
+          subtitle: Once your purchase is made, you will be able to assign the trainings to your learners.
+          learner: Μαθητές
+          total: Total - any taxes will be calculated at payment
+          cancel: Ακύρωση
+      registrations:
+        registrations_for_learning_item:
+          title: Registrations for à %{learning_item_title}
+        registrations_for_user:
+          title: Learner personal details
+      collaborators:
+        action:
+          update: Ενημέρωση
+          cancel: Ακύρωση
+        table:
+          header:
+            collaborator: Collaborator
+            action: Ενέργεια
+          row:
+            edit: Επεξεργασία
+            remove_collaborator_from_organization:
+              confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+              remove: Κατάργηση
+            register: Εγγραφείτε
+      new:
+        title:
+          quote: To complete your quote request, please <strong>Create an account</strong>
+          default: Create enterprise account
+          registration_request: To complete your registration request, please <strong>Create an account</strong>
+          tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
+          subscription: To complete your subscription, please <strong>Create an account</strong>
+          free: To complete your registration, please <strong>Create an account</strong>
+          payment: To complete your purchase, please <strong>Create an account</strong>
+          tiered: To complete your purchase, please <strong>Create an account</strong>
+      enrollment_wizard:
+        steps:
+          select_collaborators: Select your collaborators
+          select_courses: Select courses
+          validate_assignations: Check your registrations
+          success: "Ολοκληρώθηκε !"
+        success:
+          title: Congratulations your invitations have been sent.
+          subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
+          reload_dashboard: Update Dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: You will send invitations for the following collaborators
+        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        free_transaction: This transaction is free
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Select training sessions
+        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
+        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_collaborators_enrolled: You will send invitations for the following collaborators
+        expected_expenditure:
+          product_free_of_charge: This transaction is free
+      index:
+        title: Organizations
+        table:
+          header:
+            collaborators_count: Collaborators Count
+            allow_buy_budget: Buy budget
+            enable_collaborator_upload: Upload collaborators (csv)
+            organization: Οργανισμός
+            learners_count: Learner count
+            organization_owner: Υπεύθυνος
+            action: Ενέργεια
+            management_mode: Management mode
+      collaborator_list:
+        title: Employees eligible for this training
+      show:
+        learn_more: Μάθετε περισσότερα
+        buy_credit: Buy
+        budget:
+          available_budget: Available Budget
+          add_budget: Redeem training budget
+          modal:
+            title: Redeem training budget
+            subtitle: Please enter the amount you wish to redeem
+        add_collaborator:
+          button: Add a collaborator
+        add_collaborators:
+          title: Collaborators
+          button: Upload the list of your collaborators
+        hero_banner:
+          title: Learn how to use your admin panel
+          subtitle: The administration panel allows you to assign your employees to training
+          welcome: Καλώς ήλθατε
+          view_tutorial: Ανακάλυψη
+        upload_collaborators_list_modal:
+          title: Upload the list of your collaborators
+          subtitle: The list must respect the CSV format
+          example_file: Download sample file
+        add_collaborator_modal:
+          title: Add a collaborator
+          subtitle: Please fill in the details of the collaborator
+        tab:
+          collaborators:
+            title: Your collaborators
+            no_collaborator:
+              title: You have not yet added collaborators
+              subtitle: Please add collaborators to continue
+              add_collaborator: Add a collaborator
+              add_collaborators: Add collaborators (csv)
+          products:
+            title: Your trainings
+        rows:
+          sessions: Συνεδρίες
+          free_of_charge: Δωρεάν
+          always_available: Free access
+          collaborators_enrolled: Registered collaborators
+          credits_left: Credits available
+          submit: Εγγραφείτε
+    modal:
+      cancel: Ακύρωση
+      submit: Υποβολή
+      enroll_collaborators_wizard:
+        title: Enroll a collaborator in courses
+        subtitle: Please follow the different steps to send your invitations
+        submit: Υποβολή
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: You have no employees eligible for this training
+        title: Register your employees for a course
+        subtitle: Please follow the different steps to send your invitations
+        submit: Υποβολή
+    price_recurring_interval:
+      short:
+        day: da.
+        week: we.
+        month: mo.
+        year: y.
+    maintenances:
+      show:
+        title: '%{account_name} is under maintenance !'
+        message: Sorry for the inconvenience but we're performing some maintenance at the moment. We'll be back online shortly!
+        team: '%{account_name} team.'
+    invoices:
+      line_items:
+        add_item: Add a product
+        partials:
+          line_item_fields:
+            remove: Remove product
+      new:
+        line_items:
+          add_item: Add a product
+        title: Request an invoice
+        description: Please fill out the form below to create an invoice - you will be able to pay it later online or by wiretransfer
+        finalize_invoice_billing_detail_form:
+          title: "Finalize the creation of your invoice"
+          description: "Click the button below to finalize the creation of your invoice"
+        company_or_individual:
+          title: "Are you a company or an individual ?"
+        personal_informations:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        purchase_order:
+          title: "Numéro de bon de commande"
+          description: "Veuillez renseigner votre numéro de bon de commande si vous souhaitez qu'il figure sur la facture"
+        company_informations:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Διεύθυνση"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your invoice"
+        finalize_invoice:
+          title: "Finalize your invoice"
+          description: "Please fill out your company information"
+        actions:
+          create_invoice: "Create Invoice"
+      show:
+        bic: BIC
+        iban: IBAN
+        bank_name: Bank
+        access_trainings: Access your trainings
+        download_invoice: Download your invoice
+        pay_invoice_now: You can pay your invoice online by clicking the following button
+        or: OR
+        pay_by_wire_transfer: "you can pay by wire transfer to the following bank account:"
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_name: Bank
+        support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+        subtotal: Total (HT)
+        title:
+          draft: Please wait, your invoice is being generated...
+          open: Your invoice is ready
+          paid: Thank you for your payment
+          generating: Please wait, your invoice is being generated...
+          generated: Your invoice is ready
+        subtitle:
+          generating: "Please wait while we generate your invoice."
+          generated: "You can download your invoice by clicking on the button below. You will also receive it by email."
+      yunoo_invoice:
+        title: Your invoice
+        created_at: Δημιουργήθηκε στις
+        tax_number: Αριθμός ΦΠΑ
+        payment_method:
+          label: Payment Method
+          card: Κάρτα
+        header:
+          item:
+            designation: Designation
+            quantity: Ποσότητα
+            total_with_tax: Total (including tax)
+            total_without_tax: Total (excluding tax)
+          total_without_tax: Total (excluding tax)
+          total_discount: Έκπτωση
+          total_tax: Taxes
+          total_with_tax: Total (including tax)
+          total_with_tax_and_discount: Total (including tax)
+    privacy_policy: Πολιτική απορρήτου
+    thank_you:
+      no_sso: Please check your email to access your training on our training platform.
+      no_lms: You will be contacted shortly by a member of our team who will give you access to your training
+      about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
+      title: Ευχαριστούμε
+      subtitle: Your payment was successfull and you will be able to start your course soon !
+      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      cta: Προσπέλαση κατάρτισης
+      important_informations: Σημαντικό
+      enterprise_space: Access Dashboard
+      about_training:
+        access_training_button: Your training is available in your training space. You can access it directly by clicking on the button below. You will also receive an email with your access credentials.
+        no_access_training_button: Your training is available in your training space. You will receive an email with your access credentials.
+      support: Υποστήριξη
+      support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+    cart:
+      show:
+        tax_info: Taxes, if applicable, will be calculated at checkout.
+        order_summary: Order summary
+        total: Σύνολο
+        title: Your Cart
+        checkout: Checkout
+        by_author: By
+        remove: Κατάργηση
+        empty_cart: Your cart is empty. Keep shopping to find a course!
+        continue_sales: Keep shopping
+        alert:
+          added_successfully: '%{item_name} successfully added to cart'
+          removed_successfully: '%{item_name} successfully removed from cart'
+    header:
+      search_input:
+        placeholder: Search for courses
+    devise:
+      omniauth:
+        google_auth: Continue with Google
+        facebook_auth: Continue with Facebook
+      passwords:
+        new:
+          title: Forgot your password
+          change_password: Change your password
+        edit:
+          new_password: Νέος κωδικός πρόσβασης
+          confirm_password: "Επιβεβαίωση νέου κωδικού πρόσβασης"
+          change_password: "Αλλαγή κωδικού πρόσβασής"
+      confirmations:
+        new:
+          title: Send confirmation instructions
+          cta: Send instructions
+      invitations:
+        edit:
+          first_name: Όνομα
+          last_name: Επώνυμο
+          password: Κωδικός πρόσβασης
+          password_confirmation: Password confirmation
+      registrations:
+        new:
+          account_type:
+            label: What type of account do you want to create?
+            individual_learner: Individual account (for you train yourself)
+            team: Collective account (to train your team)
+          title_checkout_started_html:
+            registration_request: To complete your registration request, please <strong>Create an account</strong>
+            tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
+            subscription: To complete your subscription, please <strong>Create an account</strong>
+            default: To complete your purchase, please <strong>Create an account</strong>
+            free: To complete your registration, please <strong>Create an account</strong>
+            payment: To complete your purchase, please <strong>Create an account</strong>
+            tiered: To complete your purchase, please <strong>Create an account</strong>
+            invoice: To complete your invoice request, please <strong>Create an account</strong>
+            quote: To complete your quote request, please <strong>Create an account</strong>
+          title: Δημιουργία λογαριασμού
+          first_name: Όνομα
+          last_name: Επώνυμο
+          email: Email
+          password: Κωδικός πρόσβασης
+          password_confirmation: Password confirmation
+          create_account: Create my account
+      sessions:
+        new:
+          title: Σύνδεση
+          connect: Είσοδος
+          remember_me: Να με θυμάσαι
+          email: Email
+          password: Κωδικός πρόσβασης
+      shared:
+        links:
+          already_client: Already a client ?
+          not_client_yet: Not client yet ?
+          create_account: Create account
+          forgot_password: Ξεχασμένος κωδικός
+          not_received_confirmation_email: Didnt receive confirmation email ?
+          login: Είσοδος
+    sessions:
+      unlimited_seats: unlimited seats
+      starting_from: Starting from
+      from: Από
+      to: μέχρι
+    terms_and_conditions: Terms and conditions
+    training_request_modal:
+      title: Submit your training request
+      subtitle: We will come back to you as soon as possible.
+      form:
+        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        first_name: Όνομα
+        last_name: Όνομα
+        company_name: Εταιρεία
+        learner_count: Number of learners to train
+        phone_number: Τηλέφωνο
+        email: Email
+        message: Μήνυμα
+        submit: Confirm
+    callback_modal:
+      title: Contact form
+      subtitle: We will come back to you as soon as possible.
+      form:
+        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        first_name: Όνομα
+        last_name: Όνομα
+        phone_number: Τηλέφωνο
+        email: Email
+        message: Μήνυμα
+        submit: Confirm
+    products:
+      search_bar:
+        placeholder: Search a training
+      search:
+        without_query:
+          result: "%{results_count} result"
+          results: "%{results_count} αποτελέσματα"
+        result: '%{results_count} result for "%{query}"'
+        results: '%{results_count} results for "%{query}"'
+      price:
+        with_tax: tax included
+        without_tax: excluding tax
+      filters:
+        title: Φίλτρα
+        fundings:
+          cpf: CPF
+        checkout_types:
+          payment: Εκπαιδευτικά προγράμματα
+          subscription: Εγγραφές
+          free: Free Courses
+      show:
+        registration_request: Εγγραφείτε
+        invoice_request: Request an invoice
+        request_quote: Request a quote
+        register: Εγγραφείτε
+        duration:
+          content: of content
+        cpf_info:
+          cta_text: Check your CPF rights
+          title: This training can be financed by your CPF rights
+        cpf_modal:
+          title: I inform myself free of charge and without obligation
+          success:
+            title: Congratulations, your request has been taken into account.
+            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            finalize_subscription_step_1:
+              title: Create a training account on the government site (1 minute)
+              subtitle: Create your training account or log in
+            finalize_subscription_step_2:
+              title: Go to the training sheet
+              subtitle: Click on "Create My registration file" and fill in the requested information
+            finalize_subscription_step_3:
+              title: Pay the rest
+              subtitle: If an outstanding balance remains after deduction of the amount of your training rights, you must pay it on the government site to finalize your registration.
+          cpf_form:
+            contact_level:
+              prompt: Select your level
+            contact_kind:
+              prompt: Επιλέξτε
+        frequently_asked_questions: Frequently asked Questions
+        testimonials: Κριτικές
+        download_course_program_pdf: Download the training program
+        select_quantity:
+          label: Select the number of employees you want to train
+        buy_for_collaborators: Train your employees
+        train_collaborators: Train your employees
+        program_duration:
+          hours: '%{hours} ώρες.'
+          minutes: '%{minutes} min'
+        indicative_price: Price can vary depending on the session
+        select_session:
+          no_available_sessions: No sessions available at the moment
+          subtitle: Please choose a session
+          label: Please choose a session
+          price: Τιμή
+          advantages: Specials
+          add_to_cart: Add to cart
+          buy_now_cta: Buy now
+        buy_now_cta: Buy now
+        subscribe_cta: Εγγραφείτε
+        free_subscribe_cta: εγγραφείτε
+        price_free: Δωρεάν
+        recommendation: Another course that you might find interesting
+        recommendations: Other courses that you might find interesting
+        access_course:
+          cta_text: Προσπέλαση κατάρτισης
+          confirm_redirection: You are about to be redirected to our elearning platform.
+          wait: Please wait... your registration is being processed. If the access button does not appear. Please check your mailbox to access your training space.
+        session_selectable_cta: PICK A SESSION
+        callback_cta: Request details
+        description: In summary
+        prerequisites: Προαπαιτούμενα
+        goals: Στόχοι
+        view_more_course_modules: View more
+        view_less_course_modules: View less
+        course_modules: Course modules
+        trainer: Trainer
+      index:
+        featured_funding:
+          cpf: Courses funded by CPF
+        featured_checkout_mode:
+          payment: Courses on demand
+          subscription: Subscriptions deals
+          free: Free courses
+        filter_by_funding: Filter by funding type
+        filter_by_acquisition_mode: Filter by offers
+        filter_by_language: Filter by language
+        filter_by_skill: Filter by skill
+        filter_by_category: Filter by category
+        featured_category: '%{category} courses'
+        featured_language: 'Courses in'
+        admin:
+          no_programs:
+            subtitle: Please navigate to your
+            title: You haven't published a course yet
+            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+        customer:
+          no_programs:
+            subtitle: We don't have any courses available yet
+            message: Come back soon to discover our courses...
+    programs:
+      date:
+        starting_from: Starting the
+      price:
+        starting_from: Από
+      next_session_tag: 'Next session : '
+      upcoming_tag: Προσεχώς
+      index:
+        featured_category: '%{category} courses'
+        featured_language: 'Courses in'
+        admin:
+          no_programs:
+            subtitle: Please navigate to your
+            title: You haven't published a course yet
+            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+        customer:
+          no_programs:
+            subtitle: We don't have any courses available yet
+            message: Come back soon to discover our courses...
+      show:
+        program_duration:
+          hours: '%{hours} ώρες.'
+          minutes: '%{minutes} min'
+        indicative_price: Price can vary depending on the session
+        select_session:
+          label: Please choose a session
+          price: Τιμή
+          advantages: Specials
+          add_to_cart: Add to cart
+          buy_now_cta: Buy now
+        buy_now_cta: Buy now
+        recommendation: Another course that you might find interesting
+        recommendations: Other courses that you might find interesting
+        access_course: Προσπέλαση κατάρτισης
+        session_selectable_cta: PICK A SESSION
+        callback_cta: Request details
+        description: In a few words
+        goals: Στόχοι
+        course_modules: Course modules
+        trainer: Trainer
+    users:
+      update:
+        success: Personal Infos successfully updated
+      edit:
+        title: Personal informations
+        form:
+          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+          first_name: Όνομα
+          last_name: Όνομα
+          phone_number: Τηλέφωνο
+          email: Email
+          message: Μήνυμα
+          submit: Αποθήκευση
+      show:
+        registration_request: Registration Requests
+        organization: Οργανισμός
+        quotes: "Quotes"
+        pdf_link: "PDF Link"
+        status: "Κατάσταση"
+        creation_date: "Creation Date"
+        actions: "Ενέργειες"
+        view_pdf: "View PDF"
+        no_pdf_attached: "No PDF attached"
+        accept: "Αποδοχή"
+        cancel: "Ακύρωση"
+        pay_invoice: "Pay invoice online"
+        see_invoice: "Δείτε το τιμολόγιο"
+        are_you_sure: "Are you sure?"
+        handle_subscriptions: '-> Manage your subscriptions and related invoices'
+        subscriptions: Your subscriptions
+        edit: Επεξεργασία
+        no_registrations: You haven't purchased any courses.
+        cta_text: 'Access'
+        heading: My profile
+        courses: Your courses
+        download: Λήψη
+        full_name: Πλήρες όνομα
+        email: Email
+        subtitle: Personal details, invoices and courses
+        invoices: Τιμολόγια
+        download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
+        access_catalog: Access the course catalog
+        no_invoices: You don't have any invoices.
+        stripe_invoicing:
+          access: Access your invoices
+    contact:
+      submit: Υποβολή
+      optional: Προαιρετικό
+      max_chars: Max. %{max} characters
+  admin:
+    organizations:
+      buttons:
+        add_organization_owner: Add organization owner
+        remove_organization_owner: Remove organization owner
+      remove_organization_owner:
+        success: Le responsable a bien été supprimé
+    page_builder: CMS
+    activate_stripe: Activate Stripe
+    translatable_attributes:
+      title: Translatable attributes
+      description: Those are the attributes that can be translated in the languages defined for this account.
+    draft: Πρόχειρο
+    published_in: Published in
+    products:
+      price_cents_currencies:
+        currency: Currency
+        price_without_tax: Price without tax
+        price_with_tax: Price with tax
+      new:
+        prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
+    payment_transactions:
+      regenerate_invoice:
+        cta: Regenerate invoice
+        success: Invoice is regenerating, come back in a few seconds to download it again
+    actions:
+      new_organization_credit: Create credits
+      administer: Administer
+    select_version_language: Select version language
+    translatable_field: Translatable field
+    logout: Logout
+    import_cta: Import %{lms_name}
+    boolean:
+      false: "Λάθος"
+      true: "Σωστό"
+    administrators:
+      errors:
+        invalid_email: This is not a valid email
+    users:
+      errors:
+        invalid_email: This is not a valid email
+    organizations_owners:
+      errors:
+        invalid_email: Merci d'indiquer un email valide
+        organization_owner_already_exists: Un compte existe déjà avec cet email
+    mobility_translations:
+      title_form: Translation for
+      title_form_in: in
+      new: Create this translation
+      edit: Edit this translation
+    programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo enables you to configure different Registration mode
+          unique: '<strong>Unique </strong> : You only have a single long session for the program. User is automatically added to the session with <strong>the earliest - past or future - starting date</strong> and that has a <strong>future ending date</strong>.'
+          selectable: '<strong>Selectable </strong> : User can select the sessions that work best for him. Session available to users will necessarily have a <strong>future end date</strong>'
+      image_cover_purge:
+        success: Image cover successfully deleted
+      import:
+        errors:
+          no_creds: Please fill your LMS api credentials in the Global configuration tab
+        wait: Currently importing from LMS, please reload the page in a few seconds
+  ctas:
+    cart:
+      add: Add to cart
+      remove: Remove from cart
+      access: Go to cart
+  cookie_banner:
+    accept: Accept all
+    choose: Επιλέξτε
+    no_thanks: Decline all
+    accept_general: This site uses cookies, that you can accept by clicking this button
+    authorizing: You can choose what you authorize
+    required: Only necessary cookies
+    performance: Cookies επιδόσεων
+    features: Feature cookies
+    personnalization: Personnalisation cookies
+    advertising: Ads cookies
+    save: Αποθήκευση
