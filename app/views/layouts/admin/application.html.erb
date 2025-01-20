@@ -42,7 +42,7 @@ By default, it renders:
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
       <body class="yunoo">
-        <div class="app-container" data-controller='administrate'>
+        <div class="app-container" data-controller='administrate' data-administrate-translations-value="<%= translations_as_json('placeholders') %>">
           <%= render "navigation" -%>
 
           <main class="main-content" role="main">

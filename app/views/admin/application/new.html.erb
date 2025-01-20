@@ -22,9 +22,16 @@ to do the heavy lifting.
   ) %>
 <% end %>
 
+<% locale = :en %>
+<% exists_in_locale = I18n.exists?(display_resource_name(page.resource_name).titleize, locale: locale) %>
+
 <header class="main-content__header">
   <h1 class="main-content__page-title">
-    <%= content_for(:title) %>
+    <% if exists_in_locale %>
+      <%= t(display_resource_name(page.resource_name).titleize) %>
+    <% else %>
+      <%= display_resource_name(page.resource_name).titleize %>
+    <% end %>
   </h1>
 
   <%= content_for(:header_middle) %>

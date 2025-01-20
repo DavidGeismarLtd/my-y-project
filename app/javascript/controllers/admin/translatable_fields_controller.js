@@ -5,14 +5,12 @@ export default class extends Controller {
 
   connect() {
     this.makeButtonActive()
+    this.handleTranslatableLocale()
   }
 
-  showFields(event) {
-    event.stopPropagation() & event.preventDefault()
-    this.langValue = event.target.dataset.lang
-    this.makeButtonActive()
+  showFields(lang) {
     this.fieldTargets.forEach(element => {
-      if (element.dataset.lang == event.target.dataset.lang) {
+      if (element.dataset.lang == lang) {
         element.classList.remove('hidden')
       } else {
         if (!element.classList.contains('hidden')) {
@@ -20,6 +18,23 @@ export default class extends Controller {
         }
       }
     });
+  }
+
+  handleTranslatableLocale(){
+    this.translatableSelector = document.getElementById('translatable_locale')
+    if (!this.translatableSelector) {
+      return
+    }
+    const selectizeInstance = this.translatableSelector.selectize
+    const firstOptionValue = selectizeInstance.options[Object.keys(selectizeInstance.options)[0]].value
+    selectizeInstance.setValue(firstOptionValue)
+    selectizeInstance.on('change', (value) => {
+      console.log(value)
+      if (value == "") {
+        return
+      }
+      this.showFields(value)
+    })
   }
 
   makeButtonActive() {

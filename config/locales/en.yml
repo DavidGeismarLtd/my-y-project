@@ -231,6 +231,10 @@ en:
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
         subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+    field:
+      active_storage:
+        upload_a_file: Upload a file
+        actual_file: Actual file
     stats:
       customer_count: Number of accounts created
       total_turnover: Total revenue
@@ -257,6 +261,8 @@ en:
         new_resource: Create %{resource}
         edit_resource: Edit %{resource}
         show_resource: Details %{resource}
+        back_to_list: Back to list
+        create: Create
     actions:
       destroy: Delete
       show_resource: Back to %{name}
@@ -521,11 +527,16 @@ en:
       product: Product
       organization_credits_count: Number of credits
     app_style:
+      personalisation: Personalisation
       logos: Logos
       colors: Colors
+      general: General
+      buttons: Buttons
+      gradient_banner: Gradient banner
+      tags: Tags
       font: Font
-      app_logo_footer: Logo desktop (footer)
-      app_logo: Logo desktop (header)
+      app_logo_footer: Logo desktop footer
+      app_logo: Logo desktop header
       logo_1x1: Logo mobile
       tag_background_color: Tags background color (coming soon tag)
       tag_text_color: Tags text color (coming soon tag)
@@ -956,6 +967,11 @@ en:
       goals: Learning Goals
       languages: Available languages
       testimonials: Testimonials
+      marketplace: Marketplace
+      users_and_role: Users & Role
+      sales_and_billing: Sales & Billing
+      settings: Settings
+      content: Content
       ranking_percentage: Satisfaction rate (%)
       learning_item: Related Lms Object
       display_price_kind: Display price
@@ -2199,8 +2215,12 @@ en:
         currency: Currency
         price_without_tax: Price without tax
         price_with_tax: Price with tax
+        create_product: Create product
       new:
+        prefill_inputs_title: Prefill with existing data
         prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
+        cancel: Cancel
+        validate: Validate
     payment_transactions:
       regenerate_invoice:
         cta: Regenerate invoice
@@ -2242,6 +2262,12 @@ en:
         errors:
           no_creds: Please fill your LMS api credentials in the Global configuration tab
         wait: Currently importing from LMS, please reload the page in a few seconds
+    form:
+      submit: Save changes
+    placeholders:
+      font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography
+      font_href: Enter the link to your font (e.g., https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Authors
   ctas:
     cart:
       add: Add to cart

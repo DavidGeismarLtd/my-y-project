@@ -28,29 +28,25 @@
     </div>
   <% end %>
 
-  <div class="field-unit field-unit--string">
-    <% learning_item_attr = page.attributes[:lms_object].find { |attr| attr.attribute.to_s == "learning_item" } %>
-    <% if should_display_attribute?(learning_item_attr) %>
-      <%= render_field learning_item_attr, f: f %>
-    <% end %>
-  </div>
-
   <hr/>
   <div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
-    <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
-      <div class="translatable-fields-pane">
-        <div>
-          <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
-
-          <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
+    <fieldset class="field-unit--nested custom-accordion" aria-expanded="true">
+      <%= render partial: 'grouped_attributes_form_head', locals: { title: I18n.t('admin.products.price_cents_currencies.create_product', default: 'Create product'), f: f } %>
+      <div class="elements">
+          <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
+            <%= render "locales_tabs" %>
+          <% end %>
+        <div class="field-unit field-unit--select">
+          <% learning_item_attr = page.attributes[:lms_object].find { |attr| attr.attribute.to_s == "learning_item" } %>
+          <% if should_display_attribute?(learning_item_attr) %>
+            <%= render_field learning_item_attr, f: f %>
+          <% end %>
         </div>
-
-        <%= render "locales_tabs" %>
       </div>
-    <% end %>
-   <%= render "grouped_attributes_form", page:, grouped_attributes: page.attributes.reject{|attr| attr.to_s == "lms_object" }, f: %>
-  </div>
-  <div class="form-actions">
-    <%= f.submit %>
+    </fieldset>
+    <%= render "grouped_attributes_form", accordions_opened: true, page:, grouped_attributes: page.attributes.reject{|attr| attr.to_s == "lms_object" }, f: %>
+    <fieldset class="form-actions field-unit--nested">
+      <%= f.submit %>
+    </fieldset>
   </div>
 <% end %>

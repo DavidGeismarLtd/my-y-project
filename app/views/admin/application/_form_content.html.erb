@@ -28,7 +28,7 @@
     </div>
   <% end %>
   <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
-</div>
-<div class="form-actions">
-  <%= f.submit %>
+  <fieldset class="form-actions field-unit--nested">
+    <%= f.submit t('admin.form.submit', default: 'Save changes') %>
+  </fieldset>
 </div>

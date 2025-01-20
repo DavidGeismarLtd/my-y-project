@@ -4256,6 +4256,8 @@ fr:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API LMS dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
+    placeholders:
+      product_author_id: Auteurs
   ctas:
     cart:
       add: Ajouter au panier

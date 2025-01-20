@@ -79,9 +79,9 @@ class AppStyleDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = {
     logos: %i[
-      logo_1x1
       app_logo
       app_logo_footer
+      logo_1x1
     ],
     colors: %i[
       base_text_color
@@ -117,6 +117,8 @@ class AppStyleDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how authors are displayed
   # across all pages of the admin dashboard.
   #
+
+  #'common.app_style.personalisation'
 
   def display_resource(_resource)
     'Styles'

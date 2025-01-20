@@ -1,16 +1,16 @@
-  <% grouped_attributes.each do |title, attributes| -%>
-    <fieldset class="<%= "field-unit--nested" if title.present? %>">
-      <% if title.present? %>
-        <span class="legend"><%= t "helpers.label.#{f.object_name}.#{title}", default: title %></span>
-      <% end %>
+  <% accordions_closed = false if accordions_closed.nil? %>
+  <% accordions_opened = false if accordions_opened.nil? %>
+  <% grouped_attributes.each_with_index do |(title, attributes), index| -%>
+    <fieldset class="<%= "field-unit--nested custom-accordion" if title.present? %>" aria-expanded="<%= accordions_opened || (index.zero? && !accordions_closed)  %>">
+      <%= render partial: 'grouped_attributes_form_head', locals: { title: title, f: f } %>
 
       <% css_classes = "elements" %>
-      <% css_classes += " grid gap-5 lg:grid-cols-2 xl:grid-cols-3" if title.name == "logos" %>
+      <% css_classes += " grid gap-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" if title.is_a?(String) ? title == "logos" : title&.name == "logos" %>
       <% css_classes_section = "elements-section" %>
-      <% css_classes_section += " grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" if title.name == "colors" %>
+      <% css_classes_section += " grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" if title.is_a?(String) ? title == "colors" : title&.name == "colors" %>
 
       <div class="<%= css_classes %>">
-        <% if title.name == 'colors' %>
+        <% if title.is_a?(String) ? title == "colors" : title&.name == "colors" %>
           <% ordered_attributes_general = ['base_text_color'] %>
           <% filtered_attributes = attributes.select { |attribute| ordered_attributes_general.include?(attribute.name) } %>
             <p class="section-legend"><%= t('common.app_style.general') %></p>
@@ -48,7 +48,6 @@
           <% if filtered_attributes.present? %>
             <div class="<%= css_classes_section %>">
               <% filtered_attributes.each do |attribute| %>
-                <%= attribute.name %>
                 <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>
               <% end %>
             </div>

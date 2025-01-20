@@ -15,16 +15,18 @@ By default, the input is a text field for the image's URL.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/Image
 %>
 
-<div class="field-unit__label">
+<div class="field-unit__label self-start">
   <%= f.label field.attribute %>
 </div>
 
-<div class="field-unit__field">
+<div class="field-unit__field flex flex-col flex-grow">
   <% if field.attached? %>
     <%= render partial: 'fields/active_storage/items', locals: { field: field } %>
+  <% else %>
+    <div class="attachments-listing"><div class="empty"></div></div>
   <% end %>
 
-  <div>
+  <div class="mt-auto">
     <div class="custom-upload">
         <label for="<%= field.resource.class.name.underscore + "_" + field.attribute.name %>" class="button secondary icon-left">
             <i class="fa-fw fa-solid fa-upload"></i>

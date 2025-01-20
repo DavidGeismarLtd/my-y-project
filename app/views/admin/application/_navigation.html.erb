@@ -193,19 +193,19 @@ as defined by the routes in the `admin/` namespace
       <div class="modal-box closed settings" data-modal-box="user-settings">
         <ul>
           <li>
-            <%= link_to edit_admin_user_path(current_user), class: "navigation__link navigation__link--logout" do %>
+            <%= link_to edit_admin_user_path(current_user), class: "navigation__link default" do %>
               <i style="margin-right: 12px;" class="fas fa-user"></i>
               <span class="navigation__link__title"><%= I18n.t("administrate.rise_up.header.my_account") %></span>
             <% end %>
           </li>
           <li>
-            <%= link_to "https://helpdesk.riseup.ai/hc/fr", target: "_blank", class: "navigation__link navigation__link--logout", title: "Helpdesk" do %>
+            <%= link_to "https://helpdesk.riseup.ai/hc/fr", target: "_blank", class: "navigation__link default", title: "Helpdesk" do %>
               <i style="margin-right: 12px;" class="fas fa-question-circle"></i>
               <span class="navigation__link__title">Helpdesk</span>
             <% end %>
           </li>
           <li>
-            <%= link_to(destroy_user_session_path, method: :delete, class: "navigation__link navigation__link--logout", id: "nav-logout", title: t('admin.logout')) do %>
+            <%= link_to(destroy_user_session_path, method: :delete, class: "navigation__link navigation__link--logout danger", id: "nav-logout", title: t('admin.logout')) do %>
               <i style="margin-right: 12px;" class='fa-fw fa fa-sign-out'></i>
               <span class="navigation__link__title"><%= t('admin.logout') %></span>
             <% end %>
