@@ -27,7 +27,7 @@ pl:
             background_gradient_end: "Kolor końcowy"
             text_color_on_gradient: "Kolor czcionki na gradiencie"
         sections:
-          navbar_01:
+          navbar_simple:
             name: "Nagłówek"
             settings:
               mobile_logo: "Logo mobilne"
@@ -46,7 +46,7 @@ pl:
               list_item:
                 settings:
                   product: "Produkt"
-          text_01:
+          text_left:
             name: "Prosty tekst"
             settings:
               title: "Nazwa"
@@ -63,10 +63,8 @@ pl:
               team_account_body: "Tekst"
               existing_account_title: "Nazwa"
               existing_account_body: "Tekst"
-              gradient_start:
-              gradient_end: "Kolor końcowy"
-          contact_01:
-            name: "Skontaktuj się z nami"
+          contact_simple:
+            name: "Kontakt z nami"
             settings:
               title: "Lewy tytuł"
               body: "Lewy tekst"
