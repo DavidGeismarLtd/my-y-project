@@ -1,5 +1,4 @@
 class AccountCreationService < ApplicationService
-  include HubspotSupport
   include StripeSupport
   include Rails.application.routes.url_helpers
   attr_accessor(

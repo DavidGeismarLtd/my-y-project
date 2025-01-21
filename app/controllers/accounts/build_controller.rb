@@ -1,5 +1,4 @@
 class Accounts::BuildController < ApplicationController
-  include HubspotSupport
   layout 'registration/application'
   include Wicked::Wizard
   before_action :set_progress, only: [:show]

@@ -1,6 +1,5 @@
 require 'httparty'
 class AccountsController < ApplicationController
-  include HubspotSupport
   include StripeSupport
   skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
                                                               only: %i[validate_email validate_subdomain create]
