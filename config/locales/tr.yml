@@ -4,7 +4,7 @@ tr:
       title: Your brand new catalog is available
       subtitle: Check out the cards to learn more on how to use it !
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: Bağlantılı eğitim kataloğunuzu bir dakikadan kısa sürede başlatın
   build_account:
     navigation:
       previous: Önceki
@@ -13,40 +13,40 @@ tr:
     steps:
       ready_to_start:
         title: "Let's get started. We'll set up your account in a few steps. Ready?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "İşletmenizin ihtiyaçlarına göre kurulum yapmanıza yardımcı olacağız."
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "Hesap E-postası"
+        subtitle: "E-posta adresinizi girin."
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "Alt Alan Adı Yapılandırması"
+        subtitle: "Bu, sitenizin dağıtılacağı alt alan adıdır. Örnek: myshop.yunoo.io. Daha sonra sitenizi kendi alan adınıza dağıtabileceksiniz."
+        site_url: "Katalogunuz şu adreste bulunabilecek:"
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "Dil Seçimi"
+        subtitle: "Hesabınızın ana dilini seçin."
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "Para Birimi Seçimi"
+        subtitle: "İşlemler için varsayılan para birimini seçin."
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "LMS Tipi Seçimi"
+        subtitle: "Bu, Yunoo'yu bağlamak istediğiniz LMS'dir. LMS'niz Listede yok mu?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Ekleyebilmemiz için bizimle iletişime geçin!</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "Lütfen robot olmadığınızı doğrulayın."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: Kursa Dön
+      courses: Kurslarınız
   paths:
     paths:
       index:
         view_path: Kursa başlayın
-        title: "All courses you have access to :"
+        title: "Erişebildiğiniz tüm eğitimler:"
     show:
       start_course: Başlayın
-      table_of_content: Table of content
+      table_of_content: İçindekiler Tablosu
     show_step:
-      table_of_content: Table of content
+      table_of_content: İçindekiler Tablosu
       previous: "Önceki"
       next: "Sonraki"
       finish: "Bitir 🎉"

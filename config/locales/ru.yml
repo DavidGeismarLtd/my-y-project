@@ -4,7 +4,7 @@ ru:
       title: Your brand new catalog is available
       subtitle: Check out the cards to learn more on how to use it !
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: Запустите свой подключенный каталог обучения менее чем за минуту
   build_account:
     navigation:
       previous: Предыдущий
@@ -13,55 +13,55 @@ ru:
     steps:
       ready_to_start:
         title: "Let's get started. We'll set up your account in a few steps. Ready?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "Мы поможем вам настроить его в соответствии с вашими бизнес-потребностями."
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "Эл. почта учетной записи"
+        subtitle: "Укажите адрес электронной почты."
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "Настройка поддомена"
+        subtitle: "Это поддомен, на котором будет развернут ваш сайт. Например: myshop.yunoo.io. Позже вы сможете развернуть свой сайт на своем собственном доменном имени."
+        site_url: "Ваш каталог будет доступен по адресу:"
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "Выбор языка"
+        subtitle: "Выберите основной язык для вашей учетной записи."
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "Выбор валюты"
+        subtitle: "Выберите валюту по умолчанию для транзакций."
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "Выбор типа СДО"
+        subtitle: "Это СДО, которую вы хотите подключить к Yunoo. Вашей СДО нет в списке? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Свяжитесь с нами, чтобы мы могли добавить ее!</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "Пожалуйста, подтвердите, что вы не робот."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: Вернуться в магазин
+      courses: Ваши курсы
   paths:
     paths:
       index:
         view_path: Начать тренинг
-        title: "All courses you have access to :"
+        title: "Все курсы, к которым у вас есть доступ:"
     show:
       start_course: Начать
-      table_of_content: Table of content
+      table_of_content: Содержание
     show_step:
-      table_of_content: Table of content
+      table_of_content: Содержание
       previous: "Предыдущий"
       next: "Далее"
       finish: "Закончить 🎉"
       no_video: "No video available"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: Путь пройден
+      subtitle: Поздравляем, вы прошли путь!
+      link: Найти новый курс
   magic_forms:
-    domain: Your account will be deployed on
+    domain: Ваш аккаунт будет развернут по адресу
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: Ваш аккаунт Stripe был успешно создан
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: Запустите ваш подключенный каталог обучения менее чем за минуту
   multi_step_form:
     navigation_buttons:
       submit: Отправить
@@ -70,20 +70,20 @@ ru:
   flash:
     invoices:
       create:
-        success: "Your invoice is being generated"
+        success: "Ваш счет формируется"
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: Ваш запрос коммерческого предложения был успешно зарегистрирован, мы свяжемся с вами в ближайшее время, чтобы сделать вам предложение
       accept:
-        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
+        success: Вы приняли коммерческое предложение, вы получите счет, который необходимо оплатить, чтобы завершить покупку
     registrations:
-      swap: "You have successfully swapped your registration"
+      swap: "Вы успешно поменяли регистрацию"
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
-        revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
-        alert_empty: You have not selected any registrations to revoke
-        alert_excess: You have selected too many registrations to revoke
+        revocation_complete: Спасибо, ваши аннулирования были успешно обработаны, вам больше ничего не нужно делать.
+        revocation_incomplete: Спасибо, ваши аннулирования были успешно обработаны, но у вас еще есть %{count} аннулирований для выполнения.
+        alert_empty: Вы не выбрали ни одной регистрации для аннулирования
+        alert_excess: Вы выбрали слишком много регистраций для аннулирования
   languages:
     fr: 'Французский'
     en: 'Английский'
@@ -97,15 +97,15 @@ ru:
     ja: 'Японский'
     ko: 'Корейский'
     tr: 'Турецкий'
-    zh-CN: 'Chinese (Simplified)'
-    available_in: Available in
+    zh-CN: 'Китайский (упрощенный)'
+    available_in: Доступно на
     self_translated:
       en: 'Английский'
-      fr: 'Français'
-      es: 'Español'
-      de: 'Deutsch'
-      it: 'Italiano'
-      pl: 'Polski'
+      fr: 'Французский'
+      es: 'Испанский'
+      de: 'Немецкий'
+      it: 'Итальянский'
+      pl: 'Польский'
       ru: 'русский'
       ja: '日本語'
       zh: '中文'
@@ -118,130 +118,130 @@ ru:
     canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
-      message: You have already registered for this course. To access it click on 'Access the course'.
+      message: Вы уже зарегистрированы на этот курс. Чтобы получить к нему доступ, нажмите «Доступ к курсу».
   collaborators:
     remove_collaborator_from_organization:
-      success: Collaborator successfully removed from your organization
-      error: An error happened, please try again later or contact the system admin
+      success: Сотрудник успешно удален из вашей организации
+      error: Произошла ошибка, повторите попытку позже или обратитесь к системному администратору
   collaborators_controller:
     create:
-      success: 'Collaborator successfully created'
-      failure: 'Could not save collaborator'
+      success: 'Сотрудник успешно создан'
+      failure: 'Не удалось сохранить сотрудника'
   organizations_controller:
     upload_collaborators:
-      success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
-      error_message: "An error happened importing your file, please try again later : %{errors}"
+      success_message: "Идет обработка файла. Пожалуйста, перезагрузите страницу через несколько минут, чтобы увидеть список сотрудников"
+      error_message: "Произошла ошибка при импорте файла. Пожалуйста попробуйте позже: %{errors}"
     create:
-      success_message: 'Thank you for creating a business account. You can now buy training for your teams.'
-      error_message: 'The following errors prevented your account from being created %{errors}'
+      success_message: 'Благодарим за создание корпоративного аккаунта. Теперь вы можете покупать тренинги для своих команд.'
+      error_message: 'Следующие ошибки не позволяют создать ваш аккаунт: %{errors}'
     register_collaborators_to_learning_item:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: Ваши назначения отправлены, проверьте ваш email для просмотра отчета.
     register_collaborator_to_learning_items:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: Ваши назначения отправлены, проверьте ваш email для просмотра отчета.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Невозможно создать сотрудников
+      not_created: Во время импорта произошли ошибки, и некоторые сотрудники не были зарегистрированы
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: Ошибки
   register_collaborators_mailer:
-    subject: Review of your assignment
+    subject: Проверка вашего назначения
     recap:
-      successfully_created: The following employees have been registered for training
+      successfully_created: Следующие сотрудники были зарегистрированы на обучение
       registered_header:
-        collaborator: Collaborators
+        collaborator: Сотрудники
         learning_item: Тренинги
-      not_created: The following employees could not be registered for training
+      not_created: Следующие сотрудники не смогли быть зарегистрированы на обучение
       not_registered_header:
-        collaborator: Collaborators
+        collaborator: Сотрудники
         learning_item: Тренинги
-        error: Error Message
+        error: Сообщение об ошибке
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: Не удалось зарегистрировать следующих сотрудников на тренинги
     not_registered_header:
-      collaborator: Collaborateurs
-      learning_item: Formations
-      error: Message d'erreur
+      collaborator: Сотрудники
+      learning_item: Тренинги
+      error: Сообщение об ошибке
   banner:
-    free_trial_ending: "Your free trial is ending in <strong style='color: white'> %{remaining_free_trial_days} days</strong>. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo."
-    contact_us: This is a demo version, contact us to get your own platform at contact@yunoo.io ou au +33622247331
-    training_teams: Training a team ? This way to create a
-    organization_account: Enterprise Account
+    free_trial_ending: "Ваш бесплатный пробный период заканчивается через <strong style='color: white'> %{remaining_free_trial_days} дней</strong>. Пожалуйста, <a href='https://www.yunoo.io/en/request-a-demo'>свяжитесь с нами</a>, чтобы продолжить использовать Yunoo."
+    contact_us: 'Это демо-версия, свяжитесь с нами, чтобы получить собственную платформу: contact@yunoo.io или +33622247331'
+    training_teams: Обучаете команду? Вот как создать
+    organization_account: Корпоративный аккаунт
   checkout:
     organizations:
-      add_budget: 'Purchase training budget for a value of:'
+      add_budget: 'Приобрести бюджет на обучение на сумму:'
     errors:
-      cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      cart_already_includes_item: Этот продукт уже добавлен в корзину
+      full_session: "В %{session details} больше нет мест. Выберите другое время."
       stripe:
-        api_error: 'An error has occurred, please try again in a few moments'
-        invalid_request: 'An error has occured, please contact the site administrator : %{error}'
-        live_key_for_test_user_mismatch: You are using a test user but this account is now live.
-        cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
+        api_error: 'Произошла ошибка. Повторите попытку через несколько минут.'
+        invalid_request: 'Произошла ошибка. Обратитесь к администратору сайта: %{error}.'
+        live_key_for_test_user_mismatch: Вы используете тестовую учетную запись, но этот аккаунт теперь активен.
+        cart_total_max_amount_exceeded: Ваши покупки не могут превышать 10 000 евро.
   errors:
-    invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
-    missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
+    invalid_sessions_selection_mode: "В поле «Режим выбора сеанса» выберите вариант «Не применимо»."
+    missing_sessions_selection_mode: "Укажите значение в поле «Режим выбора сеанса»."
     messages:
-      blank_in_locale: "can't be blank"
-      conflict_with_subscription_pricing: "Can't be activated if 'allow online payment' is enabled"
-      conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
-      not_saved: We were unable to register your account
+      blank_in_locale: "не может быть пустым"
+      conflict_with_subscription_pricing: "Нельзя активировать, если включена опция «Разрешить онлайн-платежи»"
+      conflict_with_registration_request: "Нельзя активировать, если включена опция «Разрешить регистрационные запросы через форму»"
+      not_saved: Нам не удалось зарегистрировать ваш аккаунт
   stripe_account_created:
-    success: Your stripe account was successfully connected to Yunoo !
+    success: Ваш аккаунт Stripe успешно подключен к Yunoo!
   embedded_videos:
-    wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
+    wrong_format: 'Неподдерживаемый формат. Поддерживаемые провайдеры: Youtube или Vimeo'
     youtube:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: Неверный формат, пожалуйста, используйте %{embed_pattern} или %{watch_pattern}
     vimeo:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: Неверный формат, пожалуйста, используйте %{embed_pattern} или %{watch_pattern}
   user:
     delete:
-      cta: Delete your account
-      success: Your account was deleted. We are sorry to see you go
+      cta: Удалить аккаунт
+      success: Ваш аккаунт удален. Нам жаль, что вы уходите
   popup:
     confirm: Вы уверены?
-  user_not_authorized: You are not authorized to access this resource
+  user_not_authorized: У вас нет прав для совершения данного действия
   administrate:
     syncs:
-      last_lms_sync_date: Last LMS synchronization
+      last_lms_sync_date: Последняя синхронизация LMS
     field_hints:
       product:
-        main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
-        sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
-        rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
-        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
-        stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
-        display_price_kind: "The type of price displayed on the product page."
-        publication_status: "The languages in which the product will be published."
-        catalogs: "The catalogs in which this product will be displayed."
+        main_video: "Видео на YouTube или Vimeo, которое будет отображаться в верхней части страницы продукта. Скопируйте URL-адрес из YouTube -> Поделиться -> Встроить (только URL-адрес)."
+        sessions_selection_mode: "Режим выбора сеанса определяет, хотите ли вы разрешить клиенту выбирать сеанс, на который он хочет зарегистрироваться."
+        rise_up_groups: "Группы Riseup, связанные с этим курсом. Учащиеся будут автоматически добавлены в эти группы."
+        payment_mode: "Режим оплаты вашего продукта. В тестовом режиме, если вы используете Stripe, вы можете использовать тестовую карту для совершения покупок - 4242424242424242."
+        stripe_payment_mode: "Режим оплаты вашего продукта. В тестовом режиме вы можете использовать тестовую карту для совершения покупок - 4242424242424242."
+        display_price_kind: "Тип цены, отображаемый на странице продукта."
+        publication_status: "Языки, на которых будет опубликован продукт."
+        catalogs: "Каталоги, в которых будет отображаться этот продукт."
       global_config:
-        timezone: "Timezone - Your learners will be created in the LMS with this timezone."
-        email_recipient: "Notification recipient email (account creation, purchases, etc.)."
-        backoffice_language: "Backoffice language."
-        activate_authors_module: "A dedicated page for authors will be created in the catalog."
-        active_languages_filter: "Allows filtering courses by language."
-        active_skills_filter: "Allows filtering courses by skills."
-        active_checkout_types_filter: "Allows filtering courses by economic model."
-        active_fundings_filter: "Allows filtering courses by funding."
-        show_filters_on_homepage: "Allows displaying filters on the homepage."
-        enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
-        google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
-        maintenance_mode: "Allows setting the site to maintenance mode."
-        revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
-        subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+        timezone: "Часовой пояс - Ваши учащиеся будут созданы в СДО с этим часовым поясом."
+        email_recipient: "Электронный адрес получателя уведомлений (создание учетной записи, покупки и т. д.)."
+        backoffice_language: "Язык панели управления."
+        activate_authors_module: "В каталоге будет создана специальная страница для авторов."
+        active_languages_filter: "Позволяет фильтровать курсы по языку."
+        active_skills_filter: "Позволяет фильтровать курсы по навыкам."
+        active_checkout_types_filter: "Позволяет фильтровать курсы по экономической модели."
+        active_fundings_filter: "Позволяет фильтровать курсы по финансированию."
+        show_filters_on_homepage: "Позволяет отображать фильтры на главной странице."
+        enable_search: "Включает поиск по каталогу."
+        enable_sign_ups: "Разрешает регистрацию на сайте."
+        google_map_api_key: "Включает автозаполнение адреса в формах (например, при регистрации)."
+        maintenance_mode: "Позволяет перевести сайт в режим обслуживания."
+        revocation_notice_period_in_days: "Количество дней до автоматического аннулирования лицензий. С этого момента менеджеру организации будут отправляться уведомления для выбора учащихся, подлежащих отзыву в случае сокращения количества лицензий для B2B-подписки. Если выбор не сделан, некоторые учащиеся будут автоматически отозваны."
+        subscription_grace_period_in_days: "Льготный период до автоматического аннулирования лицензий. Пример: если подписка заканчивается 12/10, а льготный период составляет 7 дней, лицензии будут аннулированы 12/17."
     stats:
-      customer_count: Number of accounts created
-      total_turnover: Total revenue
-      ticket_todo_count: Number of tickets to process
-      ticket_done_count: Number of tickets processed
-      payment_transaction_count: Number of transactions
+      customer_count: Количество созданных аккаунтов
+      total_turnover: Общий доход
+      ticket_todo_count: Количество заявок для обработки
+      ticket_done_count: Количество обработанных заявок
+      payment_transaction_count: Количество транзакций
       registration_count: Количество регистраций
     rise_up:
       collection_header:
         actions: Действия
-      back_to_app: Back to site
-      search_results: Search results
+      back_to_app: Вернуться на сайт
+      search_results: Результаты поиска
       results_count: "%{resources_count} результатов"
       no_results: Нет результата
       responsive_tabs:
@@ -253,90 +253,90 @@ ru:
         security: Безопасность
       actions:
         view_resource: Вид
-        new_resource: Create %{resource}
-        edit_resource: Edit %{resource}
-        show_resource: Details %{resource}
+        new_resource: Создать %{resource}
+        edit_resource: Редактировать %{resource}
+        show_resource: Подробная информация о %{resource}
     actions:
       destroy: Удалить
-      show_resource: Back to %{name}
+      show_resource: Вернуться к %{name}
     navigation:
-      back_to_app: Back to catalog
+      back_to_app: Вернуться в каталог
   devise:
     registrations:
       alerts:
-        sign_ups_not_enabled: Registrations are not authorized at the moment
-    collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
+        sign_ups_not_enabled: В настоящее время регистрация недоступна
+    collaborators_excluded: Учетные записи партнеров не имеют доступа к платформе покупок, пожалуйста, перейдите на нашу платформу электронного обучения
     registration:
-      terms_of_use: Terms of Use
-      and: and our
-      accept_terms: By signing up, you agree to our
+      terms_of_use: Условия использования
+      and: и другие
+      accept_terms: Регистрируясь, вы соглашаетесь с
     omniauth_callbacks:
       user:
-        failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
+        failure: "Не удалось аутентифицировать вас из %{kind}, потому что \"%{reason}\"."
         success: Вы успешно вошли
     failure:
       administrator:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: You're already authenticated
-        not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        not_found_in_database: Эта учетная запись не соответствует нашим данным
+        unauthenticated: Вам необходимо войти или зарегистрироваться, прежде чем продолжить.
+        unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
+        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, потому что ваша учетная запись заблокирована.
+        invalid: Неверные %{authentication_keys} или пароль.
+        invalid_token: Неверный токен аутентификации.
+        timeout: Срок действия сеанса истек. Войдите в систему еще раз, чтобы продолжить.
+        inactive: Вы успешно зарегистрировались. Тем не менее, мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
       user:
-        already_authenticated_as_admin: You're already logged in as an admin, please logout
-        already_authenticated: You are already signed in.
-        not_found_in_database: Invalid %{authentication_keys} or password.
+        already_authenticated_as_admin: Вы уже вошли в систему как администратор, пожалуйста, выйдите из системы
+        already_authenticated: Вы уже вошли в систему.
+        not_found_in_database: Неверные %{authentication_keys} или пароль.
     sessions:
       user:
-        signed_out: Signed out successfully.
-        signed_in: Signed in successfully.
+        signed_out: Выход из системы выполнен успешно.
+        signed_in: Успешный вход в систему.
       administrator:
-        signed_in: Signed in successfully.
-        signed_out: Signed out successfully.
+        signed_in: Успешный вход в систему.
+        signed_out: Выход из системы выполнен успешно.
     passwords:
       edit:
-        change_your_password: Please change your password
-        change_my_password: Please change your password
+        change_your_password: Пожалуйста, смените ваш пароль
+        change_my_password: Пожалуйста, смените ваш пароль
     mailer:
       confirmation_instructions:
-        subject: "%{account_name} - Confirmation Instructions"
+        subject: "%{account_name} - Инструкции по подтверждению"
       invitation_instructions:
         organization_owner:
-          subject: "Congratulations on creating your business account on %{account_name}!"
+          subject: "Поздравляем с созданием бизнес-аккаунта на %{account_name}!"
         account_owner:
-          subject: "Your subscription to Yunoo is now active! %{account_name} is deployed and running."
+          subject: "Ваша подписка на Yunoo теперь активна! %{account_name} развернут и работает."
         user:
-          subject: "You are invited to join %{account_name} to follow a course"
+          subject: "Вы приглашены присоединиться к %{account_name}, чтобы пройти курс"
         administrator:
-          subject: "You were invited to join %{account_name} as an admin"
+          subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
     rise_up/custom_header:
-      tab: Tab name
-      embedded_url: Embedded URL
-      kind: Kind
-      rise_up_groups: Associated groups
-      rise_up_id: RiseUp Id
-      full_width: Full width
-      hide_breadcrumb: Hide breadcrumb
-      open_in_new_window: Open in new window
+      tab: Название вкладки
+      embedded_url: Встроенный URL
+      kind: Вид
+      rise_up_groups: Связанные группы
+      rise_up_id: Идентификатор RiseUp
+      full_width: Полная ширина
+      hide_breadcrumb: Скрыть хлебные крошки
+      open_in_new_window: Открыть в новом окне
     custom_field_definition:
       name: Название
       description: Описание
       field_type: Тип
       field_types:
         text: Текст
-        integer: Integer
+        integer: Целое число
         date: Дата
-        boolean: Boolean
+        boolean: Логическое значение
       required: Необходимые
     custom_field_value:
       value: Значение
-      entity: Entity
-      custom_field_definition: Definition
+      entity: Сущность
+      custom_field_definition: Определение
     collaborator:
       email: Эл. почта
       first_name: Имя
@@ -344,40 +344,40 @@ ru:
       organization: Организация
       user: Пользователь
       full_name: ФИО
-      avatar: Profile Picture
+      avatar: Изображение профиля
     invoice_billing_detail_form:
       billable_kind:
-        individual: 'Individual'
+        individual: 'Физическое лицо'
         company: 'Компания'
       to_first_name: "Имя"
       to_last_name: "Фамилия"
       to_email: "Эл. почта"
       to_phone: "Телефон"
-      to_contact_first_name: "Contact First Name"
-      to_contact_last_name: "Contact Last Name"
-      to_contact_email: "Contact Email"
-      to_contact_phone: "Contact Phone"
-      to_company_name: "Company Name"
-      to_tax_number: "Tax Number"
-      to_line_1: "Address Line 1"
-      to_line_2: "Address Line 2"
+      to_contact_first_name: "Имя контактного лица"
+      to_contact_last_name: "Фамилия контактного лица"
+      to_contact_email: "Контактный e-mail"
+      to_contact_phone: "Телефон контактного лица"
+      to_company_name: "Название компании"
+      to_tax_number: "Налоговый номер"
+      to_line_1: "Строка адреса 1"
+      to_line_2: "Строка адреса 2"
       to_city: "Город"
       to_country: "Страна"
-      to_postal_code: "Postal Code"
+      to_postal_code: "Почтовый индекс"
     quote:
-      purchase_order_number: Purchase order number
-      billable_kind: Billable kind
+      purchase_order_number: Номер заказа на покупку
+      billable_kind: Тип плательщика
       billable_kinds:
-        individual: Individual
+        individual: Физическое лицо
         company: Компания
-      to_tax_number: Tax number
-      user: Customer
+      to_tax_number: Налоговый номер
+      user: Клиент
       pdf_record: PDF
-      number: Number
+      number: Номер
       to_city: Город
       to_country: Страна
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: Строка 1
+      to_line_2: Строка 2
       to_phone: Телефон
       to_postal_code: Почтовый индекс
       to_company_name: Название компании
@@ -385,10 +385,10 @@ ru:
       to_first_name: Имя
       to_last_name: Фамилия
       to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_last_name: Фамилия контактного лица
+      to_contact_email: Контактный Email
+      to_contact_phone: Контактный телефон
+      line_items: Пункты
       pdf: PDF
       city: Город
       country: Страна
@@ -401,43 +401,43 @@ ru:
       first_name: Имя
       last_name: Фамилия
       phone_number: Номер телефона
-      stripe_quote: Stripe quote
+      stripe_quote: Предложение Stripe
       invoice: Счет-фактура
       statuses:
         open: Open
         accepted: Принято
-        canceled: Canceled
+        canceled: Отменено
     line_item:
       product_id: Товар
       quantity: Количество
     registration_request:
       billable_kind: Billable kind
       billable_kinds:
-        individual: Individual
+        individual: Физическое лицо
         company: Компания
-      to_tax_number: Tax number
+      to_tax_number: Налоговый номер
       user: пользователь
       pdf_record: PDF
-      number: Number
+      number: Номер
       to_city: Город
       to_country: Страна
       to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_2: Строка 2
       to_phone: Телефон
       to_postal_code: Почтовый индекс
       to_company_name: Название компании
       to_email: Эл. почта
       to_first_name: Имя
       to_last_name: Фамилия
-      to_contact_first_name: Contact First name
+      to_contact_first_name: Имя контактного лица
       to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
+      to_contact_email: Контактный Email
       to_contact_phone: Contact Phone
       line_items: Line items
       pdf: PDF
       city: Город
       country: Страна
-      line_1: Line 1
+      line_1: Строка 1
       line_2: Line 2
       phone: Телефон
       postal_code: Почтовый индекс
@@ -448,7 +448,7 @@ ru:
       phone_number: Номер телефона
       created_at: Создано в
       status: Состояние
-      data: Data
+      data: Данные
       organization: Организация
       statuses:
         pending: В ожидании
@@ -459,9 +459,9 @@ ru:
       name: Name of the organization
       learners_count: Количество учеников
       organization_owner_last_name: Manager's last name
-      organization_owner_first_name: Manager's first name
+      organization_owner_first_name: Имя руководителя
       first_name: Manager's first name
-      last_name: Manager's last name
+      last_name: Фамилия руководителя
       organization_owner_email: Manager's email
       email: Manager's email
       organization: Организация
@@ -471,7 +471,7 @@ ru:
       Configuration: Конфигурация
       lms_configuration: LMS Configuration
       consumption: Использовано
-      financials: Financials
+      financials: Финансы
       stripe_configuration: Stripe Configuration
       billing_details: Billing details
       catalog_and_collaborators: Catalog and Collaborators
@@ -512,7 +512,7 @@ ru:
         used: Used
         canceled: Canceled
     grouped_organization_credit:
-      universal: Universal
+      universal: Универсальный
       product: Товар
       organization_credits_count: Количество кредитов
     app_style:
@@ -531,10 +531,10 @@ ru:
       btn_secondary_background_color: Background color secondary buttons (Add to cart)
       btn_secondary_text_color: Text color secondary buttons (Add to cart)
       btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-      btn_tertiary_text_color: Text color secondary buttons (Access cart)
+      btn_tertiary_text_color: Цвет текста вторичных кнопок (Доступ к корзине)
       background_gradient_start: Starting gradient color (homepage, goals on training page)
       background_gradient_end: End gradient color (homepage, goals on training page)
-      font_css_rule: Css rule (font-family)
+      font_css_rule: Правило Css (font-family)
       font_href: Typo link
     global_config:
       root_redirect_url: URL racine de redirection

@@ -4,7 +4,7 @@ pt:
       title: Your brand new catalog is available
       subtitle: Check out the cards to learn more on how to use it !
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: Lance o seu catálogo de formação conectado em menos de um minuto
   build_account:
     navigation:
       previous: Anterior
@@ -13,55 +13,55 @@ pt:
     steps:
       ready_to_start:
         title: "Let's get started. We'll set up your account in a few steps. Ready?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "Vamos ajudar você com a configuração com base nas suas necessidades comerciais."
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "E-mail da conta"
+        subtitle: "Forneça o seu endereço de e-mail."
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "Configuração de subdomínio"
+        subtitle: "Este é o subdomínio onde o seu site será implementado. Por exemplo: myshop.yunoo.io. Poderá implementar o seu site no seu próprio nome de domínio mais tarde."
+        site_url: "O seu catálogo estará disponível em:"
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "Seleção de idioma"
+        subtitle: "Escolha o idioma principal da sua conta."
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "Seleção de moeda"
+        subtitle: "Selecione a moeda predefinida para as transações."
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "Seleção do Tipo de LMS"
+        subtitle: "Este é o LMS ao qual pretende ligar a Yunoo. O seu LMS não está na lista? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contacte-nos para que o possamos adicionar!</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "Por favor, confirme que não é um robô."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: Voltar para a loja
+      courses: Seus cursos
   paths:
     paths:
       index:
         view_path: Iniciar formação
-        title: "All courses you have access to :"
+        title: "Todas as formações a que tem acesso:"
     show:
       start_course: Iniciar
-      table_of_content: Table of content
+      table_of_content: Tabela de conteúdos
     show_step:
-      table_of_content: Table of content
+      table_of_content: Tabela de conteúdos
       previous: "Anterior"
       next: "Seguinte"
       finish: "Concluir 🎉"
-      no_video: "No video available"
+      no_video: "Nenhum vídeo disponível"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: Percurso concluído
+      subtitle: Parabéns, concluiu o percurso!
+      link: Encontrar uma nova formação
   magic_forms:
-    domain: Your account will be deployed on
+    domain: A sua conta será implementada em
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: A sua conta stripe foi criada com sucesso
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: Lance o seu catálogo de formação conectado em menos de um minuto
   multi_step_form:
     navigation_buttons:
       submit: Submeter
@@ -70,20 +70,20 @@ pt:
   flash:
     invoices:
       create:
-        success: "Your invoice is being generated"
+        success: "A sua Fatura está a ser gerada"
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: Seu pedido de orçamento foi registrado com sucesso, entraremos em contato o mais breve possível para fazer uma proposta
       accept:
-        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
+        success: Você aceitou o orçamento, você receberá uma factura para ser paga para finalizar sua compra
     registrations:
-      swap: "You have successfully swapped your registration"
+      swap: "Você trocou sua inscrição com sucesso"
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
-        revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
-        alert_empty: You have not selected any registrations to revoke
-        alert_excess: You have selected too many registrations to revoke
+        revocation_complete: Obrigado. As suas revogações foram processadas com sucesso. Não precisa de fazer mais nada.
+        revocation_incomplete: Obrigado. As suas revogações foram processadas com sucesso, mas ainda tem de efetuar %{count} revogações.
+        alert_empty: Não selecionou nenhuma inscrição para revogar
+        alert_excess: Selecionou demasiadas inscrições para revogar
   languages:
     fr: 'Francês'
     en: 'Inglês'
@@ -97,19 +97,19 @@ pt:
     ja: 'Japonês'
     ko: 'Coreano'
     tr: 'Turco'
-    zh-CN: 'Chinese (Simplified)'
-    available_in: Available in
+    zh-CN: 'Chinês (Simplificado)'
+    available_in: Disponível em
     self_translated:
       en: 'Inglês'
-      fr: 'Français'
-      es: 'Español'
-      de: 'Deutsch'
+      fr: 'Francês'
+      es: 'Espanhol'
+      de: 'Alemão'
       it: 'Italiano'
-      pl: 'Polski'
-      ru: 'русский'
-      ja: '日本語'
-      zh: '中文'
-      ar: 'العربية'
+      pl: 'Polaco'
+      ru: 'Русский'
+      ja: 'Japonês'
+      zh: 'Chinês'
+      ar: 'Árabe'
       pt: 'Português'
   learning_management_systems:
     moodle: Moodle
@@ -118,130 +118,130 @@ pt:
     canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
-      message: You have already registered for this course. To access it click on 'Access the course'.
+      message: Já está inscrito nesta formação. Para aceder, clique em 'Aceder à formação'.
   collaborators:
     remove_collaborator_from_organization:
-      success: Collaborator successfully removed from your organization
-      error: An error happened, please try again later or contact the system admin
+      success: Colaborador removido com sucesso da sua organização
+      error: Ocorreu um erro. Por favor, tente novamente mais tarde ou contacte o administrador do sistema
   collaborators_controller:
     create:
-      success: 'Collaborator successfully created'
-      failure: 'Could not save collaborator'
+      success: 'Colaborador criado com sucesso'
+      failure: 'Não foi possível guardar o colaborador'
   organizations_controller:
     upload_collaborators:
-      success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
-      error_message: "An error happened importing your file, please try again later : %{errors}"
+      success_message: "Estamos a processar o seu ficheiro. Recarregue a página dentro de momentos para ver os colaboradores"
+      error_message: "Ocorreu um erro ao importar o seu ficheiro, por favor tente novamente mais tarde: %{errors}"
     create:
-      success_message: 'Thank you for creating a business account. You can now buy training for your teams.'
-      error_message: 'The following errors prevented your account from being created %{errors}'
+      success_message: 'Obrigado por criar uma conta empresarial. Já pode comprar formação para as suas equipas.'
+      error_message: 'Os seguintes erros impediram a criação da sua conta: %{errors}'
     register_collaborators_to_learning_item:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: As suas atribuições foram enviadas, verifique os seus e-mails para o resumo.
     register_collaborator_to_learning_items:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: As suas atribuições foram enviadas, verifique os seus e-mails para o resumo.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Não foi possível criar colaboradores
+      not_created: Ocorreram erros durante a importação e alguns colaboradores não puderam ser registados
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: Erros
   register_collaborators_mailer:
-    subject: Review of your assignment
+    subject: Revisão da sua atribuição
     recap:
-      successfully_created: The following employees have been registered for training
+      successfully_created: Os seguintes colaboradores foram inscritos para a formação
       registered_header:
-        collaborator: Collaborators
+        collaborator: Colaboradores
         learning_item: Formações
-      not_created: The following employees could not be registered for training
+      not_created: Os seguintes colaboradores não puderam ser inscritos na formação
       not_registered_header:
-        collaborator: Collaborators
+        collaborator: Colaboradores
         learning_item: Formações
-        error: Error Message
+        error: Mensagem de erro
   recap:
     not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
     not_registered_header:
-      collaborator: Collaborateurs
+      collaborator: Colaboradores
       learning_item: Formations
-      error: Message d'erreur
+      error: Mensagem de erro
   banner:
-    free_trial_ending: "Your free trial is ending in <strong style='color: white'> %{remaining_free_trial_days} days</strong>. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo."
-    contact_us: This is a demo version, contact us to get your own platform at contact@yunoo.io ou au +33622247331
-    training_teams: Training a team ? This way to create a
-    organization_account: Enterprise Account
+    free_trial_ending: "A sua avaliação gratuita termina em <strong style='color: white'> %{remaining_free_trial_days} dias</strong>. Contacte-nos <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> para continuar a utilizar a Yunoo."
+    contact_us: Esta é uma versão de demonstração, entre em contato conosco para obter sua plataforma em contact@yunoo.io ou au +33622247331
+    training_teams: Treinar uma equipe? Esta é a maneira de criar uma
+    organization_account: Conta Corporativa
   checkout:
     organizations:
-      add_budget: 'Purchase training budget for a value of:'
+      add_budget: 'Comprar orçamento de treinamento no valor de:'
     errors:
-      cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      cart_already_includes_item: Este produto já foi adicionado ao carrinho
+      full_session: "%{session details} não podem mais acomodar novos participantes. Por favor, escolha outra sessão."
       stripe:
-        api_error: 'An error has occurred, please try again in a few moments'
-        invalid_request: 'An error has occured, please contact the site administrator : %{error}'
-        live_key_for_test_user_mismatch: You are using a test user but this account is now live.
-        cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
+        api_error: 'Ocorreu um erro, tente novamente em alguns instantes'
+        invalid_request: 'Ocorreu um erro, entre em contato com o administrador do site: %{error}'
+        live_key_for_test_user_mismatch: Está a utilizar um utilizador de teste, mas esta conta está agora ativa.
+        cart_total_max_amount_exceeded: As suas compras não podem exceder €<b>10 000</b>
   errors:
-    invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
-    missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
+    invalid_sessions_selection_mode: "Selecione \"não aplicável\" para o Modo de seleção de sessões"
+    missing_sessions_selection_mode: "Selecione um valor para o Modo de seleção de sessões"
     messages:
-      blank_in_locale: "can't be blank"
-      conflict_with_subscription_pricing: "Can't be activated if 'allow online payment' is enabled"
-      conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
-      not_saved: We were unable to register your account
+      blank_in_locale: "não pode estar em branco"
+      conflict_with_subscription_pricing: "Não pode ser ativado se a opção \"permitir pagamento online\" estiver ativada"
+      conflict_with_registration_request: "Não pode ser ativado se a opção \"permitir pedido de inscrição através de formulário\" estiver ativada"
+      not_saved: Não foi possível registar a sua conta
   stripe_account_created:
-    success: Your stripe account was successfully connected to Yunoo !
+    success: A sua conta Stripe foi conectada com sucesso à Yunoo!
   embedded_videos:
-    wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
+    wrong_format: 'Formato não suportado. Os provedores suportados são Youtube ou Vimeo'
     youtube:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: Formato incorreto, siga %{embed_pattern} ou %{watch_pattern}
     vimeo:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: Formato incorreto, siga %{embed_pattern} ou %{watch_pattern}
   user:
     delete:
-      cta: Delete your account
-      success: Your account was deleted. We are sorry to see you go
+      cta: Apagar Conta Zoom
+      success: A sua conta foi eliminada. Lamentamos sua saída
   popup:
     confirm: Você tem a certeza?
-  user_not_authorized: You are not authorized to access this resource
+  user_not_authorized: Não tem autorização para aceder a este recurso
   administrate:
     syncs:
-      last_lms_sync_date: Last LMS synchronization
+      last_lms_sync_date: Última sincronização com o LMS
     field_hints:
       product:
-        main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
-        sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
-        rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
-        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
-        stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
-        display_price_kind: "The type of price displayed on the product page."
-        publication_status: "The languages in which the product will be published."
-        catalogs: "The catalogs in which this product will be displayed."
+        main_video: "Um vídeo do YouTube ou Vimeo que será exibido no topo da página do produto - recupere o URL em YouTube -> Compartilhar -> Incorporar (somente URL)."
+        sessions_selection_mode: "O modo de seleção de sessão determina se pretende permitir que o cliente selecione a sessão na qual se pretende inscrever."
+        rise_up_groups: "Os grupos Riseup associados a esta formação - os formandos serão adicionados automaticamente a estes grupos."
+        payment_mode: "O modo de pagamento para o seu produto. No modo de teste, se estiver a utilizar o Stripe, pode utilizar um cartão de teste para efetuar compras - 4242424242424242."
+        stripe_payment_mode: "O modo de pagamento para o seu produto. No modo de teste, pode utilizar um cartão de teste para efetuar compras - 4242424242424242."
+        display_price_kind: "O tipo de preço apresentado na página do produto."
+        publication_status: "Os idiomas nos quais o produto será publicado."
+        catalogs: "Os Catálogos nos quais este produto será exibido."
       global_config:
-        timezone: "Timezone - Your learners will be created in the LMS with this timezone."
-        email_recipient: "Notification recipient email (account creation, purchases, etc.)."
-        backoffice_language: "Backoffice language."
-        activate_authors_module: "A dedicated page for authors will be created in the catalog."
-        active_languages_filter: "Allows filtering courses by language."
-        active_skills_filter: "Allows filtering courses by skills."
-        active_checkout_types_filter: "Allows filtering courses by economic model."
-        active_fundings_filter: "Allows filtering courses by funding."
-        show_filters_on_homepage: "Allows displaying filters on the homepage."
-        enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
-        google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
-        maintenance_mode: "Allows setting the site to maintenance mode."
-        revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
-        subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+        timezone: "Fuso horário - seus formandos serão criados no LMS com este fuso horário."
+        email_recipient: "E-mail do destinatário da notificação (criação de conta, compras etc.)."
+        backoffice_language: "Idioma do backoffice."
+        activate_authors_module: "Uma página dedicada aos autores será criada no Catálogo."
+        active_languages_filter: "Permite filtrar cursos por idioma."
+        active_skills_filter: "Permite filtrar cursos por Competências."
+        active_checkout_types_filter: "Permite filtrar cursos por modelo econômico."
+        active_fundings_filter: "Permite filtrar cursos por financiamento."
+        show_filters_on_homepage: "Permite exibir filtros na <span class=\"notranslate\">homepage</span>."
+        enable_search: "Ativa a pesquisa no Catálogo."
+        enable_sign_ups: "Permite inscrições no site."
+        google_map_api_key: "Permite definir o preenchimento automático de endereço em seus formulários (por exemplo, para registro)."
+        maintenance_mode: "Permite definir o site para o modo de manutenção."
+        revocation_notice_period_in_days: "Número de dias antes da revogação automática das licenças. A partir deste ponto, serão enviadas notificações ao gestor da organização para que este selecione os formandos a revogar em caso de redução do número de licenças para uma subscrição B2B. Se não for feita qualquer escolha, alguns formandos serão automaticamente revogados."
+        subscription_grace_period_in_days: "O período de carência antes da revogação automática das licenças. Exemplo: se a subscrição terminar a 12/10 e o período de carência for de 7 dias, as licenças serão revogadas a 17/12."
     stats:
-      customer_count: Number of accounts created
-      total_turnover: Total revenue
-      ticket_todo_count: Number of tickets to process
-      ticket_done_count: Number of tickets processed
-      payment_transaction_count: Number of transactions
+      customer_count: Número de contas criadas
+      total_turnover: Receita total
+      ticket_todo_count: Número de pedidos para processar
+      ticket_done_count: Número de tickets processados
+      payment_transaction_count: Número de transações
       registration_count: Número de registos
     rise_up:
       collection_header:
         actions: Ações
-      back_to_app: Back to site
-      search_results: Search results
+      back_to_app: Voltar ao site
+      search_results: Resultados da pesquisa
       results_count: "%{resources_count} resultados"
       no_results: Nenhum resultado
       responsive_tabs:
@@ -253,90 +253,90 @@ pt:
         security: Segurança
       actions:
         view_resource: Ver
-        new_resource: Create %{resource}
-        edit_resource: Edit %{resource}
-        show_resource: Details %{resource}
+        new_resource: Criar %{resource}
+        edit_resource: Editar %{resource}
+        show_resource: Detalhes %{resource}
     actions:
       destroy: Apagar
-      show_resource: Back to %{name}
+      show_resource: Voltar a %{name}
     navigation:
-      back_to_app: Back to catalog
+      back_to_app: Voltar ao catálogo
   devise:
     registrations:
       alerts:
-        sign_ups_not_enabled: Registrations are not authorized at the moment
-    collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
+        sign_ups_not_enabled: As inscrições não estão autorizadas no momento
+    collaborators_excluded: As contas de colaborador não têm acesso à plataforma de compras. Aceda à nossa plataforma Elearning
     registration:
-      terms_of_use: Terms of Use
-      and: and our
-      accept_terms: By signing up, you agree to our
+      terms_of_use: Termos de Utilização
+      and: e os nossos
+      accept_terms: Ao registar-se, concorda com os nossos
     omniauth_callbacks:
       user:
-        failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
-        success: You successfully logged in
+        failure: "Não foi possível autenticá-lo a partir de %{kind} porque \"%{reason}\"."
+        success: Sessão iniciada com sucesso
     failure:
       administrator:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
-        already_authenticated: You're already authenticated
-        not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        already_authenticated_as_user: Já está conectado como utilizador, termine a sessão primeiro
+        already_authenticated: Já se encontra autenticado
+        not_found_in_database: Esta conta não coincide com os nossos registos
+        unauthenticated: Precisa de iniciar sessão ou criar conta para continuar.
+        unconfirmed: Tem de confirmar o seu endereço de %{email} antes de continuar.
+        locked: Criou a sua conta com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta está bloqueada.
+        invalid: '%{authentication_keys} ou palavra-passe inválidos.'
+        invalid_token: Token de autenticação incorreto.
+        timeout: A sua sessão expirou. Efetue novamente o início de sessão para continuar.
+        inactive: A sua inscrição foi realizada com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta ainda não foi ativada.
       user:
-        already_authenticated_as_admin: You're already logged in as an admin, please logout
-        already_authenticated: You are already signed in.
-        not_found_in_database: Invalid %{authentication_keys} or password.
+        already_authenticated_as_admin: Já efetuou o início de sessão como administrador, termine a sessão primeiro
+        already_authenticated: Já está registado.
+        not_found_in_database: Endereço de %{authentication_keys} ou palavra-passe inválidos.
     sessions:
       user:
-        signed_out: Signed out successfully.
-        signed_in: Signed in successfully.
+        signed_out: Sessão terminada com sucesso.
+        signed_in: Sessão iniciada com sucesso.
       administrator:
-        signed_in: Signed in successfully.
-        signed_out: Signed out successfully.
+        signed_in: Sessão iniciada com sucesso.
+        signed_out: Sessão terminada com sucesso.
     passwords:
       edit:
-        change_your_password: Please change your password
-        change_my_password: Please change your password
+        change_your_password: Por favor altere a sua palavra-passe
+        change_my_password: Por favor, altere a sua senha
     mailer:
       confirmation_instructions:
-        subject: "%{account_name} - Confirmation Instructions"
+        subject: "%{account_name} - Instruções de confirmação"
       invitation_instructions:
         organization_owner:
-          subject: "Congratulations on creating your business account on %{account_name}!"
+          subject: "Parabéns por criar a sua conta empresarial em %{account_name}!"
         account_owner:
-          subject: "Your subscription to Yunoo is now active! %{account_name} is deployed and running."
+          subject: "Sua Subscription para a Yunoo já está ativa! A %{account_name} está implementada e em funcionamento."
         user:
-          subject: "You are invited to join %{account_name} to follow a course"
+          subject: "Você foi convidado(a) para aderir à %{account_name} para frequentar um curso"
         administrator:
-          subject: "You were invited to join %{account_name} as an admin"
+          subject: "Você foi convidado a aderir à %{account_name} como administrador"
   common:
     rise_up/custom_header:
-      tab: Tab name
-      embedded_url: Embedded URL
-      kind: Kind
-      rise_up_groups: Associated groups
-      rise_up_id: RiseUp Id
-      full_width: Full width
-      hide_breadcrumb: Hide breadcrumb
-      open_in_new_window: Open in new window
+      tab: Nome do separador
+      embedded_url: URL incorporado
+      kind: Tipo
+      rise_up_groups: Grupos associados
+      rise_up_id: ID do RiseUp
+      full_width: Largura total
+      hide_breadcrumb: Ocultar breadcrumbs
+      open_in_new_window: Abrir em nova janela
     custom_field_definition:
       name: Nome
       description: Descrição
       field_type: Tipo
       field_types:
         text: Texto
-        integer: Integer
+        integer: Inteiro
         date: Data
-        boolean: Boolean
+        boolean: Booleano
       required: Obrigatório
     custom_field_value:
       value: Valor
-      entity: Entity
-      custom_field_definition: Definition
+      entity: Entidade
+      custom_field_definition: Definição
     collaborator:
       email: E-mail
       first_name: Nome
@@ -344,7 +344,7 @@ pt:
       organization: Organização
       user: Utilizador
       full_name: Nome completo
-      avatar: Profile Picture
+      avatar: Foto de perfil
     invoice_billing_detail_form:
       billable_kind:
         individual: 'Individual'
@@ -353,31 +353,31 @@ pt:
       to_last_name: "Apelido"
       to_email: "E-mail"
       to_phone: "Telefone"
-      to_contact_first_name: "Contact First Name"
-      to_contact_last_name: "Contact Last Name"
-      to_contact_email: "Contact Email"
-      to_contact_phone: "Contact Phone"
-      to_company_name: "Company Name"
-      to_tax_number: "Tax Number"
+      to_contact_first_name: "Nome próprio da Pessoa para contato"
+      to_contact_last_name: "Sobrenome da Pessoa para contato"
+      to_contact_email: "E-mail da Pessoa para contato"
+      to_contact_phone: "Telefone da Pessoa para contato"
+      to_company_name: "Nome da Empresa"
+      to_tax_number: "Número de identificação fiscal"
       to_line_1: "Address Line 1"
       to_line_2: "Address Line 2"
       to_city: "Localidade"
       to_country: "País"
-      to_postal_code: "Postal Code"
+      to_postal_code: "Código postal"
     quote:
-      purchase_order_number: Purchase order number
-      billable_kind: Billable kind
+      purchase_order_number: Número da ordem de compra
+      billable_kind: Tipo de Faturamento
       billable_kinds:
         individual: Individual
         company: Empresa
-      to_tax_number: Tax number
-      user: Customer
+      to_tax_number: Número de identificação fiscal
+      user: Cliente
       pdf_record: PDF
       number: Número
       to_city: Localidade
       to_country: País
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: Linha 1
+      to_line_2: Linha 2
       to_phone: Telefone
       to_postal_code: Código postal
       to_company_name: Nome da empresa
@@ -385,10 +385,10 @@ pt:
       to_first_name: Nome
       to_last_name: Apelido
       to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_last_name: Apelido do contato
+      to_contact_email: E-mail de contato
+      to_contact_phone: Telefone de contato
+      line_items: Itens de linha
       pdf: PDF
       city: Localidade
       country: País
@@ -401,12 +401,12 @@ pt:
       first_name: Nome
       last_name: Apelido
       phone_number: Número de telefone
-      stripe_quote: Stripe quote
+      stripe_quote: Cotação do Stripe
       invoice: Fatura
       statuses:
         open: Open
         accepted: Aceite
-        canceled: Canceled
+        canceled: Cancelado
     line_item:
       product_id: Produto
       quantity: Quantidade
@@ -415,29 +415,29 @@ pt:
       billable_kinds:
         individual: Individual
         company: Empresa
-      to_tax_number: Tax number
+      to_tax_number: Número de identificação fiscal
       user: utilizador
       pdf_record: PDF
       number: Número
       to_city: Localidade
       to_country: País
       to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_2: Linha 2
       to_phone: Telefone
       to_postal_code: Código postal
       to_company_name: Nome da empresa
       to_email: E-mail
       to_first_name: Nome
       to_last_name: Apelido
-      to_contact_first_name: Contact First name
+      to_contact_first_name: Nome próprio do contato
       to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
+      to_contact_email: E-mail de contato
       to_contact_phone: Contact Phone
       line_items: Line items
       pdf: PDF
       city: Localidade
       country: País
-      line_1: Line 1
+      line_1: Linha 1
       line_2: Line 2
       phone: Telefone
       postal_code: Código postal
@@ -448,7 +448,7 @@ pt:
       phone_number: Número de telefone
       created_at: Criado a
       status: Estado
-      data: Data
+      data: Dados
       organization: Organização
       statuses:
         pending: Pendente
@@ -459,9 +459,9 @@ pt:
       name: Name of the organization
       learners_count: Número de formandos
       organization_owner_last_name: Manager's last name
-      organization_owner_first_name: Manager's first name
+      organization_owner_first_name: Nome próprio do gerente
       first_name: Manager's first name
-      last_name: Manager's last name
+      last_name: Apelido do gerente
       organization_owner_email: Manager's email
       email: Manager's email
       organization: Organização
@@ -531,7 +531,7 @@ pt:
       btn_secondary_background_color: Background color secondary buttons (Add to cart)
       btn_secondary_text_color: Text color secondary buttons (Add to cart)
       btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-      btn_tertiary_text_color: Text color secondary buttons (Access cart)
+      btn_tertiary_text_color: Cor do texto dos botões secundários (Acessar carrinho)
       background_gradient_start: Starting gradient color (homepage, goals on training page)
       background_gradient_end: End gradient color (homepage, goals on training page)
       font_css_rule: Css rule (font-family)

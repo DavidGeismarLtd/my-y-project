@@ -1,0 +1,82 @@
+bg:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primary Font"
+            tag_background_color: "Tag background color (coming soon)"
+            tag_text_color: "Tag text color (coming soon)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Base text color"
+            btn_primary_divider: "Primary Button"
+            btn_primary_hint: "Examples of primary buttons: Discover, buy now"
+            btn_primary_background_color: "Цвят на фона"
+            btn_primary_text_color: "Text color"
+            btn_secondary_divider: "Secondary Button"
+            btn_secondary_hint: "Example of secondary button: Add to cart"
+            btn_secondary_background_color: "Цвят на фона"
+            btn_secondary_text_color: "Text color"
+            btn_tertiary_divider: "Tertiary Button"
+            btn_tertiary_hint: "Example of tertiary button: Go to cart"
+            btn_tertiary_background_color: "Цвят на фона"
+            btn_tertiary_text_color: "Text color"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Example pages: homepage, training objectives card"
+            background_gradient_start: "Start color"
+            background_gradient_end: "End color"
+            text_color_on_gradient: "Text color on gradient"
+        sections:
+          navbar_01:
+            name: "Header"
+            settings:
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          all_products:
+            name: "All products"
+            settings:
+              title: "Заглавие"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+            blocks:
+              label: "Products"
+              list_item:
+                settings:
+                  product: "Продукт"
+          text_01:
+            name: "Simple text"
+            settings:
+              title: "Заглавие"
+              body: "Body"
+              gradient_start:
+              gradient_end: "End color"
+          account_01:
+            name: "Select account"
+            settings:
+              title: "Main title"
+              individual_account_title: "Заглавие"
+              individual_account_body: "Текст"
+              team_account_title: "Заглавие"
+              team_account_body: "Текст"
+              existing_account_title: "Заглавие"
+              existing_account_body: "Текст"
+              gradient_start:
+              gradient_end: "End color"
+          contact_01:
+            name: "Contact us"
+            settings:
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          footer_01:
+            name: "Footer"
+            settings:
+              catch_phrase: "Catchphrase"
+              logo: "Logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"

@@ -4,7 +4,7 @@ ko:
       title: Your brand new catalog is available
       subtitle: Check out the cards to learn more on how to use it !
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: 1분 이내에 연결된 교육 카탈로그를 시작하세요
   build_account:
     navigation:
       previous: 이전
@@ -13,55 +13,55 @@ ko:
     steps:
       ready_to_start:
         title: "Let's get started. We'll set up your account in a few steps. Ready?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "비즈니스 요구 사항에 따라 설정하도록 도와드리겠습니다."
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "계정 이메일"
+        subtitle: "이메일 주소를 입력하세요."
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "하위 도메인 구성"
+        subtitle: "사이트가 배포될 하위 도메인입니다. 예: myshop.yunoo.io. 나중에 자신의 도메인 이름에 사이트를 배포할 수 있습니다."
+        site_url: "카탈로그는 에서 확인할 수 있습니다."
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "언어 선택"
+        subtitle: "계정의 기본 언어를 선택하세요."
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "통화 선택"
+        subtitle: "거래에 사용할 기본 통화를 선택하세요."
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "LMS 유형 선택"
+        subtitle: "Yunoo를 연결할 LMS입니다. 목록에 LMS가 없나요?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>저희에게 연락하여 추가해 주세요!</a>"
       recaptcha:
-        title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        title: "리캡차"
+        subtitle: "로봇이 아님을 확인하십시오."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: 상점으로 돌아가기
+      courses: 내 교육
   paths:
     paths:
       index:
         view_path: 교육과정 시작
-        title: "All courses you have access to :"
+        title: "액세스할 수 있는 모든 교육:"
     show:
       start_course: 시작
-      table_of_content: Table of content
+      table_of_content: 목차
     show_step:
-      table_of_content: Table of content
+      table_of_content: 목차
       previous: "이전"
       next: "다음"
       finish: "완료 🎉"
-      no_video: "No video available"
+      no_video: "사용 가능한 동영상 없음"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: 경로 완료
+      subtitle: 축하합니다, 경로를 완료했습니다!
+      link: 새 교육 찾기
   magic_forms:
-    domain: Your account will be deployed on
+    domain: 귀하의 계정은 다음에서 배포됩니다.
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: Stripe 계정이 성공적으로 생성되었습니다.
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: 1분 이내에 연결된 교육 카탈로그를 시작하세요
   multi_step_form:
     navigation_buttons:
       submit: 제출
@@ -70,20 +70,20 @@ ko:
   flash:
     invoices:
       create:
-        success: "Your invoice is being generated"
+        success: "인보이스가 생성 중입니다."
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: 견적 요청이 성공적으로 등록되었습니다. 최대한 빨리 연락하여 제안해 드리겠습니다.
       accept:
-        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
+        success: 견적이 수락되었습니다. 구매를 완료하기 위해 지불해야 할 인보이스를 받게 됩니다.
     registrations:
-      swap: "You have successfully swapped your registration"
+      swap: "등록을 성공적으로 교환했습니다."
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
-        revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
-        alert_empty: You have not selected any registrations to revoke
-        alert_excess: You have selected too many registrations to revoke
+        revocation_complete: 감사합니다. 해지가 성공적으로 처리되었습니다. 더 이상 아무것도 할 필요가 없습니다.
+        revocation_incomplete: 감사합니다. 해지 요청이 성공적으로 처리되었지만 아직 %{count}개의 해지 요청을 더해야 합니다.
+        alert_empty: 해지할 등록을 선택하지 않았습니다.
+        alert_excess: 해지할 등록을 너무 많이 선택했습니다.
   languages:
     fr: '프랑스어'
     en: '영어'
@@ -97,20 +97,20 @@ ko:
     ja: '일본어'
     ko: '한국어'
     tr: '터키어'
-    zh-CN: 'Chinese (Simplified)'
-    available_in: Available in
+    zh-CN: '<b>중국어</b>(간체자)'
+    available_in: 다음에서 사용 가능
     self_translated:
       en: '영어'
-      fr: 'Français'
-      es: 'Español'
-      de: 'Deutsch'
-      it: 'Italiano'
-      pl: 'Polski'
-      ru: 'русский'
-      ja: '日本語'
-      zh: '中文'
-      ar: 'العربية'
-      pt: 'Português'
+      fr: '프랑스어'
+      es: '스페인어'
+      de: '독일어'
+      it: '이탈리아어'
+      pl: '폴란드어'
+      ru: '러시아어'
+      ja: '일본어'
+      zh: '중국어'
+      ar: '아랍어'
+      pt: '포르투갈어'
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
@@ -118,130 +118,130 @@ ko:
     canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
-      message: You have already registered for this course. To access it click on 'Access the course'.
+      message: 이미 이 과정에 등록했습니다. '과정 이용'을 클릭하여 이용하세요.
   collaborators:
     remove_collaborator_from_organization:
-      success: Collaborator successfully removed from your organization
-      error: An error happened, please try again later or contact the system admin
+      success: 공동 작업자가 조직에서 성공적으로 제거되었습니다.
+      error: 오류가 발생했습니다. 나중에 다시 시도하거나 시스템 관리자에게 문의하세요.
   collaborators_controller:
     create:
-      success: 'Collaborator successfully created'
-      failure: 'Could not save collaborator'
+      success: '공동 작업자가 성공적으로 생성되었습니다.'
+      failure: '공동 작업자를 저장할 수 없습니다.'
   organizations_controller:
     upload_collaborators:
-      success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
-      error_message: "An error happened importing your file, please try again later : %{errors}"
+      success_message: "현재 파일을 처리 중입니다. 잠시 후 페이지를 새로 고침하여 공동 작업자를 확인하세요."
+      error_message: "파일을 가져오는 중 오류가 발생했습니다. 나중에 다시 시도하세요. %{errors}"
     create:
-      success_message: 'Thank you for creating a business account. You can now buy training for your teams.'
-      error_message: 'The following errors prevented your account from being created %{errors}'
+      success_message: '비즈니스 계정을 생성해 주셔서 감사합니다. 이제 팀을 위한 교육을 구매할 수 있습니다.'
+      error_message: '다음 오류로 인해 계정을 만들 수 없습니다. %{errors}'
     register_collaborators_to_learning_item:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: 과제가 발송되었습니다. 이메일에서 요약을 확인하세요.
     register_collaborator_to_learning_items:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: 과제가 발송되었습니다. 이메일에서 요약을 확인하세요.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: 공동 작업자를 생성할 수 없습니다.
+      not_created: 가져오는 동안 오류가 발생하여 일부 공동 작업자를 등록할 수 없습니다.
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: 오류
   register_collaborators_mailer:
-    subject: Review of your assignment
+    subject: 과제 검토
     recap:
-      successfully_created: The following employees have been registered for training
+      successfully_created: 다음 직원이 교육에 등록되었습니다.
       registered_header:
-        collaborator: Collaborators
+        collaborator: 공동 작업자
         learning_item: 교육
-      not_created: The following employees could not be registered for training
+      not_created: 다음 직원은 교육에 등록할 수 없습니다.
       not_registered_header:
-        collaborator: Collaborators
+        collaborator: 공동 작업자
         learning_item: 교육
-        error: Error Message
+        error: 오류 메시지
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: 다음 공동 작업자를 교육 과정에 등록할 수 없습니다.
     not_registered_header:
-      collaborator: Collaborateurs
-      learning_item: Formations
-      error: Message d'erreur
+      collaborator: 공동 작업자
+      learning_item: 교육
+      error: 오류 메시지
   banner:
-    free_trial_ending: "Your free trial is ending in <strong style='color: white'> %{remaining_free_trial_days} days</strong>. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo."
-    contact_us: This is a demo version, contact us to get your own platform at contact@yunoo.io ou au +33622247331
-    training_teams: Training a team ? This way to create a
-    organization_account: Enterprise Account
+    free_trial_ending: "무료 평가판이 <strong style='color: white'> %{remaining_free_trial_days}일</strong> 후에 종료됩니다. Yunoo를 계속 사용하려면 <a href='https://www.yunoo.io/en/request-a-demo'>문의</a>해 주세요."
+    contact_us: 데모 버전입니다. contact@yunoo.io 또는 +33622247331로 문의하여 플랫폼을 이용하세요.
+    training_teams: 팀 교육? 이러한 방식으로
+    organization_account: 기업 계정
   checkout:
     organizations:
-      add_budget: 'Purchase training budget for a value of:'
+      add_budget: '다음 금액에 해당하는 교육 예산 구매:'
     errors:
-      cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      cart_already_includes_item: 이 상품은 이미 장바구니에 담겨 있습니다.
+      full_session: "%{session details} 에는 더 이상 새로운 참가자를 수용할 수 없습니다. 다른 세션을 선택하세요."
       stripe:
-        api_error: 'An error has occurred, please try again in a few moments'
-        invalid_request: 'An error has occured, please contact the site administrator : %{error}'
-        live_key_for_test_user_mismatch: You are using a test user but this account is now live.
-        cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
+        api_error: '오류가 발생했습니다. 잠시 후 다시 시도하세요.'
+        invalid_request: '오류가 발생했습니다. 사이트 관리자에게 문의하세요. %{error}'
+        live_key_for_test_user_mismatch: 테스트 사용자를 사용하고 있지만 이 계정은 현재 활성화되어 있습니다.
+        cart_total_max_amount_exceeded: 구매 금액은 <b>10,000</b>€를 초과할 수 없습니다.
   errors:
-    invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
-    missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
+    invalid_sessions_selection_mode: "세션 선택 모드에 '해당 없음'을 선택하세요."
+    missing_sessions_selection_mode: "세션 선택 모드에 값을 선택하세요."
     messages:
-      blank_in_locale: "can't be blank"
-      conflict_with_subscription_pricing: "Can't be activated if 'allow online payment' is enabled"
-      conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
-      not_saved: We were unable to register your account
+      blank_in_locale: "비워 둘 수 없습니다."
+      conflict_with_subscription_pricing: "'온라인 결제 허용'이 활성화된 경우 활성화할 수 없습니다."
+      conflict_with_registration_request: "'양식을 통한 등록 요청 허용'이 활성화된 경우 활성화할 수 없습니다."
+      not_saved: 계정을 등록할 수 없습니다.
   stripe_account_created:
-    success: Your stripe account was successfully connected to Yunoo !
+    success: Stripe 계정이 Yunoo에 성공적으로 연결되었습니다!
   embedded_videos:
-    wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
+    wrong_format: '지원되지 않는 형식입니다. 지원되는 제공업체는 Youtube 또는 Vimeo입니다.'
     youtube:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: 잘못된 형식입니다. %{embed_pattern} 또는 %{watch_pattern}을 따르세요.
     vimeo:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: 잘못된 형식입니다. %{embed_pattern} 또는 %{watch_pattern}을 따르세요.
   user:
     delete:
-      cta: Delete your account
-      success: Your account was deleted. We are sorry to see you go
+      cta: Zoom 계정 삭제
+      success: <p>계정이 삭제되었습니다. 이용해 주셔서 감사합니다.</p>
   popup:
     confirm: 정말 진행하시겠습니까?
-  user_not_authorized: You are not authorized to access this resource
+  user_not_authorized: 이 리소스에 액세스할 권한이 없습니다
   administrate:
     syncs:
-      last_lms_sync_date: Last LMS synchronization
+      last_lms_sync_date: 마지막 LMS 동기화
     field_hints:
       product:
-        main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
-        sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
-        rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
-        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
-        stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
-        display_price_kind: "The type of price displayed on the product page."
-        publication_status: "The languages in which the product will be published."
-        catalogs: "The catalogs in which this product will be displayed."
+        main_video: "제품 페이지 상단에 표시될 YouTube 또는 Vimeo 비디오 - YouTube -> 공유 -> 퍼가기(URL만)에서 URL을 검색합니다."
+        sessions_selection_mode: "세션 선택 모드는 고객이 등록하려는 세션을 선택할 수 있도록 허용할지 여부를 결정합니다."
+        rise_up_groups: "이 과정과 관련된 Riseup 그룹 - 학습자는 이러한 그룹에 자동으로 추가됩니다."
+        payment_mode: "제품에 대한 결제 모드입니다. 테스트 모드에서 Stripe를 사용하는 경우 테스트 카드를 사용하여 구매할 수 있습니다 - 4242424242424242."
+        stripe_payment_mode: "상품에 대한 결제 모드입니다. 테스트 모드에서는 테스트 카드(4242424242424242)를 사용하여 구매할 수 있습니다."
+        display_price_kind: "상품 페이지에 표시되는 가격 유형입니다."
+        publication_status: "상품이 게시될 언어입니다."
+        catalogs: "이 상품이 표시될 카탈로그입니다."
       global_config:
-        timezone: "Timezone - Your learners will be created in the LMS with this timezone."
-        email_recipient: "Notification recipient email (account creation, purchases, etc.)."
-        backoffice_language: "Backoffice language."
-        activate_authors_module: "A dedicated page for authors will be created in the catalog."
-        active_languages_filter: "Allows filtering courses by language."
-        active_skills_filter: "Allows filtering courses by skills."
-        active_checkout_types_filter: "Allows filtering courses by economic model."
-        active_fundings_filter: "Allows filtering courses by funding."
-        show_filters_on_homepage: "Allows displaying filters on the homepage."
-        enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
-        google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
-        maintenance_mode: "Allows setting the site to maintenance mode."
-        revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
-        subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+        timezone: "시간대 - 학습자는 이 시간대를 사용하여 LMS에서 생성됩니다."
+        email_recipient: "알림 수신자 이메일(계정 생성, 구매 등)입니다."
+        backoffice_language: "백오피스 언어입니다."
+        activate_authors_module: "작성자 전용 페이지가 카탈로그에 생성됩니다."
+        active_languages_filter: "언어별로 교육 과정을 필터링할 수 있습니다."
+        active_skills_filter: "기술별로 코스를 필터링할 수 있습니다."
+        active_checkout_types_filter: "경제 모델별로 과정을 필터링할 수 있습니다."
+        active_fundings_filter: "자금 지원별로 과정을 필터링할 수 있습니다."
+        show_filters_on_homepage: "홈페이지에 필터를 표시할 수 있습니다."
+        enable_search: "카탈로그에서 검색을 활성화합니다."
+        enable_sign_ups: "사이트에서 가입을 활성화합니다."
+        google_map_api_key: "(예: 등록 시) 양식에서 주소 자동 완성을 활성화합니다."
+        maintenance_mode: "사이트를 유지 관리 모드로 설정할 수 있습니다."
+        revocation_notice_period_in_days: "B2B 구독의 라이선스 수가 감소한 경우 라이선스 자동 해지 전 일 수입니다. 이 시점부터는 조직 관리자에게 해지할 학습자를 선택하라는 알림이 전송됩니다. 선택이 없는 경우 일부 학습자는 자동으로 해지됩니다."
+        subscription_grace_period_in_days: "라이선스가 자동으로 해지되기 전의 유예 기간입니다. 예: 구독이 12/<b>10</b>에 종료되고 유예 기간이 <b>7</b>일인 경우 라이선스는 12/<b>17</b>에 해지됩니다."
     stats:
-      customer_count: Number of accounts created
-      total_turnover: Total revenue
-      ticket_todo_count: Number of tickets to process
-      ticket_done_count: Number of tickets processed
-      payment_transaction_count: Number of transactions
+      customer_count: 생성된 사용자 계정
+      total_turnover: 총 수익
+      ticket_todo_count: 처리할 티켓 수
+      ticket_done_count: 처리된 티켓 수
+      payment_transaction_count: 거래 수
       registration_count: 등록 수
     rise_up:
       collection_header:
         actions: 작업
-      back_to_app: Back to site
-      search_results: Search results
+      back_to_app: 사이트로 돌아가기
+      search_results: 검색 결과
       results_count: "%{resources_count}개의 결과"
       no_results: 결과 없음
       responsive_tabs:
@@ -253,90 +253,90 @@ ko:
         security: 보안
       actions:
         view_resource: 보기
-        new_resource: Create %{resource}
-        edit_resource: Edit %{resource}
-        show_resource: Details %{resource}
+        new_resource: '%{resource} 만들기'
+        edit_resource: '%{resource} 편집'
+        show_resource: '%{resource} 세부 정보'
     actions:
       destroy: 삭제
-      show_resource: Back to %{name}
+      show_resource: '%{name}으로 돌아가기'
     navigation:
-      back_to_app: Back to catalog
+      back_to_app: 카탈로그로 돌아가기
   devise:
     registrations:
       alerts:
-        sign_ups_not_enabled: Registrations are not authorized at the moment
-    collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
+        sign_ups_not_enabled: 현재 등록이 허용되지 않습니다.
+    collaborators_excluded: 공동 작업자 계정은 구매 플랫폼에 대한 액세스 권한이 없습니다. 전자 학습 플랫폼으로 이동하세요.
     registration:
-      terms_of_use: Terms of Use
-      and: and our
-      accept_terms: By signing up, you agree to our
+      terms_of_use: 이용 약관
+      and: 및
+      accept_terms: 가입함으로써 귀하는
     omniauth_callbacks:
       user:
-        failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
+        failure: "\"%{reason}\" 때문에 %{kind}에서 사용자를 인증할 수 없습니다."
         success: 성공적으로 로그인하셨습니다
     failure:
       administrator:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
-        already_authenticated: You're already authenticated
-        not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        already_authenticated_as_user: 이미 사용자로 로그인되어 있습니다. 먼저 로그아웃하십시오.
+        already_authenticated: 이미 인증되었습니다.
+        not_found_in_database: 이 계정은 당사 기록과 일치하지 않습니다.
+        unauthenticated: 계속하려면 로그인하거나 가입해야 합니다.
+        unconfirmed: 계속하려면 이메일 주소를 확인해야 합니다.
+        locked: 성공적으로 가입했습니다. 그러나 계정이 잠겨 있어 로그인할 수 없습니다.
+        invalid: '%{authentication_keys} 또는 비밀번호가 잘못되었습니다.'
+        invalid_token: 인증 토큰이 잘못되었습니다.
+        timeout: 세션이 만료되었습니다. 계속하려면 다시 로그인하십시오.
+        inactive: 성공적으로 가입되었습니다. 그러나 계정이 아직 활성화되지 않아 로그인할 수 없습니다.
       user:
-        already_authenticated_as_admin: You're already logged in as an admin, please logout
-        already_authenticated: You are already signed in.
-        not_found_in_database: Invalid %{authentication_keys} or password.
+        already_authenticated_as_admin: 이미 관리자로 로그인되어 있습니다. 로그아웃하십시오.
+        already_authenticated: 이미 로그인했습니다.
+        not_found_in_database: 잘못된 %{authentication_keys} 또는 비밀번호입니다.
     sessions:
       user:
-        signed_out: Signed out successfully.
-        signed_in: Signed in successfully.
+        signed_out: 로그아웃되었습니다.
+        signed_in: 로그인되었습니다.
       administrator:
-        signed_in: Signed in successfully.
-        signed_out: Signed out successfully.
+        signed_in: 로그인되었습니다.
+        signed_out: 로그아웃되었습니다.
     passwords:
       edit:
-        change_your_password: Please change your password
-        change_my_password: Please change your password
+        change_your_password: 비밀번호를 변경하십시오
+        change_my_password: 비밀번호를 변경하십시오
     mailer:
       confirmation_instructions:
-        subject: "%{account_name} - Confirmation Instructions"
+        subject: "%{account_name} - 확인 지침"
       invitation_instructions:
         organization_owner:
-          subject: "Congratulations on creating your business account on %{account_name}!"
+          subject: "%{account_name}에서 비즈니스 계정을 생성하신 것을 축하드립니다!"
         account_owner:
-          subject: "Your subscription to Yunoo is now active! %{account_name} is deployed and running."
+          subject: "Yunoo에 대한 구독이 활성화되었습니다! %{account_name}이(가) 배포되어 실행 중입니다."
         user:
-          subject: "You are invited to join %{account_name} to follow a course"
+          subject: "%{account_name}에 가입하여 교육 과정을 수강하도록 초대되었습니다."
         administrator:
-          subject: "You were invited to join %{account_name} as an admin"
+          subject: "%{account_name}에 관리자로 가입하도록 초대되었습니다."
   common:
     rise_up/custom_header:
-      tab: Tab name
-      embedded_url: Embedded URL
-      kind: Kind
-      rise_up_groups: Associated groups
-      rise_up_id: RiseUp Id
-      full_width: Full width
-      hide_breadcrumb: Hide breadcrumb
-      open_in_new_window: Open in new window
+      tab: 탭 이름
+      embedded_url: 임베디드 URL
+      kind: 종류
+      rise_up_groups: 연관된 그룹
+      rise_up_id: RiseUp ID
+      full_width: 전체 너비
+      hide_breadcrumb: 브레드크럼 숨기기
+      open_in_new_window: 새 창에서 열기
     custom_field_definition:
       name: 이름
       description: 설명
       field_type: 유형
       field_types:
         text: 텍스트
-        integer: Integer
+        integer: 정수
         date: 날짜
-        boolean: Boolean
+        boolean: 부울
       required: 필수
     custom_field_value:
       value: 값
-      entity: Entity
-      custom_field_definition: Definition
+      entity: 엔터티
+      custom_field_definition: 정의
     collaborator:
       email: 이메일
       first_name: 이름
@@ -344,56 +344,56 @@ ko:
       organization: 조직
       user: 사용자
       full_name: 성명
-      avatar: Profile Picture
+      avatar: 프로필 사진
     invoice_billing_detail_form:
       billable_kind:
-        individual: 'Individual'
+        individual: '개인'
         company: '회사'
       to_first_name: "이름"
       to_last_name: "성"
       to_email: "이메일"
       to_phone: "전화"
-      to_contact_first_name: "Contact First Name"
-      to_contact_last_name: "Contact Last Name"
-      to_contact_email: "Contact Email"
-      to_contact_phone: "Contact Phone"
-      to_company_name: "Company Name"
-      to_tax_number: "Tax Number"
-      to_line_1: "Address Line 1"
-      to_line_2: "Address Line 2"
+      to_contact_first_name: "담당자 이름"
+      to_contact_last_name: "담당자 성"
+      to_contact_email: "담당자 이메일"
+      to_contact_phone: "담당자 전화번호"
+      to_company_name: "회사 이름"
+      to_tax_number: "세금 번호"
+      to_line_1: "주소 1"
+      to_line_2: "주소 2"
       to_city: "도시"
       to_country: "국가"
-      to_postal_code: "Postal Code"
+      to_postal_code: "우편번호"
     quote:
-      purchase_order_number: Purchase order number
-      billable_kind: Billable kind
+      purchase_order_number: 구매 주문 번호
+      billable_kind: 청구 가능 종류
       billable_kinds:
-        individual: Individual
+        individual: 개인
         company: 회사
-      to_tax_number: Tax number
-      user: Customer
+      to_tax_number: 세금 번호
+      user: 고객
       pdf_record: PDF
-      number: Number
+      number: 숫자
       to_city: 도시
       to_country: 국가
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: 주소 1
+      to_line_2: 주소 2
       to_phone: 전화
       to_postal_code: 우편번호
       to_company_name: 회사 이름
       to_email: 이메일
       to_first_name: 이름
       to_last_name: 성
-      to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_first_name: 담당자 이름
+      to_contact_last_name: 담당자 성
+      to_contact_email: 담당자 이메일
+      to_contact_phone: 담당자 전화번호
+      line_items: 품목
       pdf: PDF
       city: 도시
       country: 국가
-      line_1: Line 1
-      line_2: Line 2
+      line_1: 주소 1
+      line_2: 주소 2
       phone: 전화
       postal_code: 우편번호
       company_name: 회사 이름
@@ -401,44 +401,44 @@ ko:
       first_name: 이름
       last_name: 성
       phone_number: 전화번호
-      stripe_quote: Stripe quote
+      stripe_quote: Stripe 견적
       invoice: 인보이스
       statuses:
-        open: Open
+        open: 열림
         accepted: 수락됨
-        canceled: Canceled
+        canceled: 취소됨
     line_item:
       product_id: 제품
       quantity: 수량
     registration_request:
-      billable_kind: Billable kind
+      billable_kind: 청구 가능한 종류
       billable_kinds:
-        individual: Individual
+        individual: 개인
         company: 회사
-      to_tax_number: Tax number
+      to_tax_number: 세금 번호
       user: 사용자
       pdf_record: PDF
-      number: Number
+      number: 번호
       to_city: 도시
       to_country: 국가
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: 주소 1
+      to_line_2: 2호선
       to_phone: 전화
       to_postal_code: 우편번호
       to_company_name: 회사 이름
       to_email: 이메일
       to_first_name: 이름
       to_last_name: 성
-      to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_first_name: 담당자 이름
+      to_contact_last_name: 담당자 성
+      to_contact_email: 연락처 이메일
+      to_contact_phone: 담당자 전화번호
+      line_items: 품목
       pdf: PDF
       city: 도시
       country: 국가
-      line_1: Line 1
-      line_2: Line 2
+      line_1: 1호선
+      line_2: 주소 2
       phone: 전화
       postal_code: 우편번호
       company_name: 회사 이름
@@ -448,7 +448,7 @@ ko:
       phone_number: 전화번호
       created_at: '생성 날짜:'
       status: 상태
-      data: Data
+      data: 데이터
       organization: 조직
       statuses:
         pending: 대기 중
@@ -456,222 +456,222 @@ ko:
         rejected: 거절됨
     organization_form:
       password: 비밀번호
-      name: Name of the organization
+      name: 조직 이름
       learners_count: 학습자 수
-      organization_owner_last_name: Manager's last name
-      organization_owner_first_name: Manager's first name
-      first_name: Manager's first name
-      last_name: Manager's last name
-      organization_owner_email: Manager's email
-      email: Manager's email
+      organization_owner_last_name: 관리자 성
+      organization_owner_first_name: 관리자 이름
+      first_name: 관리자 이름
+      last_name: 관리자 성
+      organization_owner_email: 관리자 이메일
+      email: 관리자 이메일
       organization: 조직
-      organization_owner: Propriétaire du compte
+      organization_owner: 계정 소유자
     organization:
-      general_informations: General informations
+      general_informations: 일반 정보
       Configuration: 구성
-      lms_configuration: LMS Configuration
+      lms_configuration: LMS 구성
       consumption: 소비량
-      financials: Financials
-      stripe_configuration: Stripe Configuration
-      billing_details: Billing details
-      catalog_and_collaborators: Catalog and Collaborators
-      three_sixty_learning_groups: Associated Groups
-      rise_up_groups: Associated Groups
-      three_sixty_learning_group_items: Associated Groups
-      rise_up_group_items: Associated Groups
-      collaborators_count: Collaborators count
+      financials: 재정
+      stripe_configuration: Stripe 구성
+      billing_details: 결제 정보
+      catalog_and_collaborators: 카탈로그 및 공동 작업자
+      three_sixty_learning_groups: 연결된 그룹
+      rise_up_groups: 연결된 그룹
+      three_sixty_learning_group_items: 연결된 그룹
+      rise_up_group_items: 연결된 그룹
+      collaborators_count: 공동 작업자 수
       management_modes:
-        budget: Budget
-        buy: Sale
-      management_mode: Management Mode
-      valid_credits: Valid credits
-      used_credits: Used credits
-      valid_grouped_organization_credits: Valid credits (total)
-      used_grouped_organization_credits: Used credits (total)
-      create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-      name: Name of the organization
+        budget: 예산
+        buy: 판매
+      management_mode: 관리 모드
+      valid_credits: 유효한 크레딧
+      used_credits: 사용한 크레딧
+      valid_grouped_organization_credits: 유효한 크레딧(총합)
+      used_grouped_organization_credits: 사용한 크레딧(총합)
+      create_collaborator_on_lms_from_import: 가져오기 중 LMS에서 공동 작업자 생성(또는 생성)
+      name: 조직 이름
       learners_count: 학습자 수
-      last_name: Manager's last name
-      first_name: Manager's first name
-      email: Manager email
-      allow_buy_budget: Enable budget mode
-      enable_collaborator_upload: Enable collaborators upload
-      organization_owner: Organization manager
+      last_name: 관리자 성
+      first_name: 관리자 이름
+      email: 관리자 이메일
+      allow_buy_budget: 예산 모드 활성화
+      enable_collaborator_upload: 공동 작업자 업로드 활성화
+      organization_owner: 조직 관리자
     organization_credit:
-      swappable: Swappable
+      swappable: 교환 가능
       organization: 조직
       Product: 제품
       registration: 등록
       quantity: 수량
-      kind: Kind
+      kind: 종류
       kinds:
-        universal: Universal
+        universal: 범용
         product: 제품
       statuses:
-        open: Open
-        used: Used
-        canceled: Canceled
+        open: 열림
+        used: 사용함
+        canceled: 취소됨
     grouped_organization_credit:
-      universal: Universal
+      universal: 범용
       product: 제품
       organization_credits_count: 크레딧 수
     app_style:
-      logos: Logos
+      logos: 로고
       colors: 색상
       font: 글꼴
-      app_logo_footer: Logo desktop (footer)
-      app_logo: Logo desktop (header)
-      logo_1x1: Logo mobile
-      tag_background_color: Tags background color (coming soon tag)
-      tag_text_color: Tags text color (coming soon tag)
-      base_text_color: Base text color
-      text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-      btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-      btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-      btn_secondary_background_color: Background color secondary buttons (Add to cart)
-      btn_secondary_text_color: Text color secondary buttons (Add to cart)
-      btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-      btn_tertiary_text_color: Text color secondary buttons (Access cart)
-      background_gradient_start: Starting gradient color (homepage, goals on training page)
-      background_gradient_end: End gradient color (homepage, goals on training page)
-      font_css_rule: Css rule (font-family)
-      font_href: Typo link
+      app_logo_footer: 로고 데스크톱(바닥글)
+      app_logo: 로고 데스크톱(헤더)
+      logo_1x1: 로고 모바일
+      tag_background_color: 태그 배경색(출시 예정 태그)
+      tag_text_color: 태그 텍스트 색상(출시 예정 태그)
+      base_text_color: 기본 텍스트 색상
+      text_color_on_gradient: 그라데이션 배경의 텍스트 색상(홈페이지, 교육 페이지의 목표)
+      btn_primary_background_color: 기본 버튼 배경 색상 (자세히 알아보기, 지금 구매)
+      btn_primary_text_color: 기본 버튼 텍스트 색상 (자세히 알아보기, 지금 구매)
+      btn_secondary_background_color: 배경 색상 보조 버튼 (장바구니에 추가)
+      btn_secondary_text_color: 텍스트 색상 보조 버튼 (장바구니에 추가)
+      btn_tertiary_background_color: 배경 색상 세 번째 버튼 (장바구니 접속)
+      btn_tertiary_text_color: (액세스 카트) 보조 버튼의 텍스트 색상
+      background_gradient_start: 시작 그라데이션 색상(홈페이지, 교육 페이지의 목표)
+      background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
+      font_css_rule: CSS 규칙(font-family)
+      font_href: 타이포 링크
     global_config:
-      root_redirect_url: URL racine de redirection
+      root_redirect_url: 리디렉션 루트 URL
       options: "옵션"
-      billing_details: "Billing details"
+      billing_details: "결제 정보"
       support: "지원"
-      social_logins: "Social logins"
-      stripe_integration: "Stripe integration"
-      payment_integration: Payment integration
-      website_tracking: "Website tracking"
-      bank_account_details: "Bank account details"
-      design_settings: "Design settings"
-      subscription_config: "Subscription configuration"
-      admin_primary_color: Admin primary color
-      google_map_api_key: Google map api key
+      social_logins: "소셜 로그인"
+      stripe_integration: "Stripe 통합"
+      payment_integration: 결제 통합
+      website_tracking: "웹사이트 추적"
+      bank_account_details: "은행 계좌 정보"
+      design_settings: "디자인 설정"
+      subscription_config: "구독 구성"
+      admin_primary_color: 관리자 기본 색상
+      google_map_api_key: Google 지도 API 키
       billing_details_company_name: 회사 이름
-      billing_details_company_number: Company number
-      billing_details_line_1: Address line 1
-      billing_details_line_2: Address line 2
+      billing_details_company_number: 회사 번호
+      billing_details_line_1: 주소 1
+      billing_details_line_2: 주소 2
       billing_details_city: 도시
       billing_details_zip_code: 우편번호
       billing_details_country: 국가
       billing_details_email: 이메일
-      billing_details_tax_number: Tax number
-      billing_details_invoice_prefix: Invoice prefix
-      billing_details_send_invoice_after_checkout: Send invoice automatically
-      billing_details_current_increment: Invoice starting number
-      enable_sign_ups: Show enterprise banner
-      default_currency_code: Default currency
-      default_language_code: Langue par défaut
-      present_alternate_currencies_codes: Alternate currencies
-      present_alternate_languages_codes: Alternate languages
-      activate_authors_module: Activate authors module
-      enable_search: Activate search
-      enable_contact_page: Activate contact page
-      show_filters_on_homepage: Show filters on homepage
-      support_email: Support email
-      support_phone_number: Support phone number
-      email_recipient: Recipient email for notifications
-      active_fundings_filter: Visible fundings filters
-      active_checkout_types_filter: Visible business models filters
-      active_languages_filter: Visible language filters
-      active_skills_filter: Visible skills filters
-      google_tag_manager_container_id: GTM container id
-      send_customer_confirmation_email: Send customer confirmation email
-      maintenance_message: Maintenance message
-      maintenance_mode: Maintenance Mode
-      backoffice_language: Backoffice language
+      billing_details_tax_number: 세금 번호
+      billing_details_invoice_prefix: 송장 접두사
+      billing_details_send_invoice_after_checkout: 자동으로 송장 보내기
+      billing_details_current_increment: 송장 시작 번호
+      enable_sign_ups: 기업 배너 표시
+      default_currency_code: 기본 통화
+      default_language_code: 기본 언어
+      present_alternate_currencies_codes: 대체 통화
+      present_alternate_languages_codes: 대체 언어
+      activate_authors_module: 작성자 모듈 활성화
+      enable_search: 검색 활성화
+      enable_contact_page: 연락처 페이지 활성화
+      show_filters_on_homepage: 홈페이지에 필터 표시
+      support_email: 지원 이메일
+      support_phone_number: 지원 전화번호
+      email_recipient: 알림 수신 이메일
+      active_fundings_filter: 표시 가능한 기금 필터
+      active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
+      active_languages_filter: 표시 가능한 언어 필터
+      active_skills_filter: 표시 가능한 기술 필터
+      google_tag_manager_container_id: GTM 컨테이너 ID
+      send_customer_confirmation_email: 고객 확인 이메일 보내기
+      maintenance_message: 유지 관리 메시지
+      maintenance_mode: 유지 관리 모드
+      backoffice_language: 백오피스 언어
       default_locale: 기본 언어
-      program_index_seo_title: SEO Title catalogue page (index)
-      program_index_meta_description: Meta description catalogue page (index)
-      program_index_og_title: OG title catalogue page(index)
-      program_index_og_description: OG description catalogue page (index)
-      account_name: Account name
-      account_subdomain: Account subdomain
-      account_owner: Account owner
+      program_index_seo_title: SEO 제목 카탈로그 페이지 (색인)
+      program_index_meta_description: 카탈로그 페이지 메타 설명(인덱스)
+      program_index_og_title: 카탈로그 페이지 OG 제목(인덱스)
+      program_index_og_description: 카탈로그 페이지 OG 설명(인덱스)
+      account_name: 계정 이름
+      account_subdomain: 계정 하위 도메인
+      account_owner: 계정 소유자
       locale: 언어
-      moodle_lms_base_url: Moodle LMS base url
-      three_sixty_learning_base_url: 360Learning LMS base url
-      three_sixty_learning_api_key: Api key 360Learning
-      three_sixty_learning_company_id: Organisation Id 360Learning
-      three_sixty_learning_sso_secret: Secret SSO
-      revocation_notice_period_in_days: Revocation notice period in days
-      subscription_grace_period_in_days: Subscription grace period in days
+      moodle_lms_base_url: Moodle LMS 기본 URL
+      three_sixty_learning_base_url: 360Learning LMS 기본 URL
+      three_sixty_learning_api_key: 360Learning API 키
+      three_sixty_learning_company_id: 360Learning 조직 ID
+      three_sixty_learning_sso_secret: 비밀 SSO
+      revocation_notice_period_in_days: 해지 통지 기간(일)
+      subscription_grace_period_in_days: 구독 유예 기간(일)
     invoice:
-      purchase_order_number: Purchase order number
+      purchase_order_number: 구매 주문 번호
       billable_kind:
-        individual: Individual
+        individual: 개인
         company: 회사
-      to_tax_number: Tax number
-      user: Customer
+      to_tax_number: 세금 번호
+      user: 고객
       pdf_record: PDF
-      number: Number
+      number: 번호
       to_city: 도시
       to_country: 국가
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: 주소 1
+      to_line_2: 주소 2
       to_phone: 전화
       to_postal_code: 우편번호
       to_company_name: 회사 이름
       to_email: 이메일
       to_first_name: 이름
       to_last_name: 성
-      to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_first_name: 담당자 이름
+      to_contact_last_name: 담당자 성
+      to_contact_email: 담당자 이메일
+      to_contact_phone: 담당자 연락처
+      line_items: 품목
       pdf: PDF
       statuses:
-        open: Open
+        open: 미결제
         accepted: 수락됨
-        canceled: Canceled
+        canceled: 취소됨
         draft: 초안
         paid: 지불함
     billing_detail:
-      next_invoice_number: Next invoice number
-      invoice_prefix: Invoice name prefix
-      current_increment: Invoice starting number
+      next_invoice_number: 다음 인보이스 번호
+      invoice_prefix: 인보이스 이름 접두사
+      current_increment: 인보이스 시작 번호
       email: 이메일
-      send_invoice_after_checkout: Send Invoice automatically
-      company_name: Company Name
-      line_1: Addresse line 1
-      line_2: Addresse line 2
+      send_invoice_after_checkout: 인보이스를 자동으로 보내기
+      company_name: 회사 이름
+      line_1: 주소 1
+      line_2: 주소 2
       city: 도시
       country: 국가
-      postal_code: Zip Code
+      postal_code: 우편번호
     argument:
       description: 설명
-      icon: Icon
+      icon: 아이콘
     catalog:
       slug: URL
-      name: Identifier
+      name: 식별자
       title: 제목
       description: 설명
-      subtitle: Subtitle
-      products: Products
+      subtitle: 자막
+      products: 제품
       is_default: 기본
-      catalogs_products: Products
+      catalogs_products: 제품
     catalogs_product:
       catalog: 카탈로그
       product: 제품
     training_budget_transaction:
-      total_cents: Amount (in units)
-      total: Amount (in units)
+      total_cents: 금액 (단위)
+      total: 금액 (단위)
       organization: 조직
     ticket:
-      customer: Customer
-      kind: Request type
+      customer: 고객
+      kind: 요청 유형
       product: 제품
       kinds:
-        cpf_request: CPF Request
-        generic_request: Generic request
-        training_request: Training Request
-      contact_kind: Contact kind
-      contact_level: Contact level
-      sent_at: Sent at
+        cpf_request: CPF 요청
+        generic_request: 일반 요청
+        training_request: 교육 요청
+      contact_kind: 연락처 종류
+      contact_level: 현재 레벨
+      sent_at: 보낸 날짜
       status: 상태
       email: 이메일
       first_name: 이름
@@ -680,19 +680,19 @@ ko:
       company_name: 회사 이름
       phone: 전화
       phone_number: 전화
-      user: Client
+      user: 고객
       program: 프로그램
-      learners_count: How many people do you wish to train?
-      themes_of_interest: Topics of interest
+      learners_count: 몇 명을 교육하고 싶으신가요?
+      themes_of_interest: 관심 주제
       statuses:
         to_do: 할 일
         doing: Doing
-        done: Done
+        done: 완료
       learners_counts:
         one: '1'
-        two_to_ten: Between 2 and 10
-        eleven_to_one_hundred: Between 11 and 100
-        more_than_one_hundred: More than 100
+        two_to_ten: 2~10
+        eleven_to_one_hundred: 11~100
+        more_than_one_hundred: 100 이상
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -702,134 +702,134 @@ ko:
         bac_plus_five: BAC +5
         sup_bac_plus_five: '> BAC +5'
       contact_kinds:
-        current_employee: Current employee
-        job_seeker: Job seeker
+        current_employee: 현직 직원
+        job_seeker: 구직자
         company: 회사
-        student: Student
+        student: 학생
     session:
-      fully_booked: Fully booked
+      fully_booked: 예약 마감
       program: 프로그램
-      hasUserLimit: Has user limit
-      userLimit: User limit
+      hasUserLimit: 사용자 제한 있음
+      userLimit: 사용자 제한
       start_date: 시작 날짜
       end_date: 종료 날짜
-      argument_ids: Arguments
+      argument_ids: 인수
     skill:
-      slug: Identifier
-      order: Order
-      yunoo_name: Yunoo name
+      slug: 식별자
+      order: 주문
+      yunoo_name: Yunoo 이름
     frequently_asked_question:
       yunoo_title: 질문
       content: 답변
     yunoo/path:
-      identifer: Identifier
+      identifer: 식별자
       name: 제목
       description: 설명
-      image_cover: Cover image
+      image_cover: 표지 이미지
       courses: 모듈
     yunoo/course:
-      identifier: Identifier
+      identifier: 식별자
       yunoo_title: 제목
       description: 설명
-      embeddable_url: Embedded resource url
+      embeddable_url: 임베디드 리소스 URL
     three_sixty_learning/course:
-      duration_in_minutes: Duration in minutes
-      preview_video_url: Preview video
+      duration_in_minutes: 지속 시간 (분)
+      preview_video_url: 미리보기 비디오
       description: 설명
       yunoo_title: 제목
     three_sixty_learning/path_session:
-      lms_name: LMS title
+      lms_name: LMS 제목
       end_date: 종료 날짜
-      details: Détails
-      lms_id: LMS Id
+      details: 세부 정보
+      lms_id: LMS ID
     three_sixty_learning/group:
-      name: LMS title
-      lms_id: LMS id
+      name: LMS 제목
+      lms_id: LMS ID
     three_sixty_learning/path:
-      lms_name: LMS title
+      lms_name: LMS 제목
       author: 작성자
       steps: 단계
     three_sixty_learning/step:
-      yunoo_title: Yunoo title
-      lms_id: LMS Id
+      yunoo_title: Yunoo 제목
+      lms_id: LMS ID
     three_sixty_learning/program:
-      group_items: Associated groups
-      best_seller_tag: Best seller tag
-      short_description: Short description (Max 120 c)
-      recommended_programs: Recommended programs
-      og_title: OG title
-      og_description: OG Description
-      meta_description: Meta Description
+      group_items: 연동된 그룹
+      best_seller_tag: 베스트셀러 태그
+      short_description: 짧은 설명(최대 120자)
+      recommended_programs: 추천 프로그램
+      og_title: OG 제목
+      og_description: OG 설명
+      meta_description: 메타 설명
       languages: 언어
       programs_skills: 기술
-      future_sessions: Future Sessions
-      default_lms_image: Default image from LMS
-      lms_name: LMS Title
+      future_sessions: 향후 세션
+      default_lms_image: LMS의 기본 이미지
+      lms_name: LMS 제목
       courses_programs: 교육
-      image_cover: Image Cover
-      upcoming_date: Upcoming date
-      argument_ids: Arguments
+      image_cover: 이미지 커버
+      upcoming_date: 예정 날짜
+      argument_ids: 주장
       publication_status: 상태
       author: 작성자
       category: 카테고리
       goals: 목표
-      yunoo_title: Yunoo Title
-      headline: Headline
+      yunoo_title: Yunoo 제목
+      headline: 헤드라인
       description: 설명
       created_at: '생성 날짜:'
-      updated_at: Updated at
+      updated_at: '업데이트 날짜:'
       author_id: 작성자
-      no_available_open_session: There are no session that match the mode you selected
-      open_for_registrations_session_presenter: Customers will be added to the following session
+      no_available_open_session: 선택한 모드와 일치하는 세션이 없습니다.
+      open_for_registrations_session_presenter: 고객은 다음 세션에 추가됩니다.
       session_subscription_modes:
-        unique: Unique
-        selectable: Selectable
+        unique: 고유
+        selectable: 선택 가능
     shop:
-      currency: Currency
+      currency: 통화
       locale: 언어
-      current_month_revenue: Current month revenue
-      total_revenue: Total revenue
-      total_application_fee_amount: Application Fee
+      current_month_revenue: 이번 달 수익
+      total_revenue: 총 수익
+      total_application_fee_amount: 신청비
     administrator:
       email: 이메일
       password: 비밀번호
-      email_recipient: Email notifications receiver
-      password_confirmation: Password confirmation
+      email_recipient: 이메일 알림 수신자
+      password_confirmation: 비밀번호 확인
       accepted_legal_notice_at: 법적 고지
       first_name: 이름
       last_name: 성
     user:
       types:
-        collaborator: Collaborator
+        collaborator: 공동 작업자
         administrator: 관리자
         manager: 관리자
-        account_owner: Account owner
-      created_at: Créé le
-      payment_transactions: Achats
-      registrations: Inscriptions
+        account_owner: 계정 소유자
+      created_at: 생성일
+      payment_transactions: 구매
+      registrations: 등록
       email: 이메일
       password: 비밀번호
-      password_confirmation: Password confirmation
+      password_confirmation: 비밀번호 확인
       accepted_legal_notice_at: 법적 고지
       first_name: 이름
       last_name: 성
-      custom_field_values: Custom field values
+      custom_field_values: 사용자 지정 필드 값
     payment_transaction:
       invoice: 인보이스
-      stripe_charge_ids: Stripe charge Ids
-      discount_coupons: Discount coupons
-      lms_learning_item_names: Trainings (LMS title)
-      user: Client
+      stripe_charge_ids: Stripe 청구 ID
+      discount_coupons: 할인 쿠폰
+      lms_learning_item_names: 교육(LMS 제목)
+      user: 고객
       registrations: 등록
-      total_amount_with_tax: Total Price
-      total_amount_without_tax: Total without taxes
-      total_amount_tax: Tax amount
-      total_amount_discount: Total Discount
+      total_amount_with_tax: 총 가격
+      total_amount_without_tax: 세금 제외 총액
+      total_amount_tax: 세액
+      total_amount_discount: 총 할인 금액
       created_at: 날짜
-      total_with_tax: Total with tax
-      total_without_tax: Total without tax
-      total_tax: Total tax
-      total_discount: Total discount
+      total_with_tax: 세금 포함 총액
+      total_without_tax: 세금 제외 총액
+      total_tax: 총 세액
+      total_discount: 총 할인 금액
     registration:
       learning_item: 교육
       user_id: 학습자
@@ -839,154 +839,154 @@ ko:
     faq_item:
       answer: 답변
       question: 질문
-      position: Position
+      position: 위치
     course:
-      duration_in_minutes: Duration in minutes
-      preview_video_url: Preview video
+      duration_in_minutes: 지속 시간(분)
+      preview_video_url: 동영상 미리보기
       description: 설명
       yunoo_title: 제목
     courses_program:
       visible: 표시
       program_id: 프로그램
       course_id: 교육
-      yunoo_title: Yunoo title
-      preview_video_url: Video Preview (URL embedded youtube)
+      yunoo_title: Yunoo 제목
+      preview_video_url: 동영상 미리보기(URL embedded youtube)
     testimonial:
-      ranking_percentage: Satisfaction rate (%)
-      identifier: Identifier
-      content: Contents
+      ranking_percentage: 만족도(%)
+      identifier: 식별자
+      content: 내용
       image: 이미지
-      learner_title: Learner's Title
+      learner_title: 학습자 직함
       name: 이름
       learner_full_name: 성명
     category:
-      identifier: Identifier
-      slug: Identifier
+      identifier: 식별자
+      slug: 식별자
       name: 제목
       description: 설명
-      image: "Image (Recommended dimensions : 1185 x 396)"
+      image: "이미지(권장 크기: 1185 x 396)"
     learning_items_skill:
-      skill: Nom
+      skill: 이름
     subscription:
-      canceled_at: Canceled at
-      current_period_end: Current period end
-      current_period_start: Current period start
-      cancel_at: Cancel at
+      canceled_at: 취소일
+      current_period_end: 현재 구독 기간 종료
+      current_period_start: 현재 구독 기간 시작
+      cancel_at: 취소일
       status: 상태
-      user: Buyer
+      user: 구매자
       registrations: 등록
-      access_histories: Access histories
+      access_histories: 액세스 기록
       start_date: 시작 날짜
     manager:
       email: 이메일
       access_control_list: 권한
     product:
-      general_informations: General informations
-      seo_configuration: SEO Configuration
-      marketing: Marketing
-      learning_configuration: Learning Configuration
-      funding_configuration: Fundings available
-      registration_configuration: Registration Configuration
-      pricing_configuration: Pricing Configuration
-      publication_configuration: Publication Configuration
-      stripe_integration: Stripe Integration
-      invoice_request: Allow invoice request
-      show_price_details: Show price details
-      allow_online_payment: Allow online payment
-      allow_registration_request: Allow registration request through form
-      quote_request: Allow quote request
-      redirect_to_contact_form_for_registration: Redirect to contact form for registration
-      price_cents_currencies: Price in alternate currencies
-      price_tiers: Price tiers
+      general_informations: 일반 정보
+      seo_configuration: SEO 구성
+      marketing: 마케팅
+      learning_configuration: 학습 구성
+      funding_configuration: 사용 가능한 기금
+      registration_configuration: 등록 구성
+      pricing_configuration: 가격 구성
+      publication_configuration: 게시 구성
+      stripe_integration: Stripe 통합
+      invoice_request: 송장 요청 허용
+      show_price_details: 가격 정보 표시
+      allow_online_payment: 온라인 결제 허용
+      allow_registration_request: 양식을 통한 등록 요청 허용
+      quote_request: 견적 요청 허용
+      redirect_to_contact_form_for_registration: 등록을 위해 연락처 양식으로 리디렉션
+      price_cents_currencies: 대체 통화로 표시된 가격
+      price_tiers: 가격 책정 등급
       price_tiers_attributes:
-        currency: Currency
+        currency: 통화
         min: 최소
         max: 최대
-        price_without_tax_cents: Price without tax
-        price_with_tax_cents: Price with tax
+        price_without_tax_cents: 세금 제외 가격
+        price_with_tax_cents: 세금 포함 가격
       fundings:
         cpf: CPF
-      seo_title: SEO Title
-      og_title: OG Title
-      arguments: Selling points
-      meta_description: Meta Description
-      og_description: OG Description
-      frequently_asked_questions: Frequently asked questions
-      rise_up_groups: Associated LMS groups
-      three_sixty_learning_groups: Associated LMS groups
-      three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-      three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-      group_items: Associated groups
-      yunoo_title: Yunoo title
-      display_image: Display Image
-      argument_ids: Selling points
+      seo_title: SEO 제목
+      og_title: OG 제목
+      arguments: 판매 포인트
+      meta_description: 메타 설명
+      og_description: OG 설명
+      frequently_asked_questions: 자주 묻는 질문
+      rise_up_groups: 연관된 LMS 그룹
+      three_sixty_learning_groups: 연관된 LMS 그룹
+      three_sixty_learning_sessions: 선택 가능한 세션(이전 단계에서 사용자 지정 모드를 선택한 경우)
+      three_sixty_learning_path_sessions: 선택 가능한 경로 세션(이전 단계에서 사용자 지정 모드를 선택한 경우)
+      group_items: 연관된 그룹
+      yunoo_title: Yunoo 제목
+      display_image: 이미지 표시
+      argument_ids: 판매 포인트
       author: 세션 강사
-      publication_status: Published in
+      publication_status: 게시됨
       categories: 카테고리
       author_id: 작성자
       skills: 기술
-      image_cover: Default Image cover
-      image_cover_2x1: "Image cover (2x1)  (Recommended dimensions: 1920 x 960)"
-      image_cover_3x1: "Image cover (3x1)  (Recommended dimensions: 3057 x 1019)"
-      image_cover_5x2: "Image cover (5x2) (Recommended dimensions: 1821 x 728)"
-      duration_in_minutes: Duration (minutes)
-      groups: Associated groups
-      products_sessions: Selectable Sessions (if custom mode selected)
-      path_sessions: Available Path sessions (if custom mode chosen)
+      image_cover: 기본 이미지 커버
+      image_cover_2x1: "이미지 커버 (2x1) (권장 크기: 1920 x 960)"
+      image_cover_3x1: "이미지 커버 (3x1) (권장 크기: 3057 x 1019)"
+      image_cover_5x2: "이미지 커버 (5x2) (권장 크기: 1821 x 728)"
+      duration_in_minutes: 지속 시간 (분)
+      groups: 연관된 그룹
+      products_sessions: 선택 가능한 세션(맞춤 모드 선택 시)
+      path_sessions: 사용 가능한 경로 세션(맞춤 모드 선택 시)
       sessions_selection_modes:
-        not_applicable: 'Not applicable'
-        automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-        automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-        display_sessions_with_future_end_date: Display sessions with a future end date
-        display_sessions_with_future_start_date: Display sessions with a future start date
-        custom: Display custom session (pick from sessions selector)
-      sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-      sessions_selection_mode: Sessions display mode
-      funding: Type of funding
-      cpf_training_url: CPF training url
-      stripe_product_name: Stripe product name
-      stripe_product_description: Stripe product description
-      short_description: Short Description
-      goals: Learning Goals
-      languages: Available languages
-      testimonials: Testimonials
-      ranking_percentage: Satisfaction rate (%)
-      learning_item: Related Lms Object
-      display_price_kind: Display price
+        not_applicable: '포함하지 않음'
+        automatic_earliest_start_date_with_future_end_date: 자동 선택(가장 빠른 시작 날짜 - 과거 또는 미래 - 및 미래 시작 날짜)
+        automatic_next_earliest_future_start_date: 자동 선택(가장 빠른 미래 시작 날짜)
+        display_sessions_with_future_end_date: 종료 날짜가 미래인 세션 표시
+        display_sessions_with_future_start_date: 시작 날짜가 미래인 세션 표시
+        custom: 사용자 지정 세션 표시(세션 선택기에서 선택)
+      sessions: 선택 가능한 세션(기본적으로 비워 두면 선택한 프로그램의 향후 모든 세션이 선택됨)
+      sessions_selection_mode: 세션 표시 모드
+      funding: 자금 조달 유형
+      cpf_training_url: CPF 교육 URL
+      stripe_product_name: Stripe 제품명
+      stripe_product_description: Stripe 제품 설명
+      short_description: 간략한 설명
+      goals: 학습 목표
+      languages: 사용 가능한 언어
+      testimonials: 추천 글
+      ranking_percentage: 만족도(%)
+      learning_item: 관련 LMS 객체
+      display_price_kind: 가격 표시
       display_price_kinds:
-        price_with_tax: Price with tax
-        price_without_tax: Price without tax
-      course_program_pdf: Training program (PDF)
+        price_with_tax: 세금 포함 가격
+        price_without_tax: 세금 제외 가격
+      course_program_pdf: 교육 프로그램 (PDF)
       prerequisites: 전제 조건
-      main_video: Main video (youtube or vimeo)
-      price_cents: Price tax included (in cents)
-      default_price_without_tax_cents: Price without tax - in default currency
-      default_price_with_tax_cents: Price with tax - in default currency
-      default_price_with_tax: Price with tax - in default currency
-      default_price_without_tax: Price withtout tax - in default currency
-      price_currency: Currency
+      main_video: 메인 비디오 (youtube 또는 vimeo)
+      price_cents: 세금 포함 가격 (센트)
+      default_price_without_tax_cents: 세금 제외 가격 - 기본 통화
+      default_price_with_tax_cents: 세금 포함 가격 - 기본 통화
+      default_price_with_tax: 세금 포함 가격 - 기본 통화
+      default_price_without_tax: 세금 제외 가격 - 기본 통화
+      price_currency: 통화
       price_in_euros: 가격
-      headline: Headline
-      order: Order
-      price_recurring_interval: Billing interval
+      headline: 헤드라인
+      order: 주문
+      price_recurring_interval: 청구 간격
       price_recurring_intervals:
-        day: Dayly
+        day: 매일
         week: 매주
         month: 매월
-        year: Yearly
-      acquisition_mode: Checkout mode
-      payment_mode: Payment mode
+        year: 매년
+      acquisition_mode: 결제 모드
+      payment_mode: 결제 모드
       payment_modes:
-        live: Live
+        live: 라이브
         test: 테스트
       acquisition_modes:
-        no_payment: No payment
+        no_payment: 결제 없음
         free: 무료
-        payment: One time payment
+        payment: 1회 결제
         subscription: 구독
         training_request: 교육 요청
-        tiered: Tiered
-        tiered_with_subscription: Tiered with subscription
+        tiered: 계층화됨
+        tiered_with_subscription: 구독을 통한 계층화
       publication_statuses:
         published: 게시됨
         draft: 초안
@@ -995,35 +995,35 @@ ko:
       avatar: 아바타
       first_name: 이름
       last_name: 성
-      headline: Headline
+      headline: 제목
     group_item:
       present_group_name: 그룹 이름
-      item: Item (Product/Organization...)
+      item: 항목(제품/조직...)
   helpers:
     label:
       rise_up/custom_header:
-        tab: Tab name
-        embedded_url: Embedded URL
-        kind: Kind
-        rise_up_groups: Associated groups
-        rise_up_id: RiseUp Id
-        full_width: Full width
-        hide_breadcrumb: Hide breadcrumb
-        open_in_new_window: Open in new window
+        tab: 탭 이름
+        embedded_url: 임베디드 URL
+        kind: 종류
+        rise_up_groups: 연관된 그룹
+        rise_up_id: RiseUp ID
+        full_width: 전체 너비
+        hide_breadcrumb: 브레드크럼 숨기기
+        open_in_new_window: 새 창에서 열기
       custom_field_definition:
         name: 이름
         description: 설명
         field_type: 유형
         field_types:
           text: 텍스트
-          integer: Integer
+          integer: 정수
           date: 날짜
-          boolean: Boolean
+          boolean: 부울
         required: 필수
       custom_field_value:
         value: 값
-        entity: Entity
-        custom_field_definition: Definition
+        entity: 개체
+        custom_field_definition: 정의
       collaborator:
         email: 이메일
         first_name: 이름
@@ -1031,56 +1031,56 @@ ko:
         organization: 조직
         user: 사용자
         full_name: 성명
-        avatar: Profile Picture
+        avatar: 프로필 사진
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individual
+          individual: 개인
           company: 회사
         to_first_name: 이름
         to_last_name: 성
         to_email: 이메일
         to_phone: 전화
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        to_company_name: Company Name
-        to_tax_number: Tax Number
-        to_line_1: Address Line 1
-        to_line_2: Address Line 2
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 연락처 이메일
+        to_contact_phone: 담당자 전화번호
+        to_company_name: 회사 이름
+        to_tax_number: 세금 번호
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_city: 도시
         to_country: 국가
-        to_postal_code: Postal Code
+        to_postal_code: 우편번호
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: 견적 주문 번호
+        billable_kind: 청구 가능 유형
         billable_kinds:
-          individual: Individual
+          individual: 개인
           company: 회사
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 세금 번호
+        user: 고객
         pdf_record: PDF
-        number: Number
+        number: 번호
         to_city: 도시
         to_country: 국가
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_phone: 전화
         to_postal_code: 우편번호
         to_company_name: 회사 이름
         to_email: 이메일
         to_first_name: 이름
         to_last_name: 성
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 담당자 이메일
+        to_contact_phone: 담당자 전화번호
+        line_items: 품목
         pdf: PDF
         city: 도시
         country: 국가
-        line_1: Line 1
-        line_2: Line 2
+        line_1: 주소 1
+        line_2: 주소 2
         phone: 전화
         postal_code: 우편번호
         company_name: 회사 이름
@@ -1088,44 +1088,44 @@ ko:
         first_name: 이름
         last_name: 성
         phone_number: 전화번호
-        stripe_quote: Stripe quote
+        stripe_quote: Stripe 견적서
         invoice: 인보이스
         statuses:
-          open: Open
+          open: 열려 있는
           accepted: 수락됨
-          canceled: Canceled
+          canceled: 취소됨
       line_item:
         product_id: 제품
         quantity: 수량
       registration_request:
-        billable_kind: Billable kind
+        billable_kind: 청구 가능 유형
         billable_kinds:
-          individual: Individual
+          individual: 개인
           company: 회사
-        to_tax_number: Tax number
+        to_tax_number: 세금 번호
         user: 사용자
         pdf_record: PDF
-        number: Number
+        number: 번호
         to_city: 도시
         to_country: 국가
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_phone: 전화
         to_postal_code: 우편번호
         to_company_name: 회사 이름
         to_email: 이메일
         to_first_name: 이름
         to_last_name: 성
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 연락처 이메일
+        to_contact_phone: 담당자 전화번호
+        line_items: 품목
         pdf: PDF
         city: 도시
         country: 국가
-        line_1: Line 1
-        line_2: Line 2
+        line_1: 1번째 줄
+        line_2: 2번째 줄
         phone: 전화
         postal_code: 우편번호
         company_name: 회사 이름
@@ -1135,7 +1135,7 @@ ko:
         phone_number: 전화번호
         created_at: '생성 날짜:'
         status: 상태
-        data: Data
+        data: 데이터
         organization: 조직
         statuses:
           pending: 대기 중
@@ -1143,222 +1143,222 @@ ko:
           rejected: 거절됨
       organization_form:
         password: 비밀번호
-        name: Name of the organization
+        name: 조직 이름
         learners_count: 학습자 수
-        organization_owner_last_name: Manager's last name
-        organization_owner_first_name: Manager's first name
-        first_name: Manager's first name
-        last_name: Manager's last name
-        organization_owner_email: Manager's email
-        email: Manager's email
+        organization_owner_last_name: 관리자 성
+        organization_owner_first_name: 관리자 이름
+        first_name: 관리자 이름
+        last_name: 관리자 성
+        organization_owner_email: 관리자 이메일
+        email: 관리자 이메일
         organization: 조직
-        organization_owner: Propriétaire du compte
+        organization_owner: 계정 소유자
       organization:
-        general_informations: General informations
+        general_informations: 일반 정보
         Configuration: 구성
-        lms_configuration: LMS Configuration
+        lms_configuration: LMS 구성
         consumption: 소비량
-        financials: Financials
-        stripe_configuration: Stripe Configuration
-        billing_details: Billing details
-        catalog_and_collaborators: Catalog and Collaborators
-        three_sixty_learning_groups: Associated Groups
-        rise_up_groups: Associated Groups
-        three_sixty_learning_group_items: Associated Groups
-        rise_up_group_items: Associated Groups
-        collaborators_count: Collaborators count
+        financials: 재정
+        stripe_configuration: Stripe 구성
+        billing_details: 청구 정보
+        catalog_and_collaborators: 카탈로그 및 공동 작업자
+        three_sixty_learning_groups: 연관된 그룹
+        rise_up_groups: 연관된 그룹
+        three_sixty_learning_group_items: 연결된 그룹
+        rise_up_group_items: 연결된 그룹
+        collaborators_count: 공동 작업자 수
         management_modes:
-          budget: Budget
-          buy: Sale
-        management_mode: Management Mode
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-        name: Name of the organization
+          budget: 예산
+          buy: 판매
+        management_mode: 관리 모드
+        valid_credits: 유효한 크레딧
+        used_credits: 사용한 크레딧
+        valid_grouped_organization_credits: 유효한 크레딧 (총)
+        used_grouped_organization_credits: 사용한 크레딧 (총)
+        create_collaborator_on_lms_from_import: 가져오기(또는 생성) 중 LMS에서 공동 작업자 생성
+        name: 조직 이름
         learners_count: 학습자 수
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: 관리자 성
+        first_name: 관리자 이름
+        email: 관리자 이메일
+        allow_buy_budget: 예산 모드 활성화
+        enable_collaborator_upload: 공동 작업자 업로드 활성화
+        organization_owner: 조직 관리자
       organization_credit:
-        swappable: Swappable
+        swappable: 교환 가능
         organization: 조직
         Product: 제품
         registration: 등록
         quantity: 수량
-        kind: Kind
+        kind: 종류
         kinds:
-          universal: Universal
+          universal: 범용
           product: 제품
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: 열려 있는
+          used: 사용됨
+          canceled: 취소됨
       grouped_organization_credit:
-        universal: Universal
+        universal: 범용
         product: 제품
         organization_credits_count: 크레딧 수
       app_style:
-        logos: Logos
+        logos: 로고
         colors: 색상
         font: 글꼴
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: 데스크톱 로고(바닥글)
+        app_logo: 데스크톱 로고(머리글)
+        logo_1x1: 모바일 로고
+        tag_background_color: 태그 배경 색상(출시 예정 태그)
+        tag_text_color: 태그 텍스트 색상(출시 예정 태그)
+        base_text_color: 기본 텍스트 색상
+        text_color_on_gradient: 그라데이션 배경의 텍스트 색상(홈페이지, 교육 페이지의 목표)
+        btn_primary_background_color: 기본 버튼 배경 색상(자세히 알아보기, 지금 구매)
+        btn_primary_text_color: 기본 버튼 텍스트 색상(자세히 알아보기, 지금 구매)
+        btn_secondary_background_color: 보조 버튼 배경 색상(장바구니에 담기)
+        btn_secondary_text_color: 보조 버튼의 텍스트 색상(장바구니에 추가)
+        btn_tertiary_background_color: 세 번째 버튼의 배경 색상(장바구니 접근)
+        btn_tertiary_text_color: 세 번째 버튼의 텍스트 색상(장바구니 접근)
+        background_gradient_start: 시작 그라데이션 색상(홈페이지, 교육 페이지의 목표)
+        background_gradient_end: 끝 그라데이션 색상(홈페이지, 교육 페이지의 목표)
+        font_css_rule: CSS 규칙(font-family)
+        font_href: 오타 링크
       global_config:
-        root_redirect_url: URL racine de redirection
+        root_redirect_url: 리디렉션 루트 URL
         options: 옵션
-        billing_details: Billing details
+        billing_details: 청구 세부 정보
         support: 지원
-        social_logins: Social logins
-        stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
-        google_map_api_key: Google map api key
+        social_logins: 소셜 로그인
+        stripe_integration: Stripe 통합
+        payment_integration: 결제 통합
+        website_tracking: 웹사이트 추적
+        bank_account_details: 은행 계좌 정보
+        design_settings: 디자인 설정
+        subscription_config: 구독 구성
+        admin_primary_color: 관리자 기본 색상
+        google_map_api_key: Google 지도 API 키
         billing_details_company_name: 회사 이름
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: 회사 번호
+        billing_details_line_1: 주소 1
+        billing_details_line_2: 주소 2
         billing_details_city: 도시
         billing_details_zip_code: 우편번호
         billing_details_country: 국가
         billing_details_email: 이메일
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        billing_details_tax_number: 세금 번호
+        billing_details_invoice_prefix: 송장 접두사
+        billing_details_send_invoice_after_checkout: 송장 자동 전송
+        billing_details_current_increment: 송장 시작 번호
+        enable_sign_ups: 기업 배너 표시
+        default_currency_code: 기본 통화
+        default_language_code: 기본 언어
+        present_alternate_currencies_codes: 대체 통화
+        present_alternate_languages_codes: 대체 언어
+        activate_authors_module: 작성자 모듈 활성화
+        enable_search: 검색 활성화
+        enable_contact_page: 연락처 페이지 활성화
+        show_filters_on_homepage: 홈페이지에 필터 표시
+        support_email: 지원 이메일
+        support_phone_number: 지원 전화번호
+        email_recipient: 알림 수신 이메일
+        active_fundings_filter: 보이는 기금 필터
+        active_checkout_types_filter: 보이는 비즈니스 모델 필터
+        active_languages_filter: 보이는 언어 필터
+        active_skills_filter: 보이는 기술 필터
+        google_tag_manager_container_id: GTM 컨테이너 ID
+        send_customer_confirmation_email: 고객 확인 이메일 보내기
+        maintenance_message: 유지 관리 메시지
+        maintenance_mode: 유지 관리 모드
+        backoffice_language: 백오피스 언어
         default_locale: 기본 언어
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: SEO 제목 카탈로그 페이지(인덱스)
+        program_index_meta_description: 메타 설명 카탈로그 페이지(인덱스)
+        program_index_og_title: OG 제목 카탈로그 페이지(인덱스)
+        program_index_og_description: OG 설명 카탈로그 페이지(인덱스)
+        account_name: 계정 이름
+        account_subdomain: 계정 하위 도메인
+        account_owner: 계정 소유자
         locale: 언어
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: Moodle LMS 기본 URL
+        three_sixty_learning_base_url: 360Learning LMS 기본 URL
+        three_sixty_learning_api_key: API 키 360Learning
+        three_sixty_learning_company_id: 조직 ID 360Learning
+        three_sixty_learning_sso_secret: 비밀 SSO
+        revocation_notice_period_in_days: 해지 통지 기간(일)
+        subscription_grace_period_in_days: 구독 유예 기간(일)
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: 구매 주문 번호
         billable_kind:
-          individual: Individual
+          individual: 개인
           company: 회사
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 세금 번호
+        user: 고객
         pdf_record: PDF
-        number: Number
+        number: 번호
         to_city: 도시
         to_country: 국가
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_phone: 전화
         to_postal_code: 우편번호
         to_company_name: 회사 이름
         to_email: 이메일
         to_first_name: 이름
         to_last_name: 성
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 담당자 이메일
+        to_contact_phone: 담당자 전화번호
+        line_items: 품목
         pdf: PDF
         statuses:
-          open: Open
+          open: 열기
           accepted: 수락됨
-          canceled: Canceled
+          canceled: 취소됨
           draft: 초안
           paid: 지불함
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: 다음 송장 번호
+        invoice_prefix: 송장 이름 접두사
+        current_increment: 송장 시작 번호
         email: 이메일
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
+        send_invoice_after_checkout: 송장 자동 전송
+        company_name: 회사 이름
         line_1: Addresse line 1
         line_2: Addresse line 2
         city: 도시
         country: 국가
-        postal_code: Zip Code
+        postal_code: 우편번호
       argument:
         description: 설명
-        icon: Icon
+        icon: 아이콘
       catalog:
         slug: URL
-        name: Identifier
+        name: 식별자
         title: 제목
         description: 설명
-        subtitle: Subtitle
-        products: Products
+        subtitle: 자막
+        products: 제품
         is_default: 기본
-        catalogs_products: Products
+        catalogs_products: 제품
       catalogs_product:
         catalog: 카탈로그
         product: 제품
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: 금액(단위)
+        total: 금액(단위)
         organization: 조직
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: 고객
+        kind: 요청 유형
         product: 제품
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: CPF 요청
+          generic_request: 일반 요청
+          training_request: 교육 요청
+        contact_kind: 연락처 종류
+        contact_level: 연락처 레벨
+        sent_at: 전송 날짜
         status: 상태
         email: 이메일
         first_name: 이름
@@ -1367,14 +1367,14 @@ ko:
         company_name: 회사 이름
         phone: 전화
         phone_number: 전화
-        user: Client
+        user: 고객
         program: 프로그램
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: 교육할 인원은 몇 명입니까?
+        themes_of_interest: 관심 주제
         statuses:
           to_do: 할 일
-          doing: Doing
-          done: Done
+          doing: 진행 중
+          done: 완료됨
         learners_counts:
           one: 1
           two_to_ten: Between 2 and 10
@@ -1389,134 +1389,134 @@ ko:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: 현직 직원
+          job_seeker: 구직자
           company: 회사
-          student: Student
+          student: 학생
       session:
-        fully_booked: Fully booked
+        fully_booked: 예약 마감
         program: 프로그램
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: 사용자 제한 포함
+        userLimit: 사용자 제한
         start_date: 시작 날짜
         end_date: 종료 날짜
-        argument_ids: Arguments
+        argument_ids: 인수
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: 식별자
+        order: 주문
+        yunoo_name: Yunoo 이름
       frequently_asked_question:
         yunoo_title: 질문
         content: 답변
       yunoo/path:
-        identifer: Identifier
+        identifer: 식별자
         name: 제목
         description: 설명
-        image_cover: Cover image
+        image_cover: 커버 이미지
         courses: 모듈
       yunoo/course:
-        identifier: Identifier
+        identifier: 식별자
         yunoo_title: 제목
         description: 설명
-        embeddable_url: Embedded resource url
+        embeddable_url: 임베디드 리소스 URL
       three_sixty_learning/course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 지속 시간(분)
+        preview_video_url: 미리보기 비디오
         description: 설명
         yunoo_title: 제목
       three_sixty_learning/path_session:
-        lms_name: LMS title
+        lms_name: LMS 제목
         end_date: 종료 날짜
-        details: Détails
-        lms_id: LMS Id
+        details: 세부 정보
+        lms_id: LMS ID
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: LMS 제목
+        lms_id: LMS ID
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: LMS 제목
         author: 작성자
         steps: 단계
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: Yunoo 제목
+        lms_id: LMS ID
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: 연관된 그룹
+        best_seller_tag: 베스트셀러 태그
+        short_description: 간략한 설명(최대 120자)
+        recommended_programs: 추천 프로그램
+        og_title: OG 제목
+        og_description: OG 설명
+        meta_description: 메타 설명
         languages: 언어
         programs_skills: 기술
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: 향후 세션
+        default_lms_image: LMS의 기본 이미지
+        lms_name: LMS 제목
         courses_programs: 교육
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: 이미지 표지
+        upcoming_date: 예정 날짜
+        argument_ids: 세일즈 포인트
         publication_status: 상태
         author: 작성자
         category: 카테고리
         goals: 목표
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunoo 제목
+        headline: 헤드라인
         description: 설명
         created_at: '생성 날짜:'
-        updated_at: Updated at
+        updated_at: '업데이트 날짜:'
         author_id: 작성자
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: 선택한 모드와 일치하는 세션이 없습니다.
+        open_for_registrations_session_presenter: 고객은 다음 세션에 추가됩니다.
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: 고유
+          selectable: 선택 가능
       shop:
-        currency: Currency
+        currency: 통화
         locale: 언어
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: 이번 달 수익
+        total_revenue: 총 수익
+        total_application_fee_amount: 신청비
       administrator:
         email: 이메일
         password: 비밀번호
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: 이메일 알림 수신자
+        password_confirmation: 비밀번호 확인
         accepted_legal_notice_at: 법적 고지
         first_name: 이름
         last_name: 성
       user:
         types:
-          collaborator: Collaborator
+          collaborator: 공동 작업자
           administrator: 관리자
           manager: 관리자
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: 계정 소유자
+        created_at: 생성일
+        payment_transactions: 구매
+        registrations: 등록
         email: 이메일
         password: 비밀번호
-        password_confirmation: Password confirmation
+        password_confirmation: 비밀번호 확인
         accepted_legal_notice_at: 법적 고지
         first_name: 이름
         last_name: 성
-        custom_field_values: Custom field values
+        custom_field_values: 사용자 지정 필드 값
       payment_transaction:
         invoice: 인보이스
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Stripe 청구 ID
+        discount_coupons: 할인 쿠폰
+        lms_learning_item_names: 교육(LMS 제목)
+        user: 고객
         registrations: 등록
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: 총 가격
+        total_amount_without_tax: 세금 제외 총액
+        total_amount_tax: 세액
+        total_amount_discount: 총 할인 금액
         created_at: 날짜
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: 세금 포함 총액
+        total_without_tax: 세금 제외 총액
+        total_tax: 총 세액
+        total_discount: 총 할인 금액
       registration:
         learning_item: 교육
         user_id: 학습자
@@ -1526,153 +1526,153 @@ ko:
       faq_item:
         answer: 답변
         question: 질문
-        position: Position
+        position: 위치
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 지속 시간 (분)
+        preview_video_url: 동영상 미리보기
         description: 설명
         yunoo_title: 제목
       courses_program:
         visible: 표시
         program_id: 프로그램
         course_id: 교육
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Yunoo 제목
+        preview_video_url: 비디오 미리보기(URL에 포함된 유튜브)
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: 만족도 (%)
+        identifier: 식별자
+        content: 내용
         image: 이미지
-        learner_title: Learner's Title
+        learner_title: 학습자 직함
         name: 이름
         learner_full_name: 성명
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: 식별자
+        slug: 식별자
         name: 제목
         description: 설명
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: '이미지(권장 크기: 1185x396)'
       learning_items_skill:
-        skill: Nom
+        skill: 이름
       subscription:
-        canceled_at: Canceled at
-        current_period_end: Current period end
-        current_period_start: Current period start
-        cancel_at: Cancel at
+        canceled_at: 취소한 사람
+        current_period_end: 현재 기간 종료
+        current_period_start: 현재 기간 시작
+        cancel_at: 취소 날짜
         status: 상태
-        user: Buyer
+        user: 구매자
         registrations: 등록
-        access_histories: Access histories
+        access_histories: 액세스 기록
         start_date: 시작 날짜
       manager:
         email: 이메일
         access_control_list: 권한
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
-        marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        general_informations: 일반 정보
+        seo_configuration: SEO 구성
+        marketing: 마케팅
+        learning_configuration: 교육 구성
+        funding_configuration: 사용 가능한 기금
+        registration_configuration: 등록 구성
+        pricing_configuration: 가격 구성
+        publication_configuration: 게시 구성
+        stripe_integration: Stripe 통합
+        invoice_request: 송장 요청 허용
+        show_price_details: 가격 정보 표시
+        allow_online_payment: 온라인 결제 허용
+        allow_registration_request: 양식을 통한 등록 요청 허용
+        quote_request: 견적 요청 허용
+        redirect_to_contact_form_for_registration: 등록을 위해 연락처 양식으로 리디렉션
+        price_cents_currencies: 대체 통화로 표시된 가격
+        price_tiers: 가격 단계
         price_tiers_attributes:
-          currency: Currency
+          currency: 통화
           min: 최소
           max: 최대
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: 세금 제외 가격
+          price_with_tax_cents: 세금 포함 가격
         fundings:
           cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+        seo_title: SEO 제목
+        og_title: OG 제목
+        arguments: 셀링 포인트
+        meta_description: 메타 설명
+        og_description: OG 설명
+        frequently_asked_questions: 자주 묻는 질문
+        rise_up_groups: 연관된 LMS 그룹
+        three_sixty_learning_groups: 연관된 LMS 그룹
+        three_sixty_learning_sessions: 선택 가능한 세션(이전 단계에서 사용자 지정 모드를 선택한 경우)
+        three_sixty_learning_path_sessions: 선택 가능한 경로 세션(이전 단계에서 사용자 지정 모드를 선택한 경우)
+        group_items: 연관된 그룹
+        yunoo_title: Yunoo 제목
+        display_image: 이미지 표시
+        argument_ids: 판매 포인트
         author: 세션 강사
-        publication_status: Published in
+        publication_status: 다음에서 게시됨
         categories: 카테고리
         author_id: 작성자
         skills: 기술
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: 기본 이미지 커버
+        image_cover_2x1: '이미지 커버(2x1)  (권장 크기: 1920 x 960)'
+        image_cover_3x1: '이미지 커버(3x1) (권장 크기: 3057x1019)'
+        image_cover_5x2: '이미지 커버(5x2) (권장 크기: 1821 x 728)'
+        duration_in_minutes: 지속 시간 (분)
+        groups: 연결된 그룹
+        products_sessions: 선택 가능한 세션(사용자 지정 모드 선택 시)
+        path_sessions: 사용 가능한 경로 세션(사용자 지정 모드 선택 시)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
-        learning_item: Related Lms Object
-        display_price_kind: Display price
+          not_applicable: 포함하지 않음
+          automatic_earliest_start_date_with_future_end_date: 자동 선택(가장 빠른 시작 날짜 - 과거 또는 미래 - 및 미래 시작 날짜)
+          automatic_next_earliest_future_start_date: 자동 선택(가장 빠른 미래 시작 날짜)
+          display_sessions_with_future_end_date: 종료 날짜가 미래인 세션 표시
+          display_sessions_with_future_start_date: 시작 날짜가 미래인 세션 표시
+          custom: 사용자 지정 세션 표시(세션 선택기에서 선택)
+        sessions: 선택 가능한 세션(기본적으로 선택된 프로그램의 모든 향후 세션 - 비워 두면)
+        sessions_selection_mode: 세션 표시 모드
+        funding: 자금 조달 유형
+        cpf_training_url: CPF 교육 URL
+        stripe_product_name: Stripe 제품명
+        stripe_product_description: Stripe 제품 설명
+        short_description: 간략한 설명
+        goals: 학습 목표
+        languages: 사용 가능한 언어
+        testimonials: 추천글
+        ranking_percentage: 만족도 (%)
+        learning_item: 관련 LMS 객체
+        display_price_kind: 표시 가격
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: 세금 포함 가격
+          price_without_tax: 세금 별도 가격
+        course_program_pdf: 교육 프로그램(PDF)
         prerequisites: 전제 조건
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: 주요 동영상(youtube 또는 vimeo)
+        price_cents: 세금 포함 가격(센트)
+        default_price_without_tax_cents: 세금 제외 가격 - 기본 통화
+        default_price_with_tax_cents: 세금 포함 가격 - 기본 통화
+        default_price_with_tax: 세금 포함 가격 - 기본 통화
+        default_price_without_tax: 세금 제외 가격 - 기본 통화
+        price_currency: 통화
         price_in_euros: 가격
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: 헤드라인
+        order: 주문
+        price_recurring_interval: 청구 간격
         price_recurring_intervals:
-          day: Dayly
+          day: 매일
           week: 매주
           month: 매월
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: 매년
+        acquisition_mode: 결제 모드
+        payment_mode: 결제 모드
         payment_modes:
-          live: Live
+          live: 라이브
           test: 테스트
         acquisition_modes:
-          no_payment: No payment
+          no_payment: 결제 없음
           free: 무료
-          payment: One time payment
+          payment: 1회 결제
           subscription: 구독
           training_request: 교육 요청
-          tiered: Tiered
+          tiered: 계층화됨
           tiered_with_subscription: Tiered with subscription
         publication_statuses:
           published: 게시됨
@@ -2127,83 +2127,83 @@ ko:
         yunoo_title: Yunoo title
         lms_id: LMS Id
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: 연결된 그룹
+        best_seller_tag: 베스트셀러 태그
+        short_description: 간략한 설명(최대 120자)
+        recommended_programs: 추천 프로그램
+        og_title: OG 제목
+        og_description: OG 설명
+        meta_description: 메타 설명
         languages: 언어
         programs_skills: 기술
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: 예정된 세션
+        default_lms_image: LMS의 기본 이미지
+        lms_name: LMS 제목
         courses_programs: 교육
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: 이미지 표지
+        upcoming_date: 예정된 날짜
+        argument_ids: 논점
         publication_status: 상태
         author: 작성자
         category: 카테고리
         goals: 목표
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunoo 제목
+        headline: 헤드라인
         description: 설명
         created_at: '생성 날짜:'
-        updated_at: Updated at
+        updated_at: '업데이트 날짜: '
         author_id: 작성자
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: 선택한 모드와 일치하는 세션이 없습니다.
+        open_for_registrations_session_presenter: 고객은 다음 세션에 추가됩니다.
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: 고유
+          selectable: 선택 가능
       shop:
-        currency: Currency
+        currency: 통화
         locale: 언어
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: 이번 달 수익
+        total_revenue: 총 수익
+        total_application_fee_amount: 신청비
       administrator:
         email: 이메일
         password: 비밀번호
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: 이메일 알림 수신자
+        password_confirmation: 비밀번호 확인
         accepted_legal_notice_at: 법적 고지
         first_name: 이름
         last_name: 성
       user:
         types:
-          collaborator: Collaborator
+          collaborator: 공동 작업자
           administrator: 관리자
           manager: 관리자
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: 계정 소유자
+        created_at: 생성일
+        payment_transactions: 구매
+        registrations: 등록
         email: 이메일
         password: 비밀번호
-        password_confirmation: Password confirmation
+        password_confirmation: 비밀번호 확인
         accepted_legal_notice_at: 법적 고지
         first_name: 이름
         last_name: 성
-        custom_field_values: Custom field values
+        custom_field_values: 사용자 지정 필드 값
       payment_transaction:
         invoice: 인보이스
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Stripe 청구 ID
+        discount_coupons: 할인 쿠폰
+        lms_learning_item_names: 교육(LMS 제목)
+        user: 고객
         registrations: 등록
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: 총 가격
+        total_amount_without_tax: 세전 합계
+        total_amount_tax: 세금
+        total_amount_discount: 총 할인
         created_at: 날짜
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: 세금 포함 총액
+        total_without_tax: 세금 제외 총액
+        total_tax: 총 세금
+        total_discount: 총 할인
       registration:
         learning_item: 교육
         user_id: 학습자
@@ -2213,154 +2213,154 @@ ko:
       faq_item:
         answer: 답변
         question: 질문
-        position: Position
+        position: 위치
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 지속 시간(분)
+        preview_video_url: 미리보기 비디오
         description: 설명
         yunoo_title: 제목
       courses_program:
         visible: 표시
         program_id: 프로그램
         course_id: 교육
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Yunoo 제목
+        preview_video_url: 비디오 미리보기(URL에 포함된 YouTube)
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: 만족도(%)
+        identifier: 식별자
+        content: 내용
         image: 이미지
-        learner_title: Learner's Title
+        learner_title: 학습자 직함
         name: 이름
         learner_full_name: 성명
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: 식별자
+        slug: 식별자
         name: 제목
         description: 설명
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: '이미지(권장 크기: 1185x396)'
       learning_items_skill:
-        skill: Nom
+        skill: 명칭
       subscription:
-        canceled_at: Canceled at
-        current_period_end: Current period end
-        current_period_start: Current period start
-        cancel_at: Cancel at
+        canceled_at: 취소된 날짜
+        current_period_end: 현재 기간 종료
+        current_period_start: 현재 기간 시작
+        cancel_at: 취소일
         status: 상태
-        user: Buyer
+        user: 구매자
         registrations: 등록
-        access_histories: Access histories
+        access_histories: 액세스 기록
         start_date: 시작 날짜
       manager:
         email: 이메일
         access_control_list: 권한
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
-        marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        general_informations: 일반 정보
+        seo_configuration: SEO 구성
+        marketing: 마케팅
+        learning_configuration: 교육 구성
+        funding_configuration: 사용 가능한 기금
+        registration_configuration: 등록 구성
+        pricing_configuration: 가격 구성
+        publication_configuration: 게시 구성
+        stripe_integration: Stripe 통합
+        invoice_request: 송장 요청 허용
+        show_price_details: 가격 정보 표시
+        allow_online_payment: 온라인 결제 허용
+        allow_registration_request: 양식을 통한 등록 요청 허용
+        quote_request: 견적 요청 허용
+        redirect_to_contact_form_for_registration: 등록을 위해 연락처 양식으로 리디렉션
+        price_cents_currencies: 대체 통화로 표시된 가격
+        price_tiers: 가격 단계
         price_tiers_attributes:
-          currency: Currency
+          currency: 통화
           min: 최소
           max: 최대
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: 세전 가격
+          price_with_tax_cents: 세후 가격
         fundings:
           cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+        seo_title: SEO 제목
+        og_title: OG 제목
+        arguments: 판매 포인트
+        meta_description: 메타 설명
+        og_description: OG 설명
+        frequently_asked_questions: 자주 묻는 질문
+        rise_up_groups: 연관된 LMS 그룹
+        three_sixty_learning_groups: 연관된 LMS 그룹
+        three_sixty_learning_sessions: 선택 가능한 세션(이전 단계에서 사용자 지정 모드를 선택한 경우)
+        three_sixty_learning_path_sessions: 선택 가능한 경로 세션(이전 단계에서 사용자 지정 모드를 선택한 경우)
+        group_items: 연관된 그룹
+        yunoo_title: Yunoo 제목
+        display_image: 대표 이미지
+        argument_ids: 핵심 내용
         author: 세션 강사
-        publication_status: Published in
+        publication_status: 게시됨
         categories: 카테고리
         author_id: 작성자
         skills: 기술
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: 기본 이미지 커버
+        image_cover_2x1: '이미지 커버 (2x1) (권장 크기: 1920 x 960)'
+        image_cover_3x1: '이미지 커버 (3x1) (권장 크기: 3057 x 1019)'
+        image_cover_5x2: '이미지 커버 (5x2) (권장 크기: 1821 x 728)'
+        duration_in_minutes: 지속 시간(분)
+        groups: 연관된 그룹
+        products_sessions: 선택 가능한 세션(사용자 지정 모드 선택 시)
+        path_sessions: 사용 가능한 경로 세션(사용자 지정 모드 선택 시)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
+          not_applicable: 포함하지 않음
+          automatic_earliest_start_date_with_future_end_date: 자동 선택 (가장 빠른 시작 날짜 - 과거 또는 미래 - 및 미래 시작 날짜)
+          automatic_next_earliest_future_start_date: 자동 선택 (가장 빠른 미래 시작 날짜)
+          display_sessions_with_future_end_date: 향후 종료 날짜가 있는 세션 표시
+          display_sessions_with_future_start_date: 향후 시작 날짜가 있는 세션 표시
+          custom: 사용자 지정 세션 표시(세션 선택기에서 선택)
+        sessions: 선택 가능한 세션(기본적으로 - 비워 두면 - 선택한 프로그램의 모든 향후 세션)
+        sessions_selection_mode: 세션 표시 모드
+        funding: 자금 조달 유형
+        cpf_training_url: CPF 교육 URL
+        stripe_product_name: Stripe 제품명
+        stripe_product_description: Stripe 제품 설명
+        short_description: 간략한 설명
+        goals: 학습 목표
+        languages: 사용 가능한 언어
+        testimonials: 사용 후기
+        ranking_percentage: 만족도 (%)
         learning_item: Related Lms Object
-        display_price_kind: Display price
+        display_price_kind: 표시 가격
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: 세금 포함 가격
+          price_without_tax: 세금 제외 가격
+        course_program_pdf: 교육 프로그램(PDF)
         prerequisites: 전제 조건
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: 메인 비디오(youtube 또는 vimeo)
+        price_cents: 세금 포함 가격(센트)
+        default_price_without_tax_cents: 기본 통화의 세금 제외 가격
+        default_price_with_tax_cents: 기본 통화의 세금 포함 가격
+        default_price_with_tax: 기본 통화의 세금 포함 가격
+        default_price_without_tax: 기본 통화의 세금 제외 가격
+        price_currency: 통화
         price_in_euros: 가격
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: 헤드라인
+        order: 주문
+        price_recurring_interval: 결제 간격
         price_recurring_intervals:
-          day: Dayly
+          day: 매일
           week: 매주
           month: 매월
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: 매년
+        acquisition_mode: 결제 모드
+        payment_mode: 결제 방식
         payment_modes:
-          live: Live
+          live: 라이브
           test: 테스트
         acquisition_modes:
-          no_payment: No payment
+          no_payment: 결제 없음
           free: 무료
-          payment: One time payment
+          payment: 1회 결제
           subscription: 구독
           training_request: 교육 요청
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: 등급별
+          tiered_with_subscription: 구독 포함 등급별
         publication_statuses:
           published: 게시됨
           draft: 초안
@@ -2369,73 +2369,73 @@ ko:
         avatar: 아바타
         first_name: 이름
         last_name: 성
-        headline: Headline
+        headline: 헤드라인
       group_item:
         present_group_name: 그룹 이름
-        item: Item (Product/Organization...)
+        item: 항목(제품/조직...)
   activerecord:
     errors:
       models:
         ticket:
           attributes:
             contact_kind:
-              blank: Contact kind can't be blank
+              blank: 연락처 유형을 비워 둘 수 없습니다.
             contact_level:
-              blank: Contact level can't be blank
+              blank: 연락처 레벨을 비워 둘 수 없습니다.
             first_name:
-              blank: First name can't be blank
+              blank: 이름을 비워 둘 수 없습니다.
             last_name:
-              blank: Last name can't be blank
+              blank: 성을 비워 둘 수 없습니다.
             phone_number:
-              blank: Phone number can't be blank
+              blank: 전화번호를 비워 둘 수 없습니다.
             email:
-              blank: Email can't be blank
-        file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
+              blank: 이메일을 비워 둘 수 없습니다.
+        file_size_to_big: 업로드하려는 파일이 너무 큽니다. 더 작은 파일을 선택하세요(최대 1MB)
         programs_skill:
-          too_many_visible_skills: You can only have two visible skill per program
+          too_many_visible_skills: 프로그램당 두 개의 보이는 기술만 가질 수 있습니다.
         shop:
-          prevent_update_currency_after_first_transaction: You can't change the Shop currency
-          single_shop_per_account: You can only have one shop per account
+          prevent_update_currency_after_first_transaction: 상점 통화는 변경할 수 없습니다.
+          single_shop_per_account: 계정당 상점을 하나만 가질 수 있습니다.
         registration:
           attributes:
             user_id:
               taken: 이미 등록됨
         administrator:
-          already_email_recipient: You've already defined an email receiver
-          max_reached: You can't have more than 3 admins
+          already_email_recipient: 이미 이메일 수신자를 정의했습니다.
+          max_reached: 관리자는 3명까지만 가능합니다.
           attributes:
             email:
-              not_found: Email not found
+              not_found: 이메일을 찾을 수 없습니다.
         organization_owner:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: 이메일이 이미 확인되었습니다. 로그인할 수 있습니다.
         customer:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: 이메일이 이미 확인되었습니다. 로그인할 수 있습니다.
         user:
           attributes:
             email:
-              not_found: Email not found
+              not_found: 이메일을 찾을 수 없습니다.
     models:
       organization_credit:
-        other: Crédits
+        other: 크레딧
       category:
         other: 카테고리
-      global_config: General Configuration
+      global_config: 일반 구성
       custom_field_value:
-        other: Custom field value
+        other: 사용자 지정 필드 값
       custom_field_definition:
-        other: Custom field definition
+        other: 사용자 지정 필드 정의
       yunoo/custom_field_values:
-        other: Custom field values
+        other: 사용자 지정 필드 값
       yunoo/custom_field_definitions:
-        other: Custom field definitions
+        other: 사용자 지정 필드 정의
       catalogs_product:
         other: Produits
       registration_request:
-        other: Registration requests
+        other: 등록 요청
       catalog:
         other: 카탈로그
       subscription:
@@ -2445,68 +2445,68 @@ ko:
       three_sixty_learning/step:
         other: 단계
       three_sixty_learning/path:
-        other: Paths
+        other: 경로
       three_sixty_learning/path_session:
-        other: Paths session
+        other: 경로 세션
       three_sixty_learning/course:
         other: 교육
       skill:
         other: 기술
       yunoo/path:
-        other: Paths Yunoo
+        other: Yunoo 경로
       yunoo/course:
-        other: Modules Yunoo
+        other: Yunoo 모듈
       three_sixty_learning/group:
         other: 그룹
       three_sixty_learning/group_item:
-        other: Group Automations
+        other: 그룹 자동화
       three_sixty_learning/program:
-        other: Programs
+        other: 프로그램
       moodle/course:
         other: 교육
       moodle/tenant:
-        other: Tenants
+        other: 테넌트
       rise_up/session_group:
-        other: Rise Up Session Groups
+        other: Rise Up 세션 그룹
       rise_up/group:
-        other: Rise Up Groups
+        other: Rise Up 그룹
       rise_up/training:
-        other: Rise Up Training
+        other: Rise Up 교육
       rise_up/training_path:
-        other: Rise Up Paths
+        other: Rise Up 경로
       rise_up/session:
-        other: Rise Up Sessions
+        other: Rise Up 세션
       canvas_instructure/section:
-        other: Sections
+        other: 섹션
       canvas_instructure/course:
         other: 교육
       courses_program:
         other: 교육
       payment_transaction:
-        other: Payments
+        other: 결제
       organization_owner:
-        other: Organization owners
+        other: 조직 소유자
       frequently_asked_question:
-        other: Frequently asked questions
+        other: 자주 묻는 질문
       billing_detail:
-        other: Billing Details
+        other: 청구 세부 정보
       shop:
-        other: Shops
+        other: 상점
       collaborator:
-        one: Collaborator
-        many: Collaborators
+        one: 공동 작업자
+        many: 공동 작업자
       programs_skill:
-        other: Compétences
+        other: 기술
       manager:
-        other: Admins
+        other: 관리자
       user:
-        other: Customers
+        other: 고객
       app_style:
-        other: Design settings
+        other: 디자인 설정
       argument:
-        other: Selling points
+        other: 판매 포인트
       training_budget_transaction:
-        other: Training Budget
+        other: 교육 예산
       testimonial:
         other: 리뷰
       invoice:
@@ -2516,7 +2516,7 @@ ko:
       categories:
         other: 카테고리
       product:
-        other: Products
+        other: 제품
       author:
         other: 진행자
       faq_item:
@@ -2524,39 +2524,39 @@ ko:
       registration:
         other: 등록
       ticket:
-        other: Requests
+        other: 요청
       mobility_text_translation:
         other: 번역
       mobility_string_translation:
         other: 번역
       organization:
-        other: Organizations
+        other: 조직
       quote:
-        other: Quotes
+        other: 견적
     attributes:
       rise_up/custom_header:
-        tab: Tab name
-        embedded_url: Embedded URL
-        kind: Kind
-        rise_up_groups: Associated groups
-        rise_up_id: RiseUp Id
-        full_width: Full width
-        hide_breadcrumb: Hide breadcrumb
-        open_in_new_window: Open in new window
+        tab: 탭 이름
+        embedded_url: 임베디드 URL
+        kind: 종류
+        rise_up_groups: 연관된 그룹
+        rise_up_id: RiseUp ID
+        full_width: 전체 너비
+        hide_breadcrumb: 탐색 경로 숨기기
+        open_in_new_window: 새 창에서 열기
       custom_field_definition:
         name: 이름
         description: 설명
         field_type: 유형
         field_types:
           text: 텍스트
-          integer: Integer
+          integer: 정수
           date: 날짜
-          boolean: Boolean
+          boolean: 부울
         required: 필수
       custom_field_value:
         value: 값
-        entity: Entity
-        custom_field_definition: Definition
+        entity: 개체
+        custom_field_definition: 정의
       collaborator:
         email: 이메일
         first_name: 이름
@@ -2564,36 +2564,36 @@ ko:
         organization: 조직
         user: 사용자
         full_name: 성명
-        avatar: Profile Picture
+        avatar: 프로필 사진
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individual
+          individual: 개인
           company: 회사
         to_first_name: 이름
         to_last_name: 성
         to_email: 이메일
         to_phone: 전화
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        to_company_name: Company Name
-        to_tax_number: Tax Number
-        to_line_1: Address Line 1
-        to_line_2: Address Line 2
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 담당자 이메일
+        to_contact_phone: 담당자 전화번호
+        to_company_name: 회사 이름
+        to_tax_number: 세금 번호
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_city: 도시
         to_country: 국가
-        to_postal_code: Postal Code
+        to_postal_code: 우편번호
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: 구매 주문 번호
+        billable_kind: 청구 가능 종류
         billable_kinds:
-          individual: Individual
+          individual: 개인
           company: 회사
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 세금 번호
+        user: 고객
         pdf_record: PDF
-        number: Number
+        number: 숫자
         to_city: 도시
         to_country: 국가
         to_line_1: Line 1
@@ -2604,11 +2604,11 @@ ko:
         to_email: 이메일
         to_first_name: 이름
         to_last_name: 성
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 담당자 이메일
+        to_contact_phone: 담당자 전화번호
+        line_items: 품목
         pdf: PDF
         city: 도시
         country: 국가
@@ -2621,44 +2621,44 @@ ko:
         first_name: 이름
         last_name: 성
         phone_number: 전화번호
-        stripe_quote: Stripe quote
+        stripe_quote: Stripe 견적
         invoice: 인보이스
         statuses:
-          open: Open
+          open: 열려 있는
           accepted: 수락됨
-          canceled: Canceled
+          canceled: 취소됨
       line_item:
         product_id: 제품
         quantity: 수량
       registration_request:
-        billable_kind: Billable kind
+        billable_kind: 청구 가능 유형
         billable_kinds:
-          individual: Individual
+          individual: 개인
           company: 회사
-        to_tax_number: Tax number
+        to_tax_number: 세금 번호
         user: 사용자
         pdf_record: PDF
-        number: Number
+        number: 숫자
         to_city: 도시
         to_country: 국가
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_phone: 전화
         to_postal_code: 우편번호
         to_company_name: 회사 이름
         to_email: 이메일
         to_first_name: 이름
         to_last_name: 성
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 담당자 이름
+        to_contact_last_name: 담당자 성
+        to_contact_email: 담당자 이메일
+        to_contact_phone: 담당자 전화번호
+        line_items: 품목
         pdf: PDF
         city: 도시
         country: 국가
-        line_1: Line 1
-        line_2: Line 2
+        line_1: 주소 1
+        line_2: 주소 2
         phone: 전화
         postal_code: 우편번호
         company_name: 회사 이름
@@ -2668,7 +2668,7 @@ ko:
         phone_number: 전화번호
         created_at: '생성 날짜:'
         status: 상태
-        data: Data
+        data: 데이터
         organization: 조직
         statuses:
           pending: 대기 중
@@ -2676,222 +2676,222 @@ ko:
           rejected: 거절됨
       organization_form:
         password: 비밀번호
-        name: Name of the organization
+        name: 조직 이름
         learners_count: 학습자 수
-        organization_owner_last_name: Manager's last name
-        organization_owner_first_name: Manager's first name
-        first_name: Manager's first name
-        last_name: Manager's last name
-        organization_owner_email: Manager's email
-        email: Manager's email
+        organization_owner_last_name: 관리자 성
+        organization_owner_first_name: 관리자 이름
+        first_name: 관리자 이름
+        last_name: 관리자 성
+        organization_owner_email: 관리자 이메일
+        email: 관리자 이메일
         organization: 조직
-        organization_owner: Propriétaire du compte
+        organization_owner: 계정 소유자
       organization:
-        general_informations: General informations
+        general_informations: 일반 정보
         Configuration: 구성
-        lms_configuration: LMS Configuration
+        lms_configuration: LMS 구성
         consumption: 소비량
-        financials: Financials
-        stripe_configuration: Stripe Configuration
-        billing_details: Billing details
-        catalog_and_collaborators: Catalog and Collaborators
-        three_sixty_learning_groups: Associated Groups
-        rise_up_groups: Associated Groups
-        three_sixty_learning_group_items: Associated Groups
-        rise_up_group_items: Associated Groups
-        collaborators_count: Collaborators count
+        financials: 재정
+        stripe_configuration: Stripe 구성
+        billing_details: 청구 세부 정보
+        catalog_and_collaborators: 카탈로그 및 공동 작업자
+        three_sixty_learning_groups: 연관된 그룹
+        rise_up_groups: 연관된 그룹
+        three_sixty_learning_group_items: 연관된 그룹
+        rise_up_group_items: 연관된 그룹
+        collaborators_count: 공동 작업자 수
         management_modes:
-          budget: Budget
-          buy: Sale
-        management_mode: Management Mode
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-        name: Name of the organization
+          budget: 예산
+          buy: 판매
+        management_mode: 관리 모드
+        valid_credits: 유효한 크레딧
+        used_credits: 사용한 크레딧
+        valid_grouped_organization_credits: 유효한 크레딧 (총합)
+        used_grouped_organization_credits: 사용한 크레딧 (총합)
+        create_collaborator_on_lms_from_import: 가져오기 (또는 생성) 중 LMS에서 공동 작업자 생성
+        name: 조직 이름
         learners_count: 학습자 수
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: 관리자 성
+        first_name: 관리자 이름
+        email: 관리자 이메일
+        allow_buy_budget: 예산 모드 활성화
+        enable_collaborator_upload: 공동 작업자 업로드 활성화
+        organization_owner: 조직 관리자
       organization_credit:
-        swappable: Swappable
+        swappable: 교환 가능
         organization: 조직
         Product: 제품
         registration: 등록
         quantity: 수량
-        kind: Kind
+        kind: 종류
         kinds:
-          universal: Universal
+          universal: 범용
           product: 제품
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: 열다
+          used: 사용됨
+          canceled: 취소됨
       grouped_organization_credit:
-        universal: Universal
+        universal: 범용
         product: 제품
         organization_credits_count: 크레딧 수
       app_style:
-        logos: Logos
+        logos: 로고
         colors: 색상
         font: 글꼴
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: 로고 데스크톱(바닥글)
+        app_logo: 로고 데스크톱(헤더)
+        logo_1x1: 로고 모바일
+        tag_background_color: 태그 배경색(출시 예정 태그)
+        tag_text_color: 태그 텍스트 색상(출시 예정 태그)
+        base_text_color: 기본 텍스트 색상
+        text_color_on_gradient: 그라데이션 배경의 텍스트 색상(홈페이지, 교육 페이지의 목표)
+        btn_primary_background_color: 기본 버튼 배경 색상(자세히 알아보기, 지금 구매)
+        btn_primary_text_color: 기본 버튼 텍스트 색상(자세히 알아보기, 지금 구매)
+        btn_secondary_background_color: 보조 버튼 배경 색상(장바구니에 담기)
+        btn_secondary_text_color: 보조 버튼 텍스트 색상(장바구니에 담기)
+        btn_tertiary_background_color: 제3 버튼 배경 색상(장바구니 접속)
+        btn_tertiary_text_color: 제3 버튼 텍스트 색상(장바구니 접속)
+        background_gradient_start: 시작 그라데이션 색상(홈페이지, 교육 페이지의 목표)
+        background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
+        font_css_rule: CSS 규칙 (font-family)
+        font_href: 오타 링크
       global_config:
-        root_redirect_url: URL racine de redirection
+        root_redirect_url: 리디렉션 루트 URL
         options: 옵션
-        billing_details: Billing details
+        billing_details: 결제 정보
         support: 지원
-        social_logins: Social logins
-        stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
+        social_logins: 소셜 로그인
+        stripe_integration: Stripe 통합
+        payment_integration: 결제 통합
+        website_tracking: 웹사이트 추적
+        bank_account_details: 은행 계좌 정보
+        design_settings: 디자인 설정
+        subscription_config: 구독 구성
+        admin_primary_color: 관리자 기본 색상
         google_map_api_key: Google map api key
         billing_details_company_name: 회사 이름
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: 회사 번호
+        billing_details_line_1: 주소 1
+        billing_details_line_2: 주소 2
         billing_details_city: 도시
         billing_details_zip_code: 우편번호
         billing_details_country: 국가
         billing_details_email: 이메일
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        billing_details_tax_number: 세금 번호
+        billing_details_invoice_prefix: 송장 접두사
+        billing_details_send_invoice_after_checkout: 자동으로 송장 보내기
+        billing_details_current_increment: 송장 시작 번호
+        enable_sign_ups: 기업 배너 표시
+        default_currency_code: 기본 통화
+        default_language_code: 기본 언어
+        present_alternate_currencies_codes: 대체 통화
+        present_alternate_languages_codes: 대체 언어
+        activate_authors_module: 작가 모듈 활성화
+        enable_search: 검색 활성화
+        enable_contact_page: 연락처 페이지 활성화
+        show_filters_on_homepage: 홈페이지에 필터 표시
+        support_email: 지원 이메일
+        support_phone_number: 지원 전화번호
+        email_recipient: 알림 수신 이메일
+        active_fundings_filter: 표시 가능한 기금 필터
+        active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
+        active_languages_filter: 표시 가능한 언어 필터
+        active_skills_filter: 표시 가능한 기술 필터
+        google_tag_manager_container_id: GTM 컨테이너 ID
+        send_customer_confirmation_email: 고객 확인 이메일 보내기
+        maintenance_message: 유지보수 메시지
+        maintenance_mode: 유지보수 모드
+        backoffice_language: 백오피스 언어
         default_locale: 기본 언어
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: SEO 제목 카탈로그 페이지(인덱스)
+        program_index_meta_description: 메타 설명 카탈로그 페이지(인덱스)
+        program_index_og_title: OG 제목 카탈로그 페이지(인덱스)
+        program_index_og_description: OG 설명 카탈로그 페이지(인덱스)
+        account_name: 계정 이름
+        account_subdomain: 계정 하위 도메인
+        account_owner: 계정 소유자
         locale: 언어
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: Moodle LMS 기본 URL
+        three_sixty_learning_base_url: 360Learning LMS 기본 URL
+        three_sixty_learning_api_key: API 키 360Learning
+        three_sixty_learning_company_id: 조직 ID 360Learning
+        three_sixty_learning_sso_secret: SSO 비밀
+        revocation_notice_period_in_days: 해지 통지 기간(일)
+        subscription_grace_period_in_days: 구독 유예 기간(일)
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: 구매 주문 번호
         billable_kind:
-          individual: Individual
+          individual: 개인
           company: 회사
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 세금 번호
+        user: 고객
         pdf_record: PDF
-        number: Number
+        number: 번호
         to_city: 도시
         to_country: 국가
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 주소 1
+        to_line_2: 주소 2
         to_phone: 전화
         to_postal_code: 우편번호
         to_company_name: 회사 이름
         to_email: 이메일
         to_first_name: 이름
         to_last_name: 성
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
+        to_contact_first_name: 연락처 이름
+        to_contact_last_name: 연락처 성
         to_contact_email: Contact Email
         to_contact_phone: Contact Phone
-        line_items: Line items
+        line_items: 품목
         pdf: PDF
         statuses:
-          open: Open
+          open: 열려 있는
           accepted: 수락됨
-          canceled: Canceled
+          canceled: 취소됨
           draft: 초안
           paid: 지불함
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: 다음 송장 번호
+        invoice_prefix: 송장 이름 접두사
+        current_increment: 송장 시작 번호
         email: 이메일
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
-        line_1: Addresse line 1
-        line_2: Addresse line 2
+        send_invoice_after_checkout: 결제 후 자동으로 송장 보내기
+        company_name: 회사 이름
+        line_1: 주소 1
+        line_2: 주소 2
         city: 도시
         country: 국가
-        postal_code: Zip Code
+        postal_code: 우편번호
       argument:
         description: 설명
-        icon: Icon
+        icon: 아이콘
       catalog:
         slug: URL
-        name: Identifier
+        name: 식별자
         title: 제목
         description: 설명
-        subtitle: Subtitle
-        products: Products
+        subtitle: 자막
+        products: 제품
         is_default: 기본
-        catalogs_products: Products
+        catalogs_products: 제품
       catalogs_product:
         catalog: 카탈로그
         product: 제품
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: 금액(단위)
+        total: 금액(단위)
         organization: 조직
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: 고객
+        kind: 요청 유형
         product: 제품
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: CPF 요청
+          generic_request: 일반 요청
+          training_request: 교육 요청
+        contact_kind: 연락처 종류
+        contact_level: 연락처 수준
+        sent_at: 보낸 날짜
         status: 상태
         email: 이메일
         first_name: 이름
@@ -2900,19 +2900,19 @@ ko:
         company_name: 회사 이름
         phone: 전화
         phone_number: 전화
-        user: Client
+        user: 고객
         program: 프로그램
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: 교육받을 인원은 몇 명입니까?
+        themes_of_interest: 관심 주제
         statuses:
           to_do: 할 일
-          doing: Doing
-          done: Done
+          doing: 진행 중
+          done: 완료
         learners_counts:
           one: 1
-          two_to_ten: Between 2 and 10
-          eleven_to_one_hundred: Between 11 and 100
-          more_than_one_hundred: More than 100
+          two_to_ten: 2~10명
+          eleven_to_one_hundred: 11~100명
+          more_than_one_hundred: 100 이상
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2922,134 +2922,134 @@ ko:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: 현직 직원
+          job_seeker: 구직자
           company: 회사
-          student: Student
+          student: 학생
       session:
-        fully_booked: Fully booked
+        fully_booked: 예약 마감
         program: 프로그램
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: 사용자 제한 있음
+        userLimit: 사용자 제한
         start_date: 시작 날짜
         end_date: 종료 날짜
-        argument_ids: Arguments
+        argument_ids: 논점
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: 식별자
+        order: 주문
+        yunoo_name: Yunoo 이름
       frequently_asked_question:
         yunoo_title: 질문
         content: 답변
       yunoo/path:
-        identifer: Identifier
+        identifer: 식별자
         name: 제목
         description: 설명
-        image_cover: Cover image
+        image_cover: 커버 이미지
         courses: 모듈
       yunoo/course:
-        identifier: Identifier
+        identifier: 식별자
         yunoo_title: 제목
         description: 설명
-        embeddable_url: Embedded resource url
+        embeddable_url: 내장 리소스 URL
       three_sixty_learning/course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 지속 시간(분)
+        preview_video_url: 미리보기 비디오
         description: 설명
         yunoo_title: 제목
       three_sixty_learning/path_session:
-        lms_name: LMS title
+        lms_name: LMS 제목
         end_date: 종료 날짜
-        details: Détails
-        lms_id: LMS Id
+        details: 세부 정보
+        lms_id: LMS ID
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: LMS 제목
+        lms_id: LMS ID
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: LMS 제목
         author: 작성자
         steps: 단계
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: Yunoo 제목
+        lms_id: LMS ID
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: 연결된 그룹
+        best_seller_tag: 베스트셀러 태그
+        short_description: 간략한 설명(최대 120자)
+        recommended_programs: 추천 프로그램
+        og_title: OG 제목
+        og_description: OG 설명
+        meta_description: 메타 설명
         languages: 언어
         programs_skills: 기술
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: 향후 세션
+        default_lms_image: LMS의 기본 이미지
+        lms_name: LMS 제목
         courses_programs: 교육
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: 이미지 커버
+        upcoming_date: 예정일
+        argument_ids: 판매 포인트
         publication_status: 상태
         author: 작성자
         category: 카테고리
         goals: 목표
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunoo 제목
+        headline: 헤드라인
         description: 설명
         created_at: '생성 날짜:'
-        updated_at: Updated at
+        updated_at: 업데이트 날짜
         author_id: 작성자
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: 선택한 모드와 일치하는 세션이 없습니다.
+        open_for_registrations_session_presenter: 고객은 다음 세션에 추가됩니다.
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: 고유
+          selectable: 선택 가능
       shop:
-        currency: Currency
+        currency: 통화
         locale: 언어
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: 당월 수익
+        total_revenue: 총 수익
+        total_application_fee_amount: "앱\n수수료"
       administrator:
         email: 이메일
         password: 비밀번호
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: 이메일 알림 수신자
+        password_confirmation: 비밀번호 확인
         accepted_legal_notice_at: 법적 고지
         first_name: 이름
         last_name: 성
       user:
         types:
-          collaborator: Collaborator
+          collaborator: 공동 작업자
           administrator: 관리자
           manager: 관리자
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: 계정 소유자
+        created_at: 생성일
+        payment_transactions: 구매
+        registrations: 등록
         email: 이메일
         password: 비밀번호
-        password_confirmation: Password confirmation
+        password_confirmation: 비밀번호 확인
         accepted_legal_notice_at: 법적 고지
         first_name: 이름
         last_name: 성
-        custom_field_values: Custom field values
+        custom_field_values: 사용자 지정 필드 값
       payment_transaction:
         invoice: 인보이스
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Stripe 청구 ID
+        discount_coupons: 할인 쿠폰
+        lms_learning_item_names: 교육(LMS 제목)
+        user: 고객
         registrations: 등록
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: 총 가격
+        total_amount_without_tax: 세전 합계
+        total_amount_tax: 세액
+        total_amount_discount: 총 할인
         created_at: 날짜
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: 세후 합계
+        total_without_tax: 세전 총액
+        total_tax: 총 세금
+        total_discount: 총 할인
       registration:
         learning_item: 교육
         user_id: 학습자
@@ -3059,154 +3059,154 @@ ko:
       faq_item:
         answer: 답변
         question: 질문
-        position: Position
+        position: 위치
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 지속 시간 (분)
+        preview_video_url: 미리보기 비디오
         description: 설명
         yunoo_title: 제목
       courses_program:
         visible: 표시
         program_id: 프로그램
         course_id: 교육
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Yunoo 제목
+        preview_video_url: 비디오 미리보기(URL embedded youtube)
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: 만족도 (%)
+        identifier: 식별자
+        content: 내용
         image: 이미지
-        learner_title: Learner's Title
+        learner_title: 학습자 제목
         name: 이름
         learner_full_name: 성명
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: 식별자
+        slug: 식별자
         name: 제목
         description: 설명
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: '이미지(권장 크기: 1185x396)'
       learning_items_skill:
         skill: Nom
       subscription:
-        canceled_at: Canceled at
-        current_period_end: Current period end
-        current_period_start: Current period start
-        cancel_at: Cancel at
+        canceled_at: 취소된 날짜
+        current_period_end: 현재 기간 종료
+        current_period_start: 현재 기간 시작
+        cancel_at: 취소 날짜
         status: 상태
-        user: Buyer
+        user: 구매자
         registrations: 등록
-        access_histories: Access histories
+        access_histories: 액세스 기록
         start_date: 시작 날짜
       manager:
         email: 이메일
         access_control_list: 권한
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
-        marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        general_informations: 일반 정보
+        seo_configuration: SEO 구성
+        marketing: 마케팅
+        learning_configuration: 학습 구성
+        funding_configuration: 사용 가능한 기금
+        registration_configuration: 등록 구성
+        pricing_configuration: 가격 구성
+        publication_configuration: 게시 구성
+        stripe_integration: Stripe 통합
+        invoice_request: 송장 요청 허용
+        show_price_details: 가격 정보 보기
+        allow_online_payment: 온라인 결제 허용
+        allow_registration_request: 양식을 통한 등록 요청 허용
+        quote_request: 견적 요청 허용
+        redirect_to_contact_form_for_registration: 등록을 위해 연락처 양식으로 리디렉션
+        price_cents_currencies: 대체 통화로 가격 책정
+        price_tiers: 가격 단계
         price_tiers_attributes:
-          currency: Currency
+          currency: 통화
           min: 최소
           max: 최대
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: 세금 제외 가격
+          price_with_tax_cents: 세금 포함 가격
         fundings:
           cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+        seo_title: SEO 제목
+        og_title: OG 제목
+        arguments: 판매 포인트
+        meta_description: 메타 설명
+        og_description: OG 설명
+        frequently_asked_questions: 자주 묻는 질문
+        rise_up_groups: 연관된 LMS 그룹
+        three_sixty_learning_groups: 연관된 LMS 그룹
+        three_sixty_learning_sessions: 선택 가능한 세션 (이전 단계에서 사용자 지정 모드를 선택한 경우)
+        three_sixty_learning_path_sessions: 선택 가능한 경로 세션 (이전 단계에서 사용자 지정 모드를 선택한 경우)
+        group_items: 연관된 그룹
+        yunoo_title: Yunoo 제목
+        display_image: 이미지 표시
+        argument_ids: 판매 포인트
         author: 세션 강사
-        publication_status: Published in
+        publication_status: 게시됨
         categories: 카테고리
         author_id: 작성자
         skills: 기술
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: 기본 이미지 커버
+        image_cover_2x1: '이미지 커버(2x1)  (권장 크기: 1920 x 960)'
+        image_cover_3x1: '이미지 커버(3x1)  (권장 크기: 3057 x 1019)'
+        image_cover_5x2: '이미지 커버(5x2) (권장 크기: 1821 x 728)'
+        duration_in_minutes: 지속 시간 (분)
+        groups: 연관된 그룹
+        products_sessions: 선택 가능한 세션(사용자 지정 모드 선택 시)
+        path_sessions: 사용 가능한 경로 세션(사용자 지정 모드 선택 시)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
+          not_applicable: 포함하지 않음
+          automatic_earliest_start_date_with_future_end_date: 자동 선택 (가장 빠른 시작 날짜 - 과거 또는 미래 - 및 미래 시작 날짜)
+          automatic_next_earliest_future_start_date: 자동 선택 (가장 빠른 향후 시작 날짜)
+          display_sessions_with_future_end_date: 향후 종료 날짜가 있는 세션 표시
+          display_sessions_with_future_start_date: 향후 시작 날짜가 있는 세션 표시
+          custom: 맞춤형 세션 표시 (세션 선택기에서 선택)
+        sessions: 선택 가능한 세션 (기본적으로 - 비워 두면 - 선택한 프로그램의 모든 향후 세션이 선택됨)
+        sessions_selection_mode: 세션 표시 모드
+        funding: 자금 조달 유형
+        cpf_training_url: CPF 교육 URL
+        stripe_product_name: Stripe 제품명
+        stripe_product_description: Stripe 제품 설명
+        short_description: 간략한 설명
+        goals: 학습 목표
+        languages: 사용 가능한 언어
+        testimonials: 후기
+        ranking_percentage: 만족도 (%)
         learning_item: Related Lms Object
         display_price_kind: Display price
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: 세금 포함 가격
+          price_without_tax: 세금 별도 가격
+        course_program_pdf: 교육 프로그램(PDF)
         prerequisites: 전제 조건
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: 메인 비디오(youtube 또는 vimeo)
+        price_cents: 세금 포함 가격(센트)
+        default_price_without_tax_cents: 세금 별도 가격 - 기본 통화
+        default_price_with_tax_cents: 세금 포함 가격 - 기본 통화
+        default_price_with_tax: 세금 포함 가격 - 기본 통화
+        default_price_without_tax: 세금 별도 가격 - 기본 통화
+        price_currency: 통화
         price_in_euros: 가격
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: 헤드라인
+        order: 주문
+        price_recurring_interval: 결제 간격
         price_recurring_intervals:
-          day: Dayly
+          day: 매일
           week: 매주
           month: 매월
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: 매년
+        acquisition_mode: 결제 모드
+        payment_mode: 결제 방식
         payment_modes:
-          live: Live
+          live: 라이브
           test: 테스트
         acquisition_modes:
-          no_payment: No payment
+          no_payment: 결제 없음
           free: 무료
-          payment: One time payment
+          payment: 1회 결제
           subscription: 구독
           training_request: 교육 요청
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: 등급별
+          tiered_with_subscription: 구독 포함 등급별
         publication_statuses:
           published: 게시됨
           draft: 초안
@@ -3215,40 +3215,40 @@ ko:
         avatar: 아바타
         first_name: 이름
         last_name: 성
-        headline: Headline
+        headline: 헤드라인
       group_item:
         present_group_name: 그룹 이름
-        item: Item (Product/Organization...)
+        item: 항목(제품/조직...)
   menu:
-    authors: Our facilitators
+    authors: 우리 진행자
     categories: 카테고리
     admin:
-      organizations: Organizations
+      organizations: 조직
     organization_space: 대시보드
-    site_currencies: Website Currency
-    site_languages: Website language
+    site_currencies: 웹사이트 통화
+    site_languages: 웹사이트 언어
     languages: 언어
     submenus:
       funding:
-        cpf: Courses funded by CPF
+        cpf: CPF 지원 교육
       checkout_mode:
-        payment: Courses on demand
-        subscription: Subscriptions deals
-        free: Free courses
-      courses_in: Courses in
+        payment: 주문형 교육
+        subscription: 구독 상품
+        free: 무료 교육
+      courses_in: 다음의 교육 과정
       browse_languages: 언어
       browse_skills: 기술
       title: 카테고리
-      view_more: View more
+      view_more: 더 보기
     contact_us: 연락처
-    all_programs: All Courses
+    all_programs: 모든 교육
     skills: 기술
     admin_space: 설정
     trainings: 교육
     profile: 프로필
-    logout: logout
+    logout: 로그아웃
     login: 로그인
-    sign_up_business: Register your team
+    sign_up_business: 팀 등록
     sign_up: 등록
     mission: Our vision
     contact: 연락처

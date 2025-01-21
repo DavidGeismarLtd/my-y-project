@@ -4,7 +4,7 @@ ja:
       title: Your brand new catalog is available
       subtitle: Check out the cards to learn more on how to use it !
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: わずか1分で、接続されたトレーニングカタログを立ち上げましょう
   build_account:
     navigation:
       previous: 前
@@ -13,55 +13,55 @@ ja:
     steps:
       ready_to_start:
         title: "Let's get started. We'll set up your account in a few steps. Ready?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "ビジネスニーズに合わせて設定できるようサポートします。"
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "アカウントメールアドレス"
+        subtitle: "メールアドレスを入力してください。"
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "サブドメイン設定"
+        subtitle: "これは、サイトがデプロイされるサブドメインです。例：myshop.yunoo.io。後で自分のドメイン名でサイトをデプロイすることができます。"
+        site_url: "あなたのカタログは以下でご覧いただけます："
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "言語の選択"
+        subtitle: "アカウントのメイン言語を選択してください。"
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "通貨の選択"
+        subtitle: "取引のデフォルト通貨を選択します。"
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "LMSタイプの選択"
+        subtitle: "これは、Yunooを接続するLMSです。リストにLMSがありませんか？  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>追加するためにご連絡ください！</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "ロボットでないことを確認してください。"
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: ショップに戻る
+      courses: あなたのコース
   paths:
     paths:
       index:
         view_path: コースを開始
-        title: "All courses you have access to :"
+        title: "アクセス可能なすべてのトレーニング："
     show:
       start_course: 開始
-      table_of_content: Table of content
+      table_of_content: 目次
     show_step:
-      table_of_content: Table of content
+      table_of_content: 目次
       previous: "前"
       next: "次へ"
       finish: "終了 🎉"
-      no_video: "No video available"
+      no_video: "利用可能な動画はありません"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: パスが完了しました
+      subtitle: おめでとうございます、パスを完了しました！
+      link: 新しいトレーニングを探す
   magic_forms:
-    domain: Your account will be deployed on
+    domain: アカウントは次の場所でデプロイされます
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: Stripe アカウントが正常に作成されました
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: 接続されたトレーニングカタログを1分以内に起動する
   multi_step_form:
     navigation_buttons:
       submit: 送信
@@ -70,20 +70,20 @@ ja:
   flash:
     invoices:
       create:
-        success: "Your invoice is being generated"
+        success: "請求書を作成しています"
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: 見積もり依頼が正常に登録されました。できるだけ早くご連絡の上、オファーを提示いたします。
       accept:
-        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
+        success: 見積もりに同意しました。購入を完了するためにお支払いいただく請求書が送られます。
     registrations:
-      swap: "You have successfully swapped your registration"
+      swap: "登録が正常に交換されました"
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
-        revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
-        alert_empty: You have not selected any registrations to revoke
-        alert_excess: You have selected too many registrations to revoke
+        revocation_complete: ありがとうございます。失効処理は正常に完了しました。これ以上何もする必要はありません。
+        revocation_incomplete: ありがとうございます。失効処理は正常に完了しましたが、まだ%{count}件の失効が必要です。
+        alert_empty: 失効する登録が選択されていません
+        alert_excess: 失効する登録が多すぎます
   languages:
     fr: 'フランス語'
     en: '英語'
@@ -97,20 +97,20 @@ ja:
     ja: '日本語'
     ko: '韓国語'
     tr: 'トルコ語'
-    zh-CN: 'Chinese (Simplified)'
-    available_in: Available in
+    zh-CN: '<b>中国語</b>（簡体字）'
+    available_in: 利用可能：
     self_translated:
       en: '英語'
-      fr: 'Français'
-      es: 'Español'
-      de: 'Deutsch'
-      it: 'Italiano'
-      pl: 'Polski'
-      ru: 'русский'
+      fr: 'フランス語'
+      es: 'スペイン語'
+      de: 'ドイツ語'
+      it: 'イタリア語'
+      pl: 'ポーランド語'
+      ru: 'ロシア語'
       ja: '日本語'
-      zh: '中文'
-      ar: 'العربية'
-      pt: 'Português'
+      zh: '中国語'
+      ar: 'アラビア語'
+      pt: 'ポルトガル語'
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
@@ -118,130 +118,130 @@ ja:
     canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
-      message: You have already registered for this course. To access it click on 'Access the course'.
+      message: このコースにはすでに登録済みです。「コースにアクセス」をクリックしてアクセスしてください。
   collaborators:
     remove_collaborator_from_organization:
-      success: Collaborator successfully removed from your organization
-      error: An error happened, please try again later or contact the system admin
+      success: コラボレーターが組織から正常に削除されました
+      error: エラーが発生しました。後ほど再試行するか、システム管理者に連絡してください。
   collaborators_controller:
     create:
-      success: 'Collaborator successfully created'
-      failure: 'Could not save collaborator'
+      success: 'コラボレーターが正常に作成されました'
+      failure: 'コラボレーターを保存できませんでした'
   organizations_controller:
     upload_collaborators:
-      success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
-      error_message: "An error happened importing your file, please try again later : %{errors}"
+      success_message: "現在ファイルを処理中です。しばらくしてからページを再読み込みして、コラボレーターを確認してください。"
+      error_message: "ファイルのインポート中にエラーが発生しました。後ほど再試行してください: %{errors}"
     create:
-      success_message: 'Thank you for creating a business account. You can now buy training for your teams.'
-      error_message: 'The following errors prevented your account from being created %{errors}'
+      success_message: '法人アカウントを作成いただきありがとうございます。チームのトレーニングを今すぐ購入できます。'
+      error_message: '次のエラーが発生したため、アカウントを作成できませんでした %{errors}'
     register_collaborators_to_learning_item:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: 課題が送信されました。サマリーについてはメールをご確認ください。
     register_collaborator_to_learning_items:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: 課題が送信されました。サマリーについてはメールをご確認ください。
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: コラボレーターを作成できませんでした
+      not_created: インポート中にエラーが発生したため、一部のコラボレーターを登録できませんでした
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: エラー
   register_collaborators_mailer:
-    subject: Review of your assignment
+    subject: 課題レビュー
     recap:
-      successfully_created: The following employees have been registered for training
+      successfully_created: 次の従業員がトレーニングに登録されました
       registered_header:
-        collaborator: Collaborators
+        collaborator: コラボレーター
         learning_item: トレーニング
-      not_created: The following employees could not be registered for training
+      not_created: 次の従業員はトレーニングに登録できませんでした
       not_registered_header:
-        collaborator: Collaborators
+        collaborator: コラボレーター
         learning_item: トレーニング
-        error: Error Message
+        error: エラーメッセージ
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: 次のコラボレーターはトレーニングに登録できませんでした
     not_registered_header:
-      collaborator: Collaborateurs
-      learning_item: Formations
-      error: Message d'erreur
+      collaborator: コラボレーター
+      learning_item: トレーニング
+      error: エラーメッセージ
   banner:
-    free_trial_ending: "Your free trial is ending in <strong style='color: white'> %{remaining_free_trial_days} days</strong>. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo."
-    contact_us: This is a demo version, contact us to get your own platform at contact@yunoo.io ou au +33622247331
-    training_teams: Training a team ? This way to create a
-    organization_account: Enterprise Account
+    free_trial_ending: "無料トライアルは<strong style='color: white'> %{remaining_free_trial_days} 日</strong>で終了します。Yunoo の使用を継続するには、<a href='https://www.yunoo.io/en/request-a-demo'>お問い合わせ</a>ください。"
+    contact_us: これはデモバージョンです。専用のプラットフォームをご希望の場合は、contact@yunoo.ioまたは+33622247331までお問い合わせください。
+    training_teams: チームのトレーニングですか？こちらから
+    organization_account: 法人アカウント
   checkout:
     organizations:
-      add_budget: 'Purchase training budget for a value of:'
+      add_budget: '次の値のトレーニング予算を購入する:'
     errors:
-      cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      cart_already_includes_item: この商品はすでにカートに入っています
+      full_session: "%{session details} には、新しい参加者を受け入れることができなくなりました。別のセッションを選択してください。"
       stripe:
-        api_error: 'An error has occurred, please try again in a few moments'
-        invalid_request: 'An error has occured, please contact the site administrator : %{error}'
-        live_key_for_test_user_mismatch: You are using a test user but this account is now live.
-        cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
+        api_error: 'エラーが発生しました。しばらくしてからもう一度お試しください'
+        invalid_request: 'エラーが発生しました。サイト管理者にお問い合わせください: %{error}'
+        live_key_for_test_user_mismatch: テストユーザーを使用していますが、このアカウントは現在有効になっています。
+        cart_total_max_amount_exceeded: 購入金額は10,000ユーロを超えることはできません
   errors:
-    invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
-    missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
+    invalid_sessions_selection_mode: "セッション選択モードには「適用不可」を選択してください"
+    missing_sessions_selection_mode: "セッション選択モードの値を選択してください"
     messages:
-      blank_in_locale: "can't be blank"
-      conflict_with_subscription_pricing: "Can't be activated if 'allow online payment' is enabled"
-      conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
-      not_saved: We were unable to register your account
+      blank_in_locale: "空白のままにすることはできません"
+      conflict_with_subscription_pricing: "「オンライン支払いを許可する」が有効になっている場合は、有効にできません。"
+      conflict_with_registration_request: "「フォームから登録リクエストを許可する」が有効になっている場合は、有効にできません。"
+      not_saved: アカウントを登録できませんでした
   stripe_account_created:
-    success: Your stripe account was successfully connected to Yunoo !
+    success: StripeアカウントがYunooに正常に接続されました!
   embedded_videos:
-    wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
+    wrong_format: 'サポートされていない形式です。サポートされているプロバイダーは、Youtubeまたはvimeoです。'
     youtube:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: 形式が正しくありません。%{embed_pattern}または%{watch_pattern}に従ってください。
     vimeo:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: 形式が正しくありません。%{embed_pattern}または%{watch_pattern}に従ってください。
   user:
     delete:
-      cta: Delete your account
-      success: Your account was deleted. We are sorry to see you go
+      cta: Zoom アカウントを削除
+      success: <p>アカウントは削除されました。ご利用いただきありがとうございました。</p>
   popup:
     confirm: よろしいですか？
-  user_not_authorized: You are not authorized to access this resource
+  user_not_authorized: このリソースにアクセスする権限がありません
   administrate:
     syncs:
-      last_lms_sync_date: Last LMS synchronization
+      last_lms_sync_date: 最後のLMS同期
     field_hints:
       product:
-        main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
-        sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
-        rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
-        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
-        stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
-        display_price_kind: "The type of price displayed on the product page."
-        publication_status: "The languages in which the product will be published."
-        catalogs: "The catalogs in which this product will be displayed."
+        main_video: "製品ページの上部に表示されるYouTubeまたはVimeoビデオ-URLはYouTube-&gt;共有-&gt;埋め込み（URLのみ）から取得します。"
+        sessions_selection_mode: "セッション選択モードでは、顧客が登録するセッションを選択できるようにするかどうかを決定します。"
+        rise_up_groups: "このコースに関連付けられているRiseupグループ-学習者はこれらのグループに自動的に追加されます。"
+        payment_mode: "商品の支払いモード。テストモードでは、Stripeを使用している場合は、テストカードを使用して購入を行うことができます-4242424242424242。"
+        stripe_payment_mode: "商品の支払いモードです。テストモードでは、テストカード（4242424242424242）を使用して購入できます。"
+        display_price_kind: "商品ページに表示される価格の種類。"
+        publication_status: "商品が公開される言語。"
+        catalogs: "この商品が表示されるカタログ。"
       global_config:
-        timezone: "Timezone - Your learners will be created in the LMS with this timezone."
-        email_recipient: "Notification recipient email (account creation, purchases, etc.)."
-        backoffice_language: "Backoffice language."
-        activate_authors_module: "A dedicated page for authors will be created in the catalog."
-        active_languages_filter: "Allows filtering courses by language."
-        active_skills_filter: "Allows filtering courses by skills."
-        active_checkout_types_filter: "Allows filtering courses by economic model."
-        active_fundings_filter: "Allows filtering courses by funding."
-        show_filters_on_homepage: "Allows displaying filters on the homepage."
-        enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
-        google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
-        maintenance_mode: "Allows setting the site to maintenance mode."
-        revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
-        subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+        timezone: "タイムゾーン - 学習者はこのタイムゾーンでLMSに作成されます。"
+        email_recipient: "通知受信者のメールアドレス（アカウント作成、購入など）。"
+        backoffice_language: "バックオフィス言語。"
+        activate_authors_module: "著者の専用ページがカタログに作成されます。"
+        active_languages_filter: "言語によるトレーニングのフィルタリングを可能にします。"
+        active_skills_filter: "スキルによるトレーニングのフィルタリングを許可します。"
+        active_checkout_types_filter: "経済モデル別にコースをフィルタリングできます。"
+        active_fundings_filter: "資金調達別にコースをフィルタリングできます。"
+        show_filters_on_homepage: "ホームページにフィルターを表示できます。"
+        enable_search: "カタログでの検索が可能になります。"
+        enable_sign_ups: "サイトでのサインアップが可能になります。"
+        google_map_api_key: "（登録など）<b>(</b>フォームでの住所の自動補完が可能になります。"
+        maintenance_mode: "サイトをメンテナンスモードに設定できます。"
+        revocation_notice_period_in_days: "ライセンスの自動失効までの日数。この時点から、B2B サブスクリプションのライセンス数が減少した場合に失効する学習者を選択するために、組織の管理者に通知が送信されます。選択が行われなかった場合、一部の学習者は自動的に失効します。"
+        subscription_grace_period_in_days: "ライセンスの自動失効までの猶予期間。例：サブスクリプションが 10 月 12 日に終了し、猶予期間が 7 日間の場合、ライセンスは 12 月 17 日に失効します。"
     stats:
-      customer_count: Number of accounts created
-      total_turnover: Total revenue
-      ticket_todo_count: Number of tickets to process
-      ticket_done_count: Number of tickets processed
-      payment_transaction_count: Number of transactions
+      customer_count: 作成されたユーザーアカウントの数
+      total_turnover: 総収益
+      ticket_todo_count: 処理するチケットの数
+      ticket_done_count: 処理済みチケットの数
+      payment_transaction_count: トランザクションの数
       registration_count: 登録数
     rise_up:
       collection_header:
         actions: 操作
-      back_to_app: Back to site
-      search_results: Search results
+      back_to_app: サイトに戻る
+      search_results: 検索結果
       results_count: "%{resources_count} 件の検索結果"
       no_results: 該当なし
       responsive_tabs:
@@ -253,90 +253,90 @@ ja:
         security: セキュリティ
       actions:
         view_resource: 表示
-        new_resource: Create %{resource}
-        edit_resource: Edit %{resource}
-        show_resource: Details %{resource}
+        new_resource: '%{resource}を作成する'
+        edit_resource: '%{resource}を編集'
+        show_resource: '%{resource}の詳細'
     actions:
       destroy: 削除する
-      show_resource: Back to %{name}
+      show_resource: '%{name}に戻る'
     navigation:
-      back_to_app: Back to catalog
+      back_to_app: カタログに戻る
   devise:
     registrations:
       alerts:
-        sign_ups_not_enabled: Registrations are not authorized at the moment
-    collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
+        sign_ups_not_enabled: 現在、登録は許可されていません
+    collaborators_excluded: コラボレーターアカウントは購買プラットフォームにアクセスできません。eラーニングプラットフォームにアクセスしてください。
     registration:
-      terms_of_use: Terms of Use
-      and: and our
-      accept_terms: By signing up, you agree to our
+      terms_of_use: ご利用規約
+      and: および
+      accept_terms: サインアップすることにより、お客様は
     omniauth_callbacks:
       user:
-        failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
-        success: You successfully logged in
+        failure: "\"%{reason}\" が原因で、%{kind} からあなたを認証できませんでした。"
+        success: 正常にログインしました
     failure:
       administrator:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
-        already_authenticated: You're already authenticated
-        not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
+        already_authenticated: すでに管理者としてログインしています。ログアウトしてください
+        not_found_in_database: このアカウントは、当社の記録と一致しません
+        unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
+        unconfirmed: 続行する前に、メールアドレスを確認する必要があります。
+        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
+        invalid: 無効な%{authentication_keys}またはパスワード。
+        invalid_token: 無効な認証トークン。
+        timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
-        already_authenticated_as_admin: You're already logged in as an admin, please logout
-        already_authenticated: You are already signed in.
-        not_found_in_database: Invalid %{authentication_keys} or password.
+        already_authenticated_as_admin: すでに管理者としてログインしています。ログアウトしてください
+        already_authenticated: すでにサインインしています。
+        not_found_in_database: 無効な%{authentication_keys}またはパスワード。
     sessions:
       user:
-        signed_out: Signed out successfully.
-        signed_in: Signed in successfully.
+        signed_out: 正常にサインアウトしました。
+        signed_in: 正常にサインインしました。
       administrator:
-        signed_in: Signed in successfully.
-        signed_out: Signed out successfully.
+        signed_in: 正常にサインインしました。
+        signed_out: 正常にサインアウトしました。
     passwords:
       edit:
-        change_your_password: Please change your password
-        change_my_password: Please change your password
+        change_your_password: パスワードを変更してください
+        change_my_password: パスワードを変更してください
     mailer:
       confirmation_instructions:
-        subject: "%{account_name} - Confirmation Instructions"
+        subject: "%{account_name} - 確認手順"
       invitation_instructions:
         organization_owner:
-          subject: "Congratulations on creating your business account on %{account_name}!"
+          subject: "%{account_name}でビジネスアカウントを作成しました。おめでとうございます。"
         account_owner:
-          subject: "Your subscription to Yunoo is now active! %{account_name} is deployed and running."
+          subject: "Yunooへの登録がアクティブになりました。%{account_name}はデプロイされ、実行されています。"
         user:
-          subject: "You are invited to join %{account_name} to follow a course"
+          subject: "コースを受講するために%{account_name}に参加するよう招待されました"
         administrator:
-          subject: "You were invited to join %{account_name} as an admin"
+          subject: "%{account_name}の管理者として招待されました"
   common:
     rise_up/custom_header:
-      tab: Tab name
-      embedded_url: Embedded URL
-      kind: Kind
-      rise_up_groups: Associated groups
-      rise_up_id: RiseUp Id
-      full_width: Full width
-      hide_breadcrumb: Hide breadcrumb
-      open_in_new_window: Open in new window
+      tab: タブ名
+      embedded_url: 埋め込みURL
+      kind: 種類
+      rise_up_groups: 関連付けられたグループ
+      rise_up_id: RiseUp ID
+      full_width: 全幅
+      hide_breadcrumb: パンくずリストを非表示にする
+      open_in_new_window: 新しいウィンドウで開く
     custom_field_definition:
       name: 名前
       description: 説明
       field_type: 種類
       field_types:
         text: テキスト
-        integer: Integer
+        integer: 整数
         date: 日付
-        boolean: Boolean
+        boolean: ブール値
       required: 必須
     custom_field_value:
       value: 値
-      entity: Entity
-      custom_field_definition: Definition
+      entity: エンティティ
+      custom_field_definition: 定義
     collaborator:
       email: メール
       first_name: 名
@@ -344,56 +344,56 @@ ja:
       organization: 組織
       user: ユーザー
       full_name: フルネーム
-      avatar: Profile Picture
+      avatar: プロフィール画像
     invoice_billing_detail_form:
       billable_kind:
-        individual: 'Individual'
+        individual: '個人'
         company: '会社'
       to_first_name: "名"
       to_last_name: "姓"
       to_email: "メール"
       to_phone: "電話"
-      to_contact_first_name: "Contact First Name"
-      to_contact_last_name: "Contact Last Name"
-      to_contact_email: "Contact Email"
-      to_contact_phone: "Contact Phone"
-      to_company_name: "Company Name"
-      to_tax_number: "Tax Number"
+      to_contact_first_name: "連絡先の名"
+      to_contact_last_name: "連絡先の姓"
+      to_contact_email: "連絡先メールアドレス"
+      to_contact_phone: "連絡先電話番号"
+      to_company_name: "会社名"
+      to_tax_number: "納税者番号"
       to_line_1: "Address Line 1"
-      to_line_2: "Address Line 2"
+      to_line_2: "住所 - 2 行目"
       to_city: "都市"
       to_country: "国"
-      to_postal_code: "Postal Code"
+      to_postal_code: "郵便番号"
     quote:
-      purchase_order_number: Purchase order number
-      billable_kind: Billable kind
+      purchase_order_number: 発注書番号
+      billable_kind: 請求対象の種類
       billable_kinds:
-        individual: Individual
+        individual: 個人
         company: 会社
-      to_tax_number: Tax number
-      user: Customer
+      to_tax_number: 納税者番号
+      user: 顧客
       pdf_record: PDF
-      number: Number
+      number: 番号
       to_city: 都市
       to_country: 国
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: 1 行目
+      to_line_2: 2 行目
       to_phone: 電話
       to_postal_code: 郵便番号
       to_company_name: 会社名
       to_email: メール
       to_first_name: 名
       to_last_name: 姓
-      to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_first_name: 担当者名
+      to_contact_last_name: 担当者 - 姓
+      to_contact_email: 担当者 - メールアドレス
+      to_contact_phone: 担当者 - 電話番号
+      line_items: 明細項目
       pdf: PDF
       city: 都市
       country: 国
-      line_1: Line 1
-      line_2: Line 2
+      line_1: 住所 (1行目)
+      line_2: 住所 (2行目)
       phone: 電話
       postal_code: 郵便番号
       company_name: 会社名
@@ -401,44 +401,44 @@ ja:
       first_name: 名
       last_name: 姓
       phone_number: 電話番号
-      stripe_quote: Stripe quote
+      stripe_quote: Stripe 見積もり
       invoice: 請求書
       statuses:
-        open: Open
+        open: オープン
         accepted: 承認済み
-        canceled: Canceled
+        canceled: キャンセルされました
     line_item:
       product_id: 製品
       quantity: 数量
     registration_request:
-      billable_kind: Billable kind
+      billable_kind: 請求先の種類
       billable_kinds:
-        individual: Individual
+        individual: 個人
         company: 会社
-      to_tax_number: Tax number
+      to_tax_number: 納税者番号
       user: ユーザー
       pdf_record: PDF
-      number: Number
+      number: 番号
       to_city: 都市
       to_country: 国
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: 住所 (1行目)
+      to_line_2: 2 行目
       to_phone: 電話
       to_postal_code: 郵便番号
       to_company_name: 会社名
       to_email: メール
       to_first_name: 名
       to_last_name: 姓
-      to_contact_first_name: Contact First name
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_first_name: 担当者 - 名
+      to_contact_last_name: 担当者姓
+      to_contact_email: 担当者 - メールアドレス
+      to_contact_phone: 担当者の電話番号
+      line_items: 明細
       pdf: PDF
       city: 都市
       country: 国
-      line_1: Line 1
-      line_2: Line 2
+      line_1: 1 行目
+      line_2: 住所 (2行目)
       phone: 電話
       postal_code: 郵便番号
       company_name: 会社名
@@ -448,7 +448,7 @@ ja:
       phone_number: 電話番号
       created_at: 作成日時：
       status: 状態
-      data: Data
+      data: データ
       organization: 組織
       statuses:
         pending: 保留中
@@ -456,123 +456,123 @@ ja:
         rejected: 却下されました
     organization_form:
       password: パスワード
-      name: Name of the organization
+      name: 組織名
       learners_count: 学習者数
-      organization_owner_last_name: Manager's last name
-      organization_owner_first_name: Manager's first name
-      first_name: Manager's first name
-      last_name: Manager's last name
-      organization_owner_email: Manager's email
-      email: Manager's email
+      organization_owner_last_name: 管理者の姓
+      organization_owner_first_name: マネージャー - 名
+      first_name: 管理者の名
+      last_name: マネージャーの姓
+      organization_owner_email: 管理者のメールアドレス
+      email: 管理者のメールアドレス
       organization: 組織
-      organization_owner: Propriétaire du compte
+      organization_owner: アカウント所有者
     organization:
-      general_informations: General informations
+      general_informations: 一般情報
       Configuration: 構成
-      lms_configuration: LMS Configuration
+      lms_configuration: LMS構成
       consumption: 消費
-      financials: Financials
-      stripe_configuration: Stripe Configuration
-      billing_details: Billing details
-      catalog_and_collaborators: Catalog and Collaborators
-      three_sixty_learning_groups: Associated Groups
-      rise_up_groups: Associated Groups
-      three_sixty_learning_group_items: Associated Groups
-      rise_up_group_items: Associated Groups
-      collaborators_count: Collaborators count
+      financials: 財務
+      stripe_configuration: Stripe構成
+      billing_details: 請求の詳細
+      catalog_and_collaborators: カタログとコラボレーター
+      three_sixty_learning_groups: 関連付けられているグループ
+      rise_up_groups: 関連付けられているグループ
+      three_sixty_learning_group_items: 関連付けられているグループ
+      rise_up_group_items: 関連付けられているグループ
+      collaborators_count: コラボレーター数
       management_modes:
-        budget: Budget
-        buy: Sale
-      management_mode: Management Mode
-      valid_credits: Valid credits
-      used_credits: Used credits
-      valid_grouped_organization_credits: Valid credits (total)
-      used_grouped_organization_credits: Used credits (total)
-      create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-      name: Name of the organization
+        budget: 予算
+        buy: 販売
+      management_mode: 管理モード
+      valid_credits: 有効なクレジット
+      used_credits: 使用済みクレジット
+      valid_grouped_organization_credits: 有効なクレジット（合計）
+      used_grouped_organization_credits: 使用済みクレジット（合計）
+      create_collaborator_on_lms_from_import: インポート（または作成）時のLMSでのコラボレーターの作成
+      name: 組織名
       learners_count: 学習者数
-      last_name: Manager's last name
-      first_name: Manager's first name
-      email: Manager email
-      allow_buy_budget: Enable budget mode
-      enable_collaborator_upload: Enable collaborators upload
-      organization_owner: Organization manager
+      last_name: 管理者の姓
+      first_name: 管理者の名
+      email: 管理者のメールアドレス
+      allow_buy_budget: 予算モードを有効にする
+      enable_collaborator_upload: コラボレーターのアップロードを有効にする
+      organization_owner: 組織責任者
     organization_credit:
-      swappable: Swappable
+      swappable: 交換可能
       organization: 組織
       Product: 製品
       registration: 登録
       quantity: 数量
-      kind: Kind
+      kind: 種類
       kinds:
-        universal: Universal
+        universal: 汎用
         product: 製品
       statuses:
-        open: Open
-        used: Used
-        canceled: Canceled
+        open: オープン
+        used: 使用済み
+        canceled: キャンセルされました
     grouped_organization_credit:
-      universal: Universal
+      universal: ユニバーサル
       product: 製品
       organization_credits_count: クレジット数
     app_style:
-      logos: Logos
+      logos: ロゴ
       colors: 色
       font: Font
-      app_logo_footer: Logo desktop (footer)
-      app_logo: Logo desktop (header)
-      logo_1x1: Logo mobile
-      tag_background_color: Tags background color (coming soon tag)
-      tag_text_color: Tags text color (coming soon tag)
-      base_text_color: Base text color
-      text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-      btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-      btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-      btn_secondary_background_color: Background color secondary buttons (Add to cart)
-      btn_secondary_text_color: Text color secondary buttons (Add to cart)
-      btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-      btn_tertiary_text_color: Text color secondary buttons (Access cart)
-      background_gradient_start: Starting gradient color (homepage, goals on training page)
-      background_gradient_end: End gradient color (homepage, goals on training page)
-      font_css_rule: Css rule (font-family)
-      font_href: Typo link
+      app_logo_footer: ロゴ デスクトップ（フッター）
+      app_logo: ロゴ デスクトップ（ヘッダー）
+      logo_1x1: ロゴ 携帯から
+      tag_background_color: タグの背景色（近日公開タグ）
+      tag_text_color: タグのテキストの色（近日公開タグ）
+      base_text_color: 基本テキストの色
+      text_color_on_gradient: グラデーション背景のテキストの色（ホームページ、トレーニングページの目標）
+      btn_primary_background_color: プライマリボタンの背景色（詳細はこちら、今すぐ購入）
+      btn_primary_text_color: プライマリボタンのテキストの色（詳細はこちら、今すぐ購入）
+      btn_secondary_background_color: 背景色セカンダリボタン（カートに追加）
+      btn_secondary_text_color: テキストの色セカンダリボタン（カートに追加）
+      btn_tertiary_background_color: 背景色の第3ボタン（アクセスカート）
+      btn_tertiary_text_color: 第3ボタンのテキストの色（カートにアクセス）
+      background_gradient_start: 開始グラデーションカラー（ホームページ、トレーニングページの目標）
+      background_gradient_end: 終了グラデーションカラー（ホームページ、トレーニングページの目標）
+      font_css_rule: Cssルール（font-family）
+      font_href: タイポリンク
     global_config:
-      root_redirect_url: URL racine de redirection
+      root_redirect_url: リダイレクトのルートURL
       options: "オプション"
-      billing_details: "Billing details"
+      billing_details: "請求の詳細"
       support: "サポート"
-      social_logins: "Social logins"
-      stripe_integration: "Stripe integration"
-      payment_integration: Payment integration
-      website_tracking: "Website tracking"
-      bank_account_details: "Bank account details"
-      design_settings: "Design settings"
-      subscription_config: "Subscription configuration"
-      admin_primary_color: Admin primary color
-      google_map_api_key: Google map api key
+      social_logins: "ソーシャルログイン"
+      stripe_integration: "Stripeインテグレーション"
+      payment_integration: 決済の統合
+      website_tracking: "ウェブサイトのトラッキング"
+      bank_account_details: "銀行口座の詳細"
+      design_settings: "デザイン設定"
+      subscription_config: "サブスクリプション構成"
+      admin_primary_color: 管理画面のプライマリーカラー
+      google_map_api_key: Google マップ API キー
       billing_details_company_name: 会社名
-      billing_details_company_number: Company number
-      billing_details_line_1: Address line 1
-      billing_details_line_2: Address line 2
+      billing_details_company_number: 会社番号
+      billing_details_line_1: 住所 (1行目)
+      billing_details_line_2: 住所 (2 行目)
       billing_details_city: 都市
       billing_details_zip_code: 郵便番号
       billing_details_country: 国
       billing_details_email: メール
-      billing_details_tax_number: Tax number
-      billing_details_invoice_prefix: Invoice prefix
-      billing_details_send_invoice_after_checkout: Send invoice automatically
-      billing_details_current_increment: Invoice starting number
-      enable_sign_ups: Show enterprise banner
-      default_currency_code: Default currency
-      default_language_code: Langue par défaut
-      present_alternate_currencies_codes: Alternate currencies
-      present_alternate_languages_codes: Alternate languages
-      activate_authors_module: Activate authors module
-      enable_search: Activate search
-      enable_contact_page: Activate contact page
-      show_filters_on_homepage: Show filters on homepage
-      support_email: Support email
-      support_phone_number: Support phone number
+      billing_details_tax_number: 納税者番号
+      billing_details_invoice_prefix: 請求書番号のプレフィックス
+      billing_details_send_invoice_after_checkout: 請求書の自動送信
+      billing_details_current_increment: 請求書の開始番号
+      enable_sign_ups: 企業バナーを表示する
+      default_currency_code: デフォルトの通貨
+      default_language_code: デフォルトの言語
+      present_alternate_currencies_codes: 代替通貨
+      present_alternate_languages_codes: 代替言語
+      activate_authors_module: 作成者モジュールを有効にする
+      enable_search: 検索を有効にする
+      enable_contact_page: お問い合わせページを有効にする
+      show_filters_on_homepage: ホームページにフィルターを表示する
+      support_email: サポートメールアドレス
+      support_phone_number: サポート電話番号
       email_recipient: Recipient email for notifications
       active_fundings_filter: Visible fundings filters
       active_checkout_types_filter: Visible business models filters
@@ -1264,101 +1264,101 @@ ja:
         active_fundings_filter: Visible fundings filters
         active_checkout_types_filter: Visible business models filters
         active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        active_skills_filter: 表示可能なスキルフィルター
+        google_tag_manager_container_id: GTM コンテナ ID
+        send_customer_confirmation_email: 顧客確認メールを送信する
+        maintenance_message: メンテナンスメッセージ
+        maintenance_mode: メンテナンスモード
+        backoffice_language: バックオフィス言語
         default_locale: デフォルトの言語
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: SEO タイトル カタログページ（インデックス）
+        program_index_meta_description: メタディスクリプション カタログページ（インデックス）
+        program_index_og_title: OGタイトル カタログページ（インデックス）
+        program_index_og_description: OGディスクリプション カタログページ（インデックス）
+        account_name: アカウント名
+        account_subdomain: アカウント サブドメイン
+        account_owner: アカウントオーナー
         locale: 言語
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: Moodle LMS ベースURL
+        three_sixty_learning_base_url: 360Learning LMS ベースURL
+        three_sixty_learning_api_key: APIキー 360Learning
+        three_sixty_learning_company_id: 組織ID 360Learning
+        three_sixty_learning_sso_secret: シークレット SSO
+        revocation_notice_period_in_days: 失効通知期間（日数）
+        subscription_grace_period_in_days: サブスクリプションの猶予期間（日数）
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: 注文番号を購入
         billable_kind:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 納税者番号
+        user: 顧客
         pdf_record: PDF
-        number: Number
+        number: 番号
         to_city: 都市
         to_country: 国
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 1 行目
+        to_line_2: 2 行目
         to_phone: 電話
         to_postal_code: 郵便番号
         to_company_name: 会社名
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 担当者名
+        to_contact_last_name: 担当者姓
+        to_contact_email: 連絡先メールアドレス
+        to_contact_phone: 連絡先電話番号
+        line_items: 明細
         pdf: PDF
         statuses:
-          open: Open
+          open: 未処理
           accepted: 承認済み
-          canceled: Canceled
+          canceled: キャンセルされました
           draft: 草稿
           paid: 有料
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: 次の請求書番号
+        invoice_prefix: 請求書名のプレフィックス
+        current_increment: 請求書の開始番号
         email: メール
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
-        line_1: Addresse line 1
-        line_2: Addresse line 2
+        send_invoice_after_checkout: 請求書を自動的に送信する
+        company_name: 会社名
+        line_1: 住所1行目
+        line_2: 住所2行目
         city: 都市
         country: 国
-        postal_code: Zip Code
+        postal_code: 郵便番号
       argument:
         description: 説明
-        icon: Icon
+        icon: アイコン
       catalog:
         slug: URL
-        name: Identifier
+        name: 識別子
         title: タイトル
         description: 説明
-        subtitle: Subtitle
-        products: Products
+        subtitle: 字幕
+        products: 製品
         is_default: 既定
-        catalogs_products: Products
+        catalogs_products: 製品
       catalogs_product:
         catalog: カタログ
         product: 製品
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: 金額（単位）
+        total: 金額（単位）
         organization: 組織
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: 顧客
+        kind: リクエストの種類
         product: 製品
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: CPFリクエスト
+          generic_request: 一般的なリクエスト
+          training_request: トレーニングリクエスト
+        contact_kind: 連絡の種類
+        contact_level: 現在のレベル
+        sent_at: 送信日
         status: 状態
         email: メール
         first_name: 名
@@ -1367,19 +1367,19 @@ ja:
         company_name: 会社名
         phone: 電話
         phone_number: 電話
-        user: Client
+        user: クライアント
         program: プログラム
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: トレーニングを受けさせたい人数は？
+        themes_of_interest: 興味のあるトピック
         statuses:
           to_do: To do
-          doing: Doing
-          done: Done
+          doing: 実行中
+          done: 完了
         learners_counts:
           one: 1
-          two_to_ten: Between 2 and 10
-          eleven_to_one_hundred: Between 11 and 100
-          more_than_one_hundred: More than 100
+          two_to_ten: 2～10人
+          eleven_to_one_hundred: 11～100人
+          more_than_one_hundred: 100人以上
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -1389,134 +1389,134 @@ ja:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: 現在の従業員
+          job_seeker: 求職者
           company: 会社
-          student: Student
+          student: 学生
       session:
-        fully_booked: Fully booked
+        fully_booked: 満席
         program: プログラム
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: ユーザー制限あり
+        userLimit: ユーザー制限
         start_date: 開始日
         end_date: 終了日
-        argument_ids: Arguments
+        argument_ids: 引数
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: 識別子
+        order: 注文
+        yunoo_name: Yunoo名
       frequently_asked_question:
         yunoo_title: 質問
         content: 回答
       yunoo/path:
-        identifer: Identifier
+        identifer: 識別子
         name: タイトル
         description: 説明
-        image_cover: Cover image
+        image_cover: 表紙画像
         courses: モジュール
       yunoo/course:
-        identifier: Identifier
+        identifier: 識別子
         yunoo_title: タイトル
         description: 説明
-        embeddable_url: Embedded resource url
+        embeddable_url: 埋め込みリソースURL
       three_sixty_learning/course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 期間（分）
+        preview_video_url: プレビュービデオ
         description: 説明
         yunoo_title: タイトル
       three_sixty_learning/path_session:
-        lms_name: LMS title
+        lms_name: LMSタイトル
         end_date: 終了日
-        details: Détails
-        lms_id: LMS Id
+        details: 詳細
+        lms_id: LMS ID
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: LMSタイトル
+        lms_id: LMS ID
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: LMSタイトル
         author: 作成者
         steps: ステップ
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: Yunooタイトル
+        lms_id: LMS ID
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: 関連付けられたグループ
+        best_seller_tag: ベストセラータグ
+        short_description: 簡単な説明（最大<b>120</b>文字）
+        recommended_programs: おすすめのプログラム
+        og_title: OGタイトル
+        og_description: OG説明
+        meta_description: メタデータの説明
         languages: 言語
         programs_skills: スキル
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: 今後のセッション
+        default_lms_image: LMSからのデフォルト画像
+        lms_name: LMS タイトル
         courses_programs: トレーニング
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: カバー画像
+        upcoming_date: 近日中の開催日
+        argument_ids: セールスポイント
         publication_status: 状態
         author: 作成者
         category: カテゴリ
         goals: 目標
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunooタイトル
+        headline: 見出し
         description: 説明
         created_at: 作成日時：
-        updated_at: Updated at
+        updated_at: に更新済み
         author_id: 作成者
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: 選択したモードに一致するセッションがありません
+        open_for_registrations_session_presenter: お客様は次のセッションに追加されます
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: ユニーク
+          selectable: 選択可能
       shop:
-        currency: Currency
+        currency: 通貨
         locale: 言語
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: 当月収益
+        total_revenue: 総収益
+        total_application_fee_amount: アプリケーション料金
       administrator:
         email: メール
         password: パスワード
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: メール通知の受信者
+        password_confirmation: パスワードの確認
         accepted_legal_notice_at: 法的通知
         first_name: 名
         last_name: 姓
       user:
         types:
-          collaborator: Collaborator
+          collaborator: コラボレーター
           administrator: 管理者
           manager: マネージャー
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: アカウント所有者
+        created_at: 作成日
+        payment_transactions: 購入
+        registrations: 登録
         email: メール
         password: パスワード
-        password_confirmation: Password confirmation
+        password_confirmation: パスワードの確認
         accepted_legal_notice_at: 法的通知
         first_name: 名
         last_name: 姓
-        custom_field_values: Custom field values
+        custom_field_values: カスタムフィールド値
       payment_transaction:
         invoice: 請求書
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Stripe請求ID
+        discount_coupons: 割引クーポン
+        lms_learning_item_names: トレーニング（<b>(</b>LMS タイトル）
+        user: クライアント
         registrations: 登録
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: 合計金額
+        total_amount_without_tax: 税抜合計
+        total_amount_tax: 税額
+        total_amount_discount: 合計割引額
         created_at: 日付
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: 税込合計
+        total_without_tax: 税抜合計
+        total_tax: 合計税額
+        total_discount: 合計割引額
       registration:
         learning_item: トレーニング
         user_id: 学習者
@@ -1526,154 +1526,154 @@ ja:
       faq_item:
         answer: 回答
         question: 質問
-        position: Position
+        position: ポジション
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 期間（分）
+        preview_video_url: <ビデオ>をプレビュー
         description: 説明
         yunoo_title: タイトル
       courses_program:
         visible: 表示
         program_id: プログラム
         course_id: トレーニング
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Yunooタイトル
+        preview_video_url: ビデオプレビュー（埋め込みYouTubeのURL）
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: 満足度 (%)
+        identifier: 識別子
+        content: コンテンツ
         image: 画像
-        learner_title: Learner's Title
+        learner_title: 受講者の役職
         name: 名前
         learner_full_name: フルネーム
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: 識別子
+        slug: 識別子
         name: タイトル
         description: 説明
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: 画像（推奨サイズ：1185 x 396）
       learning_items_skill:
-        skill: Nom
+        skill: 名前
       subscription:
-        canceled_at: Canceled at
-        current_period_end: Current period end
-        current_period_start: Current period start
-        cancel_at: Cancel at
+        canceled_at: キャンセル日時
+        current_period_end: 現在の期間の終了日
+        current_period_start: 現在の期間の開始日
+        cancel_at: キャンセル日時
         status: 状態
-        user: Buyer
+        user: 購入者
         registrations: 登録
-        access_histories: Access histories
+        access_histories: アクセス履歴
         start_date: 開始日
       manager:
         email: メール
         access_control_list: 権限
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
-        marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        general_informations: 一般情報
+        seo_configuration: SEO構成
+        marketing: マーケティング
+        learning_configuration: ラーニング構成
+        funding_configuration: 利用可能な資金調達
+        registration_configuration: 登録構成
+        pricing_configuration: 価格設定
+        publication_configuration: 公開の詳細
+        stripe_integration: Stripe 統合
+        invoice_request: 請求書の要求を許可する
+        show_price_details: 価格の詳細を表示する
+        allow_online_payment: オンライン決済を許可する
+        allow_registration_request: フォームから登録リクエストを許可する
+        quote_request: 見積もりのリクエストを許可する
+        redirect_to_contact_form_for_registration: 登録のために問い合わせフォームにリダイレクトする
+        price_cents_currencies: 代替通貨での価格
+        price_tiers: 価格帯
         price_tiers_attributes:
-          currency: Currency
+          currency: 通貨
           min: 最小値
           max: 最大値
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: 税抜き価格
+          price_with_tax_cents: 税込み価格
         fundings:
           cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+        seo_title: SEOタイトル
+        og_title: OGタイトル
+        arguments: セールスポイント
+        meta_description: メタディスクリプション
+        og_description: OGディスクリプション
+        frequently_asked_questions: よくある質問
+        rise_up_groups: 関連付けられたLMSグループ
+        three_sixty_learning_groups: 関連付けられたLMSグループ
+        three_sixty_learning_sessions: 選択可能なセッション（前のステップでカスタムモードを選択した場合）
+        three_sixty_learning_path_sessions: 選択可能なパスセッション（前のステップでカスタムモードを選択した場合）
+        group_items: 関連グループ
+        yunoo_title: Yunooのタイトル
+        display_image: 画像を表示する
+        argument_ids: セールスポイント
         author: ファシリテーター
-        publication_status: Published in
+        publication_status: 公開済み
         categories: カテゴリ
         author_id: 作成者
         skills: スキル
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: デフォルトの画像カバー
+        image_cover_2x1: '画像カバー (2x1) (推奨サイズ: 1920 x 960)'
+        image_cover_3x1: '画像カバー (3x1) (推奨サイズ: 3057 x 1019)'
+        image_cover_5x2: '画像カバー (5x2) (推奨サイズ: 1821 x 728)'
+        duration_in_minutes: 期間（分）<b>(</b>
+        groups: 関連付けられたグループ
+        products_sessions: 選択可能なセッション (カスタムモードが選択されている場合)
+        path_sessions: 利用可能なパスのセッション (カスタムモードが選択されている場合)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
-        learning_item: Related Lms Object
-        display_price_kind: Display price
+          not_applicable: 含まない
+          automatic_earliest_start_date_with_future_end_date: 自動選択 (最も早い開始日 - 過去または未来 - および将来の開始日)
+          automatic_next_earliest_future_start_date: 自動選択 (最も早い将来の開始日)
+          display_sessions_with_future_end_date: 終了日が今後のセッションを表示する
+          display_sessions_with_future_start_date: 開始日が今後のセッションを表示する
+          custom: カスタムセッションの表示（セッションセレクターから選択）
+        sessions: 選択可能なセッション (デフォルトでは - 空白のままにした場合 - 選択したプログラムの今後のすべてのセッション)
+        sessions_selection_mode: セッション表示モード
+        funding: 資金調達のタイプ
+        cpf_training_url: CPF トレーニング URL
+        stripe_product_name: Stripe 製品名
+        stripe_product_description: Stripe 製品説明
+        short_description: 簡単な説明
+        goals: 学習目標
+        languages: 対応言語
+        testimonials: お客様の声
+        ranking_percentage: 満足度 (%)
+        learning_item: 関連 LMS オブジェクト
+        display_price_kind: 表示価格
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: 税込価格
+          price_without_tax: 税抜価格
+        course_program_pdf: トレーニングプログラム (PDF)
         prerequisites: 前提条件
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: メインビデオ (youtube または vimeo)
+        price_cents: 税込価格 (セント)
+        default_price_without_tax_cents: 税抜価格 - デフォルト通貨
+        default_price_with_tax_cents: 税込価格 - デフォルト通貨
+        default_price_with_tax: 税込価格 - デフォルト通貨
+        default_price_without_tax: 税抜価格 - デフォルト通貨
+        price_currency: 通貨
         price_in_euros: 価格
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: 見出し
+        order: 注文
+        price_recurring_interval: 請求間隔
         price_recurring_intervals:
-          day: Dayly
+          day: 毎日
           week: 毎週
           month: 毎月
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: 毎年
+        acquisition_mode: チェックアウトモード
+        payment_mode: 支払いモード
         payment_modes:
-          live: Live
+          live: 本番
           test: テスト
         acquisition_modes:
-          no_payment: No payment
+          no_payment: 支払いなし
           free: 無料
-          payment: One time payment
+          payment: 一回払い
           subscription: 定期購入
           training_request: トレーニングリクエスト
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: 段階的
+          tiered_with_subscription: サブスクリプション付き段階制
         publication_statuses:
           published: 公開済み
           draft: 草稿
@@ -1682,35 +1682,35 @@ ja:
         avatar: アイコン
         first_name: 名
         last_name: 姓
-        headline: Headline
+        headline: 肩書き
       group_item:
         present_group_name: グループ名
-        item: Item (Product/Organization...)
+        item: アイテム (製品/組織...)
   activemodel:
     attributes:
       rise_up/custom_header:
-        tab: Tab name
-        embedded_url: Embedded URL
-        kind: Kind
-        rise_up_groups: Associated groups
-        rise_up_id: RiseUp Id
-        full_width: Full width
-        hide_breadcrumb: Hide breadcrumb
-        open_in_new_window: Open in new window
+        tab: タブ名
+        embedded_url: 埋め込みURL
+        kind: 種類
+        rise_up_groups: 関連グループ
+        rise_up_id: RiseUp ID
+        full_width: 全幅
+        hide_breadcrumb: パンくずリストを非表示にする
+        open_in_new_window: 新しいウィンドウで開く
       custom_field_definition:
         name: 名前
         description: 説明
         field_type: 種類
         field_types:
           text: テキスト
-          integer: Integer
+          integer: 整数
           date: 日付
-          boolean: Boolean
+          boolean: ブール値
         required: 必須
       custom_field_value:
         value: 値
-        entity: Entity
-        custom_field_definition: Definition
+        entity: エンティティ
+        custom_field_definition: 定義
       collaborator:
         email: メール
         first_name: 名
@@ -1718,56 +1718,56 @@ ja:
         organization: 組織
         user: ユーザー
         full_name: フルネーム
-        avatar: Profile Picture
+        avatar: プロフィール画像
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individual
+          individual: 個人
           company: 会社
         to_first_name: 名
         to_last_name: 姓
         to_email: メール
         to_phone: 電話
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        to_company_name: Company Name
-        to_tax_number: Tax Number
-        to_line_1: Address Line 1
-        to_line_2: Address Line 2
+        to_contact_first_name: 請求先 - 名
+        to_contact_last_name: 請求先 - 姓
+        to_contact_email: 連絡先メールアドレス
+        to_contact_phone: 請求先 - 電話番号
+        to_company_name: 会社名
+        to_tax_number: 納税者番号
+        to_line_1: 住所 - 1 行目
+        to_line_2: 住所 - 2 行目
         to_city: 都市
         to_country: 国
-        to_postal_code: Postal Code
+        to_postal_code: 郵便番号
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: 発注書番号
+        billable_kind: 請求対象の種類
         billable_kinds:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 納税者番号
+        user: お客様
         pdf_record: PDF
-        number: Number
+        number: 番号
         to_city: 都市
         to_country: 国
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 1 行目
+        to_line_2: 2 行目
         to_phone: 電話
         to_postal_code: 郵便番号
         to_company_name: 会社名
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 連絡先 - 名
+        to_contact_last_name: 連絡先 - 姓
+        to_contact_email: 連絡先メールアドレス
+        to_contact_phone: 連絡先 - 電話番号
+        line_items: 明細
         pdf: PDF
         city: 都市
         country: 国
-        line_1: Line 1
-        line_2: Line 2
+        line_1: 1 行目
+        line_2: 2 行目
         phone: 電話
         postal_code: 郵便番号
         company_name: 会社名
@@ -1775,44 +1775,44 @@ ja:
         first_name: 名
         last_name: 姓
         phone_number: 電話番号
-        stripe_quote: Stripe quote
+        stripe_quote: Stripe 見積書
         invoice: 請求書
         statuses:
-          open: Open
+          open: 未処理
           accepted: 承認済み
-          canceled: Canceled
+          canceled: キャンセルされました
       line_item:
         product_id: 製品
         quantity: 数量
       registration_request:
-        billable_kind: Billable kind
+        billable_kind: 請求対象の種類
         billable_kinds:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
+        to_tax_number: 納税者番号
         user: ユーザー
         pdf_record: PDF
-        number: Number
+        number: 番号
         to_city: 都市
         to_country: 国
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 1 行目
+        to_line_2: 2 行目
         to_phone: 電話
         to_postal_code: 郵便番号
         to_company_name: 会社名
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 担当者名
+        to_contact_last_name: 担当者姓
+        to_contact_email: 担当者メールアドレス
+        to_contact_phone: 連絡先電話番号
+        line_items: 明細
         pdf: PDF
         city: 都市
         country: 国
-        line_1: Line 1
-        line_2: Line 2
+        line_1: 1 行目
+        line_2: 2 行目
         phone: 電話
         postal_code: 郵便番号
         company_name: 会社名
@@ -1822,7 +1822,7 @@ ja:
         phone_number: 電話番号
         created_at: 作成日時：
         status: 状態
-        data: Data
+        data: データ
         organization: 組織
         statuses:
           pending: 保留中
@@ -1830,222 +1830,222 @@ ja:
           rejected: 却下されました
       organization_form:
         password: パスワード
-        name: Name of the organization
+        name: 組織名
         learners_count: 学習者数
-        organization_owner_last_name: Manager's last name
-        organization_owner_first_name: Manager's first name
-        first_name: Manager's first name
-        last_name: Manager's last name
-        organization_owner_email: Manager's email
-        email: Manager's email
+        organization_owner_last_name: 管理者の姓
+        organization_owner_first_name: 管理者の名
+        first_name: 管理者の名
+        last_name: 管理者の姓
+        organization_owner_email: 管理者のメールアドレス
+        email: 管理者のメールアドレス
         organization: 組織
-        organization_owner: Propriétaire du compte
+        organization_owner: アカウント所有者
       organization:
-        general_informations: General informations
+        general_informations: 一般情報
         Configuration: 構成
-        lms_configuration: LMS Configuration
+        lms_configuration: LMS 構成
         consumption: 消費
-        financials: Financials
-        stripe_configuration: Stripe Configuration
-        billing_details: Billing details
-        catalog_and_collaborators: Catalog and Collaborators
-        three_sixty_learning_groups: Associated Groups
-        rise_up_groups: Associated Groups
-        three_sixty_learning_group_items: Associated Groups
-        rise_up_group_items: Associated Groups
-        collaborators_count: Collaborators count
+        financials: 財務
+        stripe_configuration: Stripe 構成
+        billing_details: 請求の詳細
+        catalog_and_collaborators: カタログとコラボレーター
+        three_sixty_learning_groups: 関連付けられたグループ
+        rise_up_groups: 関連付けられたグループ
+        three_sixty_learning_group_items: 関連付けられたグループ
+        rise_up_group_items: 関連付けられたグループ
+        collaborators_count: コラボレーター数
         management_modes:
-          budget: Budget
-          buy: Sale
-        management_mode: Management Mode
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-        name: Name of the organization
+          budget: 予算
+          buy: 販売
+        management_mode: 管理モード
+        valid_credits: 有効なクレジット
+        used_credits: 消費したクレジット
+        valid_grouped_organization_credits: 有効なクレジット<b>(</b>合計)
+        used_grouped_organization_credits: 使用済みクレジット<b>(</b>合計)
+        create_collaborator_on_lms_from_import: インポート<b>(</b>または作成)時のLMSでのコラボレーターの作成
+        name: 組織名
         learners_count: 学習者数
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: 管理者の姓
+        first_name: 管理者の名
+        email: 管理者のメールアドレス
+        allow_buy_budget: 予算モードを有効にする
+        enable_collaborator_upload: コラボレーターのアップロードを有効にする
+        organization_owner: 組織管理者
       organization_credit:
-        swappable: Swappable
+        swappable: 交換可能
         organization: 組織
         Product: 製品
         registration: 登録
         quantity: 数量
-        kind: Kind
+        kind: 種類
         kinds:
-          universal: Universal
+          universal: ユニバーサル
           product: 製品
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: オープン
+          used: 使用済み
+          canceled: キャンセルされました
       grouped_organization_credit:
-        universal: Universal
+        universal: 汎用
         product: 製品
         organization_credits_count: クレジット数
       app_style:
-        logos: Logos
+        logos: ロゴ
         colors: 色
         font: Font
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: ロゴ デスクトップ (フッター)
+        app_logo: ロゴ デスクトップ (ヘッダー)
+        logo_1x1: ロゴ モバイル
+        tag_background_color: タグの背景色<b>(</b>近日公開タグ<b>)</b>
+        tag_text_color: タグのテキストの色<b>(</b>近日公開タグ<b>)</b>
+        base_text_color: 基本のテキストの色
+        text_color_on_gradient: グラデーション背景のテキストの色<b>(</b>ホームページ、トレーニングページの目標<b>)</b>
+        btn_primary_background_color: プライマリボタンの背景色<b>(</b>詳細はこちら、今すぐ購入<b>)</b>
+        btn_primary_text_color: プライマリボタンのテキストの色<b>(</b>詳細はこちら、今すぐ購入<b>)</b>
+        btn_secondary_background_color: セカンダリボタンの背景色<b>(</b>カートに追加<b>)</b>
+        btn_secondary_text_color: セカンダリボタンのテキストの色（カートに追加）
+        btn_tertiary_background_color: 第三ボタンの背景色（カートへのアクセス）
+        btn_tertiary_text_color: セカンダリボタンのテキストの色（カートへのアクセス）
+        background_gradient_start: 開始グラデーションの色（ホームページ、トレーニングページの目標）
+        background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
+        font_css_rule: CSSルール（font-family）
+        font_href: タイプミスリンク
       global_config:
-        root_redirect_url: URL racine de redirection
+        root_redirect_url: リダイレクトのルートURL
         options: オプション
-        billing_details: Billing details
+        billing_details: 請求の詳細
         support: サポート
-        social_logins: Social logins
-        stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
-        google_map_api_key: Google map api key
+        social_logins: SNSログイン
+        stripe_integration: Stripeインテグレーション
+        payment_integration: 決済統合
+        website_tracking: ウェブサイトトラッキング
+        bank_account_details: 銀行口座の詳細
+        design_settings: デザイン設定
+        subscription_config: サブスクリプション設定
+        admin_primary_color: 管理者プライマリカラー
+        google_map_api_key: Google マップ API キー
         billing_details_company_name: 会社名
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: 会社番号
+        billing_details_line_1: 住所 (1 行目)
+        billing_details_line_2: 住所 (2 行目)
         billing_details_city: 都市
         billing_details_zip_code: 郵便番号
         billing_details_country: 国
         billing_details_email: メール
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        billing_details_tax_number: 納税者番号
+        billing_details_invoice_prefix: 請求書プレフィックス
+        billing_details_send_invoice_after_checkout: 請求書を自動的に送信する
+        billing_details_current_increment: 請求書開始番号
+        enable_sign_ups: 企業バナーを表示する
+        default_currency_code: デフォルトの通貨
+        default_language_code: デフォルトの言語
+        present_alternate_currencies_codes: 代替通貨
+        present_alternate_languages_codes: 代替言語
+        activate_authors_module: 講師モジュールを有効にする
+        enable_search: 検索を有効にする
+        enable_contact_page: お問い合わせページを有効にする
+        show_filters_on_homepage: ホームページにフィルターを表示する
+        support_email: サポートメール
+        support_phone_number: サポートの電話番号
+        email_recipient: 通知用受信者メールアドレス
+        active_fundings_filter: 表示資金フィルター
+        active_checkout_types_filter: 表示ビジネスモデルフィルター
+        active_languages_filter: 表示言語フィルター
+        active_skills_filter: 表示スキルフィルター
+        google_tag_manager_container_id: GTM コンテナ ID
+        send_customer_confirmation_email: 顧客確認メールを送信する
+        maintenance_message: メンテナンスメッセージ
+        maintenance_mode: メンテナンスモード
+        backoffice_language: バックオフィス言語
         default_locale: デフォルトの言語
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: SEO タイトル カタログページ (インデックス)
+        program_index_meta_description: メタディスクリプションカタログページ（インデックス）
+        program_index_og_title: OGタイトルカタログページ（インデックス）
+        program_index_og_description: OGディスクリプションカタログページ（インデックス）
+        account_name: アカウント名
+        account_subdomain: アカウントのサブドメイン
+        account_owner: アカウント所有者
         locale: 言語
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: Moodle LMS ベース URL
+        three_sixty_learning_base_url: 360Learning LMS ベース URL
+        three_sixty_learning_api_key: 360Learning APIキー
+        three_sixty_learning_company_id: 組織ID 360Learning
+        three_sixty_learning_sso_secret: シークレットSSO
+        revocation_notice_period_in_days: 失効通知期間（日数）
+        subscription_grace_period_in_days: サブスクリプションの猶予期間（日数）
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: 注文書番号
         billable_kind:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 納税者番号
+        user: 顧客
         pdf_record: PDF
-        number: Number
+        number: 番号
         to_city: 都市
         to_country: 国
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 請求先住所 1
+        to_line_2: 請求先住所 2
         to_phone: 電話
         to_postal_code: 郵便番号
         to_company_name: 会社名
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 担当者名
+        to_contact_last_name: 担当者姓
+        to_contact_email: 担当者メールアドレス
+        to_contact_phone: 担当者電話番号
+        line_items: 明細
         pdf: PDF
         statuses:
-          open: Open
+          open: 未完了
           accepted: 承認済み
-          canceled: Canceled
+          canceled: キャンセルされました
           draft: 草稿
           paid: 有料
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: 次の請求書番号
+        invoice_prefix: 請求書名のプレフィックス
+        current_increment: 請求書の開始番号
         email: メール
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
-        line_1: Addresse line 1
-        line_2: Addresse line 2
+        send_invoice_after_checkout: 請求書を自動的に送信する
+        company_name: 会社名
+        line_1: 住所 1
+        line_2: 住所 2
         city: 都市
         country: 国
-        postal_code: Zip Code
+        postal_code: 郵便番号
       argument:
         description: 説明
-        icon: Icon
+        icon: アイコン
       catalog:
         slug: URL
-        name: Identifier
+        name: 識別子
         title: タイトル
         description: 説明
-        subtitle: Subtitle
-        products: Products
+        subtitle: 字幕
+        products: 製品
         is_default: 既定
-        catalogs_products: Products
+        catalogs_products: 製品
       catalogs_product:
         catalog: カタログ
         product: 製品
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: 金額（単位）
+        total: 金額（単位）
         organization: 組織
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: 顧客
+        kind: リクエスト種別
         product: 製品
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: CPF リクエスト
+          generic_request: 一般的なリクエスト
+          training_request: トレーニングリクエスト
+        contact_kind: 連絡種別
+        contact_level: 現在のレベル
+        sent_at: 送信日
         status: 状態
         email: メール
         first_name: 名
@@ -2054,19 +2054,19 @@ ja:
         company_name: 会社名
         phone: 電話
         phone_number: 電話
-        user: Client
+        user: クライアント
         program: プログラム
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: トレーニングを受けさせたい人数は？
+        themes_of_interest: 興味のあるトピック
         statuses:
           to_do: To do
-          doing: Doing
-          done: Done
+          doing: 実行中
+          done: 完了
         learners_counts:
           one: 1
-          two_to_ten: Between 2 and 10
-          eleven_to_one_hundred: Between 11 and 100
-          more_than_one_hundred: More than 100
+          two_to_ten: 2～10
+          eleven_to_one_hundred: 11～100
+          more_than_one_hundred: 100 回以上のビュー
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2076,134 +2076,134 @@ ja:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: 現職の従業員
+          job_seeker: 求職者
           company: 会社
-          student: Student
+          student: 生徒
       session:
-        fully_booked: Fully booked
+        fully_booked: 満席
         program: プログラム
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: ユーザー制限あり
+        userLimit: ユーザー制限
         start_date: 開始日
         end_date: 終了日
         argument_ids: Arguments
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: 識別子
+        order: 順序
+        yunoo_name: Yunoo名
       frequently_asked_question:
         yunoo_title: 質問
         content: 回答
       yunoo/path:
-        identifer: Identifier
+        identifer: 識別子
         name: タイトル
         description: 説明
-        image_cover: Cover image
+        image_cover: 表紙画像
         courses: モジュール
       yunoo/course:
-        identifier: Identifier
+        identifier: 識別子
         yunoo_title: タイトル
         description: 説明
-        embeddable_url: Embedded resource url
+        embeddable_url: 埋め込みリソースURL
       three_sixty_learning/course:
-        duration_in_minutes: Duration in minutes
+        duration_in_minutes: 期間（分）
         preview_video_url: Preview video
         description: 説明
         yunoo_title: タイトル
       three_sixty_learning/path_session:
         lms_name: LMS title
         end_date: 終了日
-        details: Détails
-        lms_id: LMS Id
+        details: 詳細
+        lms_id: LMS ID
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: LMS タイトル
+        lms_id: LMS ID
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: LMS タイトル
         author: 作成者
         steps: ステップ
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: Yunoo タイトル
+        lms_id: LMS ID
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: 関連付けられたグループ
+        best_seller_tag: ベストセラータグ
+        short_description: 簡単な説明（最大<span class="md-plain">120</span>文字）
+        recommended_programs: おすすめのプログラム
+        og_title: OGタイトル
+        og_description: OGディスクリプション
+        meta_description: メタディスクリプション
         languages: 言語
         programs_skills: スキル
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: 今後のセッション
+        default_lms_image: LMSからのデフォルト画像
+        lms_name: LMSタイトル
         courses_programs: トレーニング
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: 表紙画像
+        upcoming_date: 近日中の日付
+        argument_ids: セールスポイント
         publication_status: 状態
         author: 作成者
         category: カテゴリ
         goals: 目標
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunooタイトル
+        headline: 見出し
         description: 説明
         created_at: 作成日時：
-        updated_at: Updated at
+        updated_at: に更新済み
         author_id: 作成者
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: 選択したモードに一致するセッションはありません
+        open_for_registrations_session_presenter: お客様は次のセッションに追加されます
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: ユニーク
+          selectable: 選択可能
       shop:
-        currency: Currency
+        currency: 通貨
         locale: 言語
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: 当月の収益
+        total_revenue: 総収益
+        total_application_fee_amount: アプリケーション料金
       administrator:
         email: メール
         password: パスワード
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: メール通知の受信者
+        password_confirmation: パスワードの確認
         accepted_legal_notice_at: 法的通知
         first_name: 名
         last_name: 姓
       user:
         types:
-          collaborator: Collaborator
+          collaborator: コラボレーター
           administrator: 管理者
           manager: マネージャー
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: アカウント所有者
+        created_at: 作成日
+        payment_transactions: 購入
+        registrations: 登録
         email: メール
         password: パスワード
-        password_confirmation: Password confirmation
+        password_confirmation: パスワードの確認
         accepted_legal_notice_at: 法的通知
         first_name: 名
         last_name: 姓
-        custom_field_values: Custom field values
+        custom_field_values: カスタムフィールド値
       payment_transaction:
         invoice: 請求書
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Stripe請求ID
+        discount_coupons: 割引クーポン
+        lms_learning_item_names: トレーニング<b>(</b>LMSタイトル<b>)</b>
+        user: クライアント
         registrations: 登録
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: 合計金額
+        total_amount_without_tax: 税抜合計
+        total_amount_tax: 税額
+        total_amount_discount: 合計割引額
         created_at: 日付
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: 税込み合計
+        total_without_tax: 税抜き合計
+        total_tax: 合計税額
+        total_discount: 合計割引額
       registration:
         learning_item: トレーニング
         user_id: 学習者
@@ -2213,154 +2213,154 @@ ja:
       faq_item:
         answer: 回答
         question: 質問
-        position: Position
+        position: ポジション
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 期間（分）
+        preview_video_url: プレビュービデオ
         description: 説明
         yunoo_title: タイトル
       courses_program:
         visible: 表示
         program_id: プログラム
         course_id: トレーニング
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Yunoo タイトル
+        preview_video_url: 動画プレビュー（埋め込みYouTubeのURL）
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: 満足度 (%)
+        identifier: 識別子
+        content: コンテンツ
         image: 画像
-        learner_title: Learner's Title
+        learner_title: 学習者の役職
         name: 名前
         learner_full_name: フルネーム
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: 識別子
+        slug: 識別子
         name: タイトル
         description: 説明
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: 画像（推奨サイズ：1185 x 396）
       learning_items_skill:
-        skill: Nom
+        skill: 名前
       subscription:
-        canceled_at: Canceled at
-        current_period_end: Current period end
-        current_period_start: Current period start
-        cancel_at: Cancel at
+        canceled_at: キャンセル日時
+        current_period_end: 現在の期間の終了日
+        current_period_start: 現在の期間の開始日
+        cancel_at: キャンセル日時
         status: 状態
-        user: Buyer
+        user: 購入者
         registrations: 登録
-        access_histories: Access histories
+        access_histories: アクセス履歴
         start_date: 開始日
       manager:
         email: メール
         access_control_list: 権限
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
+        general_informations: 一般情報
+        seo_configuration: SEO構成
         marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        learning_configuration: ラーニング構成
+        funding_configuration: 利用可能な資金調達
+        registration_configuration: 登録構成
+        pricing_configuration: 価格設定
+        publication_configuration: 公開設定
+        stripe_integration: Stripe統合
+        invoice_request: 請求書の請求を許可する
+        show_price_details: 価格の詳細を表示する
+        allow_online_payment: オンライン決済を許可する
+        allow_registration_request: フォーム経由の登録リクエストを許可する
+        quote_request: 見積依頼を許可する
+        redirect_to_contact_form_for_registration: 登録のために問い合わせフォームにリダイレクトする
+        price_cents_currencies: 代替通貨での価格
+        price_tiers: 価格帯
         price_tiers_attributes:
-          currency: Currency
+          currency: 通貨
           min: 最小値
           max: 最大値
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: 税抜価格
+          price_with_tax_cents: 税込価格
         fundings:
           cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+        seo_title: SEO タイトル
+        og_title: OG タイトル
+        arguments: セールスポイント
+        meta_description: メタディスクリプション
+        og_description: OGディスクリプション
+        frequently_asked_questions: よくある質問
+        rise_up_groups: 関連するLMSグループ
+        three_sixty_learning_groups: 関連するLMSグループ
+        three_sixty_learning_sessions: 選択可能なセッション(前のステップでカスタムモードを選択した場合)
+        three_sixty_learning_path_sessions: 選択可能なパスセッション(前のステップでカスタムモードを選択した場合)
+        group_items: 関連グループ
+        yunoo_title: Yunooタイトル
+        display_image: 画像を表示する
+        argument_ids: セールスポイント
         author: ファシリテーター
-        publication_status: Published in
+        publication_status: 公開日
         categories: カテゴリ
         author_id: 作成者
         skills: スキル
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: デフォルトの画像カバー
+        image_cover_2x1: '画像カバー (2x1)  (推奨サイズ: 1920 x 960)'
+        image_cover_3x1: '画像カバー (3x1)  (推奨サイズ: 3057 x 1019)'
+        image_cover_5x2: '画像カバー (5x2) (推奨サイズ: 1821 x 728)'
+        duration_in_minutes: 期間（分）
+        groups: 関連付けられたグループ
+        products_sessions: 選択可能なセッション (カスタムモードを選択した場合)
+        path_sessions: 利用可能なパスセッション (カスタムモードを選択した場合)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
-        learning_item: Related Lms Object
-        display_price_kind: Display price
+          not_applicable: 含まない
+          automatic_earliest_start_date_with_future_end_date: 自動選択 (最も早い開始日 - 過去または未来 - および将来の開始日)
+          automatic_next_earliest_future_start_date: 自動選択 (最も近い将来の開始日)
+          display_sessions_with_future_end_date: 終了日が今後であるセッションを表示する
+          display_sessions_with_future_start_date: 開始日が今後であるセッションを表示する
+          custom: カスタムセッションの表示<b>(</b>セッションセレクターから選択<b>)</b>
+        sessions: 選択可能なセッション<b>(</b>デフォルトでは - 空白のままにした場合 - 選択したプログラムの今後のすべてのセッション<b>)</b>
+        sessions_selection_mode: セッション表示モード
+        funding: 資金調達の種類
+        cpf_training_url: CPFトレーニングURL
+        stripe_product_name: Stripe製品名
+        stripe_product_description: Stripe製品の説明
+        short_description: 簡単な説明
+        goals: 学習目標
+        languages: 利用可能な言語
+        testimonials: お客様の声
+        ranking_percentage: 満足度 (%)
+        learning_item: 関連するLMSオブジェクト
+        display_price_kind: 表示価格
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: 税込価格
+          price_without_tax: 税抜価格
+        course_program_pdf: トレーニングプログラム (PDF)
         prerequisites: 前提条件
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: メインビデオ (youtube または vimeo)
+        price_cents: 税込価格 (セント)
+        default_price_without_tax_cents: 税抜価格 - デフォルト通貨
+        default_price_with_tax_cents: 税込価格 - デフォルト通貨
+        default_price_with_tax: 税込価格 - デフォルト通貨
+        default_price_without_tax: 税抜価格 - デフォルト通貨
+        price_currency: 通貨
         price_in_euros: 価格
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: 見出し
+        order: 注文
+        price_recurring_interval: 請求間隔
         price_recurring_intervals:
-          day: Dayly
+          day: 毎日
           week: 毎週
           month: 毎月
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: 毎年
+        acquisition_mode: チェックアウトモード
+        payment_mode: 支払い方法
         payment_modes:
-          live: Live
+          live: ライブ
           test: テスト
         acquisition_modes:
-          no_payment: No payment
+          no_payment: 支払いなし
           free: 無料
-          payment: One time payment
+          payment: 都度払い
           subscription: 定期購入
           training_request: トレーニングリクエスト
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: 段階的
+          tiered_with_subscription: サブスクリプション付きの段階的
         publication_statuses:
           published: 公開済み
           draft: 草稿
@@ -2369,73 +2369,73 @@ ja:
         avatar: アイコン
         first_name: 名
         last_name: 姓
-        headline: Headline
+        headline: 肩書き
       group_item:
         present_group_name: グループ名
-        item: Item (Product/Organization...)
+        item: アイテム（製品／組織...）
   activerecord:
     errors:
       models:
         ticket:
           attributes:
             contact_kind:
-              blank: Contact kind can't be blank
+              blank: 連絡方法は空白にできません
             contact_level:
-              blank: Contact level can't be blank
+              blank: 連絡レベルは空白にできません
             first_name:
-              blank: First name can't be blank
+              blank: 名は空白にできません
             last_name:
-              blank: Last name can't be blank
+              blank: 姓は空白にできません
             phone_number:
-              blank: Phone number can't be blank
+              blank: 電話番号は空白にできません
             email:
-              blank: Email can't be blank
-        file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
+              blank: メールアドレスは空白にできません
+        file_size_to_big: アップロードしようとしているファイルは大きすぎます。もっと小さいファイルを選択してください（最大1MB）
         programs_skill:
-          too_many_visible_skills: You can only have two visible skill per program
+          too_many_visible_skills: プログラムごとに表示できるスキルは2つまでです
         shop:
-          prevent_update_currency_after_first_transaction: You can't change the Shop currency
-          single_shop_per_account: You can only have one shop per account
+          prevent_update_currency_after_first_transaction: 最初の取引後は、ショップの通貨を変更できません
+          single_shop_per_account: アカウントごとに所有できるショップは1つまでです
         registration:
           attributes:
             user_id:
               taken: すでに登録済み
         administrator:
-          already_email_recipient: You've already defined an email receiver
-          max_reached: You can't have more than 3 admins
+          already_email_recipient: メール受信者はすでに定義されています
+          max_reached: 管理者は<b>3</b>人までです
           attributes:
             email:
-              not_found: Email not found
+              not_found: メールアドレスが見つかりません
         organization_owner:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: メールアドレスはすでに確認済みです。ログインできます。
         customer:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: メールアドレスはすでに確認済みです。ログインできます。
         user:
           attributes:
             email:
-              not_found: Email not found
+              not_found: メールアドレスが見つかりません
     models:
       organization_credit:
-        other: Crédits
+        other: クレジット
       category:
         other: カテゴリ
-      global_config: General Configuration
+      global_config: 全般構成
       custom_field_value:
-        other: Custom field value
+        other: カスタム欄の値
       custom_field_definition:
-        other: Custom field definition
+        other: カスタム欄の定義
       yunoo/custom_field_values:
-        other: Custom field values
+        other: カスタム欄の値
       yunoo/custom_field_definitions:
-        other: Custom field definitions
+        other: カスタム欄の定義
       catalogs_product:
-        other: Produits
+        other: 製品
       registration_request:
-        other: Registration requests
+        other: 登録リクエスト
       catalog:
         other: カタログ
       subscription:
@@ -2445,68 +2445,68 @@ ja:
       three_sixty_learning/step:
         other: ステップ
       three_sixty_learning/path:
-        other: Paths
+        other: パス
       three_sixty_learning/path_session:
-        other: Paths session
+        other: パスのセッション
       three_sixty_learning/course:
         other: トレーニング
       skill:
         other: スキル
       yunoo/path:
-        other: Paths Yunoo
+        other: Yunooパス
       yunoo/course:
-        other: Modules Yunoo
+        other: Yunooモジュール
       three_sixty_learning/group:
         other: グループ
       three_sixty_learning/group_item:
-        other: Group Automations
+        other: グループの自動化
       three_sixty_learning/program:
-        other: Programs
+        other: プログラム
       moodle/course:
         other: トレーニング
       moodle/tenant:
-        other: Tenants
+        other: テナント
       rise_up/session_group:
-        other: Rise Up Session Groups
+        other: Rise Up セッショングループ
       rise_up/group:
-        other: Rise Up Groups
+        other: Rise Up グループ
       rise_up/training:
-        other: Rise Up Training
+        other: Rise Up トレーニング
       rise_up/training_path:
-        other: Rise Up Paths
+        other: Rise Up パス
       rise_up/session:
-        other: Rise Up Sessions
+        other: Rise Up セッション
       canvas_instructure/section:
-        other: Sections
+        other: セクション
       canvas_instructure/course:
         other: トレーニング
       courses_program:
         other: トレーニング
       payment_transaction:
-        other: Payments
+        other: 支払い
       organization_owner:
-        other: Organization owners
+        other: 組織の所有者
       frequently_asked_question:
-        other: Frequently asked questions
+        other: よくある質問
       billing_detail:
-        other: Billing Details
+        other: 請求の詳細
       shop:
-        other: Shops
+        other: ショップ
       collaborator:
-        one: Collaborator
-        many: Collaborators
+        one: コラボレーター
+        many: コラボレーター
       programs_skill:
-        other: Compétences
+        other: コンピテンシー
       manager:
-        other: Admins
+        other: 管理者
       user:
-        other: Customers
+        other: 顧客
       app_style:
-        other: Design settings
+        other: デザイン設定
       argument:
-        other: Selling points
+        other: セールスポイント
       training_budget_transaction:
-        other: Training Budget
+        other: トレーニング予算
       testimonial:
         other: レビュー
       invoice:
@@ -2516,47 +2516,47 @@ ja:
       categories:
         other: カテゴリ
       product:
-        other: Products
+        other: 製品
       author:
         other: ファシリテーター
       faq_item:
-        other: FAQ
+        other: よくある質問
       registration:
         other: 登録
       ticket:
-        other: Requests
+        other: リクエスト
       mobility_text_translation:
         other: 翻訳
       mobility_string_translation:
         other: 翻訳
       organization:
-        other: Organizations
+        other: 組織
       quote:
-        other: Quotes
+        other: 見積もり
     attributes:
       rise_up/custom_header:
-        tab: Tab name
-        embedded_url: Embedded URL
-        kind: Kind
-        rise_up_groups: Associated groups
-        rise_up_id: RiseUp Id
-        full_width: Full width
-        hide_breadcrumb: Hide breadcrumb
-        open_in_new_window: Open in new window
+        tab: タブ名
+        embedded_url: 埋め込みURL
+        kind: 種類
+        rise_up_groups: 関連付けられたグループ
+        rise_up_id: RiseUp ID
+        full_width: 全幅
+        hide_breadcrumb: パンくずリストを非表示にする
+        open_in_new_window: 新しいウィンドウで開く
       custom_field_definition:
         name: 名前
         description: 説明
         field_type: 種類
         field_types:
           text: テキスト
-          integer: Integer
+          integer: 整数
           date: 日付
-          boolean: Boolean
+          boolean: ブール値
         required: 必須
       custom_field_value:
         value: 値
-        entity: Entity
-        custom_field_definition: Definition
+        entity: エンティティ
+        custom_field_definition: 定義
       collaborator:
         email: メール
         first_name: 名
@@ -2564,51 +2564,51 @@ ja:
         organization: 組織
         user: ユーザー
         full_name: フルネーム
-        avatar: Profile Picture
+        avatar: プロフィール画像
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individual
+          individual: 個人
           company: 会社
         to_first_name: 名
         to_last_name: 姓
         to_email: メール
         to_phone: 電話
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        to_company_name: Company Name
-        to_tax_number: Tax Number
-        to_line_1: Address Line 1
-        to_line_2: Address Line 2
+        to_contact_first_name: 連絡先の名
+        to_contact_last_name: 連絡先の姓
+        to_contact_email: 連絡先のメールアドレス
+        to_contact_phone: 連絡先の電話番号
+        to_company_name: 会社名
+        to_tax_number: 納税者番号
+        to_line_1: 住所 (1 行目)
+        to_line_2: 住所 (2 行目)
         to_city: 都市
         to_country: 国
-        to_postal_code: Postal Code
+        to_postal_code: 郵便番号
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: 注文書番号
+        billable_kind: 請求対象の種類
         billable_kinds:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 納税者番号
+        user: 顧客
         pdf_record: PDF
-        number: Number
+        number: 番号
         to_city: 都市
         to_country: 国
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 1 行目
+        to_line_2: 2 行目
         to_phone: 電話
         to_postal_code: 郵便番号
         to_company_name: 会社名
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 連絡先の名
+        to_contact_last_name: 連絡先の姓
+        to_contact_email: 連絡先のメールアドレス
+        to_contact_phone: 連絡先電話番号
+        line_items: 明細
         pdf: PDF
         city: 都市
         country: 国
@@ -2621,24 +2621,24 @@ ja:
         first_name: 名
         last_name: 姓
         phone_number: 電話番号
-        stripe_quote: Stripe quote
+        stripe_quote: Stripe見積
         invoice: 請求書
         statuses:
-          open: Open
+          open: 未処理
           accepted: 承認済み
-          canceled: Canceled
+          canceled: キャンセルされました
       line_item:
         product_id: 製品
         quantity: 数量
       registration_request:
         billable_kind: Billable kind
         billable_kinds:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
+        to_tax_number: 納税者番号
         user: ユーザー
         pdf_record: PDF
-        number: Number
+        number: 番号
         to_city: 都市
         to_country: 国
         to_line_1: Line 1
@@ -2649,11 +2649,11 @@ ja:
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 担当者名
+        to_contact_last_name: 担当者姓
+        to_contact_email: メールで連絡する
+        to_contact_phone: 連絡先電話番号
+        line_items: 明細
         pdf: PDF
         city: 都市
         country: 国
@@ -2668,7 +2668,7 @@ ja:
         phone_number: 電話番号
         created_at: 作成日時：
         status: 状態
-        data: Data
+        data: データ
         organization: 組織
         statuses:
           pending: 保留中
@@ -2676,222 +2676,222 @@ ja:
           rejected: 却下されました
       organization_form:
         password: パスワード
-        name: Name of the organization
+        name: 組織名
         learners_count: 学習者数
-        organization_owner_last_name: Manager's last name
-        organization_owner_first_name: Manager's first name
-        first_name: Manager's first name
-        last_name: Manager's last name
-        organization_owner_email: Manager's email
-        email: Manager's email
+        organization_owner_last_name: 管理者の姓
+        organization_owner_first_name: 管理者の名
+        first_name: 管理者の名
+        last_name: 責任者の姓
+        organization_owner_email: 責任者のメールアドレス
+        email: 責任者のメールアドレス
         organization: 組織
-        organization_owner: Propriétaire du compte
+        organization_owner: アカウントオーナー
       organization:
-        general_informations: General informations
+        general_informations: 一般情報
         Configuration: 構成
-        lms_configuration: LMS Configuration
+        lms_configuration: LMS 構成
         consumption: 消費
-        financials: Financials
-        stripe_configuration: Stripe Configuration
-        billing_details: Billing details
-        catalog_and_collaborators: Catalog and Collaborators
-        three_sixty_learning_groups: Associated Groups
-        rise_up_groups: Associated Groups
-        three_sixty_learning_group_items: Associated Groups
-        rise_up_group_items: Associated Groups
-        collaborators_count: Collaborators count
+        financials: 財務
+        stripe_configuration: Stripe 構成
+        billing_details: 請求の詳細
+        catalog_and_collaborators: カタログとコラボレーター
+        three_sixty_learning_groups: 関連付けられたグループ
+        rise_up_groups: 関連付けられたグループ
+        three_sixty_learning_group_items: 関連付けられたグループ
+        rise_up_group_items: 関連付けられたグループ
+        collaborators_count: コラボレーター数
         management_modes:
-          budget: Budget
-          buy: Sale
-        management_mode: Management Mode
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-        name: Name of the organization
+          budget: 予算
+          buy: 販売
+        management_mode: 管理モード
+        valid_credits: 有効なクレジット
+        used_credits: 使用済みクレジット
+        valid_grouped_organization_credits: 有効なクレジット（合計）
+        used_grouped_organization_credits: 使用済みクレジット（合計）
+        create_collaborator_on_lms_from_import: インポート（または作成）中のLMSでのコラボレーターの作成
+        name: 組織名
         learners_count: 学習者数
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: 管理者の姓
+        first_name: 管理者の名
+        email: 管理者のメールアドレス
+        allow_buy_budget: 予算モードを有効にする
+        enable_collaborator_upload: 共同編集者のアップロードを有効にする
+        organization_owner: 組織管理者
       organization_credit:
-        swappable: Swappable
+        swappable: 交換可能
         organization: 組織
         Product: 製品
         registration: 登録
         quantity: 数量
-        kind: Kind
+        kind: 種類
         kinds:
-          universal: Universal
+          universal: ユニバーサル
           product: 製品
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: オープン
+          used: 使用済み
+          canceled: キャンセルされました
       grouped_organization_credit:
-        universal: Universal
+        universal: ユニバーサル
         product: 製品
         organization_credits_count: クレジット数
       app_style:
-        logos: Logos
+        logos: ロゴ
         colors: 色
         font: Font
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: ロゴ デスクトップ (フッター)
+        app_logo: ロゴ デスクトップ (ヘッダー)
+        logo_1x1: ロゴ モバイル
+        tag_background_color: タグの背景色（近日公開タグ）
+        tag_text_color: タグのテキストの色（近日公開タグ）
+        base_text_color: 基本のテキストの色
+        text_color_on_gradient: グラデーション背景のテキストの色（ホームページ、トレーニングページの目標）
+        btn_primary_background_color: プライマリボタンの背景色（詳細はこちら、今すぐ購入）
+        btn_primary_text_color: プライマリボタンのテキストの色（詳細はこちら、今すぐ購入）
+        btn_secondary_background_color: セカンダリボタンの背景色（カートに入れる）
+        btn_secondary_text_color: セカンダリボタンのテキストの色（カートに入れる）
+        btn_tertiary_background_color: 第3ボタンの背景色（カートにアクセス）
+        btn_tertiary_text_color: 第3ボタンのテキストの色（カートにアクセス）
+        background_gradient_start: 開始グラデーションの色（ホームページ、トレーニングページの目標）
+        background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
+        font_css_rule: CSSルール（font-family）
+        font_href: タイプミスリンク
       global_config:
-        root_redirect_url: URL racine de redirection
+        root_redirect_url: リダイレクトのルートURL
         options: オプション
-        billing_details: Billing details
+        billing_details: 請求の詳細
         support: サポート
-        social_logins: Social logins
-        stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
-        google_map_api_key: Google map api key
+        social_logins: SNSログイン
+        stripe_integration: Stripeとの統合
+        payment_integration: お支払いとの統合
+        website_tracking: ウェブサイトの追跡
+        bank_account_details: 銀行口座の詳細
+        design_settings: デザイン設定
+        subscription_config: サブスクリプション設定
+        admin_primary_color: 管理者プライマリカラー
+        google_map_api_key: Google マップ API キー
         billing_details_company_name: 会社名
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: 会社番号
+        billing_details_line_1: 住所 (1 行目)
+        billing_details_line_2: 住所 (2 行目)
         billing_details_city: 都市
         billing_details_zip_code: 郵便番号
         billing_details_country: 国
         billing_details_email: メール
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        billing_details_tax_number: 納税者番号
+        billing_details_invoice_prefix: 請求書プレフィックス
+        billing_details_send_invoice_after_checkout: 請求書を自動的に送信する
+        billing_details_current_increment: 請求書開始番号
+        enable_sign_ups: エンタープライズバナーを表示する
+        default_currency_code: デフォルトの通貨
+        default_language_code: デフォルトの言語
+        present_alternate_currencies_codes: 代替通貨
+        present_alternate_languages_codes: 代替言語
+        activate_authors_module: 講師モジュールを有効にする
+        enable_search: 検索を有効にする
+        enable_contact_page: お問い合わせページを有効にする
+        show_filters_on_homepage: ホームページにフィルターを表示する
+        support_email: サポート用メールアドレス
+        support_phone_number: サポート用電話番号
+        email_recipient: 通知用受信者メールアドレス
+        active_fundings_filter: 表示可能な資金調達フィルター
+        active_checkout_types_filter: 表示可能なビジネスモデルフィルター
+        active_languages_filter: 表示可能な言語フィルター
+        active_skills_filter: 表示可能なスキルフィルター
+        google_tag_manager_container_id: GTM コンテナ ID
+        send_customer_confirmation_email: 顧客確認メールを送信する
+        maintenance_message: メンテナンスメッセージ
+        maintenance_mode: メンテナンスモード
+        backoffice_language: バックオフィス言語
         default_locale: デフォルトの言語
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: SEO タイトル カタログページ (インデックス)
+        program_index_meta_description: メタディスクリプション カタログページ (インデックス)
+        program_index_og_title: OG タイトル カタログページ (インデックス)
+        program_index_og_description: OGディスクリプション カタログページ (インデックス)
+        account_name: アカウント名
+        account_subdomain: アカウントのサブドメイン
+        account_owner: アカウント所有者
         locale: 言語
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: Moodle LMS ベース URL
+        three_sixty_learning_base_url: 360Learning LMS ベース URL
+        three_sixty_learning_api_key: API キー 360Learning
+        three_sixty_learning_company_id: 組織 ID 360Learning
+        three_sixty_learning_sso_secret: シークレット SSO
+        revocation_notice_period_in_days: 失効通知期間（日数）
+        subscription_grace_period_in_days: サブスクリプションの猶予期間（日数）
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: 注文書番号
         billable_kind:
-          individual: Individual
+          individual: 個人
           company: 会社
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: 税番号
+        user: 顧客
         pdf_record: PDF
-        number: Number
+        number: 請求書番号
         to_city: 都市
         to_country: 国
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: 住所 1 行目
+        to_line_2: 住所 2 行目
         to_phone: 電話
         to_postal_code: 郵便番号
         to_company_name: 会社名
         to_email: メール
         to_first_name: 名
         to_last_name: 姓
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: 連絡先 - 名
+        to_contact_last_name: 連絡先 - 姓
+        to_contact_email: 連絡先メールアドレス
+        to_contact_phone: 連絡先電話番号
+        line_items: 明細
         pdf: PDF
         statuses:
-          open: Open
+          open: 未処理
           accepted: 承認済み
-          canceled: Canceled
+          canceled: キャンセルされました
           draft: 草稿
           paid: 有料
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: 次の請求書番号
+        invoice_prefix: 請求書番号プレフィックス
+        current_increment: 請求書開始番号
         email: メール
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
-        line_1: Addresse line 1
-        line_2: Addresse line 2
+        send_invoice_after_checkout: 請求書の自動送信
+        company_name: 会社名
+        line_1: 住所欄1
+        line_2: 住所欄2
         city: 都市
         country: 国
-        postal_code: Zip Code
+        postal_code: 郵便番号
       argument:
         description: 説明
-        icon: Icon
+        icon: アイコン
       catalog:
         slug: URL
-        name: Identifier
+        name: 識別子
         title: タイトル
         description: 説明
-        subtitle: Subtitle
-        products: Products
+        subtitle: 字幕
+        products: 製品
         is_default: 既定
-        catalogs_products: Products
+        catalogs_products: 製品
       catalogs_product:
         catalog: カタログ
         product: 製品
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: 金額（単位）
+        total: 金額（単位）
         organization: 組織
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: お客様
+        kind: リクエストの種類
         product: 製品
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: CPF リクエスト
+          generic_request: 一般的なリクエスト
+          training_request: トレーニングリクエスト
+        contact_kind: 連絡の種類
+        contact_level: 連絡レベル
+        sent_at: 送信日
         status: 状態
         email: メール
         first_name: 名
@@ -2900,19 +2900,19 @@ ja:
         company_name: 会社名
         phone: 電話
         phone_number: 電話
-        user: Client
+        user: クライアント
         program: プログラム
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: トレーニングを受けたい人数を教えてください。
+        themes_of_interest: 興味のあるトピック
         statuses:
           to_do: To do
-          doing: Doing
-          done: Done
+          doing: 対応中
+          done: 完了
         learners_counts:
           one: 1
-          two_to_ten: Between 2 and 10
-          eleven_to_one_hundred: Between 11 and 100
-          more_than_one_hundred: More than 100
+          two_to_ten: 2～10
+          eleven_to_one_hundred: 11～100
+          more_than_one_hundred: 100 回以上のビュー
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2922,134 +2922,134 @@ ja:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: 現在の従業員
+          job_seeker: 求職者
           company: 会社
-          student: Student
+          student: 学生
       session:
-        fully_booked: Fully booked
+        fully_booked: 満席
         program: プログラム
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: ユーザー制限あり
+        userLimit: ユーザー制限
         start_date: 開始日
         end_date: 終了日
-        argument_ids: Arguments
+        argument_ids: 引数
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: 識別子
+        order: 注文
+        yunoo_name: Yunoo名
       frequently_asked_question:
         yunoo_title: 質問
         content: 回答
       yunoo/path:
-        identifer: Identifier
+        identifer: 識別子
         name: タイトル
         description: 説明
-        image_cover: Cover image
+        image_cover: 表紙画像
         courses: モジュール
       yunoo/course:
-        identifier: Identifier
+        identifier: 識別子
         yunoo_title: タイトル
         description: 説明
-        embeddable_url: Embedded resource url
+        embeddable_url: 埋め込みリソースURL
       three_sixty_learning/course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 期間（分）
+        preview_video_url: <span class="notranslate">preview</span> ビデオ
         description: 説明
         yunoo_title: タイトル
       three_sixty_learning/path_session:
-        lms_name: LMS title
+        lms_name: LMS タイトル
         end_date: 終了日
         details: Détails
-        lms_id: LMS Id
+        lms_id: LMS ID
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: LMS タイトル
+        lms_id: LMS ID
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: LMS タイトル
         author: 作成者
         steps: ステップ
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: Yunoo タイトル
+        lms_id: LMS ID
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: 関連付けられたグループ
+        best_seller_tag: ベストセラータグ
+        short_description: 簡単な説明（最大120文字）
+        recommended_programs: おすすめのプログラム
+        og_title: OG タイトル
+        og_description: OG <span class="notranslate">description</span>
+        meta_description: メタ<span class="notranslate">description</span>
         languages: 言語
         programs_skills: スキル
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: 今後のセッション
+        default_lms_image: LMSからのデフォルト<span class="notranslate">image</span>
+        lms_name: LMS タイトル
         courses_programs: トレーニング
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
+        image_cover: <span class="notranslate">image</span> カバー
+        upcoming_date: 近日中の日付
         argument_ids: Arguments
         publication_status: 状態
         author: 作成者
         category: カテゴリ
         goals: 目標
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunoo タイトル
+        headline: 見出し
         description: 説明
         created_at: 作成日時：
-        updated_at: Updated at
+        updated_at: に更新済み
         author_id: 作成者
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: 選択したモードに一致するセッションはありません
+        open_for_registrations_session_presenter: お客様は次のセッションに追加されます
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: ユニーク
+          selectable: 選択可能
       shop:
-        currency: Currency
+        currency: 通貨
         locale: 言語
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: 当月収益
+        total_revenue: 総収益
+        total_application_fee_amount: アプリケーション料金
       administrator:
         email: メール
         password: パスワード
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: メール通知受信者
+        password_confirmation: パスワードの確認
         accepted_legal_notice_at: 法的通知
         first_name: 名
         last_name: 姓
       user:
         types:
-          collaborator: Collaborator
+          collaborator: コラボレーター
           administrator: 管理者
           manager: マネージャー
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: アカウント所有者
+        created_at: 作成日
+        payment_transactions: 購入
+        registrations: 登録
         email: メール
         password: パスワード
-        password_confirmation: Password confirmation
+        password_confirmation: パスワードの確認
         accepted_legal_notice_at: 法的通知
         first_name: 名
         last_name: 姓
-        custom_field_values: Custom field values
+        custom_field_values: カスタム欄の値
       payment_transaction:
         invoice: 請求書
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
+        stripe_charge_ids: Stripe チャージ ID
+        discount_coupons: 割引クーポン
         lms_learning_item_names: Trainings (LMS title)
         user: Client
         registrations: 登録
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: 税込み合計金額
+        total_amount_without_tax: 税抜合計
+        total_amount_tax: 税額
+        total_amount_discount: 合計割引額
         created_at: 日付
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: 税込み合計
+        total_without_tax: 税抜合計
+        total_tax: 合計税額
+        total_discount: 合計割引
       registration:
         learning_item: トレーニング
         user_id: 学習者
@@ -3059,32 +3059,32 @@ ja:
       faq_item:
         answer: 回答
         question: 質問
-        position: Position
+        position: ポジション
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: 期間（分）
+        preview_video_url: プレビュー ビデオ
         description: 説明
         yunoo_title: タイトル
       courses_program:
         visible: 表示
         program_id: プログラム
         course_id: トレーニング
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Yunoo タイトル
+        preview_video_url: ビデオ プレビュー (埋め込み YouTube URL)
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: 満足度 (%)
+        identifier: 識別子
+        content: コンテンツ
         image: 画像
-        learner_title: Learner's Title
+        learner_title: 学習者の肩書き
         name: 名前
         learner_full_name: フルネーム
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: 識別子
+        slug: 識別子
         name: タイトル
         description: 説明
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: 画像（推奨サイズ：1185 x 396）
       learning_items_skill:
         skill: Nom
       subscription:
@@ -3093,7 +3093,7 @@ ja:
         current_period_start: Current period start
         cancel_at: Cancel at
         status: 状態
-        user: Buyer
+        user: 購入者
         registrations: 登録
         access_histories: Access histories
         start_date: 開始日
@@ -3101,112 +3101,112 @@ ja:
         email: メール
         access_control_list: 権限
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
-        marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        general_informations: 一般情報
+        seo_configuration: SEO構成
+        marketing: マーケティング
+        learning_configuration: ラーニング構成
+        funding_configuration: 利用可能な資金調達
+        registration_configuration: 登録構成
+        pricing_configuration: 価格設定
+        publication_configuration: 公開設定
+        stripe_integration: Stripe連携
+        invoice_request: 請求書のリクエストを許可する
+        show_price_details: 価格の詳細を表示する
+        allow_online_payment: オンライン決済を許可する
+        allow_registration_request: フォームからの登録リクエストを許可する
+        quote_request: 見積もりのリクエストを許可する
+        redirect_to_contact_form_for_registration: 登録のために問い合わせフォームにリダイレクトする
+        price_cents_currencies: 代替通貨での価格
+        price_tiers: 価格帯
         price_tiers_attributes:
-          currency: Currency
+          currency: 通貨
           min: 最小値
           max: 最大値
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: 税抜価格
+          price_with_tax_cents: 税込価格
         fundings:
           cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+        seo_title: SEO タイトル
+        og_title: OG タイトル
+        arguments: セールスポイント
+        meta_description: メタディスクリプション
+        og_description: OGディスクリプション
+        frequently_asked_questions: よくある質問
+        rise_up_groups: 関連付けられた LMS グループ
+        three_sixty_learning_groups: 関連付けられた LMS グループ
+        three_sixty_learning_sessions: 選択可能なセッション (前のステップでカスタムモードを選択した場合)
+        three_sixty_learning_path_sessions: 選択可能なパスセッション (前のステップでカスタムモードを選択した場合)
+        group_items: 関連付けられたグループ
+        yunoo_title: Yunoo タイトル
+        display_image: 表示画像
+        argument_ids: セールスポイント
         author: ファシリテーター
-        publication_status: Published in
+        publication_status: で公開
         categories: カテゴリ
         author_id: 作成者
         skills: スキル
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: デフォルト画像カバー
+        image_cover_2x1: '画像カバー (2x1) (推奨サイズ: 1920 x 960)'
+        image_cover_3x1: '画像カバー (3x1) (推奨サイズ: 3057 x 1019)'
+        image_cover_5x2: '画像カバー (5x2) (推奨サイズ: 1821 x 728)'
+        duration_in_minutes: 期間（分）
+        groups: 関連グループ
+        products_sessions: 選択可能なセッション (カスタムモードを選択した場合)
+        path_sessions: 利用可能なパスセッション (カスタムモードを選択した場合)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
-        learning_item: Related Lms Object
-        display_price_kind: Display price
+          not_applicable: 含まない
+          automatic_earliest_start_date_with_future_end_date: 自動選択 (最も早い開始日 - 過去または未来 - および将来の開始日)
+          automatic_next_earliest_future_start_date: 自動選択 (最も早い将来の開始日)
+          display_sessions_with_future_end_date: 将来の終了日を持つセッションを表示する
+          display_sessions_with_future_start_date: 将来開始日のセッションを表示する
+          custom: カスタムセッションの表示 (セッションセレクターから選択)
+        sessions: 選択可能なセッション (デフォルトでは - 空白のままにした場合 - 選択したプログラムの今後のすべてのセッション)
+        sessions_selection_mode: セッション表示モード
+        funding: 資金調達の種類
+        cpf_training_url: CPF トレーニング URL
+        stripe_product_name: Stripe 製品名
+        stripe_product_description: Stripe 製品の説明
+        short_description: 簡単な説明
+        goals: 学習目標
+        languages: 利用可能な言語
+        testimonials: お客様の声
+        ranking_percentage: 満足度 (%)
+        learning_item: 関連するLMSオブジェクト
+        display_price_kind: 価格の表示
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: 税込価格
+          price_without_tax: 税抜価格
+        course_program_pdf: トレーニングプログラム (PDF)
         prerequisites: 前提条件
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: メインビデオ (youtube または vimeo)
+        price_cents: 税込価格 (セント単位)
+        default_price_without_tax_cents: 税抜価格 - デフォルト通貨
+        default_price_with_tax_cents: 税込価格 - デフォルト通貨
+        default_price_with_tax: 税込価格 - デフォルト通貨
+        default_price_without_tax: 税抜価格 - デフォルト通貨
+        price_currency: 通貨
         price_in_euros: 価格
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: ヘッダー
+        order: 注文
+        price_recurring_interval: 請求間隔
         price_recurring_intervals:
-          day: Dayly
+          day: 毎日
           week: 毎週
           month: 毎月
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: 毎年
+        acquisition_mode: チェックアウトモード
+        payment_mode: 支払い方法
         payment_modes:
-          live: Live
+          live: ライブ
           test: テスト
         acquisition_modes:
-          no_payment: No payment
+          no_payment: 支払いなし
           free: 無料
-          payment: One time payment
+          payment: 一回払い
           subscription: 定期購入
           training_request: トレーニングリクエスト
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: 段階的
+          tiered_with_subscription: サブスクリプション付き段階制
         publication_statuses:
           published: 公開済み
           draft: 草稿
@@ -3215,49 +3215,49 @@ ja:
         avatar: アイコン
         first_name: 名
         last_name: 姓
-        headline: Headline
+        headline: 肩書き
       group_item:
         present_group_name: グループ名
-        item: Item (Product/Organization...)
+        item: アイテム (製品/組織...)
   menu:
-    authors: Our facilitators
+    authors: 講師陣
     categories: カテゴリ
     admin:
-      organizations: Organizations
+      organizations: 組織
     organization_space: ダッシュボード
-    site_currencies: Website Currency
-    site_languages: Website language
+    site_currencies: Webサイトの通貨
+    site_languages: Webサイトの言語
     languages: 言語
     submenus:
       funding:
-        cpf: Courses funded by CPF
+        cpf: CPF助成金対象トレーニング
       checkout_mode:
-        payment: Courses on demand
-        subscription: Subscriptions deals
-        free: Free courses
-      courses_in: Courses in
+        payment: オンデマンドトレーニング
+        subscription: サブスクリプション契約
+        free: 無料トレーニング
+      courses_in: トレーニングin
       browse_languages: 言語
       browse_skills: スキル
       title: カテゴリ
-      view_more: View more
+      view_more: もっと詳しく見る
     contact_us: 連絡先
-    all_programs: All Courses
+    all_programs: すべてのトレーニング
     skills: スキル
     admin_space: 設定
     trainings: トレーニング
     profile: プロフィール
-    logout: logout
+    logout: ログアウト
     login: ログイン
-    sign_up_business: Register your team
+    sign_up_business: チームを登録する
     sign_up: 登録
-    mission: Our vision
+    mission: 私たちのビジョン
     contact: 連絡先
     home: ホーム
     pedagogical_space: 私のトレーニング
     about: 詳細情報
     help: ヘルプ
   product_card:
-    cta_text: Find out more
+    cta_text: もっと詳しく見る
     duration_unit:
       hours: 時間
       hour: 時間
@@ -3266,12 +3266,12 @@ ja:
       short_minutes: 分
   funnels:
     errors:
-      buy_as_admin: "Admin can't buy courses"
+      buy_as_admin: "管理者はトレーニングを購入できません"
   path:
     programs: トレーニング
   mailers:
     account_notifications_mailer:
-      new_customer: "New customer registration :"
+      new_customer: "新規顧客登録:"
       new_organization: "New organization registration :"
       new_ticket: "New ticket :"
     quote_mailer:
@@ -4043,68 +4043,68 @@ ja:
           subscription: Subscriptions deals
           free: Free courses
         filter_by_funding: Filter by funding type
-        filter_by_acquisition_mode: Filter by offers
-        filter_by_language: Filter by language
-        filter_by_skill: Filter by skill
-        filter_by_category: Filter by category
+        filter_by_acquisition_mode: プラン別で絞り込む
+        filter_by_language: ユーザーの言語
+        filter_by_skill: スキル別で絞り込む
+        filter_by_category: カテゴリー別にフィルター
         featured_category: '%{category} 件のトレーニング'
-        featured_language: 'Courses in'
+        featured_language: '言語のコース：'
         admin:
           no_programs:
-            subtitle: Please navigate to your
-            title: You haven't published a course yet
-            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+            subtitle: ナビゲートしてください
+            title: あなたはまだトレーニングを公開していません
+            message: ウェブサイトのデザインをカスタマイズしたり、360Learningからすべてのトレーニングをインポートしたりできます。
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
-            message: Come back soon to discover our courses...
+            subtitle: 現在利用できるコースはありません
+            message: 近日中に公開予定です...
     programs:
       date:
-        starting_from: Starting the
+        starting_from: 開始日
       price:
         starting_from: から
-      next_session_tag: 'Next session : '
+      next_session_tag: '新規セッション : '
       upcoming_tag: 近日公開
       index:
         featured_category: '%{category} 件のトレーニング'
-        featured_language: 'Courses in'
+        featured_language: 'コースの言語：'
         admin:
           no_programs:
-            subtitle: Please navigate to your
-            title: You haven't published a course yet
-            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+            subtitle: ナビゲートしてください
+            title: あなたはまだトレーニングを公開していません
+            message: ウェブサイトのデザインをカスタマイズして、360Learningからすべてのトレーニングをインポートできます。
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
-            message: Come back soon to discover our courses...
+            subtitle: 現在利用可能なトレーニングはありません
+            message: まもなく公開されるトレーニングについては、またアクセスしてください...
       show:
         program_duration:
           hours: '%{hours} 時間.'
-          minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+          minutes: '%{minutes}分'
+        indicative_price: セッションによって価格が異なる場合があります
         select_session:
-          label: Please choose a session
+          label: トレーニングセッションを選択してください
           price: 価格
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+          advantages: 特典
+          add_to_cart: カタログに追加する
+          buy_now_cta: 今すぐ購入
+        buy_now_cta: 今すぐ購入
+        recommendation: 他にも興味のあるトレーニングがあるかもしれません
+        recommendations: 他にも興味のあるトレーニングがあるかもしれません
         access_course: トレーニングへアクセス
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In a few words
+        session_selectable_cta: セッションを選択
+        callback_cta: リクエストの詳細
+        description: 要約
         goals: 目標
-        course_modules: Course modules
-        trainer: Trainer
+        course_modules: トレーニングモジュール
+        trainer: トレーナー
     users:
       update:
-        success: Personal Infos successfully updated
+        success: 個人情報の更新が正常に完了しました
       edit:
-        title: Personal informations
+        title: 個人情報
         form:
-          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+          info: このフォームを送信することにより、お客様は、お客様のデータが%{account_name}によって、お客様への連絡およびトレーニングのオファーの提供に使用される可能性があることに同意するものとします。<br/> <a class='font-bold' href=%{privacy_policy_url}>お客様のデータの管理とお客様の権利の詳細については、こちらをご覧ください。</a>
           first_name: 名
           last_name: 名前
           phone_number: 電話
@@ -4112,117 +4112,117 @@ ja:
           message: メッセージ
           submit: 保存する
       show:
-        registration_request: Registration Requests
+        registration_request: 登録リクエスト
         organization: 組織
-        quotes: "Quotes"
-        pdf_link: "PDF Link"
+        quotes: "見積もり"
+        pdf_link: "PDF リンク"
         status: "状態"
-        creation_date: "Creation Date"
+        creation_date: "作成日"
         actions: "操作"
-        view_pdf: "View PDF"
-        no_pdf_attached: "No PDF attached"
+        view_pdf: "PDF を表示する"
+        no_pdf_attached: "PDF は添付されていません"
         accept: "受諾"
         cancel: "キャンセル"
-        pay_invoice: "Pay invoice online"
+        pay_invoice: "請求書をオンラインで支払う"
         see_invoice: "請求書を見る"
-        are_you_sure: "Are you sure?"
-        handle_subscriptions: '-> Manage your subscriptions and related invoices'
-        subscriptions: Your subscriptions
+        are_you_sure: "よろしいですか？"
+        handle_subscriptions: '-> サブスクリプションと関連する請求書を管理する'
+        subscriptions: サブスクリプション
         edit: 編集する
-        no_registrations: You haven't purchased any courses.
-        cta_text: 'Access'
-        heading: My profile
-        courses: Your courses
+        no_registrations: トレーニングはまだ購入されていません。
+        cta_text: 'アクセス'
+        heading: マイプロフィール
+        courses: あなたのトレーニング
         download: ダウンロード
         full_name: フルネーム
         email: メール
-        subtitle: Personal details, invoices and courses
+        subtitle: 個人情報、請求書、トレーニング
         invoices: 請求書
-        download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
-        access_catalog: Access the course catalog
-        no_invoices: You don't have any invoices.
+        download_invoice: '%{invoice_date}発行の請求書番号* %{invoice_number}'
+        access_catalog: トレーニングカタログにアクセスする
+        no_invoices: 請求書はありません。
         stripe_invoicing:
-          access: Access your invoices
+          access: 請求書にアクセスする
     contact:
       submit: 送信
       optional: 任意
-      max_chars: Max. %{max} characters
+      max_chars: 最大 %{max} 文字
   admin:
     organizations:
       buttons:
-        add_organization_owner: Add organization owner
-        remove_organization_owner: Remove organization owner
+        add_organization_owner: 組織の所有者を追加
+        remove_organization_owner: 組織の所有者を削除
       remove_organization_owner:
-        success: Le responsable a bien été supprimé
+        success: 担当者は正常に削除されました
     page_builder: CMS
-    activate_stripe: Activate Stripe
+    activate_stripe: Stripeを有効にする
     translatable_attributes:
-      title: Translatable attributes
-      description: Those are the attributes that can be translated in the languages defined for this account.
+      title: 翻訳可能な属性
+      description: これらは、このアカウントに定義されている言語に翻訳できる属性です。
     draft: 草稿
-    published_in: Published in
+    published_in: 公開済み
     products:
       price_cents_currencies:
-        currency: Currency
-        price_without_tax: Price without tax
-        price_with_tax: Price with tax
+        currency: 通貨
+        price_without_tax: 税抜き価格
+        price_with_tax: 税込価格
       new:
-        prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
+        prefill_inputs: LMS のデータを使用してフォーム（タイトル、説明、スキル、作成者、カテゴリ）を自動入力しますか？
     payment_transactions:
       regenerate_invoice:
-        cta: Regenerate invoice
-        success: Invoice is regenerating, come back in a few seconds to download it again
+        cta: 請求書を再生成する
+        success: 請求書は再生成中です。数秒後にもう一度ダウンロードしてください。
     actions:
-      new_organization_credit: Create credits
-      administer: Administer
-    select_version_language: Select version language
-    translatable_field: Translatable field
-    logout: Logout
-    import_cta: Import %{lms_name}
+      new_organization_credit: クレジットを作成する
+      administer: 管理する
+    select_version_language: バージョン言語を選択
+    translatable_field: 翻訳可能なフィールド
+    logout: ログアウト
+    import_cta: '%{lms_name} をインポートする'
     boolean:
       false: "間違い"
       true: "正しい"
     administrators:
       errors:
-        invalid_email: This is not a valid email
+        invalid_email: これは有効なメールアドレスではありません
     users:
       errors:
-        invalid_email: This is not a valid email
+        invalid_email: これは有効なメールアドレスではありません
     organizations_owners:
       errors:
-        invalid_email: Merci d'indiquer un email valide
-        organization_owner_already_exists: Un compte existe déjà avec cet email
+        invalid_email: 有効なメールアドレスを入力してください
+        organization_owner_already_exists: このメールアドレスのアカウントはすでに存在します
     mobility_translations:
-      title_form: Translation for
+      title_form: 以下の翻訳
       title_form_in: in
-      new: Create this translation
-      edit: Edit this translation
+      new: この翻訳を作成する
+      edit: この翻訳を編集する
     programs:
       session_subscription_mode:
         explanations:
-          title: Yunoo enables you to configure different Registration mode
-          unique: '<strong>Unique </strong> : You only have a single long session for the program. User is automatically added to the session with <strong>the earliest - past or future - starting date</strong> and that has a <strong>future ending date</strong>.'
-          selectable: '<strong>Selectable </strong> : User can select the sessions that work best for him. Session available to users will necessarily have a <strong>future end date</strong>'
+          title: Yunooでは、さまざまな登録モードを設定できます
+          unique: '<strong>一意</strong>：プログラムの長いセッションは1つだけです。ユーザーは、<strong>最も早い - 過去または将来の - 開始日</strong>で、<strong>将来の終了日</strong>を持つセッションに自動的に追加されます。'
+          selectable: '<strong>選択可能</strong>：ユーザーは自分に最適なセッションを選択できます。ユーザーが利用できるセッションには、必ず<strong>将来の終了日</strong>があります。'
       image_cover_purge:
-        success: Image cover successfully deleted
+        success: 画像カバーが正常に削除されました
       import:
         errors:
-          no_creds: Please fill your LMS api credentials in the Global configuration tab
-        wait: Currently importing from LMS, please reload the page in a few seconds
+          no_creds: グローバル設定タブでLMS API資格情報を入力してください
+        wait: 現在LMSからインポート中です。数秒後にページをリロードしてください
   ctas:
     cart:
-      add: Add to cart
-      remove: Remove from cart
-      access: Go to cart
+      add: カートに追加する
+      remove: カートから削除
+      access: カートに移動
   cookie_banner:
-    accept: Accept all
+    accept: すべて承認
     choose: 選ぶ
-    no_thanks: Decline all
-    accept_general: This site uses cookies, that you can accept by clicking this button
-    authorizing: You can choose what you authorize
-    required: Only necessary cookies
+    no_thanks: すべて拒否
+    accept_general: このサイトはCookieを使用しています。このボタンをクリックすると、Cookieの使用に同意したことになります。
+    authorizing: 承認する項目を選択できます
+    required: 必須Cookieのみ
     performance: パフォーマンスクッキー
-    features: Feature cookies
-    personnalization: Personnalisation cookies
-    advertising: Ads cookies
+    features: 機能のCookie
+    personnalization: パーソナライズCookie
+    advertising: 広告Cookie
     save: 保存する

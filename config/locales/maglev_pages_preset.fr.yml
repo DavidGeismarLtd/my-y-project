@@ -2,26 +2,26 @@ fr:
   maglev_preset:
     pages:
       new_organization:
-        title: "Nouvelle Organisation"
+        title: "New Organization"
       authors:
         title: "Auteurs"
-      index: 
-        title: "Accueil"
+      index:
+        title: "accueil"
         sections:
           all_products:
-            title: "L'académie du Cloud"
-            subtitle: "Nous vous formons au cloud computing depuis 30 ans !"
+            title: "Cloud Academy"
+            subtitle: "We have been training you in cloud computing for 30 years!"
           footer_01:
-            catch_phrase: "Préparer les employés aux changements de carrière grâce à la requalification"
+            catch_phrase: "Preparing employees for career changes through upskilling"
       contact:
-        title: "Nous contacter"
+        title: "Contact Us"
         sections:
           contact_01:
-            title: "Contactez-nous"
-            body: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-            form_title: "Envoyez un message"
+            title: "Contact Us"
+            body: "Lorem ipsum..."
+            form_title: "Envoyer un message"
       select_account:
-        title: "Sélectionner un compte"
+        title: "Select an account"
         sections:
           account_01:
             title: "Please select the type of account you wish to create"
@@ -29,13 +29,13 @@ fr:
             individual_account_body: ""
             team_account_title: "Créer un compte entreprise"
             team_account_body: ""
-            existing_account_title: "Vous avez déjà un compte ? Se connecter"
+            existing_account_title: "Already have an account? Log in"
             existing_account_body: ""
       terms:
-        title: "Conditions Générales"
+        title: "Terms and Conditions"
         sections:
           text_01:
-            title: "Conditions Générales"
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Politique de confidentialité"

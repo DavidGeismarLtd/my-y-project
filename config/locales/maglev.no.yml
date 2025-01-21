@@ -1,0 +1,82 @@
+"no":
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primær skrifttype"
+            tag_background_color: "Tag bakgrunnsfarge (kommer snart)"
+            tag_text_color: "Tag tekstfarge (kommer snart)"
+            callback_modal_divider: "Modell"
+            base_text_color: "Grunntekstens farge"
+            btn_primary_divider: "Primær knapp"
+            btn_primary_hint: "Eksempler på primærknapper: Avdekning, kjøp nå"
+            btn_primary_background_color: "Bakgrunnsfarge"
+            btn_primary_text_color: "Tekst farge"
+            btn_secondary_divider: "Sekundær knapp"
+            btn_secondary_hint: "Eksempel på sekundær knapp: Legg til i handlevogn"
+            btn_secondary_background_color: "Bakgrunnsfarge"
+            btn_secondary_text_color: "Tekst farge"
+            btn_tertiary_divider: "Tertiær knapp"
+            btn_tertiary_hint: "Eksempel på tertiær-knapp: Gå til handlekurv"
+            btn_tertiary_background_color: "Bakgrunnsfarge"
+            btn_tertiary_text_color: "Tekst farge"
+            background_gradient_divider: "Gradert"
+            background_gradient_hint: "Eksempelsider på hjemmesiden, opplæringskort"
+            background_gradient_start: "Start farge"
+            background_gradient_end: "Slutt farge"
+            text_color_on_gradient: "Tekstfarge på gradient"
+        sections:
+          navbar_01:
+            name: "Topptekst"
+            settings:
+              mobile_logo: "Mobil logo"
+              gradient_start: "Start farge"
+              gradient_end: "Slutt farge"
+          all_products:
+            name: "Alle produkter"
+            settings:
+              title: "Tittel"
+              subtitle: "Undertittel"
+              display_filters: "Vis filter?"
+              gradient_start: "Start farge"
+              gradient_end: "Slutt farge"
+            blocks:
+              label: "Produkter"
+              list_item:
+                settings:
+                  product: "Produkt"
+          text_01:
+            name: "Enkel tekst"
+            settings:
+              title: "Tittel"
+              body: "Innhold"
+              gradient_start:
+              gradient_end: "Slutt farge"
+          account_01:
+            name: "Velg konto"
+            settings:
+              title: "Hoved tittel"
+              individual_account_title: "Tittel"
+              individual_account_body: "Tekst"
+              team_account_title: "Tittel"
+              team_account_body: "Tekst"
+              existing_account_title: "Tittel"
+              existing_account_body: "Tekst"
+              gradient_start:
+              gradient_end: "Slutt farge"
+          contact_01:
+            name: "Kontakt oss"
+            settings:
+              title: "Venstre tittel"
+              body: "Venstre tekst"
+              form_title: "Skjema tittel"
+              gradient_start: "Start farge"
+              gradient_end: "Slutt farge"
+          footer_01:
+            name: "Bunntekst"
+            settings:
+              catch_phrase: "Catchphrase"
+              logo: "Logo"
+              gradient_start: "Start farge"
+              gradient_end: "Slutt farge"

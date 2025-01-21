@@ -1,0 +1,45 @@
+vi:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "New Organization"
+      authors:
+        title: "Authors"
+      index:
+        title: "Home"
+        sections:
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "We have been training you in cloud computing for 30 years!"
+          footer_01:
+            catch_phrase: "Preparing employees for career changes through upskilling"
+      contact:
+        title: "Contact Us"
+        sections:
+          contact_01:
+            title: "Contact Us"
+            body: "Lorem ipsum..."
+            form_title: "Send a message"
+      select_account:
+        title: "Select an account"
+        sections:
+          account_01:
+            title: "Please select the type of account you wish to create"
+            individual_account_title: "Create an individual account"
+            individual_account_body: ""
+            team_account_title: "Create a business account"
+            team_account_body: ""
+            existing_account_title: "Already have an account? Log in"
+            existing_account_body: ""
+      terms:
+        title: "Terms and Conditions"
+        sections:
+          text_01:
+            title: "Terms and Conditions"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Privacy Policy"
+        sections:
+          text_01:
+            title: "Privacy Policy"
+            body: "Lorem ipsum..."

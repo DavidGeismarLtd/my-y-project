@@ -20,5 +20,15 @@ files: [
         "source": "/config/locales/en.yml",
         "translation": "/config/locales/%two_letters_code%.yml",
         "update_option": "update_as_unapproved"
+    },
+    {
+        "source": "/config/locales/maglev.en.yml",
+        "translation": "/config/locales/maglev.%two_letters_code%.yml",
+        "update_option": "update_as_unapproved"
+    },
+    {
+        "source": "/config/locales/maglev_pages_preset.en.yml",
+        "translation": "/config/locales/maglev_pages_preset.%two_letters_code%.yml",
+        "update_option": "update_as_unapproved"
     }
 ]

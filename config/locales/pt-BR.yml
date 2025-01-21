@@ -4,7 +4,7 @@ pt:
       title: Seu novo catálogo está disponível
       subtitle: Confira os cartões para saber mais sobre como usá-lo!
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: Lance o seu catálogo de treinamento conectado em menos de um minuto
   build_account:
     navigation:
       previous: Anterior
@@ -13,55 +13,55 @@ pt:
     steps:
       ready_to_start:
         title: "Vamos começar. Vamos configurar sua conta em algumas etapas. Pronto?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "Vamos ajudar você com a configuração com base nas suas necessidades comerciais."
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "E-mail da conta"
+        subtitle: "Forneça o seu endereço de e-mail."
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "Configuração de subdomínio"
+        subtitle: "Este é o subdomínio onde o seu site será implementado. Por exemplo: myshop.yunoo.io. Poderá implementar o seu site no seu próprio nome de domínio mais tarde."
+        site_url: "O seu catálogo estará disponível em:"
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "Seleção de idioma"
+        subtitle: "Escolha o idioma principal da sua conta."
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "Seleção de moeda"
+        subtitle: "Selecione a moeda predefinida para as transações."
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "Seleção do Tipo de LMS"
+        subtitle: "Este é o LMS ao qual pretende ligar a Yunoo. O seu LMS não está na lista? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contacte-nos para que o possamos adicionar!</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "Por favor, confirme que não é um robô."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: Voltar para a loja
+      courses: Seus cursos
   paths:
     paths:
       index:
         view_path: Iniciar o curso
-        title: "All courses you have access to :"
+        title: "Todas as formações a que tem acesso:"
     show:
       start_course: Iniciar
-      table_of_content: Table of content
+      table_of_content: Tabela de conteúdos
     show_step:
-      table_of_content: Table of content
+      table_of_content: Tabela de conteúdos
       previous: "Anterior"
       next: "Próximo"
       finish: "Concluir 🎉"
-      no_video: "No video available"
+      no_video: "Nenhum vídeo disponível"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: Caminho concluído
+      subtitle: Parabéns, concluiu o percurso!
+      link: Encontrar uma nova formação
   magic_forms:
-    domain: Your account will be deployed on
+    domain: A sua conta será implementada em
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: A sua conta stripe foi criada com sucesso
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: Lance o seu catálogo de formação conectado em menos de um minuto
   multi_step_form:
     navigation_buttons:
       submit: Enviar
@@ -70,17 +70,17 @@ pt:
   flash:
     invoices:
       create:
-        success: "Your invoice is being generated"
+        success: "Sua Nota Fiscal está sendo gerada"
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: Sua solicitação de orçamento foi registrada com sucesso. Entraremos em contato o mais breve possível para lhe fazer uma proposta.
       accept:
-        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
+        success: Você aceitou o orçamento, você receberá uma Fatura para ser paga para finalizar sua compra
     registrations:
-      swap: "You have successfully swapped your registration"
+      swap: "Você trocou sua inscrição com sucesso"
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
+        revocation_complete: Obrigado. As suas revogações foram processadas com sucesso. Não precisa de fazer mais nada.
         revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
         alert_empty: You have not selected any registrations to revoke
         alert_excess: You have selected too many registrations to revoke

@@ -4,7 +4,7 @@ th:
       title: มีแค็ตตาล็อกใหม่เอี่ยมสำหรับคุณแล้ว
       subtitle: ดูการ์ดเพื่อเรียนรู้เพิ่มเติมเกี่ยวกับวิธีใช้งาน!
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: เปิดใช้งานแค็ตตาล็อกการฝึกอบรมที่เชื่อมต่อของคุณในเวลาไม่ถึงนาที
   build_account:
     navigation:
       previous: ก่อนหน้า
@@ -13,55 +13,55 @@ th:
     steps:
       ready_to_start:
         title: "เริ่มกันเลย เราจะตั้งค่าบัญชีของคุณในไม่กี่ขั้นตอน พร้อมหรือยัง"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "เราจะช่วยคุณตั้งค่าตามความต้องการทางธุรกิจของคุณ"
       account_email:
-        title: "Account Email"
-        subtitle: "Provide your email address."
+        title: "อีเมลบัญชี"
+        subtitle: "กรุณาระบุที่อยู่อีเมลของคุณ"
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "การกำหนดค่า Subdomain"
+        subtitle: "นี่คือ subdomain ที่ไซต์ของคุณจะถูกปรับใช้ ตัวอย่างเช่น: myshop.yunoo.io คุณจะสามารถปรับใช้ไซต์ของคุณบนชื่อโดเมนของคุณเองได้ในภายหลัง"
+        site_url: "แค็ตตาล็อกของคุณจะพร้อมใช้งานที่:"
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "การเลือกภาษา"
+        subtitle: "เลือกภาษาหลักของบัญชีของคุณ"
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "การเลือกสกุลเงิน"
+        subtitle: "เลือกสกุลเงินเริ่มต้นสำหรับการทำธุรกรรม"
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "การเลือกรูปแบบ LMS"
+        subtitle: "นี่คือ LMS ที่คุณต้องการเชื่อมต่อกับ Yunoo ไม่มี LMS ของคุณอยู่ในรายการหรือ  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>ติดต่อเราเพื่อให้เราสามารถเพิ่มได้!</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "โปรดยืนยันว่าคุณไม่ใช่โปรแกรมอัตโนมัติ"
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: กลับไปที่ร้านค้า
+      courses: หลักสูตรของคุณ
   paths:
     paths:
       index:
         view_path: เริ่มหลักสูตร
-        title: "All courses you have access to :"
+        title: "หลักสูตรทั้งหมดที่คุณสามารถเข้าถึงได้:"
     show:
       start_course: เริ่ม
-      table_of_content: Table of content
+      table_of_content: สารบัญ
     show_step:
-      table_of_content: Table of content
+      table_of_content: สารบัญ
       previous: "ก่อนหน้า"
       next: "ถัดไป"
       finish: "เสร็จสิ้น 🎉"
-      no_video: "No video available"
+      no_video: "ไม่มีวิดีโอ"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: เส้นทางการเรียนรู้เสร็จสมบูรณ์แล้ว
+      subtitle: ขอแสดงความยินดี คุณทำเส้นทางการเรียนรู้เสร็จสิ้นแล้ว!
+      link: ค้นหาหลักสูตรใหม่
   magic_forms:
-    domain: Your account will be deployed on
+    domain: บัญชีของคุณจะถูกปรับใช้บน
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: สร้างบัญชี Stripe ของคุณเรียบร้อยแล้ว
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: เปิดตัวแค็ตตาล็อกการฝึกอบรมที่เชื่อมต่อของคุณในเวลาไม่ถึงนาที
   multi_step_form:
     navigation_buttons:
       submit: ส่ง
@@ -70,17 +70,17 @@ th:
   flash:
     invoices:
       create:
-        success: "Your invoice is being generated"
+        success: "กำลังสร้างใบแจ้งหนี้ของคุณ"
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: คำขอใบเสนอราคาของคุณได้รับการลงทะเบียนเรียบร้อยแล้ว เราจะติดต่อคุณโดยเร็วที่สุดเพื่อเสนอราคาให้คุณ
       accept:
-        success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
+        success: คุณได้ยอมรับใบเสนอราคาแล้ว คุณจะได้รับใบแจ้งหนี้เพื่อชำระเงินให้เสร็จสิ้นการซื้อของคุณ
     registrations:
-      swap: "You have successfully swapped your registration"
+      swap: "คุณได้สลับการลงทะเบียนของคุณเรียบร้อยแล้ว"
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
+        revocation_complete: ขอขอบคุณ การเพิกถอนของคุณได้รับการดำเนินการเรียบร้อยแล้ว คุณไม่ต้องทำอะไรอีก
         revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
         alert_empty: You have not selected any registrations to revoke
         alert_excess: You have selected too many registrations to revoke
