@@ -1,4 +1,3 @@
-
 GIT
   remote: https://github.com/DavidGeismarLtd/canvas-instructure.git
   revision: ff0bce1b9d2da6fe2c03e126da7034b53338503e
@@ -804,7 +803,7 @@ DEPENDENCIES
   rails (~> 7.0.4)
   rails-controller-testing (~> 1.0.5)
   rails-erd (~> 1.7.2)
-  rails-i18n (~> 7.0.6)
+  rails-i18n
   ransack (= 3.2.1)
   recaptcha
   redis

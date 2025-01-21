@@ -12,7 +12,7 @@ gem 'webpacker', '~> 5.4.3'
 gem 'tailwindcss-rails', '~> 2.0'
 # potentially remove if unused
 gem 'jbuilder'
-gem 'rails-i18n', '~> 7.0.6'
+gem 'rails-i18n'
 gem 'redis'
 gem 'mobility', '~> 1.2.9'
 gem 'cloudinary', "~> 1.23.0"
