@@ -1,3 +1,6 @@
+# Debugging environment variables
+echo "DEBUG: GITHUB_TOKEN=$GITHUB_TOKEN"
+
 bundle install --deployment --without development test
 
 bundle exec rake db:migrate
