@@ -70,7 +70,6 @@ gem 'miro'
 gem 'concurrent-ruby'
 gem "ruby-openai"
 gem "shutterstock-ruby"
-gem "hubspot-ruby"
 gem 'country_select'
 gem 'yt', '~> 0.32.0'
 gem 'recaptcha', require: 'recaptcha/rails'
