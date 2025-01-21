@@ -2,25 +2,22 @@ require 'httparty'
 class AccountsController < ApplicationController
   include HubspotSupport
   include StripeSupport
-  before_action :authenticate_request,
-                only: %i[create_demo_account create_rise_up_account create_rise_up_account_test_payload show]
   skip_before_action :redirect_maglev_home_to_default_locale, raise: false,
-                                                              only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account create_rise_up_account_test_payload]
+                                                              only: %i[validate_email validate_subdomain create]
   skip_before_action :fetch_maglev_site_scoped_sections, raise: false,
-                                                         only: %i[validate_email validate_subdomain create_demo_account create create_rise_up_account create_rise_up_account_test_payload]
+                                                         only: %i[validate_email validate_subdomain create]
   skip_before_action :authenticate_user!, raise: false
   skip_before_action :set_locale,
-                     only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account
-                              create_rise_up_account_test_payload create]
+                     only: %i[validate_email validate_subdomain create]
   skip_before_action :set_global_editables, raise: false,
-                                            only: %i[validate_email validate_subdomain create_rise_up_account create_rise_up_account_test_payload create_demo_account create]
+                                            only: %i[validate_email validate_subdomain create]
   skip_before_action :set_datalayer_actions, raise: false
   skip_before_action :set_currency, raise: false
   skip_before_action :verify_authenticity_token, raise: false
   skip_before_action :set_locale, raise: false,
-                                  only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create_rise_up_account_test_payload create]
+                                  only: %i[validate_email validate_subdomain create_rise_up_account_test_payload create]
   skip_before_action :redirect_to_maintenance_path_if_maintenance_mode?, raise: false,
-                                                                         only: %i[validate_email validate_subdomain create_demo_account create_rise_up_account create_rise_up_account_test_payload create]
+                                                                         only: %i[validate_email validate_subdomain create]
   # skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false, only: %i[validate_email validate_subdomain create_demo_account create]
   skip_before_action :reset_direct_checkout_session, raise: false
 
@@ -38,174 +35,7 @@ class AccountsController < ApplicationController
     render json: { isValid: !subdomain_taken }
   end
 
-  def create_rise_up_account_test_payload
-    result = RiseUp::CreateAccountTestPayloadService.call(
-      params: create_rise_up_account_test_payload_params
-    )
-    render json: result, status: :ok
-  end
-
-  def show
-    @account = Account.find(params[:id])
-    render json: @account
-  end
-
-  # partner ID
-
-  def create_rise_up_account
-    ActsAsTenant.without_tenant do
-      # DemoAccountMailer.with(request_body: request.body.read).new_rise_up_demo_account_attempt_creation.deliver_later
-
-      result = RiseUp::CreateAccountFromLmsService.call(params)
-      # log results
-      Rails.logger.info("Result: #{result}")
-      if result[:status] == 'success'
-        render json: {
-          status: result[:status],
-          message: result[:message],
-          data: { account_id: result[:account_id], params: result[:decrypted_params] }
-        }, status: :ok
-      else
-        render json: {
-          status: result[:status],
-          message: result[:message],
-          errors: Array(result[:errors]) # Ensure it's always an array
-        }, status: :unprocessable_entity
-      end
-    end
-  end
-
-  def create_demo_account
-    ActsAsTenant.without_tenant do
-      DemoAccountMailer.with(request_body: request.body.read).new_demo_account_attempt_creation.deliver_later
-      company_domain = params['companyDomain'] || params['Domain']
-      return unless company_domain.present?
-
-      subdomain = params['yunoo_subdomain'] || params['companyName']&.parameterize&.downcase || company_domain&.parameterize&.downcase
-      existing_account = Account.find_by(subdomain:, domain: ENV.fetch('APP_DOMAIN'))
-      #  check if the domain exists before launching the account creation
-      account = if existing_account.present?
-                  existing_account
-                else
-                  DemoAccountCreationService.call(
-                    subdomain:,
-                    account_owner_email: 'davidgeismar@yunoo.io',
-                    default_language_code: determine_default_language_code,
-                    default_currency_code: determine_default_currency,
-                    with_lms_sync: params['with_lms_sync'] || true,
-                    lms_type: params['lms_type'] || 'three_sixty_learning',
-                    with_maglev: params['with_maglev'] || false,
-                    enterprise_features: params['enterprise_features'] || false,
-                    with_payment_processor_sync: params['with_payment_processor_sync'] || true,
-                    company_domain:,
-                    logo_url: params['logo_url'] || nil,
-                    openai: params['openai'] || true,
-                    context: params['context'] || nil,
-                    industry: params['industry'] || nil,
-                    extra_language_codes: params['extra_language_codes'] || [],
-                    extra_currency_codes: params['extra_currency_codes'] || []
-                  )
-                end
-
-      if account.persisted?
-        # PATCH https://api.lemlist.com/api/campaigns/:campaignId/leads/:email
-        # perform an patch call to this endpoint to update the campaign with the new email
-        # and the new first name
-        if params['campaignId'].present? && params['email'].present?
-          update_lead_with_yunoo_demo_account_url_on_lemlist(
-            params['campaignId'],
-            params['email'],
-            account.full_domain_with_protocol
-          )
-        end
-
-        render json: { status: 'success', message: 'Demo account created' }, status: :ok
-      else
-        render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
-      end
-    end
-  end
-
-  def determine_default_language_code
-    if params['default_language_code'].present?
-      params['default_language_code']
-    elsif params['country']
-      case params['country']
-      when 'United Kingdom', 'Ireland', 'Australia', 'New Zealand', 'Canada', 'United States'
-        'en'
-      when 'France', 'Belgium', 'Switzerland', 'Canada'
-        'fr'
-      end
-    else
-      'fr'
-    end
-  end
-
-  def determine_default_currency
-    if params['default_currency_code'].present?
-      params['default_currency_code']
-    elsif params['country']
-      case params['country']
-      when 'United Kingdom', 'Ireland'
-        'GBP'
-      when 'Australia'
-        'AUD'
-      when 'New Zealand'
-        'NZD'
-      when 'Canada'
-        'CAD'
-      when 'United States'
-        'USD'
-      when 'France'
-        'EUR'
-      when 'Belgium'
-        'EUR'
-      when 'Switzerland'
-        'CHF'
-      end
-    else
-      'EUR'
-    end
-  end
-
-  def update_lead_with_yunoo_demo_account_url_on_lemlist(campaign_id, lead_email, yunoo_demo_url)
-    # Set the base URL for Lemlist API
-    base_url = 'https://api.lemlist.com/api'
-
-    # Set the headers
-    headers = {
-      'Content-Type' => 'application/json'
-    }
-
-    # Set the body of the request
-    body = {
-      yunoo_demo_url:
-    }.to_json
-
-    # Make the PATCH request
-    response = HTTParty.patch(
-      "#{base_url}/campaigns/#{campaign_id}/leads/#{URI.encode_www_form_component(lead_email)}?access_token=#{ENV.fetch('LEMLIST_API_KEY')}",
-      headers:,
-      body:
-    )
-
-    # Check the response
-    if response.code == 200
-      puts 'Lead updated successfully:'
-      puts response.body
-    else
-      puts "Error: #{response.code}"
-      puts response.body
-    end
-  end
-
   def create
-    # recaptcha_valid = verify_recaptcha(response: params['g-recaptcha-response'])
-    # if !recaptcha_valid
-    #   return render_registration_form
-    # end
-    add_contact_to_hubspot_list('1', account_params[:email]) if Rails.env.production?
-
     @account = Account.new(
       email: account_params[:email],
       subdomain: account_params[:subdomain],
@@ -283,22 +113,6 @@ class AccountsController < ApplicationController
     decipher.auth_tag = Base64.decode64(tag)
 
     decipher.update(Base64.decode64(encrypted_data)) + decipher.final
-  end
-
-  def render_registration_form
-    @hide_footer = true
-    @hide_header = true
-    @registration_form = MagicForms::Form.find_by_name('yunoo_registration')
-    render :new
-  end
-
-  def verify_recaptcha(response:)
-    secret_key = ENV.fetch('RECAPTCHA_SECRET_KEY')
-    verify_url = 'https://www.google.com/recaptcha/api/siteverify'
-    uri = URI.parse(verify_url)
-    response = Net::HTTP.post_form(uri, secret: secret_key, response:)
-    result = JSON.parse(response.body)
-    result['success']
   end
 
   def authenticate_request

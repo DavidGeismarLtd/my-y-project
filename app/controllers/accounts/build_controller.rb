@@ -56,14 +56,8 @@ class Accounts::BuildController < ApplicationController
 
   def deploy_self_registered_account
     @account = Account.find(session[:account_id])
-    # binding.pry
-    # if !verify_recaptcha(model: @account)
-    #   flash[:alert] = "There was an error with the reCAPTCHA. Please try again."
-    #   redirect_to confirm_account_creation_path
-    # else
     deploy_account(@account)
     redirect_to self_register_thank_you_path
-    # end
   end
 
   private

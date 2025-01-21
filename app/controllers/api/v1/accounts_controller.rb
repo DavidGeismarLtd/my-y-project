@@ -18,6 +18,13 @@ module Api
         end
       end
 
+      def create_rise_up_account_test_payload
+        result = RiseUp::CreateAccountTestPayloadService.call(
+          params: create_rise_up_account_test_payload_params
+        )
+        render json: result, status: :ok
+      end
+
       def show
         @account = Account.find(params[:id])
       end
@@ -32,8 +39,8 @@ module Api
         account = existing_account || DemoAccountCreationService.call(
           subdomain:,
           account_owner_email: 'davidgeismar@yunoo.io',
-          default_language_code: determine_default_language_code,
-          default_currency_code: determine_default_currency,
+          default_language_code: params['default_language_code'],
+          default_currency_code: params['default_currency_code'],
           with_lms_sync: params['with_lms_sync'] || true,
           lms_type: params['lms_type'] || 'three_sixty_learning',
           with_maglev: params['with_maglev'] || false,
