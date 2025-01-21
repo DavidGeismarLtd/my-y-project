@@ -36,7 +36,7 @@ jobs:
       DB_PORT: 5432
       DB_PASSWORD: password
       TYPEFORM_SECRET: secret
-      GITHUB_TOKEN: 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
+      MAGLEV_GITHUB_TOKEN: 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
       HUBSPOT_TOKEN: pat-eu1-c9ee09ae-364e-4a9d-9cf4-2c10a23cf795
       AWS_ACCESS_KEY_ID: test_access_key_id
       APP_DOMAIN: lvh.me
