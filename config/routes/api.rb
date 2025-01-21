@@ -4,6 +4,7 @@ constraints(Constraint::IsYunooApi.new) do
       namespace :v1 do
         resources :accounts, only: [:show] do
           collection do
+            post :create_rise_up_account_test_payload, to: 'create-riseup-account-test-payload'
             post :create_rise_up_account, path: 'create-riseup-account'
             post :create_demo_account, path: 'create-demo-account'
           end
