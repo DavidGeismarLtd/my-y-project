@@ -35,10 +35,12 @@ It displays a header, and renders the `_form` partial to do the heavy lifting.
 
   <div>
     <%= link_to(
-      t("administrate.actions.back_to_list"),
       [namespace, page.resource.class],
-      class: "button",
-    ) if accessible_action?(page.resource.class, :show) %>
+      class: "button icon-left secondary",
+    ) do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      <%= t("administrate.actions.back_to_list") %>
+    <% end if accessible_action?(page.resource.class, :show) %>
   </div>
 
   <%= content_for(:header_last) %>

@@ -27,6 +27,13 @@
   <% elsif attachment.previewable? %>
     <%= image_tag(field.preview(attachment, resize_to_limit: size)) %>
   <% else %>
+  <div class="name">
     <%= attachment.filename %>
+    <% if attachment.filename.to_s.include? ".pdf" %>
+      <i class="fa-solid fa-file-pdf"></i>
+    <% else %>
+      <i class="fa-solid fa-file"></i>
+    <% end %>
+  </div>
   <% end %>
 </div>

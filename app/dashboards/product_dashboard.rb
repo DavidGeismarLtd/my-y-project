@@ -187,11 +187,13 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials: Field::HasMany.with_options(export: false),
     default_price_without_tax_cents: MoneyField.with_options(
       code: -> { ActsAsTenant.current_tenant.default_currency_code },
-      hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) }
+      hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) },
+      css_columns_class: 'sm:col-span-12 md:col-span-6 lg:col-span-3 xl:col-span-2'
     ),
     default_price_with_tax_cents: MoneyField.with_options(
       code: -> { ActsAsTenant.current_tenant.default_currency_code },
-      hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) }
+      hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) },
+      css_columns_class: 'sm:col-span-12 md:col-span-6 lg:col-span-3 xl:col-span-2'
     ),
     price_tiers: PriceTiersField.with_options(
       display_attribute_if: ->(product) { product.price_tiers_supported? },
@@ -257,8 +259,8 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     order: Field::Number,
     invoice_request: Field::Boolean,
-    duration_in_minutes: Field::Number,
-    ranking_percentage: Field::Number,
+    duration_in_minutes: Field::Number.with_options(css_columns_class: 'sm:col-span-12 md:col-span-6 lg:col-span-3 xl:col-span-2'),
+    ranking_percentage: Field::Number.with_options(css_columns_class: 'sm:col-span-12 md:col-span-6 lg:col-span-3 xl:col-span-2'),
     catalogs: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),

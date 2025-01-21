@@ -4,16 +4,15 @@
     <fieldset class="<%= "field-unit--nested custom-accordion" if title.present? %>" aria-expanded="<%= accordions_opened || (index.zero? && !accordions_closed)  %>">
       <%= render partial: 'grouped_attributes_form_head', locals: { title: title, f: f } %>
 
-      <% css_classes = "elements" %>
-      <% css_classes += " grid gap-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" if title.is_a?(String) ? title == "logos" : title&.name == "logos" %>
-      <% css_classes_section = "elements-section" %>
-      <% css_classes_section += " grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" if title.is_a?(String) ? title == "colors" : title&.name == "colors" %>
+      <% css_classes = "elements grid gap-5 grid-cols-12" %>
+      <% css_classes += " gap-0" if title.is_a?(String) ? title == "colors" : title&.name == "colors" %>
+      <% css_classes_section = "elements-section grid gap-5 grid-cols-12 col-span-12" %>
 
       <div class="<%= css_classes %>">
         <% if title.is_a?(String) ? title == "colors" : title&.name == "colors" %>
           <% ordered_attributes_general = ['base_text_color'] %>
           <% filtered_attributes = attributes.select { |attribute| ordered_attributes_general.include?(attribute.name) } %>
-            <p class="section-legend"><%= t('common.app_style.general') %></p>
+            <p class="section-legend col-span-12"><%= t('common.app_style.general') %></p>
             <div class="<%= css_classes_section %>">
               <% filtered_attributes.each do |attribute| %>
                 <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>
@@ -21,7 +20,7 @@
             </div>
           <% ordered_attributes_buttons = ['btn_primary_background_color', 'btn_primary_text_color', 'btn_secondary_background_color', 'btn_secondary_text_color', 'btn_tertiary_background_color', 'btn_tertiary_text_color'] %>
           <% filtered_attributes = attributes.select { |attribute| ordered_attributes_buttons.include?(attribute.name) } %>
-            <p class="section-legend"><%= t('common.app_style.buttons') %></p>
+            <p class="section-legend col-span-12"><%= t('common.app_style.buttons') %></p>
             <div class="<%= css_classes_section %>">
                 <% filtered_attributes.each do |attribute| %>
                   <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>
@@ -29,7 +28,7 @@
             </div>
           <% ordered_attribute_gradient_banner = ['background_gradient_start', 'background_gradient_end', 'text_color_on_gradient'] %>
           <% filtered_attributes = attributes.select { |attribute| ordered_attribute_gradient_banner.include?(attribute.name) } %>
-            <p class="section-legend"><%= t('common.app_style.gradient_banner') %></p>
+            <p class="section-legend col-span-12"><%= t('common.app_style.gradient_banner') %></p>
             <div class="<%= css_classes_section %>">
               <% filtered_attributes.each do |attribute| %>
                 <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>
@@ -37,7 +36,7 @@
             </div>
           <% ordered_attributes_tags = ['tag_background_color'] %>
           <% filtered_attributes = attributes.select { |attribute| ordered_attributes_general.include?(attribute.name) } %>
-            <p class="section-legend"><%= t('common.app_style.tags') %></p>
+            <p class="section-legend col-span-12"><%= t('common.app_style.tags') %></p>
             <div class="<%= css_classes_section %>">
               <% filtered_attributes.each do |attribute| %>
                 <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>

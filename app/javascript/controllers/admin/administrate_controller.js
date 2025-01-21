@@ -6,12 +6,13 @@ export default class extends Controller {
     translations: Object,
   }
   connect() {
-    const _that = this;
+    const _that = this
     $("select").each(function() {
-      var placeholder = _that.translationsValue?.[$(this).attr('id')] ?? $(this).closest('.field-unit').find('label').text();
-      console.log(placeholder);
+      const placeholder = _that.translationsValue?.[$(this).attr('id')] ?? $(this).closest('.field-unit').find('label').text()
+      const parent = $(this).closest('.field-unit')
       $(this).selectize({
-        dropdownParent: "body",
+        ...$(this).attr('multiple') && {plugins: ['remove_button']},
+        dropdownParent: parent,
         placeholder: placeholder
       });
     });

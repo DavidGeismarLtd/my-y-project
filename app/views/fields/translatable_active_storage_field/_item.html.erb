@@ -22,21 +22,19 @@ controlled via a boolean local variable.
 %>
 
 <% if field.show_display_preview? && attachment.persisted? %>
-  <div>
+  <div class="preview">
     <%= render partial: 'fields/translatable_active_storage_field/preview', locals: local_assigns %>
   </div>
 <% end %>
 <% if attachment.persisted? %>
-  <div>
-    <%= link_to attachment.filename, field.blob_url(attachment), title: attachment.filename %>
+  <div class="attachment-name">
+      <% if field.destroy_url.present? && field.data.record.persisted? && attachment.persisted? %>
+      <% destroy_url = field.destroy_url.call(namespace, field.data.record, attachment, lang_code) %>
+      <div class="remove-attachment">
+        <%= link_to I18n.t("administrate.fields.active_storage.remove", default: 'Remove'),
+                    url_for(destroy_url), method: :delete, class: 'remove-attachment-link', data: { confirm: t("administrate.actions.confirm") } %>
+      </div>
+    <% end %>
+    <span class="actual "><%= I18n.t("administrate.fields.active_storage.actual_file", default: 'Actual file') %>:</span> <%= link_to attachment.filename, field.blob_url(attachment), title: attachment.filename, target: "_blank" %>
   </div>
-<% end %>
-<% #raise %>
-<% if field.destroy_url.present? && field.data.record.persisted? && attachment.persisted? %>
-  <% destroy_url = field.destroy_url.call(namespace, field.data.record, attachment, lang_code) %>
-  <div>
-    <%= link_to I18n.t("administrate.fields.active_storage.remove", default: 'Remove'),
-                url_for(destroy_url), method: :delete, class: 'remove-attachment-link', data: { confirm: t("administrate.actions.confirm") } %>
-  </div>
-  <hr>
 <% end %>

@@ -16,16 +16,12 @@
   </div>
 <% end %>
 <div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
-  <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
-    <div class="translatable-fields-pane">
-      <div>
-        <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
-
-        <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
-      </div>
-
-      <%= render "locales_tabs" %>
-    </div>
+ <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
+    <fieldset class="field-unit--nested">
+        <div class="elements grid gap-5 grid-cols-12">
+              <%= render "locales_tabs" %>
+        </div>
+    </fieldset>
   <% end %>
   <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
   <fieldset class="form-actions field-unit--nested">

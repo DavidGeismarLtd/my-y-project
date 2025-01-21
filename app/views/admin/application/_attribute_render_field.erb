@@ -1,5 +1,9 @@
 <% if should_display_attribute?(attribute, f.object) %>
-  <div data-<%= stimulus_controller_name(f.object.class) %>-target="<%= attribute.name.camelize(:lower) %>" class="mb-2 <%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+  <% css_columns = "col-span-12 " %>
+  <% if attribute.options[:css_columns_class] %>
+    <% css_columns += attribute.options[:css_columns_class] %>
+  <% end %>
+  <div data-<%= stimulus_controller_name(f.object.class) %>-target="<%= attribute.name.camelize(:lower) %>" class="mb-2 <%= css_columns %> <%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
     <%= render_field attribute, f: f %>
     <% hint_key = "administrate.field_hints.#{page.resource_name}.#{attribute.name}" %>
     <% if I18n.exists?(hint_key) %>
