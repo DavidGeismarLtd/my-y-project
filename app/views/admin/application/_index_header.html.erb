@@ -12,7 +12,7 @@
   <div>
     <%= link_to(
       [:new, namespace, page.resource_path.to_sym],
-      class: "button icon-left",
+      class: "button icon-left secondary",
     ) do %>
       <i class="fa fa-plus"></i>
       <%= t("administrate.actions.create") %>
@@ -23,7 +23,7 @@
     <%= render(
       "search",
       search_term: search_term,
-      resource_name: display_resource_name(page.resource_name)
+      resource_name: ''
     ) %>
   <% end %>
 

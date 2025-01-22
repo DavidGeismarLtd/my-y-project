@@ -1,44 +1,44 @@
 <%= form_with local: true, model: organization_form, url: main_app.organizations_path, class: "mt-6 grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:gap-x-8" do |f| %>
   <div>
     <div class="flex justify-between">
-      <%= f.label :name, required: false, class: "block text-sm font-medium text-gray-900" %>
+      <%= f.label :name, required: false %>
     </div>
     <div class="mt-1">
-      <%= f.text_field :name, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :name, required: false %>
     </div>
   </div>
   <div class="">
     <%= f.label :learners_count, required: false, class: "block text-sm font-medium text-gray-900" %>
     <div class="mt-1">
-      <%= f.select :learners_count, learners_count_select_values, {}, {class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" } %>
+      <%= f.select :learners_count, learners_count_select_values, {} %>
     </div>
   </div>
   <div>
     <%= f.label :last_name, class: "block text-sm font-medium text-gray-900" %>
     <div class="mt-1">
-      <%= f.text_field :last_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :last_name, required: true %>
     </div>
   </div>
   <div>
     <%= f.label :first_name, class: "block text-sm font-medium text-gray-900" %>
     <div class="mt-1">
-      <%= f.text_field :first_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :first_name, required: true %>
     </div>
   </div>
   <div>
     <%= f.label :email, required: true, class: "block text-sm font-medium text-gray-900" %>
     <div class="mt-1">
-      <%= f.text_field :email, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :email, required: true %>
     </div>
   </div>
   <div>
     <%= f.label :password, required: true, class: "block text-sm font-medium text-gray-900" %>
     <div class="mt-1">
-      <%= f.password_field :password, required: true, autocomplete: "new-password", class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" , placeholder: I18n.t('views.devise.registrations.new.password')   %>
+      <%= f.password_field :password, required: true, autocomplete: "new-password", placeholder: I18n.t('views.devise.registrations.new.password')   %>
     </div>
   </div>
   <div class="lg:col-span-2 lg:flex lg:justify-end">
-    <%= f.submit I18n.t("views.organization_form.submit"), class: 'mt-2 cursor-pointer w-full inline-flex items-center justify-center px-6 py-3 rounded-md shadow-sm text-base font-medium btn-primary focus:outline-none lg:w-auto', data: { turbo: false } %>
+    <%= f.submit I18n.t("views.organization_form.submit") data: { turbo: false } %>
   </div>
 
 <% end %>

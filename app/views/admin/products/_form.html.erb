@@ -28,7 +28,6 @@
     </div>
   <% end %>
 
-  <hr/>
   <div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
     <fieldset class="field-unit--nested custom-accordion" aria-expanded="true">
       <%= render partial: 'grouped_attributes_form_head', locals: { title: I18n.t('admin.products.price_cents_currencies.create_product', default: 'Create product'), f: f } %>
@@ -46,7 +45,8 @@
     </fieldset>
     <%= render "grouped_attributes_form", accordions_closed: true, page:, grouped_attributes: page.attributes.reject{|attr| attr.to_s == "lms_object" }, f: %>
     <fieldset class="form-actions field-unit--nested">
-      <%= f.submit %>
+
+      <%= f.submit page.resource.persisted? ? t('admin.form.submit', default: 'Save changes') : t('admin.form.create', default: 'Create') %>
     </fieldset>
   </div>
 <% end %>

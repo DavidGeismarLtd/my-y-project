@@ -14,6 +14,9 @@
     <% placeholder_key = placeholder_exists_in_locale ? "admin.placeholders.#{field.attribute}" : "common.#{field.resource.class.name.underscore}.#{field.attribute}" %>
           <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%=  same_lang_as_default?(lang_code) ? '' : 'hidden' %>">
             <%= f.text_field "#{field.attribute}_#{lang_code}".downcase.underscore, placeholder: I18n.t(placeholder_key, default: I18n.t(placeholder_key, locale: :en)) %>
+            <div class="clear icon">
+              <i class="fa-solid fa-xmark"></i>
+            </div>
           </div>
     </div>
   <% end %>

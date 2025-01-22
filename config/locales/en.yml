@@ -553,6 +553,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      search: Search
       root_redirect_url: URL racine de redirection
       options: "Options"
       billing_details: "Billing details"
@@ -2264,6 +2265,7 @@ en:
         wait: Currently importing from LMS, please reload the page in a few seconds
     form:
       submit: Save changes
+      create: Create
     placeholders:
       font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography
       font_href: Enter the link to your font (e.g., https://fonts.googleapis.com/css2?family=Raleway)

@@ -46,8 +46,10 @@ By default, it renders:
           <%= render "navigation" -%>
 
           <main class="main-content" role="main">
-            <%= render "flashes" -%>
-            <%= yield %>
+            <div class="wrapper">
+              <%= render "flashes" -%>
+              <%= yield %>
+            </div>
           </main>
         </div>
 

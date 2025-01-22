@@ -25,6 +25,6 @@
   <% end %>
   <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
   <fieldset class="form-actions field-unit--nested">
-    <%= f.submit t('admin.form.submit', default: 'Save changes') %>
+    <%= f.submit page.resource.persisted? ? t('admin.form.submit', default: 'Save changes') : t('admin.form.create', default: 'Create') %>
   </fieldset>
 </div>

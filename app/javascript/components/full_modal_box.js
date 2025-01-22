@@ -14,7 +14,7 @@ const fullModalBox = ({title, description, cancel, validate}) => {
         modalClose.innerHTML = '<i class="fa-solid fa-xmark"></i>'
         const modalDescription = document.createElement('p')
         const modalCancelButton = document.createElement('button')
-        modalCancelButton.className = 'secondary'
+        modalCancelButton.className = 'ghost'
         const modalValidateButton = document.createElement('button')
 
         modalTitle.textContent = title
