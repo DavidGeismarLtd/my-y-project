@@ -1,0 +1,45 @@
+"no":
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Ny organisasjon"
+      authors:
+        title: "Forfattere"
+      index:
+        title: "Hjem"
+        sections:
+          all_products:
+            title: "Cloud akademi"
+            subtitle: "Vi har lært deg opp i skyer i 30 år!"
+          footer_01:
+            catch_phrase: "Forberede ansatte på karriereendringer gjennom opptreden"
+      contact:
+        title: "Kontakt oss"
+        sections:
+          contact_01:
+            title: "Kontakt oss"
+            body: "Lorem ipsum..."
+            form_title: "Send en melding"
+      select_account:
+        title: "Velg en konto"
+        sections:
+          account_01:
+            title: "Vennligst velg type konto du vil opprette"
+            individual_account_title: "Opprett en enkelt konto"
+            individual_account_body: ""
+            team_account_title: "Opprett en bedriftskonto"
+            team_account_body: ""
+            existing_account_title: "Har du allerede en konto? Logg inn"
+            existing_account_body: ""
+      terms:
+        title: "Vilkår og betingelser"
+        sections:
+          text_01:
+            title: "Vilkår og betingelser"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Retningslinjer for personvern"
+        sections:
+          text_01:
+            title: "Retningslinjer for personvern"
+            body: "Lorem ipsum..."

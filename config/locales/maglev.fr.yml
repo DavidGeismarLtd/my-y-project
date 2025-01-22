@@ -4,94 +4,79 @@ fr:
       classic:
         style:
           settings:
-            primary_font: "Typo principale"
+            primary_font: "Police principale"
             tag_background_color: "Couleur de fond des tags (à venir)"
             tag_text_color: "Couleur du texte des tags (à venir)"
-            callback_modal_divider: "Modale"
+            callback_modal_divider: "Modal"
             base_text_color: "Couleur de base texte"
-            btn_primary_divider: "Bouton primaire"
-            btn_primary_hint: "Exemples de boutons primaires : Découvrir, acheter dès maintenant"
-            btn_primary_background_color: "Couleur fond"
-            btn_primary_text_color: "Couleur texte"
-            btn_secondary_divider: "Bouton secondaire"
-            btn_secondary_hint: "Exemple de bouton secondaire : Ajouter au panier"
-            btn_secondary_background_color: "Couleur fond"
-            btn_secondary_text_color: "Couleur texte"
-            btn_tertiary_divider: "Bouton tertiaire"
-            btn_tertiary_hint: "Exemple de bouton tertiaire : Accéder au panier"
-            btn_tertiary_background_color: "Couleur fond"
-            btn_tertiary_text_color: "Couleur texte"
+            btn_primary_divider: "Primary Button"
+            btn_primary_hint: "Examples of primary buttons: Discover, buy now"
+            btn_primary_background_color: "Couleur d’arrière-plan"
+            btn_primary_text_color: "Couleur du texte"
+            btn_secondary_divider: "Secondary Button"
+            btn_secondary_hint: "Exemple de bouton secondaire : ajouter au panier"
+            btn_secondary_background_color: "Couleur d’arrière-plan"
+            btn_secondary_text_color: "Couleur du texte"
+            btn_tertiary_divider: "Tertiary Button"
+            btn_tertiary_hint: "Example of tertiary button: Go to cart"
+            btn_tertiary_background_color: "Couleur d’arrière-plan"
+            btn_tertiary_text_color: "Text color"
             background_gradient_divider: "Gradient"
-            background_gradient_hint: "Exemple de pages : homepage, encart objectifs page formation"
-            background_gradient_start: "Couleur de debut"
-            background_gradient_end: "Couleur de fin"
-            text_color_on_gradient: "Couleur de texte de fond"
-        section_categories:
-          navbars: Barres de navigation
+            background_gradient_hint: "Example pages: homepage, training objectives card"
+            background_gradient_start: "Start color"
+            background_gradient_end: "End color"
+            text_color_on_gradient: "Text color on gradient"
         sections:
           navbar_01:
-            name: "En-tête"
+            name: "Header"
             settings:
-              mobile_logo: "Logo mobile"
-              display_search: "Afficher recherche ?"
-          blocks:
-            label: "Liens de navigation"
-          featured_products:
-            name: "Produits mis en avant"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          all_products:
+            name: "All products"
             settings:
               title: "Titre"
-              subtitle: "Sous-titre"
-              display_filters: "Afficher filtre ?"
-              gradient_start: "Couleur de début"
-              gradient_end: "Couleur de fin"
-              header_gradient_start: "Couleur de début du header"
-              header_gradient_end: "Couleur de fin du header"
-              with_text: "Avec texte"
-              title_color: "Couleur du titre"
-              subtitle_color: "Couleur du sous-titre"
+              subtitle: "Sous titre"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
               label: "Produits"
               list_item:
                 settings:
                   product: "Produit"
-          all_products:
-            name: "Tous les produits"
-            settings:
-              title: "Titre"
-              subtitle: "Sous-titre"
-              display_filters: "Afficher filtre ?"
-              gradient_start: "Couleur de début"
-              gradient_end: "Couleur de fin"
-              header_gradient_start: "Couleur de début du header"
-              header_gradient_end: "Couleur de fin du header"
-              with_text: "Avec texte"
-              title_color: "Couleur du titre"
-              subtitle_color: "Couleur du sous-titre"
           text_01:
-            name: "Texte simple"
+            name: "Simple text"
             settings:
               title: "Titre"
-              body: "Corps"
-
+              body: "Body"
+              gradient_start:
+              gradient_end: "End color"
           account_01:
-            name: "Sélection compte"
+            name: "Select account"
             settings:
-              title: "Titre principal"
+              title: "Main title"
               individual_account_title: "Titre"
               individual_account_body: "Texte"
               team_account_title: "Titre"
               team_account_body: "Texte"
               existing_account_title: "Titre"
               existing_account_body: "Texte"
-
+              gradient_start:
+              gradient_end: "End color"
           contact_01:
-            name: "Nous contacter"
+            name: "Contactez-nous"
             settings:
-              title: "Titre à gauche"
-              body: "Texte à gauche"
-              form_title: "Titre formulaire"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
-            name: "Pied de page"
+            name: "Footer"
             settings:
-              catch_phrase: "Phrase d'accroche"
+              catch_phrase: "Catchphrase"
               logo: "Logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"

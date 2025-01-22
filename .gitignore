@@ -62,3 +62,5 @@ coverage
 !/app/assets/builds/.keep
 
 public/sitemaps/
+
+.idea/

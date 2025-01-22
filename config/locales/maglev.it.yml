@@ -4,68 +4,79 @@ it:
       classic:
         style:
           settings:
-            primary_font: "Carattere primario"
-            tag_background_color: "Colore di sfondo del tag (prossimamente)"
-            tag_text_color: "Colore del testo del tag (prossimamente)"
-            callback_modal_divider: "Modale"
-            base_text_color: "Colore di base del testo"
-            btn_primary_divider: "Pulsante primario"
-            btn_primary_hint: "Esempi di pulsanti primari: Scopri, acquista ora"
-            btn_primary_background_color: "Colore di sfondo"
-            btn_primary_text_color: "Colore del testo"
-            btn_secondary_divider: "Pulsante secondario"
-            btn_secondary_hint: "Esempio di pulsante secondario: Aggiungi al carrello"
-            btn_secondary_background_color: "Colore di sfondo"
-            btn_secondary_text_color: "Colore del testo"
-            btn_tertiary_divider: "Pulsante terziario"
-            btn_tertiary_hint: "Esempio di pulsante terziario: Vai al carrello"
-            btn_tertiary_background_color: "Colore di sfondo"
-            btn_tertiary_text_color: "Colore del testo"
-            background_gradient_divider: "Gradiente"
-            background_gradient_hint: "Pagine esemplificative: homepage, scheda obiettivi di formazione"
-            background_gradient_start: "Colore iniziale"
-            background_gradient_end: "Colore finale"
-            text_color_on_gradient: "Colore del testo sul gradiente"
+            primary_font: "Primary Font"
+            tag_background_color: "Tag background color (coming soon)"
+            tag_text_color: "Tag text color (coming soon)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Colore del testo di base"
+            btn_primary_divider: "Primary Button"
+            btn_primary_hint: "Examples of primary buttons: Discover, buy now"
+            btn_primary_background_color: "Background color"
+            btn_primary_text_color: "Text color"
+            btn_secondary_divider: "Secondary Button"
+            btn_secondary_hint: "Example of secondary button: Add to cart"
+            btn_secondary_background_color: "Background color"
+            btn_secondary_text_color: "Text color"
+            btn_tertiary_divider: "Tertiary Button"
+            btn_tertiary_hint: "Example of tertiary button: Go to cart"
+            btn_tertiary_background_color: "Background color"
+            btn_tertiary_text_color: "Text color"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Example pages: homepage, training objectives card"
+            background_gradient_start: "Start color"
+            background_gradient_end: "End color"
+            text_color_on_gradient: "Text color on gradient"
         sections:
           navbar_01:
-            name: "Intestazione"
+            name: "Header"
             settings:
-              mobile_logo: "Logo mobile"
-              display_search: "Mostra ricerca?"
-          featured_products:
-            name: "Prodotti in evidenza"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          all_products:
+            name: "All products"
             settings:
               title: "Titolo"
-              subtitle: "Sottotitolo"
-              display_filters: "Mostra filtro?"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
               label: "Prodotti"
               list_item:
                 settings:
                   product: "Prodotto"
           text_01:
-            name: "Testo semplice"
+            name: "Simple text"
             settings:
               title: "Titolo"
-              body: "Corpo"
+              body: "Body"
+              gradient_start:
+              gradient_end: "End color"
           account_01:
-            name: "Seleziona account"
+            name: "Select account"
             settings:
-              title: "Titolo principale"
+              title: "Main title"
               individual_account_title: "Titolo"
               individual_account_body: "Testo"
               team_account_title: "Titolo"
               team_account_body: "Testo"
               existing_account_title: "Titolo"
               existing_account_body: "Testo"
+              gradient_start:
+              gradient_end: "End color"
           contact_01:
             name: "Contattaci"
             settings:
-              title: "Titolo a sinistra"
-              body: "Testo a sinistra"
-              form_title: "Titolo del modulo"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
-            name: "Piè di pagina"
+            name: "Footer"
             settings:
-              catch_phrase: "Frase d'effetto"
+              catch_phrase: "Catchphrase"
               logo: "Logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"

@@ -1,0 +1,4283 @@
+"no":
+  demos:
+    catalog:
+      title: Din nye katalog er tilgjengelig
+      subtitle: Sjekk ut oppgavelappene for å lære mer om hvordan du bruker den!
+  account_registration:
+    title: Start din tilkoblede opplæringskatalog på under ett minutt
+  build_account:
+    navigation:
+      previous: Forrige
+      next: Neste
+      submit: Send
+    steps:
+      ready_to_start:
+        title: "La oss begynne. Vi vil sette opp kontoen din i noen få steg. Klar?"
+        subtitle: "Vi vil hjelpe deg å komme opp basert på dine forretningsbehov."
+      account_email:
+        title: "Konto e-post"
+        subtitle: "Oppgi e-postadressen din."
+      subdomain_configuration:
+        title: "Konfigurasjon av underdomene"
+        subtitle: "Dette er det underdomene som nettstedet vil bli distribuert. For eksempel: mybutikken. unoo.io. Du vil kunne distribuere din side ved ditt eget domenenavn senere."
+        site_url: "Din katalogen vil være tilgjengelig på:"
+      language_selection:
+        title: "Valg av språk"
+        subtitle: "Velg hovedspråket for kontoen."
+      currency_selection:
+        title: "Valuta valg"
+        subtitle: "Velg standard valuta for transaksjoner."
+      lms_type_selection:
+        title: "LMS Type utvalg"
+        subtitle: "Dette er LMS du vil koble til Yunoo. LMS er ikke i listen?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Kontakt oss så vi kan legge det til!</a>"
+      recaptcha:
+        title: "Recaptcha"
+        subtitle: "Bekreft at du ikke er robot."
+  yunoo_lms:
+    navbar:
+      course_shop: Retour à la boutique
+      courses: Vos cours
+  paths:
+    paths:
+      index:
+        view_path: Start kurset
+        title: "Alle fag du har tilgang til:"
+    show:
+      start_course: Begynn
+      table_of_content: Liste over innhold
+    show_step:
+      table_of_content: Liste over innhold
+      previous: "Forrige"
+      next: "Neste"
+      finish: "Fullfør 🎉"
+      no_video: "Ingen video tilgjengelig"
+    finish:
+      title: Bane fullført
+      subtitle: Gratulerer, du har fullført banen!
+      link: Finn et nytt kurs
+  magic_forms:
+    domain: Din konto vil bli distribuert den
+  stripe:
+    connected_accounts:
+      registration_completed: Din stripe konto ble opprettet
+  register:
+    title: Start din tilkoblede opplæringskatalog på under ett minutt
+  multi_step_form:
+    navigation_buttons:
+      submit: Send
+      next: Neste
+      previous: Forrige
+  flash:
+    invoices:
+      create:
+        success: "Fakturaen din blir generert"
+    quotes:
+      create:
+        success: Tilbudsforespørselen er registrert, vi kontakter deg så snart som mulig og vil gi deg et tilbud
+      accept:
+        success: Du har godtatt tilbudet, du vil motta en faktura som skal betales for å fullføre kjøpet
+    registrations:
+      swap: "Du har byttet registreringen din"
+    forced_revocation_links:
+      update:
+        revocation_complete: Takk, tilbakekallelsene dine har blitt vellykket behandlet, du trenger ikke å gjøre noe annet.
+        revocation_incomplete: Takk, tilbakekallelsene dine har blitt vellykket behandlet, men du har fortsatt tilbakekalt %{count} for å gjøre.
+        alert_empty: Du har ikke valgt noen registreringer til å oppheve
+        alert_excess: Du har valgt for mange registreringer til å oppheve
+  languages:
+    fr: 'Fransk'
+    en: 'Engelsk'
+    de: 'Tysk'
+    es: 'Spansk'
+    it: 'Italiensk'
+    ru: 'Russisk'
+    pt: 'Portugisisk'
+    nl: 'Nederlandsk'
+    pl: 'Polsk'
+    ja: 'Japansk'
+    ko: 'Koreansk'
+    tr: 'Tyrkisk'
+    zh-CN: 'Kinesisk (forenklet)'
+    available_in: Tilgjengelig i
+    self_translated:
+      en: 'Engelsk'
+      fr: 'Francεais'
+      es: 'Español'
+      de: 'Tysk'
+      it: 'Italiensk'
+      pl: 'Polski'
+      ru: '∙∙odarodarodarodarodarodarodarodarde'
+      ja: '日本語'
+      zh: '中文'
+      ar: 'العربية'
+      pt: 'Portugisisk'
+  learning_management_systems:
+    moodle: Pakke
+    three_sixty_learning: "360Læring"
+    rise_up: RiseUp
+    canvas_instructure: Canvas
+  direct_checkouts:
+    already_subscribed:
+      message: Du har allerede registrert deg for dette kurset. For å få tilgang kan du klikke på «Få kursen».
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Samarbeider fjernet fra organisasjonen din
+      error: Det oppstod en feil, prøv igjen senere eller kontakt systemadministratoren
+  collaborators_controller:
+    create:
+      success: 'Samarbeider vellykket opprettet'
+      failure: 'Kunne ikke lagre samarbeidspartner'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "Vi behandler for øyeblikket, last inn siden på nytt i løpet av få øyeblikk for å se samarbeidspartnere"
+      error_message: "En feil oppsto ved import av filen, vennligst prøv igjen senere: %{errors}"
+    create:
+      success_message: 'Takk for at du opprettet en forretningskonto. Du kan nå kjøpe opplæring for dine team,'
+      error_message: 'Følgende feil forhindret kontoen din i å bli opprettet %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: Dine oppdrag er sendt, sjekk din e-post for sammendraget.
+    register_collaborator_to_learning_items:
+      notice_message: Dine oppdrag er sendt, sjekk din e-post for sammendraget.
+  import_collaborators_mailer:
+    errors:
+      subject: Des collaborateurs n'ont pas pu être créée
+      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      not_registered_header:
+        collaborator: Erreurs
+  register_collaborators_mailer:
+    subject: Gjennomgang av din oppgave
+    recap:
+      successfully_created: Følgende medarbeidere har vært registrert i opplæring
+      registered_header:
+        collaborator: Samarbeidspartnere
+        learning_item: Treninger
+      not_created: Følgende ansatte kunne ikke være registrert i opplæring
+      not_registered_header:
+        collaborator: Samarbeidspartnere
+        learning_item: Treninger
+        error: Feil melding
+  recap:
+    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_registered_header:
+      collaborator: Samarbeid
+      learning_item: Formasjoner
+      error: Message d'erreur
+  banner:
+    free_trial_ending: "Din gratis prøveperiode slutter på <strong style='color: white'> %{remaining_free_trial_days} dager</strong>. Vennligst <a href='https://www.yunoo.io/en/request-a-demo'>kontakt oss</a> for å fortsette å bruke Yunoo."
+    contact_us: Dette er en demo-versjon, kontakt oss for å få din egen plattform ved contact@yunoo.io ou au +33622247331
+    training_teams: Trene du et team? På denne måten å lage et
+    organization_account: Bedrift konto
+  checkout:
+    organizations:
+      add_budget: 'Kjøpe trenings budsjett for en verdi av:'
+    errors:
+      cart_already_includes_item: Dette produktet er allerede lagt i handlevognen
+      full_session: "%{session details} kan ikke lenger imøtekomme nye deltakere. Vennligst velg en annen økt."
+      stripe:
+        api_error: 'En feil har oppstått, prøv igjen om noen øyeblikk'
+        invalid_request: 'Det har oppstått en feil, vennligst kontakt administratoren: %{error}'
+        live_key_for_test_user_mismatch: Du bruker en testbruker, men denne kontoen er nå live.
+        cart_total_max_amount_exceeded: Dine kjøp kan ikke overstige €10.000
+  errors:
+    invalid_sessions_selection_mode: "Velg \"ikke relevant \" for økter valgmodus"
+    missing_sessions_selection_mode: "Velg en verdi for økter valgmodus"
+    messages:
+      blank_in_locale: "kan ikke være tomt"
+      conflict_with_subscription_pricing: "Kan ikke aktiveres hvis 'tillat online betaling' er aktivert"
+      conflict_with_registration_request: "Kan ikke aktiveres hvis \"tillat registrering via skjema\" er aktivert"
+      not_saved: Vi kunne ikke registrere kontoen din
+  stripe_account_created:
+    success: Din stripe konto ble koblet til Yunoo vellykket!
+  embedded_videos:
+    wrong_format: 'Ustøttet format. Støttede leverandører er YouTube eller vimeo'
+    youtube:
+      wrong_format: Feil format, vennligst følg %{embed_pattern} eller %{watch_pattern}
+    vimeo:
+      wrong_format: Feil format, vennligst følg %{embed_pattern} eller %{watch_pattern}
+  user:
+    delete:
+      cta: Slett kontoen din
+      success: Kontoen ble slettet. Vi beklager å se deg
+  popup:
+    confirm: Er du sikker?
+  user_not_authorized: Du har ikke tilgang til denne ressursen
+  administrate:
+    syncs:
+      last_lms_sync_date: Siste LMS synkronisering
+    field_hints:
+      product:
+        main_video: "En YouTube eller Vimeo-video som vil bli vist på toppen av produktet - hent URL fra YouTube -> Del -> Embed (kun URL)."
+        sessions_selection_mode: "Sesjonsmodus avgjør om du vil tillate at kunden velger den økten de ønsker å registrere seg for."
+        rise_up_groups: "Riseup-gruppene forbundet med dette kurset - lærer vil automatisk bli lagt til i disse gruppene."
+        payment_mode: "Betalingsmodus for produktet. Hvis du bruker Stripe, kan du bruke testkort til å kjøpe - 4242424242424242 i testmodus."
+        stripe_payment_mode: "Betalingsmodus for produktet. I testmodus kan du bruke et testkort for kjøp - 42424242424242"
+        display_price_kind: "Pristypen som vises på produktsiden."
+        publication_status: "Språket der produktet skal publiseres"
+        catalogs: "Katalogene som produktet vises i."
+      global_config:
+        timezone: "Tidssone – Lærerne dine vil bli opprettet i LMS med denne tidssonen."
+        email_recipient: "E-postvarsel til mottaker (kontooppretting, kjøp osv.)."
+        backoffice_language: "Språk på administrasjonen."
+        activate_authors_module: "En dedikert side for forfattere vil bli opprettet i katalogen."
+        active_languages_filter: "Tillater filtrering av kurs etter språk."
+        active_skills_filter: "Tillater filtrering etter ferdigheter."
+        active_checkout_types_filter: "Tillater filtrering av kurs etter økonomisk modell."
+        active_fundings_filter: "Tillater filtrering ved finansiering."
+        show_filters_on_homepage: "Tillater visning av filtre på hjemmesiden."
+        enable_search: "Aktiverer søk i katalogen."
+        enable_sign_ups: "Aktiverer registrering på nettstedet."
+        google_map_api_key: "Aktiverer auto-fullføring i skjemaene dine (f.eks. for registrering)."
+        maintenance_mode: "Tillater å sette siden til vedlikeholdsmodus."
+        revocation_notice_period_in_days: "Antall dager før automatisk inndragelse av lisenser. Fra dette punktet, Varsel vil bli sendt til organisasjonens leder for valg av lærer å oppheve ved reduksjon av antall lisenser for et B2B-abonnement. Hvis ingen valg gjøres, blir noen elever fjernet automatisk."
+        subscription_grace_period_in_days: "Grupperingsperioden før automatisk tilbakekalling av lisenser. Eksempel: Hvis abonnementet ender 12/10 og er 7 dager, vil lisensene bli trukket tilbake 12/17."
+    stats:
+      customer_count: Antall kontoer som er opprettet
+      total_turnover: Totalt antall inntekter
+      ticket_todo_count: Antall saker som skal behandles
+      ticket_done_count: Antall saker behandlet
+      payment_transaction_count: Antall transaksjoner
+      registration_count: Antall påmeldinger
+    rise_up:
+      collection_header:
+        actions: Handlinger
+      back_to_app: Tilbake til nettstedet
+      search_results: Søk i resultater
+      results_count: "%{resources_count} resultater"
+      no_results: Ingen resultater
+      responsive_tabs:
+        content: Innhold
+        filter: Filtre
+      header:
+        my_account: Min konto
+        dashboard: Dashbord
+        security: Sikkerhet
+      actions:
+        view_resource: Vis
+        new_resource: Opprett %{resource}
+        edit_resource: Rediger %{resource}
+        show_resource: Detaljer %{resource}
+    actions:
+      destroy: Slett
+      show_resource: Tilbake til %{name}
+    navigation:
+      back_to_app: Tilbake til katalogen
+  devise:
+    registrations:
+      alerts:
+        sign_ups_not_enabled: Registreringer er ikke godkjent for øyeblikket
+    collaborators_excluded: Samarbeidskontoer har ikke tilgang til innkjøpsplattformen, vennligst gå til ELE-plattformen vår
+    registration:
+      terms_of_use: Vilkår for bruk
+      and: og vår
+      accept_terms: Ved å registrere deg, samtykker du til vår
+    omniauth_callbacks:
+      user:
+        failure: "Kunne ikke godkjenne deg fra %{kind} fordi \"%{reason}\"."
+        success: Du er nå innlogget
+    failure:
+      administrator:
+        already_authenticated_as_user: Du er allerede logget inn som bruker, vennligst logg ut først
+        already_authenticated: Du er allerede autentisert
+        not_found_in_database: Kontoen stemmer ikke overens med postene våre
+        unauthenticated: Du må logge inn eller registrere deg før du fortsetter.
+        unconfirmed: Du må bekrefte e-postadressen din før du fortsetter.
+        locked: Du er registrert, men vi kan ikke logge deg på fordi kontoen din er låst.
+        invalid: Ugyldig %{authentication_keys} eller passord.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Økten din har utløpt. Vennligst logg inn igjen for å fortsette.
+        inactive: Du er registrert, men vi kan ikke logge deg på fordi kontoen ikke er aktivert ennå.
+      user:
+        already_authenticated_as_admin: Du er allerede logget inn som en administrator, vennligst logg ut
+        already_authenticated: Du allerede er logget på.
+        not_found_in_database: Ugyldig %{authentication_keys} eller passord.
+    sessions:
+      user:
+        signed_out: Logget ut.
+        signed_in: Logget inn.
+      administrator:
+        signed_in: Logget inn.
+        signed_out: Logget ut.
+    passwords:
+      edit:
+        change_your_password: Vennligst endre passordet ditt
+        change_my_password: Vennligst endre passordet ditt
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - Bekreftelsesinstruksjoner"
+      invitation_instructions:
+        organization_owner:
+          subject: "Gratulerer med å opprette bedriftskontoen din på %{account_name}!"
+        account_owner:
+          subject: "Ditt abonnement på Yunoo er nå aktiv! %{account_name} distribueres og kjører."
+        user:
+          subject: "Du er invitert til å delta i %{account_name} for å følge et kurs"
+        administrator:
+          subject: "Du ble invitert til å bli med i %{account_name} som en admin"
+  common:
+    rise_up/custom_header:
+      tab: Tab name
+      embedded_url: Embedded URL
+      kind: Vennlig
+      rise_up_groups: Tilknyttede grupper
+      rise_up_id: RiseUp ID
+      full_width: Full bredde
+      hide_breadcrumb: Skjul brødsmuler
+      open_in_new_window: Åpne i nytt vindu
+    custom_field_definition:
+      name: Navn
+      description: Beskrivelse
+      field_type: Type
+      field_types:
+        text: Tekst
+        integer: Heltall
+        date: Dato
+        boolean: Boolean
+      required: Påkrevd
+    custom_field_value:
+      value: Verdi
+      entity: Enhet
+      custom_field_definition: Definisjon
+    collaborator:
+      email: E-post
+      first_name: Fornavn
+      last_name: Etternavn
+      organization: Organisasjon
+      user: Bruker
+      full_name: Fullt navn
+      avatar: Profil bilde
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: 'Individuell'
+        company: 'Bedrift'
+      to_first_name: "Fornavn"
+      to_last_name: "Etternavn"
+      to_email: "E-post"
+      to_phone: "Telefon"
+      to_contact_first_name: "Kontaktens fornavn"
+      to_contact_last_name: "Kontaktens etternavn"
+      to_contact_email: "Kontakt e-post"
+      to_contact_phone: "Kontakt telefon"
+      to_company_name: "Navn på bedrift"
+      to_tax_number: "MVA nummer"
+      to_line_1: "Adresselinje 1"
+      to_line_2: "Adresselinje 2"
+      to_city: "By"
+      to_country: "Land"
+      to_postal_code: "Postnummer"
+    quote:
+      purchase_order_number: Innkjøpsordrenummer
+      billable_kind: Skillbar type
+      billable_kinds:
+        individual: Individuell
+        company: Bedrift
+      to_tax_number: MVA nummer
+      user: Kunde
+      pdf_record: Pdf
+      number: Nummer
+      to_city: By
+      to_country: Land
+      to_line_1: Linje 1
+      to_line_2: Linje 2
+      to_phone: Telefon
+      to_postal_code: Postnummer
+      to_company_name: Navn på bedrift
+      to_email: E-post
+      to_first_name: Fornavn
+      to_last_name: Etternavn
+      to_contact_first_name: Kontaktens fornavn
+      to_contact_last_name: Kontaktens etternavn
+      to_contact_email: Kontakt e-post
+      to_contact_phone: Kontakt telefon
+      line_items: Linje elementer
+      pdf: Pdf
+      city: By
+      country: Land
+      line_1: Linje 1
+      line_2: Linje 2
+      phone: Telefon
+      postal_code: Postnummer
+      company_name: Navn på bedrift
+      email: E-post
+      first_name: Fornavn
+      last_name: Etternavn
+      phone_number: Telefonnummer
+      stripe_quote: Stripe sitat
+      invoice: Faktura
+      statuses:
+        open: Åpne
+        accepted: Godtatt
+        canceled: Avbrutt
+    line_item:
+      product_id: Produkt
+      quantity: Mengde
+    registration_request:
+      billable_kind: Skillbar type
+      billable_kinds:
+        individual: Individuell
+        company: Bedrift
+      to_tax_number: MVA nummer
+      user: bruker
+      pdf_record: Pdf
+      number: Nummer
+      to_city: By
+      to_country: Land
+      to_line_1: Linje 1
+      to_line_2: Linje 2
+      to_phone: Telefon
+      to_postal_code: Postnummer
+      to_company_name: Navn på bedrift
+      to_email: E-post
+      to_first_name: Fornavn
+      to_last_name: Etternavn
+      to_contact_first_name: Kontaktens fornavn
+      to_contact_last_name: Kontaktens etternavn
+      to_contact_email: Kontakt e-post
+      to_contact_phone: Kontakt telefon
+      line_items: Linje elementer
+      pdf: Pdf
+      city: By
+      country: Land
+      line_1: Linje 1
+      line_2: Linje 2
+      phone: Telefon
+      postal_code: Postnummer
+      company_name: Navn på bedrift
+      email: E-post
+      first_name: Fornavn
+      last_name: Etternavn
+      phone_number: Telefonnummer
+      created_at: Opprettet på
+      status: 'Status:'
+      data: Data
+      organization: Organisasjon
+      statuses:
+        pending: Ventende
+        accepted: Godtatt
+        rejected: Avvist
+    organization_form:
+      password: Passord
+      name: Navn på organisasjonen
+      learners_count: Antall kursdeltagere
+      organization_owner_last_name: Managers etternavn
+      organization_owner_first_name: Managers fornavn
+      first_name: Managers fornavn
+      last_name: Managers etternavn
+      organization_owner_email: Managers e-post
+      email: Managers e-post
+      organization: Organisasjon
+      organization_owner: Propriétaire du compte
+    organization:
+      general_informations: Generell informasjon
+      Configuration: Konfigurasjon
+      lms_configuration: LMS konfigurasjon
+      consumption: Forbruk
+      financials: Økonomi
+      stripe_configuration: Stripe konfigurasjon
+      billing_details: Fakturering detaljer
+      catalog_and_collaborators: Katalog og samarbeidspartnere
+      three_sixty_learning_groups: Tilknyttede grupper
+      rise_up_groups: Tilknyttede grupper
+      three_sixty_learning_group_items: Tilknyttede grupper
+      rise_up_group_items: Tilknyttede grupper
+      collaborators_count: Antall samarbeidspartnere
+      management_modes:
+        budget: Budsjett
+        buy: Salg
+      management_mode: Management Mode
+      valid_credits: Valid credits
+      used_credits: Brukte kreditter
+      valid_grouped_organization_credits: Valid credits (total)
+      used_grouped_organization_credits: Brukte kreditter (totalt)
+      create_collaborator_on_lms_from_import: Opprettelse av samarbeidspartner på LMS under import (eller opprettelse)
+      name: Navn på organisasjonen
+      learners_count: Antall kursdeltagere
+      last_name: Managers etternavn
+      first_name: Managers fornavn
+      email: Behandler e-post
+      allow_buy_budget: Aktiver budsjettmodus
+      enable_collaborator_upload: Aktiver opplasting av samarbeidspartnere
+      organization_owner: Organisasjonens leder
+    organization_credit:
+      swappable: Byttbar
+      organization: Organisasjon
+      Product: Produkt
+      registration: Registrering
+      quantity: Mengde
+      kind: Vennlig
+      kinds:
+        universal: Universell
+        product: Produkt
+      statuses:
+        open: Åpne
+        used: Brukt
+        canceled: Avbrutt
+    grouped_organization_credit:
+      universal: Universell
+      product: Produkt
+      organization_credits_count: Antall kreditter
+    app_style:
+      logos: Logoer
+      colors: Farger
+      font: Skrifttype
+      app_logo_footer: Logo skrivebord (bunntekst)
+      app_logo: Logo skrivebord (topptekst)
+      logo_1x1: Logo mobil
+      tag_background_color: Bakgrunnsfarge for markeringer (kommer snart tagg)
+      tag_text_color: Tekstfarge for etiketter (kommer snart emneord)
+      base_text_color: Grunntekstens farge
+      text_color_on_gradient: Tekstfarge på gradient bakgrunn (hjemmeside og mål på treningssiden)
+      btn_primary_background_color: Bakgrunnsfarge for primærknapper (finn ut mer, kjøp nå)
+      btn_primary_text_color: Primærknapper tekst farge (finn ut mer, kjøp nå)
+      btn_secondary_background_color: Bakgrunnsfarge sekundære knapper (legg i handlekurv)
+      btn_secondary_text_color: Tekstfarge sekundære knapper (legg til i handlekurv)
+      btn_tertiary_background_color: Bakgrunnsfarge tertiære knapper (tilgangs handlekurv)
+      btn_tertiary_text_color: Tekstfarge sekundære knapper (tilgangs handlekurv)
+      background_gradient_start: Oppstart av gradientfarge (hjemmeside og mål på treningssiden)
+      background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
+      font_css_rule: Css regel (skriftfamilie)
+      font_href: Typo link
+    global_config:
+      root_redirect_url: URL racine de omdirigering
+      options: "Alternativer"
+      billing_details: "Fakturering detaljer"
+      support: "Brukerstøtte"
+      social_logins: "Sosiale innlogginger"
+      stripe_integration: "Stripe integrasjon"
+      payment_integration: Betaling av
+      website_tracking: "Webside sporing"
+      bank_account_details: "Informasjon om bankkonto"
+      design_settings: "Design innstillinger"
+      subscription_config: "Abonnements konfigurasjon"
+      admin_primary_color: Admin primærfarge
+      google_map_api_key: Google kart api nøkkel
+      billing_details_company_name: Navn på bedrift
+      billing_details_company_number: Firmaets nummer
+      billing_details_line_1: Adresselinje 1
+      billing_details_line_2: Adresselinje 2
+      billing_details_city: By
+      billing_details_zip_code: Postnummer
+      billing_details_country: Land
+      billing_details_email: E-post
+      billing_details_tax_number: MVA nummer
+      billing_details_invoice_prefix: Faktura prefiks
+      billing_details_send_invoice_after_checkout: Send faktura automatisk
+      billing_details_current_increment: Fakturas startnummer
+      enable_sign_ups: Vis bedriftsbanner
+      default_currency_code: Standard valuta
+      default_language_code: Langue parafykt-faut
+      present_alternate_currencies_codes: Alternative valutaer
+      present_alternate_languages_codes: Alternative språk
+      activate_authors_module: Aktiver forfattere modul
+      enable_search: Aktiver søk
+      enable_contact_page: Aktiver kontaktside
+      show_filters_on_homepage: Vis filtre på forsiden
+      support_email: Support e-post
+      support_phone_number: Støtt telefonnummer
+      email_recipient: Mottakers e-post for varsler
+      active_fundings_filter: Synlige referanser
+      active_checkout_types_filter: Synlige forretningsmodeller filtre
+      active_languages_filter: Synlige språkfiltre
+      active_skills_filter: Synlige ferdigheter filtre
+      google_tag_manager_container_id: GTM container id
+      send_customer_confirmation_email: Send e-post med kundebekreftelse
+      maintenance_message: Vedlikehold melding
+      maintenance_mode: Vedlikehold modus
+      backoffice_language: Språk i adminsidene
+      default_locale: Standard språk
+      program_index_seo_title: SEO Tittel katalogside (indeks)
+      program_index_meta_description: Metabeskrivelse katalogside (indeks)
+      program_index_og_title: OG tittel katalogside (index)
+      program_index_og_description: OG beskrivelse katalogside (indeks)
+      account_name: Konto navn
+      account_subdomain: Konto underdomene
+      account_owner: Konto eier
+      locale: Språk
+      moodle_lms_base_url: Moodle LMS base-url
+      three_sixty_learning_base_url: 360Learning LMS base-url
+      three_sixty_learning_api_key: Api nøkkel 360Learning
+      three_sixty_learning_company_id: Organisasjons Id 360Learning
+      three_sixty_learning_sso_secret: Hemmelig SSO
+      revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
+      subscription_grace_period_in_days: Abonnementstegs-periode i dager
+    invoice:
+      purchase_order_number: Innkjøpsordrenummer
+      billable_kind:
+        individual: Individuell
+        company: Bedrift
+      to_tax_number: MVA nummer
+      user: Kunde
+      pdf_record: Pdf
+      number: Nummer
+      to_city: By
+      to_country: Land
+      to_line_1: Linje 1
+      to_line_2: Linje 2
+      to_phone: Telefon
+      to_postal_code: Postnummer
+      to_company_name: Navn på bedrift
+      to_email: E-post
+      to_first_name: Fornavn
+      to_last_name: Etternavn
+      to_contact_first_name: Kontaktens fornavn
+      to_contact_last_name: Kontaktens etternavn
+      to_contact_email: Kontakt e-post
+      to_contact_phone: Kontakt telefon
+      line_items: Linje elementer
+      pdf: Pdf
+      statuses:
+        open: Åpne
+        accepted: Godtatt
+        canceled: Avbrutt
+        draft: Kladd
+        paid: Betalt
+    billing_detail:
+      next_invoice_number: Neste fakturanummer
+      invoice_prefix: Faktura navn-prefiks
+      current_increment: Fakturas startnummer
+      email: E-post
+      send_invoice_after_checkout: Send faktura automatisk
+      company_name: Navn på bedrift
+      line_1: Adresselinje 1
+      line_2: Adresselinje 2
+      city: By
+      country: Land
+      postal_code: Postnummer
+    argument:
+      description: Beskrivelse
+      icon: Ikon
+    catalog:
+      slug: URL
+      name: Identifier
+      title: Tittel
+      description: Beskrivelse
+      subtitle: Undertittel
+      products: Produkter
+      is_default: Standard
+      catalogs_products: Produkter
+    catalogs_product:
+      catalog: Katalog
+      product: Produkt
+    training_budget_transaction:
+      total_cents: Beløp (i enheter)
+      total: Beløp (i enheter)
+      organization: Organisasjon
+    ticket:
+      customer: Kunde
+      kind: Forespørsel type
+      product: Produkt
+      kinds:
+        cpf_request: CPF forespørsel
+        generic_request: Generell forespørsel
+        training_request: Opplæringsforespørsel
+      contact_kind: Kontakt type
+      contact_level: Kontaktens nivå
+      sent_at: Sendt på
+      status: 'Status:'
+      email: E-post
+      first_name: Fornavn
+      last_name: Etternavn
+      message: Melding
+      company_name: Navn på bedrift
+      phone: Telefon
+      phone_number: Telefon
+      user: Klient
+      program: Program
+      learners_count: Hvor mange ønsker du å trære?
+      themes_of_interest: Emner av interesse
+      statuses:
+        to_do: Må gjøres
+        doing: Gjør
+        done: Ferdig
+      learners_counts:
+        one: '1'
+        two_to_ten: Mellom 2 og 10
+        eleven_to_one_hundred: Mellom 11 og 100
+        more_than_one_hundred: Mer enn 100
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Gjeldende ansatt
+        job_seeker: Arbeidssøker
+        company: Bedrift
+        student: Elev
+    session:
+      fully_booked: Fullt bestilt
+      program: Program
+      hasUserLimit: Har brukergrense
+      userLimit: Brukergrense
+      start_date: Startdato
+      end_date: Sluttdato
+      argument_ids: Argumenter
+    skill:
+      slug: Identifier
+      order: Ordre
+      yunoo_name: Yunoo navn
+    frequently_asked_question:
+      yunoo_title: Spørsmål
+      content: Svar
+    yunoo/path:
+      identifer: Identifier
+      name: tittel
+      description: Beskrivelse
+      image_cover: Omslagsbilde
+      courses: Moduler
+    yunoo/course:
+      identifier: Identifier
+      yunoo_title: Tittel
+      description: Beskrivelse
+      embeddable_url: Innebygd ressurs URL
+    three_sixty_learning/course:
+      duration_in_minutes: Varighet i minutter
+      preview_video_url: Forhåndsvis video
+      description: Beskrivelse
+      yunoo_title: Tittel
+    three_sixty_learning/path_session:
+      lms_name: LMS tittel
+      end_date: Sluttdato
+      details: DeiNaturaldrende
+      lms_id: LMS Id
+    three_sixty_learning/group:
+      name: LMS tittel
+      lms_id: LMS id
+    three_sixty_learning/path:
+      lms_name: LMS tittel
+      author: Forfatter
+      steps: skritt
+    three_sixty_learning/step:
+      yunoo_title: Yunoo tittel
+      lms_id: LMS Id
+    three_sixty_learning/program:
+      group_items: Tilknyttede grupper
+      best_seller_tag: Beste selgertag
+      short_description: Kort beskrivelse (maks 120 c)
+      recommended_programs: Anbefalte programmer
+      og_title: OG title
+      og_description: OG beskrivelse
+      meta_description: Meta beskrivelse
+      languages: Språk
+      programs_skills: Ferdigheter
+      future_sessions: Fremtidige økter
+      default_lms_image: Standardbilde fra LMS
+      lms_name: LMS tittel
+      courses_programs: Kurs
+      image_cover: Bilde forsidebilde
+      upcoming_date: Kommende dato
+      argument_ids: Argumenter
+      publication_status: 'Status:'
+      author: Forfatter
+      category: Kategori
+      goals: Mål
+      yunoo_title: Yunoo tittel
+      headline: Overskrift
+      description: Beskrivelse
+      created_at: Opprettet på
+      updated_at: Oppdatert den
+      author_id: Forfatter
+      no_available_open_session: Det er ingen økt som samsvarer med den valgte modusen
+      open_for_registrations_session_presenter: Kunder vil bli lagt til følgende sesjon
+      session_subscription_modes:
+        unique: Unik
+        selectable: Velgbar
+    shop:
+      currency: Valuta
+      locale: Språk
+      current_month_revenue: Gjeldende måneders omsetning
+      total_revenue: Totalt antall inntekter
+      total_application_fee_amount: Avgift på program
+    administrator:
+      email: E-post
+      password: Passord
+      email_recipient: E-post varsling mottaker
+      password_confirmation: Bekreft passord
+      accepted_legal_notice_at: Juridisk merknad
+      first_name: Fornavn
+      last_name: Etternavn
+    user:
+      types:
+        collaborator: Samarbeider
+        administrator: Systemadministrator
+        manager: Gruppeadministratorer
+        account_owner: Konto eier
+      created_at: Krem
+      payment_transactions: Achats
+      registrations: Innskrifter
+      email: e-post
+      password: passord
+      password_confirmation: Bekreft passord
+      accepted_legal_notice_at: Juridisk merknad
+      first_name: Fornavn
+      last_name: Etternavn
+      custom_field_values: Egendefinerte felt verdier
+    payment_transaction:
+      invoice: Faktura
+      stripe_charge_ids: Stripe ladninger
+      discount_coupons: Rabatt kuponger
+      lms_learning_item_names: Tog (LMS tittel)
+      user: Klient
+      registrations: Påmeldinger
+      total_amount_with_tax: Total Pris Selges
+      total_amount_without_tax: Totalt eksl. mva
+      total_amount_tax: Mva beløp
+      total_amount_discount: Totalt Rabatt
+      created_at: Dato
+      total_with_tax: Totalt inkl. mva
+      total_without_tax: Totalt uten mva
+      total_tax: Total MVA
+      total_discount: Total rabatt
+    registration:
+      learning_item: Trening
+      user_id: Kursdeltager
+      user: Kursdeltager
+      session_id: Økt
+      created_at: Dato
+    faq_item:
+      answer: Svar
+      question: Spørsmål
+      position: Posisjon
+    course:
+      duration_in_minutes: Varighet i minutter
+      preview_video_url: Forhåndsvis video
+      description: Beskrivelse
+      yunoo_title: Tittel
+    courses_program:
+      visible: Vis
+      program_id: Program
+      course_id: Kurs
+      yunoo_title: Yunoo tittel
+      preview_video_url: Forhåndsvisning av video (URL innebygd deg)
+    testimonial:
+      ranking_percentage: Tilfredningsrate (%)
+      identifier: Identifier
+      content: Innhold
+      image: Bilde
+      learner_title: Lærerens tittel
+      name: Navn
+      learner_full_name: Fullt navn
+    category:
+      identifier: Identifier
+      slug: Identifier
+      name: Tittel
+      description: Beskrivelse
+      image: "Image (Recommended dimensions : 1185 x 396)"
+    learning_items_skill:
+      skill: Nom
+    subscription:
+      canceled_at: Avbrutt ved
+      current_period_end: Periode slutt
+      current_period_start: Start inneværende periode
+      cancel_at: Avbryt ved
+      status: 'Status:'
+      user: Kjøper
+      registrations: Påmeldinger
+      access_histories: Tilgang til historiske er
+      start_date: Startdato
+    manager:
+      email: E-post
+      access_control_list: Tillatelser
+    product:
+      general_informations: Generell informasjon
+      seo_configuration: SEO konfigurasjon
+      marketing: Markedsføring
+      learning_configuration: Konfigurasjon av læring
+      funding_configuration: Tilgjengelig midler
+      registration_configuration: Konfigurasjon av registrering
+      pricing_configuration: Konfigurasjon av prissetting
+      publication_configuration: Publisering konfigurasjon
+      stripe_integration: Stripe Integrasjon
+      invoice_request: Tillat faktura-forespørsel
+      show_price_details: Vis prisdetaljer
+      allow_online_payment: Tillat elektronisk betaling
+      allow_registration_request: Tillat registrering via skjema
+      quote_request: Tillat tilbudsforespørsel
+      redirect_to_contact_form_for_registration: Omdiriger til kontaktskjema for registrering
+      price_cents_currencies: Pris i alternativ valuta
+      price_tiers: Pris titere
+      price_tiers_attributes:
+        currency: Valuta
+        min: Minimum
+        max: Maksimum
+        price_without_tax_cents: Pris uten mva
+        price_with_tax_cents: Pris inkl. mva
+      fundings:
+        cpf: CPF
+      seo_title: SEO Title
+      og_title: OG Title
+      arguments: Selger punkter
+      meta_description: Meta beskrivelse
+      og_description: OG beskrivelse
+      frequently_asked_questions: Ofte stilte spørsmål
+      rise_up_groups: Tilknyttede LMS-grupper
+      three_sixty_learning_groups: Tilknyttede LMS-grupper
+      three_sixty_learning_sessions: Velgbare økter (hvis egendefinert modus er valgt i forrige trinn)
+      three_sixty_learning_path_sessions: Velgbar sti økter (hvis egendefinert modus er valgt i forrige trinn)
+      group_items: Tilknyttede grupper
+      yunoo_title: Yunoo tittel
+      display_image: Vis bilde
+      argument_ids: Selger punkter
+      author: Kursfasilitator
+      publication_status: Publisert om
+      categories: Kategorier
+      author_id: Forfatter
+      skills: Ferdigheter
+      image_cover: Standard bildeomslag
+      image_cover_2x1: "Bilderomslag (2x1) (Anbefalte dimensjoner: 1920 x 960)"
+      image_cover_3x1: "Bilderomslag (3x1) (Anbefalte dimensjoner: 3057 x 1019)"
+      image_cover_5x2: "Bildedekke (5x2) (Anbefalte dimensjoner: 1821 x 728)"
+      duration_in_minutes: Varighet (minutter)
+      groups: Tilknyttede grupper
+      products_sessions: Velgbare økter (hvis egendefinert modus er valgt)
+      path_sessions: Tilgjengelige sti økter (hvis egendefinert modus er valgt)
+      sessions_selection_modes:
+        not_applicable: 'Ikke relevant'
+        automatic_earliest_start_date_with_future_end_date: Automatisk valg (tidligste startdato - bestått eller fremtid - og fremtidig startdato)
+        automatic_next_earliest_future_start_date: Automatisk valg (første fremtidige startdato)
+        display_sessions_with_future_end_date: Vis økter med en fremtidig sluttdato
+        display_sessions_with_future_start_date: Vis økter med en fremtidig startdato
+        custom: Vis egendefinert økt (velg fra sesjoner-velger)
+      sessions: Tilgjengelige sesjoner for valg (som standard - dersom tomt - alle futures-økter fra programmet valgt)
+      sessions_selection_mode: Økter i visningsmodus
+      funding: Type finansiering
+      cpf_training_url: CPF opplærings url
+      stripe_product_name: Stripe produktnavn
+      stripe_product_description: Stripe produkt beskrivelse
+      short_description: Kort beskrivelse
+      goals: Læring Mål
+      languages: Tilgjengelige språk
+      testimonials: Anbefalinger
+      ranking_percentage: Tilfredningsrate (%)
+      learning_item: Relaterte Lms objekt
+      display_price_kind: Vis pris
+      display_price_kinds:
+        price_with_tax: Pris inkl. mva
+        price_without_tax: Pris uten mva
+      course_program_pdf: Opplæringsprogram (PDF)
+      prerequisites: Forutsetninger
+      main_video: Hovedvideo (youtube eller vimeo)
+      price_cents: Pris eks mva (i prosent)
+      default_price_without_tax_cents: Pris uten mva - i standard valuta
+      default_price_with_tax_cents: Pris med mva - i standard valuta
+      default_price_with_tax: Pris med mva - i standard valuta
+      default_price_without_tax: Pris fr.moms - i standardvalutaen
+      price_currency: Valuta
+      price_in_euros: Pris
+      headline: Overskrift
+      order: Ordre
+      price_recurring_interval: Fakturering intervall
+      price_recurring_intervals:
+        day: Daglig
+        week: Ukentlig
+        month: Månedlig
+        year: Årlig
+      acquisition_mode: Kasse modus
+      payment_mode: Betalings modus
+      payment_modes:
+        live: Direkte
+        test: Prøve
+      acquisition_modes:
+        no_payment: Ikke betalt
+        free: Gratis
+        payment: En gang betaling
+        subscription: Abonnement
+        training_request: Opplæringsforespørsel sendt
+        tiered: Nivåinndelt
+        tiered_with_subscription: Nivågitt med abonnement
+      publication_statuses:
+        published: Publisert
+        draft: Kladd
+        upcoming: Kommende
+    author:
+      avatar: Profilbilde
+      first_name: Fornavn
+      last_name: Etternavn
+      headline: Overskrift
+    group_item:
+      present_group_name: Gruppenavn
+      item: Element (Produkt/organisasjon...)
+  helpers:
+    label:
+      rise_up/custom_header:
+        tab: Tab name
+        embedded_url: Embedded URL
+        kind: Vennlig
+        rise_up_groups: Tilknyttede grupper
+        rise_up_id: RiseUp ID
+        full_width: Full bredde
+        hide_breadcrumb: Skjul brødsmuler
+        open_in_new_window: Åpne i nytt vindu
+      custom_field_definition:
+        name: Navn
+        description: Beskrivelse
+        field_type: Type
+        field_types:
+          text: Tekst
+          integer: Heltall
+          date: Dato
+          boolean: Boolean
+        required: Påkrevd
+      custom_field_value:
+        value: Verdi
+        entity: Enhet
+        custom_field_definition: Definisjon
+      collaborator:
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        organization: Organisasjon
+        user: Bruker
+        full_name: Fullt navn
+        avatar: Profil bilde
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: Individuell
+          company: Bedrift
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_email: E-post
+        to_phone: Telefon
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        to_company_name: Navn på bedrift
+        to_tax_number: MVA nummer
+        to_line_1: Adresselinje 1
+        to_line_2: Adresselinje 2
+        to_city: By
+        to_country: Land
+        to_postal_code: Postnummer
+      quote:
+        purchase_order_number: Innkjøpsordrenummer
+        billable_kind: Skillbar type
+        billable_kinds:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: Kunde
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        city: By
+        country: Land
+        line_1: Linje 1
+        line_2: Linje 2
+        phone: Telefon
+        postal_code: Postnummer
+        company_name: Navn på bedrift
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        phone_number: Telefonnummer
+        stripe_quote: Stripe sitat
+        invoice: Faktura
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
+      line_item:
+        product_id: Produkt
+        quantity: Mengde
+      registration_request:
+        billable_kind: Skillbar type
+        billable_kinds:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: bruker
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        city: By
+        country: Land
+        line_1: Linje 1
+        line_2: Linje 2
+        phone: Telefon
+        postal_code: Postnummer
+        company_name: Navn på bedrift
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        phone_number: Telefonnummer
+        created_at: Opprettet på
+        status: 'Status:'
+        data: Data
+        organization: Organisasjon
+        statuses:
+          pending: Ventende
+          accepted: Godtatt
+          rejected: Avvist
+      organization_form:
+        password: Passord
+        name: Navn på organisasjonen
+        learners_count: Antall kursdeltagere
+        organization_owner_last_name: Managers etternavn
+        organization_owner_first_name: Managers fornavn
+        first_name: Managers fornavn
+        last_name: Managers etternavn
+        organization_owner_email: Managers e-post
+        email: Managers e-post
+        organization: Organisasjon
+        organization_owner: Propriétaire du compte
+      organization:
+        general_informations: Generell informasjon
+        Configuration: Konfigurasjon
+        lms_configuration: LMS konfigurasjon
+        consumption: Forbruk
+        financials: Økonomi
+        stripe_configuration: Stripe konfigurasjon
+        billing_details: Fakturering detaljer
+        catalog_and_collaborators: Katalog og samarbeidspartnere
+        three_sixty_learning_groups: Tilknyttede grupper
+        rise_up_groups: Tilknyttede grupper
+        three_sixty_learning_group_items: Tilknyttede grupper
+        rise_up_group_items: Tilknyttede grupper
+        collaborators_count: Antall samarbeidspartnere
+        management_modes:
+          budget: Budsjett
+          buy: Salg
+        management_mode: Management Mode
+        valid_credits: Valid credits
+        used_credits: Brukte kreditter
+        valid_grouped_organization_credits: Valid credits (total)
+        used_grouped_organization_credits: Brukte kreditter (totalt)
+        create_collaborator_on_lms_from_import: Opprettelse av samarbeidspartner på LMS under import (eller opprettelse)
+        name: Navn på organisasjonen
+        learners_count: Antall kursdeltagere
+        last_name: Managers etternavn
+        first_name: Managers fornavn
+        email: Behandler e-post
+        allow_buy_budget: Aktiver budsjettmodus
+        enable_collaborator_upload: Aktiver opplasting av samarbeidspartnere
+        organization_owner: Organisasjonens leder
+      organization_credit:
+        swappable: Byttbar
+        organization: Organisasjon
+        Product: Produkt
+        registration: Registrering
+        quantity: Mengde
+        kind: Vennlig
+        kinds:
+          universal: Universell
+          product: Produkt
+        statuses:
+          open: Åpne
+          used: Brukt
+          canceled: Avbrutt
+      grouped_organization_credit:
+        universal: Universell
+        product: Produkt
+        organization_credits_count: Antall kreditter
+      app_style:
+        logos: Logoer
+        colors: Farger
+        font: Skrifttype
+        app_logo_footer: Logo skrivebord (bunntekst)
+        app_logo: Logo skrivebord (topptekst)
+        logo_1x1: Logo mobil
+        tag_background_color: Bakgrunnsfarge for markeringer (kommer snart tagg)
+        tag_text_color: Tekstfarge for etiketter (kommer snart emneord)
+        base_text_color: Grunntekstens farge
+        text_color_on_gradient: Tekstfarge på gradient bakgrunn (hjemmeside og mål på treningssiden)
+        btn_primary_background_color: Bakgrunnsfarge for primærknapper (finn ut mer, kjøp nå)
+        btn_primary_text_color: Primærknapper tekst farge (finn ut mer, kjøp nå)
+        btn_secondary_background_color: Bakgrunnsfarge sekundære knapper (legg i handlekurv)
+        btn_secondary_text_color: Tekstfarge sekundære knapper (legg til i handlekurv)
+        btn_tertiary_background_color: Bakgrunnsfarge tertiære knapper (tilgangs handlekurv)
+        btn_tertiary_text_color: Tekstfarge sekundære knapper (tilgangs handlekurv)
+        background_gradient_start: Oppstart av gradientfarge (hjemmeside og mål på treningssiden)
+        background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
+        font_css_rule: Css regel (skriftfamilie)
+        font_href: Typo link
+      global_config:
+        root_redirect_url: URL racine de omdirigering
+        options: Alternativer
+        billing_details: Fakturering detaljer
+        support: Brukerstøtte
+        social_logins: Sosiale innlogginger
+        stripe_integration: Stripe integrasjon
+        payment_integration: Betaling av
+        website_tracking: Webside sporing
+        bank_account_details: Informasjon om bankkonto
+        design_settings: Design innstillinger
+        subscription_config: Abonnements konfigurasjon
+        admin_primary_color: Admin primærfarge
+        google_map_api_key: Google kart api nøkkel
+        billing_details_company_name: Navn på bedrift
+        billing_details_company_number: Firmaets nummer
+        billing_details_line_1: Adresselinje 1
+        billing_details_line_2: Adresselinje 2
+        billing_details_city: By
+        billing_details_zip_code: Postnummer
+        billing_details_country: Land
+        billing_details_email: E-post
+        billing_details_tax_number: MVA nummer
+        billing_details_invoice_prefix: Faktura prefiks
+        billing_details_send_invoice_after_checkout: Send faktura automatisk
+        billing_details_current_increment: Fakturas startnummer
+        enable_sign_ups: Vis bedriftsbanner
+        default_currency_code: Standard valuta
+        default_language_code: Langue parafykt-faut
+        present_alternate_currencies_codes: Alternative valutaer
+        present_alternate_languages_codes: Alternative språk
+        activate_authors_module: Aktiver forfattere modul
+        enable_search: Aktiver søk
+        enable_contact_page: Aktiver kontaktside
+        show_filters_on_homepage: Vis filtre på forsiden
+        support_email: Support e-post
+        support_phone_number: Støtt telefonnummer
+        email_recipient: Mottakers e-post for varsler
+        active_fundings_filter: Synlige referanser
+        active_checkout_types_filter: Synlige forretningsmodeller filtre
+        active_languages_filter: Synlige språkfiltre
+        active_skills_filter: Synlige ferdigheter filtre
+        google_tag_manager_container_id: GTM container id
+        send_customer_confirmation_email: Send e-post med kundebekreftelse
+        maintenance_message: Vedlikehold melding
+        maintenance_mode: Vedlikehold modus
+        backoffice_language: Språk i adminsidene
+        default_locale: Standard språk
+        program_index_seo_title: SEO Tittel katalogside (indeks)
+        program_index_meta_description: Metabeskrivelse katalogside (indeks)
+        program_index_og_title: OG tittel katalogside (index)
+        program_index_og_description: OG beskrivelse katalogside (indeks)
+        account_name: Konto navn
+        account_subdomain: Konto underdomene
+        account_owner: Konto eier
+        locale: Språk
+        moodle_lms_base_url: Moodle LMS base-url
+        three_sixty_learning_base_url: 360Learning LMS base-url
+        three_sixty_learning_api_key: Api nøkkel 360Learning
+        three_sixty_learning_company_id: Organisasjons Id 360Learning
+        three_sixty_learning_sso_secret: Hemmelig SSO
+        revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
+        subscription_grace_period_in_days: Abonnementstegs-periode i dager
+      invoice:
+        purchase_order_number: Innkjøpsordrenummer
+        billable_kind:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: Kunde
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
+          draft: Kladd
+          paid: Betalt
+      billing_detail:
+        next_invoice_number: Neste fakturanummer
+        invoice_prefix: Faktura navn-prefiks
+        current_increment: Fakturas startnummer
+        email: E-post
+        send_invoice_after_checkout: Send faktura automatisk
+        company_name: Navn på bedrift
+        line_1: Adresselinje 1
+        line_2: Adresselinje 2
+        city: By
+        country: Land
+        postal_code: Postnummer
+      argument:
+        description: Beskrivelse
+        icon: Ikon
+      catalog:
+        slug: URL
+        name: Identifier
+        title: Tittel
+        description: Beskrivelse
+        subtitle: Undertittel
+        products: Produkter
+        is_default: Standard
+        catalogs_products: Produkter
+      catalogs_product:
+        catalog: Katalog
+        product: Produkt
+      training_budget_transaction:
+        total_cents: Beløp (i enheter)
+        total: Beløp (i enheter)
+        organization: Organisasjon
+      ticket:
+        customer: Kunde
+        kind: Forespørsel type
+        product: Produkt
+        kinds:
+          cpf_request: CPF forespørsel
+          generic_request: Generell forespørsel
+          training_request: Opplæringsforespørsel
+        contact_kind: Kontakt type
+        contact_level: Kontaktens nivå
+        sent_at: Sendt på
+        status: 'Status:'
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        message: Melding
+        company_name: Navn på bedrift
+        phone: Telefon
+        phone_number: Telefon
+        user: Klient
+        program: Program
+        learners_count: Hvor mange ønsker du å trære?
+        themes_of_interest: Emner av interesse
+        statuses:
+          to_do: Må gjøres
+          doing: Gjør
+          done: Ferdig
+        learners_counts:
+          one: 1
+          two_to_ten: Mellom 2 og 10
+          eleven_to_one_hundred: Mellom 11 og 100
+          more_than_one_hundred: Mer enn 100
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: Gjeldende ansatt
+          job_seeker: Arbeidssøker
+          company: Bedrift
+          student: Elev
+      session:
+        fully_booked: Fullt bestilt
+        program: Program
+        hasUserLimit: Har brukergrense
+        userLimit: Brukergrense
+        start_date: Startdato
+        end_date: Sluttdato
+        argument_ids: Argumenter
+      skill:
+        slug: Identifier
+        order: Ordre
+        yunoo_name: Yunoo navn
+      frequently_asked_question:
+        yunoo_title: Spørsmål
+        content: Svar
+      yunoo/path:
+        identifer: Identifier
+        name: tittel
+        description: Beskrivelse
+        image_cover: Omslagsbilde
+        courses: Moduler
+      yunoo/course:
+        identifier: Identifier
+        yunoo_title: Tittel
+        description: Beskrivelse
+        embeddable_url: Innebygd ressurs URL
+      three_sixty_learning/course:
+        duration_in_minutes: Varighet i minutter
+        preview_video_url: Forhåndsvis video
+        description: Beskrivelse
+        yunoo_title: Tittel
+      three_sixty_learning/path_session:
+        lms_name: LMS tittel
+        end_date: Sluttdato
+        details: DeiNaturaldrende
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS tittel
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS tittel
+        author: Forfatter
+        steps: skritt
+      three_sixty_learning/step:
+        yunoo_title: Yunoo tittel
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: Tilknyttede grupper
+        best_seller_tag: Beste selgertag
+        short_description: Kort beskrivelse (maks 120 c)
+        recommended_programs: Anbefalte programmer
+        og_title: OG title
+        og_description: OG beskrivelse
+        meta_description: Meta beskrivelse
+        languages: Språk
+        programs_skills: Ferdigheter
+        future_sessions: Fremtidige økter
+        default_lms_image: Standardbilde fra LMS
+        lms_name: LMS tittel
+        courses_programs: Kurs
+        image_cover: Bilde forsidebilde
+        upcoming_date: Kommende dato
+        argument_ids: Argumenter
+        publication_status: 'Status:'
+        author: Forfatter
+        category: Kategori
+        goals: Mål
+        yunoo_title: Yunoo tittel
+        headline: Overskrift
+        description: Beskrivelse
+        created_at: Opprettet på
+        updated_at: Oppdatert den
+        author_id: Forfatter
+        no_available_open_session: Det er ingen økt som samsvarer med den valgte modusen
+        open_for_registrations_session_presenter: Kunder vil bli lagt til følgende sesjon
+        session_subscription_modes:
+          unique: Unik
+          selectable: Velgbar
+      shop:
+        currency: Valuta
+        locale: Språk
+        current_month_revenue: Gjeldende måneders omsetning
+        total_revenue: Totalt antall inntekter
+        total_application_fee_amount: Avgift på program
+      administrator:
+        email: E-post
+        password: Passord
+        email_recipient: E-post varsling mottaker
+        password_confirmation: Bekreft passord
+        accepted_legal_notice_at: Juridisk merknad
+        first_name: Fornavn
+        last_name: Etternavn
+      user:
+        types:
+          collaborator: Samarbeider
+          administrator: Systemadministrator
+          manager: Gruppeadministratorer
+          account_owner: Konto eier
+        created_at: Krem
+        payment_transactions: Achats
+        registrations: Innskrifter
+        email: e-post
+        password: passord
+        password_confirmation: Bekreft passord
+        accepted_legal_notice_at: Juridisk merknad
+        first_name: Fornavn
+        last_name: Etternavn
+        custom_field_values: Egendefinerte felt verdier
+      payment_transaction:
+        invoice: Faktura
+        stripe_charge_ids: Stripe ladninger
+        discount_coupons: Rabatt kuponger
+        lms_learning_item_names: Tog (LMS tittel)
+        user: Klient
+        registrations: Påmeldinger
+        total_amount_with_tax: Total Pris Selges
+        total_amount_without_tax: Totalt eksl. mva
+        total_amount_tax: Mva beløp
+        total_amount_discount: Totalt Rabatt
+        created_at: Dato
+        total_with_tax: Totalt inkl. mva
+        total_without_tax: Totalt uten mva
+        total_tax: Total MVA
+        total_discount: Total rabatt
+      registration:
+        learning_item: Trening
+        user_id: Kursdeltager
+        user: Kursdeltager
+        session_id: Økt
+        created_at: Dato
+      faq_item:
+        answer: Svar
+        question: Spørsmål
+        position: Posisjon
+      course:
+        duration_in_minutes: Varighet i minutter
+        preview_video_url: Forhåndsvis video
+        description: Beskrivelse
+        yunoo_title: Tittel
+      courses_program:
+        visible: Vis
+        program_id: Program
+        course_id: Kurs
+        yunoo_title: Yunoo tittel
+        preview_video_url: Forhåndsvisning av video (URL innebygd deg)
+      testimonial:
+        ranking_percentage: Tilfredningsrate (%)
+        identifier: Identifier
+        content: Innhold
+        image: Bilde
+        learner_title: Lærerens tittel
+        name: Navn
+        learner_full_name: Fullt navn
+      category:
+        identifier: Identifier
+        slug: Identifier
+        name: Tittel
+        description: Beskrivelse
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+      learning_items_skill:
+        skill: Nom
+      subscription:
+        canceled_at: Avbrutt ved
+        current_period_end: Periode slutt
+        current_period_start: Start inneværende periode
+        cancel_at: Avbryt ved
+        status: 'Status:'
+        user: Kjøper
+        registrations: Påmeldinger
+        access_histories: Tilgang til historiske er
+        start_date: Startdato
+      manager:
+        email: E-post
+        access_control_list: Tillatelser
+      product:
+        general_informations: Generell informasjon
+        seo_configuration: SEO konfigurasjon
+        marketing: Markedsføring
+        learning_configuration: Konfigurasjon av læring
+        funding_configuration: Tilgjengelig midler
+        registration_configuration: Konfigurasjon av registrering
+        pricing_configuration: Konfigurasjon av prissetting
+        publication_configuration: Publisering konfigurasjon
+        stripe_integration: Stripe Integrasjon
+        invoice_request: Tillat faktura-forespørsel
+        show_price_details: Vis prisdetaljer
+        allow_online_payment: Tillat elektronisk betaling
+        allow_registration_request: Tillat registrering via skjema
+        quote_request: Tillat tilbudsforespørsel
+        redirect_to_contact_form_for_registration: Omdiriger til kontaktskjema for registrering
+        price_cents_currencies: Pris i alternativ valuta
+        price_tiers: Pris titere
+        price_tiers_attributes:
+          currency: Valuta
+          min: Minimum
+          max: Maksimum
+          price_without_tax_cents: Pris uten mva
+          price_with_tax_cents: Pris inkl. mva
+        fundings:
+          cpf: CPF
+        seo_title: SEO Title
+        og_title: OG Title
+        arguments: Selger punkter
+        meta_description: Meta beskrivelse
+        og_description: OG beskrivelse
+        frequently_asked_questions: Ofte stilte spørsmål
+        rise_up_groups: Tilknyttede LMS-grupper
+        three_sixty_learning_groups: Tilknyttede LMS-grupper
+        three_sixty_learning_sessions: Velgbare økter (hvis egendefinert modus er valgt i forrige trinn)
+        three_sixty_learning_path_sessions: Velgbar sti økter (hvis egendefinert modus er valgt i forrige trinn)
+        group_items: Tilknyttede grupper
+        yunoo_title: Yunoo tittel
+        display_image: Vis bilde
+        argument_ids: Selger punkter
+        author: Kursfasilitator
+        publication_status: Publisert om
+        categories: Kategorier
+        author_id: Forfatter
+        skills: Ferdigheter
+        image_cover: Standard bildeomslag
+        image_cover_2x1: 'Bilderomslag (2x1) (Anbefalte dimensjoner: 1920 x 960)'
+        image_cover_3x1: 'Bilderomslag (3x1) (Anbefalte dimensjoner: 3057 x 1019)'
+        image_cover_5x2: 'Bildedekke (5x2) (Anbefalte dimensjoner: 1821 x 728)'
+        duration_in_minutes: Varighet (minutter)
+        groups: Tilknyttede grupper
+        products_sessions: Velgbare økter (hvis egendefinert modus er valgt)
+        path_sessions: Tilgjengelige sti økter (hvis egendefinert modus er valgt)
+        sessions_selection_modes:
+          not_applicable: Ikke relevant
+          automatic_earliest_start_date_with_future_end_date: Automatisk valg (tidligste startdato - bestått eller fremtid - og fremtidig startdato)
+          automatic_next_earliest_future_start_date: Automatisk valg (første fremtidige startdato)
+          display_sessions_with_future_end_date: Vis økter med en fremtidig sluttdato
+          display_sessions_with_future_start_date: Vis økter med en fremtidig startdato
+          custom: Vis egendefinert økt (velg fra sesjoner-velger)
+        sessions: Tilgjengelige sesjoner for valg (som standard - dersom tomt - alle futures-økter fra programmet valgt)
+        sessions_selection_mode: Økter i visningsmodus
+        funding: Type finansiering
+        cpf_training_url: CPF opplærings url
+        stripe_product_name: Stripe produktnavn
+        stripe_product_description: Stripe produkt beskrivelse
+        short_description: Kort beskrivelse
+        goals: Læring Mål
+        languages: Tilgjengelige språk
+        testimonials: Anbefalinger
+        ranking_percentage: Tilfredningsrate (%)
+        learning_item: Relaterte Lms objekt
+        display_price_kind: Vis pris
+        display_price_kinds:
+          price_with_tax: Pris inkl. mva
+          price_without_tax: Pris uten mva
+        course_program_pdf: Opplæringsprogram (PDF)
+        prerequisites: Forutsetninger
+        main_video: Hovedvideo (youtube eller vimeo)
+        price_cents: Pris eks mva (i prosent)
+        default_price_without_tax_cents: Pris uten mva - i standard valuta
+        default_price_with_tax_cents: Pris med mva - i standard valuta
+        default_price_with_tax: Pris med mva - i standard valuta
+        default_price_without_tax: Pris fr.moms - i standardvalutaen
+        price_currency: Valuta
+        price_in_euros: Pris
+        headline: Overskrift
+        order: Ordre
+        price_recurring_interval: Fakturering intervall
+        price_recurring_intervals:
+          day: Daglig
+          week: Ukentlig
+          month: Månedlig
+          year: Årlig
+        acquisition_mode: Kasse modus
+        payment_mode: Betalings modus
+        payment_modes:
+          live: Direkte
+          test: Prøve
+        acquisition_modes:
+          no_payment: Ikke betalt
+          free: Gratis
+          payment: En gang betaling
+          subscription: Abonnement
+          training_request: Opplæringsforespørsel sendt
+          tiered: Nivåinndelt
+          tiered_with_subscription: Nivågitt med abonnement
+        publication_statuses:
+          published: Publisert
+          draft: Kladd
+          upcoming: Kommende
+      author:
+        avatar: Profilbilde
+        first_name: Fornavn
+        last_name: Etternavn
+        headline: Overskrift
+      group_item:
+        present_group_name: Gruppenavn
+        item: Element (Produkt/organisasjon...)
+  activemodel:
+    attributes:
+      rise_up/custom_header:
+        tab: Tab name
+        embedded_url: Embedded URL
+        kind: Vennlig
+        rise_up_groups: Tilknyttede grupper
+        rise_up_id: RiseUp ID
+        full_width: Full bredde
+        hide_breadcrumb: Skjul brødsmuler
+        open_in_new_window: Åpne i nytt vindu
+      custom_field_definition:
+        name: Navn
+        description: Beskrivelse
+        field_type: Type
+        field_types:
+          text: Tekst
+          integer: Heltall
+          date: Dato
+          boolean: Boolean
+        required: Påkrevd
+      custom_field_value:
+        value: Verdi
+        entity: Enhet
+        custom_field_definition: Definisjon
+      collaborator:
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        organization: Organisasjon
+        user: Bruker
+        full_name: Fullt navn
+        avatar: Profil bilde
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: Individuell
+          company: Bedrift
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_email: E-post
+        to_phone: Telefon
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        to_company_name: Navn på bedrift
+        to_tax_number: MVA nummer
+        to_line_1: Adresselinje 1
+        to_line_2: Adresselinje 2
+        to_city: By
+        to_country: Land
+        to_postal_code: Postnummer
+      quote:
+        purchase_order_number: Innkjøpsordrenummer
+        billable_kind: Skillbar type
+        billable_kinds:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: Kunde
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        city: By
+        country: Land
+        line_1: Linje 1
+        line_2: Linje 2
+        phone: Telefon
+        postal_code: Postnummer
+        company_name: Navn på bedrift
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        phone_number: Telefonnummer
+        stripe_quote: Stripe sitat
+        invoice: Faktura
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
+      line_item:
+        product_id: Produkt
+        quantity: Mengde
+      registration_request:
+        billable_kind: Skillbar type
+        billable_kinds:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: bruker
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        city: By
+        country: Land
+        line_1: Linje 1
+        line_2: Linje 2
+        phone: Telefon
+        postal_code: Postnummer
+        company_name: Navn på bedrift
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        phone_number: Telefonnummer
+        created_at: Opprettet på
+        status: 'Status:'
+        data: Data
+        organization: Organisasjon
+        statuses:
+          pending: Ventende
+          accepted: Godtatt
+          rejected: Avvist
+      organization_form:
+        password: Passord
+        name: Navn på organisasjonen
+        learners_count: Antall kursdeltagere
+        organization_owner_last_name: Managers etternavn
+        organization_owner_first_name: Managers fornavn
+        first_name: Managers fornavn
+        last_name: Managers etternavn
+        organization_owner_email: Managers e-post
+        email: Managers e-post
+        organization: Organisasjon
+        organization_owner: Propriétaire du compte
+      organization:
+        general_informations: Generell informasjon
+        Configuration: Konfigurasjon
+        lms_configuration: LMS konfigurasjon
+        consumption: Forbruk
+        financials: Økonomi
+        stripe_configuration: Stripe konfigurasjon
+        billing_details: Fakturering detaljer
+        catalog_and_collaborators: Katalog og samarbeidspartnere
+        three_sixty_learning_groups: Tilknyttede grupper
+        rise_up_groups: Tilknyttede grupper
+        three_sixty_learning_group_items: Tilknyttede grupper
+        rise_up_group_items: Tilknyttede grupper
+        collaborators_count: Antall samarbeidspartnere
+        management_modes:
+          budget: Budsjett
+          buy: Salg
+        management_mode: Management Mode
+        valid_credits: Valid credits
+        used_credits: Brukte kreditter
+        valid_grouped_organization_credits: Valid credits (total)
+        used_grouped_organization_credits: Brukte kreditter (totalt)
+        create_collaborator_on_lms_from_import: Opprettelse av samarbeidspartner på LMS under import (eller opprettelse)
+        name: Navn på organisasjonen
+        learners_count: Antall kursdeltagere
+        last_name: Managers etternavn
+        first_name: Managers fornavn
+        email: Behandler e-post
+        allow_buy_budget: Aktiver budsjettmodus
+        enable_collaborator_upload: Aktiver opplasting av samarbeidspartnere
+        organization_owner: Organisasjonens leder
+      organization_credit:
+        swappable: Byttbar
+        organization: Organisasjon
+        Product: Produkt
+        registration: Registrering
+        quantity: Mengde
+        kind: Vennlig
+        kinds:
+          universal: Universell
+          product: Produkt
+        statuses:
+          open: Åpne
+          used: Brukt
+          canceled: Avbrutt
+      grouped_organization_credit:
+        universal: Universell
+        product: Produkt
+        organization_credits_count: Antall kreditter
+      app_style:
+        logos: Logoer
+        colors: Farger
+        font: Skrifttype
+        app_logo_footer: Logo skrivebord (bunntekst)
+        app_logo: Logo skrivebord (topptekst)
+        logo_1x1: Logo mobil
+        tag_background_color: Bakgrunnsfarge for markeringer (kommer snart tagg)
+        tag_text_color: Tekstfarge for etiketter (kommer snart emneord)
+        base_text_color: Grunntekstens farge
+        text_color_on_gradient: Tekstfarge på gradient bakgrunn (hjemmeside og mål på treningssiden)
+        btn_primary_background_color: Bakgrunnsfarge for primærknapper (finn ut mer, kjøp nå)
+        btn_primary_text_color: Primærknapper tekst farge (finn ut mer, kjøp nå)
+        btn_secondary_background_color: Bakgrunnsfarge sekundære knapper (legg i handlekurv)
+        btn_secondary_text_color: Tekstfarge sekundære knapper (legg til i handlekurv)
+        btn_tertiary_background_color: Bakgrunnsfarge tertiære knapper (tilgangs handlekurv)
+        btn_tertiary_text_color: Tekstfarge sekundære knapper (tilgangs handlekurv)
+        background_gradient_start: Oppstart av gradientfarge (hjemmeside og mål på treningssiden)
+        background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
+        font_css_rule: Css regel (skriftfamilie)
+        font_href: Typo link
+      global_config:
+        root_redirect_url: URL racine de omdirigering
+        options: Alternativer
+        billing_details: Fakturering detaljer
+        support: Brukerstøtte
+        social_logins: Sosiale innlogginger
+        stripe_integration: Stripe integrasjon
+        payment_integration: Betaling av
+        website_tracking: Webside sporing
+        bank_account_details: Informasjon om bankkonto
+        design_settings: Design innstillinger
+        subscription_config: Abonnements konfigurasjon
+        admin_primary_color: Admin primærfarge
+        google_map_api_key: Google kart api nøkkel
+        billing_details_company_name: Navn på bedrift
+        billing_details_company_number: Firmaets nummer
+        billing_details_line_1: Adresselinje 1
+        billing_details_line_2: Adresselinje 2
+        billing_details_city: By
+        billing_details_zip_code: Postnummer
+        billing_details_country: Land
+        billing_details_email: E-post
+        billing_details_tax_number: MVA nummer
+        billing_details_invoice_prefix: Faktura prefiks
+        billing_details_send_invoice_after_checkout: Send faktura automatisk
+        billing_details_current_increment: Fakturas startnummer
+        enable_sign_ups: Vis bedriftsbanner
+        default_currency_code: Standard valuta
+        default_language_code: Langue parafykt-faut
+        present_alternate_currencies_codes: Alternative valutaer
+        present_alternate_languages_codes: Alternative språk
+        activate_authors_module: Aktiver forfattere modul
+        enable_search: Aktiver søk
+        enable_contact_page: Aktiver kontaktside
+        show_filters_on_homepage: Vis filtre på forsiden
+        support_email: Support e-post
+        support_phone_number: Støtt telefonnummer
+        email_recipient: Mottakers e-post for varsler
+        active_fundings_filter: Synlige referanser
+        active_checkout_types_filter: Synlige forretningsmodeller filtre
+        active_languages_filter: Synlige språkfiltre
+        active_skills_filter: Synlige ferdigheter filtre
+        google_tag_manager_container_id: GTM container id
+        send_customer_confirmation_email: Send e-post med kundebekreftelse
+        maintenance_message: Vedlikehold melding
+        maintenance_mode: Vedlikehold modus
+        backoffice_language: Språk i adminsidene
+        default_locale: Standard språk
+        program_index_seo_title: SEO Tittel katalogside (indeks)
+        program_index_meta_description: Metabeskrivelse katalogside (indeks)
+        program_index_og_title: OG tittel katalogside (index)
+        program_index_og_description: OG beskrivelse katalogside (indeks)
+        account_name: Konto navn
+        account_subdomain: Konto underdomene
+        account_owner: Konto eier
+        locale: Språk
+        moodle_lms_base_url: Moodle LMS base-url
+        three_sixty_learning_base_url: 360Learning LMS base-url
+        three_sixty_learning_api_key: Api nøkkel 360Learning
+        three_sixty_learning_company_id: Organisasjons Id 360Learning
+        three_sixty_learning_sso_secret: Hemmelig SSO
+        revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
+        subscription_grace_period_in_days: Abonnementstegs-periode i dager
+      invoice:
+        purchase_order_number: Innkjøpsordrenummer
+        billable_kind:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: Kunde
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
+          draft: Kladd
+          paid: Betalt
+      billing_detail:
+        next_invoice_number: Neste fakturanummer
+        invoice_prefix: Faktura navn-prefiks
+        current_increment: Fakturas startnummer
+        email: E-post
+        send_invoice_after_checkout: Send faktura automatisk
+        company_name: Navn på bedrift
+        line_1: Adresselinje 1
+        line_2: Adresselinje 2
+        city: By
+        country: Land
+        postal_code: Postnummer
+      argument:
+        description: Beskrivelse
+        icon: Ikon
+      catalog:
+        slug: URL
+        name: Identifier
+        title: Tittel
+        description: Beskrivelse
+        subtitle: Undertittel
+        products: Produkter
+        is_default: Standard
+        catalogs_products: Produkter
+      catalogs_product:
+        catalog: Katalog
+        product: Produkt
+      training_budget_transaction:
+        total_cents: Beløp (i enheter)
+        total: Beløp (i enheter)
+        organization: Organisasjon
+      ticket:
+        customer: Kunde
+        kind: Forespørsel type
+        product: Produkt
+        kinds:
+          cpf_request: CPF forespørsel
+          generic_request: Generell forespørsel
+          training_request: Opplæringsforespørsel
+        contact_kind: Kontakt type
+        contact_level: Kontaktens nivå
+        sent_at: Sendt på
+        status: 'Status:'
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        message: Melding
+        company_name: Navn på bedrift
+        phone: Telefon
+        phone_number: Telefon
+        user: Klient
+        program: Program
+        learners_count: Hvor mange ønsker du å trære?
+        themes_of_interest: Emner av interesse
+        statuses:
+          to_do: Må gjøres
+          doing: Gjør
+          done: Ferdig
+        learners_counts:
+          one: 1
+          two_to_ten: Mellom 2 og 10
+          eleven_to_one_hundred: Mellom 11 og 100
+          more_than_one_hundred: Mer enn 100
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: Gjeldende ansatt
+          job_seeker: Arbeidssøker
+          company: Bedrift
+          student: Elev
+      session:
+        fully_booked: Fullt bestilt
+        program: Program
+        hasUserLimit: Har brukergrense
+        userLimit: Brukergrense
+        start_date: Startdato
+        end_date: Sluttdato
+        argument_ids: Argumenter
+      skill:
+        slug: Identifier
+        order: Ordre
+        yunoo_name: Yunoo navn
+      frequently_asked_question:
+        yunoo_title: Spørsmål
+        content: Svar
+      yunoo/path:
+        identifer: Identifier
+        name: tittel
+        description: Beskrivelse
+        image_cover: Omslagsbilde
+        courses: Moduler
+      yunoo/course:
+        identifier: Identifier
+        yunoo_title: Tittel
+        description: Beskrivelse
+        embeddable_url: Innebygd ressurs URL
+      three_sixty_learning/course:
+        duration_in_minutes: Varighet i minutter
+        preview_video_url: Forhåndsvis video
+        description: Beskrivelse
+        yunoo_title: Tittel
+      three_sixty_learning/path_session:
+        lms_name: LMS tittel
+        end_date: Sluttdato
+        details: DeiNaturaldrende
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS tittel
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS tittel
+        author: Forfatter
+        steps: skritt
+      three_sixty_learning/step:
+        yunoo_title: Yunoo tittel
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: Tilknyttede grupper
+        best_seller_tag: Beste selgertag
+        short_description: Kort beskrivelse (maks 120 c)
+        recommended_programs: Anbefalte programmer
+        og_title: OG title
+        og_description: OG beskrivelse
+        meta_description: Meta beskrivelse
+        languages: Språk
+        programs_skills: Ferdigheter
+        future_sessions: Fremtidige økter
+        default_lms_image: Standardbilde fra LMS
+        lms_name: LMS tittel
+        courses_programs: Kurs
+        image_cover: Bilde forsidebilde
+        upcoming_date: Kommende dato
+        argument_ids: Argumenter
+        publication_status: 'Status:'
+        author: Forfatter
+        category: Kategori
+        goals: Mål
+        yunoo_title: Yunoo tittel
+        headline: Overskrift
+        description: Beskrivelse
+        created_at: Opprettet på
+        updated_at: Oppdatert den
+        author_id: Forfatter
+        no_available_open_session: Det er ingen økt som samsvarer med den valgte modusen
+        open_for_registrations_session_presenter: Kunder vil bli lagt til følgende sesjon
+        session_subscription_modes:
+          unique: Unik
+          selectable: Velgbar
+      shop:
+        currency: Valuta
+        locale: Språk
+        current_month_revenue: Gjeldende måneders omsetning
+        total_revenue: Totalt antall inntekter
+        total_application_fee_amount: Avgift på program
+      administrator:
+        email: E-post
+        password: Passord
+        email_recipient: E-post varsling mottaker
+        password_confirmation: Bekreft passord
+        accepted_legal_notice_at: Juridisk merknad
+        first_name: Fornavn
+        last_name: Etternavn
+      user:
+        types:
+          collaborator: Samarbeider
+          administrator: Systemadministrator
+          manager: Gruppeadministratorer
+          account_owner: Konto eier
+        created_at: Krem
+        payment_transactions: Achats
+        registrations: Innskrifter
+        email: e-post
+        password: passord
+        password_confirmation: Bekreft passord
+        accepted_legal_notice_at: Juridisk merknad
+        first_name: Fornavn
+        last_name: Etternavn
+        custom_field_values: Egendefinerte felt verdier
+      payment_transaction:
+        invoice: Faktura
+        stripe_charge_ids: Stripe ladninger
+        discount_coupons: Rabatt kuponger
+        lms_learning_item_names: Tog (LMS tittel)
+        user: Klient
+        registrations: Påmeldinger
+        total_amount_with_tax: Total Pris Selges
+        total_amount_without_tax: Totalt eksl. mva
+        total_amount_tax: Mva beløp
+        total_amount_discount: Totalt Rabatt
+        created_at: Dato
+        total_with_tax: Totalt inkl. mva
+        total_without_tax: Totalt uten mva
+        total_tax: Total MVA
+        total_discount: Total rabatt
+      registration:
+        learning_item: Trening
+        user_id: Kursdeltager
+        user: Kursdeltager
+        session_id: Økt
+        created_at: Dato
+      faq_item:
+        answer: Svar
+        question: Spørsmål
+        position: Posisjon
+      course:
+        duration_in_minutes: Varighet i minutter
+        preview_video_url: Forhåndsvis video
+        description: Beskrivelse
+        yunoo_title: Tittel
+      courses_program:
+        visible: Vis
+        program_id: Program
+        course_id: Kurs
+        yunoo_title: Yunoo tittel
+        preview_video_url: Forhåndsvisning av video (URL innebygd deg)
+      testimonial:
+        ranking_percentage: Tilfredningsrate (%)
+        identifier: Identifier
+        content: Innhold
+        image: Bilde
+        learner_title: Lærerens tittel
+        name: Navn
+        learner_full_name: Fullt navn
+      category:
+        identifier: Identifier
+        slug: Identifier
+        name: Tittel
+        description: Beskrivelse
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+      learning_items_skill:
+        skill: Nom
+      subscription:
+        canceled_at: Avbrutt ved
+        current_period_end: Periode slutt
+        current_period_start: Start inneværende periode
+        cancel_at: Avbryt ved
+        status: 'Status:'
+        user: Kjøper
+        registrations: Påmeldinger
+        access_histories: Tilgang til historiske er
+        start_date: Startdato
+      manager:
+        email: E-post
+        access_control_list: Tillatelser
+      product:
+        general_informations: Generell informasjon
+        seo_configuration: SEO konfigurasjon
+        marketing: Markedsføring
+        learning_configuration: Konfigurasjon av læring
+        funding_configuration: Tilgjengelig midler
+        registration_configuration: Konfigurasjon av registrering
+        pricing_configuration: Konfigurasjon av prissetting
+        publication_configuration: Publisering konfigurasjon
+        stripe_integration: Stripe Integrasjon
+        invoice_request: Tillat faktura-forespørsel
+        show_price_details: Vis prisdetaljer
+        allow_online_payment: Tillat elektronisk betaling
+        allow_registration_request: Tillat registrering via skjema
+        quote_request: Tillat tilbudsforespørsel
+        redirect_to_contact_form_for_registration: Omdiriger til kontaktskjema for registrering
+        price_cents_currencies: Pris i alternativ valuta
+        price_tiers: Pris titere
+        price_tiers_attributes:
+          currency: Valuta
+          min: Minimum
+          max: Maksimum
+          price_without_tax_cents: Pris uten mva
+          price_with_tax_cents: Pris inkl. mva
+        fundings:
+          cpf: CPF
+        seo_title: SEO Title
+        og_title: OG Title
+        arguments: Selger punkter
+        meta_description: Meta beskrivelse
+        og_description: OG beskrivelse
+        frequently_asked_questions: Ofte stilte spørsmål
+        rise_up_groups: Tilknyttede LMS-grupper
+        three_sixty_learning_groups: Tilknyttede LMS-grupper
+        three_sixty_learning_sessions: Velgbare økter (hvis egendefinert modus er valgt i forrige trinn)
+        three_sixty_learning_path_sessions: Velgbar sti økter (hvis egendefinert modus er valgt i forrige trinn)
+        group_items: Tilknyttede grupper
+        yunoo_title: Yunoo tittel
+        display_image: Vis bilde
+        argument_ids: Selger punkter
+        author: Kursfasilitator
+        publication_status: Publisert om
+        categories: Kategorier
+        author_id: Forfatter
+        skills: Ferdigheter
+        image_cover: Standard bildeomslag
+        image_cover_2x1: 'Bilderomslag (2x1) (Anbefalte dimensjoner: 1920 x 960)'
+        image_cover_3x1: 'Bilderomslag (3x1) (Anbefalte dimensjoner: 3057 x 1019)'
+        image_cover_5x2: 'Bildedekke (5x2) (Anbefalte dimensjoner: 1821 x 728)'
+        duration_in_minutes: Varighet (minutter)
+        groups: Tilknyttede grupper
+        products_sessions: Velgbare økter (hvis egendefinert modus er valgt)
+        path_sessions: Tilgjengelige sti økter (hvis egendefinert modus er valgt)
+        sessions_selection_modes:
+          not_applicable: Ikke relevant
+          automatic_earliest_start_date_with_future_end_date: Automatisk valg (tidligste startdato - bestått eller fremtid - og fremtidig startdato)
+          automatic_next_earliest_future_start_date: Automatisk valg (første fremtidige startdato)
+          display_sessions_with_future_end_date: Vis økter med en fremtidig sluttdato
+          display_sessions_with_future_start_date: Vis økter med en fremtidig startdato
+          custom: Vis egendefinert økt (velg fra sesjoner-velger)
+        sessions: Tilgjengelige sesjoner for valg (som standard - dersom tomt - alle futures-økter fra programmet valgt)
+        sessions_selection_mode: Økter i visningsmodus
+        funding: Type finansiering
+        cpf_training_url: CPF opplærings url
+        stripe_product_name: Stripe produktnavn
+        stripe_product_description: Stripe produkt beskrivelse
+        short_description: Kort beskrivelse
+        goals: Læring Mål
+        languages: Tilgjengelige språk
+        testimonials: Anbefalinger
+        ranking_percentage: Tilfredningsrate (%)
+        learning_item: Relaterte Lms objekt
+        display_price_kind: Vis pris
+        display_price_kinds:
+          price_with_tax: Pris inkl. mva
+          price_without_tax: Pris uten mva
+        course_program_pdf: Opplæringsprogram (PDF)
+        prerequisites: Forutsetninger
+        main_video: Hovedvideo (youtube eller vimeo)
+        price_cents: Pris eks mva (i prosent)
+        default_price_without_tax_cents: Pris uten mva - i standard valuta
+        default_price_with_tax_cents: Pris med mva - i standard valuta
+        default_price_with_tax: Pris med mva - i standard valuta
+        default_price_without_tax: Pris fr.moms - i standardvalutaen
+        price_currency: Valuta
+        price_in_euros: Pris
+        headline: Overskrift
+        order: Ordre
+        price_recurring_interval: Fakturering intervall
+        price_recurring_intervals:
+          day: Daglig
+          week: Ukentlig
+          month: Månedlig
+          year: Årlig
+        acquisition_mode: Kasse modus
+        payment_mode: Betalings modus
+        payment_modes:
+          live: Direkte
+          test: Prøve
+        acquisition_modes:
+          no_payment: Ikke betalt
+          free: Gratis
+          payment: En gang betaling
+          subscription: Abonnement
+          training_request: Opplæringsforespørsel sendt
+          tiered: Nivåinndelt
+          tiered_with_subscription: Nivågitt med abonnement
+        publication_statuses:
+          published: Publisert
+          draft: Kladd
+          upcoming: Kommende
+      author:
+        avatar: Profilbilde
+        first_name: Fornavn
+        last_name: Etternavn
+        headline: Overskrift
+      group_item:
+        present_group_name: Gruppenavn
+        item: Element (Produkt/organisasjon...)
+  activerecord:
+    errors:
+      models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Kontakttype kan ikke være tom
+            contact_level:
+              blank: Kontaktnivå kan ikke være tomt
+            first_name:
+              blank: Fornavn kan ikke være tomt
+            last_name:
+              blank: Etternavn kan ikke være tomt
+            phone_number:
+              blank: Telefonnummeret kan ikke være tomt
+            email:
+              blank: E-post kan ikke være tomt
+        file_size_to_big: Filen du prøver å laste opp er for stor. Velg en mindre (Maks 1MB)
+        programs_skill:
+          too_many_visible_skills: Du kan kun ha to synlige ferdigheter per program
+        shop:
+          prevent_update_currency_after_first_transaction: Du kan ikke endre butikkvaluta
+          single_shop_per_account: Du kan bare ha en butikk per konto
+        registration:
+          attributes:
+            user_id:
+              taken: allerede påmeldt
+        administrator:
+          already_email_recipient: Du har allerede definert en e-postmottaker
+          max_reached: Du kan ikke ha mer enn 3 admins
+          attributes:
+            email:
+              not_found: Epost ikke funnet
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: E-postadressen din er allerede bekreftet, du kan logge på.
+        customer:
+          attributes:
+            email:
+              already_confirmed: E-postadressen din er allerede bekreftet, du kan logge på.
+        user:
+          attributes:
+            email:
+              not_found: Epost ikke funnet
+    models:
+      organization_credit:
+        one: KreHOLD
+        other: Krematisme dits
+      category:
+        one: Kategori
+        other: Kategorier
+      global_config: Generell Konfigurasjon
+      custom_field_value:
+        one: Tilpasset feltverdi
+        other: Tilpasset feltverdi
+      custom_field_definition:
+        one: Tilpasset feltdefinisjon
+        other: Tilpasset feltdefinisjon
+      yunoo/custom_field_values:
+        one: Tilpasset feltverdi
+        other: Egendefinerte felt verdier
+      yunoo/custom_field_definitions:
+        one: Tilpasset feltdefinisjon
+        other: Egendefinerte feltdefinisjoner
+      catalogs_product:
+        one: Produit
+        other: Produits
+      registration_request:
+        one: Registreringsforespørsel forespørsel
+        other: Registreringsforespørsler
+      catalog:
+        one: Katalog
+        other: Kataloger
+      subscription:
+        one: Abonnement
+        other: Abonnementer
+      three_sixty_learning/session:
+        one: Økt
+        other: Økter
+      three_sixty_learning/step:
+        one: Trinn
+        other: Skritt
+      three_sixty_learning/path:
+        one: Sti
+        other: Veier
+      three_sixty_learning/path_session:
+        one: Tilgang på sti
+        other: Stier økt
+      three_sixty_learning/course:
+        one: Kurs
+        other: Kurs
+      skill:
+        one: Ferdighet
+        other: Ferdigheter
+      yunoo/path:
+        one: Sti Yunoo
+        other: Stier Dunoo
+      yunoo/course:
+        one: Module Yunoo
+        other: Moduler ennå
+      three_sixty_learning/group:
+        one: Gruppe
+        other: Grupper
+      three_sixty_learning/group_item:
+        one: Automatisering av gruppe
+        other: Automatisering av grupper
+      three_sixty_learning/program:
+        one: Program
+        other: Programmer
+      moodle/course:
+        one: Kurs
+        other: Kurs
+      moodle/tenant:
+        one: Bedrift
+        other: Bedrifter
+      rise_up/session_group:
+        one: Øk øktgruppen
+        other: Øk øktgrupper
+      rise_up/group:
+        one: Vis opp-gruppe
+        other: Vis grupper
+      rise_up/training:
+        one: Øk treningen
+        other: Øk treningen
+      rise_up/training_path:
+        one: Øk Opp Sti
+        other: Stig opp Stier
+      rise_up/session:
+        one: Øk økt
+        other: Ta opp økter
+      canvas_instructure/section:
+        one: Seksjon
+        other: Seksjoner
+      canvas_instructure/course:
+        one: Kurs
+        other: Kurs
+      courses_program:
+        one: Kurs
+        other: Kurs
+      payment_transaction:
+        one: Betaling
+        other: Betalinger
+      organization_owner:
+        one: Eier av organisasjonen
+        other: Organisasjonseiere
+      frequently_asked_question:
+        one: Ofte stilte spørsmål
+        other: Ofte stilte spørsmål
+      billing_detail:
+        one: Fakturering detaljer
+        other: Fakturering detaljer
+      shop:
+        one: Butikk
+        other: Butikker
+      collaborator:
+        one: Samarbeider
+        many: Samarbeidspartnere
+      programs_skill:
+        one: Sammensatt
+        other: Sammenstillende turer
+      manager:
+        one: Administrator
+        other: Administratorer
+      user:
+        one: Kunde
+        other: Kunder
+      app_style:
+        one: Design innstillinger
+        other: Design innstillinger
+      argument:
+        one: Selger punkt
+        other: Selger punkter
+      training_budget_transaction:
+        one: Opplærings budsjett
+        other: Opplærings budsjett
+      testimonial:
+        one: Omtale
+        other: Omtaler
+      invoice:
+        one: Faktura
+        other: Fakturaer
+      categories_products:
+        one: Kategori
+        other: Kategorier
+      categories:
+        one: Kategori
+        other: Kategorier
+      product:
+        one: Produkt
+        other: Produkter
+      author:
+        one: Kursfasilitator
+        other: Kursfasilitatorer
+      faq_item:
+        one: OSS
+        other: OSS
+      registration:
+        one: Registrering
+        other: Påmeldinger
+      ticket:
+        one: Forespørsel
+        other: Forespørsler
+      mobility_text_translation:
+        one: Oversettelse
+        other: Oversettelser
+      mobility_string_translation:
+        one: Oversettelse
+        other: Oversettelser
+      organization:
+        one: Organisasjon
+        other: Organisasjoner
+      quote:
+        one: Sitat
+        other: Tilbud
+    attributes:
+      rise_up/custom_header:
+        tab: Tab name
+        embedded_url: Embedded URL
+        kind: Vennlig
+        rise_up_groups: Tilknyttede grupper
+        rise_up_id: RiseUp ID
+        full_width: Full bredde
+        hide_breadcrumb: Skjul brødsmuler
+        open_in_new_window: Åpne i nytt vindu
+      custom_field_definition:
+        name: Navn
+        description: Beskrivelse
+        field_type: Type
+        field_types:
+          text: Tekst
+          integer: Heltall
+          date: Dato
+          boolean: Boolean
+        required: Påkrevd
+      custom_field_value:
+        value: Verdi
+        entity: Enhet
+        custom_field_definition: Definisjon
+      collaborator:
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        organization: Organisasjon
+        user: Bruker
+        full_name: Fullt navn
+        avatar: Profil bilde
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: Individuell
+          company: Bedrift
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_email: E-post
+        to_phone: Telefon
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        to_company_name: Navn på bedrift
+        to_tax_number: MVA nummer
+        to_line_1: Adresselinje 1
+        to_line_2: Adresselinje 2
+        to_city: By
+        to_country: Land
+        to_postal_code: Postnummer
+      quote:
+        purchase_order_number: Innkjøpsordrenummer
+        billable_kind: Skillbar type
+        billable_kinds:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: Kunde
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        city: By
+        country: Land
+        line_1: Linje 1
+        line_2: Linje 2
+        phone: Telefon
+        postal_code: Postnummer
+        company_name: Navn på bedrift
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        phone_number: Telefonnummer
+        stripe_quote: Stripe sitat
+        invoice: Faktura
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
+      line_item:
+        product_id: Produkt
+        quantity: Mengde
+      registration_request:
+        billable_kind: Skillbar type
+        billable_kinds:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: bruker
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        city: By
+        country: Land
+        line_1: Linje 1
+        line_2: Linje 2
+        phone: Telefon
+        postal_code: Postnummer
+        company_name: Navn på bedrift
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        phone_number: Telefonnummer
+        created_at: Opprettet på
+        status: 'Status:'
+        data: Data
+        organization: Organisasjon
+        statuses:
+          pending: Ventende
+          accepted: Godtatt
+          rejected: Avvist
+      organization_form:
+        password: Passord
+        name: Navn på organisasjonen
+        learners_count: Antall kursdeltagere
+        organization_owner_last_name: Managers etternavn
+        organization_owner_first_name: Managers fornavn
+        first_name: Managers fornavn
+        last_name: Managers etternavn
+        organization_owner_email: Managers e-post
+        email: Managers e-post
+        organization: Organisasjon
+        organization_owner: Propriétaire du compte
+      organization:
+        general_informations: Generell informasjon
+        Configuration: Konfigurasjon
+        lms_configuration: LMS konfigurasjon
+        consumption: Forbruk
+        financials: Økonomi
+        stripe_configuration: Stripe konfigurasjon
+        billing_details: Fakturering detaljer
+        catalog_and_collaborators: Katalog og samarbeidspartnere
+        three_sixty_learning_groups: Tilknyttede grupper
+        rise_up_groups: Tilknyttede grupper
+        three_sixty_learning_group_items: Tilknyttede grupper
+        rise_up_group_items: Tilknyttede grupper
+        collaborators_count: Antall samarbeidspartnere
+        management_modes:
+          budget: Budsjett
+          buy: Salg
+        management_mode: Management Mode
+        valid_credits: Valid credits
+        used_credits: Brukte kreditter
+        valid_grouped_organization_credits: Valid credits (total)
+        used_grouped_organization_credits: Brukte kreditter (totalt)
+        create_collaborator_on_lms_from_import: Opprettelse av samarbeidspartner på LMS under import (eller opprettelse)
+        name: Navn på organisasjonen
+        learners_count: Antall kursdeltagere
+        last_name: Managers etternavn
+        first_name: Managers fornavn
+        email: Behandler e-post
+        allow_buy_budget: Aktiver budsjettmodus
+        enable_collaborator_upload: Aktiver opplasting av samarbeidspartnere
+        organization_owner: Organisasjonens leder
+      organization_credit:
+        swappable: Byttbar
+        organization: Organisasjon
+        Product: Produkt
+        registration: Registrering
+        quantity: Mengde
+        kind: Vennlig
+        kinds:
+          universal: Universell
+          product: Produkt
+        statuses:
+          open: Åpne
+          used: Brukt
+          canceled: Avbrutt
+      grouped_organization_credit:
+        universal: Universell
+        product: Produkt
+        organization_credits_count: Antall kreditter
+      app_style:
+        logos: Logoer
+        colors: Farger
+        font: Skrifttype
+        app_logo_footer: Logo skrivebord (bunntekst)
+        app_logo: Logo skrivebord (topptekst)
+        logo_1x1: Logo mobil
+        tag_background_color: Bakgrunnsfarge for markeringer (kommer snart tagg)
+        tag_text_color: Tekstfarge for etiketter (kommer snart emneord)
+        base_text_color: Grunntekstens farge
+        text_color_on_gradient: Tekstfarge på gradient bakgrunn (hjemmeside og mål på treningssiden)
+        btn_primary_background_color: Bakgrunnsfarge for primærknapper (finn ut mer, kjøp nå)
+        btn_primary_text_color: Primærknapper tekst farge (finn ut mer, kjøp nå)
+        btn_secondary_background_color: Bakgrunnsfarge sekundære knapper (legg i handlekurv)
+        btn_secondary_text_color: Tekstfarge sekundære knapper (legg til i handlekurv)
+        btn_tertiary_background_color: Bakgrunnsfarge tertiære knapper (tilgangs handlekurv)
+        btn_tertiary_text_color: Tekstfarge sekundære knapper (tilgangs handlekurv)
+        background_gradient_start: Oppstart av gradientfarge (hjemmeside og mål på treningssiden)
+        background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
+        font_css_rule: Css regel (skriftfamilie)
+        font_href: Typo link
+      global_config:
+        root_redirect_url: URL racine de omdirigering
+        options: Alternativer
+        billing_details: Fakturering detaljer
+        support: Brukerstøtte
+        social_logins: Sosiale innlogginger
+        stripe_integration: Stripe integrasjon
+        payment_integration: Betaling av
+        website_tracking: Webside sporing
+        bank_account_details: Informasjon om bankkonto
+        design_settings: Design innstillinger
+        subscription_config: Abonnements konfigurasjon
+        admin_primary_color: Admin primærfarge
+        google_map_api_key: Google kart api nøkkel
+        billing_details_company_name: Navn på bedrift
+        billing_details_company_number: Firmaets nummer
+        billing_details_line_1: Adresselinje 1
+        billing_details_line_2: Adresselinje 2
+        billing_details_city: By
+        billing_details_zip_code: Postnummer
+        billing_details_country: Land
+        billing_details_email: E-post
+        billing_details_tax_number: MVA nummer
+        billing_details_invoice_prefix: Faktura prefiks
+        billing_details_send_invoice_after_checkout: Send faktura automatisk
+        billing_details_current_increment: Fakturas startnummer
+        enable_sign_ups: Vis bedriftsbanner
+        default_currency_code: Standard valuta
+        default_language_code: Langue parafykt-faut
+        present_alternate_currencies_codes: Alternative valutaer
+        present_alternate_languages_codes: Alternative språk
+        activate_authors_module: Aktiver forfattere modul
+        enable_search: Aktiver søk
+        enable_contact_page: Aktiver kontaktside
+        show_filters_on_homepage: Vis filtre på forsiden
+        support_email: Support e-post
+        support_phone_number: Støtt telefonnummer
+        email_recipient: Mottakers e-post for varsler
+        active_fundings_filter: Synlige referanser
+        active_checkout_types_filter: Synlige forretningsmodeller filtre
+        active_languages_filter: Synlige språkfiltre
+        active_skills_filter: Synlige ferdigheter filtre
+        google_tag_manager_container_id: GTM container id
+        send_customer_confirmation_email: Send e-post med kundebekreftelse
+        maintenance_message: Vedlikehold melding
+        maintenance_mode: Vedlikehold modus
+        backoffice_language: Språk i adminsidene
+        default_locale: Standard språk
+        program_index_seo_title: SEO Tittel katalogside (indeks)
+        program_index_meta_description: Metabeskrivelse katalogside (indeks)
+        program_index_og_title: OG tittel katalogside (index)
+        program_index_og_description: OG beskrivelse katalogside (indeks)
+        account_name: Konto navn
+        account_subdomain: Konto underdomene
+        account_owner: Konto eier
+        locale: Språk
+        moodle_lms_base_url: Moodle LMS base-url
+        three_sixty_learning_base_url: 360Learning LMS base-url
+        three_sixty_learning_api_key: Api nøkkel 360Learning
+        three_sixty_learning_company_id: Organisasjons Id 360Learning
+        three_sixty_learning_sso_secret: Hemmelig SSO
+        revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
+        subscription_grace_period_in_days: Abonnementstegs-periode i dager
+      invoice:
+        purchase_order_number: Innkjøpsordrenummer
+        billable_kind:
+          individual: Individuell
+          company: Bedrift
+        to_tax_number: MVA nummer
+        user: Kunde
+        pdf_record: Pdf
+        number: Nummer
+        to_city: By
+        to_country: Land
+        to_line_1: Linje 1
+        to_line_2: Linje 2
+        to_phone: Telefon
+        to_postal_code: Postnummer
+        to_company_name: Navn på bedrift
+        to_email: E-post
+        to_first_name: Fornavn
+        to_last_name: Etternavn
+        to_contact_first_name: Kontaktens fornavn
+        to_contact_last_name: Kontaktens etternavn
+        to_contact_email: Kontakt e-post
+        to_contact_phone: Kontakt telefon
+        line_items: Linje elementer
+        pdf: Pdf
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
+          draft: Kladd
+          paid: Betalt
+      billing_detail:
+        next_invoice_number: Neste fakturanummer
+        invoice_prefix: Faktura navn-prefiks
+        current_increment: Fakturas startnummer
+        email: E-post
+        send_invoice_after_checkout: Send faktura automatisk
+        company_name: Navn på bedrift
+        line_1: Adresselinje 1
+        line_2: Adresselinje 2
+        city: By
+        country: Land
+        postal_code: Postnummer
+      argument:
+        description: Beskrivelse
+        icon: Ikon
+      catalog:
+        slug: URL
+        name: Identifier
+        title: Tittel
+        description: Beskrivelse
+        subtitle: Undertittel
+        products: Produkter
+        is_default: Standard
+        catalogs_products: Produkter
+      catalogs_product:
+        catalog: Katalog
+        product: Produkt
+      training_budget_transaction:
+        total_cents: Beløp (i enheter)
+        total: Beløp (i enheter)
+        organization: Organisasjon
+      ticket:
+        customer: Kunde
+        kind: Forespørsel type
+        product: Produkt
+        kinds:
+          cpf_request: CPF forespørsel
+          generic_request: Generell forespørsel
+          training_request: Opplæringsforespørsel
+        contact_kind: Kontakt type
+        contact_level: Kontaktens nivå
+        sent_at: Sendt på
+        status: 'Status:'
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
+        message: Melding
+        company_name: Navn på bedrift
+        phone: Telefon
+        phone_number: Telefon
+        user: Klient
+        program: Program
+        learners_count: Hvor mange ønsker du å trære?
+        themes_of_interest: Emner av interesse
+        statuses:
+          to_do: Må gjøres
+          doing: Gjør
+          done: Ferdig
+        learners_counts:
+          one: 1
+          two_to_ten: Mellom 2 og 10
+          eleven_to_one_hundred: Mellom 11 og 100
+          more_than_one_hundred: Mer enn 100
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: Gjeldende ansatt
+          job_seeker: Arbeidssøker
+          company: Bedrift
+          student: Elev
+      session:
+        fully_booked: Fullt bestilt
+        program: Program
+        hasUserLimit: Har brukergrense
+        userLimit: Brukergrense
+        start_date: Startdato
+        end_date: Sluttdato
+        argument_ids: Argumenter
+      skill:
+        slug: Identifier
+        order: Ordre
+        yunoo_name: Yunoo navn
+      frequently_asked_question:
+        yunoo_title: Spørsmål
+        content: Svar
+      yunoo/path:
+        identifer: Identifier
+        name: tittel
+        description: Beskrivelse
+        image_cover: Omslagsbilde
+        courses: Moduler
+      yunoo/course:
+        identifier: Identifier
+        yunoo_title: Tittel
+        description: Beskrivelse
+        embeddable_url: Innebygd ressurs URL
+      three_sixty_learning/course:
+        duration_in_minutes: Varighet i minutter
+        preview_video_url: Forhåndsvis video
+        description: Beskrivelse
+        yunoo_title: Tittel
+      three_sixty_learning/path_session:
+        lms_name: LMS tittel
+        end_date: Sluttdato
+        details: DeiNaturaldrende
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS tittel
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS tittel
+        author: Forfatter
+        steps: skritt
+      three_sixty_learning/step:
+        yunoo_title: Yunoo tittel
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: Tilknyttede grupper
+        best_seller_tag: Beste selgertag
+        short_description: Kort beskrivelse (maks 120 c)
+        recommended_programs: Anbefalte programmer
+        og_title: OG title
+        og_description: OG beskrivelse
+        meta_description: Meta beskrivelse
+        languages: Språk
+        programs_skills: Ferdigheter
+        future_sessions: Fremtidige økter
+        default_lms_image: Standardbilde fra LMS
+        lms_name: LMS tittel
+        courses_programs: Kurs
+        image_cover: Bilde forsidebilde
+        upcoming_date: Kommende dato
+        argument_ids: Argumenter
+        publication_status: 'Status:'
+        author: Forfatter
+        category: Kategori
+        goals: Mål
+        yunoo_title: Yunoo tittel
+        headline: Overskrift
+        description: Beskrivelse
+        created_at: Opprettet på
+        updated_at: Oppdatert den
+        author_id: Forfatter
+        no_available_open_session: Det er ingen økt som samsvarer med den valgte modusen
+        open_for_registrations_session_presenter: Kunder vil bli lagt til følgende sesjon
+        session_subscription_modes:
+          unique: Unik
+          selectable: Velgbar
+      shop:
+        currency: Valuta
+        locale: Språk
+        current_month_revenue: Gjeldende måneders omsetning
+        total_revenue: Totalt antall inntekter
+        total_application_fee_amount: Avgift på program
+      administrator:
+        email: E-post
+        password: Passord
+        email_recipient: E-post varsling mottaker
+        password_confirmation: Bekreft passord
+        accepted_legal_notice_at: Juridisk merknad
+        first_name: Fornavn
+        last_name: Etternavn
+      user:
+        types:
+          collaborator: Samarbeider
+          administrator: Systemadministrator
+          manager: Gruppeadministratorer
+          account_owner: Konto eier
+        created_at: Krem
+        payment_transactions: Achats
+        registrations: Innskrifter
+        email: e-post
+        password: passord
+        password_confirmation: Bekreft passord
+        accepted_legal_notice_at: Juridisk merknad
+        first_name: Fornavn
+        last_name: Etternavn
+        custom_field_values: Egendefinerte felt verdier
+      payment_transaction:
+        invoice: Faktura
+        stripe_charge_ids: Stripe ladninger
+        discount_coupons: Rabatt kuponger
+        lms_learning_item_names: Tog (LMS tittel)
+        user: Klient
+        registrations: Påmeldinger
+        total_amount_with_tax: Total Pris Selges
+        total_amount_without_tax: Totalt eksl. mva
+        total_amount_tax: Mva beløp
+        total_amount_discount: Totalt Rabatt
+        created_at: Dato
+        total_with_tax: Totalt inkl. mva
+        total_without_tax: Totalt uten mva
+        total_tax: Total MVA
+        total_discount: Total rabatt
+      registration:
+        learning_item: Trening
+        user_id: Kursdeltager
+        user: Kursdeltager
+        session_id: Økt
+        created_at: Dato
+      faq_item:
+        answer: Svar
+        question: Spørsmål
+        position: Posisjon
+      course:
+        duration_in_minutes: Varighet i minutter
+        preview_video_url: Forhåndsvis video
+        description: Beskrivelse
+        yunoo_title: Tittel
+      courses_program:
+        visible: Vis
+        program_id: Program
+        course_id: Kurs
+        yunoo_title: Yunoo tittel
+        preview_video_url: Forhåndsvisning av video (URL innebygd deg)
+      testimonial:
+        ranking_percentage: Tilfredningsrate (%)
+        identifier: Identifier
+        content: Innhold
+        image: Bilde
+        learner_title: Lærerens tittel
+        name: Navn
+        learner_full_name: Fullt navn
+      category:
+        identifier: Identifier
+        slug: Identifier
+        name: Tittel
+        description: Beskrivelse
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+      learning_items_skill:
+        skill: Nom
+      subscription:
+        canceled_at: Avbrutt ved
+        current_period_end: Periode slutt
+        current_period_start: Start inneværende periode
+        cancel_at: Avbryt ved
+        status: 'Status:'
+        user: Kjøper
+        registrations: Påmeldinger
+        access_histories: Tilgang til historiske er
+        start_date: Startdato
+      manager:
+        email: E-post
+        access_control_list: Tillatelser
+      product:
+        general_informations: Generell informasjon
+        seo_configuration: SEO konfigurasjon
+        marketing: Markedsføring
+        learning_configuration: Konfigurasjon av læring
+        funding_configuration: Tilgjengelig midler
+        registration_configuration: Konfigurasjon av registrering
+        pricing_configuration: Konfigurasjon av prissetting
+        publication_configuration: Publisering konfigurasjon
+        stripe_integration: Stripe Integrasjon
+        invoice_request: Tillat faktura-forespørsel
+        show_price_details: Vis prisdetaljer
+        allow_online_payment: Tillat elektronisk betaling
+        allow_registration_request: Tillat registrering via skjema
+        quote_request: Tillat tilbudsforespørsel
+        redirect_to_contact_form_for_registration: Omdiriger til kontaktskjema for registrering
+        price_cents_currencies: Pris i alternativ valuta
+        price_tiers: Pris titere
+        price_tiers_attributes:
+          currency: Valuta
+          min: Minimum
+          max: Maksimum
+          price_without_tax_cents: Pris uten mva
+          price_with_tax_cents: Pris inkl. mva
+        fundings:
+          cpf: CPF
+        seo_title: SEO Title
+        og_title: OG Title
+        arguments: Selger punkter
+        meta_description: Meta beskrivelse
+        og_description: OG beskrivelse
+        frequently_asked_questions: Ofte stilte spørsmål
+        rise_up_groups: Tilknyttede LMS-grupper
+        three_sixty_learning_groups: Tilknyttede LMS-grupper
+        three_sixty_learning_sessions: Velgbare økter (hvis egendefinert modus er valgt i forrige trinn)
+        three_sixty_learning_path_sessions: Velgbar sti økter (hvis egendefinert modus er valgt i forrige trinn)
+        group_items: Tilknyttede grupper
+        yunoo_title: Yunoo tittel
+        display_image: Vis bilde
+        argument_ids: Selger punkter
+        author: Kursfasilitator
+        publication_status: Publisert om
+        categories: Kategorier
+        author_id: Forfatter
+        skills: Ferdigheter
+        image_cover: Standard bildeomslag
+        image_cover_2x1: 'Bilderomslag (2x1) (Anbefalte dimensjoner: 1920 x 960)'
+        image_cover_3x1: 'Bilderomslag (3x1) (Anbefalte dimensjoner: 3057 x 1019)'
+        image_cover_5x2: 'Bildedekke (5x2) (Anbefalte dimensjoner: 1821 x 728)'
+        duration_in_minutes: Varighet (minutter)
+        groups: Tilknyttede grupper
+        products_sessions: Velgbare økter (hvis egendefinert modus er valgt)
+        path_sessions: Tilgjengelige sti økter (hvis egendefinert modus er valgt)
+        sessions_selection_modes:
+          not_applicable: Ikke relevant
+          automatic_earliest_start_date_with_future_end_date: Automatisk valg (tidligste startdato - bestått eller fremtid - og fremtidig startdato)
+          automatic_next_earliest_future_start_date: Automatisk valg (første fremtidige startdato)
+          display_sessions_with_future_end_date: Vis økter med en fremtidig sluttdato
+          display_sessions_with_future_start_date: Vis økter med en fremtidig startdato
+          custom: Vis egendefinert økt (velg fra sesjoner-velger)
+        sessions: Tilgjengelige sesjoner for valg (som standard - dersom tomt - alle futures-økter fra programmet valgt)
+        sessions_selection_mode: Økter i visningsmodus
+        funding: Type finansiering
+        cpf_training_url: CPF opplærings url
+        stripe_product_name: Stripe produktnavn
+        stripe_product_description: Stripe produkt beskrivelse
+        short_description: Kort beskrivelse
+        goals: Læring Mål
+        languages: Tilgjengelige språk
+        testimonials: Anbefalinger
+        ranking_percentage: Tilfredningsrate (%)
+        learning_item: Relaterte Lms objekt
+        display_price_kind: Vis pris
+        display_price_kinds:
+          price_with_tax: Pris inkl. mva
+          price_without_tax: Pris uten mva
+        course_program_pdf: Opplæringsprogram (PDF)
+        prerequisites: Forutsetninger
+        main_video: Hovedvideo (youtube eller vimeo)
+        price_cents: Pris eks mva (i prosent)
+        default_price_without_tax_cents: Pris uten mva - i standard valuta
+        default_price_with_tax_cents: Pris med mva - i standard valuta
+        default_price_with_tax: Pris med mva - i standard valuta
+        default_price_without_tax: Pris fr.moms - i standardvalutaen
+        price_currency: Valuta
+        price_in_euros: Pris
+        headline: Overskrift
+        order: Ordre
+        price_recurring_interval: Fakturering intervall
+        price_recurring_intervals:
+          day: Daglig
+          week: Ukentlig
+          month: Månedlig
+          year: Årlig
+        acquisition_mode: Kasse modus
+        payment_mode: Betalings modus
+        payment_modes:
+          live: Direkte
+          test: Prøve
+        acquisition_modes:
+          no_payment: Ikke betalt
+          free: Gratis
+          payment: En gang betaling
+          subscription: Abonnement
+          training_request: Opplæringsforespørsel sendt
+          tiered: Nivåinndelt
+          tiered_with_subscription: Nivågitt med abonnement
+        publication_statuses:
+          published: Publisert
+          draft: Kladd
+          upcoming: Kommende
+      author:
+        avatar: Profilbilde
+        first_name: Fornavn
+        last_name: Etternavn
+        headline: Overskrift
+      group_item:
+        present_group_name: Gruppenavn
+        item: Element (Produkt/organisasjon...)
+  menu:
+    authors: Våre tilretteleggere
+    categories: Kategorier
+    admin:
+      organizations: Organisasjoner
+    organization_space: Dashbord
+    site_currencies: Nettsted valuta
+    site_languages: Nettsted språk
+    languages: Språk
+    submenus:
+      funding:
+        cpf: Kurs finansiert av CPF
+      checkout_mode:
+        payment: Kurs på forespørsel
+        subscription: Abonnementer tilbyr
+        free: Fri kurs
+      courses_in: Kurs i
+      browse_languages: Språk
+      browse_skills: Ferdigheter
+      title: Kategorier
+      view_more: Vis mer
+    contact_us: Kontakt
+    all_programs: Alle kurs
+    skills: Ferdigheter
+    admin_space: Innstillinger
+    trainings: Kurs
+    profile: Profil
+    logout: logg ut
+    login: Innlogging
+    sign_up_business: Registrer ditt lag
+    sign_up: Påmelde
+    mission: Vår visjon
+    contact: Kontakt
+    home: Hjem
+    pedagogical_space: Mine treninger
+    about: Om
+    help: Hjelp
+  product_card:
+    cta_text: Finn ut mer
+    duration_unit:
+      hours: timer
+      hour: time
+      minute: minutt
+      minutes: minutter
+      short_minutes: min
+  funnels:
+    errors:
+      buy_as_admin: "Admin kan ikke kjøpe kurs"
+  path:
+    programs: kurs
+  mailers:
+    account_notifications_mailer:
+      new_customer: "Ny kunde registrering:"
+      new_organization: "Registrering av ny organisasjon:"
+      new_ticket: "Ny billett:"
+    quote_mailer:
+      send_quote:
+        subject: "Ditt tilbud fra %{account_name}"
+        title: "Ditt tilbud"
+        greeting: "Hei %{customer_name},"
+        message: "Takk for at du har bedt om et tilbud. Se gjennom det og ta imot det hvis du er klar til å fortsette."
+        button_text: "Aksepter tilbud"
+    invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "Takk for betalingen din"
+        message: "Du har betalt fakturaen %{invoice_number}. Du kan nå få tilgang til treningsplassen ved å klikke på <a href='%{customer_space_url}'> her</a>"
+      invoice_paid_by_organization:
+        subject: "Takk for betalingen din"
+        message: "Du har betalt fakturaen %{invoice_number}. Du kan nå få tilgang til treningsplassen ved å klikke på <a href='%{organization_space_url}'> her</a>"
+      send_invoice_from_quote:
+        subject: "Din faktura fra %{account_name}"
+        title: "Din faktura"
+        greeting: "Hei %{customer_name},"
+        message: "Takk for at du aksepterte tilbudet. Vennligst se gjennom fakturaen og betal den hvis du er klar til å fortsette."
+        button_text: "Betal faktura"
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: Vi har trukket tilbake registreringer knyttet til ditt abonnement
+        content_html: "Du har ikke trukket tilbake registreringene knyttet til abonnementet %{subscription_name} i tide. Vi har derfor gått videre med de nødvendige tilbakekallinger for deg. Her er de registreringer som er tilbakekalt :"
+    forced_revocation_link_mailer:
+      alert:
+        subject: Fjern registreringer knyttet til ditt abonnement.
+        content_html: "Som følge av endringen av ditt abonnement %{subscription_title} (reduksjon i antall steder), må du nå tilbakekalle aktive registreringer i %{count} . Følg denne <a href=\"%{link}\">-lenken</a> for å tilbakekalle registreringene"
+    yunoo_name: Lag @Yunoo
+    products:
+      alert_products_with_archived_related_lms_objects:
+        subject: Vær oppmerksom på at du har produkter koblet til arkiverte LMS-objekter i Yunoo-butikken din.
+        content_html: Produktet <strong>%{product_slug}</strong> er koblet til et arkivert LMS-objekt. De arkiverte elementene er som følger - %{archived_items}. Registreringer av LMS vil ikke være vellykkede <a href="%{product_url}">Se produktet</a>.
+      alert_products_published_in_test_mode:
+        subject: Vær oppmerksom på at du har publisert produkter i "test" modus i Yunoo-butikken din.
+        content_html: Produktet <strong>%{product_slug}</strong> publiseres i testmodus og kan derfor ikke kjøpes ennå. Hvis dette er en feil, kan du bytte den til 'live-'-modus for å begynne å selge den. <a href='%{product_url}'>Se produktet</a>
+    link: lenke
+    team_with_name: Lag @%{account_name}.
+    team: Lag
+    hello: "Hi %{identifier},"
+    thank_you: Tusen takk
+    invoice:
+      subject: Din faktura for trening med %{account_name}
+    user_creation_failure:
+      subject: "Kontooppretting på LMS for %{customer_email} mislyktes"
+      recap:
+        content_html: "<p>En brukerkonto på LMS kunne ikke opprettes av følgende grunn: %{failure_reason}</p>"
+    registration_failure:
+      subject: "Abonnement på %{customer_email} for %{learning_item_title} mislyktes"
+      recap:
+        account_owner:
+          content_html: "<p>Et abonnement kunne ikke plasseres av følgende grunn: %{failure_reason}</p> <p>Kunde %{customer_email}, som kjøpte produkt %{product_title} kunne ikke abonnere på %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>For dine poster er dette den stripe kassens id : %{stripe_checkout_session_id}"
+    order_fulfillment:
+      new_order_fulfilled:
+        subject: "En ny ordre ble opprettet i din Yunoo opplæringsbutikk"
+        content_html: "En ny ordre er oppfylt av %{full_name} - %{email}. Finn detaljene nedenfor:"
+      confirm:
+        customer:
+          content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p> <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p> <p>Please find a recap of your order here and your invoice attached:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p> <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p> <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+    unlock_instructions:
+      unlock: 'Lås opp kontoen min'
+      locked_reason: Kontoen ble blokkert etter for mange tilkoblingsforsøk
+      click_to_unlock: Trykk for å låse opp kontoen din
+    email_changed:
+      unconfirmed_email: 'Vi kontakter deg for å informere deg om at e-posten din ble endret %{unconfirmed_email}.'
+      confirmed_email: 'Vi kontakter deg for å informere deg om at e-postadressen din ble endret: %{email}'
+    password_change:
+      confirm: Denne e-posten er å bekrefte at passordet ble endret
+    invitation_instructions:
+      organization_owner:
+        content_html: "<p>Gratulerer, du mottok en invitasjon som en teamleder</p> <p>Vær oppmerksom på at ved å logge inn som teamleder du har mulighet til:</p> <ul> <li>Tildel opplæring til gruppemedlemmene</li> </ul> <p>For å fullføre registreringen, klikk på følgende lenke:%{accept_invitation_link}.</p>"
+      confirm_yunoo_account_html: "<p>Din Yunoo-konto ble opprettet, vennligst godta denne invitasjonen %{accept_invitation_link} for å begynne å bruke Yunoo.</p>"
+      accept_invitation: Godta invitasjon
+      accept_invitation_v2: godta invitasjon
+      account_owner_demo:
+        congrats_html: |
+          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+
+          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirm Your Account</strong></p>
+                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+              </li>
+              <li>
+                  <p><strong>Create Your Personal Password</strong></p>
+                  <p>After confirming, create a secure password to protect your access.</p>
+              </li>
+          </ol>
+
+          <h3>Step 2: Watch the Introduction Video</h3>
+          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+           <h3>You are already connected to a demo stripe account</h3>
+          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+          </div>
+          <!-- Rest of the content for Step 2 -->
+
+          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+      account_owner:
+        confirm_stripe: "For å begynne å selge kurs på nett må du opprette din stripe konto ved å klikke på denne lenken "
+        congrats_html: |
+          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+
+          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <ol>
+              <li>
+                  <p><strong>Confirm Your Account</strong></p>
+                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+              </li>
+              <li>
+                  <p><strong>Create Your Personal Password</strong></p>
+                  <p>After confirming, create a secure password to protect your access.</p>
+              </li>
+          </ol>
+
+          <h3>Step 2: Watch the Introduction Video</h3>
+          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- Rest of the content for Step 2 -->
+
+          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
+          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
+          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <!-- Rest of the content for Step 3 -->
+
+          <h3>Step 4: Schedule a Personalized Demonstration</h3>
+          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <!-- Rest of the content for Step 4 -->
+
+          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+      administrator:
+        content_html: "<p>Du var invitert til å bli med i %{account_name} som en administrator.</p><p>som administrator du kan :</p><ul><li>Endre webinnhold</li><li>Importer kurs fra LMS</li><li>Handle produkter og priser</li><li>Og mye mer!</li></ul><p>For å begynne å bruke kontoen din, aksepter du denne invitasjonen %{accept_invitation_link}.</p>"
+      user:
+        content_html: <p>Du er invitert til å opprette en konto på %{account_name} for å få tilgang til kurset ditt.</p>
+    confirmation_instructions:
+      main_content_html: "<p>Du har opprettet en konto på %{account_name}.</p><p>Klikk følgende lenke for å bekrefte kontoen.</p>"
+      confirm_account: Bekreft konto
+    reset_password_instructions:
+      change_password: Endre passord
+      click_to_change_password_html: '<p>Denne e-posten ble sendt etter en forespørsel om å endre passord.</p><p>Klikk på følgende lenke for å endre passord</p>'
+      how_to_change_password_html: '<p></p>'
+  contact_form_submission:
+    success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
+    error: "Meldingen din kunne ikke bli sendt av følgende årsak: %{error_message}"
+  callback_form_submission:
+    success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
+  views:
+    learners:
+      learner:
+        organization_owner: Lag leder
+        created_on_lms: Opprettet på LMS
+    accounts:
+      new:
+        title: La oss begynne. Vi vil sette opp kontoen din i noen få trinn. Klar ?
+    free_trial_ended: "Din gratis prøveperiode er avsluttet. Vennligst <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>kontakt oss</a> for å fortsette å bruke Yunoo"
+    register:
+      title: Start din tilkoblede opplæringskatalog på under ett minutt
+      thank_you:
+        title: Takk for din registrering
+        next_steps: "Du vil om noen få minutter motta en bekreftelse på e-post. <br> <br> Hvis du ikke mottar den, vennligst sjekk søppelpostmappen. <br> <br> Hvis du har noen spørsmål, vennligst kontakt oss på følgende adresse:"
+        support: Du kan kontakte oss på contact@yunoo.io eller på <a href=%{link}> kontaktskjema </a>
+    registration_requests:
+      new:
+        title: Registreringsforespørsel (Automatic Translation)
+        description: Fyll ut skjemaet nedenfor for å be om registrering
+        get_back: Tilbake
+        company_or_individual:
+          title: "Er du en bedrift eller en enkeltperson?"
+        personal_informations:
+          title: "Personlig Informasjon"
+          description: "Vennligst fyll ut dine personopplysninger"
+        company_informations:
+          title: "format@@0 Selskapsinformasjon"
+          description: "Vennligst fyll ut firmaopplysningene dine"
+        address:
+          title: "Adresse"
+          description: "Vennligst fyll ut dine adresseopplysninger"
+        choose_items:
+          title: "Velg elementer"
+          description: "Velg elementer for forespørselen din"
+        finalize_quote:
+          title: "Fullfør forespørselen din"
+          description: "Vennligst fyll ut firmaopplysningene dine"
+        actions:
+          cancel: "Kansellere"
+          create_registration_request: "Registrering av forespørsel"
+          add_line_item: "Legg til linjeelement"
+    quotes:
+      accept_modal:
+        title: Ønsker du å legge til et innkjøpsordrenummer?
+      show:
+        accept: Godta tilbudet
+        cancel: Avbryt tilbudet
+        support_details: Hvis du har problemer med ditt tilbud, kan du kontakte oss via vår <a href=%{contact_page_path}>kontaktside</a>.
+        title:
+          draft: Vennligst vent, tilbudet ditt blir generert...
+          open: Ditt tilbud er klart!
+          accepted: Takk for at du aksepterte tilbudet
+          canceled: Tilbudet avbrutt
+        subtitle:
+          draft: ""
+          accepted: "Her er din faktura (du får også den på epost). Du må bare fortsette til betalingen for å få tilgang til treningen din."
+          open: Ditt tilbud venter på din bekreftelse. Klikk "aksepter" hvis du vil fortsette. Vi sender deg fakturaen automatisk.
+          canceled: Ditt tilbud er kansellert
+        important_informations:
+          draft: Ditt tilbud er i ferd med å fullføre. Hvis det ikke vises om noen få øyeblikk, vennligst sjekk din postkasse eller kontakt vår brukerstøtte.
+          open: Ditt tilbud venter på din bekreftelse. Klikk "aksepter" hvis du vil fortsette. Vi sender deg fakturaen automatisk.
+          canceled: Du har kansellert dette tilbudet, og det er ikke lenger gyldig
+      new:
+        get_back: Tilbake
+        title: Be om et tilbud
+        description: Fyll ut skjemaet under for å opprette et tilbud
+        company_or_individual:
+          title: "Er du en bedrift eller en enkeltperson?"
+        personal_informations:
+          title: "Personlig Informasjon"
+          description: "Vennligst fyll ut dine personopplysninger"
+        company_informations:
+          title: "format@@0 Selskapsinformasjon"
+          description: "Vennligst fyll ut firmaopplysningene dine"
+        address:
+          title: "Adresse"
+          description: "Vennligst fyll ut dine adresseopplysninger"
+        choose_items:
+          title: "Velg elementer"
+          description: "Velg produktene for ditt tilbud"
+        finalize_quote:
+          title: "Fullfør ditt tilbud"
+          description: "Vennligst fyll ut firmaopplysningene dine"
+        actions:
+          cancel: "Kansellere"
+          create_quote: "Opprett tilbud"
+          add_line_item: "Legg til linjeelement"
+      line_items:
+        add_item: Legg til element
+        partials:
+          line_item_fields:
+            remove: "Fjern linjeelement"
+    forced_revocation_links:
+      edit:
+        title: Velg %{required_revocation_count} registreringer til å tilbakekalle
+        submit: Tilbakekalle de nødvendige registreringer
+    authors:
+      show:
+        discover_trainings: Oppdag deres treninger
+    registration_details:
+      total_time: Total tid
+      no_data: Ingen data tilgjengelig
+      progress: Progresjon
+      global_time: Tid brukt
+      certifications: Sertifiseringer
+      score: Score
+      status: 'Status:'
+      completed_at: Fullført ved
+      result: Resultat
+    registration:
+      granted_on: Registrert den
+    collaborator_modal:
+      registrations: Innskrifter
+    collaborator_details:
+      registered_on: Kremia le
+      email: E-post
+    select_account:
+      select_account_type:
+        title:
+          default: For å fullføre kjøpet, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          registration_request: For å fullføre forespørselen om registrering, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          tiered_with_subscription: For å fullføre abonneringen din, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          subscription: For å fullføre abonneringen din, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          tiered: For å fullføre kjøpet, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          free: For å fullføre registreringen, vennligst <strong>Velg hvilken type konto du vil opprette</strong>
+          payment: For å fullføre kjøpet, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          invoice: For å fullføre fakturaforespørselen, vennligst <strong>Velg hvilken type konto du ønsker å opprette</strong>
+          quote: For å fullføre forespørselen om tilbud, vennligst <strong>Velg type konto du ønsker å opprette</strong>
+      individual_account:
+        title: Opprett en enkelt konto
+        description: Den enkelte kontoen lar deg se i katalogen og kjøpe opplæringskurs for å trene selv.
+      already_have_account:
+        title: Har du allerede en konto? Logg inn
+        description: ''
+      team_account:
+        title: Opprett en bedriftskonto
+        description: "<strong>Hvorfor opprette en firmakon?</strong>En forretningskonto tillater deg som gruppeleder å kjøpe flere opplæringskurs og tildele hver av dem til de ansatte det gjelder. <br> <strong>Hvordan du registrerer ditt team?</strong> Alle opplæringskurs som kjøpes er listet opp på din konto. Når du har skrevet inn dine teammedlemmers informasjon (etternavn, fornavn, E-postadresse), de vil motta en e-post slik at de kan følge opplæringskursene du har tildelt dem"
+    organization_form:
+      submit: Opprett en firmakonto
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Samarbeider
+          learning_item: Opplæring/kurs
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "En gang til er ugjenkallelige. Påse at du ikke har gjort noen feil før du tilordner din samarbeider."
+      enroll_collaborators_modal:
+        confirm: "Legg merke til at oppgaver ikke kan gjøres ugjenkallelige. Påse at du ikke har gjort noen feil før du tilordner dine samarbeidspartnere."
+    search:
+      label: Søk
+      collaborators:
+        placeholder: Søk i samarbeidspartnere
+      products:
+        placeholder: Søk etter treninger
+    collaborators:
+      show:
+        back_to_organization: Tilbake til organisasjonen
+      edit:
+        personal_informations:
+          title: Personlige Informasjon
+          description: Vær oppmerksom på at når læreren er laget på LMS, kan du ikke endre e-postadressen din. Den informasjonen som er oppdatert her vil ikke være oppdatert på LMS hvis læreren allerede er opprettet der.
+      action:
+        update: Oppdater
+        cancel: Kansellere
+    organizations:
+      sessionable_sessions_details:
+        no_available_sessions: Ingen tilgjengelige økter
+      select_quantity:
+        modal:
+          title: Velg antall elever du ønsker å trene på dette kurset
+          subtitle: Når kjøpet er gjort, vil du kunne tildele opplæringen til lærerne.
+          learner: Kursdelagere
+          total: Totalt - alle avgifter vil bli beregnet ved betaling
+          cancel: Kansellere
+      registrations:
+        registrations_for_learning_item:
+          title: Registreringer for istand %{learning_item_title}
+        registrations_for_user:
+          title: Personlige detaljer for lærer
+      collaborators:
+        action:
+          update: Oppdater
+          cancel: Kansellere
+        table:
+          header:
+            collaborator: Samarbeider
+            action: Handling
+          row:
+            edit: Rediger
+            remove_collaborator_from_organization:
+              confirm: Dette er en destruktiv handling, alle data om samarbeid vil gå tapt. Er du sikker ?
+              remove: Fjern
+            register: Påmelde
+      new:
+        title:
+          quote: For å fullføre tilbudsforespørselen, vennligst <strong>Opprett en konto</strong>
+          default: Opprett firmakonto
+          registration_request: For å fullføre forespørselen om registrering, vennligst <strong>Opprett en konto</strong>
+          tiered_with_subscription: For å fullføre abonneringen din, vennligst <strong>Opprett en konto</strong>
+          subscription: For å fullføre abonneringen din, vennligst <strong>Opprett en konto</strong>
+          free: For å fullføre registreringen, vennligst <strong>Opprett en konto</strong>
+          payment: For å fullføre kjøpet, vennligst <strong>Opprett en konto</strong>
+          tiered: For å fullføre kjøpet, vennligst <strong>Opprett en konto</strong>
+      enrollment_wizard:
+        steps:
+          select_collaborators: Velg dine samarbeidspartnere
+          select_courses: Velg kurs
+          validate_assignations: Sjekk registreringene dine
+          success: "Ferdig !"
+        success:
+          title: Gratulerer, dine invitasjoner har blitt sendt.
+          subtitle: 'Om noen få minutter får du et sammendrag av denne transaksjonen. For å se oppdateringer på dashbordet må du laste siden på nytt.'
+          reload_dashboard: Oppdater dashbord
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Du vil sende invitasjoner til følgende samarbeidspartnere
+        expected_budget_expenditure: Du vil bruke %{expected_budget_expenditure} til denne transaksjonen
+        expected_credit_expenditure: Du vil bruke %{expected_credit_expenditure} studiepoeng for %{product_title}
+        free_transaction: Denne transaksjonen er gratis
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Velg treningsøkter
+        expected_budget_expenditure: Du vil bruke %{expected_budget_expenditure} til denne transaksjonen
+        expected_credit_expenditure: Du vil bruke 1 kreditt for %{product_title}
+        expected_collaborators_enrolled: Du vil sende invitasjoner til følgende samarbeidspartnere
+        expected_expenditure:
+          product_free_of_charge: Denne transaksjonen er gratis
+      index:
+        title: Organisasjoner
+        table:
+          header:
+            collaborators_count: Antall samarbeidspartnere
+            allow_buy_budget: Kjøp budsjett
+            enable_collaborator_upload: Last opp samarbeidspartnere (csv)
+            organization: Organisasjon
+            learners_count: Antall lærere
+            organization_owner: Gruppeadministratorer
+            action: Handling
+            management_mode: Management mode
+      collaborator_list:
+        title: Ansatte som kvalifiserte til denne opplæringen
+      show:
+        learn_more: Lær mer
+        buy_credit: Kjøp
+        budget:
+          available_budget: Tilgjengelig budsjett
+          add_budget: Løs inn opplæringsbudsjett
+          modal:
+            title: Løs inn opplæringsbudsjett
+            subtitle: Skriv inn beløpet du ønsker å innløse
+        add_collaborator:
+          button: Legg til en samarbeidspartner
+        add_collaborators:
+          title: Samarbeidspartnere
+          button: Last opp listen over samarbeidspartnerne dine
+        hero_banner:
+          title: Lær hvordan du bruker admin-panelet
+          subtitle: Administrasjonspanelet lar deg tildele dine ansatte til opplæring
+          welcome: Velkommen
+          view_tutorial: Oppdag
+        upload_collaborators_list_modal:
+          title: Last opp listen over samarbeidspartnerne dine
+          subtitle: Listen må respektere CSV-formatet
+          example_file: Last ned eksempelfil
+        add_collaborator_modal:
+          title: Legg til en samarbeidspartner
+          subtitle: Vennligst fyll ut detaljer om samarbeidspartneren
+        tab:
+          collaborators:
+            title: Dine samarbeidspartnere
+            no_collaborator:
+              title: Du har ikke lagt til samarbeidspartnere enda
+              subtitle: Vennligst legg til samarbeidspartnere for å fortsette
+              add_collaborator: Legg til en samarbeidspartner
+              add_collaborators: Legg til samarbeidspartnere (csv)
+          products:
+            title: Dine treninger
+        rows:
+          sessions: Økter
+          free_of_charge: Gratis
+          always_available: Gratis tilgang
+          collaborators_enrolled: Registrerte samarbeidspartnere
+          credits_left: Kreditt tilgjengelig
+          submit: Påmelde
+    modal:
+      cancel: Kansellere
+      submit: Send
+      enroll_collaborators_wizard:
+        title: Registrer en samarbeidspartner på kurs
+        subtitle: Vennligst følg de forskjellige trinnene for å sende dine invitasjoner
+        submit: Send
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: Du har ingen ansatte kvalifisert for denne opplæringen.
+        title: Registrer dine ansatte til et kurs
+        subtitle: Vennligst følg de forskjellige trinnene for å sende dine invitasjoner
+        submit: Send
+    price_recurring_interval:
+      short:
+        day: da.
+        week: Vi.
+        month: må.
+        year: y.
+    maintenances:
+      show:
+        title: '%{account_name} er under vedlikehold!'
+        message: Beklager ulempen, men vi utfører noe vedlikehold for øyeblikket. Vi er snart online igjen!
+        team: '%{account_name} team.'
+    invoices:
+      line_items:
+        add_item: Legg til et produkt
+        partials:
+          line_item_fields:
+            remove: Fjern produkt
+      new:
+        line_items:
+          add_item: Legg til et produkt
+        title: Be om en faktura
+        description: Fyll ut skjemaet nedenfor for å opprette en faktura - du kan betale den senere online eller ved wiretransfer
+        finalize_invoice_billing_detail_form:
+          title: "Fullfør etableringen av fakturaen"
+          description: "Klikk på knappen nedenfor for å fullføre oppretting av fakturaen"
+        company_or_individual:
+          title: "Er du en bedrift eller en enkelt?"
+        personal_informations:
+          title: "Personlig Informasjon"
+          description: "Vennligst fyll ut dine personopplysninger"
+        purchase_order:
+          title: "Numéro de bon de commande"
+          description: "Veuillez renseigner votre numéro de bon de commande si vous souhaitez qu'il figure sur la facture"
+        company_informations:
+          title: "format@@0 Selskapsinformasjon"
+          description: "Vennligst fyll ut firmaopplysningene dine"
+        address:
+          title: "Adresse"
+          description: "Vennligst fyll ut dine adresseopplysninger"
+        choose_items:
+          title: "Velg elementer"
+          description: "Velg produkter for fakturaen"
+        finalize_invoice:
+          title: "Fullfør fakturaen din"
+          description: "Vennligst fyll ut firmaopplysningene dine"
+        actions:
+          create_invoice: "Opprett faktura"
+      show:
+        bic: BIC
+        iban: IBAN
+        bank_name: Bank^forbindelse
+        access_trainings: Få tilgang til treningene dine
+        download_invoice: Last ned faktura
+        pay_invoice_now: Du kan betale fakturaen din online ved å klikke på følgende knapp
+        or: ELLER
+        pay_by_wire_transfer: "du kan betale med bankoverføring til følgende bankkonto:"
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_name: Bank^forbindelse
+        support_details: Hvis du har problemer med opplæringen, kan du kontakte oss via <a href=%{contact_page_path}>kontaktside<a/>.
+        subtotal: Totalt (HT)
+        title:
+          draft: Vennligst vent, fakturaen din blir generert...
+          open: Fakturaen din er klar
+          paid: Takk for betalingen din
+          generating: Vennligst vent, fakturaen din blir generert...
+          generated: Fakturaen din er klar
+        subtitle:
+          generating: "Vennligst vent mens vi genererer din faktura."
+          generated: "Du kan laste ned fakturaen ved å klikke på knappen nedenfor. Du vil også motta den via e-post."
+      yunoo_invoice:
+        title: Din faktura
+        created_at: Opprettet den
+        tax_number: Organisasjonsnummer
+        payment_method:
+          label: Betalingsmetode
+          card: Kort
+        header:
+          item:
+            designation: Beskrivelse
+            quantity: Mengde
+            total_with_tax: Totalt (inkludert mva)
+            total_without_tax: Totalt (ekskl. MVA)
+          total_without_tax: Totalt (ekskl. MVA)
+          total_discount: Rabatt
+          total_tax: Avgifter
+          total_with_tax: Totalt (inkludert mva)
+          total_with_tax_and_discount: Totalt (inkludert mva)
+    privacy_policy: Retningslinjer for personvern
+    thank_you:
+      no_sso: Sjekk e-posten din for å få tilgang til trening på vår opplæringsplattform.
+      no_lms: Du vil bli kontaktet kort tid av et medlem av vårt team som vil gi deg tilgang til din trening
+      about_enterprise_training: Nå må du gå til forretningsplassen din for å tilordne ansatte til de forskjellige opplæringskursene du har kjøpt.
+      title: Tusen takk
+      subtitle: Betalingen var vellykket, og du vil kunne starte kurset snart!
+      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      cta: Gå inn i kurset
+      important_informations: Viktig
+      enterprise_space: Tilgang til dashbord
+      about_training:
+        access_training_button: Du har fått tilgang til treningsplassen din. Du kan få tilgang til dette direkte ved å klikke på knappen nedenfor. Du vil også motta en e-post med dine tilgangsopplysninger.
+        no_access_training_button: Din trening er tilgjengelig i ditt læresamtale. Du vil motta en epost med dine tilgangslegitimasjon.
+      support: Brukerstøtte
+      support_details: Hvis du har problemer med opplæringen, kan du kontakte oss via <a href=%{contact_page_path}>kontaktside<a/>.
+    cart:
+      show:
+        tax_info: Avgifter, hvis aktuelt, vil bli beregnet ved kassen.
+        order_summary: Bestill sammendraget
+        total: Totalt
+        title: Din handlekurv
+        checkout: Kasse
+        by_author: Av
+        remove: Fjern
+        empty_cart: Handlekurven er tom. Fortsett å finne kurven!
+        continue_sales: Fortsett å handle
+        alert:
+          added_successfully: '%{item_name} ble lagt i handlevognen'
+          removed_successfully: '%{item_name} ble fjernet fra handlevognen'
+    header:
+      search_input:
+        placeholder: Søk etter kurs
+    devise:
+      omniauth:
+        google_auth: Fortsett med Google
+        facebook_auth: Fortsett med Facebook
+      passwords:
+        new:
+          title: Glemt passord
+          change_password: Endre passord
+        edit:
+          new_password: Nytt passord
+          confirm_password: "Bekreft nytt passord"
+          change_password: "Endre passord"
+      confirmations:
+        new:
+          title: Send bekreftelsesinstruksjoner
+          cta: Send instruksjoner
+      invitations:
+        edit:
+          first_name: Fornavn
+          last_name: Etternavn
+          password: Passord
+          password_confirmation: Bekreft passord
+      registrations:
+        new:
+          account_type:
+            label: Hva slags konto vil du opprette?
+            individual_learner: Individuell konto (for du trener din)
+            team: Samlekonto (for å trene laget ditt)
+          title_checkout_started_html:
+            registration_request: For å fullføre forespørselen om registrering, vennligst <strong>Opprett en konto</strong>
+            tiered_with_subscription: For å fullføre abonneringen din, vennligst <strong>Opprett en konto</strong>
+            subscription: For å fullføre abonneringen din, vennligst <strong>Opprett en konto</strong>
+            default: For å fullføre kjøpet, vennligst <strong>Opprett en konto</strong>
+            free: For å fullføre registreringen, vennligst <strong>Opprett en konto</strong>
+            payment: For å fullføre kjøpet, vennligst <strong>Opprett en konto</strong>
+            tiered: For å fullføre kjøpet, vennligst <strong>Opprett en konto</strong>
+            invoice: For å fullføre fakturaforespørselen, vennligst <strong>Opprett en konto</strong>
+            quote: For å fullføre tilbudsforespørselen, vennligst <strong>Opprett en konto</strong>
+          title: Opprett en konto
+          first_name: Fornavn
+          last_name: Etternavn
+          email: E-post
+          password: Passord
+          password_confirmation: Bekreft passord
+          create_account: Opprett min konto
+      sessions:
+        new:
+          title: Logg inn
+          connect: Innlogging
+          remember_me: Husk meg
+          email: E-post
+          password: Passord
+      shared:
+        links:
+          already_client: Allerede en kunde ?
+          not_client_yet: Ikke kunde ennå ?
+          create_account: Opprett konto
+          forgot_password: Glemt passord
+          not_received_confirmation_email: Fikk du en e-postbekreftelse på?
+          login: Innlogging
+    sessions:
+      unlimited_seats: ubegrensede seter
+      starting_from: Starter fra
+      from: Fra
+      to: til
+    terms_and_conditions: Vilkår og betingelser
+    training_request_modal:
+      title: Send inn din opplæringsforespørsel
+      subtitle: Vi vil komme tilbake til deg så snart som mulig.
+      form:
+        info: Ved å sende inn dette skjemaet samtykker du i at opplysningene dine kan brukes av %{account_name} til å kontakte deg og tilby deg våre opplæringstilbud.<br/> <a class='font-bold' href=%{privacy_policy_url}>Lær mer om behandling av dine data og dine rettigheter.</a>
+        first_name: Fornavn
+        last_name: Navn
+        company_name: Bedrift
+        learner_count: Antall lærere å trene
+        phone_number: Telefon
+        email: E-post
+        message: Melding
+        submit: Bekreft
+    callback_modal:
+      title: Kontakt skjema
+      subtitle: Vi vil komme tilbake til deg så snart som mulig.
+      form:
+        info: Ved å sende inn dette skjemaet samtykker du i at opplysningene dine kan brukes av %{account_name} til å kontakte deg og tilby deg våre opplæringstilbud.<br/> <a class='font-bold' href=%{privacy_policy_url}>Lær mer om behandling av dine data og dine rettigheter.</a>
+        first_name: Fornavn
+        last_name: Navn
+        phone_number: Telefon
+        email: E-post
+        message: Melding
+        submit: Bekreft
+    products:
+      search_bar:
+        placeholder: Søk i trening
+      search:
+        without_query:
+          result: "%{results_count} resultat"
+          results: "%{results_count} resultater"
+        result: '%{results_count} resultat for "%{query}"'
+        results: '%{results_count} resultater for "%{query}"'
+      price:
+        with_tax: inkludert MVA
+        without_tax: ekskl. skatt
+      filters:
+        title: Filtre
+        fundings:
+          cpf: CPF
+        checkout_types:
+          payment: Kurs
+          subscription: Abonnementer
+          free: Gratis kurs
+      show:
+        registration_request: Påmelde
+        invoice_request: Be om en faktura
+        request_quote: Be om et tilbud
+        register: Påmelde
+        duration:
+          content: av innhold
+        cpf_info:
+          cta_text: Sjekk dine CPF-rettigheter
+          title: Denne treningen kan finansieres av dine CPF-rettigheter
+        cpf_modal:
+          title: Jeg informerer meg gratis og uten plikt
+          success:
+            title: Gratulerer, din forespørsel er tatt i betraktning.
+            subtitle: For å fullføre registreringen, må du gå til statens side og følge følgende steg
+            finalize_subscription_step_1:
+              title: Opprett en opplæringskonto på statens lokaler (1 minutt)
+              subtitle: Opprett din opplæringskonto eller logg inn
+            finalize_subscription_step_2:
+              title: Gå til opplæringsarket
+              subtitle: Klikk på "Opprett min registreringsfil" og fyll ut forespurt informasjon
+            finalize_subscription_step_3:
+              title: Betal resten
+              subtitle: Dersom det gjenstår en utestående saldo etter trekk av mengden av dine treningsrettigheter, du må betale den på statens side for å fullføre registreringen.
+          cpf_form:
+            contact_level:
+              prompt: Velg ditt nivå
+            contact_kind:
+              prompt: Velg
+        frequently_asked_questions: Ofte stilte spørsmål
+        testimonials: Omtaler
+        download_course_program_pdf: Last ned opplæringsprogrammet
+        select_quantity:
+          label: Velg hvor mange ansatte du ønsker å trene
+        buy_for_collaborators: Trene dine ansatte
+        train_collaborators: Trene dine ansatte
+        program_duration:
+          hours: '%{hours} t.'
+          minutes: '%{minutes} minutter'
+        indicative_price: Pris kan variere avhengig av økt
+        select_session:
+          no_available_sessions: Ingen økter tilgjengelig for øyeblikket
+          subtitle: Velg en økt
+          label: Velg en økt
+          price: Pris
+          advantages: Tilbud
+          add_to_cart: Legg i handlevogn
+          buy_now_cta: Kjøp nå
+        buy_now_cta: Kjøp nå
+        subscribe_cta: Abonner
+        free_subscribe_cta: melde seg på
+        price_free: Gratis
+        recommendation: Et annet kurs som du kanskje er interessant
+        recommendations: Andre kurs som du kanskje er interessant
+        access_course:
+          cta_text: Gå inn i kurset
+          confirm_redirection: Du er i ferd med å bli omdirigert til vår elitim plattform.
+          wait: Vennligst vent... registreringen din blir behandlet. Hvis tilgangsknappen ikke vises. Vennligst sjekk din postkasse for å få tilgang til treningsplassen.
+        session_selectable_cta: PICK EN SESSION
+        callback_cta: Be om informasjon
+        description: I sammendrag
+        prerequisites: Forutsetninger
+        goals: Mål
+        view_more_course_modules: Vis mer
+        view_less_course_modules: Vis mindre
+        course_modules: Kurs moduler
+        trainer: Kurspilot
+      index:
+        featured_funding:
+          cpf: Kurs finansiert av CPF
+        featured_checkout_mode:
+          payment: Kurs på forespørsel
+          subscription: Abonnementer tilbyr
+          free: Fri kurs
+        filter_by_funding: Filtrer etter finansieringstype
+        filter_by_acquisition_mode: Filtrer etter tilbud
+        filter_by_language: Filtrer etter språk
+        filter_by_skill: Filtrer etter ferdighet
+        filter_by_category: Filtrer etter kategori
+        featured_category: '%{category} kurs'
+        featured_language: 'Kurs i'
+        admin:
+          no_programs:
+            subtitle: Vennligst naviger til din
+            title: Du har ikke publisert et kurs ennå
+            message: Du vil kunne tilpasse designet på nettstedet ditt og importere alle kursene dine fra 360Learning.
+        customer:
+          no_programs:
+            subtitle: Vi har ingen emner tilgjengelig ennå
+            message: Kom snart tilbake for å oppdage våre kurser...
+    programs:
+      date:
+        starting_from: Starter den
+      price:
+        starting_from: Fra
+      next_session_tag: 'Neste økt : '
+      upcoming_tag: Kommer snart
+      index:
+        featured_category: '%{category} kurs'
+        featured_language: 'Kurs i'
+        admin:
+          no_programs:
+            subtitle: Vennligst naviger til din
+            title: Du har ikke publisert et kurs ennå
+            message: Du vil kunne tilpasse designet på nettstedet ditt og importere alle kursene dine fra 360Learning.
+        customer:
+          no_programs:
+            subtitle: Vi har ingen emner tilgjengelig ennå
+            message: Kom snart tilbake for å oppdage våre kurser...
+      show:
+        program_duration:
+          hours: '%{hours} t.'
+          minutes: '%{minutes} minutter'
+        indicative_price: Pris kan variere avhengig av økt
+        select_session:
+          label: Velg en økt
+          price: Pris
+          advantages: Tilbud
+          add_to_cart: Legg i handlevogn
+          buy_now_cta: Kjøp nå
+        buy_now_cta: Kjøp nå
+        recommendation: Et annet kurs som du kanskje er interessant
+        recommendations: Andre kurs som du kanskje er interessant
+        access_course: Gå inn i kurset
+        session_selectable_cta: PICK EN SESSION
+        callback_cta: Be om informasjon
+        description: Med noen ord
+        goals: Mål
+        course_modules: Kurs moduler
+        trainer: Kurspilot
+    users:
+      update:
+        success: Personlig utseende ble oppdatert
+      edit:
+        title: Personlige opplysninger
+        form:
+          info: Ved å sende inn dette skjemaet samtykker du i at opplysningene dine kan brukes av %{account_name} til å kontakte deg og tilby deg våre opplæringstilbud.<br/> <a class='font-bold' href=%{privacy_policy_url}>Lær mer om behandling av dine data og dine rettigheter.</a>
+          first_name: Fornavn
+          last_name: Navn
+          phone_number: Telefon
+          email: E-post
+          message: Melding
+          submit: Lagre
+      show:
+        registration_request: Registreringsforespørsler
+        organization: Organisasjon
+        quotes: "Tilbud"
+        pdf_link: "PDF lenke"
+        status: "Status:"
+        creation_date: "Opprettet dato"
+        actions: "Handlinger"
+        view_pdf: "Vis PDF"
+        no_pdf_attached: "Ingen PDF lagt ved"
+        accept: "Godta"
+        cancel: "Kansellere"
+        pay_invoice: "Betal faktura pålogget"
+        see_invoice: "Se faktura"
+        are_you_sure: "Er du sikker?"
+        handle_subscriptions: '-> Behandle abonnementene og relaterte fakturaer'
+        subscriptions: Dine abonnementer
+        edit: Rediger
+        no_registrations: Du har ikke kjøpt noen kurs.
+        cta_text: 'Tilgang'
+        heading: Min profil
+        courses: Dine fag
+        download: Nedlasting
+        full_name: Fullt navn
+        email: E-post
+        subtitle: Personopplysninger, fakturaer og kurs
+        invoices: Fakturaer
+        download_invoice: Faktura N* %{invoice_number} sendt ut på %{invoice_date}
+        access_catalog: Tilgang til kurskatalogen
+        no_invoices: Du har ingen fakturaer.
+        stripe_invoicing:
+          access: Tilgang til fakturaene dine
+    contact:
+      submit: Send
+      optional: Valgfritt
+      max_chars: Maks %{max} tegn
+  admin:
+    organizations:
+      buttons:
+        add_organization_owner: Legg til organisasjonseier
+        remove_organization_owner: Fjern organisasjonseier
+      remove_organization_owner:
+        success: Le responsable a bien été supprimé
+    page_builder: CMS
+    activate_stripe: Aktiver Stripe
+    translatable_attributes:
+      title: Oversettbare attributter
+      description: Dette er attributter som kan oversettes i språkene som er definert for denne kontoen.
+    draft: Kladd
+    published_in: Publisert om
+    products:
+      price_cents_currencies:
+        currency: Valuta
+        price_without_tax: Pris uten mva
+        price_with_tax: Pris inkl. mva
+      new:
+        prefill_inputs: Vil du forhåndsutfylle skjemaet (tittel, beskrivelse, ferdigheter, forfatter, kategorier) med dataene fra LMS ?
+    payment_transactions:
+      regenerate_invoice:
+        cta: Regenerer faktura
+        success: Fakturaen regenereres, kom tilbake om noen sekunder for å laste den ned igjen
+    actions:
+      new_organization_credit: Lag kreditt
+      administer: Administer
+    select_version_language: Velg versjonsspråk
+    translatable_field: Oversettbart felt
+    logout: Logg
+    import_cta: Importer %{lms_name}
+    boolean:
+      false: "Usant"
+      true: "Sant"
+    administrators:
+      errors:
+        invalid_email: Dette er ikke en gyldig e-postadresse
+    users:
+      errors:
+        invalid_email: Dette er ikke en gyldig e-postadresse
+    organizations_owners:
+      errors:
+        invalid_email: Merci d'indiquer un email valide
+        organization_owner_already_exists: Un compte existe déjà avec cet email
+    mobility_translations:
+      title_form: Oversettelse for
+      title_form_in: i
+      new: Lag denne oversettelsen
+      edit: Rediger denne oversettelsen
+    programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo lar deg konfigurere annen registreringsmodus
+          unique: '<strong>Unik </strong> : Du har bare en lang sesjon til programmet. Brukeren blir automatisk lagt til i økten med <strong>den tidligste - tidligere eller fremtidige - startdato</strong> og som har en <strong>fremtidig sluttdato</strong>.'
+          selectable: '<strong>Velgtabell </strong> : Brukeren kan velge hvilke økter som fungerer best for ham. Økten tilgjengelig for brukere vil nødvendigvis ha en <strong>fremtidig sluttdato</strong>'
+      image_cover_purge:
+        success: Bilde forsidebilde ble slettet
+      import:
+        errors:
+          no_creds: Vennligst fyll inn påloggingsinformasjonen for LMS api i fanen "Global konfigurasjon av"
+        wait: Vennligst oppdater siden for øyeblikket fra LMS om noen få sekunder
+  ctas:
+    cart:
+      add: Legg i handlevogn
+      remove: Fjern fra handlevogn
+      access: Gå til handlekurv
+  cookie_banner:
+    accept: Godta alle
+    choose: Velg
+    no_thanks: Avslå alle
+    accept_general: Denne siden bruker informasjonskapsler, som du kan godta ved å klikke på denne knappen
+    authorizing: Du kan velge hva du godkjenner
+    required: Bare nødvendige informasjonskapsler
+    performance: Ytelsesrelaterte informasjonskapsler
+    features: Funksjons kaker
+    personnalization: Personnalisation cookies
+    advertising: Informasjonskapsler for reklame
+    save: Lagre
