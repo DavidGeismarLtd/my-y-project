@@ -15,31 +15,14 @@ It displays a header, and renders the `_form` partial to do the heavy lifting.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
 %>
 
-<% locale = :en %>
-<% exists_in_locale = I18n.exists?(page.page_title, locale: locale) %>
+<% content_for(:title) { page.page_title } %>
 
 <header class="main-content__header">
   <h1 class="main-content__page-title">
-    <% if exists_in_locale %>
-      <%= t(page.page_title) %>
-    <% else %>
-      <%= page.page_title %>
-    <% end %>
+    <%= page.page_title %>
   </h1>
-
-  <%= content_for(:header_middle) %>
-
-  <%= content_for(:header_last) %>
 </header>
 
-<%= content_for(:before_main) %>
-
-<% if content_for?(:main) %>
-  <%= content_for(:main) %>
-<% else %>
-  <section class="main-content__body">
-    <%= render "form", page: page %>
-  </section>
-<% end %>
-
-<%= content_for(:after_main) %>
+<section class="main-content__body">
+  <%= render "form", page: page %>
+</section>

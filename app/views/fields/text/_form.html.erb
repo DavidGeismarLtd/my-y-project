@@ -18,7 +18,5 @@ This partial renders a textarea element for a text attribute.
   <%= f.label field.attribute %>
 </div>
 <div class="field-unit__field">
-  <% placeholder_exists_in_locale = I18n.exists?("admin.placeholders.#{field.attribute}", locale: :en) %>
-  <% placeholder_key = placeholder_exists_in_locale ? "admin.placeholders.#{field.attribute}" : "common.#{field.resource.class.name.underscore}.#{field.attribute}" %>
-  <%= f.text_area field.attribute, placeholder: I18n.t(placeholder_key, default: I18n.t(placeholder_key, locale: :en)) %>
+  <%= f.text_area field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: strip_tags(t("common.#{field.resource.class.name.underscore}.#{field.attribute}"))) %>
 </div>

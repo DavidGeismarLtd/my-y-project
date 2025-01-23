@@ -15,45 +15,20 @@ to do the heavy lifting.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
 %>
 
-<% content_for(:title) do %>
-  <%= t(
-    "administrate.actions.new_resource",
-    name: display_resource_name(page.resource_name).titleize
-  ) %>
-<% end %>
-
-<% locale = :en %>
-<% exists_in_locale = I18n.exists?(display_resource_name(page.resource_name).titleize, locale: locale) %>
+<% content_for(:title) { display_resource_name(page.resource_name).titleize } %>
 
 <header class="main-content__header">
   <h1 class="main-content__page-title">
-    <% if exists_in_locale %>
-      <%= t(display_resource_name(page.resource_name).titleize) %>
-    <% else %>
-      <%= display_resource_name(page.resource_name).titleize %>
-    <% end %>
+    <%= display_resource_name(page.resource_name).titleize %>
   </h1>
-
-  <%= content_for(:header_middle) %>
-
   <div>
     <%= link_to :back, class: "button icon-left secondary" do %>
       <i class="fa-solid fa-arrow-left"></i>
       <%= t("administrate.actions.back") %>
     <% end %>
   </div>
-
-  <%= content_for(:header_last) %>
 </header>
 
-<%= content_for(:before_main) %>
-
-<% if content_for?(:main) %>
-  <%= content_for(:main) %>
-<% else %>
-  <section class="main-content__body">
-    <%= render "form", page: page %>
-  </section>
-<% end %>
-
-<%= content_for(:after_main) %>
+<section class="main-content__body">
+  <%= render "form", page: page %>
+</section>
