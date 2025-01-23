@@ -20,7 +20,7 @@ By default, the input is a text field.
 </div>
 <div class="field-unit__field" data-controller="text-input">
   <div class="input">
-    <%= f.text_field field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: strip_tags(t("common.#{field.resource.class.name.underscore}.#{field.attribute}"))), data: {
+    <%= f.text_field field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: t("common.#{field.resource.class.name.underscore}.#{field.attribute}")), data: {
       text_input_target: "input"
     } %>
     <div class="clear icon" data-text-input-target="clear" data-action="click->text-input#clear">

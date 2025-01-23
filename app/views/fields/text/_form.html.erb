@@ -18,5 +18,5 @@ This partial renders a textarea element for a text attribute.
   <%= f.label field.attribute %>
 </div>
 <div class="field-unit__field">
-  <%= f.text_area field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: strip_tags(t("common.#{field.resource.class.name.underscore}.#{field.attribute}"))) %>
+  <%= f.text_area field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: t("common.#{field.resource.class.name.underscore}.#{field.attribute}")) %>
 </div>
