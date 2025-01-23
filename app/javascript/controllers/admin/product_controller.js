@@ -114,14 +114,14 @@ export default class extends Controller {
   }
 
   async handlePrefillInputs(){
-    // full modal box "do you want to prefill inputs?" if true, then prefill
-    var userResponse = await fullModalBox({
+    // user action modal "do you want to prefill inputs?" if true, then prefill
+    var userActionResponse = await userActionModal({
       title: this.translationsValue['new']['prefill_inputs_title'] ?? "Prefill with existing data",
       description: this.translationsValue['new']['prefill_inputs'] ?? "Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?",
       cancel: this.translationsValue['new']['cancel'] ?? "Cancel",
       validate: this.translationsValue['new']['validate'] ?? "Validate"
     })
-    if (userResponse) {
+    if (userActionResponse) {
       // get the learning item value
       let learningItemValue = this.learningItemSelector.value
       if (learningItemValue == "") {

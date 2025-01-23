@@ -6,10 +6,8 @@
 </div>
 <div class="field-unit__field">
   <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
-    <% placeholder_exists_in_locale = I18n.exists?("admin.placeholders.#{field.attribute}", locale: :en) %>
-    <% placeholder_key = placeholder_exists_in_locale ? "admin.placeholders.#{field.attribute}" : "common.#{field.resource.class.name.underscore}.#{field.attribute}" %>
     <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>">
-      <%= f.text_area "#{field.attribute}_#{lang_code}".downcase.underscore, placeholder: I18n.t(placeholder_key, default: I18n.t(placeholder_key, locale: :en)) %>
+      <%= f.text_area "#{field.attribute}_#{lang_code}".downcase.underscore, placeholder: t("admin.placeholders.#{field.attribute}", default: t("common.#{field.resource.class.name.underscore}.#{field.attribute}")) %>
     </div>
   <% end %>
 </div>

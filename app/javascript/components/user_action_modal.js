@@ -1,7 +1,7 @@
-const fullModalBox = ({title, description, cancel, validate}) => {
+const userActionModal = ({title, description, cancel, validate}) => {
     return new Promise((resolve) => {
         const modal = document.createElement('div')
-        modal.className = 'full-modal-box'
+        modal.className = 'user-action-modal'
         const modalHeader = document.createElement('div')
         modalHeader.className = 'header'
         const modalContent = document.createElement('div')
@@ -32,7 +32,7 @@ const fullModalBox = ({title, description, cancel, validate}) => {
         modal.appendChild(modalContent)
         modal.appendChild(modalFooter)
 
-        modal.classList.add('enter-full-modal-box')
+        modal.classList.add('enter-user-action-modal')
         document.body.appendChild(modal)
 
         const closeModal = () => {
@@ -59,4 +59,4 @@ const fullModalBox = ({title, description, cancel, validate}) => {
     })
 }
 
-window.fullModalBox = fullModalBox
+window.userActionModal = userActionModal

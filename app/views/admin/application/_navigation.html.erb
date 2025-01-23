@@ -188,9 +188,9 @@ as defined by the routes in the `admin/` namespace
       <span class="user-name" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
       <span class="user-email" title="<%= current_user.email %>"><%= current_user.email %></span>
     </div>
-    <div class="user-settings" data-modal-box-trigger="user-settings">
+    <div class="user-settings" data-controller="floating-menu" data-floating-menu-target="trigger"  data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
       <i class="fa-solid fa-ellipsis-vertical"></i>
-      <div class="modal-box closed settings" data-modal-box="user-settings">
+      <div class="floating-menu closed settings" data-floating-menu="user-settings" data-floating-menu-target="menu" data-floating-menu="user-settings">
         <ul>
           <li>
             <%= link_to edit_admin_user_path(current_user), class: "navigation__link default" do %>

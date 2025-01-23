@@ -16,7 +16,7 @@
     --primary-hover-color: rgba(242, 106, 91, 0.5);
     --danger-color: #DC3545;
     --user-initials-bg-color: #5C7454;
-    --modal-box-shadow: 0px 1px 7.4px 0px rgba(75, 75, 123, 0.1);
+    --floating-menu-shadow: 0px 1px 7.4px 0px rgba(75, 75, 123, 0.1);
     --focus-border-color: #b1d5ff;
     --focus-border-color-dark: #0078FF;
     --box-shadow-focus: 0 0 0 2.5px var(--focus-border-color) !important;
@@ -455,10 +455,10 @@ body,
         }
     }
 
-    .modal-box {
+    .floating-menu {
         min-width: 200px;
         background-color: #fff;
-        box-shadow: var(--modal-box-shadow);
+        box-shadow: var(--floating-menu-shadow);
         border: 1px solid var(--border-color);
         border-radius: var(--border-radius);
         opacity: 1;
@@ -695,9 +695,11 @@ body,
             padding: 0;
             border-radius: var(--border-radius);
             transition: 0.25s ease;
+            border: 1px solid var(--border-color);
             &::-webkit-color-swatch, &::-moz-color-swatch {
                 border: none;
-                border: 2px solid var(--border-color);
+                outline: 3px solid var(--border-color);
+                outline-offset: -1px;
                 border-radius: var(--border-radius);
             }
             &:hover {
@@ -1036,7 +1038,7 @@ body,
     }
 
     .selectize-dropdown {
-        box-shadow: var(--modal-box-shadow);
+        box-shadow: var(--floating-menu-shadow);
         border: 1px solid var(--border-color);
         border-radius: var(--border-radius);
         padding: 8px;
@@ -1184,7 +1186,7 @@ body,
         }
     }
 
-    .full-modal-box {
+    .user-action-modal {
         position: absolute;
         z-index: 12;
         max-width: 500px;
@@ -1192,12 +1194,12 @@ body,
         left: 50%;
         transform: translate(-50%, -50%);
         background: #fff;
-        box-shadow: var(--modal-box-shadow);
+        box-shadow: var(--floating-menu-shadow);
         border-radius: var(--border-radius);
         border: 1px solid var(--border-color);
         padding: 32px;
         transition: 0.5s ease;
-        animation: enterFullModalBox 0.5s ease-out;
+        animation: enterUserActionModal 0.5s ease-out;
         .header {
             display: flex;
             align-items: center;
@@ -1270,13 +1272,13 @@ body,
             pointer-events: none;
             transition: 0.5s ease;
         }
-        &:has(.full-modal-box) {
+        &:has(.user-action-modal) {
             &::before {
                 opacity: 1;
                 pointer-events: all;
             }
         }
-        &:has(.full-modal-box.closed) {
+        &:has(.user-action-modal.closed) {
             &::before {
                 opacity: 0;
             }
@@ -1284,7 +1286,7 @@ body,
     }
 }
 
-@keyframes enterFullModalBox {
+@keyframes enterUserActionModal {
     0% {
         opacity: 0;
     }

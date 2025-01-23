@@ -18,12 +18,12 @@ By default, the input is a text field.
 <div class="field-unit__label">
   <%= f.label field.attribute %>
 </div>
-<div class="field-unit__field">
+<div class="field-unit__field" data-controller="text-input">
   <div class="input">
-    <% placeholder_exists_in_locale = I18n.exists?("admin.placeholders.#{field.attribute}", locale: :en) %>
-    <% placeholder_key = placeholder_exists_in_locale ? "admin.placeholders.#{field.attribute}" : "common.#{field.resource.class.name.underscore}.#{field.attribute}" %>
-    <%= f.text_field field.attribute, placeholder: I18n.t(placeholder_key, default: I18n.t(placeholder_key, locale: :en)) %>
-    <div class="clear icon">
+    <%= f.text_field field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: t("common.#{field.resource.class.name.underscore}.#{field.attribute}")), data: {
+      text_input_target: "input"
+    } %>
+    <div class="clear icon" data-text-input-target="clear" data-action="click->text-input#clear">
       <i class="fa-solid fa-xmark"></i>
     </div>
   </div>

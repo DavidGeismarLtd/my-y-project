@@ -1,10 +1,16 @@
 <div class="field-unit__label">
   <%= f.label field.attribute %>
 </div>
-<div class="field-unit__field">
-  <%= f.color_field field.attribute, style: 'height: 2.35em; width: 5em;' %>
+<div class="field-unit__field" data-controller="color-input">
+  <%= f.color_field field.attribute,
+    style: 'height: 2.35em; width: 5em;',
+    data: { 
+      color_input_target: "input",
+      action: "input->color-input#change"
+    }
+  %>
   <div class="color-infos">
     <p class="type">HEX</p>
-    <p class="value"><%= field.data.presence || '#000000' %></p>
+    <p class="value" data-color-input-target="value"><%= field.data.presence || '#000000' %></p>
   </div>
 </div>
