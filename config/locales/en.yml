@@ -733,6 +733,7 @@ en:
       argument_ids: Arguments
     skill:
       slug: Identifier
+      identifier: Identifier
       order: Order
       yunoo_name: Yunoo name
     frequently_asked_question:
