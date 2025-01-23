@@ -20,6 +20,17 @@ export default class extends Controller {
     });
   }
 
+  /**
+   * Handles the translatable locale selection from select input.
+   * 
+   * This method initializes the translatable locale select input, sets its value to the first option on page load,
+   * and adds an event listener to handle changes in the select input value. When the value changes,
+   * it calls the `showFields` method with the selected value.
+   * 
+   * Translatable locale view path is `app/views/admin/application/_locales_tabs.html.erb`.
+   * 
+   * @returns {void}
+   */
   handleTranslatableLocale(){
     this.translatableSelector = document.getElementById('translatable_locale')
     if (!this.translatableSelector) {
