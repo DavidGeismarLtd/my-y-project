@@ -124,7 +124,7 @@ as defined by the routes in the `admin/` namespace
               <span class="navigation__link__title">Helpdesk</span>
             <% end %>
           </li>
-          <li>
+          <li class="separator">
             <%= link_to(destroy_user_session_path, method: :delete, class: "navigation__link navigation__link--logout danger", id: "nav-logout", title: t('admin.logout')) do %>
               <i style="margin-right: 12px;" class='fa-fw fa fa-sign-out'></i>
               <span class="navigation__link__title"><%= t('admin.logout') %></span>

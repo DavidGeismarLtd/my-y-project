@@ -290,7 +290,7 @@ body,
         &:active {
             background-color: var(--primary-active-color);
             color: #fff;
-            >i {
+            >i, span {
                 color: #fff;
             }
         }
@@ -452,10 +452,6 @@ body,
                                     font-weight: 700;
                                 }
                             }
-
-                            &:last-child {
-                                border-top: 1px solid var(--border-color);
-                            }
                         }
                     }
                 }
@@ -479,7 +475,7 @@ body,
                 list-style: none;
                 margin: 0;
                 margin: 8px;
-                border-radius: var(--border-radius);
+                border-radius: 0;
                 overflow: hidden;
                 a,
                 i {
@@ -490,8 +486,16 @@ body,
                     font-size: 14px;
                 }
                 a {
+                    border-radius: var(--border-radius);
                     &:hover {
+                        border-radius: var(--border-radius);
                         color: var(--text-default);
+                    }
+                }
+                &.separator {
+                    border-top: 1px solid var(--border-color);
+                    a {
+                        margin-top: 4px;
                     }
                 }
             }
