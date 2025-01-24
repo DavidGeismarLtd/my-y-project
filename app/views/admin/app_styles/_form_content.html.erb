@@ -25,7 +25,7 @@
   <% end %>
   <% page.attributes.each do |attribute| %>
     <% if attribute.to_s.include?('logo') %>
-      <%= render "grouped_attributes_form", grouped_attributes: page.attributes.select { |attr| attr.to_s == "logos" }, f:, page: %>
+      <%= render "grouped_attributes_form", grouped_attributes: page.attributes.select { |attr| attr.to_s == "logos" }, f:, page:, css_columns_classes: 'md:col-span-6 lg:col-span-4 xl:col-span-3' %>
     <% elsif attribute.to_s.include?('colors') %>
       <% colors = page.attributes.select { |attr| attr.to_s == "colors" }.first %>
       <% title, attributes = colors %>
