@@ -2,7 +2,9 @@ module Api
   module V1
     class AccountsController < BaseController
       def create_rise_up_account
-        result = RiseUp::CreateAccountFromLmsService.call(params)
+        result = ActsAsTenant.without_tenant do
+          RiseUp::CreateAccountFromLmsService.call(rise_up_account_params.to_h)
+        end
         if result[:status] == 'success'
           render json: {
             status: 'success',
@@ -16,6 +18,17 @@ module Api
             errors: Array(result[:errors])
           }, status: :unprocessable_entity
         end
+      end
+
+      def validate_yunoo_subdomain_availability
+        account = ActsAsTenant.without_tenant do
+          Account.find_by(
+            subdomain: params[:subdomain],
+            domain: ENV.fetch('APP_DOMAIN')
+          )
+        end
+
+        render json: { subdomain_available: account.nil? }, status: :ok
       end
 
       def create_rise_up_account_test_payload
@@ -60,6 +73,36 @@ module Api
         else
           render json: { status: 'error', message: 'Failed to create account' }, status: :unprocessable_entity
         end
+      end
+
+      private
+
+      def rise_up_account_params
+        # Ensure required keys are present
+        required_keys = %i[subdomain default_language_code default_currency_code account_owner_email]
+        missing_keys = required_keys.select { |key| params[key].blank? }
+
+        if missing_keys.any?
+          raise ActionController::ParameterMissing, "Missing required parameters: #{missing_keys.join(', ')}"
+        end
+
+        # Permit the parameters
+        params.permit(
+          :subdomain,
+          :default_language_code,
+          :default_currency_code,
+          :account_owner_email,
+          :account_owner_first_name,
+          :account_owner_last_name,
+          :rise_up_private_api_key,
+          :rise_up_public_api_key,
+          :rise_up_sso_secret,
+          :rise_up_base_url,
+          :logo_url,
+          extra_language_codes: [],
+          extra_currency_codes: [],
+          managers: []
+        )
       end
     end
   end

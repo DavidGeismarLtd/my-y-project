@@ -6,6 +6,9 @@ class AccountCreationService < ApplicationService
     :stripe_payment_data,
     :subdomain,
     :account_owner_email,
+    :account_owner_first_name,
+    :account_owner_last_name,
+    :managers,
     :default_language_code,
     :lms_type,
     :enterprise_features,
@@ -46,10 +49,9 @@ class AccountCreationService < ApplicationService
   def initialize(
     subdomain:,
     account_owner_email:,
-    default_language_code:,
-    default_currency_code:,
-    lms_type:,
-    enterprise_features:,
+    default_language_code:, default_currency_code:, lms_type:, enterprise_features:, account_owner_first_name: nil,
+    account_owner_last_name: nil,
+    managers: [],
     account: nil,
     stripe_payment_data: nil,
     self_register: false,
@@ -88,6 +90,9 @@ class AccountCreationService < ApplicationService
     self.stripe_payment_data = stripe_payment_data
     self.self_register = self_register
     self.account_owner_email = account_owner_email
+    self.account_owner_first_name = account_owner_first_name
+    self.account_owner_last_name = account_owner_last_name
+    self.managers = managers
     self.default_language_code = default_language_code
     self.extra_language_codes = extra_language_codes
     self.default_currency_code = default_currency_code
@@ -182,7 +187,9 @@ class AccountCreationService < ApplicationService
   def create_account_dependencies
     account_owner = AccountOwner.new(
       email: account_owner_email,
-      account: @account
+      account: @account,
+      first_name: account_owner_first_name,
+      last_name: account_owner_last_name
     )
 
     Manager.create!(
@@ -193,6 +200,17 @@ class AccountCreationService < ApplicationService
       password: 'password',
       password_confirmation: 'password'
     )
+
+    if managers.present?
+      managers.each do |manager_email|
+        man = Manager.new(
+          email: manager_email,
+          account: @account
+        )
+        man.invite!
+      end
+    end
+
     account_owner.save(validate: false)
 
     @account.update!(account_owner_id: account_owner.id)

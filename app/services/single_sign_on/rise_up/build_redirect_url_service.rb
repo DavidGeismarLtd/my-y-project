@@ -15,9 +15,9 @@ module SingleSignOn
         if learning_item
           case learning_item_type
           when 'RiseUp::Training', 'RiseUp::SessionGroup'
-            "#{lms_base_url}Training/view/#{learning_item_id}?jwttoken=#{token}"
+            "#{lms_base_url}/Training/view/#{learning_item_id}?jwttoken=#{token}"
           when 'RiseUp::TrainingPath'
-            "#{lms_base_url}Training/trainingpaths?jwttoken=#{token}"
+            "#{lms_base_url}/Training/trainingpaths?jwttoken=#{token}"
           when 'RiseUp::Group'
             "#{lms_base_url}Homepage"
           end

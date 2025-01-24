@@ -43,7 +43,7 @@ module Stripe
     end
 
     def stripe_platform_secret_key_env_var
-      return 'STRIPE_PLATFORM_TEST_SECRET_KEY' if account.stripe_account_mode_test?
+      return 'STRIPE_PLATFORM_TEST_SECRET_KEY' if account.stripe_account_mode_test? || !Rails.env.production?
 
       case payment_mode
       when 'test'

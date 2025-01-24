@@ -26,8 +26,9 @@ module RiseUp
     def initialize(
       subdomain:,
       account_owner_email:,
-      default_language_code:,
-      default_currency_code:, lms_type:, enterprise_features:, rise_up_sso_secret:, rise_up_base_url:, rise_up_private_api_key:, rise_up_public_api_key:, extra_language_codes: [],
+      default_language_code:, default_currency_code:, lms_type:, enterprise_features:, rise_up_sso_secret:, rise_up_base_url:, rise_up_private_api_key:, rise_up_public_api_key:, account_owner_first_name: nil,
+      account_owner_last_name: nil,
+      managers: [], extra_language_codes: [],
       extra_currency_codes: [],
       logo_url: nil,
       with_stripe_account: true,
@@ -54,6 +55,9 @@ module RiseUp
       super(
         subdomain:,
         account_owner_email:,
+        account_owner_first_name:,
+        account_owner_last_name:,
+        managers:,
         default_language_code:,
         extra_language_codes:,
         default_currency_code:,

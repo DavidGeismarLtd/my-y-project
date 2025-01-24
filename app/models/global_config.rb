@@ -104,12 +104,27 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :google_map_api_key
   # assets
   has_one_attached :favicon, dependent: :detach
-  # validations
-  validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
-  validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true
-  validates_format_of :rise_up_base_url, with: %r{.*/\z}, allow_blank: true
-  validates_format_of :root_redirect_url, with: %r{.*/\z}, allow_blank: true
+  # Ensure URL ends with a trailing slash
+  validates_format_of :moodle_lms_base_url,
+                      with: %r{\Ahttps?://\S+/\z},
+                      allow_blank: true,
+                      message: 'must be a valid URL with a trailing slash'
 
+  validates_format_of :three_sixty_learning_base_url,
+                      with: %r{\Ahttps?://\S+/\z},
+                      allow_blank: true,
+                      message: 'must be a valid URL with a trailing slash'
+
+  # More general URL (no trailing slash required)
+  validates_format_of :rise_up_base_url,
+                      with: %r{\Ahttps?://[\w.\-]+(:\d+)?(?:/[\w.\-]*)*(?:\?.*)?\z},
+                      allow_blank: true,
+                      message: 'must be a valid URL'
+
+  validates_format_of :root_redirect_url,
+                      with: %r{\Ahttps?://[\w.\-]+(:\d+)?(?:/[\w.\-]*)*(?:\?.*)?\z},
+                      allow_blank: true,
+                      message: 'must be a valid URL'
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular
 

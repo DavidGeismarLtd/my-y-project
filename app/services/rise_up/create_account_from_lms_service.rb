@@ -20,6 +20,8 @@ module RiseUp
 
       return { status: 'error', message: 'Account already exists' } if existing_account.present?
 
+      decrypted_params = decrypted_params.to_h.symbolize_keys!
+      decrypted_params.merge!(lms_type: 'rise_up', enterprise_features: true)
       demo_status = decrypted_params['demo_status']
       account = if demo_status == 'true'
                   create_demo_account(decrypted_params)
@@ -76,9 +78,9 @@ module RiseUp
     end
 
     # Create a new account with the given decrypted parameters
-    def create_new_account(_decrypted_params)
+    def create_new_account(account_params)
       ::RiseUp::AccountCreationFromLmsService.call(
-        account_params
+        **account_params
       )
     end
 

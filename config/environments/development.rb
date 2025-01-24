@@ -74,6 +74,12 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "akakekaekeakaekee.lvh.me"
+  config.hosts << "akakekaekeakaek.lvh.me"
+  config.hosts << "patrickveri.lvh.me"
+  config.hosts << "patrickveri.lvh.me"
+  config.hosts << "ddbabaaiiadkdeddeedeeedd.lvh.me"
+  config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"

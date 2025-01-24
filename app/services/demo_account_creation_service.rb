@@ -15,6 +15,7 @@ class DemoAccountCreationService < AccountCreationService
   def initialize(
     subdomain:,
     default_currency_code:, enterprise_features: true, lms_type: 'rise_up', account_owner_email: 'davidgeismar@yunoo.io',
+    account_owner_first_name: 'David', account_owner_last_name: 'Geismar', managers: [],
     default_language_code: 'fr', payment_processor: 'stripe', invoicing_service: 'stripe', extra_language_codes: [],
     extra_currency_codes: [],
     logo_url: nil,
@@ -57,6 +58,9 @@ class DemoAccountCreationService < AccountCreationService
     super(
       subdomain:,
       account_owner_email:,
+      account_owner_first_name:,
+      account_owner_last_name:,
+      managers: [],
       default_language_code:,
       extra_language_codes:,
       default_currency_code:,
