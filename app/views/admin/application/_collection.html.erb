@@ -39,7 +39,7 @@
   </thead>
 
   <tbody class="divide-y">
-    <% resources do |resource| %>
+    <% resources.each_with_index do |resource, index| %>
       <tr class="<%= accessible_action?(resource, :show) ? 'cursor-pointer' : '' %>"
           <% if accessible_action?(resource, :show) %>
             tabindex="0" role="link" data-url="<%= polymorphic_path([namespace, resource]) %>"
