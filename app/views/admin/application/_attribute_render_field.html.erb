@@ -1,8 +1,6 @@
 <% if should_display_attribute?(attribute, f.object) %>
-  <% css_columns = "col-span-12 " %>
-  <% if attribute.options[:css_columns_class] %>
-    <% css_columns += attribute.options[:css_columns_class] %>
-  <% end %>
+  <% css_columns_classes = "" if css_columns_classes.nil? %>
+  <% css_columns = "col-span-12 " + css_columns_classes %>
   <div data-accordion-target="subitem" data-<%= stimulus_controller_name(f.object.class) %>-target="<%= attribute.name.camelize(:lower) %>" class="mb-2 <%= css_columns %> <%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
     <%= render_field attribute, f: f %>
     <% hint_key = "administrate.field_hints.#{page.resource_name}.#{attribute.name}" %>

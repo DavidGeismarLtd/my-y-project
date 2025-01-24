@@ -8,7 +8,7 @@
         <div class="elements-section grid gap-5 grid-cols-12 col-span-12">
             <% filtered_attributes = attributes.select { |attribute| section[:items].include?(attribute.name) } %>
             <% filtered_attributes.each do |attribute| %>
-                <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>
+                <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page, css_columns_classes: 'md:col-span-6 lg:col-span-3' } %>
             <% end %>
         </div>
         <% end %>

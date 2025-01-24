@@ -241,6 +241,14 @@ body,
             justify-content: center;
         }
 
+        img {
+            width: 20px;
+            height: 24px;
+            margin-right: 12px;
+            object-fit: contain;
+            object-position: center;
+        }
+
         .navigation__link__title {
             font-size: 14px;
             font-weight: 400;
