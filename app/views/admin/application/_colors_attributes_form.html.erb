@@ -1,0 +1,16 @@
+<% accordions_closed = false if accordions_closed.nil? %>
+<% accordions_opened = false if accordions_opened.nil? %>
+<fieldset class="<%= "field-unit--nested custom-accordion" if title.present? %>" data-controller="accordion" aria-expanded="<%= accordions_opened || !accordions_closed %>">
+    <%= render partial: 'grouped_attributes_form_head', locals: { title: title, f: f } %>
+    <div class="elements grid gap-5 grid-cols-12 gap-0" data-accordion-target="expandable">
+        <% colors_items.each do |section| %>
+        <p class="section-legend col-span-12"><%= section[:section] %></p>
+        <div class="elements-section grid gap-5 grid-cols-12 col-span-12">
+            <% filtered_attributes = attributes.select { |attribute| section[:items].include?(attribute.name) } %>
+            <% filtered_attributes.each do |attribute| %>
+                <%= render partial: 'attribute_render_field', locals: { attribute: attribute, f: f, page: page } %>
+            <% end %>
+        </div>
+        <% end %>
+    </div>
+</fieldset>
