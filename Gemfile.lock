@@ -298,6 +298,8 @@ GEM
       net-http
     fastimage (2.2.7)
     ffaker (2.21.0)
+    ffi (1.17.0-aarch64-linux-gnu)
+    ffi (1.17.0-arm64-darwin)
     ffi (1.17.0-x86_64-darwin)
     ffi (1.17.0-x86_64-linux-gnu)
     friendly_id (5.4.2)
@@ -421,6 +423,10 @@ GEM
       net-protocol
     netrc (0.11.0)
     nio4r (2.7.4)
+    nokogiri (1.14.5-aarch64-linux)
+      racc (~> 1.4)
+    nokogiri (1.14.5-arm64-darwin)
+      racc (~> 1.4)
     nokogiri (1.14.5-x86_64-darwin)
       racc (~> 1.4)
     nokogiri (1.14.5-x86_64-linux)
@@ -654,6 +660,10 @@ GEM
     store_model (4.1.0)
       activerecord (>= 7.0)
     stripe (8.0.0)
+    tailwindcss-rails (2.7.9-aarch64-linux)
+      railties (>= 7.0.0)
+    tailwindcss-rails (2.7.9-arm64-darwin)
+      railties (>= 7.0.0)
     tailwindcss-rails (2.7.9-x86_64-darwin)
       railties (>= 7.0.0)
     tailwindcss-rails (2.7.9-x86_64-linux)
@@ -724,6 +734,8 @@ GEM
     zeitwerk (2.7.1)
 
 PLATFORMS
+  aarch64-linux
+  arm64-darwin-24
   x86_64-darwin-21
   x86_64-linux
 

@@ -7,9 +7,7 @@ services:
         ports:
             - "3001:3000"
         networks:
-            riseup-monetisation:
-                aliases:
-                    - "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+            - riseup-monetisation
         volumes:
             - ./../:/app
     db:
