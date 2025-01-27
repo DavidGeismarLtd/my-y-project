@@ -33,7 +33,7 @@ dev-cli:
 	@$(DOCKER_EXEC_RUBY) rails c
 
 dev-server:
-	@$(DOCKER_EXEC_RUBY) rails s
+	@$(DOCKER_EXEC_RUBY) rails s -b 0.0.0.0
 
 watch-js:
 	@$(DOCKER_EXEC_RUBY) ./bin/webpack-dev-server
@@ -42,7 +42,7 @@ watch-css:
 	@$(DOCKER_EXEC_RUBY) rails tailwindcss:watch
 
 sidekiq:
-	@$(DOCKER_EXEC_RUBY)bundle exec sidekiq
+	@$(DOCKER_EXEC_RUBY) bundle exec sidekiq
 
 ##—— Ruby 💎 ——————————————————————————————————————————————————————————————————
 ruby-install: ## Build ruby dependencies using bundler

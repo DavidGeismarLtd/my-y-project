@@ -5,9 +5,7 @@ services:
             dockerfile: Dockerfile
         container_name: riseup-monetisation-ruby
         ports:
-            - "3000:3000"
-        environment:
-            HOST: 0.0.0.0
+            - "3001:3000"
         networks:
             riseup-monetisation:
                 aliases:
