@@ -29,11 +29,11 @@
 <a id="org463100b"></a>
 ## Installation
 
-To be able to run the application, install Docker then clone the repository and run the following command:
+To be able to run the application, install Docker then clone the repository and run:
 
-`$ make up`
+`$ make up` Build all containers and init Database
 
-You can then run the following commands in separate terminal tabs
+Then run the following commands in separate terminal tabs
 
 `$ make dev-server` Starts the rails development server
 
