@@ -1,0 +1,39 @@
+services:
+    ruby:
+        build:
+            context: ruby
+            dockerfile: Dockerfile
+        container_name: riseup-monetisation-ruby
+        ports:
+            - "3000:3000"
+        environment:
+            HOST: 0.0.0.0
+        networks:
+            riseup-monetisation:
+                aliases:
+                    - "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+        volumes:
+            - ./../:/app
+    db:
+        image: postgres:14
+        container_name: riseup-monetisation-postgres
+        environment:
+            POSTGRES_USERNAME: postgres
+            POSTGRES_PASSWORD: password
+        ports:
+            - "5432:5432"
+        networks:
+            riseup-monetisation:
+                aliases:
+                    - db
+    redis:
+        container_name: riseup-monetisation-redis
+        image: redis:alpine
+        restart: unless-stopped
+        ports:
+            - "6380:6379"
+        networks:
+            - riseup-monetisation
+networks:
+    riseup-monetisation:
+        name: riseup-monetisation
