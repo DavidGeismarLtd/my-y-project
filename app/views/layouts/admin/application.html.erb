@@ -57,6 +57,21 @@ By default, it renders:
         <%= render "icons" %>
       </div>
       <%= render "javascript" %>
+      <div style="display: none" data-controller="user-action-modal" data-user-action-modal-target="modal" class="user-action-modal closed">
+        <div class="header">
+          <h2 data-user-action-modal-target="title"></h2>
+          <div data-action="click->user-action-modal#close" class="close">
+            <i class="fa-solid fa-xmark"></i>
+          </div>
+        </div>
+        <div class="content">
+          <p data-user-action-modal-target="description"></p>
+        </div>
+        <div class="footer">
+          <button data-action="click->user-action-modal#cancel" data-user-action-modal-target="cancel" class="ghost"></button>
+          <button data-action="click->user-action-modal#validate" data-user-action-modal-target="validate"></button>
+        </div>
+      </div>
     </body>
   <% end %>
 </html>

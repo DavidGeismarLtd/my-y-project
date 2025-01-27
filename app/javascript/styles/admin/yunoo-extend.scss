@@ -1291,7 +1291,7 @@ body,
             pointer-events: none;
             transition: 0.5s ease;
         }
-        &:has(.user-action-modal) {
+        &:has(.user-action-modal:not(.closed)) {
             &::before {
                 opacity: 1;
                 pointer-events: all;
