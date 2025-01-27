@@ -25,74 +25,44 @@ as defined by the routes in the `admin/` namespace
   <div class="navigation__content">
     <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
     <ul>
+        <%= link_to(
+          root_url,
+          class: "navigation__link navigation__link--back-to-app",
+          title: t('administrate.navigation.back_to_app'),
+          id: "nav-back-to-app",
+          target: "_blank"
+        ) do %>
+          <i style="margin-right: 12px;" class='fa-fw fa fa-shopping-basket'></i>
+          <span class="navigation__link__title"><%= t('administrate.navigation.back_to_app') %></span>
+      <% end %>
+      <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
+          <%= link_to(
+            generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
+            class: "navigation__link navigation__link--#{nav_link_state(generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']))}",
+            id: 'activate-stripe-account',
+            title: t('admin.activate_stripe'),
+            target: "_blank"
+          ) do %>
+            <i style="margin-right: 12px;" class="fa-fw fa-solid fa-circle-check"></i>
+            <span class="navigation__link__title"><%= t('admin.activate_stripe') %></span>
+          <% end %>
+      <% end %>
       <% navigation_items.each do |navigation_item| %>
         <li>
           <% if navigation_item[:section].present? %>
             <%= navigation_item[:section] %>
           <% end %>
           <% navigation_item[:items].each do |resource_name| %>
-          
-            <% case resource_name %>
-              <% when 'back_to_app' %>
-                <%= link_to(
-                  root_url,
-                  class: "navigation__link navigation__link--back-to-app",
-                  title: t('administrate.navigation.back_to_app'),
-                  id: "nav-back-to-app",
-                  target: "_blank"
-                ) do %>
-                  <i style="margin-right: 12px;" class='fa-fw fa fa-shopping-basket'></i>
-                  <span class="navigation__link__title"><%= t('administrate.navigation.back_to_app') %></span>
-              <% end %>
-
-
-              <% when 'admin_import_from_lms_path' %>
-                <% if should_display_sync_lms_button?(current_tenant) %>
-                  <%= link_to(admin_import_from_lms_path,
-                    method: :post,
-                    class: "navigation__link navigation__link--#{nav_link_state(admin_import_from_lms_path)}"
-                  ) do %>
-                    <i style="margin-right: 12px;" class="fa-fw fa-solid fa-cloud"></i>
-                    <span class="navigation__link__title"><%= t('admin.import_cta', lms_name: t("learning_management_systems.#{current_tenant.lms_type}")) %></span>
-                <% end %>
-              <% end %>
-
-            
-              <% when 'stripe' %>
-                <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
-                  <%= link_to(
-                    generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
-                    class: "navigation__link navigation__link--#{nav_link_state(generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']))}",
-                    id: 'activate-stripe-account',
-                    title: t('admin.activate_stripe'),
-                    target: "_blank"
-                  ) do %>
-                    <i style="margin-right: 12px;" class="fa-fw fa-solid fa-circle-check"></i>
-                    <span class="navigation__link__title"><%= t('admin.activate_stripe') %></span>
-                <% end %>
-              <% end %>
-
-            <% end %>
-
-            
-
-              <% resource = resources.detect { |r| r.to_s == resource_name } %>
-              <% if resource && accessible_action?(model_from_resource(resource), :index) %>
-                  <% next if resource == "app_styles" && @current_account.maglev_site %>
-                  <% route = resource == "app_styles" ? edit_admin_app_style_path(AppStyle.first) : resource_index_route(resource) %>
-                  <%= link_to(
-                    route,
-                    class: "navigation__link navigation__link--#{nav_link_state(resource)}",
-                    id: "nav-#{resource.to_s.dasherize}",
-                    title: display_resource_name(resource)
-                  ) do %>
-                    <% if resource == "rise_up/custom_headers"%>
-                      <img src="https://www.riseup.ai/hubfs/LOGO_RVB_INSIGNE_Pastille-Coloree-Jun-03-2022-04-05-49-20-PM.png" alt="" height= "30px">
-                    <% else %>
-                      <i style="margin-right: 12px;" class=" <%= admin_resource_icons(resource) %>"></i>
-                    <% end %>
-                    <span class="navigation__link__title"><%= display_resource_name(resource) %></span>
-
+            <% resource = resources.detect { |r| r.to_s == resource_name } %>
+            <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+              <%= link_to(
+                navigation_item_route(resource),
+                class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+                id: "nav-#{resource.to_s.dasherize}",
+                title: navigation_display_item_name(resource, resource_name)
+              ) do %>
+                <i style="margin-right: 12px;" class=" <%= admin_resource_icons(resource) %>"></i>
+                <span class="navigation__link__title"><%=  navigation_display_item_name(resource, resource_name) %></span>
               <% end %>
             <% end %>
           <% end %>
@@ -134,5 +104,4 @@ as defined by the routes in the `admin/` namespace
       </div>
     </div>
   </div>
-  
 </nav>

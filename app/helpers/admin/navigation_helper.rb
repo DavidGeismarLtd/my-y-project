@@ -90,27 +90,70 @@ module Admin
       resources[resource.to_sym]
     end
 
+    def should_display_back_to_list_button(resource_klass)
+      case resource_klass.to_s
+      when 'Catalog'
+        current_tenant.catalog_mode_multi?
+      when 'GlobalConfig'
+        false
+      when 'AccountOwner'
+        false
+      else
+        true
+      end
+    end
+
+    def navigation_item_route(resource)
+      return edit_admin_global_config_path(GlobalConfig.first) if resource == 'global_configs'
+
+      return edit_admin_catalog_path(Catalog.first) if resource == 'catalogs' && current_tenant.catalog_mode_single?
+
+      if resource == 'app_styles' && @current_account.maglev_site
+        return maglev.editor_url(site_handle: @current_account.maglev_site.handle,
+                                 locale: @current_account.default_language_code, path: 'index')
+      end
+
+      case resource
+      when 'app_styles'
+        edit_admin_app_style_path(AppStyle.first)
+      else
+        resource_index_route(resource)
+      end
+    end
+
+    def navigation_display_item_name(resource, resource_name)
+      if resource_name == 'catalogs' && current_tenant.catalog_mode_single?
+        return display_resource_name(resource).singularize
+      end
+
+      return t('admin.page_builder') if resource_name == 'app_styles' && @current_account.maglev_site
+
+      display_resource_name(resource)
+    end
+
     def navigation_items
       [
         {
           section: nil,
-          items: ['back_to_app', 'stats']
+          items: ['stats']
         },
         {
           section: t('common.product.marketplace'),
-          items: ['pages', 'app_styles', 'frequently_asked_questions']
+          items: %w[pages app_styles frequently_asked_questions]
         },
         {
           section: t('common.product.content'),
-          items: ['catalogs', 'yunoo/courses', 'yunoo/paths', 'products', 'categories', 'skills', 'syncs', 'testimonials', 'rise_up/custom_headers']
+          items: ['catalogs', 'yunoo/courses', 'yunoo/paths', 'products', 'categories', 'skills', 'syncs',
+                  'testimonials', 'rise_up/custom_headers']
         },
         {
           section: t('en.common.product.users_and_role'),
-          items: ['managers', 'customers', 'authors', 'organizations', 'registrations', 'registration_requests', 'tickets', 'admin_import_from_lms_path', 'stripe']
+          items: %w[managers customers authors organizations registrations registration_requests
+                    tickets admin_import_from_lms_path stripe]
         },
         {
           section: t('common.product.sales_and_billing'),
-          items: ['payment_transactions', 'subscriptions', 'invoices', 'arguments', 'quotes']
+          items: %w[payment_transactions subscriptions invoices arguments quotes]
         },
         {
           section: t('common.product.settings'),

@@ -21,16 +21,17 @@ It displays a header, and renders the `_form` partial to do the heavy lifting.
   <h1 class="main-content__page-title">
     <%= page.page_title %>
   </h1>
-
-  <div>
-    <%= link_to(
-      [namespace, page.resource.class],
-      class: "button icon-left secondary",
-    ) do %>
-      <i class="fa-solid fa-arrow-left"></i>
-      <%= t("administrate.actions.back_to_list") %>
-    <% end if accessible_action?(page.resource.class, :show) %>
-  </div>
+ <% if should_display_back_to_list_button(page.resource.class)%> 
+    <div>
+      <%= link_to(
+        [namespace, page.resource.class],
+        class: "button icon-left secondary",
+      ) do %>
+        <i class="fa-solid fa-arrow-left"></i>
+        <%= t("administrate.actions.back_to_list") %>
+      <% end if accessible_action?(page.resource.class, :show) %>
+    </div>
+  <% end %>
 </header>
 
 <section class="main-content__body">
