@@ -33,6 +33,16 @@ To be able to run the application, install Docker then clone the repository and 
 
 `$ make up`
 
+You can then run the following commands in separate terminal tabs
+
+`$ make dev-server` Starts the rails development server
+
+`$ make sidekiq` Starts Sidekiq for background jobs
+
+`$ make watch-js` Watches JavaScript files and recompiles on changes
+
+`$ make watch-css` Watches CSS files and recompiles on changes
+
 <a id="org9d62a7e"></a>
 
 ## Makefile
@@ -50,10 +60,6 @@ Build and run required containers
 Stop containers
 
 `$ make down`
-
-Rebuild containers in case of changes in a Dockerfile - generally announced in #dev or #dev-announcement
-
-`$ make rebuild`
 
 Starts the rails development server
 
