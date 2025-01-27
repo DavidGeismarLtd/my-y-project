@@ -202,6 +202,7 @@ fr:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
+    greetings: "Bonjour %{name} !"
     syncs:
       last_lms_sync_date: Dernière synchronisation LMS
     field_hints:
@@ -230,6 +231,10 @@ fr:
         maintenance_mode: "Permet de mettre le site en mode maintenance"
         revocation_notice_period_in_days: "Le nombre de jours avant la date de révocation automatique des licences. C'est à partir de ce moment que des notifications seront envoyées au manager de l'organisation pour choisisse les apprenants à révoquer en cas de diminution du nombre de licences dans le cas d'un abonnement B2B. En l'absence de choix, certains apprenants seront automatiquement révoqués."
         subscription_grace_period_in_days: "La période de grace avant la révocation automatique des licences. Exemple : si l'abonnement se termine le 10/12 et que la période de grace est de 7 jours, les licences seront révoquées le 17/12"
+    field:
+      active_storage:
+        upload_a_file: Importer un fichier
+        actual_file: Fichier réel
     stats:
       customer_count: Nombre de comptes crées
       total_turnover: Revenu total
@@ -256,6 +261,8 @@ fr:
         new_resource: Créer %{resource}
         edit_resource: Modifier %{resource}
         show_resource: Détails %{resource}
+        back_to_list: Retour à la liste
+        create: Créer
     actions:
       destroy: Supprimer
       show_resource: Retour à %{name}
@@ -516,8 +523,13 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
+      personalisation: Personnalisation
       logos: Logos
       colors: Couleurs
+      general: Général
+      buttons: Boutons
+      gradient_banner: Bannière en dégradé
+      tags: Étiquettes
       font: Typographie
       app_logo_footer: Logo Footer
       app_logo: Logo
@@ -537,6 +549,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      search: Rechercher
       root_redirect_url: URL racine de redirection
       options: "Options"
       billing_details: "Détails de facturation"
@@ -716,6 +729,7 @@ fr:
       argument_ids: Arguments
     skill:
       slug: Identifiant
+      identifier: Identifiant
       order: Ordre
       yunoo_name: Titre yunoo
     frequently_asked_question:
@@ -950,6 +964,11 @@ fr:
       goals: Objectifs
       languages: Langues disponibles
       testimonials: Témoignages
+      marketplace: Place de marché
+      users_and_role: Utilisateurs et Rôle
+      sales_and_billing: Ventes et Facturation
+      settings: Espace Admin
+      content: Contenu
       ranking_percentage: Taux de satisfaction (%)
       learning_item: Objet LMS lié
       display_price_kind: Affichage prix
@@ -1203,8 +1222,13 @@ fr:
         product: Produit
         organization_credits_count: Nombre de crédits
       app_style:
+        personalisation: Personnalisation
         logos: Logos
         colors: Couleurs
+        general: Général
+        buttons: Boutons
+        gradient_banner: Bannière dégradée
+        tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo Footer
         app_logo: Logo
@@ -1224,6 +1248,7 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
+        search: Rechercher
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
@@ -1403,6 +1428,7 @@ fr:
         argument_ids: Arguments
       skill:
         slug: Identifiant
+        identifier: Identifiant
         order: Ordre
         yunoo_name: Titre yunoo
       frequently_asked_question:
@@ -1637,6 +1663,11 @@ fr:
         goals: Objectifs
         languages: Langues disponibles
         testimonials: Témoignages
+        marketplace: Place de marché
+        users_and_role: Utilisateurs et Rôle
+        sales_and_billing: Ventes et Facturation
+        settings: Espace Admin
+        content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
         display_price_kind: Affichage prix
@@ -1890,8 +1921,13 @@ fr:
         product: Produit
         organization_credits_count: Nombre de crédits
       app_style:
+        personalisation: Personnalisation
         logos: Logos
         colors: Couleurs
+        general: Général
+        buttons: Boutons
+        gradient_banner: Bannière dégradée
+        tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo Footer
         app_logo: Logo
@@ -1911,6 +1947,7 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
+        search: Rechercher
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
@@ -2090,6 +2127,7 @@ fr:
         argument_ids: Arguments
       skill:
         slug: Identifiant
+        identifier: Identifiant
         order: Ordre
         yunoo_name: Titre yunoo
       frequently_asked_question:
@@ -2324,6 +2362,11 @@ fr:
         goals: Objectifs
         languages: Langues disponibles
         testimonials: Témoignages
+        marketplace: Place de marché
+        users_and_role: Utilisateurs et Rôle
+        sales_and_billing: Ventes et Facturation
+        settings: Espace Admin
+        content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
         display_price_kind: Affichage prix
@@ -2791,8 +2834,13 @@ fr:
         product: Produit
         organization_credits_count: Nombre de crédits
       app_style:
+        personalisation: Personnalisation
         logos: Logos
         colors: Couleurs
+        general: Général
+        buttons: Boutons
+        gradient_banner: Bannière dégradée
+        tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo Footer
         app_logo: Logo
@@ -2812,6 +2860,7 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
+        search: Rechercher
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
@@ -2991,6 +3040,7 @@ fr:
         argument_ids: Arguments
       skill:
         slug: Identifiant
+        identifier: Identifiant
         order: Ordre
         yunoo_name: Titre yunoo
       frequently_asked_question:
@@ -3225,6 +3275,11 @@ fr:
         goals: Objectifs
         languages: Langues disponibles
         testimonials: Témoignages
+        marketplace: Place de marché
+        users_and_role: Utilisateurs et Rôle
+        sales_and_billing: Ventes et Facturation
+        settings: Espace Admin
+        content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
         display_price_kind: Affichage prix
@@ -4212,8 +4267,12 @@ fr:
         currency: Devise
         price_without_tax: Prix HT
         price_with_tax: Prix TTC
+        create_product: Créer un produit
       new:
+        prefill_inputs_title: Prérenseigner avec des données existantes
         prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?
+        cancel: Annuler
+        validate: Valider
     payment_transactions:
       regenerate_invoice:
         cta: Regénérer la facture
@@ -4255,6 +4314,13 @@ fr:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API LMS dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
+    form:
+      submit: Sauvegarder les modifications
+      create: Créer
+    placeholders:
+      font_css_rule: Ajouter la règle CSS de police (par exemple, 'Raleway', sans-serif;) pour votre typographie
+      font_href: Entrez le lien vers votre police (par exemple, https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Auteurs
   ctas:
     cart:
       add: Ajouter au panier

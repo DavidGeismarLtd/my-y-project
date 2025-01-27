@@ -35,7 +35,7 @@
     <% end -%>
 
     <div class="form-actions">
-      <%= f.submit %>
+      <%= f.submit page.resource.persisted? ? t('admin.form.submit', default: 'Save changes') : t('admin.form.create', default: 'Create') %>
     </div>
   <% end %>
 <% end %>

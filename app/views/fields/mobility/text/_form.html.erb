@@ -7,7 +7,7 @@
 <div class="field-unit__field">
   <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
     <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>">
-      <%= f.text_area "#{field.attribute}_#{lang_code}".downcase.underscore %>
+      <%= f.text_area "#{field.attribute}_#{lang_code}".downcase.underscore, placeholder: t("admin.placeholders.#{field.attribute}", default: t("common.#{field.resource.class.name.underscore}.#{field.attribute}")) %>
     </div>
   <% end %>
 </div>

@@ -16,7 +16,7 @@ module Admin
     include Administrate::Punditize
     include AdminLocaleHandler
     before_action :check_admin_access
-    before_action :set_variant_based_on_lms
+    # before_action :set_variant_based_on_lms
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'svg_icon'
     helper 'app_styles'
@@ -24,6 +24,7 @@ module Admin
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'admin/errors'
+    helper 'admin/collection'
     helper 'language'
     helper 'tours'
     helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes,

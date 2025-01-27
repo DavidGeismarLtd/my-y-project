@@ -19,7 +19,7 @@ By default, it renders:
     <meta name="robots" content="noodp, noydir, index, follow">
     <meta name="viewport" content="initial-scale=1">
     <title>
-      <%= content_for(:title) || 'Dashboard' %> - <%= Rails.application.class.module_parent_name.titlecase %>
+      <%= yield(:title) || 'Dashboard' %> - <%= Rails.application.class.module_parent_name.titlecase %>
     </title>
 
     <%= csp_meta_tag %>
@@ -37,17 +37,19 @@ By default, it renders:
     <%= csrf_meta_tags %>
 
     <meta name="turbolinks-root" content="/admin">
-    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+    <script src="https://kit.fontawesome.com/a0c7517240.js" crossorigin="anonymous"></script>
 
   </head>
   <% Mobility.with_locale current_tenant.global_config.backoffice_language do %>
       <body class="yunoo">
-        <div class="app-container" data-controller='administrate'>
+        <div class="app-container" data-controller='administrate' data-administrate-translations-value="<%= translations_as_json('placeholders') %>">
           <%= render "navigation" -%>
 
           <main class="main-content" role="main">
-            <%= render "flashes" -%>
-            <%= yield %>
+            <div class="wrapper">
+              <%= render "flashes" -%>
+              <%= yield %>
+            </div>
           </main>
         </div>
 
@@ -55,6 +57,21 @@ By default, it renders:
         <%= render "icons" %>
       </div>
       <%= render "javascript" %>
+      <div style="display: none" data-controller="user-action-modal" data-user-action-modal-target="modal" class="user-action-modal closed">
+        <div class="header">
+          <h2 data-user-action-modal-target="title"></h2>
+          <div data-action="click->user-action-modal#close" class="close">
+            <i class="fa-solid fa-xmark"></i>
+          </div>
+        </div>
+        <div class="content">
+          <p data-user-action-modal-target="description"></p>
+        </div>
+        <div class="footer">
+          <button data-action="click->user-action-modal#cancel" data-user-action-modal-target="cancel" class="ghost"></button>
+          <button data-action="click->user-action-modal#validate" data-user-action-modal-target="validate"></button>
+        </div>
+      </div>
     </body>
   <% end %>
 </html>

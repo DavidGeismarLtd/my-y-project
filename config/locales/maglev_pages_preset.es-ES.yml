@@ -2,7 +2,7 @@ es:
   maglev_preset:
     pages:
       new_organization:
-        title: "New Organization"
+        title: "Organización nueva"
       authors:
         title: "Autores"
       index:
@@ -10,32 +10,32 @@ es:
         sections:
           all_products:
             title: "Cloud Academy"
-            subtitle: "We have been training you in cloud computing for 30 years!"
+            subtitle: "¡Te hemos estado capacitando en computación en la nube durante 30 años!"
           footer_01:
-            catch_phrase: "Preparing employees for career changes through upskilling"
+            catch_phrase: "Preparando a los empleados para los cambios profesionales a través del desarrollo de habilidades"
       contact:
-        title: "Contact Us"
+        title: "Contacte con nosotros"
         sections:
           contact_01:
-            title: "Contact Us"
+            title: "Contacte con nosotros"
             body: "Lorem ipsum..."
             form_title: "Enviar un mensaje"
       select_account:
-        title: "Select an account"
+        title: "Seleccionar una cuenta"
         sections:
           account_01:
-            title: "Please select the type of account you wish to create"
-            individual_account_title: "Create an individual account"
+            title: "Selecciona el tipo de cuenta que deseas crear"
+            individual_account_title: "Crear una cuenta individual"
             individual_account_body: ""
-            team_account_title: "Create a business account"
+            team_account_title: "Crear una cuenta empresarial"
             team_account_body: ""
-            existing_account_title: "Already have an account? Log in"
+            existing_account_title: "¿Ya tiene una cuenta? Iniciar sesión"
             existing_account_body: ""
       terms:
-        title: "Terms and Conditions"
+        title: "Términos y Condiciones"
         sections:
           text_01:
-            title: "Terms and Conditions"
+            title: "Términos y Condiciones"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Política de privacidad"

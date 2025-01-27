@@ -1,0 +1,30 @@
+<%#
+# String Form Partial
+
+This partial renders an input element for a string attribute.
+By default, the input is a text field.
+
+## Local variables:
+
+- `f`:
+  A Rails form generator, used to help create the appropriate input fields.
+- `field`:
+  An instance of [Administrate::Field::String][1].
+  A wrapper around the String pulled from the database.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/String
+%>
+
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field" data-controller="text-input">
+  <div class="input">
+    <%= f.text_field field.attribute, placeholder: t("admin.placeholders.#{field.attribute}", default: t("common.#{field.resource.class.name.underscore}.#{field.attribute}")), data: {
+      text_input_target: "input"
+    } %>
+    <div class="clear icon" data-text-input-target="clear" data-action="click->text-input#clear">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<% if page.resource.errors.any? %>
+  <div id="error_explanation">
+    <h2>
+      <%= t(
+        "administrate.form.errors",
+        pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
+        resource_name: display_resource_name(page.resource_name, singular: true)
+      ) %>
+    </h2>
+
+    <ul>
+      <% page.resource.errors.full_messages.each do |message| %>
+        <li class="flash-error"><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+<div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
+ <% if current_tenant.multilingual? && page_translatable_attributes(page).present? %>
+    <fieldset class="field-unit--nested">
+        <div class="elements grid gap-5 grid-cols-12">
+              <%= render "locales_tabs" %>
+        </div>
+    </fieldset>
+  <% end %>
+  <% page.attributes.each do |attribute| %>
+    <% if attribute.to_s.include?('logo') %>
+      <%= render "grouped_attributes_form", grouped_attributes: page.attributes.select { |attr| attr.to_s == "logos" }, f:, page:, css_columns_classes: 'md:col-span-6 lg:col-span-4 xl:col-span-3' %>
+    <% elsif attribute.to_s.include?('colors') %>
+      <% colors = page.attributes.select { |attr| attr.to_s == "colors" }.first %>
+      <% title, attributes = colors %>
+      <%= render "colors_attributes_form", attributes: attributes, title: title, colors_items: app_styles_colors_items, f:, page: %>
+    <% end %>
+  <% end %>
+  <%= render "grouped_attributes_form", grouped_attributes: page.attributes.reject { |attr| %w[colors logos].include?(attr.to_s) }, f:, page:, accordions_closed: true %>
+  <fieldset class="form-actions field-unit--nested">
+    <%= f.submit page.resource.persisted? ? t('admin.form.submit', default: 'Save changes') : t('admin.form.create', default: 'Create') %>
+  </fieldset>
+</div>
