@@ -50,7 +50,7 @@ as defined by the routes in the `admin/` namespace
       <% navigation_items.each do |navigation_item| %>
         <li>
           <% if navigation_item[:section].present? %>
-            <%= navigation_item[:section] %>
+            <span><%= navigation_item[:section] %></span>
           <% end %>
           <% navigation_item[:items].each do |resource_name| %>
             <% resource = resources.detect { |r| r.to_s == resource_name } %>

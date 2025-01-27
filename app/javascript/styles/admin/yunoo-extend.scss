@@ -357,7 +357,7 @@ body,
 
                     list-style: none;
 
-                    >span {
+                    >span, >span .translation_missing {
                         padding-left: 1rem;
                         padding-right: 1rem;
                         color: var(--text-light-grey);
@@ -365,6 +365,9 @@ body,
                         margin-bottom: 12px;
                         font-size: 14px;
                         font-weight: 400;
+                        &:is(.translation_missing) {
+                            padding: 0;
+                        }
                     }
                 }
             }
