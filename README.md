@@ -1,8 +1,8 @@
 ## Documentation
 
 ### Setup
-
-
+- [Installation](docs/setup/Installation.md)
+- [Makefile](docs/setup/Makefile.md)
 
 # Table of Contents
 
