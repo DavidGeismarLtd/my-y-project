@@ -31,7 +31,7 @@
 
 To be able to run the application, install Docker then clone the repository and run:
 
-`$ make up` Build all containers and init Database
+`$ make up` Build all containers and init database
 
 Then run the following commands in separate terminal tabs
 
