@@ -202,6 +202,7 @@ ar:
     confirm: هل أنت متأكد؟
   user_not_authorized: أنت غير مصرح لك بالوصول إلى هذا المورد
   administrate:
+    greetings: "صباح الخير، %{name}!"
     syncs:
       last_lms_sync_date: آخر مزامنة لـ LMS
     field_hints:
@@ -230,6 +231,10 @@ ar:
         maintenance_mode: "يسمح بضبط الموقع على وضع الصيانة."
         revocation_notice_period_in_days: "عدد الأيام التي ت precede الإلغاء التلقائي للتراخيص. من هذه النقطة، سيتم إرسال إخطارات إلى مدير المؤسسة لتحديد المتعلمين الذين سيتم إلغاء اشتراكهم في حالة انخفاض عدد التراخيص لاشتراك B2B. في حالة عدم اتخاذ أي خيار، سيتم إلغاء اشتراك بعض المتعلمين تلقائيًا."
         subscription_grace_period_in_days: "فترة السماح قبل الإلغاء التلقائي للتراخيص. مثال: إذا انتهى الاشتراك في 10/12 وكانت فترة السماح 7 أيام، فسيتم إلغاء التراخيص في 17/12."
+    field:
+      active_storage:
+        upload_a_file: تحميل ملف
+        actual_file: الملف الفعلي
     stats:
       customer_count: تم إنشاء عدد الحسابات
       total_turnover: إجمالي الإيرادات
@@ -256,6 +261,8 @@ ar:
         new_resource: إنشاء %{resource}
         edit_resource: تعديل %{resource}
         show_resource: تفاصيل %{resource}
+        back_to_list: رجوع إلى القائمة
+        create: إنشاء
     actions:
       destroy: حذف
       show_resource: العودة إلى %{name}
@@ -516,8 +523,13 @@ ar:
       product: المُنتج
       organization_credits_count: عدد النقاط
     app_style:
+      personalisation: إضفاء الطابع الشخصي
       logos: الشعارات
       colors: ألوان
+      general: عام
+      buttons: أزرار
+      gradient_banner: لافتة متدرجة
+      tags: العلامات
       font: Font
       app_logo_footer: شعار سطح المكتب (التذييل)
       app_logo: شعار سطح المكتب (الرأس)
@@ -537,6 +549,7 @@ ar:
       font_css_rule: قاعدة Css (عائلة الخطوط)
       font_href: رابط خطأ مطبعي
     global_config:
+      search: بحث
       root_redirect_url: عنوان URL لإعادة التوجيه
       options: "خيارات"
       billing_details: "تفاصيل الفواتير"
@@ -716,6 +729,7 @@ ar:
       argument_ids: الحجج
     skill:
       slug: المعرّف
+      identifier: المعرّف
       order: ترتيب
       yunoo_name: اسم Yunoo
     frequently_asked_question:
@@ -950,6 +964,11 @@ ar:
       goals: أهداف التعلم
       languages: اللغات المتوفرة
       testimonials: شهادات العملاء
+      marketplace: السوق
+      users_and_role: المستخدمون ودور المستخدم
+      sales_and_billing: المبيعات والفوترة
+      settings: الإعدادات
+      content: محتوى
       ranking_percentage: معدل الرضا (%)
       learning_item: عنصر Lms ذو صلة
       display_price_kind: عرض السعر
@@ -1040,10 +1059,10 @@ ar:
         to_last_name: اسم العائلة
         to_email: البريد الإلكتروني
         to_phone: الهاتف
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
+        to_contact_first_name: اسم جهة الاتصال
+        to_contact_last_name: لقب جهة الاتصال
+        to_contact_email: البريد الإلكتروني لجهة الاتصال
+        to_contact_phone: هاتف جهة الاتصال
         to_company_name: اسم الشركة
         to_tax_number: رقم الضريبة
         to_line_1: عنوان الخط 1
@@ -1052,15 +1071,15 @@ ar:
         to_country: البلد
         to_postal_code: الرمز البريدي
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: رقم طلب الشراء
+        billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
           company: الشركة
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: رقم الضريبة
+        user: زبون
         pdf_record: PDF
-        number: Number
+        number: رقم
         to_city: المدينة
         to_country: البلد
         to_line_1: الخط 1
@@ -1071,11 +1090,11 @@ ar:
         to_email: البريد الإلكتروني
         to_first_name: الاسم الأول
         to_last_name: الاسم الأخير
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: اسم جهة الاتصال
+        to_contact_last_name: لقب جهة الاتصال
+        to_contact_email: البريد الإلكتروني لجهة الاتصال
+        to_contact_phone: هاتف جهة الاتصال
+        line_items: بنود الخط
         pdf: PDF
         city: المدينة
         country: البلد
@@ -1088,10 +1107,10 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         phone_number: رقم الهاتف
-        stripe_quote: Stripe quote
+        stripe_quote: عرض أسعار Stripe
         invoice: الفاتوره
         statuses:
-          open: Open
+          open: مفتوح
           accepted: تم القبول
           canceled: ملغى
       line_item:
@@ -1203,8 +1222,13 @@ ar:
         product: المُنتج
         organization_credits_count: عدد النقاط
       app_style:
+        personalisation: إضفاء الطابع الشخصي
         logos: الشعارات
         colors: ألوان
+        general: عام
+        buttons: أزرار
+        gradient_banner: لافتة متدرجة
+        tags: العلامات
         font: Font
         app_logo_footer: شعار سطح المكتب (التذييل)
         app_logo: شعار سطح المكتب (الرأس)
@@ -1224,6 +1248,7 @@ ar:
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط الطباعة
       global_config:
+        search: بحث
         root_redirect_url: عنوان URL للصفحة الرئيسية لإعادة التوجيه
         options: خيارات
         billing_details: تفاصيل الفواتير
@@ -1403,6 +1428,7 @@ ar:
         argument_ids: الحجج
       skill:
         slug: المعرّف
+        identifier: المعرّف
         order: طلب
         yunoo_name: اسم يونو
       frequently_asked_question:
@@ -1637,6 +1663,11 @@ ar:
         goals: أهداف التعلم
         languages: اللغات المتوفرة
         testimonials: آراء
+        marketplace: السوق
+        users_and_role: المستخدمون ودور المستخدم
+        sales_and_billing: المبيعات والفوترة
+        settings: الإعدادات
+        content: محتوى
         ranking_percentage: معدل الرضا (%)
         learning_item: كائن Lms ذو صلة
         display_price_kind: عرض السعر
@@ -1890,8 +1921,13 @@ ar:
         product: المُنتج
         organization_credits_count: عدد النقاط
       app_style:
+        personalisation: إضفاء الطابع الشخصي
         logos: الشعارات
         colors: ألوان
+        general: عام
+        buttons: أزرار
+        gradient_banner: لافتة متدرجة
+        tags: العلامات
         font: Font
         app_logo_footer: شعار سطح المكتب (التذييل)
         app_logo: شعار سطح المكتب (الرأس)
@@ -1911,6 +1947,7 @@ ar:
         font_css_rule: قاعدة Css (عائلة الخطوط)
         font_href: رابط الطباعة
       global_config:
+        search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
         billing_details: تفاصيل الفواتير
@@ -2090,6 +2127,7 @@ ar:
         argument_ids: الحجج
       skill:
         slug: المعرّف
+        identifier: المعرّف
         order: الطلب
         yunoo_name: اسم يونو
       frequently_asked_question:
@@ -2324,43 +2362,48 @@ ar:
         goals: أهداف التعلم
         languages: اللغات المتوفرة
         testimonials: الشهادات
+        marketplace: السوق
+        users_and_role: المستخدمون ودور المستخدم
+        sales_and_billing: المبيعات والفوترة
+        settings: الإعدادات
+        content: محتوى
         ranking_percentage: معدل الرضا (%)
         learning_item: كائن Lms ذو صلة
         display_price_kind: عرض السعر
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: السعر شامل الضريبة
+          price_without_tax: السعر بدون الضريبة
+        course_program_pdf: برنامج تدريب) (PDF
         prerequisites: المتطلبات الأساسية
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: الفيديو الرئيسي (يوتيوب أو فيميو)
+        price_cents: السعر شامل الضريبة (بالسنت)
+        default_price_without_tax_cents: السعر بدون ضريبة - بالعملة الافتراضية
+        default_price_with_tax_cents: السعر شامل الضريبة - بالعملة الافتراضية
+        default_price_with_tax: السعر شامل الضريبة - بالعملة الافتراضية
+        default_price_without_tax: السعر بدون ضريبة - بالعملة الافتراضية
+        price_currency: العملة
         price_in_euros: السعر
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: العنوان الرئيسي
+        order: الطلب
+        price_recurring_interval: الفترة الزمنية بين الفواتير
         price_recurring_intervals:
-          day: Dayly
+          day: يوميًا
           week: أسبوعيًا
           month: شهريًا
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: سنويًا
+        acquisition_mode: وضع الدفع
+        payment_mode: طريقة الدفع
         payment_modes:
-          live: Live
+          live: مباشر
           test: اختبار
         acquisition_modes:
-          no_payment: No payment
+          no_payment: بدون دفع
           free: متاح
-          payment: One time payment
+          payment: دفع لمرة واحدة
           subscription: الاشتراك
           training_request: طلب التدريب
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: متدرج
+          tiered_with_subscription: متدرج مع اشتراك
         publication_statuses:
           published: تم النشر
           draft: مسودة
@@ -2369,63 +2412,63 @@ ar:
         avatar: الصورة الرمزية
         first_name: الاسم الأول
         last_name: الاسم الأخير
-        headline: Headline
+        headline: العنوان
       group_item:
         present_group_name: اسم المجموعة
-        item: Item (Product/Organization...)
+        item: عنصر (منتج/منظمة...)
   activerecord:
     errors:
       models:
         ticket:
           attributes:
             contact_kind:
-              blank: Contact kind can't be blank
+              blank: لا يمكن ترك نوع الاتصال فارغًا
             contact_level:
-              blank: Contact level can't be blank
+              blank: لا يمكن ترك مستوى الاتصال فارغًا
             first_name:
-              blank: First name can't be blank
+              blank: لا يمكن ترك الاسم الأول فارغًا
             last_name:
-              blank: Last name can't be blank
+              blank: لا يمكن ترك اسم العائلة فارغًا
             phone_number:
-              blank: Phone number can't be blank
+              blank: لا يمكن ترك رقم الهاتف فارغًا
             email:
-              blank: Email can't be blank
-        file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
+              blank: لا يمكن ترك البريد الإلكتروني فارغًا
+        file_size_to_big: الملف الذي تُحاول تحميله كبير جدًا. يُرجى اختيار ملف أصغر (بحد أقصى 1 ميجابايت)
         programs_skill:
-          too_many_visible_skills: You can only have two visible skill per program
+          too_many_visible_skills: لا يمكنك الحصول على أكثر من مهارة ظاهرة لكل برنامج
         shop:
-          prevent_update_currency_after_first_transaction: You can't change the Shop currency
-          single_shop_per_account: You can only have one shop per account
+          prevent_update_currency_after_first_transaction: لا يمكنك تغيير عملة المتجر
+          single_shop_per_account: يمكنك الحصول على متجر واحد فقط لكل حساب
         registration:
           attributes:
             user_id:
               taken: مسجل بالفعل
         administrator:
-          already_email_recipient: You've already defined an email receiver
-          max_reached: You can't have more than 3 admins
+          already_email_recipient: لقد حددت بالفعل مستلم بريد إلكتروني
+          max_reached: لا يمكنك امتلاك أكثر من 3 مشرفين
           attributes:
             email:
-              not_found: Email not found
+              not_found: لم يتم العثور على البريد الإلكتروني
         organization_owner:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: تم تأكيد بريدك الإلكتروني بالفعل ، يمكنك تسجيل الدخول.
         customer:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: تم تأكيد بريدك الإلكتروني بالفعل ، يمكنك تسجيل الدخول.
         user:
           attributes:
             email:
-              not_found: Email not found
+              not_found: لم يتم العثور على البريد الإلكتروني
     models:
       organization_credit:
-        zero: Crédits
-        one: Crédit
-        two: Crédits
-        few: Crédits
-        many: Crédits
-        other: Crédits
+        zero: نقاط
+        one: رصيد
+        two: رصيدان
+        few: أرصدة
+        many: أرصدة
+        other: النقاط
       category:
         zero: الفئات
         one: الفئة
@@ -2433,49 +2476,49 @@ ar:
         few: الفئات
         many: الفئات
         other: الفئات
-      global_config: General Configuration
+      global_config: التكوين العام
       custom_field_value:
-        zero: Custom field value
-        one: Custom field value
-        two: Custom field value
-        few: Custom field value
-        many: Custom field value
-        other: Custom field value
+        zero: قيمة الحقل المخصصة
+        one: قيمة الحقل المخصصة
+        two: قيمة الحقل المخصصة
+        few: قيم الحقول المخصصة
+        many: قيمة الحقل المخصصة
+        other: قيم الحقول المخصصة
       custom_field_definition:
-        zero: Custom field definition
-        one: Custom field definition
-        two: Custom field definition
-        few: Custom field definition
-        many: Custom field definition
-        other: Custom field definition
+        zero: تعريف الحقل المخصص
+        one: تعريف الحقل المخصص
+        two: تعريف الحقل المخصص
+        few: تعريفات الحقول المخصصة
+        many: خاصية تعريف الحقل المخصص
+        other: تعريفات الحقول المخصصة
       yunoo/custom_field_values:
-        zero: Custom field values
-        one: Custom field value
-        two: Custom field values
-        few: Custom field values
-        many: Custom field values
-        other: Custom field values
+        zero: قيم الحقول المخصصة
+        one: قيمة الحقل المخصصة
+        two: قيم الحقول المخصصة
+        few: قيم الحقول المخصصة
+        many: قيم الحقول المخصصة
+        other: قيم الحقول المخصصة
       yunoo/custom_field_definitions:
-        zero: Custom field definitions
-        one: Custom field definition
-        two: Custom field definitions
-        few: Custom field definitions
-        many: Custom field definitions
-        other: Custom field definitions
+        zero: تعريفات الحقول المخصصة
+        one: تعريف الحقل المخصص
+        two: تعريفات الحقول المخصصة
+        few: تعريفات الحقول المخصصة
+        many: تعريفات الحقول المخصصة
+        other: تعريفات الحقول المخصصة
       catalogs_product:
         zero: Produits
-        one: Produit
+        one: منتج
         two: Produits
-        few: Produits
+        few: المنتجات
         many: Produits
-        other: Produits
+        other: المنتجات
       registration_request:
-        zero: Registration requests
-        one: Registration request
-        two: Registration requests
-        few: Registration requests
-        many: Registration requests
-        other: Registration requests
+        zero: طلبات التسجيل
+        one: طلب التسجيل
+        two: طلبا التسجيل
+        few: طلبات التسجيل
+        many: طلبات التسجيل
+        other: طلبات التسجيل
       catalog:
         zero: الفهارس
         one: الكتالوج
@@ -2505,19 +2548,19 @@ ar:
         many: الخطوات
         other: الخطوات
       three_sixty_learning/path:
-        zero: Paths
+        zero: مسارات التدريب
         one: مسار التدريب
-        two: Paths
-        few: Paths
-        many: Paths
-        other: Paths
+        two: مسارات التدريب
+        few: مسارات التدريب
+        many: مسارات التدريب
+        other: مسارات التدريب
       three_sixty_learning/path_session:
-        zero: Paths session
-        one: Path session
-        two: Paths session
-        few: Paths session
-        many: Paths session
-        other: Paths session
+        zero: جلسة مسارات التدريب
+        one: جلسة المسار
+        two: جلسة مسارات التدريب
+        few: جلسة مسارات التدريب
+        many: جلسة مسارات التدريب
+        other: جلسات المسار
       three_sixty_learning/course:
         zero: الدورات التدريبية
         one: الدورة التدريبية
@@ -2533,19 +2576,19 @@ ar:
         many: المهارات
         other: المهارات
       yunoo/path:
-        zero: Paths Yunoo
-        one: Path Yunoo
-        two: Paths Yunoo
-        few: Paths Yunoo
-        many: Paths Yunoo
-        other: Paths Yunoo
+        zero: مسارات Yunoo
+        one: Yunoo Path
+        two: مسارات Yunoo
+        few: مسارات Yunoo
+        many: مسارات Yunoo
+        other: مسارات Yunoo
       yunoo/course:
-        zero: Modules Yunoo
-        one: Module Yunoo
-        two: Modules Yunoo
-        few: Modules Yunoo
-        many: Modules Yunoo
-        other: Modules Yunoo
+        zero: وحدات Yunoo
+        one: Yunoo Module
+        two: وحدات Yunoo
+        few: وحدات Yunoo
+        many: وحدات Yunoo
+        other: وحدات Yunoo
       three_sixty_learning/group:
         zero: المجموعات
         one: المجموعة
@@ -2554,19 +2597,19 @@ ar:
         many: المجموعات
         other: المجموعات
       three_sixty_learning/group_item:
-        zero: Group Automations
-        one: Group Automation
-        two: Group Automations
-        few: Group Automations
-        many: Group Automations
-        other: Group Automations
+        zero: أتمتة المجموعة
+        one: أتمتة المجموعة
+        two: أتمتة المجموعة
+        few: أتمتة المجموعة
+        many: أتمتة المجموعة
+        other: عمليات أتمتة المجموعة
       three_sixty_learning/program:
-        zero: Programs
+        zero: البرامج
         one: البرنامج
-        two: Programs
-        few: Programs
-        many: Programs
-        other: Programs
+        two: البرامج
+        few: البرامج
+        many: البرامج
+        other: البرامج
       moodle/course:
         zero: الدورات التدريبية
         one: الدورة التدريبية
@@ -2575,54 +2618,54 @@ ar:
         many: الدورات التدريبية
         other: الدورات التدريبية
       moodle/tenant:
-        zero: Tenants
-        one: Tenant
-        two: Tenants
-        few: Tenants
-        many: Tenants
-        other: Tenants
+        zero: المستأجرون
+        one: المستأجر
+        two: المستأجرون
+        few: المستأجرون
+        many: المستأجرون
+        other: المستأجرون
       rise_up/session_group:
-        zero: Rise Up Session Groups
-        one: Rise Up Session Group
-        two: Rise Up Session Groups
-        few: Rise Up Session Groups
-        many: Rise Up Session Groups
-        other: Rise Up Session Groups
+        zero: مجموعات جلسات Rise Up
+        one: مجموعة جلسات Rise Up
+        two: مجموعات جلسات Rise Up
+        few: مجموعات جلسات Rise Up
+        many: مجموعات جلسات Rise Up
+        other: مجموعات جلسات Rise Up
       rise_up/group:
-        zero: Rise Up Groups
-        one: Rise Up Group
-        two: Rise Up Groups
-        few: Rise Up Groups
-        many: Rise Up Groups
-        other: Rise Up Groups
+        zero: مجموعات Rise Up
+        one: مجموعة Rise Up
+        two: مجموعات Rise Up
+        few: مجموعات Rise Up
+        many: مجموعات Rise Up
+        other: مجموعات Rise Up
       rise_up/training:
-        zero: Rise Up Training
-        one: Rise Up Training
-        two: Rise Up Training
-        few: Rise Up Training
-        many: Rise Up Training
-        other: Rise Up Training
+        zero: تدريب Rise Up
+        one: تدريب Rise Up
+        two: تدريب Rise Up
+        few: تدريب Rise Up
+        many: تدريب Rise Up
+        other: تدريب Rise Up
       rise_up/training_path:
-        zero: Rise Up Paths
-        one: Rise Up Path
-        two: Rise Up Paths
-        few: Rise Up Paths
-        many: Rise Up Paths
-        other: Rise Up Paths
+        zero: مسارات Rise Up
+        one: مسار Rise Up
+        two: مسارات Rise Up
+        few: مسارات Rise Up
+        many: مسارات Rise Up
+        other: مسارات Rise Up
       rise_up/session:
-        zero: Rise Up Sessions
-        one: Rise Up Session
-        two: Rise Up Sessions
-        few: Rise Up Sessions
-        many: Rise Up Sessions
-        other: Rise Up Sessions
+        zero: جلسات Rise Up
+        one: جلسة Rise Up
+        two: جلسات Rise Up
+        few: جلسات Rise Up
+        many: جلسات Rise Up
+        other: جلسات Rise Up
       canvas_instructure/section:
-        zero: Sections
-        one: Section
-        two: Sections
-        few: Sections
-        many: Sections
-        other: Sections
+        zero: أقسام
+        one: قسم
+        two: أقسام
+        few: أقسام
+        many: أقسام
+        other: الأقسام
       canvas_instructure/course:
         zero: الدورات التدريبية
         one: الدورة التدريبية
@@ -2638,85 +2681,85 @@ ar:
         many: الدورات التدريبية
         other: الدورات التدريبية
       payment_transaction:
-        zero: Payments
+        zero: الدفعات
         one: الدفع
-        two: Payments
-        few: Payments
-        many: Payments
-        other: Payments
+        two: عمليتا دفع
+        few: الدفعات
+        many: الدفعات
+        other: الدفعات
       organization_owner:
-        zero: Organization owners
-        one: Organization owner
-        two: Organization owners
-        few: Organization owners
-        many: Organization owners
-        other: Organization owners
+        zero: مالكو المؤسسة
+        one: مالك المؤسسة
+        two: مالكا المؤسسة
+        few: مالكو المؤسسة
+        many: مالكو المؤسسة
+        other: مالكو المؤسسة
       frequently_asked_question:
-        zero: Frequently asked questions
-        one: Frequently asked question
-        two: Frequently asked questions
-        few: Frequently asked questions
-        many: Frequently asked questions
-        other: Frequently asked questions
+        zero: الأسئلة المتكررة
+        one: سؤال شائع
+        two: سؤالان شائعان
+        few: أسئلة شائعة
+        many: أسئلة شائعة
+        other: الأسئلة المتكررة
       billing_detail:
-        zero: Billing Details
-        one: Billing Details
-        two: Billing Details
-        few: Billing Details
-        many: Billing Details
-        other: Billing Details
+        zero: تفاصيل الفواتير
+        one: تفاصيل الفواتير
+        two: تفاصيل الفواتير
+        few: تفاصيل الفواتير
+        many: تفاصيل الفواتير
+        other: تفاصيل الفواتير
       shop:
-        zero: Shops
-        one: Shop
-        two: Shops
-        few: Shops
-        many: Shops
-        other: Shops
+        zero: المتاجر
+        one: متجر
+        two: متجران
+        few: متاجر
+        many: متاجر
+        other: المتاجر
       collaborator:
-        one: Collaborator
-        many: Collaborators
+        one: متعاون
+        many: المتعاونون
       programs_skill:
-        zero: Compétences
-        one: Compétence
-        two: Compétences
-        few: Compétences
-        many: Compétences
-        other: Compétences
+        zero: الكفاءات
+        one: كفاءة
+        two: كفاءتان
+        few: كفاءات
+        many: كفاءات
+        other: الكفاءات
       manager:
-        zero: Admins
-        one: Admin
-        two: Admins
-        few: Admins
-        many: Admins
-        other: Admins
+        zero: المسؤولون
+        one: مسؤول
+        two: مسؤولان
+        few: مسؤولون
+        many: مسؤولين
+        other: مسؤولون
       user:
-        zero: Customers
-        one: Customer
-        two: Customers
-        few: Customers
-        many: Customers
-        other: Customers
+        zero: عميل
+        one: عميل
+        two: عميلان
+        few: عملاء
+        many: عملاء
+        other: عملاء
       app_style:
-        zero: Design settings
-        one: Design settings
-        two: Design settings
-        few: Design settings
-        many: Design settings
-        other: Design settings
+        zero: إعدادات التصميم
+        one: إعدادات التصميم
+        two: إعدادات التصميم
+        few: إعدادات التصميم
+        many: إعدادات التصميم
+        other: إعدادات التصميم
       argument:
-        zero: Selling points
-        one: Selling point
-        two: Selling points
-        few: Selling points
-        many: Selling points
-        other: Selling points
+        zero: نقطة بيع
+        one: نقطة بيع
+        two: نقطتي بيع
+        few: نقاط بيع
+        many: نقاط بيع
+        other: نقاط بيع
       training_budget_transaction:
-        zero: Training Budget
-        one: Training Budget
-        two: Training Budget
-        few: Training Budget
-        many: Training Budget
-        other: Training Budget
+        zero: ميزانية التدريب
+        one: ميزانية التدريب
+        two: ميزانيتي تدريب
+        few: ميزانيات تدريب
+        many: ميزانيات تدريب
+        other: ميزانيات تدريب
       testimonial:
         zero: التعليقات
         one: مراجعة
@@ -2746,12 +2789,12 @@ ar:
         many: الفئات
         other: الفئات
       product:
-        zero: Products
+        zero: منتج
         one: المُنتج
-        two: Products
-        few: Products
-        many: Products
-        other: Products
+        two: منتجان
+        few: منتجات
+        many: منتجات
+        other: منتجات
       author:
         zero: الميسّرون
         one: مدرب الجلسة
@@ -2760,12 +2803,12 @@ ar:
         many: الميسّرون
         other: الميسّرون
       faq_item:
-        zero: FAQ
-        one: FAQ
-        two: FAQ
-        few: FAQ
-        many: FAQ
-        other: FAQ
+        zero: الأسئلة الشائعة
+        one: الأسئلة الشائعة
+        two: الأسئلة الشائعة
+        few: الأسئلة الشائعة
+        many: الأسئلة الشائعة
+        other: الأسئلة الشائعة
       registration:
         zero: التسجيلات
         one: التسجيل
@@ -2774,12 +2817,12 @@ ar:
         many: التسجيلات
         other: التسجيلات
       ticket:
-        zero: Requests
+        zero: طلب
         one: طلب
-        two: Requests
-        few: Requests
-        many: Requests
-        other: Requests
+        two: طلبان
+        few: طلبات
+        many: طلبات
+        other: طلبات
       mobility_text_translation:
         zero: الترجمات
         one: الترجمة
@@ -2795,43 +2838,43 @@ ar:
         many: الترجمات
         other: الترجمات
       organization:
-        zero: Organizations
+        zero: مؤسسة
         one: المنظمة
-        two: Organizations
-        few: Organizations
-        many: Organizations
-        other: Organizations
+        two: مؤسستان
+        few: مؤسسات
+        many: مؤسسات
+        other: المنظمات
       quote:
-        zero: Quotes
-        one: Quote
-        two: Quotes
-        few: Quotes
-        many: Quotes
-        other: Quotes
+        zero: عروض الأسعار
+        one: عرض أسعار
+        two: عرضي أسعار
+        few: عروض أسعار
+        many: عروض أسعار
+        other: عروض أسعار
     attributes:
       rise_up/custom_header:
-        tab: Tab name
-        embedded_url: Embedded URL
-        kind: Kind
-        rise_up_groups: Associated groups
-        rise_up_id: RiseUp Id
-        full_width: Full width
-        hide_breadcrumb: Hide breadcrumb
-        open_in_new_window: Open in new window
+        tab: اسم علامة التبويب
+        embedded_url: عنوان URL المضمن
+        kind: نوع
+        rise_up_groups: المجموعات المرتبطة
+        rise_up_id: معرّف RiseUp
+        full_width: العرض الكامل
+        hide_breadcrumb: إخفاء شريط التنقل
+        open_in_new_window: فتح في نافذة جديدة
       custom_field_definition:
         name: الاسم
         description: الوصف
         field_type: النوع
         field_types:
           text: نص
-          integer: Integer
+          integer: عدد صحيح
           date: التاريخ
-          boolean: Boolean
+          boolean: قيمة منطقية
         required: مطلوب
       custom_field_value:
         value: القيمة
-        entity: Entity
-        custom_field_definition: Definition
+        entity: كيان
+        custom_field_definition: تعريف
       collaborator:
         email: البريد الإلكتروني
         first_name: الاسم الأول
@@ -2839,51 +2882,51 @@ ar:
         organization: المنظمة
         user: المستخدم
         full_name: الاسم بالكامل
-        avatar: Profile Picture
+        avatar: صورة الملف الشخصي
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individual
+          individual: فرد
           company: الشركة
         to_first_name: الاسم الأول
         to_last_name: اسم العائلة
         to_email: البريد الإلكتروني
         to_phone: الهاتف
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        to_company_name: Company Name
-        to_tax_number: Tax Number
-        to_line_1: Address Line 1
-        to_line_2: Address Line 2
+        to_contact_first_name: اسم جهة الاتصال الأول
+        to_contact_last_name: اسم عائلة جهة الاتصال
+        to_contact_email: البريد الإلكتروني للتواصل
+        to_contact_phone: هاتف الاتصال
+        to_company_name: اسم الشركة
+        to_tax_number: الرقم الضريبي
+        to_line_1: سطر العنوان 1
+        to_line_2: سطر العنوان 2
         to_city: المدينة
         to_country: البلد
-        to_postal_code: Postal Code
+        to_postal_code: الرمز البريدي
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: رقم أمر الشراء
+        billable_kind: نوع قابل للفوترة
         billable_kinds:
-          individual: Individual
+          individual: فردي
           company: الشركة
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: الرقم الضريبي
+        user: زبون
         pdf_record: PDF
-        number: Number
+        number: رقم
         to_city: المدينة
         to_country: البلد
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: السطر 1
+        to_line_2: السطر 2
         to_phone: الهاتف
         to_postal_code: الرمز البريدي
         to_company_name: اسم الشركة
         to_email: البريد الإلكتروني
         to_first_name: الاسم الأول
         to_last_name: الاسم الأخير
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: اسم جهة الاتصال
+        to_contact_last_name: اسم عائلة جهة الاتصال
+        to_contact_email: البريد الإلكتروني للتواصل
+        to_contact_phone: هاتف الاتصال
+        line_items: بنود الخط
         pdf: PDF
         city: المدينة
         country: البلد
@@ -2896,44 +2939,44 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         phone_number: رقم الهاتف
-        stripe_quote: Stripe quote
+        stripe_quote: عرض أسعار Stripe
         invoice: الفاتوره
         statuses:
-          open: Open
+          open: مفتوح
           accepted: تم القبول
-          canceled: Canceled
+          canceled: ملغى
       line_item:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
-        billable_kind: Billable kind
+        billable_kind: نوع قابل للفوترة
         billable_kinds:
-          individual: Individual
+          individual: فردي
           company: الشركة
-        to_tax_number: Tax number
+        to_tax_number: الرقم الضريبي
         user: المستخدم
         pdf_record: PDF
-        number: Number
+        number: رقم
         to_city: المدينة
         to_country: البلد
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: السطر 1
+        to_line_2: السطر 2
         to_phone: الهاتف
         to_postal_code: الرمز البريدي
         to_company_name: اسم الشركة
         to_email: البريد الإلكتروني
         to_first_name: الاسم الأول
         to_last_name: الاسم الأخير
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: اسم جهة الاتصال
+        to_contact_last_name: اسم عائلة جهة الاتصال
+        to_contact_email: بريد جهة الاتصال الإلكتروني
+        to_contact_phone: هاتف جهة الاتصال
+        line_items: بنود الخط
         pdf: PDF
         city: المدينة
         country: البلد
-        line_1: Line 1
-        line_2: Line 2
+        line_1: الخط 1
+        line_2: الخط 2
         phone: الهاتف
         postal_code: الرمز البريدي
         company_name: اسم الشركة
@@ -2943,7 +2986,7 @@ ar:
         phone_number: رقم الهاتف
         created_at: 'تاريخ الإنشاء:'
         status: الحالة
-        data: Data
+        data: البيانات
         organization: المنظمة
         statuses:
           pending: معلق
@@ -2951,222 +2994,228 @@ ar:
           rejected: مرفوض
       organization_form:
         password: كلمة المرور
-        name: Name of the organization
+        name: اسم المؤسسة
         learners_count: عدد المتعلمين
-        organization_owner_last_name: Manager's last name
-        organization_owner_first_name: Manager's first name
-        first_name: Manager's first name
-        last_name: Manager's last name
-        organization_owner_email: Manager's email
-        email: Manager's email
+        organization_owner_last_name: اسم عائلة المدير
+        organization_owner_first_name: اسم المدير
+        first_name: اسم المدير
+        last_name: اسم عائلة المدير
+        organization_owner_email: بريد المدير الإلكتروني
+        email: بريد المدير الإلكتروني
         organization: المنظمة
-        organization_owner: Propriétaire du compte
+        organization_owner: مالك الحساب
       organization:
-        general_informations: General informations
+        general_informations: معلومات عامة
         Configuration: التكوين
-        lms_configuration: LMS Configuration
+        lms_configuration: تهيئة LMS
         consumption: الاستهلاك
-        financials: Financials
-        stripe_configuration: Stripe Configuration
-        billing_details: Billing details
-        catalog_and_collaborators: Catalog and Collaborators
-        three_sixty_learning_groups: Associated Groups
-        rise_up_groups: Associated Groups
-        three_sixty_learning_group_items: Associated Groups
-        rise_up_group_items: Associated Groups
-        collaborators_count: Collaborators count
+        financials: الشؤون المالية
+        stripe_configuration: تهيئة Stripe
+        billing_details: تفاصيل الفواتير
+        catalog_and_collaborators: الدليل والمتعاونون
+        three_sixty_learning_groups: المجموعات المرتبطة
+        rise_up_groups: المجموعات المرتبطة
+        three_sixty_learning_group_items: المجموعات المرتبطة
+        rise_up_group_items: المجموعات المرتبطة
+        collaborators_count: عدد المتعاونين
         management_modes:
-          budget: Budget
-          buy: Sale
-        management_mode: Management Mode
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-        name: Name of the organization
+          budget: الميزانية
+          buy: البيع
+        management_mode: وضع الإدارة
+        valid_credits: النقاط الصالحة
+        used_credits: النقاط المستخدمة
+        valid_grouped_organization_credits: النقاط الصالحة (المجموع)
+        used_grouped_organization_credits: النقاط المستخدمة (المجموع)
+        create_collaborator_on_lms_from_import: إنشاء متعاون على نظام إدارة التعلم أثناء الاستيراد (أو الإنشاء)
+        name: اسم المؤسسة
         learners_count: عدد المتعلمين
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: اسم عائلة المدير
+        first_name: اسم المدير
+        email: بريد المدير الإلكتروني
+        allow_buy_budget: تمكين وضع الميزانية
+        enable_collaborator_upload: تمكين تحميل المتعاونين
+        organization_owner: مدير المؤسسة
       organization_credit:
-        swappable: Swappable
+        swappable: قابلة للتبديل
         organization: المنظمة
         Product: المُنتج
         registration: التسجيل
         quantity: الكمية
-        kind: Kind
+        kind: نوع
         kinds:
-          universal: Universal
+          universal: عام
           product: المُنتج
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: مفتوح
+          used: مستخدم
+          canceled: ملغي
       grouped_organization_credit:
-        universal: Universal
+        universal: عام
         product: المُنتج
         organization_credits_count: عدد النقاط
       app_style:
-        logos: Logos
+        personalisation: إضفاء الطابع الشخصي
+        logos: الشعارات
         colors: ألوان
+        general: عام
+        buttons: أزرار
+        gradient_banner: لافتة متدرجة
+        tags: العلامات
         font: Font
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: شعار سطح المكتب (التذييل)
+        app_logo: شعار سطح المكتب (الرأس)
+        logo_1x1: شعار الهاتف المحمول
+        tag_background_color: لون خلفية العلامات (علامة قريبًا)
+        tag_text_color: لون نص العلامات (علامة قريبًا)
+        base_text_color: لون النص الأساسي
+        text_color_on_gradient: لون النص على خلفية متدرجة (الصفحة الرئيسية، الأهداف في صفحة التدريب)
+        btn_primary_background_color: لون خلفية الأزرار الأساسية (اكتشف المزيد، اشترِ الآن)
+        btn_primary_text_color: لون نص الأزرار الأساسية (اكتشف المزيد، اشترِ الآن)
+        btn_secondary_background_color: لون خلفية الأزرار الثانوية (أضف إلى السلة)
+        btn_secondary_text_color: لون نص الأزرار الثانوية (أضف إلى السلة)
+        btn_tertiary_background_color: لون خلفية الأزرار الثلاثية (الوصول إلى السلة)
+        btn_tertiary_text_color: لون نص الأزرار الثانوية (الوصول إلى السلة)
+        background_gradient_start: بدء لون التدرج (الصفحة الرئيسية، الأهداف في صفحة التدريب)
+        background_gradient_end: لون التدرج الختامي (الصفحة الرئيسية، الأهداف على صفحة التدريب)
+        font_css_rule: قاعدة Css (font-family)
+        font_href: رابط Typo
       global_config:
-        root_redirect_url: URL racine de redirection
+        search: بحث
+        root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
-        billing_details: Billing details
+        billing_details: تفاصيل الفواتير
         support: الدعم
-        social_logins: Social logins
-        stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
-        google_map_api_key: Google map api key
+        social_logins: وسائل التواصل الإجتماعي
+        stripe_integration: تكامل Stripe
+        payment_integration: تكامل الدفع
+        website_tracking: تتبع الموقع
+        bank_account_details: تفاصيل الحساب المصرفي
+        design_settings: إعدادات التصميم
+        subscription_config: تهيئة الاشتراك
+        admin_primary_color: اللون الأساسي للمسؤول
+        google_map_api_key: مفتاح API خرائط Google
         billing_details_company_name: اسم الشركة
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: رقم الشركة
+        billing_details_line_1: سطر العنوان 1
+        billing_details_line_2: العنوان، السطر ٢
         billing_details_city: المدينة
         billing_details_zip_code: الرمز البريدي
         billing_details_country: البلد
         billing_details_email: البريد الإلكتروني
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        billing_details_tax_number: رقم الضريبة
+        billing_details_invoice_prefix: بادئة الفاتورة
+        billing_details_send_invoice_after_checkout: إرسال الفاتورة تلقائيًا
+        billing_details_current_increment: رقم بدء الفاتورة
+        enable_sign_ups: إظهار لافتة المؤسسة
+        default_currency_code: العملة الافتراضية
+        default_language_code: اللغة الافتراضية
+        present_alternate_currencies_codes: العملات البديلة
+        present_alternate_languages_codes: اللغات البديلة
+        activate_authors_module: تنشيط وحدة المؤلفين
+        enable_search: تنشيط البحث
+        enable_contact_page: تنشيط صفحة الاتصال
+        show_filters_on_homepage: إظهار عوامل التصفية على الصفحة الرئيسية
+        support_email: بريد إلكتروني للدعم
+        support_phone_number: رقم هاتف الدعم
+        email_recipient: البريد الإلكتروني للمستلم للإشعارات
+        active_fundings_filter: مرشحات التمويل المرئية
+        active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
+        active_languages_filter: مرشحات اللغة المرئية
+        active_skills_filter: مرشحات المهارات المرئية
+        google_tag_manager_container_id: معرف حاوية GTM
+        send_customer_confirmation_email: إرسال بريد إلكتروني لتأكيد العميل
+        maintenance_message: رسالة الصيانة
+        maintenance_mode: وضع الصيانة
+        backoffice_language: لغة الواجهة الخلفية
         default_locale: اللغة الافتراضية
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: عنوان SEO لصفحة الكتالوج (الفهرس)
+        program_index_meta_description: الوصف التعريفي لصفحة الكتالوج (الفهرس)
+        program_index_og_title: عنوان OG لصفحة الكتالوج (الفهرس)
+        program_index_og_description: وصف OG لصفحة الكتالوج (الفهرس)
+        account_name: اسم الحساب
+        account_subdomain: اسم النطاق الفرعي للحساب
+        account_owner: صاحب الحساب
         locale: اللّغة
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: عنوان URL أساسي لـ Moodle LMS
+        three_sixty_learning_base_url: عنوان URL أساسي لـ 360Learning LMS
+        three_sixty_learning_api_key: مفتاح Api 360Learning
+        three_sixty_learning_company_id: معرّف المؤسسة 360Learning
+        three_sixty_learning_sso_secret: SSO السري
+        revocation_notice_period_in_days: فترة إشعار الإلغاء بالأيام
+        subscription_grace_period_in_days: فترة سماح للاشتراك بالأيام
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: رقم أمر الشراء
         billable_kind:
-          individual: Individual
+          individual: فردي
           company: الشركة
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: الرقم الضريبي
+        user: العميل
         pdf_record: PDF
-        number: Number
+        number: رقم
         to_city: المدينة
         to_country: البلد
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: السطر 1
+        to_line_2: السطر 2
         to_phone: الهاتف
         to_postal_code: الرمز البريدي
         to_company_name: اسم الشركة
         to_email: البريد الإلكتروني
         to_first_name: الاسم الأول
         to_last_name: الاسم الأخير
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: اسم المُتصل الأول
+        to_contact_last_name: اسم المُتصل الأخير
+        to_contact_email: البريد الإلكتروني للمُتصل
+        to_contact_phone: هاتف المُتصل
+        line_items: بنود الخط
         pdf: PDF
         statuses:
-          open: Open
+          open: مفتوح
           accepted: تم القبول
-          canceled: Canceled
+          canceled: ملغى
           draft: مسودة
           paid: مدفوع
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: رقم الفاتورة التالي
+        invoice_prefix: بادئة اسم الفاتورة
+        current_increment: رقم بدء الفاتورة
         email: البريد الإلكتروني
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
-        line_1: Addresse line 1
-        line_2: Addresse line 2
+        send_invoice_after_checkout: إرسال الفاتورة تلقائيًا
+        company_name: اسم الشركة
+        line_1: سطر العنوان 1
+        line_2: سطر العنوان 2
         city: المدينة
         country: البلد
-        postal_code: Zip Code
+        postal_code: الرمز البريدي
       argument:
         description: الوصف
-        icon: Icon
+        icon: أيقونة
       catalog:
         slug: URL
-        name: Identifier
+        name: المُعرف
         title: العنوان
         description: الوصف
-        subtitle: Subtitle
-        products: Products
+        subtitle: العنوان الفرعي
+        products: المنتجات
         is_default: تلقائي
-        catalogs_products: Products
+        catalogs_products: المنتجات
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: المبلغ (بالوحدات)
+        total: المبلغ (بالوحدات)
         organization: المنظمة
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: العميل
+        kind: نوع الطلب
         product: المُنتج
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: طلب CPF
+          generic_request: طلب عام
+          training_request: طلب تدريب
+        contact_kind: نوع جهة الاتصال
+        contact_level: المستوى الحالي
+        sent_at: تاريخ الإرسال
         status: الحالة
         email: البريد الإلكتروني
         first_name: الاسم الأول
@@ -3175,155 +3224,156 @@ ar:
         company_name: اسم الشركة
         phone: الهاتف
         phone_number: الهاتف
-        user: Client
+        user: العميل
         program: البرنامج
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: كم عدد الأشخاص الذين ترغب في تدريبهم؟
+        themes_of_interest: مواضيع الاهتمام
         statuses:
           to_do: قائمة المهام
-          doing: Doing
-          done: Done
+          doing: قيد التنفيذ
+          done: مكتمل
         learners_counts:
-          one: 1
-          two_to_ten: Between 2 and 10
-          eleven_to_one_hundred: Between 11 and 100
-          more_than_one_hundred: More than 100
+          one: ١
+          two_to_ten: بين ٢ و ١٠
+          eleven_to_one_hundred: بين ١١ و ١٠٠
+          more_than_one_hundred: أكثر من 100
         contact_levels:
-          bep_cap: BEP CAP
-          bac: BAC
-          bac_plus_two: BAC +2
-          bac_plus_three: BAC +3
-          bac_plus_four: BAC +4
-          bac_plus_five: BAC +5
-          sup_bac_plus_five: '> BAC +5'
+          bep_cap: شهادة الدراسة المهنية
+          bac: شهادة البكالوريا
+          bac_plus_two: شهادة البكالوريا +2
+          bac_plus_three: شهادة البكالوريا +3
+          bac_plus_four: شهادة البكالوريا +4
+          bac_plus_five: شهادة البكالوريا +5
+          sup_bac_plus_five: '> شهادة البكالوريا +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: موظف حالي
+          job_seeker: باحث عن عمل
           company: الشركة
-          student: Student
+          student: طالب
       session:
-        fully_booked: Fully booked
+        fully_booked: محجوز بالكامل
         program: البرنامج
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: يحتوي على حد أقصى للمستخدم
+        userLimit: حد المستخدم
         start_date: تاريخ البدء
         end_date: تاريخ الانتهاء
-        argument_ids: Arguments
+        argument_ids: الحجج
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: المعرّف
+        identifier: المعرّف
+        order: الترتيب
+        yunoo_name: اسم يونو
       frequently_asked_question:
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:
-        identifer: Identifier
+        identifer: المعرّف
         name: العنوان
         description: الوصف
-        image_cover: Cover image
+        image_cover: صورة الغلاف
         courses: الوحدات
       yunoo/course:
-        identifier: Identifier
+        identifier: المعرّف
         yunoo_title: العنوان
         description: الوصف
-        embeddable_url: Embedded resource url
+        embeddable_url: عنوان مورد مضمن
       three_sixty_learning/course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: المدة (بالدقائق
+        preview_video_url: معاينة الفيديو
         description: الوصف
         yunoo_title: العنوان
       three_sixty_learning/path_session:
-        lms_name: LMS title
+        lms_name: عنوان LMS
         end_date: تاريخ الانتهاء
-        details: Détails
-        lms_id: LMS Id
+        details: التفاصيل
+        lms_id: معرف LMS
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: عنوان LMS
+        lms_id: معرّف LMS
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: عنوان LMS
         author: المؤلف
         steps: خطوات
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: عنوان Yunoo
+        lms_id: معرّف LMS
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: المجموعات المقترنة
+        best_seller_tag: علامة الأكثر مبيعًا
+        short_description: وصف قصير (الحد الأقصى 120 حرفًا)
+        recommended_programs: البرامج الموصى بها
+        og_title: عنوان OG
+        og_description: وصف OG
+        meta_description: وصف Meta
         languages: اللغات
         programs_skills: المهارات
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: الجلسات المستقبلية
+        default_lms_image: الصورة الافتراضية من LMS
+        lms_name: عنوان LMS
         courses_programs: الدورات التدريبية
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: غلاف الصورة
+        upcoming_date: التاريخ القادم
+        argument_ids: نقاط البيع
         publication_status: الحالة
         author: المؤلف
         category: الفئة
         goals: الأهداف
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Yunoo العنوان
+        headline: العنوان الرئيسي
         description: الوصف
         created_at: 'تاريخ الإنشاء:'
-        updated_at: Updated at
+        updated_at: تم التحديث في
         author_id: المؤلف
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: لا توجد جلسات تتطابق مع الوضع الذي حددته
+        open_for_registrations_session_presenter: ستتم إضافة العملاء إلى الجلسة التالية
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: فريد
+          selectable: قابل للتحديد
       shop:
-        currency: Currency
+        currency: العملة
         locale: اللّغة
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: إيرادات الشهر الحالي
+        total_revenue: إجمالي الإيرادات
+        total_application_fee_amount: رسوم الطلب
       administrator:
         email: البريد الإلكتروني
         password: كلمة المرور
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: مستلم إشعارات البريد الإلكتروني
+        password_confirmation: تأكيد كلمة المرور
         accepted_legal_notice_at: تنويه قانوني
         first_name: الاسم الأول
         last_name: الاسم الأخير
       user:
         types:
-          collaborator: Collaborator
+          collaborator: المتعاون
           administrator: المسؤول
           manager: مدير
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: صاحب الحساب
+        created_at: تم إنشاؤها في
+        payment_transactions: عمليات الشراء
+        registrations: التسجيلات
         email: البريد الإلكتروني
         password: كلمة المرور
-        password_confirmation: Password confirmation
+        password_confirmation: تأكيد كلمة المرور
         accepted_legal_notice_at: تنويه قانوني
         first_name: الاسم الأول
         last_name: الاسم الأخير
-        custom_field_values: Custom field values
+        custom_field_values: قيم الحقول المخصصة
       payment_transaction:
         invoice: الفاتوره
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: معرفات رسوم Stripe
+        discount_coupons: كوبونات الخصم
+        lms_learning_item_names: الدورات التدريبية (عنوان LMS)
+        user: عميل
         registrations: التسجيلات
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: السعر الإجمالي
+        total_amount_without_tax: الإجمالي بدون ضرائب
+        total_amount_tax: قيمة الضريبة
+        total_amount_discount: إجمالي الخصم
         created_at: التاريخ
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
+        total_with_tax: الإجمالي مع الضريبة
+        total_without_tax: إجمالي بدون ضريبة
+        total_tax: إجمالي الضريبة
         total_discount: إجمالي الخصم
       registration:
         learning_item: التدريب
@@ -3445,6 +3495,11 @@ ar:
         goals: أهداف التعلم
         languages: اللغات المتاحة
         testimonials: شهادات العملاء
+        marketplace: السوق
+        users_and_role: المستخدمون ودور المستخدم
+        sales_and_billing: المبيعات والفوترة
+        settings: الإعدادات
+        content: محتوى
         ranking_percentage: معدل الرضا (%)
         learning_item: كائن Lms ذو صلة
         display_price_kind: عرض السعر
@@ -3551,633 +3606,631 @@ ar:
       new_ticket: "تذكرة جديدة :"
     quote_mailer:
       send_quote:
-        subject: "Your quote from %{account_name}"
-        title: "Your Quote"
+        subject: "عرض أسعارك من %{account_name}"
+        title: "عرض أسعارك"
         greeting: "مرحبا %{customer_name},"
-        message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
-        button_text: "Accept Quote"
+        message: "شكرًا لك على طلب عرض أسعار. يُرجى مراجعته وقبوله إذا كنت جاهزًا للمتابعة."
+        button_text: "قبول عرض الأسعار"
     invoice_mailer:
       invoice_paid_by_customer:
-        subject: "Thank you for your payment"
-        message: "You have paid the invoice %{invoice_number}. You can now access your training space by clicking <a href='%{customer_space_url}'> here</a>"
+        subject: "نشكرك على عملية الدفع"
+        message: "لقد قمت بدفع الفاتورة %{invoice_number}. يمكنك الآن الوصول إلى مساحة التدريب الخاصة بك من خلال النقر على <a href='%{customer_space_url}'> هنا</a>"
       invoice_paid_by_organization:
-        subject: "Thank you for your payment"
-        message: "You have paid the invoice %{invoice_number}. You can now access your training space by clicking <a href='%{organization_space_url}'> here</a>"
+        subject: "نشكرك على عملية الدفع"
+        message: "لقد قمت بدفع الفاتورة %{invoice_number}. يمكنك الآن الوصول إلى مساحة التدريب الخاصة بك من خلال النقر على <a href='%{organization_space_url}'> هنا</a>"
       send_invoice_from_quote:
-        subject: "Your invoice from %{account_name}"
-        title: "Your Invoice"
+        subject: "فاتورتك من %{account_name}"
+        title: "فاتورتك"
         greeting: "مرحبا %{customer_name},"
-        message: "Thank you for accepting the quote. Please review the invoice and pay it if you're ready to proceed."
-        button_text: "Pay Invoice"
+        message: "نشكرك على قبول عرض الأسعار. يرجى مراجعة الفاتورة ودفعها إذا كنت مستعدًا للمتابعة."
+        button_text: "ادفع الفاتورة"
     organization:
       notify_organization_manager_revocation_done:
-        subject: We have revoked registrations linked to your subscription
-        content_html: "You have not revoked the registrations linked to the subscription %{subscription_name} in time. We have therefore proceeded with the necessary revocations for you. Here are the registrations that have been revoked :"
+        subject: لقد أبطلنا التسجيلات المرتبطة باشتراكك
+        content_html: "لم تقم بإلغاء التسجيلات المرتبطة باشتراك %{subscription_name} في الوقت المحدد. لذلك، قمنا بإجراء عمليات الإلغاء اللازمة لك. فيما يلي التسجيلات التي تم إلغاؤها:"
     forced_revocation_link_mailer:
       alert:
-        subject: Please revoke registrations linked to your subscription.
-        content_html: "Following the modification of your subscription %{subscription_title} (reduction in the number of places), you must now revoke %{count} active registrations. Please follow this <a href=\"%{link}\">link</a> to revoke the registrations"
-    yunoo_name: Team @Yunoo
+        subject: يرجى إلغاء التسجيلات المرتبطة باشتراكك.
+        content_html: "في أعقاب تعديل اشتراكك %{subscription_title} (انخفاض في عدد المقاعد)، يجب عليك الآن إبطال %{count} تسجيلات نشيطة. الرجاء اتباع <a href=\"%{link}\">هذا الرابط</a> لإبطال التسجيلات"
+    yunoo_name: فريق @Yunoo
     products:
       alert_products_with_archived_related_lms_objects:
-        subject: Please be aware, you have products linked to archived LMS objects on your Yunoo store.
-        content_html: The product <strong>%{product_slug}</strong> is linked to an archived LMS object. The archived items are as follows - %{archived_items}. Registrations on the LMS will not be successful <a href="%{product_url}">View the product</a>.
+        subject: يرجى العلم أن لديك منتجات مرتبطة بعناصر LMS مؤرشف في متجر Yunoo الخاص بك.
+        content_html: المنتج <strong>%{product_slug}</strong> مرتبط بعنصر LMS مؤرشف. العناصر المؤرشفة هي كما يلي - %{archived_items}. لن تنجح التسجيلات في LMS <a href="%{product_url}">عرض المنتج</a>.
       alert_products_published_in_test_mode:
-        subject: Please be aware, you have products published in 'test' mode on your Yunoo store.
-        content_html: The product <strong>%{product_slug}</strong> is published in test mode and therefore cannot be purchased yet. If this is an error, please switch it to 'live' mode, to start selling it. <a href='%{product_url}'>View the product</a>
+        subject: يرجى العلم أن لديك منتجات منشورة في وضع "الاختبار" على متجرك Yunoo.
+        content_html: المنتج <strong>%{product_slug}</strong> منشور في وضع الاختبار وبالتالي لا يمكن شراؤه بعد. إذا كان هذا خطأ، فيُرجى التبديل إلى الوضع "العام"، لبدء بيعه. <a href='%{product_url}'>عرض المنتج</a>
     link: الرابط
-    team_with_name: Team @%{account_name}.
-    team: Team
-    hello: "Hi %{identifier},"
+    team_with_name: فريق @%{account_name}.
+    team: أداة Teams
+    hello: "مرحبًا %{identifier}،"
     thank_you: شكراً لك
     invoice:
-      subject: Your invoice for your training with %{account_name}
+      subject: فاتورتك للتدريب مع %{account_name}
     user_creation_failure:
-      subject: "Account creation on LMS for %{customer_email} failed"
+      subject: "فشل إنشاء حساب على LMS لـ %{customer_email}"
       recap:
-        content_html: "<p>A user account on your LMS could not be created for the following reason : %{failure_reason}</p>"
+        content_html: "<p>تعذر إنشاء حساب مستخدم على نظام إدارة التعلم الخاص بك للسبب التالي: %{failure_reason}</p>"
     registration_failure:
-      subject: "Subscription of %{customer_email} for %{learning_item_title} failed"
+      subject: "فشل اشتراك %{customer_email} في %{learning_item_title}"
       recap:
         account_owner:
-          content_html: "<p>A subscription could not be placed for the following reason : %{failure_reason}</p> <p>Customer %{customer_email}, who bought product %{product_title} could not be subscribed to %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>For your records, this is the stripe checkout session id : %{stripe_checkout_session_id}"
+          content_html: "<p>تعذر إجراء اشتراك للسبب التالي: %{failure_reason}</p> <p>العميل %{customer_email}، الذي اشترى المنتج %{product_title} لا يمكنه الاشتراك في %{learning_item_title}، lms_id: %{learning_item_lms_id}</p> <p>لسجلاتك، ‏‫معرف جلسة Stripe Checkout‬ هو: %{stripe_checkout_session_id}</p>"
     order_fulfillment:
       new_order_fulfilled:
-        subject: "A new order was created on your Yunoo training shop"
-        content_html: "A new order has been fulfilled by %{full_name} - %{email}. Please find the details below :"
+        subject: "تم إنشاء طلب جديد في متجر Yunoo للتدريب الخاص بك"
+        content_html: "لقد تم إنجاز طلب جديد بواسطة %{full_name} - %{email}. يرجى الاطلاع على التفاصيل أدناه:"
       confirm:
         customer:
-          content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p> <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p> <p>Please find a recap of your order here and your invoice attached:</p>"
+          content_html: "<p>تمت عملية الدفع بنجاح. نشكرك على ثقتك بنا في تدريبك.</p> <p>لقد تلقيت صلاحية الوصول إلى منصة التدريب الخاصة بنا، إذا لم يكن الأمر كذلك، فيرجى الاتصال بنا على: %{invoice_email}</p> <p>يرجى الاطلاع على ملخص طلبك هنا والعثور على فاتورتك مرفقة:</p>"
         organization_owner:
-          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p> <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p> <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+          content_html: "<p>لقد تلقينا دفعتك، ونشكرك على ثقتك.</p> <p>يمكنك الوصول إلى مساحة شركتك، حيث يمكنك إدارة المتعلمين التابعين لك.</p> <p>فيما يلي ملخص مشترياتك بالإضافة إلى فاتورتك المرفقة:</p>"
     unlock_instructions:
-      unlock: 'Unlock my account'
-      locked_reason: Your account was blocked after too many connection attempts
-      click_to_unlock: Please click to unlock your account
+      unlock: 'فتح حسابي'
+      locked_reason: تم حظر حسابك بعد عدة محاولات اتصال
+      click_to_unlock: يرجى النقر لفتح حسابك
     email_changed:
-      unconfirmed_email: 'We are contacting you to inform you that your email was changed %{unconfirmed_email}.'
-      confirmed_email: 'We are contacting you to inform you that your email was changed : %{email}'
+      unconfirmed_email: 'نتصل بك لإبلاغك بأنه تم تغيير بريدك الإلكتروني %{unconfirmed_email}.'
+      confirmed_email: 'نتصل بك لإعلامك بتغيير بريدك الإلكتروني: %{email}'
     password_change:
-      confirm: This mail is to confirm that your password was changed
+      confirm: تم تغيير كلمة مرورك
     invitation_instructions:
       organization_owner:
-        content_html: "<p>Congratulation, you received an invitation as a team manager</p> <p>Please note that by logging in as a team manager, you have the option of:</p> <ul> <li>Assign trainings to your team members</li> </ul> <p>To finalize your registration, please click the following link :%{accept_invitation_link}.</p>"
-      confirm_yunoo_account_html: "<p>Your Yunoo account was successfully created, please accept this invitation %{accept_invitation_link} to start using Yunoo.</p>"
-      accept_invitation: Accept invitation
-      accept_invitation_v2: accept invitation
+        content_html: "<p>تهانينا، لقد تلقيت دعوة كمدير حساب</p> <p>يرجى ملاحظة أنه من خلال تسجيل الدخول كمدير حساب، سيكون لديك الخيار لـ:</p> <ul> <li>تعيين الدورات التدريبية لأعضاء فريقك</li> </ul> <p>للانتهاء من التسجيل، الرجاء الضغط على الرابط التالي: %{accept_invitation_link}.</p>"
+      confirm_yunoo_account_html: "<p>تم إنشاء حساب Yunoo الخاص بك بنجاح، الرجاء قبول هذه الدعوة %{accept_invitation_link} لبدء استخدام Yunoo.</p>"
+      accept_invitation: قبول الدعوة
+      accept_invitation_v2: قبول الدعوة
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>نحن مسرورون بانضمامك إلى هذا الحساب التجريبي. لبدء الاستخدام، اتبع هذه الخطوات الأساسية:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>الخطوة 1: تأكيد الحساب وإعداد كلمة المرور</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>أكد حسابك</strong></p>
+                  <p>أولاً، <a href='%{accept_invitation_url}'>أكد حسابك</a>. هذه خطوة أولية أساسية للوصول إلى خدماتنا.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>أنشئ كلمة مرورك الشخصية</strong></p>
+                  <p>بعد التأكيد، أنشئ كلمة مرور آمنة لحماية وصولك.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>الخطوة 2: مشاهدة الفيديو التعريفي</h3>
+          <p>لقد أعددنا فيديو لإرشادك خلال خطواتك الأولى مع Yunoo. سيشرح لك كيفية إعداد متجرك عبر الإنترنت بكفاءة.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - شاهد الفيديو</p>
             </a>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+                <img style='max-width:300px;' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
-          </div>
-          <!-- Rest of the content for Step 2 -->
+          <h3>أنت متصل بالفعل بحساب Stripe تجريبي</h3>
+          <p>لاختبار الدفع، ما عليك سوى استخدام بطاقة اختبار Stripe 4242424242424242</p>
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>موقع كتالوج التدريب الخاص بك متصل بالفعل ومتاح على العنوان التالي: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>نتطلع لدعمك في نشر كتالوج التدريب عبر الإنترنت الخاص بك مع Yunoo.</p>
       account_owner:
-        confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
+        confirm_stripe: "للبدء في بيع الدورات التدريبية عبر الإنترنت، يجب عليك إنشاء حساب stripe الخاص بك من خلال النقر على هذا الرابط "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>يسعدنا انضمامك إلينا. للبدء، اتبع هذه الخطوات الأساسية:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>الخطوة 1: تأكيد الحساب وإنشاء كلمة المرور</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>تأكيد حسابك</strong></p>
+                  <p>أولاً، <a href='%{accept_invitation_url}'>قم بتأكيد حسابك</a>. هذه خطوة أولى أساسية للوصول إلى خدماتنا.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>إنشاء كلمة المرور الشخصية الخاصة بك</strong></p>
+                  <p>بعد التأكيد، قم بإنشاء كلمة مرور آمنة لحماية وصولك.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>الخطوة 2: شاهد فيديو المقدمة</h3>
+          <p>لقد قمنا بإعداد فيديو لإرشادك خلال خطواتك الأولى مع Yunoo. سوف يشرح كيفية إعداد متجرك الإلكتروني بكفاءة.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
-                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+                <p>FR - Yunoo: نشر كتالوج التدريب الخاص بك عبر الإنترنت 🚀 - شاهد الفيديو</p>
             </a>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- باقي المحتوى للخطوة 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
-          <!-- Rest of the content for Step 3 -->
+          <h3>الخطوة 3: إعداد حساب Stripe الخاص بك للبيع عبر الإنترنت</h3>
+          <p>إذا كنت ترغب في بيع دوراتك عبر الإنترنت، من الضروري إكمال إعداد حساب Stripe الخاص بك. سيسمح لك ذلك بإدارة المدفوعات بأمان.</p>
+          <a href='%{stripe_url}'>إعداد حساب Stripe الخاص بك</a>
+          <!-- باقي المحتوى للخطوة 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
-          <!-- Rest of the content for Step 4 -->
+          <h3>الخطوة 4: جدولة عرض توضيحي مخصص</h3>
+          <p>لاكتشاف كل خياراتنا وميزاتنا، احجز موعدًا لعرض توضيحي مخصص عبر جدولي.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>جدولة عرض توضيحي</a>
+          <!-- باقي المحتوى للخطوة 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>موقع كتالوج التدريب الخاص بك متاح بالفعل على الإنترنت ويمكن الوصول إليه عبر العنوان التالي: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>نتطلع إلى دعمك في نشر كتالوج التدريب الخاص بك عبر الإنترنت مع Yunoo.</p>
       administrator:
-        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from your LMS</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
+        content_html: "<p>لقد تمت دعوتك للانضمام إلى %{account_name} كمسؤول.</p><p>بصفتك مسؤولاً، يمكنك:</p><ul><li>تحرير محتويات الموقع الإلكتروني</li><li>استيراد الدورات التدريبية من نظام إدارة التعلم الخاص بك</li><li>التعامل مع المنتجات والأسعار</li><li>وأكثر من ذلك بكثير!</li></ul><p>للبدء في استخدام حسابك، يرجى قبول هذه الدعوة %{accept_invitation_link}.</p>"
       user:
-        content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
+        content_html: <p>لقد تمت دعوتك لإنشاء حساب على %{account_name} للوصول إلى دورتك التدريبية.</p>
     confirmation_instructions:
-      main_content_html: "<p>You successfully created an account on %{account_name}.</p><p>Please click the following link to confirm your account.</p>"
-      confirm_account: Confirm account
+      main_content_html: "<p>لقد أنشأت حسابًا بنجاح على %{account_name}.</p><p>يرجى النقر على الرابط التالي لتأكيد حسابك.</p>"
+      confirm_account: تأكيد الحساب
     reset_password_instructions:
       change_password: تغيير كلمة المرور
-      click_to_change_password_html: '<p>This mail was sent following a request to change passwords.</p><p>Click the following link to change your password</p>'
+      click_to_change_password_html: '<p>تم إرسال هذا البريد الإلكتروني بعد طلب تغيير كلمات المرور.</p><p>انقر فوق الرابط التالي لتغيير كلمة المرور الخاصة بك</p>'
       how_to_change_password_html: '<p></p>'
   contact_form_submission:
-    success: Your message was successfully sent, we will come back to you shortly
-    error: "Your message couldnt be sent for the following reason : %{error_message}"
+    success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
+    error: "تعذر إرسال رسالتك للسبب التالي: %{error_message}"
   callback_form_submission:
-    success: Your message was successfully sent, we will come back to you shortly
+    success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
   views:
     learners:
       learner:
-        organization_owner: Team leader
-        created_on_lms: Created on LMS
+        organization_owner: مدير الفريق
+        created_on_lms: 'تاريخ الإنشاء:  في LMS'
     accounts:
       new:
         title: Let's get started. We'll set up your account in a few steps. Ready ?
-    free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
+    free_trial_ended: "لقد انتهت الفترة التجريبية المجانية، الرجاء <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>الاتصال بنا</a> لمتابعة استخدام Yunoo"
     register:
-      title: Launch your connected training catalog in less than a minute
+      title: إطلاق فهرس التدريب المتصل بك في أقل من دقيقة
       thank_you:
-        title: Thank you for your registration
-        next_steps: "You will receive a confirmation email in a few minutes. <br> <br> If you don't receive it, please check your spam folder. <br> <br> If you have any questions, please contact us at the following address:"
-        support: You can contact us at contact@yunoo.io or on the <a href=%{link}> contact form </a>
+        title: شكرا لتسجيلك
+        next_steps: "ستتلقى رسالة تأكيد بالبريد الإلكتروني خلال بضع دقائق. <br> <br> إذا لم تستلمها، فيُرجى التحقق من مجلد البريد العشوائي. <br> <br> إذا كانت لديك أي أسئلة، فيُرجى الاتصال بنا على العنوان التالي:"
+        support: 'يمكنك التواصل معنا على <a href=''mailto:contact@yunoo.io'' style=''font-style: large; font-weight: bold; text-decoration: underline''>contact@yunoo.io</a> أو على <a href=%{link}> نموذج الاتصال </a>'
     registration_requests:
       new:
-        title: Registration Request
-        description: Please fill out the form below to request a registration
+        title: طلب التسجيل
+        description: يرجى ملء النموذج أدناه لطلب التسجيل
         get_back: عودة
         company_or_individual:
-          title: "Are you a company or an individual?"
+          title: "هل أنت شركة أم فرد؟"
         personal_informations:
-          title: "Personal Information"
-          description: "Please fill out your personal information"
+          title: "المعلومات الشخصية"
+          description: "يرجى ملء معلوماتك الشخصية"
         company_informations:
-          title: "Company Information"
-          description: "Please fill out your company information"
+          title: "معلومات الشركة"
+          description: "يرجى ملء معلومات شركتك"
         address:
           title: "العنوان"
-          description: "Please fill out your address details"
+          description: "الرجاء إدخال تفاصيل عنوانك"
         choose_items:
-          title: "Choose items"
-          description: "Please choose items for your request"
+          title: "اختيار العناصر"
+          description: "يرجى اختيار عناصر لطلبك"
         finalize_quote:
-          title: "Finalize your request"
-          description: "Please fill out your company information"
+          title: "إنهاء طلبك"
+          description: "يرجى ملء معلومات شركتك"
         actions:
           cancel: "إلغاء"
-          create_registration_request: "Request Registration"
-          add_line_item: "Add Line Item"
+          create_registration_request: "طلب تسجيل"
+          add_line_item: "إضافة بند سطر"
     quotes:
       accept_modal:
-        title: Would you like to add a purchase order number ?
+        title: هل ترغب في إضافة رقم طلب شراء؟
       show:
-        accept: Accept the quote
-        cancel: Cancel the quote
-        support_details: If you have any problems with your quote, you can contact us via our <a href=%{contact_page_path}>contact page</a>.
+        accept: قبول عرض الأسعار
+        cancel: إلغاء عرض الأسعار
+        support_details: إذا كانت لديك أي مشاكل مع عرض أسعارك، فيمكنك الاتصال بنا عبر <a href=%{contact_page_path}>صفحة الاتصال بنا</a>.
         title:
-          draft: Please wait, your quote is being generated...
-          open: Your quote is ready!
-          accepted: Thank you for accepting the quote
-          canceled: Quote canceled
+          draft: يرجى الانتظار، يتم إنشاء عرض أسعارك...
+          open: عرض أسعارك جاهز!
+          accepted: نشكرك على قبول عرض الأسعار
+          canceled: تم إلغاء عرض الأسعار
         subtitle:
           draft: ""
-          accepted: "Here is your invoice (you will also receive it by email). You just have to proceed to the payment to be able to access your training."
-          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
-          canceled: Your quote has been canceled
+          accepted: "إليك فاتورتك (ستصلك أيضًا عبر البريد الإلكتروني). ما عليك سوى متابعة عملية الدفع لتتمكن من الوصول إلى تدريبك."
+          open: عرض أسعارك بانتظار موافقتك. الرجاء النقر فوق "قبول" إذا كنت ترغب في المتابعة. سأرسل لك بعد ذلك فاتورتك تلقائيًا.
+          canceled: تم إلغاء عرض أسعارك
         important_informations:
-          draft: Your quote is in the process of finalization. If it does not appear in a few moments, please check your mailbox or contact our support.
-          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
-          canceled: You have canceled this quote and it is now no longer valid
+          draft: عرض أسعارك قيد الإنجاز. إذا لم يظهر في غضون لحظات قليلة، يرجى مراجعة صندوق بريدك أو الاتصال بفريق الدعم لدينا.
+          open: عرض التسعير الخاص بك ينتظر تأكيدك. الرجاء الضغط على "قبول" إذا كنت ترغب في المتابعة. سنرسل لك بعد ذلك فاتورتك تلقائيًا.
+          canceled: لقد قمت بإلغاء عرض التسعير هذا ولم يعد صالحًا الآن
       new:
         get_back: عودة
-        title: Request a quote
-        description: Please fill out the form below to create a quote
+        title: طلب عرض أسعار
+        description: الرجاء تعبئة النموذج أدناه لإنشاء عرض أسعار
         company_or_individual:
-          title: "Are you a company or an individual?"
+          title: "هل أنت شركة أم فرد؟"
         personal_informations:
-          title: "Personal Information"
-          description: "Please fill out your personal information"
+          title: "المعلومات الشخصية"
+          description: "الرجاء تعبئة معلوماتك الشخصية"
         company_informations:
-          title: "Company Information"
-          description: "Please fill out your company information"
+          title: "معلومات الشركة"
+          description: "الرجاء تعبئة معلومات شركتك"
         address:
           title: "العنوان"
-          description: "Please fill out your address details"
+          description: "الرجاء تعبئة تفاصيل عنوانك"
         choose_items:
-          title: "Choose items"
-          description: "Please choose items for your quote"
+          title: "اختيار عناصر"
+          description: "يرجى اختيار عناصر لعرض أسعارك"
         finalize_quote:
-          title: "Finalize your quote"
-          description: "Please fill out your company information"
+          title: "إنهاء عرض الأسعار"
+          description: "يرجى ملء معلومات شركتك"
         actions:
           cancel: "إلغاء"
-          create_quote: "Create Quote"
-          add_line_item: "Add Line Item"
+          create_quote: "إنشاء عرض أسعار"
+          add_line_item: "إضافة عنصر سطر"
       line_items:
-        add_item: Add item
+        add_item: إضافة عنصر
         partials:
           line_item_fields:
-            remove: "Remove Line Item"
+            remove: "إزالة عنصر الخط"
     forced_revocation_links:
       edit:
-        title: Please choose %{required_revocation_count} registrations to revoke
-        submit: Revoke the required registrations
+        title: يرجى اختيار %{required_revocation_count} تسجيل للإلغاء
+        submit: إلغاء التسجيلات المطلوبة
     authors:
       show:
-        discover_trainings: Discover their trainings
+        discover_trainings: اكتشف دوراتهم التدريبية
     registration_details:
       total_time: الوقت الإجمالي
-      no_data: No data available
+      no_data: لا تتوافر بيانات
       progress: التقدم
       global_time: الوقت المستغرق
-      certifications: Certifications
+      certifications: الشهادات
       score: الدرجة
       status: الحالة
-      completed_at: Completed at
+      completed_at: مكتمل في
       result: النتيجة
     registration:
-      granted_on: Registered on
+      granted_on: تم التسجيل في
     collaborator_modal:
-      registrations: Inscriptions
+      registrations: التسجيلات
     collaborator_details:
-      registered_on: Crée le
+      registered_on: تم الإنشاء في
       email: البريد الإلكتروني
     select_account:
       select_account_type:
         title:
-          default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
-          registration_request: To complete your registration request, please <strong>Please select the type of account you wish to create</strong>
-          tiered_with_subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
-          subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
-          tiered: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
-          free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
-          payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
-          invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
-          quote: To complete your quote request, please <strong>Please select the type of account you wish to create</strong>
+          default: لاستكمال عملية الشراء، الرجاء <strong>اختيار نوع الحساب الذي ترغب في إنشائه</strong>
+          registration_request: لاستكمال طلب التسجيل، الرجاء <strong>اختيار نوع الحساب الذي ترغب في إنشائه</strong>
+          tiered_with_subscription: لاستكمال اشتراكك، الرجاء <strong>اختيار نوع الحساب الذي ترغب في إنشائه</strong>
+          subscription: لاستكمال اشتراكك، الرجاء <strong>اختيار نوع الحساب الذي ترغب في إنشائه</strong>
+          tiered: لاستكمال عملية الشراء، الرجاء <strong>اختيار نوع الحساب الذي ترغب في إنشائه</strong>
+          free: لإتمام عملية التسجيل، يُرجى اختيار <strong>نوع الحساب الذي ترغب في إنشائه</strong>
+          payment: لإتمام عملية الشراء، يُرجى اختيار <strong>نوع الحساب الذي ترغب في إنشائه</strong>
+          invoice: لإتمام طلب الفاتورة، يُرجى اختيار <strong>نوع الحساب الذي ترغب في إنشائه</strong>
+          quote: لإتمام طلب عرض الأسعار، يُرجى اختيار <strong>نوع الحساب الذي ترغب في إنشائه</strong>
       individual_account:
-        title: Create an individual account
-        description: The individual account allows you to consult the catalog and buy training courses to train yourself.
+        title: إنشاء حساب فردي
+        description: يتيح لك الحساب الفردي إمكانية الرجوع إلى الكتالوج وشراء التدريبات لتدريب نفسك.
       already_have_account:
-        title: Already have an account ? Login
+        title: هل لديك حساب بالفعل؟ تسجيل الدخول
         description: ''
       team_account:
-        title: Create a business account
-        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+        title: إنشاء حساب تجاري
+        description: "<strong>لماذا عليك إنشاء حساب تجاري؟</strong> يتيح لك الحساب التجاري كقائد للفريق شراء العديد من الدورات التدريبية وتعيين كل منها للموظفين المعنيين. <br> <strong>كيف تسجّل فريقك؟</strong> تُدرج جميع الدورات التدريبية التي تمّ شراؤها على حسابك. بمجرّد إدخالك معلومات أعضاء فريقك (اسم العائلة، الاسم، عنوان البريد الإلكتروني)، سيتلقّون رسالة إلكترونية تسمح لهم بمتابعة الدورات التدريبية التي عيّنتها لهم."
     organization_form:
-      submit: Create an enterprise account
+      submit: إنشاء حساب مؤسسي
     layouts:
       organizations:
         recap_table:
-          collaborator: Collaborator
-          learning_item: Training/course
+          collaborator: المتعاون
+          learning_item: التدريب/الدورة التدريبية
     partials:
       enroll_collaborator_to_learning_items_modal:
-        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
+        confirm: "تنبيه، بمجرد إرسالها، تصبح عمليات التعيين نهائية. يرجى التأكد من عدم ارتكاب أي أخطاء قبل تعيين المتعاون معك."
       enroll_collaborators_modal:
-        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborators."
+        confirm: "انتباه، بمجرد إرسالها، تصبح التعيينات نهائية. يرجى التأكد من عدم وجود أية أخطاء قبل تعيين مشاركيك."
     search:
       label: بحث
       collaborators:
-        placeholder: Search collaborators
+        placeholder: البحث عن مشاركين
       products:
         placeholder: بحث التدريبات
     collaborators:
       show:
-        back_to_organization: Back to organization
+        back_to_organization: رجوع إلى المؤسسة
       edit:
         personal_informations:
-          title: Personal Informations
-          description: Please note that once the learner is created on the LMS, you can't change it's email address. Also the information updated here won't be updated on the LMS if the learner is already created there.
+          title: المعلومات الشخصية
+          description: يرجى ملاحظة أنه بمجرد إنشاء المتعلم على نظام إدارة التعلم، لن تتمكن من تغيير عنوان بريده الإلكتروني. كما أن المعلومات المُحدثة هنا لن يتم تحديثها على نظام إدارة التعلم إذا تم إنشاء المتعلم هناك بالفعل.
       action:
         update: تحديث
         cancel: إلغاء
     organizations:
       sessionable_sessions_details:
-        no_available_sessions: No available sessions
+        no_available_sessions: لا توجد دورات تدريبية متاحة
       select_quantity:
         modal:
-          title: Select the number of learners you would like to train on this course
-          subtitle: Once your purchase is made, you will be able to assign the trainings to your learners.
+          title: حدد عدد المتعلمين الذين تود تدريبهم في هذه الدورة التدريبية
+          subtitle: بمجرد إتمام عملية الشراء، ستتمكن من تعيين الدورات التدريبية لمتعلميك.
           learner: متعلمون
-          total: Total - any taxes will be calculated at payment
+          total: الإجمالي - سيتم احتساب أي ضرائب عند الدفع
           cancel: إلغاء
       registrations:
         registrations_for_learning_item:
-          title: Registrations for à %{learning_item_title}
+          title: التسجيلات لـ %{learning_item_title}
         registrations_for_user:
-          title: Learner personal details
+          title: التفاصيل الشخصية للمتعلم
       collaborators:
         action:
           update: تحديث
           cancel: إلغاء
         table:
           header:
-            collaborator: Collaborator
+            collaborator: المتعاون
             action: إجراء
           row:
             edit: تحرير
             remove_collaborator_from_organization:
-              confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+              confirm: هذا إجراء غير قابل للإلغاء، سيتم فقد جميع البيانات المتعلقة بالمتعاون. هل أنت متأكد؟
               remove: إزالة
             register: تسجيل
       new:
         title:
-          quote: To complete your quote request, please <strong>Create an account</strong>
-          default: Create enterprise account
-          registration_request: To complete your registration request, please <strong>Create an account</strong>
-          tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-          subscription: To complete your subscription, please <strong>Create an account</strong>
-          free: To complete your registration, please <strong>Create an account</strong>
-          payment: To complete your purchase, please <strong>Create an account</strong>
-          tiered: To complete your purchase, please <strong>Create an account</strong>
+          quote: لإكمال طلب عرض الأسعار، يُرجى <strong>إنشاء حساب</strong>
+          default: إنشاء حساب مؤسسة
+          registration_request: لإكمال طلب التسجيل، يُرجى <strong>إنشاء حساب</strong>
+          tiered_with_subscription: لإكمال اشتراكك، يُرجى <strong>إنشاء حساب</strong>
+          subscription: لإكمال اشتراكك، يُرجى <strong>إنشاء حساب</strong>
+          free: لإكمال تسجيلك، الرجاء <strong>إنشاء حساب</strong>
+          payment: لإكمال عملية الشراء، الرجاء <strong>إنشاء حساب</strong>
+          tiered: لإكمال عملية الشراء، الرجاء <strong>إنشاء حساب</strong>
       enrollment_wizard:
         steps:
-          select_collaborators: Select your collaborators
-          select_courses: Select courses
-          validate_assignations: Check your registrations
+          select_collaborators: حدد المتعاونين معك
+          select_courses: حدد الدورات التدريبية
+          validate_assignations: تحقق من تسجيلاتك
           success: "انتهت !"
         success:
-          title: Congratulations your invitations have been sent.
-          subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
-          reload_dashboard: Update Dashboard
+          title: تهانينا، لقد تم إرسال دعواتك.
+          subtitle: 'ستتلقى في غضون بضع دقائق بريدًا إلكترونيًا يحتوي على ملخص لهذه المعاملة. لرؤية التحديثات على لوحة المعلومات، يُرجى إعادة تحميل الصفحة.'
+          reload_dashboard: تحديث لوحة المعلومات
       enroll_collaborators_wizard:
-        expected_collaborators_enrolled: You will send invitations for the following collaborators
-        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
-        free_transaction: This transaction is free
+        expected_collaborators_enrolled: سترسل دعوات للمتعاونين التاليين
+        expected_budget_expenditure: ستقوم بإنفاق %{expected_budget_expenditure} لهذه العملية
+        expected_credit_expenditure: ستقوم بإنفاق %{expected_credit_expenditure} رصيدًا على %{product_title}
+        free_transaction: هذه العملية مجانية
       enroll_collaborator_wizard:
         select_learning_items:
-          title: Select training sessions
-        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 credit for %{product_title}
-        expected_collaborators_enrolled: You will send invitations for the following collaborators
+          title: تحديد الدورات التدريبية
+        expected_budget_expenditure: ستقوم بإنفاق %{expected_budget_expenditure} لهذه العملية
+        expected_credit_expenditure: ستقوم بإنفاق ١ رصيدًا على %{product_title}
+        expected_collaborators_enrolled: سترسل دعوات للمتعاونين التاليين
         expected_expenditure:
-          product_free_of_charge: This transaction is free
+          product_free_of_charge: هذه العملية مجانية
       index:
-        title: Organizations
+        title: المنظمات
         table:
           header:
-            collaborators_count: Collaborators Count
-            allow_buy_budget: Buy budget
-            enable_collaborator_upload: Upload collaborators (csv)
+            collaborators_count: عدد المتعاونين
+            allow_buy_budget: شراء الميزانية
+            enable_collaborator_upload: تحميل المتعاونين (csv)
             organization: المنظمة
-            learners_count: Learner count
+            learners_count: عدد المتعلمين
             organization_owner: مدير
             action: إجراء
-            management_mode: Management mode
+            management_mode: وضع الإدارة
       collaborator_list:
-        title: Employees eligible for this training
+        title: الموظفون المؤهلون لهذا التدريب
       show:
         learn_more: معرفة المزيد
-        buy_credit: Buy
+        buy_credit: شراء
         budget:
-          available_budget: Available Budget
-          add_budget: Redeem training budget
+          available_budget: الميزانية المتاحة
+          add_budget: استرداد ميزانية التدريب
           modal:
-            title: Redeem training budget
-            subtitle: Please enter the amount you wish to redeem
+            title: استرداد ميزانية التدريب
+            subtitle: الرجاء إدخال المبلغ الذي ترغب في استرداده
         add_collaborator:
-          button: Add a collaborator
+          button: إضافة متعاون
         add_collaborators:
-          title: Collaborators
-          button: Upload the list of your collaborators
+          title: المتعاونون
+          button: تحميل قائمة المتعاونين معك
         hero_banner:
-          title: Learn how to use your admin panel
-          subtitle: The administration panel allows you to assign your employees to training
+          title: تعرف على كيفية استخدام لوحة المشرف
+          subtitle: تتيح لك لوحة الإدارة إمكانية تعيين موظفيك للتدريب
           welcome: مرحبًا
           view_tutorial: استكشف
         upload_collaborators_list_modal:
-          title: Upload the list of your collaborators
-          subtitle: The list must respect the CSV format
-          example_file: Download sample file
+          title: تحميل قائمة المتعاونين معك
+          subtitle: يجب أن تحترم القائمة تنسيق CSV
+          example_file: تنزيل قالب
         add_collaborator_modal:
-          title: Add a collaborator
-          subtitle: Please fill in the details of the collaborator
+          title: إضافة متعاون
+          subtitle: يرجى ملء بيانات المُشارِك
         tab:
           collaborators:
-            title: Your collaborators
+            title: المُشارِكون معك
             no_collaborator:
-              title: You have not yet added collaborators
-              subtitle: Please add collaborators to continue
-              add_collaborator: Add a collaborator
-              add_collaborators: Add collaborators (csv)
+              title: لم تُضِف أي مُشارِكين بعد
+              subtitle: الرجاء إضافة مساهمين للمتابعة
+              add_collaborator: إضافة مساهم
+              add_collaborators: إضافة مساهمين (csv)
           products:
-            title: Your trainings
+            title: التدريبات الخاصة بك
         rows:
           sessions: محاضرات
           free_of_charge: متاح
-          always_available: Free access
-          collaborators_enrolled: Registered collaborators
-          credits_left: Credits available
+          always_available: وصول مجاني
+          collaborators_enrolled: المساهمون المسجلون
+          credits_left: الرصيد المتاح
           submit: تسجيل
     modal:
       cancel: إلغاء
       submit: إرسال
       enroll_collaborators_wizard:
-        title: Enroll a collaborator in courses
-        subtitle: Please follow the different steps to send your invitations
+        title: تسجيل مساهم في الدورات التدريبية
+        subtitle: يرجى اتباع الخطوات المختلفة لإرسال دعواتك
         submit: إرسال
       enroll_collaborator_wizard:
-        no_assignable_collaborators: You have no employees eligible for this training
-        title: Register your employees for a course
-        subtitle: Please follow the different steps to send your invitations
+        no_assignable_collaborators: ليس لديك موظفين مؤهلين لهذا التدريب
+        title: تسجيل موظفيك في دورة تدريبية
+        subtitle: يرجى اتباع الخطوات المختلفة لإرسال دعواتك
         submit: إرسال
     price_recurring_interval:
       short:
-        day: da.
-        week: we.
-        month: mo.
-        year: y.
+        day: يو.
+        week: أص.
+        month: شه.
+        year: س.
     maintenances:
       show:
-        title: '%{account_name} is under maintenance !'
-        message: Sorry for the inconvenience but we're performing some maintenance at the moment. We'll be back online shortly!
-        team: '%{account_name} team.'
+        title: '%{account_name} قيد الصيانة!'
+        message: نأسف للإزعاج، لكننا نجري بعض الصيانة في الوقت الحالي. سنعود عبر الإنترنت قريبًا!
+        team: 'فريق %{account_name}.'
     invoices:
       line_items:
-        add_item: Add a product
+        add_item: إضافة خيار
         partials:
           line_item_fields:
-            remove: Remove product
+            remove: إزالة وحدة
       new:
         line_items:
-          add_item: Add a product
-        title: Request an invoice
-        description: Please fill out the form below to create an invoice - you will be able to pay it later online or by wiretransfer
+          add_item: إضافة خيار
+        title: طلب فاتورة
+        description: يرجى ملء النموذج أدناه لإنشاء فاتورة - ستتمكن من دفعها لاحقًا عبر الإنترنت أو عن طريق التحويل البنكي
         finalize_invoice_billing_detail_form:
-          title: "Finalize the creation of your invoice"
-          description: "Click the button below to finalize the creation of your invoice"
+          title: "إنهاء إنشاء الفاتورة الخاصة بك"
+          description: "انقر فوق الزر أدناه لإنهاء إنشاء الفاتورة الخاصة بك"
         company_or_individual:
-          title: "Are you a company or an individual ?"
+          title: "هل أنت شركة أم فرد؟"
         personal_informations:
-          title: "Personal Information"
-          description: "Please fill out your personal information"
+          title: "المعلومات الشخصية"
+          description: "يرجى ملء معلوماتك الشخصية"
         purchase_order:
-          title: "Numéro de bon de commande"
-          description: "Veuillez renseigner votre numéro de bon de commande si vous souhaitez qu'il figure sur la facture"
+          title: "رقم أمر الشراء"
+          description: "يرجى إدخال رقم أمر الشراء الخاص بك إذا كنت تريد ظهوره على الفاتورة"
         company_informations:
-          title: "Company Information"
-          description: "Please fill out your company information"
+          title: "معلومات الشركة"
+          description: "الرجاء إدخال معلومات شركتك"
         address:
           title: "العنوان"
-          description: "Please fill out your address details"
+          description: "الرجاء إدخال تفاصيل عنوانك"
         choose_items:
-          title: "Choose items"
-          description: "Please choose items for your invoice"
+          title: "اختيار العناصر"
+          description: "الرجاء اختيار عناصر الفاتورة الخاصة بك"
         finalize_invoice:
-          title: "Finalize your invoice"
-          description: "Please fill out your company information"
+          title: "إنهاء فاتورتك"
+          description: "الرجاء إدخال معلومات شركتك"
         actions:
-          create_invoice: "Create Invoice"
+          create_invoice: "إنشاء فاتورة"
       show:
-        bic: BIC
-        iban: IBAN
-        bank_name: Bank
-        access_trainings: Access your trainings
-        download_invoice: Download your invoice
-        pay_invoice_now: You can pay your invoice online by clicking the following button
-        or: OR
-        pay_by_wire_transfer: "you can pay by wire transfer to the following bank account:"
+        bic: رمز تعريف البنك
+        iban: رقم الحساب المصرفي الدولي
+        bank_name: البنك
+        access_trainings: الوصول إلى التدريبات الخاصة بك
+        download_invoice: تنزيل فاتورتك
+        pay_invoice_now: يمكنك دفع فاتورتك عبر الإنترنت من خلال النقر على الزر التالي
+        or: أو
+        pay_by_wire_transfer: "يمكنك الدفع عن طريق التحويل البنكي إلى الحساب البنكي التالي:"
         table:
-          iban: IBAN
-          bic: BIC
-          bank_name: Bank
-        support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
-        subtotal: Total (HT)
+          iban: رقم الحساب المصرفي الدولي
+          bic: رمز BIC
+          bank_name: البنك
+        support_details: إذا واجهت أي مشاكل في تدريبك، فيمكنك الاتصال بنا عبر <a href=%{contact_page_path}>صفحة الاتصال<a/> الخاصة بنا.
+        subtotal: الإجمالي (بدون ضريبة القيمة المضافة)
         title:
-          draft: Please wait, your invoice is being generated...
-          open: Your invoice is ready
-          paid: Thank you for your payment
-          generating: Please wait, your invoice is being generated...
-          generated: Your invoice is ready
+          draft: يرجى الانتظار، جاري إنشاء فاتورتك...
+          open: فاتورتك جاهزة
+          paid: شكرا لدفعك
+          generating: يرجى الانتظار، جاري إنشاء فاتورتك...
+          generated: فاتورتك جاهزة
         subtitle:
-          generating: "Please wait while we generate your invoice."
-          generated: "You can download your invoice by clicking on the button below. You will also receive it by email."
+          generating: "يرجى الانتظار أثناء إنشاء فاتورتك."
+          generated: "يمكنك تنزيل فاتورتك من خلال النقر على الزر أدناه. كما ستتلقاها عبر البريد الإلكتروني."
       yunoo_invoice:
-        title: Your invoice
+        title: فاتورتك
         created_at: تم إنشاؤها في
         tax_number: رقم الضريبة على القيمة المضافة
         payment_method:
-          label: Payment Method
+          label: طريقة الدفع
           card: بطاقة
         header:
           item:
-            designation: Designation
+            designation: التسمية
             quantity: الكمية
-            total_with_tax: Total (including tax)
-            total_without_tax: Total (excluding tax)
-          total_without_tax: Total (excluding tax)
+            total_with_tax: الإجمالي شامل الضريبة<b>)</b>
+            total_without_tax: الإجمالي (غير شامل الضريبة)
+          total_without_tax: الإجمالي (غير شامل الضريبة)
           total_discount: خصم
-          total_tax: Taxes
-          total_with_tax: Total (including tax)
-          total_with_tax_and_discount: Total (including tax)
+          total_tax: الضرائب
+          total_with_tax: الإجمالي شامل الضريبة<b>)</b>
+          total_with_tax_and_discount: الإجمالي شامل الضرائب)
     privacy_policy: سياسة الخصوصية
     thank_you:
-      no_sso: Please check your email to access your training on our training platform.
-      no_lms: You will be contacted shortly by a member of our team who will give you access to your training
-      about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
+      no_sso: يرجى التحقق من بريدك الإلكتروني للوصول إلى تدريبك على منصة التدريب الخاصة بنا.
+      no_lms: سيتصل بك قريبًا أحد أعضاء فريقنا لمنحك إمكانية الوصول إلى تدريبك
+      about_enterprise_training: يجب عليك الآن الذهاب إلى مساحتك التجارية لتعيين موظفيك في الدورات التدريبية المختلفة التي اشتريتها.
       title: شكراً لك
-      subtitle: Your payment was successfull and you will be able to start your course soon !
-      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      subtitle: تمت عملية الدفع بنجاح وستتمكن من بدء دورتك التدريبية قريبًا!
+      subtitle_registration_request: تمت مراعاة طلب التسجيل الخاص بك، وسنقوم بالرد عليك قريبًا
       cta: وصول التدريب
       important_informations: مهم
-      enterprise_space: Access Dashboard
+      enterprise_space: لوحة عرض الوصول
       about_training:
-        access_training_button: Your training is available in your training space. You can access it directly by clicking on the button below. You will also receive an email with your access credentials.
-        no_access_training_button: Your training is available in your training space. You will receive an email with your access credentials.
+        access_training_button: تدريبك متاح في مساحتك التدريبية. يمكنك الوصول إليه مباشرةً من خلال النقر على الزر أدناه. ستتلقى أيضًا رسالة بريد إلكتروني تتضمن بيانات اعتماد الوصول الخاصة بك.
+        no_access_training_button: تدريبك متاح في مساحتك التدريبية. ستتلقى رسالة بريد إلكتروني تتضمن بيانات اعتماد الوصول الخاصة بك.
       support: الدعم
-      support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+      support_details: إذا واجهت أي مشكلات في تدريبك، فيُمكنك الاتصال بنا عبر <a href=%{contact_page_path}>صفحة الاتصال<a/> الخاصة بنا.
     cart:
       show:
-        tax_info: Taxes, if applicable, will be calculated at checkout.
-        order_summary: Order summary
+        tax_info: سيتم احتساب الضرائب، إن وجدت، عند الدفع.
+        order_summary: ملخص الطلب
         total: الإجمالي
-        title: Your Cart
-        checkout: Checkout
+        title: سلة مشترياتك
+        checkout: الدفع
         by_author: بواسطة
         remove: إزالة
-        empty_cart: Your cart is empty. Keep shopping to find a course!
-        continue_sales: Keep shopping
+        empty_cart: سلة التسوق فارغة. استمر في التسوق للعثور على دورة تدريبية!
+        continue_sales: استمر في التسوق
         alert:
-          added_successfully: '%{item_name} successfully added to cart'
-          removed_successfully: '%{item_name} successfully removed from cart'
+          added_successfully: 'تمت إضافة %{item_name} بنجاح إلى سلة التسوق'
+          removed_successfully: 'تمت إزالة %{item_name} بنجاح من سلة التسوق'
     header:
       search_input:
-        placeholder: Search for courses
+        placeholder: ابحث عن التدريبات
     devise:
       omniauth:
-        google_auth: Continue with Google
-        facebook_auth: Continue with Facebook
+        google_auth: متابعة باستخدام Google
+        facebook_auth: متابعة باستخدام Facebook
       passwords:
         new:
-          title: Forgot your password
-          change_password: Change your password
+          title: نسيت كلمة المرور
+          change_password: تغيير كلمة المرور الخاصة بي
         edit:
           new_password: كلمة المرور الجديدة
           confirm_password: "تأكيد كلمة المرور الجديدة"
           change_password: "تغيير كلمة المرور"
       confirmations:
         new:
-          title: Send confirmation instructions
-          cta: Send instructions
+          title: إرسال تعليمات التأكيد
+          cta: إرسال التعليمات
       invitations:
         edit:
           first_name: الاسم الأول
           last_name: الاسم الأخير
           password: كلمة المرور
-          password_confirmation: Password confirmation
+          password_confirmation: تأكيد كلمة المرور
       registrations:
         new:
           account_type:
-            label: What type of account do you want to create?
-            individual_learner: Individual account (for you train yourself)
-            team: Collective account (to train your team)
+            label: ما نوع الحساب الذي تريد إنشاءه؟
+            individual_learner: حساب فردي (لتدريب نفسك)
+            team: حساب جماعي (لتدريب فريقك)
           title_checkout_started_html:
-            registration_request: To complete your registration request, please <strong>Create an account</strong>
-            tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-            subscription: To complete your subscription, please <strong>Create an account</strong>
-            default: To complete your purchase, please <strong>Create an account</strong>
-            free: To complete your registration, please <strong>Create an account</strong>
-            payment: To complete your purchase, please <strong>Create an account</strong>
-            tiered: To complete your purchase, please <strong>Create an account</strong>
-            invoice: To complete your invoice request, please <strong>Create an account</strong>
-            quote: To complete your quote request, please <strong>Create an account</strong>
+            registration_request: لإكمال طلب التسجيل، الرجاء <strong>إنشاء حساب</strong>
+            tiered_with_subscription: لإكمال اشتراكك، الرجاء <strong>إنشاء حساب</strong>
+            subscription: لإكمال اشتراكك، الرجاء <strong>إنشاء حساب</strong>
+            default: لإكمال عملية الشراء، الرجاء <strong>إنشاء حساب</strong>
+            free: لإكمال تسجيلك، الرجاء <strong>إنشاء حساب</strong>
+            payment: لإتمام عملية الشراء، يُرجى <strong>إنشاء حساب</strong>
+            tiered: لإتمام عملية الشراء، يُرجى <strong>إنشاء حساب</strong>
+            invoice: لإكمال طلب الفاتورة، يُرجى <strong>إنشاء حساب</strong>
+            quote: لإكمال طلب عرض الأسعار، يُرجى <strong>إنشاء حساب</strong>
           title: إنشاء حساب
           first_name: الاسم الأول
           last_name: الاسم الأخير
           email: البريد الإلكتروني
           password: كلمة المرور
-          password_confirmation: Password confirmation
-          create_account: Create my account
+          password_confirmation: تأكيد كلمة المرور
+          create_account: إنشاء حسابي
       sessions:
         new:
           title: تسجيل الدخول
@@ -4187,54 +4240,54 @@ ar:
           password: كلمة المرور
       shared:
         links:
-          already_client: Already a client ?
-          not_client_yet: Not client yet ?
-          create_account: Create account
+          already_client: هل أنت عميل بالفعل؟
+          not_client_yet: ليس لديك حساب عميل بعد؟
+          create_account: إنشاء حساب
           forgot_password: هل نسيت كلمة المرور
-          not_received_confirmation_email: Didnt receive confirmation email ?
+          not_received_confirmation_email: ألم يصلك بريد التأكيد الإلكتروني؟
           login: تسجيل الدخول
     sessions:
-      unlimited_seats: unlimited seats
-      starting_from: Starting from
+      unlimited_seats: مقاعد غير محدودة
+      starting_from: ابتداءً من
       from: من
       to: إلى
-    terms_and_conditions: Terms and conditions
+    terms_and_conditions: الشروط والأحكام
     training_request_modal:
-      title: Submit your training request
-      subtitle: We will come back to you as soon as possible.
+      title: إرسال طلب دورة تدريب
+      subtitle: سنعود إليك في أقرب وقت ممكن.
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: يشير إرسالك لهذا النموذج إلى موافقتك على إمكانية استخدام بياناتك من قبل %{account_name} للاتصال بك وعرض عروضنا التدريبية لك.<br/> <a class='font-bold' href=%{privacy_policy_url}>تعرّف على المزيد حول إدارة بياناتك وحقوقك.</a>
         first_name: الاسم الأول
         last_name: الاسم
         company_name: الشركة
-        learner_count: Number of learners to train
+        learner_count: عدد المتعلمين الذين سيتم تدريبهم
         phone_number: الهاتف
         email: البريد الإلكتروني
         message: رسالة
-        submit: Confirm
+        submit: تم التأكيد
     callback_modal:
-      title: Contact form
-      subtitle: We will come back to you as soon as possible.
+      title: اتصال بالمستخدمين
+      subtitle: سنعود إليك في أقرب وقت ممكن.
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: من خلال إرسال هذا النموذج، فإنك توافق على أن %{account_name} قد تستخدم بياناتك للاتصال بك وعرض عروضنا التدريبية. <br/> <a class='font-bold' href=%{privacy_policy_url}>تعرَّف على المزيد حول إدارة بياناتك وحقوقك.</a>
         first_name: الاسم الأول
         last_name: الاسم
         phone_number: الهاتف
         email: البريد الإلكتروني
         message: رسالة
-        submit: Confirm
+        submit: تأكيد
     products:
       search_bar:
-        placeholder: Search a training
+        placeholder: ابحث عن تدريب
       search:
         without_query:
-          result: "%{results_count} result"
+          result: "%{results_count} نتيجة"
           results: "%{results_count} النتائج"
-        result: '%{results_count} result for "%{query}"'
-        results: '%{results_count} results for "%{query}"'
+        result: '%{results_count} نتيجة لـ "%{query}"'
+        results: '%{results_count} نتيجة لـ "%{query}"'
       price:
-        with_tax: tax included
-        without_tax: excluding tax
+        with_tax: شامل الضريبة
+        without_tax: غير شامل الضريبة
       filters:
         title: عوامل التصفية
         fundings:
@@ -4242,85 +4295,85 @@ ar:
         checkout_types:
           payment: الدورات التدريبية
           subscription: الاشتراكات
-          free: Free Courses
+          free: دورات مجانية
       show:
         registration_request: تسجيل
-        invoice_request: Request an invoice
-        request_quote: Request a quote
+        invoice_request: طلب فاتورة
+        request_quote: طلب عرض أسعار
         register: تسجيل
         duration:
-          content: of content
+          content: من المحتوى
         cpf_info:
-          cta_text: Check your CPF rights
-          title: This training can be financed by your CPF rights
+          cta_text: تحقق من حقوق CPF الخاصة بك
+          title: يمكن تمويل هذا التدريب من خلال حقوق CPF الخاصة بك
         cpf_modal:
-          title: I inform myself free of charge and without obligation
+          title: أطلب معلومات مجانًا وبدون التزام
           success:
-            title: Congratulations, your request has been taken into account.
-            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            title: تهانينا، لقد تم أخذ طلبك في الاعتبار.
+            subtitle: للانتهاء من عملية التسجيل هذه، يجب عليك الانتقال إلى الموقع الحكومي واتباع الخطوات التالية
             finalize_subscription_step_1:
-              title: Create a training account on the government site (1 minute)
-              subtitle: Create your training account or log in
+              title: أنشئ حساب تدريب على الموقع الحكومي (<b>١</b> دقيقة)
+              subtitle: أنشئ حساب التدريب الخاص بك أو سجّل الدخول
             finalize_subscription_step_2:
-              title: Go to the training sheet
-              subtitle: Click on "Create My registration file" and fill in the requested information
+              title: انتقل إلى ورقة التدريب
+              subtitle: انقر فوق "إنشاء ملف التسجيل الخاص بي" واملأ المعلومات المطلوبة
             finalize_subscription_step_3:
-              title: Pay the rest
-              subtitle: If an outstanding balance remains after deduction of the amount of your training rights, you must pay it on the government site to finalize your registration.
+              title: ادفع الباقي
+              subtitle: إذا تبقى رصيد مستحق بعد خصم مبلغ حقوقك التدريبية، فيجب عليك دفعه على الموقع الحكومي لإنهاء عملية التسجيل.
           cpf_form:
             contact_level:
-              prompt: Select your level
+              prompt: حدد مستواك
             contact_kind:
               prompt: اختيار
-        frequently_asked_questions: Frequently asked Questions
+        frequently_asked_questions: الأسئلة الشائعة
         testimonials: التعليقات
-        download_course_program_pdf: Download the training program
+        download_course_program_pdf: تنزيل برنامج التدريب
         select_quantity:
-          label: Select the number of employees you want to train
-        buy_for_collaborators: Train your employees
-        train_collaborators: Train your employees
+          label: حدد عدد الموظفين الذين تريد تدريبهم
+        buy_for_collaborators: درب موظفيك
+        train_collaborators: درب موظفيك
         program_duration:
-          hours: '%{hours} h.'
-          minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+          hours: '%{hours} ساعة.'
+          minutes: '%{minutes} دقيقة'
+        indicative_price: قد يختلف السعر باختلاف الجلسة
         select_session:
-          no_available_sessions: No sessions available at the moment
-          subtitle: Please choose a session
-          label: Please choose a session
+          no_available_sessions: لا توجد جلسات متاحة في الوقت الحالي
+          subtitle: الرجاء اختيار جلسة
+          label: يرجى اختيار جلسة
           price: السعر
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
+          advantages: عروض خاصة
+          add_to_cart: أضف إلى السلة
+          buy_now_cta: اشتري الآن
+        buy_now_cta: اشتري الآن
         subscribe_cta: اشتراك
         free_subscribe_cta: تسجيل
         price_free: متاح
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+        recommendation: قد يهمك أيضًا التسجيل في هذه الدورة التدريبية
+        recommendations: قد يهمك أيضًا التسجيل في هذه الدورات التدريبية
         access_course:
           cta_text: وصول التدريب
-          confirm_redirection: You are about to be redirected to our elearning platform.
-          wait: Please wait... your registration is being processed. If the access button does not appear. Please check your mailbox to access your training space.
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In summary
+          confirm_redirection: سيتم الآن إعادة توجيهك إلى منصة التعلم الإلكتروني التابعة لنا.
+          wait: يرجى الانتظار... جارٍ معالجة تسجيلك. في حال عدم ظهور زر الوصول. يُرجى التحقق من صندوق بريدك للوصول إلى مساحة التدريب الخاصة بك.
+        session_selectable_cta: اختيار جلسة
+        callback_cta: طلب تفاصيل
+        description: باختصار
         prerequisites: المتطلبات الأساسية
         goals: الأهداف
-        view_more_course_modules: View more
-        view_less_course_modules: View less
-        course_modules: Course modules
-        trainer: Trainer
+        view_more_course_modules: عرض المزيد
+        view_less_course_modules: إظهار أقل
+        course_modules: وحدات التدريب
+        trainer: المدرب
       index:
         featured_funding:
-          cpf: Courses funded by CPF
+          cpf: الدورات التدريبية الممولة من قبل CPF
         featured_checkout_mode:
-          payment: Courses on demand
-          subscription: Subscriptions deals
-          free: Free courses
-        filter_by_funding: Filter by funding type
-        filter_by_acquisition_mode: Filter by offers
-        filter_by_language: Filter by language
-        filter_by_skill: Filter by skill
+          payment: الدورات التدريبية عند الطلب
+          subscription: صفقات الاشتراكات
+          free: دورات مجانية
+        filter_by_funding: تصفية حسب نوع التمويل
+        filter_by_acquisition_mode: تصفية حسب العروض
+        filter_by_language: لغة المستخدم
+        filter_by_skill: تصفية حسب المهارة
         filter_by_category: Filter by category
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
@@ -4356,30 +4409,30 @@ ar:
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+        indicative_price: قد يختلف السعر حسب الجلسة
         select_session:
-          label: Please choose a session
+          label: يرجى اختيار جلسة
           price: السعر
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+          advantages: عروض خاصة
+          add_to_cart: إضافة إلى الكتالوج
+          buy_now_cta: اشتري الآن
+        buy_now_cta: اشتري الآن
+        recommendation: دورة تدريبية أخرى قد تهمك
+        recommendations: دورات تدريبية أخرى قد تهمك
         access_course: وصول التدريب
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In a few words
+        session_selectable_cta: اختر جلسة
+        callback_cta: تفاصيل الطلب
+        description: بضع كلمات
         goals: الأهداف
-        course_modules: Course modules
-        trainer: Trainer
+        course_modules: مكونات الدورة التدريبية
+        trainer: المدرب
     users:
       update:
-        success: Personal Infos successfully updated
+        success: تم تحديث المعلومات الشخصية بنجاح
       edit:
-        title: Personal informations
+        title: المعلومات الشخصية
         form:
-          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+          info: بتقديمك لهذا النموذج، فإنك توافق على أن بياناتك قد تُستخدم من قِبَل %{account_name} للاتصال بك وعرض عروضنا التدريبية.<br/> <a class='font-bold' href=%{privacy_policy_url}>تعرّف على المزيد حول إدارة بياناتك وحقوقك.</a>
           first_name: الاسم الأول
           last_name: الاسم
           phone_number: الهاتف
@@ -4387,117 +4440,128 @@ ar:
           message: رسالة
           submit: حفظ
       show:
-        registration_request: Registration Requests
+        registration_request: طلبات التسجيل
         organization: المنظمة
-        quotes: "Quotes"
-        pdf_link: "PDF Link"
+        quotes: "عروض الأسعار"
+        pdf_link: "رابط PDF"
         status: "الحالة"
-        creation_date: "Creation Date"
+        creation_date: "تاريخ الإنشاء"
         actions: "الإجراءت"
-        view_pdf: "View PDF"
-        no_pdf_attached: "No PDF attached"
+        view_pdf: "عرض PDF"
+        no_pdf_attached: "لا يوجد ملف PDF مرفق"
         accept: "قبول"
         cancel: "إلغاء"
-        pay_invoice: "Pay invoice online"
+        pay_invoice: "ادفع الفاتورة عبر الإنترنت"
         see_invoice: "عرض الفاتورة"
-        are_you_sure: "Are you sure?"
-        handle_subscriptions: '-> Manage your subscriptions and related invoices'
-        subscriptions: Your subscriptions
+        are_you_sure: "هل أنت متأكد؟"
+        handle_subscriptions: '-> إدارة اشتراكاتك والفواتير ذات الصلة'
+        subscriptions: اشتراكاتك
         edit: تحرير
-        no_registrations: You haven't purchased any courses.
-        cta_text: 'Access'
-        heading: My profile
-        courses: Your courses
+        no_registrations: لم تشترِ أي تدريبات بعد.
+        cta_text: 'الوصول إلى'
+        heading: ملفي الشخصي
+        courses: تدريباتك
         download: تنزيل
         full_name: الاسم بالكامل
         email: البريد الإلكتروني
-        subtitle: Personal details, invoices and courses
+        subtitle: التفاصيل الشخصية والفواتير والتدريبات
         invoices: الفواتير
-        download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
-        access_catalog: Access the course catalog
-        no_invoices: You don't have any invoices.
+        download_invoice: تم إصدار الفاتورة رقم * %{invoice_number} في %{invoice_date}
+        access_catalog: الوصول إلى كتالوج التدريب
+        no_invoices: ليست لديك أي فواتير.
         stripe_invoicing:
-          access: Access your invoices
+          access: الوصول إلى فواتيرك
     contact:
       submit: إرسال
       optional: اختياري
-      max_chars: Max. %{max} characters
+      max_chars: الحد الأقصى %{max} حرفًا
   admin:
     organizations:
       buttons:
-        add_organization_owner: Add organization owner
-        remove_organization_owner: Remove organization owner
+        add_organization_owner: إضافة مسؤول المؤسسة
+        remove_organization_owner: إزالة مسؤول المؤسسة
       remove_organization_owner:
-        success: Le responsable a bien été supprimé
-    page_builder: CMS
-    activate_stripe: Activate Stripe
+        success: تم حذف المسؤول بنجاح
+    page_builder: نظام إدارة المحتوى
+    activate_stripe: تنشيط Stripe
     translatable_attributes:
-      title: Translatable attributes
-      description: Those are the attributes that can be translated in the languages defined for this account.
+      title: السمات القابلة للترجمة
+      description: هذه هي السمات التي يمكن ترجمتها باللغات المحددة لهذا الحساب.
     draft: مسودة
-    published_in: Published in
+    published_in: تم النشر في
     products:
       price_cents_currencies:
-        currency: Currency
-        price_without_tax: Price without tax
-        price_with_tax: Price with tax
+        currency: العملة
+        price_without_tax: السعر بدون ضريبة
+        price_with_tax: السعر مع الضريبة
+        create_product: إنشاء منتج
       new:
-        prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
+        prefill_inputs_title: املأ مسبقًا بالبيانات الحالية
+        prefill_inputs: هل تريد تعبئة النموذج (العنوان، الوصف، المهارات، المؤلف، الفئات) مسبقًا بالبيانات من نظام إدارة التعلم (LMS) الخاص بك؟
+        cancel: إلغاء
+        validate: تحقق
     payment_transactions:
       regenerate_invoice:
-        cta: Regenerate invoice
-        success: Invoice is regenerating, come back in a few seconds to download it again
+        cta: إعادة إنشاء الفاتورة
+        success: يجري إعادة إنشاء الفاتورة، يرجى العودة بعد بضع ثوانٍ لتنزيلها مرة أخرى
     actions:
-      new_organization_credit: Create credits
-      administer: Administer
-    select_version_language: Select version language
-    translatable_field: Translatable field
-    logout: Logout
-    import_cta: Import %{lms_name}
+      new_organization_credit: إنشاء أرصدة
+      administer: إدارة
+    select_version_language: حدد لغة الإصدار
+    translatable_field: حقل قابل للترجمة
+    logout: تسجيل الخروج
+    import_cta: استيراد %{lms_name}
     boolean:
       false: "خاطئ"
       true: "صواب"
     administrators:
       errors:
-        invalid_email: This is not a valid email
+        invalid_email: هذا ليس بريدًا إلكترونيًا صالحًا
     users:
       errors:
-        invalid_email: This is not a valid email
+        invalid_email: هذا ليس بريدًا إلكترونيًا صالحًا
     organizations_owners:
       errors:
-        invalid_email: Merci d'indiquer un email valide
-        organization_owner_already_exists: Un compte existe déjà avec cet email
+        invalid_email: يرجى إدخال بريد إلكتروني صحيح
+        organization_owner_already_exists: يوجد حساب بالفعل بهذا البريد الإلكتروني
     mobility_translations:
-      title_form: Translation for
-      title_form_in: in
-      new: Create this translation
-      edit: Edit this translation
+      title_form: الترجمة إلى
+      title_form_in: في
+      new: إنشاء هذه الترجمة
+      edit: تحرير هذه الترجمة
     programs:
       session_subscription_mode:
         explanations:
-          title: Yunoo enables you to configure different Registration mode
-          unique: '<strong>Unique </strong> : You only have a single long session for the program. User is automatically added to the session with <strong>the earliest - past or future - starting date</strong> and that has a <strong>future ending date</strong>.'
-          selectable: '<strong>Selectable </strong> : User can select the sessions that work best for him. Session available to users will necessarily have a <strong>future end date</strong>'
+          title: يتيح لك Yunoo تهيئة وضع تسجيل مختلف
+          unique: '<strong>فريد</strong>: لديك جلسة واحدة طويلة فقط للبرنامج. تتم إضافة المستخدم تلقائيًا إلى الجلسة التي تحتوي على <strong>أقرب تاريخ بدء - سابق أو مستقبلي -</strong> وتاريخ انتهاء <strong>مستقبلي</strong>.'
+          selectable: '<strong>قابل للتحديد</strong>: يمكن للمستخدم تحديد الجلسات التي تناسبه بشكل أفضل. ستكون الجلسة المتاحة للمستخدمين لها بالضرورة <strong>تاريخ انتهاء مستقبلي</strong>'
       image_cover_purge:
-        success: Image cover successfully deleted
+        success: تم حذف غلاف الصورة بنجاح
       import:
         errors:
-          no_creds: Please fill your LMS api credentials in the Global configuration tab
-        wait: Currently importing from LMS, please reload the page in a few seconds
+          no_creds: الرجاء ملء بيانات اعتماد LMS api الخاصة بك في علامة التبويب التكوين العام
+        wait: جارٍ الاستيراد من LMS، يُرجى إعادة تحميل الصفحة خلال بضع ثوانٍ
+    form:
+      submit: حفظ التغييرات
+      create: إنشاء
+    placeholders:
+      font_css_rule: أضف قاعدة عائلة خطوط CSS (على سبيل المثال، "Raleway"، بدون خطوط زخرفية) لطباعتك
+      font_href: أدخل الرابط إلى خطك (على سبيل المثال، https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: المؤلفون
   ctas:
     cart:
-      add: Add to cart
-      remove: Remove from cart
-      access: Go to cart
+      add: إضافة إلى الكتالوج
+      remove: إزالة من سلة التسوق
+      access: انتقل إلى التدريب
   cookie_banner:
-    accept: Accept all
+    accept: قبول الكل
     choose: اختيار
-    no_thanks: Decline all
-    accept_general: This site uses cookies, that you can accept by clicking this button
-    authorizing: You can choose what you authorize
-    required: Only necessary cookies
+    no_thanks: رفض الكل
+    accept_general: يستخدم هذا الموقع ملفات تعريف الارتباط، ويمكنك الموافقة عليها بالنقر فوق هذا الزر
+    authorizing: يمكنك اختيار ما تريد تفويضه
+    required: ملفات تعريف الارتباط الضرورية فقط
     performance: ملفات تعريف الارتباط للأداء
-    features: Feature cookies
-    personnalization: Personnalisation cookies
-    advertising: Ads cookies
+    features: ملفات تعريف الارتباط للميزات
+    personnalization: ملفات تعريف الارتباط للتخصيص
+    advertising: ملفات تعريف الارتباط للإعلانات
     save: حفظ

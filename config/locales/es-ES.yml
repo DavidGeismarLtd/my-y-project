@@ -4,7 +4,7 @@ es:
       title: Tu nuevo catálogo ya está disponible
       subtitle: '¡Consulta las tarjetas para obtener más información sobre cómo usarla!'
   account_registration:
-    title: Launch your connected training catalog in less than a minute
+    title: Lance su catálogo de formación online conectado en menos de un minuto
   build_account:
     navigation:
       previous: Anterior
@@ -13,55 +13,55 @@ es:
     steps:
       ready_to_start:
         title: "Empecemos. Configuraremos tu cuenta en unos pocos <span>etapas</span>. ¿Listo?"
-        subtitle: "We'll help you get set up based on your business needs."
+        subtitle: "Le ayudaremos a configurarlo según sus necesidades comerciales."
       account_email:
         title: "Correo electrónico de la cuenta"
-        subtitle: "Provide your email address."
+        subtitle: "Proporcione su dirección de correo electrónico."
       subdomain_configuration:
-        title: "Subdomain Configuration"
-        subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
-        site_url: "Your catalog will be available at :"
+        title: "Configuración de subdominio"
+        subtitle: "Este es el subdominio en el que se desplegará su sitio. Por ejemplo: myshop.yunoo.io. Más adelante podrá desplegar su sitio en su propio nombre de dominio."
+        site_url: "Su catálogo estará disponible en :"
       language_selection:
-        title: "Language Selection"
-        subtitle: "Choose the main language of your account."
+        title: "Selección de idioma"
+        subtitle: "Elija el idioma principal de su cuenta."
       currency_selection:
-        title: "Currency Selection"
-        subtitle: "Select the default currency for transactions."
+        title: "Selección de moneda"
+        subtitle: "Seleccione la moneda predeterminada para las transacciones."
       lms_type_selection:
-        title: "LMS Type Selection"
-        subtitle: "This is the LMS you want to connect Yunoo to. Your LMS is not in the List ?  <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contact us so we can add it !</a>"
+        title: "Selección del tipo de LMS"
+        subtitle: "Este es el LMS que quieres conectar a Yunoo. ¿Tu LMS no está en la lista? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>¡Contáctanos para que podamos añadirlo!</a>"
       recaptcha:
         title: "Recaptcha"
-        subtitle: "Please confirm you are not a robot."
+        subtitle: "Confirma que no eres un robot."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: Volver a la tienda
+      courses: Tus cursos
   paths:
     paths:
       index:
         view_path: Iniciar curso
-        title: "All courses you have access to :"
+        title: "Todos los cursos a los que tiene acceso:"
     show:
       start_course: Empezar
-      table_of_content: Table of content
+      table_of_content: Tabla de contenido
     show_step:
-      table_of_content: Table of content
+      table_of_content: Tabla de contenido
       previous: "Anterior"
       next: "Siguiente"
       finish: "Terminar 🎉"
-      no_video: "No video available"
+      no_video: "No hay vídeo disponible"
     finish:
-      title: Path Completed
-      subtitle: Congratulations, you have completed the path!
-      link: Find a new course
+      title: Ruta finalizada
+      subtitle: '¡Enhorabuena, ha finalizado la ruta!'
+      link: Encontrar una nueva formación
   magic_forms:
-    domain: Your account will be deployed on
+    domain: Su cuenta estará disponible en
   stripe:
     connected_accounts:
-      registration_completed: Your stripe account was successfully created
+      registration_completed: Su cuenta de Stripe se ha creado correctamente
   register:
-    title: Launch your connected training catalog in less than a minute
+    title: Lance su catálogo de formación online en menos de un minuto
   multi_step_form:
     navigation_buttons:
       submit: Enviar
@@ -73,7 +73,7 @@ es:
         success: "Su factura está siendo generada"
     quotes:
       create:
-        success: Your quote request has been successfully registered, we will contact you as soon as possible to make you an offer
+        success: Su solicitud de presupuesto se ha registrado correctamente, nos pondremos en contacto con usted lo antes posible para hacerle una oferta
       accept:
         success: You have accepted the quote, you will receive an invoice to be paid to finalize your purchase
     registrations:
@@ -202,6 +202,7 @@ es:
     confirm: '¿Seguro?'
   user_not_authorized: You are not authorized to access this resource
   administrate:
+    greetings: "¡Buenos días %{name}!"
     syncs:
       last_lms_sync_date: Last LMS synchronization
     field_hints:
@@ -230,6 +231,10 @@ es:
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
         subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+    field:
+      active_storage:
+        upload_a_file: Cargar un archivo
+        actual_file: Archivo real
     stats:
       customer_count: Number of accounts created
       total_turnover: Total revenue
@@ -256,6 +261,8 @@ es:
         new_resource: Create %{resource}
         edit_resource: Edit %{resource}
         show_resource: Details %{resource}
+        back_to_list: Volver a la lista
+        create: Crear
     actions:
       destroy: Eliminar
       show_resource: Back to %{name}
@@ -516,8 +523,13 @@ es:
       product: Producto
       organization_credits_count: Número de créditos
     app_style:
+      personalisation: Personalización
       logos: Logotipos
       colors: Colores
+      general: General
+      buttons: Botones
+      gradient_banner: Banner degradado
+      tags: Etiquetas
       font: Font
       app_logo_footer: Logo de escritorio (pie de página)
       app_logo: Logo de escritorio (encabezado)
@@ -537,6 +549,7 @@ es:
       font_css_rule: Regla CSS (font-family)
       font_href: Enlace tipográfico
     global_config:
+      search: Buscar
       root_redirect_url: URL de redirección raíz
       options: "Opciones"
       billing_details: "Información de facturación"
@@ -716,6 +729,7 @@ es:
       argument_ids: Argumentos
     skill:
       slug: Identificador
+      identifier: Identificador
       order: Orden
       yunoo_name: Nombre de Yunoo
     frequently_asked_question:
@@ -950,9 +964,14 @@ es:
       goals: Objetivos de aprendizaje
       languages: Idiomas disponibles
       testimonials: Testimonios
+      marketplace: Marketplace
+      users_and_role: Usuarios y Rol
+      sales_and_billing: Ventas y Facturación
+      settings: Ajustes
+      content: Contenido
       ranking_percentage: Índice de satisfacción (%)
-      learning_item: Related Lms Object
-      display_price_kind: Display price
+      learning_item: Objeto Lms relacionado
+      display_price_kind: Precio
       display_price_kinds:
         price_with_tax: Precio con IVA
         price_without_tax: Precio sin IVA
@@ -1002,7 +1021,7 @@ es:
   helpers:
     label:
       rise_up/custom_header:
-        tab: Tab name
+        tab: Nombre de la pestaña
         embedded_url: URL incrustada
         kind: Tipo
         rise_up_groups: Grupos asociados
@@ -1203,8 +1222,13 @@ es:
         product: Producto
         organization_credits_count: Número de créditos
       app_style:
+        personalisation: Personalización
         logos: Logotipos
         colors: Colores
+        general: General
+        buttons: Botones
+        gradient_banner: Banner de gradiente
+        tags: Etiquetas
         font: Font
         app_logo_footer: Logo de escritorio (pie de página)
         app_logo: Logo de escritorio (encabezado)
@@ -1224,6 +1248,7 @@ es:
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
       global_config:
+        search: Buscar
         root_redirect_url: URL raíz de redirección
         options: Opciones
         billing_details: Detalles de facturación
@@ -1403,6 +1428,7 @@ es:
         argument_ids: Argumentos
       skill:
         slug: Identificador
+        identifier: Identificador
         order: Ordenar
         yunoo_name: Nombre Yunoo
       frequently_asked_question:
@@ -1500,7 +1526,7 @@ es:
         accepted_legal_notice_at: Aviso legal
         first_name: Nombre
         last_name: Apellidos
-        custom_field_values: Custom field values
+        custom_field_values: Valores de campos personalizados
       payment_transaction:
         invoice: Factura
         stripe_charge_ids: ID de cargo de Stripe
@@ -1637,6 +1663,11 @@ es:
         goals: Objetivos de aprendizaje
         languages: Idiomas disponibles
         testimonials: Testimonios
+        marketplace: Mercado
+        users_and_role: Usuarios y Rol
+        sales_and_billing: Ventas y Facturación
+        settings: Ajustes
+        content: Contenido
         ranking_percentage: Índice de satisfacción (%)
         learning_item: Objeto LMS relacionado
         display_price_kind: Mostrar precio
@@ -1890,8 +1921,13 @@ es:
         product: Producto
         organization_credits_count: Número de créditos
       app_style:
+        personalisation: Personalización
         logos: Logotipos
         colors: Colores
+        general: General
+        buttons: Botones
+        gradient_banner: Banner de gradiente
+        tags: Etiquetas
         font: Font
         app_logo_footer: Logo escritorio (pie de página)
         app_logo: Logo escritorio (encabezado)
@@ -1911,6 +1947,7 @@ es:
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
       global_config:
+        search: Buscar
         root_redirect_url: URL raíz de redirección
         options: Opciones
         billing_details: Detalles de facturación
@@ -2090,6 +2127,7 @@ es:
         argument_ids: Argumentos
       skill:
         slug: Identificador
+        identifier: Identificador
         order: Pedido
         yunoo_name: Nombre Yunoo
       frequently_asked_question:
@@ -2324,6 +2362,11 @@ es:
         goals: Objetivos de aprendizaje
         languages: Idiomas disponibles
         testimonials: Testimonios
+        marketplace: Mercado
+        users_and_role: Usuarios y Rol
+        sales_and_billing: Ventas y Facturación
+        settings: Ajustes
+        content: Contenido
         ranking_percentage: Índice de satisfacción (%)
         learning_item: Objeto Lms relacionado
         display_price_kind: Mostrar precio
@@ -2482,7 +2525,7 @@ es:
         other: Automatizaciones de grupo
       three_sixty_learning/program:
         one: Programa
-        other: Programs
+        other: Programas
       moodle/course:
         one: Formación
         other: Formaciones
@@ -2515,7 +2558,7 @@ es:
         other: Formaciones
       payment_transaction:
         one: Pago
-        other: Payments
+        other: Pagos
       organization_owner:
         one: Responsable de la organización
         other: Responsables de la organización
@@ -2535,8 +2578,8 @@ es:
         one: Habilidad
         other: Habilidades
       manager:
-        one: Admin
-        other: Admins
+        one: Administrador
+        other: Administradores
       user:
         one: Cliente
         other: Clientes
@@ -2563,7 +2606,7 @@ es:
         other: Categorías
       product:
         one: Producto
-        other: Products
+        other: Productos
       author:
         one: Instructor de la sesión
         other: Moderadores
@@ -2574,8 +2617,8 @@ es:
         one: Registro
         other: Registros
       ticket:
-        one: Solicitar
-        other: Requests
+        one: Solicitud
+        other: Solicitudes
       mobility_text_translation:
         one: Traducción
         other: Traducciones
@@ -2584,7 +2627,7 @@ es:
         other: Traducciones
       organization:
         one: Organización
-        other: Organizations
+        other: Organizaciones
       quote:
         one: Presupuesto
         other: Presupuestos
@@ -2791,8 +2834,13 @@ es:
         product: Producto
         organization_credits_count: Número de créditos
       app_style:
+        personalisation: Personalización
         logos: Logotipos
         colors: Colores
+        general: General
+        buttons: Botones
+        gradient_banner: Banner de gradiente
+        tags: Etiquetas
         font: Font
         app_logo_footer: Logo escritorio (pie de página)
         app_logo: Logo escritorio (cabecera)
@@ -2812,6 +2860,7 @@ es:
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
       global_config:
+        search: Buscar
         root_redirect_url: URL raíz de redirección
         options: Opciones
         billing_details: Detalles de facturación
@@ -2991,6 +3040,7 @@ es:
         argument_ids: Argumentos
       skill:
         slug: Identificador
+        identifier: Identificador
         order: Orden
         yunoo_name: Nombre de Yunoo
       frequently_asked_question:
@@ -3225,6 +3275,11 @@ es:
         goals: Objetivos de aprendizaje
         languages: Idiomas disponibles
         testimonials: Testimonios
+        marketplace: Mercado
+        users_and_role: Usuarios y Rol
+        sales_and_billing: Ventas y Facturación
+        settings: Ajustes
+        content: Contenido
         ranking_percentage: Índice de participación (%)
         learning_item: Objeto Lms relacionado
         display_price_kind: Mostrar precio
@@ -4106,12 +4161,12 @@ es:
         featured_language: 'Formaciones en'
         admin:
           no_programs:
-            subtitle: Please navigate to your
+            subtitle: Por favor, navegue hasta su
             title: Todavía no has publicado ninguna formación
             message: Podrás personalizar el diseño de tu sitio web e importar todas tus formaciones desde 360Learning.
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
+            subtitle: Todavía no tenemos cursos disponibles
             message: Vuelve pronto para descubrir nuestras formaciones...
     programs:
       date:
@@ -4125,12 +4180,12 @@ es:
         featured_language: 'Formaciones en'
         admin:
           no_programs:
-            subtitle: Please navigate to your
+            subtitle: Por favor, navegue hasta su
             title: Todavía no has publicado ninguna formación
             message: Podrás personalizar el diseño de tu sitio web e importar todas tus formaciones desde 360Learning.
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
+            subtitle: Todavía no tenemos cursos disponibles
             message: Vuelve pronto para descubrir nuestras formaciones...
       show:
         program_duration:
@@ -4140,11 +4195,11 @@ es:
         select_session:
           label: Elegir sesión de formación
           price: Precio
-          advantages: Specials
+          advantages: Ventajas
           add_to_cart: Añadir al catálogo
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
-        recommendation: Another course that you might find interesting
+          buy_now_cta: Comprar ahora
+        buy_now_cta: Comprar ahora
+        recommendation: Otro curso que puede resultarle interesante
         recommendations: Otras formaciones que podrían interesarte
         access_course: Acceder a la formación
         session_selectable_cta: ELEGIR UNA SESIÓN
@@ -4221,8 +4276,12 @@ es:
         currency: Moneda
         price_without_tax: Precio sin impuestos
         price_with_tax: Precio con impuestos
+        create_product: Crear producto
       new:
+        prefill_inputs_title: Rellenar con datos existentes
         prefill_inputs: '¿Desea rellenar previamente el formulario (título, descripción, habilidades, autor, categorías) con los datos de su LMS?'
+        cancel: Cancelar
+        validate: Validar
     payment_transactions:
       regenerate_invoice:
         cta: Regenerar factura
@@ -4232,7 +4291,7 @@ es:
       administer: Administrar
     select_version_language: Seleccionar idioma de versión
     translatable_field: Campo traducible
-    logout: Logout
+    logout: Cerrar sesión
     import_cta: Importar %{lms_name}
     boolean:
       false: "Falso"
@@ -4264,6 +4323,13 @@ es:
         errors:
           no_creds: Rellene las credenciales de la API de su LMS en la pestaña Configuración global
         wait: Importando actualmente desde LMS, vuelva a cargar la página en unos segundos
+    form:
+      submit: Guardar cambios
+      create: Crear
+    placeholders:
+      font_css_rule: Agregue la regla CSS font-family (por ejemplo, 'Raleway', sans-serif;) para su tipografía
+      font_href: Ingrese el enlace a su fuente (por ejemplo, https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Autores
   ctas:
     cart:
       add: Añadir al carrito

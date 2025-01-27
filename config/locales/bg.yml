@@ -140,12 +140,12 @@ bg:
       notice_message: Вашите задачи са изпратени, проверете имейлите си за резюме.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Нямаше възможност за създаване на сътрудници
+      not_created: По време на импортирането възникнаха грешки и някои сътрудници не можаха да бъдат регистрирани
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: Грешки
   register_collaborators_mailer:
-    subject: Review of your assignment
+    subject: Преглед на Вашето назначение
     recap:
       successfully_created: Следните служители са регистрирани за обучение
       registered_header:
@@ -157,11 +157,11 @@ bg:
         learning_item: Обучения
         error: Съобщение за грешка
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: Следните сътрудници не можаха да бъдат записани за обученията
     not_registered_header:
-      collaborator: Collaborateurs
-      learning_item: Formations
-      error: Message d'erreur
+      collaborator: Сътрудници
+      learning_item: Обучения
+      error: Съобщение за грешка
   banner:
     free_trial_ending: "Вашият безплатен пробен период изтича след <strong style='color: white'> %{remaining_free_trial_days} дни</strong>. Моля, <a href='https://www.yunoo.io/en/request-a-demo'>свържете се с нас</a>, за да продължите да използвате Yunoo."
     contact_us: Това е демо версия, свържете се с нас, за да получите вашата собствена платформа на contact@yunoo.io или на +33622247331
@@ -202,6 +202,7 @@ bg:
     confirm: Сигурни ли сте?
   user_not_authorized: Не сте упълномощени да извършите това действие
   administrate:
+    greetings: "Добро утро, %{name}!"
     syncs:
       last_lms_sync_date: Последна LMS синхронизация
     field_hints:
@@ -230,6 +231,10 @@ bg:
         maintenance_mode: "Позволява сайтът да се настрои в режим на поддръжка."
         revocation_notice_period_in_days: "Броят на дните преди автоматичното отнемане на лицензи. От този момент нататък ще се изпращат известия до мениджъра на организацията за избор на обучаемите, чиито лицензи да бъдат отнети, в случай на намаляване на броя лицензи за B2B абонамент. Ако не бъде направен избор, някои обучаеми ще бъдат автоматично отстранени."
         subscription_grace_period_in_days: "Гратисен период преди автоматичното анулиране на лицензи. Например: ако абонаментът приключи на 12/10 и гратисният период е 7 дни, лицензите ще бъдат анулирани на 12/17."
+    field:
+      active_storage:
+        upload_a_file: Качване на файл
+        actual_file: Действителен файл
     stats:
       customer_count: Брой създадени профили
       total_turnover: Общ приход
@@ -256,6 +261,8 @@ bg:
         new_resource: Създаване на %{resource}
         edit_resource: Редактиране на %{resource}
         show_resource: Детайли %{resource}
+        back_to_list: Обратно към списъка
+        create: Създаване
     actions:
       destroy: Изтриване
       show_resource: Обратно към %{name}
@@ -516,8 +523,13 @@ bg:
       product: Продукт
       organization_credits_count: Брой кредити
     app_style:
+      personalisation: Персонализация
       logos: Логота
       colors: Цветове
+      general: Общи
+      buttons: Бутони
+      gradient_banner: Градиентен банер
+      tags: Етикети
       font: Шрифт
       app_logo_footer: Лого за десктоп (долна част)
       app_logo: Лого за десктоп (горен колонтитул)
@@ -537,6 +549,7 @@ bg:
       font_css_rule: Css rule (font-family)
       font_href: Връзка към шрифта
     global_config:
+      search: Търсене
       root_redirect_url: URL адрес за пренасочване
       options: "Опции"
       billing_details: "Информация за фактуриране"
@@ -716,6 +729,7 @@ bg:
       argument_ids: Аргументи
     skill:
       slug: Идентификатор
+      identifier: Идентификатор
       order: Поръчка
       yunoo_name: Име на Yunoo
     frequently_asked_question:
@@ -731,7 +745,7 @@ bg:
       identifier: Идентификатор
       yunoo_title: Заглавие
       description: Описание
-      embeddable_url: Embedded resource url
+      embeddable_url: Вграден URL адрес на ресурс
     three_sixty_learning/course:
       duration_in_minutes: Продължителност (в минути)
       preview_video_url: Видео за предварителен преглед
@@ -950,9 +964,14 @@ bg:
       goals: Цели на обучението
       languages: Налични езици
       testimonials: Отзиви
+      marketplace: Пазар
+      users_and_role: Потребители и роли
+      sales_and_billing: Продажби и фактуриране
+      settings: Настройки
+      content: Съдържание
       ranking_percentage: Процент на удовлетвореност (%)
-      learning_item: Related Lms Object
-      display_price_kind: Display price
+      learning_item: Свързан LMS обект
+      display_price_kind: Цена на дисплея
       display_price_kinds:
         price_with_tax: Цена с ДДС
         price_without_tax: Цена без ДДС
@@ -1203,8 +1222,13 @@ bg:
         product: Продукт
         organization_credits_count: Брой кредити
       app_style:
+        personalisation: Персонализация
         logos: Логота
         colors: Цветове
+        general: Общи
+        buttons: Бутони
+        gradient_banner: Градиентен банер
+        tags: Етикети
         font: Шрифт
         app_logo_footer: Лого за десктоп (дъно)
         app_logo: Лого за десктоп (горен)
@@ -1224,6 +1248,7 @@ bg:
         font_css_rule: Правило за Css (font-family)
         font_href: Връзка към Typo
       global_config:
+        search: Търсене
         root_redirect_url: URL адрес за пренасочване на основната страница
         options: Опции
         billing_details: Данни за фактуриране
@@ -1403,6 +1428,7 @@ bg:
         argument_ids: Аргументи
       skill:
         slug: Идентификатор
+        identifier: Идентификатор
         order: Поръчка
         yunoo_name: Име на Yunoo
       frequently_asked_question:
@@ -1637,6 +1663,11 @@ bg:
         goals: Цели на обучението
         languages: Налични езици
         testimonials: Отзиви
+        marketplace: Пазар
+        users_and_role: Потребители и роли
+        sales_and_billing: Продажби и фактуриране
+        settings: Настройки
+        content: Съдържание
         ranking_percentage: Процент на удовлетвореност (%)
         learning_item: Свързан LMS обект
         display_price_kind: Покажи цена
@@ -1890,8 +1921,13 @@ bg:
         product: Продукт
         organization_credits_count: Брой кредити
       app_style:
+        personalisation: Персонализация
         logos: Логота
         colors: Цветове
+        general: Общи
+        buttons: Бутони
+        gradient_banner: Градиентен банер
+        tags: Етикети
         font: Шрифт
         app_logo_footer: Лого за десктоп (долна част)
         app_logo: Лого за десктоп (горна част)
@@ -1911,6 +1947,7 @@ bg:
         font_css_rule: Правило Css (font-family)
         font_href: Връзка към Typo
       global_config:
+        search: Търсене
         root_redirect_url: URL адрес за пренасочване на root
         options: Опции
         billing_details: Данни за фактуриране
@@ -2087,9 +2124,10 @@ bg:
         userLimit: Ограничение за потребители
         start_date: Начална дата
         end_date: Крайна дата
-        argument_ids: Arguments
+        argument_ids: Аргументи
       skill:
         slug: Идентификатор
+        identifier: Идентификатор
         order: Поръчка
         yunoo_name: Име на Yunoo
       frequently_asked_question:
@@ -2099,7 +2137,7 @@ bg:
         identifer: Идентификатор
         name: заглавие
         description: Описание
-        image_cover: Cover image
+        image_cover: Корица
         courses: Модули
       yunoo/course:
         identifier: Идентификатор
@@ -2108,13 +2146,13 @@ bg:
         embeddable_url: URL адрес на вграден ресурс
       three_sixty_learning/course:
         duration_in_minutes: Продължителност (в минути)
-        preview_video_url: Preview video
+        preview_video_url: Видео за предварителен преглед
         description: Описание
         yunoo_title: Заглавие
       three_sixty_learning/path_session:
         lms_name: Заглавие на LMS
         end_date: Крайна дата
-        details: Détails
+        details: Детайли
         lms_id: ИД на LMS
       three_sixty_learning/group:
         name: Заглавие на LMS
@@ -2127,83 +2165,83 @@ bg:
         yunoo_title: Заглавие на Yunoo
         lms_id: ИД на LMS
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: Създадени групи
+        best_seller_tag: Етикет за бестселър
+        short_description: Кратко описание (макс. 120 знака)
+        recommended_programs: Препоръчани обучения
+        og_title: OG заглавие
+        og_description: OG описание
+        meta_description: Мета описание
         languages: Езици
         programs_skills: Умения
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: Бъдещи сесии
+        default_lms_image: Изображение по подразбиране от LMS
+        lms_name: Заглавие на LMS
         courses_programs: Обучения
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
-        argument_ids: Arguments
+        image_cover: Корица
+        upcoming_date: Предстояща дата
+        argument_ids: Аргументи
         publication_status: Състояние
         author: Автор
         category: Категория
         goals: Цели
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Заглавие в Yunoo
+        headline: Заглавие
         description: Описание
         created_at: Създадено в
-        updated_at: Updated at
+        updated_at: Актуализирано на
         author_id: Автор
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: Няма сесия, която да отговаря на избрания от вас режим
+        open_for_registrations_session_presenter: Клиентите ще бъдат добавени към следващата сесия
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: Уникален
+          selectable: <span class="translation-key" translate="no">Selectable</span>
       shop:
-        currency: Currency
+        currency: Валута
         locale: Език
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: Приходи за текущия месец
+        total_revenue: Общ приход
+        total_application_fee_amount: Такса за кандидатстване
       administrator:
         email: Имейл
         password: Парола
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: Получател на известия по имейл
+        password_confirmation: Потвърждение на паролата
         accepted_legal_notice_at: Правна информация
         first_name: Собствено име
         last_name: Фамилия
       user:
         types:
-          collaborator: Collaborator
+          collaborator: Сътрудник
           administrator: Администратор
           manager: Мениджър
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: Собственик на профил
+        created_at: Създаден на
+        payment_transactions: Покупки
+        registrations: Регистрации
         email: имейл
         password: парола
-        password_confirmation: Password confirmation
+        password_confirmation: Потвърждение на паролата
         accepted_legal_notice_at: Правна информация
         first_name: Собствено име
         last_name: Фамилия
-        custom_field_values: Custom field values
+        custom_field_values: Стойности на потребителските полета
       payment_transaction:
         invoice: Фактура
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Идентификатори за таксуване в Stripe
+        discount_coupons: Купони за отстъпка
+        lms_learning_item_names: Обучения (Име на СКН)
+        user: Клиент
         registrations: Регистрации
-        total_amount_with_tax: Total Price
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_with_tax: Обща цена
+        total_amount_without_tax: Общо преди облагането с данъци
+        total_amount_tax: Данък
+        total_amount_discount: Тотал отстъпка
         created_at: Дата
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: Общо с данък
+        total_without_tax: Общо без данък
+        total_tax: Общо данък
+        total_discount: Обща отстъпка
       registration:
         learning_item: Обучение
         user_id: Обучаващ се
@@ -2213,150 +2251,155 @@ bg:
       faq_item:
         answer: Отговор
         question: Въпрос
-        position: Position
+        position: Позиция
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: Продължителност (в минути)
+        preview_video_url: Видео за преглед
         description: Описание
         yunoo_title: Заглавие
       courses_program:
         visible: Показване
         program_id: Програма
         course_id: Обучение
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Заглавие в Yunoo
+        preview_video_url: Видео преглед (URL вграден youtube)
       testimonial:
-        ranking_percentage: Satisfaction rate (%)
-        identifier: Identifier
-        content: Contents
+        ranking_percentage: Процент на удовлетвореност (%)
+        identifier: Идентификатор
+        content: Съдържание
         image: Изображение
-        learner_title: Learner's Title
+        learner_title: Длъжност на обучаем
         name: Име
         learner_full_name: Пълно име
       category:
-        identifier: Identifier
-        slug: Identifier
+        identifier: Идентификатор
+        slug: Идентификатор
         name: Заглавие
         description: Описание
-        image: 'Image (Recommended dimensions : 1185 x 396)'
+        image: 'Изображение (Препоръчителни размери: 1185 x 396)'
       learning_items_skill:
-        skill: Nom
+        skill: Умение
       subscription:
-        canceled_at: Canceled at
-        current_period_end: Current period end
-        current_period_start: Current period start
-        cancel_at: Cancel at
+        canceled_at: Отменено на
+        current_period_end: Край на текущия период
+        current_period_start: Начало на текущия период
+        cancel_at: Анулиране на
         status: Състояние
-        user: Buyer
+        user: Купувач
         registrations: Регистрации
-        access_histories: Access histories
+        access_histories: История на достъпа
         start_date: Начална дата
       manager:
         email: Имейл
         access_control_list: Разрешения
       product:
-        general_informations: General informations
-        seo_configuration: SEO Configuration
-        marketing: Marketing
-        learning_configuration: Learning Configuration
-        funding_configuration: Fundings available
-        registration_configuration: Registration Configuration
-        pricing_configuration: Pricing Configuration
-        publication_configuration: Publication Configuration
-        stripe_integration: Stripe Integration
-        invoice_request: Allow invoice request
-        show_price_details: Show price details
-        allow_online_payment: Allow online payment
-        allow_registration_request: Allow registration request through form
-        quote_request: Allow quote request
-        redirect_to_contact_form_for_registration: Redirect to contact form for registration
-        price_cents_currencies: Price in alternate currencies
-        price_tiers: Price tiers
+        general_informations: Обща информация
+        seo_configuration: SEO Конфигурация
+        marketing: Маркетинг
+        learning_configuration: Конфигурация на обучението
+        funding_configuration: Налични фондове
+        registration_configuration: Конфигурация на регистрацията
+        pricing_configuration: Ценова конфигурация
+        publication_configuration: Конфигурация на публикуване
+        stripe_integration: Интеграция с Stripe
+        invoice_request: Разрешаване на заявка за фактура
+        show_price_details: Показване на подробности за цената
+        allow_online_payment: Разрешаване на онлайн плащане
+        allow_registration_request: Разрешаване на заявка за регистрация чрез формуляр
+        quote_request: Разрешаване на заявка за оферта
+        redirect_to_contact_form_for_registration: Пренасочване към форма за контакт за регистрация
+        price_cents_currencies: Цена в алтернативни валути
+        price_tiers: Ценови нива
         price_tiers_attributes:
-          currency: Currency
+          currency: Валута
           min: Минимум
           max: Максимум
-          price_without_tax_cents: Price without tax
-          price_with_tax_cents: Price with tax
+          price_without_tax_cents: Цена без ДДС
+          price_with_tax_cents: Цена с ДДС
         fundings:
-          cpf: CPF
-        seo_title: SEO Title
-        og_title: OG Title
-        arguments: Selling points
-        meta_description: Meta Description
-        og_description: OG Description
-        frequently_asked_questions: Frequently asked questions
-        rise_up_groups: Associated LMS groups
-        three_sixty_learning_groups: Associated LMS groups
-        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
-        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
-        group_items: Associated groups
-        yunoo_title: Yunoo title
-        display_image: Display Image
-        argument_ids: Selling points
+          cpf: Фонд за финансиране на професионално обучение
+        seo_title: SEO заглавие
+        og_title: OG заглавие
+        arguments: Продажни аргументи
+        meta_description: Мета описание
+        og_description: OG описание
+        frequently_asked_questions: Често задавани въпроси
+        rise_up_groups: Свързани LMS групи
+        three_sixty_learning_groups: Свързани LMS групи
+        three_sixty_learning_sessions: Избираеми сесии (ако е избран персонализиран режим в предишната стъпка)
+        three_sixty_learning_path_sessions: Избираеми сесии на последователност (ако е избран персонализиран режим в предишната стъпка)
+        group_items: Свързани групи
+        yunoo_title: Yunoo заглавие
+        display_image: Изображение за показване
+        argument_ids: Продажни точки
         author: Преподавател за сесията
-        publication_status: Published in
+        publication_status: Публикувано в
         categories: Категории
         author_id: Автор
         skills: Умения
-        image_cover: Default Image cover
-        image_cover_2x1: 'Image cover (2x1)  (Recommended dimensions: 1920 x 960)'
-        image_cover_3x1: 'Image cover (3x1)  (Recommended dimensions: 3057 x 1019)'
-        image_cover_5x2: 'Image cover (5x2) (Recommended dimensions: 1821 x 728)'
-        duration_in_minutes: Duration (minutes)
-        groups: Associated groups
-        products_sessions: Selectable Sessions (if custom mode selected)
-        path_sessions: Available Path sessions (if custom mode chosen)
+        image_cover: Изображение по подразбиране
+        image_cover_2x1: 'Изображение на корицата (2x1)  (Препоръчителни размери: 1920 x 960)'
+        image_cover_3x1: 'Изображение на корицата (3x1)  (Препоръчителни размери: 3057 x 1019)'
+        image_cover_5x2: 'Изображение на корицата (5x2) (Препоръчителни размери: 1821 x 728)'
+        duration_in_minutes: Продължителност (в минути)
+        groups: Свързани групи
+        products_sessions: Избираеми сесии (ако е избран персонализиран режим)
+        path_sessions: Налични сесии на пътя (ако е избран персонализиран режим)
         sessions_selection_modes:
-          not_applicable: Not applicable
-          automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
-          automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
-          display_sessions_with_future_end_date: Display sessions with a future end date
-          display_sessions_with_future_start_date: Display sessions with a future start date
-          custom: Display custom session (pick from sessions selector)
-        sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-        sessions_selection_mode: Sessions display mode
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
-        short_description: Short Description
-        goals: Learning Goals
-        languages: Available languages
-        testimonials: Testimonials
-        ranking_percentage: Satisfaction rate (%)
-        learning_item: Related Lms Object
-        display_price_kind: Display price
+          not_applicable: Не съдържа
+          automatic_earliest_start_date_with_future_end_date: Автоматичен избор (най-ранна начална дата - минала или бъдеща - и бъдеща крайна дата)
+          automatic_next_earliest_future_start_date: Автоматичен избор (най-ранна бъдеща начална дата)
+          display_sessions_with_future_end_date: Показване на сесии с бъдеща крайна дата
+          display_sessions_with_future_start_date: Показване на сесии с бъдеща дата на начало
+          custom: Показване на персонализирана сесия (изберете от селектора за сесии)
+        sessions: Налични сесии за избор (по подразбиране - ако е оставено празно - всички бъдещи сесии от избраната програма)
+        sessions_selection_mode: Режим на показване на сесии
+        funding: Вид финансиране
+        cpf_training_url: URL адрес за обучение по CPF
+        stripe_product_name: Име на продукт в Stripe
+        stripe_product_description: Описание на продукт в Stripe
+        short_description: Кратко описание
+        goals: Цели на обучението
+        languages: Налични езици
+        testimonials: Отзиви
+        marketplace: Пазар
+        users_and_role: Потребители и роли
+        sales_and_billing: Продажби и фактуриране
+        settings: Настройки
+        content: Съдържание
+        ranking_percentage: Процент на удовлетвореност (%)
+        learning_item: Свързан LMS обект
+        display_price_kind: Показване на цената
         display_price_kinds:
-          price_with_tax: Price with tax
-          price_without_tax: Price without tax
-        course_program_pdf: Training program (PDF)
+          price_with_tax: Цена с ДДС
+          price_without_tax: Цена без ДДС
+        course_program_pdf: Програма за обучение (PDF)
         prerequisites: Предпоставки
-        main_video: Main video (youtube or vimeo)
-        price_cents: Price tax included (in cents)
-        default_price_without_tax_cents: Price without tax - in default currency
-        default_price_with_tax_cents: Price with tax - in default currency
-        default_price_with_tax: Price with tax - in default currency
-        default_price_without_tax: Price withtout tax - in default currency
-        price_currency: Currency
+        main_video: Основно видео (youtube или vimeo)
+        price_cents: Цена с ДДС (в стотинки)
+        default_price_without_tax_cents: Цена без ДДС - в основна валута
+        default_price_with_tax_cents: Цена с ДДС - в основна валута
+        default_price_with_tax: Цена с ДДС - в основна валута
+        default_price_without_tax: Цена без ДДС - в основна валута
+        price_currency: Валута
         price_in_euros: Цена
-        headline: Headline
-        order: Order
-        price_recurring_interval: Billing interval
+        headline: Заглавие
+        order: Поръчка
+        price_recurring_interval: Интервал на фактуриране
         price_recurring_intervals:
-          day: Dayly
+          day: Дневно
           week: Седмично
           month: Веднъж месечно
-          year: Yearly
-        acquisition_mode: Checkout mode
-        payment_mode: Payment mode
+          year: Годишно
+        acquisition_mode: Режим на плащане
+        payment_mode: Начин на плащане
         payment_modes:
-          live: Live
+          live: Активен
           test: Тест
         acquisition_modes:
-          no_payment: No payment
+          no_payment: Безплатно
           free: Безплатно
-          payment: One time payment
+          payment: Еднократно плащане
           subscription: Абонамент
           training_request: Искане за обучение
           tiered: Tiered
@@ -2369,81 +2412,81 @@ bg:
         avatar: Аватар
         first_name: Собствено име
         last_name: Фамилия
-        headline: Headline
+        headline: Заглавие
       group_item:
         present_group_name: Име на групата
-        item: Item (Product/Organization...)
+        item: Обучение (Продукт/Организация...)
   activerecord:
     errors:
       models:
         ticket:
           attributes:
             contact_kind:
-              blank: Contact kind can't be blank
+              blank: Типът контакт не може да е празен
             contact_level:
-              blank: Contact level can't be blank
+              blank: Нивото на контакт не може да е празно
             first_name:
-              blank: First name can't be blank
+              blank: Първото име не може да е празно
             last_name:
-              blank: Last name can't be blank
+              blank: Фамилията не може да е празна
             phone_number:
-              blank: Phone number can't be blank
+              blank: Телефонният номер не може да е празен
             email:
-              blank: Email can't be blank
-        file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
+              blank: Имейлът не може да е празен
+        file_size_to_big: Файлът, който се опитвате да качите, е твърде голям. Моля, изберете по-малък (максимум 1 МБ)
         programs_skill:
-          too_many_visible_skills: You can only have two visible skill per program
+          too_many_visible_skills: Можете да имате само две видими умения за програма
         shop:
-          prevent_update_currency_after_first_transaction: You can't change the Shop currency
-          single_shop_per_account: You can only have one shop per account
+          prevent_update_currency_after_first_transaction: Не можете да променяте валутата на магазина
+          single_shop_per_account: Можете да имате само един магазин за профил
         registration:
           attributes:
             user_id:
               taken: вече регистриран
         administrator:
-          already_email_recipient: You've already defined an email receiver
-          max_reached: You can't have more than 3 admins
+          already_email_recipient: Вече сте дефинирали получател на имейл
+          max_reached: Не можете да имате повече от 3 администратори
           attributes:
             email:
-              not_found: Email not found
+              not_found: Имейлът не е намерен
         organization_owner:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: Вашият имейл вече е потвърден, можете да влезете.
         customer:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: Вашият имейл вече е потвърден, можете да влезете.
         user:
           attributes:
             email:
-              not_found: Email not found
+              not_found: Имейлът не е намерен
     models:
       organization_credit:
-        one: Crédit
-        other: Crédits
+        one: Кредит
+        other: Кредит
       category:
         one: Категория
         other: Категории
-      global_config: General Configuration
+      global_config: Обща конфигурация
       custom_field_value:
-        one: Custom field value
-        other: Custom field value
+        one: Стойност на персонализирано поле
+        other: Стойности на персонализирани полета
       custom_field_definition:
-        one: Custom field definition
-        other: Custom field definition
+        one: Дефиниция на персонализирано поле
+        other: Дефиниции на персонализирани полета
       yunoo/custom_field_values:
-        one: Custom field value
-        other: Custom field values
+        one: Стойност на персонализирано поле
+        other: Стойности на персонализирани полета
       yunoo/custom_field_definitions:
-        one: Custom field definition
-        other: Custom field definitions
+        one: Дефиниция на персонализирано поле
+        other: Дефиниции на персонализирани полета
       catalogs_product:
-        one: Produit
-        other: Produits
+        one: Продукт
+        other: Продукти
       registration_request:
-        one: Registration request
-        other: Registration requests
+        one: Искане за регистрация
+        other: Искания за регистрация
       catalog:
         one: Каталог
         other: Каталог
@@ -2458,10 +2501,10 @@ bg:
         other: Стъпки
       three_sixty_learning/path:
         one: Последователност
-        other: Paths
+        other: Цели
       three_sixty_learning/path_session:
-        one: Path session
-        other: Paths session
+        one: Сесия в серия
+        other: Сесии в серия
       three_sixty_learning/course:
         one: Обучение
         other: Обучения
@@ -2469,44 +2512,44 @@ bg:
         one: Умение
         other: Умения
       yunoo/path:
-        one: Path Yunoo
-        other: Paths Yunoo
+        one: Серия Yunoo
+        other: Серии Yunoo
       yunoo/course:
-        one: Module Yunoo
-        other: Modules Yunoo
+        one: Модул Yunoo
+        other: Модули Yunoo
       three_sixty_learning/group:
         one: Група
         other: Групи
       three_sixty_learning/group_item:
-        one: Group Automation
-        other: Group Automations
+        one: Групова автоматизация
+        other: Групови автоматизации
       three_sixty_learning/program:
         one: Програма
-        other: Programs
+        other: Програми
       moodle/course:
         one: Обучение
         other: Обучения
       moodle/tenant:
-        one: Tenant
-        other: Tenants
+        one: Наемател
+        other: Наематели
       rise_up/session_group:
-        one: Rise Up Session Group
-        other: Rise Up Session Groups
+        one: Група сесии Rise Up
+        other: Групи сесии Rise Up
       rise_up/group:
-        one: Rise Up Group
-        other: Rise Up Groups
+        one: Група Rise Up
+        other: Групи Rise Up
       rise_up/training:
-        one: Rise Up Training
-        other: Rise Up Training
+        one: Обучение Rise Up
+        other: Обучение на Rise Up
       rise_up/training_path:
-        one: Rise Up Path
-        other: Rise Up Paths
+        one: Път на Rise Up
+        other: Пътища на Rise Up
       rise_up/session:
-        one: Rise Up Session
-        other: Rise Up Sessions
+        one: Сесия на Rise Up
+        other: Сесии на Rise Up
       canvas_instructure/section:
-        one: Section
-        other: Sections
+        one: Раздел
+        other: Раздели
       canvas_instructure/course:
         one: Обучение
         other: Обучения
@@ -2515,40 +2558,40 @@ bg:
         other: Обучения
       payment_transaction:
         one: Плащане
-        other: Payments
+        other: Плащания
       organization_owner:
-        one: Organization owner
-        other: Organization owners
+        one: Собственик на организация
+        other: Собственици на организации
       frequently_asked_question:
-        one: Frequently asked question
-        other: Frequently asked questions
+        one: Често задаван въпрос
+        other: Често задавани въпроси
       billing_detail:
-        one: Billing Details
-        other: Billing Details
+        one: Данни за фактуриране
+        other: Данни за фактуриране
       shop:
-        one: Shop
-        other: Shops
+        one: Магазин
+        other: Магазини
       collaborator:
-        one: Collaborator
-        many: Collaborators
+        one: Сътрудник
+        many: Сътрудници
       programs_skill:
-        one: Compétence
-        other: Compétences
+        one: Умение
+        other: Умения
       manager:
-        one: Admin
-        other: Admins
+        one: Администратор
+        other: Администратори
       user:
-        one: Customer
-        other: Customers
+        one: Клиент
+        other: Клиенти
       app_style:
-        one: Design settings
-        other: Design settings
+        one: Настройки на дизайна
+        other: Настройки на дизайна
       argument:
-        one: Selling point
-        other: Selling points
+        one: Аргумент
+        other: Аргументи
       training_budget_transaction:
-        one: Training Budget
-        other: Training Budget
+        one: Бюджет за обучение
+        other: Бюджет за обучение
       testimonial:
         one: Оценка
         other: Отзиви
@@ -2563,19 +2606,19 @@ bg:
         other: Категории
       product:
         one: Продукт
-        other: Products
+        other: Продукти
       author:
         one: Преподавател за сесията
         other: Фасилитатори
       faq_item:
-        one: FAQ
-        other: FAQ
+        one: ЧЗВ
+        other: ЧЗВ
       registration:
         one: Регистрация
         other: Регистрации
       ticket:
         one: Заявяване
-        other: Requests
+        other: Заявки
       mobility_text_translation:
         one: Превод
         other: Преводи
@@ -2584,34 +2627,34 @@ bg:
         other: Преводи
       organization:
         one: Организация
-        other: Organizations
+        other: Организации
       quote:
-        one: Quote
-        other: Quotes
+        one: Оферта
+        other: Оферти
     attributes:
       rise_up/custom_header:
-        tab: Tab name
-        embedded_url: Embedded URL
-        kind: Kind
-        rise_up_groups: Associated groups
+        tab: Име на раздел
+        embedded_url: Вграден URL адрес
+        kind: Вид
+        rise_up_groups: Свързани групи
         rise_up_id: RiseUp Id
-        full_width: Full width
-        hide_breadcrumb: Hide breadcrumb
-        open_in_new_window: Open in new window
+        full_width: Пълна ширина
+        hide_breadcrumb: Скриване на навигационната пътека
+        open_in_new_window: Отваряне в нов прозорец
       custom_field_definition:
         name: Име
         description: Описание
         field_type: Вид
         field_types:
           text: Текст
-          integer: Integer
+          integer: Цяло число
           date: Дата
-          boolean: Boolean
+          boolean: Булева стойност
         required: Задължителен
       custom_field_value:
         value: Стойност
-        entity: Entity
-        custom_field_definition: Definition
+        entity: Обект
+        custom_field_definition: Дефиниция
       collaborator:
         email: Имейл
         first_name: Собствено име
@@ -2619,26 +2662,26 @@ bg:
         organization: Организация
         user: Потребител
         full_name: Пълно име
-        avatar: Profile Picture
+        avatar: Снимка на профила
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individual
+          individual: Физическо лице
           company: Компания
         to_first_name: Име
         to_last_name: Фамилия
         to_email: Имейл
         to_phone: Телефон
-        to_contact_first_name: Contact First Name
-        to_contact_last_name: Contact Last Name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        to_company_name: Company Name
+        to_contact_first_name: Собствено име на контакт
+        to_contact_last_name: Фамилия на контакт
+        to_contact_email: Имейл за контакт
+        to_contact_phone: Телефон за контакт
+        to_company_name: Име на фирмата
         to_tax_number: Tax Number
-        to_line_1: Address Line 1
-        to_line_2: Address Line 2
+        to_line_1: Адрес ред 1
+        to_line_2: Адрес ред 2
         to_city: Град
         to_country: Държава
-        to_postal_code: Postal Code
+        to_postal_code: Пощенски код
       quote:
         purchase_order_number: Purchase order number
         billable_kind: Billable kind
@@ -2651,24 +2694,24 @@ bg:
         number: Number
         to_city: Град
         to_country: Държава
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: Ред 1
+        to_line_2: Ред 2
         to_phone: Телефон
         to_postal_code: Пощенски код
         to_company_name: Име на фирмата
         to_email: Имейл
         to_first_name: Собствено име
         to_last_name: Фамилия
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
+        to_contact_first_name: Име за контакт
+        to_contact_last_name: Фамилия за контакт
+        to_contact_email: Имейл за контакт
         to_contact_phone: Contact Phone
         line_items: Line items
         pdf: PDF
         city: Град
         country: Държава
-        line_1: Line 1
-        line_2: Line 2
+        line_1: Ред 1
+        line_2: Ред 2
         phone: Телефон
         postal_code: Пощенски код
         company_name: Име на фирмата
@@ -2676,12 +2719,12 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         phone_number: Телефонен номер
-        stripe_quote: Stripe quote
+        stripe_quote: Stripe оферта
         invoice: Фактура
         statuses:
           open: Open
           accepted: Прието
-          canceled: Canceled
+          canceled: Отменено
       line_item:
         product_id: Продукт
         quantity: Количество
@@ -2690,30 +2733,30 @@ bg:
         billable_kinds:
           individual: Individual
           company: Компания
-        to_tax_number: Tax number
+        to_tax_number: Данъчен номер
         user: потребител
         pdf_record: PDF
-        number: Number
+        number: Номер
         to_city: Град
         to_country: Държава
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: Ред 1
+        to_line_2: Ред 2
         to_phone: Телефон
         to_postal_code: Пощенски код
         to_company_name: Име на фирмата
         to_email: Имейл
         to_first_name: Собствено име
         to_last_name: Фамилия
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: Собствено име за контакт
+        to_contact_last_name: Фамилия за контакт
+        to_contact_email: Имейл за контакт
+        to_contact_phone: Телефон за контакт
+        line_items: Елементи от линията
         pdf: PDF
         city: Град
         country: Държава
-        line_1: Line 1
-        line_2: Line 2
+        line_1: Ред 1
+        line_2: Ред 2
         phone: Телефон
         postal_code: Пощенски код
         company_name: Име на фирмата
@@ -2723,7 +2766,7 @@ bg:
         phone_number: Телефонен номер
         created_at: Създадено в
         status: Състояние
-        data: Data
+        data: Данни
         organization: Организация
         statuses:
           pending: Чкалаща
@@ -2731,222 +2774,228 @@ bg:
           rejected: Отказано
       organization_form:
         password: Парола
-        name: Name of the organization
+        name: Име на организацията
         learners_count: Брой обучващи се
-        organization_owner_last_name: Manager's last name
-        organization_owner_first_name: Manager's first name
-        first_name: Manager's first name
-        last_name: Manager's last name
-        organization_owner_email: Manager's email
-        email: Manager's email
+        organization_owner_last_name: Фамилия на мениджъра
+        organization_owner_first_name: Собствено име на мениджъра
+        first_name: Собствено име на мениджъра
+        last_name: Фамилия на мениджъра
+        organization_owner_email: Имейл на мениджъра
+        email: Имейл на мениджъра
         organization: Организация
-        organization_owner: Propriétaire du compte
+        organization_owner: Собственик на акаунт
       organization:
-        general_informations: General informations
+        general_informations: Обща информация
         Configuration: Конфигурация
-        lms_configuration: LMS Configuration
+        lms_configuration: Конфигурация на LMS
         consumption: Изразходени
-        financials: Financials
-        stripe_configuration: Stripe Configuration
-        billing_details: Billing details
-        catalog_and_collaborators: Catalog and Collaborators
-        three_sixty_learning_groups: Associated Groups
-        rise_up_groups: Associated Groups
-        three_sixty_learning_group_items: Associated Groups
-        rise_up_group_items: Associated Groups
-        collaborators_count: Collaborators count
+        financials: Финанси
+        stripe_configuration: Конфигурация на Stripe
+        billing_details: Информация за плащане
+        catalog_and_collaborators: Каталог и сътрудници
+        three_sixty_learning_groups: Свързани групи
+        rise_up_groups: Свързани групи
+        three_sixty_learning_group_items: Свързани групи
+        rise_up_group_items: Свързани групи
+        collaborators_count: Брой сътрудници
         management_modes:
-          budget: Budget
-          buy: Sale
-        management_mode: Management Mode
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
-        name: Name of the organization
+          budget: Бюджет
+          buy: Продажба
+        management_mode: Режим на управление
+        valid_credits: Валидни кредити
+        used_credits: Използвани кредити
+        valid_grouped_organization_credits: Достъпни кредити (общо)
+        used_grouped_organization_credits: Използвани кредити (общо)
+        create_collaborator_on_lms_from_import: Създаване на сътрудник в LMS по време на импортиране (или създаване)
+        name: Име на организацията
         learners_count: Брой обучващи се
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: Фамилия на мениджъра
+        first_name: Собствено име на мениджъра
+        email: Имейл на мениджъра
+        allow_buy_budget: Активиране на бюджетен режим
+        enable_collaborator_upload: Разрешаване на качване от сътрудници
+        organization_owner: Мениджър на организация
       organization_credit:
-        swappable: Swappable
+        swappable: Заменяем
         organization: Организация
         Product: Продукт
         registration: Регистрация
         quantity: Количество
-        kind: Kind
+        kind: Вид
         kinds:
-          universal: Universal
+          universal: Универсален
           product: Продукт
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: Отворен
+          used: Използван
+          canceled: Отменено
       grouped_organization_credit:
-        universal: Universal
+        universal: Универсален
         product: Продукт
         organization_credits_count: Брой кредити
       app_style:
-        logos: Logos
+        personalisation: Персонализация
+        logos: Логота
         colors: Цветове
+        general: Общи
+        buttons: Бутони
+        gradient_banner: Градиентен банер
+        tags: Етикети
         font: Шрифт
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: Лого за десктоп (дъно)
+        app_logo: Лого за десктоп (горен)
+        logo_1x1: Лого за мобилен телефон
+        tag_background_color: Цвят на фона на етикетите (етикет „очаквайте скоро“)
+        tag_text_color: Цвят на текста на етикетите (етикет „очаквайте скоро“)
+        base_text_color: Основен цвят на текста
+        text_color_on_gradient: Цвят на текста върху градиентен фон (начална страница, цели на страницата за обучение)
+        btn_primary_background_color: Основен цвят на фона на бутоните (Научете повече, Купете сега)
+        btn_primary_text_color: Основен цвят на текста на бутоните (Научете повече, Купете сега)
+        btn_secondary_background_color: Цвят на фона на вторичните бутони (Добавяне в количката)
+        btn_secondary_text_color: Цвят на текста на вторичните бутони (Добавяне в количката)
+        btn_tertiary_background_color: Фонов цвят на третичните бутони (Достъп до количката)
+        btn_tertiary_text_color: Цвят на текста на третичните бутони (Достъп до количката)
+        background_gradient_start: Цвят на начален градиент (начална страница, цели на страницата за обучение)
+        background_gradient_end: Цвят на краен градиент (начална страница, цели на страницата за обучение)
+        font_css_rule: Правило на Css (font-family)
+        font_href: Връзка към Typo
       global_config:
+        search: Търсене
         root_redirect_url: URL racine de redirection
         options: Опции
-        billing_details: Billing details
+        billing_details: Данни за фактуриране
         support: Поддръжка
-        social_logins: Social logins
+        social_logins: Социални медии
         stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
-        google_map_api_key: Google map api key
+        payment_integration: Интеграция за плащане
+        website_tracking: Проследяване на уебсайтове
+        bank_account_details: Данни за банкова сметка
+        design_settings: Настройки на дизайна
+        subscription_config: Конфигурация на абонамента
+        admin_primary_color: Основен цвят на администратора
+        google_map_api_key: Ключ за Google map api
         billing_details_company_name: Име на фирмата
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: Номер на фирмата
+        billing_details_line_1: Адрес ред 1
+        billing_details_line_2: Адрес ред 2
         billing_details_city: Град
         billing_details_zip_code: Пощенски код
         billing_details_country: Държава
         billing_details_email: Имейл
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
-        active_skills_filter: Visible skills filters
-        google_tag_manager_container_id: GTM container id
-        send_customer_confirmation_email: Send customer confirmation email
-        maintenance_message: Maintenance message
-        maintenance_mode: Maintenance Mode
-        backoffice_language: Backoffice language
+        billing_details_tax_number: Данъчен номер
+        billing_details_invoice_prefix: Префикс на фактурата
+        billing_details_send_invoice_after_checkout: Автоматично изпращане на фактура
+        billing_details_current_increment: Начален номер на фактурата
+        enable_sign_ups: Показване на банер за предприятия
+        default_currency_code: Валута по подразбиране
+        default_language_code: Език по подразбиране
+        present_alternate_currencies_codes: Алтернативни валути
+        present_alternate_languages_codes: Алтернативни езици
+        activate_authors_module: Активиране на модула за автори
+        enable_search: Активиране на търсенето
+        enable_contact_page: Активиране на страницата за контакт
+        show_filters_on_homepage: Показване на филтри на началната страница
+        support_email: Имейл за поддръжка
+        support_phone_number: Телефонен номер за поддръжка
+        email_recipient: Имейл на получателя за известия
+        active_fundings_filter: Видими филтри за финансиране
+        active_checkout_types_filter: Видими филтри на бизнес модели
+        active_languages_filter: Видими езикови филтри
+        active_skills_filter: Видими филтри за умения
+        google_tag_manager_container_id: Идентификационен номер на контейнер на GTM
+        send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
+        maintenance_message: Съобщение за поддръжка
+        maintenance_mode: Режим на поддръжка
+        backoffice_language: Език на административния панел
         default_locale: Език по подразбиране
-        program_index_seo_title: SEO Title catalogue page (index)
-        program_index_meta_description: Meta description catalogue page (index)
-        program_index_og_title: OG title catalogue page(index)
-        program_index_og_description: OG description catalogue page (index)
-        account_name: Account name
-        account_subdomain: Account subdomain
-        account_owner: Account owner
+        program_index_seo_title: SEO заглавие на страницата на каталога (индекс)
+        program_index_meta_description: Мета описание на страницата на каталога (индекс)
+        program_index_og_title: OG заглавие на страницата на каталога (индекс)
+        program_index_og_description: OG описание на страницата на каталога (индекс)
+        account_name: Име на профила
+        account_subdomain: Поддомейн на профила
+        account_owner: Собственик на профила
         locale: Език
-        moodle_lms_base_url: Moodle LMS base url
-        three_sixty_learning_base_url: 360Learning LMS base url
-        three_sixty_learning_api_key: Api key 360Learning
-        three_sixty_learning_company_id: Organisation Id 360Learning
-        three_sixty_learning_sso_secret: Secret SSO
-        revocation_notice_period_in_days: Revocation notice period in days
-        subscription_grace_period_in_days: Subscription grace period in days
+        moodle_lms_base_url: Moodle LMS базов URL адрес
+        three_sixty_learning_base_url: 360Learning LMS базов URL адрес
+        three_sixty_learning_api_key: Api ключ 360Learning
+        three_sixty_learning_company_id: Идентификатор на организация 360Learning
+        three_sixty_learning_sso_secret: Таен SSO
+        revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
+        subscription_grace_period_in_days: Гратисен период на абонамент в дни
       invoice:
-        purchase_order_number: Purchase order number
+        purchase_order_number: Номер на поръчка за покупка
         billable_kind:
-          individual: Individual
+          individual: Физическо лице
           company: Компания
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: Данъчен номер
+        user: Клиент
         pdf_record: PDF
-        number: Number
+        number: Номер
         to_city: Град
         to_country: Държава
-        to_line_1: Line 1
-        to_line_2: Line 2
+        to_line_1: Ред 1
+        to_line_2: Ред 2
         to_phone: Телефон
         to_postal_code: Пощенски код
         to_company_name: Име на фирмата
         to_email: Имейл
         to_first_name: Собствено име
         to_last_name: Фамилия
-        to_contact_first_name: Contact First name
-        to_contact_last_name: Contact Last name
-        to_contact_email: Contact Email
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_first_name: Име за контакт
+        to_contact_last_name: Фамилия за контакт
+        to_contact_email: Имейл за контакт
+        to_contact_phone: Телефон за контакт
+        line_items: Елементи от реда
         pdf: PDF
         statuses:
-          open: Open
+          open: Отворено
           accepted: Прието
-          canceled: Canceled
+          canceled: Отменено
           draft: Проект
           paid: Платено
       billing_detail:
-        next_invoice_number: Next invoice number
-        invoice_prefix: Invoice name prefix
-        current_increment: Invoice starting number
+        next_invoice_number: Следващ номер на фактура
+        invoice_prefix: Префикс на името на фактурата
+        current_increment: Начален номер на фактурата
         email: Имейл
-        send_invoice_after_checkout: Send Invoice automatically
-        company_name: Company Name
-        line_1: Addresse line 1
-        line_2: Addresse line 2
+        send_invoice_after_checkout: Изпращане на фактура автоматично
+        company_name: Име на фирмата
+        line_1: Адрес ред 1
+        line_2: Адрес ред 2
         city: Град
         country: Държава
-        postal_code: Zip Code
+        postal_code: Пощенски код
       argument:
         description: Описание
-        icon: Icon
+        icon: Икона
       catalog:
         slug: URL
-        name: Identifier
+        name: Идентификатор
         title: Заглавие
         description: Описание
-        subtitle: Subtitle
-        products: Products
+        subtitle: Субтитри
+        products: Продукти
         is_default: По подразбиране
-        catalogs_products: Products
+        catalogs_products: Продукти
       catalogs_product:
         catalog: Каталог
         product: Продукт
       training_budget_transaction:
-        total_cents: Amount (in units)
-        total: Amount (in units)
+        total_cents: Сума (в единици)
+        total: Сума (в единици)
         organization: Организация
       ticket:
-        customer: Customer
-        kind: Request type
+        customer: Клиент
+        kind: Тип на заявката
         product: Продукт
         kinds:
-          cpf_request: CPF Request
-          generic_request: Generic request
-          training_request: Training Request
-        contact_kind: Contact kind
-        contact_level: Contact level
-        sent_at: Sent at
+          cpf_request: CPF заявка
+          generic_request: Обща заявка
+          training_request: Искане за обучение
+        contact_kind: Тип контакт
+        contact_level: Ниво на образование
+        sent_at: Дата на изпращане
         status: Състояние
         email: Имейл
         first_name: Собствено име
@@ -2955,19 +3004,19 @@ bg:
         company_name: Име на фирмата
         phone: Телефон
         phone_number: Телефон
-        user: Client
+        user: Клиент
         program: Програма
-        learners_count: How many people do you wish to train?
-        themes_of_interest: Topics of interest
+        learners_count: Колко хора желаете да обучите?
+        themes_of_interest: Теми, които ви интересуват
         statuses:
           to_do: Да се направи
-          doing: Doing
-          done: Done
+          doing: В процес на изпълнение
+          done: Готово
         learners_counts:
           one: 1
-          two_to_ten: Between 2 and 10
-          eleven_to_one_hundred: Between 11 and 100
-          more_than_one_hundred: More than 100
+          two_to_ten: Между 2 и 10
+          eleven_to_one_hundred: Между 11 и 100
+          more_than_one_hundred: Повече от 100 гледане
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2977,72 +3026,73 @@ bg:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Current employee
-          job_seeker: Job seeker
+          current_employee: Настоящ служител
+          job_seeker: Търсещ работа
           company: Компания
-          student: Student
+          student: Студент
       session:
-        fully_booked: Fully booked
+        fully_booked: Изцяло резервирано
         program: Програма
-        hasUserLimit: Has user limit
-        userLimit: User limit
+        hasUserLimit: Има ограничение за потребители
+        userLimit: Ограничение на потребители
         start_date: Начална дата
         end_date: Крайна дата
-        argument_ids: Arguments
+        argument_ids: Аргументи
       skill:
-        slug: Identifier
-        order: Order
-        yunoo_name: Yunoo name
+        slug: Идентификатор
+        identifier: Идентификатор
+        order: Поръчка
+        yunoo_name: Име в Yunoo
       frequently_asked_question:
         yunoo_title: Въпрос
         content: Отговор
       yunoo/path:
-        identifer: Identifier
+        identifer: Идентификатор
         name: заглавие
         description: Описание
-        image_cover: Cover image
+        image_cover: Илюстрация
         courses: Модули
       yunoo/course:
-        identifier: Identifier
+        identifier: Идентификатор
         yunoo_title: Заглавие
         description: Описание
-        embeddable_url: Embedded resource url
+        embeddable_url: URL адрес на вграден ресурс
       three_sixty_learning/course:
         duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        preview_video_url: Преглед на видео
         description: Описание
         yunoo_title: Заглавие
       three_sixty_learning/path_session:
-        lms_name: LMS title
+        lms_name: Заглавие на LMS
         end_date: Крайна дата
-        details: Détails
+        details: Детайли
         lms_id: LMS Id
       three_sixty_learning/group:
-        name: LMS title
-        lms_id: LMS id
+        name: Заглавие на LMS
+        lms_id: Идентификатор на LMS
       three_sixty_learning/path:
-        lms_name: LMS title
+        lms_name: Заглавие на LMS
         author: Автор
         steps: стъпки
       three_sixty_learning/step:
-        yunoo_title: Yunoo title
-        lms_id: LMS Id
+        yunoo_title: Заглавие на Yunoo
+        lms_id: Идентификатор на LMS
       three_sixty_learning/program:
-        group_items: Associated groups
-        best_seller_tag: Best seller tag
-        short_description: Short description (Max 120 c)
-        recommended_programs: Recommended programs
-        og_title: OG title
-        og_description: OG Description
-        meta_description: Meta Description
+        group_items: Свързани групи
+        best_seller_tag: Етикет за бестселър
+        short_description: Кратко описание (макс. 120 знака)
+        recommended_programs: Препоръчани обучения
+        og_title: OG заглавие
+        og_description: OG описание
+        meta_description: Мета описание
         languages: Езици
         programs_skills: Умения
-        future_sessions: Future Sessions
-        default_lms_image: Default image from LMS
-        lms_name: LMS Title
+        future_sessions: Предстоящи сесии
+        default_lms_image: Изображение по подразбиране от LMS
+        lms_name: Заглавие на LMS
         courses_programs: Обучения
-        image_cover: Image Cover
-        upcoming_date: Upcoming date
+        image_cover: Корица на изображението
+        upcoming_date: Предстояща дата
         argument_ids: Arguments
         publication_status: Състояние
         author: Автор
@@ -3225,6 +3275,11 @@ bg:
         goals: Цели на обучението
         languages: Налични езици
         testimonials: Отзиви
+        marketplace: Пазар
+        users_and_role: Потребители и роли
+        sales_and_billing: Продажби и фактуриране
+        settings: Настройки
+        content: Съдържание
         ranking_percentage: Процент на удовлетвореност (%)
         learning_item: Свързан LMS обект
         display_price_kind: Показване на цена
@@ -3978,7 +4033,7 @@ bg:
       starting_from: Започвайки от
       from: От
       to: до
-    terms_and_conditions: Terms and conditions
+    terms_and_conditions: Правила и условия
     training_request_modal:
       title: Изпращане на заявка за обучение
       subtitle: Ще се свържем с Вас при първа възможност.
@@ -4031,21 +4086,21 @@ bg:
         duration:
           content: от съдържание
         cpf_info:
-          cta_text: Check your CPF rights
-          title: This training can be financed by your CPF rights
+          cta_text: Проверете вашите CPF права
+          title: Това обучение може да бъде финансирано от вашите CPF права
         cpf_modal:
-          title: I inform myself free of charge and without obligation
+          title: Информирам се безплатно и без ангажимент
           success:
             title: Поздравления, Вашето искане за достъп е взето под внимание.
-            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            subtitle: За да финализирате тази регистрация, трябва да отидете на правителствения сайт и да следвате следните стъпки
             finalize_subscription_step_1:
-              title: Create a training account on the government site (1 minute)
-              subtitle: Create your training account or log in
+              title: Създайте акаунт за обучение на правителствения сайт (1 минута)
+              subtitle: Създайте своя акаунт за обучение или влезте
             finalize_subscription_step_2:
               title: Към обучението
-              subtitle: Click on "Create My registration file" and fill in the requested information
+              subtitle: Кликнете върху „Създаване на моя регистрационен файл“ и попълнете исканата информация
             finalize_subscription_step_3:
-              title: Pay the rest
+              title: Платете остатъка
               subtitle: Ако след приспадане на сумата на вашите права за обучение остане непогасен остатък, трябва да го заплатите на правителствения сайт, за да финализирате регистрацията си.
           cpf_form:
             contact_level:
@@ -4068,7 +4123,7 @@ bg:
           subtitle: Моля, изберете сесия
           label: Моля, изберете сесия
           price: Цена
-          advantages: Specials
+          advantages: Промоции
           add_to_cart: Добави в количката
           buy_now_cta: Купи сега
         buy_now_cta: Купи сега
@@ -4140,7 +4195,7 @@ bg:
         select_session:
           label: Моля, изберете сесия
           price: Цена
-          advantages: Specials
+          advantages: Промоции
           add_to_cart: Добавяне към каталога
           buy_now_cta: Купете сега
         buy_now_cta: Купете сега
@@ -4221,8 +4276,12 @@ bg:
         currency: Валута
         price_without_tax: Цена без ДДС
         price_with_tax: Цена с ДДС
+        create_product: Създаване на продукт
       new:
+        prefill_inputs_title: Попълване с данни
         prefill_inputs: Искате ли да попълните предварително формуляра (заглавие, описание, умения, автор, категории) с данните от вашата СУО?
+        cancel: Отмяна
+        validate: Потвърждаване
     payment_transactions:
       regenerate_invoice:
         cta: Възстановяване на фактура
@@ -4264,6 +4323,13 @@ bg:
         errors:
           no_creds: Моля, попълнете вашите LMS api идентификационни данни в раздела "Глобална конфигурация"
         wait: В момента се импортира от LMS, моля, презаредете страницата след няколко секунди
+    form:
+      submit: Запазване на промените
+      create: Създаване
+    placeholders:
+      font_css_rule: Добавете CSS правилото font-family (напр. 'Raleway', sans-serif;) за вашата типография
+      font_href: Въведете връзката към вашия шрифт (напр. https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Автори
   ctas:
     cart:
       add: Добавяне в кошницата
