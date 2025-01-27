@@ -6,4 +6,4 @@ To be able to run the application, install Docker then clone the repository and 
 
 `$ make up`
 
-The first time it is run, all required commands (see [Makefile/Composer](Makefile.md#Composer) and below) are automatically run to provide you with a working environment on [https://localhost:3001].
+The first time it is run, all required commands (see [Makefile/Composer](Makefile.md#Composer) and below).
