@@ -231,7 +231,7 @@ vi:
         maintenance_mode: "Cho phép đặt trang web ở chế độ bảo trì."
         revocation_notice_period_in_days: "Số ngày trước khi tự động thu hồi giấy phép. Từ thời điểm này, thông báo sẽ được gửi đến người quản lý của tổ chức để chọn người học cần thu hồi trong trường hợp giảm số lượng giấy phép cho một đăng ký B2B. Nếu không có lựa chọn nào được thực hiện, một số người học sẽ bị thu hồi tự động."
         subscription_grace_period_in_days: "Thời gian gia hạn trước khi tự động thu hồi giấy phép. Ví dụ: nếu đăng ký kết thúc vào ngày 12/10 và thời gian dịch vụ là 7 ngày, giấy phép sẽ bị thu hồi vào ngày 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Tải lên một file
         actual_file: Tệp thực tế
@@ -264,8 +264,10 @@ vi:
         back_to_list: Quay lại danh sách
         create: Tạo
     actions:
+      create: Tạo
       destroy: Xóa
       show_resource: Quay lại %{name}
+      back_to_list: Quay lại danh sách
     navigation:
       back_to_app: Quay lại danh mục
   devise:
@@ -321,6 +323,11 @@ vi:
         administrator:
           subject: "Bạn được mời tham gia %{account_name} với tư cách là quản trị viên"
   common:
+    page:
+      meta_description: Mô tả meta
+      og_description: Mô tả OG
+      og_title: Tiêu đề OG
+      seo_title: Tiêu đề SEO
     rise_up/custom_header:
       tab: Tên thẻ
       embedded_url: URL nhúng
@@ -474,6 +481,7 @@ vi:
       organization: Tổ chức
       organization_owner: Chủ tài khoản
     organization:
+      organization_title: Tổ chức
       general_informations: Thông tin Tổng quát
       Configuration: Cấu hình
       lms_configuration: Cấu hình LMS
@@ -549,6 +557,7 @@ vi:
       font_css_rule: Quy tắc Css (font-family)
       font_href: Liên kết giữa lỗi đánh máy
     global_config:
+      global_config: Cấu hình toàn cầu
       search: Tìm kiếm
       root_redirect_url: URL gốc để chuyển hướng
       options: "Tùy chọn"
@@ -563,6 +572,7 @@ vi:
       subscription_config: "Cấu hình đăng ký"
       admin_primary_color: Màu chính của quản trị viên
       google_map_api_key: Khóa API bản đồ Google
+      bank_account_name: Tên tài khoản ngân hàng
       billing_details_company_name: Tên công ty
       billing_details_company_number: Số công ty
       billing_details_line_1: Dòng địa chỉ 1
@@ -612,6 +622,7 @@ vi:
       three_sixty_learning_sso_secret: SSO bí mật
       revocation_notice_period_in_days: Thời hạn thông báo thu hồi tính theo ngày
       subscription_grace_period_in_days: Thời gian gia hạn đăng ký tính theo ngày
+      rise_up_partner_id: Đối tác RiseUp
     invoice:
       purchase_order_number: Số đơn đặt hàng mua
       billable_kind:
@@ -657,6 +668,7 @@ vi:
       postal_code: Mã bưu chính
     argument:
       description: Mô tả
+      identifier: Định danh
       icon: Biểu tượng
     catalog:
       slug: URL
@@ -678,6 +690,7 @@ vi:
       customer: Khách hàng
       kind: Loại yêu cầu
       product: Sản phẩm
+      product_id: Sản phẩm
       kinds:
         cpf_request: Yêu cầu CPF
         generic_request: Yêu cầu chung
@@ -694,6 +707,7 @@ vi:
       phone: Điện thoại
       phone_number: Điện thoại
       user: Khách hàng
+      user_id: Khách hàng
       program: Chương trình
       learners_count: Bạn muốn đào tạo bao nhiêu người?
       themes_of_interest: Chủ đề quan tâm
@@ -733,6 +747,7 @@ vi:
       order: Thứ tự
       yunoo_name: Tên Yunoo
     frequently_asked_question:
+      identifier: Định danh
       yunoo_title: Câu hỏi
       content: Đáp án
     yunoo/path:
@@ -879,6 +894,7 @@ vi:
       name: Tiêu đề
       description: Mô tả
       image: "Hình ảnh (Kích thước được đề xuất: 1185 x 396)"
+      display_image: Hiển thị hình ảnh
     learning_items_skill:
       skill: Tên
     subscription:
@@ -893,6 +909,8 @@ vi:
       start_date: Ngày bắt đầu
     manager:
       email: Email
+      first_name: Tên
+      last_name: Họ
       access_control_list: Quyền
     product:
       general_informations: Thông tin Tổng quát
@@ -1015,11 +1033,19 @@ vi:
       first_name: Tên
       last_name: Họ
       headline: Đầu đề
+      email: Email
+      twitter_url: URL Twitter
+      linkedin_url: URL Linkedin
     group_item:
       present_group_name: Tên nhóm
       item: Mục (Sản phẩm/Tổ chức...)
   helpers:
     label:
+      page:
+        meta_description: Mô tả Meta
+        og_description: Mô tả OG
+        og_title: Tiêu đề OG
+        seo_title: Tiêu đề SEO
       rise_up/custom_header:
         tab: Tên tab
         embedded_url: URL nhúng
@@ -1173,6 +1199,7 @@ vi:
         organization: Tổ chức
         organization_owner: Chủ tài khoản
       organization:
+        organization_title: Tổ chức
         general_informations: Thông tin Tổng quát
         Configuration: Cấu hình
         lms_configuration: Cấu hình LMS
@@ -1248,6 +1275,7 @@ vi:
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết typo
       global_config:
+        global_config: Cấu hình toàn cầu
         search: Tìm kiếm
         root_redirect_url: URL gốc chuyển hướng
         options: Tùy chọn
@@ -1262,6 +1290,7 @@ vi:
         subscription_config: Cấu hình đặt mua
         admin_primary_color: Màu chính của quản trị viên
         google_map_api_key: Khóa API của Google Maps
+        bank_account_name: Tên tài khoản ngân hàng
         billing_details_company_name: Tên công ty
         billing_details_company_number: Số công ty
         billing_details_line_1: Dòng địa chỉ 1
@@ -1311,6 +1340,7 @@ vi:
         three_sixty_learning_sso_secret: SSO bí mật
         revocation_notice_period_in_days: Thời gian thông báo thu hồi trong ngày
         subscription_grace_period_in_days: Thời gian ân hạn đăng ký trong ngày
+        rise_up_partner_id: Đối tác RiseUp
       invoice:
         purchase_order_number: Số số đơn hàng mua
         billable_kind:
@@ -1356,6 +1386,7 @@ vi:
         postal_code: Mã bưu chính
       argument:
         description: Mô tả
+        identifier: Định danh
         icon: Biểu tượng
       catalog:
         slug: URL
@@ -1377,6 +1408,7 @@ vi:
         customer: Khách hàng
         kind: Loại yêu cầu
         product: Sản phẩm
+        product_id: Sản phẩm
         kinds:
           cpf_request: Yêu cầu CPF
           generic_request: Yêu cầu chung
@@ -1393,6 +1425,7 @@ vi:
         phone: Điện thoại
         phone_number: Điện thoại
         user: Khách hàng
+        user_id: Khách hàng
         program: Chương trình
         learners_count: Bạn muốn đào tạo bao nhiêu người?
         themes_of_interest: Chủ đề quan tâm
@@ -1432,6 +1465,7 @@ vi:
         order: Thứ tự
         yunoo_name: Tên Yunoo
       frequently_asked_question:
+        identifier: Định danh
         yunoo_title: Câu hỏi
         content: Đáp án
       yunoo/path:
@@ -1578,6 +1612,7 @@ vi:
         name: Tiêu đề
         description: Mô tả
         image: 'Ảnh (Kích thước khuyến nghị: 1185 x 396)'
+        display_image: Hiển thị Hình ảnh
       learning_items_skill:
         skill: Tên
       subscription:
@@ -1592,6 +1627,8 @@ vi:
         start_date: Ngày bắt đầu
       manager:
         email: Email
+        first_name: Tên
+        last_name: Họ
         access_control_list: Quyền
       product:
         general_informations: Thông tin Tổng quát
@@ -1714,11 +1751,19 @@ vi:
         first_name: Tên
         last_name: Họ
         headline: Tiêu đề
+        email: Email
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
   activemodel:
     attributes:
+      page:
+        meta_description: Mô tả Meta
+        og_description: Mô tả OG
+        og_title: Tiêu đề OG
+        seo_title: Tiêu đề SEO
       rise_up/custom_header:
         tab: Tên thẻ
         embedded_url: URL nhúng
@@ -1872,6 +1917,7 @@ vi:
         organization: Tổ chức
         organization_owner: Chủ tài khoản
       organization:
+        organization_title: Tổ chức
         general_informations: Thông tin Tổng quát
         Configuration: Cấu hình
         lms_configuration: Cấu hình LMS
@@ -1947,6 +1993,7 @@ vi:
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết Typo
       global_config:
+        global_config: Cấu hình toàn cầu
         search: Tìm kiếm
         root_redirect_url: URL gốc chuyển hướng
         options: Tùy chọn
@@ -1961,6 +2008,7 @@ vi:
         subscription_config: Cấu hình đặt mua
         admin_primary_color: Màu chính của quản trị viên
         google_map_api_key: Khóa api bản đồ Google
+        bank_account_name: Tên tài khoản ngân hàng
         billing_details_company_name: Tên công ty
         billing_details_company_number: Số công ty
         billing_details_line_1: Dòng địa chỉ 1
@@ -2010,6 +2058,7 @@ vi:
         three_sixty_learning_sso_secret: SSO bí mật
         revocation_notice_period_in_days: Thời gian thông báo thu hồi quyền trong ngày
         subscription_grace_period_in_days: Thời gian ân hạn đăng ký trong ngày
+        rise_up_partner_id: Đối tác RiseUp
       invoice:
         purchase_order_number: Số đơn đặt hàng
         billable_kind:
@@ -2055,6 +2104,7 @@ vi:
         postal_code: Mã bưu chính
       argument:
         description: Mô tả
+        identifier: Định danh
         icon: Biểu tượng
       catalog:
         slug: URL
@@ -2076,6 +2126,7 @@ vi:
         customer: Khách hàng
         kind: Loại yêu cầu
         product: Sản phẩm
+        product_id: Sản phẩm
         kinds:
           cpf_request: Yêu cầu CPF
           generic_request: Yêu cầu chung
@@ -2092,6 +2143,7 @@ vi:
         phone: Điện thoại
         phone_number: Điện thoại
         user: Khách hàng
+        user_id: Khách hàng
         program: Chương trình
         learners_count: Bạn muốn đào tạo bao nhiêu người?
         themes_of_interest: Chủ đề quan tâm
@@ -2131,6 +2183,7 @@ vi:
         order: Thứ tự
         yunoo_name: Tên Yunoo
       frequently_asked_question:
+        identifier: Định danh
         yunoo_title: Câu hỏi
         content: Đáp án
       yunoo/path:
@@ -2277,6 +2330,7 @@ vi:
         name: Tiêu đề
         description: Mô tả
         image: 'Ảnh (Kích thước đề xuất: 1185 x 396)'
+        display_image: Hiển thị Hình ảnh
       learning_items_skill:
         skill: Tên
       subscription:
@@ -2291,6 +2345,8 @@ vi:
         start_date: Ngày bắt đầu
       manager:
         email: Email
+        first_name: Tên
+        last_name: Họ
         access_control_list: Quyền
       product:
         general_informations: Thông tin Tổng quát
@@ -2413,6 +2469,9 @@ vi:
         first_name: Tên
         last_name: Họ
         headline: Tiêu đề
+        email: Email
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
@@ -2466,7 +2525,8 @@ vi:
         other: Tín dụng
       category:
         other: Chuyên mục
-      global_config: Cấu hình Tổng quát
+      global_config:
+        other: Cấu hình Toàn cầu
       custom_field_value:
         other: Giá trị trường tùy chỉnh
       custom_field_definition:
@@ -2577,6 +2637,11 @@ vi:
       quote:
         other: Báo giá
     attributes:
+      page:
+        meta_description: Mô tả meta
+        og_description: Mô tả OG
+        og_title: Tiêu đề OG
+        seo_title: Tiêu đề SEO
       rise_up/custom_header:
         tab: Tên tab
         embedded_url: URL nhúng
@@ -2730,6 +2795,7 @@ vi:
         organization: Tổ chức
         organization_owner: Chủ tài khoản
       organization:
+        organization_title: Tổ chức
         general_informations: Thông tin Tổng quát
         Configuration: Cấu hình
         lms_configuration: Cấu hình LMS
@@ -2805,6 +2871,7 @@ vi:
         font_css_rule: Quy tắc CSS (font-family)
         font_href: Liên kết kiểu
       global_config:
+        global_config: Cấu hình toàn cầu
         search: Tìm kiếm
         root_redirect_url: URL gốc chuyển hướng
         options: Tùy chọn
@@ -2819,6 +2886,7 @@ vi:
         subscription_config: Cấu hình đăng ký
         admin_primary_color: Màu chính của quản trị viên
         google_map_api_key: Khóa api Google map
+        bank_account_name: Tên tài khoản ngân hàng
         billing_details_company_name: Tên công ty
         billing_details_company_number: Số công ty
         billing_details_line_1: Dòng địa chỉ 1
@@ -2868,6 +2936,7 @@ vi:
         three_sixty_learning_sso_secret: SSO bí mật
         revocation_notice_period_in_days: Thời gian thông báo thu hồi tính bằng ngày
         subscription_grace_period_in_days: Thời gian ân hạn đăng ký tính bằng ngày
+        rise_up_partner_id: Đối tác RiseUp
       invoice:
         purchase_order_number: Số đơn đặt hàng mua
         billable_kind:
@@ -2913,6 +2982,7 @@ vi:
         postal_code: Mã bưu chính
       argument:
         description: Mô tả
+        identifier: Định danh
         icon: Biểu tượng
       catalog:
         slug: URL
@@ -2934,6 +3004,7 @@ vi:
         customer: Khách hàng
         kind: Loại yêu cầu
         product: Sản phẩm
+        product_id: Sản phẩm
         kinds:
           cpf_request: Yêu cầu CPF
           generic_request: Yêu cầu chung
@@ -2950,6 +3021,7 @@ vi:
         phone: Điện thoại
         phone_number: Điện thoại
         user: Khách hàng
+        user_id: Khách hàng
         program: Chương trình
         learners_count: Bạn muốn đào tạo bao nhiêu người?
         themes_of_interest: Chủ đề quan tâm
@@ -2989,6 +3061,7 @@ vi:
         order: Thứ tự
         yunoo_name: Tên Yunoo
       frequently_asked_question:
+        identifier: Định danh
         yunoo_title: Câu hỏi
         content: Đáp án
       yunoo/path:
@@ -3135,6 +3208,7 @@ vi:
         name: Tiêu đề
         description: Mô tả
         image: 'Hình ảnh (Kích thước đề xuất: 1185 x 396)'
+        display_image: Hiển thị hình ảnh
       learning_items_skill:
         skill: Tên kỹ năng
       subscription:
@@ -3149,6 +3223,8 @@ vi:
         start_date: Ngày bắt đầu
       manager:
         email: Email
+        first_name: Tên
+        last_name: Họ
         access_control_list: Quyền
       product:
         general_informations: Thông tin Tổng quát
@@ -3271,6 +3347,9 @@ vi:
         first_name: Tên
         last_name: Họ
         headline: Tiêu đề
+        email: Email
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)

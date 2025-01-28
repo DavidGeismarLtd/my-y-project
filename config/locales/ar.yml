@@ -231,7 +231,7 @@ ar:
         maintenance_mode: "يسمح بضبط الموقع على وضع الصيانة."
         revocation_notice_period_in_days: "عدد الأيام التي ت precede الإلغاء التلقائي للتراخيص. من هذه النقطة، سيتم إرسال إخطارات إلى مدير المؤسسة لتحديد المتعلمين الذين سيتم إلغاء اشتراكهم في حالة انخفاض عدد التراخيص لاشتراك B2B. في حالة عدم اتخاذ أي خيار، سيتم إلغاء اشتراك بعض المتعلمين تلقائيًا."
         subscription_grace_period_in_days: "فترة السماح قبل الإلغاء التلقائي للتراخيص. مثال: إذا انتهى الاشتراك في 10/12 وكانت فترة السماح 7 أيام، فسيتم إلغاء التراخيص في 17/12."
-    field:
+    fields:
       active_storage:
         upload_a_file: تحميل ملف
         actual_file: الملف الفعلي
@@ -264,8 +264,10 @@ ar:
         back_to_list: رجوع إلى القائمة
         create: إنشاء
     actions:
+      create: إنشاء
       destroy: حذف
       show_resource: العودة إلى %{name}
+      back_to_list: الرجوع إلى القائمة
     navigation:
       back_to_app: الرجوع إلى الكتالوج
   devise:
@@ -321,6 +323,11 @@ ar:
         administrator:
           subject: "لقد تمت دعوتك للانضمام إلى %{account_name} كمسؤول"
   common:
+    page:
+      meta_description: الوصف التعريفي
+      og_description: وصف OG
+      og_title: عنوان OG
+      seo_title: عنوان تحسين محركات البحث
     rise_up/custom_header:
       tab: اسم علامة التبويب
       embedded_url: عنوان URL المضمّن
@@ -474,6 +481,7 @@ ar:
       organization: المنظمة
       organization_owner: مالك الحساب
     organization:
+      organization_title: المنظمة
       general_informations: معلومات عامة
       Configuration: التكوين
       lms_configuration: تهيئة LMS
@@ -549,6 +557,7 @@ ar:
       font_css_rule: قاعدة Css (عائلة الخطوط)
       font_href: رابط خطأ مطبعي
     global_config:
+      global_config: التكوين العام
       search: بحث
       root_redirect_url: عنوان URL لإعادة التوجيه
       options: "خيارات"
@@ -563,6 +572,7 @@ ar:
       subscription_config: "تهيئة الاشتراك"
       admin_primary_color: اللون الأساسي للمسؤول
       google_map_api_key: مفتاح API لخرائط Google
+      bank_account_name: اسم الحساب المصرفي
       billing_details_company_name: اسم الشركة
       billing_details_company_number: رقم الشركة
       billing_details_line_1: سطر العنوان 1
@@ -612,6 +622,7 @@ ar:
       three_sixty_learning_sso_secret: SSO  السري
       revocation_notice_period_in_days: فترة إشعار الإلغاء بالأيام
       subscription_grace_period_in_days: فترة سماح الاشتراك بالأيام
+      rise_up_partner_id: شريك RiseUp
     invoice:
       purchase_order_number: رقم أمر الشراء
       billable_kind:
@@ -657,6 +668,7 @@ ar:
       postal_code: الرمز البريدي
     argument:
       description: الوصف
+      identifier: المُعَرّف
       icon: أيقونة
     catalog:
       slug: URL
@@ -678,6 +690,7 @@ ar:
       customer: العميل
       kind: نوع الطلب
       product: المُنتج
+      product_id: المُنتج
       kinds:
         cpf_request: طلب CPF
         generic_request: طلب عام
@@ -694,6 +707,7 @@ ar:
       phone: الهاتف
       phone_number: الهاتف
       user: العميل
+      user_id: العميل
       program: البرنامج
       learners_count: كم شخصًا ترغب في تدريبه؟
       themes_of_interest: مواضيع الاهتمام
@@ -733,6 +747,7 @@ ar:
       order: ترتيب
       yunoo_name: اسم Yunoo
     frequently_asked_question:
+      identifier: المُعَرّف
       yunoo_title: سؤال
       content: إجابة
     yunoo/path:
@@ -879,6 +894,7 @@ ar:
       name: العنوان
       description: الوصف
       image: "صورة (الأبعاد الموصى بها: 1185 × 396)"
+      display_image: عرض الصورة
     learning_items_skill:
       skill: الاسم
     subscription:
@@ -893,6 +909,8 @@ ar:
       start_date: تاريخ البدء
     manager:
       email: البريد الإلكتروني
+      first_name: الاسم الأول
+      last_name: الاسم الأخير
       access_control_list: أذونات
     product:
       general_informations: معلومات عامة
@@ -1015,11 +1033,19 @@ ar:
       first_name: الاسم الأول
       last_name: الاسم الأخير
       headline: العنوان
+      email: البريد الإلكتروني
+      twitter_url: رابط تويتر
+      linkedin_url: رابط LinkedIn
     group_item:
       present_group_name: اسم المجموعة
       item: عنصر (منتج / منظمة‬...)
   helpers:
     label:
+      page:
+        meta_description: الوصف التعريفي
+        og_description: وصف OG
+        og_title: عنوان OG
+        seo_title: عنوان SEO
       rise_up/custom_header:
         tab: اسم علامة التبويب
         embedded_url: عنوان URL المضمن
@@ -1173,6 +1199,7 @@ ar:
         organization: المنظمة
         organization_owner: مالك الحساب
       organization:
+        organization_title: المنظمة
         general_informations: معلومات عامة
         Configuration: التكوين
         lms_configuration: تهيئة LMS
@@ -1248,6 +1275,7 @@ ar:
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط الطباعة
       global_config:
+        global_config: التكوين العام
         search: بحث
         root_redirect_url: عنوان URL للصفحة الرئيسية لإعادة التوجيه
         options: خيارات
@@ -1262,6 +1290,7 @@ ar:
         subscription_config: تهيئة الاشتراك
         admin_primary_color: اللون الأساسي للمسؤول
         google_map_api_key: مفتاح API لخرائط Google
+        bank_account_name: اسم الحساب المصرفي
         billing_details_company_name: اسم الشركة
         billing_details_company_number: رقم الشركة
         billing_details_line_1: سطر العنوان 1
@@ -1311,6 +1340,7 @@ ar:
         three_sixty_learning_sso_secret: SSO سري
         revocation_notice_period_in_days: فترة إشعار الإلغاء بالأيام
         subscription_grace_period_in_days: فترة سماح الاشتراك بالأيام
+        rise_up_partner_id: شريك RiseUp
       invoice:
         purchase_order_number: رقم طلب الشراء
         billable_kind:
@@ -1356,6 +1386,7 @@ ar:
         postal_code: الرمز البريدي
       argument:
         description: الوصف
+        identifier: المُعَرّف
         icon: رمز
       catalog:
         slug: URL
@@ -1377,6 +1408,7 @@ ar:
         customer: العميل
         kind: نوع الطلب
         product: المُنتج
+        product_id: المُنتج
         kinds:
           cpf_request: طلب CPF
           generic_request: طلب عام
@@ -1393,6 +1425,7 @@ ar:
         phone: الهاتف
         phone_number: الهاتف
         user: العميل
+        user_id: العميل
         program: البرنامج
         learners_count: كم عدد الأشخاص الذين ترغب في تدريبهم؟
         themes_of_interest: المواضيع ذات الأهمية
@@ -1432,6 +1465,7 @@ ar:
         order: طلب
         yunoo_name: اسم يونو
       frequently_asked_question:
+        identifier: المُعَرّف
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:
@@ -1578,6 +1612,7 @@ ar:
         name: العنوان
         description: الوصف
         image: 'صورة (الأبعاد الموصى بها: 1185 × 396)'
+        display_image: عرض الصورة
       learning_items_skill:
         skill: اسم
       subscription:
@@ -1592,6 +1627,8 @@ ar:
         start_date: تاريخ البدء
       manager:
         email: البريد الإلكتروني
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
         access_control_list: أذونات
       product:
         general_informations: معلومات عامة
@@ -1714,11 +1751,19 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         headline: العنوان
+        email: البريد الإلكتروني
+        twitter_url: رابط تويتر
+        linkedin_url: رابط LinkedIn
       group_item:
         present_group_name: اسم المجموعة
         item: عنصر (منتج / منظمة ...)
   activemodel:
     attributes:
+      page:
+        meta_description: الوصف التعريفي
+        og_description: وصف OG
+        og_title: عنوان OG
+        seo_title: عنوان SEO
       rise_up/custom_header:
         tab: اسم علامة التبويب
         embedded_url: عنوان URL مُضمن
@@ -1872,6 +1917,7 @@ ar:
         organization: المنظمة
         organization_owner: مالك الحساب
       organization:
+        organization_title: المنظمة
         general_informations: معلومات عامة
         Configuration: التكوين
         lms_configuration: تهيئة LMS
@@ -1947,6 +1993,7 @@ ar:
         font_css_rule: قاعدة Css (عائلة الخطوط)
         font_href: رابط الطباعة
       global_config:
+        global_config: التكوين العام
         search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
@@ -1961,6 +2008,7 @@ ar:
         subscription_config: تهيئة الاشتراك
         admin_primary_color: اللون الأساسي للمسؤول
         google_map_api_key: مفتاح واجهة برمجة تطبيقات خرائط Google
+        bank_account_name: اسم الحساب المصرفي
         billing_details_company_name: اسم الشركة
         billing_details_company_number: رقم الشركة
         billing_details_line_1: سطر العنوان 1
@@ -2010,6 +2058,7 @@ ar:
         three_sixty_learning_sso_secret: SSO السري
         revocation_notice_period_in_days: فترة إشعار الإلغاء بالأيام
         subscription_grace_period_in_days: فترة سماح الاشتراك بالأيام
+        rise_up_partner_id: شريك RiseUp
       invoice:
         purchase_order_number: رقم أمر الشراء
         billable_kind:
@@ -2055,6 +2104,7 @@ ar:
         postal_code: الرمز البريدي
       argument:
         description: الوصف
+        identifier: المُعَرّف
         icon: أيقونة
       catalog:
         slug: URL
@@ -2076,6 +2126,7 @@ ar:
         customer: العميل
         kind: نوع الطلب
         product: المُنتج
+        product_id: المُنتج
         kinds:
           cpf_request: طلب CPF
           generic_request: طلب عام
@@ -2092,6 +2143,7 @@ ar:
         phone: الهاتف
         phone_number: الهاتف
         user: العميل
+        user_id: العميل
         program: البرنامج
         learners_count: كم عدد الأشخاص الذين ترغب في تدريبهم؟
         themes_of_interest: مواضيع الاهتمام
@@ -2131,6 +2183,7 @@ ar:
         order: الطلب
         yunoo_name: اسم يونو
       frequently_asked_question:
+        identifier: المُعَرّف
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:
@@ -2277,6 +2330,7 @@ ar:
         name: العنوان
         description: الوصف
         image: 'صورة (الأبعاد الموصى بها: 1185 × 396)'
+        display_image: عرض الصورة
       learning_items_skill:
         skill: الاسم
       subscription:
@@ -2291,6 +2345,8 @@ ar:
         start_date: تاريخ البدء
       manager:
         email: البريد الإلكتروني
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
         access_control_list: أذونات
       product:
         general_informations: معلومات عامة
@@ -2413,6 +2469,9 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         headline: العنوان
+        email: البريد الإلكتروني
+        twitter_url: رابط تويتر
+        linkedin_url: رابط LinkedIn
       group_item:
         present_group_name: اسم المجموعة
         item: عنصر (منتج/منظمة...)
@@ -2476,7 +2535,13 @@ ar:
         few: الفئات
         many: الفئات
         other: الفئات
-      global_config: التكوين العام
+      global_config:
+        zero: التكوينات العامة
+        one: تكوين عام
+        two: تكوينان عامان
+        few: تكوينات عامة
+        many: تكوينات عامة
+        other: تكوينات عامة
       custom_field_value:
         zero: قيمة الحقل المخصصة
         one: قيمة الحقل المخصصة
@@ -2852,6 +2917,11 @@ ar:
         many: عروض أسعار
         other: عروض أسعار
     attributes:
+      page:
+        meta_description: الوصف التعريفي
+        og_description: وصف OG
+        og_title: عنوان OG
+        seo_title: عنوان SEO
       rise_up/custom_header:
         tab: اسم علامة التبويب
         embedded_url: عنوان URL المضمن
@@ -3005,6 +3075,7 @@ ar:
         organization: المنظمة
         organization_owner: مالك الحساب
       organization:
+        organization_title: المنظمة
         general_informations: معلومات عامة
         Configuration: التكوين
         lms_configuration: تهيئة LMS
@@ -3080,6 +3151,7 @@ ar:
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط Typo
       global_config:
+        global_config: التكوين العام
         search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
@@ -3094,6 +3166,7 @@ ar:
         subscription_config: تهيئة الاشتراك
         admin_primary_color: اللون الأساسي للمسؤول
         google_map_api_key: مفتاح API خرائط Google
+        bank_account_name: اسم الحساب المصرفي
         billing_details_company_name: اسم الشركة
         billing_details_company_number: رقم الشركة
         billing_details_line_1: سطر العنوان 1
@@ -3143,6 +3216,7 @@ ar:
         three_sixty_learning_sso_secret: SSO السري
         revocation_notice_period_in_days: فترة إشعار الإلغاء بالأيام
         subscription_grace_period_in_days: فترة سماح للاشتراك بالأيام
+        rise_up_partner_id: شريك RiseUp
       invoice:
         purchase_order_number: رقم أمر الشراء
         billable_kind:
@@ -3188,6 +3262,7 @@ ar:
         postal_code: الرمز البريدي
       argument:
         description: الوصف
+        identifier: المُعرف
         icon: أيقونة
       catalog:
         slug: URL
@@ -3209,6 +3284,7 @@ ar:
         customer: العميل
         kind: نوع الطلب
         product: المُنتج
+        product_id: المُنتج
         kinds:
           cpf_request: طلب CPF
           generic_request: طلب عام
@@ -3225,6 +3301,7 @@ ar:
         phone: الهاتف
         phone_number: الهاتف
         user: العميل
+        user_id: العميل
         program: البرنامج
         learners_count: كم عدد الأشخاص الذين ترغب في تدريبهم؟
         themes_of_interest: مواضيع الاهتمام
@@ -3264,6 +3341,7 @@ ar:
         order: الترتيب
         yunoo_name: اسم يونو
       frequently_asked_question:
+        identifier: المُعرف
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:
@@ -3410,6 +3488,7 @@ ar:
         name: العنوان
         description: الوصف
         image: 'صورة (الأبعاد الموصى بها: 1185 × 396)'
+        display_image: عرض الصورة
       learning_items_skill:
         skill: الاسم
       subscription:
@@ -3424,6 +3503,8 @@ ar:
         start_date: تاريخ البدء
       manager:
         email: البريد الإلكتروني
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
         access_control_list: أذونات
       product:
         general_informations: معلومات عامة
@@ -3546,6 +3627,9 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         headline: العنوان
+        email: البريد الإلكتروني
+        twitter_url: رابط تويتر
+        linkedin_url: رابط لينكد إن
       group_item:
         present_group_name: اسم المجموعة
         item: العنصر (المنتج / المؤسسة ...)

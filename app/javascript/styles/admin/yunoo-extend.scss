@@ -384,14 +384,14 @@ body,
             gap: 0.25rem;
 
             .user-initials-icon {
-                flex-grow: 1;
+                flex-grow: 0;
                 flex-shrink: 0;
                 margin-right: 0.25rem;
             }
 
             .user-info {
                 flex-shrink: 1;
-                flex-grow: 0;
+                flex-grow: 1;
                 overflow: hidden;
                 white-space: nowrap;
                 display: flex;
@@ -637,7 +637,7 @@ body,
             color: var(--text-light-grey);
         }
 
-        &[type="text"], &[type="number"], &:is(textarea), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
+        &[type="text"], &[type="email"], &[type="password"], &[type="number"], &:is(textarea), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
             background-color: var(--background-color-inputs);
             border: 1px solid var(--border-color);
             padding: 11px 16px;
@@ -798,6 +798,7 @@ body,
     }
 
     fieldset, .field-unit--nested {
+        background: #FFF;
         &:not([class*="max-w"]) {
             max-width: unset;
         }
@@ -972,10 +973,18 @@ body,
             &:is(.field-unit--boolean) {
                 display: flex;
                 flex-direction: row;
-                flex-wrap: nowrap;
+                flex-wrap: wrap;
+                .field-unit__field {
+                    margin-top: 0;
+                }
                 .field-unit__label {
                     width: auto;
                     margin-bottom: 0px;
+                    flex-shrink: 0;
+                }
+                .field-unit__hint {
+                    margin-top: 0;
+                    width: 100%;
                 }
                 label {
                     font-size: 14px;

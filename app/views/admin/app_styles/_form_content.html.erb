@@ -34,6 +34,6 @@
   <% end %>
   <%= render "grouped_attributes_form", grouped_attributes: page.attributes.reject { |attr| %w[colors logos].include?(attr.to_s) }, f:, page:, accordions_closed: true %>
   <fieldset class="form-actions field-unit--nested">
-    <%= f.submit page.resource.persisted? ? t('admin.form.submit', default: 'Save changes') : t('admin.form.create', default: 'Create') %>
+    <%= f.submit page.resource.persisted? ? t('admin.form.submit') : t('admin.form.create') %>
   </fieldset>
 </div>

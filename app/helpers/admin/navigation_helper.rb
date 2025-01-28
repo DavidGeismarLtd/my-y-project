@@ -147,7 +147,7 @@ module Admin
                   'testimonials', 'rise_up/custom_headers']
         },
         {
-          section: t('en.common.product.users_and_role'),
+          section: t('common.product.users_and_role'),
           items: %w[managers customers authors organizations registrations registration_requests
                     tickets admin_import_from_lms_path stripe]
         },

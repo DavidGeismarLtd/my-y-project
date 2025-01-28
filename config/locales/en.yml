@@ -231,7 +231,7 @@ en:
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
         subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Upload a file
         actual_file: Actual file
@@ -264,8 +264,10 @@ en:
         back_to_list: Back to list
         create: Create
     actions:
+      create: Create
       destroy: Delete
       show_resource: Back to %{name}
+      back_to_list: Back to list
     navigation:
       back_to_app: Back to catalog
   devise:
@@ -321,6 +323,11 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    page:
+      meta_description: Meta description
+      og_description: OG description
+      og_title: OG title
+      seo_title: SEO title
     rise_up/custom_header:
       tab: Tab name
       embedded_url: Embedded URL
@@ -478,6 +485,7 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      organization_title: Organization
       general_informations: General informations
       Configuration: Configuration
       lms_configuration: LMS Configuration
@@ -553,6 +561,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      global_config: Global configuration
       search: Search
       root_redirect_url: URL racine de redirection
       options: "Options"
@@ -567,6 +576,7 @@ en:
       subscription_config: "Subscription configuration"
       admin_primary_color: Admin primary color
       google_map_api_key: Google map api key
+      bank_account_name: Bank account name
       billing_details_company_name: Company name
       billing_details_company_number: Company number
       billing_details_line_1: Address line 1
@@ -616,6 +626,7 @@ en:
       three_sixty_learning_sso_secret: Secret SSO
       revocation_notice_period_in_days: Revocation notice period in days
       subscription_grace_period_in_days: Subscription grace period in days
+      rise_up_partner_id: RiseUp partner
     invoice:
       purchase_order_number: Purchase order number
       billable_kind:
@@ -661,6 +672,7 @@ en:
       postal_code: Zip Code
     argument:
       description: Description
+      identifier: Identifier
       icon: Icon
     catalog:
       slug: URL
@@ -682,6 +694,7 @@ en:
       customer: Customer
       kind: Request type
       product: Product
+      product_id: Product
       kinds:
         cpf_request: CPF Request
         generic_request: Generic request
@@ -698,6 +711,7 @@ en:
       phone: Phone
       phone_number: Phone
       user: Client
+      user_id: Client
       program: Program
       learners_count: How many people do you wish to train?
       themes_of_interest: Topics of interest
@@ -737,6 +751,7 @@ en:
       order: Order
       yunoo_name: Yunoo name
     frequently_asked_question:
+      identifier: Identifier
       yunoo_title: Question
       content: Answer
     yunoo/path:
@@ -883,6 +898,7 @@ en:
       name: Title
       description: Description
       image: "Image (Recommended dimensions : 1185 x 396)"
+      display_image: Display Image
     learning_items_skill:
       skill: Nom
     subscription:
@@ -897,6 +913,8 @@ en:
       start_date: Start date
     manager:
       email: Email
+      first_name: First name
+      last_name: Last name
       access_control_list: Permissions
     product:
       general_informations: General informations
@@ -1021,6 +1039,9 @@ en:
       first_name: First name
       last_name: Last name
       headline: Headline
+      email: Email
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Group name
       item:  Item (Product/Organization...)
@@ -1202,7 +1223,6 @@ en:
       app_style:
         one: Design settings
         other: Design settings
-      global_config: General Configuration
       argument:
         one: Selling point
         other: Selling points
