@@ -33,14 +33,14 @@ controlled via a boolean local variable.
 <% unless preview_only %>
 <% if attachment.persisted? %>
   <div class="attachment-name">
-    <span class="actual "><%= I18n.t("administrate.fields.active_storage.actual_file", default: 'Actual file') %>:</span> <%= link_to attachment.filename, field.blob_url(attachment), title: attachment.filename, target: "_blank" %>
+    <span class="actual "><%= t("administrate.field.active_storage.actual_file", default: 'Actual file') %>:</span> <%= link_to attachment.filename, field.blob_url(attachment), title: attachment.filename, target: "_blank" %>
   </div>
 <% end %>
 
 <% if field.destroy_url.present? %>
   <% destroy_url = field.destroy_url.call(namespace, field.data.record, attachment) %>
   <div>
-    <%= link_to I18n.t("administrate.fields.active_storage.remove", default: 'Remove'),
+    <%= link_to t("administrate.field.active_storage.remove", default: 'Remove'),
                 destroy_url, method: :delete, class: 'remove-attachment-link', data: { confirm: t("administrate.actions.confirm") } %>
   </div>
   <hr>
