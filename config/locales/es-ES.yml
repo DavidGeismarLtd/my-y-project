@@ -231,7 +231,7 @@ es:
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
         subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Cargar un archivo
         actual_file: Archivo real
@@ -481,7 +481,7 @@ es:
       organization: Organización
       organization_owner: Propietario de la cuenta
     organization:
-      organization: Organización
+      organization_title: Organización
       general_informations: Información general
       Configuration: Configuración
       lms_configuration: Configuración LMS
@@ -1199,7 +1199,7 @@ es:
         organization: Organización
         organization_owner: Propietario de la cuenta
       organization:
-        organization: Organización
+        organization_title: Organización
         general_informations: Información general
         Configuration: Configuración
         lms_configuration: Configuración de LMS
@@ -1917,7 +1917,7 @@ es:
         organization: Organización
         organization_owner: Propietario de la cuenta
       organization:
-        organization: Organización
+        organization_title: Organización
         general_informations: Información general
         Configuration: Configuración
         lms_configuration: Configuración de LMS
@@ -2527,7 +2527,9 @@ es:
       category:
         one: Categoría
         other: Categorías
-      global_config: Configuración general
+      global_config:
+        one: Configuración global
+        other: Configuraciones globales
       custom_field_value:
         one: Valor del campo personalizado
         other: Valor del campo personalizado
@@ -2849,7 +2851,7 @@ es:
         organization: Organización
         organization_owner: Propietario de la cuenta
       organization:
-        organization: Organización
+        organization_title: Organización
         general_informations: Información general
         Configuration: Configuración
         lms_configuration: Configuración de LMS

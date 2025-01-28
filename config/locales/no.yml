@@ -231,7 +231,7 @@
         maintenance_mode: "Tillater å sette siden til vedlikeholdsmodus."
         revocation_notice_period_in_days: "Antall dager før automatisk inndragelse av lisenser. Fra dette punktet, Varsel vil bli sendt til organisasjonens leder for valg av lærer å oppheve ved reduksjon av antall lisenser for et B2B-abonnement. Hvis ingen valg gjøres, blir noen elever fjernet automatisk."
         subscription_grace_period_in_days: "Grupperingsperioden før automatisk tilbakekalling av lisenser. Eksempel: Hvis abonnementet ender 12/10 og er 7 dager, vil lisensene bli trukket tilbake 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Last opp en fil
         actual_file: Faktisk fil
@@ -481,7 +481,7 @@
       organization: Organisasjon
       organization_owner: Propriétaire du compte
     organization:
-      organization: Organisasjon
+      organization_title: Organisasjon
       general_informations: Generell informasjon
       Configuration: Konfigurasjon
       lms_configuration: LMS konfigurasjon
@@ -1199,7 +1199,7 @@
         organization: Organisasjon
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organisasjon
+        organization_title: Organisasjon
         general_informations: Generell informasjon
         Configuration: Konfigurasjon
         lms_configuration: LMS konfigurasjon
@@ -1917,7 +1917,7 @@
         organization: Organisasjon
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organisasjon
+        organization_title: Organisasjon
         general_informations: Generell informasjon
         Configuration: Konfigurasjon
         lms_configuration: LMS konfigurasjon
@@ -2527,7 +2527,9 @@
       category:
         one: Kategori
         other: Kategorier
-      global_config: Generell Konfigurasjon
+      global_config:
+        one: Global konfigurasjon
+        other: Globale konfigurasjoner
       custom_field_value:
         one: Tilpasset feltverdi
         other: Tilpasset feltverdi
@@ -2849,7 +2851,7 @@
         organization: Organisasjon
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organisasjon
+        organization_title: Organisasjon
         general_informations: Generell informasjon
         Configuration: Konfigurasjon
         lms_configuration: LMS konfigurasjon

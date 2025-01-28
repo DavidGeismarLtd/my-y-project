@@ -231,7 +231,7 @@ ja:
         maintenance_mode: "サイトをメンテナンスモードに設定できます。"
         revocation_notice_period_in_days: "ライセンスの自動失効までの日数。この時点から、B2B サブスクリプションのライセンス数が減少した場合に失効する学習者を選択するために、組織の管理者に通知が送信されます。選択が行われなかった場合、一部の学習者は自動的に失効します。"
         subscription_grace_period_in_days: "ライセンスの自動失効までの猶予期間。例：サブスクリプションが 10 月 12 日に終了し、猶予期間が 7 日間の場合、ライセンスは 12 月 17 日に失効します。"
-    field:
+    fields:
       active_storage:
         upload_a_file: ファイルをアップロード
         actual_file: 実際のファイル
@@ -481,7 +481,7 @@ ja:
       organization: 組織
       organization_owner: アカウント所有者
     organization:
-      organization: 組織
+      organization_title: 組織
       general_informations: 一般情報
       Configuration: 構成
       lms_configuration: LMS構成
@@ -572,7 +572,7 @@ ja:
       subscription_config: "サブスクリプション構成"
       admin_primary_color: 管理画面のプライマリーカラー
       google_map_api_key: Google マップ API キー
-      bank_account_name: Bank account name
+      bank_account_name: 銀行口座名
       billing_details_company_name: 会社名
       billing_details_company_number: 会社番号
       billing_details_line_1: 住所 (1行目)
@@ -622,7 +622,7 @@ ja:
       three_sixty_learning_sso_secret: シークレット SSO
       revocation_notice_period_in_days: 失効通知期間（日数）
       subscription_grace_period_in_days: サブスクリプション猶予期間（日数）
-      rise_up_partner_id: RiseUp partner
+      rise_up_partner_id: RiseUpパートナー
     invoice:
       purchase_order_number: 発注書番号
       billable_kind:
@@ -668,7 +668,7 @@ ja:
       postal_code: 郵便番号
     argument:
       description: 説明
-      identifier: Identifier
+      identifier: 識別子
       icon: アイコン
     catalog:
       slug: URL
@@ -707,7 +707,7 @@ ja:
       phone: 電話
       phone_number: 電話
       user: クライアント
-      user_id: Client
+      user_id: クライアント
       program: プログラム
       learners_count: 何人にトレーニングを受けさせたいですか？
       themes_of_interest: 関心のあるトピック
@@ -747,7 +747,7 @@ ja:
       order: 注文
       yunoo_name: Yunoo名
     frequently_asked_question:
-      identifier: Identifier
+      identifier: 識別子
       yunoo_title: 質問
       content: 回答
     yunoo/path:
@@ -894,7 +894,7 @@ ja:
       name: タイトル
       description: 説明
       image: "画像（推奨サイズ：1185 x 396）"
-      display_image: Display Image
+      display_image: 画像を表示
     learning_items_skill:
       skill: 名前
     subscription:
@@ -1042,10 +1042,10 @@ ja:
   helpers:
     label:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: メタ説明
+        og_description: OG説明
+        og_title: OGタイトル
+        seo_title: SEOタイトル
       rise_up/custom_header:
         tab: タブ名
         embedded_url: 埋め込みURL
@@ -1199,7 +1199,7 @@ ja:
         organization: 組織
         organization_owner: アカウント所有者
       organization:
-        organization: 組織
+        organization_title: 組織
         general_informations: 一般情報
         Configuration: 構成
         lms_configuration: LMS構成
@@ -1275,7 +1275,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        global_config: Global configuration
+        global_config: グローバル構成
         search: 検索
         root_redirect_url: ルートリダイレクトURL
         options: オプション
@@ -1290,7 +1290,7 @@ ja:
         subscription_config: サブスクリプション設定
         admin_primary_color: 管理者プライマリカラー
         google_map_api_key: GoogleマップAPIキー
-        bank_account_name: Bank account name
+        bank_account_name: 銀行口座名
         billing_details_company_name: 会社名
         billing_details_company_number: 会社番号
         billing_details_line_1: 住所<b>1</b>行目
@@ -1340,7 +1340,7 @@ ja:
         three_sixty_learning_sso_secret: シークレット SSO
         revocation_notice_period_in_days: 失効通知期間（日数）
         subscription_grace_period_in_days: サブスクリプションの猶予期間（日数）
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUpパートナー
       invoice:
         purchase_order_number: 注文番号を購入
         billable_kind:
@@ -1386,7 +1386,7 @@ ja:
         postal_code: 郵便番号
       argument:
         description: 説明
-        identifier: Identifier
+        identifier: 識別子
         icon: アイコン
       catalog:
         slug: URL
@@ -1425,7 +1425,7 @@ ja:
         phone: 電話
         phone_number: 電話
         user: クライアント
-        user_id: Client
+        user_id: クライアント
         program: プログラム
         learners_count: トレーニングを受けさせたい人数は？
         themes_of_interest: 興味のあるトピック
@@ -1465,7 +1465,7 @@ ja:
         order: 注文
         yunoo_name: Yunoo名
       frequently_asked_question:
-        identifier: Identifier
+        identifier: 識別子
         yunoo_title: 質問
         content: 回答
       yunoo/path:
@@ -1612,7 +1612,7 @@ ja:
         name: タイトル
         description: 説明
         image: 画像（推奨サイズ：1185 x 396）
-        display_image: Display Image
+        display_image: 画像を表示する
       learning_items_skill:
         skill: 名前
       subscription:
@@ -1760,10 +1760,10 @@ ja:
   activemodel:
     attributes:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: メタ説明
+        og_description: OG説明
+        og_title: OGタイトル
+        seo_title: SEOタイトル
       rise_up/custom_header:
         tab: タブ名
         embedded_url: 埋め込みURL
@@ -1917,7 +1917,7 @@ ja:
         organization: 組織
         organization_owner: アカウント所有者
       organization:
-        organization: 組織
+        organization_title: 組織
         general_informations: 一般情報
         Configuration: 構成
         lms_configuration: LMS 構成
@@ -1993,7 +1993,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        global_config: Global configuration
+        global_config: 全体設定
         search: 検索
         root_redirect_url: リダイレクトのルートURL
         options: オプション
@@ -2008,7 +2008,7 @@ ja:
         subscription_config: サブスクリプション設定
         admin_primary_color: 管理者プライマリカラー
         google_map_api_key: Google マップ API キー
-        bank_account_name: Bank account name
+        bank_account_name: 銀行口座名義
         billing_details_company_name: 会社名
         billing_details_company_number: 会社番号
         billing_details_line_1: 住所 (1 行目)
@@ -2058,7 +2058,7 @@ ja:
         three_sixty_learning_sso_secret: シークレットSSO
         revocation_notice_period_in_days: 失効通知期間（日数）
         subscription_grace_period_in_days: サブスクリプションの猶予期間（日数）
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUpパートナー
       invoice:
         purchase_order_number: 注文書番号
         billable_kind:
@@ -2104,7 +2104,7 @@ ja:
         postal_code: 郵便番号
       argument:
         description: 説明
-        identifier: Identifier
+        identifier: 識別子
         icon: アイコン
       catalog:
         slug: URL
@@ -2143,7 +2143,7 @@ ja:
         phone: 電話
         phone_number: 電話
         user: クライアント
-        user_id: Client
+        user_id: クライアント
         program: プログラム
         learners_count: トレーニングを受けさせたい人数は？
         themes_of_interest: 興味のあるトピック
@@ -2183,7 +2183,7 @@ ja:
         order: 順序
         yunoo_name: Yunoo名
       frequently_asked_question:
-        identifier: Identifier
+        identifier: 識別子
         yunoo_title: 質問
         content: 回答
       yunoo/path:
@@ -2330,7 +2330,7 @@ ja:
         name: タイトル
         description: 説明
         image: 画像（推奨サイズ：1185 x 396）
-        display_image: Display Image
+        display_image: 画像を表示する
       learning_items_skill:
         skill: 名前
       subscription:
@@ -2471,7 +2471,7 @@ ja:
         headline: 肩書き
         email: メール
         twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        linkedin_url: LinkedIn URL
       group_item:
         present_group_name: グループ名
         item: アイテム（製品／組織...）
@@ -2525,7 +2525,8 @@ ja:
         other: クレジット
       category:
         other: カテゴリ
-      global_config: 全般構成
+      global_config:
+        other: グローバル構成
       custom_field_value:
         other: カスタム欄の値
       custom_field_definition:
@@ -2637,10 +2638,10 @@ ja:
         other: 見積もり
     attributes:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: メタデータの説明
+        og_description: OG説明
+        og_title: OGタイトル
+        seo_title: SEOタイトル
       rise_up/custom_header:
         tab: タブ名
         embedded_url: 埋め込みURL
@@ -2794,7 +2795,7 @@ ja:
         organization: 組織
         organization_owner: アカウントオーナー
       organization:
-        organization: 組織
+        organization_title: 組織
         general_informations: 一般情報
         Configuration: 構成
         lms_configuration: LMS 構成
@@ -2870,7 +2871,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        global_config: Global configuration
+        global_config: 全体設定
         search: 検索
         root_redirect_url: リダイレクトのルートURL
         options: オプション
@@ -2885,7 +2886,7 @@ ja:
         subscription_config: サブスクリプション設定
         admin_primary_color: 管理者プライマリカラー
         google_map_api_key: Google マップ API キー
-        bank_account_name: Bank account name
+        bank_account_name: 銀行口座名義
         billing_details_company_name: 会社名
         billing_details_company_number: 会社番号
         billing_details_line_1: 住所 (1 行目)
@@ -2935,7 +2936,7 @@ ja:
         three_sixty_learning_sso_secret: シークレット SSO
         revocation_notice_period_in_days: 失効通知期間（日数）
         subscription_grace_period_in_days: サブスクリプションの猶予期間（日数）
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUpパートナー
       invoice:
         purchase_order_number: 注文書番号
         billable_kind:
@@ -2981,7 +2982,7 @@ ja:
         postal_code: 郵便番号
       argument:
         description: 説明
-        identifier: Identifier
+        identifier: 識別子
         icon: アイコン
       catalog:
         slug: URL
@@ -3020,7 +3021,7 @@ ja:
         phone: 電話
         phone_number: 電話
         user: クライアント
-        user_id: Client
+        user_id: クライアント
         program: プログラム
         learners_count: トレーニングを受けたい人数を教えてください。
         themes_of_interest: 興味のあるトピック
@@ -3060,7 +3061,7 @@ ja:
         order: 注文
         yunoo_name: Yunoo名
       frequently_asked_question:
-        identifier: Identifier
+        identifier: 識別子
         yunoo_title: 質問
         content: 回答
       yunoo/path:
@@ -3207,7 +3208,7 @@ ja:
         name: タイトル
         description: 説明
         image: 画像（推奨サイズ：1185 x 396）
-        display_image: Display Image
+        display_image: 画像を表示する
       learning_items_skill:
         skill: スキル
       subscription:
@@ -3348,7 +3349,7 @@ ja:
         headline: 肩書き
         email: メール
         twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        linkedin_url: LinkedIn URL
       group_item:
         present_group_name: グループ名
         item: アイテム (製品/組織...)

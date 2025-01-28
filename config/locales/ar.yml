@@ -231,7 +231,7 @@ ar:
         maintenance_mode: "يسمح بضبط الموقع على وضع الصيانة."
         revocation_notice_period_in_days: "عدد الأيام التي ت precede الإلغاء التلقائي للتراخيص. من هذه النقطة، سيتم إرسال إخطارات إلى مدير المؤسسة لتحديد المتعلمين الذين سيتم إلغاء اشتراكهم في حالة انخفاض عدد التراخيص لاشتراك B2B. في حالة عدم اتخاذ أي خيار، سيتم إلغاء اشتراك بعض المتعلمين تلقائيًا."
         subscription_grace_period_in_days: "فترة السماح قبل الإلغاء التلقائي للتراخيص. مثال: إذا انتهى الاشتراك في 10/12 وكانت فترة السماح 7 أيام، فسيتم إلغاء التراخيص في 17/12."
-    field:
+    fields:
       active_storage:
         upload_a_file: تحميل ملف
         actual_file: الملف الفعلي
@@ -481,7 +481,7 @@ ar:
       organization: المنظمة
       organization_owner: مالك الحساب
     organization:
-      organization: المنظمة
+      organization_title: المنظمة
       general_informations: معلومات عامة
       Configuration: التكوين
       lms_configuration: تهيئة LMS
@@ -1199,7 +1199,7 @@ ar:
         organization: المنظمة
         organization_owner: مالك الحساب
       organization:
-        organization: المنظمة
+        organization_title: المنظمة
         general_informations: معلومات عامة
         Configuration: التكوين
         lms_configuration: تهيئة LMS
@@ -1917,7 +1917,7 @@ ar:
         organization: المنظمة
         organization_owner: مالك الحساب
       organization:
-        organization: المنظمة
+        organization_title: المنظمة
         general_informations: معلومات عامة
         Configuration: التكوين
         lms_configuration: تهيئة LMS
@@ -2535,7 +2535,13 @@ ar:
         few: الفئات
         many: الفئات
         other: الفئات
-      global_config: التكوين العام
+      global_config:
+        zero: التكوينات العامة
+        one: تكوين عام
+        two: تكوينان عامان
+        few: تكوينات عامة
+        many: تكوينات عامة
+        other: تكوينات عامة
       custom_field_value:
         zero: قيمة الحقل المخصصة
         one: قيمة الحقل المخصصة
@@ -3069,7 +3075,7 @@ ar:
         organization: المنظمة
         organization_owner: مالك الحساب
       organization:
-        organization: المنظمة
+        organization_title: المنظمة
         general_informations: معلومات عامة
         Configuration: التكوين
         lms_configuration: تهيئة LMS

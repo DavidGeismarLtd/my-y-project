@@ -231,7 +231,7 @@ en:
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
         subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Upload a file
         actual_file: Actual file
@@ -485,7 +485,7 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
-      organization: Organization
+      organization_title: Organization
       general_informations: General informations
       Configuration: Configuration
       lms_configuration: LMS Configuration
@@ -1223,7 +1223,6 @@ en:
       app_style:
         one: Design settings
         other: Design settings
-      global_config: General Configuration
       argument:
         one: Selling point
         other: Selling points

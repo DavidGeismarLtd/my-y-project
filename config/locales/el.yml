@@ -231,10 +231,10 @@ el:
         maintenance_mode: "Επιτρέπει τη ρύθμιση του ιστότοπου σε λειτουργία συντήρησης."
         revocation_notice_period_in_days: "Ο αριθμός ημερών πριν από την αυτόματη ανάκληση των αδειών. Από αυτό το σημείο, θα αποσταλούν ειδοποιήσεις στον διαχειριστή του οργανισμού για την επιλογή των μαθητών που θα ανακληθούν σε περίπτωση μείωσης του αριθμού των αδειών για μια συνδρομή B2B. Αν δεν γίνει κάποια επιλογή, κάποιοι μαθητές θα ανακληθούν αυτόματα."
         subscription_grace_period_in_days: "Η περίοδος χάριτος πριν από την αυτόματη ανάκληση των αδειών. Παράδειγμα: αν η συνδρομή τελειώνει στις 12/10 και η περίοδος χάριτος είναι 7 ημέρες, οι άδειες θα ανακληθούν στις 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Ανεβάστε ένα αρχείο
-        actual_file: Πραγματικό αρχείο
+        actual_file: Τρέχον αρχείο
     stats:
       customer_count: Αριθμός λογαριασμών που δημιουργήθηκαν
       total_turnover: Συνολικά έσοδα
@@ -481,7 +481,7 @@ el:
       organization: Οργανισμός
       organization_owner: Ιδιοκτήτης λογαριασμού
     organization:
-      organization: Οργανισμός
+      organization_title: Οργανισμός
       general_informations: Γενικές πληροφορίες
       Configuration: Ρυθμίσεις
       lms_configuration: Ρυθμίσεις LMS
@@ -1199,7 +1199,7 @@ el:
         organization: Οργανισμός
         organization_owner: Προϊστάμενος λογαριασμού
       organization:
-        organization: Οργανισμός
+        organization_title: Οργανισμός
         general_informations: Γενικές πληροφορίες
         Configuration: Ρυθμίσεις
         lms_configuration: Διαμόρφωση LMS
@@ -1917,7 +1917,7 @@ el:
         organization: Οργανισμός
         organization_owner: Ιδιοκτήτης λογαριασμού
       organization:
-        organization: Οργανισμός
+        organization_title: Οργανισμός
         general_informations: Γενικές πληροφορίες
         Configuration: Ρυθμίσεις
         lms_configuration: Ρυθμίσεις LMS
@@ -2527,7 +2527,9 @@ el:
       category:
         one: Κατηγορία
         other: Κατηγορίες
-      global_config: Γενική Ρύθμιση
+      global_config:
+        one: Παγκόσμια Διαμόρφωση
+        other: Παγκόσμιες Διαμορφώσεις
       custom_field_value:
         one: Τιμή προσαρμοσμένου πεδίου
         other: Τιμές προσαρμοσμένων πεδίων
@@ -2849,7 +2851,7 @@ el:
         organization: Οργανισμός
         organization_owner: Προpriétaire du compte
       organization:
-        organization: Οργανισμός
+        organization_title: Οργανισμός
         general_informations: Γενικές πληροφορίες
         Configuration: Ρυθμίσεις
         lms_configuration: Ρυθμίσεις LMS

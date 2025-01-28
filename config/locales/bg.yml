@@ -231,7 +231,7 @@ bg:
         maintenance_mode: "Позволява сайтът да се настрои в режим на поддръжка."
         revocation_notice_period_in_days: "Броят на дните преди автоматичното отнемане на лицензи. От този момент нататък ще се изпращат известия до мениджъра на организацията за избор на обучаемите, чиито лицензи да бъдат отнети, в случай на намаляване на броя лицензи за B2B абонамент. Ако не бъде направен избор, някои обучаеми ще бъдат автоматично отстранени."
         subscription_grace_period_in_days: "Гратисен период преди автоматичното анулиране на лицензи. Например: ако абонаментът приключи на 12/10 и гратисният период е 7 дни, лицензите ще бъдат анулирани на 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Качване на файл
         actual_file: Действителен файл
@@ -481,7 +481,7 @@ bg:
       organization: Организация
       organization_owner: Собственик на акаунт
     organization:
-      organization: Организация
+      organization_title: Организация
       general_informations: Обща информация
       Configuration: Конфигурация
       lms_configuration: Конфигурация на LMS
@@ -1199,7 +1199,7 @@ bg:
         organization: Организация
         organization_owner: Собственик на акаунта
       organization:
-        organization: Организация
+        organization_title: Организация
         general_informations: Обща информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация на LMS
@@ -1917,7 +1917,7 @@ bg:
         organization: Организация
         organization_owner: Собственик на акаунта
       organization:
-        organization: Организация
+        organization_title: Организация
         general_informations: Обща информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация на LMS
@@ -2527,7 +2527,9 @@ bg:
       category:
         one: Категория
         other: Категории
-      global_config: Обща конфигурация
+      global_config:
+        one: Глобална конфигурация
+        other: Глобални конфигурации
       custom_field_value:
         one: Стойност на персонализирано поле
         other: Стойности на персонализирани полета
@@ -2849,7 +2851,7 @@ bg:
         organization: Организация
         organization_owner: Собственик на акаунт
       organization:
-        organization: Организация
+        organization_title: Организация
         general_informations: Обща информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация на LMS

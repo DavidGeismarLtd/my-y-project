@@ -231,10 +231,10 @@ nl:
         maintenance_mode: "Stelt u in staat de site in onderhoudsmodus te zetten."
         revocation_notice_period_in_days: "Het aantal dagen vóór de automatische intrekking van licenties. Vanaf dit punt worden meldingen naar de manager van de organisatie verzonden om de leerlingen te selecteren die in geval van een vermindering van het aantal licenties voor een B2B-abonnement moeten worden ingetrokken. Als er geen keuze wordt gemaakt, worden enkele leerlingen automatisch ingetrokken."
         subscription_grace_period_in_days: "De respijttermijn vóór de automatische intrekking van licenties. Voorbeeld: als het abonnement eindigt op 12/10 en de respijtperiode 7 dagen is, worden de licenties op 17/12 ingetrokken."
-    field:
+    fields:
       active_storage:
         upload_a_file: Een bestand uploaden
-        actual_file: Actueel bestand
+        actual_file: Feitelijk bestand
     stats:
       customer_count: Aantal aangemaakte accounts
       total_turnover: Totale inkomsten
@@ -481,7 +481,7 @@ nl:
       organization: Organisatie
       organization_owner: Account eigenaar
     organization:
-      organization: Organisatie
+      organization_title: Organisatie
       general_informations: Algemene informatie
       Configuration: Configuratie
       lms_configuration: LMS Configuratie
@@ -1199,7 +1199,7 @@ nl:
         organization: Organisatie
         organization_owner: Account eigenaar
       organization:
-        organization: Organisatie
+        organization_title: Organisatie
         general_informations: Algemene informatie
         Configuration: Configuratie
         lms_configuration: LMS Configuratie
@@ -1917,7 +1917,7 @@ nl:
         organization: Organisatie
         organization_owner: Account eigenaar
       organization:
-        organization: Organisatie
+        organization_title: Organisatie
         general_informations: Algemene informatie
         Configuration: Configuratie
         lms_configuration: LMS-configuratie
@@ -2527,7 +2527,9 @@ nl:
       category:
         one: Categorie
         other: Categorieën
-      global_config: Algemene Configuratie
+      global_config:
+        one: Globale configuratie
+        other: Globale configuraties
       custom_field_value:
         one: Aangepaste veldwaarde
         other: Aangepaste veldwaarden
@@ -2849,7 +2851,7 @@ nl:
         organization: Organisatie
         organization_owner: Eigenaar Account
       organization:
-        organization: Organisatie
+        organization_title: Organisatie
         general_informations: Algemene informatie
         Configuration: Configuratie
         lms_configuration: LMS Configuratie

@@ -231,7 +231,7 @@ zh-CN:
         maintenance_mode: "允许将站点设置为维护模式。"
         revocation_notice_period_in_days: "自动撤销许可证之前的天数。从此时起，通知将发送给组织的经理，以选择要撤销的学习者，以防 B2B 订阅的许可证数量减少。如果没有进行选择，部分学习者将被自动撤销。"
         subscription_grace_period_in_days: "自动撤销许可证之前的宽限期。例如：如果订阅在 10 月 12 日结束，并且宽限期为 7 天，则许可证将在 12 月 17 日撤销。"
-    field:
+    fields:
       active_storage:
         upload_a_file: Nahrát soubor
         actual_file: 实际文件
@@ -481,7 +481,7 @@ zh-CN:
       organization: 组织
       organization_owner: 账户所有者
     organization:
-      organization: 组织
+      organization_title: 组织
       general_informations: 通用信息
       Configuration: 配置
       lms_configuration: LMS 配置
@@ -1199,7 +1199,7 @@ zh-CN:
         organization: 组织
         organization_owner: 账户所有者
       organization:
-        organization: 组织
+        organization_title: 组织
         general_informations: 通用信息
         Configuration: 配置
         lms_configuration: LMS配置
@@ -1917,7 +1917,7 @@ zh-CN:
         organization: 组织
         organization_owner: 账户所有者
       organization:
-        organization: 组织
+        organization_title: 组织
         general_informations: 通用信息
         Configuration: 配置
         lms_configuration: LMS 配置
@@ -2525,7 +2525,8 @@ zh-CN:
         other: 积分
       category:
         other: 类别
-      global_config: 通用配置
+      global_config:
+        other: 全局配置
       custom_field_value:
         other: 自定义字段值
       custom_field_definition:
@@ -2794,7 +2795,7 @@ zh-CN:
         organization: 组织
         organization_owner: 账户所有者
       organization:
-        organization: 组织
+        organization_title: 组织
         general_informations: 通用信息
         Configuration: 配置
         lms_configuration: LMS 配置

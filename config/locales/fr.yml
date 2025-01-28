@@ -231,7 +231,7 @@ fr:
         maintenance_mode: "Permet de mettre le site en mode maintenance"
         revocation_notice_period_in_days: "Le nombre de jours avant la date de révocation automatique des licences. C'est à partir de ce moment que des notifications seront envoyées au manager de l'organisation pour choisisse les apprenants à révoquer en cas de diminution du nombre de licences dans le cas d'un abonnement B2B. En l'absence de choix, certains apprenants seront automatiquement révoqués."
         subscription_grace_period_in_days: "La période de grace avant la révocation automatique des licences. Exemple : si l'abonnement se termine le 10/12 et que la période de grace est de 7 jours, les licences seront révoquées le 17/12"
-    field:
+    fields:
       active_storage:
         upload_a_file: Importer un fichier
         actual_file: Fichier actuel
@@ -481,7 +481,7 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
-      organization: Organisation
+      organization_title: Organisation
       general_informations: Informations Générales
       Configuration: Configuration
       lms_configuration: Configuration LMS
@@ -1199,7 +1199,7 @@ fr:
         organization: Organisation
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organisation
+        organization_title: Organisation
         general_informations: Informations Générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
@@ -1917,7 +1917,7 @@ fr:
         organization: Organisation
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organisation
+        organization_title: Organisation
         general_informations: Informations Générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
@@ -2527,7 +2527,9 @@ fr:
       category:
         one: Catégorie
         other: Catégories
-      global_config: Configuration générale
+      global_config:
+        one: Configuration globale
+        other: Configurations globales
       custom_field_value:
         one: Valeur de champ personnalisé
         other: Valeurs de champ personnalisé
@@ -2849,7 +2851,7 @@ fr:
         organization: Organisation
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organisation
+        organization_title: Organisation
         general_informations: Informations Générales
         Configuration: Configuration
         lms_configuration: Configuration LMS

@@ -231,7 +231,7 @@ ru:
         maintenance_mode: "Позволяет перевести сайт в режим обслуживания."
         revocation_notice_period_in_days: "Количество дней до автоматического аннулирования лицензий. С этого момента менеджеру организации будут отправляться уведомления для выбора учащихся, подлежащих отзыву в случае сокращения количества лицензий для B2B-подписки. Если выбор не сделан, некоторые учащиеся будут автоматически отозваны."
         subscription_grace_period_in_days: "Льготный период до автоматического аннулирования лицензий. Пример: если подписка заканчивается 12/10, а льготный период составляет 7 дней, лицензии будут аннулированы 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Выложить файл
         actual_file: Фактический файл
@@ -481,7 +481,7 @@ ru:
       organization: Организация
       organization_owner: Владелец аккаунта
     organization:
-      organization: Организация
+      organization_title: Организация
       general_informations: Общая информация
       Configuration: Конфигурация
       lms_configuration: Конфигурация LMS
@@ -572,7 +572,7 @@ ru:
       subscription_config: "Настройки подписки"
       admin_primary_color: Основной цвет администратора
       google_map_api_key: Google map api key
-      bank_account_name: Bank account name
+      bank_account_name: Название банковского счета
       billing_details_company_name: Название компании
       billing_details_company_number: Регистрационный номер компании
       billing_details_line_1: Address line 1
@@ -622,7 +622,7 @@ ru:
       three_sixty_learning_sso_secret: Секретный SSO
       revocation_notice_period_in_days: Срок уведомления об отзыве (в днях)
       subscription_grace_period_in_days: Льготный период подписки (в днях)
-      rise_up_partner_id: RiseUp partner
+      rise_up_partner_id: Партнер RiseUp
     invoice:
       purchase_order_number: Номер заказа на покупку
       billable_kind:
@@ -668,7 +668,7 @@ ru:
       postal_code: Почтовый индекс
     argument:
       description: Описание
-      identifier: Identifier
+      identifier: Идентификатор
       icon: Значок
     catalog:
       slug: URL
@@ -707,7 +707,7 @@ ru:
       phone: Телефон
       phone_number: Телефон
       user: Клиент
-      user_id: Client
+      user_id: Клиент
       program: Программа
       learners_count: Сколько человек вы хотите обучить?
       themes_of_interest: Темы, которые вас интересуют
@@ -747,7 +747,7 @@ ru:
       order: Заказ
       yunoo_name: Название Yunoo
     frequently_asked_question:
-      identifier: Identifier
+      identifier: Идентификатор
       yunoo_title: Вопрос
       content: Ответ
     yunoo/path:
@@ -894,7 +894,7 @@ ru:
       name: Заглавие
       description: Описание
       image: "Изображение (рекомендуемые размеры: 1185 x 396)"
-      display_image: Display Image
+      display_image: Отображаемое изображение
     learning_items_skill:
       skill: Название
     subscription:
@@ -1034,18 +1034,18 @@ ru:
       last_name: Фамилия
       headline: Заголовок
       email: Эл. почта
-      twitter_url: Twitter URL
-      linkedin_url: Linkedin URL
+      twitter_url: URL-адрес Twitter
+      linkedin_url: URL-адрес Linkedin
     group_item:
       present_group_name: Имя группы
       item: Элемент (Продукт/Организация...)
   helpers:
     label:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: Meta описание
+        og_description: OG описание
+        og_title: OG заголовок
+        seo_title: SEO заголовок
       rise_up/custom_header:
         tab: Название вкладки
         embedded_url: Встроенный URL-адрес
@@ -1199,7 +1199,7 @@ ru:
         organization: Организация
         organization_owner: Владелец счета
       organization:
-        organization: Организация
+        organization_title: Организация
         general_informations: Общая информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация LMS
@@ -1275,7 +1275,7 @@ ru:
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка шрифта
       global_config:
-        global_config: Global configuration
+        global_config: Глобальная конфигурация
         search: Поиск
         root_redirect_url: URL-адрес корневого перенаправления
         options: Опции
@@ -1290,7 +1290,7 @@ ru:
         subscription_config: Настройки подписки
         admin_primary_color: Основной цвет администратора
         google_map_api_key: Ключ API Карт Google
-        bank_account_name: Bank account name
+        bank_account_name: Название банковского счета
         billing_details_company_name: Название компании
         billing_details_company_number: Регистрационный номер компании
         billing_details_line_1: Строка адреса 1
@@ -1340,7 +1340,7 @@ ru:
         three_sixty_learning_sso_secret: Секретный SSO
         revocation_notice_period_in_days: Период уведомления об отзыве в днях
         subscription_grace_period_in_days: Льготный период подписки в днях
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: Партнер RiseUp
       invoice:
         purchase_order_number: Номер заказа на покупку
         billable_kind:
@@ -1386,7 +1386,7 @@ ru:
         postal_code: Почтовый индекс
       argument:
         description: Описание
-        identifier: Identifier
+        identifier: Идентификатор
         icon: Значок
       catalog:
         slug: URL
@@ -1425,7 +1425,7 @@ ru:
         phone: Телефон
         phone_number: Телефон
         user: Клиент
-        user_id: Client
+        user_id: Клиент
         program: Программа
         learners_count: Сколько человек вы хотите обучить?
         themes_of_interest: Темы, которые вас интересуют
@@ -1465,7 +1465,7 @@ ru:
         order: Заказ
         yunoo_name: Название в Yunoo
       frequently_asked_question:
-        identifier: Identifier
+        identifier: Идентификатор
         yunoo_title: Вопрос
         content: Ответ
       yunoo/path:
@@ -1612,7 +1612,7 @@ ru:
         name: Заглавие
         description: Описание
         image: 'Изображение (рекомендуемые размеры: 1185 x 396)'
-        display_image: Display Image
+        display_image: Отображаемое изображение
       learning_items_skill:
         skill: Название
       subscription:
@@ -1752,18 +1752,18 @@ ru:
         last_name: Фамилия
         headline: Заголовок
         email: Эл. почта
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL-адрес Twitter
+        linkedin_url: URL-адрес Linkedin
       group_item:
         present_group_name: Имя группы
         item: Элемент (Товар/Организация...)
   activemodel:
     attributes:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: Мета-описание
+        og_description: OG описание
+        og_title: OG заголовок
+        seo_title: SEO заголовок
       rise_up/custom_header:
         tab: Название вкладки
         embedded_url: Встроенный URL
@@ -1917,7 +1917,7 @@ ru:
         organization: Организация
         organization_owner: Владелец аккаунта
       organization:
-        organization: Организация
+        organization_title: Организация
         general_informations: Общая информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация LMS
@@ -1993,7 +1993,7 @@ ru:
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка на шрифт
       global_config:
-        global_config: Global configuration
+        global_config: Глобальная конфигурация
         search: Поиск
         root_redirect_url: Корневой URL-адрес перенаправления
         options: Опции
@@ -2008,7 +2008,7 @@ ru:
         subscription_config: Конфигурация подписки
         admin_primary_color: Основной цвет администратора
         google_map_api_key: Ключ API Карт Google
-        bank_account_name: Bank account name
+        bank_account_name: Название банковского счета
         billing_details_company_name: Название компании
         billing_details_company_number: Номер компании
         billing_details_line_1: Строка адреса 1
@@ -2058,7 +2058,7 @@ ru:
         three_sixty_learning_sso_secret: Секретный SSO
         revocation_notice_period_in_days: Период уведомления об отзыве в днях
         subscription_grace_period_in_days: Льготный период подписки в днях
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: Партнер RiseUp
       invoice:
         purchase_order_number: Номер заказа на покупку
         billable_kind:
@@ -2104,7 +2104,7 @@ ru:
         postal_code: Почтовый индекс
       argument:
         description: Описание
-        identifier: Identifier
+        identifier: Идентификатор
         icon: Иконка
       catalog:
         slug: URL
@@ -2143,7 +2143,7 @@ ru:
         phone: Телефон
         phone_number: Телефон
         user: Клиент
-        user_id: Client
+        user_id: Клиент
         program: Программа
         learners_count: Сколько человек вы хотите обучить?
         themes_of_interest: Интересующие темы
@@ -2183,7 +2183,7 @@ ru:
         order: Заказ
         yunoo_name: Название Yunoo
       frequently_asked_question:
-        identifier: Identifier
+        identifier: Идентификатор
         yunoo_title: Вопрос
         content: Ответ
       yunoo/path:
@@ -2330,7 +2330,7 @@ ru:
         name: Заглавие
         description: Описание
         image: 'Изображение (рекомендованные размеры: 1185 x 396)'
-        display_image: Display Image
+        display_image: Показать изображение
       learning_items_skill:
         skill: Название
       subscription:
@@ -2470,8 +2470,8 @@ ru:
         last_name: Фамилия
         headline: Заголовок
         email: Эл. почта
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Имя группы
         item: Программа или название сессии (Товар/Организация...)
@@ -2531,7 +2531,11 @@ ru:
         few: Категории
         many: Категории
         other: Категории
-      global_config: Общие настройки
+      global_config:
+        one: Глобальная конфигурация
+        few: Глобальные конфигурации
+        many: Глобальные конфигурации
+        other: Глобальные конфигурации
       custom_field_value:
         one: Значение пользовательского поля
         few: Значения пользовательских полей
@@ -2802,10 +2806,10 @@ ru:
         other: Коммерческие предложения
     attributes:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: Мета-описание
+        og_description: OG описание
+        og_title: OG заголовок
+        seo_title: SEO заголовок
       rise_up/custom_header:
         tab: Название вкладки
         embedded_url: Встроенный URL
@@ -2959,7 +2963,7 @@ ru:
         organization: Организация
         organization_owner: Владелец аккаунта
       organization:
-        organization: Организация
+        organization_title: Организация
         general_informations: Общая информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация LMS
@@ -3035,7 +3039,7 @@ ru:
         font_css_rule: Css правило (font-family)
         font_href: Типографическая ссылка
       global_config:
-        global_config: Global configuration
+        global_config: Глобальная конфигурация
         search: Поиск
         root_redirect_url: URL корневого перенаправления
         options: Опции
@@ -3050,7 +3054,7 @@ ru:
         subscription_config: Настройка подписки
         admin_primary_color: Основной цвет администратора
         google_map_api_key: Ключ Google map api
-        bank_account_name: Bank account name
+        bank_account_name: Название банковского счета
         billing_details_company_name: Название компании
         billing_details_company_number: Номер компании
         billing_details_line_1: Строка адреса 1
@@ -3100,7 +3104,7 @@ ru:
         three_sixty_learning_sso_secret: Секретный SSO
         revocation_notice_period_in_days: Период уведомления об аннулировании в днях
         subscription_grace_period_in_days: Льготный период подписки в днях
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: Партнер RiseUp
       invoice:
         purchase_order_number: Номер заказа на покупку
         billable_kind:
@@ -3146,7 +3150,7 @@ ru:
         postal_code: Почтовый индекс
       argument:
         description: Описание
-        identifier: Identifier
+        identifier: Идентификатор
         icon: Иконка
       catalog:
         slug: URL
@@ -3185,7 +3189,7 @@ ru:
         phone: Телефон
         phone_number: Телефон
         user: Клиент
-        user_id: Client
+        user_id: Клиент
         program: Программа
         learners_count: Сколько человек вы хотите обучить?
         themes_of_interest: Темы, которые вас интересуют
@@ -3225,7 +3229,7 @@ ru:
         order: Заказать
         yunoo_name: Название в Yunoo
       frequently_asked_question:
-        identifier: Identifier
+        identifier: Идентификатор
         yunoo_title: Вопрос
         content: Ответ
       yunoo/path:
@@ -3372,7 +3376,7 @@ ru:
         name: Заглавие
         description: Описание
         image: 'Изображение (рекомендуемые размеры: 1185 x 396)'
-        display_image: Display Image
+        display_image: Отображаемое изображение
       learning_items_skill:
         skill: навык
       subscription:
@@ -3512,8 +3516,8 @@ ru:
         last_name: Фамилия
         headline: Заголовок
         email: Эл. почта
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: Ссылка на Twitter
+        linkedin_url: Ссылка на LinkedIn
       group_item:
         present_group_name: Имя группы
         item: Позиция (продукт/организация...)

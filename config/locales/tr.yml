@@ -231,7 +231,7 @@ tr:
         maintenance_mode: "Sitenin bakım moduna alınmasını sağlar."
         revocation_notice_period_in_days: "Lisansların otomatik olarak iptal edilmesinden önceki gün sayısı. Bu noktadan itibaren, bir B2B aboneliği için lisans sayısında azalma olması durumunda iptal edilecek öğrencileri seçmesi için kuruluşun yöneticisine bildirimler gönderilecektir. Herhangi bir seçim yapılmaması durumunda, bazı öğrenciler otomatik olarak iptal edilecektir."
         subscription_grace_period_in_days: "Lisansların otomatik olarak iptal edilmesinden önceki yetkisiz kullanım süresi. Örnek: Abonelik 12/10'da sona eriyorsa ve yetkisiz kullanım süresi 7 gün ise, lisanslar 12/17'de iptal edilecektir."
-    field:
+    fields:
       active_storage:
         upload_a_file: Dosya yükle
         actual_file: Gerçek dosya
@@ -481,7 +481,7 @@ tr:
       organization: Organizasyon
       organization_owner: Hesap Sahibi
     organization:
-      organization: Organizasyon
+      organization_title: Organizasyon
       general_informations: Genel Bilgi
       Configuration: Yapılandırma
       lms_configuration: LMS Yapılandırması
@@ -572,7 +572,7 @@ tr:
       subscription_config: "Abonelik yapılandırması"
       admin_primary_color: Yönetici ana rengi
       google_map_api_key: Google map api anahtarı
-      bank_account_name: Bank account name
+      bank_account_name: Banka hesabı adı
       billing_details_company_name: Şirket adı
       billing_details_company_number: Şirket numarası
       billing_details_line_1: Adres satırı 1
@@ -622,7 +622,7 @@ tr:
       three_sixty_learning_sso_secret: Gizli SSO
       revocation_notice_period_in_days: İptal bildirim süresi (gün)
       subscription_grace_period_in_days: Abonelikten vazgeçme süresi (gün)
-      rise_up_partner_id: RiseUp partner
+      rise_up_partner_id: RiseUp ortağı
     invoice:
       purchase_order_number: Satınalma siparişi numarası
       billable_kind:
@@ -668,7 +668,7 @@ tr:
       postal_code: Posta kodu
     argument:
       description: Açıklama
-      identifier: Identifier
+      identifier: Tanımlayıcı
       icon: Simge
     catalog:
       slug: Link
@@ -707,7 +707,7 @@ tr:
       phone: Telefon
       phone_number: Telefon
       user: Müşteri
-      user_id: Client
+      user_id: Müşteri
       program: Program
       learners_count: Kaç kişiye eğitim vermek istiyorsunuz?
       themes_of_interest: İlgi alanları
@@ -747,7 +747,7 @@ tr:
       order: Sipariş
       yunoo_name: Yunoo adı
     frequently_asked_question:
-      identifier: Identifier
+      identifier: Tanımlayıcı
       yunoo_title: Soru
       content: Cevap
     yunoo/path:
@@ -894,7 +894,7 @@ tr:
       name: Başlık
       description: Açıklama
       image: "Resim (Önerilen boyutlar: 1185 x 396)"
-      display_image: Display Image
+      display_image: Görüntüyü Göster
     learning_items_skill:
       skill: İsim
     subscription:
@@ -1034,18 +1034,18 @@ tr:
       last_name: Soyadı
       headline: Manşet
       email: E-posta
-      twitter_url: Twitter URL
-      linkedin_url: Linkedin URL
+      twitter_url: Twitter URL'si
+      linkedin_url: Linkedin URL'si
     group_item:
       present_group_name: Grup adı
       item: Öğe (Ürün/Kuruluş...)
   helpers:
     label:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: Meta açıklaması
+        og_description: OG açıklaması
+        og_title: OG başlığı
+        seo_title: SEO başlığı
       rise_up/custom_header:
         tab: Sekme adı
         embedded_url: Gömülü URL
@@ -1199,7 +1199,7 @@ tr:
         organization: Organizasyon
         organization_owner: Hesap Sahibi
       organization:
-        organization: Organizasyon
+        organization_title: Organizasyon
         general_informations: Genel Bilgiler
         Configuration: Yapılandırma
         lms_configuration: LMS Yapılandırması
@@ -1275,7 +1275,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
       global_config:
-        global_config: Global configuration
+        global_config: Genel yapılandırma
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -1290,7 +1290,7 @@ tr:
         subscription_config: Abonelik yapılandırması
         admin_primary_color: Yönetici birincil rengi
         google_map_api_key: Google map api anahtarı
-        bank_account_name: Bank account name
+        bank_account_name: Banka hesabı adı
         billing_details_company_name: Şirket adı
         billing_details_company_number: Şirket numarası
         billing_details_line_1: Adres Satırı 1
@@ -1340,7 +1340,7 @@ tr:
         three_sixty_learning_sso_secret: Gizli SSO
         revocation_notice_period_in_days: İptal bildirim süresi (gün olarak)
         subscription_grace_period_in_days: Abonelik tolerans süresi (gün olarak)
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUp ortağı
       invoice:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind:
@@ -1386,7 +1386,7 @@ tr:
         postal_code: Posta Kodu
       argument:
         description: Açıklama
-        identifier: Identifier
+        identifier: Tanımlayıcı
         icon: İkon
       catalog:
         slug: Link
@@ -1425,7 +1425,7 @@ tr:
         phone: Telefon
         phone_number: Telefon
         user: Müşteri
-        user_id: Client
+        user_id: Müşteri
         program: Program
         learners_count: Kaç kişiyi eğitmek istiyorsunuz?
         themes_of_interest: İlgilenilen konular
@@ -1465,7 +1465,7 @@ tr:
         order: Sipariş
         yunoo_name: Yunoo adı
       frequently_asked_question:
-        identifier: Identifier
+        identifier: Tanımlayıcı
         yunoo_title: Soru
         content: Cevap
       yunoo/path:
@@ -1612,7 +1612,7 @@ tr:
         name: Başlık
         description: Açıklama
         image: 'Görsel (Önerilen boyutlar: 1185 x 396)'
-        display_image: Display Image
+        display_image: Görüntüyü Göster
       learning_items_skill:
         skill: İsim
       subscription:
@@ -1752,18 +1752,18 @@ tr:
         last_name: Soyadı
         headline: Başlık
         email: E-posta
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: Twitter URL'si
+        linkedin_url: Linkedin URL'si
       group_item:
         present_group_name: Grup adı
         item: Öğe (Ürün/Organizasyon...)
   activemodel:
     attributes:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: Meta açıklaması
+        og_description: OG açıklaması
+        og_title: OG başlığı
+        seo_title: SEO başlığı
       rise_up/custom_header:
         tab: Sekme adı
         embedded_url: Gömülü URL
@@ -1917,7 +1917,7 @@ tr:
         organization: Organizasyon
         organization_owner: Hesap Sahibi
       organization:
-        organization: Organizasyon
+        organization_title: Organizasyon
         general_informations: Genel Bilgi
         Configuration: Yapılandırma
         lms_configuration: LMS Yapılandırması
@@ -1993,7 +1993,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazım hatası bağlantısı
       global_config:
-        global_config: Global configuration
+        global_config: Genel yapılandırma
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -2008,7 +2008,7 @@ tr:
         subscription_config: Abonelik yapılandırması
         admin_primary_color: Yönetici birincil rengi
         google_map_api_key: Google map api anahtarı
-        bank_account_name: Bank account name
+        bank_account_name: Banka Hesap Adı
         billing_details_company_name: Şirket adı
         billing_details_company_number: Şirket numarası
         billing_details_line_1: Adres satırı 1
@@ -2058,7 +2058,7 @@ tr:
         three_sixty_learning_sso_secret: Gizli SSO
         revocation_notice_period_in_days: İptal bildirim süresi (gün)
         subscription_grace_period_in_days: Abonelikten feragat süresi (gün)
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUp iş ortağı
       invoice:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind:
@@ -2104,7 +2104,7 @@ tr:
         postal_code: Posta Kodu
       argument:
         description: Açıklama
-        identifier: Identifier
+        identifier: Tanımlayıcı
         icon: Simge
       catalog:
         slug: Link
@@ -2143,7 +2143,7 @@ tr:
         phone: Telefon
         phone_number: Telefon
         user: Müşteri
-        user_id: Client
+        user_id: Müşteri
         program: Program
         learners_count: Kaç kişiye eğitim vermek istiyorsunuz?
         themes_of_interest: İlgi Alanları
@@ -2183,7 +2183,7 @@ tr:
         order: Sipariş
         yunoo_name: Yunoo adı
       frequently_asked_question:
-        identifier: Identifier
+        identifier: Tanımlayıcı
         yunoo_title: Soru
         content: Cevap
       yunoo/path:
@@ -2330,7 +2330,7 @@ tr:
         name: Başlık
         description: Açıklama
         image: 'Görsel (Önerilen boyutlar: 1185 x 396)'
-        display_image: Display Image
+        display_image: Görüntüyü Görüntüle
       learning_items_skill:
         skill: Beceri
       subscription:
@@ -2470,8 +2470,8 @@ tr:
         last_name: Soyadı
         headline: Başlık
         email: E-posta
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: Twitter URL'si
+        linkedin_url: Linkedin URL'si
       group_item:
         present_group_name: Grup adı
         item: Ürün (Ürün/Kuruluş...)
@@ -2527,7 +2527,9 @@ tr:
       category:
         one: Kategori
         other: Kategoriler
-      global_config: Genel Yapılandırma
+      global_config:
+        one: Genel Yapılandırma
+        other: Genel Yapılandırmalar
       custom_field_value:
         one: Özel alan değeri
         other: Özel alan değerleri
@@ -2692,10 +2694,10 @@ tr:
         other: Teklifler
     attributes:
       page:
-        meta_description: Meta description
-        og_description: OG description
-        og_title: OG title
-        seo_title: SEO title
+        meta_description: Meta açıklaması
+        og_description: OG açıklaması
+        og_title: OG başlığı
+        seo_title: SEO başlığı
       rise_up/custom_header:
         tab: Sekme adı
         embedded_url: Gömülü URL
@@ -2849,7 +2851,7 @@ tr:
         organization: Organizasyon
         organization_owner: Hesap Sahibi
       organization:
-        organization: Organizasyon
+        organization_title: Organizasyon
         general_informations: Genel Bilgi
         Configuration: Yapılandırma
         lms_configuration: LMS Yapılandırması
@@ -2925,7 +2927,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
       global_config:
-        global_config: Global configuration
+        global_config: Genel yapılandırma
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -2940,7 +2942,7 @@ tr:
         subscription_config: Abonelik yapılandırması
         admin_primary_color: Yönetici birincil rengi
         google_map_api_key: Google harita api anahtarı
-        bank_account_name: Bank account name
+        bank_account_name: Banka Hesap Adı
         billing_details_company_name: Şirket adı
         billing_details_company_number: Şirket numarası
         billing_details_line_1: Adres satırı 1
@@ -2990,7 +2992,7 @@ tr:
         three_sixty_learning_sso_secret: Gizli SSO
         revocation_notice_period_in_days: İptal bildirim süresi (gün)
         subscription_grace_period_in_days: Abonelikten vazgeçme için tanınan süre (gün)
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUp İş Ortağı
       invoice:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind:
@@ -3036,7 +3038,7 @@ tr:
         postal_code: Posta Kodu
       argument:
         description: Açıklama
-        identifier: Identifier
+        identifier: Tanımlayıcı
         icon: Simge
       catalog:
         slug: Link
@@ -3075,7 +3077,7 @@ tr:
         phone: Telefon
         phone_number: Telefon
         user: Müşteri
-        user_id: Client
+        user_id: Müşteri
         program: Program
         learners_count: Kaç kişiye eğitim vermek istiyorsunuz?
         themes_of_interest: İlgi alanları
@@ -3115,7 +3117,7 @@ tr:
         order: Sıralama
         yunoo_name: Yunoo adı
       frequently_asked_question:
-        identifier: Identifier
+        identifier: Tanımlayıcı
         yunoo_title: Soru
         content: Cevap
       yunoo/path:
@@ -3262,7 +3264,7 @@ tr:
         name: Başlık
         description: Açıklama
         image: 'Görsel (önerilen boyutlar : 1185 x 396)'
-        display_image: Display Image
+        display_image: Görüntüyü Görüntüle
       learning_items_skill:
         skill: Beceri
       subscription:
@@ -3402,8 +3404,8 @@ tr:
         last_name: Soyadı
         headline: Slogan
         email: E-posta
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: Twitter URL'si
+        linkedin_url: Linkedin URL'si
       group_item:
         present_group_name: Grup adı
         item: Öğe (Ürün/Organizasyon...)

@@ -231,10 +231,10 @@ sr-Latn:
         maintenance_mode: "Omogućava podešavanje sajta u režim održavanja."
         revocation_notice_period_in_days: "Broj dana pre automatskog opoziva licenci. Od ovog trenutka, obaveštenja će biti poslata menadžeru organizacije da izabere učenike koje će opozvati u slučaju smanjenja broja licenci za B2B pretplatu. Ako nijedan izbor nije načinjen, neki učenici će biti automatski opozvani."
         subscription_grace_period_in_days: "Period grace pre automatskog opoziva licenci. Na primer: ako pretplata ističe 12/10, a period grace je 7 dana, licence će biti opozvane 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Otpremite datoteku
-        actual_file: Stvarna datoteka
+        actual_file: Stvarni fajl
     stats:
       customer_count: Kreirani korisnički nalozi
       total_turnover: Ukupni prihod
@@ -481,7 +481,7 @@ sr-Latn:
       organization: Organizacija
       organization_owner: Vlasnik računa
     organization:
-      organization: Organizacija
+      organization_title: Organizacija
       general_informations: Opšte informacije
       Configuration: Konfiguracija
       lms_configuration: LMS Konfiguracija
@@ -1199,7 +1199,7 @@ sr-Latn:
         organization: Organizacija
         organization_owner: Vlasnik naloga
       organization:
-        organization: Organizacija
+        organization_title: Organizacija
         general_informations: Opšte informacije
         Configuration: Konfiguracija
         lms_configuration: LMS Konfiguracija
@@ -1917,7 +1917,7 @@ sr-Latn:
         organization: Organizacija
         organization_owner: Vlasnik naloga
       organization:
-        organization: Organizacija
+        organization_title: Organizacija
         general_informations: Opšte informacije
         Configuration: Konfiguracija
         lms_configuration: Konfiguracija LMS-a
@@ -2529,7 +2529,10 @@ sr-Latn:
         one: Kategorija
         few: Kategorije
         other: Kategorije
-      global_config: Opšta konfiguracija
+      global_config:
+        one: Globalna konfiguracija
+        few: Globalne konfiguracije
+        other: Globalnih konfiguracija
       custom_field_value:
         one: Vrednost prilagođenog polja
         few: Vrednosti prilagođenih polja
@@ -2904,7 +2907,7 @@ sr-Latn:
         organization: Organizacija
         organization_owner: Vlasnik naloga
       organization:
-        organization: Organizacija
+        organization_title: Organizacija
         general_informations: Opšte informacije
         Configuration: Konfiguracija
         lms_configuration: Konfiguracija LMS-a

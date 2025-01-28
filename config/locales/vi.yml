@@ -231,7 +231,7 @@ vi:
         maintenance_mode: "Cho phép đặt trang web ở chế độ bảo trì."
         revocation_notice_period_in_days: "Số ngày trước khi tự động thu hồi giấy phép. Từ thời điểm này, thông báo sẽ được gửi đến người quản lý của tổ chức để chọn người học cần thu hồi trong trường hợp giảm số lượng giấy phép cho một đăng ký B2B. Nếu không có lựa chọn nào được thực hiện, một số người học sẽ bị thu hồi tự động."
         subscription_grace_period_in_days: "Thời gian gia hạn trước khi tự động thu hồi giấy phép. Ví dụ: nếu đăng ký kết thúc vào ngày 12/10 và thời gian dịch vụ là 7 ngày, giấy phép sẽ bị thu hồi vào ngày 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Tải lên một file
         actual_file: Tệp thực tế
@@ -481,7 +481,7 @@ vi:
       organization: Tổ chức
       organization_owner: Chủ tài khoản
     organization:
-      organization: Tổ chức
+      organization_title: Tổ chức
       general_informations: Thông tin Tổng quát
       Configuration: Cấu hình
       lms_configuration: Cấu hình LMS
@@ -1199,7 +1199,7 @@ vi:
         organization: Tổ chức
         organization_owner: Chủ tài khoản
       organization:
-        organization: Tổ chức
+        organization_title: Tổ chức
         general_informations: Thông tin Tổng quát
         Configuration: Cấu hình
         lms_configuration: Cấu hình LMS
@@ -1917,7 +1917,7 @@ vi:
         organization: Tổ chức
         organization_owner: Chủ tài khoản
       organization:
-        organization: Tổ chức
+        organization_title: Tổ chức
         general_informations: Thông tin Tổng quát
         Configuration: Cấu hình
         lms_configuration: Cấu hình LMS
@@ -2525,7 +2525,8 @@ vi:
         other: Tín dụng
       category:
         other: Chuyên mục
-      global_config: Cấu hình Tổng quát
+      global_config:
+        other: Cấu hình Toàn cầu
       custom_field_value:
         other: Giá trị trường tùy chỉnh
       custom_field_definition:
@@ -2794,7 +2795,7 @@ vi:
         organization: Tổ chức
         organization_owner: Chủ tài khoản
       organization:
-        organization: Tổ chức
+        organization_title: Tổ chức
         general_informations: Thông tin Tổng quát
         Configuration: Cấu hình
         lms_configuration: Cấu hình LMS

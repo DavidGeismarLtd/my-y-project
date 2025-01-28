@@ -231,10 +231,10 @@ cs:
         maintenance_mode: "Umožňuje nastavit web do režimu údržby."
         revocation_notice_period_in_days: "Počet dní před automatickým zrušením licencí. Od tohoto okamžiku budou manažerovi organizace zasílány oznámení o výběru studentů, kteří mají být v případě snížení počtu licencí pro B2B předplatné zrušeni. Pokud nebude provedena žádná volba, někteří studenti budou automaticky zrušeni."
         subscription_grace_period_in_days: "Ochranná lhůta před automatickým zrušením licencí. Příklad: Pokud předplatné končí 10. 12. a ochranná lhůta je 7 dní, licence budou zrušeny 17. 12."
-    field:
+    fields:
       active_storage:
         upload_a_file: Nahrát soubor
-        actual_file: Aktuální soubor
+        actual_file: Skutečný soubor
     stats:
       customer_count: Počet vytvořených účtů
       total_turnover: Celkové tržby
@@ -481,7 +481,7 @@ cs:
       organization: Organizace
       organization_owner: Vlastník účtu
     organization:
-      organization: Organizace
+      organization_title: Organizace
       general_informations: Obecné informace
       Configuration: Konfigurace
       lms_configuration: Konfigurace LMS
@@ -1199,7 +1199,7 @@ cs:
         organization: Organizace
         organization_owner: Propriétaire du compte
       organization:
-        organization: Organizace
+        organization_title: Organizace
         general_informations: General informations
         Configuration: Konfigurace
         lms_configuration: LMS Configuration
@@ -1917,7 +1917,7 @@ cs:
         organization: Organizace
         organization_owner: Vlastník účtu
       organization:
-        organization: Organizace
+        organization_title: Organizace
         general_informations: Obecné informace
         Configuration: Konfigurace
         lms_configuration: Konfigurace LMS
@@ -2531,7 +2531,11 @@ cs:
         few: Kategorie
         many: Kategorie
         other: Kategorie
-      global_config: Obecná konfigurace
+      global_config:
+        one: Globální konfigurace
+        few: Globální konfigurace
+        many: Globální konfigurace
+        other: Globální konfigurace
       custom_field_value:
         one: Hodnota vlastního pole
         few: Hodnoty vlastních polí
@@ -2959,7 +2963,7 @@ cs:
         organization: Organizace
         organization_owner: Vlastník účtu
       organization:
-        organization: Organizace
+        organization_title: Organizace
         general_informations: Obecné informace
         Configuration: Konfigurace
         lms_configuration: Konfigurace LMS
