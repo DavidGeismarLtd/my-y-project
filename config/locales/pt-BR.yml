@@ -264,8 +264,10 @@ pt:
         back_to_list: Voltar à lista
         create: Criar
     actions:
+      create: Criar
       destroy: Excluir
       show_resource: Back to %{name}
+      back_to_list: Voltar para a lista
     navigation:
       back_to_app: Back to catalog
   devise:
@@ -321,6 +323,11 @@ pt:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common:
+    page:
+      meta_description: Meta descrição
+      og_description: OG descrição
+      og_title: Título OG
+      seo_title: Título SEO
     rise_up/custom_header:
       tab: Tab name
       embedded_url: Embedded URL
@@ -474,6 +481,7 @@ pt:
       organization: Organização
       organization_owner: Proprietário da conta
     organization:
+      organization: Organização
       general_informations: Informação geral
       Configuration: Configuração
       lms_configuration: Configuração LMS
@@ -549,6 +557,7 @@ pt:
       font_css_rule: Css rule (font-family)
       font_href: Ligação tipográfica
     global_config:
+      global_config: Configuração Global
       search: Pesquisar
       root_redirect_url: URL raiz de redirecionamento
       options: "Opções"
@@ -563,6 +572,7 @@ pt:
       subscription_config: "Configuração da Subscription"
       admin_primary_color: Cor primária do Admin
       google_map_api_key: Chave de API do Google Maps
+      bank_account_name: Bank account name
       billing_details_company_name: Nome da empresa
       billing_details_company_number: Número da Empresa
       billing_details_line_1: Endereço - linha 1
@@ -612,6 +622,7 @@ pt:
       three_sixty_learning_sso_secret: SSO secreto
       revocation_notice_period_in_days: Período de aviso de revogação em dias
       subscription_grace_period_in_days: Período de carência da subscrição em dias
+      rise_up_partner_id: RiseUp partner
     invoice:
       purchase_order_number: Número da nota de encomenda
       billable_kind:
@@ -657,6 +668,7 @@ pt:
       postal_code: Código postal
     argument:
       description: Descrição
+      identifier: Identifier
       icon: Ícone
     catalog:
       slug: URL
@@ -678,6 +690,7 @@ pt:
       customer: Cliente
       kind: Tipo de pedido
       product: Produto
+      product_id: Produto
       kinds:
         cpf_request: Pedido de CPF
         generic_request: Pedido genérico
@@ -694,6 +707,7 @@ pt:
       phone: Telefone
       phone_number: Telefone
       user: Cliente
+      user_id: Client
       program: Programa
       learners_count: Quantas pessoas deseja formar?
       themes_of_interest: Temas de interesse
@@ -733,6 +747,7 @@ pt:
       order: Pedido
       yunoo_name: Nome Yunoo
     frequently_asked_question:
+      identifier: Identifier
       yunoo_title: Pergunta
       content: Resposta
     yunoo/path:
@@ -879,6 +894,7 @@ pt:
       name: Título
       description: Descrição
       image: "Imagem (dimensões recomendadas: 1185 x 396)"
+      display_image: Display Image
     learning_items_skill:
       skill: Nome
     subscription:
@@ -893,6 +909,8 @@ pt:
       start_date: Data de início
     manager:
       email: E-mail
+      first_name: Nome
+      last_name: Sobrenome
       access_control_list: Permissões
     product:
       general_informations: Informação geral
@@ -1015,11 +1033,19 @@ pt:
       first_name: Nome
       last_name: Sobrenome
       headline: Título
+      email: E-mail
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Nome do grupo
       item: Item (Produto/Organização...)
   helpers:
     label:
+      page:
+        meta_description: Meta description
+        og_description: OG description
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Nome da guia
         embedded_url: URL incorporado
@@ -1173,6 +1199,7 @@ pt:
         organization: Organização
         organization_owner: Proprietário da conta
       organization:
+        organization: Organização
         general_informations: Informações gerais
         Configuration: Configuração
         lms_configuration: Configuração do LMS
@@ -1248,6 +1275,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
       global_config:
+        global_config: Global configuration
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -1262,6 +1290,7 @@ pt:
         subscription_config: Configuração da assinatura
         admin_primary_color: Cor primária do Admin
         google_map_api_key: Chave de API do Google Maps
+        bank_account_name: Bank account name
         billing_details_company_name: Nome da empresa
         billing_details_company_number: Número da empresa
         billing_details_line_1: Endereço - Linha 1
@@ -1311,6 +1340,7 @@ pt:
         three_sixty_learning_sso_secret: Segredo SSO
         revocation_notice_period_in_days: Período de aviso de revogação em dias
         subscription_grace_period_in_days: Período de carência da assinatura em dias
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Número da nota de encomenda
         billable_kind:
@@ -1356,6 +1386,7 @@ pt:
         postal_code: Código postal
       argument:
         description: Descrição
+        identifier: Identifier
         icon: Ícone
       catalog:
         slug: URL
@@ -1377,6 +1408,7 @@ pt:
         customer: Cliente
         kind: Tipo de pedido
         product: Produto
+        product_id: Produto
         kinds:
           cpf_request: Pedido de CPF
           generic_request: Pedido genérico
@@ -1393,6 +1425,7 @@ pt:
         phone: Telefone
         phone_number: Telefone
         user: Cliente
+        user_id: Client
         program: Programa
         learners_count: Quantas pessoas você deseja treinar?
         themes_of_interest: Temas de interesse
@@ -1432,6 +1465,7 @@ pt:
         order: Pedido
         yunoo_name: Nome Yunoo
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Pergunta
         content: Resposta
       yunoo/path:
@@ -1578,6 +1612,7 @@ pt:
         name: Título
         description: Descrição
         image: 'Imagem (Dimensões recomendadas: 1185 x 396)'
+        display_image: Display Image
       learning_items_skill:
         skill: Nome
       subscription:
@@ -1592,6 +1627,8 @@ pt:
         start_date: Data de início
       manager:
         email: E-mail
+        first_name: Nome
+        last_name: Sobrenome
         access_control_list: Permissões
       product:
         general_informations: Informações gerais
@@ -1714,11 +1751,19 @@ pt:
         first_name: Nome
         last_name: Sobrenome
         headline: Título principal
+        email: E-mail
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta description
+        og_description: OG description
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Nome da aba
         embedded_url: URL incorporado
@@ -1872,6 +1917,7 @@ pt:
         organization: Organização
         organization_owner: Proprietário da conta
       organization:
+        organization: Organização
         general_informations: Informações gerais
         Configuration: Configuração
         lms_configuration: Configuração do LMS
@@ -1947,6 +1993,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
       global_config:
+        global_config: Global configuration
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -1961,6 +2008,7 @@ pt:
         subscription_config: Configuração da Subscrição
         admin_primary_color: Cor principal do Admin
         google_map_api_key: Chave de API do Google Maps
+        bank_account_name: Bank account name
         billing_details_company_name: Nome da empresa
         billing_details_company_number: Número da Empresa
         billing_details_line_1: Linha de endereço 1
@@ -2010,6 +2058,7 @@ pt:
         three_sixty_learning_sso_secret: SSO secreto
         revocation_notice_period_in_days: Período de aviso de revogação em dias
         subscription_grace_period_in_days: Período de carência da assinatura em dias
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Número da nota de encomenda
         billable_kind:
@@ -2055,6 +2104,7 @@ pt:
         postal_code: Código postal
       argument:
         description: Descrição
+        identifier: Identifier
         icon: Ícone
       catalog:
         slug: URL
@@ -2076,6 +2126,7 @@ pt:
         customer: Cliente
         kind: Tipo de Pedido
         product: Produto
+        product_id: Produto
         kinds:
           cpf_request: Pedido de CPF
           generic_request: Pedido Genérico
@@ -2092,6 +2143,7 @@ pt:
         phone: Telefone
         phone_number: Telefone
         user: Cliente
+        user_id: Client
         program: Programa
         learners_count: Quantas pessoas você deseja treinar?
         themes_of_interest: Temas de interesse
@@ -2131,6 +2183,7 @@ pt:
         order: Ordem
         yunoo_name: Nome Yunoo
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Pergunta
         content: Resposta
       yunoo/path:
@@ -2277,6 +2330,7 @@ pt:
         name: Título
         description: Descrição
         image: 'Imagem (Dimensões recomendadas: 1185 x 396)'
+        display_image: Display Image
       learning_items_skill:
         skill: Nome
       subscription:
@@ -2291,6 +2345,8 @@ pt:
         start_date: Data de início
       manager:
         email: E-mail
+        first_name: Nome
+        last_name: Sobrenome
         access_control_list: Permissões
       product:
         general_informations: Informações gerais
@@ -2413,6 +2469,9 @@ pt:
         first_name: Nome
         last_name: Sobrenome
         headline: Título
+        email: E-mail
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)
@@ -2632,6 +2691,11 @@ pt:
         one: Orçamento
         other: Orçamentos
     attributes:
+      page:
+        meta_description: Meta description
+        og_description: OG description
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Nome da tab
         embedded_url: URL incorporado
@@ -2785,6 +2849,7 @@ pt:
         organization: Organização
         organization_owner: Proprietário da conta
       organization:
+        organization: Organização
         general_informations: Informações gerais
         Configuration: Configuração
         lms_configuration: Configuração LMS
@@ -2860,6 +2925,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
       global_config:
+        global_config: Global configuration
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -2874,6 +2940,7 @@ pt:
         subscription_config: Configuração da Subscription
         admin_primary_color: Cor principal do Admin
         google_map_api_key: Chave da API do Google Maps
+        bank_account_name: Bank account name
         billing_details_company_name: Nome da empresa
         billing_details_company_number: Número da Empresa
         billing_details_line_1: Morada - Linha 1
@@ -2923,6 +2990,7 @@ pt:
         three_sixty_learning_sso_secret: Segredo SSO
         revocation_notice_period_in_days: Período de aviso de revogação em dias
         subscription_grace_period_in_days: Período de carência da inscrição em dias
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Número da ordem de compra
         billable_kind:
@@ -2968,6 +3036,7 @@ pt:
         postal_code: Código postal
       argument:
         description: Descrição
+        identifier: Identifier
         icon: Ícone
       catalog:
         slug: URL
@@ -2989,6 +3058,7 @@ pt:
         customer: Cliente
         kind: Tipo de pedido
         product: Produto
+        product_id: Produto
         kinds:
           cpf_request: Pedido de CPF
           generic_request: Pedido genérico
@@ -3005,6 +3075,7 @@ pt:
         phone: Telefone
         phone_number: Telefone
         user: Cliente
+        user_id: Client
         program: Programa
         learners_count: Quantas pessoas você deseja treinar?
         themes_of_interest: Temas de interesse
@@ -3044,6 +3115,7 @@ pt:
         order: Encomendar
         yunoo_name: Nome Yunoo
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Pergunta
         content: Resposta
       yunoo/path:
@@ -3190,6 +3262,7 @@ pt:
         name: Título
         description: Descrição
         image: 'Imagem (Dimensões recomendadas: 1185 x 396)'
+        display_image: Display Image
       learning_items_skill:
         skill: Nome
       subscription:
@@ -3204,6 +3277,8 @@ pt:
         start_date: Data de início
       manager:
         email: E-mail
+        first_name: Nome
+        last_name: Sobrenome
         access_control_list: Permissões
       product:
         general_informations: Informação geral
@@ -3326,6 +3401,9 @@ pt:
         first_name: Nome
         last_name: Sobrenome
         headline: Título principal
+        email: E-mail
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)

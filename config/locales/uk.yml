@@ -264,8 +264,10 @@ uk:
         back_to_list: Повернутися до списку
         create: Створити
     actions:
+      create: Створити
       destroy: Видалити
       show_resource: Повернутися до %{name}
+      back_to_list: Повернутися до списку
     navigation:
       back_to_app: Повернутися до каталогу
   devise:
@@ -321,6 +323,11 @@ uk:
         administrator:
           subject: "Вас запросили приєднатися до %{account_name} як адміністратор"
   common:
+    page:
+      meta_description: Мета-опис
+      og_description: Опис OG
+      og_title: Назва OG
+      seo_title: SEO-назва
     rise_up/custom_header:
       tab: Назва вкладки
       embedded_url: Вбудоване посилання URL
@@ -474,6 +481,7 @@ uk:
       organization: Організація
       organization_owner: Власник облікового запису
     organization:
+      organization: Організація
       general_informations: Загальна інформація
       Configuration: Конфігурація
       lms_configuration: Конфігурація LMS
@@ -549,6 +557,7 @@ uk:
       font_css_rule: Правило CSS (font-family)
       font_href: Посилання на шрифт
     global_config:
+      global_config: Глобальна конфігурація
       search: Пошук
       root_redirect_url: URL-адреса перенаправлення кореневого каталогу
       options: "Опції"
@@ -563,6 +572,7 @@ uk:
       subscription_config: "Конфігурація підписки"
       admin_primary_color: Основний колір адміністратора
       google_map_api_key: Ключ Google Map API
+      bank_account_name: Bank account name
       billing_details_company_name: Назва компанії
       billing_details_company_number: Номер компанії
       billing_details_line_1: Рядок адреси 1
@@ -612,6 +622,7 @@ uk:
       three_sixty_learning_sso_secret: Секретний SSO
       revocation_notice_period_in_days: Період повідомлення про відкликання (у днях)
       subscription_grace_period_in_days: Льготний період підписки (у днях)
+      rise_up_partner_id: RiseUp partner
     invoice:
       purchase_order_number: Номер замовлення на придбання
       billable_kind:
@@ -657,6 +668,7 @@ uk:
       postal_code: Поштовий індекс
     argument:
       description: Опис
+      identifier: Identifier
       icon: Піктограма
     catalog:
       slug: URL-адреса
@@ -678,6 +690,7 @@ uk:
       customer: Клієнт
       kind: Тип запиту
       product: Продукт
+      product_id: Продукт
       kinds:
         cpf_request: Запит CPF
         generic_request: Загальний запит
@@ -694,6 +707,7 @@ uk:
       phone: Телефон
       phone_number: Телефон
       user: Клієнт
+      user_id: Client
       program: Програма
       learners_count: Скільки людей ви хочете навчити?
       themes_of_interest: Теми, що цікавлять
@@ -733,6 +747,7 @@ uk:
       order: Порядок
       yunoo_name: Назва в Yunoo
     frequently_asked_question:
+      identifier: Identifier
       yunoo_title: Питання
       content: Відповідь
     yunoo/path:
@@ -879,6 +894,7 @@ uk:
       name: Заголовок
       description: Опис
       image: "Зображення (рекомендовані розміри: 1185 x 396)"
+      display_image: Display Image
     learning_items_skill:
       skill: Назва
     subscription:
@@ -893,6 +909,8 @@ uk:
       start_date: Дата початку
     manager:
       email: Ел. адреса
+      first_name: Ім'я
+      last_name: Прізвище
       access_control_list: Дозволи
     product:
       general_informations: Загальна інформація
@@ -1015,11 +1033,19 @@ uk:
       first_name: Ім'я
       last_name: Прізвище
       headline: Заголовок
+      email: Ел. адреса
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Назва групи
       item: Елемент (Продукт/Організація...)
   helpers:
     label:
+      page:
+        meta_description: Meta description
+        og_description: OG description
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Назва вкладки
         embedded_url: Вбудоване посилання URL
@@ -1173,6 +1199,7 @@ uk:
         organization: Організація
         organization_owner: Власник облікового запису
       organization:
+        organization: Організація
         general_informations: Загальна інформація
         Configuration: Конфігурація
         lms_configuration: Конфігурація LMS
@@ -1248,6 +1275,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
+        global_config: Global configuration
         search: Пошук
         root_redirect_url: Кореневий URL-адреса перенаправлення
         options: Опції
@@ -1262,6 +1290,7 @@ uk:
         subscription_config: Конфігурація підписки
         admin_primary_color: Основний колір адміністратора
         google_map_api_key: Ключ API Карт Google
+        bank_account_name: Bank account name
         billing_details_company_name: Назва компанії
         billing_details_company_number: Номер компанії
         billing_details_line_1: Адреса рядка 1
@@ -1311,6 +1340,7 @@ uk:
         three_sixty_learning_sso_secret: Секретний SSO
         revocation_notice_period_in_days: Період повідомлення про відкликання (у днях)
         subscription_grace_period_in_days: Пільговий період підписки (у днях)
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Номер замовлення на придбання
         billable_kind:
@@ -1356,6 +1386,7 @@ uk:
         postal_code: Поштовий індекс
       argument:
         description: Опис
+        identifier: Identifier
         icon: Іконка
       catalog:
         slug: URL-адреса
@@ -1377,6 +1408,7 @@ uk:
         customer: Клієнт
         kind: Тип запиту
         product: Продукт
+        product_id: Продукт
         kinds:
           cpf_request: Запит CPF
           generic_request: Загальний запит
@@ -1393,6 +1425,7 @@ uk:
         phone: Телефон
         phone_number: Телефон
         user: Клієнт
+        user_id: Client
         program: Програма
         learners_count: Скільки людей ви хочете навчити?
         themes_of_interest: Теми, що цікавлять
@@ -1432,6 +1465,7 @@ uk:
         order: Порядок
         yunoo_name: Назва в Yunoo
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Питання
         content: Відповідь
       yunoo/path:
@@ -1578,6 +1612,7 @@ uk:
         name: Заголовок
         description: Опис
         image: 'Зображення (рекомендовані розміри: 1185 x 396)'
+        display_image: Display Image
       learning_items_skill:
         skill: Назва
       subscription:
@@ -1592,6 +1627,8 @@ uk:
         start_date: Дата початку
       manager:
         email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
         access_control_list: Дозволи
       product:
         general_informations: Загальна інформація
@@ -1714,11 +1751,19 @@ uk:
         first_name: Ім'я
         last_name: Прізвище
         headline: Заголовок
+        email: Ел. адреса
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Назва групи
         item: Елемент (Продукт/Організація...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta description
+        og_description: OG description
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Назва вкладки
         embedded_url: Вбудоване посилання URL
@@ -1872,6 +1917,7 @@ uk:
         organization: Організація
         organization_owner: Власник облікового запису
       organization:
+        organization: Організація
         general_informations: Загальна інформація
         Configuration: Конфігурація
         lms_configuration: Конфігурація LMS
@@ -1947,6 +1993,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
+        global_config: Global configuration
         search: Пошук
         root_redirect_url: Кореневий URL-адрес переспрямування
         options: Опції
@@ -1961,6 +2008,7 @@ uk:
         subscription_config: Конфігурація підписки
         admin_primary_color: Основний колір адміністратора
         google_map_api_key: Ключ API Карт Google
+        bank_account_name: Bank account name
         billing_details_company_name: Назва компанії
         billing_details_company_number: Номер компанії
         billing_details_line_1: Рядок адреси 1
@@ -2010,6 +2058,7 @@ uk:
         three_sixty_learning_sso_secret: Секретний SSO
         revocation_notice_period_in_days: Період повідомлення про відкликання (у днях)
         subscription_grace_period_in_days: Пільговий період підписки (у днях)
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Номер замовлення на придбання
         billable_kind:
@@ -2055,6 +2104,7 @@ uk:
         postal_code: Поштовий індекс
       argument:
         description: Опис
+        identifier: Identifier
         icon: Іконка
       catalog:
         slug: URL-адреса
@@ -2076,6 +2126,7 @@ uk:
         customer: Клієнт
         kind: Тип запиту
         product: Продукт
+        product_id: Продукт
         kinds:
           cpf_request: Запит CPF
           generic_request: Загальний запит
@@ -2092,6 +2143,7 @@ uk:
         phone: Телефон
         phone_number: Телефон
         user: Клієнт
+        user_id: Client
         program: Програма
         learners_count: Скільки людей ви хочете навчити?
         themes_of_interest: Теми, що цікавлять
@@ -2131,6 +2183,7 @@ uk:
         order: Порядок
         yunoo_name: Назва Yunoo
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Питання
         content: Відповідь
       yunoo/path:
@@ -2277,6 +2330,7 @@ uk:
         name: Заголовок
         description: Опис
         image: 'Зображення (Рекомендовані розміри: 1185 x 396)'
+        display_image: Display Image
       learning_items_skill:
         skill: Назва
       subscription:
@@ -2291,6 +2345,8 @@ uk:
         start_date: Дата початку
       manager:
         email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
         access_control_list: Дозволи
       product:
         general_informations: Загальна інформація
@@ -2413,6 +2469,9 @@ uk:
         first_name: Ім'я
         last_name: Прізвище
         headline: Заголовок
+        email: Ел. адреса
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Назва групи
         item: Елемент (Продукт/Організація...)
@@ -2742,6 +2801,11 @@ uk:
         many: Комерційних пропозицій
         other: Комерційні пропозиції
     attributes:
+      page:
+        meta_description: Meta description
+        og_description: OG description
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Назва вкладки
         embedded_url: Вбудоване посилання URL
@@ -2895,6 +2959,7 @@ uk:
         organization: Організація
         organization_owner: Власник облікового запису
       organization:
+        organization: Організація
         general_informations: Загальна інформація
         Configuration: Конфігурація
         lms_configuration: Конфігурація LMS
@@ -2970,6 +3035,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
+        global_config: Global configuration
         search: Пошук
         root_redirect_url: URL-адреса кореневого перенаправлення
         options: Опції
@@ -2984,6 +3050,7 @@ uk:
         subscription_config: Конфігурація передплати
         admin_primary_color: Основний колір адміністратора
         google_map_api_key: Ключ Google map api
+        bank_account_name: Bank account name
         billing_details_company_name: Назва компанії
         billing_details_company_number: Номер компанії
         billing_details_line_1: Адреса (рядок 1)
@@ -3033,6 +3100,7 @@ uk:
         three_sixty_learning_sso_secret: Секретний ID SSO
         revocation_notice_period_in_days: Період повідомлення про анулювання в днях
         subscription_grace_period_in_days: Пільговий період підписки в днях
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Номер замовлення на придбання
         billable_kind:
@@ -3078,6 +3146,7 @@ uk:
         postal_code: Поштовий індекс
       argument:
         description: Опис
+        identifier: Identifier
         icon: Іконка
       catalog:
         slug: URL-адреса
@@ -3099,6 +3168,7 @@ uk:
         customer: Клієнт
         kind: Тип запиту
         product: Продукт
+        product_id: Продукт
         kinds:
           cpf_request: Запит CPF
           generic_request: Загальний запит
@@ -3115,6 +3185,7 @@ uk:
         phone: Телефон
         phone_number: Телефон
         user: Клієнт
+        user_id: Client
         program: Програма
         learners_count: Скільки людей ви хочете навчити?
         themes_of_interest: Теми, що цікавлять
@@ -3154,6 +3225,7 @@ uk:
         order: Замовлення
         yunoo_name: Назва Yunoo
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Питання
         content: Відповідь
       yunoo/path:
@@ -3300,6 +3372,7 @@ uk:
         name: Заголовок
         description: Опис
         image: 'Зображення (Рекомендовані розміри: 1185 x 396)'
+        display_image: Display Image
       learning_items_skill:
         skill: Навичка
       subscription:
@@ -3314,6 +3387,8 @@ uk:
         start_date: Дата початку
       manager:
         email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
         access_control_list: Дозволи
       product:
         general_informations: Загальна інформація
@@ -3436,6 +3511,9 @@ uk:
         first_name: Ім'я
         last_name: Прізвище
         headline: Заголовок
+        email: Ел. адреса
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Назва групи
         item: Позиція (Тренінг/Організація...)
