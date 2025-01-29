@@ -1,6 +1,6 @@
 <% Product.fundings.each do |funding| %>
   <% if Product.where("publication_status ->> ? = ?", I18n.locale, 'true').where(funding: funding).present? %>
-   <div class="flex items-center">
+   <div class="flex items-center" data-admin-accordion-target="subitem">
       <%= f.check_box(
           :funding_ids, 
           { 
@@ -8,7 +8,7 @@
             class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", 
             checked: filter_checked?(funding.first, params[:funding_ids])
           }, funding.first, nil) %>
-      <label class="ml-3 text-sm xl:text-base text-gray-600"><%= funding.first.upcase %></label>
+      <label class="ml-2 text-sm text-gray-600" title="<%= funding.first.upcase %>"><%= funding.first.upcase %></label>
     </div>
   <% end %>
 <% end %>

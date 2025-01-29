@@ -1,7 +1,12 @@
 :root {
-  --btn-primary-background-color: #4437C8;
+  --btn-primary-background-color: #F26A5B;
+  --btn-primary-background-color-o-25: color-mix(in srgb, var(--btn-primary-background-color) 25%, transparent);
+  --btn-primary-background-color-lighten: color-mix(in srgb, var(--btn-primary-background-color), white 20%);
+  --btn-primary-background-color-darken: color-mix(in srgb, var(--btn-primary-background-color), black 20%);
   --btn-primary-text-color: #FFFFFF;
   --btn-secondary-background-color: #140027;
+  --btn-secondary-background-color-lighten: color-mix(in srgb, var(--btn-secondary-background-color), white 20%);
+  --btn-secondary-background-color-darken: color-mix(in srgb, var(--btn-secondary-background-color), black 20%);
   --btn-secondary-text-color: #FFFFFF;
   --callback-modal-background: #0575e6;
   --callback-modal-background: #FFFFFF;
@@ -10,7 +15,23 @@
   --gradient-from-color: #0575E6;
   --gradient-to-color: #021B79;
   --tag-background-color: #FFD029;
-  --tag-text-color: #140027
+  --tag-text-color: #140027;
+  /* rise up */
+  --border-radius: 0.5rem;
+  --border-color: #e7edf7;
+  --border-color-light-grey: #B2BBCB;
+  --background-color: #F7F9FC;
+  --background-color-light: #FCFDFE;
+  --background-color-dark: #c9d2e0;
+  --background-color-inputs: #F2F7FC;
+  --text-default: #32325d;
+  --text-grey: #8898AA;
+  --text-light-grey: #b2bbcb;
+  --danger-color: #DC3545;
+  --floating-menu-shadow: 0px 1px 7.4px 0px rgba(75, 75, 123, 0.1);
+  --focus-border-color: #b1d5ff;
+  --focus-border-color-dark: #0078FF;
+  --box-shadow-focus: 0 0 0 2.5px var(--focus-border-color) !important;
 }
 
 * {
@@ -35,6 +56,14 @@
 
 .bg-primary {
   background: var(--btn-primary-background-color);
+}
+
+.bg-primary-lighten {
+  background: var(--btn-primary-background-color-lighten);
+}
+
+.bg-primary-darken {
+  background: var(--btn-primary-background-color-darken);
 }
 
 .hover\:bg-primary:hover {
@@ -116,6 +145,9 @@
   background: var(--btn-primary-background-color) !important;
   color: var(--btn-primary-text-color) !important;
 }
+.active-tag:hover {
+  background: var(--btn-primary-background-color-darken) !important;
+}
 
 .btn-secondary {
   background: var(--btn-secondary-background-color);
@@ -140,4 +172,13 @@
 .accent-tag {
   color: var(--tag-text-color);
   background: var(--tag-background-color);
+}
+
+.shadow-primary-color {
+  box-shadow: 0px 0px 0px var(--btn-primary-background-color-o-25);
+  transition: box-shadow 0.5s ease;
+}
+
+.shadow-primary-color:hover {
+  box-shadow: 0px 0px 20px var(--btn-primary-background-color-o-25);
 }

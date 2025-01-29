@@ -8,20 +8,24 @@
     url_proc: -> (locale) { products_url(locale: locale) }
   )
 %>
-<div class="lg:grid lg:grid-cols-10 min-h-screen">
-  <% if should_render_filters_on_homepage? %>
-    <aside class='lg:col-span-2 hidden lg:block shadow-md'>
-      <h2 class="sr-only">Filters</h2>
-      <%= render 'filters', url: products_path %>
-    </aside>
-  <% end %>
-  <div class="<%= should_render_filters_on_homepage? ? 'lg:col-span-8' : 'lg:col-span-10' %> relative">
+<div class="lg:grid lg:grid-cols-12 min-h-screen">
+  <div class="lg:col-span-12 relative">
     <%= render 'hero' %>
-
-    <div id="products" class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
-      <% cache([current_tenant.id, products, I18n.locale, current_currency ]) do %>
-        <%= render ProductComponent.with_collection(products) %>
+    <div class="lg:flex gap-6 px-8 py-6 items-start">
+      <% if should_render_filters_on_homepage? %>
+        <aside class='min-w-[290px] hidden lg:block'>
+          <div class="border border-inputs-border-default bg-white rounded-lg overflow-hidden">
+            <div class="sr-only">Filters</div>
+            <h2 class="sr-only">Filters</h2>
+            <%= render 'filters', url: products_path %>
+          </div>
+        </aside>
       <% end %>
+      <div class= "gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 xl:max-w-7xl xl:mx-auto">
+        <% cache([current_tenant.id, products, I18n.locale, current_currency ]) do %>
+          <%= render ProductComponent.with_collection(products) %>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>

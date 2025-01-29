@@ -1,7 +1,7 @@
 <% if maglev_layout? %>
   <%= render_maglev_section :navbar %>
 <% else %>
-  <div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
+  <div id="header" class="px-4 md:px-10 flex items-center justify-between w-full py-4 border-b border-gray-200 bg-white">
     <div class="flex items-center">
       <%= link_to current_tenant.root_redirect_url || root_path do %>
         <div id='logo-header'>
@@ -9,9 +9,9 @@
           <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>
         </div>
       <% end %>
-      <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.enable_contact_page %>
       <%= link_to  I18n.t('menu.categories'), categories_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if categories.present? %>
       <%= link_to  I18n.t('menu.authors'), authors_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.activate_authors_module %>
+      <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.enable_contact_page %>
     </div>
     <% if current_tenant.global_config.enable_search %>
       <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>

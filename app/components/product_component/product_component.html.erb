@@ -7,11 +7,11 @@
         datalayer_params_value: datalayer_params,
         datalayer_target_url_value: product_path(I18n.locale, product)
       },
-      class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
+      class: 'h-full flex flex-col hover:border-riseup-inputs-border-darker border border-riseup-inputs-border-default rounded-lg w-full bg-white overflow-hidden z-30 relative small-card transition'
     ) do %>
     <% if product.display_image %>
       <div class="relative">
-        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
+        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 grid h-[216px]">
           <picture>
             <% if product.image_cover_5x2.attached? %>
               <source media="(min-width: 250px)" data-srcset="<%= cl_image_path(product.image_cover_5x2.key) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">
@@ -31,29 +31,28 @@
         <% end %>
       </div>
     <% end %>
-      <!--Skills-->
-      <div class="flex justify-between px-6 pt-2">
-        <div class='flex'>
-          <% product.skills.first(2).each_with_index do |skill, index| %>
-              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
-          <% end %>
-        </div>
-        <%= render 'components/duration', product: product if product.duration? %>
-      </div>
-      <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
+      <div class='px-4 pt-4 flex flex-col h-full'>
         <!--TITLE-->
         <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
           <%= product.yunoo_title&.truncate(69) %>
         </h2>
 
         <!-- description -->
-        <div class="text-base sm:text-sm xl:text-base">
+        <div class="text-sm mt-2">
           <%= product.short_description&.truncate(100) %>
         </div>
       </div>
-
+      <!--Skills-->
+      <div class="flex gap-4 px-4 pt-2">
+        <div class='flex'>
+          <% product.skills.first(2).each_with_index do |skill, index| %>
+              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 active-tag text-xs font-semibold whitespace-no-wrap transition rounded-lg', index: index } %>
+          <% end %>
+        </div>
+        <%= render 'components/duration', product: product if product.duration? %>
+      </div>
       <!-- author and CTA -->
-      <div class="mt-auto flex justify-between items-center px-6 py-4">
+      <div class="mt-auto flex justify-between items-center px-4 py-4">
         <%= render 'components/author', author: product.author if product.author %>
         <% if product.acquisition_mode && product.show_price_details &&!product.acquisition_mode_no_payment? %>
           <div class= "btn btn-primary p-2 ml-auto">
