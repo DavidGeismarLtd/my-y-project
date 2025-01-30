@@ -558,6 +558,9 @@ ar:
       font_href: رابط خطأ مطبعي
     global_config:
       global_config: التكوين العام
+      rise_up_base_url: عنوان URL أساسي لـ Rise Up
+      iban: IBAN
+      bic: BIC
       search: بحث
       root_redirect_url: عنوان URL لإعادة التوجيه
       options: "خيارات"
@@ -1276,6 +1279,9 @@ ar:
         font_href: رابط الطباعة
       global_config:
         global_config: التكوين العام
+        rise_up_base_url: عنوان URL أساسي لـ %{Rise Up}
+        iban: IBAN
+        bic: رمز تعريف البنك
         search: بحث
         root_redirect_url: عنوان URL للصفحة الرئيسية لإعادة التوجيه
         options: خيارات
@@ -1994,6 +2000,9 @@ ar:
         font_href: رابط الطباعة
       global_config:
         global_config: التكوين العام
+        rise_up_base_url: عنوان URL أساسي لـ Rise Up
+        iban: IBAN
+        bic: BIC
         search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
@@ -3152,6 +3161,9 @@ ar:
         font_href: رابط Typo
       global_config:
         global_config: التكوين العام
+        rise_up_base_url: عنوان URL أساسي لـ %{Rise Up}
+        iban: IBAN
+        bic: رمز تعريف البنك
         search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات

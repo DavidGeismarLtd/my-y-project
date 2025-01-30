@@ -558,6 +558,9 @@ es:
       font_href: Enlace tipográfico
     global_config:
       global_config: Configuración global
+      rise_up_base_url: URL base de Rise Up
+      iban: IBAN
+      bic: BIC
       search: Buscar
       root_redirect_url: URL de redirección raíz
       options: "Opciones"
@@ -1276,6 +1279,9 @@ es:
         font_href: Enlace tipográfico
       global_config:
         global_config: Configuración global
+        rise_up_base_url: URL base de Rise Up
+        iban: IBAN
+        bic: BIC
         search: Buscar
         root_redirect_url: URL raíz de redirección
         options: Opciones
@@ -1994,6 +2000,9 @@ es:
         font_href: Enlace tipográfico
       global_config:
         global_config: Configuración global
+        rise_up_base_url: URL base de Rise Up
+        iban: IBAN
+        bic: BIC
         search: Buscar
         root_redirect_url: URL raíz de redirección
         options: Opciones
@@ -2928,6 +2937,9 @@ es:
         font_href: Enlace tipográfico
       global_config:
         global_config: Configuración global
+        rise_up_base_url: URL base de Rise Up
+        iban: IBAN
+        bic: BIC
         search: Buscar
         root_redirect_url: URL raíz de redirección
         options: Opciones
@@ -3930,7 +3942,7 @@ es:
       short:
         day: d.
         week: mi.
-        month: lu.
+        month: m.
         year: a.
     maintenances:
       show:

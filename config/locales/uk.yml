@@ -558,6 +558,9 @@ uk:
       font_href: Посилання на шрифт
     global_config:
       global_config: Глобальна конфігурація
+      rise_up_base_url: Базове URL-адреса Rise Up
+      iban: IBAN
+      bic: BIC
       search: Пошук
       root_redirect_url: URL-адреса перенаправлення кореневого каталогу
       options: "Опції"
@@ -1276,6 +1279,9 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
+        rise_up_base_url: Базова URL-адреса Rise Up
+        iban: IBAN
+        bic: Код банку
         search: Пошук
         root_redirect_url: Кореневий URL-адреса перенаправлення
         options: Опції
@@ -1994,6 +2000,9 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
+        rise_up_base_url: Базове URL-адреса Rise Up
+        iban: IBAN
+        bic: BIC
         search: Пошук
         root_redirect_url: Кореневий URL-адрес переспрямування
         options: Опції
@@ -3040,6 +3049,9 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
+        rise_up_base_url: Базова URL-адреса Rise Up
+        iban: IBAN
+        bic: Код банку
         search: Пошук
         root_redirect_url: URL-адреса кореневого перенаправлення
         options: Опції

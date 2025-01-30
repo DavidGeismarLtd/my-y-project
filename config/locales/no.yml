@@ -558,6 +558,9 @@
       font_href: Typo link
     global_config:
       global_config: Global konfigurasjon
+      rise_up_base_url: Gjør opp grunn-url
+      iban: IBAN
+      bic: BIC
       search: Søk
       root_redirect_url: URL racine de omdirigering
       options: "Alternativer"
@@ -1276,6 +1279,9 @@
         font_href: Typo link
       global_config:
         global_config: Global konfigurasjon
+        rise_up_base_url: Gjør opp grunn-url
+        iban: IBAN
+        bic: BIC
         search: Søk
         root_redirect_url: URL racine de omdirigering
         options: Alternativer
@@ -1994,6 +2000,9 @@
         font_href: Typo link
       global_config:
         global_config: Global konfigurasjon
+        rise_up_base_url: Gjør opp grunn-url
+        iban: IBAN
+        bic: BIC
         search: Søk
         root_redirect_url: URL racine de omdirigering
         options: Alternativer
@@ -2928,6 +2937,9 @@
         font_href: Typo link
       global_config:
         global_config: Global konfigurasjon
+        rise_up_base_url: Gjør opp grunn-url
+        iban: IBAN
+        bic: BIC
         search: Søk
         root_redirect_url: URL racine de omdirigering
         options: Alternativer

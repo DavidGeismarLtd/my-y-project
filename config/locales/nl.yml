@@ -558,6 +558,9 @@ nl:
       font_href: Typo link
     global_config:
       global_config: Globale configuratie
+      rise_up_base_url: Rise Up basis-URL
+      iban: IBAN
+      bic: BIC
       search: Zoeken
       root_redirect_url: Basis URL voor doorverwijzing
       options: "Optie's"
@@ -1276,6 +1279,9 @@ nl:
         font_href: Typolink
       global_config:
         global_config: Globale configuratie
+        rise_up_base_url: Rise Up basis-URL
+        iban: IBAN
+        bic: BIC
         search: Zoeken
         root_redirect_url: Root-redirect URL
         options: Optie's
@@ -1994,6 +2000,9 @@ nl:
         font_href: Typo link
       global_config:
         global_config: Globale configuratie
+        rise_up_base_url: Rise Up basis-URL
+        iban: IBAN
+        bic: BIC
         search: Zoeken
         root_redirect_url: Redirect-URL-root
         options: Optie's
@@ -2928,6 +2937,9 @@ nl:
         font_href: Typolink
       global_config:
         global_config: Globale configuratie
+        rise_up_base_url: Rise Up basis-URL
+        iban: IBAN
+        bic: BIC
         search: Zoeken
         root_redirect_url: Hoofd-URL voor omleiding
         options: Optie's

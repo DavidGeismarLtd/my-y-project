@@ -558,6 +558,9 @@ cs:
       font_href: Typo odkaz
     global_config:
       global_config: Globální konfigurace
+      rise_up_base_url: Základní URL adresa Rise Up
+      iban: IBAN
+      bic: BIC
       search: Hledat
       root_redirect_url: URL pro přesměrování rootu
       options: "Možnosti"
@@ -1276,6 +1279,9 @@ cs:
         font_href: Typo odkaz
       global_config:
         global_config: Globální konfigurace
+        rise_up_base_url: Základní adresa URL pro Rise Up
+        iban: IBAN
+        bic: BIC
         search: Hledat
         root_redirect_url: URL pro přesměrování
         options: Možnosti
@@ -1994,6 +2000,9 @@ cs:
         font_href: Typo odkaz
       global_config:
         global_config: Globální konfigurace
+        rise_up_base_url: Základní URL adresa Rise Up
+        iban: IBAN
+        bic: BIC
         search: Hledat
         root_redirect_url: URL pro přesměrování kořenového adresáře
         options: Možnosti
@@ -3040,6 +3049,9 @@ cs:
         font_href: Typografický odkaz
       global_config:
         global_config: Globální konfigurace
+        rise_up_base_url: Základní adresa URL pro Rise Up
+        iban: IBAN
+        bic: BIC
         search: Hledat
         root_redirect_url: URL kořenového adresáře pro přesměrování
         options: Možnosti

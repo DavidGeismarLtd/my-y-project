@@ -558,6 +558,9 @@ ja:
       font_href: タイポリンク
     global_config:
       global_config: グローバル構成
+      rise_up_base_url: Rise Up ベース URL
+      iban: IBAN
+      bic: BIC
       search: 検索
       root_redirect_url: リダイレクトのルートURL
       options: "オプション"
@@ -1276,6 +1279,9 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: グローバル構成
+        rise_up_base_url: Rise Up ベース URL
+        iban: IBAN
+        bic: BIC
         search: 検索
         root_redirect_url: ルートリダイレクトURL
         options: オプション
@@ -1994,6 +2000,9 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: 全体設定
+        rise_up_base_url: Rise Up ベース URL
+        iban: IBAN
+        bic: BIC
         search: 検索
         root_redirect_url: リダイレクトのルートURL
         options: オプション
@@ -2872,6 +2881,9 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: 全体設定
+        rise_up_base_url: Rise Up ベース URL
+        iban: IBAN
+        bic: BIC
         search: 検索
         root_redirect_url: リダイレクトのルートURL
         options: オプション

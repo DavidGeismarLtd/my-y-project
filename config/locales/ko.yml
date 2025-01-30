@@ -558,6 +558,9 @@ ko:
       font_href: 타이포 링크
     global_config:
       global_config: 전역 구성
+      rise_up_base_url: Rise Up 기본 URL
+      iban: IBAN
+      bic: BIC
       search: 검색
       root_redirect_url: 리디렉션 루트 URL
       options: "옵션"
@@ -1276,6 +1279,9 @@ ko:
         font_href: 오타 링크
       global_config:
         global_config: 전역 구성
+        rise_up_base_url: Rise Up 기본 URL
+        iban: IBAN
+        bic: 은행 식별 코드(BIC)
         search: 검색
         root_redirect_url: 리디렉션 루트 URL
         options: 옵션
@@ -1994,6 +2000,9 @@ ko:
         font_href: 오타 링크
       global_config:
         global_config: 글로벌 구성
+        rise_up_base_url: Rise Up 기본 URL
+        iban: IBAN
+        bic: BIC
         search: 검색
         root_redirect_url: 리디렉션 루트 URL
         options: 옵션
@@ -2872,6 +2881,9 @@ ko:
         font_href: 오타 링크
       global_config:
         global_config: 글로벌 구성
+        rise_up_base_url: Rise Up 기본 URL
+        iban: IBAN
+        bic: 은행 식별 코드(BIC)
         search: 검색
         root_redirect_url: 리디렉션 루트 URL
         options: 옵션
