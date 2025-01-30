@@ -97,6 +97,10 @@
   color: var(--btn-primary-background-color);
 }
 
+.hover\:bg-primary-as-border:hover {
+  border-color: var(--btn-primary-background-color);
+}
+
 .border-bg-primary {
   border-color: var(--btn-primary-background-color);
 }
@@ -181,4 +185,23 @@
 
 .shadow-primary-color:hover {
   box-shadow: 0px 0px 20px var(--btn-primary-background-color-o-25);
+}
+
+.inset-bottom {
+  box-shadow: inset 0px -4px 0px transparent;
+}
+
+.hover\:inset-bottom-primary:hover {
+  box-shadow: inset 0px -4px 0px var(--btn-primary-background-color);
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 1rem;
+}
+
+.input-icon path {
+  @apply text-riseup-inputs-border-darker;
 }

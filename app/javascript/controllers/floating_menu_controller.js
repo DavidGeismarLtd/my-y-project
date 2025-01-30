@@ -20,6 +20,7 @@ export default class extends Controller {
     
     if (menu) {
       menu.classList.toggle('closed')
+      event.currentTarget.classList.toggle('open')
     }
   }
 
@@ -30,6 +31,7 @@ export default class extends Controller {
           !event.target.hasAttribute('data-floating-menu-trigger') &&
           event.target.closest('[data-floating-menu-trigger]')?.getAttribute('data-floating-menu-trigger') !== menu.getAttribute('data-floating-menu')) {
         menu.classList.add('closed')
+        menu.closest('[data-floating-menu-trigger]').classList.remove('open')
       }
     })
   }

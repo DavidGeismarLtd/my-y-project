@@ -1,10 +1,17 @@
 <div class="relative w-full">
-  <%= svg_icon(name: 'magnifying_glass', classes: "pointer-events-none absolute top-2 right-1 h-6 w-6 fill-slate-400")%>
-  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), method: :get do %>
+  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), method: :get do |f| %>
+  <div class="flex items-center">
     <%= text_field_tag :query,
       params[:query],
-      class: "block w-full appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6",
+      type: "search",
+      class: "mr-2 block w-full max-w-[20.625rem] appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6",
       placeholder: I18n.t('views.products.search_bar.placeholder')
     %>
+    <%= svg_icon(name: 'magnifying_glass', classes: "input-icon pointer-events-none absolute top-2 right-1 h-4 w-4")%>
+    <div class="btn btn-primary btn-icon btn-submit">
+      <%= f.submit "", class: "submit" %>
+      <%= svg_icon(name: 'magnifying_glass', classes: "h-4 w-4") %>
+    </div>
+  </div>
   <% end %>
 </div>

@@ -6,7 +6,10 @@ module AccountDropdownHelper
         items << { name: I18n.t('menu.profile'), path: main_app.profile_path,
                    method: :get }
       end
-      items << { name: I18n.t('menu.logout'), path: main_app.destroy_user_session_path, method: :delete, turbo: false }
+      if current_user&.admin?
+        items << { name: I18n.t('menu.admin_space'), path: admin_root_path, icon: 'fa-fw fa-solid fa-user-gear' }
+      end
+      items << { name: I18n.t('menu.logout'), path: main_app.destroy_user_session_path, method: :delete, icon: 'fa-fw fa fa-sign-out' }
     elsif @catalog.signup_enabled?
       items << { name: I18n.t('menu.login'), path: main_app.new_user_session_path }
       items << { name: I18n.t('menu.sign_up'), path: sign_up_path }

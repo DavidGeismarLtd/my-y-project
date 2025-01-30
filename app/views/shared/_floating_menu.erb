@@ -1,0 +1,15 @@
+<% classes = "" if classes.nil? %>
+<div class="floating-menu closed <%= classes %>" data-floating-menu="<%= menu_name %>" data-floating-menu-target="menu">
+    <ul>
+        <% items.each do |item| %>
+            <li>
+                <%= link_to item[:path], class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:text-color-primary hover:bg-primary", data: { turbo: false,  }, method: item[:method].present? && item[:method] != :get ? item[:method] : nil do %>
+                    <% if item[:icon].present? %>
+                        <i class="mr-2 <%= item[:icon] %>"></i>
+                    <% end %>
+                    <span class="navigation__link__title"><%= item[:name] %></span>
+                <% end %>
+            </li>
+        <% end %>
+    </ul>
+</div>
