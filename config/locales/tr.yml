@@ -558,6 +558,9 @@ tr:
       font_href: Yazı tipi bağlantısı
     global_config:
       global_config: Genel yapılandırma
+      rise_up_base_url: Rise Up temel URL'si
+      iban: IBAN
+      bic: BIC
       search: Arama
       root_redirect_url: Yönlendirme kök URL'si
       options: "Seçenekler"
@@ -1276,6 +1279,9 @@ tr:
         font_href: Yazı tipi bağlantısı
       global_config:
         global_config: Genel yapılandırma
+        rise_up_base_url: Rise Up temel URL’si
+        iban: IBAN
+        bic: Banka Tanımlama Kodu
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -1994,6 +2000,9 @@ tr:
         font_href: Yazım hatası bağlantısı
       global_config:
         global_config: Genel yapılandırma
+        rise_up_base_url: Rise Up Temel URL'si
+        iban: IBAN
+        bic: BIC
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -2928,6 +2937,9 @@ tr:
         font_href: Yazı tipi bağlantısı
       global_config:
         global_config: Genel yapılandırma
+        rise_up_base_url: Rise Up temel URL’si
+        iban: IBAN
+        bic: Banka Tanımlama Kodu
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler

@@ -558,6 +558,9 @@ bg:
       font_href: Връзка към шрифта
     global_config:
       global_config: Глобална конфигурация
+      rise_up_base_url: Базов URL адрес на Rise Up
+      iban: IBAN
+      bic: BIC
       search: Търсене
       root_redirect_url: URL адрес за пренасочване
       options: "Опции"
@@ -1276,6 +1279,9 @@ bg:
         font_href: Връзка към Typo
       global_config:
         global_config: Глобална конфигурация
+        rise_up_base_url: Базов URL адрес на Rise Up
+        iban: IBAN
+        bic: BIC код
         search: Търсене
         root_redirect_url: URL адрес за пренасочване на основната страница
         options: Опции
@@ -1994,6 +2000,9 @@ bg:
         font_href: Връзка към Typo
       global_config:
         global_config: Глобална конфигурация
+        rise_up_base_url: Базов URL адрес на Rise Up
+        iban: IBAN
+        bic: BIC
         search: Търсене
         root_redirect_url: URL адрес за пренасочване на root
         options: Опции
@@ -2928,6 +2937,9 @@ bg:
         font_href: Връзка към Typo
       global_config:
         global_config: Глобална конфигурация
+        rise_up_base_url: Базов URL адрес на Rise Up
+        iban: IBAN код
+        bic: BIC код
         search: Търсене
         root_redirect_url: URL racine de redirection
         options: Опции

@@ -558,6 +558,9 @@ zh-CN:
       font_href: 排版链接
     global_config:
       global_config: 全局配置
+      rise_up_base_url: Rise Up 基础 URL
+      iban: IBAN
+      bic: BIC
       search: 搜索
       root_redirect_url: 重定向根URL
       options: "选项"
@@ -1276,6 +1279,9 @@ zh-CN:
         font_href: 排版链接
       global_config:
         global_config: 全局配置
+        rise_up_base_url: Rise Up 基础网址
+        iban: IBAN
+        bic: BIC
         search: 搜索
         root_redirect_url: 重定向根 URL
         options: 选项
@@ -1994,6 +2000,9 @@ zh-CN:
         font_href: 排版链接
       global_config:
         global_config: 全局配置
+        rise_up_base_url: Rise Up 基础 URL
+        iban: IBAN
+        bic: BIC
         search: 搜索
         root_redirect_url: 重定向根 URL
         options: 选项
@@ -2872,6 +2881,9 @@ zh-CN:
         font_href: 链接排版
       global_config:
         global_config: 全球配置
+        rise_up_base_url: Rise Up 基础网址
+        iban: IBAN
+        bic: BIC
         search: 搜索
         root_redirect_url: 根重定向URL
         options: 选项

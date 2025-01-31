@@ -558,6 +558,9 @@ th:
       font_href: ลิงก์ Typo
     global_config:
       global_config: การกำหนดค่าส่วนกลาง
+      rise_up_base_url: Rise Up URL พื้นฐาน
+      iban: เลขที่บัญชี IBAN
+      bic: รหัส BIC
       search: ค้นหา
       root_redirect_url: URL การเปลี่ยนเส้นทางรูท
       options: "ตัวเลือก"
@@ -1276,6 +1279,9 @@ th:
         font_href: ลิงก์ Typo
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: ค้นหา
         root_redirect_url: URL หลักสำหรับการเปลี่ยนเส้นทาง
         options: ตัวเลือก
@@ -1994,6 +2000,9 @@ th:
         font_href: ลิงก์ Typo
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
+        rise_up_base_url: Rise Up URL พื้นฐาน
+        iban: IBAN
+        bic: BIC
         search: ค้นหา
         root_redirect_url: URL รูทสำหรับการเปลี่ยนเส้นทาง
         options: ตัวเลือก
@@ -2872,6 +2881,9 @@ th:
         font_href: ลิงก์ Typo
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: ค้นหา
         root_redirect_url: URL เป้าหมายสำหรับการเปลี่ยนเส้นทาง
         options: ตัวเลือก

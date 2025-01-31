@@ -558,6 +558,9 @@ it:
       font_href: Collegamento di errore di battitura
     global_config:
       global_config: Configurazione globale
+      rise_up_base_url: URL base di Rise Up
+      iban: IBAN
+      bic: BIC
       search: Ricerca
       root_redirect_url: URL di reindirizzamento radice
       options: "Opzioni"
@@ -1276,6 +1279,9 @@ it:
         font_href: Collegamento di errore di battitura
       global_config:
         global_config: Configurazione globale
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: Ricerca
         root_redirect_url: URL di reindirizzamento radice
         options: Opzioni
@@ -1994,6 +2000,9 @@ it:
         font_href: Collegamento di errore di battitura
       global_config:
         global_config: Configurazione globale
+        rise_up_base_url: URL base di Rise Up
+        iban: IBAN
+        bic: BIC
         search: Ricerca
         root_redirect_url: URL di reindirizzamento radice
         options: Opzioni
@@ -2928,6 +2937,9 @@ it:
         font_href: Collegamento di errore di battitura
       global_config:
         global_config: Configurazione globale
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: Ricerca
         root_redirect_url: URL radice di reindirizzamento
         options: Opzioni
@@ -3930,7 +3942,7 @@ it:
       short:
         day: gio.
         week: mer.
-        month: lun.
+        month: me.
         year: a.
     maintenances:
       show:

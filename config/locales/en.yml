@@ -562,6 +562,9 @@ en:
       font_href: Typo link
     global_config:
       global_config: Global configuration
+      rise_up_base_url: Rise Up base url
+      iban: IBAN
+      bic: BIC
       search: Search
       root_redirect_url: URL racine de redirection
       options: "Options"

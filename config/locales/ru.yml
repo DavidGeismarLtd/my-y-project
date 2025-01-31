@@ -558,6 +558,9 @@ ru:
       font_href: Ссылка на шрифт
     global_config:
       global_config: Глобальная конфигурация
+      rise_up_base_url: Базовый URL-адрес «Rise Up»
+      iban: IBAN
+      bic: БИК
       search: Поиск
       root_redirect_url: URL для перенаправления
       options: "Опции"
@@ -1276,6 +1279,9 @@ ru:
         font_href: Ссылка шрифта
       global_config:
         global_config: Глобальная конфигурация
+        rise_up_base_url: Базовый URL-адрес Rise Up
+        iban: IBAN
+        bic: БИК
         search: Поиск
         root_redirect_url: URL-адрес корневого перенаправления
         options: Опции
@@ -1994,6 +2000,9 @@ ru:
         font_href: Ссылка на шрифт
       global_config:
         global_config: Глобальная конфигурация
+        rise_up_base_url: Базовый URL-адрес «Rise Up»
+        iban: IBAN
+        bic: БИК
         search: Поиск
         root_redirect_url: Корневой URL-адрес перенаправления
         options: Опции
@@ -3040,6 +3049,9 @@ ru:
         font_href: Типографическая ссылка
       global_config:
         global_config: Глобальная конфигурация
+        rise_up_base_url: Базовый URL-адрес Rise Up
+        iban: IBAN
+        bic: БИК
         search: Поиск
         root_redirect_url: URL корневого перенаправления
         options: Опции
