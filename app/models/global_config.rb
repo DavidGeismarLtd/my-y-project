@@ -34,7 +34,6 @@
 #  email_recipient                             :string
 #  enable_contact_page                         :boolean          default(TRUE), not null
 #  enable_search                               :boolean          default(FALSE), not null
-#  enable_sign_ups                             :boolean          default(TRUE), not null
 #  google_map_api_key_ciphertext               :text
 #  iban                                        :string
 #  live_paystack_private_key_ciphertext        :text

@@ -58,9 +58,13 @@ class Author < ApplicationRecord
   #   message: I18n.t('activerecord.errors.models.file_size_to_big')
   # }
   # scopes #
-  scope :published_products_in, lambda { |locale|
-                                  joins(:products).where('products.publication_status ->> ? = ?', locale, 'true')
-                                }
+  scope :published_products_in_catalog, lambda { |catalog, locale = I18n.locale|
+    joins(products: :catalogs_products)
+      .where('products.publication_status ->> ? = ?', locale, 'true')
+      .where(catalogs_products: { catalog_id: catalog.id })
+      .distinct
+  }
+
   # slug
   friendly_id :full_name, use: :scoped, scope: :account_id
 

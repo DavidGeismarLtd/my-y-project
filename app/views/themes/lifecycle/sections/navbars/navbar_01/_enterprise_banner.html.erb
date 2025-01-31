@@ -1,4 +1,4 @@
-<% if !current_user && (maglev_page.path == 'index' || %w(products).include?(controller_name)) && enterprise_features_available && current_tenant.enable_sign_ups %>
+<% if !current_user && (maglev_page.path == 'index' || %w(products).include?(controller_name)) && enterprise_features_available && @catalog.signup_enabled %>
   <div class="banner bg-primary text-color-primary text-center py-5">
     <%= I18n.t('banner.training_teams') %> <%= link_to I18n.t('banner.organization_account'), main_app.new_organization_path, class: 'underline' %>
   </div>

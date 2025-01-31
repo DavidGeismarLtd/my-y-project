@@ -226,7 +226,6 @@ en:
         active_fundings_filter: "Allows filtering courses by funding."
         show_filters_on_homepage: "Allows displaying filters on the homepage."
         enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
         google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
@@ -686,6 +685,8 @@ en:
       products: Products
       is_default: Default
       catalogs_products: Products
+      allow_user_signup: Allow user sign-up
+      allow_user_signin: Allow user sign-up
     catalogs_product:
       catalog: Catalog
       product: Product

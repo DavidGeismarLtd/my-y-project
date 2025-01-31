@@ -1,0 +1,21 @@
+<% title 'Admin Connexion' %>
+<div class="mx-auto w-full lg:w-500 p-8">
+  <div class='text-bold text-2xl py-4 border-black border-b-2 text-center'>
+    <%= I18n.t("views.devise.sessions.new.title", account_name: current_tenant&.name) %>
+  </div>
+
+  <div class="mt-8">
+    <%= form_for(resource, as: resource_name, url: create_admin_session_path, method: :post) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field font-bold w-full rounded-lg mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.email'), required: true %>
+
+      <%= f.password_field :password, autocomplete: "current-password", class: "field font-bold w-full rounded-lg mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.password'), required: true %>
+
+      <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block mb-8 w-full", data: { turbo: false } %>
+    <% end %>
+  </div>
+
+  <%= render "devise/shared/links" %>
+</div>
+  

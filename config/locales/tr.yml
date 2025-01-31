@@ -234,7 +234,7 @@ tr:
     fields:
       active_storage:
         upload_a_file: Dosya yükle
-        actual_file: Gerçek dosya
+        actual_file: Actual file
     stats:
       customer_count: Oluşturulan hesap sayısı
       total_turnover: Toplam gelir

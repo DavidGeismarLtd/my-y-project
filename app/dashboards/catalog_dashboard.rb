@@ -22,6 +22,8 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),
+    allow_user_signin: Field::Boolean,
+    allow_user_signup: Field::Boolean,
     catalogs_products: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),
@@ -49,6 +51,8 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     title
     subtitle
+    allow_user_signin
+    allow_user_signup
     catalogs_products
   ].freeze
 
@@ -60,6 +64,8 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     title
     subtitle
+    allow_user_signin
+    allow_user_signup
     products
   ].freeze
 

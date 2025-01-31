@@ -67,7 +67,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
 
     context 'when user is not present and sign ups are enabled' do
       let(:current_user) { nil }
-      let(:current_tenant) { double('Tenant', enable_sign_ups: true) }
+      let(:current_tenant) { double('Tenant') }
 
       before do
         allow(helper).to receive(:current_user).and_return(current_user)
@@ -84,7 +84,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
 
     context 'when user is not present and sign ups are disabled' do
       let(:current_user) { nil }
-      let(:current_tenant) { double('Tenant', enable_sign_ups: false) }
+      let(:current_tenant) { double('Tenant') }
 
       before do
         allow(helper).to receive(:current_user).and_return(current_user)

@@ -234,7 +234,7 @@ ko:
     fields:
       active_storage:
         upload_a_file: 파일 업로드
-        actual_file: 실제 파일
+        actual_file: Actual file
     stats:
       customer_count: 생성된 사용자 계정
       total_turnover: 총 수익

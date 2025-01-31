@@ -39,7 +39,9 @@ module Api
       end
 
       def show
-        @account = Account.find(params[:id])
+        ActsAsTenant.without_tenant do
+          @account = Account.find(params[:id])
+        end
       end
 
       def create_demo_account

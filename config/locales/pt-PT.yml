@@ -234,7 +234,7 @@ pt:
     fields:
       active_storage:
         upload_a_file: Enviar um arquivo
-        actual_file: Ficheiro real
+        actual_file: Arquivo real
     stats:
       customer_count: Número de contas criadas
       total_turnover: Receita total

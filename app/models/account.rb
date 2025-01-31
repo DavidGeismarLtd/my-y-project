@@ -10,7 +10,7 @@
 #  catalog_mode                                             :string           default("single")
 #  default_catalog_entity                                   :string           default("product"), not null
 #  demo_status                                              :boolean          default(FALSE), not null
-#  domain                                                   :string           default("lvh.me")
+#  domain                                                   :string           default("yunoo.io")
 #  email                                                    :string
 #  end_free_trial_date                                      :date
 #  human_name                                               :string
@@ -20,7 +20,6 @@
 #  lms_type                                                 :string
 #  moodle_competencies_activated                            :boolean          default(TRUE)
 #  name                                                     :string
-#  payment_mode                                             :string           default("test")
 #  payment_processor                                        :string           default("stripe")
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)
 #  rise_up_session_mode                                     :string           default("session"), not null
@@ -37,6 +36,7 @@
 #  stripe_checkout_phone_number_collection                  :boolean          default(FALSE)
 #  stripe_checkout_ui_mode                                  :string           default("hosted_page")
 #  stripe_payment_data                                      :jsonb
+#  stripe_payment_mode                                      :string           default("test")
 #  subdomain                                                :string
 #  subscription_active                                      :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                       :boolean          default(FALSE), not null
@@ -206,7 +206,7 @@ class Account < ApplicationRecord
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
            :email_recipient, :support_phone_number, :support_email, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
-           :canvas_instructure_base_url, :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module, :enable_sign_ups, :show_enterprise_banner,
+           :canvas_instructure_base_url, :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module, :show_enterprise_banner,
            :active_google_login, :active_facebook_login, :google_map_api_key, :bank_details,
            :timezone, :human_timezone, :bic, :iban, :bank_account_name, :canvas_api_access_token, :root_redirect_url, :enable_contact_page,
            to: :global_config

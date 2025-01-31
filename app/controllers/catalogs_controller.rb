@@ -4,11 +4,13 @@ class CatalogsController < ApplicationController
 
   def show
     @catalog = Catalog.friendly.find(params[:id])
+    authenticate_user! if @catalog.access_type_private?
     authorize @catalog
   end
 
   def default
     @catalog = Catalog.find_by(is_default: true)
+    authenticate_user! if @catalog.access_type_private?
     # authorize @catalog
     render :show
   end
