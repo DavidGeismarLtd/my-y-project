@@ -107,7 +107,7 @@ module RiseUp
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
       app_style.update(style_config)
-      # attach_logos if logo_url.present?
+      attach_logos if logo_url.present?
       @account
     end
 
@@ -129,20 +129,9 @@ module RiseUp
       Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
     end
 
-    def download_file(url)
-      file = Tempfile.new(['logo', '.png'], binmode: true)
-      file.write(URI.open(url).read)
-      file.rewind
-      file
-    end
-
     def style_config
       if base_style_config?
         style_config_params
-      elsif logo_url.present?
-        ::Seed::BrandDesignConfigService.call(
-          logo_url:
-        )
       else
         {}
       end
