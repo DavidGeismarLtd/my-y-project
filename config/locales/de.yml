@@ -233,6 +233,7 @@ de:
         active_fundings_filter: "Ermöglicht das Filtern von Kursen nach Finanzierung."
         show_filters_on_homepage: "Ermöglicht die Anzeige von Filtern auf der Homepage."
         enable_search: "Aktiviert die Suche im Katalog."
+        enable_sign_ups: "Aktiviert Anmeldungen auf der Website."
         google_map_api_key: "Aktiviert die automatische Adressvervollständigung in Ihren Formularen (z. B. für die Registrierung)."
         maintenance_mode: "Ermöglicht das Versetzen der Website in den Wartungsmodus."
         revocation_notice_period_in_days: "Anzahl der Tage vor dem automatischen Lizenzentzug. Ab diesem Zeitpunkt werden Benachrichtigungen an den Organisationsleiter gesendet, um die zu entziehenden Lernenden auszuwählen, falls die Anzahl der Lizenzen für ein B2B-<Subscription/> reduziert wird. Wenn keine Auswahl getroffen wird, werden einige Lernende automatisch widerrufen."
@@ -278,8 +279,6 @@ de:
       back_to_app: Zurück zum Katalog
   devise:
     registrations:
-      user:
-        signed_up: "Sie haben sich erfolgreich angemeldet!"
       alerts:
         sign_ups_not_enabled: Anmeldungen sind derzeit nicht zulässig
     collaborators_excluded: Mitarbeiterkonten haben keinen Zugriff auf die Einkaufsplattform. Bitte gehen Sie zu unserer E-Learning-<platform/>
@@ -701,12 +700,6 @@ de:
       products: Produkte
       is_default: Standard
       catalogs_products: Produkte
-      allow_user_signup: Benutzer erlauben, sich anzumelden
-      allow_user_signin: Benutzer erlauben, sich anzumelden
-      access_type: Zugriffsart
-      access_types:
-        public: Öffentlichkeit
-        private: Privat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1432,12 +1425,6 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
-        allow_user_signup: Benutzer erlauben, sich anzumelden
-        allow_user_signin: Benutzer erlauben, sich anzumelden
-        access_type: Zugriffsart
-        access_types:
-          public: Öffentlichkeit
-          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1799,12 +1786,6 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
   activemodel:
-    errors:
-      models:
-        product_price:
-          attributes:
-            currency:
-              invalid_currency_code: Währungscode ist ungültig
     attributes:
       page:
         meta_description: Meta-Beschreibung
@@ -2169,12 +2150,6 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
-        allow_user_signup: Benutzer erlauben, sich anzumelden
-        allow_user_signin: Benutzer erlauben, sich anzumelden
-        access_type: Zugriffsart
-        access_types:
-          public: Öffentlichkeit
-          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3116,12 +3091,6 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
-        allow_user_signup: Benutzer erlauben, sich anzumelden
-        allow_user_signin: Benutzeranmeldung erlauben
-        access_type: Zugriffsart
-        access_types:
-          public: Öffentlichkeit
-          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
