@@ -107,7 +107,7 @@ module RiseUp
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
       app_style.update(style_config)
-      attach_logos if logo_url.present?
+      # attach_logos if logo_url.present?
       @account
     end
 
