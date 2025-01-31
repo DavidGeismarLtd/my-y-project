@@ -3,6 +3,7 @@
 # Table name: catalogs
 #
 #  id                           :bigint           not null, primary key
+#  access_type                  :string           default("public"), not null
 #  active_checkout_types_filter :boolean          default(TRUE)
 #  active_fundings_filter       :boolean          default(FALSE)
 #  active_languages_filter      :boolean          default(TRUE)
@@ -45,6 +46,11 @@ class Catalog < ApplicationRecord
   validate :only_one_default_per_account
 
   after_commit :reset_cache
+
+  enum access_type: {
+    public: 'public',
+    private: 'private'
+  }, _prefix: :access_type
 
   # validation for is default scope account_id
   # def should_render_filters?

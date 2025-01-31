@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_01_08_154559) do
+ActiveRecord::Schema[7.0].define(version: 2025_01_31_084052) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -339,6 +339,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_01_08_154559) do
     t.boolean "is_default", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "access_type", default: "public", null: false
     t.index ["account_id", "is_default"], name: "index_catalogs_on_account_id_and_is_default", unique: true, where: "(is_default = true)"
     t.index ["account_id"], name: "index_catalogs_on_account_id"
     t.index ["slug", "account_id"], name: "index_catalogs_on_slug_and_account_id", unique: true

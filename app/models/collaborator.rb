@@ -18,6 +18,7 @@
 #  lms_creation_status          :string
 #  lms_data                     :jsonb            not null
 #  lms_email                    :string
+#  lms_suspension_date          :datetime
 #  onboarding_tour_completed    :boolean          default(FALSE), not null
 #  onboarding_tour_current_step :integer          default(0)
 #  provider                     :string

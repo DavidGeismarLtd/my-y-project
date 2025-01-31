@@ -3,6 +3,7 @@
 # Table name: catalogs
 #
 #  id                           :bigint           not null, primary key
+#  access_type                  :string           default("public"), not null
 #  active_checkout_types_filter :boolean          default(TRUE)
 #  active_fundings_filter       :boolean          default(FALSE)
 #  active_languages_filter      :boolean          default(TRUE)
