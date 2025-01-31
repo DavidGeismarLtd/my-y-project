@@ -1,3 +1,6 @@
+require 'open-uri'
+require 'tempfile'
+
 module RiseUp
   class AccountCreationFromLmsService < AccountCreationService
     attr_accessor :with_lms_sync, :logo_url,
@@ -104,11 +107,7 @@ module RiseUp
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
       app_style.update(style_config)
-      begin
-        attach_logos if logo_url.present?
-      rescue StandardError => e
-        Rails.logger.error "Error attaching logos: #{e.message}"
-      end
+      attach_logos if logo_url.present?
       @account
     end
 
@@ -117,12 +116,24 @@ module RiseUp
     def attach_logos
       start_time = Time.now
       app_style = @account.app_style
-      app_style.app_logo.attach(io: URI.open(logo_url), filename: 'logo.png')
-      app_style.app_logo_footer.attach(io: URI.open(logo_url), filename: 'logo_footer.png')
-      app_style.app_favicon.attach(io: URI.open(logo_url), filename: 'favicon.png')
+      # Download the file into a Tempfile
+      downloaded_file = download_file(logo_url)
+      app_style.app_logo.attach(io: downloaded_file, filename: 'logo.png')
+      app_style.app_logo_footer.attach(io: downloaded_file, filename: 'logo_footer.png')
+      app_style.app_favicon.attach(io: downloaded_file, filename: 'favicon.png')
+      # Cleanup
+      downloaded_file.close
+      downloaded_file.unlink
       end_time = Time.now
       elapsed_time = end_time - start_time
       Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
+    end
+
+    def download_file(url)
+      file = Tempfile.new(['logo', '.png'], binmode: true)
+      file.write(URI.open(url).read)
+      file.rewind
+      file
     end
 
     def style_config
