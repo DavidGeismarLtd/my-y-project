@@ -2,7 +2,6 @@
 
 class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   include DatalayerSupport
-  include CatalogScoped
   before_action :configure_sign_up_params, only: [:create]
   before_action :check_signup_enabled, only: %i[new create]
   # before_action :configure_account_update_params, only: [:update]

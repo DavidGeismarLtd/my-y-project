@@ -2,7 +2,6 @@
 
 class DeviseUsers::SessionsController < Devise::SessionsController
   include DatalayerSupport
-  include CatalogScoped
   before_action :check_sign_in_enabled, only: %i[new create]
 
   def new

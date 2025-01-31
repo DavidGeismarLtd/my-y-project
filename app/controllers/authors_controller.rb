@@ -1,6 +1,5 @@
 class AuthorsController < ApplicationController
   skip_before_action :authenticate_user!
-  include CatalogScoped
   include CatalogAccessVerification
   def index
     return render_maglev_page('authors') if maglev_site_enabled?

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class StaticPagesController < ApplicationController
-  include CatalogScoped
   layout 'platform', only: :platform_terms
   layout 'maintenance', only: :maintenance
   STANDARD_EDITABLE_PAGES = %i[

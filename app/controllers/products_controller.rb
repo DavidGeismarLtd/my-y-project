@@ -4,7 +4,6 @@ class ProductsController < ApplicationController
   helper_method :product, :products, :paginated_products
   skip_before_action :authenticate_user!, only: %i[show index filter_products search]
   before_action :set_ticket, only: [:show]
-  include CatalogScoped
   include CatalogAccessVerification
 
   def index

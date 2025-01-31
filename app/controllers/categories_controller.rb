@@ -1,6 +1,5 @@
 class CategoriesController < ApplicationController
   skip_before_action :authenticate_user!
-  include CatalogScoped
   include CatalogAccessVerification
 
   def index
