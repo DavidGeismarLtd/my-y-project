@@ -2,23 +2,23 @@
 #
 # Table name: rise_up_custom_headers
 #
-#  id                 :bigint           not null, primary key
-#  embedded_url       :string
-#  full_width         :boolean          default(FALSE)
-#  hide_breadcrumb    :boolean          default(FALSE)
-#  jwt_secret_key     :string
-#  kind               :string           default("standalone"), not null
-#  lifecycle          :string           default("live")
-#  lms_data           :jsonb            not null
-#  lms_name           :string
-#  open_in_new_window :boolean          default(FALSE)
-#  slug               :string
-#  tab_name           :string           not null
-#  created_at         :datetime         not null
-#  updated_at         :datetime         not null
-#  account_id         :bigint           not null
-#  lms_id             :string           not null
-#  parent_id          :bigint
+#  id                  :bigint           not null, primary key
+#  embedded_url        :string
+#  full_width          :boolean          default(FALSE)
+#  hide_breadcrumb     :boolean          default(FALSE)
+#  jwt_secret_key_kind :string           default("rise_up")
+#  kind                :string           default("standalone"), not null
+#  lifecycle           :string           default("live")
+#  lms_data            :jsonb            not null
+#  lms_name            :string
+#  open_in_new_window  :boolean          default(FALSE)
+#  slug                :string
+#  tab_name            :string           not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  account_id          :bigint           not null
+#  lms_id              :string           not null
+#  parent_id           :bigint
 #
 # Indexes
 #
@@ -55,7 +55,7 @@ module RiseUp
     validates :account_id, presence: true
     validates :kind, presence: true
     enum kind: { child: 'child', parent: 'parent', standalone: 'standalone' }, _prefix: :kind
-    enum jwt_secret_key: { rise_up: 'rise_up', yunoo: 'yunoo' }, _prefix: :jwt_secret_key
+    enum jwt_secret_key_kind: { rise_up: 'rise_up', yunoo: 'yunoo' }, _prefix: :jwt_secret_key
     # Callbacks to interact with the Custom Header API as part of the transaction
     before_create :create_on_riseup # Move the creation API call to before_create
     before_update :update_on_riseup  # Update API call before updating the record
@@ -113,7 +113,7 @@ module RiseUp
     end
 
     def jwt_secret_key
-      if jwt_secret_key == 'rise_up'
+      if jwt_secret_key_kind == 'rise_up'
         account.rise_up_sso_secret
       else
         ENV.fetch('YUNOO_SSO_SECRET')

@@ -27,7 +27,7 @@ module RiseUp
       rise_up_groups: Field::HasMany,
       lms_name: Field::String,
       lms_id: Field::String,
-      jwt_secret_key: Field::Select
+      jwt_secret_key_kind: Field::Select
     }.freeze
 
     # COLLECTION_ATTRIBUTES
@@ -55,7 +55,7 @@ module RiseUp
       open_in_new_window
       rise_up_groups
       lms_id
-      jwt_secret_key
+      jwt_secret_key_kind
     ].freeze
 
     # FORM_ATTRIBUTES
@@ -70,7 +70,7 @@ module RiseUp
       open_in_new_window
       embedded_url
       rise_up_groups
-      jwt_secret_key
+      jwt_secret_key_kind
     ].freeze
     # COLLECTION_FILTERS
     # a hash that defines filters that can be used while searching via the search
