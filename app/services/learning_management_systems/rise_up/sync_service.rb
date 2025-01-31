@@ -174,7 +174,7 @@ module LearningManagementSystems
           begin
             self.items = lms_client.send(retrieve_from_rise_up_method)
             items
-          rescue RiseUp::ApiResponseError => e
+          rescue ::RiseUp::ApiResponseError => e
             unless e.message == 'Unauthorized - Training sessions are disabled try to access classroom sessions endpoint instead'
               raise e
             end
