@@ -106,7 +106,7 @@ module RiseUp
       )
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
-      app_style.update(style_config)
+      app_style.update(style_config) if base_style_config?
       attach_logos if logo_url.present?
       @account
     end
@@ -116,25 +116,12 @@ module RiseUp
     def attach_logos
       start_time = Time.now
       app_style = @account.app_style
-      # Download the file into a Tempfile
-      downloaded_file = download_file(logo_url)
-      app_style.app_logo.attach(io: downloaded_file, filename: 'logo.png')
-      app_style.app_logo_footer.attach(io: downloaded_file, filename: 'logo_footer.png')
-      app_style.app_favicon.attach(io: downloaded_file, filename: 'favicon.png')
-      # Cleanup
-      downloaded_file.close
-      downloaded_file.unlink
+      app_style.app_logo.attach(io: URI.open(logo_url), filename: 'logo.png')
+      app_style.app_logo_footer.attach(io: URI.open(logo_url), filename: 'logo_footer.png')
+      app_style.app_favicon.attach(io: URI.open(logo_url), filename: 'favicon.png')
       end_time = Time.now
       elapsed_time = end_time - start_time
       Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
-    end
-
-    def style_config
-      if base_style_config?
-        style_config_params
-      else
-        {}
-      end
     end
 
     def base_style_config?
