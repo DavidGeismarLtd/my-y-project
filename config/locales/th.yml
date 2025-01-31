@@ -231,7 +231,7 @@ th:
         maintenance_mode: "อนุญาตให้ตั้งค่าเว็บไซต์เป็นโหมดบำรุงรักษา"
         revocation_notice_period_in_days: "จำนวนวันก่อนการเพิกถอนสิทธิ์ใช้งานอัตโนมัติ จากจุดนี้จะมีการส่งการแจ้งเตือนไปยังผู้จัดการขององค์กรเพื่อเลือกผู้เรียนที่จะเพิกถอนในกรณีที่จำนวนสิทธิ์ใช้งานสำหรับการสมัครสมาชิก B2B ลดลง หากไม่มีการเลือกใดๆ ผู้เรียนบางคนจะถูกเพิกถอนโดยอัตโนมัติ"
         subscription_grace_period_in_days: "ระยะเวลาผ่อนผันก่อนการเพิกถอนสิทธิ์การใช้งานอัตโนมัติ ตัวอย่าง: หากการสมัครสิ้นสุดในวันที่ 12/10 และระยะเวลาผ่อนผันคือ 7 วัน สิทธิ์การใช้งานจะถูกเพิกถอนในวันที่ 12/17"
-    field:
+    fields:
       active_storage:
         upload_a_file: อัพโหลดไฟล์
         actual_file: ไฟล์จริง
@@ -264,8 +264,10 @@ th:
         back_to_list: กลับไปที่รายการ
         create: สร้าง
     actions:
+      create: สร้าง
       destroy: ลบ
       show_resource: ย้อนกลับไปที่ %{name}
+      back_to_list: กลับไปยังรายการ
     navigation:
       back_to_app: กลับไปที่แค็ตตาล็อก
   devise:
@@ -321,6 +323,11 @@ th:
         administrator:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
+    page:
+      meta_description: คำอธิบายเมตา
+      og_description: คำอธิบาย OG
+      og_title: ชื่อเรื่อง OG
+      seo_title: ชื่อเรื่อง SEO
     rise_up/custom_header:
       tab: ชื่อแท็บ
       embedded_url: URL ที่ฝังอยู่
@@ -474,6 +481,7 @@ th:
       organization: องค์กร
       organization_owner: เจ้าของบัญชี
     organization:
+      organization_title: องค์กร
       general_informations: ข้อมูลทั่วไป
       Configuration: การตั้งค่า
       lms_configuration: การตั้งค่า LMS
@@ -549,6 +557,10 @@ th:
       font_css_rule: กฎ Css (font-family)
       font_href: ลิงก์ Typo
     global_config:
+      global_config: การกำหนดค่าส่วนกลาง
+      rise_up_base_url: Rise Up URL พื้นฐาน
+      iban: เลขที่บัญชี IBAN
+      bic: รหัส BIC
       search: ค้นหา
       root_redirect_url: URL การเปลี่ยนเส้นทางรูท
       options: "ตัวเลือก"
@@ -563,6 +575,7 @@ th:
       subscription_config: "การกำหนดค่าการสมัคร"
       admin_primary_color: สีหลักของ Admin
       google_map_api_key: Google map api key
+      bank_account_name: ชื่อบัญชีธนาคาร
       billing_details_company_name: ชื่อบริษัท
       billing_details_company_number: หมายเลขบริษัท
       billing_details_line_1: ที่อยู่บรรทัดที่ 1
@@ -612,6 +625,7 @@ th:
       three_sixty_learning_sso_secret: ไอดีลับ SSO
       revocation_notice_period_in_days: ระยะเวลาแจ้งยกเลิกเป็นวัน
       subscription_grace_period_in_days: ระยะเวลาผ่อนผันการสมัครเป็นวัน
+      rise_up_partner_id: พันธมิตร RiseUp
     invoice:
       purchase_order_number: หมายเลขสั่งซื้อ
       billable_kind:
@@ -657,6 +671,7 @@ th:
       postal_code: รหัสไปรษณีย์
     argument:
       description: คำอธิบาย
+      identifier: ตัวระบุ
       icon: ไอคอน
     catalog:
       slug: URL
@@ -678,6 +693,7 @@ th:
       customer: ลูกค้า
       kind: ประเภทคำขอ
       product: ผลิตภัณฑ์
+      product_id: ผลิตภัณฑ์
       kinds:
         cpf_request: คำขอ CPF
         generic_request: คำขอทั่วไป
@@ -694,6 +710,7 @@ th:
       phone: โทรศัพท์
       phone_number: โทรศัพท์
       user: ลูกค้า
+      user_id: ลูกค้า
       program: โครงการ
       learners_count: คุณต้องการฝึกอบรมกี่คน
       themes_of_interest: หัวข้อที่น่าสนใจ
@@ -733,6 +750,7 @@ th:
       order: คำสั่งซื้อ
       yunoo_name: ชื่อ Yunoo
     frequently_asked_question:
+      identifier: ตัวระบุ
       yunoo_title: คำถาม
       content: คำตอบ
     yunoo/path:
@@ -879,6 +897,7 @@ th:
       name: ชื่อ
       description: คำอธิบาย
       image: "ภาพ (ขนาดที่แนะนำ: 1185 x 396)"
+      display_image: แสดงรูปภาพ
     learning_items_skill:
       skill: ชื่อ
     subscription:
@@ -893,6 +912,8 @@ th:
       start_date: วันที่เริ่ม
     manager:
       email: อีเมล
+      first_name: ชื่อ
+      last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
       general_informations: ข้อมูลทั่วไป
@@ -1015,11 +1036,19 @@ th:
       first_name: ชื่อ
       last_name: นามสกุล
       headline: พาดหัว
+      email: อีเมล
+      twitter_url: URL Twitter
+      linkedin_url: URL Linkedin
     group_item:
       present_group_name: ชื่อกลุ่ม
       item: รายการ (สินค้า/องค์กร...)
   helpers:
     label:
+      page:
+        meta_description: คำอธิบายเมตา
+        og_description: คำอธิบาย OG
+        og_title: ชื่อเรื่อง OG
+        seo_title: ชื่อเรื่อง SEO
       rise_up/custom_header:
         tab: ชื่อแท็บ
         embedded_url: URL ที่ฝัง
@@ -1173,6 +1202,7 @@ th:
         organization: องค์กร
         organization_owner: เจ้าของบัญชี
       organization:
+        organization_title: องค์กร
         general_informations: ข้อมูลทั่วไป
         Configuration: การตั้งค่า
         lms_configuration: การตั้งค่า LMS
@@ -1248,6 +1278,10 @@ th:
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
       global_config:
+        global_config: การกำหนดค่าส่วนกลาง
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: ค้นหา
         root_redirect_url: URL หลักสำหรับการเปลี่ยนเส้นทาง
         options: ตัวเลือก
@@ -1262,6 +1296,7 @@ th:
         subscription_config: การกำหนดค่าการสมัคร
         admin_primary_color: สีหลักของผู้ดูแลระบบ
         google_map_api_key: คีย์ Google Maps API
+        bank_account_name: ชื่อบัญชีธนาคาร
         billing_details_company_name: ชื่อบริษัท
         billing_details_company_number: หมายเลขบริษัท
         billing_details_line_1: บรรทัดที่อยู่ 1
@@ -1311,6 +1346,7 @@ th:
         three_sixty_learning_sso_secret: SSO ลับ
         revocation_notice_period_in_days: ระยะเวลาแจ้งยกเลิกเป็นวัน
         subscription_grace_period_in_days: ระยะเวลาผ่อนผันการสมัครสมาชิกเป็นวัน
+        rise_up_partner_id: พันธมิตร RiseUp
       invoice:
         purchase_order_number: หมายเลขสั่งซื้อ
         billable_kind:
@@ -1356,6 +1392,7 @@ th:
         postal_code: รหัสไปรษณีย์
       argument:
         description: คำอธิบาย
+        identifier: ตัวระบุ
         icon: ไอคอน
       catalog:
         slug: URL
@@ -1377,6 +1414,7 @@ th:
         customer: ลูกค้า
         kind: ประเภทคำขอ
         product: ผลิตภัณฑ์
+        product_id: ผลิตภัณฑ์
         kinds:
           cpf_request: คำขอ CPF
           generic_request: คำขอทั่วไป
@@ -1393,6 +1431,7 @@ th:
         phone: โทรศัพท์
         phone_number: โทรศัพท์
         user: ลูกค้า
+        user_id: ลูกค้า
         program: โครงการ
         learners_count: คุณต้องการฝึกอบรมกี่คน
         themes_of_interest: หัวข้อที่น่าสนใจ
@@ -1432,6 +1471,7 @@ th:
         order: ลำดับ
         yunoo_name: ชื่อ Yunoo
       frequently_asked_question:
+        identifier: ตัวระบุ
         yunoo_title: คำถาม
         content: คำตอบ
       yunoo/path:
@@ -1578,6 +1618,7 @@ th:
         name: ชื่อ
         description: คำอธิบาย
         image: 'ภาพ (ขนาดที่แนะนำ: 1185 x 396)'
+        display_image: แสดงภาพ
       learning_items_skill:
         skill: ชื่อ
       subscription:
@@ -1592,6 +1633,8 @@ th:
         start_date: วันที่เริ่ม
       manager:
         email: อีเมล
+        first_name: ชื่อ
+        last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
         general_informations: ข้อมูลทั่วไป
@@ -1714,11 +1757,19 @@ th:
         first_name: ชื่อ
         last_name: นามสกุล
         headline: พาดหัวข่าว
+        email: อีเมล
+        twitter_url: URL ของ Twitter
+        linkedin_url: URL ของ Linkedin
       group_item:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
   activemodel:
     attributes:
+      page:
+        meta_description: คำอธิบายเมตา
+        og_description: คำอธิบาย OG
+        og_title: ชื่อเรื่อง OG
+        seo_title: ชื่อเรื่อง SEO
       rise_up/custom_header:
         tab: ชื่อแท็บ
         embedded_url: URL ที่ฝัง
@@ -1872,6 +1923,7 @@ th:
         organization: องค์กร
         organization_owner: เจ้าของบัญชี
       organization:
+        organization_title: องค์กร
         general_informations: ข้อมูลทั่วไป
         Configuration: การตั้งค่า
         lms_configuration: การตั้งค่า LMS
@@ -1947,6 +1999,10 @@ th:
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
       global_config:
+        global_config: การกำหนดค่าส่วนกลาง
+        rise_up_base_url: Rise Up URL พื้นฐาน
+        iban: IBAN
+        bic: BIC
         search: ค้นหา
         root_redirect_url: URL รูทสำหรับการเปลี่ยนเส้นทาง
         options: ตัวเลือก
@@ -1961,6 +2017,7 @@ th:
         subscription_config: การกำหนดค่าการสมัคร
         admin_primary_color: สีหลักของผู้ดูแลระบบ
         google_map_api_key: คีย์ Google map api
+        bank_account_name: ชื่อบัญชีธนาคาร
         billing_details_company_name: ชื่อบริษัท
         billing_details_company_number: เลขที่บริษัท
         billing_details_line_1: ที่อยู่บรรทัดที่ 1
@@ -2010,6 +2067,7 @@ th:
         three_sixty_learning_sso_secret: SSO ลับ
         revocation_notice_period_in_days: ระยะเวลาแจ้งยกเลิกเป็นวัน
         subscription_grace_period_in_days: ระยะเวลาผ่อนผันการสมัครสมาชิกเป็นวัน
+        rise_up_partner_id: พันธมิตร RiseUp
       invoice:
         purchase_order_number: เลขที่ใบสั่งซื้อ
         billable_kind:
@@ -2055,6 +2113,7 @@ th:
         postal_code: รหัสไปรษณีย์
       argument:
         description: คำอธิบาย
+        identifier: ตัวระบุ
         icon: ไอคอน
       catalog:
         slug: URL
@@ -2076,6 +2135,7 @@ th:
         customer: ลูกค้า
         kind: ประเภทคำขอ
         product: ผลิตภัณฑ์
+        product_id: ผลิตภัณฑ์
         kinds:
           cpf_request: คำขอ CPF
           generic_request: คำขอทั่วไป
@@ -2092,6 +2152,7 @@ th:
         phone: โทรศัพท์
         phone_number: โทรศัพท์
         user: ลูกค้า
+        user_id: ลูกค้า
         program: โครงการ
         learners_count: คุณต้องการฝึกอบรมกี่คน
         themes_of_interest: หัวข้อที่น่าสนใจ
@@ -2131,6 +2192,7 @@ th:
         order: ใบสั่งซื้อ
         yunoo_name: ชื่อ Yunoo
       frequently_asked_question:
+        identifier: ตัวระบุ
         yunoo_title: คำถาม
         content: คำตอบ
       yunoo/path:
@@ -2277,6 +2339,7 @@ th:
         name: ชื่อ
         description: คำอธิบาย
         image: 'ภาพ (ขนาดที่แนะนำ: 1185 x 396)'
+        display_image: แสดงภาพ
       learning_items_skill:
         skill: ทักษะ
       subscription:
@@ -2291,6 +2354,8 @@ th:
         start_date: วันที่เริ่ม
       manager:
         email: อีเมล
+        first_name: ชื่อ
+        last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
         general_informations: ข้อมูลทั่วไป
@@ -2413,6 +2478,9 @@ th:
         first_name: ชื่อ
         last_name: นามสกุล
         headline: พาดหัวข่าว
+        email: อีเมล
+        twitter_url: URL ของ Twitter
+        linkedin_url: URL ของ Linkedin
       group_item:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
@@ -2466,7 +2534,8 @@ th:
         other: เครดิต
       category:
         other: หมวดหมู่
-      global_config: ข้อมูลทั่วไป
+      global_config:
+        other: การกำหนดค่าส่วนกลาง
       custom_field_value:
         other: ค่าช่องข้อมูลที่กำหนดเอง
       custom_field_definition:
@@ -2577,6 +2646,11 @@ th:
       quote:
         other: ใบเสนอราคา
     attributes:
+      page:
+        meta_description: คำอธิบายเมตะ
+        og_description: คำอธิบาย OG
+        og_title: ชื่อเรื่อง OG
+        seo_title: ชื่อเรื่อง SEO
       rise_up/custom_header:
         tab: ชื่อแท็บ
         embedded_url: URL ที่ฝัง
@@ -2730,6 +2804,7 @@ th:
         organization: องค์กร
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: องค์กร
         general_informations: ข้อมูลทั่วไป
         Configuration: การตั้งค่า
         lms_configuration: การตั้งค่า LMS
@@ -2805,6 +2880,10 @@ th:
         font_css_rule: กฎ CSS (font-family)
         font_href: ลิงก์ Typo
       global_config:
+        global_config: การกำหนดค่าส่วนกลาง
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: ค้นหา
         root_redirect_url: URL เป้าหมายสำหรับการเปลี่ยนเส้นทาง
         options: ตัวเลือก
@@ -2819,6 +2898,7 @@ th:
         subscription_config: การกำหนดค่าการสมัคร
         admin_primary_color: สีหลักของผู้ดูแลระบบ
         google_map_api_key: Google map api key
+        bank_account_name: ชื่อบัญชีธนาคาร
         billing_details_company_name: ชื่อบริษัท
         billing_details_company_number: หมายเลขบริษัท
         billing_details_line_1: ที่อยู่บรรทัดที่ 1
@@ -2868,6 +2948,7 @@ th:
         three_sixty_learning_sso_secret: รหัสลับ SSO
         revocation_notice_period_in_days: Revocation notice period in days
         subscription_grace_period_in_days: Subscription grace period in days
+        rise_up_partner_id: พันธมิตร RiseUp
       invoice:
         purchase_order_number: เลขที่ใบสั่งซื้อ
         billable_kind:
@@ -2913,6 +2994,7 @@ th:
         postal_code: รหัสไปรษณีย์
       argument:
         description: คำอธิบาย
+        identifier: ตัวระบุ
         icon: ไอคอน
       catalog:
         slug: URL
@@ -2934,6 +3016,7 @@ th:
         customer: ลูกค้า
         kind: ประเภทคำขอ
         product: ผลิตภัณฑ์
+        product_id: ผลิตภัณฑ์
         kinds:
           cpf_request: คำขอ CPF
           generic_request: คำขอทั่วไป
@@ -2950,6 +3033,7 @@ th:
         phone: โทรศัพท์
         phone_number: โทรศัพท์
         user: ลูกค้า
+        user_id: ลูกค้า
         program: โครงการ
         learners_count: คุณต้องการฝึกอบรมกี่คน
         themes_of_interest: หัวข้อที่สนใจ
@@ -2989,6 +3073,7 @@ th:
         order: คำสั่งซื้อ
         yunoo_name: ชื่อ Yunoo
       frequently_asked_question:
+        identifier: ตัวระบุ
         yunoo_title: คำถาม
         content: คำตอบ
       yunoo/path:
@@ -3135,6 +3220,7 @@ th:
         name: ชื่อ
         description: คำอธิบาย
         image: 'รูปภาพ (ขนาดที่แนะนำ: 1185 x 396)'
+        display_image: แสดงภาพ
       learning_items_skill:
         skill: ทักษะ
       subscription:
@@ -3149,6 +3235,8 @@ th:
         start_date: วันที่เริ่ม
       manager:
         email: อีเมล
+        first_name: ชื่อ
+        last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
         general_informations: ข้อมูลทั่วไป
@@ -3271,6 +3359,9 @@ th:
         first_name: ชื่อ
         last_name: นามสกุล
         headline: พาดหัว
+        email: อีเมล
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (สินค้า/องค์กร...)

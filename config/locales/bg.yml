@@ -231,7 +231,7 @@ bg:
         maintenance_mode: "Позволява сайтът да се настрои в режим на поддръжка."
         revocation_notice_period_in_days: "Броят на дните преди автоматичното отнемане на лицензи. От този момент нататък ще се изпращат известия до мениджъра на организацията за избор на обучаемите, чиито лицензи да бъдат отнети, в случай на намаляване на броя лицензи за B2B абонамент. Ако не бъде направен избор, някои обучаеми ще бъдат автоматично отстранени."
         subscription_grace_period_in_days: "Гратисен период преди автоматичното анулиране на лицензи. Например: ако абонаментът приключи на 12/10 и гратисният период е 7 дни, лицензите ще бъдат анулирани на 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Качване на файл
         actual_file: Текущ файл
@@ -264,8 +264,10 @@ bg:
         back_to_list: Обратно към списъка
         create: Създаване
     actions:
+      create: Създаване
       destroy: Изтриване
       show_resource: Обратно към %{name}
+      back_to_list: Обратно към списъка
     navigation:
       back_to_app: Обратно към каталога
   devise:
@@ -321,6 +323,11 @@ bg:
         administrator:
           subject: "Бяхте поканени да се присъедините към %{account_name} като администратор"
   common:
+    page:
+      meta_description: Meta описание
+      og_description: OG описание
+      og_title: OG заглавие
+      seo_title: SEO заглавие
     rise_up/custom_header:
       tab: Име на <tab/>
       embedded_url: Вграден URL адрес
@@ -474,6 +481,7 @@ bg:
       organization: Организация
       organization_owner: Собственик на акаунт
     organization:
+      organization_title: Организация
       general_informations: Обща информация
       Configuration: Конфигурация
       lms_configuration: Конфигурация на LMS
@@ -549,6 +557,10 @@ bg:
       font_css_rule: Css rule (font-family)
       font_href: Връзка към шрифта
     global_config:
+      global_config: Глобална конфигурация
+      rise_up_base_url: Базов URL адрес на Rise Up
+      iban: IBAN
+      bic: BIC
       search: Търсене
       root_redirect_url: URL адрес за пренасочване
       options: "Опции"
@@ -563,6 +575,7 @@ bg:
       subscription_config: "Конфигурация на абонамента"
       admin_primary_color: Основен цвят на администратора
       google_map_api_key: Ключ за API на Google Карти
+      bank_account_name: Име на банкова сметка
       billing_details_company_name: Име на фирмата
       billing_details_company_number: Номер на фирмата
       billing_details_line_1: Адрес - ред 1
@@ -612,6 +625,7 @@ bg:
       three_sixty_learning_sso_secret: Таен SSO
       revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
       subscription_grace_period_in_days: Период на гратисен период за абонамент в дни
+      rise_up_partner_id: Партньор на RiseUp
     invoice:
       purchase_order_number: Номер на поръчка за покупка
       billable_kind:
@@ -657,6 +671,7 @@ bg:
       postal_code: Пощенски код
     argument:
       description: Описание
+      identifier: Идентификатор
       icon: Икона
     catalog:
       slug: URL
@@ -678,6 +693,7 @@ bg:
       customer: клиент
       kind: Тип на заявката
       product: Продукт
+      product_id: Продукт
       kinds:
         cpf_request: Заявка за CPF
         generic_request: Обща заявка
@@ -694,6 +710,7 @@ bg:
       phone: Телефон
       phone_number: Телефон
       user: Клиент
+      user_id: Клиент
       program: Програма
       learners_count: Колко хора желаете да обучите?
       themes_of_interest: Теми от интерес
@@ -733,6 +750,7 @@ bg:
       order: Поръчка
       yunoo_name: Име на Yunoo
     frequently_asked_question:
+      identifier: Идентификатор
       yunoo_title: Въпрос
       content: Отговор
     yunoo/path:
@@ -879,6 +897,7 @@ bg:
       name: Заглавие
       description: Описание
       image: "Изображение (препоръчителни размери: 1185 x 396)"
+      display_image: Изображение на дисплея
     learning_items_skill:
       skill: Име
     subscription:
@@ -893,6 +912,8 @@ bg:
       start_date: Начална дата
     manager:
       email: Имейл
+      first_name: Собствено име
+      last_name: Фамилия
       access_control_list: Разрешения
     product:
       general_informations: Обща информация
@@ -1015,11 +1036,19 @@ bg:
       first_name: Собствено име
       last_name: Фамилия
       headline: Заглавие
+      email: Имейл
+      twitter_url: URL адрес на Twitter
+      linkedin_url: URL адрес на Linkedin
     group_item:
       present_group_name: Име на групата
       item: Елемент (Продукт/Организация...)
   helpers:
     label:
+      page:
+        meta_description: Метаописание
+        og_description: OG описание
+        og_title: OG заглавие
+        seo_title: SEO заглавие
       rise_up/custom_header:
         tab: Име на раздел
         embedded_url: Вграден URL адрес
@@ -1173,6 +1202,7 @@ bg:
         organization: Организация
         organization_owner: Собственик на акаунта
       organization:
+        organization_title: Организация
         general_informations: Обща информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация на LMS
@@ -1248,6 +1278,10 @@ bg:
         font_css_rule: Правило за Css (font-family)
         font_href: Връзка към Typo
       global_config:
+        global_config: Глобална конфигурация
+        rise_up_base_url: Базов URL адрес на Rise Up
+        iban: IBAN
+        bic: BIC код
         search: Търсене
         root_redirect_url: URL адрес за пренасочване на основната страница
         options: Опции
@@ -1262,6 +1296,7 @@ bg:
         subscription_config: Конфигурация на абонамента
         admin_primary_color: Основен цвят на администратора
         google_map_api_key: Ключ за API на Google Карти
+        bank_account_name: Име на банкова сметка
         billing_details_company_name: Име на фирмата
         billing_details_company_number: Номер на фирмата
         billing_details_line_1: Адрес - ред 1
@@ -1311,6 +1346,7 @@ bg:
         three_sixty_learning_sso_secret: Таен SSO
         revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
         subscription_grace_period_in_days: Гратисен период на абонамент в дни
+        rise_up_partner_id: Партньор на RiseUp
       invoice:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind:
@@ -1356,6 +1392,7 @@ bg:
         postal_code: Пощенски код
       argument:
         description: Описание
+        identifier: Идентификатор
         icon: Икона
       catalog:
         slug: URL
@@ -1377,6 +1414,7 @@ bg:
         customer: Клиент
         kind: Тип на заявката
         product: Продукт
+        product_id: Продукт
         kinds:
           cpf_request: Заявка за CPF
           generic_request: Общо запитване
@@ -1393,6 +1431,7 @@ bg:
         phone: Телефон
         phone_number: Телефон
         user: Клиент
+        user_id: Клиент
         program: Програма
         learners_count: Колко души желаете да обучите?
         themes_of_interest: Теми от интерес
@@ -1432,6 +1471,7 @@ bg:
         order: Поръчка
         yunoo_name: Име на Yunoo
       frequently_asked_question:
+        identifier: Идентификатор
         yunoo_title: Въпрос
         content: Отговор
       yunoo/path:
@@ -1578,6 +1618,7 @@ bg:
         name: Заглавие
         description: Описание
         image: 'Изображение (Препоръчителни размери: 1185 x 396)'
+        display_image: Покажи изображение
       learning_items_skill:
         skill: Nom
       subscription:
@@ -1592,6 +1633,8 @@ bg:
         start_date: Начална дата
       manager:
         email: Имейл
+        first_name: Собствено име
+        last_name: Фамилия
         access_control_list: Разрешения
       product:
         general_informations: Обща информация
@@ -1714,11 +1757,19 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         headline: Заглавие
+        email: Имейл
+        twitter_url: URL адрес на Twitter
+        linkedin_url: URL адрес на Linkedin
       group_item:
         present_group_name: Име на групата
         item: Елемент (Продукт/Организация...)
   activemodel:
     attributes:
+      page:
+        meta_description: Метаописание
+        og_description: OG описание
+        og_title: OG заглавие
+        seo_title: SEO заглавие
       rise_up/custom_header:
         tab: Име на раздела
         embedded_url: Вграден URL адрес
@@ -1872,6 +1923,7 @@ bg:
         organization: Организация
         organization_owner: Собственик на акаунта
       organization:
+        organization_title: Организация
         general_informations: Обща информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация на LMS
@@ -1947,6 +1999,10 @@ bg:
         font_css_rule: Правило Css (font-family)
         font_href: Връзка към Typo
       global_config:
+        global_config: Глобална конфигурация
+        rise_up_base_url: Базов URL адрес на Rise Up
+        iban: IBAN
+        bic: BIC
         search: Търсене
         root_redirect_url: URL адрес за пренасочване на root
         options: Опции
@@ -1961,6 +2017,7 @@ bg:
         subscription_config: Конфигурация на абонамента
         admin_primary_color: Основен цвят на администратора
         google_map_api_key: Ключ за API на Google Карти
+        bank_account_name: Име на банкова сметка
         billing_details_company_name: Име на фирмата
         billing_details_company_number: Номер на фирмата
         billing_details_line_1: Адрес ред 1
@@ -2010,6 +2067,7 @@ bg:
         three_sixty_learning_sso_secret: Таен SSO
         revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
         subscription_grace_period_in_days: Гратисен период на абонамента в дни
+        rise_up_partner_id: Партньор на RiseUp
       invoice:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind:
@@ -2055,6 +2113,7 @@ bg:
         postal_code: Пощенски код
       argument:
         description: Описание
+        identifier: Идентификатор
         icon: Икона
       catalog:
         slug: URL
@@ -2076,6 +2135,7 @@ bg:
         customer: Клиент
         kind: Тип на заявката
         product: Продукт
+        product_id: Продукт
         kinds:
           cpf_request: Заявка за CPF
           generic_request: Обща заявка
@@ -2092,6 +2152,7 @@ bg:
         phone: Телефон
         phone_number: Телефон
         user: Клиент
+        user_id: Клиент
         program: Програма
         learners_count: Колко хора желаете да обучите?
         themes_of_interest: Теми от интерес
@@ -2131,6 +2192,7 @@ bg:
         order: Поръчка
         yunoo_name: Име на Yunoo
       frequently_asked_question:
+        identifier: Идентификатор
         yunoo_title: Въпрос
         content: Отговор
       yunoo/path:
@@ -2277,6 +2339,7 @@ bg:
         name: Заглавие
         description: Описание
         image: 'Изображение (Препоръчителни размери: 1185 x 396)'
+        display_image: Покажи изображение
       learning_items_skill:
         skill: Умение
       subscription:
@@ -2291,6 +2354,8 @@ bg:
         start_date: Начална дата
       manager:
         email: Имейл
+        first_name: Собствено име
+        last_name: Фамилия
         access_control_list: Разрешения
       product:
         general_informations: Обща информация
@@ -2413,6 +2478,9 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         headline: Заглавие
+        email: Имейл
+        twitter_url: URL адрес на Twitter
+        linkedin_url: URL адрес на Linkedin
       group_item:
         present_group_name: Име на групата
         item: Обучение (Продукт/Организация...)
@@ -2468,7 +2536,9 @@ bg:
       category:
         one: Категория
         other: Категории
-      global_config: Обща конфигурация
+      global_config:
+        one: Глобална конфигурация
+        other: Глобални конфигурации
       custom_field_value:
         one: Стойност на персонализирано поле
         other: Стойности на персонализирани полета
@@ -2632,6 +2702,11 @@ bg:
         one: Оферта
         other: Оферти
     attributes:
+      page:
+        meta_description: Мета описание
+        og_description: OG описание
+        og_title: OG заглавие
+        seo_title: SEO заглавие
       rise_up/custom_header:
         tab: Име на раздел
         embedded_url: Вграден URL адрес
@@ -2785,6 +2860,7 @@ bg:
         organization: Организация
         organization_owner: Собственик на акаунт
       organization:
+        organization_title: Организация
         general_informations: Обща информация
         Configuration: Конфигурация
         lms_configuration: Конфигурация на LMS
@@ -2860,6 +2936,10 @@ bg:
         font_css_rule: Правило на Css (font-family)
         font_href: Връзка към Typo
       global_config:
+        global_config: Глобална конфигурация
+        rise_up_base_url: Базов URL адрес на Rise Up
+        iban: IBAN код
+        bic: BIC код
         search: Търсене
         root_redirect_url: URL racine de redirection
         options: Опции
@@ -2874,6 +2954,7 @@ bg:
         subscription_config: Конфигурация на абонамента
         admin_primary_color: Основен цвят на администратора
         google_map_api_key: Ключ за Google map api
+        bank_account_name: Име на банкова сметка
         billing_details_company_name: Име на фирмата
         billing_details_company_number: Номер на фирмата
         billing_details_line_1: Адрес ред 1
@@ -2923,6 +3004,7 @@ bg:
         three_sixty_learning_sso_secret: Таен SSO
         revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
         subscription_grace_period_in_days: Гратисен период на абонамент в дни
+        rise_up_partner_id: RiseUp партньор
       invoice:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind:
@@ -2968,6 +3050,7 @@ bg:
         postal_code: Пощенски код
       argument:
         description: Описание
+        identifier: Идентификатор
         icon: Икона
       catalog:
         slug: URL
@@ -2989,6 +3072,7 @@ bg:
         customer: Клиент
         kind: Тип на заявката
         product: Продукт
+        product_id: Продукт
         kinds:
           cpf_request: CPF заявка
           generic_request: Обща заявка
@@ -3005,6 +3089,7 @@ bg:
         phone: Телефон
         phone_number: Телефон
         user: Клиент
+        user_id: Клиент
         program: Програма
         learners_count: Колко хора желаете да обучите?
         themes_of_interest: Теми, които ви интересуват
@@ -3044,6 +3129,7 @@ bg:
         order: Поръчка
         yunoo_name: Име в Yunoo
       frequently_asked_question:
+        identifier: Идентификатор
         yunoo_title: Въпрос
         content: Отговор
       yunoo/path:
@@ -3190,6 +3276,7 @@ bg:
         name: Заглавие
         description: Описание
         image: 'Изображение (Препоръчителни размери: 1185 x 396)'
+        display_image: Изображение на дисплея
       learning_items_skill:
         skill: Име
       subscription:
@@ -3204,6 +3291,8 @@ bg:
         start_date: Начална дата
       manager:
         email: Имейл
+        first_name: Собствено име
+        last_name: Фамилия
         access_control_list: Разрешения
       product:
         general_informations: Обща информация
@@ -3326,6 +3415,9 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         headline: Заглавие
+        email: Имейл
+        twitter_url: URL адрес на Twitter
+        linkedin_url: URL адрес на Linkedin
       group_item:
         present_group_name: Име на групата
         item: Елемент (продукт/организация...)

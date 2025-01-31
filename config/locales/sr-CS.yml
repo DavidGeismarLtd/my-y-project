@@ -231,10 +231,10 @@ sr-Latn:
         maintenance_mode: "Omogućava podešavanje sajta u režim održavanja."
         revocation_notice_period_in_days: "Broj dana pre automatskog opoziva licenci. Od ovog trenutka, obaveštenja će biti poslata menadžeru organizacije da izabere učenike koje će opozvati u slučaju smanjenja broja licenci za B2B pretplatu. Ako nijedan izbor nije načinjen, neki učenici će biti automatski opozvani."
         subscription_grace_period_in_days: "Period grace pre automatskog opoziva licenci. Na primer: ako pretplata ističe 12/10, a period grace je 7 dana, licence će biti opozvane 12/17."
-    field:
+    fields:
       active_storage:
         upload_a_file: Otpremite datoteku
-        actual_file: Aktuelni fajl
+        actual_file: Stvarni fajl
     stats:
       customer_count: Kreirani korisnički nalozi
       total_turnover: Ukupni prihod
@@ -264,8 +264,10 @@ sr-Latn:
         back_to_list: Povratak na listu
         create: Kreirajte
     actions:
+      create: Kreirajte
       destroy: Izbrišite
       show_resource: Nazad na %{name}
+      back_to_list: Nazad na listu
     navigation:
       back_to_app: Nazad na katalog
   devise:
@@ -321,6 +323,11 @@ sr-Latn:
         administrator:
           subject: "Pozvani ste da se pridružite %{account_name} kao administrator"
   common:
+    page:
+      meta_description: Meta opis
+      og_description: OG opis
+      og_title: OG naslov
+      seo_title: SEO naslov
     rise_up/custom_header:
       tab: Naziv taba
       embedded_url: Ugrađeni URL
@@ -474,6 +481,7 @@ sr-Latn:
       organization: Organizacija
       organization_owner: Vlasnik računa
     organization:
+      organization_title: Organizacija
       general_informations: Opšte informacije
       Configuration: Konfiguracija
       lms_configuration: LMS Konfiguracija
@@ -549,6 +557,10 @@ sr-Latn:
       font_css_rule: Css pravilo (porodica fontova)
       font_href: Tipografska veza
     global_config:
+      global_config: Globalna konfiguracija
+      rise_up_base_url: Osnovni URL za Rise Up
+      iban: IBAN
+      bic: BIC
       search: Pretraga
       root_redirect_url: Osnovni URL za preusmeravanje
       options: "Opcije"
@@ -563,6 +575,7 @@ sr-Latn:
       subscription_config: "Konfiguracija pretplate"
       admin_primary_color: Primarna boja administratora
       google_map_api_key: Google map api ključ
+      bank_account_name: Naziv bankovnog računa
       billing_details_company_name: Naziv kompanije
       billing_details_company_number: Broj kompanije
       billing_details_line_1: Adresa, red 1
@@ -612,6 +625,7 @@ sr-Latn:
       three_sixty_learning_sso_secret: Tajna SSO
       revocation_notice_period_in_days: Rok za obaveštenje o opozivu u danima
       subscription_grace_period_in_days: Period počeka za pretplatu u danima
+      rise_up_partner_id: RiseUp partner
     invoice:
       purchase_order_number: Broj narudžbenice
       billable_kind:
@@ -657,6 +671,7 @@ sr-Latn:
       postal_code: Poštanski kod
     argument:
       description: Opis
+      identifier: Identifikator
       icon: Ikona
     catalog:
       slug: URL
@@ -678,6 +693,7 @@ sr-Latn:
       customer: Customer
       kind: Request type
       product: Proizvod
+      product_id: Proizvod
       kinds:
         cpf_request: CPF Request
         generic_request: Generic request
@@ -694,6 +710,7 @@ sr-Latn:
       phone: Telefon
       phone_number: Telefon
       user: Klijent
+      user_id: Klijent
       program: Program
       learners_count: Koliko ljudi želite da obučite?
       themes_of_interest: Teme od interesa
@@ -733,6 +750,7 @@ sr-Latn:
       order: Redosled
       yunoo_name: Yunoo ime
     frequently_asked_question:
+      identifier: Identifikator
       yunoo_title: Pitanje
       content: Odgovor
     yunoo/path:
@@ -879,6 +897,7 @@ sr-Latn:
       name: Naslov
       description: Opis
       image: "Slika (Preporučene dimenzije: 1185 x 396)"
+      display_image: Prikaži sliku
     learning_items_skill:
       skill: Naziv
     subscription:
@@ -893,6 +912,8 @@ sr-Latn:
       start_date: Datum početka
     manager:
       email: E-pošta
+      first_name: Ime
+      last_name: Prezime
       access_control_list: Dozvole
     product:
       general_informations: Opšte informacije
@@ -1015,11 +1036,19 @@ sr-Latn:
       first_name: Ime
       last_name: Prezime
       headline: Naslov
+      email: E-pošta
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Naziv grupe
       item: Stavka (Proizvod/Organizacija...)
   helpers:
     label:
+      page:
+        meta_description: Meta opis
+        og_description: OG opis
+        og_title: OG naslov
+        seo_title: SEO naslov
       rise_up/custom_header:
         tab: Naziv kartice
         embedded_url: Ugrađeni URL
@@ -1173,6 +1202,7 @@ sr-Latn:
         organization: Organizacija
         organization_owner: Vlasnik naloga
       organization:
+        organization_title: Organizacija
         general_informations: Opšte informacije
         Configuration: Konfiguracija
         lms_configuration: LMS Konfiguracija
@@ -1248,6 +1278,10 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Typo link
       global_config:
+        global_config: Globalna konfiguracija
+        rise_up_base_url: Rise Up osnovni URL
+        iban: IBAN
+        bic: BIC
         search: Pretraga
         root_redirect_url: Osnovni URL za preusmeravanje
         options: Opcije
@@ -1262,6 +1296,7 @@ sr-Latn:
         subscription_config: Podešavanje pretplate
         admin_primary_color: Primarna boja administratora
         google_map_api_key: Google map API ključ
+        bank_account_name: Naziv bankovnog računa
         billing_details_company_name: Naziv kompanije
         billing_details_company_number: Broj kompanije
         billing_details_line_1: Linija adrese 1
@@ -1311,6 +1346,7 @@ sr-Latn:
         three_sixty_learning_sso_secret: SSO tajni
         revocation_notice_period_in_days: Period obaveštenja o opozivu u danima
         subscription_grace_period_in_days: Rok tolerancije za pretplatu u danima
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Broj narudžbenice
         billable_kind:
@@ -1356,6 +1392,7 @@ sr-Latn:
         postal_code: Poštanski broj
       argument:
         description: Opis
+        identifier: Identifikator
         icon: Ikonica
       catalog:
         slug: URL
@@ -1377,6 +1414,7 @@ sr-Latn:
         customer: Kupac
         kind: Tip zahteva
         product: Proizvod
+        product_id: Proizvod
         kinds:
           cpf_request: Zahtev za CPF
           generic_request: Opšti zahtev
@@ -1393,6 +1431,7 @@ sr-Latn:
         phone: Telefon
         phone_number: Telefon
         user: Klijent
+        user_id: Klijent
         program: Program
         learners_count: Koliko ljudi želite da obučite?
         themes_of_interest: Teme od interesa
@@ -1432,6 +1471,7 @@ sr-Latn:
         order: Redosled
         yunoo_name: Naziv Yunoo
       frequently_asked_question:
+        identifier: Identifikator
         yunoo_title: Pitanje
         content: Odgovor
       yunoo/path:
@@ -1578,6 +1618,7 @@ sr-Latn:
         name: Naslov
         description: Opis
         image: 'Slika (Preporučene dimenzije: 1185 x 396)'
+        display_image: Prikaži sliku
       learning_items_skill:
         skill: Naziv
       subscription:
@@ -1592,6 +1633,8 @@ sr-Latn:
         start_date: Datum početka
       manager:
         email: E-pošta
+        first_name: Ime
+        last_name: Prezime
         access_control_list: Dozvole
       product:
         general_informations: Opšte informacije
@@ -1714,11 +1757,19 @@ sr-Latn:
         first_name: Ime
         last_name: Prezime
         headline: Naslov
+        email: E-pošta
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Naziv grupe
         item: Stavka (Proizvod/Organizacija...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta opis
+        og_description: OG opis
+        og_title: OG naslov
+        seo_title: SEO naslov
       rise_up/custom_header:
         tab: Ime kartice
         embedded_url: Ugrađeni URL
@@ -1872,6 +1923,7 @@ sr-Latn:
         organization: Organizacija
         organization_owner: Vlasnik naloga
       organization:
+        organization_title: Organizacija
         general_informations: Opšte informacije
         Configuration: Konfiguracija
         lms_configuration: Konfiguracija LMS-a
@@ -1947,6 +1999,10 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Link za tipografiju
       global_config:
+        global_config: Globalna konfiguracija
+        rise_up_base_url: Osnovni URL za Rise Up
+        iban: IBAN
+        bic: BIC
         search: Pretraga
         root_redirect_url: Osnovni URL za preusmeravanje
         options: Opcije
@@ -1961,6 +2017,7 @@ sr-Latn:
         subscription_config: Konfiguracija pretplate
         admin_primary_color: Admin osnovna boja
         google_map_api_key: Google map api ključ
+        bank_account_name: Naziv bankovnog računa
         billing_details_company_name: Naziv kompanije
         billing_details_company_number: Broj kompanije
         billing_details_line_1: Adresa linija 1
@@ -2010,6 +2067,7 @@ sr-Latn:
         three_sixty_learning_sso_secret: Tajno SSO
         revocation_notice_period_in_days: Period obaveštavanja o opozivu u danima
         subscription_grace_period_in_days: Pretplatni grejs period u danima
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Broj narudžbenice
         billable_kind:
@@ -2055,6 +2113,7 @@ sr-Latn:
         postal_code: Poštanski broj
       argument:
         description: Opis
+        identifier: Identifikator
         icon: Ikona
       catalog:
         slug: URL
@@ -2076,6 +2135,7 @@ sr-Latn:
         customer: Kupac
         kind: Tip zahteva
         product: Proizvod
+        product_id: Proizvod
         kinds:
           cpf_request: Zahtev za CPF
           generic_request: Opšti zahtev
@@ -2092,6 +2152,7 @@ sr-Latn:
         phone: Telefon
         phone_number: Telefon
         user: Klijent
+        user_id: Klijent
         program: Program
         learners_count: Koliko osoba želite obučiti?
         themes_of_interest: Teme od interesa
@@ -2131,6 +2192,7 @@ sr-Latn:
         order: Redosled
         yunoo_name: Yunoo ime
       frequently_asked_question:
+        identifier: Identifikator
         yunoo_title: Pitanje
         content: Odgovor
       yunoo/path:
@@ -2277,6 +2339,7 @@ sr-Latn:
         name: Naslov
         description: Opis
         image: 'Slika (Preporučene dimenzije: 1185 x 396)'
+        display_image: Prikaži sliku
       learning_items_skill:
         skill: Naziv
       subscription:
@@ -2291,6 +2354,8 @@ sr-Latn:
         start_date: Datum početka
       manager:
         email: E-pošta
+        first_name: Ime
+        last_name: Prezime
         access_control_list: Dozvole
       product:
         general_informations: Opšte informacije
@@ -2413,6 +2478,9 @@ sr-Latn:
         first_name: Ime
         last_name: Prezime
         headline: Naslov
+        email: E-pošta
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Naziv grupe
         item: Stavka (Proizvod/Organizacija...)
@@ -2470,7 +2538,10 @@ sr-Latn:
         one: Kategorija
         few: Kategorije
         other: Kategorije
-      global_config: Opšta konfiguracija
+      global_config:
+        one: Globalna konfiguracija
+        few: Globalne konfiguracije
+        other: Globalnih konfiguracija
       custom_field_value:
         one: Vrednost prilagođenog polja
         few: Vrednosti prilagođenih polja
@@ -2687,6 +2758,11 @@ sr-Latn:
         few: Ponude
         other: Ponude
     attributes:
+      page:
+        meta_description: Meta opis
+        og_description: OG opis
+        og_title: OG naslov
+        seo_title: SEO naslov
       rise_up/custom_header:
         tab: Naziv taba
         embedded_url: Ugrađeni URL
@@ -2840,6 +2916,7 @@ sr-Latn:
         organization: Organizacija
         organization_owner: Vlasnik naloga
       organization:
+        organization_title: Organizacija
         general_informations: Opšte informacije
         Configuration: Konfiguracija
         lms_configuration: Konfiguracija LMS-a
@@ -2915,6 +2992,10 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Tipografski link
       global_config:
+        global_config: Globalna konfiguracija
+        rise_up_base_url: Rise Up osnovni URL
+        iban: IBAN
+        bic: BIC
         search: Pretraga
         root_redirect_url: URL osnovne stranice preusmeravanja
         options: Opcije
@@ -2929,6 +3010,7 @@ sr-Latn:
         subscription_config: Konfiguracija pretplate
         admin_primary_color: Primarna boja administracije
         google_map_api_key: Google mapa API ključ
+        bank_account_name: Naziv bankovnog računa
         billing_details_company_name: Naziv kompanije
         billing_details_company_number: Broj kompanije
         billing_details_line_1: Adresa linija 1
@@ -2978,6 +3060,7 @@ sr-Latn:
         three_sixty_learning_sso_secret: SSO tajna
         revocation_notice_period_in_days: Period obaveštenja o opozivu u danima
         subscription_grace_period_in_days: Period milosti za pretplatu u danima
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Broj narudžbenice
         billable_kind:
@@ -3023,6 +3106,7 @@ sr-Latn:
         postal_code: Poštanski kod
       argument:
         description: Opis
+        identifier: Identifikator
         icon: Ikonica
       catalog:
         slug: URL
@@ -3044,6 +3128,7 @@ sr-Latn:
         customer: Kupac
         kind: Tip zahteva
         product: Proizvod
+        product_id: Proizvod
         kinds:
           cpf_request: CPF zahtev
           generic_request: Opšti zahtev
@@ -3060,6 +3145,7 @@ sr-Latn:
         phone: Telefon
         phone_number: Telefon
         user: Klijent
+        user_id: Klijent
         program: Program
         learners_count: Koliko ljudi želite da obučite?
         themes_of_interest: Teme od interesa
@@ -3099,6 +3185,7 @@ sr-Latn:
         order: Redosled
         yunoo_name: Naziv Yunoo-a
       frequently_asked_question:
+        identifier: Identifikator
         yunoo_title: Pitanje
         content: Odgovor
       yunoo/path:
@@ -3245,6 +3332,7 @@ sr-Latn:
         name: Naslov
         description: Opis
         image: 'Slika (preporučene dimenzije: 1185 x 396)'
+        display_image: Prikaži sliku
       learning_items_skill:
         skill: Naziv
       subscription:
@@ -3259,6 +3347,8 @@ sr-Latn:
         start_date: Datum početka
       manager:
         email: E-pošta
+        first_name: Ime
+        last_name: Prezime
         access_control_list: Dozvole
       product:
         general_informations: Opšte informacije
@@ -3381,6 +3471,9 @@ sr-Latn:
         first_name: Ime
         last_name: Prezime
         headline: Naslov
+        email: E-pošta
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Naziv grupe
         item: Stavka (proizvod/organizacija...)

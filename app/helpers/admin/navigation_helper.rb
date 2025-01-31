@@ -125,6 +125,10 @@ module Admin
       if resource_name == 'catalogs' && current_tenant.catalog_mode_single?
         return display_resource_name(resource).singularize
       end
+      if resource_name == 'global_configs'
+        return I18n.t('activerecord.models.global_config.one')
+      end
+
 
       return t('admin.page_builder') if resource_name == 'app_styles' && @current_account.maglev_site
 
@@ -147,7 +151,7 @@ module Admin
                   'testimonials', 'rise_up/custom_headers']
         },
         {
-          section: t('en.common.product.users_and_role'),
+          section: t('common.product.users_and_role'),
           items: %w[managers customers authors organizations registrations registration_requests
                     tickets admin_import_from_lms_path stripe]
         },

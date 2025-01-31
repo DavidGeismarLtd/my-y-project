@@ -231,10 +231,10 @@ cs:
         maintenance_mode: "Umožňuje nastavit web do režimu údržby."
         revocation_notice_period_in_days: "Počet dní před automatickým zrušením licencí. Od tohoto okamžiku budou manažerovi organizace zasílány oznámení o výběru studentů, kteří mají být v případě snížení počtu licencí pro B2B předplatné zrušeni. Pokud nebude provedena žádná volba, někteří studenti budou automaticky zrušeni."
         subscription_grace_period_in_days: "Ochranná lhůta před automatickým zrušením licencí. Příklad: Pokud předplatné končí 10. 12. a ochranná lhůta je 7 dní, licence budou zrušeny 17. 12."
-    field:
+    fields:
       active_storage:
         upload_a_file: Nahrát soubor
-        actual_file: Aktuální soubor
+        actual_file: Skutečný soubor
     stats:
       customer_count: Počet vytvořených účtů
       total_turnover: Celkové tržby
@@ -264,8 +264,10 @@ cs:
         back_to_list: Zpět na seznam
         create: Vytvořit
     actions:
+      create: Vytvořit
       destroy: Odstranit
       show_resource: Zpět na %{name}
+      back_to_list: Zpět na seznam
     navigation:
       back_to_app: Zpět do katalogu
   devise:
@@ -321,6 +323,11 @@ cs:
         administrator:
           subject: "Byl(a) jste pozván(a), abyste se připojil(a) k %{account_name} jako správce."
   common:
+    page:
+      meta_description: Meta popis
+      og_description: OG popis
+      og_title: OG titulek
+      seo_title: SEO titulek
     rise_up/custom_header:
       tab: Název karty
       embedded_url: Vložený URL
@@ -474,6 +481,7 @@ cs:
       organization: Organizace
       organization_owner: Vlastník účtu
     organization:
+      organization_title: Organizace
       general_informations: Obecné informace
       Configuration: Konfigurace
       lms_configuration: Konfigurace LMS
@@ -549,6 +557,10 @@ cs:
       font_css_rule: Css rule (font-family)
       font_href: Typo odkaz
     global_config:
+      global_config: Globální konfigurace
+      rise_up_base_url: Základní URL adresa Rise Up
+      iban: IBAN
+      bic: BIC
       search: Hledat
       root_redirect_url: URL pro přesměrování rootu
       options: "Možnosti"
@@ -563,6 +575,7 @@ cs:
       subscription_config: "Konfigurace předplatného"
       admin_primary_color: Primární barva administrátora
       google_map_api_key: Klíč rozhraní API Map Google
+      bank_account_name: Název bankovního účtu
       billing_details_company_name: Název společnosti
       billing_details_company_number: IČO společnosti
       billing_details_line_1: Adresa - řádek 1
@@ -612,6 +625,7 @@ cs:
       three_sixty_learning_sso_secret: Tajný klíč SSO
       revocation_notice_period_in_days: Výpovědní lhůta v dnech
       subscription_grace_period_in_days: Toleranční doba předplatného ve dnech
+      rise_up_partner_id: Partner RiseUp
     invoice:
       purchase_order_number: Číslo objednávky
       billable_kind:
@@ -657,6 +671,7 @@ cs:
       postal_code: PSČ
     argument:
       description: Popis
+      identifier: Identifikátor
       icon: Ikona
     catalog:
       slug: URL
@@ -678,6 +693,7 @@ cs:
       customer: Zákazník
       kind: Typ požadavku
       product: Produkt
+      product_id: Produkt
       kinds:
         cpf_request: Žádost o CPF
         generic_request: Obecná žádost
@@ -694,6 +710,7 @@ cs:
       phone: Telefon
       phone_number: Telefon
       user: Klient
+      user_id: Klient
       program: Program
       learners_count: Kolik lidí si přejete vyškolit?
       themes_of_interest: Témata zájmu
@@ -733,6 +750,7 @@ cs:
       order: Pořadí
       yunoo_name: Název Yunoo
     frequently_asked_question:
+      identifier: Identifikátor
       yunoo_title: Otázka
       content: Odpověď
     yunoo/path:
@@ -879,6 +897,7 @@ cs:
       name: Název
       description: Popis
       image: "Obrázek (Doporučené rozměry: 1185 x 396)"
+      display_image: Zobrazit obrázek
     learning_items_skill:
       skill: Název
     subscription:
@@ -893,6 +912,8 @@ cs:
       start_date: Datum zahájení
     manager:
       email: E-mail
+      first_name: Jméno
+      last_name: Příjmení
       access_control_list: Oprávnění
     product:
       general_informations: General informations
@@ -1015,11 +1036,19 @@ cs:
       first_name: Jméno
       last_name: Příjmení
       headline: Headline
+      email: E-mail
+      twitter_url: URL adresa Twitteru
+      linkedin_url: URL adresa LinkedInu
     group_item:
       present_group_name: Název skupiny
       item: Item (Product/Organization...)
   helpers:
     label:
+      page:
+        meta_description: Meta popis
+        og_description: OG popis
+        og_title: OG titulek
+        seo_title: SEO titulek
       rise_up/custom_header:
         tab: Tab name
         embedded_url: Embedded URL
@@ -1173,6 +1202,7 @@ cs:
         organization: Organizace
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organizace
         general_informations: General informations
         Configuration: Konfigurace
         lms_configuration: LMS Configuration
@@ -1248,6 +1278,10 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
       global_config:
+        global_config: Globální konfigurace
+        rise_up_base_url: Základní adresa URL pro Rise Up
+        iban: IBAN
+        bic: BIC
         search: Hledat
         root_redirect_url: URL pro přesměrování
         options: Možnosti
@@ -1262,6 +1296,7 @@ cs:
         subscription_config: Konfigurace předplatného
         admin_primary_color: Primární barva administrátora
         google_map_api_key: Klíč API Google Map
+        bank_account_name: Název bankovního účtu
         billing_details_company_name: Název společnosti
         billing_details_company_number: IČO
         billing_details_line_1: Adresa - řádek 1
@@ -1311,6 +1346,7 @@ cs:
         three_sixty_learning_sso_secret: Tajné SSO
         revocation_notice_period_in_days: Výpovědní lhůta ve dnech
         subscription_grace_period_in_days: Ochranná lhůta pro odběr ve dnech
+        rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Číslo objednávky
         billable_kind:
@@ -1356,6 +1392,7 @@ cs:
         postal_code: PSČ
       argument:
         description: Popis
+        identifier: Identifikátor
         icon: Ikona
       catalog:
         slug: URL
@@ -1377,6 +1414,7 @@ cs:
         customer: Zákazník
         kind: Typ požadavku
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: Požadavek CPF
           generic_request: Obecný požadavek
@@ -1393,6 +1431,7 @@ cs:
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Kolik lidí si přejete vyškolit?
         themes_of_interest: Témata zájmu
@@ -1432,6 +1471,7 @@ cs:
         order: Order
         yunoo_name: Yunoo name
       frequently_asked_question:
+        identifier: Identifikátor
         yunoo_title: Otázka
         content: Odpověď
       yunoo/path:
@@ -1578,6 +1618,7 @@ cs:
         name: Název
         description: Popis
         image: 'Obrázek (doporučené rozměry: 1185 x 396)'
+        display_image: Zobrazit obrázek
       learning_items_skill:
         skill: Název
       subscription:
@@ -1592,6 +1633,8 @@ cs:
         start_date: Datum zahájení
       manager:
         email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
         access_control_list: Oprávnění
       product:
         general_informations: Obecné informace
@@ -1714,11 +1757,19 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         headline: Nadpis
+        email: E-mail
+        twitter_url: URL adresa Twitteru
+        linkedin_url: URL adresa LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta popis
+        og_description: OG popis
+        og_title: OG titulek
+        seo_title: SEO titulek
       rise_up/custom_header:
         tab: Název karty
         embedded_url: Vložená URL adresa
@@ -1872,6 +1923,7 @@ cs:
         organization: Organizace
         organization_owner: Vlastník účtu
       organization:
+        organization_title: Organizace
         general_informations: Obecné informace
         Configuration: Konfigurace
         lms_configuration: Konfigurace LMS
@@ -1947,6 +1999,10 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
       global_config:
+        global_config: Globální konfigurace
+        rise_up_base_url: Základní URL adresa Rise Up
+        iban: IBAN
+        bic: BIC
         search: Hledat
         root_redirect_url: URL pro přesměrování kořenového adresáře
         options: Možnosti
@@ -1961,6 +2017,7 @@ cs:
         subscription_config: Konfigurace předplatného
         admin_primary_color: Primární barva administrátora
         google_map_api_key: Klíč Google Map API
+        bank_account_name: Název bankovního účtu
         billing_details_company_name: Název společnosti
         billing_details_company_number: IČO společnosti
         billing_details_line_1: Adresa - řádek 1
@@ -2010,6 +2067,7 @@ cs:
         three_sixty_learning_sso_secret: Tajné SSO
         revocation_notice_period_in_days: Výpovědní lhůta v dnech
         subscription_grace_period_in_days: Lhůta prodloužení odběru v dnech
+        rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Číslo objednávky
         billable_kind:
@@ -2055,6 +2113,7 @@ cs:
         postal_code: PSČ
       argument:
         description: Popis
+        identifier: Identifikátor
         icon: Ikona
       catalog:
         slug: URL
@@ -2076,6 +2135,7 @@ cs:
         customer: Zákazník
         kind: Typ požadavku
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: Žádost o CPF
           generic_request: Obecná žádost
@@ -2092,6 +2152,7 @@ cs:
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Kolik lidí si přejete proškolit?
         themes_of_interest: Témata zájmu
@@ -2131,6 +2192,7 @@ cs:
         order: Pořadí
         yunoo_name: Název Yunoo
       frequently_asked_question:
+        identifier: Identifikátor
         yunoo_title: Otázka
         content: Odpověď
       yunoo/path:
@@ -2277,6 +2339,7 @@ cs:
         name: Název
         description: Popis
         image: 'Obrázek (Doporučené rozměry: 1185 x 396)'
+        display_image: Zobrazit obrázek
       learning_items_skill:
         skill: Název
       subscription:
@@ -2291,6 +2354,8 @@ cs:
         start_date: Datum zahájení
       manager:
         email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
         access_control_list: Oprávnění
       product:
         general_informations: Obecné informace
@@ -2413,6 +2478,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         headline: Titulek
+        email: E-mail
+        twitter_url: URL adresa Twitteru
+        linkedin_url: URL adresa LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
@@ -2472,7 +2540,11 @@ cs:
         few: Kategorie
         many: Kategorie
         other: Kategorie
-      global_config: Obecné informace
+      global_config:
+        one: Globální konfigurace
+        few: Globální konfigurace
+        many: Globální konfigurace
+        other: Globální konfigurace
       custom_field_value:
         one: Hodnota vlastního pole
         few: Hodnoty vlastních polí
@@ -2742,6 +2814,11 @@ cs:
         many: Poptávky
         other: Poptávky
     attributes:
+      page:
+        meta_description: Meta popis
+        og_description: OG popis
+        og_title: OG titulek
+        seo_title: SEO titulek
       rise_up/custom_header:
         tab: Název karty
         embedded_url: Vložená URL adresa
@@ -2895,6 +2972,7 @@ cs:
         organization: Organizace
         organization_owner: Vlastník účtu
       organization:
+        organization_title: Organizace
         general_informations: Obecné informace
         Configuration: Konfigurace
         lms_configuration: Konfigurace LMS
@@ -2970,6 +3048,10 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typografický odkaz
       global_config:
+        global_config: Globální konfigurace
+        rise_up_base_url: Základní adresa URL pro Rise Up
+        iban: IBAN
+        bic: BIC
         search: Hledat
         root_redirect_url: URL kořenového adresáře pro přesměrování
         options: Možnosti
@@ -2984,6 +3066,7 @@ cs:
         subscription_config: Konfigurace předplatného
         admin_primary_color: Primární barva administrátora
         google_map_api_key: Klíč Google Map API
+        bank_account_name: Název bankovního účtu
         billing_details_company_name: Název společnosti
         billing_details_company_number: IČO
         billing_details_line_1: Ulice a číslo popisné
@@ -3033,6 +3116,7 @@ cs:
         three_sixty_learning_sso_secret: Tajný klíč SSO
         revocation_notice_period_in_days: Výpovědní lhůta v dnech
         subscription_grace_period_in_days: Ochranná lhůta předplatného (ve dnech)
+        rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Číslo objednávky
         billable_kind:
@@ -3078,6 +3162,7 @@ cs:
         postal_code: PSČ
       argument:
         description: Popis
+        identifier: Identifikátor
         icon: Ikona
       catalog:
         slug: URL
@@ -3099,6 +3184,7 @@ cs:
         customer: Zákazník
         kind: Typ požadavku
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: Žádost o CPF
           generic_request: Obecný požadavek
@@ -3115,6 +3201,7 @@ cs:
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Kolik lidí si přejete vyškolit?
         themes_of_interest: Témata zájmu
@@ -3154,6 +3241,7 @@ cs:
         order: Pořadí
         yunoo_name: Název Yunoo
       frequently_asked_question:
+        identifier: Identifikátor
         yunoo_title: Otázka
         content: Odpověď
       yunoo/path:
@@ -3300,6 +3388,7 @@ cs:
         name: Název
         description: Popis
         image: 'Obrázek (Doporučené rozměry: 1185 x 396)'
+        display_image: Zobrazit obrázek
       learning_items_skill:
         skill: Název
       subscription:
@@ -3314,6 +3403,8 @@ cs:
         start_date: Datum zahájení
       manager:
         email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
         access_control_list: Oprávnění
       product:
         general_informations: Obecné informace
@@ -3436,6 +3527,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         headline: Hlavní titulek
+        email: E-mail
+        twitter_url: URL adresa Twitteru
+        linkedin_url: URL adresa LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)

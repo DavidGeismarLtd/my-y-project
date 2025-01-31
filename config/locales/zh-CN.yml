@@ -231,7 +231,7 @@ zh-CN:
         maintenance_mode: "允许将站点设置为维护模式。"
         revocation_notice_period_in_days: "自动撤销许可证之前的天数。从此时起，通知将发送给组织的经理，以选择要撤销的学习者，以防 B2B 订阅的许可证数量减少。如果没有进行选择，部分学习者将被自动撤销。"
         subscription_grace_period_in_days: "自动撤销许可证之前的宽限期。例如：如果订阅在 10 月 12 日结束，并且宽限期为 7 天，则许可证将在 12 月 17 日撤销。"
-    field:
+    fields:
       active_storage:
         upload_a_file: Nahrát soubor
         actual_file: 实际文件
@@ -264,8 +264,10 @@ zh-CN:
         back_to_list: 返回列表
         create: 创建
     actions:
+      create: 创建
       destroy: 删除
       show_resource: 返回%{name}
+      back_to_list: 返回列表
     navigation:
       back_to_app: 返回目录
   devise:
@@ -321,6 +323,11 @@ zh-CN:
         administrator:
           subject: "您被邀请以管理员身份加入%{account_name}"
   common:
+    page:
+      meta_description: Meta描述
+      og_description: OG描述
+      og_title: OG标题
+      seo_title: SEO标题
     rise_up/custom_header:
       tab: 标签名称
       embedded_url: 嵌入式URL
@@ -474,6 +481,7 @@ zh-CN:
       organization: 组织
       organization_owner: 账户所有者
     organization:
+      organization_title: 组织
       general_informations: 通用信息
       Configuration: 配置
       lms_configuration: LMS 配置
@@ -549,6 +557,10 @@ zh-CN:
       font_css_rule: Css 规则（字体系列）
       font_href: 排版链接
     global_config:
+      global_config: 全局配置
+      rise_up_base_url: Rise Up 基础 URL
+      iban: IBAN
+      bic: BIC
       search: 搜索
       root_redirect_url: 重定向根URL
       options: "选项"
@@ -563,6 +575,7 @@ zh-CN:
       subscription_config: "订阅配置"
       admin_primary_color: 管理员主颜色
       google_map_api_key: 谷歌地图API密钥
+      bank_account_name: 银行账户名称
       billing_details_company_name: 公司名称
       billing_details_company_number: 公司号码
       billing_details_line_1: 地址行1
@@ -612,6 +625,7 @@ zh-CN:
       three_sixty_learning_sso_secret: SSO密钥
       revocation_notice_period_in_days: 撤销通知期限（天）
       subscription_grace_period_in_days: 订阅宽限期（天）
+      rise_up_partner_id: RiseUp合作伙伴
     invoice:
       purchase_order_number: 采购订单号
       billable_kind:
@@ -657,6 +671,7 @@ zh-CN:
       postal_code: 邮政编码
     argument:
       description: 描述
+      identifier: 标识符
       icon: 图标
     catalog:
       slug: URL
@@ -678,6 +693,7 @@ zh-CN:
       customer: 客户
       kind: 请求类型
       product: 产品
+      product_id: 产品
       kinds:
         cpf_request: CPF请求
         generic_request: 通用请求
@@ -694,6 +710,7 @@ zh-CN:
       phone: 电话
       phone_number: 电话
       user: 客户端
+      user_id: 客户端
       program: 计划
       learners_count: 您希望培训多少人？
       themes_of_interest: 感兴趣的话题
@@ -733,6 +750,7 @@ zh-CN:
       order: 顺序
       yunoo_name: Yunoo名称
     frequently_asked_question:
+      identifier: 标识符
       yunoo_title: 问题
       content: 回答
     yunoo/path:
@@ -879,6 +897,7 @@ zh-CN:
       name: 标题
       description: 描述
       image: "图像<b>(</b>推荐尺寸：1185 x 396<b>)</b>"
+      display_image: 显示图片
     learning_items_skill:
       skill: 名称
     subscription:
@@ -893,6 +912,8 @@ zh-CN:
       start_date: 开始日期
     manager:
       email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
       access_control_list: 权限
     product:
       general_informations: 通用信息
@@ -1015,11 +1036,19 @@ zh-CN:
       first_name: 名
       last_name: 姓
       headline: 标题
+      email: 电子邮件地址
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: 群组名称
       item: 项目 (产品/组织...)
   helpers:
     label:
+      page:
+        meta_description: 元描述
+        og_description: OG描述
+        og_title: OG标题
+        seo_title: SEO标题
       rise_up/custom_header:
         tab: 标签名
         embedded_url: 嵌入式URL
@@ -1173,6 +1202,7 @@ zh-CN:
         organization: 组织
         organization_owner: 账户所有者
       organization:
+        organization_title: 组织
         general_informations: 通用信息
         Configuration: 配置
         lms_configuration: LMS配置
@@ -1248,6 +1278,10 @@ zh-CN:
         font_css_rule: CSS 规则 （字体家族）
         font_href: 排版链接
       global_config:
+        global_config: 全局配置
+        rise_up_base_url: Rise Up 基础网址
+        iban: IBAN
+        bic: BIC
         search: 搜索
         root_redirect_url: 重定向根 URL
         options: 选项
@@ -1262,6 +1296,7 @@ zh-CN:
         subscription_config: 订阅配置
         admin_primary_color: 管理员主颜色
         google_map_api_key: Google 地图 API 密钥
+        bank_account_name: 银行账户名称
         billing_details_company_name: 公司名称
         billing_details_company_number: 公司编号
         billing_details_line_1: 地址行 1
@@ -1311,6 +1346,7 @@ zh-CN:
         three_sixty_learning_sso_secret: SSO密钥
         revocation_notice_period_in_days: 撤销通知期限（天）
         subscription_grace_period_in_days: 订阅宽限期（天）
+        rise_up_partner_id: RiseUp合作伙伴
       invoice:
         purchase_order_number: 采购订单号
         billable_kind:
@@ -1356,6 +1392,7 @@ zh-CN:
         postal_code: 邮政编码
       argument:
         description: 描述
+        identifier: 标识符
         icon: 图标
       catalog:
         slug: URL
@@ -1377,6 +1414,7 @@ zh-CN:
         customer: 客户
         kind: 请求类型
         product: 产品
+        product_id: 产品
         kinds:
           cpf_request: CPF请求
           generic_request: 常规请求
@@ -1393,6 +1431,7 @@ zh-CN:
         phone: 电话
         phone_number: 电话
         user: 客户
+        user_id: 客户端
         program: 计划
         learners_count: 您希望培训多少人？
         themes_of_interest: 感兴趣的主题
@@ -1432,6 +1471,7 @@ zh-CN:
         order: 顺序
         yunoo_name: Yunoo 名称
       frequently_asked_question:
+        identifier: 标识符
         yunoo_title: 问题
         content: 回答
       yunoo/path:
@@ -1578,6 +1618,7 @@ zh-CN:
         name: 标题
         description: 描述
         image: 图像（推荐尺寸：1185 x 396）
+        display_image: 显示图片
       learning_items_skill:
         skill: 名称
       subscription:
@@ -1592,6 +1633,8 @@ zh-CN:
         start_date: 开始日期
       manager:
         email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
         access_control_list: 权限
       product:
         general_informations: 通用信息
@@ -1714,11 +1757,19 @@ zh-CN:
         first_name: 名
         last_name: 姓
         headline: 标题
+        email: 电子邮件地址
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: 群组名称
         item: 项目（产品/组织）
   activemodel:
     attributes:
+      page:
+        meta_description: 元描述
+        og_description: OG描述
+        og_title: OG标题
+        seo_title: SEO标题
       rise_up/custom_header:
         tab: 选项卡名称
         embedded_url: 嵌入式URL
@@ -1872,6 +1923,7 @@ zh-CN:
         organization: 组织
         organization_owner: 账户所有者
       organization:
+        organization_title: 组织
         general_informations: 通用信息
         Configuration: 配置
         lms_configuration: LMS 配置
@@ -1947,6 +1999,10 @@ zh-CN:
         font_css_rule: CSS规则<b>(</b>font-family)
         font_href: 排版链接
       global_config:
+        global_config: 全局配置
+        rise_up_base_url: Rise Up 基础 URL
+        iban: IBAN
+        bic: BIC
         search: 搜索
         root_redirect_url: 重定向根 URL
         options: 选项
@@ -1961,6 +2017,7 @@ zh-CN:
         subscription_config: 订阅配置
         admin_primary_color: 管理员主颜色
         google_map_api_key: Google地图API密钥
+        bank_account_name: 银行账户名称
         billing_details_company_name: 公司名称
         billing_details_company_number: 公司编号
         billing_details_line_1: 地址行 1
@@ -2010,6 +2067,7 @@ zh-CN:
         three_sixty_learning_sso_secret: SSO密钥
         revocation_notice_period_in_days: 撤销通知期（以天为单位）
         subscription_grace_period_in_days: 订阅宽限期（以天为单位）
+        rise_up_partner_id: RiseUp合作伙伴
       invoice:
         purchase_order_number: 采购订单号
         billable_kind:
@@ -2055,6 +2113,7 @@ zh-CN:
         postal_code: 邮政编码
       argument:
         description: 描述
+        identifier: 标识符
         icon: 图标
       catalog:
         slug: URL
@@ -2076,6 +2135,7 @@ zh-CN:
         customer: 客户
         kind: 请求类型
         product: 产品
+        product_id: 产品
         kinds:
           cpf_request: CPF请求
           generic_request: 通用请求
@@ -2092,6 +2152,7 @@ zh-CN:
         phone: 电话
         phone_number: 电话
         user: 客户端
+        user_id: 客户端
         program: 计划
         learners_count: 您希望培训多少人？
         themes_of_interest: 感兴趣的主题
@@ -2131,6 +2192,7 @@ zh-CN:
         order: 排序
         yunoo_name: Yunoo 名称
       frequently_asked_question:
+        identifier: 标识符
         yunoo_title: 问题
         content: 回答
       yunoo/path:
@@ -2277,6 +2339,7 @@ zh-CN:
         name: 标题
         description: 描述
         image: 'Image (Recommended dimensions : 1185 x 396)'
+        display_image: 显示图片
       learning_items_skill:
         skill: 名称
       subscription:
@@ -2291,6 +2354,8 @@ zh-CN:
         start_date: 开始日期
       manager:
         email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
         access_control_list: 权限
       product:
         general_informations: 通用信息
@@ -2413,6 +2478,9 @@ zh-CN:
         first_name: 名
         last_name: 姓
         headline: 标题
+        email: 电子邮件地址
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: 群组名称
         item: 项目 (产品/组织...)
@@ -2466,7 +2534,8 @@ zh-CN:
         other: 积分
       category:
         other: 类别
-      global_config: 通用配置
+      global_config:
+        other: 全局配置
       custom_field_value:
         other: 自定义字段值
       custom_field_definition:
@@ -2577,6 +2646,11 @@ zh-CN:
       quote:
         other: 报价
     attributes:
+      page:
+        meta_description: Meta描述
+        og_description: OG描述
+        og_title: OG标题
+        seo_title: SEO标题
       rise_up/custom_header:
         tab: 标签名称
         embedded_url: 嵌入网址
@@ -2730,6 +2804,7 @@ zh-CN:
         organization: 组织
         organization_owner: 账户所有者
       organization:
+        organization_title: 组织
         general_informations: 通用信息
         Configuration: 配置
         lms_configuration: LMS 配置
@@ -2805,6 +2880,10 @@ zh-CN:
         font_css_rule: CSS规则（字体族）
         font_href: 链接排版
       global_config:
+        global_config: 全球配置
+        rise_up_base_url: Rise Up 基础网址
+        iban: IBAN
+        bic: BIC
         search: 搜索
         root_redirect_url: 根重定向URL
         options: 选项
@@ -2819,6 +2898,7 @@ zh-CN:
         subscription_config: 订阅配置
         admin_primary_color: 管理主颜色
         google_map_api_key: Google 地图 api key
+        bank_account_name: 银行账户名称
         billing_details_company_name: 公司名称
         billing_details_company_number: 公司编号
         billing_details_line_1: 地址行 1
@@ -2868,6 +2948,7 @@ zh-CN:
         three_sixty_learning_sso_secret: SSO 秘密
         revocation_notice_period_in_days: 撤销通知期限（天）
         subscription_grace_period_in_days: 订阅宽限期（天）
+        rise_up_partner_id: RiseUp合作伙伴
       invoice:
         purchase_order_number: 采购订单编号
         billable_kind:
@@ -2913,6 +2994,7 @@ zh-CN:
         postal_code: 邮政编码
       argument:
         description: 描述
+        identifier: 标识符
         icon: 图标
       catalog:
         slug: URL
@@ -2934,6 +3016,7 @@ zh-CN:
         customer: 客户
         kind: 请求类型
         product: 产品
+        product_id: 产品
         kinds:
           cpf_request: CPF 请求
           generic_request: 通用请求
@@ -2950,6 +3033,7 @@ zh-CN:
         phone: 电话
         phone_number: 电话
         user: 客户端
+        user_id: 客户端
         program: 计划
         learners_count: 您想培训多少人？
         themes_of_interest: 感兴趣的话题
@@ -2989,6 +3073,7 @@ zh-CN:
         order: 排序
         yunoo_name: Yunoo名称
       frequently_asked_question:
+        identifier: 标识符
         yunoo_title: 问题
         content: 回答
       yunoo/path:
@@ -3135,6 +3220,7 @@ zh-CN:
         name: 标题
         description: 描述
         image: 图像（推荐尺寸：1185 x 396）
+        display_image: 显示图像
       learning_items_skill:
         skill: 名称
       subscription:
@@ -3149,6 +3235,8 @@ zh-CN:
         start_date: 开始日期
       manager:
         email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
         access_control_list: 权限
       product:
         general_informations: 通用信息
@@ -3271,6 +3359,9 @@ zh-CN:
         first_name: 名
         last_name: 姓
         headline: 标题
+        email: 电子邮件地址
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: 群组名称
         item: 项目（产品/组织...）
