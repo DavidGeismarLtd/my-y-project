@@ -9,8 +9,7 @@ class SingleSignOnController < ApplicationController
   }.freeze
 
   def sign_in_yunoo
-    token = params[:token]
-    route = params[:route]
+    token = params[:jwttoken] || params[:token]
     secret = ENV.fetch('YUNOO_SSO_SECRET', nil)
     if secret.blank?
       render plain: 'Missing SSO secret', status: :internal_server_error
@@ -50,9 +49,9 @@ class SingleSignOnController < ApplicationController
       end
       # Store token usage (Prevent Replay Attack)
       JwtTracker.create!(jti:, used_at: Time.current)
-
+      route = params[:route] || default_redirect_route_after_sso(yunoo_role)
       # Redirect to the route provided, fallback if nil
-      redirect_to route.presence || default_redirect_route_after_sso(yunoo_role), notice: 'Successfully logged in!'
+      redirect_to route, notice: 'Successfully logged in!'
     rescue JWT::DecodeError
       render plain: 'Invalid token', status: :unauthorized
     rescue JWT::ExpiredSignature
@@ -73,6 +72,8 @@ class SingleSignOnController < ApplicationController
     when 'manager'
       admin_root_path
     when 'customer'
+      root_path
+    else
       root_path
     end
   end
