@@ -65,12 +65,6 @@ class Author < ApplicationRecord
       .distinct
   }
 
-  scope :in_published_products_in_catalog, lambda { |catalog, locale = I18n.locale|
-    joins(:products)
-      .where('products.publication_status ->> ? = ?', locale, 'true')
-      .where(products: { catalog_id: catalog.id })
-      .distinct
-  }
   # slug
   friendly_id :full_name, use: :scoped, scope: :account_id
 
