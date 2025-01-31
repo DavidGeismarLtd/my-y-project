@@ -234,7 +234,7 @@ pt:
     field:
       active_storage:
         upload_a_file: Enviar um arquivo
-        actual_file: Ficheiro real
+        actual_file: Arquivo real
     stats:
       customer_count: Número de contas criadas
       total_turnover: Receita total
@@ -2468,7 +2468,7 @@ pt:
       category:
         one: Categoria
         other: Categorias
-      global_config: Configuração geral
+      global_config: Informação geral
       custom_field_value:
         one: Valor do Campo Personalizado
         other: Valor do Campo Personalizado

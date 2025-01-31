@@ -8,6 +8,8 @@
 #  active_fundings_filter       :boolean          default(FALSE)
 #  active_languages_filter      :boolean          default(TRUE)
 #  active_skills_filter         :boolean          default(TRUE)
+#  allow_user_signin            :boolean          default(TRUE), not null
+#  allow_user_signup            :boolean          default(TRUE), not null
 #  description                  :text
 #  is_default                   :boolean          default(FALSE), not null
 #  name                         :string
@@ -63,6 +65,15 @@ class Catalog < ApplicationRecord
   #     active_checkout_types_filter ||
   #     active_fundings_filter
   # end
+
+  def signin_enabled?
+    allow_user_signin
+  end
+
+  def signup_enabled?
+    allow_user_signup
+  end
+
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
     ::FriendlyId::Disabler.disabled? ? id&.to_s : super

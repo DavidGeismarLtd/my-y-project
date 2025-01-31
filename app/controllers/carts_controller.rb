@@ -1,4 +1,5 @@
 class CartsController < ApplicationController
+  include CatalogScoped
   include DatalayerSupport
   include CartSupport
   helper_method :cart_items_for_gtm

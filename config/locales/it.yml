@@ -3850,7 +3850,7 @@ it:
       short:
         day: gio.
         week: mer.
-        month: lun.
+        month: me.
         year: a.
     maintenances:
       show:

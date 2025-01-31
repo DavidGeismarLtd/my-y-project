@@ -234,7 +234,7 @@ bg:
     field:
       active_storage:
         upload_a_file: Качване на файл
-        actual_file: Действителен файл
+        actual_file: Текущ файл
     stats:
       customer_count: Брой създадени профили
       total_turnover: Общ приход

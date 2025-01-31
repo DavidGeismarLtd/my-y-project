@@ -234,7 +234,7 @@ fr:
     field:
       active_storage:
         upload_a_file: Importer un fichier
-        actual_file: Fichier réel
+        actual_file: Fichier actuel
     stats:
       customer_count: Nombre de comptes crées
       total_turnover: Revenu total
@@ -692,7 +692,7 @@ fr:
       message: Message
       company_name: Société
       phone: Téléphone
-      phone_number: Tel
+      phone_number: Téléphone
       user: Client
       program: Parcours
       learners_count: Nombre d'apprenants à former
@@ -1391,7 +1391,7 @@ fr:
         message: Message
         company_name: Société
         phone: Téléphone
-        phone_number: Tel
+        phone_number: Téléphone
         user: Client
         program: Parcours
         learners_count: Nombre d'apprenants à former
@@ -2090,7 +2090,7 @@ fr:
         message: Message
         company_name: Société
         phone: Téléphone
-        phone_number: Tel
+        phone_number: Téléphone
         user: Client
         program: Parcours
         learners_count: Nombre d'apprenants à former
@@ -3003,7 +3003,7 @@ fr:
         message: Message
         company_name: Société
         phone: Téléphone
-        phone_number: Tel
+        phone_number: Téléphone
         user: Client
         program: Parcours
         learners_count: Nombre d'apprenants à former
@@ -3841,7 +3841,7 @@ fr:
       short:
         day: jo.
         week: sem.
-        month: lu.
+        month: mo.
         year: an
     maintenances:
       show:

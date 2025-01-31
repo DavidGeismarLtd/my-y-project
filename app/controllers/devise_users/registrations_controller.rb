@@ -2,7 +2,9 @@
 
 class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   include DatalayerSupport
+  include CatalogScoped
   before_action :configure_sign_up_params, only: [:create]
+  before_action :check_signup_enabled, only: %i[new create]
   # before_action :configure_account_update_params, only: [:update]
 
   # GET /resource/sign_up
@@ -12,41 +14,18 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource    build_resource(sign_up_params)
   def create
-    if current_tenant.enable_sign_ups
-      super
-    else
-      flash[:error] = I18n.t('devise.registrations.alerts.sign_ups_not_enabled')
-      redirect_to root_path
-    end
+    super
   end
 
-  # GET /resource/edit
-  # def edit
-  #   super
-  # end
+  private
 
-  # PUT /resource
-  # def update
-  #   super
-  # end
+  def check_signup_enabled
+    return if @catalog.allow_user_signup?
 
-  # DELETE /resource
-  # def destroy
-  #   super
-  # end
+    flash[:error] = I18n.t('devise.registrations.alerts.sign_ups_not_enabled')
+    redirect_to root_path
+  end
 
-  # GET /resource/cancel
-  # Forces the session data which is usually expired after sign
-  # in to be expired now. This is useful if the user wants to
-  # cancel oauth signing in/up in the middle of the process,
-  # removing all OAuth session data.
-  # def cancel
-  #   super
-  # end
-
-  # protected
-
-  # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
     params[:user][:lms_email] = params[:user][:email]
     devise_parameter_sanitizer.permit(

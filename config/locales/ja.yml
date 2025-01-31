@@ -2466,7 +2466,7 @@ ja:
         other: クレジット
       category:
         other: カテゴリ
-      global_config: 全般構成
+      global_config: 一般情報
       custom_field_value:
         other: カスタム欄の値
       custom_field_definition:

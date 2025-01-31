@@ -342,7 +342,7 @@ cs:
       required: Povinné
     custom_field_value:
       value: Hodnota
-      entity: Entity
+      entity: Subjekt
       custom_field_definition: Definice
     collaborator:
       email: E-mail
@@ -964,7 +964,7 @@ cs:
       goals: Learning Goals
       languages: Available languages
       testimonials: Testimonials
-      marketplace: Marketplace
+      marketplace: Tržiště
       users_and_role: Uživatelé a role
       sales_and_billing: Prodej a fakturace
       settings: Nastavení
@@ -1428,7 +1428,7 @@ cs:
         argument_ids: Arguments
       skill:
         slug: Identifier
-        identifier: Identifier
+        identifier: Identifikátor
         order: Order
         yunoo_name: Yunoo name
       frequently_asked_question:
@@ -1663,7 +1663,7 @@ cs:
         goals: Cíle učení
         languages: Dostupné jazyky
         testimonials: Recenze
-        marketplace: Marketplace
+        marketplace: Tržiště
         users_and_role: Uživatelé a role
         sales_and_billing: Prodej a fakturace
         settings: Nastavení
@@ -2127,7 +2127,7 @@ cs:
         argument_ids: Argumenty
       skill:
         slug: Identifikátor
-        identifier: Identifier
+        identifier: Identifikátor
         order: Pořadí
         yunoo_name: Název Yunoo
       frequently_asked_question:
@@ -2362,7 +2362,7 @@ cs:
         goals: Cíle učení
         languages: Dostupné jazyky
         testimonials: Doporučení
-        marketplace: Marketplace
+        marketplace: Tržiště
         users_and_role: Uživatelé a role
         sales_and_billing: Prodej a fakturace
         settings: Nastavení
@@ -2472,7 +2472,7 @@ cs:
         few: Kategorie
         many: Kategorie
         other: Kategorie
-      global_config: Obecná konfigurace
+      global_config: Obecné informace
       custom_field_value:
         one: Hodnota vlastního pole
         few: Hodnoty vlastních polí
@@ -2620,8 +2620,8 @@ cs:
         other: Školení
       payment_transaction:
         one: Platba
-        few: Payments
-        many: Payments
+        few: Platby
+        many: Platby
         other: Platby
       organization_owner:
         one: Vlastník organizace
@@ -2718,8 +2718,8 @@ cs:
         other: Registrace
       ticket:
         one: Požadavek
-        few: Requests
-        many: Requests
+        few: Žádosti
+        many: Žádosti
         other: Žádosti
       mobility_text_translation:
         one: Překlad
@@ -3150,7 +3150,7 @@ cs:
         argument_ids: Argumenty
       skill:
         slug: Identifikátor
-        identifier: Identifier
+        identifier: Identifikátor
         order: Pořadí
         yunoo_name: Název Yunoo
       frequently_asked_question:
@@ -3385,7 +3385,7 @@ cs:
         goals: Cíle učení
         languages: Dostupné jazyky
         testimonials: Hodnocení
-        marketplace: Marketplace
+        marketplace: Tržiště
         users_and_role: Uživatelé a role
         sales_and_billing: Prodeje a fakturace
         settings: Nastavení

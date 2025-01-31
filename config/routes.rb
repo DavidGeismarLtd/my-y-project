@@ -140,6 +140,12 @@ Rails.application.routes.draw do
         passwords: 'devise_users/passwords'
       }
     )
+
+    devise_scope :user do
+      get 'admin/sign_in', to: 'devise_users/sessions#new_admin', as: :new_admin_session
+      post 'admin/sign_in', to: 'devise_users/sessions#create_admin', as: :create_admin_session
+    end
+
     resources :authors, only: [:index, :show]
     resources :languages, only: [:index, :show] do
       resources :products, only: :index

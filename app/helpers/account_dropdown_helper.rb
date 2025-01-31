@@ -6,8 +6,8 @@ module AccountDropdownHelper
         items << { name: I18n.t('menu.profile'), path: main_app.profile_path,
                    method: :get }
       end
-      items << { name: I18n.t('menu.logout'), path: main_app.destroy_user_session_path, method: :delete }
-    elsif current_tenant.enable_sign_ups
+      items << { name: I18n.t('menu.logout'), path: main_app.destroy_user_session_path, method: :delete, turbo: false }
+    elsif @catalog.signup_enabled?
       items << { name: I18n.t('menu.login'), path: main_app.new_user_session_path }
       items << { name: I18n.t('menu.sign_up'), path: sign_up_path }
     end

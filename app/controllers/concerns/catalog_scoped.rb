@@ -3,7 +3,6 @@ module CatalogScoped
 
   included do
     before_action :set_catalog
-    before_action :authorize_catalog_access
   end
 
   private
@@ -14,9 +13,5 @@ module CatalogScoped
                else
                  Catalog.find_by(is_default: true)
                end
-  end
-
-  def authorize_catalog_access
-    authenticate_user! if @catalog.access_type_private?
   end
 end

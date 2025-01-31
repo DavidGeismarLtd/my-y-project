@@ -234,7 +234,7 @@ ko:
     field:
       active_storage:
         upload_a_file: 파일 업로드
-        actual_file: 실제 파일
+        actual_file: Actual file
     stats:
       customer_count: 생성된 사용자 계정
       total_turnover: 총 수익
@@ -2466,7 +2466,7 @@ ko:
         other: 크레딧
       category:
         other: 카테고리
-      global_config: 일반 구성
+      global_config: General Configuration
       custom_field_value:
         other: 사용자 지정 필드 값
       custom_field_definition:

@@ -2468,7 +2468,7 @@ el:
       category:
         one: Κατηγορία
         other: Κατηγορίες
-      global_config: Γενική Ρύθμιση
+      global_config: Γενική διαμόρφωση
       custom_field_value:
         one: Τιμή προσαρμοσμένου πεδίου
         other: Τιμές προσαρμοσμένων πεδίων

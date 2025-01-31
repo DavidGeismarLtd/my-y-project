@@ -2468,7 +2468,7 @@ es:
       category:
         one: Categoría
         other: Categorías
-      global_config: Configuración general
+      global_config: Configuracion general
       custom_field_value:
         one: Valor del campo personalizado
         other: Valor del campo personalizado
@@ -3850,7 +3850,7 @@ es:
       short:
         day: d.
         week: mi.
-        month: lu.
+        month: m.
         year: a.
     maintenances:
       show:

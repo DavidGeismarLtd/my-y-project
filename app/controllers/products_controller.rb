@@ -5,6 +5,7 @@ class ProductsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index filter_products search]
   before_action :set_ticket, only: [:show]
   include CatalogScoped
+  include CatalogAccessVerification
 
   def index
     if params[:language_id]

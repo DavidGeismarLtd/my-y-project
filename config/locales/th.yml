@@ -2466,7 +2466,7 @@ th:
         other: เครดิต
       category:
         other: หมวดหมู่
-      global_config: การตั้งค่าทั่วไป
+      global_config: ข้อมูลทั่วไป
       custom_field_value:
         other: ค่าช่องข้อมูลที่กำหนดเอง
       custom_field_definition:
