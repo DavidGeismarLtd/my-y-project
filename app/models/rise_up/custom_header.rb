@@ -6,6 +6,7 @@
 #  embedded_url       :string
 #  full_width         :boolean          default(FALSE)
 #  hide_breadcrumb    :boolean          default(FALSE)
+#  jwt_secret_key     :string
 #  kind               :string           default("standalone"), not null
 #  lifecycle          :string           default("live")
 #  lms_data           :jsonb            not null
@@ -54,6 +55,7 @@ module RiseUp
     validates :account_id, presence: true
     validates :kind, presence: true
     enum kind: { child: 'child', parent: 'parent', standalone: 'standalone' }, _prefix: :kind
+    enum jwt_secret_key: { rise_up: 'rise_up', yunoo: 'yunoo' }, _prefix: :jwt_secret_key
     # Callbacks to interact with the Custom Header API as part of the transaction
     before_create :create_on_riseup # Move the creation API call to before_create
     before_update :update_on_riseup  # Update API call before updating the record
@@ -102,12 +104,20 @@ module RiseUp
         link_url: kind_parent? ? nil : embedded_url,
         user_group_ids: groups.map(&:lms_id),
         parent_id: parent&.lms_id,
-        jwt_secret_key: account.rise_up_sso_secret,
+        jwt_secret_key:,
         full_width:,
         hide_breadcrumb:,
         open_in_new_window:,
         external: false
       }
+    end
+
+    def jwt_secret_key
+      if jwt_secret_key == 'rise_up'
+        account.rise_up_sso_secret
+      else
+        ENV.fetch('YUNOO_SSO_SECRET')
+      end
     end
 
     # Method to handle the deletion of a custom header on the RiseUp API
