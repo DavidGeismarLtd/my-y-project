@@ -104,7 +104,11 @@ module RiseUp
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
       app_style.update(style_config)
-      attach_logos if logo_url.present?
+      begin
+        attach_logos if logo_url.present?
+      rescue StandardError => e
+        Rails.logger.error "Error attaching logos: #{e.message}"
+      end
       @account
     end
 
