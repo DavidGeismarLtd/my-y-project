@@ -1,11 +1,11 @@
 :root {
   --btn-primary-background-color: #F26A5B;
   --btn-primary-background-color-o-25: color-mix(in srgb, var(--btn-primary-background-color) 25%, transparent);
-  --btn-primary-background-color-lighten: color-mix(in srgb, var(--btn-primary-background-color), white 20%);
+  --btn-primary-background-color-lighten: color-mix(in srgb, var(--btn-primary-background-color), white 80%);
   --btn-primary-background-color-darken: color-mix(in srgb, var(--btn-primary-background-color), black 20%);
   --btn-primary-text-color: #FFFFFF;
   --btn-secondary-background-color: #140027;
-  --btn-secondary-background-color-lighten: color-mix(in srgb, var(--btn-secondary-background-color), white 20%);
+  --btn-secondary-background-color-lighten: color-mix(in srgb, var(--btn-secondary-background-color), white 80%);
   --btn-secondary-background-color-darken: color-mix(in srgb, var(--btn-secondary-background-color), black 20%);
   --btn-secondary-text-color: #FFFFFF;
   --callback-modal-background: #0575e6;

@@ -2,14 +2,14 @@
   <%= render_maglev_section :navbar %>
 <% else %>
   <div id="header" class="px-4 md:px-10 lg:py-0 w-full py-4 border-b border-gray-200 bg-white">
-    <div class="max-w-[94.5rem] m-auto flex items-center justify-between">
-        <div class="flex items-center justify-between">
-      <%= link_to current_tenant.root_redirect_url || root_path do %>
-        <div id='logo-header'>
-          <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block', style: "height: 66px; width: auto") %>
-          <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>
-        </div>
-      <% end %>
+    <div class="max-w-[94.5rem] m-auto flex items-center">
+      <div class="flex items-center">
+        <%= link_to current_tenant.root_redirect_url || root_path do %>
+          <div id='logo-header'>
+            <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block', style: "height: 66px; width: auto") %>
+            <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>
+          </div>
+        <% end %>
     </div>
     <div class="flex gap-8 flex-grow justify-center">
       <%= link_to I18n.t('menu.categories'), categories_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if categories.present? %>
@@ -35,12 +35,7 @@
       </div>
     </div>
     <!-- only desktop -->
-    <div class="hidden lg:flex flex-grow items-center">
-      <% if current_tenant.global_config.enable_search %>
-        <div class='hidden xl:flex max-w-[23.813rem] items-center flex-grow duration-150 ease-in-out mr-[2.5rem]' id="search-products-desktop">
-          <%= render 'shared/search_bar' %>
-        </div>
-      <% end %>
+    <div class="hidden lg:flex items-center">
       <% if current_user&.organization_manager? %>
         <%= link_to(
               I18n.t('menu.organization_space'),
@@ -62,23 +57,26 @@
             ) %>
           <% end %>
       <% end %>
-      <div id="header-navigation" class="flex justify-around items-center">
-        <%= render "shared/currency_selector" if current_tenant.multicurrency? %>
-        <% if current_tenant.multilingual? %>
-          <div class="ml-4">
-            <%= render 'shared/lang_switch' %>
+      <div id="header-navigation" class="flex justify-around items-center flex-grow">
+        <% if current_tenant.global_config.enable_search %>
+          <div class='hidden xl:flex items-center flex-grow duration-150 ease-in-out mr-[2.5rem]' id="search-products-desktop">
+            <%= render 'shared/search_bar' %>
           </div>
         <% end %>
+        <%= render "shared/currency_selector" if current_tenant.multicurrency? %>
+        <% if current_tenant.multilingual? %>
+            <%= render 'shared/lang_switch' %>
+        <% end %>
         <% if current_user.present? %>
-          <div class="ml-4 relative cursor-pointer p-1 flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
-            <div class="user-initials-icon shrink-0 grow-0">
+          <div class="ml-4 relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
+            <div class="user-initials-icon shrink-0 grow-0 font-bold w-10 h-10 rounded-full bg-primary text-white text-sm flex items-center justify-center">
               <%= current_user.initials %>
             </div>
             <div class="user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex direction-column">
               <span class="user-name text-sm text-ellipsis overflow-hidden font-semibold" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
             </div>
-            <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center ml-1 relative rounded-full hover:bg-riseup-inputs-border-default transition">
-              <i class="fa-solid fa-caret-down  text-center flex items-center justify-center text-lg"></i>
+            <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
+              <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
             </div>
             <%= render(
               partial: 'shared/floating_menu',
@@ -86,7 +84,7 @@
                 partial_id: "account-items",
                 items: account_items,
                 menu_name: "user-settings",
-                classes: "absolute right-0 top-9 z-[100]"
+                classes: "absolute right-0 top-12 z-[100] min-w-[12.5rem]"
               }) %>
           </div>
         <% end %>

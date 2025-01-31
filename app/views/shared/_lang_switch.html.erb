@@ -1,15 +1,17 @@
-<div data-controller='reveal' data-reveal-hidden-class='hidden' class="header-lang-switch-container relative">
-  <div data-action="click->reveal#toggle" class="flex cursor-pointer items-center">
-    <i class="fas fa-globe ml-2 w-3.5"></i><span class="pl-2"><%= current_language.code.upcase %></span>
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="E5E7EB" xmlns="http://www.w3.org/2000/svg" class='bg-gray-100'>
-      <path d="M12.0978 6.6136L8.77624 10.0286C8.63577 10.169 8.44534 10.2479 8.2468 10.2479C8.04826 10.2479 7.85783 10.169 7.71735 10.0286L4.39833 6.6136C4.35075 6.56703 4.31295 6.51142 4.28715 6.45003C4.26134 6.38864 4.24805 6.3227 4.24805 6.2561C4.24805 6.18949 4.26134 6.12356 4.28715 6.06216C4.31295 6.00077 4.35075 5.94516 4.39833 5.8986C4.49191 5.80547 4.6185 5.7532 4.75046 5.7532L11.7444 5.75195C11.81 5.75195 11.875 5.7649 11.9357 5.79007C11.9963 5.81523 12.0514 5.85211 12.0978 5.8986C12.1453 5.94516 12.1831 6.00077 12.2089 6.06216C12.2348 6.12356 12.248 6.18949 12.248 6.2561C12.248 6.3227 12.2348 6.38864 12.2089 6.45003C12.1831 6.51142 12.1453 6.56703 12.0978 6.6136Z" fill="#262A3E"></path>
-    </svg>
+<div data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="lang-switch" data-action="click->floating-menu#toggle" class="ml-4 relative cursor-pointer p-1 flex items-center gap-2">
+  <div class="lang-switch shrink-0 grow-0">
+    <i class="fas fa-globe ml-2 w-3.5"></i>
+    <span class="pl-2"><%= current_language.code.upcase %></span>
   </div>
-  <div  data-reveal-target="item" class="bg-white hidden absolute flex flex-col bg-gray-100 w-full py-1" style='z-index: 100;'>
-    <% current_tenant.languages.reject { |language| language.code == I18n.locale.to_s }.each do |language| %>
-      <%= link_to(maglev_switch_locale_path(language.code), class: 'pl-8 w-full hover:bg-primary hover:text-color-primary') do %>
-        <%= language.code.upcase %>
-      <% end %>
-    <% end %>
+  <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
+    <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
   </div>
+  <%= render(
+    partial: 'shared/floating_menu',
+    locals: {
+      partial_id: "lang-switch-items",
+      items: lang_switch_items,
+      menu_name: "lang-switch",
+      classes: "absolute right-0 top-9 z-[100]"
+    }) %>
 </div>

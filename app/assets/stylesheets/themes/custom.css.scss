@@ -315,7 +315,6 @@ div:has(> input[type="checkbox"]) {
 }
 
 .floating-menu {
-    min-width: 200px;
     background-color: #fff;
     box-shadow: var(--floating-menu-shadow);
     border: 1px solid var(--border-color);
@@ -329,7 +328,7 @@ div:has(> input[type="checkbox"]) {
         li {
             list-style: none;
             margin: 0;
-            margin: 8px;
+            padding: 0.5rem 0.625rem;
             border-radius: 0;
             overflow: hidden;
             a, i, span {
@@ -339,10 +338,15 @@ div:has(> input[type="checkbox"]) {
                 font-size: 14px;
             }
             a {
+                display: flex;
+                align-items: center;
                 border-radius: var(--border-radius);
                 &:hover {
                     border-radius: var(--border-radius);
-                    color: var(--btn-primary-text-color);
+                    background: var(--btn-primary-background-color-lighten);
+                }
+                &:active {
+                    background: var(--btn-primary-background-color);
                     i {
                         color: var(--btn-primary-text-color);
                     }
@@ -353,9 +357,6 @@ div:has(> input[type="checkbox"]) {
             }
             &.separator {
                 border-top: 1px solid var(--border-color);
-                a {
-                    margin-top: 4px;
-                }
             }
         }
     }
