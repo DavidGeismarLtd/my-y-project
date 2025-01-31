@@ -38,10 +38,13 @@ class SingleSignOnController < ApplicationController
 
         user = case yunoo_role
                when 'manager'
-                 Manager.new(email: user_info['email']).save(validate: false)
+                 Manager.new(email: user_info['email'], first_name: user_info['firstName'],
+                             last_name: user_info['lastName'])
                when 'customer'
-                 Customer.new(email: user_info['email']).save(validate: false)
+                 Customer.new(email: user_info['email'], first_name: user_info['firstName'],
+                              last_name: user_info['lastName'])
                end
+        user.save(validate: false)
         sign_in(user)
       else
         render plain: 'Missing role in token', status: :unauthorized
