@@ -13,9 +13,7 @@
 <div class="bg-white pb-12">
   <div class="max-w-[94.5rem] mx-auto px-12">
     <ul role="list" class="flex flex-wrap justify-center gap-y-20 text-center -mx-2 -mt-8">
-      <% whileLoop = 0 %>
-      <% while whileLoop < 2 %>
-            <% @authors.each do |author|  %>
+      <% @authors.each do |author|  %>
         <%= link_to author_path(author.slug), class: "basis-[calc((100%)-(0.5rem*2))] sm:basis-[calc((100%/2)-(0.5rem*2))] md:basis-[calc((100%/3)-(0.5rem*2))] lg:basis-[calc((100%/4)-(0.5rem*2))] xl:basis-[calc((100%/5)-(0.5rem*2))] mx-2 bg-white rounded-lg border border-riseup-inputs-border-default group transition hover:border-riseup-inputs-border-darker" do %>
 
           <li class="px-6">
@@ -24,8 +22,6 @@
             <p class="text-sm mb-8 mt-2"><%= author.headline %></p>
           </li>
         <% end %>
-      <% end %>
-      <% whileLoop += 1 %>
       <% end %>
       <!-- More people... -->
     </ul>
