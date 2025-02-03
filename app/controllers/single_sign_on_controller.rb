@@ -24,10 +24,10 @@ class SingleSignOnController < ApplicationController
       jti = user_info['jti']
 
       # Check if the token has already been used (replay attack prevention)
-      if JwtTracker.exists?(jti:)
-        render plain: 'Token has already been used', status: :unauthorized
-        return
-      end
+      # if JwtTracker.exists?(jti:)
+      #   render plain: 'Token has already been used', status: :unauthorized
+      #   return
+      # end
       # Find or create the user
       user = User.find_by(email: user_info['email'])
 
@@ -51,7 +51,7 @@ class SingleSignOnController < ApplicationController
         return
       end
       # Store token usage (Prevent Replay Attack)
-      JwtTracker.create!(jti:, used_at: Time.current)
+      # JwtTracker.create!(jti:, used_at: Time.current)
       route = params[:route] || default_redirect_route_after_sso(yunoo_role)
       # Redirect to the route provided, fallback if nil
       redirect_to route, notice: 'Successfully logged in!'
