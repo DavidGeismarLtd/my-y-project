@@ -4,6 +4,7 @@ require 'administrate/base_dashboard'
 
 class ProductDashboard < Administrate::BaseDashboard
   include MoneyRails::ActionViewExtension
+
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.
   #
@@ -48,62 +49,56 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     rise_up_sessions: Field::HasMany.with_options(
       export: false,
-      class_name: 'RiseUp::Session',
-      scope: -> { RiseUp::Session.where(lifecycle: 'live').order(lms_name: :asc) },
+      scope: -> { RiseUp::Session.includes(:training).where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: lambda { |_resource|
                               ActsAsTenant.current_tenant.lms_type_rise_up? && ActsAsTenant.current_tenant.rise_up_session_mode_session?
                             }
     ),
     rise_up_session_groups: Field::HasMany.with_options(
       export: false,
-      class_name: 'RiseUp::SessionGroup',
-      scope: -> { RiseUp::SessionGroup.where(lifecycle: 'live').order(lms_name: :asc) },
+      scope: -> { RiseUp::SessionGroup.includes(:training).where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: lambda { |_resource|
                               ActsAsTenant.current_tenant.lms_type_rise_up? && ActsAsTenant.current_tenant.rise_up_session_mode_session_group?
                             }
     ),
     rise_up_groups: Field::HasMany.with_options(
       export: false,
-      class_name: 'RiseUp::Group',
       scope: -> { RiseUp::Group.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_products_session_groups: Field::HasMany.with_options(
       export: false,
-      class_name: 'RiseUp::SessionGroup',
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     three_sixty_learning_groups: Field::HasMany.with_options(
       export: false,
-      class_name: 'ThreeSixtyLearning::Group',
       scope: -> { ThreeSixtyLearning::Group.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_sessions: Field::HasMany.with_options(
       export: false,
-      class_name: 'ThreeSixtyLearning::Session',
       scope: -> { ThreeSixtyLearning::Session.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_path_sessions: Field::HasMany.with_options(
       export: false,
-      class_name: 'ThreeSixtyLearning::PathSession',
       scope: -> { ThreeSixtyLearning::PathSession.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     products_three_sixty_learning_path_sessions: Field::HasMany.with_options(
       export: false,
-      class_name: 'ThreeSixtyLearning::PathSession',
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     canvas_instructure_sections: Field::HasMany.with_options(
       export: false,
-      class_name: 'CanvasInstructure::Section',
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
     ),
     # INSERT_NEW_LMS_SESSION_OBJECT
     products_skills: Field::HasMany.with_options(export: false),
-    skills: Field::HasMany.with_options(export: false),
+    skills: Field::HasMany.with_options(
+      export: false,
+      scope: -> { Skill.includes(:string_translations) }
+    ),
     author: Field::BelongsTo,
     open_for_registrations_session_presenter: Field::String.with_options(
       export: false,
@@ -226,8 +221,8 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     # talk about it with @did
     recommended_products: Field::HasMany.with_options(
-      export: false
-      # scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
+      export: false,
+      scope: -> { Product.includes(:string_translations).where(is_published: true) }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
