@@ -1,24 +1,19 @@
-
 # Table of Contents
 
-1.  [INSTALL](#orgd25b6f9)
-    1.  [NodeJS & Yarn](#org463100b)
-        1.  [Install node < v15](#org9d62a7e)
-        2.  [Yarn](#org3d67de5)
-    2.  [Setup](#org2610b08)
-        1.  [Packages](#org02261d6)
-        2.  [Database](#orge9e7f71)
-2.  [MANAGING DATABASES](#orgd5f04ba)
-    1.  [pull back prod db](#org75da0fb)
-    2.  [pull back staging db](#org73747d8)
-3.  [MANAGING PIPELINES](#orgda75bf0)
+1.  [Setup](#orgd25b6f9)
+    1.  [Installation](#org463100b)
+    2.  [Makefile](#org2610b08)
+2.  [Managing Databases](#orgd5f04ba)
+    1.  [Pull back prod db](#org75da0fb)
+    2.  [Pull back staging db](#org73747d8)
+3.  [Manage Pipelines](#orgda75bf0)
     1.  [To debug pipelines locally](#orgbed49db)
     2.  [Preview emails](#org5d1a178)
-4.  [STRIPE](#org697f5ce)
-5.  [OTHER](#orgdb7bd1e)
-    1.  [editable fields](#org29d010b)
-    2.  [no verify to deactivate tests](#org5b13b4d)
-    3.  [copy db from yunoo staging](#orgea5bfb6)
+4.  [Stripe](#org697f5ce)
+5.  [Other](#orgdb7bd1e)
+    1.  [Editable fields](#org29d010b)
+    2.  [No verify to deactivate tests](#org5b13b4d)
+    3.  [Copy db from yunoo staging](#orgea5bfb6)
     4.  [How to create a new session on 360Learning](#org77b3bb2)
     5.  [How to generate a wildcard certificate using certbot](#org4a61bba)
     6.  [Setup a new customer](#orge2c3e98)
@@ -26,117 +21,109 @@
         2.  [how to add ssl for a new custom domain](#orgf3360d1)
         3.  [creating a new demo<sub>account</sub>](#org11c9d02)
 
-
-
+    
 <a id="orgd25b6f9"></a>
 
-# INSTALL
-
+# Setup
 
 <a id="org463100b"></a>
+## Installation
 
-## Docker
+To be able to run the application, install Docker then clone the repository and run:
 
-- Fill `.env.local`
-- `docker-compose up`
-- `docker-compose exec web bin/rails db:prepare db:seed`
+`$ make up` Build all containers and init database
 
-## Add local test hosts
+Then run the following commands in separate terminal tabs
 
-```
-echo "# Yunoo" | sudo tee -a /etc/hosts
-echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
-```
+`$ make dev-server` Starts the rails development server
 
-## NodeJS & Yarn
+`$ make sidekiq` Starts Sidekiq for background jobs
 
+`$ make watch-js` Watches JavaScript files and recompiles on changes
+
+`$ make watch-css` Watches CSS files and recompiles on changes
 
 <a id="org9d62a7e"></a>
 
-### Install node < v15
+## Makefile
 
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-    nvm install $(cat .node-version)
+You can find at the root folder a makefile with a lof of commands
 
+`$ make help`
 
-<a id="org3d67de5"></a>
+### Docker environment
+
+Build and run required containers
+
+`$ make up`
+
+Stop containers
+
+`$ make down`
+
+Starts the rails development server
+
+`$ make dev-server`
+
+Starts Sidekiq for background jobs
+
+`$ make sidekiq`
+
+Watches JavaScript files and recompiles on changes
+
+`$ make watch-js`
+
+Watches CSS files and recompiles on changes
+
+`$ make watch-css`
+
+### Bundler
+
+Install Rails dependencies
+
+`$ make install`
 
 ### Yarn
+Install JS/CSS dependencies
 
-    yarn install --check-files
-
-
-<a id="org2610b08"></a>
-
-## Setup
-
-
-<a id="org02261d6"></a>
-
-### Packages
-
-1.  Install the gems
-
-        bundle install
-
-2.  Install yarn packages
-
-        yarn install --check-files
-
-3.  Environement variables
-
-    Ask for .env file, create a .env.local, .env.test
-
-
-<a id="orge9e7f71"></a>
+`$ make assets-install`
 
 ### Database
 
-1.  Structure
+Reset databases
 
-    1.  Without Postgresql installed
+`$ make reset-db`
 
-            brew install libpq
-            bundle config build.pg --with-opt-dir="/usr/local/opt/libpq"
+This command drop, create database and run migration and fixtures
+```
+rails db:create
+rails db:migrate
+rails db:seed
+```
 
-    2.  Commands
+### Translations
 
-            bundle exec rails db:create
-            bundle exec rails db:migrate
+Upload source translation files to Crowdin
 
-    3.  Drop development database
+`$ make update-translations`
 
-            bundle exec rails db:drop
+Download all translation files from Crowdin
 
-2.  Seed & commands
+`$ make download-translations`
 
-    1.  Seed
+# Staging env ?
 
-            bundle exec rails db:seed
-
-    2.  Editable files
-
-            bundle exec rake editables:migrations:add_fields_or_pages
-
-3. dump local db
-    pg_dump -U postgres -W -F t ecommmerce_saas_multitenant_development > db_dump_yunoo.tar
-<a id="orgd5f04ba"></a>
-
-# STAGING ENV
-
-staging env  is connected to stripe staging platform account called YUNOO-STAGING
+Staging env  is connected to stripe staging platform account called YUNOO-STAGING
 demo staging account is connected to stripe connected-account-staging
 
-# MANAGING DEPENDENCIES
-
+# Managing Dependencies ?
 - Pessimistic locking with pessimize https://hanamimastery.com/episodes/34-versioning-with-pessimize
 
-# MANAGING DATABASES
-
+# Managing Databases
 
 <a id="org75da0fb"></a>
 
-## pull back prod db
+## Pull back prod db
 
     heroku pg:pull postgresql-corrugated-51739 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a yunoo-b2c-prod
     rake after_production_db_pull:update_accounts_subdomain
@@ -146,11 +133,11 @@ demo staging account is connected to stripe connected-account-staging
     All those tasks can be accomplished with sh ./bin/setup_prod_for_local.sh
 <a id="org73747d8"></a>
 
-## pull back staging db
+## Pull back staging db
 
     heroku pg:pull postgresql-cubed-78730 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a yunoo-b2c-staging
 
-## copy prod db in staging db
+## Copy prod db in staging db
   sh bin/copy_prod_to_staging_and_setup.sh
   heroku pg:copy yunoo-b2c-prod::DATABASE DATABASE -a yunoo-b2c-staging
   heroku run rake staging_server:setup_accounts -a yunoo-b2c-staging
@@ -159,15 +146,13 @@ demo staging account is connected to stripe connected-account-staging
   This could be used to copy production data into a staging app for testing purposes.
 <a id="orgda75bf0"></a>
 
-# MANAGING PIPELINES
-
+# Manage Pipelines
 
 <a id="orgbed49db"></a>
 
 ## To debug pipelines locally
 
     heroku ci:debug
-
 
 <a id="org5d1a178"></a>
 
@@ -178,8 +163,7 @@ demo staging account is connected to stripe connected-account-staging
 
 <a id="org697f5ce"></a>
 
-# STRIPE
-
+# Stripe
 <https://dashboard.stripe.com/dashboard>
 <https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e>
 
@@ -194,7 +178,7 @@ demo staging account is connected to stripe connected-account-staging
 
 <a id="orgdb7bd1e"></a>
 
-## STRIPE
+## Stripe
 
 ALL account are created as LIVE ACCOUNT except
 - 360Learning connected standard stripe account for production demo platform which is a test account and is connected to the YUNOO stripe platform account
@@ -246,19 +230,18 @@ Users can manage the payment methods they want to accept from stripe checkout us
 
 ### Checkout Settings
 https://dashboard.stripe.com/settings/checkout
-# OTHER
 
+# Other
 
 <a id="org29d010b"></a>
 
-## editable fields
+## Editable fields
 
 Never wrap them on a p tag ALWAYS use a div
 
-
 <a id="org5b13b4d"></a>
 
-## no verify to deactivate tests
+## No verify to deactivate tests
 
 \`\`\`
 &#x2013;no-verify
@@ -267,7 +250,7 @@ Never wrap them on a p tag ALWAYS use a div
 
 <a id="orgea5bfb6"></a>
 
-## copy db from yunoo staging
+## Copy db from yunoo staging
 
     heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
 

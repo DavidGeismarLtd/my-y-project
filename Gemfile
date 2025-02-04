@@ -125,6 +125,10 @@ group :development do
   gem 'better_errors', '~> 2.9.1'
   gem 'binding_of_caller', "~> 1.0.0"
   gem 'rubocop', "~> 1.39.0"
+  gem 'rubocop-rails', require: false
+  gem 'rubocop-rake', require: false
+  gem 'panolint', require: false
+  gem 'rubocop-rspec', require: false
   # Use MaglevCLI to install Maglev PRO
 end
 
