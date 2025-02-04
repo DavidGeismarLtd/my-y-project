@@ -7,6 +7,7 @@ DOCKER_COMP = docker compose
 WORKDIR = /app
 RUBY_IMAGE = riseup-monetisation-ruby
 DOCKER_EXEC_RUBY = docker exec -it ${RUBY_IMAGE}
+DOCKER_EXEC_RUBY_NO_INTERACTIVE = docker exec ${RUBY_IMAGE}
 NODE_IMAGE_18 = node:18.20.6
 DOCKER_EXEC_NODE_18 = docker run --rm -v .:${WORKDIR} -w ${WORKDIR} ${NODE_IMAGE_18}
 
@@ -53,6 +54,12 @@ sidekiq:
 ##—— Ruby 💎 ——————————————————————————————————————————————————————————————————
 ruby-install: ## Build ruby dependencies using bundler
 	@$(DOCKER_EXEC_RUBY) bundle install
+
+lint: ## Run lint-staged
+	@$(DOCKER_EXEC_RUBY_NO_INTERACTIVE) bundle exec rubocop -a --fail-level E
+
+lint-commit: ## Run commitlint
+	@$(DOCKER_EXEC_RUBY_NO_INTERACTIVE) bash -c 'npm run lint-commit'
 
 ##—— JavaScript 🐱 ————————————————————————————————————————————————————————————
 assets-install: ## Build javascript dependencies
