@@ -62,8 +62,8 @@
   },
   "husky": {
     "hooks": {
-      "pre-commit": "lint-staged",
-      "commit-msg": "npm run lint-commit"
+      "pre-commit": "make lint",
+      "commit-msg": "make lint-commit"
     }
   },
   "engines": {
