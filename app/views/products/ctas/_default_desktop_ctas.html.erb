@@ -1,35 +1,39 @@
 
 <div>
-  <div class="mb-4">
+  <div class="mb-2">
     <% if cart_has_product %>
       <%= component(:button_tertiary, t('ctas.cart.access'), cart_path) %>
     <% else %>
-      <%= component(
-        :button_secondary,
-        t('ctas.cart.add'),
+      <%= link_to(
         add_to_cart_path(
           checkout: {
             product_id: product.id,
             learning_item_global_id: product.learning_item_global_id
           }
-        )
-      ) %>
+        ),
+        class: "btn btn-primary icon-left mt-2"
+      ) do %>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <%= t('ctas.cart.add') %>
+      <% end %>
     <% end %>
   </div>
-  <%= component(
-    :button_primary, 
-    t('views.products.show.buy_now_cta'),
+  <%= link_to(
     direct_checkouts_path(
       checkout: { 
         product_id: product.id, 
         learning_item_global_id: product.learning_item_global_id 
       }
     ),
+    class: "btn btn-secondary icon-left mt-2",
     data: {
       turbo: false,
       controller: "checkout",  # Connect the Stimulus controller
       action: "click->checkout#redirectToCheckout"  # Bind the click event to the method
     },
     id: "checkout-button"
-  ) %>
+  ) do %>
+    <i class="fa-solid fa-cart-shopping-fast"></i>
+    <%= t('views.products.show.buy_now_cta') %>
+  <% end %>
 </div>

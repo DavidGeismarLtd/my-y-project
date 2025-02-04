@@ -1,7 +1,7 @@
 <% if skill.yunoo_name.present? %>
   <div class="<%= index > 0 ? 'ml-2' : ''%>">
     <!-- This example requires Tailwind CSS v2.0+ -->
-      <span data-value='<%= skill.name %>' class="filter-tag inline-flex rounded-full items-center py-1 font-medium btn-primary bg-white text-bluegray-900 <%= klasses %>">
+      <span data-value='<%= skill.name %>' class="filter-tag inline-flex rounded-md items-center py-1 font-medium btn-primary bg-white text-bluegray-900 <%= klasses %>">
       <%= skill.yunoo_name.truncate(20) %>
     </span>
   </div>

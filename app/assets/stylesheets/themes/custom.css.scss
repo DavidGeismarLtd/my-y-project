@@ -20,12 +20,15 @@ html {
     &[aria-expanded="false"] {
         [data-action] {
             svg {
-                transform: rotate(180deg);
+                &:not([data-transform]) {
+                    transform: rotate(180deg);
+                }
             }
         }
         [data-admin-accordion-target="expandable"] {
             opacity: 0;
-            padding: 0;
+            padding-top: 0;
+            padding-bottom: 0;
             height: 0px;
             pointer-events: none;
             overflow: hidden;
@@ -33,6 +36,28 @@ html {
                 opacity: 0;
             }
         }
+    }
+}
+
+[data-controller="read-more"] {
+    [data-action="click->read-more#toggle"] {
+        svg {
+            transition: 0.5s ease;
+        }
+    }
+    [data-read-more-target="content"] {
+        transition: 0.5s ease;
+        overflow: hidden;
+    }
+    &.expanded {
+        [data-action="click->read-more#toggle"] {
+            svg {
+                transform: rotate(180deg);
+            }
+        }
+    }
+    .extra {
+        transition: 0.5s ease;
     }
 }
 
@@ -44,6 +69,12 @@ html {
     transition: 0.25s ease;
     box-shadow: none;
     border: 1px solid transparent;
+    svg {
+        path {
+            transition: 0.25s ease;
+            fill: var(--btn-primary-text-color);
+        }
+    }
     &:hover {
         background: var(--btn-primary-background-color-darken)!important;
     }
@@ -51,11 +82,36 @@ html {
         border-color: var(--btn-primary-background-color);
         color: var(--btn-primary-background-color);
         background: transparent!important;
+        span {
+            color: var(--btn-primary-background-color);
+        }
+        svg {
+            path {
+                transition: 0.25s ease;
+                fill: var(--btn-primary-background-color);
+            }
+        }
         &:hover {
             background: transparent!important;
             color: var(--btn-primary-background-color-darken);
             border-color: var(--btn-primary-background-color-darken);
+            svg {
+                path {
+                    fill: var(--btn-primary-background-color-darken);
+                }
+            }
         }
+    }
+    &.ghost {
+        border-color: transparent;
+        &:hover,
+        &:focus,
+        &:active {
+            border-color: transparent;
+        }
+    }
+    &.tiny {
+        padding: 0;
     }
     &.btn-icon {
         position: relative;
@@ -90,6 +146,21 @@ html {
             }
         }
     }
+    &.icon-left, .icon-right {
+        i {
+            font-size: 14px;
+        }
+    }
+    &.icon-left {
+        svg, i {
+            margin-right: 12px;
+        }
+    }
+    &.icon-right {
+        svg, i {
+            margin-left: 12px;
+        }
+    }
     &.btn-submit {
         position: relative;
         input[type="submit"] {
@@ -104,6 +175,16 @@ html {
             }
         }
     }
+}
+
+h1 {
+    > a {
+        display: none!important;
+    }
+}
+
+.richtext {
+    line-height: normal;
 }
 
 /* forms */
@@ -227,7 +308,7 @@ div:has(> input[type="checkbox"]) {
         display: block;
         opacity: 1;
         position: relative;
-        border: 1px solid var(--border-color-light-grey);
+        border: 1px solid var(--border-color-light-grey)!important;
         background-color: transparent;
         border-radius: 4px!important;
         transition: 0.25s ease;
@@ -235,10 +316,10 @@ div:has(> input[type="checkbox"]) {
             cursor: pointer;
         }
         &:checked {
-            border-color: var(--border-color-light-grey);
+            border-color: var(--border-color-light-grey)!important;
             background-color: transparent;
             &:hover {
-                border-color: var(--border-color-light-grey);
+                border-color: var(--border-color-light-grey)!important;
                 background-color: transparent;
             }
         }
@@ -283,7 +364,7 @@ div:has(> input[type="checkbox"]) {
         }
         &:is(:not(:checked)):hover {
             cursor: pointer;
-            border-color: var(--btn-primary-background-color);
+            border-color: var(--btn-primary-background-color-lighten)!important;;
             background-color: transparent;
             &::before {
                 opacity: 0.25;

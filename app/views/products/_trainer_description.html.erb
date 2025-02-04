@@ -1,5 +1,5 @@
 <% cache([author, I18n.locale]) do %>
-  <div class="w-full bg-gray-100 p-4 rounded-md">
+  <div class="w-full p-4 bg-riseup-subtle-background border border-riseup-inputs-border-default rounded-md">
     <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-4"><%= I18n.t('views.programs.show.trainer') %></h2>
     <% if current_tenant.activate_authors_module %>
       <%= link_to author_path(author) do%>

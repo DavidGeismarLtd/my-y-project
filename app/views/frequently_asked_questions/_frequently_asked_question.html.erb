@@ -1,28 +1,19 @@
 <% cache([frequently_asked_question, I18n.locale]) do %>
-  <%= content_tag(
-      :div,
-      data:  {
-        controller: 'expand',
-        expand_active_class_value: 'fa-rotate-90',
-        action: 'click->expand#expand toggle_all@window->expand#toggle'
-      }
-    ) do %>
-    <dt class="text-lg">
-      <button type="button" class="text-left w-full flex justify-between items-start text-gray-400">
+  <div data-controller="admin-accordion" aria-expanded="false" class="mb-4 pb-4 last:mb-0 border border-riseup-inputs-border-default rounded-md">
+    <dt class="text-lg pt-3 px-4">
+      <button data-action="click->admin-accordion#toggle" type="button" class="text-left w-full flex justify-between items-center">
         <span class="font-medium text-gray-900"><%= frequently_asked_question.yunoo_title %></span>
-        <i class="mx-3 mt-1 fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300"
-          data-expand-target="caret"
-        ></i>
+        <i data-admin-accordion-target="icon" data-transform="rotate(90deg)" class="mx-3 fa-solid fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-500"></i>
       </button>
     </dt>
     <% if frequently_asked_question.content.present? %>
-      <dd class="max-h-0 overflow-hidden mt-2 pr-12"
-        data-expand-target="expandable"
+      <dd class=""
+        data-admin-accordion-target="expandable"
       >
-        <p class="text-md text-gray-500">
+        <p data-admin-accordion-target="subitem" class="text-md px-4 pt-3 leading-[normal]">
           <%= raw frequently_asked_question.content %>
         </p>
       </dd>
     <% end %>
-  <% end %>
+  </div>
 <% end %>

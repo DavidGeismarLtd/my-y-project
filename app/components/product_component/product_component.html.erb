@@ -25,7 +25,8 @@
           </span>
         <% end %>
         <% if product.funding_cpf? %>
-          <span class="absolute top-0 right-0 rounded text-xs p-2 font-bold bg-green-500 text-white z-10">
+          <span class="absolute bottom-3 left-3 rounded-lg text-xs p-2 py-[6px] font-semibold bg-white z-1 border border-riseup-inputs-border-default">
+            <i class="fa-fw fa-solid fa-graduation-cap mr-1"></i>
             <%= t('.cpf_funding_available') %>
           </span>
         <% end %>

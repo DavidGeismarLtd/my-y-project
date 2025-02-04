@@ -1,20 +1,30 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["expandable", "subitem"]
+  static targets = ["expandable", "subitem", "icon"]
   
   connect() {
     this.animating = false
-    this.subitemTargets.forEach((subitem, index) => {
-      subitem.style.transitionDelay = `${(index + 1) * 50}ms`
-    })
+    if (this.hasSubitemTarget) {
+      this.subitemTargets.forEach((subitem, index) => {
+        subitem.style.transitionDelay = `${(index + 1) * 50}ms`
+      })
+    }
+  }
+
+  totalHeight(item) {
+    const style = window.getComputedStyle(item)
+    const paddingTop = parseFloat(style.paddingTop)
+    const paddingBottom = parseFloat(style.paddingBottom)
+    const marginTop = parseFloat(style.marginTop)
+    const marginBottom = parseFloat(style.marginBottom)
+    return item.scrollHeight + paddingTop + paddingBottom + marginTop + marginBottom
   }
 
   toggle() {
     if (this.animating) return
     
-    const expandableHeight = this.expandableTarget.scrollHeight
-    
+    const expandableHeight = this.totalHeight(this.expandableTarget)
     if (this.element.getAttribute('aria-expanded') === 'true') {
       this.collapse(expandableHeight)
     } else {
@@ -26,6 +36,9 @@ export default class extends Controller {
     this.animating = true
     this.element.setAttribute('aria-expanded', 'false')
     this.expandableTarget.style.height = `${expandableHeight}px`
+    if (this.hasIconTarget) {
+      this.iconTarget.style.transform = ""
+    }
     
     setTimeout(() => {
       this.expandableTarget.style.height = '0px'
@@ -41,6 +54,10 @@ export default class extends Controller {
     this.animating = true
     this.element.setAttribute('aria-expanded', 'true')
     this.expandableTarget.style.height = `${expandableHeight}px`
+    this.expandableTarget.style.overflow = 'hidden'
+    if (this.hasIconTarget) {
+      this.iconTarget.style.transform = this.iconTarget.dataset.transform
+    }
     
     setTimeout(() => {
       this.expandableTarget.style.height = 'auto'

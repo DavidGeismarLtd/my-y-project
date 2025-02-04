@@ -1,9 +1,8 @@
-<div class="bg-white px-4 py-5 shadow sm:rounded-lg sm:px-6 mb-2">
+<div class="bg-white p-4 mb-2 border border-riseup-inputs-border-default rounded-md">
   <div class="inline-flex items-center">
-    <%= image_tag 'cpf_logo.png',class: "w-16 object-fill" %>
-    <p class="ml-3 text-sm font-bold"><%= I18n.t('views.products.show.cpf_info.title') %></p>
+    <%= image_tag 'cpf_logo.jpg',class: "w-16 object-fill" %>
+    <p class="ml-2 mr-2 text-sm font-bold"><%= I18n.t('views.products.show.cpf_info.title') %></p>
+    <%= render "components/cpf_modal" %>
   </div>
-
-  <%= render "components/cpf_modal" %>
 </div>
 

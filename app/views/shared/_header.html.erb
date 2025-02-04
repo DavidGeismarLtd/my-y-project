@@ -6,8 +6,8 @@
       <div class="flex items-center">
         <%= link_to current_tenant.root_redirect_url || root_path do %>
           <div id='logo-header'>
-            <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block', style: "height: 66px; width: auto") %>
-            <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px; max-width: 100px" ) %>
+            <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block max-h-[40px] w-[100%] max-w-[120px]') %>
+            <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden max-h-[40px] w-[100%] max-w-[100px]' ) %>
           </div>
         <% end %>
     </div>
@@ -92,12 +92,12 @@
           <%= link_to(
               I18n.t('menu.login'),
               new_user_session_path,
-              class: 'lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
+              class: 'btn btn-secondary ml-4'
             ) if @catalog.signin_enabled? %>
           <%= link_to(
               I18n.t('menu.sign_up'),
               sign_up_path,
-              class: ' lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
+              class: 'btn btn-primary ml-4'
             ) if @catalog.signup_enabled?%>
         <% end %>
         <% if current_tenant.should_display_cart? %>

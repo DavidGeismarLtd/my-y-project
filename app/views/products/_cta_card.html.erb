@@ -1,58 +1,61 @@
 <%= render 'cpf_info' if product.funding_cpf? %>
-<div class="relative bg-gradient-to-b from-gradient-start to-gradient-end md:rounded-lg p-4 md:p-6">
-  <div class="flex items-center text-color-gradient-bg mb-3">
-    <%= render(
-      RankingStarsComponent.new(
-        percentage: product.ranking_percentage
-      )
-    ) %>
-  </div>
-  <% if product.duration? %>
-    <div class="flex items-center text-color-gradient-bg mb-3">
-      <div><i class="fas fa-clock"></i> <%=  present_duration(product) %> <%= I18n.t("views.products.show.duration.content") %> </div>
+<div class="relative bg-white p-4 border border-riseup-inputs-border-default rounded-md">
+ <% if product.ranking_percentage? %>
+   <div class="flex items-center text-color-gradient-bg mb-3">
+      <%= render(
+        RankingStarsComponent.new(
+          percentage: product.ranking_percentage
+        )
+      ) %>
     </div>
-  <% end %>
+ <% end %>
 
-  <div class="mb-4">
-    <% if product.languages.present? %>
+  <% if product.languages.present? %>
+    <div class="mb-4">
       <span class='mr-2 text-color-gradient-bg text-xl'>
         <%= I18n.t('languages.available_in') %>
         <%= product.languages_as_text %>
       </span>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 
   <% unless product.acquisition_mode_no_payment? %>
-    <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
+    <div class="text-color-gradient-bg text-[28px] leading-[28px] font-semibold mb-4 flex flex-col">
       <%= render('products/price_with_tax_details', product:) if product.show_price_details %>
     </div>
   <% end %>
 
   <div>
-    <div class='mb-4 text-color-gradient-bg'>
+    <div class='mb-4'>
+      <% if product.duration? %>
+        <div class="flex items-center text-sm mb-2">
+          <div><i class="fa-fw fas fa-clock"></i> <%=  present_duration(product) %> <%= I18n.t("views.products.show.duration.content") %> </div>
+        </div>
+      <% end %>
       <%= render partial: 'arguments/argument', collection: product.arguments %>
+      <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
     </div>
+  </div>
 
-    <%= render 'products/product_ctas', product: product, cart_has_product: cart_has_product, mobile: false %>  
+  <div class="pt-3 mt-4 relative">
+    <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] bg-riseup-inputs-border-default absolute"></div>
+    <%= render 'products/product_ctas', product: product, cart_has_product: cart_has_product, mobile: false %> 
+     <% if product.quote_request %>
+      <%= link_to new_quote_path(I18n.locale, product_id: product.id), class: "btn btn-secondary icon-left mt-2" do %>
+        <i class="fa-solid fa-messages"></i>
+        <%= t("views.products.show.request_quote") %>
+      <% end %>
+     <% end %>
+     <% if product.invoice_request %>
+      <%= link_to new_invoice_path(I18n.locale, product_id: product.id), class: "btn btn-secondary icon-left mt-2" do %>
+        <i class="fa fa-file-text-o" ></i>
+        <%= t("views.products.show.invoice_request") %>
+      <% end %>
+      <% end %>
     <% if !product.redirect_to_contact_form_for_registration %>
       <div class='mt-2' >
         <%= render 'products/request_details', product: product  %>
       </div>
     <% end %>
-    <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>
-<% if product.quote_request %>
-  <div class="bg-white px-4 py-5 shadow-xl border border-black sm:rounded-lg sm:px-6 mb-2 mt-3">
-    <%= link_to t("views.products.show.request_quote"), new_quote_path(I18n.locale, product_id: product.id), class: "btn btn-secondary" %>
-  </div>
-<% end %>
-
-<% if product.invoice_request %>
-  <div class="bg-white px-4 py-5 shadow-xl border border-black sm:rounded-lg sm:px-6 mb-2 mt-3">
-    <%= link_to new_invoice_path(I18n.locale, product_id: product.id), class: "btn btn-secondary" do %>
-      <i class="fa fa-file-text-o text-white text-lg mr-2" ></i>
-      <%= t("views.products.show.invoice_request") %>
-    <% end %>
-  </div>
-<% end %>
