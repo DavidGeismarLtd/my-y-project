@@ -17,34 +17,44 @@
 <%= form_with local: true, model: organization_form, url: admin_organizations_path, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8" do |f| %>
   <div class="field-unit field-unit--string field-unit--required">
     <div class="field-unit__label">
-      <%= f.label :name, required: false, class: "block text-sm font-medium text-gray-900" %>
+      <%= f.label :name, required: false %>
     </div>
     <div class="field-unit__field">
-      <%= f.text_field :name, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :name, required: false %>
     </div>
   </div>
   <div class="field-unit field-unit--file">
     <div class="field-unit__label">
-      <%= f.label :logo, required: false, class: "block text-sm font-medium text-gray-900" %>
+      <%= f.label :logo, required: false %>
     </div>
     <div class="field-unit__field">
-      <%= f.file_field :logo, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+    <div class="attachments-listing"><div class="empty"></div></div>
+    <div class="mt-auto">
+      <div class="custom-upload">
+          <label for="<%= f.object_name %>_logo" class="button secondary icon-left">
+              <i class="fa-fw fa-solid fa-upload" aria-hidden="true"></i>
+              <%= I18n.t("administrate.fields.active_storage.upload_a_file", default: 'Upload a file') %>
+          </label>
+          <p class="file-name"></p>
+      </div>
+        <%= f.file_field :logo, required: false %>
+    </div>
     </div>
   </div>
   <div class="field-unit field-unit--file">
     <div class="field-unit__label">
-      <%= f.label :catalog_id, required: false, class: "block text-sm font-medium text-gray-900" %>
+      <%= f.label :catalog_id, required: false %>
     </div>
     <div class="field-unit__field">
-      <%= f.select :catalog_id, Catalog.all.collect { |p| [ p.name, p.id ] }, {class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md"} %>
+      <%= f.select :catalog_id, Catalog.all.collect { |p| [ p.name, p.id ] } %>
     </div>
   </div>
   <div class="field-unit field-unit--string field-unit--required">
     <div class="field-unit__label">
-      <%= f.label :learners_count, required: false, class: "block text-sm font-medium text-gray-900" %>
+      <%= f.label :learners_count, required: false %>
     </div>
     <div class="field-unit__field">
-      <%= f.select :learners_count, learners_count_select_values, {}, {class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" } %>
+      <%= f.select :learners_count, learners_count_select_values, {} %>
     </div>
   </div>
   <div class="field-unit field-unit--string field-unit--required">
@@ -52,7 +62,7 @@
       <%= f.label :last_name %>
     </div>
     <div class="field-unit__field">
-      <%= f.text_field :last_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :last_name, required: true %>
     </div>
   </div>
   <div class="field-unit field-unit--string field-unit--required">
@@ -60,7 +70,7 @@
       <%= f.label :first_name %>
     </div>
     <div class="field-unit__field">
-      <%= f.text_field :first_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :first_name, required: true %>
     </div>
   </div>
   <div class="field-unit field-unit--string field-unit--required">
@@ -68,10 +78,10 @@
       <%= f.label :email, required: true%>
     </div>
     <div class="field-unit__field">
-      <%= f.text_field :email, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :email, required: true %>
     </div>
   </div>
-  <div class="form-actions">
-    <%= f.submit I18n.t("views.contact.submit") %>
+  <div class="form-actions flex items-end justify-end">
+    <%= f.submit t('admin.form.create') %>
   </div>
 <% end %>

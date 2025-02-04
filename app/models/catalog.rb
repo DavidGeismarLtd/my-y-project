@@ -3,10 +3,13 @@
 # Table name: catalogs
 #
 #  id                           :bigint           not null, primary key
+#  access_type                  :string           default("public"), not null
 #  active_checkout_types_filter :boolean          default(TRUE)
 #  active_fundings_filter       :boolean          default(FALSE)
 #  active_languages_filter      :boolean          default(TRUE)
 #  active_skills_filter         :boolean          default(TRUE)
+#  allow_user_signin            :boolean          default(TRUE), not null
+#  allow_user_signup            :boolean          default(TRUE), not null
 #  description                  :text
 #  is_default                   :boolean          default(FALSE), not null
 #  name                         :string
@@ -46,6 +49,11 @@ class Catalog < ApplicationRecord
 
   after_commit :reset_cache
 
+  enum access_type: {
+    public: 'public',
+    private: 'private'
+  }, _prefix: :access_type
+
   # validation for is default scope account_id
   # def should_render_filters?
   #   @should_render_filters ||= filters_present? || params[:display_filters]
@@ -57,6 +65,15 @@ class Catalog < ApplicationRecord
   #     active_checkout_types_filter ||
   #     active_fundings_filter
   # end
+
+  def signin_enabled?
+    allow_user_signin
+  end
+
+  def signup_enabled?
+    allow_user_signup
+  end
+
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
     ::FriendlyId::Disabler.disabled? ? id&.to_s : super

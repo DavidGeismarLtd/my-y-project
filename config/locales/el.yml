@@ -35,8 +35,8 @@ el:
         subtitle: "Επιβεβαιώστε ότι δεν είστε ρομπότ."
   yunoo_lms:
     navbar:
-      course_shop: Retour à la boutique
-      courses: Vos cours
+      course_shop: Επιστροφή στο κατάστημα
+      courses: Τα μαθήματά σας
   paths:
     paths:
       index:
@@ -140,10 +140,10 @@ el:
       notice_message: Οι αναθέσεις σας έχουν σταλεί, ελέγξτε το email σας για τη σύνοψη.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Δεν ήταν δυνατή η δημιουργία συνεργατών
+      not_created: Προέκυψαν σφάλματα κατά την εισαγωγή και δεν ήταν δυνατή η εγγραφή ορισμένων συνεργατών
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: Σφάλματα
   register_collaborators_mailer:
     subject: Ανασκόπηση της ανάθεσής σας
     recap:
@@ -157,11 +157,11 @@ el:
         learning_item: Εκπαιδευτικά προγράμματα
         error: Μήνυμα λάθους
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: Οι ακόλουθοι συνεργάτες δεν μπόρεσαν να εγγραφούν στις καταρτίσεις
     not_registered_header:
       collaborator: Συνεργάτες
-      learning_item: Formations
-      error: Message d'erreur
+      learning_item: Καταρτίσεις
+      error: Μήνυμα σφάλματος
   banner:
     free_trial_ending: "Η δωρεάν δοκιμή σας λήγει σε <strong style='color: white'> %{remaining_free_trial_days} ημέρες</strong>. Παρακαλώ <a href='https://www.yunoo.io/en/request-a-demo'>επικοινωνήστε μαζί μας</a> για να συνεχίσετε να χρησιμοποιείτε το Yunoo."
     contact_us: Αυτή είναι μια δοκιμαστική έκδοση, επικοινωνήστε μαζί μας για να αποκτήσετε τη δική σας πλατφόρμα στο contact@yunoo.io ή στο +33622247331
@@ -202,6 +202,7 @@ el:
     confirm: Είστε σίγουροι;
   user_not_authorized: Δεν έχετε άδεια για πρόσβαση σε αυτόν τον πόρο
   administrate:
+    greetings: "Καλημέρα, %{name}!"
     syncs:
       last_lms_sync_date: Τελευταίος συγχρονισμός LMS
     field_hints:
@@ -230,6 +231,10 @@ el:
         maintenance_mode: "Επιτρέπει τη ρύθμιση του ιστότοπου σε λειτουργία συντήρησης."
         revocation_notice_period_in_days: "Ο αριθμός ημερών πριν από την αυτόματη ανάκληση των αδειών. Από αυτό το σημείο, θα αποσταλούν ειδοποιήσεις στον διαχειριστή του οργανισμού για την επιλογή των μαθητών που θα ανακληθούν σε περίπτωση μείωσης του αριθμού των αδειών για μια συνδρομή B2B. Αν δεν γίνει κάποια επιλογή, κάποιοι μαθητές θα ανακληθούν αυτόματα."
         subscription_grace_period_in_days: "Η περίοδος χάριτος πριν από την αυτόματη ανάκληση των αδειών. Παράδειγμα: αν η συνδρομή τελειώνει στις 12/10 και η περίοδος χάριτος είναι 7 ημέρες, οι άδειες θα ανακληθούν στις 12/17."
+    fields:
+      active_storage:
+        upload_a_file: Ανεβάστε ένα αρχείο
+        actual_file: Τρέχον αρχείο
     stats:
       customer_count: Αριθμός λογαριασμών που δημιουργήθηκαν
       total_turnover: Συνολικά έσοδα
@@ -256,9 +261,13 @@ el:
         new_resource: Δημιουργία %{resource}
         edit_resource: Επεξεργασία πόρου %{resource}
         show_resource: Λεπτομέρειες %{resource}
+        back_to_list: Επιστροφή στη λίστα
+        create: Δημιουργία
     actions:
+      create: Δημιουργία
       destroy: Διαγραφή
       show_resource: Επιστροφή στο %{name}
+      back_to_list: Επιστροφή στην λίστα
     navigation:
       back_to_app: Επιστροφή στον κατάλογο
   devise:
@@ -314,6 +323,11 @@ el:
         administrator:
           subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
   common:
+    page:
+      meta_description: Περιγραφή μεταδεδομένων
+      og_description: OG Περιγραφή
+      og_title: OG τίτλος
+      seo_title: SEO τίτλος
     rise_up/custom_header:
       tab: Όνομα καρτέλας
       embedded_url: Ενσωματωμένο URL
@@ -465,8 +479,9 @@ el:
       organization_owner_email: Email διαχειριστή
       email: Email διαχειριστή
       organization: Οργανισμός
-      organization_owner: Propriétaire du compte
+      organization_owner: Ιδιοκτήτης λογαριασμού
     organization:
+      organization_title: Οργανισμός
       general_informations: Γενικές πληροφορίες
       Configuration: Ρυθμίσεις
       lms_configuration: Ρυθμίσεις LMS
@@ -516,8 +531,13 @@ el:
       product: Προϊόν
       organization_credits_count: Αριθμός μονάδων
     app_style:
+      personalisation: Προσωποποίηση
       logos: Λογότυπα
       colors: Χρώματα
+      general: Γενικά
+      buttons: Κουμπιά
+      gradient_banner: Μπάνερ κλίσης
+      tags: Ετικέτες
       font: Γραμματοσειρά
       app_logo_footer: Λογότυπο επιτραπέζιου υπολογιστή (υποσέλιδο)
       app_logo: Λογότυπο επιτραπέζιου υπολογιστή (κεφαλίδα)
@@ -537,7 +557,12 @@ el:
       font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
       font_href: Σύνδεσμος τυπογραφίας
     global_config:
-      root_redirect_url: URL racine de redirection
+      global_config: Σφαιρική διαμόρφωση
+      rise_up_base_url: Rise Up base url
+      iban: IBAN
+      bic: BIC
+      search: Αναζήτηση
+      root_redirect_url: Κύρια URL ανακατεύθυνσης
       options: "Επιλογές"
       billing_details: "Στοιχεία χρέωσης"
       support: "Υποστήριξη"
@@ -550,6 +575,7 @@ el:
       subscription_config: "Ρυθμίσεις συνδρομής"
       admin_primary_color: Κύριο χρώμα διαχείρισης
       google_map_api_key: Google map api key
+      bank_account_name: Όνομα τραπεζικού λογαριασμού
       billing_details_company_name: Όνομα εταιρείας
       billing_details_company_number: Αριθμός εταιρείας
       billing_details_line_1: Γραμμή διεύθυνσης 1
@@ -564,7 +590,7 @@ el:
       billing_details_current_increment: Αριθμός εκκίνησης τιμολογίου
       enable_sign_ups: Εμφάνιση επαγγελματικού banner
       default_currency_code: Προκαθορισμένο νόμισμα
-      default_language_code: Langue par défaut
+      default_language_code: Προεπιλεγμένη γλώσσα
       present_alternate_currencies_codes: Εναλλακτικά νομίσματα
       present_alternate_languages_codes: Εναλλακτικές γλώσσες
       activate_authors_module: Ενεργοποίηση ενότητας συγγραφέων
@@ -599,6 +625,7 @@ el:
       three_sixty_learning_sso_secret: Μυστικό SSO
       revocation_notice_period_in_days: Περίοδος ειδοποίησης ανάκλησης σε ημέρες
       subscription_grace_period_in_days: Περίοδος χάριτος συνδρομής σε ημέρες
+      rise_up_partner_id: Συνεργάτης RiseUp
     invoice:
       purchase_order_number: Αριθμός παραγγελίας αγοράς
       billable_kind:
@@ -644,6 +671,7 @@ el:
       postal_code: Ταχυδρομικός κωδικός
     argument:
       description: Περιγραφή
+      identifier: Αναγνωριστικό
       icon: Εικονίδιο
     catalog:
       slug: URL
@@ -665,6 +693,7 @@ el:
       customer: Πελάτης
       kind: Τύπος αιτήματος
       product: Προϊόν
+      product_id: Προϊόν
       kinds:
         cpf_request: Αίτημα CPF
         generic_request: Γενικό αίτημα
@@ -681,6 +710,7 @@ el:
       phone: Τηλέφωνο
       phone_number: Τηλέφωνο
       user: Πελάτης
+      user_id: Πελάτης
       program: Πρόγραμμα
       learners_count: Πόσα άτομα θέλετε να εκπαιδεύσετε;
       themes_of_interest: Θέματα ενδιαφέροντος
@@ -716,9 +746,11 @@ el:
       argument_ids: Επιχειρήματα
     skill:
       slug: Αναγνωριστικό
+      identifier: Αναγνωριστικό
       order: Σειρά
       yunoo_name: Όνομα Yunoo
     frequently_asked_question:
+      identifier: Αναγνωριστικό
       yunoo_title: Ερώτηση
       content: Απάντηση
     yunoo/path:
@@ -865,6 +897,7 @@ el:
       name: Τίτλος
       description: Περιγραφή
       image: "Εικόνα (Συνιστώμενες διαστάσεις : 1185 x 396)"
+      display_image: Προβολή Εικόνας
     learning_items_skill:
       skill: Όνομα
     subscription:
@@ -879,6 +912,8 @@ el:
       start_date: Ημερομηνία έναρξης
     manager:
       email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
       access_control_list: Άδειες
     product:
       general_informations: Γενικές Πληροφορίες
@@ -950,6 +985,11 @@ el:
       goals: Στόχοι Μάθησης
       languages: Διαθέσιμες γλώσσες
       testimonials: Μαρτυρίες
+      marketplace: Αγορά
+      users_and_role: Χρήστες & Ρόλος
+      sales_and_billing: Πωλήσεις και χρέωση
+      settings: Ρυθμίσεις
+      content: Περιεχόμενο
       ranking_percentage: Ποσοστό ικανοποίησης (%)
       learning_item: Σχετικό αντικείμενο Lms
       display_price_kind: Εμφάνιση τιμής
@@ -996,11 +1036,19 @@ el:
       first_name: Όνομα
       last_name: Επώνυμο
       headline: Επικεφαλίδα
+      email: Email
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Όνομα ομάδας
       item: Αντικείμενο (Προϊόν/Οργανισμός...)
   helpers:
     label:
+      page:
+        meta_description: Meta περιγραφή
+        og_description: OG περιγραφή
+        og_title: OG τίτλος
+        seo_title: SEO τίτλος
       rise_up/custom_header:
         tab: Όνομα καρτέλας
         embedded_url: Ενσωματωμένο URL
@@ -1154,6 +1202,7 @@ el:
         organization: Οργανισμός
         organization_owner: Προϊστάμενος λογαριασμού
       organization:
+        organization_title: Οργανισμός
         general_informations: Γενικές πληροφορίες
         Configuration: Ρυθμίσεις
         lms_configuration: Διαμόρφωση LMS
@@ -1203,8 +1252,13 @@ el:
         product: Προϊόν
         organization_credits_count: Αριθμός μονάδων
       app_style:
+        personalisation: Προσωποποίηση
         logos: Λογότυπα
         colors: Χρώματα
+        general: Γενικά
+        buttons: Κουμπιά
+        gradient_banner: Μπάνερ κλίσης
+        tags: Ετικέτες
         font: Γραμματοσειρά
         app_logo_footer: Λογότυπο επιφάνειας εργασίας (υποσέλιδο)
         app_logo: Λογότυπο επιφάνειας εργασίας (επικεφαλίδα)
@@ -1224,6 +1278,11 @@ el:
         font_css_rule: Κανόνας CSS (font-family)
         font_href: Σύνδεσμος ορθογραφικού λάθους
       global_config:
+        global_config: Γενική διαμόρφωση
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
+        search: Αναζήτηση
         root_redirect_url: URL ριζικής ανακατεύθυνσης
         options: Επιλογές
         billing_details: Λεπτομέρειες χρέωσης
@@ -1237,6 +1296,7 @@ el:
         subscription_config: Διαμόρφωση συνδρομής
         admin_primary_color: Κύριο χρώμα διαχειριστή
         google_map_api_key: Κλειδί api Χάρτη Google
+        bank_account_name: Όνομα τραπεζικού λογαριασμού
         billing_details_company_name: Όνομα εταιρείας
         billing_details_company_number: Αριθμός εταιρείας
         billing_details_line_1: Γραμμή διεύθυνσης 1
@@ -1286,6 +1346,7 @@ el:
         three_sixty_learning_sso_secret: Μυστικό SSO
         revocation_notice_period_in_days: Περίοδος γνωστοποίησης ανάκλησης σε ημέρες
         subscription_grace_period_in_days: Περίοδος χάριτος συνδρομής σε ημέρες
+        rise_up_partner_id: Συνεργάτης RiseUp
       invoice:
         purchase_order_number: Αριθμός εντολής αγοράς
         billable_kind:
@@ -1331,6 +1392,7 @@ el:
         postal_code: Ταχυδρομικός κωδικός
       argument:
         description: Περιγραφή
+        identifier: Αναγνωριστικό
         icon: Εικονίδιο
       catalog:
         slug: URL
@@ -1352,6 +1414,7 @@ el:
         customer: Πελάτης
         kind: Είδος αιτήματος
         product: Προϊόν
+        product_id: Προϊόν
         kinds:
           cpf_request: Αίτημα CPF
           generic_request: Γενικό αίτημα
@@ -1368,6 +1431,7 @@ el:
         phone: Τηλέφωνο
         phone_number: Τηλέφωνο
         user: Πελάτης
+        user_id: Πελάτης
         program: Πρόγραμμα
         learners_count: Πόσα άτομα επιθυμείτε να εκπαιδεύσετε;
         themes_of_interest: Θέματα ενδιαφέροντος
@@ -1403,9 +1467,11 @@ el:
         argument_ids: Επιχειρήματα
       skill:
         slug: Αναγνωριστικό
+        identifier: Αναγνωριστικό
         order: Παραγγελία
         yunoo_name: Όνομα Yunoo
       frequently_asked_question:
+        identifier: Αναγνωριστικό
         yunoo_title: Ερώτηση
         content: Απάντηση
       yunoo/path:
@@ -1552,6 +1618,7 @@ el:
         name: Τίτλος
         description: Περιγραφή
         image: 'Εικόνα (Συνιστώμενες διαστάσεις : 1185 x 396)'
+        display_image: Εμφάνιση εικόνας
       learning_items_skill:
         skill: Όνομα
       subscription:
@@ -1566,6 +1633,8 @@ el:
         start_date: Ημερομηνία έναρξης
       manager:
         email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
         access_control_list: Άδειες
       product:
         general_informations: Γενικές πληροφορίες
@@ -1605,7 +1674,7 @@ el:
         three_sixty_learning_path_sessions: Επιλέξιμες συνεδρίες διαδρομής (εάν επιλεγεί η προσαρμοσμένη λειτουργία στο προηγούμενο βήμα)
         group_items: Συσχετιζόμενες ομάδες
         yunoo_title: Τίτλος Yunoo
-        display_image: Display Image
+        display_image: Προβολή εικόνας
         argument_ids: Σημεία πώλησης
         author: διευκολυντής
         publication_status: Δημοσιεύθηκε στις
@@ -1637,6 +1706,11 @@ el:
         goals: Επιδιωκόμενοι Στόχοι
         languages: Διαθέσιμες γλώσσες
         testimonials: Μαρτυρίες
+        marketplace: Αγορά
+        users_and_role: Χρήστες & Ρόλος
+        sales_and_billing: Πωλήσεις και χρέωση
+        settings: Ρυθμίσεις
+        content: Περιεχόμενο
         ranking_percentage: Ποσοστό ικανοποίησης (%)
         learning_item: Σχετιζόμενο Αντικείμενο LMS
         display_price_kind: Προβολή τιμής
@@ -1683,11 +1757,19 @@ el:
         first_name: Όνομα
         last_name: Επώνυμο
         headline: Κεφαλίδα
+        email: Email
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Όνομα ομάδας
         item: Στοιχείο (Προϊόν/Οργανισμός...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta περιγραφή
+        og_description: OG περιγραφή
+        og_title: OG τίτλος
+        seo_title: SEO τίτλος
       rise_up/custom_header:
         tab: Όνομα καρτέλας
         embedded_url: Ενσωματωμένο URL
@@ -1841,6 +1923,7 @@ el:
         organization: Οργανισμός
         organization_owner: Ιδιοκτήτης λογαριασμού
       organization:
+        organization_title: Οργανισμός
         general_informations: Γενικές πληροφορίες
         Configuration: Ρυθμίσεις
         lms_configuration: Ρυθμίσεις LMS
@@ -1890,8 +1973,13 @@ el:
         product: Προϊόν
         organization_credits_count: Αριθμός μονάδων
       app_style:
+        personalisation: Προσωποποίηση
         logos: Λογότυπα
         colors: Χρώματα
+        general: Γενικά
+        buttons: Κουμπιά
+        gradient_banner: Μπάνερ κλίσης
+        tags: Ετικέτες
         font: Γραμματοσειρά
         app_logo_footer: Λογότυπο desktop (υποσέλιδο)
         app_logo: Λογότυπο desktop (κεφαλίδα)
@@ -1911,6 +1999,11 @@ el:
         font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
       global_config:
+        global_config: Γενική διαμόρφωση
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
+        search: Αναζήτηση
         root_redirect_url: Ρίζα URL ανακατεύθυνσης
         options: Επιλογές
         billing_details: Πληροφορίες χρέωσης
@@ -1924,6 +2017,7 @@ el:
         subscription_config: Ρύθμιση συνδρομής
         admin_primary_color: Βασικό χρώμα διαχειριστή
         google_map_api_key: Κλειδί API Google χάρτη
+        bank_account_name: Όνομα τραπεζικού λογαριασμού
         billing_details_company_name: Όνομα εταιρείας
         billing_details_company_number: Αριθμός επιχείρησης
         billing_details_line_1: Γραμμή διεύθυνσης 1
@@ -1973,6 +2067,7 @@ el:
         three_sixty_learning_sso_secret: Μυστικό SSO
         revocation_notice_period_in_days: Περίοδος ειδοποίησης ανάκλησης σε ημέρες
         subscription_grace_period_in_days: Περίοδος επιείκειας συνδρομής σε ημέρες
+        rise_up_partner_id: Συνεργάτης RiseUp
       invoice:
         purchase_order_number: Αριθμός παραγγελίας αγοράς
         billable_kind:
@@ -2018,6 +2113,7 @@ el:
         postal_code: Ταχυδρομικός κωδικός
       argument:
         description: Περιγραφή
+        identifier: Αναγνωριστικό
         icon: Εικονίδιο
       catalog:
         slug: URL
@@ -2039,6 +2135,7 @@ el:
         customer: Πελάτης
         kind: Τύπος αιτήματος
         product: Προϊόν
+        product_id: Προϊόν
         kinds:
           cpf_request: Αίτημα CPF
           generic_request: Γενικό αίτημα
@@ -2055,6 +2152,7 @@ el:
         phone: Τηλέφωνο
         phone_number: Τηλέφωνο
         user: Πελάτης
+        user_id: Πελάτης
         program: Πρόγραμμα
         learners_count: Πόσα άτομα θέλετε να εκπαιδεύσετε;
         themes_of_interest: Θέματα ενδιαφέροντος
@@ -2090,9 +2188,11 @@ el:
         argument_ids: Επιχειρήματα
       skill:
         slug: Αναγνωριστικό
+        identifier: Αναγνωριστικό
         order: Σειρά
         yunoo_name: Όνομα Yunoo
       frequently_asked_question:
+        identifier: Αναγνωριστικό
         yunoo_title: Ερώτηση
         content: Απάντηση
       yunoo/path:
@@ -2239,6 +2339,7 @@ el:
         name: Τίτλος
         description: Περιγραφή
         image: 'Εικόνα (Συνιστώμενες διαστάσεις: 1185 x 396)'
+        display_image: Εμφάνιση εικόνας
       learning_items_skill:
         skill: Όνομα
       subscription:
@@ -2253,6 +2354,8 @@ el:
         start_date: Ημερομηνία έναρξης
       manager:
         email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
         access_control_list: Άδειες
       product:
         general_informations: Γενικές πληροφορίες
@@ -2324,6 +2427,11 @@ el:
         goals: Στόχοι μάθησης
         languages: Διαθέσιμες γλώσσες
         testimonials: Μαρτυρίες
+        marketplace: Αγορά
+        users_and_role: Χρήστες & Ρόλος
+        sales_and_billing: Πωλήσεις και χρέωση
+        settings: Ρυθμίσεις
+        content: Περιεχόμενο
         ranking_percentage: Ποσοστό ικανοποίησης (%)
         learning_item: Σχετικό αντικείμενο Lms
         display_price_kind: Εμφάνιση τιμής
@@ -2370,6 +2478,9 @@ el:
         first_name: Όνομα
         last_name: Επώνυμο
         headline: Επικεφαλίδα
+        email: Email
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Όνομα ομάδας
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
@@ -2425,7 +2536,9 @@ el:
       category:
         one: Κατηγορία
         other: Κατηγορίες
-      global_config: Γενική Ρύθμιση
+      global_config:
+        one: Παγκόσμια Διαμόρφωση
+        other: Παγκόσμιες Διαμορφώσεις
       custom_field_value:
         one: Τιμή προσαρμοσμένου πεδίου
         other: Τιμές προσαρμοσμένων πεδίων
@@ -2458,7 +2571,7 @@ el:
         other: Βήματα
       three_sixty_learning/path:
         one: Διαδρομή
-        other: Paths
+        other: Διαδρομές
       three_sixty_learning/path_session:
         one: Εκπαιδευτική συνεδρία σειράς
         other: Εκπαιδευτικές συνεδρίες σειράς
@@ -2482,7 +2595,7 @@ el:
         other: Αυτοματισμοί ομάδας
       three_sixty_learning/program:
         one: Πρόγραμμα
-        other: Programs
+        other: Προγράμματα
       moodle/course:
         one: Κατάρτιση
         other: Εκπαιδευτικά προγράμματα
@@ -2515,7 +2628,7 @@ el:
         other: Εκπαιδευτικά προγράμματα
       payment_transaction:
         one: Πληρωμή
-        other: Payments
+        other: Πληρωμές
       organization_owner:
         one: Ιδιοκτήτης οργανισμού
         other: Ιδιοκτήτες οργανισμών
@@ -2563,7 +2676,7 @@ el:
         other: Κατηγορίες
       product:
         one: Προϊόν
-        other: Products
+        other: Προϊόντα
       author:
         one: διευκολυντής
         other: Διευκολυντές
@@ -2575,7 +2688,7 @@ el:
         other: Εγγραφές
       ticket:
         one: Αίτημα
-        other: Requests
+        other: Αιτήματα
       mobility_text_translation:
         one: Μετάφραση
         other: Μεταφράσεις
@@ -2584,11 +2697,16 @@ el:
         other: Μεταφράσεις
       organization:
         one: Οργανισμός
-        other: Organizations
+        other: Οργανισμοί
       quote:
         one: Προσφορά
         other: Προσφορές
     attributes:
+      page:
+        meta_description: Meta περιγραφή
+        og_description: OG περιγραφή
+        og_title: OG τίτλος
+        seo_title: SEO τίτλος
       rise_up/custom_header:
         tab: Όνομα καρτέλας
         embedded_url: Ενσωματωμένο URL
@@ -2742,6 +2860,7 @@ el:
         organization: Οργανισμός
         organization_owner: Προpriétaire du compte
       organization:
+        organization_title: Οργανισμός
         general_informations: Γενικές πληροφορίες
         Configuration: Ρυθμίσεις
         lms_configuration: Ρυθμίσεις LMS
@@ -2791,8 +2910,13 @@ el:
         product: Προϊόν
         organization_credits_count: Αριθμός μονάδων
       app_style:
+        personalisation: Προσωποποίηση
         logos: Λογότυπα
         colors: Χρώματα
+        general: Γενικά
+        buttons: Κουμπιά
+        gradient_banner: Μπάνερ κλίσης
+        tags: Ετικέτες
         font: Γραμματοσειρά
         app_logo_footer: Λογότυπο επιφάνειας εργασίας (υποσέλιδο)
         app_logo: Λογότυπο επιφάνειας εργασίας (κεφαλίδα)
@@ -2812,6 +2936,11 @@ el:
         font_css_rule: Κανόνας css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
       global_config:
+        global_config: Γενική διαμόρφωση
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
+        search: Αναζήτηση
         root_redirect_url: URL racine de redirection
         options: Επιλογές
         billing_details: Στοιχεία τιμολόγησης
@@ -2825,6 +2954,7 @@ el:
         subscription_config: Ρυθμίσεις συνδρομής
         admin_primary_color: Κύριο χρώμα διαχειριστή
         google_map_api_key: Κλειδί api Google map
+        bank_account_name: Όνομα τραπεζικού λογαριασμού
         billing_details_company_name: Όνομα εταιρείας
         billing_details_company_number: Αριθμός εταιρείας
         billing_details_line_1: Γραμμή διεύθυνσης 1
@@ -2874,6 +3004,7 @@ el:
         three_sixty_learning_sso_secret: Μυστικό SSO
         revocation_notice_period_in_days: Προθεσμία ειδοποίησης ανάκλησης σε ημέρες
         subscription_grace_period_in_days: Περίοδος χάριτος συνδρομής σε ημέρες
+        rise_up_partner_id: Συνεργάτης RiseUp
       invoice:
         purchase_order_number: Αριθμός εντολής αγοράς
         billable_kind:
@@ -2919,6 +3050,7 @@ el:
         postal_code: Ταχυδρομικός κωδικός
       argument:
         description: Περιγραφή
+        identifier: Αναγνωριστικό
         icon: Εικόνα
       catalog:
         slug: URL
@@ -2940,6 +3072,7 @@ el:
         customer: Πελάτης
         kind: Τύπος αιτήματος
         product: Προϊόν
+        product_id: Προϊόν
         kinds:
           cpf_request: Αίτημα CPF
           generic_request: Γενικό αίτημα
@@ -2956,6 +3089,7 @@ el:
         phone: Τηλέφωνο
         phone_number: Τηλέφωνο
         user: Πελάτης
+        user_id: Πελάτης
         program: Πρόγραμμα
         learners_count: Πόσους ανθρώπους θέλετε να εκπαιδεύσετε;
         themes_of_interest: Θέματα ενδιαφέροντος
@@ -2991,9 +3125,11 @@ el:
         argument_ids: Επιχειρήματα
       skill:
         slug: Ταυτοποιητής
+        identifier: Αναγνωριστικό
         order: Σειρά
         yunoo_name: Όνομα Yunoo
       frequently_asked_question:
+        identifier: Αναγνωριστικό
         yunoo_title: Ερώτηση
         content: Απάντηση
       yunoo/path:
@@ -3140,6 +3276,7 @@ el:
         name: Τίτλος
         description: Περιγραφή
         image: 'Image (Recommended dimensions : 1185 x 396)'
+        display_image: Εμφάνιση εικόνας
       learning_items_skill:
         skill: Όνομα
       subscription:
@@ -3154,6 +3291,8 @@ el:
         start_date: Ημερομηνία έναρξης
       manager:
         email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
         access_control_list: Άδειες
       product:
         general_informations: Γενικές πληροφορίες
@@ -3225,6 +3364,11 @@ el:
         goals: Στόχοι μάθησης
         languages: Διαθέσιμες γλώσσες
         testimonials: Μαρτυρίες
+        marketplace: Αγορά
+        users_and_role: Χρήστες & Ρόλος
+        sales_and_billing: Πωλήσεις και χρέωση
+        settings: Ρυθμίσεις
+        content: Περιεχόμενο
         ranking_percentage: Ποσοστό συμμετοχής (%)
         learning_item: Συνδεδεμένο αντικείμενο Lms
         display_price_kind: Εμφάνιση τιμής
@@ -3271,6 +3415,9 @@ el:
         first_name: Όνομα
         last_name: Επώνυμο
         headline: Κεφαλίδα
+        email: Email
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Όνομα ομάδας
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
@@ -4221,8 +4368,12 @@ el:
         currency: Νόμισμα
         price_without_tax: Τιμή χωρίς φόρο
         price_with_tax: Τιμή με φόρο
+        create_product: Δημιουργία προϊόντος
       new:
+        prefill_inputs_title: Προκαθορισμένα δεδομένα
         prefill_inputs: Θέλετε να προγεμίσετε τη φόρμα (τίτλος, περιγραφή, δεξιότητες, συγγραφέας, κατηγορίες) με τα δεδομένα από το LMS σας;
+        cancel: Ακύρωση
+        validate: Επικύρωση
     payment_transactions:
       regenerate_invoice:
         cta: Αναπαραγωγή τιμολογίου
@@ -4264,6 +4415,13 @@ el:
         errors:
           no_creds: Παρακαλώ συμπληρώστε τα διαπιστευτήρια API LMS στην καρτέλα Παγκόσμιες ρυθμίσεις
         wait: Αυτή τη στιγμή γίνεται εισαγωγή από το LMS, παρακαλώ ανανεώστε τη σελίδα σε λίγα δευτερόλεπτα
+    form:
+      submit: Αποθήκευση αλλαγών
+      create: Δημιουργία
+    placeholders:
+      font_css_rule: Προσθέστε τον κανόνα CSS font-family (π.χ., 'Raleway', sans-serif;) για την τυπογραφία σας
+      font_href: Εισάγετε τον σύνδεσμο στη γραμματοσειρά σας (π.χ., https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Συγγραφείς
   ctas:
     cart:
       add: Προσθήκη στο καλάθι

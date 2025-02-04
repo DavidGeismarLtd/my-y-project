@@ -2,44 +2,44 @@ bg:
   maglev_preset:
     pages:
       new_organization:
-        title: "New Organization"
+        title: "Нова организация"
       authors:
-        title: "Authors"
+        title: "Автори"
       index:
-        title: "Home"
+        title: "Начало"
         sections:
           all_products:
             title: "Cloud Academy"
-            subtitle: "We have been training you in cloud computing for 30 years!"
+            subtitle: "Обучаваме ви в сферата на облачните технологии вече 30 години!"
           footer_01:
-            catch_phrase: "Preparing employees for career changes through upskilling"
+            catch_phrase: "Подготвяме служителите за промяна в кариерата чрез повишаване на квалификацията"
       contact:
-        title: "Contact Us"
+        title: "Свържете се с нас"
         sections:
           contact_01:
-            title: "Contact Us"
+            title: "Свържете се с нас"
             body: "Lorem ipsum..."
-            form_title: "Send a message"
+            form_title: "Изпратете съобщение"
       select_account:
-        title: "Select an account"
+        title: "Изберете акаунт"
         sections:
           account_01:
-            title: "Please select the type of account you wish to create"
-            individual_account_title: "Create an individual account"
+            title: "Моля, изберете типа акаунт, който искате да създадете"
+            individual_account_title: "Създаване на профил"
             individual_account_body: ""
-            team_account_title: "Create a business account"
+            team_account_title: "Създаване на фирмен профил"
             team_account_body: ""
-            existing_account_title: "Already have an account? Log in"
+            existing_account_title: "Вече имате профил? Влезте"
             existing_account_body: ""
       terms:
-        title: "Terms and Conditions"
+        title: "Правила и условия"
         sections:
           text_01:
-            title: "Terms and Conditions"
+            title: "Правила и условия"
             body: "Lorem ipsum..."
       privacy_policy:
-        title: "Privacy Policy"
+        title: "Политика за поверителност"
         sections:
           text_01:
-            title: "Privacy Policy"
+            title: "Политика за поверителност"
             body: "Lorem ipsum..."

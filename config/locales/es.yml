@@ -124,11 +124,12 @@ es:
     confirm: Está seguro ?
   user_not_authorized: No tienes autorización para acceder a este recurso.
   administrate:
+    greetings: "¡Buenos días, %{name}!"
     actions:
       destroy: Borrar
       show_resource: Volver a %{name}
     navigation:
-      back_to_app: Volver al catalogo
+      back_to_app: Volver al catálogo
   devise:
     registrations:
       alerts:

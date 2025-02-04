@@ -1,3 +1,6 @@
+require 'open-uri'
+require 'tempfile'
+
 module RiseUp
   class AccountCreationFromLmsService < AccountCreationService
     attr_accessor :with_lms_sync, :logo_url,
@@ -103,7 +106,7 @@ module RiseUp
       )
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
-      app_style.update(style_config)
+      app_style.update(style_config) if base_style_config?
       attach_logos if logo_url.present?
       @account
     end
@@ -119,18 +122,6 @@ module RiseUp
       end_time = Time.now
       elapsed_time = end_time - start_time
       Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
-    end
-
-    def style_config
-      if base_style_config?
-        style_config_params
-      elsif logo_url.present?
-        ::Seed::BrandDesignConfigService.call(
-          logo_url:
-        )
-      else
-        {}
-      end
     end
 
     def base_style_config?

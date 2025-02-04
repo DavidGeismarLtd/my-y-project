@@ -2,6 +2,7 @@
 
 # application controller
 class ApplicationController < ActionController::Base
+  include CatalogScoped
   include PunditRescue
   include Pundit::Authorization
   include TenantSetter

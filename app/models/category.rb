@@ -62,6 +62,12 @@ class Category < ApplicationRecord
       .distinct
   }
 
+  scope :in_catalog, lambda { |catalog|
+    joins(products: :catalogs)
+      .where(catalogs: { id: catalog.id })
+      .distinct
+  }
+
   after_save :reset_cache
 
   private

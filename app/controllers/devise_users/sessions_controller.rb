@@ -2,6 +2,7 @@
 
 class DeviseUsers::SessionsController < Devise::SessionsController
   include DatalayerSupport
+  before_action :check_sign_in_enabled, only: %i[new create]
 
   def new
     flash[:success] = I18n.t('stripe_account_created.success') if params[:from_redirection] == 'stripe'
@@ -16,6 +17,21 @@ class DeviseUsers::SessionsController < Devise::SessionsController
     super
   end
 
+  def new_admin
+    self.resource = User.new
+  end
+
+  def create_admin
+    user = User.find_by(email: params[:user][:email])
+    if user&.is_a?(Manager) || user&.is_a?(AccountOwner)
+      sign_in(user)
+      redirect_to admin_root_path, notice: I18n.t('devise.sessions.signed_in')
+    else
+      flash[:error] = I18n.t('devise.sessions.unauthorized')
+      redirect_to new_admin_session_path
+    end
+  end
+
   def destroy
     # clear session if organization_owner
     if current_user.organization_owner?
@@ -23,5 +39,18 @@ class DeviseUsers::SessionsController < Devise::SessionsController
       session["direct_buy_#{current_tenant.id}"] = nil
     end
     super
+  end
+
+  private
+
+  def check_sign_in_enabled
+    return if @catalog.signin_enabled?
+
+    flash[:error] = I18n.t('devise.registrations.alerts.signin_not_enabled')
+    if @catalog.access_type_private?
+      render plain: 'This catalog is private and requires authentication', status: 401
+    else
+      redirect_to root_path
+    end
   end
 end

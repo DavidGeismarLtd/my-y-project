@@ -4,6 +4,7 @@ class ProductsController < ApplicationController
   helper_method :product, :products, :paginated_products
   skip_before_action :authenticate_user!, only: %i[show index filter_products search]
   before_action :set_ticket, only: [:show]
+  include CatalogAccessVerification
 
   def index
     if params[:language_id]
@@ -102,11 +103,7 @@ class ProductsController < ApplicationController
   end
 
   def product_scope
-    if params[:catalog_id]
-      Catalog.friendly.find(params[:catalog_id]).products.published_in_current_locale
-    else
-      @current_account.default_catalog.products.published_in_current_locale
-    end
+    @catalog.products.published_in_current_locale
   end
 
   def product_ids_in_cart

@@ -202,6 +202,7 @@ nl:
     confirm: Weet u het zeker?
   user_not_authorized: U bent niet geautoriseerd om toegang te krijgen tot deze bron
   administrate:
+    greetings: "Goedemorgen %{name}!"
     syncs:
       last_lms_sync_date: Laatste LMS-synchronisatie
     field_hints:
@@ -230,6 +231,10 @@ nl:
         maintenance_mode: "Stelt u in staat de site in onderhoudsmodus te zetten."
         revocation_notice_period_in_days: "Het aantal dagen vóór de automatische intrekking van licenties. Vanaf dit punt worden meldingen naar de manager van de organisatie verzonden om de leerlingen te selecteren die in geval van een vermindering van het aantal licenties voor een B2B-abonnement moeten worden ingetrokken. Als er geen keuze wordt gemaakt, worden enkele leerlingen automatisch ingetrokken."
         subscription_grace_period_in_days: "De respijttermijn vóór de automatische intrekking van licenties. Voorbeeld: als het abonnement eindigt op 12/10 en de respijtperiode 7 dagen is, worden de licenties op 17/12 ingetrokken."
+    fields:
+      active_storage:
+        upload_a_file: Een bestand uploaden
+        actual_file: Feitelijk bestand
     stats:
       customer_count: Aantal aangemaakte accounts
       total_turnover: Totale inkomsten
@@ -256,9 +261,13 @@ nl:
         new_resource: Creëer %{resource}
         edit_resource: Bron bewerken %{resource}
         show_resource: Details %{resource}
+        back_to_list: Terug naar lijst
+        create: Aanmaken
     actions:
+      create: Aanmaken
       destroy: Verwijderen
       show_resource: Terug naar %{name}
+      back_to_list: Terug naar lijst
     navigation:
       back_to_app: Terug naar catalogus
   devise:
@@ -314,6 +323,11 @@ nl:
         administrator:
           subject: "U bent uitgenodigd om u aan te sluiten bij %{account_name} als beheerder"
   common:
+    page:
+      meta_description: Meta-omschrijving
+      og_description: OG-omschrijving
+      og_title: OG-titel
+      seo_title: SEO-titel
     rise_up/custom_header:
       tab: Tabbladnaam
       embedded_url: Ingesloten URL
@@ -465,8 +479,9 @@ nl:
       organization_owner_email: E-mailadres manager
       email: E-mailadres manager
       organization: Organisatie
-      organization_owner: Propriétaire du compte
+      organization_owner: Account eigenaar
     organization:
+      organization_title: Organisatie
       general_informations: Algemene informatie
       Configuration: Configuratie
       lms_configuration: LMS Configuratie
@@ -516,8 +531,13 @@ nl:
       product: Product
       organization_credits_count: Aantal credits
     app_style:
+      personalisation: Personalisatie
       logos: Logo's
       colors: Kleuren
+      general: Algemeen
+      buttons: Knoppen
+      gradient_banner: Overgang banner
+      tags: Labels
       font: Lettertype
       app_logo_footer: Logo desktop (voettekst)
       app_logo: Logo desktop (header)
@@ -537,7 +557,12 @@ nl:
       font_css_rule: Css-regel (font-family)
       font_href: Typo link
     global_config:
-      root_redirect_url: URL racine de redirection
+      global_config: Globale configuratie
+      rise_up_base_url: Rise Up basis-URL
+      iban: IBAN
+      bic: BIC
+      search: Zoeken
+      root_redirect_url: Basis URL voor doorverwijzing
       options: "Optie's"
       billing_details: "Factureringsgegevens"
       support: "Ondersteuning"
@@ -550,6 +575,7 @@ nl:
       subscription_config: "Configuratie abonnementen"
       admin_primary_color: Primaire kleur beheer
       google_map_api_key: Google map api sleutel
+      bank_account_name: Bankrekening naam
       billing_details_company_name: Bedrijfsnaam
       billing_details_company_number: Bedrijfsnummer
       billing_details_line_1: Adresregel 1
@@ -564,7 +590,7 @@ nl:
       billing_details_current_increment: Startnummer factuur
       enable_sign_ups: Toon bedrijfsbanner
       default_currency_code: Standaard valuta
-      default_language_code: Langue par défaut
+      default_language_code: Standaardtaal
       present_alternate_currencies_codes: Alternatieve valuta's
       present_alternate_languages_codes: Alternatieve talen
       activate_authors_module: Activeer auteursmodule
@@ -599,6 +625,7 @@ nl:
       three_sixty_learning_sso_secret: Geheime SSO
       revocation_notice_period_in_days: Opzegtermijn in dagen
       subscription_grace_period_in_days: Respijttermijn abonnement in dagen
+      rise_up_partner_id: RiseUp partner
     invoice:
       purchase_order_number: Inkoopordernummer
       billable_kind:
@@ -644,6 +671,7 @@ nl:
       postal_code: Postcode
     argument:
       description: Omschrijving
+      identifier: Identificatie
       icon: Icoon
     catalog:
       slug: URL
@@ -665,6 +693,7 @@ nl:
       customer: Klant
       kind: Type verzoek
       product: Product
+      product_id: Product
       kinds:
         cpf_request: CPF-verzoek
         generic_request: Algemeen verzoek
@@ -681,6 +710,7 @@ nl:
       phone: Telefoon
       phone_number: Telefoon
       user: Klant
+      user_id: Klant
       program: Programma
       learners_count: Hoeveel mensen wilt u trainen?
       themes_of_interest: Onderwerpen van interesse
@@ -716,9 +746,11 @@ nl:
       argument_ids: Argumenten
     skill:
       slug: Identifier
+      identifier: Identificatie
       order: Volgorde
       yunoo_name: Yunoo-naam
     frequently_asked_question:
+      identifier: Identificatie
       yunoo_title: Vraag
       content: Antwoord
     yunoo/path:
@@ -740,7 +772,7 @@ nl:
     three_sixty_learning/path_session:
       lms_name: LMS-titel
       end_date: Einddatum
-      details: Détails
+      details: Details
       lms_id: LMS-ID
     three_sixty_learning/group:
       name: LMS-titel
@@ -865,6 +897,7 @@ nl:
       name: Titel
       description: Omschrijving
       image: "Afbeelding (Aanbevolen afmetingen: 1185 x 396)"
+      display_image: Toon afbeelding
     learning_items_skill:
       skill: Naam
     subscription:
@@ -879,6 +912,8 @@ nl:
       start_date: Begindatum
     manager:
       email: E-mail
+      first_name: Voornaam
+      last_name: Achternaam
       access_control_list: Machtigingen
     product:
       general_informations: Algemene informatie
@@ -950,6 +985,11 @@ nl:
       goals: Leerdoelen
       languages: Beschikbare talen
       testimonials: Getuigenissen
+      marketplace: Marktplaats
+      users_and_role: Gebruikers & Rol
+      sales_and_billing: Verkoop & facturering
+      settings: Instellingen
+      content: Inhoud
       ranking_percentage: Tevredenheidspercentage (%)
       learning_item: Gerelateerd LMS-object
       display_price_kind: Prijs weergeven
@@ -996,11 +1036,19 @@ nl:
       first_name: Voornaam
       last_name: Achternaam
       headline: Koptekst
+      email: E-mail
+      twitter_url: Twitter-URL
+      linkedin_url: LinkedIn-URL
     group_item:
       present_group_name: Groepsnaam
       item: Item (Product/Organisatie...)
   helpers:
     label:
+      page:
+        meta_description: Meta beschrijving
+        og_description: OG beschrijving
+        og_title: OG titel
+        seo_title: SEO titel
       rise_up/custom_header:
         tab: Tabbladnaam
         embedded_url: Ingesloten URL
@@ -1154,6 +1202,7 @@ nl:
         organization: Organisatie
         organization_owner: Account eigenaar
       organization:
+        organization_title: Organisatie
         general_informations: Algemene informatie
         Configuration: Configuratie
         lms_configuration: LMS Configuratie
@@ -1203,8 +1252,13 @@ nl:
         product: Product
         organization_credits_count: Aantal credits
       app_style:
+        personalisation: Personalisatie
         logos: Logo's
         colors: Kleuren
+        general: Algemeen
+        buttons: Knoppen
+        gradient_banner: Kleurverloopbanner
+        tags: Labels
         font: Lettertype
         app_logo_footer: Logo desktop (voettekst)
         app_logo: Logo desktop (header)
@@ -1224,7 +1278,12 @@ nl:
         font_css_rule: Css-regel (lettertypefamilie)
         font_href: Typolink
       global_config:
-        root_redirect_url: URL racine de redirection
+        global_config: Globale configuratie
+        rise_up_base_url: Rise Up basis-URL
+        iban: IBAN
+        bic: BIC
+        search: Zoeken
+        root_redirect_url: Root-redirect URL
         options: Optie's
         billing_details: Factureringsgegevens
         support: Ondersteuning
@@ -1237,6 +1296,7 @@ nl:
         subscription_config: Configuratie abonnementen
         admin_primary_color: Primaire admin kleur
         google_map_api_key: Google map API sleutel
+        bank_account_name: Bankrekening naam
         billing_details_company_name: Bedrijfsnaam
         billing_details_company_number: Bedrijfsnummer
         billing_details_line_1: Adresregel 1
@@ -1286,6 +1346,7 @@ nl:
         three_sixty_learning_sso_secret: Geheime SSO
         revocation_notice_period_in_days: Opzeggingstermijn in dagen
         subscription_grace_period_in_days: Coulanceperiode voor abonnement in dagen
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Inkoopordernummer
         billable_kind:
@@ -1331,6 +1392,7 @@ nl:
         postal_code: Postcode
       argument:
         description: Omschrijving
+        identifier: Identificatie
         icon: Icoon
       catalog:
         slug: URL
@@ -1352,6 +1414,7 @@ nl:
         customer: Klant
         kind: Soort verzoek
         product: Product
+        product_id: Product
         kinds:
           cpf_request: CPF-verzoek
           generic_request: Algemeen verzoek
@@ -1368,6 +1431,7 @@ nl:
         phone: Telefoon
         phone_number: Telefoon
         user: Klant
+        user_id: Klant
         program: Programma
         learners_count: Hoeveel mensen wilt u trainen?
         themes_of_interest: Thema's van interesse
@@ -1403,9 +1467,11 @@ nl:
         argument_ids: Argumenten
       skill:
         slug: Identificatie
+        identifier: Id
         order: Volgorde
         yunoo_name: Yunoo-naam
       frequently_asked_question:
+        identifier: Identificatie
         yunoo_title: Vraag
         content: Antwoord
       yunoo/path:
@@ -1552,6 +1618,7 @@ nl:
         name: Titel
         description: Omschrijving
         image: 'Afbeelding (Aanbevolen afmetingen: 1185 x 396)'
+        display_image: Afbeelding tonen
       learning_items_skill:
         skill: Naam
       subscription:
@@ -1566,6 +1633,8 @@ nl:
         start_date: Begindatum
       manager:
         email: E-mail
+        first_name: Voornaam
+        last_name: Achternaam
         access_control_list: Machtigingen
       product:
         general_informations: Algemene informatie
@@ -1637,6 +1706,11 @@ nl:
         goals: Leerdoelen
         languages: Beschikbare talen
         testimonials: Getuigenissen
+        marketplace: Marktplaats
+        users_and_role: Gebruikers & Rol
+        sales_and_billing: Verkoop & facturering
+        settings: Instellingen
+        content: Inhoud
         ranking_percentage: Tevredenheidsgraad (%)
         learning_item: Gerelateerd LMS-object
         display_price_kind: Prijsweergave
@@ -1683,11 +1757,19 @@ nl:
         first_name: Voornaam
         last_name: Achternaam
         headline: Koptekst
+        email: E-mail
+        twitter_url: Twitter-URL
+        linkedin_url: LinkedIn-URL
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta beschrijving
+        og_description: OG beschrijving
+        og_title: OG titel
+        seo_title: SEO titel
       rise_up/custom_header:
         tab: Tabbladnaam
         embedded_url: Embedded URL
@@ -1841,6 +1923,7 @@ nl:
         organization: Organisatie
         organization_owner: Account eigenaar
       organization:
+        organization_title: Organisatie
         general_informations: Algemene informatie
         Configuration: Configuratie
         lms_configuration: LMS-configuratie
@@ -1890,8 +1973,13 @@ nl:
         product: Product
         organization_credits_count: Aantal credits
       app_style:
+        personalisation: Personalisatie
         logos: Logo's
         colors: Kleuren
+        general: Algemeen
+        buttons: Knoppen
+        gradient_banner: Kleurverloopbanner
+        tags: Labels
         font: Lettertype
         app_logo_footer: Logo desktop (footer)
         app_logo: Logo desktop (header)
@@ -1911,6 +1999,11 @@ nl:
         font_css_rule: Css-regel (lettertypefamilie)
         font_href: Typo link
       global_config:
+        global_config: Globale configuratie
+        rise_up_base_url: Rise Up basis-URL
+        iban: IBAN
+        bic: BIC
+        search: Zoeken
         root_redirect_url: Redirect-URL-root
         options: Optie's
         billing_details: Factureringsgegevens
@@ -1924,6 +2017,7 @@ nl:
         subscription_config: Configuratie abonnementen
         admin_primary_color: Admin primaire kleur
         google_map_api_key: Google map api key
+        bank_account_name: Bankrekening naam
         billing_details_company_name: Bedrijfsnaam
         billing_details_company_number: Bedrijfsnummer
         billing_details_line_1: Adresregel 1
@@ -1938,7 +2032,7 @@ nl:
         billing_details_current_increment: Startnummer factuur
         enable_sign_ups: Toon ondernemingsbanner
         default_currency_code: Standaardvaluta
-        default_language_code: Langue par défaut
+        default_language_code: Standaardtaal
         present_alternate_currencies_codes: Alternatieve valuta
         present_alternate_languages_codes: Alternatieve talen
         activate_authors_module: Module auteurs activeren
@@ -1973,6 +2067,7 @@ nl:
         three_sixty_learning_sso_secret: Geheim SSO
         revocation_notice_period_in_days: Opzegtermijn in dagen
         subscription_grace_period_in_days: Kortingsperiode abonnement in dagen
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Bestelnummer
         billable_kind:
@@ -2018,6 +2113,7 @@ nl:
         postal_code: Postcode
       argument:
         description: Omschrijving
+        identifier: Identificatie
         icon: Icoon
       catalog:
         slug: URL
@@ -2039,6 +2135,7 @@ nl:
         customer: Klant
         kind: Type verzoek
         product: Product
+        product_id: Product
         kinds:
           cpf_request: CPF-verzoek
           generic_request: Algemeen verzoek
@@ -2055,6 +2152,7 @@ nl:
         phone: Telefoon
         phone_number: Telefoon
         user: Klant
+        user_id: Klant
         program: Programma
         learners_count: Hoeveel mensen wilt u opleiden?
         themes_of_interest: Onderwerpen van interesse
@@ -2090,9 +2188,11 @@ nl:
         argument_ids: Argumenten
       skill:
         slug: Identificatie
+        identifier: Id
         order: Volgorde
         yunoo_name: Yunoo naam
       frequently_asked_question:
+        identifier: Identificatie
         yunoo_title: Vraag
         content: Antwoord
       yunoo/path:
@@ -2239,6 +2339,7 @@ nl:
         name: Titel
         description: Omschrijving
         image: 'Afbeelding (aanbevolen afmetingen: 1185 x 396)'
+        display_image: Afbeelding tonen
       learning_items_skill:
         skill: Naam
       subscription:
@@ -2253,6 +2354,8 @@ nl:
         start_date: Begindatum
       manager:
         email: E-mail
+        first_name: Voornaam
+        last_name: Achternaam
         access_control_list: Machtigingen
       product:
         general_informations: Algemene informatie
@@ -2324,6 +2427,11 @@ nl:
         goals: Leerdoelen
         languages: Beschikbare talen
         testimonials: Getuigenissen
+        marketplace: Marktplaats
+        users_and_role: Gebruikers & Rol
+        sales_and_billing: Verkoop & facturering
+        settings: Instellingen
+        content: Inhoud
         ranking_percentage: Tevredenheidsgraad (%)
         learning_item: Gerelateerd LMS-object
         display_price_kind: Prijsweergave
@@ -2370,6 +2478,9 @@ nl:
         first_name: Voornaam
         last_name: Achternaam
         headline: Kop
+        email: E-mail
+        twitter_url: Twitter-URL
+        linkedin_url: LinkedIn-URL
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
@@ -2425,7 +2536,9 @@ nl:
       category:
         one: Categorie
         other: Categorieën
-      global_config: Algemene Configuratie
+      global_config:
+        one: Globale configuratie
+        other: Globale configuraties
       custom_field_value:
         one: Aangepaste veldwaarde
         other: Aangepaste veldwaarden
@@ -2589,6 +2702,11 @@ nl:
         one: Quote
         other: Quotes
     attributes:
+      page:
+        meta_description: Meta beschrijving
+        og_description: OG beschrijving
+        og_title: OG titel
+        seo_title: SEO titel
       rise_up/custom_header:
         tab: Naam van tab
         embedded_url: Embedded URL
@@ -2742,6 +2860,7 @@ nl:
         organization: Organisatie
         organization_owner: Eigenaar Account
       organization:
+        organization_title: Organisatie
         general_informations: Algemene informatie
         Configuration: Configuratie
         lms_configuration: LMS Configuratie
@@ -2791,8 +2910,13 @@ nl:
         product: Product
         organization_credits_count: Aantal credits
       app_style:
+        personalisation: Personalisatie
         logos: Logo's
         colors: Kleuren
+        general: Algemeen
+        buttons: Knoppen
+        gradient_banner: Kleurverloopbanner
+        tags: Labels
         font: Lettertype
         app_logo_footer: Logo desktop (footer)
         app_logo: Logo desktop (header)
@@ -2812,7 +2936,12 @@ nl:
         font_css_rule: Css rule (font-family)
         font_href: Typolink
       global_config:
-        root_redirect_url: URL racine de redirection
+        global_config: Globale configuratie
+        rise_up_base_url: Rise Up basis-URL
+        iban: IBAN
+        bic: BIC
+        search: Zoeken
+        root_redirect_url: Hoofd-URL voor omleiding
         options: Optie's
         billing_details: Facturatiegegevens
         support: Ondersteuning
@@ -2825,6 +2954,7 @@ nl:
         subscription_config: Configuratie abonnement
         admin_primary_color: Primaire admin kleur
         google_map_api_key: Google map api key
+        bank_account_name: Bankrekening naam
         billing_details_company_name: Bedrijfsnaam
         billing_details_company_number: Bedrijfsnummer
         billing_details_line_1: Adresregel 1
@@ -2839,7 +2969,7 @@ nl:
         billing_details_current_increment: Beginnummer factuur
         enable_sign_ups: Toon bedrijfsbanner
         default_currency_code: Standaard valuta
-        default_language_code: Langue par défaut
+        default_language_code: Standaardtaal
         present_alternate_currencies_codes: Alternatieve valuta's
         present_alternate_languages_codes: Alternatieve talen
         activate_authors_module: Activeer auteursmodule
@@ -2874,6 +3004,7 @@ nl:
         three_sixty_learning_sso_secret: Geheime SSO
         revocation_notice_period_in_days: Opzegtermijn in dagen
         subscription_grace_period_in_days: Abonnements respijtperiode in dagen
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Inkopenordernummer
         billable_kind:
@@ -2919,6 +3050,7 @@ nl:
         postal_code: Postcode
       argument:
         description: Omschrijving
+        identifier: Identificatie
         icon: Icoon
       catalog:
         slug: URL
@@ -2940,6 +3072,7 @@ nl:
         customer: Klant
         kind: Type verzoek
         product: Product
+        product_id: Product
         kinds:
           cpf_request: CPF-verzoek
           generic_request: Algemeen verzoek
@@ -2956,6 +3089,7 @@ nl:
         phone: Telefoon
         phone_number: Telefoon
         user: Klant
+        user_id: Klant
         program: Programma
         learners_count: Hoeveel mensen wilt u trainen?
         themes_of_interest: Interessante onderwerpen
@@ -2991,9 +3125,11 @@ nl:
         argument_ids: Argumenten
       skill:
         slug: Identificatie
+        identifier: Id
         order: Volgorde
         yunoo_name: Yunoo naam
       frequently_asked_question:
+        identifier: Identificatie
         yunoo_title: Vraag
         content: Antwoord
       yunoo/path:
@@ -3140,6 +3276,7 @@ nl:
         name: Titel
         description: Omschrijving
         image: 'Afbeelding (Aanbevolen afmetingen: 1185 x 396)'
+        display_image: Afbeelding tonen
       learning_items_skill:
         skill: Naam
       subscription:
@@ -3154,6 +3291,8 @@ nl:
         start_date: Begindatum
       manager:
         email: E-mail
+        first_name: Voornaam
+        last_name: Achternaam
         access_control_list: Machtigingen
       product:
         general_informations: Algemene informatie
@@ -3225,6 +3364,11 @@ nl:
         goals: Leerdoelen
         languages: Beschikbare talen
         testimonials: Getuigenissen
+        marketplace: Marktplaats
+        users_and_role: Gebruikers & Rol
+        sales_and_billing: Verkoop & facturering
+        settings: Instellingen
+        content: Inhoud
         ranking_percentage: Tevredenheidspercentage (%)
         learning_item: Gerelateerd LMS-object
         display_price_kind: Weergaveprijs
@@ -3271,6 +3415,9 @@ nl:
         first_name: Voornaam
         last_name: Achternaam
         headline: Kop
+        email: E-mail
+        twitter_url: Twitter-URL
+        linkedin_url: LinkedIn-URL
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
@@ -4221,8 +4368,12 @@ nl:
         currency: Valuta
         price_without_tax: Prijs zonder btw
         price_with_tax: Prijs inclusief btw
+        create_product: Product aanmaken
       new:
+        prefill_inputs_title: Vooraf invullen met bestaande gegevens
         prefill_inputs: Wilt u het formulier (titel, beschrijving, vaardigheden, auteur, categorieën) vooraf invullen met de gegevens van uw LMS?
+        cancel: Annuleren
+        validate: Valideren
     payment_transactions:
       regenerate_invoice:
         cta: Factuur regenereren
@@ -4264,6 +4415,13 @@ nl:
         errors:
           no_creds: Vul je LMS API-inloggegevens in op het tabblad Globale configuratie
         wait: Momenteel aan het importeren vanuit LMS, laad de pagina over een paar seconden opnieuw
+    form:
+      submit: Wijzigingen opslaan
+      create: Aanmaken
+    placeholders:
+      font_css_rule: Voeg de CSS font-family regel toe (bijv. 'Raleway', zonder schreef;) voor uw typografie
+      font_href: Voer de link naar uw lettertype in (bijv. https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Auteurs
   ctas:
     cart:
       add: Toevoegen aan winkelwagen

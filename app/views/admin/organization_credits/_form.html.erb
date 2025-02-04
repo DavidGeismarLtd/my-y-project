@@ -30,6 +30,6 @@
   <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
 
   <div class="form-actions">
-    <%= f.submit %>
+    <%= f.submit page.resource.persisted? ? t('admin.form.submit') : t('admin.form.create') %>
   </div>
 <% end %>

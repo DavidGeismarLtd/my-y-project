@@ -87,17 +87,18 @@
                 items: account_items
               }) %>
           </div>
-        <% elsif current_tenant.enable_sign_ups %>
+        <% end %>
+        <% unless current_user %>
           <%= link_to(
               I18n.t('menu.login'),
               new_user_session_path,
               class: 'lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
-            ) %>
+            ) if @catalog.signin_enabled? %>
           <%= link_to(
               I18n.t('menu.sign_up'),
               sign_up_path,
               class: ' lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
-            ) %>
+            ) if @catalog.signup_enabled?%>
         <% end %>
         <% if current_tenant.should_display_cart? %>
           <%= link_to cart_path, class: 'ml-4' do %>

@@ -113,10 +113,18 @@ export default class extends Controller {
     })
   }
 
-  handlePrefillInputs(){
-    // alert "do you want to prefill inputs?" if yes, then prefill
-    var userResponse = confirm(this.translationsValue['new']['prefill_inputs'])
-    if (userResponse) {
+  async handlePrefillInputs(){
+    // user action modal "do you want to prefill inputs?" if true, then prefill
+    const modalControllerEl = document.querySelector('[data-controller="user-action-modal"]')
+    const application = this.application
+    const modalController = application.getControllerForElementAndIdentifier(modalControllerEl, "user-action-modal")
+    var userActionResponse = await modalController.showModal({
+      title: this.translationsValue['new']['prefill_inputs_title'] ?? "Prefill with existing data",
+      description: this.translationsValue['new']['prefill_inputs'] ?? "Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?",
+      cancel: this.translationsValue['new']['cancel'] ?? "Cancel",
+      validate: this.translationsValue['new']['validate'] ?? "Validate"
+    })
+    if (userActionResponse) {
       // get the learning item value
       let learningItemValue = this.learningItemSelector.value
       if (learningItemValue == "") {
@@ -139,7 +147,6 @@ export default class extends Controller {
           console.log(data)
         }
       })
-    } else {
     }
   }
 

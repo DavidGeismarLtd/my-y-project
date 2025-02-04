@@ -140,8 +140,8 @@ cs:
       notice_message: Vaše úkoly byly odeslány, shrnutí naleznete ve svém e-mailu.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Vytvoření spolupracovníků se nezdařilo
+      not_created: Během importu došlo k chybám a někteří spolupracovníci nebyli zaregistrováni
       not_registered_header:
         collaborator: Chyby
   register_collaborators_mailer:
@@ -157,11 +157,11 @@ cs:
         learning_item: Školení
         error: Chybová zpráva
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: Následující spolupracovníci nemohli být přihlášeni do kurzů
     not_registered_header:
-      collaborator: Collaborateurs
-      learning_item: Formations
-      error: Message d'erreur
+      collaborator: Spolupracovníci
+      learning_item: Kurzy
+      error: Zpráva uživateli
   banner:
     free_trial_ending: "Vaše bezplatná zkušební verze končí za <strong style='color: white'> %{remaining_free_trial_days} dní</strong>. Prosím <a href='https://www.yunoo.io/en/request-a-demo'>kontaktujte nás</a>, chcete-li Yunoo používat i nadále."
     contact_us: Toto je demoverze, kontaktujte nás pro získání vlastní platformy na adrese contact@yunoo.io nebo na telefonním čísle +33622247331
@@ -202,6 +202,7 @@ cs:
     confirm: Opravdu?
   user_not_authorized: K tomuto zdroji nemáte oprávnění
   administrate:
+    greetings: "Dobré ráno, %{name}!"
     syncs:
       last_lms_sync_date: Poslední synchronizace LMS
     field_hints:
@@ -230,6 +231,10 @@ cs:
         maintenance_mode: "Umožňuje nastavit web do režimu údržby."
         revocation_notice_period_in_days: "Počet dní před automatickým zrušením licencí. Od tohoto okamžiku budou manažerovi organizace zasílány oznámení o výběru studentů, kteří mají být v případě snížení počtu licencí pro B2B předplatné zrušeni. Pokud nebude provedena žádná volba, někteří studenti budou automaticky zrušeni."
         subscription_grace_period_in_days: "Ochranná lhůta před automatickým zrušením licencí. Příklad: Pokud předplatné končí 10. 12. a ochranná lhůta je 7 dní, licence budou zrušeny 17. 12."
+    fields:
+      active_storage:
+        upload_a_file: Nahrát soubor
+        actual_file: Skutečný soubor
     stats:
       customer_count: Počet vytvořených účtů
       total_turnover: Celkové tržby
@@ -256,9 +261,13 @@ cs:
         new_resource: Vytvořit %{resource}
         edit_resource: Upravit %{resource}
         show_resource: Podrobnosti %{resource}
+        back_to_list: Zpět na seznam
+        create: Vytvořit
     actions:
+      create: Vytvořit
       destroy: Odstranit
       show_resource: Zpět na %{name}
+      back_to_list: Zpět na seznam
     navigation:
       back_to_app: Zpět do katalogu
   devise:
@@ -314,6 +323,11 @@ cs:
         administrator:
           subject: "Byl(a) jste pozván(a), abyste se připojil(a) k %{account_name} jako správce."
   common:
+    page:
+      meta_description: Meta popis
+      og_description: OG popis
+      og_title: OG titulek
+      seo_title: SEO titulek
     rise_up/custom_header:
       tab: Název karty
       embedded_url: Vložený URL
@@ -335,7 +349,7 @@ cs:
       required: Povinné
     custom_field_value:
       value: Hodnota
-      entity: Entity
+      entity: Subjekt
       custom_field_definition: Definice
     collaborator:
       email: E-mail
@@ -467,6 +481,7 @@ cs:
       organization: Organizace
       organization_owner: Vlastník účtu
     organization:
+      organization_title: Organizace
       general_informations: Obecné informace
       Configuration: Konfigurace
       lms_configuration: Konfigurace LMS
@@ -516,8 +531,13 @@ cs:
       product: Produkt
       organization_credits_count: Počet kreditů
     app_style:
+      personalisation: Přizpůsobení
       logos: Loga
       colors: Barvy
+      general: Obecné
+      buttons: Tlačítka
+      gradient_banner: Gradientní banner
+      tags: Štítky
       font: Písmo
       app_logo_footer: Logo desktop (zápatí)
       app_logo: Logo desktop (záhlaví)
@@ -537,6 +557,11 @@ cs:
       font_css_rule: Css rule (font-family)
       font_href: Typo odkaz
     global_config:
+      global_config: Globální konfigurace
+      rise_up_base_url: Základní URL adresa Rise Up
+      iban: IBAN
+      bic: BIC
+      search: Hledat
       root_redirect_url: URL pro přesměrování rootu
       options: "Možnosti"
       billing_details: "Fakturační údaje"
@@ -550,6 +575,7 @@ cs:
       subscription_config: "Konfigurace předplatného"
       admin_primary_color: Primární barva administrátora
       google_map_api_key: Klíč rozhraní API Map Google
+      bank_account_name: Název bankovního účtu
       billing_details_company_name: Název společnosti
       billing_details_company_number: IČO společnosti
       billing_details_line_1: Adresa - řádek 1
@@ -589,7 +615,7 @@ cs:
       program_index_og_title: OG název stránky katalogu (index)
       program_index_og_description: OG popis stránky katalogu (index)
       account_name: Název účtu
-      account_subdomain: Account subdomain
+      account_subdomain: Subdoména účtu
       account_owner: Vlastník účtu
       locale: Jazyk
       moodle_lms_base_url: Základní adresa URL systému Moodle LMS
@@ -599,6 +625,7 @@ cs:
       three_sixty_learning_sso_secret: Tajný klíč SSO
       revocation_notice_period_in_days: Výpovědní lhůta v dnech
       subscription_grace_period_in_days: Toleranční doba předplatného ve dnech
+      rise_up_partner_id: Partner RiseUp
     invoice:
       purchase_order_number: Číslo objednávky
       billable_kind:
@@ -644,6 +671,7 @@ cs:
       postal_code: PSČ
     argument:
       description: Popis
+      identifier: Identifikátor
       icon: Ikona
     catalog:
       slug: URL
@@ -665,6 +693,7 @@ cs:
       customer: Zákazník
       kind: Typ požadavku
       product: Produkt
+      product_id: Produkt
       kinds:
         cpf_request: Žádost o CPF
         generic_request: Obecná žádost
@@ -681,6 +710,7 @@ cs:
       phone: Telefon
       phone_number: Telefon
       user: Klient
+      user_id: Klient
       program: Program
       learners_count: Kolik lidí si přejete vyškolit?
       themes_of_interest: Témata zájmu
@@ -716,9 +746,11 @@ cs:
       argument_ids: Argumenty
     skill:
       slug: Identifikátor
+      identifier: Identifikátor
       order: Pořadí
       yunoo_name: Název Yunoo
     frequently_asked_question:
+      identifier: Identifikátor
       yunoo_title: Otázka
       content: Odpověď
     yunoo/path:
@@ -865,6 +897,7 @@ cs:
       name: Název
       description: Popis
       image: "Obrázek (Doporučené rozměry: 1185 x 396)"
+      display_image: Zobrazit obrázek
     learning_items_skill:
       skill: Název
     subscription:
@@ -879,6 +912,8 @@ cs:
       start_date: Datum zahájení
     manager:
       email: E-mail
+      first_name: Jméno
+      last_name: Příjmení
       access_control_list: Oprávnění
     product:
       general_informations: General informations
@@ -950,6 +985,11 @@ cs:
       goals: Learning Goals
       languages: Available languages
       testimonials: Testimonials
+      marketplace: Tržiště
+      users_and_role: Uživatelé a role
+      sales_and_billing: Prodej a fakturace
+      settings: Nastavení
+      content: Obsah
       ranking_percentage: Satisfaction rate (%)
       learning_item: Related Lms Object
       display_price_kind: Display price
@@ -996,11 +1036,19 @@ cs:
       first_name: Jméno
       last_name: Příjmení
       headline: Headline
+      email: E-mail
+      twitter_url: URL adresa Twitteru
+      linkedin_url: URL adresa LinkedInu
     group_item:
       present_group_name: Název skupiny
       item: Item (Product/Organization...)
   helpers:
     label:
+      page:
+        meta_description: Meta popis
+        og_description: OG popis
+        og_title: OG titulek
+        seo_title: SEO titulek
       rise_up/custom_header:
         tab: Tab name
         embedded_url: Embedded URL
@@ -1154,6 +1202,7 @@ cs:
         organization: Organizace
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organizace
         general_informations: General informations
         Configuration: Konfigurace
         lms_configuration: LMS Configuration
@@ -1203,67 +1252,78 @@ cs:
         product: Produkt
         organization_credits_count: Počet kreditů
       app_style:
+        personalisation: Přizpůsobení
         logos: Logos
         colors: Barvy
+        general: Obecné
+        buttons: Tlačítka
+        gradient_banner: Gradientní banner
+        tags: Štítky
         font: Písmo
-        app_logo_footer: Logo desktop (footer)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo mobile
-        tag_background_color: Tags background color (coming soon tag)
-        tag_text_color: Tags text color (coming soon tag)
-        base_text_color: Base text color
-        text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
-        btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
-        btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
-        btn_secondary_background_color: Background color secondary buttons (Add to cart)
-        btn_secondary_text_color: Text color secondary buttons (Add to cart)
-        btn_tertiary_background_color: Background color tertiary buttons (Access cart)
-        btn_tertiary_text_color: Text color secondary buttons (Access cart)
-        background_gradient_start: Starting gradient color (homepage, goals on training page)
-        background_gradient_end: End gradient color (homepage, goals on training page)
-        font_css_rule: Css rule (font-family)
-        font_href: Typo link
+        app_logo_footer: Logo pro počítače (zápatí)
+        app_logo: Logo pro počítače (záhlaví)
+        logo_1x1: Logo pro mobilní telefon
+        tag_background_color: Barva pozadí štítků (štítek brzy k dispozici)
+        tag_text_color: Barva textu štítků (štítek brzy k dispozici)
+        base_text_color: Základní barva textu
+        text_color_on_gradient: Barva textu na gradientním pozadí (domovská stránka, cíle na stránce školení)
+        btn_primary_background_color: Barva pozadí primárních tlačítek (Zjistit více, Koupit)
+        btn_primary_text_color: Barva textu primárních tlačítek (Zjistit více, Koupit)
+        btn_secondary_background_color: Barva pozadí sekundárních tlačítek (Přidat do košíku)
+        btn_secondary_text_color: Barva textu sekundárních tlačítek (Přidat do košíku)
+        btn_tertiary_background_color: Barva pozadí terciárních tlačítek (Přejít do košíku)
+        btn_tertiary_text_color: Barva textu sekundárních tlačítek (Přejít do košíku)
+        background_gradient_start: Počáteční barva přechodu (domovská stránka, cíle na stránce školení)
+        background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
+        font_css_rule: Pravidlo CSS (font-family)
+        font_href: Typo odkaz
       global_config:
-        root_redirect_url: URL racine de redirection
+        global_config: Globální konfigurace
+        rise_up_base_url: Základní adresa URL pro Rise Up
+        iban: IBAN
+        bic: BIC
+        search: Hledat
+        root_redirect_url: URL pro přesměrování
         options: Možnosti
-        billing_details: Billing details
+        billing_details: Fakturační údaje
         support: Podpora
-        social_logins: Social logins
-        stripe_integration: Stripe integration
-        payment_integration: Payment integration
-        website_tracking: Website tracking
-        bank_account_details: Bank account details
-        design_settings: Design settings
-        subscription_config: Subscription configuration
-        admin_primary_color: Admin primary color
-        google_map_api_key: Google map api key
+        social_logins: Přihlášení přes sociální sítě
+        stripe_integration: Integrace Stripe
+        payment_integration: Integrace plateb
+        website_tracking: Sledování uživatelů
+        bank_account_details: Bankovní údaje
+        design_settings: Nastavení designu
+        subscription_config: Konfigurace předplatného
+        admin_primary_color: Primární barva administrátora
+        google_map_api_key: Klíč API Google Map
+        bank_account_name: Název bankovního účtu
         billing_details_company_name: Název společnosti
-        billing_details_company_number: Company number
-        billing_details_line_1: Address line 1
-        billing_details_line_2: Address line 2
+        billing_details_company_number: IČO
+        billing_details_line_1: Adresa - řádek 1
+        billing_details_line_2: Adresa - řádek 2
         billing_details_city: Město
         billing_details_zip_code: PSČ
         billing_details_country: Země
         billing_details_email: E-mail
-        billing_details_tax_number: Tax number
-        billing_details_invoice_prefix: Invoice prefix
-        billing_details_send_invoice_after_checkout: Send invoice automatically
-        billing_details_current_increment: Invoice starting number
-        enable_sign_ups: Show enterprise banner
-        default_currency_code: Default currency
-        default_language_code: Langue par défaut
-        present_alternate_currencies_codes: Alternate currencies
-        present_alternate_languages_codes: Alternate languages
-        activate_authors_module: Activate authors module
-        enable_search: Activate search
-        enable_contact_page: Activate contact page
-        show_filters_on_homepage: Show filters on homepage
-        support_email: Support email
-        support_phone_number: Support phone number
-        email_recipient: Recipient email for notifications
-        active_fundings_filter: Visible fundings filters
-        active_checkout_types_filter: Visible business models filters
-        active_languages_filter: Visible language filters
+        billing_details_tax_number: DIČ
+        billing_details_invoice_prefix: Prefix faktury
+        billing_details_send_invoice_after_checkout: Automaticky odesílat fakturu
+        billing_details_current_increment: Počáteční číslo faktury
+        enable_sign_ups: Zobrazit banner pro firmy
+        default_currency_code: Výchozí měna
+        default_language_code: Výchozí jazyk
+        present_alternate_currencies_codes: Alternativní měny
+        present_alternate_languages_codes: Alternativní jazyky
+        activate_authors_module: Aktivovat modul autorů
+        enable_search: Aktivovat vyhledávání
+        enable_contact_page: Aktivovat kontaktní stránku
+        show_filters_on_homepage: Zobrazit filtry na domovské stránce
+        support_email: E-mail podpory
+        support_phone_number: Telefonní číslo podpory
+        email_recipient: E-mail příjemce pro oznámení
+        active_fundings_filter: Viditelné filtry financování
+        active_checkout_types_filter: Viditelné filtry obchodních modelů
+        active_languages_filter: Viditelné jazykové filtry
         active_skills_filter: Filtry viditelných dovedností
         google_tag_manager_container_id: ID kontejneru GTM
         send_customer_confirmation_email: Odeslat e-mail s potvrzením zákazníka
@@ -1286,6 +1346,7 @@ cs:
         three_sixty_learning_sso_secret: Tajné SSO
         revocation_notice_period_in_days: Výpovědní lhůta ve dnech
         subscription_grace_period_in_days: Ochranná lhůta pro odběr ve dnech
+        rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Číslo objednávky
         billable_kind:
@@ -1331,6 +1392,7 @@ cs:
         postal_code: PSČ
       argument:
         description: Popis
+        identifier: Identifikátor
         icon: Ikona
       catalog:
         slug: URL
@@ -1352,6 +1414,7 @@ cs:
         customer: Zákazník
         kind: Typ požadavku
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: Požadavek CPF
           generic_request: Obecný požadavek
@@ -1368,6 +1431,7 @@ cs:
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Kolik lidí si přejete vyškolit?
         themes_of_interest: Témata zájmu
@@ -1403,9 +1467,11 @@ cs:
         argument_ids: Arguments
       skill:
         slug: Identifier
+        identifier: Identifikátor
         order: Order
         yunoo_name: Yunoo name
       frequently_asked_question:
+        identifier: Identifikátor
         yunoo_title: Otázka
         content: Odpověď
       yunoo/path:
@@ -1552,8 +1618,9 @@ cs:
         name: Název
         description: Popis
         image: 'Obrázek (doporučené rozměry: 1185 x 396)'
+        display_image: Zobrazit obrázek
       learning_items_skill:
-        skill: Nom
+        skill: Název
       subscription:
         canceled_at: Zrušeno
         current_period_end: Konec aktuálního období
@@ -1566,6 +1633,8 @@ cs:
         start_date: Datum zahájení
       manager:
         email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
         access_control_list: Oprávnění
       product:
         general_informations: Obecné informace
@@ -1636,7 +1705,12 @@ cs:
         short_description: Krátký popis
         goals: Cíle učení
         languages: Dostupné jazyky
-        testimonials: Testimonials
+        testimonials: Recenze
+        marketplace: Tržiště
+        users_and_role: Uživatelé a role
+        sales_and_billing: Prodej a fakturace
+        settings: Nastavení
+        content: Obsah
         ranking_percentage: Míra spokojenosti (%)
         learning_item: Související objekt LMS
         display_price_kind: Zobrazení ceny
@@ -1683,11 +1757,19 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         headline: Nadpis
+        email: E-mail
+        twitter_url: URL adresa Twitteru
+        linkedin_url: URL adresa LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta popis
+        og_description: OG popis
+        og_title: OG titulek
+        seo_title: SEO titulek
       rise_up/custom_header:
         tab: Název karty
         embedded_url: Vložená URL adresa
@@ -1841,6 +1923,7 @@ cs:
         organization: Organizace
         organization_owner: Vlastník účtu
       organization:
+        organization_title: Organizace
         general_informations: Obecné informace
         Configuration: Konfigurace
         lms_configuration: Konfigurace LMS
@@ -1890,8 +1973,13 @@ cs:
         product: Produkt
         organization_credits_count: Počet kreditů
       app_style:
+        personalisation: Přizpůsobení
         logos: Loga
         colors: Barvy
+        general: Obecné
+        buttons: Tlačítka
+        gradient_banner: Gradientní banner
+        tags: Štítky
         font: Písmo
         app_logo_footer: Logo plochy (zápatí)
         app_logo: Logo plochy (záhlaví)
@@ -1911,6 +1999,11 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
       global_config:
+        global_config: Globální konfigurace
+        rise_up_base_url: Základní URL adresa Rise Up
+        iban: IBAN
+        bic: BIC
+        search: Hledat
         root_redirect_url: URL pro přesměrování kořenového adresáře
         options: Možnosti
         billing_details: Fakturační údaje
@@ -1924,6 +2017,7 @@ cs:
         subscription_config: Konfigurace předplatného
         admin_primary_color: Primární barva administrátora
         google_map_api_key: Klíč Google Map API
+        bank_account_name: Název bankovního účtu
         billing_details_company_name: Název společnosti
         billing_details_company_number: IČO společnosti
         billing_details_line_1: Adresa - řádek 1
@@ -1973,6 +2067,7 @@ cs:
         three_sixty_learning_sso_secret: Tajné SSO
         revocation_notice_period_in_days: Výpovědní lhůta v dnech
         subscription_grace_period_in_days: Lhůta prodloužení odběru v dnech
+        rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Číslo objednávky
         billable_kind:
@@ -2018,6 +2113,7 @@ cs:
         postal_code: PSČ
       argument:
         description: Popis
+        identifier: Identifikátor
         icon: Ikona
       catalog:
         slug: URL
@@ -2039,6 +2135,7 @@ cs:
         customer: Zákazník
         kind: Typ požadavku
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: Žádost o CPF
           generic_request: Obecná žádost
@@ -2055,6 +2152,7 @@ cs:
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Kolik lidí si přejete proškolit?
         themes_of_interest: Témata zájmu
@@ -2090,9 +2188,11 @@ cs:
         argument_ids: Argumenty
       skill:
         slug: Identifikátor
+        identifier: Identifikátor
         order: Pořadí
         yunoo_name: Název Yunoo
       frequently_asked_question:
+        identifier: Identifikátor
         yunoo_title: Otázka
         content: Odpověď
       yunoo/path:
@@ -2239,8 +2339,9 @@ cs:
         name: Název
         description: Popis
         image: 'Obrázek (Doporučené rozměry: 1185 x 396)'
+        display_image: Zobrazit obrázek
       learning_items_skill:
-        skill: Nom
+        skill: Název
       subscription:
         canceled_at: Zrušeno dne
         current_period_end: Konec aktuálního období
@@ -2253,6 +2354,8 @@ cs:
         start_date: Datum zahájení
       manager:
         email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
         access_control_list: Oprávnění
       product:
         general_informations: Obecné informace
@@ -2316,14 +2419,19 @@ cs:
           custom: Zobrazit vlastní školení (vyberte ze seznamu školení)
         sessions: Dostupné školení pro výběr (ve výchozím nastavení - pokud není vyplněno - všechna budoucí školení z vybraného programu)
         sessions_selection_mode: Režim zobrazení školení
-        funding: Type of funding
-        cpf_training_url: CPF training url
-        stripe_product_name: Stripe product name
-        stripe_product_description: Stripe product description
+        funding: Typ financování
+        cpf_training_url: URL školení CPF
+        stripe_product_name: Název produktu Stripe
+        stripe_product_description: Popis produktu Stripe
         short_description: Krátký popis
         goals: Cíle učení
         languages: Dostupné jazyky
         testimonials: Doporučení
+        marketplace: Tržiště
+        users_and_role: Uživatelé a role
+        sales_and_billing: Prodej a fakturace
+        settings: Nastavení
+        content: Obsah
         ranking_percentage: Míra spokojenosti (%)
         learning_item: Související LMS objekt
         display_price_kind: Zobrazit cenu
@@ -2370,6 +2478,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         headline: Titulek
+        email: E-mail
+        twitter_url: URL adresa Twitteru
+        linkedin_url: URL adresa LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
@@ -2429,7 +2540,11 @@ cs:
         few: Kategorie
         many: Kategorie
         other: Kategorie
-      global_config: Obecná konfigurace
+      global_config:
+        one: Globální konfigurace
+        few: Globální konfigurace
+        many: Globální konfigurace
+        other: Globální konfigurace
       custom_field_value:
         one: Hodnota vlastního pole
         few: Hodnoty vlastních polí
@@ -2482,9 +2597,9 @@ cs:
         other: Kroky
       three_sixty_learning/path:
         one: Cesta
-        few: Paths
-        many: Paths
-        other: Paths
+        few: Cesty
+        many: Cesty
+        other: Cesty
       three_sixty_learning/path_session:
         one: Relace session
         few: Relace session
@@ -2522,9 +2637,9 @@ cs:
         other: Automatizací skupin
       three_sixty_learning/program:
         one: Program
-        few: Programs
-        many: Programs
-        other: Programs
+        few: Programy
+        many: Programy
+        other: Programy
       moodle/course:
         one: Kurz
         few: Školení
@@ -2577,9 +2692,9 @@ cs:
         other: Školení
       payment_transaction:
         one: Platba
-        few: Payments
-        many: Payments
-        other: Payments
+        few: Platby
+        many: Platby
+        other: Platby
       organization_owner:
         one: Vlastník organizace
         few: Vlastníci organizace
@@ -2655,9 +2770,9 @@ cs:
         other: Kategorie
       product:
         one: Produkt
-        few: Products
-        many: Products
-        other: Products
+        few: Produkty
+        many: Produkty
+        other: Produkty
       author:
         one: Školitel hodiny
         few: Asistenti
@@ -2675,9 +2790,9 @@ cs:
         other: Registrace
       ticket:
         one: Požadavek
-        few: Requests
-        many: Requests
-        other: Requests
+        few: Žádosti
+        many: Žádosti
+        other: Žádosti
       mobility_text_translation:
         one: Překlad
         few: Překlady
@@ -2690,15 +2805,20 @@ cs:
         other: Překlady
       organization:
         one: Organizace
-        few: Organizations
-        many: Organizations
-        other: Organizations
+        few: Organizace
+        many: Organizace
+        other: Organizace
       quote:
         one: Poptávka
         few: Poptávky
         many: Poptávky
         other: Poptávky
     attributes:
+      page:
+        meta_description: Meta popis
+        og_description: OG popis
+        og_title: OG titulek
+        seo_title: SEO titulek
       rise_up/custom_header:
         tab: Název karty
         embedded_url: Vložená URL adresa
@@ -2852,6 +2972,7 @@ cs:
         organization: Organizace
         organization_owner: Vlastník účtu
       organization:
+        organization_title: Organizace
         general_informations: Obecné informace
         Configuration: Konfigurace
         lms_configuration: Konfigurace LMS
@@ -2901,8 +3022,13 @@ cs:
         product: Produkt
         organization_credits_count: Počet kreditů
       app_style:
+        personalisation: Přizpůsobení
         logos: Loga
         colors: Barvy
+        general: Obecné
+        buttons: Tlačítka
+        gradient_banner: Gradientní banner
+        tags: Štítky
         font: Písmo
         app_logo_footer: Logo pro počítače (zápatí)
         app_logo: Logo pro počítače (záhlaví)
@@ -2922,6 +3048,11 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typografický odkaz
       global_config:
+        global_config: Globální konfigurace
+        rise_up_base_url: Základní adresa URL pro Rise Up
+        iban: IBAN
+        bic: BIC
+        search: Hledat
         root_redirect_url: URL kořenového adresáře pro přesměrování
         options: Možnosti
         billing_details: Fakturační údaje
@@ -2935,6 +3066,7 @@ cs:
         subscription_config: Konfigurace předplatného
         admin_primary_color: Primární barva administrátora
         google_map_api_key: Klíč Google Map API
+        bank_account_name: Název bankovního účtu
         billing_details_company_name: Název společnosti
         billing_details_company_number: IČO
         billing_details_line_1: Ulice a číslo popisné
@@ -2984,6 +3116,7 @@ cs:
         three_sixty_learning_sso_secret: Tajný klíč SSO
         revocation_notice_period_in_days: Výpovědní lhůta v dnech
         subscription_grace_period_in_days: Ochranná lhůta předplatného (ve dnech)
+        rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Číslo objednávky
         billable_kind:
@@ -3029,6 +3162,7 @@ cs:
         postal_code: PSČ
       argument:
         description: Popis
+        identifier: Identifikátor
         icon: Ikona
       catalog:
         slug: URL
@@ -3050,6 +3184,7 @@ cs:
         customer: Zákazník
         kind: Typ požadavku
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: Žádost o CPF
           generic_request: Obecný požadavek
@@ -3066,6 +3201,7 @@ cs:
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Kolik lidí si přejete vyškolit?
         themes_of_interest: Témata zájmu
@@ -3101,9 +3237,11 @@ cs:
         argument_ids: Argumenty
       skill:
         slug: Identifikátor
+        identifier: Identifikátor
         order: Pořadí
         yunoo_name: Název Yunoo
       frequently_asked_question:
+        identifier: Identifikátor
         yunoo_title: Otázka
         content: Odpověď
       yunoo/path:
@@ -3125,7 +3263,7 @@ cs:
       three_sixty_learning/path_session:
         lms_name: Název LMS
         end_date: Datum ukončení
-        details: Détails
+        details: Podrobnosti
         lms_id: ID LMS
       three_sixty_learning/group:
         name: Název LMS
@@ -3250,8 +3388,9 @@ cs:
         name: Název
         description: Popis
         image: 'Obrázek (Doporučené rozměry: 1185 x 396)'
+        display_image: Zobrazit obrázek
       learning_items_skill:
-        skill: Nom
+        skill: Název
       subscription:
         canceled_at: Zrušeno dne
         current_period_end: Konec aktuálního období
@@ -3264,6 +3403,8 @@ cs:
         start_date: Datum zahájení
       manager:
         email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
         access_control_list: Oprávnění
       product:
         general_informations: Obecné informace
@@ -3335,6 +3476,11 @@ cs:
         goals: Cíle učení
         languages: Dostupné jazyky
         testimonials: Hodnocení
+        marketplace: Tržiště
+        users_and_role: Uživatelé a role
+        sales_and_billing: Prodeje a fakturace
+        settings: Nastavení
+        content: Obsah
         ranking_percentage: Míra spokojenosti (%)
         learning_item: Související LMS objekt
         display_price_kind: Zobrazení ceny
@@ -3381,6 +3527,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         headline: Hlavní titulek
+        email: E-mail
+        twitter_url: URL adresa Twitteru
+        linkedin_url: URL adresa LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
@@ -3981,7 +4130,7 @@ cs:
           card: Karta
         header:
           item:
-            designation: Designation
+            designation: Označení
             quantity: Množství
             total_with_tax: Celkem (včetně DPH)
             total_without_tax: Celkem (bez DPH)
@@ -4085,7 +4234,7 @@ cs:
           login: Přihlášení
     sessions:
       unlimited_seats: neomezené míst
-      starting_from: Starting from
+      starting_from: Začátek od
       from: Od
       to: do
     terms_and_conditions: Smluvní podmínky
@@ -4093,38 +4242,38 @@ cs:
       title: Odeslat požadavek na školení
       subtitle: Ozveme se vám co nejdříve.
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: Odesláním tohoto formuláře souhlasíte s tím, že vaše údaje může %{account_name} použít k tomu, aby vás kontaktoval/a a nabídl/a vám naše školení.<br/> <a class='font-bold' href=%{privacy_policy_url}>Další informace o správě vašich údajů a vašich právech.</a>
         first_name: Jméno
         last_name: Název
         company_name: Společnost
-        learner_count: Number of learners to train
+        learner_count: Počet studentů, kteří se mají zúčastnit školení
         phone_number: Telefon
         email: E-mail
         message: Zpráva
-        submit: Confirm
+        submit: Potvrdit
     callback_modal:
-      title: Contact form
-      subtitle: We will come back to you as soon as possible.
+      title: Kontaktní formulář
+      subtitle: Ozveme se vám co nejdříve.
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: Odesláním tohoto formuláře souhlasíte s tím, že vaše údaje může společnost %{account_name} použít k tomu, aby vás kontaktovala a nabídla vám naše školení.<br/> <a class='font-bold' href=%{privacy_policy_url}>Další informace o správě vašich údajů a vašich právech.</a>
         first_name: Jméno
         last_name: Název
         phone_number: Telefon
         email: E-mail
         message: Zpráva
-        submit: Confirm
+        submit: Potvrdit
     products:
       search_bar:
-        placeholder: Search a training
+        placeholder: Vyhledat ve školeních
       search:
         without_query:
-          result: "%{results_count} result"
+          result: "Výsledky: %{results_count}"
           results: "Výsledky: %{results_count}"
-        result: '%{results_count} result for "%{query}"'
-        results: '%{results_count} results for "%{query}"'
+        result: 'Nalezeno %{results_count} výsledků pro "%{query}"'
+        results: 'Nalezeno %{results_count} výsledků pro "%{query}"'
       price:
-        with_tax: tax included
-        without_tax: excluding tax
+        with_tax: včetně DPH
+        without_tax: bez DPH
       filters:
         title: Filtry
         fundings:
@@ -4132,144 +4281,144 @@ cs:
         checkout_types:
           payment: Školení
           subscription: Přihlášení k odběru
-          free: Free Courses
+          free: Bezplatná školení
       show:
         registration_request: Registrovat
-        invoice_request: Request an invoice
-        request_quote: Request a quote
+        invoice_request: Vyžádat fakturu
+        request_quote: Vyžádat cenovou nabídku
         register: Registrovat
         duration:
-          content: of content
+          content: obsahu
         cpf_info:
-          cta_text: Check your CPF rights
-          title: This training can be financed by your CPF rights
+          cta_text: Zkontrolujte si svá CPF práva
+          title: Toto školení může být financováno z vašich CPF práv
         cpf_modal:
-          title: I inform myself free of charge and without obligation
+          title: Informuji se bezplatně a nezávazně
           success:
-            title: Congratulations, your request has been taken into account.
-            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            title: Gratulujeme, vaše žádost o přístup byla zohledněna.
+            subtitle: Chcete-li registraci dokončit, přejděte na webové stránky státní správy a postupujte podle následujících kroků
             finalize_subscription_step_1:
-              title: Create a training account on the government site (1 minute)
-              subtitle: Create your training account or log in
+              title: Vytvořte si školicí účet na vládním webu (1 min)
+              subtitle: Vytvořte si svůj školicí účet nebo se přihlaste
             finalize_subscription_step_2:
-              title: Go to the training sheet
-              subtitle: Click on "Create My registration file" and fill in the requested information
+              title: Přejít na kartu školení
+              subtitle: Klikněte na „Vytvořit soubor registrace“ a vyplňte požadované informace
             finalize_subscription_step_3:
-              title: Pay the rest
-              subtitle: If an outstanding balance remains after deduction of the amount of your training rights, you must pay it on the government site to finalize your registration.
+              title: Zaplatit zbytek
+              subtitle: Pokud po odečtení výše vašich školicích práv zůstane nevyřízený zůstatek, musíte jej uhradit na vládním webu, abyste mohli registraci dokončit.
           cpf_form:
             contact_level:
-              prompt: Select your level
+              prompt: Vyberte svoji úroveň
             contact_kind:
               prompt: Vybrat
-        frequently_asked_questions: Frequently asked Questions
+        frequently_asked_questions: Často kladené otázky
         testimonials: Recenze
-        download_course_program_pdf: Download the training program
+        download_course_program_pdf: Stáhnout program školení
         select_quantity:
-          label: Select the number of employees you want to train
-        buy_for_collaborators: Train your employees
-        train_collaborators: Train your employees
+          label: Vyberte počet zaměstnanců, které chcete vyškolit
+        buy_for_collaborators: Školte své zaměstnance
+        train_collaborators: Školte své zaměstnance
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+        indicative_price: Cena se může lišit v závislosti na hodině
         select_session:
-          no_available_sessions: No sessions available at the moment
-          subtitle: Please choose a session
-          label: Please choose a session
+          no_available_sessions: Momentálně nejsou k dispozici žádné hodiny
+          subtitle: Vyberte hodinu školení
+          label: Vyberte hodinu školení
           price: Cena
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
+          advantages: Speciální nabídky
+          add_to_cart: Přidat do košíku
+          buy_now_cta: Koupit
+        buy_now_cta: Koupit
         subscribe_cta: Přihlásit k odběru
         free_subscribe_cta: registrovat
         price_free: Zdarma
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+        recommendation: Další školení, které by vás mohlo zajímat
+        recommendations: Další školení, která by vás mohla zajímat
         access_course:
           cta_text: Přístup ke školení
-          confirm_redirection: You are about to be redirected to our elearning platform.
-          wait: Please wait... your registration is being processed. If the access button does not appear. Please check your mailbox to access your training space.
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In summary
+          confirm_redirection: Budete přesměrováni na naši platformu elektronického vzdělávání.
+          wait: Počkejte prosím... vaše registrace je zpracovávána. Pokud se tlačítko pro přístup nezobrazí. Zkontrolujte prosím svoji poštovní schránku pro přístup do vašeho školicího prostoru.
+        session_selectable_cta: VYBERTE HODINU
+        callback_cta: Podrobnosti požadavku
+        description: Shrnutí
         prerequisites: Prerekvizity
         goals: Cíle
-        view_more_course_modules: View more
-        view_less_course_modules: View less
-        course_modules: Course modules
-        trainer: Trainer
+        view_more_course_modules: Zobrazit více
+        view_less_course_modules: Zobrazit méně
+        course_modules: Moduly školení
+        trainer: Školitel
       index:
         featured_funding:
-          cpf: Courses funded by CPF
+          cpf: Školení financovaná z CPF
         featured_checkout_mode:
-          payment: Courses on demand
-          subscription: Subscriptions deals
-          free: Free courses
-        filter_by_funding: Filter by funding type
-        filter_by_acquisition_mode: Filter by offers
-        filter_by_language: Filter by language
-        filter_by_skill: Filter by skill
-        filter_by_category: Filter by category
+          payment: Školení na vyžádání
+          subscription: Nabídky předplatného
+          free: Bezplatná školení
+        filter_by_funding: Filtrovat podle typu financování
+        filter_by_acquisition_mode: Filtrovat podle nabídek
+        filter_by_language: Jazyk uživatele
+        filter_by_skill: Filtrovat podle dovednosti
+        filter_by_category: Filtrovat podle kategorie
         featured_category: '%{category} školení'
-        featured_language: 'Courses in'
+        featured_language: 'Školení v'
         admin:
           no_programs:
-            subtitle: Please navigate to your
-            title: You haven't published a course yet
-            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+            subtitle: Přejděte do sekce
+            title: Zatím jste nezveřejnili žádné školení
+            message: Budete si moci přizpůsobit design svých webových stránek a importovat všechna svá školení z platformy 360Learning.
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
-            message: Come back soon to discover our courses...
+            subtitle: Zatím nemáme žádná školení k dispozici
+            message: Vraťte se brzy a objevte naše školení...
     programs:
       date:
-        starting_from: Starting the
+        starting_from: Začátek
       price:
         starting_from: Od
-      next_session_tag: 'Next session : '
+      next_session_tag: 'Nová hodina : '
       upcoming_tag: Již brzy
       index:
         featured_category: '%{category} školení'
-        featured_language: 'Courses in'
+        featured_language: 'Školení v'
         admin:
           no_programs:
-            subtitle: Please navigate to your
-            title: You haven't published a course yet
-            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+            subtitle: Přejděte do svého
+            title: Zatím jste nezveřejnili žádné školení
+            message: Budete moci upravit design svých webových stránek a importovat všechna svá školení z platformy 360Learning.
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
-            message: Come back soon to discover our courses...
+            subtitle: Zatím nemáme žádná školení k dispozici
+            message: Vraťte se brzy a objevte naše školení...
       show:
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+        indicative_price: Cena se může lišit v závislosti na hodině
         select_session:
-          label: Please choose a session
+          label: Vyberte hodinu školení
           price: Cena
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+          advantages: Výhody
+          add_to_cart: Přidat do katalogu
+          buy_now_cta: Koupit
+        buy_now_cta: Koupit
+        recommendation: Další školení, které by vás mohlo zajímat
+        recommendations: Další školení, která by vás mohla zajímat
         access_course: Přístup ke školení
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In a few words
+        session_selectable_cta: VYBRAT SESSION
+        callback_cta: Podrobnosti požadavku
+        description: V kostce
         goals: Cíle
-        course_modules: Course modules
-        trainer: Trainer
+        course_modules: Moduly školení
+        trainer: Školitel
     users:
       update:
-        success: Personal Infos successfully updated
+        success: Osobní údaje byly úspěšně aktualizovány
       edit:
-        title: Personal informations
+        title: Osobní údaje
         form:
-          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+          info: Odesláním tohoto formuláře souhlasíte s tím, že vaše údaje může společnost %{account_name} použít k tomu, aby vás kontaktovala a nabídla vám naše školení.<br/> <a class='font-bold' href=%{privacy_policy_url}>Další informace o správě vašich údajů a vašich právech.</a>
           first_name: Jméno
           last_name: Název
           phone_number: Telefon
@@ -4277,117 +4426,128 @@ cs:
           message: Zpráva
           submit: Uložit
       show:
-        registration_request: Registration Requests
+        registration_request: Žádosti o registraci
         organization: Organizace
-        quotes: "Quotes"
-        pdf_link: "PDF Link"
+        quotes: "Cenové nabídky"
+        pdf_link: "Odkaz na PDF"
         status: "Stav"
-        creation_date: "Creation Date"
+        creation_date: "Datum vytvoření"
         actions: "Akce"
-        view_pdf: "View PDF"
-        no_pdf_attached: "No PDF attached"
+        view_pdf: "Zobrazit PDF"
+        no_pdf_attached: "Nebyl připojen žádný PDF"
         accept: "Přijmout"
         cancel: "Zrušit"
-        pay_invoice: "Pay invoice online"
+        pay_invoice: "Zaplatit fakturu online"
         see_invoice: "Zobrazit fakturu"
-        are_you_sure: "Are you sure?"
-        handle_subscriptions: '-> Manage your subscriptions and related invoices'
-        subscriptions: Your subscriptions
+        are_you_sure: "Opravdu?"
+        handle_subscriptions: '-> Spravovat vaše předplatné a související faktury'
+        subscriptions: Vaše předplatné
         edit: Upravit
-        no_registrations: You haven't purchased any courses.
-        cta_text: 'Access'
-        heading: My profile
-        courses: Your courses
+        no_registrations: Ještě jste si nekoupili žádné školení.
+        cta_text: 'Přístup'
+        heading: Můj profil
+        courses: Vaše školení
         download: Stáhnout
         full_name: Celé jméno
         email: E-mail
-        subtitle: Personal details, invoices and courses
+        subtitle: Osobní údaje, faktury a školení
         invoices: Faktury
-        download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
-        access_catalog: Access the course catalog
-        no_invoices: You don't have any invoices.
+        download_invoice: Faktura č. %{invoice_number} vystavena dne %{invoice_date}
+        access_catalog: Přístup do katalogu školení
+        no_invoices: Nemáte žádné faktury.
         stripe_invoicing:
-          access: Access your invoices
+          access: Přístup k vašim fakturám
     contact:
       submit: Odeslat
       optional: Volitelné
-      max_chars: Max. %{max} characters
+      max_chars: Znaků maximálně %{max}
   admin:
     organizations:
       buttons:
-        add_organization_owner: Add organization owner
-        remove_organization_owner: Remove organization owner
+        add_organization_owner: Přidat vlastníka organizace
+        remove_organization_owner: Odebrat vlastníka organizace
       remove_organization_owner:
-        success: Le responsable a bien été supprimé
+        success: Správce byl úspěšně odebrán
     page_builder: CMS
-    activate_stripe: Activate Stripe
+    activate_stripe: Aktivovat Stripe
     translatable_attributes:
-      title: Translatable attributes
-      description: Those are the attributes that can be translated in the languages defined for this account.
+      title: Přeložitelné atributy
+      description: Toto jsou atributy, které lze přeložit do jazyků definovaných pro tento účet.
     draft: Návrh
-    published_in: Published in
+    published_in: Zveřejněno
     products:
       price_cents_currencies:
-        currency: Currency
-        price_without_tax: Price without tax
-        price_with_tax: Price with tax
+        currency: Měna
+        price_without_tax: Cena bez DPH
+        price_with_tax: Cena s DPH
+        create_product: Vytvořit produkt
       new:
-        prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
+        prefill_inputs_title: Předvyplnit existujícími údaji
+        prefill_inputs: Chcete předvyplnit formulář (název, popis, dovednosti, autor, kategorie) údaji z vašeho LMS?
+        cancel: Zrušit
+        validate: Potvrdit
     payment_transactions:
       regenerate_invoice:
-        cta: Regenerate invoice
-        success: Invoice is regenerating, come back in a few seconds to download it again
+        cta: Přegenerovat fakturu
+        success: Faktura se přegenerovává, vraťte se za několik sekund a stáhněte si ji znovu
     actions:
-      new_organization_credit: Create credits
-      administer: Administer
-    select_version_language: Select version language
-    translatable_field: Translatable field
-    logout: Logout
-    import_cta: Import %{lms_name}
+      new_organization_credit: Vytvořit kredity
+      administer: Spravovat
+    select_version_language: Vyberte jazyk verze
+    translatable_field: Přeložitelné pole
+    logout: Odhlásit se
+    import_cta: Importovat %{lms_name}
     boolean:
       false: "Nesprávně"
       true: "Správně"
     administrators:
       errors:
-        invalid_email: This is not a valid email
+        invalid_email: Toto není platná e-mailová adresa
     users:
       errors:
-        invalid_email: This is not a valid email
+        invalid_email: Toto není platná e-mailová adresa
     organizations_owners:
       errors:
-        invalid_email: Merci d'indiquer un email valide
-        organization_owner_already_exists: Un compte existe déjà avec cet email
+        invalid_email: Zadejte platnou e-mailovou adresu.
+        organization_owner_already_exists: Účet s touto e-mailovou adresou již existuje
     mobility_translations:
-      title_form: Translation for
-      title_form_in: in
-      new: Create this translation
-      edit: Edit this translation
+      title_form: Překlad pro
+      title_form_in: v
+      new: Vytvořit tento překlad
+      edit: Upravit překlad
     programs:
       session_subscription_mode:
         explanations:
-          title: Yunoo enables you to configure different Registration mode
-          unique: '<strong>Unique </strong> : You only have a single long session for the program. User is automatically added to the session with <strong>the earliest - past or future - starting date</strong> and that has a <strong>future ending date</strong>.'
-          selectable: '<strong>Selectable </strong> : User can select the sessions that work best for him. Session available to users will necessarily have a <strong>future end date</strong>'
+          title: Yunoo umožňuje nakonfigurovat různé režimy registrace
+          unique: '<strong>Unikátní</strong>: K programu máte pouze jednu dlouhou relaci. Uživatel je automaticky přidán do relace s <strong>nejbližším - minulým nebo budoucím - datem zahájení</strong> a s <strong>budoucím datem ukončení</strong>.'
+          selectable: '<strong>Výběrové</strong>: Uživatel si může vybrat relace, které mu nejlépe vyhovují. Relace dostupné uživatelům budou mít nutně <strong>datum ukončení v budoucnosti</strong>'
       image_cover_purge:
-        success: Image cover successfully deleted
+        success: Titulní obrázek byl úspěšně odstraněn
       import:
         errors:
-          no_creds: Please fill your LMS api credentials in the Global configuration tab
-        wait: Currently importing from LMS, please reload the page in a few seconds
+          no_creds: Vyplňte prosím údaje pro API vašeho LMS na kartě Globální konfigurace
+        wait: Probíhá import z LMS, prosím počkejte několik sekund
+    form:
+      submit: Uložit změny
+      create: Vytvořit
+    placeholders:
+      font_css_rule: Přidejte pravidlo CSS font-family (např. 'Raleway', sans-serif;) pro vaši typografii
+      font_href: Zadejte odkaz na vaše písmo (např. https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Autoři
   ctas:
     cart:
-      add: Add to cart
-      remove: Remove from cart
-      access: Go to cart
+      add: Přidat do košíku
+      remove: Odebrat z košíku
+      access: Přejít do košíku
   cookie_banner:
-    accept: Accept all
+    accept: Přijmout vše
     choose: Vybrat
-    no_thanks: Decline all
-    accept_general: This site uses cookies, that you can accept by clicking this button
-    authorizing: You can choose what you authorize
-    required: Only necessary cookies
+    no_thanks: Odmítnout vše
+    accept_general: Tento web používá soubory cookie, které můžete přijmout kliknutím na toto tlačítko
+    authorizing: Můžete si vybrat, co povolujete
+    required: Pouze nezbytně nutné soubory cookie
     performance: Výkonné soubory cookie
-    features: Feature cookies
-    personnalization: Personnalisation cookies
-    advertising: Ads cookies
+    features: Funkční soubory cookie
+    personnalization: Soubory cookie pro přizpůsobení
+    advertising: Reklamní soubory cookie
     save: Uložit

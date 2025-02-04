@@ -3,11 +3,18 @@ class SingleSignOnController < ApplicationController
   skip_before_action :authenticate_user!, raise: false
   skip_before_action :set_locale, raise: false
 
-  # http://riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000/yunoo-sso?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImRhdmlkZ2Vpc21hckB5dW5vby5pbyIsImV4cCI6MTcyNzc3ODY5NCwianRpIjoiZTRiZjMwODEtMTBiZi00OGQ3LWExM2MtODBiZWRhYmUyZmFmIn0.qlnH5p0Ggl6xTGwJsPUaABhkplavxyBcG8gwaaUQAY8
+  RISE_UP_YUNOO_ROLE_MAPPING = {
+    'ROLE_ADMIN' => 'manager',
+    'ROLE_LEARNER' => 'customer'
+  }.freeze
+
   def sign_in_yunoo
-    token = params[:token]
-    route = params[:route] || admin_root_path # Default to root if no route is provided
+    token = params[:jwttoken] || params[:token]
     secret = ENV.fetch('YUNOO_SSO_SECRET', nil)
+    if secret.blank?
+      render plain: 'Missing SSO secret', status: :internal_server_error
+      return
+    end
 
     begin
       # Decode the JWT
@@ -15,24 +22,39 @@ class SingleSignOnController < ApplicationController
       user_info = decoded_token[0]
 
       jti = user_info['jti']
-      # Check if the token has already been used (replay attack prevention)
-      if JwtTracker.exists?(jti:)
-        render plain: 'Token has already been used', status: :unauthorized
-        return
-      end
 
+      # Check if the token has already been used (replay attack prevention)
+      # if JwtTracker.exists?(jti:)
+      #   render plain: 'Token has already been used', status: :unauthorized
+      #   return
+      # end
       # Find or create the user
       user = User.find_by(email: user_info['email'])
-      if user
-        # Sign in the user (using Devise or any other authentication method)
-        sign_in(user)
 
-        JwtTracker.create!(jti:, used_at: Time.now)
-        # Redirect to the route provided in the URL
-        redirect_to route, notice: 'Successfully logged in!'
+      if user
+        sign_in(user)
+      elsif user_info['role'].present?
+        yunoo_role = yunoo_role(user_info['role'])
+
+        user = case yunoo_role
+               when 'manager'
+                 Manager.new(email: user_info['email'], first_name: user_info['firstName'],
+                             last_name: user_info['lastName'])
+               when 'customer'
+                 Customer.new(email: user_info['email'], first_name: user_info['firstName'],
+                              last_name: user_info['lastName'])
+               end
+        user.save(validate: false)
+        sign_in(user)
       else
-        redirect_to new_user_session_path
+        render plain: 'Missing role in token', status: :unauthorized
+        return
       end
+      # Store token usage (Prevent Replay Attack)
+      # JwtTracker.create!(jti:, used_at: Time.current)
+      route = params[:route] || default_redirect_route_after_sso(yunoo_role)
+      # Redirect to the route provided, fallback if nil
+      redirect_to route, notice: 'Successfully logged in!'
     rescue JWT::DecodeError
       render plain: 'Invalid token', status: :unauthorized
     rescue JWT::ExpiredSignature
@@ -47,6 +69,21 @@ class SingleSignOnController < ApplicationController
   end
 
   private
+
+  def default_redirect_route_after_sso(yunoo_role)
+    case yunoo_role
+    when 'manager'
+      admin_root_path
+    when 'customer'
+      root_path
+    else
+      root_path
+    end
+  end
+
+  def yunoo_role(riseup_role)
+    RISE_UP_YUNOO_ROLE_MAPPING[riseup_role]
+  end
 
   def lms_base_url
     case current_tenant.lms_type

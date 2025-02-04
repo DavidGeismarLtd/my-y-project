@@ -213,3 +213,11 @@ stat:
   index: true
 sync:
   index: true
+rise_up/custom_header:
+  index: true
+  new: true
+  create: true
+  update: true
+  show: true
+  destroy: true
+  edit: true

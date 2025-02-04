@@ -202,6 +202,7 @@ fr:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   administrate:
+    greetings: "Bonjour %{name} !"
     syncs:
       last_lms_sync_date: Dernière synchronisation LMS
     field_hints:
@@ -230,6 +231,10 @@ fr:
         maintenance_mode: "Permet de mettre le site en mode maintenance"
         revocation_notice_period_in_days: "Le nombre de jours avant la date de révocation automatique des licences. C'est à partir de ce moment que des notifications seront envoyées au manager de l'organisation pour choisisse les apprenants à révoquer en cas de diminution du nombre de licences dans le cas d'un abonnement B2B. En l'absence de choix, certains apprenants seront automatiquement révoqués."
         subscription_grace_period_in_days: "La période de grace avant la révocation automatique des licences. Exemple : si l'abonnement se termine le 10/12 et que la période de grace est de 7 jours, les licences seront révoquées le 17/12"
+    fields:
+      active_storage:
+        upload_a_file: Importer un fichier
+        actual_file: Fichier actuel
     stats:
       customer_count: Nombre de comptes crées
       total_turnover: Revenu total
@@ -256,9 +261,13 @@ fr:
         new_resource: Créer %{resource}
         edit_resource: Modifier %{resource}
         show_resource: Détails %{resource}
+        back_to_list: Retour à la liste
+        create: Créer
     actions:
+      create: Créer
       destroy: Supprimer
       show_resource: Retour à %{name}
+      back_to_list: Retour à la liste
     navigation:
       back_to_app: Retour au catalogue
   devise:
@@ -314,6 +323,11 @@ fr:
         administrator:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
   common:
+    page:
+      meta_description: Description Meta
+      og_description: Description OG
+      og_title: Titre OG
+      seo_title: Titre SEO
     rise_up/custom_header:
       tab: onglet
       embedded_url: Url de la page embedd
@@ -467,6 +481,7 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      organization_title: Organisation
       general_informations: Informations Générales
       Configuration: Configuration
       lms_configuration: Configuration LMS
@@ -516,8 +531,13 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
+      personalisation: Personnalisation
       logos: Logos
       colors: Couleurs
+      general: Général
+      buttons: Boutons
+      gradient_banner: Bannière en dégradé
+      tags: Étiquettes
       font: Typographie
       app_logo_footer: Logo Footer
       app_logo: Logo
@@ -537,6 +557,11 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      global_config: Configuration globale
+      rise_up_base_url: Rise Up base url
+      iban: IBAN
+      bic: BIC
+      search: Rechercher
       root_redirect_url: URL racine de redirection
       options: "Options"
       billing_details: "Détails de facturation"
@@ -550,6 +575,7 @@ fr:
       subscription_config: "Configuration des abonnements"
       admin_primary_color: Couleur primaire du Backoffice
       google_map_api_key: Clé API Google Map
+      bank_account_name: Nom du compte bancaire
       billing_details_company_name: Raison Sociale
       billing_details_company_number: SIREN
       billing_details_line_1: Addresse ligne 1
@@ -599,6 +625,7 @@ fr:
       three_sixty_learning_sso_secret: Secret SSO
       revocation_notice_period_in_days: Délai de révocation en jours
       subscription_grace_period_in_days: Délai de grâce pour les abonnements en jours
+      rise_up_partner_id: Partenaire RiseUp
     invoice:
       purchase_order_number: Numéro de bon de commande
       billable_kind:
@@ -644,6 +671,7 @@ fr:
       postal_code: Code Postal
     argument:
       description: Description
+      identifier: Identifiant
       icon: Icone
     catalog:
       slug: URL
@@ -665,6 +693,7 @@ fr:
       customer: Client
       kind: Type de demande
       product: Produit
+      product_id: Produit
       kinds:
         cpf_request: Demande CPF
         generic_request: Demande Générale
@@ -679,8 +708,9 @@ fr:
       message: Message
       company_name: Société
       phone: Téléphone
-      phone_number: Tel
+      phone_number: Téléphone
       user: Client
+      user_id: Client
       program: Parcours
       learners_count: Nombre d'apprenants à former
       themes_of_interest: Sujets d'intérêt
@@ -716,9 +746,11 @@ fr:
       argument_ids: Arguments
     skill:
       slug: Identifiant
+      identifier: Identifiant
       order: Ordre
       yunoo_name: Titre yunoo
     frequently_asked_question:
+      identifier: Identifiant
       yunoo_title: Question
       content: Réponse
     yunoo/path:
@@ -865,6 +897,7 @@ fr:
       name: Titre
       description: Description
       image: "Image (Dimensions recommendées : 1185 x 396)"
+      display_image: Afficher l'image
     learning_items_skill:
       skill: Nom
     subscription:
@@ -879,6 +912,8 @@ fr:
       start_date: Date de souscription
     manager:
       email: Email
+      first_name: Prénom
+      last_name: Nom de Famille
       access_control_list: Permissions
     product:
       general_informations: Informations Générales
@@ -950,6 +985,11 @@ fr:
       goals: Objectifs
       languages: Langues disponibles
       testimonials: Témoignages
+      marketplace: Place de marché
+      users_and_role: Utilisateurs et Rôle
+      sales_and_billing: Ventes et Facturation
+      settings: Espace Admin
+      content: Contenu
       ranking_percentage: Taux de satisfaction (%)
       learning_item: Objet LMS lié
       display_price_kind: Affichage prix
@@ -996,11 +1036,19 @@ fr:
       first_name: Prénom
       last_name: Nom de Famille
       headline: Accroche
+      email: Email
+      twitter_url: URL Twitter
+      linkedin_url: URL Linkedin
     group_item:
       present_group_name: Nom du groupe
       item: Item
   helpers:
     label:
+      page:
+        meta_description: Description Meta
+        og_description: Description OG
+        og_title: Titre OG
+        seo_title: Titre SEO
       rise_up/custom_header:
         tab: onglet
         embedded_url: Url de la page embedd
@@ -1154,6 +1202,7 @@ fr:
         organization: Organisation
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organisation
         general_informations: Informations Générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
@@ -1203,8 +1252,13 @@ fr:
         product: Produit
         organization_credits_count: Nombre de crédits
       app_style:
+        personalisation: Personnalisation
         logos: Logos
         colors: Couleurs
+        general: Général
+        buttons: Boutons
+        gradient_banner: Bannière dégradée
+        tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo Footer
         app_logo: Logo
@@ -1224,6 +1278,11 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
+        global_config: Configuration globale
+        rise_up_base_url: URL de base Rise Up
+        iban: IBAN
+        bic: BIC
+        search: Rechercher
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
@@ -1237,6 +1296,7 @@ fr:
         subscription_config: Configuration des abonnements
         admin_primary_color: Couleur primaire du Backoffice
         google_map_api_key: Clé API Google Map
+        bank_account_name: Nom du compte bancaire
         billing_details_company_name: Raison Sociale
         billing_details_company_number: SIREN
         billing_details_line_1: Addresse ligne 1
@@ -1286,6 +1346,7 @@ fr:
         three_sixty_learning_sso_secret: Secret SSO
         revocation_notice_period_in_days: Délai de révocation en jours
         subscription_grace_period_in_days: Délai de grâce pour les abonnements en jours
+        rise_up_partner_id: Partenaire RiseUp
       invoice:
         purchase_order_number: Numéro de bon de commande
         billable_kind:
@@ -1331,6 +1392,7 @@ fr:
         postal_code: Code Postal
       argument:
         description: Description
+        identifier: Identifiant
         icon: Icone
       catalog:
         slug: URL
@@ -1352,6 +1414,7 @@ fr:
         customer: Client
         kind: Type de demande
         product: Produit
+        product_id: Produit
         kinds:
           cpf_request: Demande CPF
           generic_request: Demande Générale
@@ -1366,8 +1429,9 @@ fr:
         message: Message
         company_name: Société
         phone: Téléphone
-        phone_number: Tel
+        phone_number: Téléphone
         user: Client
+        user_id: Client
         program: Parcours
         learners_count: Nombre d'apprenants à former
         themes_of_interest: Sujets d'intérêt
@@ -1403,9 +1467,11 @@ fr:
         argument_ids: Arguments
       skill:
         slug: Identifiant
+        identifier: Identifiant
         order: Ordre
         yunoo_name: Titre yunoo
       frequently_asked_question:
+        identifier: Identifiant
         yunoo_title: Question
         content: Réponse
       yunoo/path:
@@ -1552,6 +1618,7 @@ fr:
         name: Titre
         description: Description
         image: 'Image (Dimensions recommendées : 1185 x 396)'
+        display_image: Afficher l'image
       learning_items_skill:
         skill: Nom
       subscription:
@@ -1566,6 +1633,8 @@ fr:
         start_date: Date de souscription
       manager:
         email: Email
+        first_name: Prénom
+        last_name: Nom de Famille
         access_control_list: Permissions
       product:
         general_informations: Informations Générales
@@ -1637,6 +1706,11 @@ fr:
         goals: Objectifs
         languages: Langues disponibles
         testimonials: Témoignages
+        marketplace: Place de marché
+        users_and_role: Utilisateurs et Rôle
+        sales_and_billing: Ventes et Facturation
+        settings: Espace Admin
+        content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
         display_price_kind: Affichage prix
@@ -1683,11 +1757,19 @@ fr:
         first_name: Prénom
         last_name: Nom de Famille
         headline: Accroche
+        email: Email
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nom du groupe
         item: Item
   activemodel:
     attributes:
+      page:
+        meta_description: Description Meta
+        og_description: Description OG
+        og_title: Titre OG
+        seo_title: Titre SEO
       rise_up/custom_header:
         tab: onglet
         embedded_url: Url de la page embedd
@@ -1841,6 +1923,7 @@ fr:
         organization: Organisation
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organisation
         general_informations: Informations Générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
@@ -1890,8 +1973,13 @@ fr:
         product: Produit
         organization_credits_count: Nombre de crédits
       app_style:
+        personalisation: Personnalisation
         logos: Logos
         colors: Couleurs
+        general: Général
+        buttons: Boutons
+        gradient_banner: Bannière dégradée
+        tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo Footer
         app_logo: Logo
@@ -1911,6 +1999,11 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
+        global_config: Configuration globale
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
+        search: Rechercher
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
@@ -1924,6 +2017,7 @@ fr:
         subscription_config: Configuration des abonnements
         admin_primary_color: Couleur primaire du Backoffice
         google_map_api_key: Clé API Google Map
+        bank_account_name: Nom du compte bancaire
         billing_details_company_name: Raison Sociale
         billing_details_company_number: SIREN
         billing_details_line_1: Addresse ligne 1
@@ -1973,6 +2067,7 @@ fr:
         three_sixty_learning_sso_secret: Secret SSO
         revocation_notice_period_in_days: Délai de révocation en jours
         subscription_grace_period_in_days: Délai de grâce pour les abonnements en jours
+        rise_up_partner_id: Partenaire RiseUp
       invoice:
         purchase_order_number: Numéro de bon de commande
         billable_kind:
@@ -2018,6 +2113,7 @@ fr:
         postal_code: Code Postal
       argument:
         description: Description
+        identifier: Identifiant
         icon: Icone
       catalog:
         slug: URL
@@ -2039,6 +2135,7 @@ fr:
         customer: Client
         kind: Type de demande
         product: Produit
+        product_id: Produit
         kinds:
           cpf_request: Demande CPF
           generic_request: Demande Générale
@@ -2053,8 +2150,9 @@ fr:
         message: Message
         company_name: Société
         phone: Téléphone
-        phone_number: Tel
+        phone_number: Téléphone
         user: Client
+        user_id: Client
         program: Parcours
         learners_count: Nombre d'apprenants à former
         themes_of_interest: Sujets d'intérêt
@@ -2090,9 +2188,11 @@ fr:
         argument_ids: Arguments
       skill:
         slug: Identifiant
+        identifier: Identifiant
         order: Ordre
         yunoo_name: Titre yunoo
       frequently_asked_question:
+        identifier: Identifiant
         yunoo_title: Question
         content: Réponse
       yunoo/path:
@@ -2239,6 +2339,7 @@ fr:
         name: Titre
         description: Description
         image: 'Image (Dimensions recommendées : 1185 x 396)'
+        display_image: Afficher l'image
       learning_items_skill:
         skill: Nom
       subscription:
@@ -2253,6 +2354,8 @@ fr:
         start_date: Date de souscription
       manager:
         email: Email
+        first_name: Prénom
+        last_name: Nom de Famille
         access_control_list: Permissions
       product:
         general_informations: Informations Générales
@@ -2324,6 +2427,11 @@ fr:
         goals: Objectifs
         languages: Langues disponibles
         testimonials: Témoignages
+        marketplace: Place de marché
+        users_and_role: Utilisateurs et Rôle
+        sales_and_billing: Ventes et Facturation
+        settings: Espace Admin
+        content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
         display_price_kind: Affichage prix
@@ -2370,6 +2478,9 @@ fr:
         first_name: Prénom
         last_name: Nom de Famille
         headline: Accroche
+        email: Email
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -2425,7 +2536,9 @@ fr:
       category:
         one: Catégorie
         other: Catégories
-      global_config: Configuration générale
+      global_config:
+        one: Configuration globale
+        other: Configurations globales
       custom_field_value:
         one: Valeur de champ personnalisé
         other: Valeurs de champ personnalisé
@@ -2589,6 +2702,11 @@ fr:
         one: Devis
         other: Devis
     attributes:
+      page:
+        meta_description: Description Meta
+        og_description: Description OG
+        og_title: Titre OG
+        seo_title: Titre SEO
       rise_up/custom_header:
         tab: onglet
         embedded_url: Url de la page embedd
@@ -2742,6 +2860,7 @@ fr:
         organization: Organisation
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organisation
         general_informations: Informations Générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
@@ -2791,8 +2910,13 @@ fr:
         product: Produit
         organization_credits_count: Nombre de crédits
       app_style:
+        personalisation: Personnalisation
         logos: Logos
         colors: Couleurs
+        general: Général
+        buttons: Boutons
+        gradient_banner: Bannière dégradée
+        tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo Footer
         app_logo: Logo
@@ -2812,6 +2936,11 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
+        global_config: Configuration globale
+        rise_up_base_url: URL de base Rise Up
+        iban: IBAN
+        bic: BIC
+        search: Rechercher
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
@@ -2825,6 +2954,7 @@ fr:
         subscription_config: Configuration des abonnements
         admin_primary_color: Couleur primaire du Backoffice
         google_map_api_key: Clé API Google Map
+        bank_account_name: Nom du compte bancaire
         billing_details_company_name: Raison Sociale
         billing_details_company_number: SIREN
         billing_details_line_1: Addresse ligne 1
@@ -2874,6 +3004,7 @@ fr:
         three_sixty_learning_sso_secret: Secret SSO
         revocation_notice_period_in_days: Délai de révocation en jours
         subscription_grace_period_in_days: Délai de grâce pour les abonnements en jours
+        rise_up_partner_id: Partenaire RiseUp
       invoice:
         purchase_order_number: Numéro de bon de commande
         billable_kind:
@@ -2919,6 +3050,7 @@ fr:
         postal_code: Code Postal
       argument:
         description: Description
+        identifier: Identifiant
         icon: Icone
       catalog:
         slug: URL
@@ -2940,6 +3072,7 @@ fr:
         customer: Client
         kind: Type de demande
         product: Produit
+        product_id: Produit
         kinds:
           cpf_request: Demande CPF
           generic_request: Demande Générale
@@ -2954,8 +3087,9 @@ fr:
         message: Message
         company_name: Société
         phone: Téléphone
-        phone_number: Tel
+        phone_number: Téléphone
         user: Client
+        user_id: Client
         program: Parcours
         learners_count: Nombre d'apprenants à former
         themes_of_interest: Sujets d'intérêt
@@ -2991,9 +3125,11 @@ fr:
         argument_ids: Arguments
       skill:
         slug: Identifiant
+        identifier: Identifiant
         order: Ordre
         yunoo_name: Titre yunoo
       frequently_asked_question:
+        identifier: Identifiant
         yunoo_title: Question
         content: Réponse
       yunoo/path:
@@ -3140,6 +3276,7 @@ fr:
         name: Titre
         description: Description
         image: 'Image (Dimensions recommendées : 1185 x 396)'
+        display_image: Afficher l'image
       learning_items_skill:
         skill: Nom
       subscription:
@@ -3154,6 +3291,8 @@ fr:
         start_date: Date de souscription
       manager:
         email: Email
+        first_name: Prénom
+        last_name: Nom de Famille
         access_control_list: Permissions
       product:
         general_informations: Informations Générales
@@ -3225,6 +3364,11 @@ fr:
         goals: Objectifs
         languages: Langues disponibles
         testimonials: Témoignages
+        marketplace: Place de marché
+        users_and_role: Utilisateurs et Rôle
+        sales_and_billing: Ventes et Facturation
+        settings: Espace Admin
+        content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
         display_price_kind: Affichage prix
@@ -3271,6 +3415,9 @@ fr:
         first_name: Prénom
         last_name: Nom de Famille
         headline: Accroche
+        email: Email
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -3786,7 +3933,7 @@ fr:
       short:
         day: jo.
         week: sem.
-        month: lu.
+        month: mo.
         year: an
     maintenances:
       show:
@@ -4212,8 +4359,12 @@ fr:
         currency: Devise
         price_without_tax: Prix HT
         price_with_tax: Prix TTC
+        create_product: Créer un produit
       new:
+        prefill_inputs_title: Prérenseigner avec des données existantes
         prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?
+        cancel: Annuler
+        validate: Valider
     payment_transactions:
       regenerate_invoice:
         cta: Regénérer la facture
@@ -4255,6 +4406,13 @@ fr:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API LMS dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
+    form:
+      submit: Sauvegarder les modifications
+      create: Créer
+    placeholders:
+      font_css_rule: Ajouter la règle CSS de police (par exemple, 'Raleway', sans-serif;) pour votre typographie
+      font_href: Entrez le lien vers votre police (par exemple, https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: Auteurs
   ctas:
     cart:
       add: Ajouter au panier

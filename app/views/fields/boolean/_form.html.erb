@@ -11,9 +11,10 @@ By default, the input is a checkbox.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/Boolean
 %>
 
-<div class="field-unit__label">
-  <%= f.label field.attribute %>
-</div>
 <div class="field-unit__field">
   <%= f.check_box field.attribute %>
+  <i class="fa-solid fa-check"></i>
+</div>
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
 </div>

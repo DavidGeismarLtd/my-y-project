@@ -202,6 +202,7 @@
     confirm: Er du sikker?
   user_not_authorized: Du har ikke tilgang til denne ressursen
   administrate:
+    greetings: "God morgen, %{name}!"
     syncs:
       last_lms_sync_date: Siste LMS synkronisering
     field_hints:
@@ -230,6 +231,10 @@
         maintenance_mode: "Tillater å sette siden til vedlikeholdsmodus."
         revocation_notice_period_in_days: "Antall dager før automatisk inndragelse av lisenser. Fra dette punktet, Varsel vil bli sendt til organisasjonens leder for valg av lærer å oppheve ved reduksjon av antall lisenser for et B2B-abonnement. Hvis ingen valg gjøres, blir noen elever fjernet automatisk."
         subscription_grace_period_in_days: "Grupperingsperioden før automatisk tilbakekalling av lisenser. Eksempel: Hvis abonnementet ender 12/10 og er 7 dager, vil lisensene bli trukket tilbake 12/17."
+    fields:
+      active_storage:
+        upload_a_file: Last opp en fil
+        actual_file: Faktisk fil
     stats:
       customer_count: Antall kontoer som er opprettet
       total_turnover: Totalt antall inntekter
@@ -256,9 +261,13 @@
         new_resource: Opprett %{resource}
         edit_resource: Rediger %{resource}
         show_resource: Detaljer %{resource}
+        back_to_list: Tilbake til listen
+        create: Opprett
     actions:
+      create: Opprett
       destroy: Slett
       show_resource: Tilbake til %{name}
+      back_to_list: Tilbake til listen
     navigation:
       back_to_app: Tilbake til katalogen
   devise:
@@ -314,6 +323,11 @@
         administrator:
           subject: "Du ble invitert til å bli med i %{account_name} som en admin"
   common:
+    page:
+      meta_description: Meta beskrivelse
+      og_description: OG beskrivelse
+      og_title: OG title
+      seo_title: SEO title
     rise_up/custom_header:
       tab: Tab name
       embedded_url: Embedded URL
@@ -467,6 +481,7 @@
       organization: Organisasjon
       organization_owner: Propriétaire du compte
     organization:
+      organization_title: Organisasjon
       general_informations: Generell informasjon
       Configuration: Konfigurasjon
       lms_configuration: LMS konfigurasjon
@@ -516,8 +531,13 @@
       product: Produkt
       organization_credits_count: Antall kreditter
     app_style:
+      personalisation: Personalisering
       logos: Logoer
       colors: Farger
+      general: Generelt
+      buttons: Knapper
+      gradient_banner: Gradient banner
+      tags: Tagger
       font: Skrifttype
       app_logo_footer: Logo skrivebord (bunntekst)
       app_logo: Logo skrivebord (topptekst)
@@ -537,6 +557,11 @@
       font_css_rule: Css regel (skriftfamilie)
       font_href: Typo link
     global_config:
+      global_config: Global konfigurasjon
+      rise_up_base_url: Gjør opp grunn-url
+      iban: IBAN
+      bic: BIC
+      search: Søk
       root_redirect_url: URL racine de omdirigering
       options: "Alternativer"
       billing_details: "Fakturering detaljer"
@@ -550,6 +575,7 @@
       subscription_config: "Abonnements konfigurasjon"
       admin_primary_color: Admin primærfarge
       google_map_api_key: Google kart api nøkkel
+      bank_account_name: Navn på bankkonto
       billing_details_company_name: Navn på bedrift
       billing_details_company_number: Firmaets nummer
       billing_details_line_1: Adresselinje 1
@@ -599,6 +625,7 @@
       three_sixty_learning_sso_secret: Hemmelig SSO
       revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
       subscription_grace_period_in_days: Abonnementstegs-periode i dager
+      rise_up_partner_id: RiseUp partner
     invoice:
       purchase_order_number: Innkjøpsordrenummer
       billable_kind:
@@ -644,6 +671,7 @@
       postal_code: Postnummer
     argument:
       description: Beskrivelse
+      identifier: Identifier
       icon: Ikon
     catalog:
       slug: URL
@@ -665,6 +693,7 @@
       customer: Kunde
       kind: Forespørsel type
       product: Produkt
+      product_id: Produkt
       kinds:
         cpf_request: CPF forespørsel
         generic_request: Generell forespørsel
@@ -681,6 +710,7 @@
       phone: Telefon
       phone_number: Telefon
       user: Klient
+      user_id: Klient
       program: Program
       learners_count: Hvor mange ønsker du å trære?
       themes_of_interest: Emner av interesse
@@ -716,9 +746,11 @@
       argument_ids: Argumenter
     skill:
       slug: Identifier
+      identifier: Identifier
       order: Ordre
       yunoo_name: Yunoo navn
     frequently_asked_question:
+      identifier: Identifier
       yunoo_title: Spørsmål
       content: Svar
     yunoo/path:
@@ -865,6 +897,7 @@
       name: Tittel
       description: Beskrivelse
       image: "Image (Recommended dimensions : 1185 x 396)"
+      display_image: Vis bilde
     learning_items_skill:
       skill: Nom
     subscription:
@@ -879,6 +912,8 @@
       start_date: Startdato
     manager:
       email: E-post
+      first_name: Fornavn
+      last_name: Etternavn
       access_control_list: Tillatelser
     product:
       general_informations: Generell informasjon
@@ -950,6 +985,11 @@
       goals: Læring Mål
       languages: Tilgjengelige språk
       testimonials: Anbefalinger
+      marketplace: Markedsplass
+      users_and_role: Brukere og rolle
+      sales_and_billing: Salg & Fakturering
+      settings: Innstillinger
+      content: Innhold
       ranking_percentage: Tilfredningsrate (%)
       learning_item: Relaterte Lms objekt
       display_price_kind: Vis pris
@@ -996,11 +1036,19 @@
       first_name: Fornavn
       last_name: Etternavn
       headline: Overskrift
+      email: E-post
+      twitter_url: Twitter URL-adresse
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Gruppenavn
       item: Element (Produkt/organisasjon...)
   helpers:
     label:
+      page:
+        meta_description: Meta beskrivelse
+        og_description: OG beskrivelse
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Tab name
         embedded_url: Embedded URL
@@ -1154,6 +1202,7 @@
         organization: Organisasjon
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organisasjon
         general_informations: Generell informasjon
         Configuration: Konfigurasjon
         lms_configuration: LMS konfigurasjon
@@ -1203,8 +1252,13 @@
         product: Produkt
         organization_credits_count: Antall kreditter
       app_style:
+        personalisation: Personalisering
         logos: Logoer
         colors: Farger
+        general: Generelt
+        buttons: Knapper
+        gradient_banner: Gradient banner
+        tags: Tagger
         font: Skrifttype
         app_logo_footer: Logo skrivebord (bunntekst)
         app_logo: Logo skrivebord (topptekst)
@@ -1224,6 +1278,11 @@
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
       global_config:
+        global_config: Global konfigurasjon
+        rise_up_base_url: Gjør opp grunn-url
+        iban: IBAN
+        bic: BIC
+        search: Søk
         root_redirect_url: URL racine de omdirigering
         options: Alternativer
         billing_details: Fakturering detaljer
@@ -1237,6 +1296,7 @@
         subscription_config: Abonnements konfigurasjon
         admin_primary_color: Admin primærfarge
         google_map_api_key: Google kart api nøkkel
+        bank_account_name: Navn på bankkonto
         billing_details_company_name: Navn på bedrift
         billing_details_company_number: Firmaets nummer
         billing_details_line_1: Adresselinje 1
@@ -1286,6 +1346,7 @@
         three_sixty_learning_sso_secret: Hemmelig SSO
         revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
         subscription_grace_period_in_days: Abonnementstegs-periode i dager
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Innkjøpsordrenummer
         billable_kind:
@@ -1331,6 +1392,7 @@
         postal_code: Postnummer
       argument:
         description: Beskrivelse
+        identifier: Identifier
         icon: Ikon
       catalog:
         slug: URL
@@ -1352,6 +1414,7 @@
         customer: Kunde
         kind: Forespørsel type
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: CPF forespørsel
           generic_request: Generell forespørsel
@@ -1368,6 +1431,7 @@
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Hvor mange ønsker du å trære?
         themes_of_interest: Emner av interesse
@@ -1403,9 +1467,11 @@
         argument_ids: Argumenter
       skill:
         slug: Identifier
+        identifier: Identifier
         order: Ordre
         yunoo_name: Yunoo navn
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Spørsmål
         content: Svar
       yunoo/path:
@@ -1552,6 +1618,7 @@
         name: Tittel
         description: Beskrivelse
         image: 'Image (Recommended dimensions : 1185 x 396)'
+        display_image: Vis bilde
       learning_items_skill:
         skill: Nom
       subscription:
@@ -1566,6 +1633,8 @@
         start_date: Startdato
       manager:
         email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
         access_control_list: Tillatelser
       product:
         general_informations: Generell informasjon
@@ -1637,6 +1706,11 @@
         goals: Læring Mål
         languages: Tilgjengelige språk
         testimonials: Anbefalinger
+        marketplace: Markedsplass
+        users_and_role: Brukere og rolle
+        sales_and_billing: Salg & Fakturering
+        settings: Innstillinger
+        content: Innhold
         ranking_percentage: Tilfredningsrate (%)
         learning_item: Relaterte Lms objekt
         display_price_kind: Vis pris
@@ -1683,11 +1757,19 @@
         first_name: Fornavn
         last_name: Etternavn
         headline: Overskrift
+        email: E-post
+        twitter_url: Twitter URL-adresse
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
   activemodel:
     attributes:
+      page:
+        meta_description: Meta beskrivelse
+        og_description: OG beskrivelse
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Tab name
         embedded_url: Embedded URL
@@ -1841,6 +1923,7 @@
         organization: Organisasjon
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organisasjon
         general_informations: Generell informasjon
         Configuration: Konfigurasjon
         lms_configuration: LMS konfigurasjon
@@ -1890,8 +1973,13 @@
         product: Produkt
         organization_credits_count: Antall kreditter
       app_style:
+        personalisation: Personalisering
         logos: Logoer
         colors: Farger
+        general: Generelt
+        buttons: Knapper
+        gradient_banner: Gradient banner
+        tags: Tagger
         font: Skrifttype
         app_logo_footer: Logo skrivebord (bunntekst)
         app_logo: Logo skrivebord (topptekst)
@@ -1911,6 +1999,11 @@
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
       global_config:
+        global_config: Global konfigurasjon
+        rise_up_base_url: Gjør opp grunn-url
+        iban: IBAN
+        bic: BIC
+        search: Søk
         root_redirect_url: URL racine de omdirigering
         options: Alternativer
         billing_details: Fakturering detaljer
@@ -1924,6 +2017,7 @@
         subscription_config: Abonnements konfigurasjon
         admin_primary_color: Admin primærfarge
         google_map_api_key: Google kart api nøkkel
+        bank_account_name: Navn på bankkonto
         billing_details_company_name: Navn på bedrift
         billing_details_company_number: Firmaets nummer
         billing_details_line_1: Adresselinje 1
@@ -1973,6 +2067,7 @@
         three_sixty_learning_sso_secret: Hemmelig SSO
         revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
         subscription_grace_period_in_days: Abonnementstegs-periode i dager
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Innkjøpsordrenummer
         billable_kind:
@@ -2018,6 +2113,7 @@
         postal_code: Postnummer
       argument:
         description: Beskrivelse
+        identifier: Identifier
         icon: Ikon
       catalog:
         slug: URL
@@ -2039,6 +2135,7 @@
         customer: Kunde
         kind: Forespørsel type
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: CPF forespørsel
           generic_request: Generell forespørsel
@@ -2055,6 +2152,7 @@
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Hvor mange ønsker du å trære?
         themes_of_interest: Emner av interesse
@@ -2090,9 +2188,11 @@
         argument_ids: Argumenter
       skill:
         slug: Identifier
+        identifier: Identifier
         order: Ordre
         yunoo_name: Yunoo navn
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Spørsmål
         content: Svar
       yunoo/path:
@@ -2239,6 +2339,7 @@
         name: Tittel
         description: Beskrivelse
         image: 'Image (Recommended dimensions : 1185 x 396)'
+        display_image: Vis bilde
       learning_items_skill:
         skill: Nom
       subscription:
@@ -2253,6 +2354,8 @@
         start_date: Startdato
       manager:
         email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
         access_control_list: Tillatelser
       product:
         general_informations: Generell informasjon
@@ -2324,6 +2427,11 @@
         goals: Læring Mål
         languages: Tilgjengelige språk
         testimonials: Anbefalinger
+        marketplace: Markedsplass
+        users_and_role: Brukere og rolle
+        sales_and_billing: Salg & Fakturering
+        settings: Innstillinger
+        content: Innhold
         ranking_percentage: Tilfredningsrate (%)
         learning_item: Relaterte Lms objekt
         display_price_kind: Vis pris
@@ -2370,6 +2478,9 @@
         first_name: Fornavn
         last_name: Etternavn
         headline: Overskrift
+        email: E-post
+        twitter_url: Twitter URL-adresse
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
@@ -2425,7 +2536,9 @@
       category:
         one: Kategori
         other: Kategorier
-      global_config: Generell Konfigurasjon
+      global_config:
+        one: Global konfigurasjon
+        other: Globale konfigurasjoner
       custom_field_value:
         one: Tilpasset feltverdi
         other: Tilpasset feltverdi
@@ -2589,6 +2702,11 @@
         one: Sitat
         other: Tilbud
     attributes:
+      page:
+        meta_description: Meta beskrivelse
+        og_description: OG beskrivelse
+        og_title: OG title
+        seo_title: SEO title
       rise_up/custom_header:
         tab: Tab name
         embedded_url: Embedded URL
@@ -2742,6 +2860,7 @@
         organization: Organisasjon
         organization_owner: Propriétaire du compte
       organization:
+        organization_title: Organisasjon
         general_informations: Generell informasjon
         Configuration: Konfigurasjon
         lms_configuration: LMS konfigurasjon
@@ -2791,8 +2910,13 @@
         product: Produkt
         organization_credits_count: Antall kreditter
       app_style:
+        personalisation: Personalisering
         logos: Logoer
         colors: Farger
+        general: Generelt
+        buttons: Knapper
+        gradient_banner: Gradient banner
+        tags: Tagger
         font: Skrifttype
         app_logo_footer: Logo skrivebord (bunntekst)
         app_logo: Logo skrivebord (topptekst)
@@ -2812,6 +2936,11 @@
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
       global_config:
+        global_config: Global konfigurasjon
+        rise_up_base_url: Gjør opp grunn-url
+        iban: IBAN
+        bic: BIC
+        search: Søk
         root_redirect_url: URL racine de omdirigering
         options: Alternativer
         billing_details: Fakturering detaljer
@@ -2825,6 +2954,7 @@
         subscription_config: Abonnements konfigurasjon
         admin_primary_color: Admin primærfarge
         google_map_api_key: Google kart api nøkkel
+        bank_account_name: Navn på bankkonto
         billing_details_company_name: Navn på bedrift
         billing_details_company_number: Firmaets nummer
         billing_details_line_1: Adresselinje 1
@@ -2874,6 +3004,7 @@
         three_sixty_learning_sso_secret: Hemmelig SSO
         revocation_notice_period_in_days: Tilbakekallelsesfrist for dager
         subscription_grace_period_in_days: Abonnementstegs-periode i dager
+        rise_up_partner_id: RiseUp partner
       invoice:
         purchase_order_number: Innkjøpsordrenummer
         billable_kind:
@@ -2919,6 +3050,7 @@
         postal_code: Postnummer
       argument:
         description: Beskrivelse
+        identifier: Identifier
         icon: Ikon
       catalog:
         slug: URL
@@ -2940,6 +3072,7 @@
         customer: Kunde
         kind: Forespørsel type
         product: Produkt
+        product_id: Produkt
         kinds:
           cpf_request: CPF forespørsel
           generic_request: Generell forespørsel
@@ -2956,6 +3089,7 @@
         phone: Telefon
         phone_number: Telefon
         user: Klient
+        user_id: Klient
         program: Program
         learners_count: Hvor mange ønsker du å trære?
         themes_of_interest: Emner av interesse
@@ -2991,9 +3125,11 @@
         argument_ids: Argumenter
       skill:
         slug: Identifier
+        identifier: Identifier
         order: Ordre
         yunoo_name: Yunoo navn
       frequently_asked_question:
+        identifier: Identifier
         yunoo_title: Spørsmål
         content: Svar
       yunoo/path:
@@ -3140,6 +3276,7 @@
         name: Tittel
         description: Beskrivelse
         image: 'Image (Recommended dimensions : 1185 x 396)'
+        display_image: Vis bilde
       learning_items_skill:
         skill: Nom
       subscription:
@@ -3154,6 +3291,8 @@
         start_date: Startdato
       manager:
         email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
         access_control_list: Tillatelser
       product:
         general_informations: Generell informasjon
@@ -3225,6 +3364,11 @@
         goals: Læring Mål
         languages: Tilgjengelige språk
         testimonials: Anbefalinger
+        marketplace: Markedsplass
+        users_and_role: Brukere og rolle
+        sales_and_billing: Salg & Fakturering
+        settings: Innstillinger
+        content: Innhold
         ranking_percentage: Tilfredningsrate (%)
         learning_item: Relaterte Lms objekt
         display_price_kind: Vis pris
@@ -3271,6 +3415,9 @@
         first_name: Fornavn
         last_name: Etternavn
         headline: Overskrift
+        email: E-post
+        twitter_url: Twitter URL-adresse
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
@@ -4221,8 +4368,12 @@
         currency: Valuta
         price_without_tax: Pris uten mva
         price_with_tax: Pris inkl. mva
+        create_product: Opprett produkt
       new:
+        prefill_inputs_title: Forhåndsfyll med eksisterende data
         prefill_inputs: Vil du forhåndsutfylle skjemaet (tittel, beskrivelse, ferdigheter, forfatter, kategorier) med dataene fra LMS ?
+        cancel: Kansellere
+        validate: Send inn
     payment_transactions:
       regenerate_invoice:
         cta: Regenerer faktura
@@ -4264,6 +4415,13 @@
         errors:
           no_creds: Vennligst fyll inn påloggingsinformasjonen for LMS api i fanen "Global konfigurasjon av"
         wait: Vennligst oppdater siden for øyeblikket fra LMS om noen få sekunder
+    form:
+      submit: Lagre endringer
+      create: Opprett
+    placeholders:
+      font_css_rule: Legg til CSS font-familie-regelen (f.eks 'Raleway', sans-serif;) for din typografi
+      font_href: 'Angi lenken til skriften (f.eks.: https://fonts.googleapis.com/csss2?family=Raleway)'
+      product_author_id: Forfattere
   ctas:
     cart:
       add: Legg i handlevogn

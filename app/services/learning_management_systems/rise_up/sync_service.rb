@@ -171,8 +171,19 @@ module LearningManagementSystems
         def all_remote_data
           return items if items
 
-          self.items = lms_client.send(retrieve_from_rise_up_method)
-          items
+          begin
+            self.items = lms_client.send(retrieve_from_rise_up_method)
+            items
+          rescue ::RiseUp::ApiResponseError => e
+            unless e.message == 'Unauthorized - Training sessions are disabled try to access classroom sessions endpoint instead'
+              raise e
+            end
+
+            account.update(
+              rise_up_session_groups_enabled: false,
+              rise_up_session_mode: 'session'
+            )
+          end
         end
 
         def remote_data_ids

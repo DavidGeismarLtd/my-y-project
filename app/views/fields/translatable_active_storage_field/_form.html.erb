@@ -15,28 +15,36 @@ By default, the input is a text field for the image's URL.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/Image
 %>
 
-<div class="field-unit__label field-unit__label--mobility">
+<div class="field-unit__label field-unit__label--mobility self-start">
   <%= f.label field.attribute %>
   <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
     <span data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="badge-locale <%= same_lang_as_default?(lang_code) ? '' : 'hidden' %>"><%= lang_code %></span>
   <% end %>
 </div>
 
-<div class="field-unit__field">
+<div class="field-unit__field flex flex-col flex-grow" data-controller="file-input">
   <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
     <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%=  same_lang_as_default?(lang_code) ? '' : 'hidden' %>">
 
       <% if field.attached? %>
         <%= render partial: 'fields/translatable_active_storage_field/items', locals: { field: field, lang_code: lang_code } %>
+      <% else %>
+        <div class="attachments-listing"><div class="empty" data-file-input-target="emptyZone" data-action="click->file-input#triggerFileInput"></div></div>
       <% end %>
 
-      <div>
-        <%= field.can_add_attachment? ?
-              I18n.t("administrate.fields.active_storage.add", default: 'Add') :
-              I18n.t("administrate.fields.active_storage.replace", default: 'Replace')
-        %>
-        <%= f.file_field "#{field.attribute}_#{lang_code}".downcase.underscore , multiple: field.many?, direct_upload: field.direct? %>
-      </div>
+        <div class="mt-auto">
+          <div class="custom-upload">
+              <label for="<%= field.resource.class.name.underscore + "_" + field.attribute.name + "_" + lang_code %>" class="button secondary icon-left">
+                  <i class="fa-fw fa-solid fa-upload"></i>
+                  <%= t("administrate.fields.active_storage.upload_a_file", default: 'Upload a file') %>
+              </label>
+              <p class="file-name" data-file-input-target="fileName"></p>
+          </div>
+          <%= f.file_field "#{field.attribute}_#{lang_code}", multiple: field.many?, direct_upload: field.direct?, data: {
+            file_input_target: "input",
+            action: "change->file-input#handleFileChange"
+          } %>
+        </div>
     </div>
   <% end %>
 </div>

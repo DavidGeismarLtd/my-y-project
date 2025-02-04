@@ -1,0 +1,7 @@
+<div class="head" data-action="click->accordion#toggle">
+    <% if title.present? %>
+        <span class="title"><%= t "helpers.label.#{f.object_name}.#{title}", default: title %></span>
+        <i class="fa fa-fw fa-angle-down ml-auto text-[18px] text-[#8898aa] transition-all duration-200 transition-transform transform" 
+        data-collapse-target="caret"></i>
+    <% end %>
+</div>
