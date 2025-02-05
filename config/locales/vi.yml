@@ -226,7 +226,6 @@ vi:
         active_fundings_filter: "Cho phép lọc các khóa học theo nguồn tài trợ."
         show_filters_on_homepage: "Cho phép hiển thị bộ lọc trên trang chủ."
         enable_search: "Kích hoạt tìm kiếm trong danh mục."
-        enable_sign_ups: "Cho phép đăng ký trên trang web."
         google_map_api_key: "Cho phép hoàn thành tự động địa chỉ trong các biểu mẫu của bạn (ví dụ: đăng ký)."
         maintenance_mode: "Cho phép đặt trang web ở chế độ bảo trì."
         revocation_notice_period_in_days: "Số ngày trước khi tự động thu hồi giấy phép. Từ thời điểm này, thông báo sẽ được gửi đến người quản lý của tổ chức để chọn người học cần thu hồi trong trường hợp giảm số lượng giấy phép cho một đăng ký B2B. Nếu không có lựa chọn nào được thực hiện, một số người học sẽ bị thu hồi tự động."
@@ -288,12 +287,12 @@ vi:
         already_authenticated_as_user: Bạn đã đăng nhập dưới dạng người dùng, vui lòng đăng xuất trước
         already_authenticated: Bạn đã được xác thực
         not_found_in_database: Tài khoản này không khớp với hồ sơ của chúng tôi
-        unauthenticated: Bạn cần phải đăng nhập hoặc đăng ký trước khi tiếp tục.
+        unauthenticated: Bạn cần đăng nhập hoặc đăng ký trước khi tiếp tục.
         unconfirmed: Bạn phải xác nhận địa chỉ email của mình trước khi tiếp tục.
-        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn bị khóa.
-        invalid: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
-        invalid_token: Sai mã xác thực.
-        timeout: Phiên bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
+        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn đã bị khóa.
+        invalid: Không hợp lệ %{authentication_keys} hoặc mật khẩu.
+        invalid_token: Mã thông báo xác thực không chính xác.
+        timeout: Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
         inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn chưa được kích hoạt.
       user:
         already_authenticated_as_admin: Bạn đã đăng nhập với tư cách là quản trị viên, vui lòng đăng xuất
@@ -558,7 +557,7 @@ vi:
       font_href: Liên kết giữa lỗi đánh máy
     global_config:
       global_config: Cấu hình toàn cầu
-      rise_up_base_url: Đường liên kết cơ bản của Rise Up
+      rise_up_base_url: Rise Up URL cơ bản
       iban: IBAN
       bic: BIC
       search: Tìm kiếm
@@ -682,6 +681,8 @@ vi:
       products: Sản phẩm
       is_default: Mặc định
       catalogs_products: Sản phẩm
+      allow_user_signup: Cho phép người dùng đăng ký
+      allow_user_signin: Cho phép người dùng đăng ký
     catalogs_product:
       catalog: Danh mục
       product: Sản phẩm
@@ -1037,15 +1038,15 @@ vi:
       last_name: Họ
       headline: Đầu đề
       email: Email
-      twitter_url: URL Twitter
-      linkedin_url: URL Linkedin
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Tên nhóm
       item: Mục (Sản phẩm/Tổ chức...)
   helpers:
     label:
       page:
-        meta_description: Mô tả Meta
+        meta_description: Mô tả meta
         og_description: Mô tả OG
         og_title: Tiêu đề OG
         seo_title: Tiêu đề SEO
@@ -1279,7 +1280,7 @@ vi:
         font_href: Liên kết typo
       global_config:
         global_config: Cấu hình toàn cầu
-        rise_up_base_url: Rise Up cơ sở url
+        rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
         search: Tìm kiếm
@@ -1403,6 +1404,8 @@ vi:
         products: Sản phẩm
         is_default: Mặc định
         catalogs_products: Sản phẩm
+        allow_user_signup: Cho phép người dùng đăng ký
+        allow_user_signin: Cho phép người dùng đăng ký
       catalogs_product:
         catalog: Danh mục
         product: Sản phẩm
@@ -1618,7 +1621,7 @@ vi:
         name: Tiêu đề
         description: Mô tả
         image: 'Ảnh (Kích thước khuyến nghị: 1185 x 396)'
-        display_image: Hiển thị Hình ảnh
+        display_image: Hiển thị hình ảnh
       learning_items_skill:
         skill: Tên
       subscription:
@@ -1758,15 +1761,15 @@ vi:
         last_name: Họ
         headline: Tiêu đề
         email: Email
-        twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
   activemodel:
     attributes:
       page:
-        meta_description: Mô tả Meta
+        meta_description: Mô tả meta
         og_description: Mô tả OG
         og_title: Tiêu đề OG
         seo_title: Tiêu đề SEO
@@ -2000,7 +2003,7 @@ vi:
         font_href: Liên kết Typo
       global_config:
         global_config: Cấu hình toàn cầu
-        rise_up_base_url: Đường liên kết cơ bản của Rise Up
+        rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
         search: Tìm kiếm
@@ -2124,6 +2127,8 @@ vi:
         products: Sản phẩm
         is_default: Mặc định
         catalogs_products: Sản phẩm
+        allow_user_signup: Cho phép người dùng đăng ký
+        allow_user_signin: Cho phép người dùng đăng ký
       catalogs_product:
         catalog: Danh mục
         product: Sản phẩm
@@ -2339,7 +2344,7 @@ vi:
         name: Tiêu đề
         description: Mô tả
         image: 'Ảnh (Kích thước đề xuất: 1185 x 396)'
-        display_image: Hiển thị Hình ảnh
+        display_image: Hiển thị hình ảnh
       learning_items_skill:
         skill: Tên
       subscription:
@@ -2479,8 +2484,8 @@ vi:
         last_name: Họ
         headline: Tiêu đề
         email: Email
-        twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
@@ -2881,7 +2886,7 @@ vi:
         font_href: Liên kết kiểu
       global_config:
         global_config: Cấu hình toàn cầu
-        rise_up_base_url: Rise Up cơ sở url
+        rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
         search: Tìm kiếm
@@ -3005,6 +3010,8 @@ vi:
         products: Sản phẩm
         is_default: Mặc định
         catalogs_products: Sản phẩm
+        allow_user_signup: Cho phép người dùng đăng ký
+        allow_user_signin: Cho phép người dùng đăng ký
       catalogs_product:
         catalog: Danh mục
         product: Sản phẩm
@@ -3360,8 +3367,8 @@ vi:
         last_name: Họ
         headline: Tiêu đề
         email: Email
-        twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)

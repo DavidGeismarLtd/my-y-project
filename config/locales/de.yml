@@ -226,7 +226,6 @@ de:
         active_fundings_filter: "Ermöglicht das Filtern von Kursen nach Finanzierung."
         show_filters_on_homepage: "Ermöglicht die Anzeige von Filtern auf der Homepage."
         enable_search: "Aktiviert die Suche im Katalog."
-        enable_sign_ups: "Aktiviert Anmeldungen auf der Website."
         google_map_api_key: "Aktiviert die automatische Adressvervollständigung in Ihren Formularen (z. B. für die Registrierung)."
         maintenance_mode: "Ermöglicht das Versetzen der Website in den Wartungsmodus."
         revocation_notice_period_in_days: "Anzahl der Tage vor dem automatischen Lizenzentzug. Ab diesem Zeitpunkt werden Benachrichtigungen an den Organisationsleiter gesendet, um die zu entziehenden Lernenden auszuwählen, falls die Anzahl der Lizenzen für ein B2B-<Subscription/> reduziert wird. Wenn keine Auswahl getroffen wird, werden einige Lernende automatisch widerrufen."
@@ -290,11 +289,11 @@ de:
         not_found_in_database: Dieses Konto stimmt nicht mit unseren Aufzeichnungen überein
         unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
         unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren können.
-        locked: Sie haben sich erfolgreich angemeldet. Sie konnten jedoch nicht angemeldet werden, da Ihr Konto gesperrt ist.
-        invalid: Ungültiger %{authentication_keys} oder Passwort.
-        invalid_token: Jeton d'authentification incorrect.
+        locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto gesperrt ist.
+        invalid: Ungültiges %{authentication_keys} oder Passwort.
+        invalid_token: Falsches Authentifizierungstoken.
         timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
-        inactive: Sie haben sich erfolgreich angemeldet. Die Anmeldung war jedoch nicht möglich, da Ihr Konto noch nicht aktiviert ist.
+        inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
       user:
         already_authenticated_as_admin: Sie sind bereits als Administrator angemeldet. Bitte melden Sie sich ab
         already_authenticated: Sie sind bereits angemeldet.
@@ -575,7 +574,7 @@ de:
       subscription_config: "Memorisierungskonfiguration"
       admin_primary_color: Schaltflächenhauptfarbe
       google_map_api_key: Google Maps API-Schlüssel
-      bank_account_name: Name des Bankkontos
+      bank_account_name: Kontobezeichnung
       billing_details_company_name: Unternehmensname
       billing_details_company_number: Firmennummer
       billing_details_line_1: Adresszeile 1
@@ -671,7 +670,7 @@ de:
       postal_code: Postleitzahl
     argument:
       description: Beschreibung
-      identifier: Kennung
+      identifier: Identifikator
       icon: Symbol
     catalog:
       slug: URL
@@ -682,6 +681,8 @@ de:
       products: Produkte
       is_default: Standard
       catalogs_products: Produkte
+      allow_user_signup: Benutzer erlauben, sich anzumelden
+      allow_user_signin: Benutzer erlauben, sich anzumelden
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -750,7 +751,7 @@ de:
       order: bestellen
       yunoo_name: Yunoo-Name
     frequently_asked_question:
-      identifier: Identifier
+      identifier: Identifikator
       yunoo_title: Frage
       content: Antwort
     yunoo/path:
@@ -1296,7 +1297,7 @@ de:
         subscription_config: Abonnementeinstellungen
         admin_primary_color: Primäre Admin-Farbe
         google_map_api_key: Google Maps API-Schlüssel
-        bank_account_name: Name des Bankkontos
+        bank_account_name: Kontobezeichnung
         billing_details_company_name: Unternehmensname
         billing_details_company_number: Firmennummer
         billing_details_line_1: Adresszeile 1
@@ -1392,7 +1393,7 @@ de:
         postal_code: Postleitzahl
       argument:
         description: Beschreibung
-        identifier: Kennung
+        identifier: Identifikator
         icon: Symbol
       catalog:
         slug: URL
@@ -1403,6 +1404,8 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
+        allow_user_signup: Benutzer erlauben, sich anzumelden
+        allow_user_signin: Benutzer erlauben, sich anzumelden
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1471,7 +1474,7 @@ de:
         order: Bestellung
         yunoo_name: Yunoo-Name
       frequently_asked_question:
-        identifier: Kennung
+        identifier: Identifikator
         yunoo_title: Frage
         content: Antwort
       yunoo/path:
@@ -1618,7 +1621,7 @@ de:
         name: Titel
         description: Beschreibung
         image: 'Bild (empfohlene Abmessungen: 1185 x 396)'
-        display_image: Daten anzeigen nach <span class="break-word">Bild</span>
+        display_image: Daten anzeigen nach Bild
       learning_items_skill:
         skill: Name
       subscription:
@@ -2017,7 +2020,7 @@ de:
         subscription_config: Abonnementkonfiguration
         admin_primary_color: Primärfarbe des Administrators
         google_map_api_key: Google Maps API-Schlüssel
-        bank_account_name: Name des Bankkontos
+        bank_account_name: Kontobezeichnung
         billing_details_company_name: Unternehmensname
         billing_details_company_number: Firmennummer
         billing_details_line_1: Adresszeile 1
@@ -2113,7 +2116,7 @@ de:
         postal_code: Postleitzahl
       argument:
         description: Beschreibung
-        identifier: Kennung
+        identifier: Identifikator
         icon: Symbol
       catalog:
         slug: URL
@@ -2124,6 +2127,8 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
+        allow_user_signup: Benutzer erlauben, sich anzumelden
+        allow_user_signin: Benutzer erlauben, sich anzumelden
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2192,7 +2197,7 @@ de:
         order: Order
         yunoo_name: Yunoo name
       frequently_asked_question:
-        identifier: Kennung
+        identifier: Identifikator
         yunoo_title: Frage
         content: Antwort
       yunoo/path:
@@ -2339,7 +2344,7 @@ de:
         name: Titel
         description: Beschreibung
         image: 'Bild (empfohlene Abmessungen: 1185 x 396)'
-        display_image: Daten anzeigen nach <span class="break-word">Bild</span>
+        display_image: Daten anzeigen nach Bild
       learning_items_skill:
         skill: Name
       subscription:
@@ -2954,7 +2959,7 @@ de:
         subscription_config: Abonnementeinstellungen
         admin_primary_color: Admin-Primärfarbe
         google_map_api_key: Google Map API-Schlüssel
-        bank_account_name: Name des Bankkontos
+        bank_account_name: Kontobezeichnung
         billing_details_company_name: Unternehmensname
         billing_details_company_number: Firmennummer
         billing_details_line_1: Adresszeile 1
@@ -3050,7 +3055,7 @@ de:
         postal_code: Postleitzahl
       argument:
         description: Beschreibung
-        identifier: Kennung
+        identifier: Identifikator
         icon: Symbol
       catalog:
         slug: URL
@@ -3061,6 +3066,8 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
+        allow_user_signup: Benutzer erlauben, sich anzumelden
+        allow_user_signin: Benutzeranmeldung erlauben
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3129,7 +3136,7 @@ de:
         order: Bestellung
         yunoo_name: Yunoo-Titel
       frequently_asked_question:
-        identifier: Kennung
+        identifier: Identifikator
         yunoo_title: Frage
         content: Antwort
       yunoo/path:
@@ -3276,7 +3283,7 @@ de:
         name: Titel
         description: Beschreibung
         image: 'Bild (Empfohlene Abmessungen: 1185 x 396)'
-        display_image: Daten anzeigen nach <span class="break-word">Bild</span>
+        display_image: Daten anzeigen nach Bild
       learning_items_skill:
         skill: Name
       subscription:

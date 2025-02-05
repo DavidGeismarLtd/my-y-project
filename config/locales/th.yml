@@ -226,7 +226,6 @@ th:
         active_fundings_filter: "อนุญาตให้กรองหลักสูตรตามเงินทุน"
         show_filters_on_homepage: "อนุญาตให้แสดงตัวกรองบนหน้าแรก"
         enable_search: "เปิดใช้งานการค้นหาในแค็ตตาล็อก"
-        enable_sign_ups: "เปิดใช้งานการลงทะเบียนบนเว็บไซต์"
         google_map_api_key: "เปิดใช้งานการป้อนข้อมูลที่อยู่ให้สมบูรณ์แบบอัตโนมัติในแบบฟอร์มของคุณ (เช่น สำหรับการลงทะเบียน)"
         maintenance_mode: "อนุญาตให้ตั้งค่าเว็บไซต์เป็นโหมดบำรุงรักษา"
         revocation_notice_period_in_days: "จำนวนวันก่อนการเพิกถอนสิทธิ์ใช้งานอัตโนมัติ จากจุดนี้จะมีการส่งการแจ้งเตือนไปยังผู้จัดการขององค์กรเพื่อเลือกผู้เรียนที่จะเพิกถอนในกรณีที่จำนวนสิทธิ์ใช้งานสำหรับการสมัครสมาชิก B2B ลดลง หากไม่มีการเลือกใดๆ ผู้เรียนบางคนจะถูกเพิกถอนโดยอัตโนมัติ"
@@ -267,7 +266,7 @@ th:
       create: สร้าง
       destroy: ลบ
       show_resource: ย้อนกลับไปที่ %{name}
-      back_to_list: กลับไปยังรายการ
+      back_to_list: กลับไปที่รายการ
     navigation:
       back_to_app: กลับไปที่แค็ตตาล็อก
   devise:
@@ -288,13 +287,13 @@ th:
         already_authenticated_as_user: คุณได้ลงชื่อเข้าใช้ในฐานะผู้ใช้แล้ว โปรดออกจากระบบก่อน
         already_authenticated: คุณพิสูจน์ตัวจริงแล้ว
         not_found_in_database: บัญชีนี้ไม่ตรงกับบันทึกของเรา
-        unauthenticated: คุณต้องลงชื่อเข้าใช้หรือสมัครใช้งานก่อนดำเนินการต่อ
-        unconfirmed: คุณต้องยืนยันที่อยู่อีเมลของคุณก่อนดำเนินการต่อ
-        locked: คุณสมัครใช้งานสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อค
-        invalid: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
-        invalid_token: Jeton d'authentification ไม่ถูกต้อง
-        timeout: เซสชันของคุณหมดอายุแล้ว โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
-        inactive: คุณสมัครใช้งานสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้ได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
         already_authenticated_as_admin: คุณลงชื่อเข้าใช้ในฐานะผู้ดูแลระบบแล้ว โปรดออกจากระบบ
         already_authenticated: คุณลงชื่อเข้าใช้แล้ว
@@ -327,7 +326,7 @@ th:
       meta_description: คำอธิบายเมตา
       og_description: คำอธิบาย OG
       og_title: ชื่อเรื่อง OG
-      seo_title: ชื่อเรื่อง SEO
+      seo_title: ชื่อ SEO
     rise_up/custom_header:
       tab: ชื่อแท็บ
       embedded_url: URL ที่ฝังอยู่
@@ -558,9 +557,9 @@ th:
       font_href: ลิงก์ Typo
     global_config:
       global_config: การกำหนดค่าส่วนกลาง
-      rise_up_base_url: Rise Up URL พื้นฐาน
-      iban: เลขที่บัญชี IBAN
-      bic: รหัส BIC
+      rise_up_base_url: Rise Up base url
+      iban: IBAN
+      bic: BIC
       search: ค้นหา
       root_redirect_url: URL การเปลี่ยนเส้นทางรูท
       options: "ตัวเลือก"
@@ -682,6 +681,8 @@ th:
       products: ผลิตภัณฑ์
       is_default: ค่าเริ่มต้น
       catalogs_products: ผลิตภัณฑ์
+      allow_user_signup: Allow user sign-up
+      allow_user_signin: Allow user sign-up
     catalogs_product:
       catalog: แค็ตตาล็อก
       product: ผลิตภัณฑ์
@@ -1037,8 +1038,8 @@ th:
       last_name: นามสกุล
       headline: พาดหัว
       email: อีเมล
-      twitter_url: URL Twitter
-      linkedin_url: URL Linkedin
+      twitter_url: URL ของ Twitter
+      linkedin_url: URL ของ Linkedin
     group_item:
       present_group_name: ชื่อกลุ่ม
       item: รายการ (สินค้า/องค์กร...)
@@ -1048,7 +1049,7 @@ th:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
         og_title: ชื่อเรื่อง OG
-        seo_title: ชื่อเรื่อง SEO
+        seo_title: ชื่อ SEO
       rise_up/custom_header:
         tab: ชื่อแท็บ
         embedded_url: URL ที่ฝัง
@@ -1403,6 +1404,8 @@ th:
         products: ผลิตภัณฑ์
         is_default: ค่าเริ่มต้น
         catalogs_products: ผลิตภัณฑ์
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -1758,8 +1761,8 @@ th:
         last_name: นามสกุล
         headline: พาดหัวข่าว
         email: อีเมล
-        twitter_url: URL ของ Twitter
-        linkedin_url: URL ของ Linkedin
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
@@ -2000,7 +2003,7 @@ th:
         font_href: ลิงก์ Typo
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
-        rise_up_base_url: Rise Up URL พื้นฐาน
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: ค้นหา
@@ -2124,6 +2127,8 @@ th:
         products: ผลิตภัณฑ์
         is_default: ค่าเริ่มต้น
         catalogs_products: ผลิตภัณฑ์
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -2479,8 +2484,8 @@ th:
         last_name: นามสกุล
         headline: พาดหัวข่าว
         email: อีเมล
-        twitter_url: URL ของ Twitter
-        linkedin_url: URL ของ Linkedin
+        twitter_url: URL Twitter
+        linkedin_url: URL LinkedIn
       group_item:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
@@ -2647,7 +2652,7 @@ th:
         other: ใบเสนอราคา
     attributes:
       page:
-        meta_description: คำอธิบายเมตะ
+        meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
         og_title: ชื่อเรื่อง OG
         seo_title: ชื่อเรื่อง SEO
@@ -2994,7 +2999,7 @@ th:
         postal_code: รหัสไปรษณีย์
       argument:
         description: คำอธิบาย
-        identifier: ตัวระบุ
+        identifier: Identifier
         icon: ไอคอน
       catalog:
         slug: URL
@@ -3005,6 +3010,8 @@ th:
         products: ผลิตภัณฑ์
         is_default: ค่าเริ่มต้น
         catalogs_products: ผลิตภัณฑ์
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -3033,7 +3040,7 @@ th:
         phone: โทรศัพท์
         phone_number: โทรศัพท์
         user: ลูกค้า
-        user_id: ลูกค้า
+        user_id: Client
         program: โครงการ
         learners_count: คุณต้องการฝึกอบรมกี่คน
         themes_of_interest: หัวข้อที่สนใจ
@@ -3073,7 +3080,7 @@ th:
         order: คำสั่งซื้อ
         yunoo_name: ชื่อ Yunoo
       frequently_asked_question:
-        identifier: ตัวระบุ
+        identifier: Identifier
         yunoo_title: คำถาม
         content: คำตอบ
       yunoo/path:
@@ -3361,7 +3368,7 @@ th:
         headline: พาดหัว
         email: อีเมล
         twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        linkedin_url: URL LinkedIn
       group_item:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (สินค้า/องค์กร...)

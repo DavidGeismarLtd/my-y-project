@@ -226,7 +226,6 @@ fr:
         active_fundings_filter: "permet de filtrer les formations par financement"
         show_filters_on_homepage: "permet d'afficher les filtres sur la page d'accueil"
         enable_search: "permet d'activer la recherche dans le catalogue"
-        enable_sign_ups: "permet d'activer les inscriptions sur le site"
         google_map_api_key: "Permet d'activer l'auto-complétion des adresses dans vos formulaires (inscription par exemple)"
         maintenance_mode: "Permet de mettre le site en mode maintenance"
         revocation_notice_period_in_days: "Le nombre de jours avant la date de révocation automatique des licences. C'est à partir de ce moment que des notifications seront envoyées au manager de l'organisation pour choisisse les apprenants à révoquer en cas de diminution du nombre de licences dans le cas d'un abonnement B2B. En l'absence de choix, certains apprenants seront automatiquement révoqués."
@@ -288,13 +287,13 @@ fr:
         already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
         not_found_in_database: Ce compte n'existe pas
-        unauthenticated: Vous devez vous connecter ou créer un compte avant de continuer.
+        unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
         unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-        locked: Vous avez été inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
-        invalid: '%{authentication_keys} ou mot de passe invalide.'
+        locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
+        invalid: Identifiant %{authentication_keys} ou mot de passe invalide.
         invalid_token: Jeton d'authentification incorrect.
         timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
-        inactive: Vous avez été inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
+        inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
       user:
         already_authenticated_as_admin: Vous êtes déjà connecté en tant qu'admin, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
@@ -482,7 +481,7 @@ fr:
       organization_owner: Propriétaire du compte
     organization:
       organization_title: Organisation
-      general_informations: Informations Générales
+      general_informations: Informations générales
       Configuration: Configuration
       lms_configuration: Configuration LMS
       consumption: Consommation
@@ -558,10 +557,10 @@ fr:
       font_href: Lien typo
     global_config:
       global_config: Configuration globale
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: URL de base de Rise Up
       iban: IBAN
       bic: BIC
-      search: Rechercher
+      search: Recherche
       root_redirect_url: URL racine de redirection
       options: "Options"
       billing_details: "Détails de facturation"
@@ -682,6 +681,8 @@ fr:
       products: Produits
       is_default: Par défaut
       catalogs_products: Produits
+      allow_user_signup: Autoriser les utilisateurs à s'inscrire
+      allow_user_signin: Autoriser les utilisateurs à s'inscrire
     catalogs_product:
       catalog: Catalogue
       product: Produit
@@ -916,7 +917,7 @@ fr:
       last_name: Nom de Famille
       access_control_list: Permissions
     product:
-      general_informations: Informations Générales
+      general_informations: Informations générales
       seo_configuration: Configuration SEO
       marketing: Marketing
       learning_configuration: Configuration  Sessions et Groupes / Accès LMS
@@ -1037,15 +1038,15 @@ fr:
       last_name: Nom de Famille
       headline: Accroche
       email: Email
-      twitter_url: URL Twitter
-      linkedin_url: URL Linkedin
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
     group_item:
       present_group_name: Nom du groupe
       item: Item
   helpers:
     label:
       page:
-        meta_description: Description Meta
+        meta_description: Description meta
         og_description: Description OG
         og_title: Titre OG
         seo_title: Titre SEO
@@ -1203,7 +1204,7 @@ fr:
         organization_owner: Propriétaire du compte
       organization:
         organization_title: Organisation
-        general_informations: Informations Générales
+        general_informations: Informations générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
         consumption: Consommation
@@ -1279,7 +1280,7 @@ fr:
         font_href: Lien typo
       global_config:
         global_config: Configuration globale
-        rise_up_base_url: URL de base Rise Up
+        rise_up_base_url: URL de base de Rise Up
         iban: IBAN
         bic: BIC
         search: Rechercher
@@ -1403,6 +1404,8 @@ fr:
         products: Produits
         is_default: Par défaut
         catalogs_products: Produits
+        allow_user_signup: Autoriser les utilisateurs à s'inscrire
+        allow_user_signin: Autoriser les utilisateurs à s'inscrire
       catalogs_product:
         catalog: Catalogue
         product: Produit
@@ -1637,7 +1640,7 @@ fr:
         last_name: Nom de Famille
         access_control_list: Permissions
       product:
-        general_informations: Informations Générales
+        general_informations: Informations générales
         seo_configuration: Configuration SEO
         marketing: Marketing
         learning_configuration: Configuration  Sessions et Groupes / Accès LMS
@@ -1758,15 +1761,15 @@ fr:
         last_name: Nom de Famille
         headline: Accroche
         email: Email
-        twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Nom du groupe
         item: Item
   activemodel:
     attributes:
       page:
-        meta_description: Description Meta
+        meta_description: Description meta
         og_description: Description OG
         og_title: Titre OG
         seo_title: Titre SEO
@@ -1924,7 +1927,7 @@ fr:
         organization_owner: Propriétaire du compte
       organization:
         organization_title: Organisation
-        general_informations: Informations Générales
+        general_informations: Informations générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
         consumption: Consommation
@@ -2000,7 +2003,7 @@ fr:
         font_href: Lien typo
       global_config:
         global_config: Configuration globale
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL de base de Rise Up
         iban: IBAN
         bic: BIC
         search: Rechercher
@@ -2124,6 +2127,8 @@ fr:
         products: Produits
         is_default: Par défaut
         catalogs_products: Produits
+        allow_user_signup: Autoriser les utilisateurs à s'inscrire
+        allow_user_signin: Autoriser les utilisateurs à s'inscrire
       catalogs_product:
         catalog: Catalogue
         product: Produit
@@ -2358,7 +2363,7 @@ fr:
         last_name: Nom de Famille
         access_control_list: Permissions
       product:
-        general_informations: Informations Générales
+        general_informations: Informations générales
         seo_configuration: Configuration SEO
         marketing: Marketing
         learning_configuration: Configuration  Sessions et Groupes / Accès LMS
@@ -2479,8 +2484,8 @@ fr:
         last_name: Nom de Famille
         headline: Accroche
         email: Email
-        twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -2703,7 +2708,7 @@ fr:
         other: Devis
     attributes:
       page:
-        meta_description: Description Meta
+        meta_description: Description meta
         og_description: Description OG
         og_title: Titre OG
         seo_title: Titre SEO
@@ -2861,7 +2866,7 @@ fr:
         organization_owner: Propriétaire du compte
       organization:
         organization_title: Organisation
-        general_informations: Informations Générales
+        general_informations: Informations générales
         Configuration: Configuration
         lms_configuration: Configuration LMS
         consumption: Consommation
@@ -2937,7 +2942,7 @@ fr:
         font_href: Lien typo
       global_config:
         global_config: Configuration globale
-        rise_up_base_url: URL de base Rise Up
+        rise_up_base_url: URL de base de Rise Up
         iban: IBAN
         bic: BIC
         search: Rechercher
@@ -3061,6 +3066,8 @@ fr:
         products: Produits
         is_default: Par défaut
         catalogs_products: Produits
+        allow_user_signup: Autoriser les utilisateurs à s'inscrire
+        allow_user_signin: Autoriser les utilisateurs à s'inscrire
       catalogs_product:
         catalog: Catalogue
         product: Produit
@@ -3295,7 +3302,7 @@ fr:
         last_name: Nom de Famille
         access_control_list: Permissions
       product:
-        general_informations: Informations Générales
+        general_informations: Informations générales
         seo_configuration: Configuration SEO
         marketing: Marketing
         learning_configuration: Configuration  Sessions et Groupes / Accès LMS
@@ -3416,8 +3423,8 @@ fr:
         last_name: Nom de Famille
         headline: Accroche
         email: Email
-        twitter_url: URL Twitter
-        linkedin_url: URL Linkedin
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -4407,7 +4414,7 @@ fr:
           no_creds: Veuillez renseignez vos identifiants d'API LMS dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
     form:
-      submit: Sauvegarder les modifications
+      submit: Sauvegarder
       create: Créer
     placeholders:
       font_css_rule: Ajouter la règle CSS de police (par exemple, 'Raleway', sans-serif;) pour votre typographie

@@ -226,7 +226,6 @@ cs:
         active_fundings_filter: "Umožňuje filtrování kurzů podle financování."
         show_filters_on_homepage: "Umožňuje zobrazení filtrů na domovské stránce."
         enable_search: "Umožňuje vyhledávání v katalogu."
-        enable_sign_ups: "Povolí registrace na webu."
         google_map_api_key: "Umožňuje automatické doplňování adres ve vašich formulářích (např. při registraci)."
         maintenance_mode: "Umožňuje nastavit web do režimu údržby."
         revocation_notice_period_in_days: "Počet dní před automatickým zrušením licencí. Od tohoto okamžiku budou manažerovi organizace zasílány oznámení o výběru studentů, kteří mají být v případě snížení počtu licencí pro B2B předplatné zrušeni. Pokud nebude provedena žádná volba, někteří studenti budou automaticky zrušeni."
@@ -234,7 +233,7 @@ cs:
     fields:
       active_storage:
         upload_a_file: Nahrát soubor
-        actual_file: Skutečný soubor
+        actual_file: Soubor
     stats:
       customer_count: Počet vytvořených účtů
       total_turnover: Celkové tržby
@@ -288,13 +287,13 @@ cs:
         already_authenticated_as_user: Již jste přihlášen(a) jako uživatel, nejdříve se prosím odhlaste
         already_authenticated: Již jste ověřeni
         not_found_in_database: Tento účet neodpovídá našim záznamům
-        unauthenticated: Než budete moci pokračovat, musíte se přihlásit nebo se zaregistrovat.
-        unconfirmed: Než budete moci pokračovat, musíte potvrdit svou e-mailovou adresu.
-        locked: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet je zablokován.
-        invalid: Neplatný(é) %{authentication_keys} nebo heslo.
+        unauthenticated: Pro pokračování se musíte přihlásit nebo zaregistrovat.
+        unconfirmed: Před pokračováním musíte potvrdit svou e-mailovou adresu.
+        locked: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet je zablokovaný.
+        invalid: Invalid %{authentication_keys} or password.
         invalid_token: Jeton d'authentification incorrect.
-        timeout: Vypršela platnost vaší relace. Pokračujte prosím opětovným přihlášením.
-        inactive: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet ještě není aktivován.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
         already_authenticated_as_admin: Už jste přihlášen(a) jako správce, odhlašte se prosím.
         already_authenticated: Již jste přihlášen(a).
@@ -326,8 +325,8 @@ cs:
     page:
       meta_description: Meta popis
       og_description: OG popis
-      og_title: OG titulek
-      seo_title: SEO titulek
+      og_title: OG název
+      seo_title: SEO název
     rise_up/custom_header:
       tab: Název karty
       embedded_url: Vložený URL
@@ -558,7 +557,7 @@ cs:
       font_href: Typo odkaz
     global_config:
       global_config: Globální konfigurace
-      rise_up_base_url: Základní URL adresa Rise Up
+      rise_up_base_url: Rise Up base url
       iban: IBAN
       bic: BIC
       search: Hledat
@@ -682,6 +681,8 @@ cs:
       products: Produkty
       is_default: Výchozí
       catalogs_products: Produkty
+      allow_user_signup: Allow user sign-up
+      allow_user_signin: Allow user sign-up
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1037,8 +1038,8 @@ cs:
       last_name: Příjmení
       headline: Headline
       email: E-mail
-      twitter_url: URL adresa Twitteru
-      linkedin_url: URL adresa LinkedInu
+      twitter_url: URL Twitteru
+      linkedin_url: URL LinkedInu
     group_item:
       present_group_name: Název skupiny
       item: Item (Product/Organization...)
@@ -1279,7 +1280,7 @@ cs:
         font_href: Typo odkaz
       global_config:
         global_config: Globální konfigurace
-        rise_up_base_url: Základní adresa URL pro Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Hledat
@@ -1403,6 +1404,8 @@ cs:
         products: Produkty
         is_default: Výchozí
         catalogs_products: Produkty
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1758,8 +1761,8 @@ cs:
         last_name: Příjmení
         headline: Nadpis
         email: E-mail
-        twitter_url: URL adresa Twitteru
-        linkedin_url: URL adresa LinkedInu
+        twitter_url: URL Twitteru
+        linkedin_url: URL LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
@@ -2000,7 +2003,7 @@ cs:
         font_href: Typo odkaz
       global_config:
         global_config: Globální konfigurace
-        rise_up_base_url: Základní URL adresa Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Hledat
@@ -2124,6 +2127,8 @@ cs:
         products: Produkty
         is_default: Výchozí
         catalogs_products: Produkty
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2479,8 +2484,8 @@ cs:
         last_name: Příjmení
         headline: Titulek
         email: E-mail
-        twitter_url: URL adresa Twitteru
-        linkedin_url: URL adresa LinkedInu
+        twitter_url: URL Twitteru
+        linkedin_url: URL LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
@@ -2817,8 +2822,8 @@ cs:
       page:
         meta_description: Meta popis
         og_description: OG popis
-        og_title: OG titulek
-        seo_title: SEO titulek
+        og_title: OG název
+        seo_title: SEO název
       rise_up/custom_header:
         tab: Název karty
         embedded_url: Vložená URL adresa
@@ -3049,7 +3054,7 @@ cs:
         font_href: Typografický odkaz
       global_config:
         global_config: Globální konfigurace
-        rise_up_base_url: Základní adresa URL pro Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Hledat
@@ -3173,6 +3178,8 @@ cs:
         products: Produkty
         is_default: Výchozí
         catalogs_products: Produkty
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3528,8 +3535,8 @@ cs:
         last_name: Příjmení
         headline: Hlavní titulek
         email: E-mail
-        twitter_url: URL adresa Twitteru
-        linkedin_url: URL adresa LinkedInu
+        twitter_url: URL Twitteru
+        linkedin_url: URL LinkedInu
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)

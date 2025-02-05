@@ -226,7 +226,6 @@ uk:
         active_fundings_filter: "Дозволяє фільтрувати курси за джерелом фінансування."
         show_filters_on_homepage: "Дозволяє відображати фільтри на головній сторінці."
         enable_search: "Активує пошук у каталозі."
-        enable_sign_ups: "Увімкнути реєстрацію на сайті."
         google_map_api_key: "Дозволяє налаштувати автозаповнення адреси у ваших формах (наприклад, для реєстрації)."
         maintenance_mode: "Дозволяє встановити сайт у режим технічного обслуговування."
         revocation_notice_period_in_days: "Кількість днів до автоматичного анулювання ліцензій. З цього моменту менеджеру організації надсилатимуться сповіщення про вибір учнів, яких буде анульовано, у разі зменшення кількості ліцензій для підписки B2B. Якщо вибір не буде зроблено, деякі учні будуть автоматично анульовані."
@@ -288,13 +287,13 @@ uk:
         already_authenticated_as_user: Ви вже ввійшли як користувач, будь ласка, спочатку вийдіть
         already_authenticated: Ви вже автентифіковані
         not_found_in_database: Цей обліковий запис не відповідає нашим записам
-        unauthenticated: Щоб продовжити, вам потрібно увійти або зареєструватися.
+        unauthenticated: Перш ніж продовжити, вам потрібно увійти або зареєструватися.
         unconfirmed: Перш ніж продовжити, вам слід підтвердити свою адресу електронної пошти.
-        locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш акаунт, оскільки він заблокований.
-        invalid: Недійсні %{authentication_keys} або пароль.
-        invalid_token: Недійсний маркер автентифікації.
-        timeout: Час дії вашого сеансу вичерпано. Увійдіть ще раз, щоб продовжити.
-        inactive: Ви успішно зареєструвалися. Однак ми не можемо увійти до вашого облікового запису, оскільки він ще не активований.
+        locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він заблокований.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
         already_authenticated_as_admin: Ви вже ввійшли як адміністратор, вийдіть з системи
         already_authenticated: Ви вже ввійшли в систему.
@@ -325,9 +324,9 @@ uk:
   common:
     page:
       meta_description: Мета-опис
-      og_description: Опис OG
+      og_description: OG опис
       og_title: Назва OG
-      seo_title: SEO-назва
+      seo_title: Назва SEO
     rise_up/custom_header:
       tab: Назва вкладки
       embedded_url: Вбудоване посилання URL
@@ -558,7 +557,7 @@ uk:
       font_href: Посилання на шрифт
     global_config:
       global_config: Глобальна конфігурація
-      rise_up_base_url: Базове URL-адреса Rise Up
+      rise_up_base_url: Rise Up base url
       iban: IBAN
       bic: BIC
       search: Пошук
@@ -682,6 +681,8 @@ uk:
       products: Продукти
       is_default: За замовчуванням
       catalogs_products: Продукти
+      allow_user_signup: Allow user sign-up
+      allow_user_signin: Allow user sign-up
     catalogs_product:
       catalog: Каталог
       product: Продукт
@@ -897,7 +898,7 @@ uk:
       name: Заголовок
       description: Опис
       image: "Зображення (рекомендовані розміри: 1185 x 396)"
-      display_image: Відобразити зображення
+      display_image: Відображення зображення
     learning_items_skill:
       skill: Назва
     subscription:
@@ -1037,8 +1038,8 @@ uk:
       last_name: Прізвище
       headline: Заголовок
       email: Ел. адреса
-      twitter_url: Посилання на Twitter
-      linkedin_url: Посилання на Linkedin
+      twitter_url: URL-адреса Twitter
+      linkedin_url: URL-адреса Linkedin
     group_item:
       present_group_name: Назва групи
       item: Елемент (Продукт/Організація...)
@@ -1047,8 +1048,8 @@ uk:
       page:
         meta_description: Мета-опис
         og_description: Опис OG
-        og_title: Назва OG
-        seo_title: SEO-назва
+        og_title: Заголовок OG
+        seo_title: SEO-заголовок
       rise_up/custom_header:
         tab: Назва вкладки
         embedded_url: Вбудоване посилання URL
@@ -1279,9 +1280,9 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
-        rise_up_base_url: Базова URL-адреса Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
-        bic: Код банку
+        bic: BIC
         search: Пошук
         root_redirect_url: Кореневий URL-адреса перенаправлення
         options: Опції
@@ -1403,6 +1404,8 @@ uk:
         products: Продукти
         is_default: За замовчуванням
         catalogs_products: Продукти
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -1618,7 +1621,7 @@ uk:
         name: Заголовок
         description: Опис
         image: 'Зображення (рекомендовані розміри: 1185 x 396)'
-        display_image: Відобразити зображення
+        display_image: Відображення зображення
       learning_items_skill:
         skill: Назва
       subscription:
@@ -1758,7 +1761,7 @@ uk:
         last_name: Прізвище
         headline: Заголовок
         email: Ел. адреса
-        twitter_url: URL-адреса Твіттера
+        twitter_url: URL-адреса Twitter
         linkedin_url: URL-адреса Linkedin
       group_item:
         present_group_name: Назва групи
@@ -2000,7 +2003,7 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
-        rise_up_base_url: Базове URL-адреса Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Пошук
@@ -2017,7 +2020,7 @@ uk:
         subscription_config: Конфігурація підписки
         admin_primary_color: Основний колір адміністратора
         google_map_api_key: Ключ API Карт Google
-        bank_account_name: Ім'я власника банківського рахунку
+        bank_account_name: Назва банківського рахунку
         billing_details_company_name: Назва компанії
         billing_details_company_number: Номер компанії
         billing_details_line_1: Рядок адреси 1
@@ -2124,6 +2127,8 @@ uk:
         products: Продукти
         is_default: За замовчуванням
         catalogs_products: Продукти
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -2339,7 +2344,7 @@ uk:
         name: Заголовок
         description: Опис
         image: 'Зображення (Рекомендовані розміри: 1185 x 396)'
-        display_image: Відображення зображення
+        display_image: '"Display" зображення'
       learning_items_skill:
         skill: Назва
       subscription:
@@ -2479,7 +2484,7 @@ uk:
         last_name: Прізвище
         headline: Заголовок
         email: Ел. адреса
-        twitter_url: URL-адреса Твіттера
+        twitter_url: URL-адреса Twitter
         linkedin_url: URL-адреса Linkedin
       group_item:
         present_group_name: Назва групи
@@ -2817,8 +2822,8 @@ uk:
       page:
         meta_description: Мета-опис
         og_description: Опис OG
-        og_title: Заголовок OG
-        seo_title: SEO-заголовок
+        og_title: Назва OG
+        seo_title: Назва SEO
       rise_up/custom_header:
         tab: Назва вкладки
         embedded_url: Вбудоване посилання URL
@@ -3049,9 +3054,9 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
-        rise_up_base_url: Базова URL-адреса Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
-        bic: Код банку
+        bic: BIC
         search: Пошук
         root_redirect_url: URL-адреса кореневого перенаправлення
         options: Опції
@@ -3173,6 +3178,8 @@ uk:
         products: Продукти
         is_default: За замовчуванням
         catalogs_products: Продукти
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -3388,7 +3395,7 @@ uk:
         name: Заголовок
         description: Опис
         image: 'Зображення (Рекомендовані розміри: 1185 x 396)'
-        display_image: Відображення зображення
+        display_image: Відображати зображення
       learning_items_skill:
         skill: Навичка
       subscription:

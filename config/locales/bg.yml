@@ -226,7 +226,6 @@ bg:
         active_fundings_filter: "Позволява филтриране на курсове по финансиране."
         show_filters_on_homepage: "Позволява показване на филтри на началната страница."
         enable_search: "Активира търсенето в каталога."
-        enable_sign_ups: "Активира регистрациите в сайта."
         google_map_api_key: "Позволява автоматично довършване на адреса във вашите формуляри (напр. за регистрация)."
         maintenance_mode: "Позволява сайтът да се настрои в режим на поддръжка."
         revocation_notice_period_in_days: "Броят на дните преди автоматичното отнемане на лицензи. От този момент нататък ще се изпращат известия до мениджъра на организацията за избор на обучаемите, чиито лицензи да бъдат отнети, в случай на намаляване на броя лицензи за B2B абонамент. Ако не бъде направен избор, някои обучаеми ще бъдат автоматично отстранени."
@@ -288,13 +287,13 @@ bg:
         already_authenticated_as_user: Вече сте влезли като потребител, моля, излезте първо
         already_authenticated: Вече сте аутентикирани
         not_found_in_database: Този акаунт не съвпада с нашите записи
-        unauthenticated: Трябва да влезете или да се регистрирате, преди да продължите.
+        unauthenticated: Трябва да влезете или да се регистрирате, за да продължите.
         unconfirmed: Трябва да потвърдите имейл адреса си, преди да продължите.
-        locked: Регистрирахте се успешно. Не можем обаче да ви влезем, защото акаунтът ви е заключен.
-        invalid: Невалидни %{authentication_keys} или парола.
-        invalid_token: Невалиден токен за удостоверяване.
-        timeout: Вашата сесия е изтекла. Моля, влезте отново, за да продължите.
-        inactive: Регистрирахте се успешно. Не можем обаче да ви влезем, защото акаунтът ви все още не е активиран.
+        locked: Регистрирахте се успешно. Не можем да ви влезем в профила ви, защото е блокиран.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
         already_authenticated_as_admin: Вече сте влезли като администратор, моля, излезте
         already_authenticated: Вече сте влезли в системата.
@@ -558,7 +557,7 @@ bg:
       font_href: Връзка към шрифта
     global_config:
       global_config: Глобална конфигурация
-      rise_up_base_url: Базов URL адрес на Rise Up
+      rise_up_base_url: Rise Up base url
       iban: IBAN
       bic: BIC
       search: Търсене
@@ -625,7 +624,7 @@ bg:
       three_sixty_learning_sso_secret: Таен SSO
       revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
       subscription_grace_period_in_days: Период на гратисен период за абонамент в дни
-      rise_up_partner_id: Партньор на RiseUp
+      rise_up_partner_id: RiseUp партньор
     invoice:
       purchase_order_number: Номер на поръчка за покупка
       billable_kind:
@@ -682,6 +681,8 @@ bg:
       products: Продукти
       is_default: По подразбиране
       catalogs_products: Продукти
+      allow_user_signup: Allow user sign-up
+      allow_user_signin: Allow user sign-up
     catalogs_product:
       catalog: Каталог
       product: Продукт
@@ -897,7 +898,7 @@ bg:
       name: Заглавие
       description: Описание
       image: "Изображение (препоръчителни размери: 1185 x 396)"
-      display_image: Изображение на дисплея
+      display_image: Показване на изображението
     learning_items_skill:
       skill: Име
     subscription:
@@ -1045,7 +1046,7 @@ bg:
   helpers:
     label:
       page:
-        meta_description: Метаописание
+        meta_description: Мета описание
         og_description: OG описание
         og_title: OG заглавие
         seo_title: SEO заглавие
@@ -1279,9 +1280,9 @@ bg:
         font_href: Връзка към Typo
       global_config:
         global_config: Глобална конфигурация
-        rise_up_base_url: Базов URL адрес на Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
-        bic: BIC код
+        bic: BIC
         search: Търсене
         root_redirect_url: URL адрес за пренасочване на основната страница
         options: Опции
@@ -1346,7 +1347,7 @@ bg:
         three_sixty_learning_sso_secret: Таен SSO
         revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
         subscription_grace_period_in_days: Гратисен период на абонамент в дни
-        rise_up_partner_id: Партньор на RiseUp
+        rise_up_partner_id: RiseUp партньор
       invoice:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind:
@@ -1403,6 +1404,8 @@ bg:
         products: Продукти
         is_default: По подразбиране
         catalogs_products: Продукти
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -1618,7 +1621,7 @@ bg:
         name: Заглавие
         description: Описание
         image: 'Изображение (Препоръчителни размери: 1185 x 396)'
-        display_image: Покажи изображение
+        display_image: Изображение за показване
       learning_items_skill:
         skill: Nom
       subscription:
@@ -1766,7 +1769,7 @@ bg:
   activemodel:
     attributes:
       page:
-        meta_description: Метаописание
+        meta_description: Мета описание
         og_description: OG описание
         og_title: OG заглавие
         seo_title: SEO заглавие
@@ -2000,7 +2003,7 @@ bg:
         font_href: Връзка към Typo
       global_config:
         global_config: Глобална конфигурация
-        rise_up_base_url: Базов URL адрес на Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Търсене
@@ -2067,7 +2070,7 @@ bg:
         three_sixty_learning_sso_secret: Таен SSO
         revocation_notice_period_in_days: Период на предизвестие за отмяна в дни
         subscription_grace_period_in_days: Гратисен период на абонамента в дни
-        rise_up_partner_id: Партньор на RiseUp
+        rise_up_partner_id: RiseUp партньор
       invoice:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind:
@@ -2124,6 +2127,8 @@ bg:
         products: Продукти
         is_default: По подразбиране
         catalogs_products: Продукти
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -2339,7 +2344,7 @@ bg:
         name: Заглавие
         description: Описание
         image: 'Изображение (Препоръчителни размери: 1185 x 396)'
-        display_image: Покажи изображение
+        display_image: Изображение за показване
       learning_items_skill:
         skill: Умение
       subscription:
@@ -2705,8 +2710,8 @@ bg:
       page:
         meta_description: Мета описание
         og_description: OG описание
-        og_title: OG заглавие
-        seo_title: SEO заглавие
+        og_title: OG Заглавие
+        seo_title: SEO Заглавие
       rise_up/custom_header:
         tab: Име на раздел
         embedded_url: Вграден URL адрес
@@ -2937,9 +2942,9 @@ bg:
         font_href: Връзка към Typo
       global_config:
         global_config: Глобална конфигурация
-        rise_up_base_url: Базов URL адрес на Rise Up
-        iban: IBAN код
-        bic: BIC код
+        rise_up_base_url: Rise Up base url
+        iban: IBAN
+        bic: BIC
         search: Търсене
         root_redirect_url: URL racine de redirection
         options: Опции
@@ -3061,6 +3066,8 @@ bg:
         products: Продукти
         is_default: По подразбиране
         catalogs_products: Продукти
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -3276,7 +3283,7 @@ bg:
         name: Заглавие
         description: Описание
         image: 'Изображение (Препоръчителни размери: 1185 x 396)'
-        display_image: Изображение на дисплея
+        display_image: Изображение за показване
       learning_items_skill:
         skill: Име
       subscription:

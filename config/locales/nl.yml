@@ -226,7 +226,6 @@ nl:
         active_fundings_filter: "Maakt filtering van cursussen op financiering mogelijk."
         show_filters_on_homepage: "Maakt het weergeven van filters op de startpagina mogelijk."
         enable_search: "Maakt zoeken in de catalogus mogelijk."
-        enable_sign_ups: "Maakt aanmeldingen op de site mogelijk."
         google_map_api_key: "Maakt automatische aanvulling van adressen in uw formulieren mogelijk (bijvoorbeeld voor registratie)."
         maintenance_mode: "Stelt u in staat de site in onderhoudsmodus te zetten."
         revocation_notice_period_in_days: "Het aantal dagen vóór de automatische intrekking van licenties. Vanaf dit punt worden meldingen naar de manager van de organisatie verzonden om de leerlingen te selecteren die in geval van een vermindering van het aantal licenties voor een B2B-abonnement moeten worden ingetrokken. Als er geen keuze wordt gemaakt, worden enkele leerlingen automatisch ingetrokken."
@@ -234,7 +233,7 @@ nl:
     fields:
       active_storage:
         upload_a_file: Een bestand uploaden
-        actual_file: Feitelijk bestand
+        actual_file: Eigenlijke file
     stats:
       customer_count: Aantal aangemaakte accounts
       total_turnover: Totale inkomsten
@@ -288,12 +287,12 @@ nl:
         already_authenticated_as_user: U bent al ingelogd als gebruiker, log eerst uit alstublieft
         already_authenticated: U bent al geauthentiseerd
         not_found_in_database: Dit account komt niet overeen met onze gegevens
-        unauthenticated: U moet zich aanmelden of inschrijven voordat u verder gaat.
-        unconfirmed: U moet uw e-mailadres bevestigen voordat u verder kunt gaan.
-        locked: U heeft zich succesvol aangemeld. We konden u echter niet inloggen omdat uw account is vergrendeld.
+        unauthenticated: U moet inloggen of registreren voordat u doorgaat.
+        unconfirmed: U moet uw e-mailadres bevestigen voordat u doorgaat.
+        locked: U heeft zich succesvol aangemeld. We kunnen u echter niet inloggen omdat uw account is vergrendeld.
         invalid: Ongeldige %{authentication_keys} of wachtwoord.
-        invalid_token: Onjuiste verificatie-token.
-        timeout: Uw sessie is verlopen. Log opnieuw in om verder te gaan.
+        invalid_token: Onjuist authenticatietoken.
+        timeout: Uw sessie is verlopen. Log opnieuw in om door te gaan.
         inactive: U heeft zich succesvol aangemeld. We konden u echter niet inloggen omdat uw account nog niet is geactiveerd.
       user:
         already_authenticated_as_admin: U bent al ingelogd als admin, log alstublieft uit
@@ -575,7 +574,7 @@ nl:
       subscription_config: "Configuratie abonnementen"
       admin_primary_color: Primaire kleur beheer
       google_map_api_key: Google map api sleutel
-      bank_account_name: Bankrekening naam
+      bank_account_name: Bankrekeningnaam
       billing_details_company_name: Bedrijfsnaam
       billing_details_company_number: Bedrijfsnummer
       billing_details_line_1: Adresregel 1
@@ -625,7 +624,7 @@ nl:
       three_sixty_learning_sso_secret: Geheime SSO
       revocation_notice_period_in_days: Opzegtermijn in dagen
       subscription_grace_period_in_days: Respijttermijn abonnement in dagen
-      rise_up_partner_id: RiseUp partner
+      rise_up_partner_id: RiseUp-partner
     invoice:
       purchase_order_number: Inkoopordernummer
       billable_kind:
@@ -671,7 +670,7 @@ nl:
       postal_code: Postcode
     argument:
       description: Omschrijving
-      identifier: Identificatie
+      identifier: Identificator
       icon: Icoon
     catalog:
       slug: URL
@@ -682,6 +681,8 @@ nl:
       products: Producten
       is_default: Standaard
       catalogs_products: Producten
+      allow_user_signup: Gebruiker registratie toestaan
+      allow_user_signin: Gebruiker registratie toestaan
     catalogs_product:
       catalog: Catalogus
       product: Product
@@ -750,7 +751,7 @@ nl:
       order: Volgorde
       yunoo_name: Yunoo-naam
     frequently_asked_question:
-      identifier: Identificatie
+      identifier: Identificator
       yunoo_title: Vraag
       content: Antwoord
     yunoo/path:
@@ -897,7 +898,7 @@ nl:
       name: Titel
       description: Omschrijving
       image: "Afbeelding (Aanbevolen afmetingen: 1185 x 396)"
-      display_image: Toon afbeelding
+      display_image: Afbeelding weergeven
     learning_items_skill:
       skill: Naam
     subscription:
@@ -1038,17 +1039,17 @@ nl:
       headline: Koptekst
       email: E-mail
       twitter_url: Twitter-URL
-      linkedin_url: LinkedIn-URL
+      linkedin_url: Linkedin-URL
     group_item:
       present_group_name: Groepsnaam
       item: Item (Product/Organisatie...)
   helpers:
     label:
       page:
-        meta_description: Meta beschrijving
-        og_description: OG beschrijving
-        og_title: OG titel
-        seo_title: SEO titel
+        meta_description: Metabeschrijving
+        og_description: OG-beschrijving
+        og_title: OG-titel
+        seo_title: SEO-titel
       rise_up/custom_header:
         tab: Tabbladnaam
         embedded_url: Ingesloten URL
@@ -1296,7 +1297,7 @@ nl:
         subscription_config: Configuratie abonnementen
         admin_primary_color: Primaire admin kleur
         google_map_api_key: Google map API sleutel
-        bank_account_name: Bankrekening naam
+        bank_account_name: Bankrekeningnaam
         billing_details_company_name: Bedrijfsnaam
         billing_details_company_number: Bedrijfsnummer
         billing_details_line_1: Adresregel 1
@@ -1346,7 +1347,7 @@ nl:
         three_sixty_learning_sso_secret: Geheime SSO
         revocation_notice_period_in_days: Opzeggingstermijn in dagen
         subscription_grace_period_in_days: Coulanceperiode voor abonnement in dagen
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUp-partner
       invoice:
         purchase_order_number: Inkoopordernummer
         billable_kind:
@@ -1392,7 +1393,7 @@ nl:
         postal_code: Postcode
       argument:
         description: Omschrijving
-        identifier: Identificatie
+        identifier: Identificator
         icon: Icoon
       catalog:
         slug: URL
@@ -1403,6 +1404,8 @@ nl:
         products: Producten
         is_default: Standaard
         catalogs_products: Producten
+        allow_user_signup: Gebruiker registratie toestaan
+        allow_user_signin: Gebruiker registratie toestaan
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -1471,7 +1474,7 @@ nl:
         order: Volgorde
         yunoo_name: Yunoo-naam
       frequently_asked_question:
-        identifier: Identificatie
+        identifier: Identificator
         yunoo_title: Vraag
         content: Antwoord
       yunoo/path:
@@ -1618,7 +1621,7 @@ nl:
         name: Titel
         description: Omschrijving
         image: 'Afbeelding (Aanbevolen afmetingen: 1185 x 396)'
-        display_image: Afbeelding tonen
+        display_image: Afbeelding weergeven
       learning_items_skill:
         skill: Naam
       subscription:
@@ -1759,17 +1762,17 @@ nl:
         headline: Koptekst
         email: E-mail
         twitter_url: Twitter-URL
-        linkedin_url: LinkedIn-URL
+        linkedin_url: Linkedin-URL
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
   activemodel:
     attributes:
       page:
-        meta_description: Meta beschrijving
-        og_description: OG beschrijving
-        og_title: OG titel
-        seo_title: SEO titel
+        meta_description: Metabeschrijving
+        og_description: OG-beschrijving
+        og_title: OG-titel
+        seo_title: SEO-titel
       rise_up/custom_header:
         tab: Tabbladnaam
         embedded_url: Embedded URL
@@ -2017,7 +2020,7 @@ nl:
         subscription_config: Configuratie abonnementen
         admin_primary_color: Admin primaire kleur
         google_map_api_key: Google map api key
-        bank_account_name: Bankrekening naam
+        bank_account_name: Bankrekeningnaam
         billing_details_company_name: Bedrijfsnaam
         billing_details_company_number: Bedrijfsnummer
         billing_details_line_1: Adresregel 1
@@ -2067,7 +2070,7 @@ nl:
         three_sixty_learning_sso_secret: Geheim SSO
         revocation_notice_period_in_days: Opzegtermijn in dagen
         subscription_grace_period_in_days: Kortingsperiode abonnement in dagen
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUp-partner
       invoice:
         purchase_order_number: Bestelnummer
         billable_kind:
@@ -2113,7 +2116,7 @@ nl:
         postal_code: Postcode
       argument:
         description: Omschrijving
-        identifier: Identificatie
+        identifier: Identificator
         icon: Icoon
       catalog:
         slug: URL
@@ -2124,6 +2127,8 @@ nl:
         products: Producten
         is_default: Standaard
         catalogs_products: Producten
+        allow_user_signup: Gebruiker registratie toestaan
+        allow_user_signin: Gebruiker registratie toestaan
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -2192,7 +2197,7 @@ nl:
         order: Volgorde
         yunoo_name: Yunoo naam
       frequently_asked_question:
-        identifier: Identificatie
+        identifier: Identificator
         yunoo_title: Vraag
         content: Antwoord
       yunoo/path:
@@ -2339,7 +2344,7 @@ nl:
         name: Titel
         description: Omschrijving
         image: 'Afbeelding (aanbevolen afmetingen: 1185 x 396)'
-        display_image: Afbeelding tonen
+        display_image: Afbeelding weergeven
       learning_items_skill:
         skill: Naam
       subscription:
@@ -2480,7 +2485,7 @@ nl:
         headline: Kop
         email: E-mail
         twitter_url: Twitter-URL
-        linkedin_url: LinkedIn-URL
+        linkedin_url: Linkedin-URL
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
@@ -2703,10 +2708,10 @@ nl:
         other: Quotes
     attributes:
       page:
-        meta_description: Meta beschrijving
-        og_description: OG beschrijving
-        og_title: OG titel
-        seo_title: SEO titel
+        meta_description: Metabeschrijving
+        og_description: OG-beschrijving
+        og_title: OG-titel
+        seo_title: SEO-titel
       rise_up/custom_header:
         tab: Naam van tab
         embedded_url: Embedded URL
@@ -2954,7 +2959,7 @@ nl:
         subscription_config: Configuratie abonnement
         admin_primary_color: Primaire admin kleur
         google_map_api_key: Google map api key
-        bank_account_name: Bankrekening naam
+        bank_account_name: Bankrekeningnaam
         billing_details_company_name: Bedrijfsnaam
         billing_details_company_number: Bedrijfsnummer
         billing_details_line_1: Adresregel 1
@@ -3004,7 +3009,7 @@ nl:
         three_sixty_learning_sso_secret: Geheime SSO
         revocation_notice_period_in_days: Opzegtermijn in dagen
         subscription_grace_period_in_days: Abonnements respijtperiode in dagen
-        rise_up_partner_id: RiseUp partner
+        rise_up_partner_id: RiseUp-partner
       invoice:
         purchase_order_number: Inkopenordernummer
         billable_kind:
@@ -3050,7 +3055,7 @@ nl:
         postal_code: Postcode
       argument:
         description: Omschrijving
-        identifier: Identificatie
+        identifier: Identificator
         icon: Icoon
       catalog:
         slug: URL
@@ -3061,6 +3066,8 @@ nl:
         products: Producten
         is_default: Standaard
         catalogs_products: Producten
+        allow_user_signup: Gebruiker registratie toestaan
+        allow_user_signin: Gebruiker registratie toestaan
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -3129,7 +3136,7 @@ nl:
         order: Volgorde
         yunoo_name: Yunoo naam
       frequently_asked_question:
-        identifier: Identificatie
+        identifier: Identificator
         yunoo_title: Vraag
         content: Antwoord
       yunoo/path:
@@ -3276,7 +3283,7 @@ nl:
         name: Titel
         description: Omschrijving
         image: 'Afbeelding (Aanbevolen afmetingen: 1185 x 396)'
-        display_image: Afbeelding tonen
+        display_image: Afbeelding weergeven
       learning_items_skill:
         skill: Naam
       subscription:
@@ -3417,7 +3424,7 @@ nl:
         headline: Kop
         email: E-mail
         twitter_url: Twitter-URL
-        linkedin_url: LinkedIn-URL
+        linkedin_url: Linkedin-URL
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)

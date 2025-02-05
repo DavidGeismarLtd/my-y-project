@@ -226,7 +226,6 @@ sr-Latn:
         active_fundings_filter: "Omogućava filtriranje kurseva prema finansiranju."
         show_filters_on_homepage: "Omogućava prikaz filtera na početnoj strani."
         enable_search: "Omogućava pretragu u katalogu."
-        enable_sign_ups: "Omogućava prijavljivanje na sajtu."
         google_map_api_key: "Omogućava automatsko popunjavanje adresa u vašim obrascima (npr. za registraciju)."
         maintenance_mode: "Omogućava podešavanje sajta u režim održavanja."
         revocation_notice_period_in_days: "Broj dana pre automatskog opoziva licenci. Od ovog trenutka, obaveštenja će biti poslata menadžeru organizacije da izabere učenike koje će opozvati u slučaju smanjenja broja licenci za B2B pretplatu. Ako nijedan izbor nije načinjen, neki učenici će biti automatski opozvani."
@@ -234,7 +233,7 @@ sr-Latn:
     fields:
       active_storage:
         upload_a_file: Otpremite datoteku
-        actual_file: Stvarni fajl
+        actual_file: Aktuelni fajl
     stats:
       customer_count: Kreirani korisnički nalozi
       total_turnover: Ukupni prihod
@@ -288,13 +287,13 @@ sr-Latn:
         already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo prvo se odjavite
         already_authenticated: Već ste autentifikovani
         not_found_in_database: Ovaj nalog ne odgovara našim zapisima
-        unauthenticated: Potrebno je prijaviti se ili registrovati pre daljeg nastavka.
-        unconfirmed: Morate potvrditi svoju adresu e-pošte pre daljeg nastavka.
-        locked: Uspešno ste se prijavili. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
-        invalid: Nevažeći %{authentication_keys} ili lozinka.
-        invalid_token: Pogrešan token autentifikacije.
-        timeout: Vaša sesija je istekla. Molimo prijavite se ponovo da biste nastavili.
-        inactive: Uspešno ste se prijavili. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije aktiviran.
+        unauthenticated: Potrebno je da se prijavite ili registrujete pre nego što nastavite.
+        unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
+        locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
         already_authenticated_as_admin: Već ste prijavljeni kao administrator, molimo odjavite se
         already_authenticated: Već ste prijavljeni.
@@ -558,7 +557,7 @@ sr-Latn:
       font_href: Tipografska veza
     global_config:
       global_config: Globalna konfiguracija
-      rise_up_base_url: Osnovni URL za Rise Up
+      rise_up_base_url: Rise Up base url
       iban: IBAN
       bic: BIC
       search: Pretraga
@@ -682,6 +681,8 @@ sr-Latn:
       products: Proizvodi
       is_default: Podrazumevani
       catalogs_products: Proizvodi
+      allow_user_signup: Allow user sign-up
+      allow_user_signin: Allow user sign-up
     catalogs_product:
       catalog: Katalog
       product: Proizvod
@@ -897,7 +898,7 @@ sr-Latn:
       name: Naslov
       description: Opis
       image: "Slika (Preporučene dimenzije: 1185 x 396)"
-      display_image: Prikaži sliku
+      display_image: Prikaz slike
     learning_items_skill:
       skill: Naziv
     subscription:
@@ -1279,7 +1280,7 @@ sr-Latn:
         font_href: Typo link
       global_config:
         global_config: Globalna konfiguracija
-        rise_up_base_url: Rise Up osnovni URL
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Pretraga
@@ -1403,6 +1404,8 @@ sr-Latn:
         products: Proizvodi
         is_default: Podrazumevani
         catalogs_products: Proizvodi
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -1618,7 +1621,7 @@ sr-Latn:
         name: Naslov
         description: Opis
         image: 'Slika (Preporučene dimenzije: 1185 x 396)'
-        display_image: Prikaži sliku
+        display_image: Prikaz slike
       learning_items_skill:
         skill: Naziv
       subscription:
@@ -2000,7 +2003,7 @@ sr-Latn:
         font_href: Link za tipografiju
       global_config:
         global_config: Globalna konfiguracija
-        rise_up_base_url: Osnovni URL za Rise Up
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Pretraga
@@ -2124,6 +2127,8 @@ sr-Latn:
         products: Proizvodi
         is_default: Podrazumevani
         catalogs_products: Proizvodi
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -2339,7 +2344,7 @@ sr-Latn:
         name: Naslov
         description: Opis
         image: 'Slika (Preporučene dimenzije: 1185 x 396)'
-        display_image: Prikaži sliku
+        display_image: Prikaz slike
       learning_items_skill:
         skill: Naziv
       subscription:
@@ -2541,7 +2546,7 @@ sr-Latn:
       global_config:
         one: Globalna konfiguracija
         few: Globalne konfiguracije
-        other: Globalnih konfiguracija
+        other: Globalne konfiguracije
       custom_field_value:
         one: Vrednost prilagođenog polja
         few: Vrednosti prilagođenih polja
@@ -2993,7 +2998,7 @@ sr-Latn:
         font_href: Tipografski link
       global_config:
         global_config: Globalna konfiguracija
-        rise_up_base_url: Rise Up osnovni URL
+        rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
         search: Pretraga
@@ -3117,6 +3122,8 @@ sr-Latn:
         products: Proizvodi
         is_default: Podrazumevani
         catalogs_products: Proizvodi
+        allow_user_signup: Allow user sign-up
+        allow_user_signin: Allow user sign-up
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -3332,7 +3339,7 @@ sr-Latn:
         name: Naslov
         description: Opis
         image: 'Slika (preporučene dimenzije: 1185 x 396)'
-        display_image: Prikaži sliku
+        display_image: Prikaz slike
       learning_items_skill:
         skill: Naziv
       subscription:

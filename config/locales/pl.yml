@@ -226,7 +226,6 @@ pl:
         active_fundings_filter: "Pozwala na filtrowanie kursów według finansowania."
         show_filters_on_homepage: "Pozwala na wyświetlanie filtrów na stronie głównej."
         enable_search: "Umożliwia wyszukiwanie w katalogu."
-        enable_sign_ups: "Umożliwia rejestrację na stronie."
         google_map_api_key: "Umożliwia automatyczne uzupełnianie adresów w formularzach (np. podczas rejestracji)."
         maintenance_mode: "Pozwala na ustawienie strony w tryb konserwacji."
         revocation_notice_period_in_days: "Liczba dni przed automatycznym cofnięciem licencji. Od tego momentu będą wysyłane powiadomienia do menedżera organizacji w celu wyboru uczniów do cofania w przypadku zmniejszenia liczby licencji na subskrypcję B2B. Jeśli nie zostanie dokonany wybór, niektórzy uczniowie zostaną automatycznie cofnięci."
@@ -288,13 +287,13 @@ pl:
         already_authenticated_as_user: Jesteś już zalogowany jako użytkownik, najpierw wyloguj się
         already_authenticated: Jesteś już uwierzytelniony
         not_found_in_database: To konto nie pasuje do naszych rejestrów
-        unauthenticated: Musisz się zalogować lub zarejestrować przed kontynuowaniem.
-        unconfirmed: Musisz potwierdzić swój adres e-mail przed kontynuowaniem.
-        locked: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy cię zalogować, ponieważ twoje konto jest zablokowane.
+        unauthenticated: Aby kontynuować, musisz się zalogować lub zarejestrować.
+        unconfirmed: Aby kontynuować, musisz potwierdzić swój adres e-mail.
+        locked: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto jest zablokowane.
         invalid: Nieprawidłowy %{authentication_keys} lub hasło.
-        invalid_token: Niewłaściwy token uwierzytelniający.
+        invalid_token: Nieprawidłowy token uwierzytelniania.
         timeout: Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować.
-        inactive: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto nie jest jeszcze aktywne.
+        inactive: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto nie zostało jeszcze aktywowane.
       user:
         already_authenticated_as_admin: Jesteś już zalogowany jako administrator, proszę się wylogować
         already_authenticated: Jesteś już zalogowany.
@@ -558,7 +557,7 @@ pl:
       font_href: Link do literówki
     global_config:
       global_config: Konfiguracja globalna
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Rise Up baza url
       iban: IBAN
       bic: BIC
       search: Wyszukaj
@@ -682,6 +681,8 @@ pl:
       products: Produkty
       is_default: Domyślny
       catalogs_products: Produkty
+      allow_user_signup: Zezwalaj użytkownikom na rejestrację
+      allow_user_signin: Zezwól na logowanie użytkowników
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1037,8 +1038,8 @@ pl:
       last_name: Nazwisko
       headline: Nagłówek
       email: Adres e-mail
-      twitter_url: Twitter URL
-      linkedin_url: Linkedin URL
+      twitter_url: URL Twitter
+      linkedin_url: URL Linkedin
     group_item:
       present_group_name: Nazwa grupy
       item: Nazwa programu lub sesji
@@ -1278,7 +1279,7 @@ pl:
         font_css_rule: Reguła CSS (rodzina czcionek)
         font_href: Link do literówki
       global_config:
-        global_config: Konfiguracja ogólna
+        global_config: Konfiguracja globalna
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -1403,6 +1404,8 @@ pl:
         products: Produkty
         is_default: Domyślny
         catalogs_products: Produkty
+        allow_user_signup: Zezwalaj użytkownikom na rejestrację
+        allow_user_signin: Zezwól na logowanie użytkowników
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1758,8 +1761,8 @@ pl:
         last_name: Nazwisko
         headline: Nagłówek
         email: Adres e-mail
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji
@@ -1999,8 +2002,8 @@ pl:
         font_css_rule: Reguła CSS (rodzina czcionek)
         font_href: Link do literówki
       global_config:
-        global_config: Konfiguracja ogólna
-        rise_up_base_url: Rise Up base url
+        global_config: Konfiguracja globalna
+        rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
         search: Wyszukaj
@@ -2124,6 +2127,8 @@ pl:
         products: Produkty
         is_default: Domyślny
         catalogs_products: Produkty
+        allow_user_signup: Zezwalaj użytkownikom na rejestrację
+        allow_user_signin: Zezwól na logowanie użytkowników
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2479,8 +2484,8 @@ pl:
         last_name: Nazwisko
         headline: Nagłówek
         email: Adres e-mail
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji (Produkt/Organizacja...)
@@ -2541,10 +2546,10 @@ pl:
         many: Kategorie
         other: Kategorie
       global_config:
-        one: Konfiguracja ogólna
-        few: Konfiguracje ogólne
-        many: Konfiguracje ogólne
-        other: Konfiguracje ogólne
+        one: Konfiguracja globalna
+        few: Konfiguracje globalne
+        many: Konfiguracje globalne
+        other: Konfiguracje globalne
       custom_field_value:
         one: Wartość pola niestandardowego
         few: Wartości pól niestandardowych
@@ -3048,7 +3053,7 @@ pl:
         font_css_rule: Reguła CSS (rodzina czcionek)
         font_href: Link do literówki
       global_config:
-        global_config: Konfiguracja ogólna
+        global_config: Konfiguracja globalna
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -3173,6 +3178,8 @@ pl:
         products: Produkty
         is_default: Domyślny
         catalogs_products: Produkty
+        allow_user_signup: Zezwalaj użytkownikom na rejestrację
+        allow_user_signin: Zezwól na logowanie użytkowników
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3528,8 +3535,8 @@ pl:
         last_name: Nazwisko
         headline: Nagłówek
         email: Adres e-mail
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji <b>(</b>Produkt/Organizacja...)

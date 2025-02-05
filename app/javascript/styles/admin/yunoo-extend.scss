@@ -35,7 +35,7 @@ body,
 .app-container {
     height: 100%;
     overflow: hidden;
-    background-color: var(--background-color-light);
+    background-color: var(--background-color);
 }
 
 * {
@@ -54,7 +54,7 @@ body,
     }
 
     .main-content {
-        background-color: var(--background-color-light);
+        background-color: var(--background-color);
         padding: 0;
         box-shadow: none;
         height: 100%;
@@ -85,6 +85,10 @@ body,
 
             .form-group {
                 margin-bottom: 0;
+
+                .form-input {
+                    background-color: transparent;
+                }
             }
         }
 
@@ -321,8 +325,8 @@ body,
         display: flex;
         flex-direction: column;
         background: #fff;
-        max-width: 248px;
-        min-width: 248px;
+        max-width: 300px;
+        min-width: 300px;
         border-right: 1px solid var(--border-color);
 
         .navigation__header {
@@ -333,6 +337,7 @@ body,
             border-bottom: 1px solid var(--border-color);
 
             .logo {
+                margin: auto;
                 max-width: 196px;
             }
         }
