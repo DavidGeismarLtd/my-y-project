@@ -37,10 +37,16 @@ html {
             }
         }
     }
+    &:not(:has([data-admin-accordion-target="expandable"])) {
+        [data-action="click->admin-accordion#toggle"] {
+            pointer-events: none;
+        }
+    }
 }
 
 [data-controller="read-more"] {
     [data-action="click->read-more#toggle"] {
+        transition: 0.5s ease;
         svg {
             transition: 0.5s ease;
         }
@@ -56,8 +62,18 @@ html {
             }
         }
     }
+    &:not(.expanded) {
+        [data-action="click->read-more#toggle"] {
+            margin-top: 0;
+        }
+    }
     .extra {
         transition: 0.5s ease;
+    }
+    &:not(:has([data-read-more-target="content"])) {
+        [data-action="click->read-more#toggle"] {
+            pointer-events: none;
+        }
     }
 }
 
@@ -69,6 +85,9 @@ html {
     transition: 0.25s ease;
     box-shadow: none;
     border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     svg {
         path {
             transition: 0.25s ease;
@@ -86,6 +105,7 @@ html {
             color: var(--btn-primary-background-color);
         }
         svg {
+            vertical-align: middle;
             path {
                 transition: 0.25s ease;
                 fill: var(--btn-primary-background-color);
@@ -412,7 +432,7 @@ div:has(> input[type="checkbox"]) {
             padding: 0.5rem 0.625rem;
             border-radius: 0;
             overflow: hidden;
-            a, i, span {
+            a, i, span, svg, svg path {
                 transition: 0.25s ease;
             }
             i {
@@ -430,6 +450,11 @@ div:has(> input[type="checkbox"]) {
                     background: var(--btn-primary-background-color);
                     i {
                         color: var(--btn-primary-text-color);
+                    }
+                    svg {
+                        path {
+                            fill: var(--btn-primary-text-color);
+                        }
                     }
                     span {
                         color: var(--btn-primary-text-color);

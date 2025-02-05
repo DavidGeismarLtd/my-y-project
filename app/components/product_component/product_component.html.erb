@@ -45,9 +45,9 @@
       </div>
       <!--Skills-->
       <div class="flex gap-4 px-4 pt-2">
-        <div class='flex'>
+        <div class='flex gap-2 flex-wrap'>
           <% product.skills.first(2).each_with_index do |skill, index| %>
-              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 active-tag text-xs font-semibold whitespace-no-wrap transition rounded-lg', index: index } %>
+              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 active-tag text-xs font-semibold whitespace-nowrap transition rounded-lg', index: index } %>
           <% end %>
         </div>
         <%= render 'components/duration', product: product if product.duration? %>

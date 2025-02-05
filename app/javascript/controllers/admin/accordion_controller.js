@@ -47,6 +47,9 @@ export default class extends Controller {
     
     setTimeout(() => {
       this.animating = false
+      this.subitemTargets.forEach((subitem, index) => {
+        subitem.style.transitionDelay = `${(index + 1) * 50}ms`
+      })
     }, 500)
   }
 
@@ -63,6 +66,9 @@ export default class extends Controller {
       this.expandableTarget.style.height = 'auto'
       this.expandableTarget.style.overflow = 'visible'
       this.animating = false
+      this.subitemTargets.forEach((subitem) => {
+        subitem.style.transitionDelay = '0ms'
+      })
     }, 500)
   }
 }
