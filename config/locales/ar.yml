@@ -290,10 +290,10 @@ ar:
         unauthenticated: يجب عليك تسجيل الدخول أو إنشاء حساب للمتابعة.
         unconfirmed: يجب عليك تأكيد عنوان بريدك الإلكتروني قبل المتابعة.
         locked: لقد تم إنشاء حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك مغلق.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: '%{authentication_keys} غير صالح أو كلمة المرور.'
+        invalid_token: رمز التحقق غير صحيح.
+        timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
+        inactive: لقد سجّلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك لم يتم تفعيله بعد.
       user:
         already_authenticated_as_admin: أنت مسجّل الدخول بالفعل كمسؤول، يُرجى تسجيل الخروج
         already_authenticated: أنت مسجّل الدخول بالفعل.
@@ -557,7 +557,7 @@ ar:
       font_href: رابط خطأ مطبعي
     global_config:
       global_config: التكوين العام
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: عنوان URL أساسي لـ Rise Up
       iban: IBAN
       bic: BIC
       search: بحث
@@ -681,8 +681,8 @@ ar:
       products: المنتجات
       is_default: تلقائي
       catalogs_products: المنتجات
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: السماح للمستخدم بالتسجيل
+      allow_user_signin: السماح للمستخدم بالتسجيل
     catalogs_product:
       catalog: الكتالوج
       product: المُنتج
@@ -1280,7 +1280,7 @@ ar:
         font_href: رابط الطباعة
       global_config:
         global_config: التكوين العام
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
         bic: BIC
         search: بحث
@@ -1404,8 +1404,8 @@ ar:
         products: المنتجات
         is_default: تلقائي
         catalogs_products: المنتجات
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: السماح للمستخدم بالتسجيل
+        allow_user_signin: السماح للمستخدم بالتسجيل
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -2003,7 +2003,7 @@ ar:
         font_href: رابط الطباعة
       global_config:
         global_config: التكوين العام
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
         bic: BIC
         search: بحث
@@ -2127,8 +2127,8 @@ ar:
         products: المنتجات
         is_default: تلقائي
         catalogs_products: المنتجات
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: السماح للمستخدم بالتسجيل
+        allow_user_signin: السماح للمستخدم بالتسجيل
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -3166,9 +3166,9 @@ ar:
         font_href: رابط Typo
       global_config:
         global_config: التكوين العام
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
-        bic: BIC
+        bic: رمز BIC
         search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
@@ -3290,8 +3290,8 @@ ar:
         products: المنتجات
         is_default: تلقائي
         catalogs_products: المنتجات
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: السماح بتسجيل الدخول للمستخدم
+        allow_user_signin: السماح بتسجيل الدخول للمستخدم
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج

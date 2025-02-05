@@ -331,14 +331,28 @@ body,
 
         .navigation__header {
             padding-top: 1.5rem;
-            padding-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
             padding-left: 1rem;
             padding-right: 1rem;
             border-bottom: 1px solid var(--border-color);
 
             .logo {
-                margin: auto;
-                max-width: 196px;
+                max-width: 208px;
+            }
+
+            .navigation__header-back-button {
+                margin-top: 1.5rem;
+
+                .navigation__header-back-button__link {
+                    display: flex;
+                    align-items: center;
+
+                    .navigation__header-back-button__icon {
+                        color: var(--text-grey);
+                        font-size: 12px;
+                        margin-left: 10px;
+                    }
+                }
             }
         }
 
@@ -351,10 +365,6 @@ body,
                 li {
                     margin: 0;
                     margin-bottom: 1.5rem;
-
-                    &:first-child {
-                        margin-top: 0.5rem;
-                    }
 
                     &:last-child {
                         margin-bottom: 0.5rem;

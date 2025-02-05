@@ -290,10 +290,10 @@ tr:
         unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekiyor.
         unconfirmed: Devam etmeden önce <e-posta> adresinizi doğrulamanız gerekiyor.
         locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için oturum açamadık.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Yanlış yetkilendirme belirteci.
+        timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için oturum açamazsınız.
       user:
         already_authenticated_as_admin: Zaten yönetici olarak giriş yaptınız, lütfen çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
@@ -557,7 +557,7 @@ tr:
       font_href: Yazı tipi bağlantısı
     global_config:
       global_config: Genel yapılandırma
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Rise Up Temel URL'si
       iban: IBAN
       bic: BIC
       search: Arama
@@ -681,8 +681,8 @@ tr:
       products: Ürünler
       is_default: Varsayılan
       catalogs_products: Ürünler
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Kullanıcının kaydolmasına izin ver
+      allow_user_signin: Kullanıcının kaydolmasına izin verin
     catalogs_product:
       catalog: Katalog
       product: Ürün
@@ -1280,7 +1280,7 @@ tr:
         font_href: Yazı tipi bağlantısı
       global_config:
         global_config: Genel yapılandırma
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up Temel URL'si
         iban: IBAN
         bic: BIC
         search: Arama
@@ -1404,8 +1404,8 @@ tr:
         products: Ürünler
         is_default: Varsayılan
         catalogs_products: Ürünler
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Kullanıcının kaydolmasına izin verin
+        allow_user_signin: Kullanıcının kaydolmasına izin verin
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -2003,7 +2003,7 @@ tr:
         font_href: Yazım hatası bağlantısı
       global_config:
         global_config: Genel yapılandırma
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
         search: Arama
@@ -2127,8 +2127,8 @@ tr:
         products: Ürünler
         is_default: Varsayılan
         catalogs_products: Ürünler
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Kullanıcının kaydolmasına izin verin
+        allow_user_signin: Kullanıcının kaydolmasına izin verin
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -2942,7 +2942,7 @@ tr:
         font_href: Yazı tipi bağlantısı
       global_config:
         global_config: Genel yapılandırma
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
         search: Arama
@@ -3066,8 +3066,8 @@ tr:
         products: Ürünler
         is_default: Varsayılan
         catalogs_products: Ürünler
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Kullanıcının kaydolmasına izin verin
+        allow_user_signin: Kullanıcının kaydolmasına izin verin
       catalogs_product:
         catalog: Katalog
         product: Ürün

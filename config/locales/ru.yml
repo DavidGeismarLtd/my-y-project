@@ -290,10 +290,10 @@ ru:
         unauthenticated: Вам необходимо войти или зарегистрироваться, прежде чем продолжить.
         unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
         locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Неверный %{authentication_keys} или пароль.
+        invalid_token: Неверный токен аутентификации.
+        timeout: Время сеанса истекло. Войдите в систему ещё раз, чтобы продолжить.
+        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в ваш аккаунт, так как он ещё не активирован.
       user:
         already_authenticated_as_admin: Вы уже вошли в систему как администратор, пожалуйста, выйдите из системы
         already_authenticated: Вы уже вошли в систему.
@@ -557,9 +557,9 @@ ru:
       font_href: Ссылка на шрифт
     global_config:
       global_config: Глобальная конфигурация
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Базовый URL Rise Up
       iban: IBAN
-      bic: BIC
+      bic: БИК
       search: Поиск
       root_redirect_url: URL для перенаправления
       options: "Опции"
@@ -681,8 +681,8 @@ ru:
       products: Товары
       is_default: По умолчанию
       catalogs_products: Товары
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Разрешить пользователю зарегистрироваться
+      allow_user_signin: Разрешить пользователю зарегистрироваться
     catalogs_product:
       catalog: Каталог
       product: Товар
@@ -1280,9 +1280,9 @@ ru:
         font_href: Ссылка шрифта
       global_config:
         global_config: Глобальная конфигурация
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Базовый URL Rise Up
         iban: IBAN
-        bic: BIC
+        bic: БИК
         search: Поиск
         root_redirect_url: URL-адрес корневого перенаправления
         options: Опции
@@ -1404,8 +1404,8 @@ ru:
         products: Товары
         is_default: По умолчанию
         catalogs_products: Товары
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Разрешить пользователю зарегистрироваться
+        allow_user_signin: Разрешить пользователю регистрироваться
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -2003,7 +2003,7 @@ ru:
         font_href: Ссылка на шрифт
       global_config:
         global_config: Глобальная конфигурация
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
         bic: BIC
         search: Поиск
@@ -2127,8 +2127,8 @@ ru:
         products: Товары
         is_default: По умолчанию
         catalogs_products: Товары
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Разрешить пользователю регистрироваться
+        allow_user_signin: Разрешить пользователю регистрироваться
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -3054,7 +3054,7 @@ ru:
         font_href: Типографическая ссылка
       global_config:
         global_config: Глобальная конфигурация
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
         bic: BIC
         search: Поиск
@@ -3178,8 +3178,8 @@ ru:
         products: Товары
         is_default: По умолчанию
         catalogs_products: Товары
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Разрешить пользователю регистрироваться
+        allow_user_signin: Разрешить пользователю регистрироваться
       catalogs_product:
         catalog: Каталог
         product: Товар

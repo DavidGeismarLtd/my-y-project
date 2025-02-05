@@ -290,10 +290,10 @@ uk:
         unauthenticated: Перш ніж продовжити, вам потрібно увійти або зареєструватися.
         unconfirmed: Перш ніж продовжити, вам слід підтвердити свою адресу електронної пошти.
         locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він заблокований.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Недійсні %{authentication_keys} або пароль.
+        invalid_token: Невірний токен автентифікації.
+        timeout: Час дії вашого сеансу вичерпано. Увійдіть знову, щоб продовжити.
+        inactive: Ви успішно зареєструвались. Однак ми не можемо увійти до вашого облікового запису, оскільки він ще не активований.
       user:
         already_authenticated_as_admin: Ви вже ввійшли як адміністратор, вийдіть з системи
         already_authenticated: Ви вже ввійшли в систему.
@@ -557,7 +557,7 @@ uk:
       font_href: Посилання на шрифт
     global_config:
       global_config: Глобальна конфігурація
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Базова URL-адреса Rise Up
       iban: IBAN
       bic: BIC
       search: Пошук
@@ -681,8 +681,8 @@ uk:
       products: Продукти
       is_default: За замовчуванням
       catalogs_products: Продукти
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Дозволити користувачеві зареєструватися
+      allow_user_signin: Дозволити користувачеві зареєструватися
     catalogs_product:
       catalog: Каталог
       product: Продукт
@@ -1280,7 +1280,7 @@ uk:
         font_href: Посилання на шрифт
       global_config:
         global_config: Глобальна конфігурація
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Базова URL-адреса Rise Up
         iban: IBAN
         bic: BIC
         search: Пошук
@@ -1404,8 +1404,8 @@ uk:
         products: Продукти
         is_default: За замовчуванням
         catalogs_products: Продукти
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Дозволити реєстрацію користувача
+        allow_user_signin: Дозволити вхід користувача
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -2127,8 +2127,8 @@ uk:
         products: Продукти
         is_default: За замовчуванням
         catalogs_products: Продукти
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Дозволити реєстрацію користувача
+        allow_user_signin: Дозволити вхід користувача
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -3178,8 +3178,8 @@ uk:
         products: Продукти
         is_default: За замовчуванням
         catalogs_products: Продукти
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Дозволити реєстрацію користувача
+        allow_user_signin: Дозволити вхід користувача
       catalogs_product:
         catalog: Каталог
         product: Продукт

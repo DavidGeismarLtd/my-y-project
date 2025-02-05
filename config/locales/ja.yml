@@ -290,10 +290,10 @@ ja:
         unauthenticated: 続行するには、サインインまたはサインアップする必要があります。
         unconfirmed: 続行するには、メールアドレスを確認する必要があります。
         locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: 無効な%{authentication_keys}またはパスワード。
+        invalid_token: 認証トークンが正しくありません。
+        timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
         already_authenticated_as_admin: すでに管理者としてログインしています。ログアウトしてください
         already_authenticated: すでにサインインしています。
@@ -557,7 +557,7 @@ ja:
       font_href: タイポリンク
     global_config:
       global_config: グローバル構成
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Rise Up ベースURL
       iban: IBAN
       bic: BIC
       search: 検索
@@ -681,8 +681,8 @@ ja:
       products: 製品
       is_default: 既定
       catalogs_products: 製品
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: ユーザー登録を許可する
+      allow_user_signin: ユーザーがサインアップできるようにする
     catalogs_product:
       catalog: カタログ
       product: 製品
@@ -1280,7 +1280,7 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: グローバル構成
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
         search: 検索
@@ -1404,8 +1404,8 @@ ja:
         products: 製品
         is_default: 既定
         catalogs_products: 製品
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: ユーザー登録を許可する
+        allow_user_signin: ユーザーがサインアップできるようにする
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -2003,7 +2003,7 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: グローバル構成
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
         search: 検索
@@ -2127,8 +2127,8 @@ ja:
         products: 製品
         is_default: 既定
         catalogs_products: 製品
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: ユーザーがサインアップできるようにする
+        allow_user_signin: ユーザーがサインアップできるようにする
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -2886,7 +2886,7 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: グローバル設定
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
         search: 検索
@@ -3010,8 +3010,8 @@ ja:
         products: 製品
         is_default: 既定
         catalogs_products: 製品
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: ユーザーがサインアップできるようにする
+        allow_user_signin: ユーザーがサインアップできるようにする
       catalogs_product:
         catalog: カタログ
         product: 製品

@@ -290,10 +290,10 @@ sr-Latn:
         unauthenticated: Potrebno je da se prijavite ili registrujete pre nego što nastavite.
         unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
         locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Nevažeći %{authentication_keys} ili password.
+        invalid_token: Pogrešan token za autentifikaciju.
+        timeout: Vaša session je istekla. Molimo vas da se ponovo prijavite da biste nastavili.
+        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije activated.
       user:
         already_authenticated_as_admin: Već ste prijavljeni kao administrator, molimo odjavite se
         already_authenticated: Već ste prijavljeni.
@@ -557,7 +557,7 @@ sr-Latn:
       font_href: Tipografska veza
     global_config:
       global_config: Globalna konfiguracija
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Rise Up osnovni URL
       iban: IBAN
       bic: BIC
       search: Pretraga
@@ -681,8 +681,8 @@ sr-Latn:
       products: Proizvodi
       is_default: Podrazumevani
       catalogs_products: Proizvodi
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Dozvolite korisniku da se prijavi
+      allow_user_signin: Dozvolite korisniku da se prijavi
     catalogs_product:
       catalog: Katalog
       product: Proizvod
@@ -1280,7 +1280,7 @@ sr-Latn:
         font_href: Typo link
       global_config:
         global_config: Globalna konfiguracija
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
         bic: BIC
         search: Pretraga
@@ -1404,8 +1404,8 @@ sr-Latn:
         products: Proizvodi
         is_default: Podrazumevani
         catalogs_products: Proizvodi
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Dozvolite korisniku da se prijavi
+        allow_user_signin: Dozvolite korisniku da se prijavi
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -2003,7 +2003,7 @@ sr-Latn:
         font_href: Link za tipografiju
       global_config:
         global_config: Globalna konfiguracija
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
         bic: BIC
         search: Pretraga
@@ -2127,8 +2127,8 @@ sr-Latn:
         products: Proizvodi
         is_default: Podrazumevani
         catalogs_products: Proizvodi
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Dozvolite korisniku da se prijavi
+        allow_user_signin: Dozvolite korisniku da se prijavi
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -2998,7 +2998,7 @@ sr-Latn:
         font_href: Tipografski link
       global_config:
         global_config: Globalna konfiguracija
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
         bic: BIC
         search: Pretraga
@@ -3122,8 +3122,8 @@ sr-Latn:
         products: Proizvodi
         is_default: Podrazumevani
         catalogs_products: Proizvodi
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Dozvolite korisniku da se prijavi
+        allow_user_signin: Dozvolite korisniku da se prijavi
       catalogs_product:
         catalog: Katalog
         product: Proizvod

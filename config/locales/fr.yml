@@ -363,11 +363,11 @@ fr:
         individual: 'Particulier'
         company: 'Entreprise'
       to_first_name: "Prénom"
-      to_last_name: "Nom de famille"
+      to_last_name: "Nom"
       to_email: "Email"
       to_phone: "Téléphone"
       to_contact_first_name: "Prénom du contact"
-      to_contact_last_name: "Nom de famille du contact"
+      to_contact_last_name: "Nom du contact"
       to_contact_email: "Email du contact"
       to_contact_phone: "Téléphone du contact"
       to_company_name: "Nom de l'entreprise"
@@ -396,7 +396,7 @@ fr:
       to_company_name: Nom de la société
       to_email: Email
       to_first_name: Prénom
-      to_last_name: Nom de famille
+      to_last_name: Nom
       to_contact_first_name: Prénom du contact
       to_contact_last_name: Nom du contact
       to_contact_email: Email du contact
@@ -412,7 +412,7 @@ fr:
       company_name: Nom de la société
       email: Email
       first_name: Prénom
-      last_name: Nom de famille
+      last_name: Nom
       phone_number: Téléphone
       stripe_quote: Devis Stripe
       invoice: Facture
@@ -441,7 +441,7 @@ fr:
       to_company_name: Nom de la société
       to_email: Email
       to_first_name: Prénom
-      to_last_name: Nom de famille
+      to_last_name: Nom
       to_contact_first_name: Prénom du contact
       to_contact_last_name: Nom du contact
       to_contact_email: Email du contact
@@ -457,7 +457,7 @@ fr:
       company_name: Nom de la société
       email: Email
       first_name: Prénom
-      last_name: Nom de famille
+      last_name: Nom
       phone_number: Téléphone
       created_at: Date de création
       status: État
@@ -505,7 +505,7 @@ fr:
       create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
-      last_name: Nom de famille du gérant
+      last_name: Nom du gérant
       first_name: Prénom du gérant
       email: Email du gérant
       allow_buy_budget: Autoriser l'achat de budget de formation
@@ -643,7 +643,7 @@ fr:
       to_company_name: Nom de la société
       to_email: Email
       to_first_name: Prénom
-      to_last_name: Nom de famille
+      to_last_name: Nom
       to_contact_first_name: Prénom du contact
       to_contact_last_name: Nom du contact
       to_contact_email: Email du contact
@@ -705,7 +705,7 @@ fr:
       status: État
       email: Email
       first_name: Prénom
-      last_name: Nom de famille
+      last_name: Nom
       message: Message
       company_name: Société
       phone: Téléphone
@@ -830,7 +830,7 @@ fr:
       password_confirmation: Confirmation du mot de passe
       accepted_legal_notice_at: Mentions Légales
       first_name: Prénom
-      last_name: Nom de famille
+      last_name: Nom
     user:
       types:
         collaborator: Collaborateur
@@ -845,7 +845,7 @@ fr:
       password_confirmation: Confirmation du mot de passe
       accepted_legal_notice_at: Mentions Légales
       first_name: Prénom
-      last_name: Nom de famille
+      last_name: Nom
       custom_field_values: Valeurs des champs personnalisés
     payment_transaction:
       invoice: Facture
@@ -914,7 +914,7 @@ fr:
     manager:
       email: Email
       first_name: Prénom
-      last_name: Nom de Famille
+      last_name: Nom
       access_control_list: Permissions
     product:
       general_informations: Informations générales
@@ -1035,7 +1035,7 @@ fr:
     author:
       avatar: avatar
       first_name: Prénom
-      last_name: Nom de Famille
+      last_name: Nom
       headline: Accroche
       email: Email
       twitter_url: Twitter URL
@@ -1086,11 +1086,11 @@ fr:
           individual: Particulier
           company: Entreprise
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_email: Email
         to_phone: Téléphone
         to_contact_first_name: Prénom du contact
-        to_contact_last_name: Nom de famille du contact
+        to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
         to_contact_phone: Téléphone du contact
         to_company_name: Nom de l'entreprise
@@ -1119,7 +1119,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -1135,7 +1135,7 @@ fr:
         company_name: Nom de la société
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         phone_number: Téléphone
         stripe_quote: Devis Stripe
         invoice: Facture
@@ -1164,7 +1164,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -1180,7 +1180,7 @@ fr:
         company_name: Nom de la société
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         phone_number: Téléphone
         created_at: Date de création
         status: État
@@ -1366,7 +1366,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -1428,7 +1428,7 @@ fr:
         status: État
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         message: Message
         company_name: Société
         phone: Téléphone
@@ -1553,7 +1553,7 @@ fr:
         password_confirmation: Confirmation du mot de passe
         accepted_legal_notice_at: Mentions Légales
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
       user:
         types:
           collaborator: Collaborateur
@@ -1568,7 +1568,7 @@ fr:
         password_confirmation: Confirmation du mot de passe
         accepted_legal_notice_at: Mentions Légales
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         custom_field_values: Valeurs des champs personnalisés
       payment_transaction:
         invoice: Facture
@@ -1637,7 +1637,7 @@ fr:
       manager:
         email: Email
         first_name: Prénom
-        last_name: Nom de Famille
+        last_name: Nom
         access_control_list: Permissions
       product:
         general_informations: Informations générales
@@ -1758,7 +1758,7 @@ fr:
       author:
         avatar: avatar
         first_name: Prénom
-        last_name: Nom de Famille
+        last_name: Nom
         headline: Accroche
         email: Email
         twitter_url: Twitter URL
@@ -1809,11 +1809,11 @@ fr:
           individual: Particulier
           company: Entreprise
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_email: Email
         to_phone: Téléphone
         to_contact_first_name: Prénom du contact
-        to_contact_last_name: Nom de famille du contact
+        to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
         to_contact_phone: Téléphone du contact
         to_company_name: Nom de l'entreprise
@@ -1842,7 +1842,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -1858,7 +1858,7 @@ fr:
         company_name: Nom de la société
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         phone_number: Téléphone
         stripe_quote: Devis Stripe
         invoice: Facture
@@ -1887,7 +1887,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -1903,7 +1903,7 @@ fr:
         company_name: Nom de la société
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         phone_number: Téléphone
         created_at: Date de création
         status: État
@@ -1951,7 +1951,7 @@ fr:
         create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
         name: Nom de l'organisation
         learners_count: Nombre d'apprenant
-        last_name: Nom de famille du gérant
+        last_name: Nom du gérant
         first_name: Prénom du gérant
         email: Email du gérant
         allow_buy_budget: Autoriser l'achat de budget de formation
@@ -2089,7 +2089,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -2151,7 +2151,7 @@ fr:
         status: État
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         message: Message
         company_name: Société
         phone: Téléphone
@@ -2276,7 +2276,7 @@ fr:
         password_confirmation: Confirmation du mot de passe
         accepted_legal_notice_at: Mentions Légales
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
       user:
         types:
           collaborator: Collaborateur
@@ -2291,7 +2291,7 @@ fr:
         password_confirmation: Confirmation du mot de passe
         accepted_legal_notice_at: Mentions Légales
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         custom_field_values: Valeurs des champs personnalisés
       payment_transaction:
         invoice: Facture
@@ -2360,7 +2360,7 @@ fr:
       manager:
         email: Email
         first_name: Prénom
-        last_name: Nom de Famille
+        last_name: Nom
         access_control_list: Permissions
       product:
         general_informations: Informations générales
@@ -2481,7 +2481,7 @@ fr:
       author:
         avatar: avatar
         first_name: Prénom
-        last_name: Nom de Famille
+        last_name: Nom
         headline: Accroche
         email: Email
         twitter_url: Twitter URL
@@ -2748,11 +2748,11 @@ fr:
           individual: Particulier
           company: Entreprise
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_email: Email
         to_phone: Téléphone
         to_contact_first_name: Prénom du contact
-        to_contact_last_name: Nom de famille du contact
+        to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
         to_contact_phone: Téléphone du contact
         to_company_name: Nom de l'entreprise
@@ -2781,7 +2781,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -2797,7 +2797,7 @@ fr:
         company_name: Nom de la société
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         phone_number: Téléphone
         stripe_quote: Devis Stripe
         invoice: Facture
@@ -2826,7 +2826,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -2842,7 +2842,7 @@ fr:
         company_name: Nom de la société
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         phone_number: Téléphone
         created_at: Date de création
         status: État
@@ -2890,7 +2890,7 @@ fr:
         create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
         name: Nom de l'organisation
         learners_count: Nombre d'apprenant
-        last_name: Nom de famille du gérant
+        last_name: Nom du gérant
         first_name: Prénom du gérant
         email: Email du gérant
         allow_buy_budget: Autoriser l'achat de budget de formation
@@ -3028,7 +3028,7 @@ fr:
         to_company_name: Nom de la société
         to_email: Email
         to_first_name: Prénom
-        to_last_name: Nom de famille
+        to_last_name: Nom
         to_contact_first_name: Prénom du contact
         to_contact_last_name: Nom du contact
         to_contact_email: Email du contact
@@ -3090,7 +3090,7 @@ fr:
         status: État
         email: Email
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         message: Message
         company_name: Société
         phone: Téléphone
@@ -3215,7 +3215,7 @@ fr:
         password_confirmation: Confirmation du mot de passe
         accepted_legal_notice_at: Mentions Légales
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
       user:
         types:
           collaborator: Collaborateur
@@ -3230,7 +3230,7 @@ fr:
         password_confirmation: Confirmation du mot de passe
         accepted_legal_notice_at: Mentions Légales
         first_name: Prénom
-        last_name: Nom de famille
+        last_name: Nom
         custom_field_values: Valeurs des champs personnalisés
       payment_transaction:
         invoice: Facture
@@ -3299,7 +3299,7 @@ fr:
       manager:
         email: Email
         first_name: Prénom
-        last_name: Nom de Famille
+        last_name: Nom
         access_control_list: Permissions
       product:
         general_informations: Informations générales
@@ -3420,7 +3420,7 @@ fr:
       author:
         avatar: avatar
         first_name: Prénom
-        last_name: Nom de Famille
+        last_name: Nom
         headline: Accroche
         email: Email
         twitter_url: Twitter URL

@@ -290,10 +290,10 @@ ko:
         unauthenticated: 계속하려면 로그인하거나 가입해야 합니다．
         unconfirmed: 계속하려면 이메일 주소를 확인해야 합니다．
         locked: 가입되었습니다. 그러나 계정이 잠겨 있어 로그인할 수 없습니다．
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: 잘못된 %{authentication_keys} 또는 비밀번호입니다．
+        invalid_token: Jeton d'authentification incorrect．
+        timeout: 세션이 만료되었습니다. 계속하려면 다시 로그인하세요．
+        inactive: 가입되었습니다. 그러나 계정이 아직 활성화되지 않았으므로 로그인할 수 없습니다．
       user:
         already_authenticated_as_admin: 이미 관리자로 로그인되어 있습니다. 로그아웃하십시오.
         already_authenticated: 이미 로그인했습니다.
@@ -557,7 +557,7 @@ ko:
       font_href: 타이포 링크
     global_config:
       global_config: 전역 구성
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Rise Up 기본 URL
       iban: IBAN
       bic: BIC
       search: 검색
@@ -681,8 +681,8 @@ ko:
       products: 제품
       is_default: 기본
       catalogs_products: 제품
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: 사용자가 가입할 수 있도록 허용합니다
+      allow_user_signin: 사용자가 가입할 수 있도록 허용합니다
     catalogs_product:
       catalog: 카탈로그
       product: 제품
@@ -1280,7 +1280,7 @@ ko:
         font_href: 오타 링크
       global_config:
         global_config: 글로벌 구성
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
         bic: BIC
         search: 검색
@@ -1404,8 +1404,8 @@ ko:
         products: 제품
         is_default: 기본
         catalogs_products: 제품
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: 사용자가 가입할 수 있도록 허용합니다
+        allow_user_signin: 사용자가 가입할 수 있도록 허용합니다
       catalogs_product:
         catalog: 카탈로그
         product: 제품
@@ -2003,7 +2003,7 @@ ko:
         font_href: 오타 링크
       global_config:
         global_config: 글로벌 구성
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
         bic: BIC
         search: 검색
@@ -2127,8 +2127,8 @@ ko:
         products: 제품
         is_default: 기본
         catalogs_products: 제품
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: 사용자가 가입할 수 있도록 허용합니다
+        allow_user_signin: 사용자가 가입할 수 있도록 허용합니다
       catalogs_product:
         catalog: 카탈로그
         product: 제품
@@ -2886,7 +2886,7 @@ ko:
         font_href: 오타 링크
       global_config:
         global_config: 전역 구성
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
         bic: BIC
         search: 검색
@@ -3010,8 +3010,8 @@ ko:
         products: 제품
         is_default: 기본
         catalogs_products: 제품
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: 사용자가 가입할 수 있도록 허용합니다
+        allow_user_signin: 사용자가 가입할 수 있도록 허용합니다
       catalogs_product:
         catalog: 카탈로그
         product: 제품

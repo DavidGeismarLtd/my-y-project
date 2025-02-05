@@ -68,7 +68,7 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
-  
+
   post 'swap-registration/:registration_id', to: 'registrations#swap', as: :swap_registration
   post 'registrations/:registration_id/statistics', to: 'registrations#statistics', as: :registration_statistics
   post '/reset-cart', to: 'carts#reset', as: :reset_cart
@@ -94,7 +94,7 @@ Rails.application.routes.draw do
   # generate accept_quote route with quote_id as a post
   patch '/accept-quote/:id', to: 'quotes#accept_quote', as: :accept_quote
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
-  
+
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
     namespace :stripe do
       get '/embedded-stripe-checkout', to: 'checkouts#embedded_checkout', as: :embedded_checkout
@@ -165,7 +165,7 @@ Rails.application.routes.draw do
       resources :products, only: :index
     end
     get 'products/search', to: "products#search", as: :search_products
-    
+
     resources :invoices, only: [:index, :show, :create, :new]
     root to: 'catalogs#default', constraints: Constraint::LegacySiteConstraint.new
     get '/profile', to: 'users#show', as: :profile

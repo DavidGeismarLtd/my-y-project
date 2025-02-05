@@ -290,10 +290,10 @@ pt:
         unauthenticated: É necessário efetuar login ou criar uma conta para continuar.
         unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
         locked: Você se inscreveu com sucesso. No entanto, não foi possível efetuar o login porque sua conta está bloqueada.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: '%{authentication_keys} ou palavra-passe inválidos.'
+        invalid_token: Token de autenticação incorreto.
+        timeout: A sua sessão expirou. Efetue novamente o login para continuar.
+        inactive: Inscreveu-se com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta ainda não foi ativada.
       user:
         already_authenticated_as_admin: Já efetuou o início de sessão como administrador, termine a sessão primeiro
         already_authenticated: Já está registado.
@@ -557,7 +557,7 @@ pt:
       font_href: Ligação tipográfica
     global_config:
       global_config: Configuração global
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: URL base do Rise Up
       iban: IBAN
       bic: BIC
       search: Pesquisar
@@ -681,8 +681,8 @@ pt:
       products: Produtos
       is_default: Padrão
       catalogs_products: Produtos
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Permitir que o utilizador se registe
+      allow_user_signin: Permitir que o utilizador se registe
     catalogs_product:
       catalog: Catálogo
       product: Produto
@@ -1280,7 +1280,7 @@ pt:
         font_href: Ligação da tipografia
       global_config:
         global_config: Configuração Global
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base do Rise Up
         iban: IBAN
         bic: BIC
         search: Pesquisar
@@ -1404,8 +1404,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Permitir que o utilizador se registe
+        allow_user_signin: Permitir que o utilizador se registe
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -2003,7 +2003,7 @@ pt:
         font_href: Ligação da tipografia
       global_config:
         global_config: Configuração Global
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base do Rise Up
         iban: IBAN
         bic: BIC
         search: Pesquisar
@@ -2127,8 +2127,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Permitir que o utilizador se registe
+        allow_user_signin: Permitir que o utilizador se registe
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -2942,7 +2942,7 @@ pt:
         font_href: Ligação tipográfica
       global_config:
         global_config: Configuração global
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base do Rise Up
         iban: IBAN
         bic: BIC
         search: Pesquisar
@@ -3066,8 +3066,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Permitir que o utilizador se registe
+        allow_user_signin: Permitir que o utilizador se registe
       catalogs_product:
         catalog: Catálogo
         product: Produto

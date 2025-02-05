@@ -290,10 +290,10 @@ cs:
         unauthenticated: Pro pokračování se musíte přihlásit nebo zaregistrovat.
         unconfirmed: Před pokračováním musíte potvrdit svou e-mailovou adresu.
         locked: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet je zablokovaný.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Neplatný %{authentication_keys} nebo heslo.
+        invalid_token: Neplatný ověřovací token.
+        timeout: Platnost vaší relace vypršela. Pokračujte prosím opětovným přihlášením.
+        inactive: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet ještě není aktivován.
       user:
         already_authenticated_as_admin: Už jste přihlášen(a) jako správce, odhlašte se prosím.
         already_authenticated: Již jste přihlášen(a).
@@ -557,7 +557,7 @@ cs:
       font_href: Typo odkaz
     global_config:
       global_config: Globální konfigurace
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: Základní adresa URL Rise Up
       iban: IBAN
       bic: BIC
       search: Hledat
@@ -681,8 +681,8 @@ cs:
       products: Produkty
       is_default: Výchozí
       catalogs_products: Produkty
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Povolit uživateli se zaregistrovat
+      allow_user_signin: Povolit uživateli se zaregistrovat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1280,7 +1280,7 @@ cs:
         font_href: Typo odkaz
       global_config:
         global_config: Globální konfigurace
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
         search: Hledat
@@ -1404,8 +1404,8 @@ cs:
         products: Produkty
         is_default: Výchozí
         catalogs_products: Produkty
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Povolit uživateli se zaregistrovat
+        allow_user_signin: Povolit uživateli se zaregistrovat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2003,7 +2003,7 @@ cs:
         font_href: Typo odkaz
       global_config:
         global_config: Globální konfigurace
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
         search: Hledat
@@ -2127,8 +2127,8 @@ cs:
         products: Produkty
         is_default: Výchozí
         catalogs_products: Produkty
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Povolit uživateli registraci
+        allow_user_signin: Povolit uživateli registraci
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3054,7 +3054,7 @@ cs:
         font_href: Typografický odkaz
       global_config:
         global_config: Globální konfigurace
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
         search: Hledat
@@ -3178,8 +3178,8 @@ cs:
         products: Produkty
         is_default: Výchozí
         catalogs_products: Produkty
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Povolit uživateli registraci
+        allow_user_signin: Povolit uživateli registraci
       catalogs_product:
         catalog: Katalog
         product: Produkt

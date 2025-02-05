@@ -287,13 +287,13 @@ pt:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Você precisa entrar ou se inscrever antes de continuar.
+        unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer login porque sua conta está bloqueada.
+        invalid: '%{authentication_keys} ou senha inválidos.'
+        invalid_token: Token de autenticação incorreto.
+        timeout: Sua sessão expirou. Efetue login novamente para continuar.
+        inactive: Você se inscreveu com sucesso. No entanto, não foi possível iniciar a sessão porque sua conta ainda não foi ativada.
       user:
         already_authenticated_as_admin: You're already logged in as an admin, please logout
         already_authenticated: You are already signed in.
@@ -557,7 +557,7 @@ pt:
       font_href: Ligação tipográfica
     global_config:
       global_config: Configuração global
-      rise_up_base_url: Rise Up base url
+      rise_up_base_url: URL base do Rise Up
       iban: IBAN
       bic: BIC
       search: Pesquisar
@@ -681,8 +681,8 @@ pt:
       products: Produtos
       is_default: Padrão
       catalogs_products: Produtos
-      allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signup: Permitir inscrição de usuário
+      allow_user_signin: Permitir inscrição de usuário
     catalogs_product:
       catalog: Catálogo
       product: Produto
@@ -1280,7 +1280,7 @@ pt:
         font_href: Link da tipografia
       global_config:
         global_config: Configuração Global
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base do Rise Up
         iban: IBAN
         bic: BIC
         search: Pesquisar
@@ -1404,8 +1404,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Permitir que o usuário se inscreva
+        allow_user_signin: Permitir que o usuário se inscreva
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -2003,7 +2003,7 @@ pt:
         font_href: Link da tipografia
       global_config:
         global_config: Configuração Global
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base do Rise Up
         iban: IBAN
         bic: BIC
         search: Pesquisar
@@ -2127,8 +2127,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Permitir que o usuário se inscreva
+        allow_user_signin: Permitir que o usuário se inscreva
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -2942,7 +2942,7 @@ pt:
         font_href: Ligação tipográfica
       global_config:
         global_config: Configuração global
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base do Rise Up
         iban: IBAN
         bic: BIC
         search: Pesquisar
@@ -3066,8 +3066,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
-        allow_user_signup: Allow user sign-up
-        allow_user_signin: Allow user sign-up
+        allow_user_signup: Permitir que o usuário se inscreva
+        allow_user_signin: Permitir que o usuário se inscreva
       catalogs_product:
         catalog: Catálogo
         product: Produto
