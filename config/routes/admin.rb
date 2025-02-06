@@ -4,7 +4,6 @@ namespace :admin do
     resources :courses
     # resources :paths_steps
   end
-  resources :dashboards, only: [:index]
   resources :syncs, only: [:index]
   resources :stats, only: [:index]
   # design and configs
