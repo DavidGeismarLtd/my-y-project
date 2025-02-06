@@ -1,3 +1,3 @@
 # frozen_string_literal: true
-class DashboardPolicy < ApplicationPolicy
+class DashboardPolicy < AdministrationPolicy
 end
