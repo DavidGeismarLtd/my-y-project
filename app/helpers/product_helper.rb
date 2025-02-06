@@ -9,6 +9,10 @@ module ProductHelper
     return price_format_for_subscription(product, humanized_price(price_cents)) if product.subscription_pricing?
   end
 
+  def currency_symbol(currency)
+    Money::Currency.new(currency.code).symbol
+  end
+
   def humanized_price(price_cents)
     Money.from_cents(price_cents, current_currency.code).format
   end

@@ -5,11 +5,15 @@
     data-ranking-stars-ranking-percentage='<%= @percentage %>'
   >
     <% @stars_count.times do %>
-      <i   class="fa fa-star relative text-xl text-white">
-        <i style="--tw-text-opacity: 1; color: rgba(255, 208, 41, var(--tw-text-opacity));" class="fa fa-star absolute text-xl overflow-hidden top-0 left-0 hidden"
-          data-ranking-stars-target='star'
-        ></i>
-      </i>
+    <div class="relative">
+      <i class="fa fa-star text-xl text-white"></i>
+      <div class="absolute top-0 left-0">
+        <div data-ranking-stars-target='star' class="overflow-hidden">
+          <i class="fa fa-star text-xl"
+          ></i>
+        </div>
+      </div>
+    </div>
     <% end %>
   </div>
 <% end %>

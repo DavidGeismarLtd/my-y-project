@@ -77,6 +77,16 @@ html {
     }
 }
 
+[data-controller='ranking-stars'] {
+    [data-ranking-stars-target='star'] {
+        svg {
+            path {
+                fill: var(--rating-star-color);
+            }
+        }
+    }
+}
+
 .btn {
     border-radius: 3rem;
     font-size: 0.875rem;
@@ -402,13 +412,13 @@ div:has(> input[type="checkbox"]) {
 /* floating menu */
 [data-controller="floating-menu"] {
     .toogle-icon {
-        i {
+        i, svg {
             transition: 0.25s ease;
         }
     }
     &.open {
         .toogle-icon {
-            i {
+            i, svg {
                 transform: rotate(180deg);
             }
         }
@@ -424,14 +434,24 @@ div:has(> input[type="checkbox"]) {
     transform: translateY(0px);
     transition: 0.25s ease;
     overflow: hidden;
-
+    .title {
+        padding: 2px 4px;
+        display: flex;
+    }
     ul {
         li {
             list-style: none;
             margin: 0;
-            padding: 0.5rem 0.625rem;
+            padding: 4px 4px;
+            padding-bottom: 2px;
             border-radius: 0;
             overflow: hidden;
+            &:first-child {
+                padding-top: 4px;
+            }
+            &:last-child {
+                padding-bottom: 4px;
+            }
             a, i, span, svg, svg path {
                 transition: 0.25s ease;
             }
@@ -442,6 +462,22 @@ div:has(> input[type="checkbox"]) {
                 display: flex;
                 align-items: center;
                 border-radius: var(--border-radius);
+                &::after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    top: 50%;
+                    right: 12px;
+                    transform: translateY(-50%);
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 4px;
+                    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="white" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>') no-repeat center / 70%;
+                    background-color: transparent;
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: 0.25s ease;
+                }
                 &:hover {
                     border-radius: var(--border-radius);
                     background: var(--btn-primary-background-color-lighten);
@@ -460,8 +496,38 @@ div:has(> input[type="checkbox"]) {
                         color: var(--btn-primary-text-color);
                     }
                 }
+                &.selected {
+                    background: var(--btn-primary-background-color);
+                    pointer-events: none;
+                    position: relative;
+                    &:hover {
+                        cursor: default;
+                    }
+                    i {
+                        color: var(--btn-primary-text-color);
+                    }
+                    svg {
+                        path {
+                            fill: var(--btn-primary-text-color);
+                        }
+                    }
+                    span {
+                        color: var(--btn-primary-text-color);
+                    }
+                    &::after {
+                        background-color: var(--btn-primary-text-color);
+                        opacity: 1;
+                    }
+                }
+                span {
+                    display: flex;
+                }
+            }
+            &:has(+ .separator) {
+                padding-bottom: 4px;
             }
             &.separator {
+                padding-top: 4px;
                 border-top: 1px solid var(--border-color);
             }
         }

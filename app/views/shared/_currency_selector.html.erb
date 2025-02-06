@@ -1,9 +1,8 @@
-<div data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="currency-selector" data-action="click->floating-menu#toggle" class="relative cursor-pointer p-1 flex items-center gap-2">
-  <div class="currency-switch shrink-0 grow-0">
-    <span class="flag-icon flag-icon-<%= current_currency.country_code.downcase %>"></span>
-    <span class="ml-1"><%= current_currency.code %></span>
+<div data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="currency-selector" data-action="click->floating-menu#toggle" class="relative p-1 flex items-center gap-2">
+  <div class="cursor-pointer currency-switch shrink-0 grow-0">
+    <span class="ml-2"><%= currency_symbol(current_currency) %></span>
   </div>
-  <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
+  <div class="cursor-pointer toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
     <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
   </div>
     <%= render(
@@ -12,7 +11,8 @@
       partial_id: "lang-switch-items",
       items: currency_selector_items,
       menu_name: "currency-selector",
-      classes: "absolute right-0 top-9 z-[100]",
-      icon_tag: "span"
+      classes: "absolute right-0 top-12 z-[100] min-w-[180px]",
+      icon_tag: "span",
+      menu_title: t('common.shop.currency')
     }) %>
 </div>

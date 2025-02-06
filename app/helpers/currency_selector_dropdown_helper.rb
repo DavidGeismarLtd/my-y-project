@@ -1,8 +1,8 @@
 module CurrencySelectorDropdownHelper
-    def currency_selector_items
+    def currency_selector_items()
       items = []
-      current_tenant.currencies.reject { |currency| currency.code == current_currency.code }.each do |currency|
-        items << { name: currency.code, path: main_app.switch_currency_path(currency: currency.code, current_path: request.path), icon: "flag-icon flag-icon-#{currency.country_code.downcase}" }
+      current_tenant.currencies.each do |currency|
+        items << { name: "<span class='font-semibold mr-2'>#{currency_symbol(currency)}</span> #{currency.code}", path: main_app.switch_currency_path(currency: currency.code, current_path: request.path), selected: current_currency.code == currency.code }
       end
       items
     end

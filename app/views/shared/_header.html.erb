@@ -16,11 +16,6 @@
       <%= link_to I18n.t('menu.authors'), authors_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.activate_authors_module %>
       <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.enable_contact_page %>
     </div>
-    <% if current_tenant.global_config.enable_search %>
-      <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
-        <%= render 'shared/search_bar_mobile' %>
-      </div>
-    <% end %>
     <div class="lg:hidden flex items-center">
       <div class='mr-6'>
         <%= link_to cart_path do %>
@@ -35,7 +30,7 @@
       </div>
     </div>
     <!-- only desktop -->
-    <div class="hidden lg:flex items-center">
+    <div class="flex items-center">
       <% if current_user&.organization_manager? %>
         <%= link_to(
               I18n.t('menu.organization_space'),
@@ -57,22 +52,35 @@
             ) %>
           <% end %>
       <% end %>
-      <div id="header-navigation" class="flex justify-around items-center flex-grow">
+      <div id="header-navigation" class="flex justify-around items-center">
         <% if current_tenant.global_config.enable_search %>
-          <div class='hidden xl:flex items-center flex-grow duration-150 ease-in-out mr-[2.5rem]' id="search-products-desktop">
-            <%= render 'shared/search_bar' %>
+          <div data-controller='reveal'  data-reveal-hidden-class='hidden' class='flex items-center flex-grow duration-150 ease-in-out mr-6' id="search-products-desktop">
+            <%= render 'shared/search_bar_mobile' %>
           </div>
         <% end %>
-        <%= render "shared/currency_selector" if current_tenant.multicurrency? %>
-        <% if current_tenant.multilingual? %>
-            <%= render 'shared/lang_switch' %>
+        <% if current_tenant.multicurrency? %>
+          <div class="rounded-tl-md rounded-bl-md border border-riseup-inputs-border-default flex self-stretch">
+            <%= render "shared/currency_selector" %>
+          </div>
         <% end %>
+        <% if current_tenant.multilingual? %>
+          <div class="rounded-tr-md rounded-br-md border border border-l-0 border-riseup-inputs-border-default flex self-stretch">
+              <%= render 'shared/lang_switch' %>
+          </div>
+        <% end %>
+        <% if current_tenant.should_display_cart? %>
+          <%= link_to cart_path, class: 'cart btn btn-secondary btn-icon ml-4' do %>
+              <%= count_cart_items_tag %>
+              <i class="fas fa-shopping-cart "></i>
+          <% end %>
+        <% end %>
+        <div class="w-[1px] bg-riseup-inputs-border-default ml-4 self-stretch"></div>
         <% if current_user.present? %>
           <div class="ml-4 relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
-            <div class="user-initials-icon shrink-0 grow-0 font-bold w-10 h-10 rounded-full bg-primary text-white text-sm flex items-center justify-center">
+            <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
               <%= current_user.initials %>
             </div>
-            <div class="user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex direction-column">
+            <div class="hidden user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex direction-column">
               <span class="user-name text-sm text-ellipsis overflow-hidden font-semibold" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
             </div>
             <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
@@ -99,12 +107,6 @@
               sign_up_path,
               class: 'btn btn-primary ml-4'
             ) if @catalog.signup_enabled?%>
-        <% end %>
-        <% if current_tenant.should_display_cart? %>
-          <%= link_to cart_path, class: 'cart btn btn-secondary btn-icon ml-4' do %>
-              <%= count_cart_items_tag %>
-              <i class="fas fa-shopping-cart "></i>
-          <% end %>
         <% end %>
       </div>
     </div>

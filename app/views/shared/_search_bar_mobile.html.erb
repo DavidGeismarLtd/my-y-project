@@ -1,7 +1,7 @@
   <div data-controller='mobile-search-bar'>
-    <div data-action="click->mobile-search-bar#show" class='cursor-pointer'>
-      <%= svg_icon name: 'magnifying_glass', classes: 'h-6 w-6' %>
-    </div>
+      <div data-action="click->mobile-search-bar#show" class="btn btn-primary btn-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
     <div 
       data-target='mobile-search-bar.container'
       data-transition-enter="transition-opacity ease-linear duration-100"
@@ -13,16 +13,13 @@
       class="opacity-0 fixed overflow-hidden hidden inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24">
       <div 
         data-target='mobile-search-bar.backdrop' 
-        class="fixed inset-0 filter blur-lg bg-slate-900/25 backdrop-blur transition-opacity opacity-100"
-        style='background-color:  rgba(15, 23, 42, 0.25);  backdrop-filter: blur(8px) brightness(1.22) contrast(138%) grayscale(12%) hue-rotate(18deg);'>
+        class="fixed inset-0 filter bg-slate-900/25 transition-opacity opacity-100"
+        style='background-color:  rgba(0, 0, 0, 0.4)'>
       </div>
-      <div class="relative w-full max-w-lg transform px-4 transition-all opacity-100 scale-100">
-        <div class="overflow-hidden rounded-lg bg-white shadow-md">
+      <div class="relative w-full transform px-4 transition-all opacity-100 scale-100">
+        <div class="overflow-hidden p-4">
           <div class="relative">
-              <%= form_with url: main_app.catalog_search_products_path(params[:catalog_id] || current_tenant.default_catalog), method: :get do |f|%>
-                <%= f.text_field :query, data: { target: 'mobile-search-bar.input' }, class: "block w-full appearance-none bg-transparent py-4 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6", placeholder: I18n.t('views.products.search_bar.placeholder'), value: params[:query], style: "border: 2px;" %>
-                <%= svg_icon name: 'magnifying_glass', classes: "pointer-events-none absolute top-4 right-4 h-6 w-6 fill-slate-400" %>
-              <% end %>
+            <%= render 'shared/search_bar' %>
           </div>
         </div>
       </div>
