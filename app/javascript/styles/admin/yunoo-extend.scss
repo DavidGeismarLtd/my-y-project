@@ -11,9 +11,9 @@
     --text-default: #32325d;
     --text-grey: #8898AA;
     --text-light-grey: #b2bbcb;
-    --primary-color: #F26A5B;
-    --primary-active-color: #CA4233;
-    --primary-hover-color: rgba(242, 106, 91, 0.5);
+    --primary-color: #363A71;
+    --primary-active-color: #202344;
+    --primary-hover-color: #2B2E5A;
     --danger-color: #DC3545;
     --user-initials-bg-color: #5C7454;
     --floating-menu-shadow: 0px 1px 7.4px 0px rgba(75, 75, 123, 0.1);
@@ -330,20 +330,21 @@ body,
         border-right: 1px solid var(--border-color);
 
         .navigation__header {
-            padding-top: 1.5rem;
-            padding-bottom: 1.2rem;
-            padding-left: 1rem;
-            padding-right: 1rem;
             border-bottom: 1px solid var(--border-color);
 
             .logo {
-                max-width: 208px;
+                padding-top: 1.5rem;
+                padding-bottom: 1rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+                width: 100%;
+
+                img {
+                    max-width: 240px;
+                }
             }
 
             .navigation__header-back-button {
-                margin-top: 1.5rem;
-                margin-left: 4px;
-
                 .navigation__header-back-button__link {
                     display: flex;
                     align-items: center;
@@ -352,6 +353,12 @@ body,
                         color: var(--text-grey);
                         font-size: 12px;
                         margin-left: 10px;
+                    }
+                }
+
+                &:hover {
+                    .navigation__header-back-button__icon {
+                        color: white;
                     }
                 }
             }
