@@ -1,5 +1,5 @@
 module Admin
-  class DashboardController < Admin::ApplicationController
+  class DashboardsController < Admin::ApplicationController
     def index
       @dashboard = {
         customer_count: Customer.count,

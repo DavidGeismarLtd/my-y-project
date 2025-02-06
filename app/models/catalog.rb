@@ -13,6 +13,7 @@
 #  description                  :text
 #  is_default                   :boolean          default(FALSE), not null
 #  name                         :string
+#  public                       :boolean          default(TRUE)
 #  slug                         :string
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null

@@ -2,5 +2,5 @@
 require 'administrate/custom_dashboard'
 
 class DashboardDashboard < Administrate::CustomDashboard
-  resource 'Dashboard' # used by administrate in the views
+  resource 'Dashboards' # used by administrate in the views
 end
