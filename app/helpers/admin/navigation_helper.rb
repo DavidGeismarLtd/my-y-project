@@ -139,7 +139,7 @@ module Admin
       [
         {
           section: nil,
-          items: ['dashboards', 'stats']
+          items: ['stats']
         },
         {
           section: t('common.product.marketplace'),
