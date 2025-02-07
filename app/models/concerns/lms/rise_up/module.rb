@@ -17,7 +17,8 @@ module Lms
             lms_id: lms_module.id,
             lms_name: lms_module.title,
             rise_up_training_id: training.id,
-            account_id: account.id
+            account_id: account.id,
+            position: lms_module.position
           }
           existing_module = find_by(lms_id: lms_module.id.to_s, account_id: account.id)
           if existing_module
