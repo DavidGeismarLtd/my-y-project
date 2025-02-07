@@ -22,7 +22,7 @@ module Lms
           }
           existing_module = find_by(lms_id: lms_module.id.to_s, account_id: account.id)
           if existing_module
-            existing_module.update!(base_attributes)
+            existing_module.update!(base_attributes.merge(rise_up_translatable_attributes(lms_module, account)))
           else
             create(base_attributes.merge(rise_up_translatable_attributes(lms_module, account)))
           end
