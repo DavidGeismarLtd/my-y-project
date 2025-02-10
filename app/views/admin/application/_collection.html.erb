@@ -42,45 +42,46 @@
         </td>
       </tr>
     </tbody>
-  <% end %>
-  <tbody class="divide-y">
-    <% resources.each_with_index do |resource, index| %>
-      <tr class="<%= accessible_action?(resource, :show) ? 'cursor-pointer' : '' %>"
-          <% if accessible_action?(resource, :show) %>
-            tabindex="0" role="link" data-url="<%= polymorphic_path([namespace, resource]) %>"
-          <% end %>>
-        <% collection_presenter.attributes_for(resource).each do |attribute| %>
-          <% if should_display_attribute?(attribute, resource) %>
-            <td class="px-4 py-4 align-middle border-none">
-              <div class="min-w-4 flex items-center">
-                <div class="flex flex-col overflow-hidden flex-grow  font-normal text-sm">
-                  <div class="whitespace-nowrap overflow-hidden text-ellipsis text-left text-riseup-contrast-grayLight font-extralight">
-                    <% if accessible_action?(resource, :show) -%>
-                      <a href="<%= polymorphic_path([namespace, resource]) -%>"
-                        tabindex="-1">
+  <% else %>
+    <tbody class="divide-y">
+      <% resources.each_with_index do |resource, index| %>
+        <tr class="<%= accessible_action?(resource, :show) ? 'cursor-pointer' : '' %>"
+            <% if accessible_action?(resource, :show) %>
+              tabindex="0" role="link" data-url="<%= polymorphic_path([namespace, resource]) %>"
+            <% end %>>
+          <% collection_presenter.attributes_for(resource).each do |attribute| %>
+            <% if should_display_attribute?(attribute, resource) %>
+              <td class="px-4 py-4 align-middle border-none">
+                <div class="min-w-4 flex items-center">
+                  <div class="flex flex-col overflow-hidden flex-grow  font-normal text-sm">
+                    <div class="whitespace-nowrap overflow-hidden text-ellipsis text-left text-riseup-contrast-grayLight font-extralight">
+                      <% if accessible_action?(resource, :show) -%>
+                        <a href="<%= polymorphic_path([namespace, resource]) -%>"
+                          tabindex="-1">
+                          <%= render_field attribute %>
+                        </a>
+                      <% else %>
                         <%= render_field attribute %>
-                      </a>
-                    <% else %>
-                      <%= render_field attribute %>
-                    <% end -%>
+                      <% end -%>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </td>
+              </td>
+            <% end %>
           <% end %>
-        <% end %>
 
-        <%= render(
-          "collection_item_actions",
-          collection_presenter: collection_presenter,
-          collection_field_name: collection_field_name,
-          page: page,
-          namespace: namespace,
-          resource: resource,
-          table_title: "page-title"
-        ) %>
-      </tr>
-    <% end %>
-  </tbody>
+          <%= render(
+            "collection_item_actions",
+            collection_presenter: collection_presenter,
+            collection_field_name: collection_field_name,
+            page: page,
+            namespace: namespace,
+            resource: resource,
+            table_title: "page-title"
+          ) %>
+        </tr>
+      <% end %>
+    </tbody>
+  <% end %>
 </table>
 
