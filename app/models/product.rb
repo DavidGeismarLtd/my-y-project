@@ -101,6 +101,10 @@ class Product < ApplicationRecord
     :publication_status
   )
 
+
+  after_create :add_to_default_catalog_if_single_mode
+
+
   monetize :default_price_with_tax_cents, allow_nil: true
   monetize :default_price_without_tax_cents, allow_nil: true
   validates :price_recurring_interval, presence: true, if: :subscription_pricing?
@@ -511,6 +515,14 @@ class Product < ApplicationRecord
   end
 
   private
+
+
+  def add_to_default_catalog_if_single_mode
+    if account.catalog_mode_single?
+      default_catalog = account.default_catalog
+      catalogs << default_catalog if default_catalog.present?
+    end
+  end
 
   def no_invoice_request_and_subscription_pricing
     return unless invoice_request && subscription_pricing?
