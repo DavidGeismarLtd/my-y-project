@@ -4,8 +4,8 @@ module CartHelper
     count_items = session["cart_#{current_tenant.id}"].count
     return unless count_items > 0
 
-    content_tag :div, id: 'cart-items-count', class: 'absolute bg-red rounded-full',
-                      style: 'background: red; top: -12px; right: -6px; width: 20px; text-align: center' do
+    content_tag :div, id: 'cart-items-count', class: 'absolute bg-primary btn-text-primary rounded-full outline outline-solid outline-white',
+                      style: 'top: -4px; right: -4px; width: 20px; text-align: center' do
       count_items.to_s
     end
   end

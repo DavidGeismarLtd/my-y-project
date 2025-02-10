@@ -81,7 +81,7 @@ RSpec.describe 'products/_product_ctas.html.erb', type: :view do
         end
 
         it 'renders the access cart CTA' do
-          expect(rendered).to have_css('.btn-tertiary', text: I18n.t('ctas.cart.access'))
+          expect(rendered).to have_css('.btn-primary', text: I18n.t('ctas.cart.access'))
         end
       end
 

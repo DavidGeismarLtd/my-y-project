@@ -106,9 +106,18 @@
   border-color: var(--btn-primary-background-color);
 }
 
+.bg-primary {
+  background: var(--btn-primary-background-color);
+}
+
 .bg-primary-as-text {
   color: var(--btn-primary-background-color);
 }
+
+.btn-text-primary {
+  color: var(--btn-primary-text-color);
+}
+
 
 .ring-bg-primary {
   --tw-ring-opacity: 1;

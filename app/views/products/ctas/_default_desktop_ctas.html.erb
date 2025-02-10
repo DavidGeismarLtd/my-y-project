@@ -2,7 +2,7 @@
 <div>
   <div class="mb-2">
     <% if cart_has_product %>
-      <%= component(:button_tertiary, t('ctas.cart.access'), cart_path) %>
+      <%= component(:button_primary, t('ctas.cart.access'), cart_path) %>
     <% else %>
       <%= link_to(
         add_to_cart_path(

@@ -289,6 +289,16 @@ input, textarea, .selectize-control .selectize-input {
                 }
             }
         }
+        &.ghost {
+            border-color: transparent!important;
+            background: transparent;
+            &:focus, &.focus {
+                background: transparent;
+                border-color: transparent!important;
+                outline: none!important;
+                box-shadow: none!important;
+            }
+        }
     }
 
     &[type="color"] {
@@ -322,6 +332,35 @@ input, textarea, .selectize-control .selectize-input {
                 color: var(--text-light-grey);
                 text-transform: uppercase;
                 margin-bottom: 0rem;
+            }
+        }
+    }
+}
+
+.input {
+    position: relative;
+    &.icon-left {
+        > input {
+            padding-left: 38px;
+        }
+        i, svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--border-color-light-grey);
+            border-radius: 50%;
+            transition: 0.25s ease;
+            opacity: 0.5;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            &:is(svg) {
+                path {
+                    fill: var(--border-color-light-grey);
+                }
             }
         }
     }
