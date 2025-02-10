@@ -34,6 +34,8 @@ It displays a header, and renders the `_form` partial to do the heavy lifting.
   <% end %>
 </header>
 
+<%= render "flashes" -%>
+
 <section class="main-content__body">
   <%= render "form", page: page %>
 </section>

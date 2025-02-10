@@ -20,6 +20,84 @@
     --focus-border-color: #b1d5ff;
     --focus-border-color-dark: #0078FF;
     --box-shadow-focus: 0 0 0 2.5px var(--focus-border-color) !important;
+    --notice-border-color: #1796c1;
+    --notice-bg-color: #f8fcfd;
+    --notice-text-color: #0e5a74;
+    --notice-icon-color: #1796c1;
+    --alert-border-color: #dc3545;
+    --alert-bg-color: #fef9f9;
+    --alert-text-color: #842029;
+    --alert-icon-color: #dc3545;
+    --success-border-color: #00c851;
+    --success-bg-color: #f7fdfa;
+    --success-text-color: #007831;
+    --success-icon-color: #00c851;
+    --warning-border-color: #f4b900;
+    --warning-bg-color: #fffdf7;
+    --warning-text-color: #926f00;
+    --warning-icon-color: #f4b900;
+}
+
+.flash {
+    display: flex!important;
+    align-items: center!important;
+    padding: 1rem;
+    border-radius: .25rem;
+    box-shadow: 0 1px 7.4px #4b4b7b1f;
+    i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        margin-right: 0.5rem;
+    }
+    &:is(li) {
+        margin-left: 0;
+        margin-bottom: 1rem;
+        &:first-child {
+            margin-top: 1rem;
+        }
+    }
+    &.flash-notice {
+        border: 1px solid var(--notice-border-color);
+        background-color: var(--notice-bg-color);
+        .flash-message {
+            color: var(--notice-text-color);
+        }
+        i {
+            color: var(--notice-icon-color);
+        }
+    }
+    &.flash-error {
+        border: 1px solid var(--alert-border-color);
+        background-color: var(--alert-bg-color);
+        .flash-message {
+            color: var(--alert-text-color);
+        }
+        i {
+            color: var(--alert-icon-color);
+        }
+    }
+    &.flash-success {
+        border: 1px solid var(--success-border-color);
+        background-color: var(--success-bg-color);
+        .flash-message {
+            color: var(--success-text-color);
+        }
+        i {
+            color: var(--success-icon-color);
+        }
+    }
+    &.flash-alert {
+        border: 1px solid var(--warning-border-color);
+        background-color: var(--warning-bg-color);
+        .flash-message {
+            color: var(--warning-text-color);
+        }
+        i {
+            color: var(--warning-icon-color);
+        }
+    }
 }
 
 .border-riseup-gray-medium {
@@ -1077,6 +1155,21 @@ body,
                         color: #fff;
                     }
                 }
+                &:has(input[type="checkbox"]) {
+                    .error-message {
+                        display: none;
+                    }
+                }
+            }
+        }
+        .error-messages {
+            color: var(--alert-text-color);
+            font-weight: bold;
+            font-size: 12px;
+        }
+        &:has(input[type="checkbox"]) {
+            .error-messages {
+                margin-left: 0.5rem;
             }
         }
     }
