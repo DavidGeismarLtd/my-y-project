@@ -1,7 +1,7 @@
 class ChangeDefaultForAccessControlPolicy20250131143311 < ActiveRecord::Migration[7.0]
   def change
             default_acl = YAML.load_file('config/acl_template.yml').with_indifferent_access
-            model = 'rise_up_custom_header'.to_sym
+            model = 'rise_up/custom_header'.to_sym
 
             change_column_default :users, :access_control_list, default_acl
 

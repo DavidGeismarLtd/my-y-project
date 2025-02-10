@@ -69,6 +69,7 @@ module StripeWebhooks
     def handle_event!
       # necessary cause webhook is posting on main_app which is scoped to tenant
       ActsAsTenant.without_tenant do
+        binding.pry
         case current_event.type
         when SESSION_COMPLETED_EVENT_TYPE
           if payload_object[:metadata][:checkout_type] == 'yunoo_subscription'
@@ -294,6 +295,7 @@ module StripeWebhooks
     end
 
     def handle_checkout_session_completed
+      binding.pry
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
         stripe_event:,

@@ -518,6 +518,8 @@ en:
       organization: Organization
       user: user
       statuses:
+        approved: Approved
+        approved_subject_to_payment: Approved subject to payment
         pending: Pending
         accepted: Accepted
         rejected: Refused
@@ -1402,6 +1404,22 @@ en:
   path:
     programs: courses
   mailers:
+    registration_request_mailer:
+      request_approved_subject_to_payment:
+        title: "Your request was approved subject to payment"
+        greeting: "Hello %{customer_name},"
+        message: "Your request for the training %{product_title} has been approved. You can now proceed to payment to get access to your training"
+        button_text: "Pay now"
+      request_approved:
+        title: "Your request was approved"
+        greeting: "Hello %{customer_name},"
+        message: "Your request for the training %{product_title} has been approved. You can now access your training"
+        button_text: "Access training"
+      request_rejected:
+        title: "Your request was rejected"
+        greeting: "Hello %{customer_name},"
+        message: "Your request for the training %{product_title} has been rejected. If you have any questions, please contact us"
+        button_text: "Contact us"
     account_notifications_mailer:
       new_customer: "New customer registration :"
       new_organization: "New organization registration :"

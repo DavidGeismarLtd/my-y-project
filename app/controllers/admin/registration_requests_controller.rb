@@ -1,5 +1,6 @@
 module Admin
   class RegistrationRequestsController < Admin::ApplicationController
+    include StripeSupport
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
     #
@@ -16,31 +17,66 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
-    # The result of this lookup will be available as `requested_resource`
+    def accept
+      # 1 create payment link for the line_items of the registration_request
+      # 2 send email to the user with the payment link
+      # 3 update the registration_request status to waiting_for_payment
+      # 4 redirect to the registration_request index
+      if params[:registration_request][:send_payment_link] == '1'
+        payment_link = Stripe::PaymentLink.create(
+          payment_link_params,
+          stripe_headers(account: current_tenant)
+        )
+        requested_resource.update!(stripe_payment_link_data: payment_link, status: 'approved_subject_to_payment')
+        RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
+        flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
+      else
+        requested_resource.approve_and_unlock_access!
+        RegistrationRequestMailer.with(registration_request: requested_resource).request_approved.deliver_later
+        flash[:notice] = I18n.t('admin.registration_requests.registration_request_approved')
+      end
+      redirect_to admin_registration_requests_path(requested_resource)
+    end
 
-    # Override this if you have certain roles that require a subset
-    # this will be used to set the records shown on the `index` action.
-    #
-    # def scoped_resource
-    #   if current_user.super_admin?
-    #     resource_class
-    #   else
-    #     resource_class.with_less_stuff
-    #   end
-    # end
+    def reject
+    end
 
-    # Override `resource_params` if you want to transform the submitted
-    # data before it's persisted. For example, the following would turn all
-    # empty values into nil values. It uses other APIs such as `resource_class`
-    # and `dashboard`:
-    #
-    # def resource_params
-    #   params.require(resource_class.model_name.param_key).
-    #     permit(dashboard.permitted_attributes).
-    #     transform_values { |value| value == "" ? nil : value }
-    # end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    private
+
+    def payment_link_params
+      { 
+        line_items: requested_resource.build_stripe_line_items,
+        automatic_tax: {  enabled: current_tenant.global_config.stripe_tax },
+        billing_address_collection: 'auto',
+        restrictions: {
+          # just change this to 1 after
+          completed_sessions: {
+            limit: 10
+        }
+        },
+        allow_promotion_codes: true,
+        after_completion: {
+          type: 'redirect',
+          redirect: {
+            url: thank_you_url
+          }
+        },
+        metadata: base_stripe_metadata
+      }
+    end
+
+    def base_stripe_metadata
+      {
+        user_id: requested_resource.user_id,
+        registration_request_id: requested_resource.id,
+        products: requested_resource.products_metadata.to_json,
+        account_id: current_tenant.id
+      }
+    end
+
+    def build_line_items
+      requested_resource.build_stripe_line_items
+    end
   end
 end

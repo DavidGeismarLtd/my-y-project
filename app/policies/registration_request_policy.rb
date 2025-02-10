@@ -10,4 +10,8 @@ class RegistrationRequestPolicy < AdministrationPolicy
 
     true
   end
+
+  def accept?
+    user&.admin?
+  end
 end

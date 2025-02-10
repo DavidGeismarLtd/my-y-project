@@ -28,6 +28,7 @@ module Admin
     helper 'admin/collection'
     helper 'language'
     helper 'tours'
+    helper 'application'
     helper_method :should_display_attribute?, :should_hide_attribute?, :page_translatable_attributes,
                   :stimulus_controller_name, :is_translatable_attribute?
 
@@ -35,10 +36,10 @@ module Admin
       # def scoped_resource
       if current_user.super_admin?
         ActsAsTenant.without_tenant do
-          resource_class.includes([:account])
+          resource_class.includes([:account]).order(created_at: :desc)
         end
       else
-        resource_class.includes([:account])
+        resource_class.includes([:account]).order(created_at: :desc)
       end
     end
 

@@ -59,7 +59,10 @@ namespace :admin do
     resources :steps, except: [:index, :create, :new, :destroy]
   end
   # resources :payment_links, only: [:index, :create, :new, :destroy, :show]
-  resources :registration_requests, only: [:index, :show]
+  resources :registration_requests, only: [:index, :show, :edit, :update] do
+    patch :accept, on: :member
+    patch :reject, on: :member
+  end
   resources :subscriptions, except: [:new, :create, :edit, :update]
   # resources :billing_details, except: [:create, :new, :destroy]
   resources :invoices, only: [:show, :index]

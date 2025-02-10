@@ -10,7 +10,9 @@ module IndividualLearners
       :payment_transaction,
       :account,
       :subscription,
-      :invoice
+      :invoice,
+      :registration_request,
+      :rationale
     )
 
     def initialize(
@@ -19,7 +21,9 @@ module IndividualLearners
       payment_transaction: nil,
       locale: 'fr',
       subscription: nil,
-      invoice: nil
+      invoice: nil,
+      registration_request: nil,
+      rationale: 'item_purchased'
     )
       self.learner = learner
       self.account = learner.account
@@ -28,6 +32,8 @@ module IndividualLearners
       self.payment_transaction = payment_transaction
       self.subscription = subscription
       self.invoice = invoice
+      self.registration_request = registration_request
+      self.rationale = rationale
       super()
     end
 
@@ -47,7 +53,9 @@ module IndividualLearners
         products_learning_items:,
         payment_transaction:,
         subscription:,
-        invoice:
+        registration_request:,
+        invoice:,
+        rationale:
       )
     end
 

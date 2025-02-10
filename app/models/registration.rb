@@ -20,7 +20,8 @@
 #  organization_id                :bigint
 #  payment_transaction_id         :bigint
 #  product_id                     :bigint
-#  stripe_revocation_event_id     :bigint
+#  registration_request_id        :bigint
+#  stripe_revokation_event_id     :bigint
 #  stripe_subscription_id         :string
 #  subscription_id                :bigint
 #  training_budget_transaction_id :bigint
@@ -36,7 +37,8 @@
 #  index_registrations_on_organization_id                 (organization_id)
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
-#  index_registrations_on_stripe_revocation_event_id      (stripe_revocation_event_id)
+#  index_registrations_on_registration_request_id         (registration_request_id)
+#  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
 #  index_registrations_on_user_and_learning_item          (user_id,learning_item_type,learning_item_id)
@@ -48,7 +50,7 @@
 #  fk_rails_...  (invoice_id => invoices.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #  fk_rails_...  (product_id => products.id)
-#  fk_rails_...  (stripe_revocation_event_id => stripe_events.id)
+#  fk_rails_...  (registration_request_id => registration_requests.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #
@@ -61,6 +63,7 @@ class Registration < ApplicationRecord
   belongs_to :organization, optional: true
   belongs_to :payment_transaction, optional: true
   belongs_to :organization_credit, optional: true
+  belongs_to :registration_request, optional: true
   belongs_to :training_budget_transaction, optional: true
   has_many :stripe_events
   has_many :access_histories, dependent: :destroy

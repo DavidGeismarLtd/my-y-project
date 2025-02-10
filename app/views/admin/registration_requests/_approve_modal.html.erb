@@ -1,0 +1,11 @@
+<%= form_with(local: true, model: registration_request, url: accept_admin_registration_request_path(registration_request)) do |f| %>
+
+  <% if registration_request.purchasable? %>
+    <%= f.label :send_payment_link, "Send payment link" %>
+    <%= f.check_box :send_payment_link %>
+  <% end %>
+
+   <div class="form-actions flex items-end justify-end">
+    <%= f.submit t('admin.form.update') %>
+  </div>
+<% end %>

@@ -31,4 +31,37 @@ class RegistrationRequestMailer < ApplicationMailer
       )
     end
   end
+
+
+  def request_approved_subject_to_payment
+    @registration_request = params[:registration_request]
+    @account = @registration_request.account
+    @user = @registration_request.user
+
+    Mobility.with_locale(@account.default_language_code) do
+      mail(
+        from: @account.account_mailer_from,
+        to: @user.email,
+        subject: I18n.t(
+          'mailers.registration_request.accept_request.subject'
+        )
+      )
+    end
+  end
+
+  def request_approved
+    @registration_request = params[:registration_request]
+    @account = @registration_request.account
+    @user = @registration_request.user
+
+    Mobility.with_locale(@account.default_language_code) do
+      mail(
+        from: @account.account_mailer_from,
+        to: @user.email,
+        subject: I18n.t(
+          'mailers.registration_request.accept_request.subject'
+        )
+      )
+    end
+  end
 end

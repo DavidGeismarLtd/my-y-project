@@ -7,7 +7,7 @@ module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
     class FullyBookedLearningItemError < StandardError; end
     attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account,
-                  :subscription, :rationale, :invoice
+                  :subscription, :rationale, :invoice, :registration_request
 
     def initialize(
       learner:,
@@ -17,6 +17,7 @@ module LearningManagementSystems
       organization_credit: nil,
       subscription: nil,
       rationale: 'item_purchased',
+      registration_request: nil,
       invoice: nil
     )
       self.learner = learner
@@ -26,6 +27,7 @@ module LearningManagementSystems
       self.product = product
       self.learning_item = learning_item
       self.subscription = subscription
+      self.registration_request = registration_request
       self.rationale = rationale
       self.invoice = invoice
       super()
@@ -155,6 +157,7 @@ module LearningManagementSystems
         user: learner,
         learning_item:,
         organization_credit:,
+        registration_request:,
         product:
       }
     end
