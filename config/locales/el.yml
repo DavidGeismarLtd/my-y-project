@@ -295,9 +295,16 @@ el:
         timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
         inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε γιατί ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
       user:
-        already_authenticated_as_admin: Έχετε ήδη συνδεθεί ως διαχειριστής, παρακαλώ αποσυνδεθείτε
+        already_authenticated_as_user: Είστε ήδη συνδεδεμένος ως χρήστης, παρακαλώ αποσυνδεθείτε πρώτα
         already_authenticated: Έχετε ήδη συνδεθεί.
         not_found_in_database: Μη έγκυρος %{authentication_keys} ή κωδικός πρόσβασης.
+        unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
+        unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
+        locked: Έχετε εγγραφεί επιτυχώς. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε διότι ο λογαριασμός σας είναι κλειδωμένος.
+        invalid: Άκυρο %{authentication_keys} ή κωδικός πρόσβασης.
+        invalid_token: Λανθασμένο διακριτικό ταυτοποίησης.
+        timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
+        inactive: Έχετε εγγραφεί επιτυχώς. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε διότι ο λογαριασμός σας δεν έχει ενεργοποιηθεί ακόμη.
     sessions:
       user:
         signed_out: Αποσυνδεθήκατε επιτυχώς.
@@ -555,6 +562,10 @@ el:
       background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
       font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
       font_href: Σύνδεσμος τυπογραφίας
+    account_owner:
+      first_name: Όνομα
+      last_name: Επώνυμο
+      email: Email
     global_config:
       global_config: Διαμόρφωση παγκοσμίως
       rise_up_base_url: Rise Up βάση url
@@ -1278,6 +1289,10 @@ el:
         background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
         font_css_rule: Κανόνας CSS (font-family)
         font_href: Σύνδεσμος ορθογραφικού λάθους
+      account_owner:
+        first_name: Όνομα
+        last_name: Επώνυμο
+        email: Email
       global_config:
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url
@@ -2001,6 +2016,10 @@ el:
         background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στη σελίδα εκπαίδευσης)
         font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
+      account_owner:
+        first_name: Όνομα
+        last_name: Επώνυμο
+        email: Email
       global_config:
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url
@@ -2940,6 +2959,10 @@ el:
         background_gradient_end: Τελικό χρώμα διαβάθμισης (αρχική σελίδα, στόχοι στην σελίδα κατάρτισης)
         font_css_rule: Κανόνας css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
+      account_owner:
+        first_name: Όνομα
+        last_name: Επώνυμο
+        email: Email
       global_config:
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url

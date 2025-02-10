@@ -295,9 +295,16 @@ tr:
         timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
         inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için oturum açamazsınız.
       user:
-        already_authenticated_as_admin: Zaten yönetici olarak giriş yaptınız, lütfen çıkış yapın
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Zaten giriş yaptınız.
         not_found_in_database: Geçersiz %{authentication_keys} veya şifre.
+        unauthenticated: Devam etmek için oturum açmanız veya kaydolmanız gerekir.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için sizi giriş yapamadık.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi giriş yapamadık.
     sessions:
       user:
         signed_out: Başarıyla çıkış yapıldı.
@@ -555,6 +562,10 @@ tr:
       background_gradient_end: Bitiş gradyan rengi (anasayfa, eğitim sayfasındaki hedefler)
       font_css_rule: Css kuralı (font-family)
       font_href: Yazı tipi bağlantısı
+    account_owner:
+      first_name: Adı
+      last_name: Soyadı
+      email: E-posta
     global_config:
       global_config: Genel yapılandırma
       rise_up_base_url: Rise Up Temel URL'si
@@ -1278,6 +1289,10 @@ tr:
         background_gradient_end: Ana Sayfa bitiş gradyan rengi (ana sayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up Temel URL'si
@@ -2001,6 +2016,10 @@ tr:
         background_gradient_end: Sonlandırma gradyan rengi (ana sayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazım hatası bağlantısı
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
@@ -2940,6 +2959,10 @@ tr:
         background_gradient_end: Bitiş gradyan rengi (anasayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si

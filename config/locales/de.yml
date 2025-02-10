@@ -295,9 +295,16 @@ de:
         timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
         inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
       user:
-        already_authenticated_as_admin: Sie sind bereits als Administrator angemeldet. Bitte melden Sie sich ab
+        already_authenticated_as_user: Sie sind bereits als Benutzer angemeldet, bitte melden Sie sich zuerst ab
         already_authenticated: Sie sind bereits angemeldet.
         not_found_in_database: Ungültiger %{authentication_keys} oder Passwort.
+        unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
+        unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren können.
+        locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto gesperrt ist.
+        invalid: Ungültiges %{authentication_keys} oder Passwort.
+        invalid_token: Falsches Authentifizierungstoken.
+        timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
+        inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
     sessions:
       user:
         signed_out: Erfolgreich abgemeldet.
@@ -555,6 +562,10 @@ de:
       background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
       font_css_rule: CSS-Regel (Schriftfamilie)
       font_href: Tippfehler-Link
+    account_owner:
+      first_name: Vorname
+      last_name: Nachname
+      email: email
     global_config:
       global_config: Globale Konfiguration
       rise_up_base_url: Rise Up Basis-URL
@@ -1278,6 +1289,10 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -2001,6 +2016,10 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -2940,6 +2959,10 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL

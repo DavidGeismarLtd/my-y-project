@@ -295,9 +295,16 @@ ko:
         timeout: 세션이 만료되었습니다. 계속하려면 다시 로그인하세요．
         inactive: 가입되었습니다. 그러나 계정이 아직 활성화되지 않았으므로 로그인할 수 없습니다．
       user:
-        already_authenticated_as_admin: 이미 관리자로 로그인되어 있습니다. 로그아웃하십시오.
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: 이미 로그인했습니다.
         not_found_in_database: 잘못된 %{authentication_keys} 또는 비밀번호입니다.
+        unauthenticated: 계속하려면 로그인하거나 가입해야 합니다.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: 가입되었습니다. 그러나 계정이 잠겨 있어 로그인할 수 없습니다.
+        invalid: 잘못된 %{authentication_keys} 또는 비밀번호입니다.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: 가입되었습니다. 그러나 계정이 아직 활성화되지 않아 로그인할 수 없습니다.
     sessions:
       user:
         signed_out: 로그아웃되었습니다.
@@ -555,6 +562,10 @@ ko:
       background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
       font_css_rule: CSS 규칙(font-family)
       font_href: 타이포 링크
+    account_owner:
+      first_name: 이름
+      last_name: 성
+      email: 이메일
     global_config:
       global_config: 전역 구성
       rise_up_base_url: Rise Up 기본 URL
@@ -1278,6 +1289,10 @@ ko:
         background_gradient_end: 끝 그라데이션 색상(홈페이지, 교육 페이지의 목표)
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
+      account_owner:
+        first_name: 이름
+        last_name: 성
+        email: 이메일
       global_config:
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
@@ -2001,6 +2016,10 @@ ko:
         background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
+      account_owner:
+        first_name: 이름
+        last_name: 성
+        email: 이메일
       global_config:
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
@@ -2884,6 +2903,10 @@ ko:
         background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
         font_css_rule: CSS 규칙 (font-family)
         font_href: 오타 링크
+      account_owner:
+        first_name: 이름
+        last_name: 성
+        email: 이메일
       global_config:
         global_config: 전역 구성
         rise_up_base_url: Rise Up 기본 URL

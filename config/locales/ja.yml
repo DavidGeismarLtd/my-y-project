@@ -295,9 +295,16 @@ ja:
         timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
         inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
-        already_authenticated_as_admin: すでに管理者としてログインしています。ログアウトしてください
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: すでにサインインしています。
         not_found_in_database: 無効な%{authentication_keys}またはパスワード。
+        unauthenticated: 続行する前にサインインまたはサインアップする必要があります。
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
+        invalid: 無効な%{authentication_keys}またはパスワード。
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
     sessions:
       user:
         signed_out: 正常にサインアウトしました。
@@ -555,6 +562,10 @@ ja:
       background_gradient_end: 終了グラデーションカラー（ホームページ、トレーニングページの目標）
       font_css_rule: Cssルール（font-family）
       font_href: タイポリンク
+    account_owner:
+      first_name: 名
+      last_name: 姓
+      email: メール
     global_config:
       global_config: グローバル構成
       rise_up_base_url: Rise Up ベースURL
@@ -1278,6 +1289,10 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -2001,6 +2016,10 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -2884,6 +2903,10 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
       global_config:
         global_config: グローバル設定
         rise_up_base_url: Rise Up ベースURL

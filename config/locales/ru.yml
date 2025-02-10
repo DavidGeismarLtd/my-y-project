@@ -295,9 +295,16 @@ ru:
         timeout: Время сеанса истекло. Войдите в систему ещё раз, чтобы продолжить.
         inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в ваш аккаунт, так как он ещё не активирован.
       user:
-        already_authenticated_as_admin: Вы уже вошли в систему как администратор, пожалуйста, выйдите из системы
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Вы уже вошли в систему.
         not_found_in_database: Неверные %{authentication_keys} или пароль.
+        unauthenticated: Для продолжения вам необходимо войти или зарегистрироваться.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
+        invalid: Неверный %{authentication_keys} или пароль.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
     sessions:
       user:
         signed_out: Выход из системы выполнен успешно.
@@ -555,6 +562,10 @@ ru:
       background_gradient_end: Цвет окончания градиента (главная страница, цели на странице тренинга)
       font_css_rule: Правило Css (font-family)
       font_href: Ссылка на шрифт
+    account_owner:
+      first_name: Имя
+      last_name: Фамилия
+      email: Эл. почта
     global_config:
       global_config: Глобальная конфигурация
       rise_up_base_url: Базовый URL Rise Up
@@ -1278,6 +1289,10 @@ ru:
         background_gradient_end: Цвет градиента в конце (домашняя страница, цели на странице обучения)
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка шрифта
+      account_owner:
+        first_name: Имя
+        last_name: Фамилия
+        email: Эл. почта
       global_config:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL Rise Up
@@ -2001,6 +2016,10 @@ ru:
         background_gradient_end: Конечный цвет градиента (главная страница, цели на странице обучения)
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка на шрифт
+      account_owner:
+        first_name: Имя
+        last_name: Фамилия
+        email: Эл. почта
       global_config:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
@@ -3052,6 +3071,10 @@ ru:
         background_gradient_end: Конечный цвет градиента (главная страница, цели на странице обучения)
         font_css_rule: Css правило (font-family)
         font_href: Типографическая ссылка
+      account_owner:
+        first_name: Имя
+        last_name: Фамилия
+        email: Эл. почта
       global_config:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up

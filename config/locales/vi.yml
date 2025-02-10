@@ -295,9 +295,16 @@ vi:
         timeout: Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
         inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn chưa được kích hoạt.
       user:
-        already_authenticated_as_admin: Bạn đã đăng nhập với tư cách là quản trị viên, vui lòng đăng xuất
+        already_authenticated_as_user: Bạn đã đăng nhập dưới dạng người dùng, vui lòng đăng xuất trước
         already_authenticated: Bạn đã đăng nhập.
         not_found_in_database: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
+        unauthenticated: Bạn cần đăng nhập hoặc đăng ký trước khi tiếp tục.
+        unconfirmed: Bạn phải xác nhận địa chỉ email của bạn trước khi tiếp tục.
+        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn đã bị khóa.
+        invalid: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
+        invalid_token: Mã thông báo xác thực không chính xác.
+        timeout: Phiên làm việc của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
+        inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn chưa được kích hoạt.
     sessions:
       user:
         signed_out: Đăng xuất thành công.
@@ -555,6 +562,10 @@ vi:
       background_gradient_end: Màu kết thúc của gradient (trang chủ, mục tiêu trên trang đào tạo)
       font_css_rule: Quy tắc Css (font-family)
       font_href: Liên kết giữa lỗi đánh máy
+    account_owner:
+      first_name: Tên
+      last_name: Họ
+      email: Email
     global_config:
       global_config: Cấu hình toàn cầu
       rise_up_base_url: Rise Up URL cơ bản
@@ -1278,6 +1289,10 @@ vi:
         background_gradient_end: Màu kết thúc gradient (Trang chủ, mục tiêu trên trang đào tạo)
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết typo
+      account_owner:
+        first_name: Tên
+        last_name: Họ
+        email: Email
       global_config:
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
@@ -2001,6 +2016,10 @@ vi:
         background_gradient_end: Màu gradient kết thúc (trang chủ, mục tiêu trên trang đào tạo)
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết Typo
+      account_owner:
+        first_name: Tên
+        last_name: Họ
+        email: Email
       global_config:
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
@@ -2884,6 +2903,10 @@ vi:
         background_gradient_end: Màu gradient kết thúc (trang chủ, mục tiêu trên trang đào tạo)
         font_css_rule: Quy tắc CSS (font-family)
         font_href: Liên kết kiểu
+      account_owner:
+        first_name: Tên
+        last_name: Họ
+        email: Email
       global_config:
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản

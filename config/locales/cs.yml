@@ -295,9 +295,16 @@ cs:
         timeout: Platnost vaší relace vypršela. Pokračujte prosím opětovným přihlášením.
         inactive: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet ještě není aktivován.
       user:
-        already_authenticated_as_admin: Už jste přihlášen(a) jako správce, odhlašte se prosím.
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Již jste přihlášen(a).
         not_found_in_database: Neplatný %{authentication_keys} nebo heslo.
+        unauthenticated: Před pokračováním se musíte přihlásit nebo zaregistrovat.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet je zablokovaný.
+        invalid: Neplatný %{authentication_keys} nebo heslo.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet ještě není aktivován.
     sessions:
       user:
         signed_out: Úspěšné odhlášení.
@@ -555,6 +562,10 @@ cs:
       background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
       font_css_rule: Css rule (font-family)
       font_href: Typo odkaz
+    account_owner:
+      first_name: Jméno
+      last_name: Příjmení
+      email: E-mail
     global_config:
       global_config: Globální konfigurace
       rise_up_base_url: Základní adresa URL Rise Up
@@ -1278,6 +1289,10 @@ cs:
         background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
+      account_owner:
+        first_name: Jméno
+        last_name: Příjmení
+        email: E-mail
       global_config:
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
@@ -2001,6 +2016,10 @@ cs:
         background_gradient_end: Konečná barva přechodu (domovská stránka, cíle na stránce školení)
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
+      account_owner:
+        first_name: Jméno
+        last_name: Příjmení
+        email: E-mail
       global_config:
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
@@ -3052,6 +3071,10 @@ cs:
         background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typografický odkaz
+      account_owner:
+        first_name: Jméno
+        last_name: Příjmení
+        email: E-mail
       global_config:
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up

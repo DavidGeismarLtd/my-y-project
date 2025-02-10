@@ -295,9 +295,16 @@ pt:
         timeout: A sua sessão expirou. Efetue novamente o login para continuar.
         inactive: Inscreveu-se com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta ainda não foi ativada.
       user:
-        already_authenticated_as_admin: Já efetuou o início de sessão como administrador, termine a sessão primeiro
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Já está registado.
         not_found_in_database: Endereço de %{authentication_keys} ou palavra-passe inválidos.
+        unauthenticated: Precisa de iniciar sessão ou inscrever-se antes de continuar.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: Inscreveu-se com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta está bloqueada.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: Inscreveu-se com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta ainda não foi ativada.
     sessions:
       user:
         signed_out: Sessão terminada com sucesso.
@@ -555,6 +562,10 @@ pt:
       background_gradient_end: Cor final do gradiente (página inicial, objetivos na página de formação)
       font_css_rule: Regra Css (font-family)
       font_href: Ligação tipográfica
+    account_owner:
+      first_name: Nome
+      last_name: Apelido
+      email: E-mail
     global_config:
       global_config: Configuração global
       rise_up_base_url: URL base do Rise Up
@@ -1278,6 +1289,10 @@ pt:
         background_gradient_end: Cor final do gradiente (página inicial, objetivos na página de formação)
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação da tipografia
+      account_owner:
+        first_name: Nome
+        last_name: Apelido
+        email: E-mail
       global_config:
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
@@ -2001,6 +2016,10 @@ pt:
         background_gradient_end: Cor final do gradiente (página inicial, objetivos na página de formação)
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação da tipografia
+      account_owner:
+        first_name: Nome
+        last_name: Apelido
+        email: E-mail
       global_config:
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
@@ -2940,6 +2959,10 @@ pt:
         background_gradient_end: Cor de fim do gradiente (página inicial, objetivos na página de formação)
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
+      account_owner:
+        first_name: Nome
+        last_name: Apelido
+        email: E-mail
       global_config:
         global_config: Configuração global
         rise_up_base_url: URL base do Rise Up

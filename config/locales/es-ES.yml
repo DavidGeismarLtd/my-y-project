@@ -295,9 +295,16 @@ es:
         timeout: Su sesión expiró. Inicie sesión nuevamente para continuar.
         inactive: Se ha registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta aún no está activada.
       user:
-        already_authenticated_as_admin: You're already logged in as an admin, please logout
-        already_authenticated: You are already signed in.
-        not_found_in_database: Invalid %{authentication_keys} or password.
+        already_authenticated_as_user: Ya has iniciado sesión como usuario, cierra sesión primero
+        already_authenticated: You're already authenticated
+        not_found_in_database: This account does'nt match our records
+        unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
+        unconfirmed: Debes confirmar tu dirección de correo electrónico antes de continuar.
+        locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada.
+        invalid: '%{authentication_keys} o contraseña inválidas.'
+        invalid_token: Token de autenticación incorrecto.
+        timeout: Tu sesión ha caducado. Inicia sesión de nuevo para continuar.
+        inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
     sessions:
       user:
         signed_out: Signed out successfully.
@@ -555,6 +562,10 @@ es:
       background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
       font_css_rule: Regla CSS (font-family)
       font_href: Enlace tipográfico
+    account_owner:
+      first_name: Nombre
+      last_name: Apellidos
+      email: Correo electrónico
     global_config:
       global_config: Configuración global
       rise_up_base_url: URL base de Rise Up
@@ -1278,6 +1289,10 @@ es:
         background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
+      account_owner:
+        first_name: Nombre
+        last_name: Apellidos
+        email: Correo electrónico
       global_config:
         global_config: Configuración global
         rise_up_base_url: URL base de Rise Up
@@ -2001,6 +2016,10 @@ es:
         background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
+      account_owner:
+        first_name: Nombre
+        last_name: Apellidos
+        email: Correo electrónico
       global_config:
         global_config: Configuración global
         rise_up_base_url: URL base de Rise Up
@@ -2940,6 +2959,10 @@ es:
         background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
+      account_owner:
+        first_name: Nombre
+        last_name: Apellidos
+        email: Correo electrónico
       global_config:
         global_config: Configuración global
         rise_up_base_url: URL base de Rise Up

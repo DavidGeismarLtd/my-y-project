@@ -295,9 +295,16 @@ ar:
         timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
         inactive: لقد سجّلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك لم يتم تفعيله بعد.
       user:
-        already_authenticated_as_admin: أنت مسجّل الدخول بالفعل كمسؤول، يُرجى تسجيل الخروج
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: أنت مسجّل الدخول بالفعل.
         not_found_in_database: '%{authentication_keys} أو كلمة المرور غير صالحة.'
+        unauthenticated: يجب عليك تسجيل الدخول أو إنشاء حساب للمتابعة.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: لقد تم إنشاء حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك مغلق.
+        invalid: '%{authentication_keys} أو كلمة المرور غير صالحة.'
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: لقد تم إنشاء حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك لم يتم تفعيله بعد.
     sessions:
       user:
         signed_out: تم تسجيل الخروج بنجاح.
@@ -555,6 +562,10 @@ ar:
       background_gradient_end: إنهاء لون التدرج (الصفحة الرئيسية، الأهداف على صفحة التدريب)
       font_css_rule: قاعدة Css (عائلة الخطوط)
       font_href: رابط خطأ مطبعي
+    account_owner:
+      first_name: الاسم الأول
+      last_name: الاسم الأخير
+      email: البريد الإلكتروني
     global_config:
       global_config: التكوين العام
       rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -1278,6 +1289,10 @@ ar:
         background_gradient_end: إنهاء لون التدرج (الصفحة الرئيسية، الأهداف في صفحة التدريب)
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط الطباعة
+      account_owner:
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
+        email: البريد الإلكتروني
       global_config:
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -2001,6 +2016,10 @@ ar:
         background_gradient_end: لون التدرج النهائي (الصفحة الرئيسية، الأهداف على صفحة التدريب)
         font_css_rule: قاعدة Css (عائلة الخطوط)
         font_href: رابط الطباعة
+      account_owner:
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
+        email: البريد الإلكتروني
       global_config:
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -3164,6 +3183,10 @@ ar:
         background_gradient_end: لون التدرج الختامي (الصفحة الرئيسية، الأهداف على صفحة التدريب)
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط Typo
+      account_owner:
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
+        email: البريد الإلكتروني
       global_config:
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up

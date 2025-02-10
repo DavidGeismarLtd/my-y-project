@@ -295,9 +295,16 @@ nl:
         timeout: Uw sessie is verlopen. Log opnieuw in om door te gaan.
         inactive: U heeft zich succesvol aangemeld. We konden u echter niet inloggen omdat uw account nog niet is geactiveerd.
       user:
-        already_authenticated_as_admin: U bent al ingelogd als admin, log alstublieft uit
+        already_authenticated_as_user: Je bent al ingelogd als een gebruiker, log eerst uit
         already_authenticated: U bent al ingelogd.
         not_found_in_database: Ongeldige %{authentication_keys} of wachtwoord.
+        unauthenticated: Je moet je aanmelden of inschrijven voordat je verder kunt gaan.
+        unconfirmed: Je moet je emailadres bevestigen voordat je verder kunt gaan.
+        locked: Je bent succesvol aangemeld. We konden je echter niet inloggen omdat je account is geblokkeerd.
+        invalid: Ongeldige %{authentication_keys} of wachtwoord.
+        invalid_token: Ongeldig authenticatietoken.
+        timeout: Je sessie is verlopen. Log opnieuw in om door te gaan.
+        inactive: Je bent succesvol aangemeld. We konden je echter niet inloggen omdat je account nog niet is geactiveerd.
     sessions:
       user:
         signed_out: Succesvol uitgelogd.
@@ -555,6 +562,10 @@ nl:
       background_gradient_end: Eindkleur van verloop (homepage, doelen op trainingspagina)
       font_css_rule: Css-regel (font-family)
       font_href: Typo link
+    account_owner:
+      first_name: Voornaam
+      last_name: Achternaam
+      email: E-mail
     global_config:
       global_config: Globale configuratie
       rise_up_base_url: Rise Up basis-URL
@@ -1278,6 +1289,10 @@ nl:
         background_gradient_end: Eindverloopkleur (homepage, doelen op trainingspagina)
         font_css_rule: Css-regel (lettertypefamilie)
         font_href: Typolink
+      account_owner:
+        first_name: Voornaam
+        last_name: Achternaam
+        email: E-mail
       global_config:
         global_config: Globale configuratie
         rise_up_base_url: Rise Up basis-URL
@@ -2001,6 +2016,10 @@ nl:
         background_gradient_end: Eind gradiënt kleur (homepage, doelen op opleidingspagina)
         font_css_rule: Css-regel (lettertypefamilie)
         font_href: Typo link
+      account_owner:
+        first_name: Voornaam
+        last_name: Achternaam
+        email: E-mail
       global_config:
         global_config: Globale configuratie
         rise_up_base_url: Rise Up basis-URL
@@ -2940,6 +2959,10 @@ nl:
         background_gradient_end: Eindverloopkleur (homepage, doelen op trainingspagina)
         font_css_rule: Css rule (font-family)
         font_href: Typolink
+      account_owner:
+        first_name: Voornaam
+        last_name: Achternaam
+        email: E-mail
       global_config:
         global_config: Globale configuratie
         rise_up_base_url: Rise Up basis-URL

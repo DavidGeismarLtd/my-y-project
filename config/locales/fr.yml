@@ -247,7 +247,7 @@ fr:
       back_to_app: Retour au site
       search_results: Les résultats de votre recherche
       results_count: "%{resources_count} résultats"
-      no_results: Aucun résultats
+      no_results: Aucun résultat
       responsive_tabs:
         content: Contenu
         filter: Filtres
@@ -295,9 +295,16 @@ fr:
         timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
         inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
       user:
-        already_authenticated_as_admin: Vous êtes déjà connecté en tant qu'admin, veuillez d'abord vous déconnecter
+        already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
         not_found_in_database: '%{authentication_keys} ou mot de passe invalide.'
+        unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
+        unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
+        locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
+        invalid: '%{authentication_keys} ou mot de passe invalide.'
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Votre session a expiré. Veuillez vous connecter à nouveau pour continuer.
+        inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
     sessions:
       user:
         signed_out: Vous êtes bien déconnecté
@@ -555,6 +562,10 @@ fr:
       background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
+    account_owner:
+      first_name: Prénom
+      last_name: Nom
+      email: Email
     global_config:
       global_config: Configuration globale
       rise_up_base_url: URL de base de Rise Up
@@ -1278,6 +1289,10 @@ fr:
         background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
+      account_owner:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
       global_config:
         global_config: Configuration globale
         rise_up_base_url: URL de base de Rise Up
@@ -2001,6 +2016,10 @@ fr:
         background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
+      account_owner:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
       global_config:
         global_config: Configuration globale
         rise_up_base_url: URL de base de Rise Up
@@ -2940,6 +2959,10 @@ fr:
         background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
+      account_owner:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
       global_config:
         global_config: Configuration globale
         rise_up_base_url: URL de base de Rise Up

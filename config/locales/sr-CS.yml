@@ -295,9 +295,16 @@ sr-Latn:
         timeout: Vaša session je istekla. Molimo vas da se ponovo prijavite da biste nastavili.
         inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije activated.
       user:
-        already_authenticated_as_admin: Već ste prijavljeni kao administrator, molimo odjavite se
+        already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo da se prvo odjavite
         already_authenticated: Već ste prijavljeni.
         not_found_in_database: Nevažeći %{authentication_keys} ili lozinka.
+        unauthenticated: Potrebno je da se prijavite ili registrujete pre nego što nastavite.
+        unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
+        locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+        invalid: Nevažeći %{authentication_keys} ili lozinka.
+        invalid_token: Pogrešan autentifikacioni token.
+        timeout: Vaša sesija je istekla. Molimo prijavite se ponovo da nastavite.
+        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije aktiviran.
     sessions:
       user:
         signed_out: Uspešno odjavljeni.
@@ -555,6 +562,10 @@ sr-Latn:
       background_gradient_end: Krajnja boja gradijenta (početna stranica, ciljevi na stranici obuke)
       font_css_rule: Css pravilo (porodica fontova)
       font_href: Tipografska veza
+    account_owner:
+      first_name: Ime
+      last_name: Prezime
+      email: E-pošta
     global_config:
       global_config: Globalna konfiguracija
       rise_up_base_url: Rise Up osnovni URL
@@ -1278,6 +1289,10 @@ sr-Latn:
         background_gradient_end: Krajnja boja gradijenta (početna stranica, ciljevi na stranici obuke)
         font_css_rule: Css pravilo (font-family)
         font_href: Typo link
+      account_owner:
+        first_name: Ime
+        last_name: Prezime
+        email: E-pošta
       global_config:
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
@@ -2001,6 +2016,10 @@ sr-Latn:
         background_gradient_end: Krajnja boja gradijenta (početna stranica, ciljevi na stranici obuke)
         font_css_rule: Css pravilo (font-family)
         font_href: Link za tipografiju
+      account_owner:
+        first_name: Ime
+        last_name: Prezime
+        email: E-pošta
       global_config:
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
@@ -2996,6 +3015,10 @@ sr-Latn:
         background_gradient_end: Krajnja boja gradijenta (početna strana, ciljevi na stranici obuke)
         font_css_rule: Css pravilo (font-family)
         font_href: Tipografski link
+      account_owner:
+        first_name: Ime
+        last_name: Prezime
+        email: E-pošta
       global_config:
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
