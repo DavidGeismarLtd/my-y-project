@@ -31,7 +31,18 @@
       ) %>
     </tr>
   </thead>
-
+  <% if resources.empty? %>
+    <tbody>
+      <tr>
+        <td class="px-4 py-4 align-middle border-none text-center w-full" colspan="<%= collection_presenter.attribute_types.size + 1 %>">
+          <div class="flex flex-col items-center">
+            <%= svg_icon(name: "empty") %>
+            <div class="mt-4 text-sm text-[#8898AA]"><%= t("administrate.rise_up.no_results") %></div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  <% end %>
   <tbody class="divide-y">
     <% resources.each_with_index do |resource, index| %>
       <tr class="<%= accessible_action?(resource, :show) ? 'cursor-pointer' : '' %>"
