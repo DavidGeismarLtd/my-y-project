@@ -1166,9 +1166,11 @@ body,
             color: var(--alert-text-color);
             font-weight: bold;
             font-size: 12px;
+            width: 100%;
         }
         &:has(input[type="checkbox"]) {
             .error-messages {
+                width: unset;
                 margin-left: 0.5rem;
             }
         }
