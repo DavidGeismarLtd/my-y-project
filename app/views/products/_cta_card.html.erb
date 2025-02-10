@@ -10,15 +10,6 @@
     </div>
  <% end %>
 
-  <% if product.languages.present? %>
-    <div class="mb-4">
-      <span class='mr-2 text-color-gradient-bg text-xl'>
-        <%= I18n.t('languages.available_in') %>
-        <%= product.languages_as_text %>
-      </span>
-    </div>
-  <% end %>
-
   <% unless product.acquisition_mode_no_payment? %>
     <div class="text-color-gradient-bg text-[28px] leading-[28px] font-semibold mb-4 flex flex-col">
       <%= render('products/price_with_tax_details', product:) if product.show_price_details %>
@@ -27,6 +18,11 @@
 
   <div>
     <div class='mb-4'>
+      <% if product.languages.present? %>
+        <div class="flex items-center text-sm mb-2">
+          <div><i class="fa-fw fa-solid fa-globe"></i> <%= I18n.t('languages.available_in') %> <%= product.languages_as_text %></div>
+        </div>
+      <% end %>
       <% if product.duration? %>
         <div class="flex items-center text-sm mb-2">
           <div><i class="fa-fw fas fa-clock"></i> <%=  present_duration(product) %> <%= I18n.t("views.products.show.duration.content") %> </div>
