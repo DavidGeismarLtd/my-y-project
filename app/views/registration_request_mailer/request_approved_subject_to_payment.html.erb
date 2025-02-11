@@ -2,39 +2,14 @@
 <html>
 <head>
   <title><%= t('registration_request_mailer.request_waiting_for_payment.title') %></title>
-  <style>
-    .button {
-      display: inline-block;
-      padding: 10px 15px;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      outline: none;
-      color: #fff;
-      background-color: #007bff;
-      border: none;
-      border-radius: 5px;
-      box-shadow: 0 9px #999;
-    }
-
-    .button:hover { background-color: #0069d9 }
-
-    .button:active {
-      background-color: #0062cc;
-      box-shadow: 0 5px #666;
-      transform: translateY(4px);
-    }
-  </style>
 </head>
 <body>
-  <p><%= t('registration_request_mailer.request_waiting_for_payment.greeting', customer_name: @registration_request.to_deliverable_full_name) %></p>
-  <p><%= t('registration_request_mailer.request_waiting_for_payment.message') %></p>
+  <p><%= I18n.t('mailers.registration_request_mailer.request_approved_subject_to_payment.greeting', customer_name: @registration_request.to_deliverable_full_name) %></p>
+  <p><%= I18n.t('mailers.registration_request_mailer.request_approved_subject_to_payment.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
     <%= link_to(
-        t('registration_request_mailer.request_waiting_for_payment.button_text'), 
-        @registration_request.stripe_payment_link_data[:url],
-        class: "button"
-      )
-    %>
+        I18n.t('mailers.registration_request_mailer.request_approved_subject_to_payment.button_text'), 
+        @registration_request.stripe_payment_link_data["url"],
+        class: "btn btn-primary"
+      ) %>
 </body>
 </html>

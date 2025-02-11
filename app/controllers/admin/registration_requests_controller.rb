@@ -37,6 +37,7 @@ module Admin
       requested_resource.update!(stripe_payment_link_data: payment_link, status: 'approved_subject_to_payment')
       RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
       flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
+      redirect_to admin_registration_requests_path(requested_resource)
     end
 
     def reject

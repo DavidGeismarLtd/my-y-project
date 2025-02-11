@@ -49,16 +49,18 @@ class RegistrationRequest < ApplicationRecord
   present_select_options(:status, :billable_kinds)
 
   def to_deliverable_full_name
-    if billable_kind_individual?
-      "#{to_first_name} #{to_last_name}"
-    else
-      "#{to_contact_first_name} #{to_contact_last_name}"
-    end
+    "#{user.first_name} #{user.last_name}"
   end
 
   def purchasable?
     # check line_items each product if there is one that responds true to purchasable?
     line_items.any?(&:purchasable?)
+  end
+
+  def learning_items_titles
+    line_items.map do |line_item|
+      line_item.product.learning_item.title
+    end
   end
 
   def valid_email?(email)
