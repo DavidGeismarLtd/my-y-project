@@ -522,7 +522,8 @@ class Product < ApplicationRecord
       default_catalog = account.default_catalog
       if default_catalog
         CatalogsProduct.create!(
-          catalog: default_catalog, product: self
+          catalog: default_catalog, product: self,
+          account: account
         )
       end
     end
