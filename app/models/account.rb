@@ -88,6 +88,11 @@ class Account < ApplicationRecord
     preprod: 'preprod'
   }, _prefix: :riseup_mode
 
+  enum riseup_cloud: {
+    aws: 'aws',
+    azure: 'azure'
+  }, _prefix: :riseup_cloud
+
   enum lms_sync_status: {
     never_synced: 'never_synced',
     completed: 'completed',
