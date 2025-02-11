@@ -226,7 +226,6 @@ ja:
         active_fundings_filter: "資金調達別にコースをフィルタリングできます。"
         show_filters_on_homepage: "ホームページにフィルターを表示できます。"
         enable_search: "カタログでの検索が可能になります。"
-        enable_sign_ups: "サイトでのサインアップが可能になります。"
         google_map_api_key: "（登録など）<b>(</b>フォームでの住所の自動補完が可能になります。"
         maintenance_mode: "サイトをメンテナンスモードに設定できます。"
         revocation_notice_period_in_days: "ライセンスの自動失効までの日数。この時点から、B2B サブスクリプションのライセンス数が減少した場合に失効する学習者を選択するために、組織の管理者に通知が送信されます。選択が行われなかった場合、一部の学習者は自動的に失効します。"
@@ -288,11 +287,11 @@ ja:
         already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
         already_authenticated: すでに管理者としてログインしています。ログアウトしてください
         not_found_in_database: このアカウントは、当社の記録と一致しません
-        unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
-        unconfirmed: 続行する前に、メールアドレスを確認する必要があります。
+        unauthenticated: 続行するには、サインインまたはサインアップする必要があります。
+        unconfirmed: 続行するには、メールアドレスを確認する必要があります。
         locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
         invalid: 無効な%{authentication_keys}またはパスワード。
-        invalid_token: 無効な認証トークン。
+        invalid_token: 認証トークンが正しくありません。
         timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
         inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
@@ -325,7 +324,7 @@ ja:
   common:
     page:
       meta_description: メタ説明
-      og_description: OG説明
+      og_description: OGの説明
       og_title: OGタイトル
       seo_title: SEOタイトル
     rise_up/custom_header:
@@ -558,7 +557,7 @@ ja:
       font_href: タイポリンク
     global_config:
       global_config: グローバル構成
-      rise_up_base_url: Rise Up ベース URL
+      rise_up_base_url: Rise Up ベースURL
       iban: IBAN
       bic: BIC
       search: 検索
@@ -682,6 +681,8 @@ ja:
       products: 製品
       is_default: 既定
       catalogs_products: 製品
+      allow_user_signup: ユーザー登録を許可する
+      allow_user_signin: ユーザーがサインアップできるようにする
     catalogs_product:
       catalog: カタログ
       product: 製品
@@ -897,7 +898,7 @@ ja:
       name: タイトル
       description: 説明
       image: "画像（推奨サイズ：1185 x 396）"
-      display_image: 画像を表示
+      display_image: 画像を表示する
     learning_items_skill:
       skill: 名前
     subscription:
@@ -1045,7 +1046,7 @@ ja:
   helpers:
     label:
       page:
-        meta_description: メタ説明
+        meta_description: メタディスクリプション
         og_description: OG説明
         og_title: OGタイトル
         seo_title: SEOタイトル
@@ -1279,7 +1280,7 @@ ja:
         font_href: タイプミスリンク
       global_config:
         global_config: グローバル構成
-        rise_up_base_url: Rise Up ベース URL
+        rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
         search: 検索
@@ -1296,7 +1297,7 @@ ja:
         subscription_config: サブスクリプション設定
         admin_primary_color: 管理者プライマリカラー
         google_map_api_key: GoogleマップAPIキー
-        bank_account_name: 銀行口座名
+        bank_account_name: 銀行口座名義
         billing_details_company_name: 会社名
         billing_details_company_number: 会社番号
         billing_details_line_1: 住所<b>1</b>行目
@@ -1403,6 +1404,8 @@ ja:
         products: 製品
         is_default: 既定
         catalogs_products: 製品
+        allow_user_signup: ユーザー登録を許可する
+        allow_user_signin: ユーザーがサインアップできるようにする
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -1618,7 +1621,7 @@ ja:
         name: タイトル
         description: 説明
         image: 画像（推奨サイズ：1185 x 396）
-        display_image: 画像を表示する
+        display_image: 画像を表示
       learning_items_skill:
         skill: 名前
       subscription:
@@ -1766,7 +1769,7 @@ ja:
   activemodel:
     attributes:
       page:
-        meta_description: メタ説明
+        meta_description: メタディスクリプション
         og_description: OG説明
         og_title: OGタイトル
         seo_title: SEOタイトル
@@ -1999,8 +2002,8 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        global_config: 全体設定
-        rise_up_base_url: Rise Up ベース URL
+        global_config: グローバル構成
+        rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
         search: 検索
@@ -2124,6 +2127,8 @@ ja:
         products: 製品
         is_default: 既定
         catalogs_products: 製品
+        allow_user_signup: ユーザーがサインアップできるようにする
+        allow_user_signin: ユーザーがサインアップできるようにする
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -2339,7 +2344,7 @@ ja:
         name: タイトル
         description: 説明
         image: 画像（推奨サイズ：1185 x 396）
-        display_image: 画像を表示する
+        display_image: 画像を表示
       learning_items_skill:
         skill: 名前
       subscription:
@@ -2479,8 +2484,8 @@ ja:
         last_name: 姓
         headline: 肩書き
         email: メール
-        twitter_url: Twitter URL
-        linkedin_url: LinkedIn URL
+        twitter_url: TwitterのURL
+        linkedin_url: LinkedInのURL
       group_item:
         present_group_name: グループ名
         item: アイテム（製品／組織...）
@@ -2535,7 +2540,7 @@ ja:
       category:
         other: カテゴリ
       global_config:
-        other: グローバル構成
+        other: グローバル設定
       custom_field_value:
         other: カスタム欄の値
       custom_field_definition:
@@ -2647,10 +2652,10 @@ ja:
         other: 見積もり
     attributes:
       page:
-        meta_description: メタデータの説明
+        meta_description: メタ説明
         og_description: OG説明
         og_title: OGタイトル
-        seo_title: SEOタイトル
+        seo_title: SEO タイトル
       rise_up/custom_header:
         tab: タブ名
         embedded_url: 埋め込みURL
@@ -2880,8 +2885,8 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        global_config: 全体設定
-        rise_up_base_url: Rise Up ベース URL
+        global_config: グローバル設定
+        rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
         search: 検索
@@ -2898,7 +2903,7 @@ ja:
         subscription_config: サブスクリプション設定
         admin_primary_color: 管理者プライマリカラー
         google_map_api_key: Google マップ API キー
-        bank_account_name: 銀行口座名義
+        bank_account_name: 銀行口座名
         billing_details_company_name: 会社名
         billing_details_company_number: 会社番号
         billing_details_line_1: 住所 (1 行目)
@@ -3005,6 +3010,8 @@ ja:
         products: 製品
         is_default: 既定
         catalogs_products: 製品
+        allow_user_signup: ユーザーがサインアップできるようにする
+        allow_user_signin: ユーザーがサインアップできるようにする
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -3220,7 +3227,7 @@ ja:
         name: タイトル
         description: 説明
         image: 画像（推奨サイズ：1185 x 396）
-        display_image: 画像を表示する
+        display_image: 画像を表示
       learning_items_skill:
         skill: スキル
       subscription:
@@ -3360,8 +3367,8 @@ ja:
         last_name: 姓
         headline: 肩書き
         email: メール
-        twitter_url: Twitter URL
-        linkedin_url: LinkedIn URL
+        twitter_url: TwitterのURL
+        linkedin_url: LinkedInのURL
       group_item:
         present_group_name: グループ名
         item: アイテム (製品/組織...)

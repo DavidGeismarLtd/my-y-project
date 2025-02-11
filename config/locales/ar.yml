@@ -226,7 +226,6 @@ ar:
         active_fundings_filter: "يسمح بتصفية الدورات حسب التمويل."
         show_filters_on_homepage: "يسمح بعرض عوامل التصفية على الصفحة الرئيسية."
         enable_search: "تمكين البحث في الكتالوج."
-        enable_sign_ups: "يُتيح عمليات التسجيل على الموقع."
         google_map_api_key: "يُتيح الإكمال التلقائي للعناوين في نماذجك (على سبيل المثال، للتسجيل)."
         maintenance_mode: "يسمح بضبط الموقع على وضع الصيانة."
         revocation_notice_period_in_days: "عدد الأيام التي ت precede الإلغاء التلقائي للتراخيص. من هذه النقطة، سيتم إرسال إخطارات إلى مدير المؤسسة لتحديد المتعلمين الذين سيتم إلغاء اشتراكهم في حالة انخفاض عدد التراخيص لاشتراك B2B. في حالة عدم اتخاذ أي خيار، سيتم إلغاء اشتراك بعض المتعلمين تلقائيًا."
@@ -267,7 +266,7 @@ ar:
       create: إنشاء
       destroy: حذف
       show_resource: العودة إلى %{name}
-      back_to_list: الرجوع إلى القائمة
+      back_to_list: العودة إلى القائمة
     navigation:
       back_to_app: الرجوع إلى الكتالوج
   devise:
@@ -288,13 +287,13 @@ ar:
         already_authenticated_as_user: أنت مسجل الدخول بالفعل كمستخدم، يُرجى تسجيل الخروج أولاً
         already_authenticated: أنت مصدق بالفعل
         not_found_in_database: لا يتطابق هذا الحساب مع سجلاتنا
-        unauthenticated: يُرجى تسجيل الدخول أو إنشاء حساب للمتابعة.
-        unconfirmed: يُرجى تأكيد عنوان بريدك الإلكتروني للمتابعة.
-        locked: لقد قمت بالتسجيل بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك مُغلق.
-        invalid: '%{authentication_keys} أو كلمة المرور غير صالحة.'
-        invalid_token: رمز مصادقة غير صحيح.
-        timeout: انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى للمتابعة.
-        inactive: لقد سجّلت بنجاح. ومع ذلك، تعذّر علينا تسجيل دخولك لأن حسابك غير مُفعّل بعد.
+        unauthenticated: يجب عليك تسجيل الدخول أو إنشاء حساب للمتابعة.
+        unconfirmed: يجب عليك تأكيد عنوان بريدك الإلكتروني قبل المتابعة.
+        locked: لقد تم إنشاء حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك مغلق.
+        invalid: '%{authentication_keys} غير صالح أو كلمة المرور.'
+        invalid_token: رمز التحقق غير صحيح.
+        timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
+        inactive: لقد سجّلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك لم يتم تفعيله بعد.
       user:
         already_authenticated_as_admin: أنت مسجّل الدخول بالفعل كمسؤول، يُرجى تسجيل الخروج
         already_authenticated: أنت مسجّل الدخول بالفعل.
@@ -327,7 +326,7 @@ ar:
       meta_description: الوصف التعريفي
       og_description: وصف OG
       og_title: عنوان OG
-      seo_title: عنوان تحسين محركات البحث
+      seo_title: عنوان SEO
     rise_up/custom_header:
       tab: اسم علامة التبويب
       embedded_url: عنوان URL المضمّن
@@ -671,7 +670,7 @@ ar:
       postal_code: الرمز البريدي
     argument:
       description: الوصف
-      identifier: المُعَرّف
+      identifier: المعرّف
       icon: أيقونة
     catalog:
       slug: URL
@@ -682,6 +681,8 @@ ar:
       products: المنتجات
       is_default: تلقائي
       catalogs_products: المنتجات
+      allow_user_signup: السماح للمستخدم بالتسجيل
+      allow_user_signin: السماح للمستخدم بالتسجيل
     catalogs_product:
       catalog: الكتالوج
       product: المُنتج
@@ -750,7 +751,7 @@ ar:
       order: ترتيب
       yunoo_name: اسم Yunoo
     frequently_asked_question:
-      identifier: المُعَرّف
+      identifier: المعرّف
       yunoo_title: سؤال
       content: إجابة
     yunoo/path:
@@ -1279,9 +1280,9 @@ ar:
         font_href: رابط الطباعة
       global_config:
         global_config: التكوين العام
-        rise_up_base_url: عنوان URL أساسي لـ %{Rise Up}
+        rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
-        bic: رمز تعريف البنك
+        bic: BIC
         search: بحث
         root_redirect_url: عنوان URL للصفحة الرئيسية لإعادة التوجيه
         options: خيارات
@@ -1392,7 +1393,7 @@ ar:
         postal_code: الرمز البريدي
       argument:
         description: الوصف
-        identifier: المُعَرّف
+        identifier: معرف
         icon: رمز
       catalog:
         slug: URL
@@ -1403,6 +1404,8 @@ ar:
         products: المنتجات
         is_default: تلقائي
         catalogs_products: المنتجات
+        allow_user_signup: السماح للمستخدم بالتسجيل
+        allow_user_signin: السماح للمستخدم بالتسجيل
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -1471,7 +1474,7 @@ ar:
         order: طلب
         yunoo_name: اسم يونو
       frequently_asked_question:
-        identifier: المُعَرّف
+        identifier: معرف
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:
@@ -2113,7 +2116,7 @@ ar:
         postal_code: الرمز البريدي
       argument:
         description: الوصف
-        identifier: المُعَرّف
+        identifier: معرف
         icon: أيقونة
       catalog:
         slug: URL
@@ -2124,6 +2127,8 @@ ar:
         products: المنتجات
         is_default: تلقائي
         catalogs_products: المنتجات
+        allow_user_signup: السماح للمستخدم بالتسجيل
+        allow_user_signin: السماح للمستخدم بالتسجيل
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -2192,7 +2197,7 @@ ar:
         order: الطلب
         yunoo_name: اسم يونو
       frequently_asked_question:
-        identifier: المُعَرّف
+        identifier: معرف
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:
@@ -2546,11 +2551,11 @@ ar:
         other: الفئات
       global_config:
         zero: التكوينات العامة
-        one: تكوين عام
-        two: تكوينان عامان
-        few: تكوينات عامة
-        many: تكوينات عامة
-        other: تكوينات عامة
+        one: التكوين العام
+        two: التكوينين العامين
+        few: التكوينات العامة
+        many: التكوينات العامة
+        other: التكوينات العامة
       custom_field_value:
         zero: قيمة الحقل المخصصة
         one: قيمة الحقل المخصصة
@@ -3161,9 +3166,9 @@ ar:
         font_href: رابط Typo
       global_config:
         global_config: التكوين العام
-        rise_up_base_url: عنوان URL أساسي لـ %{Rise Up}
+        rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
-        bic: رمز تعريف البنك
+        bic: رمز BIC
         search: بحث
         root_redirect_url: عنوان URL لإعادة التوجيه الجذر
         options: خيارات
@@ -3274,7 +3279,7 @@ ar:
         postal_code: الرمز البريدي
       argument:
         description: الوصف
-        identifier: المُعرف
+        identifier: معرف
         icon: أيقونة
       catalog:
         slug: URL
@@ -3285,6 +3290,8 @@ ar:
         products: المنتجات
         is_default: تلقائي
         catalogs_products: المنتجات
+        allow_user_signup: السماح بتسجيل الدخول للمستخدم
+        allow_user_signin: السماح بتسجيل الدخول للمستخدم
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -3353,7 +3360,7 @@ ar:
         order: الترتيب
         yunoo_name: اسم يونو
       frequently_asked_question:
-        identifier: المُعرف
+        identifier: معرف
         yunoo_title: سؤال
         content: إجابة
       yunoo/path:

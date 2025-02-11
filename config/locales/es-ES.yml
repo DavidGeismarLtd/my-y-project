@@ -226,7 +226,6 @@ es:
         active_fundings_filter: "Allows filtering courses by funding."
         show_filters_on_homepage: "Allows displaying filters on the homepage."
         enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
         google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
@@ -234,7 +233,7 @@ es:
     fields:
       active_storage:
         upload_a_file: Cargar un archivo
-        actual_file: Archivo real
+        actual_file: Archivo actual
     stats:
       customer_count: Number of accounts created
       total_turnover: Total revenue
@@ -288,13 +287,13 @@ es:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, cierra la sesión primero
         already_authenticated: Ya estás autenticado
         not_found_in_database: This account does'nt match our records
-        unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Debe iniciar sesión o registrarse antes de continuar.
+        unconfirmed: Debe confirmar su dirección de correo electrónico antes de continuar.
+        locked: Se ha registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta está bloqueada.
+        invalid: '%{authentication_keys} o contraseña no válidos.'
+        invalid_token: Token de autenticación incorrecto.
+        timeout: Su sesión expiró. Inicie sesión nuevamente para continuar.
+        inactive: Se ha registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta aún no está activada.
       user:
         already_authenticated_as_admin: You're already logged in as an admin, please logout
         already_authenticated: You are already signed in.
@@ -682,6 +681,8 @@ es:
       products: Productos
       is_default: Predeterminado
       catalogs_products: Productos
+      allow_user_signup: Permitir que el usuario se registre
+      allow_user_signin: Permitir que el usuario se registre
     catalogs_product:
       catalog: Catálogo
       product: Producto
@@ -897,7 +898,7 @@ es:
       name: Título
       description: Descripción
       image: "Imagen (dimensiones recomendadas: 1185 x 396)"
-      display_image: Display Image
+      display_image: Mostrar imagen
     learning_items_skill:
       skill: Nombre
     subscription:
@@ -1403,6 +1404,8 @@ es:
         products: Productos
         is_default: Predeterminado
         catalogs_products: Productos
+        allow_user_signup: Permitir que el usuario se registre
+        allow_user_signin: Permitir que el usuario se registre
       catalogs_product:
         catalog: Catálogo
         product: Producto
@@ -2124,6 +2127,8 @@ es:
         products: Productos
         is_default: Predeterminado
         catalogs_products: Productos
+        allow_user_signup: Permitir que el usuario se registre
+        allow_user_signin: Permitir que el usuario se registre
       catalogs_product:
         catalog: Catálogo
         product: Producto
@@ -3061,6 +3066,8 @@ es:
         products: Productos
         is_default: Predeterminado
         catalogs_products: Productos
+        allow_user_signup: Permitir que el usuario se registre
+        allow_user_signin: Permitir que el usuario se registre
       catalogs_product:
         catalog: Catálogo
         product: Producto

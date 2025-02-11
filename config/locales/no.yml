@@ -226,7 +226,6 @@
         active_fundings_filter: "Tillater filtrering ved finansiering."
         show_filters_on_homepage: "Tillater visning av filtre på hjemmesiden."
         enable_search: "Aktiverer søk i katalogen."
-        enable_sign_ups: "Aktiverer registrering på nettstedet."
         google_map_api_key: "Aktiverer auto-fullføring i skjemaene dine (f.eks. for registrering)."
         maintenance_mode: "Tillater å sette siden til vedlikeholdsmodus."
         revocation_notice_period_in_days: "Antall dager før automatisk inndragelse av lisenser. Fra dette punktet, Varsel vil bli sendt til organisasjonens leder for valg av lærer å oppheve ved reduksjon av antall lisenser for et B2B-abonnement. Hvis ingen valg gjøres, blir noen elever fjernet automatisk."
@@ -682,6 +681,8 @@
       products: Produkter
       is_default: Standard
       catalogs_products: Produkter
+      allow_user_signup: Tillat bruker registrering
+      allow_user_signin: Tillat bruker registrering
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1403,6 +1404,8 @@
         products: Produkter
         is_default: Standard
         catalogs_products: Produkter
+        allow_user_signup: Tillat bruker registrering
+        allow_user_signin: Tillat bruker registrering
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2124,6 +2127,8 @@
         products: Produkter
         is_default: Standard
         catalogs_products: Produkter
+        allow_user_signup: Tillat bruker registrering
+        allow_user_signin: Tillat bruker registrering
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3061,6 +3066,8 @@
         products: Produkter
         is_default: Standard
         catalogs_products: Produkter
+        allow_user_signup: Tillat bruker registrering
+        allow_user_signin: Tillat bruker registrering
       catalogs_product:
         catalog: Katalog
         product: Produkt

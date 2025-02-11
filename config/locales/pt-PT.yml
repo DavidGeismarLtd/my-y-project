@@ -226,7 +226,6 @@ pt:
         active_fundings_filter: "Permite filtrar cursos por financiamento."
         show_filters_on_homepage: "Permite exibir filtros na <span class=\"notranslate\">homepage</span>."
         enable_search: "Ativa a pesquisa no Catálogo."
-        enable_sign_ups: "Permite inscrições no site."
         google_map_api_key: "Permite definir o preenchimento automático de endereço em seus formulários (por exemplo, para registro)."
         maintenance_mode: "Permite definir o site para o modo de manutenção."
         revocation_notice_period_in_days: "Número de dias antes da revogação automática das licenças. A partir deste ponto, serão enviadas notificações ao gestor da organização para que este selecione os formandos a revogar em caso de redução do número de licenças para uma subscrição B2B. Se não for feita qualquer escolha, alguns formandos serão automaticamente revogados."
@@ -234,7 +233,7 @@ pt:
     fields:
       active_storage:
         upload_a_file: Enviar um arquivo
-        actual_file: Arquivo real
+        actual_file: Ficheiro atual
     stats:
       customer_count: Número de contas criadas
       total_turnover: Receita total
@@ -288,13 +287,13 @@ pt:
         already_authenticated_as_user: Já está conectado como utilizador, termine a sessão primeiro
         already_authenticated: Já se encontra autenticado
         not_found_in_database: Esta conta não coincide com os nossos registos
-        unauthenticated: Precisa de iniciar sessão ou criar conta para continuar.
-        unconfirmed: Tem de confirmar o seu endereço de %{email} antes de continuar.
-        locked: Criou a sua conta com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta está bloqueada.
+        unauthenticated: É necessário efetuar login ou criar uma conta para continuar.
+        unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível efetuar o login porque sua conta está bloqueada.
         invalid: '%{authentication_keys} ou palavra-passe inválidos.'
         invalid_token: Token de autenticação incorreto.
-        timeout: A sua sessão expirou. Efetue novamente o início de sessão para continuar.
-        inactive: A sua inscrição foi realizada com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta ainda não foi ativada.
+        timeout: A sua sessão expirou. Efetue novamente o login para continuar.
+        inactive: Inscreveu-se com sucesso. No entanto, não foi possível iniciar sessão porque a sua conta ainda não foi ativada.
       user:
         already_authenticated_as_admin: Já efetuou o início de sessão como administrador, termine a sessão primeiro
         already_authenticated: Já está registado.
@@ -325,7 +324,7 @@ pt:
   common:
     page:
       meta_description: Meta descrição
-      og_description: OG descrição
+      og_description: Descrição OG
       og_title: Título OG
       seo_title: Título SEO
     rise_up/custom_header:
@@ -557,7 +556,7 @@ pt:
       font_css_rule: Regra Css (font-family)
       font_href: Ligação tipográfica
     global_config:
-      global_config: Configuração Global
+      global_config: Configuração global
       rise_up_base_url: URL base do Rise Up
       iban: IBAN
       bic: BIC
@@ -682,6 +681,8 @@ pt:
       products: Produtos
       is_default: Padrão
       catalogs_products: Produtos
+      allow_user_signup: Permitir que o utilizador se registe
+      allow_user_signin: Permitir que o utilizador se registe
     catalogs_product:
       catalog: Catálogo
       product: Produto
@@ -897,7 +898,7 @@ pt:
       name: Título
       description: Descrição
       image: "Imagem (dimensões recomendadas: 1185 x 396)"
-      display_image: Mostrar Imagem
+      display_image: Exibir Imagem
     learning_items_skill:
       skill: Nome
     subscription:
@@ -1046,9 +1047,9 @@ pt:
     label:
       page:
         meta_description: Meta descrição
-        og_description: Descrição OG
-        og_title: Título OG
-        seo_title: Título SEO
+        og_description: OG descrição
+        og_title: OG Título
+        seo_title: SEO Título
       rise_up/custom_header:
         tab: Nome da \<tab\>
         embedded_url: URL incorporado
@@ -1281,7 +1282,7 @@ pt:
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
-        bic: Código BIC
+        bic: BIC
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -1403,6 +1404,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
+        allow_user_signup: Permitir que o utilizador se registe
+        allow_user_signin: Permitir que o utilizador se registe
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -1618,7 +1621,7 @@ pt:
         name: Título
         description: Descrição
         image: 'Imagem (Dimensões recomendadas: 1185 x 396)'
-        display_image: Mostrar Imagem
+        display_image: Exibir Imagem
       learning_items_skill:
         skill: Nome
       subscription:
@@ -1767,9 +1770,9 @@ pt:
     attributes:
       page:
         meta_description: Meta descrição
-        og_description: Descrição OG
-        og_title: Título OG
-        seo_title: Título SEO
+        og_description: OG descrição
+        og_title: OG Título
+        seo_title: SEO Título
       rise_up/custom_header:
         tab: Nome do separador
         embedded_url: URL incorporado
@@ -2124,6 +2127,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
+        allow_user_signup: Permitir que o utilizador se registe
+        allow_user_signin: Permitir que o utilizador se registe
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -2703,8 +2708,8 @@ pt:
         other: Orçamentos
     attributes:
       page:
-        meta_description: Metadescrição
-        og_description: Descrição OG
+        meta_description: Meta descrição
+        og_description: OG descrição
         og_title: Título OG
         seo_title: Título SEO
       rise_up/custom_header:
@@ -2936,10 +2941,10 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
       global_config:
-        global_config: Configuração Global
+        global_config: Configuração global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
-        bic: Código BIC
+        bic: BIC
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -3061,6 +3066,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
+        allow_user_signup: Permitir que o utilizador se registe
+        allow_user_signin: Permitir que o utilizador se registe
       catalogs_product:
         catalog: Catálogo
         product: Produto

@@ -226,7 +226,6 @@ zh-CN:
         active_fundings_filter: "允许按资金过滤课程。"
         show_filters_on_homepage: "允许在主页上显示过滤器。"
         enable_search: "在目录中启用搜索。"
-        enable_sign_ups: "启用网站的注册功能。"
         google_map_api_key: "启用表单中的地址自动完成（例如，注册）。"
         maintenance_mode: "允许将站点设置为维护模式。"
         revocation_notice_period_in_days: "自动撤销许可证之前的天数。从此时起，通知将发送给组织的经理，以选择要撤销的学习者，以防 B2B 订阅的许可证数量减少。如果没有进行选择，部分学习者将被自动撤销。"
@@ -288,13 +287,13 @@ zh-CN:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已通过身份验证
         not_found_in_database: 此帐户与我们的记录不符
-        unauthenticated: 您需要先登录或注册才能继续。
-        unconfirmed: 在继续之前，您必须确认您的电子邮件地址。
-        locked: 您已成功注册。但是，由于您的帐户已锁定，我们无法为您登录。
+        unauthenticated: 您需要登入或注册后才能继续。
+        unconfirmed: 您需要确认您的邮箱地址后才能继续。
+        locked: 您已成功注册。然而，由于您的账户被锁定，我们无法让您登录。
         invalid: 无效的%{authentication_keys}或密码。
-        invalid_token: 认证标记无效。
+        invalid_token: 身份验证令牌不正确。
         timeout: 您的会话已过期。请重新登录以继续。
-        inactive: 您已成功注册。但是，由于您的帐户尚未激活，我们无法为您登录。
+        inactive: 您已成功注册。但是，我们无法为您登录，因为您的帐户尚未激活。
       user:
         already_authenticated_as_admin: 您已作为管理员登录，请先注销
         already_authenticated: 您已登录。
@@ -324,8 +323,8 @@ zh-CN:
           subject: "您被邀请以管理员身份加入%{account_name}"
   common:
     page:
-      meta_description: Meta描述
-      og_description: OG描述
+      meta_description: Meta 描述
+      og_description: OG 描述
       og_title: OG标题
       seo_title: SEO标题
     rise_up/custom_header:
@@ -558,7 +557,7 @@ zh-CN:
       font_href: 排版链接
     global_config:
       global_config: 全局配置
-      rise_up_base_url: Rise Up 基础 URL
+      rise_up_base_url: Rise Up 基本网址
       iban: IBAN
       bic: BIC
       search: 搜索
@@ -625,7 +624,7 @@ zh-CN:
       three_sixty_learning_sso_secret: SSO密钥
       revocation_notice_period_in_days: 撤销通知期限（天）
       subscription_grace_period_in_days: 订阅宽限期（天）
-      rise_up_partner_id: RiseUp合作伙伴
+      rise_up_partner_id: RiseUp 合作伙伴
     invoice:
       purchase_order_number: 采购订单号
       billable_kind:
@@ -682,6 +681,8 @@ zh-CN:
       products: 产品
       is_default: 默认
       catalogs_products: 产品
+      allow_user_signup: 允许用户注册
+      allow_user_signin: 允许用户注册
     catalogs_product:
       catalog: 目录
       product: 产品
@@ -710,7 +711,7 @@ zh-CN:
       phone: 电话
       phone_number: 电话
       user: 客户端
-      user_id: 客户端
+      user_id: 客户
       program: 计划
       learners_count: 您希望培训多少人？
       themes_of_interest: 感兴趣的话题
@@ -897,7 +898,7 @@ zh-CN:
       name: 标题
       description: 描述
       image: "图像<b>(</b>推荐尺寸：1185 x 396<b>)</b>"
-      display_image: 显示图片
+      display_image: 展示图片
     learning_items_skill:
       skill: 名称
     subscription:
@@ -1279,7 +1280,7 @@ zh-CN:
         font_href: 排版链接
       global_config:
         global_config: 全局配置
-        rise_up_base_url: Rise Up 基础网址
+        rise_up_base_url: Rise Up 基本网址
         iban: IBAN
         bic: BIC
         search: 搜索
@@ -1346,7 +1347,7 @@ zh-CN:
         three_sixty_learning_sso_secret: SSO密钥
         revocation_notice_period_in_days: 撤销通知期限（天）
         subscription_grace_period_in_days: 订阅宽限期（天）
-        rise_up_partner_id: RiseUp合作伙伴
+        rise_up_partner_id: RiseUp 合作伙伴
       invoice:
         purchase_order_number: 采购订单号
         billable_kind:
@@ -1403,6 +1404,8 @@ zh-CN:
         products: 产品
         is_default: 默认
         catalogs_products: 产品
+        allow_user_signup: 允许用户注册
+        allow_user_signin: 允许用户注册
       catalogs_product:
         catalog: 目录
         product: 产品
@@ -1431,7 +1434,7 @@ zh-CN:
         phone: 电话
         phone_number: 电话
         user: 客户
-        user_id: 客户端
+        user_id: 客户
         program: 计划
         learners_count: 您希望培训多少人？
         themes_of_interest: 感兴趣的主题
@@ -1618,7 +1621,7 @@ zh-CN:
         name: 标题
         description: 描述
         image: 图像（推荐尺寸：1185 x 396）
-        display_image: 显示图片
+        display_image: 展示图片
       learning_items_skill:
         skill: 名称
       subscription:
@@ -2000,7 +2003,7 @@ zh-CN:
         font_href: 排版链接
       global_config:
         global_config: 全局配置
-        rise_up_base_url: Rise Up 基础 URL
+        rise_up_base_url: Rise Up 基本网址
         iban: IBAN
         bic: BIC
         search: 搜索
@@ -2067,7 +2070,7 @@ zh-CN:
         three_sixty_learning_sso_secret: SSO密钥
         revocation_notice_period_in_days: 撤销通知期（以天为单位）
         subscription_grace_period_in_days: 订阅宽限期（以天为单位）
-        rise_up_partner_id: RiseUp合作伙伴
+        rise_up_partner_id: RiseUp 合作伙伴
       invoice:
         purchase_order_number: 采购订单号
         billable_kind:
@@ -2124,6 +2127,8 @@ zh-CN:
         products: 产品
         is_default: 默认
         catalogs_products: 产品
+        allow_user_signup: 允许用户注册
+        allow_user_signin: 允许用户注册
       catalogs_product:
         catalog: 目录
         product: 产品
@@ -2152,7 +2157,7 @@ zh-CN:
         phone: 电话
         phone_number: 电话
         user: 客户端
-        user_id: 客户端
+        user_id: 客户
         program: 计划
         learners_count: 您希望培训多少人？
         themes_of_interest: 感兴趣的主题
@@ -2339,7 +2344,7 @@ zh-CN:
         name: 标题
         description: 描述
         image: 'Image (Recommended dimensions : 1185 x 396)'
-        display_image: 显示图片
+        display_image: 展示图片
       learning_items_skill:
         skill: 名称
       subscription:
@@ -2647,7 +2652,7 @@ zh-CN:
         other: 报价
     attributes:
       page:
-        meta_description: Meta描述
+        meta_description: 元描述
         og_description: OG描述
         og_title: OG标题
         seo_title: SEO标题
@@ -2880,8 +2885,8 @@ zh-CN:
         font_css_rule: CSS规则（字体族）
         font_href: 链接排版
       global_config:
-        global_config: 全球配置
-        rise_up_base_url: Rise Up 基础网址
+        global_config: 全局配置
+        rise_up_base_url: Rise Up 基本网址
         iban: IBAN
         bic: BIC
         search: 搜索
@@ -2948,7 +2953,7 @@ zh-CN:
         three_sixty_learning_sso_secret: SSO 秘密
         revocation_notice_period_in_days: 撤销通知期限（天）
         subscription_grace_period_in_days: 订阅宽限期（天）
-        rise_up_partner_id: RiseUp合作伙伴
+        rise_up_partner_id: RiseUp 合作伙伴
       invoice:
         purchase_order_number: 采购订单编号
         billable_kind:
@@ -3005,6 +3010,8 @@ zh-CN:
         products: 产品
         is_default: 默认
         catalogs_products: 产品
+        allow_user_signup: 允许用户注册
+        allow_user_signin: 允许用户注册
       catalogs_product:
         catalog: 目录
         product: 产品
@@ -3033,7 +3040,7 @@ zh-CN:
         phone: 电话
         phone_number: 电话
         user: 客户端
-        user_id: 客户端
+        user_id: 客户
         program: 计划
         learners_count: 您想培训多少人？
         themes_of_interest: 感兴趣的话题
@@ -3220,7 +3227,7 @@ zh-CN:
         name: 标题
         description: 描述
         image: 图像（推荐尺寸：1185 x 396）
-        display_image: 显示图像
+        display_image: 展示图片
       learning_items_skill:
         skill: 名称
       subscription:

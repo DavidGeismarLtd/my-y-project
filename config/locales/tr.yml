@@ -226,7 +226,6 @@ tr:
         active_fundings_filter: "Eğitimlerin fon sağlayıcıya göre filtrelenmesini sağlar."
         show_filters_on_homepage: "Ana sayfada filtrelerin görüntülenmesini sağlar."
         enable_search: "Katalogda aramayı etkinleştirir."
-        enable_sign_ups: "Sitede kaydolmaları etkinleştirir."
         google_map_api_key: "Formlarınızda adreslerin otomatik tamamlanmasını sağlar (örneğin, kayıt için)."
         maintenance_mode: "Sitenin bakım moduna alınmasını sağlar."
         revocation_notice_period_in_days: "Lisansların otomatik olarak iptal edilmesinden önceki gün sayısı. Bu noktadan itibaren, bir B2B aboneliği için lisans sayısında azalma olması durumunda iptal edilecek öğrencileri seçmesi için kuruluşun yöneticisine bildirimler gönderilecektir. Herhangi bir seçim yapılmaması durumunda, bazı öğrenciler otomatik olarak iptal edilecektir."
@@ -234,7 +233,7 @@ tr:
     fields:
       active_storage:
         upload_a_file: Dosya yükle
-        actual_file: Actual file
+        actual_file: Gerçek dosya
     stats:
       customer_count: Oluşturulan hesap sayısı
       total_turnover: Toplam gelir
@@ -288,13 +287,13 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-        unauthenticated: Devam etmeden önce giriş yapmanız veya kaydolmanız gerekiyor.
-        unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekiyor.
-        locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için sizi giriş yapamadık.
-        invalid: Geçersiz %{authentication_keys} veya şifre.
-        invalid_token: Yanlış kimlik doğrulama jetonu.
-        timeout: Oturumunuzun süresi doldu. Lütfen devam etmek için tekrar giriş yapın.
-        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi giriş yapamadık.
+        unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekiyor.
+        unconfirmed: Devam etmeden önce <e-posta> adresinizi doğrulamanız gerekiyor.
+        locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için oturum açamadık.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Yanlış yetkilendirme belirteci.
+        timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için oturum açamazsınız.
       user:
         already_authenticated_as_admin: Zaten yönetici olarak giriş yaptınız, lütfen çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
@@ -558,7 +557,7 @@ tr:
       font_href: Yazı tipi bağlantısı
     global_config:
       global_config: Genel yapılandırma
-      rise_up_base_url: Rise Up temel URL'si
+      rise_up_base_url: Rise Up Temel URL'si
       iban: IBAN
       bic: BIC
       search: Arama
@@ -625,7 +624,7 @@ tr:
       three_sixty_learning_sso_secret: Gizli SSO
       revocation_notice_period_in_days: İptal bildirim süresi (gün)
       subscription_grace_period_in_days: Abonelikten vazgeçme süresi (gün)
-      rise_up_partner_id: RiseUp ortağı
+      rise_up_partner_id: RiseUp iş ortağı
     invoice:
       purchase_order_number: Satınalma siparişi numarası
       billable_kind:
@@ -682,6 +681,8 @@ tr:
       products: Ürünler
       is_default: Varsayılan
       catalogs_products: Ürünler
+      allow_user_signup: Kullanıcının kaydolmasına izin ver
+      allow_user_signin: Kullanıcının kaydolmasına izin verin
     catalogs_product:
       catalog: Katalog
       product: Ürün
@@ -897,7 +898,7 @@ tr:
       name: Başlık
       description: Açıklama
       image: "Resim (Önerilen boyutlar: 1185 x 396)"
-      display_image: Görüntüyü Göster
+      display_image: Görüntüyü Görüntüle
     learning_items_skill:
       skill: İsim
     subscription:
@@ -1279,9 +1280,9 @@ tr:
         font_href: Yazı tipi bağlantısı
       global_config:
         global_config: Genel yapılandırma
-        rise_up_base_url: Rise Up temel URL’si
+        rise_up_base_url: Rise Up Temel URL'si
         iban: IBAN
-        bic: Banka Tanımlama Kodu
+        bic: BIC
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -1346,7 +1347,7 @@ tr:
         three_sixty_learning_sso_secret: Gizli SSO
         revocation_notice_period_in_days: İptal bildirim süresi (gün olarak)
         subscription_grace_period_in_days: Abonelik tolerans süresi (gün olarak)
-        rise_up_partner_id: RiseUp ortağı
+        rise_up_partner_id: RiseUp iş ortağı
       invoice:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind:
@@ -1403,6 +1404,8 @@ tr:
         products: Ürünler
         is_default: Varsayılan
         catalogs_products: Ürünler
+        allow_user_signup: Kullanıcının kaydolmasına izin verin
+        allow_user_signin: Kullanıcının kaydolmasına izin verin
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -1618,7 +1621,7 @@ tr:
         name: Başlık
         description: Açıklama
         image: 'Görsel (Önerilen boyutlar: 1185 x 396)'
-        display_image: Görüntüyü Göster
+        display_image: Görüntüyü Görüntüle
       learning_items_skill:
         skill: İsim
       subscription:
@@ -2000,7 +2003,7 @@ tr:
         font_href: Yazım hatası bağlantısı
       global_config:
         global_config: Genel yapılandırma
-        rise_up_base_url: Rise Up Temel URL'si
+        rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
         search: Arama
@@ -2017,7 +2020,7 @@ tr:
         subscription_config: Abonelik yapılandırması
         admin_primary_color: Yönetici birincil rengi
         google_map_api_key: Google map api anahtarı
-        bank_account_name: Banka Hesap Adı
+        bank_account_name: Banka hesap adı
         billing_details_company_name: Şirket adı
         billing_details_company_number: Şirket numarası
         billing_details_line_1: Adres satırı 1
@@ -2067,7 +2070,7 @@ tr:
         three_sixty_learning_sso_secret: Gizli SSO
         revocation_notice_period_in_days: İptal bildirim süresi (gün)
         subscription_grace_period_in_days: Abonelikten feragat süresi (gün)
-        rise_up_partner_id: RiseUp iş ortağı
+        rise_up_partner_id: RiseUp ortağı
       invoice:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind:
@@ -2124,6 +2127,8 @@ tr:
         products: Ürünler
         is_default: Varsayılan
         catalogs_products: Ürünler
+        allow_user_signup: Kullanıcının kaydolmasına izin verin
+        allow_user_signin: Kullanıcının kaydolmasına izin verin
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -2339,7 +2344,7 @@ tr:
         name: Başlık
         description: Açıklama
         image: 'Görsel (Önerilen boyutlar: 1185 x 396)'
-        display_image: Görüntüyü Görüntüle
+        display_image: Görüntüle
       learning_items_skill:
         skill: Beceri
       subscription:
@@ -2937,9 +2942,9 @@ tr:
         font_href: Yazı tipi bağlantısı
       global_config:
         global_config: Genel yapılandırma
-        rise_up_base_url: Rise Up temel URL’si
+        rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
-        bic: Banka Tanımlama Kodu
+        bic: BIC
         search: Arama
         root_redirect_url: Yönlendirme kök URL'si
         options: Seçenekler
@@ -2954,7 +2959,7 @@ tr:
         subscription_config: Abonelik yapılandırması
         admin_primary_color: Yönetici birincil rengi
         google_map_api_key: Google harita api anahtarı
-        bank_account_name: Banka Hesap Adı
+        bank_account_name: Banka hesap adı
         billing_details_company_name: Şirket adı
         billing_details_company_number: Şirket numarası
         billing_details_line_1: Adres satırı 1
@@ -3004,7 +3009,7 @@ tr:
         three_sixty_learning_sso_secret: Gizli SSO
         revocation_notice_period_in_days: İptal bildirim süresi (gün)
         subscription_grace_period_in_days: Abonelikten vazgeçme için tanınan süre (gün)
-        rise_up_partner_id: RiseUp İş Ortağı
+        rise_up_partner_id: RiseUp iş ortağı
       invoice:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind:
@@ -3061,6 +3066,8 @@ tr:
         products: Ürünler
         is_default: Varsayılan
         catalogs_products: Ürünler
+        allow_user_signup: Kullanıcının kaydolmasına izin verin
+        allow_user_signin: Kullanıcının kaydolmasına izin verin
       catalogs_product:
         catalog: Katalog
         product: Ürün

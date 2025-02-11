@@ -226,7 +226,6 @@ ru:
         active_fundings_filter: "Позволяет фильтровать курсы по финансированию."
         show_filters_on_homepage: "Позволяет отображать фильтры на главной странице."
         enable_search: "Включает поиск по каталогу."
-        enable_sign_ups: "Разрешает регистрацию на сайте."
         google_map_api_key: "Включает автозаполнение адреса в формах (например, при регистрации)."
         maintenance_mode: "Позволяет перевести сайт в режим обслуживания."
         revocation_notice_period_in_days: "Количество дней до автоматического аннулирования лицензий. С этого момента менеджеру организации будут отправляться уведомления для выбора учащихся, подлежащих отзыву в случае сокращения количества лицензий для B2B-подписки. Если выбор не сделан, некоторые учащиеся будут автоматически отозваны."
@@ -267,7 +266,7 @@ ru:
       create: Создать
       destroy: Удалить
       show_resource: Вернуться к %{name}
-      back_to_list: К списку
+      back_to_list: Вернуться к списку
     navigation:
       back_to_app: Вернуться в каталог
   devise:
@@ -290,11 +289,11 @@ ru:
         not_found_in_database: Эта учетная запись не соответствует нашим данным
         unauthenticated: Вам необходимо войти или зарегистрироваться, прежде чем продолжить.
         unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
-        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, потому что ваша учетная запись заблокирована.
-        invalid: Неверные %{authentication_keys} или пароль.
+        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
+        invalid: Неверный %{authentication_keys} или пароль.
         invalid_token: Неверный токен аутентификации.
-        timeout: Срок действия сеанса истек. Войдите в систему еще раз, чтобы продолжить.
-        inactive: Вы успешно зарегистрировались. Тем не менее, мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
+        timeout: Время сеанса истекло. Войдите в систему ещё раз, чтобы продолжить.
+        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в ваш аккаунт, так как он ещё не активирован.
       user:
         already_authenticated_as_admin: Вы уже вошли в систему как администратор, пожалуйста, выйдите из системы
         already_authenticated: Вы уже вошли в систему.
@@ -324,10 +323,10 @@ ru:
           subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
     page:
-      meta_description: Meta описание
-      og_description: OG описание
-      og_title: OG заголовок
-      seo_title: SEO заголовок
+      meta_description: Мета-описание
+      og_description: Описание OG
+      og_title: Название OG
+      seo_title: Название SEO
     rise_up/custom_header:
       tab: Название вкладки
       embedded_url: Встроенный URL
@@ -558,7 +557,7 @@ ru:
       font_href: Ссылка на шрифт
     global_config:
       global_config: Глобальная конфигурация
-      rise_up_base_url: Базовый URL-адрес «Rise Up»
+      rise_up_base_url: Базовый URL Rise Up
       iban: IBAN
       bic: БИК
       search: Поиск
@@ -682,6 +681,8 @@ ru:
       products: Товары
       is_default: По умолчанию
       catalogs_products: Товары
+      allow_user_signup: Разрешить пользователю зарегистрироваться
+      allow_user_signin: Разрешить пользователю зарегистрироваться
     catalogs_product:
       catalog: Каталог
       product: Товар
@@ -1038,17 +1039,17 @@ ru:
       headline: Заголовок
       email: Эл. почта
       twitter_url: URL-адрес Twitter
-      linkedin_url: URL-адрес Linkedin
+      linkedin_url: URL-адрес LinkedIn
     group_item:
       present_group_name: Имя группы
       item: Элемент (Продукт/Организация...)
   helpers:
     label:
       page:
-        meta_description: Meta описание
-        og_description: OG описание
-        og_title: OG заголовок
-        seo_title: SEO заголовок
+        meta_description: Мета-описание
+        og_description: Описание для Open Graph
+        og_title: Заголовок для Open Graph
+        seo_title: SEO-заголовок
       rise_up/custom_header:
         tab: Название вкладки
         embedded_url: Встроенный URL-адрес
@@ -1279,7 +1280,7 @@ ru:
         font_href: Ссылка шрифта
       global_config:
         global_config: Глобальная конфигурация
-        rise_up_base_url: Базовый URL-адрес Rise Up
+        rise_up_base_url: Базовый URL Rise Up
         iban: IBAN
         bic: БИК
         search: Поиск
@@ -1403,6 +1404,8 @@ ru:
         products: Товары
         is_default: По умолчанию
         catalogs_products: Товары
+        allow_user_signup: Разрешить пользователю зарегистрироваться
+        allow_user_signin: Разрешить пользователю регистрироваться
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -1759,7 +1762,7 @@ ru:
         headline: Заголовок
         email: Эл. почта
         twitter_url: URL-адрес Twitter
-        linkedin_url: URL-адрес Linkedin
+        linkedin_url: URL-адрес LinkedIn
       group_item:
         present_group_name: Имя группы
         item: Элемент (Товар/Организация...)
@@ -1767,9 +1770,9 @@ ru:
     attributes:
       page:
         meta_description: Мета-описание
-        og_description: OG описание
-        og_title: OG заголовок
-        seo_title: SEO заголовок
+        og_description: Описание для Open Graph
+        og_title: Заголовок для Open Graph
+        seo_title: SEO Заголовок
       rise_up/custom_header:
         tab: Название вкладки
         embedded_url: Встроенный URL
@@ -2000,9 +2003,9 @@ ru:
         font_href: Ссылка на шрифт
       global_config:
         global_config: Глобальная конфигурация
-        rise_up_base_url: Базовый URL-адрес «Rise Up»
+        rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
-        bic: БИК
+        bic: BIC
         search: Поиск
         root_redirect_url: Корневой URL-адрес перенаправления
         options: Опции
@@ -2124,6 +2127,8 @@ ru:
         products: Товары
         is_default: По умолчанию
         catalogs_products: Товары
+        allow_user_signup: Разрешить пользователю регистрироваться
+        allow_user_signin: Разрешить пользователю регистрироваться
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -2815,10 +2820,10 @@ ru:
         other: Коммерческие предложения
     attributes:
       page:
-        meta_description: Мета-описание
+        meta_description: Meta описание
         og_description: OG описание
-        og_title: OG заголовок
-        seo_title: SEO заголовок
+        og_title: OG Заголовок
+        seo_title: SEO Заголовок
       rise_up/custom_header:
         tab: Название вкладки
         embedded_url: Встроенный URL
@@ -3051,7 +3056,7 @@ ru:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
-        bic: БИК
+        bic: BIC
         search: Поиск
         root_redirect_url: URL корневого перенаправления
         options: Опции
@@ -3173,6 +3178,8 @@ ru:
         products: Товары
         is_default: По умолчанию
         catalogs_products: Товары
+        allow_user_signup: Разрешить пользователю регистрироваться
+        allow_user_signin: Разрешить пользователю регистрироваться
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -3388,7 +3395,7 @@ ru:
         name: Заглавие
         description: Описание
         image: 'Изображение (рекомендуемые размеры: 1185 x 396)'
-        display_image: Отображаемое изображение
+        display_image: Изображение для отображения
       learning_items_skill:
         skill: навык
       subscription:
@@ -3528,8 +3535,8 @@ ru:
         last_name: Фамилия
         headline: Заголовок
         email: Эл. почта
-        twitter_url: Ссылка на Twitter
-        linkedin_url: Ссылка на LinkedIn
+        twitter_url: URL-адрес Twitter
+        linkedin_url: URL-адрес Linkedin
       group_item:
         present_group_name: Имя группы
         item: Позиция (продукт/организация...)

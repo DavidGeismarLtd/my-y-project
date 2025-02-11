@@ -226,7 +226,6 @@ pt:
         active_fundings_filter: "Allows filtering courses by funding."
         show_filters_on_homepage: "Allows displaying filters on the homepage."
         enable_search: "Enables search in the catalog."
-        enable_sign_ups: "Enables sign-ups on the site."
         google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
         maintenance_mode: "Allows setting the site to maintenance mode."
         revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
@@ -234,7 +233,7 @@ pt:
     fields:
       active_storage:
         upload_a_file: Enviar um arquivo
-        actual_file: Arquivo real
+        actual_file: Ficheiro atual
     stats:
       customer_count: Number of accounts created
       total_turnover: Total revenue
@@ -267,7 +266,7 @@ pt:
       create: Criar
       destroy: Excluir
       show_resource: Back to %{name}
-      back_to_list: Voltar para a lista
+      back_to_list: Voltar à lista
     navigation:
       back_to_app: Back to catalog
   devise:
@@ -288,13 +287,13 @@ pt:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Você precisa entrar ou se inscrever antes de continuar.
+        unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer login porque sua conta está bloqueada.
+        invalid: '%{authentication_keys} ou senha inválidos.'
+        invalid_token: Token de autenticação incorreto.
+        timeout: Sua sessão expirou. Efetue login novamente para continuar.
+        inactive: Você se inscreveu com sucesso. No entanto, não foi possível iniciar a sessão porque sua conta ainda não foi ativada.
       user:
         already_authenticated_as_admin: You're already logged in as an admin, please logout
         already_authenticated: You are already signed in.
@@ -325,7 +324,7 @@ pt:
   common:
     page:
       meta_description: Meta descrição
-      og_description: OG descrição
+      og_description: Descrição OG
       og_title: Título OG
       seo_title: Título SEO
     rise_up/custom_header:
@@ -557,10 +556,10 @@ pt:
       font_css_rule: Css rule (font-family)
       font_href: Ligação tipográfica
     global_config:
-      global_config: Configuração Global
+      global_config: Configuração global
       rise_up_base_url: URL base do Rise Up
-      iban: Número IBAN
-      bic: Código BIC
+      iban: IBAN
+      bic: BIC
       search: Pesquisar
       root_redirect_url: URL raiz de redirecionamento
       options: "Opções"
@@ -682,6 +681,8 @@ pt:
       products: Produtos
       is_default: Padrão
       catalogs_products: Produtos
+      allow_user_signup: Permitir inscrição de usuário
+      allow_user_signin: Permitir inscrição de usuário
     catalogs_product:
       catalog: Catálogo
       product: Produto
@@ -1046,9 +1047,9 @@ pt:
     label:
       page:
         meta_description: Meta descrição
-        og_description: Descrição OG
-        og_title: Título OG
-        seo_title: Título SEO
+        og_description: OG descrição
+        og_title: OG Título
+        seo_title: SEO Título
       rise_up/custom_header:
         tab: Nome da guia
         embedded_url: URL incorporado
@@ -1281,7 +1282,7 @@ pt:
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
-        bic: Código BIC
+        bic: BIC
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -1403,6 +1404,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
+        allow_user_signup: Permitir que o usuário se inscreva
+        allow_user_signin: Permitir que o usuário se inscreva
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -1769,7 +1772,7 @@ pt:
         meta_description: Meta descrição
         og_description: OG descrição
         og_title: OG título
-        seo_title: Título SEO
+        seo_title: SEO título
       rise_up/custom_header:
         tab: Nome da aba
         embedded_url: URL incorporado
@@ -2124,6 +2127,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
+        allow_user_signup: Permitir que o usuário se inscreva
+        allow_user_signin: Permitir que o usuário se inscreva
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -2538,7 +2543,7 @@ pt:
         other: Categorias
       global_config:
         one: Configuração Global
-        other: Configurações Globais
+        other: Configuração Global
       custom_field_value:
         one: Valor do Campo Personalizado
         other: Valor do Campo Personalizado
@@ -2936,10 +2941,10 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
       global_config:
-        global_config: Configuração Global
+        global_config: Configuração global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
-        bic: Código BIC
+        bic: BIC
         search: Pesquisar
         root_redirect_url: URL raiz de redirecionamento
         options: Opções
@@ -3061,6 +3066,8 @@ pt:
         products: Produtos
         is_default: Padrão
         catalogs_products: Produtos
+        allow_user_signup: Permitir que o usuário se inscreva
+        allow_user_signin: Permitir que o usuário se inscreva
       catalogs_product:
         catalog: Catálogo
         product: Produto

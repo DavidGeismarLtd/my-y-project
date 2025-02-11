@@ -19,7 +19,7 @@ namespace :admin do
     delete :image_cover_3x1, on: :member, action: :detach_image_cover_3x1
     delete :image_cover_2x1, on: :member, action: :detach_image_cover_2x1
     delete :image_cover_5x2, on: :member, action: :detach_image_cover_5x2
-    delete :course_program_pdf, on: :member, action: :detach_course_program_pdf 
+    delete :course_program_pdf, on: :member, action: :detach_course_program_pdf
   end
   # product dependencies
   resources :authors

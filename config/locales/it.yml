@@ -226,7 +226,6 @@ it:
         active_fundings_filter: "Consente di filtrare i corsi per finanziamento."
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
         enable_search: "Abilita la ricerca nel catalogo."
-        enable_sign_ups: "Abilita le iscrizioni sul sito."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
         maintenance_mode: "Consente di impostare il sito in modalità manutenzione."
         revocation_notice_period_in_days: "Numero di giorni che precedono la revoca automatica delle licenze. Da questo momento in poi, le notifiche verranno inviate al responsabile dell'organizzazione per selezionare gli studenti da revocare in caso di riduzione del numero di licenze per un abbonamento B2B. Se non viene effettuata alcuna scelta, alcuni studenti verranno revocati automaticamente."
@@ -234,7 +233,7 @@ it:
     fields:
       active_storage:
         upload_a_file: Carica un file
-        actual_file: File effettivo
+        actual_file: File attuale
     stats:
       customer_count: Account utente creati
       total_turnover: Fatturato totale
@@ -290,11 +289,11 @@ it:
         not_found_in_database: Questo account non corrisponde ai nostri record
         unauthenticated: Devi accedere o registrarti prima di continuare.
         unconfirmed: Devi confermare il tuo indirizzo email prima di continuare.
-        locked: Ti sei iscritto con successo. Tuttavia, non è stato possibile eseguire l'accesso perché il tuo account è bloccato.
+        locked: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
         invalid: '%{authentication_keys} o password non validi.'
-        invalid_token: Token di autenticazione non corretto.
+        invalid_token: Token di autenticazione errato.
         timeout: La tua sessione è scaduta. Accedi di nuovo per continuare.
-        inactive: Ti sei registrato con successo. Tuttavia, non è stato possibile eseguire l'accesso perché il tuo account non è ancora attivato.
+        inactive: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora stato attivato.
       user:
         already_authenticated_as_admin: Hai già effettuato l'accesso come amministratore, esci
         already_authenticated: Hai già effettuato l'accesso.
@@ -558,7 +557,7 @@ it:
       font_href: Collegamento di errore di battitura
     global_config:
       global_config: Configurazione globale
-      rise_up_base_url: URL base di Rise Up
+      rise_up_base_url: URL base Rise Up
       iban: IBAN
       bic: BIC
       search: Ricerca
@@ -575,7 +574,7 @@ it:
       subscription_config: "Configurazione abbonamento"
       admin_primary_color: Colore primario del pulsante
       google_map_api_key: Chiave API di Google Maps
-      bank_account_name: Nome del conto bancario
+      bank_account_name: Nome conto bancario
       billing_details_company_name: Nome dell'azienda
       billing_details_company_number: Numero di azienda
       billing_details_line_1: Riga indirizzo 1
@@ -682,6 +681,8 @@ it:
       products: Prodotti
       is_default: Predefinito
       catalogs_products: Prodotti
+      allow_user_signup: Consenti all'utente di registrarsi
+      allow_user_signin: Consenti all'utente di registrarsi
     catalogs_product:
       catalog: Catalogo
       product: Prodotto
@@ -1279,7 +1280,7 @@ it:
         font_href: Collegamento di errore di battitura
       global_config:
         global_config: Configurazione globale
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
@@ -1296,7 +1297,7 @@ it:
         subscription_config: Configurazione abbonamento
         admin_primary_color: Colore primario dell'amministratore
         google_map_api_key: Chiave API di Google Maps
-        bank_account_name: Nome del conto bancario
+        bank_account_name: Nome conto bancario
         billing_details_company_name: Nome dell'azienda
         billing_details_company_number: Numero dell'azienda
         billing_details_line_1: Riga indirizzo 1
@@ -1403,6 +1404,8 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
+        allow_user_signup: Consenti all'utente di registrarsi
+        allow_user_signin: Consenti all'utente di registrarsi
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -2000,7 +2003,7 @@ it:
         font_href: Collegamento di errore di battitura
       global_config:
         global_config: Configurazione globale
-        rise_up_base_url: URL base di Rise Up
+        rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
@@ -2017,7 +2020,7 @@ it:
         subscription_config: Configurazione abbonamento
         admin_primary_color: Colore primario Admin
         google_map_api_key: Chiave API di Google Maps
-        bank_account_name: Nome del conto bancario
+        bank_account_name: Nome conto bancario
         billing_details_company_name: Nome dell'azienda
         billing_details_company_number: Numero azienda
         billing_details_line_1: Riga indirizzo 1
@@ -2124,6 +2127,8 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
+        allow_user_signup: Consenti all'utente di registrarsi
+        allow_user_signin: Consenti all'utente di registrarsi
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -2937,7 +2942,7 @@ it:
         font_href: Collegamento di errore di battitura
       global_config:
         global_config: Configurazione globale
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
@@ -2954,7 +2959,7 @@ it:
         subscription_config: Configurazione abbonamento
         admin_primary_color: Colore primario dell'amministratore
         google_map_api_key: Chiave API Google Maps
-        bank_account_name: Nome del conto bancario
+        bank_account_name: Nome conto bancario
         billing_details_company_name: Nome dell'azienda
         billing_details_company_number: Numero dell'azienda
         billing_details_line_1: Riga indirizzo 1
@@ -3061,6 +3066,8 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
+        allow_user_signup: Consenti all'utente di registrarsi
+        allow_user_signin: Consenti all'utente di registrarsi
       catalogs_product:
         catalog: Catalogo
         product: Prodotto

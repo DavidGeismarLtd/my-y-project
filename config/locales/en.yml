@@ -63,13 +63,13 @@ en:
   register:
     title: Launch your connected training catalog in less than a minute
   multi_step_form:
-    navigation_buttons: 
+    navigation_buttons:
       submit: Submit
       next: Next
       previous: Previous
   flash:
-    invoices: 
-      create: 
+    invoices:
+      create:
         success: "Your invoice is being generated"
     quotes:
       create:
@@ -402,7 +402,7 @@ en:
       to_contact_email: Contact Email
       to_contact_phone: Contact Phone
       line_items: Line items
-      pdf: PDF 
+      pdf: PDF
       city: City
       country: Country
       line_1: Line 1
@@ -449,7 +449,7 @@ en:
       to_contact_email: Contact Email
       to_contact_phone: Contact Phone
       line_items: Line items
-      pdf: PDF 
+      pdf: PDF
       city: City
       country: Country
       line_1: Line 1
@@ -1006,7 +1006,7 @@ en:
       prerequisites: Prerequisites
       main_video: Main video (youtube or vimeo)
       price_cents: Price tax included (in cents)
-      default_price_without_tax_cents: Price without tax - in default currency 
+      default_price_without_tax_cents: Price without tax - in default currency
       default_price_with_tax_cents: Price with tax - in default currency
       default_price_with_tax: Price with tax - in default currency
       default_price_without_tax: Price withtout tax - in default currency
@@ -1107,7 +1107,7 @@ en:
       category:
         one: Category
         other: Categories
-      global_config: 
+      global_config:
         one: Global Configuration
         other: Global Configurations
       custom_field_value:
@@ -1180,8 +1180,8 @@ en:
         one: Rise Up Group
         other: Rise Up Groups
       rise_up/training:
-        one: Rise Up Training 
-        other: Rise Up Training 
+        one: Rise Up Training
+        other: Rise Up Training
       rise_up/training_path:
         one: Rise Up Path
         other: Rise Up Paths
@@ -1522,7 +1522,7 @@ en:
         title: Let's get started. We'll set up your account in a few steps. Ready ?
     free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
     register:
-      title: Launch your connected training catalog in less than a minute 
+      title: Launch your connected training catalog in less than a minute
       thank_you:
         title: Thank you for your registration
         next_steps: "You will receive a confirmation email in a few minutes. <br> <br> If you don't receive it, please check your spam folder. <br> <br> If you have any questions, please contact us at the following address:"
@@ -1631,8 +1631,8 @@ en:
       registered_on: Crée le
       email: Email
     select_account:
-      select_account_type: 
-        title: 
+      select_account_type:
+        title:
           default: Please select the type of account you wish to create
           registration_request: To complete your registration request, please <strong>Please select the type of account you wish to create</strong>
           tiered_with_subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
@@ -1825,13 +1825,13 @@ en:
     invoices:
       line_items:
         add_item: Add a product
-        partials: 
+        partials:
           line_item_fields:
             remove: Remove product
       new:
         line_items:
           add_item: Add a product
-        title: Request an invoice 
+        title: Request an invoice
         description: Please fill out the form below to create an invoice - you will be able to pay it later online or by wiretransfer
         finalize_invoice_billing_detail_form:
           title: "Finalize the creation of your invoice"

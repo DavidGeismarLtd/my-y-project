@@ -226,7 +226,6 @@ el:
         active_fundings_filter: "Επιτρέπει το φιλτράρισμα κατάρτισης κατά χρηματοδότηση."
         show_filters_on_homepage: "Επιτρέπει την εμφάνιση φίλτρων στην αρχική σελίδα."
         enable_search: "Ενεργοποιεί την αναζήτηση στον κατάλογο."
-        enable_sign_ups: "Ενεργοποιεί τις εγγραφές στον ιστότοπο."
         google_map_api_key: "Ενεργοποιεί την αυτόματη συμπλήρωση διεύθυνσης στις φόρμες σας (π.χ., για εγγραφή)."
         maintenance_mode: "Επιτρέπει τη ρύθμιση του ιστότοπου σε λειτουργία συντήρησης."
         revocation_notice_period_in_days: "Ο αριθμός ημερών πριν από την αυτόματη ανάκληση των αδειών. Από αυτό το σημείο, θα αποσταλούν ειδοποιήσεις στον διαχειριστή του οργανισμού για την επιλογή των μαθητών που θα ανακληθούν σε περίπτωση μείωσης του αριθμού των αδειών για μια συνδρομή B2B. Αν δεν γίνει κάποια επιλογή, κάποιοι μαθητές θα ανακληθούν αυτόματα."
@@ -234,7 +233,7 @@ el:
     fields:
       active_storage:
         upload_a_file: Ανεβάστε ένα αρχείο
-        actual_file: Τρέχον αρχείο
+        actual_file: Πραγματικό αρχείο
     stats:
       customer_count: Αριθμός λογαριασμών που δημιουργήθηκαν
       total_turnover: Συνολικά έσοδα
@@ -267,7 +266,7 @@ el:
       create: Δημιουργία
       destroy: Διαγραφή
       show_resource: Επιστροφή στο %{name}
-      back_to_list: Επιστροφή στην λίστα
+      back_to_list: Επιστροφή στη λίστα
     navigation:
       back_to_app: Επιστροφή στον κατάλογο
   devise:
@@ -289,12 +288,12 @@ el:
         already_authenticated: Έχετε ήδη πιστοποιηθεί
         not_found_in_database: Αυτός ο λογαριασμός δεν ταιριάζει με τα αρχεία μας
         unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
-        unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας πριν συνεχίσετε.
-        locked: Έχετε εγγραφεί επιτυχώς. Ωστόσο, δεν μπορέσαμε να σας συνδεθούμε επειδή ο λογαριασμός σας είναι κλειδωμένος.
-        invalid: Μη έγκυρος %{authentication_keys} ή κωδικός πρόσβασης.
-        invalid_token: Λανθασμένο διακριτικό ταυτοποίησης.
+        unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
+        locked: Η εγγραφή σας ολοκληρώθηκε με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας είναι κλειδωμένος.
+        invalid: Μη έγκυρο %{authentication_keys} ή κωδικός πρόσβασης.
+        invalid_token: Λανθασμένο διακριτικό ελέγχου ταυτότητας.
         timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
-        inactive: Έχετε εγγραφεί επιτυχώς. Ωστόσο, δεν μπορέσαμε να σας συνδεθούμε επειδή ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
+        inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε γιατί ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
       user:
         already_authenticated_as_admin: Έχετε ήδη συνδεθεί ως διαχειριστής, παρακαλώ αποσυνδεθείτε
         already_authenticated: Έχετε ήδη συνδεθεί.
@@ -324,10 +323,10 @@ el:
           subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
   common:
     page:
-      meta_description: Περιγραφή μεταδεδομένων
-      og_description: OG Περιγραφή
-      og_title: OG τίτλος
-      seo_title: SEO τίτλος
+      meta_description: Meta περιγραφή
+      og_description: OG περιγραφή
+      og_title: Τίτλος OG
+      seo_title: Τίτλος SEO
     rise_up/custom_header:
       tab: Όνομα καρτέλας
       embedded_url: Ενσωματωμένο URL
@@ -557,8 +556,8 @@ el:
       font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
       font_href: Σύνδεσμος τυπογραφίας
     global_config:
-      global_config: Σφαιρική διαμόρφωση
-      rise_up_base_url: Rise Up base url
+      global_config: Διαμόρφωση παγκοσμίως
+      rise_up_base_url: Rise Up βάση url
       iban: IBAN
       bic: BIC
       search: Αναζήτηση
@@ -682,6 +681,8 @@ el:
       products: Προϊόντα
       is_default: Προεπιλογή
       catalogs_products: Προϊόντα
+      allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
+      allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
     catalogs_product:
       catalog: Κατάλογος
       product: Προϊόν
@@ -1037,18 +1038,18 @@ el:
       last_name: Επώνυμο
       headline: Επικεφαλίδα
       email: Email
-      twitter_url: Twitter URL
-      linkedin_url: Linkedin URL
+      twitter_url: URL Twitter
+      linkedin_url: URL Linkedin
     group_item:
       present_group_name: Όνομα ομάδας
       item: Αντικείμενο (Προϊόν/Οργανισμός...)
   helpers:
     label:
       page:
-        meta_description: Meta περιγραφή
-        og_description: OG περιγραφή
-        og_title: OG τίτλος
-        seo_title: SEO τίτλος
+        meta_description: Περιγραφή Meta
+        og_description: Περιγραφή OG
+        og_title: Τίτλος OG
+        seo_title: Τίτλος SEO
       rise_up/custom_header:
         tab: Όνομα καρτέλας
         embedded_url: Ενσωματωμένο URL
@@ -1278,8 +1279,8 @@ el:
         font_css_rule: Κανόνας CSS (font-family)
         font_href: Σύνδεσμος ορθογραφικού λάθους
       global_config:
-        global_config: Γενική διαμόρφωση
-        rise_up_base_url: Rise Up base url
+        global_config: Διαμόρφωση παγκοσμίως
+        rise_up_base_url: Rise Up βάση url
         iban: IBAN
         bic: BIC
         search: Αναζήτηση
@@ -1403,6 +1404,8 @@ el:
         products: Προϊόντα
         is_default: Προεπιλογή
         catalogs_products: Προϊόντα
+        allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
+        allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
       catalogs_product:
         catalog: Κατάλογος
         product: Προϊόν
@@ -1618,7 +1621,7 @@ el:
         name: Τίτλος
         description: Περιγραφή
         image: 'Εικόνα (Συνιστώμενες διαστάσεις : 1185 x 396)'
-        display_image: Εμφάνιση εικόνας
+        display_image: Προβολή Εικόνας
       learning_items_skill:
         skill: Όνομα
       subscription:
@@ -1758,18 +1761,18 @@ el:
         last_name: Επώνυμο
         headline: Κεφαλίδα
         email: Email
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Όνομα ομάδας
         item: Στοιχείο (Προϊόν/Οργανισμός...)
   activemodel:
     attributes:
       page:
-        meta_description: Meta περιγραφή
-        og_description: OG περιγραφή
-        og_title: OG τίτλος
-        seo_title: SEO τίτλος
+        meta_description: Περιγραφή Meta
+        og_description: Περιγραφή OG
+        og_title: Τίτλος OG
+        seo_title: Τίτλος SEO
       rise_up/custom_header:
         tab: Όνομα καρτέλας
         embedded_url: Ενσωματωμένο URL
@@ -1999,8 +2002,8 @@ el:
         font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
       global_config:
-        global_config: Γενική διαμόρφωση
-        rise_up_base_url: Rise Up base url
+        global_config: Διαμόρφωση παγκοσμίως
+        rise_up_base_url: Rise Up βάση url
         iban: IBAN
         bic: BIC
         search: Αναζήτηση
@@ -2124,6 +2127,8 @@ el:
         products: Προϊόντα
         is_default: Προεπιλογή
         catalogs_products: Προϊόντα
+        allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
+        allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
       catalogs_product:
         catalog: Κατάλογος
         product: Προϊόν
@@ -2339,7 +2344,7 @@ el:
         name: Τίτλος
         description: Περιγραφή
         image: 'Εικόνα (Συνιστώμενες διαστάσεις: 1185 x 396)'
-        display_image: Εμφάνιση εικόνας
+        display_image: Προβολή Εικόνας
       learning_items_skill:
         skill: Όνομα
       subscription:
@@ -2479,8 +2484,8 @@ el:
         last_name: Επώνυμο
         headline: Επικεφαλίδα
         email: Email
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Όνομα ομάδας
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
@@ -2537,8 +2542,8 @@ el:
         one: Κατηγορία
         other: Κατηγορίες
       global_config:
-        one: Παγκόσμια Διαμόρφωση
-        other: Παγκόσμιες Διαμορφώσεις
+        one: Διαμόρφωση παγκοσμίως
+        other: Διαμορφώσεις παγκοσμίως
       custom_field_value:
         one: Τιμή προσαρμοσμένου πεδίου
         other: Τιμές προσαρμοσμένων πεδίων
@@ -2703,10 +2708,10 @@ el:
         other: Προσφορές
     attributes:
       page:
-        meta_description: Meta περιγραφή
-        og_description: OG περιγραφή
-        og_title: OG τίτλος
-        seo_title: SEO τίτλος
+        meta_description: Περιγραφή Meta
+        og_description: Περιγραφή OG
+        og_title: Τίτλος OG
+        seo_title: Τίτλος SEO
       rise_up/custom_header:
         tab: Όνομα καρτέλας
         embedded_url: Ενσωματωμένο URL
@@ -2936,8 +2941,8 @@ el:
         font_css_rule: Κανόνας css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
       global_config:
-        global_config: Γενική διαμόρφωση
-        rise_up_base_url: Rise Up base url
+        global_config: Διαμόρφωση παγκοσμίως
+        rise_up_base_url: Rise Up βάση url
         iban: IBAN
         bic: BIC
         search: Αναζήτηση
@@ -3061,6 +3066,8 @@ el:
         products: Προϊόντα
         is_default: Προεπιλογή
         catalogs_products: Προϊόντα
+        allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
+        allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
       catalogs_product:
         catalog: Κατάλογος
         product: Προϊόν
@@ -3276,7 +3283,7 @@ el:
         name: Τίτλος
         description: Περιγραφή
         image: 'Image (Recommended dimensions : 1185 x 396)'
-        display_image: Εμφάνιση εικόνας
+        display_image: Προβολή Εικόνας
       learning_items_skill:
         skill: Όνομα
       subscription:
@@ -3416,8 +3423,8 @@ el:
         last_name: Επώνυμο
         headline: Κεφαλίδα
         email: Email
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Όνομα ομάδας
         item: Αντικείμενο (Προϊόν/Οργάνωση...)

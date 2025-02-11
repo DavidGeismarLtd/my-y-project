@@ -11,9 +11,9 @@
     --text-default: #32325d;
     --text-grey: #8898AA;
     --text-light-grey: #b2bbcb;
-    --primary-color: #F26A5B;
-    --primary-active-color: #CA4233;
-    --primary-hover-color: rgba(242, 106, 91, 0.5);
+    --primary-color: #363A71;
+    --primary-active-color: #202344;
+    --primary-hover-color: #2B2E5A;
     --danger-color: #DC3545;
     --user-initials-bg-color: #5C7454;
     --floating-menu-shadow: 0px 1px 7.4px 0px rgba(75, 75, 123, 0.1);
@@ -35,7 +35,7 @@ body,
 .app-container {
     height: 100%;
     overflow: hidden;
-    background-color: var(--background-color-light);
+    background-color: var(--background-color);
 }
 
 * {
@@ -54,7 +54,7 @@ body,
     }
 
     .main-content {
-        background-color: var(--background-color-light);
+        background-color: var(--background-color);
         padding: 0;
         box-shadow: none;
         height: 100%;
@@ -85,6 +85,10 @@ body,
 
             .form-group {
                 margin-bottom: 0;
+
+                .form-input {
+                    background-color: transparent;
+                }
             }
         }
 
@@ -321,19 +325,42 @@ body,
         display: flex;
         flex-direction: column;
         background: #fff;
-        max-width: 248px;
-        min-width: 248px;
+        max-width: 300px;
+        min-width: 300px;
         border-right: 1px solid var(--border-color);
 
         .navigation__header {
-            padding-top: 1.5rem;
-            padding-bottom: 1.5rem;
-            padding-left: 1rem;
-            padding-right: 1rem;
             border-bottom: 1px solid var(--border-color);
 
             .logo {
-                max-width: 196px;
+                padding-top: 1.5rem;
+                padding-bottom: 1rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+                width: 100%;
+
+                img {
+                    max-width: 240px;
+                }
+            }
+
+            .navigation__header-back-button {
+                .navigation__header-back-button__link {
+                    display: flex;
+                    align-items: center;
+
+                    .navigation__header-back-button__icon {
+                        color: var(--text-grey);
+                        font-size: 12px;
+                        margin-left: 10px;
+                    }
+                }
+
+                &:hover {
+                    .navigation__header-back-button__icon {
+                        color: white;
+                    }
+                }
             }
         }
 
@@ -346,10 +373,6 @@ body,
                 li {
                     margin: 0;
                     margin-bottom: 1.5rem;
-
-                    &:first-child {
-                        margin-top: 0.5rem;
-                    }
 
                     &:last-child {
                         margin-bottom: 0.5rem;
