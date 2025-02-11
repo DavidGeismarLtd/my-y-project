@@ -8,7 +8,6 @@ export default class extends Controller {
 
 
   connect(){
-    alert("connected")
     // if modal is displayed without button, in open state
     if (this.isDisplayed()) {
       this.open()

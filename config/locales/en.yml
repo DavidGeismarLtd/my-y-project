@@ -2350,6 +2350,11 @@ en:
       next: Next
       truncate: ...
   admin:
+    registration_requests:
+      approve_modal:
+        title: Approve registration request
+        send_payment_link:
+          label: Send payment link
     organizations:
       buttons:
         add_organization_owner: Add organization owner

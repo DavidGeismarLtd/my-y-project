@@ -17,28 +17,33 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
-    def accept
+    def approve
       # 1 create payment link for the line_items of the registration_request
       # 2 send email to the user with the payment link
       # 3 update the registration_request status to waiting_for_payment
       # 4 redirect to the registration_request index
-      if params[:registration_request][:send_payment_link] == '1'
-        payment_link = Stripe::PaymentLink.create(
-          payment_link_params,
-          stripe_headers(account: current_tenant)
-        )
-        requested_resource.update!(stripe_payment_link_data: payment_link, status: 'approved_subject_to_payment')
-        RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
-        flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
-      else
-        requested_resource.approve_and_unlock_access!
-        RegistrationRequestMailer.with(registration_request: requested_resource).request_approved.deliver_later
-        flash[:notice] = I18n.t('admin.registration_requests.registration_request_approved')
-      end
+      requested_resource.update(status: 'approved')
+      requested_resource.create_registrations_and_unlock_access
+      RegistrationRequestMailer.with(registration_request: requested_resource).request_approved.deliver_later
+      flash[:notice] = I18n.t('admin.registration_requests.registration_request_approved')
       redirect_to admin_registration_requests_path(requested_resource)
     end
 
+    def approve_subject_to_payment
+      payment_link = Stripe::PaymentLink.create(
+        payment_link_params,
+        stripe_headers(account: current_tenant)
+      )
+      requested_resource.update!(stripe_payment_link_data: payment_link, status: 'approved_subject_to_payment')
+      RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
+      flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
+    end
+
     def reject
+      RegistrationRequestMailer.with(registration_request: requested_resource).request_rejected.deliver_later
+      requested_resource.update!(status: 'rejected')
+      flash[:notice] = I18n.t('admin.registration_requests.registration_request_rejected')
+      redirect_to admin_registration_requests_path
     end
 
 

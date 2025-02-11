@@ -1,11 +1,19 @@
-<%= form_with(local: true, model: registration_request, url: accept_admin_registration_request_path(registration_request)) do |f| %>
+<div class="modal-content">
 
-  <% if registration_request.purchasable? %>
-    <%= f.label :send_payment_link, I18n.t("admin.registration_requests.approve_modal.send_payment_link.lable") %>
-    <%= f.check_box :send_payment_link %>
-  <% end %>
+  <div class="form-actions flex flex-col space-y-2">
+    <%= button_to t("admin.registration_requests.approve_modal.approve_subject_to_payment"), 
+        approve_subject_to_payment_admin_registration_request_path(registration_request), 
+        method: :patch, 
+        class: "btn btn-primary" %>
 
-   <div class="form-actions flex items-end justify-end">
-    <%= f.submit t('admin.form.update') %>
+    <%= button_to t("admin.registration_requests.approve_modal.approve"), 
+        approve_admin_registration_request_path(registration_request), 
+        method: :patch, 
+        class: "btn btn-success" %>
+
+    <%= button_to t("admin.registration_requests.approve_modal.reject"), 
+        reject_admin_registration_request_path(registration_request), 
+        method: :patch, 
+        class: "btn btn-danger" %>
   </div>
-<% end %>
+</div>

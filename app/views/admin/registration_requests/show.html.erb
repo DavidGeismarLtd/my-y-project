@@ -23,7 +23,7 @@ as well as a link to its edit page.
 
     <div>
       <% if page.resource.status_pending? %>
-        <%= component :modal, wide: false, title: t('views.products.show.select_quantity.label') do |c| %>
+        <%= component :modal, wide: false, title: t('admin.registration_requests.approve_modal.title') do |c| %>
           <% c.with_button do %>
             <%= link_to t("admin.registration_requests.actions.approve"), '#', class: "button", data: { action: 'click->modal#open' } %>
           <% end %>
@@ -32,7 +32,6 @@ as well as a link to its edit page.
             registration_request: page.resource,
           ) %>
         <% end %>
-        <%= link_to t("admin.registration_requests.actions.deny"), new_admin_organization_credit_path(organization_id: page.resource.id), class: "button"%>
       <% end %>
       <%= link_to(
         t("administrate.actions.edit_resource", name: page.page_title),

@@ -60,7 +60,8 @@ namespace :admin do
   end
   # resources :payment_links, only: [:index, :create, :new, :destroy, :show]
   resources :registration_requests, only: [:index, :show, :edit, :update] do
-    patch :accept, on: :member
+    patch :approve, on: :member
+    patch :approve_subject_to_payment, on: :member
     patch :reject, on: :member
   end
   resources :subscriptions, except: [:new, :create, :edit, :update]
