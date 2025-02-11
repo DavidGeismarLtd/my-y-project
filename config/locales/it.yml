@@ -287,25 +287,20 @@ it:
         already_authenticated_as_user: Hai già effettuato l'accesso come utente, per favore esci prima
         already_authenticated: Sei già autenticato
         not_found_in_database: Questo account non corrisponde ai nostri record
-        unauthenticated: Devi accedere o registrarti prima di continuare.
-        unconfirmed: Devi confermare il tuo indirizzo email prima di continuare.
-        locked: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
-        invalid: '%{authentication_keys} o password non validi.'
-        invalid_token: Token di autenticazione errato.
-        timeout: La tua sessione è scaduta. Accedi di nuovo per continuare.
-        inactive: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora stato attivato.
+      unauthenticated: Devi accedere o registrarti prima di continuare.
+      unconfirmed: Devi confermare il tuo indirizzo email prima di continuare.
+      locked: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
+      invalid: '%{authentication_keys} o password non validi.'
+      invalid_token: Token di autenticazione errato.
+      timeout: La tua sessione è scaduta. Accedi di nuovo per continuare.
+      inactive: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora stato attivato.
       user:
-        already_authenticated_as_user: Hai già effettuato l'accesso come utente, per favore esci prima
+        already_authenticated_as_admin: Hai già effettuato l'accesso come amministratore, per favore esci
         already_authenticated: Hai già effettuato l'accesso.
         not_found_in_database: '%{authentication_keys} o password non validi.'
-        unauthenticated: Devi accedere o registrarti prima di continuare.
-        unconfirmed: Devi confermare il tuo indirizzo email prima di continuare.
-        locked: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
-        invalid: '%{authentication_keys} o password non validi.'
-        invalid_token: Token di autenticazione errato.
-        timeout: La tua sessione è scaduta. Accedi di nuovo per continuare.
-        inactive: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora stato attivato.
     sessions:
+      signed_out: Disconnessione riuscita.
+      signed_in: Accesso effettuato con successo.
       user:
         signed_out: Disconnessione effettuata con successo.
         signed_in: Accesso eseguito con successo.
@@ -329,6 +324,8 @@ it:
         administrator:
           subject: "Sei stato invitato a unirti a %{account_name} come amministratore"
   common:
+    navigation:
+      back_to_ressource: Torna a %{resource}
     page:
       meta_description: Meta descrizione
       og_description: Descrizione OG
@@ -562,10 +559,6 @@ it:
       background_gradient_end: Colore sfumatura finale (home page, obiettivi nella pagina di allenamento)
       font_css_rule: Regola CSS (famiglia di caratteri)
       font_href: Collegamento di errore di battitura
-    account_owner:
-      first_name: Nome
-      last_name: Cognome
-      email: E-mail
     global_config:
       global_config: Configurazione globale
       rise_up_base_url: URL base Rise Up
@@ -866,6 +859,8 @@ it:
       user: Cliente
       registrations: Registrazioni
       total_amount_with_tax: Prezzo totale
+      unit_price: Prezzo unitario
+      price: Prezzo
       total_amount_without_tax: Totale senza tasse
       total_amount_tax: Ammontare della tassa
       total_amount_discount: Sconto totale
@@ -1056,6 +1051,8 @@ it:
       item: Elemento (Prodotto/Organizzazione...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Torna a %{resource}
       page:
         meta_description: Meta descrizione
         og_description: Descrizione OG
@@ -1289,10 +1286,6 @@ it:
         background_gradient_end: Colore sfumatura finale (homepage, obiettivi nella pagina di allenamento)
         font_css_rule: Regola CSS (famiglia di caratteri)
         font_href: Collegamento di errore di battitura
-      account_owner:
-        first_name: Nome
-        last_name: Cognome
-        email: E-mail
       global_config:
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
@@ -1593,6 +1586,8 @@ it:
         user: Client
         registrations: Registrazioni
         total_amount_with_tax: Total Price
+        unit_price: Prezzo unitario
+        price: Prezzo
         total_amount_without_tax: Total without taxes
         total_amount_tax: Tax amount
         total_amount_discount: Total Discount
@@ -1783,6 +1778,8 @@ it:
         item: Item (Product/Organization...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Torna a %{resource}
       page:
         meta_description: Meta descrizione
         og_description: Descrizione OG
@@ -2016,10 +2013,6 @@ it:
         background_gradient_end: Colore sfumatura finale (home page, obiettivi nella pagina di allenamento)
         font_css_rule: Regola CSS (famiglia di caratteri)
         font_href: Collegamento di errore di battitura
-      account_owner:
-        first_name: Nome
-        last_name: Cognome
-        email: E-mail
       global_config:
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
@@ -2320,6 +2313,8 @@ it:
         user: Cliente
         registrations: Registrazioni
         total_amount_with_tax: Prezzo totale
+        unit_price: Prezzo unitario
+        price: Prezzo
         total_amount_without_tax: Totale senza tasse
         total_amount_tax: Ammontare della tassa
         total_amount_discount: Sconto totale
@@ -2726,6 +2721,8 @@ it:
         one: Preventivo
         other: Preventivi
     attributes:
+      navigation:
+        back_to_ressource: Torna a %{resource}
       page:
         meta_description: Meta descrizione
         og_description: Descrizione OG
@@ -2959,10 +2956,6 @@ it:
         background_gradient_end: Colore sfumatura finale (home page, obiettivi nella pagina di allenamento)
         font_css_rule: Regola CSS (famiglia di caratteri)
         font_href: Collegamento di errore di battitura
-      account_owner:
-        first_name: Nome
-        last_name: Cognome
-        email: E-mail
       global_config:
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
@@ -3263,6 +3256,8 @@ it:
         user: Cliente
         registrations: Registrazioni
         total_amount_with_tax: Prezzo totale
+        unit_price: Prezzo unitario
+        price: Prezzo
         total_amount_without_tax: Totale senza tasse
         total_amount_tax: Ammontare della tassa
         total_amount_discount: Sconto totale
@@ -3673,6 +3668,10 @@ it:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    footer:
+      account: Account
+      ressources: Risorse
+      links: Link
     learners:
       learner:
         organization_owner: Team leader

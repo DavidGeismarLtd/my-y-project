@@ -287,25 +287,20 @@ zh-CN:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已通过身份验证
         not_found_in_database: 此帐户与我们的记录不符
-        unauthenticated: 您需要登入或注册后才能继续。
-        unconfirmed: 您需要确认您的邮箱地址后才能继续。
-        locked: 您已成功注册。然而，由于您的账户被锁定，我们无法让您登录。
-        invalid: 无效的%{authentication_keys}或密码。
-        invalid_token: 身份验证令牌不正确。
-        timeout: 您的会话已过期。请重新登录以继续。
-        inactive: 您已成功注册。但是，我们无法为您登录，因为您的帐户尚未激活。
+      unauthenticated: 您需要登录或注册后才能继续。
+      unconfirmed: 您必须确认您的邮箱地址才能继续。
+      locked: 您已成功注册。但是，由于您的账户被锁定，我们无法为您登录。
+      invalid: 无效的%{authentication_keys}或密码。
+      invalid_token: 身份验证令牌不正确。
+      timeout: 您的会话已过期。请重新登录以继续。
+      inactive: 您已成功注册。但是，我们无法让您登录，因为您的账户尚未激活。
       user:
-        already_authenticated_as_user: 您已经以用户身份登录，请先注销
+        already_authenticated_as_admin: 您已作为管理员登录，请先登出
         already_authenticated: 您已登录。
         not_found_in_database: 无效的%{authentication_keys}或密码。
-        unauthenticated: 您需要登录或注册后才能继续。
-        unconfirmed: 您必须确认您的电子邮件地址才能继续。
-        locked: 您已成功注册。但是，由于您的账户已锁定，我们无法为您登录。
-        invalid: 无效的%{authentication_keys}或密码。
-        invalid_token: 认证令牌错误。
-        timeout: 您的会话已过期。请重新登录以继续。
-        inactive: 您已成功注册。但是，由于您的账户尚未激活，我们无法为您登录。
     sessions:
+      signed_out: 注销成功。
+      signed_in: 登录成功。
       user:
         signed_out: 成功注销。
         signed_in: 成功登录。
@@ -329,6 +324,8 @@ zh-CN:
         administrator:
           subject: "您被邀请以管理员身份加入%{account_name}"
   common:
+    navigation:
+      back_to_ressource: 返回%{resource}
     page:
       meta_description: Meta 描述
       og_description: OG 描述
@@ -562,10 +559,6 @@ zh-CN:
       background_gradient_end: End gradient color (homepage, goals on training page)
       font_css_rule: Css 规则（字体系列）
       font_href: 排版链接
-    account_owner:
-      first_name: 名
-      last_name: 姓
-      email: 电子邮件地址
     global_config:
       global_config: 全局配置
       rise_up_base_url: Rise Up 基本网址
@@ -866,6 +859,8 @@ zh-CN:
       user: 客户
       registrations: 注册
       total_amount_with_tax: 总价
+      unit_price: 单价
+      price: 价格
       total_amount_without_tax: 税前总计
       total_amount_tax: 税额
       total_amount_discount: 总折扣
@@ -1056,6 +1051,8 @@ zh-CN:
       item: 项目 (产品/组织...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: 返回%{resource}
       page:
         meta_description: 元描述
         og_description: OG描述
@@ -1289,10 +1286,6 @@ zh-CN:
         background_gradient_end: 结束渐变颜色（主页，培训页面上的目标）
         font_css_rule: CSS 规则 （字体家族）
         font_href: 排版链接
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: 电子邮件地址
       global_config:
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
@@ -1593,6 +1586,8 @@ zh-CN:
         user: 客户
         registrations: 注册
         total_amount_with_tax: 总价
+        unit_price: 单价
+        price: 价格
         total_amount_without_tax: 税前总计
         total_amount_tax: 税额
         total_amount_discount: 总折扣
@@ -1783,6 +1778,8 @@ zh-CN:
         item: 项目（产品/组织）
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: 返回%{resource}
       page:
         meta_description: 元描述
         og_description: OG描述
@@ -2016,10 +2013,6 @@ zh-CN:
         background_gradient_end: 结束梯度颜色<b>(</b>主页，培训页面上的目标）
         font_css_rule: CSS规则<b>(</b>font-family)
         font_href: 排版链接
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: 电子邮件地址
       global_config:
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
@@ -2320,6 +2313,8 @@ zh-CN:
         user: 客户
         registrations: 注册
         total_amount_with_tax: 总价
+        unit_price: 单价
+        price: 价格
         total_amount_without_tax: 税前总计
         total_amount_tax: 税额
         total_amount_discount: 总折扣
@@ -2670,6 +2665,8 @@ zh-CN:
       quote:
         other: 报价
     attributes:
+      navigation:
+        back_to_ressource: 返回%{resource}
       page:
         meta_description: 元描述
         og_description: OG描述
@@ -2903,10 +2900,6 @@ zh-CN:
         background_gradient_end: 结束渐变颜色（主页，培训页目标）
         font_css_rule: CSS规则（字体族）
         font_href: 链接排版
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: 电子邮件地址
       global_config:
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
@@ -3207,6 +3200,8 @@ zh-CN:
         user: 客户
         registrations: 注册
         total_amount_with_tax: 总价
+        unit_price: 单价
+        price: 价格
         total_amount_without_tax: 税前总计
         total_amount_tax: 税额
         total_amount_discount: 总折扣
@@ -3615,6 +3610,10 @@ zh-CN:
   callback_form_submission:
     success: 您的消息已成功发送，我们将很快回复您
   views:
+    footer:
+      account: 帐户
+      ressources: Ressources
+      links: 链接
     learners:
       learner:
         organization_owner: 团队负责人

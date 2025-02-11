@@ -287,25 +287,20 @@ vi:
         already_authenticated_as_user: Bạn đã đăng nhập dưới dạng người dùng, vui lòng đăng xuất trước
         already_authenticated: Bạn đã được xác thực
         not_found_in_database: Tài khoản này không khớp với hồ sơ của chúng tôi
-        unauthenticated: Bạn cần đăng nhập hoặc đăng ký trước khi tiếp tục.
-        unconfirmed: Bạn phải xác nhận địa chỉ email của mình trước khi tiếp tục.
-        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn đã bị khóa.
-        invalid: Không hợp lệ %{authentication_keys} hoặc mật khẩu.
-        invalid_token: Mã thông báo xác thực không chính xác.
-        timeout: Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
-        inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn chưa được kích hoạt.
+      unauthenticated: Bạn cần đăng nhập hoặc đăng ký trước khi tiếp tục.
+      unconfirmed: Bạn phải xác nhận địa chỉ email trước khi tiếp tục.
+      locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn bị khóa.
+      invalid: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
+      invalid_token: Mã xác thực không chính xác.
+      timeout: Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
+      inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn chưa được kích hoạt.
       user:
-        already_authenticated_as_user: Bạn đã đăng nhập dưới dạng người dùng, vui lòng đăng xuất trước
+        already_authenticated_as_admin: Bạn đã đăng nhập dưới tư cách quản trị viên, vui lòng đăng xuất
         already_authenticated: Bạn đã đăng nhập.
         not_found_in_database: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
-        unauthenticated: Bạn cần đăng nhập hoặc đăng ký trước khi tiếp tục.
-        unconfirmed: Bạn phải xác nhận địa chỉ email của bạn trước khi tiếp tục.
-        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn đã bị khóa.
-        invalid: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
-        invalid_token: Mã thông báo xác thực không chính xác.
-        timeout: Phiên làm việc của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
-        inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn chưa được kích hoạt.
     sessions:
+      signed_out: Đăng xuất thành công.
+      signed_in: Đăng nhập thành công.
       user:
         signed_out: Đăng xuất thành công.
         signed_in: Đăng nhập thành công.
@@ -329,6 +324,8 @@ vi:
         administrator:
           subject: "Bạn được mời tham gia %{account_name} với tư cách là quản trị viên"
   common:
+    navigation:
+      back_to_ressource: Đến tài nguyên %{resource}
     page:
       meta_description: Mô tả meta
       og_description: Mô tả OG
@@ -562,10 +559,6 @@ vi:
       background_gradient_end: Màu kết thúc của gradient (trang chủ, mục tiêu trên trang đào tạo)
       font_css_rule: Quy tắc Css (font-family)
       font_href: Liên kết giữa lỗi đánh máy
-    account_owner:
-      first_name: Tên
-      last_name: Họ
-      email: Email
     global_config:
       global_config: Cấu hình toàn cầu
       rise_up_base_url: Rise Up URL cơ bản
@@ -866,6 +859,8 @@ vi:
       user: Khách hàng
       registrations: Đăng ký
       total_amount_with_tax: Tổng giá
+      unit_price: Giá theo đơn vị
+      price: Giá
       total_amount_without_tax: Tổng trước thuế
       total_amount_tax: Số tiền thuế
       total_amount_discount: Tổng giảm giá
@@ -1056,6 +1051,8 @@ vi:
       item: Mục (Sản phẩm/Tổ chức...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Đến tài nguyên %{resource}
       page:
         meta_description: Mô tả meta
         og_description: Mô tả OG
@@ -1289,10 +1286,6 @@ vi:
         background_gradient_end: Màu kết thúc gradient (Trang chủ, mục tiêu trên trang đào tạo)
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết typo
-      account_owner:
-        first_name: Tên
-        last_name: Họ
-        email: Email
       global_config:
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
@@ -1593,6 +1586,8 @@ vi:
         user: Khách hàng
         registrations: Đăng ký
         total_amount_with_tax: Tổng giá
+        unit_price: Đơn giá
+        price: Giá
         total_amount_without_tax: Tổng trước thuế
         total_amount_tax: Số tiền thuế
         total_amount_discount: Tổng giảm giá
@@ -1783,6 +1778,8 @@ vi:
         item: Mục (Sản phẩm/Tổ chức...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Quay lại %{resource}
       page:
         meta_description: Mô tả meta
         og_description: Mô tả OG
@@ -2016,10 +2013,6 @@ vi:
         background_gradient_end: Màu gradient kết thúc (trang chủ, mục tiêu trên trang đào tạo)
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết Typo
-      account_owner:
-        first_name: Tên
-        last_name: Họ
-        email: Email
       global_config:
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
@@ -2320,6 +2313,8 @@ vi:
         user: Khách hàng
         registrations: Đăng ký
         total_amount_with_tax: Tổng giá
+        unit_price: Giá theo đơn vị
+        price: Giá
         total_amount_without_tax: Tổng trước thuế
         total_amount_tax: Số thuế
         total_amount_discount: Tổng giảm giá
@@ -2670,6 +2665,8 @@ vi:
       quote:
         other: Báo giá
     attributes:
+      navigation:
+        back_to_ressource: Đến tài nguyên %{resource}
       page:
         meta_description: Mô tả meta
         og_description: Mô tả OG
@@ -2903,10 +2900,6 @@ vi:
         background_gradient_end: Màu gradient kết thúc (trang chủ, mục tiêu trên trang đào tạo)
         font_css_rule: Quy tắc CSS (font-family)
         font_href: Liên kết kiểu
-      account_owner:
-        first_name: Tên
-        last_name: Họ
-        email: Email
       global_config:
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
@@ -3207,6 +3200,8 @@ vi:
         user: Khách hàng
         registrations: Đăng ký
         total_amount_with_tax: Tổng giá
+        unit_price: Đơn giá
+        price: Giá
         total_amount_without_tax: Tổng trước thuế
         total_amount_tax: Số thuế
         total_amount_discount: Giảm giá tổng thể
@@ -3615,6 +3610,10 @@ vi:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    footer:
+      account: Tài khoản
+      ressources: Tài nguyên
+      links: Liên kết
     learners:
       learner:
         organization_owner: Trưởng nhóm

@@ -287,25 +287,20 @@ uk:
         already_authenticated_as_user: Ви вже ввійшли як користувач, будь ласка, спочатку вийдіть
         already_authenticated: Ви вже автентифіковані
         not_found_in_database: Цей обліковий запис не відповідає нашим записам
-        unauthenticated: Перш ніж продовжити, вам потрібно увійти або зареєструватися.
-        unconfirmed: Перш ніж продовжити, вам слід підтвердити свою адресу електронної пошти.
-        locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він заблокований.
-        invalid: Недійсні %{authentication_keys} або пароль.
-        invalid_token: Невірний токен автентифікації.
-        timeout: Час дії вашого сеансу вичерпано. Увійдіть знову, щоб продовжити.
-        inactive: Ви успішно зареєструвались. Однак ми не можемо увійти до вашого облікового запису, оскільки він ще не активований.
+      unauthenticated: Перш ніж продовжити, вам потрібно увійти або зареєструватися.
+      unconfirmed: Перш ніж продовжити, вам потрібно підтвердити свою адресу електронної пошти.
+      locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він заблокований.
+      invalid: Недійсний %{authentication_keys} або пароль.
+      invalid_token: Невірний маркер автентифікації.
+      timeout: Час дії вашого сеансу вичерпано. Будь ласка, увійдіть ще раз, щоб продовжити.
+      inactive: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він ще не активований.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_admin: Ви вже ввійшли як адміністратор, будь ласка, вийдіть
         already_authenticated: Ви вже ввійшли в систему.
         not_found_in_database: Недійсні %{authentication_keys} або пароль.
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
     sessions:
+      signed_out: Вихід з системи виконано успішно.
+      signed_in: Вхід в систему виконано успішно.
       user:
         signed_out: Ви успішно вийшли з системи.
         signed_in: Ви успішно увійшли в систему.
@@ -329,6 +324,8 @@ uk:
         administrator:
           subject: "Вас запросили приєднатися до %{account_name} як адміністратор"
   common:
+    navigation:
+      back_to_ressource: Повернутися до %{resource}
     page:
       meta_description: Мета-опис
       og_description: OG опис
@@ -562,10 +559,6 @@ uk:
       background_gradient_end: Кінцевий колір градієнта (головна сторінка, цілі на сторінці навчання)
       font_css_rule: Правило CSS (font-family)
       font_href: Посилання на шрифт
-    account_owner:
-      first_name: Ім'я
-      last_name: Прізвище
-      email: Ел. адреса
     global_config:
       global_config: Глобальна конфігурація
       rise_up_base_url: Базова URL-адреса Rise Up
@@ -866,6 +859,8 @@ uk:
       user: Клієнт
       registrations: Реєстрації
       total_amount_with_tax: Загальна ціна
+      unit_price: Ціна за одиницю
+      price: Ціна
       total_amount_without_tax: Всього до сплати податків
       total_amount_tax: Сума податку
       total_amount_discount: Загальна знижка
@@ -1056,6 +1051,8 @@ uk:
       item: Елемент (Продукт/Організація...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Повернутися до %{resource}
       page:
         meta_description: Мета-опис
         og_description: Опис OG
@@ -1289,10 +1286,6 @@ uk:
         background_gradient_end: Кінцевий колір градієнта (головна сторінка, цілі на сторінці навчання)
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
-      account_owner:
-        first_name: Ім'я
-        last_name: Прізвище
-        email: Ел. адреса
       global_config:
         global_config: Глобальна конфігурація
         rise_up_base_url: Базова URL-адреса Rise Up
@@ -1593,6 +1586,8 @@ uk:
         user: Клієнт
         registrations: Реєстрації
         total_amount_with_tax: Загальна ціна
+        unit_price: Ціна за одиницю
+        price: Ціна
         total_amount_without_tax: Всього до сплати податків
         total_amount_tax: Сума податку
         total_amount_discount: Загальна знижка
@@ -1783,6 +1778,8 @@ uk:
         item: Елемент (Продукт/Організація...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Повернутися до %{resource}
       page:
         meta_description: Мета-опис
         og_description: Опис OG
@@ -2016,10 +2013,6 @@ uk:
         background_gradient_end: Кінцевий колір градієнта (головна сторінка, цілі на сторінці навчання)
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
-      account_owner:
-        first_name: Ім'я
-        last_name: Прізвище
-        email: Ел. адреса
       global_config:
         global_config: Глобальна конфігурація
         rise_up_base_url: Rise Up base url
@@ -2320,6 +2313,8 @@ uk:
         user: Клієнт
         registrations: Реєстрації
         total_amount_with_tax: Загальна ціна
+        unit_price: Ціна за одиницю
+        price: Ціна
         total_amount_without_tax: Загальна сума без урахування податків
         total_amount_tax: Сума податку
         total_amount_discount: Загальна знижка
@@ -2838,6 +2833,8 @@ uk:
         many: Комерційних пропозицій
         other: Комерційні пропозиції
     attributes:
+      navigation:
+        back_to_ressource: Повернутися до %{resource}
       page:
         meta_description: Мета-опис
         og_description: Опис OG
@@ -3071,10 +3068,6 @@ uk:
         background_gradient_end: Кінцевий колір градієнта (головна сторінка, цілі на сторінці навчання)
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
-      account_owner:
-        first_name: Ім'я
-        last_name: Прізвище
-        email: Ел. адреса
       global_config:
         global_config: Глобальна конфігурація
         rise_up_base_url: Rise Up base url
@@ -3375,6 +3368,8 @@ uk:
         user: Клієнт
         registrations: Реєстрації
         total_amount_with_tax: Загальна ціна
+        unit_price: Ціна за одиницю
+        price: Ціна
         total_amount_without_tax: Всього до сплати податків
         total_amount_tax: Сума податку
         total_amount_discount: Загальна знижка
@@ -3785,6 +3780,10 @@ uk:
   callback_form_submission:
     success: Ваш запит прийнято, ми зв'яжемося з вами найближчим часом
   views:
+    footer:
+      account: Обліковий запис
+      ressources: Ресурси
+      links: Посилання
     learners:
       learner:
         organization_owner: Керівник команди
