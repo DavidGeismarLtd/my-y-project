@@ -16,7 +16,7 @@ en:
       contact:
         title: "Contact Us"
         sections:
-          contact_01:
+          contact_simple:
             title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Send a message"
@@ -34,12 +34,12 @@ en:
       terms:
         title: "Terms and Conditions"
         sections:
-          text_01:
+          text_left:
             title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Privacy Policy"
         sections:
-          text_01:
+          text_left:
             title: "Privacy Policy"
             body: "Lorem ipsum..."

@@ -27,7 +27,7 @@ es:
             background_gradient_end: "Color final"
             text_color_on_gradient: "Color de texto en gradiente"
         sections:
-          navbar_01:
+          navbar_simple:
             name: "Encabezado"
             settings:
               mobile_logo: "Logo móvil"
@@ -43,7 +43,7 @@ es:
               list_item:
                 settings:
                   product: "Producto"
-          text_01:
+          text_left:
             name: "Texto simple"
             settings:
               title: "Título"
@@ -58,7 +58,7 @@ es:
               team_account_body: "Texto"
               existing_account_title: "Título"
               existing_account_body: "Texto"
-          contact_01:
+          contact_simple:
             name: "Contáctanos"
             settings:
               title: "Título a la izquierda"

@@ -16,7 +16,7 @@ es:
       contact:
         title: "Contáctanos"
         sections:
-          contact_01:
+          contact_simple:
             title: "Contáctanos"
             body: "Lorem ipsum..."
             form_title: "Enviar un mensaje"
@@ -34,12 +34,12 @@ es:
       terms:
         title: "Términos y Condiciones"
         sections:
-          text_01:
+          text_left:
             title: "Términos y Condiciones"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Política de Privacidad"
         sections:
-          text_01:
+          text_left:
             title: "Política de Privacidad"
             body: "Lorem ipsum..."

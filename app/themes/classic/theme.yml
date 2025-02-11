@@ -127,16 +127,16 @@ presets:
     - title: "{{ 'maglev_preset.pages.index.title' | t }}"
       path: 'index'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: &shared_navbar_settings
           logo: null
           mobile_logo: null
           display_search: false
         blocks: []
-      - type: 'all_products'
+      - type: 'shop_all_products'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.all_products.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.all_products.subtitle' | t }}"
+          title: "{{ 'maglev_preset.pages.index.sections.shop_all_products.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_all_products.subtitle' | t }}"
           display_filters: false
         blocks: 
         - type: list_item
@@ -158,14 +158,14 @@ presets:
     - title: "{{ 'maglev_preset.pages.contact.title' | t }}"
       path: 'contact'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'contact_01'
+      - type: 'contact_simple'
         settings:
-          title: "{{ 'maglev_preset.pages.contact.sections.contact_01.title' | t }}"
-          body: "{{ 'maglev_preset.pages.contact.sections.contact_01.body' | t }}"
-          form_title: "{{ 'maglev_preset.pages.contact.sections.contact_01.form_title' | t }}"
+          title: "{{ 'maglev_preset.pages.contact.sections.contact_simple.title' | t }}"
+          body: "{{ 'maglev_preset.pages.contact.sections.contact_simple.body' | t }}"
+          form_title: "{{ 'maglev_preset.pages.contact.sections.contact_simple.form_title' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -175,18 +175,18 @@ presets:
     - title: "{{ 'maglev_preset.pages.select_account.title' | t }}"
       path: 'select-account'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'account_01'
+      - type: 'select_account'
         settings:
-          title: "{{ 'maglev_preset.pages.select_account.sections.account_01.title' | t }}"
-          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t }}"
-          individual_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_body' | t }}"
-          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_title' | t }}"
-          team_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_body' | t }}"
-          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_title' | t }}"
-          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_body' | t }}"
+          title: "{{ 'maglev_preset.pages.select_account.sections.select_account.title' | t }}"
+          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.individual_account_title' | t }}"
+          individual_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.individual_account_body' | t }}"
+          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.team_account_title' | t }}"
+          team_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.team_account_body' | t }}"
+          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_title' | t }}"
+          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -196,12 +196,12 @@ presets:
     - title: "{{ 'maglev_preset.pages.new_organization.title' | t }}"
       path: 'new-organization'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'account_02'
+      - type: 'new_organization'
         settings:
-          body: "{{ 'maglev_preset.pages.new_organization.sections.account_02.body' | t }}"
+          body: "{{ 'maglev_preset.pages.new_organization.sections.new_organization.body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -211,13 +211,13 @@ presets:
     - title: "{{ 'maglev_preset.pages.authors.title' | t }}"
       path: 'authors'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'authors_01'
+      - type: 'author_simple'
         settings:
-          title: "{{ 'maglev_preset.pages.contact.sections.authors_01.title' | t }}"
-          title: "{{ 'maglev_preset.pages.contact.sections.authors_01.subtitle' | t }}"
+          title: "{{ 'maglev_preset.pages.contact.sections.author_simple.title' | t }}"
+          title: "{{ 'maglev_preset.pages.contact.sections.author_simple.subtitle' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -227,13 +227,13 @@ presets:
     - title: "{{ 'maglev_preset.pages.privacy_policy.title' | t }}"
       path: 'privacy-policy'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_01'
+      - type: 'content_text_left'
         settings:
-          title: "{{ 'maglev_preset.pages.privacy_policy.sections.text_01.title' | t }}"
-          body: "{{ 'maglev_preset.pages.privacy_policy.sections.text_01.body' | t }}"
+          title: "{{ 'maglev_preset.pages.privacy_policy.sections.content_text_left.title' | t }}"
+          body: "{{ 'maglev_preset.pages.privacy_policy.sections.content_text_left.body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -243,13 +243,13 @@ presets:
     - title: "{{ 'maglev_preset.pages.terms.title' | t }}"
       path: 'terms'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_01'
+      - type: 'content_text_left'
         settings:
-          title: "{{ 'maglev_preset.pages.terms.sections.text_01.title' | t }}"
-          body: "{{ 'maglev_preset.pages.terms.sections.text_01.body' | t }}"
+          title: "{{ 'maglev_preset.pages.terms.sections.content_text_left.title' | t }}"
+          body: "{{ 'maglev_preset.pages.terms.sections.content_text_left.body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -259,7 +259,7 @@ presets:
     - title: "{{ 'maglev_preset.pages.new_quote.title' | t }}"
       path: 'quotes/new'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
       - type: 'quote_form_01'
@@ -289,7 +289,7 @@ presets:
     - title: "{{ 'maglev_preset.pages.index.title' | t }}"
       path: 'index'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: &shared_navbar_settings
           logo: "{{ assets.logo }}"
           mobile_logo: "{{ assets.mobile_logo || assets.logo }}"
@@ -317,7 +317,7 @@ presets:
         #       href: "#"
         #       link_type: 'url'
         #       link_id: null
-      - type: 'all_products'
+      - type: 'shop_all_products'
         settings:
           title: "{{ legacy_pages.catalogue.title }}"
           subtitle: "{{ legacy_pages.catalogue.subtitle }}"
@@ -341,10 +341,10 @@ presets:
     - title: "{{ 'maglev_preset.pages.contact.title' | t }}"
       path: 'contact'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'contact_01'
+      - type: 'contact_simple'
         settings:
           title: "{{ legacy_pages.contact.page_title_1 }}"
           body: "{{ legacy_pages.contact.page_description_1 }}"
@@ -358,10 +358,10 @@ presets:
     - title: "{{ 'maglev_preset.pages.authors.title' | t }}"
       path: 'authors'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'authors_01'
+      - type: 'author_simple'
         settings:
           title: "{{ legacy_pages.authors.title }}"
           subtitle: "{{ legacy_pages.authors.subtitle }}"
@@ -374,18 +374,18 @@ presets:
     - title: "{{ 'maglev_preset.pages.select_account.title' | t }}"
       path: 'select-account'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'account_01'
+      - type: 'select_account'
         settings:
-          title: "{{ 'maglev_preset.pages.select_account.sections.account_01.title' | t }}"
-          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t }}"
-          individual_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t %}{{ legacy_pages.select_account.individual_account_description | default: body }}"
-          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_title' | t }}"
-          team_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.account_01.team_account_body' | t %}{{ legacy_pages.select_account.team_account_description | default: body }}"
-          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_title' | t }}"
-          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_body' | t }}"
+          title: "{{ 'maglev_preset.pages.select_account.sections.select_account.title' | t }}"
+          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.individual_account_title' | t }}"
+          individual_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.select_account.individual_account_title' | t %}{{ legacy_pages.select_account.individual_account_description | default: body }}"
+          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.team_account_title' | t }}"
+          team_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.select_account.team_account_body' | t %}{{ legacy_pages.select_account.team_account_description | default: body }}"
+          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_title' | t }}"
+          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -395,10 +395,10 @@ presets:
     - title: "{{ 'maglev_preset.pages.new_organization.title' | t }}"
       path: 'new-organization'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'account_02'
+      - type: 'new_organization'
         settings:
           body: "{{ legacy_pages.organization_new.description }}"
         blocks: []
@@ -410,10 +410,10 @@ presets:
     - title: "{{ 'maglev_preset.pages.privacy_policy.title' | t }}"
       path: 'privacy-policy'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_01'
+      - type: 'content_text_left'
         settings:
           title: "{{ legacy_pages.privacy_policy.title }}"
           body: "{{ legacy_pages.privacy_policy.body }}"
@@ -426,10 +426,10 @@ presets:
     - title: "{{ 'maglev_preset.pages.terms.title' | t }}"
       path: 'terms'
       sections:
-      - type: 'navbar_01'
+      - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_01'
+      - type: 'content_text_left'
         settings:
           title: "{{ legacy_pages.terms.title }}"
           body: "{{ legacy_pages.terms.body }}"

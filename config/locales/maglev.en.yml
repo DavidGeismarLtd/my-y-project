@@ -27,13 +27,13 @@ en:
             background_gradient_end: "End color"
             text_color_on_gradient: "Text color on gradient"
         sections:
-          navbar_01:
+          navbar_simple:
             name: "Header"
             settings:
               mobile_logo: "Mobile logo"
               gradient_start: "Start color"
               gradient_end: "End color"
-          all_products:
+          shop_all_products:
             name: "All products"
             settings:
               title: "Title"
@@ -46,14 +46,14 @@ en:
               list_item:
                 settings:
                   product: "Product"
-          text_01:
+          content_text_left:
             name: "Simple text"
             settings:
               title: "Title"
               body: "Body"
               gradient_start: 
               gradient_end: "End color"
-          account_01:
+          select_account:
             name: "Select account"
             settings:
               title: "Main title"
@@ -65,7 +65,7 @@ en:
               existing_account_body: "Text"
               gradient_start: 
               gradient_end: "End color"
-          contact_01:
+          contact_simple:
             name: "Contact us"
             settings:
               title: "Left title"
