@@ -14,6 +14,6 @@ module ArgumentHelper
         # else
         #     'fa-fw fa-solid fa-check'
         # end
-        'fa-fw fa-solid fa-check'
+        'fa-fw fa-solid fa-bookmark'
     end
   end

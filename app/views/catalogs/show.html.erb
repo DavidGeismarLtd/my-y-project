@@ -8,7 +8,7 @@
     url_proc: -> (locale) { catalog_url(locale, @catalog) }
   ) %>
 <div class="lg:grid lg:grid-cols-12 min-h-screen">
-  <div class="lg:col-span-12 relative">
+  <div class="lg:col-span-12 relative bg-riseup-light-hero-background">
     <%= render 'catalogs/hero', catalog: @catalog %>
     <div class="lg:flex gap-6 px-8 py-6 items-start">
       <% if should_render_filters_on_homepage? %>

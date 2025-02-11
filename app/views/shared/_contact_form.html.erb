@@ -1,52 +1,66 @@
-<%= form_with local: true, model: ticket, url: main_app.tickets_path, class: "mt-6 grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:gap-x-8" do |f| %>
-    <div>
-      <%= f.label :last_name, class: "block text-sm font-medium text-gray-900" %>
-      <div class="mt-1">
+<%= form_with local: true, model: ticket, url: main_app.tickets_path, class: "grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:gap-x-8" do |f| %>
+    <div class="field-unit">
+      <div class="field-unit__label">
+        <%= f.label :last_name, class: "block text-sm font-medium text-gray-900" %>
+      </div>
+      <div class="mt-1 field-unit__field">
         <%= f.text_field :last_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
       </div>
     </div>
-    <div>
-      <%= f.label :first_name, class: "block text-sm font-medium text-gray-900" %>
-      <div class="mt-1">
+    <div class="field-unit">
+      <div class="field-unit__label">
+        <%= f.label :first_name, class: "block text-sm font-medium text-gray-900" %>
+      </div>
+      <div class="mt-1 field-unit__field">
         <%= f.text_field :first_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
       </div>
     </div>
-    <div>
-      <%= f.label :email, required: true, class: "block text-sm font-medium text-gray-900" %>
-      <div class="mt-1">
+    <div class="field-unit">
+      <div class="field-unit__label">
+        <%= f.label :email, required: true, class: "block text-sm font-medium text-gray-900" %>
+      </div>
+      <div class="mt-1 field-unit__field">
         <%= f.text_field :email, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
       </div>
     </div>
-    <div>
+    <div class="field-unit">
       <div class="flex justify-between">
-        <%= f.label :phone, required: false, class: "block text-sm font-medium text-gray-900" %>
+        <div class="field-unit__label">
+          <%= f.label :phone, required: false, class: "block text-sm font-medium text-gray-900" %>
+        </div>
         <span id="phone-optional" class="text-sm text-gray-500"><%= I18n.t("views.contact.optional") %></span>
       </div>
-      <div class="mt-1">
+      <div class="mt-1 field-unit__field">
         <%= f.text_field :phone_number, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
       </div>
     </div>
-    <div>
+    <div class="field-unit">
       <div class="flex justify-between">
-        <%= f.label :company_name, required: false, class: "block text-sm font-medium text-gray-900" %>
+        <div class="field-unit__label">
+          <%= f.label :company_name, required: false, class: "block text-sm font-medium text-gray-900" %>
+        </div>
         <span id="phone-optional" class="text-sm text-gray-500"><%= I18n.t("views.contact.optional") %></span>
       </div>
-      <div class="mt-1">
+      <div class="mt-1 field-unit__field">
         <%= f.text_field :company_name, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
       </div>
     </div>
-    <div class="">
-      <%= f.label :learners_count, required: false, class: "block text-sm font-medium text-gray-900" %>
-      <div class="mt-1">
+    <div class="field-unit">
+      <div class="field-unit__label">
+        <%= f.label :learners_count, required: false, class: "block text-sm font-medium text-gray-900" %>
+      </div>
+      <div class="mt-1 field-unit__field">
         <%= f.select :learners_count, learners_count_select_values, {}, {class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" } %>
       </div>
     </div>
-    <div class="lg:col-span-2">
+    <div class="lg:col-span-2 field-unit">
       <div class="flex justify-between">
-        <%= f.label :message, required: true, class: "block text-sm font-medium text-gray-900" %>
+        <div class="field-unit__label">
+          <%= f.label :message, required: true, class: "block text-sm font-medium text-gray-900" %>
+        </div>
         <span id="message-max" class="text-sm text-gray-500"><%= I18n.t("views.contact.max_chars", max: 500) %></span>
       </div>
-      <div class="mt-1">
+      <div class="mt-1 field-unit__field">
         <%= f.text_area :message, rows: 7, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border border-gray-300 border-solid border-2 rounded-md"%>
       </div>
       <div class='w-full text-black text-xs p-1'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: main_app.privacy_policy_url, account_name: current_tenant.human_name) %></div>

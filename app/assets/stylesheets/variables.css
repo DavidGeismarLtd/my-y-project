@@ -110,6 +110,10 @@
   background: var(--btn-primary-background-color);
 }
 
+.border-b-primary {
+  border-bottom-color: var(--btn-primary-background-color);
+}
+
 .bg-primary-as-text {
   color: var(--btn-primary-background-color);
 }
@@ -214,4 +218,12 @@
 
 .input-icon path {
   @apply text-riseup-inputs-border-darker;
+}
+
+.icon-light-gray-color {
+  @apply text-riseup-text-light-gray;
+}
+
+.icon-light-gray-color path {
+  @apply fill-riseup-text-light-gray;
 }

@@ -340,6 +340,8 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: Meta description
       og_description: OG description
@@ -885,6 +887,8 @@ en:
       user: Client
       registrations: Registrations
       total_amount_with_tax: Total Price
+      unit_price: Unit Price
+      price: Price
       total_amount_without_tax: Total without taxes
       total_amount_tax: Tax amount
       total_amount_discount: Total Discount
@@ -1545,6 +1549,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    footer:
+      account: Account
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: Team leader

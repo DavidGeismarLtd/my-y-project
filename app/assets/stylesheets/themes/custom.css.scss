@@ -2,6 +2,14 @@
 html {
     font-size: 16px;
     line-height: 16px;
+    height: 100%;
+}
+
+body {
+    height: 100%;
+    > div.flex {
+        min-height: 100%;
+    }
 }
 
 /* custom accordions animation */
@@ -366,6 +374,193 @@ input, textarea, .selectize-control .selectize-input {
     }
 }
 
+.field-unit {
+    min-width: 1px;
+    flex-direction: column;
+    .field-unit__label {
+        width: 100%;
+        margin-left: 0;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        align-content: center;
+        margin-bottom: 6px;
+        label {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--text-light-grey);
+            text-align: left;
+            &:after {
+                color:var(--text-light-grey);
+            }
+        }
+        .badge-locale {
+            margin-left: 8px;
+            border-radius: 2px;
+            border: 1px solid var(--border-color);
+            background-color: var(--text-default);
+            font-size: 10px;
+            padding: 0 4px;
+            line-height: 14px;
+        }
+    }
+    .field-unit__field {
+        margin-left: 0;
+        margin-top: auto;
+        &:not([class*="max-w"]) {
+            max-width: unset;
+        }
+        .input {
+            position: relative;
+        }
+        &:has(input[type="color"]) {
+            display: flex;
+            margin-top: auto;
+        }
+        .attachments-listing {
+            img, .empty, .name {
+                height: 82px;
+                width: auto;
+                max-width: 100%;
+                object-fit: contain;
+                object-position: left;
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                &:is(.empty) {
+                    width: 82px;
+                    border-style: dashed;
+                    border-width: 2px;
+                    margin-bottom: 4px;
+                    &:hover {
+                        cursor: pointer;
+                    }
+                }
+                &:is(.name) {
+                    width: 82px;
+                    font-size: 0px;
+                    line-height: 0px;
+                    position: relative;
+                    i {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        font-size: 38px;
+                        color: var(--text-grey);
+                    }
+                }
+            }
+
+            .attachment-name {
+                font-size: 12px;
+                color: var(--text-light-grey);
+                margin-top: 6px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                .actual {
+                    color: var(--text-grey);
+                    font-weight: 600;
+                }
+                a {
+                    color: var(--text-grey);
+                }
+            }
+        }
+    }
+    .field-unit__hint {
+        margin-top: 6px;
+        font-size: 14px;
+        color: var(--text-grey);
+    }
+    &.field-unit--boolean, &.field-unit--publication-status-field {
+        &:is(.field-unit--boolean) {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            .field-unit__field {
+                margin-top: 0;
+            }
+            .field-unit__label {
+                width: auto;
+                margin-bottom: 0px;
+                flex-shrink: 0;
+            }
+            .field-unit__hint {
+                margin-top: 0;
+                width: 100%;
+            }
+            label {
+                font-size: 14px;
+                font-weight: normal;
+                margin-left: 0.5rem;
+                text-transform: none;
+                color: var(--text-default);
+            }
+        }
+        &:is(.field-unit--publication-status-field) .field-unit__field {
+            label {
+                font-size: 14px;
+                font-weight: normal;
+                margin-left: 0.5rem;
+                text-transform: none;
+                color: var(--text-default);
+            }
+            > div {
+                &:not(:last-child) {
+                    margin-bottom: 0.5rem;
+                }
+            }
+        }
+        &:is(.field-unit--boolean) .field-unit__field, &:is(.field-unit--publication-status-field) .field-unit__field .input {
+            width: auto;
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            transition: 0.25s ease;
+            input {
+                border: 1px solid var(--border-color);
+                width: 18px;
+                height: 18px;
+                display: block;
+                opacity: 0;
+                margin-right: 0px;
+                &:hover {
+                    cursor: pointer;
+                }
+                &:checked:after {
+                    display: none;
+                }
+            }
+            i {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 12px;
+                color: transparent;
+                pointer-events: none;
+                transition: 0.25s ease;
+            }
+            &:hover {
+                cursor: pointer;
+                border-color: var(--primary-hover-color);
+                i {
+                    color: var(--primary-hover-color);
+                }
+            }
+            &:has(:checked) {
+                background-color: var(--primary-color);
+                border-color: var(--primary-color);
+                i {
+                    color: #fff;
+                }
+            }
+        }
+    }
+}
 /* checkboxes */
 div:has(> input[type="checkbox"]) {
     display: flex;

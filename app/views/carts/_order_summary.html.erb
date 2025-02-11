@@ -1,34 +1,37 @@
-<section aria-labelledby="summary-heading" class="mt-16 bg-gray-50 rounded-lg px-4 py-6 sm:p-6 lg:p-8 lg:mt-0 lg:col-span-5">
-  <h2 id="summary-heading" class="text-lg font-medium text-gray-900"><%= I18n.t('views.cart.show.order_summary') %></h2>
+<div class="lg:col-span-4 mt-4">
+  <h2 id="summary-heading" class="text-xl sr-only font-semibold"><%= I18n.t('views.cart.show.order_summary') %></h2>
+  <section aria-labelledby="summary-heading" class="mt-[27px] bg-white border border-riseup-inputs-border-default rounded-lg p-[24px]">
+    <dl class="space-y-4">
+      <div class="flex">
+        <dt class="text-xl font-semibold flex flex-col pr-8">
+          <div><%= I18n.t('views.cart.show.total') %></div>
+          <p class="mt-[4px] text-base font-normal text-riseup-text-light-gray"><%= I18n.t('views.cart.show.tax_info') %></p>
+        </dt>
+        <dd class="text-xl font-semibold text-right flex flex-col" id='cart-total' data-cart-target='total'>
+          <div><%= Money.from_cents(cart.total_without_tax_cents, current_currency.code).format %></div>
+          <span class='text-xs font-normal text-riseup-text-light-gray'><%= I18n.t('views.products.price.without_tax') %></span>
+        </dd>
+      </div>
+    </dl>
 
-  <dl class="mt-6 space-y-4">
-    <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
-      <dt class="text-base font-medium text-gray-900" >
-        <%= I18n.t('views.cart.show.total') %></dt>
-      <dd class="text-base font-medium text-gray-900" id='cart-total' data-cart-target='total'>
-        <%= Money.from_cents(cart.total_without_tax_cents, current_currency.code).format %> <span class='text-xs text-gray-500'>(<%= I18n.t('views.products.price.without_tax') %>)</span></dd>
-    </div>
-    <div class="">
-      <p class="mt-1 text-sm text-gray-500"><%= I18n.t('views.cart.show.tax_info') %></p>
-    </div>
-  </dl>
-
-  <div class="mt-6">
-    <%= form.submit(
-        I18n.t('views.cart.show.checkout'),
-        class: 'btn btn-primary shadow-sm py-3 px-4 text-base',
-        data: {
-          turbo: false, 
-          controller: 'datalayer',
-          action: 'click->datalayer#addEventToDatalayer',
-          datalayer_target_url_value: cart_checkouts_path,
-          datalayer_params_value: {
-            event: 'begin_checkout',
-            user_id: current_user&.id,
-            ecommerce: {
-              items: cart.items_for_gtm,
+    <div class="mt-[24px] pt-[24px] text-right relative">
+      <div class="top-0 left-[-24px] h-px w-[calc(100%+48px)] bg-riseup-inputs-border-default absolute"></div>
+      <%= form.submit(
+          I18n.t('views.cart.show.checkout'),
+          class: 'btn btn-primary w-full',
+          data: {
+            turbo: false, 
+            controller: 'datalayer',
+            action: 'click->datalayer#addEventToDatalayer',
+            datalayer_target_url_value: cart_checkouts_path,
+            datalayer_params_value: {
+              event: 'begin_checkout',
+              user_id: current_user&.id,
+              ecommerce: {
+                items: cart.items_for_gtm,
+              }
             }
-          }
-        }) %>
-  </div>
-</section>
+          }) %>
+    </div>
+  </section>
+</div>

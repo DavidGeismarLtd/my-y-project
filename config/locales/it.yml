@@ -233,7 +233,6 @@ it:
         active_fundings_filter: "Consente di filtrare i corsi per finanziamento."
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
         enable_search: "Abilita la ricerca nel catalogo."
-        enable_sign_ups: "Abilita le iscrizioni sul sito."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
         maintenance_mode: "Consente di impostare il sito in modalità manutenzione."
         revocation_notice_period_in_days: "Numero di giorni che precedono la revoca automatica delle licenze. Da questo momento in poi, le notifiche verranno inviate al responsabile dell'organizzazione per selezionare gli studenti da revocare in caso di riduzione del numero di licenze per un abbonamento B2B. Se non viene effettuata alcuna scelta, alcuni studenti verranno revocati automaticamente."
@@ -576,7 +575,7 @@ it:
       email: E-mail
     global_config:
       global_config: Configurazione globale
-      rise_up_base_url: URL base di Rise Up
+      rise_up_base_url: URL base Rise Up
       iban: IBAN
       bic: BIC
       search: Ricerca
@@ -700,6 +699,8 @@ it:
       products: Prodotti
       is_default: Predefinito
       catalogs_products: Prodotti
+      allow_user_signup: Consenti all'utente di registrarsi
+      allow_user_signin: Consenti all'utente di registrarsi
     catalogs_product:
       catalog: Catalogo
       product: Prodotto
@@ -1301,7 +1302,7 @@ it:
         email: E-mail
       global_config:
         global_config: Configurazione globale
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
@@ -1425,6 +1426,8 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
+        allow_user_signup: Consenti all'utente di registrarsi
+        allow_user_signin: Consenti all'utente di registrarsi
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -2026,7 +2029,7 @@ it:
         email: E-mail
       global_config:
         global_config: Configurazione globale
-        rise_up_base_url: URL base di Rise Up
+        rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
@@ -2150,6 +2153,8 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
+        allow_user_signup: Consenti all'utente di registrarsi
+        allow_user_signin: Consenti all'utente di registrarsi
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -2967,7 +2972,7 @@ it:
         email: E-mail
       global_config:
         global_config: Configurazione globale
-        rise_up_base_url: Rise Up base url
+        rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
@@ -3091,6 +3096,8 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
+        allow_user_signup: Consenti all'utente di registrarsi
+        allow_user_signin: Consenti all'utente di registrarsi
       catalogs_product:
         catalog: Catalogo
         product: Prodotto

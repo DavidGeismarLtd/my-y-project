@@ -233,7 +233,6 @@ de:
         active_fundings_filter: "Ermöglicht das Filtern von Kursen nach Finanzierung."
         show_filters_on_homepage: "Ermöglicht die Anzeige von Filtern auf der Homepage."
         enable_search: "Aktiviert die Suche im Katalog."
-        enable_sign_ups: "Aktiviert Anmeldungen auf der Website."
         google_map_api_key: "Aktiviert die automatische Adressvervollständigung in Ihren Formularen (z. B. für die Registrierung)."
         maintenance_mode: "Ermöglicht das Versetzen der Website in den Wartungsmodus."
         revocation_notice_period_in_days: "Anzahl der Tage vor dem automatischen Lizenzentzug. Ab diesem Zeitpunkt werden Benachrichtigungen an den Organisationsleiter gesendet, um die zu entziehenden Lernenden auszuwählen, falls die Anzahl der Lizenzen für ein B2B-<Subscription/> reduziert wird. Wenn keine Auswahl getroffen wird, werden einige Lernende automatisch widerrufen."
@@ -700,6 +699,8 @@ de:
       products: Produkte
       is_default: Standard
       catalogs_products: Produkte
+      allow_user_signup: Benutzer erlauben, sich anzumelden
+      allow_user_signin: Benutzer erlauben, sich anzumelden
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1425,6 +1426,8 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
+        allow_user_signup: Benutzer erlauben, sich anzumelden
+        allow_user_signin: Benutzer erlauben, sich anzumelden
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2150,6 +2153,8 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
+        allow_user_signup: Benutzer erlauben, sich anzumelden
+        allow_user_signin: Benutzer erlauben, sich anzumelden
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3091,6 +3096,8 @@ de:
         products: Produkte
         is_default: Standard
         catalogs_products: Produkte
+        allow_user_signup: Benutzer erlauben, sich anzumelden
+        allow_user_signin: Benutzeranmeldung erlauben
       catalogs_product:
         catalog: Katalog
         product: Produkt
