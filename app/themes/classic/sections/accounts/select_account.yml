@@ -59,7 +59,7 @@ settings:
   html: true
   line_break: true
   nb_rows: 5
-  default: "Why create a business account ? A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned.  How to register your team? All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them."
+  default: "Why create a business account ? A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. How to register your team? All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them."
 
 - label: "Existing account"
   id: existing_account_divider
@@ -98,7 +98,7 @@ sample:
     individual_account_title: "Create an individual account"
     individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
     team_account_title: "Create a business account"
-    team_account_body: "Why create a business account ? A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned.  How to register your team? All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them."
+    team_account_body: "Why create a business account ? A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. How to register your team? All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them."
     existing_account_title: "Already have an account ? Login"
     existing_account_body: ""
   blocks: []

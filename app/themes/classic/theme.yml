@@ -133,10 +133,10 @@ presets:
           mobile_logo: null
           display_search: false
         blocks: []
-      - type: 'all_products'
+      - type: 'shop_all_products'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.all_products.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.all_products.subtitle' | t }}"
+          title: "{{ 'maglev_preset.pages.index.sections.shop_all_products.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_all_products.subtitle' | t }}"
           display_filters: false
         blocks: 
         - type: list_item
@@ -178,15 +178,15 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'account_01'
+      - type: 'select_account'
         settings:
-          title: "{{ 'maglev_preset.pages.select_account.sections.account_01.title' | t }}"
-          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t }}"
-          individual_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_body' | t }}"
-          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_title' | t }}"
-          team_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_body' | t }}"
-          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_title' | t }}"
-          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_body' | t }}"
+          title: "{{ 'maglev_preset.pages.select_account.sections.select_account.title' | t }}"
+          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.individual_account_title' | t }}"
+          individual_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.individual_account_body' | t }}"
+          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.team_account_title' | t }}"
+          team_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.team_account_body' | t }}"
+          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_title' | t }}"
+          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -230,10 +230,10 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_left'
+      - type: 'content_text_left'
         settings:
-          title: "{{ 'maglev_preset.pages.privacy_policy.sections.text_left.title' | t }}"
-          body: "{{ 'maglev_preset.pages.privacy_policy.sections.text_left.body' | t }}"
+          title: "{{ 'maglev_preset.pages.privacy_policy.sections.content_text_left.title' | t }}"
+          body: "{{ 'maglev_preset.pages.privacy_policy.sections.content_text_left.body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -246,10 +246,10 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_left'
+      - type: 'content_text_left'
         settings:
-          title: "{{ 'maglev_preset.pages.terms.sections.text_left.title' | t }}"
-          body: "{{ 'maglev_preset.pages.terms.sections.text_left.body' | t }}"
+          title: "{{ 'maglev_preset.pages.terms.sections.content_text_left.title' | t }}"
+          body: "{{ 'maglev_preset.pages.terms.sections.content_text_left.body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -317,7 +317,7 @@ presets:
         #       href: "#"
         #       link_type: 'url'
         #       link_id: null
-      - type: 'all_products'
+      - type: 'shop_all_products'
         settings:
           title: "{{ legacy_pages.catalogue.title }}"
           subtitle: "{{ legacy_pages.catalogue.subtitle }}"
@@ -377,15 +377,15 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'account_01'
+      - type: 'select_account'
         settings:
-          title: "{{ 'maglev_preset.pages.select_account.sections.account_01.title' | t }}"
-          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t }}"
-          individual_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t %}{{ legacy_pages.select_account.individual_account_description | default: body }}"
-          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_title' | t }}"
-          team_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.account_01.team_account_body' | t %}{{ legacy_pages.select_account.team_account_description | default: body }}"
-          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_title' | t }}"
-          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_body' | t }}"
+          title: "{{ 'maglev_preset.pages.select_account.sections.select_account.title' | t }}"
+          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.individual_account_title' | t }}"
+          individual_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.select_account.individual_account_title' | t %}{{ legacy_pages.select_account.individual_account_description | default: body }}"
+          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.team_account_title' | t }}"
+          team_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.select_account.team_account_body' | t %}{{ legacy_pages.select_account.team_account_description | default: body }}"
+          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_title' | t }}"
+          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.select_account.existing_account_body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -413,7 +413,7 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_left'
+      - type: 'content_text_left'
         settings:
           title: "{{ legacy_pages.privacy_policy.title }}"
           body: "{{ legacy_pages.privacy_policy.body }}"
@@ -429,7 +429,7 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'text_left'
+      - type: 'content_text_left'
         settings:
           title: "{{ legacy_pages.terms.title }}"
           body: "{{ legacy_pages.terms.body }}"

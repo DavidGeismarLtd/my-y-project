@@ -1,7 +1,5 @@
 # Name of the section displayed in the editor UI
 name: "Text Right image left"
-id: text_right_image_left
-
 # Category of the section in the editor UI
 category: text_and_images
 

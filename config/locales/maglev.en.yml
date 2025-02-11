@@ -33,7 +33,7 @@ en:
               mobile_logo: "Mobile logo"
               gradient_start: "Start color"
               gradient_end: "End color"
-          all_products:
+          shop_all_products:
             name: "All products"
             settings:
               title: "Title"
@@ -46,14 +46,14 @@ en:
               list_item:
                 settings:
                   product: "Product"
-          text_left:
+          content_text_left:
             name: "Simple text"
             settings:
               title: "Title"
               body: "Body"
               gradient_start: 
               gradient_end: "End color"
-          account_01:
+          select_account:
             name: "Select account"
             settings:
               title: "Main title"

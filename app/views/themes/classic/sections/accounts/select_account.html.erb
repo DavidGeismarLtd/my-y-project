@@ -12,12 +12,12 @@
     </h1>
 
     <!-- individal account -->
-    <%= render 'themes/classic/sections/accounts/account_01/account_type', maglev_section: maglev_section, type: :individual, link: main_app.new_user_registration_path(checkout_type: params[:checkout_type], checkout_mode: params[:checkout_mode]) %>
+    <%= render 'themes/classic/sections/accounts/select_account/account_type', maglev_section: maglev_section, type: :individual, link: main_app.new_user_registration_path(checkout_type: params[:checkout_type], checkout_mode: params[:checkout_mode]) %>
     
     <!-- team account -->
-    <%= render 'themes/classic/sections/accounts/account_01/account_type', maglev_section: maglev_section, type: :team, link: main_app.new_organization_path(checkout_type: params[:checkout_type]) %>
+    <%= render 'themes/classic/sections/accounts/select_account/account_type', maglev_section: maglev_section, type: :team, link: main_app.new_organization_path(checkout_type: params[:checkout_type]) %>
     
     <!-- already have account -->
-    <%= render 'themes/classic/sections/accounts/account_01/account_type', maglev_section: maglev_section, type: :existing, link: new_session_path(resource_name) %>
+    <%= render 'themes/classic/sections/accounts/select_account/account_type', maglev_section: maglev_section, type: :existing, link: new_session_path(resource_name) %>
   </div>
 <% end %>
