@@ -83,6 +83,8 @@ export default {
           'inputs-border-default': '#E7EDF7',
           'inputs-border-darker': '#B2BBCB',
           'subtle-background': '#F8FCFD',
+          'light-background': '#FDFEFF',
+          'light-hero-background': '#F7F9FC',
           'text-light-gray': '#8898AA',
           primary: {
             50: '#ffedeb',
