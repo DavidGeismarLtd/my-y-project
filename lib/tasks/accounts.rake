@@ -212,7 +212,7 @@ namespace :accounts do
 
 
   #  heroku run bundle exec rake accounts:create_demo_account\["atlantic","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-atlantic.fr","nil","true","nil","nil","19b244bb14019db9b6f972bfe9cf87f9","9b8781a1ef4d4f6d04030d5ba804fa31","https://campus.groupe-atlantic.com/","jxWBUIZoWaIag085brxLFKGFtlAF11RLqrH0TDsl7i8iXzcgi1UhF4mTB8Eju8Ko","nil","nil"\] --app yunoo-b2c-prod
-  # bundle exec rake accounts:create_demo_account\["fosway","davidgeismar@yunoo.io","false","en","fr","GBP","EUR","rise_up","true","nil","true","fosway.com","nil","true","nil","nil","nil","nil","nil","nil","nil"\] 
+  # heroku run bundle exec rake accounts:create_demo_account\["signo","davidgeismar@yunoo.io","false","en","","EUR","","rise_up","true","nil","true","signo.no","nil","true","nil","nil","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
   task :create_demo_account,
        %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
           extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry rise_up_public_api_key rise_up_private_api_key rise_up_base_url rise_up_sso_secret riseup_mode riseup_cloud] => [:environment] do |_task, args|
@@ -247,8 +247,8 @@ namespace :accounts do
       openai: args[:openai] == 'true',
       context: args[:context] == 'nil' ? nil : args[:context],
       industry: args[:industry] == 'nil' ? nil : args[:industry],
-      riseup_mode: args[:riseup_mode] == 'nil' ? nil : args[:riseup_mode],
-      riseup_cloud: args[:riseup_cloud] == 'nil' ? nil : args[:riseup_cloud]
+      riseup_mode: args[:riseup_mode] == 'nil' ? 'production' : args[:riseup_mode],
+      riseup_cloud: args[:riseup_cloud] == 'nil' ? 'aws' : args[:riseup_cloud]
     )
   end
 
