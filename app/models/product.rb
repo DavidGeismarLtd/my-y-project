@@ -520,7 +520,11 @@ class Product < ApplicationRecord
   def add_to_default_catalog_if_single_mode
     if account.catalog_mode_single?
       default_catalog = account.default_catalog
-      catalogs << default_catalog if default_catalog.present?
+      if default_catalog
+        CatalogsProduct.create!(
+          catalog: default_catalog, product: self
+        )
+      end
     end
   end
 
