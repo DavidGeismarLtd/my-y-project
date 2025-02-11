@@ -30,6 +30,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     stripe_payment_link_url: Field::String.with_options(
       display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
     ),
+    registrations: Field::HasMany,
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -56,6 +57,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     stripe_payment_link_id
     stripe_payment_link_url
     created_at
+    registrations
   ].freeze
 
   # FORM_ATTRIBUTES

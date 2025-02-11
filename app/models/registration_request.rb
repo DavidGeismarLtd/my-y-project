@@ -35,6 +35,7 @@ class RegistrationRequest < ApplicationRecord
 
   belongs_to :billable, polymorphic: true
   belongs_to :user
+  has_many :registrations
 
   enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
 
@@ -46,6 +47,14 @@ class RegistrationRequest < ApplicationRecord
   }, _prefix: true
 
   present_select_options(:status, :billable_kinds)
+
+  def to_deliverable_full_name
+    if billable_kind_individual?
+      "#{to_first_name} #{to_last_name}"
+    else
+      "#{to_contact_first_name} #{to_contact_last_name}"
+    end
+  end
 
   def purchasable?
     # check line_items each product if there is one that responds true to purchasable?

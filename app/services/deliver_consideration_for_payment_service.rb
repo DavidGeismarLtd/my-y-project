@@ -1,13 +1,14 @@
 class DeliverConsiderationForPaymentService < ApplicationService
   attr_accessor :user, :account, :products_learning_items, :locale, :payment_transaction, :subscription
 
-  def initialize(user:, account:, products_learning_items:, locale:, payment_transaction:, subscription: nil)
+  def initialize(user:, account:, products_learning_items:, locale:, payment_transaction:, subscription: nil, registration_request: nil)
     self.user = user
     self.account = account
     self.products_learning_items = products_learning_items
     self.locale = locale
     self.payment_transaction = payment_transaction
     self.subscription = subscription
+    self.registration_request = registration_request
   end
 
   def call
@@ -27,7 +28,8 @@ class DeliverConsiderationForPaymentService < ApplicationService
       products_learning_items:,
       locale:,
       payment_transaction:,
-      subscription:
+      subscription:,
+      registration_request:
     )
   end
 
@@ -37,7 +39,8 @@ class DeliverConsiderationForPaymentService < ApplicationService
       products_learning_items:,
       locale:,
       payment_transaction:,
-      subscription:
+      subscription:,
+      registration_request:
     )
   end
 end
