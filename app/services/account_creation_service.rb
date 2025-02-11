@@ -42,7 +42,9 @@ class AccountCreationService < ApplicationService
     :google_map_api_key,
     :iban,
     :bic,
-    :bank_account_name
+    :bank_account_name,
+    :riseup_mode,
+    :riseup_cloud
   )
 
   # should only specify if account has enterprise features or not
@@ -73,6 +75,8 @@ class AccountCreationService < ApplicationService
     rise_up_base_url: nil,
     rise_up_private_api_key: nil,
     rise_up_public_api_key: nil,
+    riseup_mode: 'production',
+    riseup_cloud: 'aws',
     canvas_api_access_token: nil,
     canvas_instructure_base_url: nil,
     default_canvas_instructure_account_id: nil,
@@ -81,7 +85,7 @@ class AccountCreationService < ApplicationService
     google_map_api_key: nil,
     iban: nil,
     bic: nil,
-    bank_account_name: nil
+    bank_account_name: nil,
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
@@ -112,6 +116,8 @@ class AccountCreationService < ApplicationService
     self.rise_up_base_url = rise_up_base_url
     self.rise_up_private_api_key = rise_up_private_api_key
     self.rise_up_public_api_key =  rise_up_public_api_key
+    self.riseup_mode = riseup_mode
+    self.riseup_cloud = riseup_cloud
     self.canvas_api_access_token = canvas_api_access_token
     self.canvas_instructure_base_url = canvas_instructure_base_url
     self.default_canvas_instructure_account_id = default_canvas_instructure_account_id
@@ -155,7 +161,9 @@ class AccountCreationService < ApplicationService
       lms_type:,
       end_free_trial_date:,
       rise_up_session_mode:,
-      rise_up_session_groups_enabled: rise_up_session_mode == 'session_group'
+      rise_up_session_groups_enabled: rise_up_session_mode == 'session_group',
+      riseup_mode:,
+      riseup_cloud:,
     )
 
     @account.save!

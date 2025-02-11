@@ -13,7 +13,8 @@ module LearningManagementSystems
           public_key: global_config.rise_up_public_api_key,
           private_key: global_config.rise_up_private_api_key,
           token_storage: global_config,
-          mode: global_config.account.riseup_mode
+          mode: global_config.account.riseup_mode,
+          cloud: global_config.account.riseup_cloud
         ).init!
 
         if global_config.rise_up_access_token_details.nil?

@@ -9,7 +9,7 @@ require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_payment_processor_sync, :with_lms_item, :rise_up_session_mode, :riseup_mode
+                :with_payment_processor_sync, :with_lms_item, :rise_up_session_mode, :riseup_mode, :riseup_cloud
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -53,7 +53,8 @@ class DemoAccountCreationService < AccountCreationService
     iban: ENV.fetch('DEMO_IBAN', nil),
     bic: ENV.fetch('DEMO_BIC', nil),
     bank_account_name: ENV.fetch('DEMO_BANK_ACCOUNT_NAME', nil),
-    riseup_mode: 'production'
+    riseup_mode: 'production',
+    riseup_cloud: 'aws'
   )
     super(
       subdomain:,
@@ -90,7 +91,9 @@ class DemoAccountCreationService < AccountCreationService
       iban:,
       bic:,
       bank_account_name:,
-      theme: with_maglev ? 'classic' : nil
+      theme: with_maglev ? 'classic' : nil,
+      riseup_mode:,
+      riseup_cloud:,
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.company_domain = company_domain
@@ -101,6 +104,7 @@ class DemoAccountCreationService < AccountCreationService
     self.industry = industry
     self.with_lms_item = with_lms_item
     self.riseup_mode = riseup_mode
+    self.riseup_cloud = riseup_cloud
   end
 
   def all_language_codes
@@ -162,7 +166,7 @@ class DemoAccountCreationService < AccountCreationService
                       )
                     end
     account_owner.save(validate: false)
-    @account.update!(account_owner_id: account_owner.id, demo_status: true, riseup_mode:)
+    @account.update!(account_owner_id: account_owner.id, demo_status: true, riseup_mode:, riseup_cloud:)
     @account.create_global_config!(
       three_sixty_learning_company_id:,
       three_sixty_learning_api_key:,
