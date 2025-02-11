@@ -27,36 +27,36 @@ pl:
             background_gradient_end: "Kolor końcowy"
             text_color_on_gradient: "Kolor czcionki na gradiencie"
         sections:
-          navbar_simple:
+          navbar_01:
             name: "Nagłówek"
             settings:
               mobile_logo: "Logo mobilne"
-              gradient_start: "Kolor początkowy"
+              gradient_start: "Kolor startowy"
               gradient_end: "Kolor końcowy"
-          shop_all_products:
+          all_products:
             name: "Wszystkie produkty"
             settings:
               title: "Nazwa"
               subtitle: "Napisy"
               display_filters: "Wyświetlić filtr?"
-              gradient_start: "Kolor początkowy"
+              gradient_start: "Kolor startowy"
               gradient_end: "Kolor końcowy"
             blocks:
               label: "Produkty"
               list_item:
                 settings:
                   product: "Produkt"
-          content_text_left:
+          text_01:
             name: "Prosty tekst"
             settings:
               title: "Nazwa"
               body: "Treść"
               gradient_start:
               gradient_end: "Kolor końcowy"
-          select_account:
+          account_01:
             name: "Wybierz konto"
             settings:
-              title: "Główny tytuł"
+              title: "Tytuł główny"
               individual_account_title: "Nazwa"
               individual_account_body: "Tekst"
               team_account_title: "Nazwa"
@@ -65,13 +65,13 @@ pl:
               existing_account_body: "Tekst"
               gradient_start:
               gradient_end: "Kolor końcowy"
-          contact_simple:
+          contact_01:
             name: "Skontaktuj się z nami"
             settings:
               title: "Lewy tytuł"
               body: "Lewy tekst"
               form_title: "Tytuł formularza"
-              gradient_start: "Kolor początkowy"
+              gradient_start: "Kolor startowy"
               gradient_end: "Kolor końcowy"
           footer_01:
             name: "Stopka"

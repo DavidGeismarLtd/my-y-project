@@ -27,18 +27,18 @@ fr:
             background_gradient_end: "Couleur de fin"
             text_color_on_gradient: "Couleur de la police sur dégradé"
         sections:
-          navbar_simple:
+          navbar_01:
             name: "En-tête"
             settings:
               mobile_logo: "Logo mobile"
               gradient_start: "Couleur de départ"
               gradient_end: "Couleur de fin"
-          shop_all_products:
+          all_products:
             name: "Tous les produits"
             settings:
               title: "Titre"
               subtitle: "Sous titre"
-              display_filters: "Afficher le filtre?"
+              display_filters: "Afficher le filtre ?"
               gradient_start: "Couleur de départ"
               gradient_end: "Couleur de fin"
             blocks:
@@ -46,15 +46,15 @@ fr:
               list_item:
                 settings:
                   product: "Produit"
-          content_text_left:
+          text_01:
             name: "Texte simple"
             settings:
               title: "Titre"
               body: "Corps"
               gradient_start:
               gradient_end: "Couleur de fin"
-          select_account:
-            name: "Sélectionner le compte"
+          account_01:
+            name: "Sélectionner un compte"
             settings:
               title: "Titre principal"
               individual_account_title: "Titre"
@@ -65,11 +65,11 @@ fr:
               existing_account_body: "Texte"
               gradient_start:
               gradient_end: "Couleur de fin"
-          contact_simple:
+          contact_01:
             name: "Contactez-nous"
             settings:
-              title: "Titre de gauche"
-              body: "Texte de gauche"
+              title: "Titre gauche"
+              body: "Texte gauche"
               form_title: "Titre du formulaire"
               gradient_start: "Couleur de départ"
               gradient_end: "Couleur de fin"
