@@ -12,7 +12,7 @@
 
       <ul>
         <% page.resource.errors.full_messages.each do |message| %>
-          <li class="flash-error"><%= message %></li>
+          <%= render 'admin/application/flashes_error', message: message %>
         <% end %>
       </ul>
     </div>

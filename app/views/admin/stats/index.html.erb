@@ -3,6 +3,9 @@
     <%= t('administrate.greetings', name: current_user.first_name) %> 👋
   </h1>
 </header>
+
+<%= render "flashes" -%>
+
 <div class="px-0 max-w-[1400px] w-full">
   <dl class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     <% stats_data = [

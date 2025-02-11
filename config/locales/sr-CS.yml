@@ -287,18 +287,20 @@ sr-Latn:
         already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo prvo se odjavite
         already_authenticated: Već ste autentifikovani
         not_found_in_database: Ovaj nalog ne odgovara našim zapisima
-        unauthenticated: Potrebno je da se prijavite ili registrujete pre nego što nastavite.
-        unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
-        locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
-        invalid: Nevažeći %{authentication_keys} ili password.
-        invalid_token: Pogrešan token za autentifikaciju.
-        timeout: Vaša session je istekla. Molimo vas da se ponovo prijavite da biste nastavili.
-        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije activated.
+      unauthenticated: Morate se prijaviti ili registrovati pre nastavka.
+      unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
+      locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+      invalid: Neispravan %{authentication_keys} ili lozinka.
+      invalid_token: Pogrešan žeton za autentifikaciju.
+      timeout: Vaša sesija je istekla. Molimo prijavite se ponovo kako biste nastavili.
+      inactive: Uspešno ste se registrovali. Međutim, nismo vas mogli prijaviti jer vaš nalog još nije aktiviran.
       user:
-        already_authenticated_as_admin: Već ste prijavljeni kao administrator, molimo odjavite se
+        already_authenticated_as_admin: Već ste prijavljeni kao administrator, molimo vas da se odjavite
         already_authenticated: Već ste prijavljeni.
         not_found_in_database: Nevažeći %{authentication_keys} ili lozinka.
     sessions:
+      signed_out: Uspešno ste se odjavili.
+      signed_in: Uspešno ste se prijavili.
       user:
         signed_out: Uspešno odjavljeni.
         signed_in: Uspešno prijavljeni.
@@ -322,6 +324,8 @@ sr-Latn:
         administrator:
           subject: "Pozvani ste da se pridružite %{account_name} kao administrator"
   common:
+    navigation:
+      back_to_ressource: Idi na resurse %{resource}
     page:
       meta_description: Meta opis
       og_description: OG opis
@@ -855,6 +859,8 @@ sr-Latn:
       user: Klijent
       registrations: Registracije
       total_amount_with_tax: Ukupna cena
+      unit_price: Jedinična cena
+      price: Cena
       total_amount_without_tax: Ukupno bez poreza
       total_amount_tax: Iznos poreza
       total_amount_discount: Ukupni popust
@@ -1045,6 +1051,8 @@ sr-Latn:
       item: Stavka (Proizvod/Organizacija...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Idi na resurse %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -1578,6 +1586,8 @@ sr-Latn:
         user: Klijent
         registrations: Registracije
         total_amount_with_tax: Ukupna cena
+        unit_price: Jedinična cena
+        price: Cena
         total_amount_without_tax: Ukupno bez poreza
         total_amount_tax: Iznos poreza
         total_amount_discount: Ukupan popust
@@ -1768,6 +1778,8 @@ sr-Latn:
         item: Stavka (Proizvod/Organizacija...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Nazad na %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -2301,6 +2313,8 @@ sr-Latn:
         user: Klijent
         registrations: Registracije
         total_amount_with_tax: Ukupna cena
+        unit_price: Jedinična cena
+        price: Cena
         total_amount_without_tax: Ukupno bez poreza
         total_amount_tax: Iznos poreza
         total_amount_discount: Ukupan popust
@@ -2763,6 +2777,8 @@ sr-Latn:
         few: Ponude
         other: Ponude
     attributes:
+      navigation:
+        back_to_ressource: Idi na resurse %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -3296,6 +3312,8 @@ sr-Latn:
         user: Klijent
         registrations: Registracije
         total_amount_with_tax: Ukupna cena
+        unit_price: Jedinična cena
+        price: Cena
         total_amount_without_tax: Ukupno bez poreza
         total_amount_tax: Iznos poreza
         total_amount_discount: Ukupan popust
@@ -3706,6 +3724,10 @@ sr-Latn:
   callback_form_submission:
     success: Vaša poruka je uspešno poslata, uskoro ćemo vam se javiti
   views:
+    footer:
+      account: Nalog
+      ressources: Resursi
+      links: Linkovi
     learners:
       learner:
         organization_owner: Vođa tima

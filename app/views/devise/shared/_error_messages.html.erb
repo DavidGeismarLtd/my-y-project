@@ -8,7 +8,12 @@
     </h2>
     <ul>
       <% resource.errors.full_messages.each do |message| %>
-        <li class='text-error list-disc'><%= message %></li>
+        <li class="flash flash-error">
+          <i class="<%= flash_icon(:error) %>"></i>
+          <div class="flash-message">
+            <%= message %>
+          </div>
+        </li>
       <% end %>
     </ul>
   </div>

@@ -8,7 +8,7 @@
     </h2>
     <ul>
       <% @organization_form.errors.full_messages.each do |message| %>
-        <li class='text-error list-disc'><%= message %></li>
+        <%= render 'admin/application/flashes_error', message: message %>
       <% end %>
     </ul>
   </div>

@@ -9,9 +9,14 @@
   <% if registration_request.errors.any? %>
     <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
       <strong class="font-bold"><%= pluralize(registration_request.errors.count, "error") %></strong> prohibited this registration_request from being saved:
-      <ul class="list-disc list-inside">
+      <ul>
         <% registration_request.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
+          <li class="flash flash-error">
+            <i class="<%= flash_icon(:error) %>"></i>
+            <div class="flash-message">
+              <%= message %>
+            </div>
+          </li>
         <% end %>
       </ul>
     </div>

@@ -287,18 +287,20 @@ ru:
         already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже прошли аутентификацию
         not_found_in_database: Эта учетная запись не соответствует нашим данным
-        unauthenticated: Вам необходимо войти или зарегистрироваться, прежде чем продолжить.
-        unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
-        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
-        invalid: Неверный %{authentication_keys} или пароль.
-        invalid_token: Неверный токен аутентификации.
-        timeout: Время сеанса истекло. Войдите в систему ещё раз, чтобы продолжить.
-        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в ваш аккаунт, так как он ещё не активирован.
+      unauthenticated: Для продолжения вам необходимо войти или зарегистрироваться.
+      unconfirmed: Перед продолжением необходимо подтвердить адрес электронной почты.
+      locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
+      invalid: Неверный %{authentication_keys} или пароль.
+      invalid_token: Неверный токен аутентификации.
+      timeout: Срок действия сеанса истек. Пожалуйста, войдите снова, чтобы продолжить.
+      inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
       user:
         already_authenticated_as_admin: Вы уже вошли в систему как администратор, пожалуйста, выйдите из системы
         already_authenticated: Вы уже вошли в систему.
         not_found_in_database: Неверные %{authentication_keys} или пароль.
     sessions:
+      signed_out: Выход из системы выполнен успешно.
+      signed_in: Вход в систему выполнен успешно.
       user:
         signed_out: Выход из системы выполнен успешно.
         signed_in: Успешный вход в систему.
@@ -322,6 +324,8 @@ ru:
         administrator:
           subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
+    navigation:
+      back_to_ressource: Назад к %{resource}
     page:
       meta_description: Мета-описание
       og_description: Описание OG
@@ -855,6 +859,8 @@ ru:
       user: Клиент
       registrations: Регистрации
       total_amount_with_tax: Итоговая цена
+      unit_price: Цена за единицу
+      price: Цена
       total_amount_without_tax: Всего до вычета налогов
       total_amount_tax: Сумма налога
       total_amount_discount: Общая скидка
@@ -1045,6 +1051,8 @@ ru:
       item: Элемент (Продукт/Организация...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Назад к %{resource}
       page:
         meta_description: Мета-описание
         og_description: Описание для Open Graph
@@ -1578,6 +1586,8 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
+        unit_price: Цена за единицу
+        price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
         total_amount_discount: Общая скидка
@@ -1768,6 +1778,8 @@ ru:
         item: Элемент (Товар/Организация...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Вернуться к %{resource}
       page:
         meta_description: Мета-описание
         og_description: Описание для Open Graph
@@ -2301,6 +2313,8 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
+        unit_price: Цена за единицу
+        price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
         total_amount_discount: Общая скидка
@@ -2819,6 +2833,8 @@ ru:
         many: Коммерческих предложений
         other: Коммерческие предложения
     attributes:
+      navigation:
+        back_to_ressource: Назад к %{resource}
       page:
         meta_description: Meta описание
         og_description: OG описание
@@ -3352,6 +3368,8 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
+        unit_price: Цена за единицу
+        price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
         total_amount_discount: Общая скидка
@@ -3762,6 +3780,10 @@ ru:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    footer:
+      account: Аккаунт
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: Руководитель группы

@@ -54,6 +54,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
       logo_1x1
       app_logo
       app_logo_footer
+      app_favicon
     ],
     colors: %i[
       base_text_color
@@ -82,6 +83,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
       app_logo
       app_logo_footer
       logo_1x1
+      app_favicon
     ],
     colors: %i[
       base_text_color

@@ -22,7 +22,6 @@ as well as a link to its edit page.
   <h1 class="main-content__page-title">
     <%= page.page_title %>
   </h1>
-
   <div>
     <%= link_to(
       t("administrate.actions.edit_resource", name: page.page_title),
@@ -40,6 +39,8 @@ as well as a link to its edit page.
   </div>
 
 </header>
+
+<%= render "flashes" -%>
 
 <section class="main-content__body">
   <dl>

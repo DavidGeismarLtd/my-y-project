@@ -35,6 +35,9 @@ as well as a link to its edit page.
       <%= link_to t("admin.actions.administer"), organization_path(I18n.locale, page.resource), class: "button"%>
     </div>
   </header>
+
+  <%= render "flashes" -%>
+  
   <section class="main-content__body">
     <dl>
       <% page.attributes.each do |title, grouped_attributes| %>

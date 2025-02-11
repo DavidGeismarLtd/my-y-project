@@ -123,7 +123,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage: Field::Boolean,
     enable_search: Field::Boolean,
     enable_contact_page: Field::Boolean,
-    favicon: Field::ActiveStorage,
     revocation_notice_period_in_days: Field::Number,
     subscription_grace_period_in_days: Field::Number,
     root_redirect_url: Field::String
@@ -226,7 +225,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     ],
     design_settings: %i[
       admin_primary_color
-      favicon
     ]
   }.freeze
 
@@ -311,7 +309,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     ],
     design_settings: %i[
       admin_primary_color
-      favicon
     ]
   }.freeze
 

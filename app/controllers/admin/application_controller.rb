@@ -15,6 +15,7 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
+    helper FlashHelper
     before_action :check_admin_access
     # before_action :set_variant_based_on_lms
     before_action :set_translation_locale, only: %i[show edit update]

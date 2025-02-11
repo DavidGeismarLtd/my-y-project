@@ -287,18 +287,20 @@ el:
         already_authenticated_as_user: Έχετε ήδη συνδεθεί ως χρήστης, παρακαλώ αποσυνδεθείτε πρώτα
         already_authenticated: Έχετε ήδη πιστοποιηθεί
         not_found_in_database: Αυτός ο λογαριασμός δεν ταιριάζει με τα αρχεία μας
-        unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
-        unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
-        locked: Η εγγραφή σας ολοκληρώθηκε με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας είναι κλειδωμένος.
-        invalid: Μη έγκυρο %{authentication_keys} ή κωδικός πρόσβασης.
-        invalid_token: Λανθασμένο διακριτικό ελέγχου ταυτότητας.
-        timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
-        inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε γιατί ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
+      unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
+      unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
+      locked: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας είναι κλειδωμένος.
+      invalid: Μη έγκυρο %{authentication_keys} ή κωδικός πρόσβασης.
+      invalid_token: Λανθασμένο διακριτικό ελέγχου ταυτότητας.
+      timeout: Η συνεδρία σας έληξε. Παρακαλούμε συνδεθείτε ξανά για να συνεχίσετε.
+      inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
       user:
-        already_authenticated_as_admin: Έχετε ήδη συνδεθεί ως διαχειριστής, παρακαλώ αποσυνδεθείτε
+        already_authenticated_as_admin: Είστε ήδη συνδεδεμένος ως διαχειριστής, παρακαλώ αποσυνδεθείτε
         already_authenticated: Έχετε ήδη συνδεθεί.
         not_found_in_database: Μη έγκυρος %{authentication_keys} ή κωδικός πρόσβασης.
     sessions:
+      signed_out: Αποσυνδεθήκατε με επιτυχία.
+      signed_in: Συνδεθήκατε με επιτυχία.
       user:
         signed_out: Αποσυνδεθήκατε επιτυχώς.
         signed_in: Συνδεθήκατε επιτυχώς.
@@ -322,6 +324,8 @@ el:
         administrator:
           subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
   common:
+    navigation:
+      back_to_ressource: Πίσω στους πόρους %{resource}
     page:
       meta_description: Meta περιγραφή
       og_description: OG περιγραφή
@@ -855,6 +859,8 @@ el:
       user: Πελάτης
       registrations: Εγγραφές
       total_amount_with_tax: Συνολική Τιμή
+      unit_price: Τιμή Μονάδας
+      price: Τιμή
       total_amount_without_tax: Σύνολο χωρίς φόρους
       total_amount_tax: Ποσό Φόρου
       total_amount_discount: Συνολική Έκπτωση
@@ -1045,6 +1051,8 @@ el:
       item: Αντικείμενο (Προϊόν/Οργανισμός...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Πίσω στους πόρους %{resource}
       page:
         meta_description: Περιγραφή Meta
         og_description: Περιγραφή OG
@@ -1578,6 +1586,8 @@ el:
         user: Πελάτης
         registrations: Εγγραφές
         total_amount_with_tax: Συνολική τιμή
+        unit_price: Τιμή Μονάδας
+        price: Τιμή
         total_amount_without_tax: Σύνολο χωρίς φόρους
         total_amount_tax: Ποσό φόρου
         total_amount_discount: Συνολική έκπτωση
@@ -1768,6 +1778,8 @@ el:
         item: Στοιχείο (Προϊόν/Οργανισμός...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Πίσω στους %{resource}
       page:
         meta_description: Περιγραφή Meta
         og_description: Περιγραφή OG
@@ -2301,6 +2313,8 @@ el:
         user: Πελάτης
         registrations: Εγγραφές
         total_amount_with_tax: Συνολική τιμή
+        unit_price: Τιμή Μονάδας
+        price: Τιμή
         total_amount_without_tax: Σύνολο προ φόρων
         total_amount_tax: Ποσό φόρου
         total_amount_discount: Συνολική έκπτωση
@@ -2707,6 +2721,8 @@ el:
         one: Προσφορά
         other: Προσφορές
     attributes:
+      navigation:
+        back_to_ressource: Πίσω στους πόρους %{resource}
       page:
         meta_description: Περιγραφή Meta
         og_description: Περιγραφή OG
@@ -3240,6 +3256,8 @@ el:
         user: Πελάτης
         registrations: Εγγραφές
         total_amount_with_tax: Συνολική τιμή
+        unit_price: Τιμή Μονάδας
+        price: Τιμή
         total_amount_without_tax: Σύνολο προ φόρων
         total_amount_tax: Ποσό φόρου
         total_amount_discount: Συνολική έκπτωση
@@ -3650,6 +3668,10 @@ el:
   callback_form_submission:
     success: Το μήνυμά σας στάλθηκε επιτυχώς, θα επικοινωνήσουμε μαζί σας σύντομα
   views:
+    footer:
+      account: Λογαριασμός
+      ressources: Πόροι
+      links: Σύνδεσμοι
     learners:
       learner:
         organization_owner: Αρχηγός ομάδας

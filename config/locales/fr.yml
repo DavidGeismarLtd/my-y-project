@@ -247,7 +247,7 @@ fr:
       back_to_app: Retour au site
       search_results: Les résultats de votre recherche
       results_count: "%{resources_count} résultats"
-      no_results: Aucun résultats
+      no_results: Aucun résultat
       responsive_tabs:
         content: Contenu
         filter: Filtres
@@ -287,18 +287,20 @@ fr:
         already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
         not_found_in_database: Ce compte n'existe pas
-        unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
-        unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-        locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
-        invalid: Identifiant %{authentication_keys} ou mot de passe invalide.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
-        inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
+      unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
+      unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
+      locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
+      invalid: Identifiant %{authentication_keys} ou mot de passe invalide.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Votre session a expiré. Veuillez vous connecter à nouveau pour continuer.
+      inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
       user:
         already_authenticated_as_admin: Vous êtes déjà connecté en tant qu'admin, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
         not_found_in_database: '%{authentication_keys} ou mot de passe invalide.'
     sessions:
+      signed_out: Vous êtes bien déconnecté
+      signed_in: vous êtes bien connecté
       user:
         signed_out: Vous êtes bien déconnecté
         signed_in: vous êtes bien connecté
@@ -322,6 +324,8 @@ fr:
         administrator:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
   common:
+    navigation:
+      back_to_ressource: Retour à %{resource}
     page:
       meta_description: Description Meta
       og_description: Description OG
@@ -855,6 +859,8 @@ fr:
       user: Client
       registrations: Inscriptions
       total_amount_with_tax: Total TTC
+      unit_price: Prix unitaire
+      price: Prix
       total_amount_without_tax: Total HT
       total_amount_tax: Montant taxes
       total_amount_discount: Total Remise
@@ -1045,6 +1051,8 @@ fr:
       item: Item
   helpers:
     label:
+      navigation:
+        back_to_ressource: Retour à %{resource}
       page:
         meta_description: Description meta
         og_description: Description OG
@@ -1578,6 +1586,8 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
+        unit_price: Prix unitaire
+        price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
         total_amount_discount: Total Remise
@@ -1768,6 +1778,8 @@ fr:
         item: Item
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Retour à %{resource}
       page:
         meta_description: Description meta
         og_description: Description OG
@@ -2301,6 +2313,8 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
+        unit_price: Prix unitaire
+        price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
         total_amount_discount: Total Remise
@@ -2707,6 +2721,8 @@ fr:
         one: Devis
         other: Devis
     attributes:
+      navigation:
+        back_to_ressource: Retour à %{resource}
       page:
         meta_description: Description meta
         og_description: Description OG
@@ -3240,6 +3256,8 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
+        unit_price: Prix unitaire
+        price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
         total_amount_discount: Total Remise
@@ -3641,6 +3659,10 @@ fr:
   callback_form_submission:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
+    footer:
+      account: Compte
+      ressources: Ressources
+      links: Liens
     learners:
       learner:
         organization_owner: Responsable d'organisation

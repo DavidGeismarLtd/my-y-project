@@ -287,18 +287,20 @@ es:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, cierra la sesión primero
         already_authenticated: Ya estás autenticado
         not_found_in_database: This account does'nt match our records
-        unauthenticated: Debe iniciar sesión o registrarse antes de continuar.
-        unconfirmed: Debe confirmar su dirección de correo electrónico antes de continuar.
-        locked: Se ha registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta está bloqueada.
-        invalid: '%{authentication_keys} o contraseña no válidos.'
-        invalid_token: Token de autenticación incorrecto.
-        timeout: Su sesión expiró. Inicie sesión nuevamente para continuar.
-        inactive: Se ha registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta aún no está activada.
+      unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
+      unconfirmed: Tienes que confirmar tu dirección de correo electrónico antes de continuar.
+      locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada.
+      invalid: '%{authentication_keys} o contraseña  inválidos.'
+      invalid_token: Token de autenticación incorrecto.
+      timeout: Tu sesión expiró. Inicia sesión nuevamente para continuar.
+      inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
       user:
-        already_authenticated_as_admin: You're already logged in as an admin, please logout
+        already_authenticated_as_admin: Ya has iniciado sesión como administrador, cierra sesión
         already_authenticated: You are already signed in.
         not_found_in_database: Invalid %{authentication_keys} or password.
     sessions:
+      signed_out: Sesión cerrada correctamente.
+      signed_in: Inicio de sesión correcto.
       user:
         signed_out: Signed out successfully.
         signed_in: Signed in successfully.
@@ -322,6 +324,8 @@ es:
         administrator:
           subject: "Has sido invitado a unirte a %{account_name} como administrador"
   common:
+    navigation:
+      back_to_ressource: Volver a %{resource}
     page:
       meta_description: Meta descripción
       og_description: Descripción OG
@@ -855,6 +859,8 @@ es:
       user: Cliente
       registrations: Registros
       total_amount_with_tax: Precio total
+      unit_price: Precio unitario
+      price: Precio
       total_amount_without_tax: Total sin impuestos
       total_amount_tax: Importe de los impuestos
       total_amount_discount: Descuento total
@@ -1045,6 +1051,8 @@ es:
       item: Elemento (Producto/Organización...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Volver a %{resource}
       page:
         meta_description: Meta descripción
         og_description: Descripción OG
@@ -1578,6 +1586,8 @@ es:
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
+        unit_price: Precio unitario
+        price: Precio
         total_amount_without_tax: Total sin impuestos
         total_amount_tax: Importe de los impuestos
         total_amount_discount: Descuento total
@@ -1768,6 +1778,8 @@ es:
         item: Elemento (producto/organización, etc.)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Volver a %{resource}
       page:
         meta_description: Meta descripción
         og_description: Descripción OG
@@ -2301,6 +2313,8 @@ es:
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
+        unit_price: Precio unitario
+        price: Precio
         total_amount_without_tax: Total sin impuestos
         total_amount_tax: Importe de los impuestos
         total_amount_discount: Descuento total
@@ -2707,6 +2721,8 @@ es:
         one: Presupuesto
         other: Presupuestos
     attributes:
+      navigation:
+        back_to_ressource: Volver a %{resource}
       page:
         meta_description: Meta descripción
         og_description: Descripción OG
@@ -3240,6 +3256,8 @@ es:
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
+        unit_price: Precio unitario
+        price: Precio
         total_amount_without_tax: Total sin impuestos
         total_amount_tax: Importe de los impuestos
         total_amount_discount: Descuento total
@@ -3650,6 +3668,10 @@ es:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    footer:
+      account: Cuenta
+      ressources: Recursos
+      links: Enlaces
     learners:
       learner:
         organization_owner: Líder del equipo

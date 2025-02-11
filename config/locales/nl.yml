@@ -287,18 +287,20 @@ nl:
         already_authenticated_as_user: U bent al ingelogd als gebruiker, log eerst uit alstublieft
         already_authenticated: U bent al geauthentiseerd
         not_found_in_database: Dit account komt niet overeen met onze gegevens
-        unauthenticated: U moet inloggen of registreren voordat u doorgaat.
-        unconfirmed: U moet uw e-mailadres bevestigen voordat u doorgaat.
-        locked: U heeft zich succesvol aangemeld. We kunnen u echter niet inloggen omdat uw account is vergrendeld.
-        invalid: Ongeldige %{authentication_keys} of wachtwoord.
-        invalid_token: Onjuist authenticatietoken.
-        timeout: Uw sessie is verlopen. Log opnieuw in om door te gaan.
-        inactive: U heeft zich succesvol aangemeld. We konden u echter niet inloggen omdat uw account nog niet is geactiveerd.
+      unauthenticated: U moet zich aanmelden of registreren voordat u verder kunt gaan.
+      unconfirmed: U moet uw e-mailadres bevestigen voordat u verder kunt gaan.
+      locked: U heeft zich succesvol geregistreerd. We konden u echter niet inloggen omdat uw account is vergrendeld.
+      invalid: Ongeldige %{authentication_keys} of wachtwoord.
+      invalid_token: Onjuist authenticatietoken.
+      timeout: Uw sessie is verlopen. Log opnieuw in om verder te gaan.
+      inactive: U heeft zich succesvol geregistreerd. We konden u echter niet inloggen omdat uw account nog niet geactiveerd is.
       user:
-        already_authenticated_as_admin: U bent al ingelogd als admin, log alstublieft uit
+        already_authenticated_as_admin: U bent al aangemeld als beheerder, log alstublieft uit
         already_authenticated: U bent al ingelogd.
         not_found_in_database: Ongeldige %{authentication_keys} of wachtwoord.
     sessions:
+      signed_out: Succesvol afgemeld.
+      signed_in: Succesvol ingelogd.
       user:
         signed_out: Succesvol uitgelogd.
         signed_in: Succesvol ingelogd.
@@ -322,6 +324,8 @@ nl:
         administrator:
           subject: "U bent uitgenodigd om u aan te sluiten bij %{account_name} als beheerder"
   common:
+    navigation:
+      back_to_ressource: Terug naar %{resource}
     page:
       meta_description: Meta-omschrijving
       og_description: OG-omschrijving
@@ -855,6 +859,8 @@ nl:
       user: Klant
       registrations: Registraties
       total_amount_with_tax: Totaalprijs
+      unit_price: Eenheidsprijs
+      price: Prijs
       total_amount_without_tax: Totaal exclusief belasting
       total_amount_tax: Belastingbedrag
       total_amount_discount: Totale korting
@@ -1045,6 +1051,8 @@ nl:
       item: Item (Product/Organisatie...)
   helpers:
     label:
+      navigation:
+        back_to_ressource: Terug naar %{resource}
       page:
         meta_description: Metabeschrijving
         og_description: OG-beschrijving
@@ -1578,6 +1586,8 @@ nl:
         user: Klant
         registrations: Registraties
         total_amount_with_tax: Totaalprijs
+        unit_price: Eenheidsprijs
+        price: Prijs
         total_amount_without_tax: Totaal zonder belastingen
         total_amount_tax: BTW-bedrag
         total_amount_discount: Totale korting
@@ -1768,6 +1778,8 @@ nl:
         item: Item (Product/Organisatie...)
   activemodel:
     attributes:
+      navigation:
+        back_to_ressource: Terug naar %{resource}
       page:
         meta_description: Metabeschrijving
         og_description: OG-beschrijving
@@ -2301,6 +2313,8 @@ nl:
         user: Klant
         registrations: Registraties
         total_amount_with_tax: Totaalprijs
+        unit_price: Eenheidsprijs
+        price: Prijs
         total_amount_without_tax: Totaal exclusief belasting
         total_amount_tax: Belastingbedrag
         total_amount_discount: Totale korting
@@ -2707,6 +2721,8 @@ nl:
         one: Quote
         other: Quotes
     attributes:
+      navigation:
+        back_to_ressource: Terug naar %{resource}
       page:
         meta_description: Metabeschrijving
         og_description: OG-beschrijving
@@ -3240,6 +3256,8 @@ nl:
         user: Klant
         registrations: Registraties
         total_amount_with_tax: Totaalprijs
+        unit_price: Eenheidsprijs
+        price: Prijs
         total_amount_without_tax: Totaal exclusief belasting
         total_amount_tax: Belastingsbedrag
         total_amount_discount: Totale korting
@@ -3650,6 +3668,10 @@ nl:
   callback_form_submission:
     success: Uw bericht is succesvol verzonden, we zullen zo snel mogelijk contact met u opnemen
   views:
+    footer:
+      account: Account
+      ressources: Middelen
+      links: Link
     learners:
       learner:
         organization_owner: Teamleider
