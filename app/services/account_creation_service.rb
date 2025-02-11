@@ -85,7 +85,7 @@ class AccountCreationService < ApplicationService
     google_map_api_key: nil,
     iban: nil,
     bic: nil,
-    bank_account_name: nil,
+    bank_account_name: nil
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
@@ -111,7 +111,6 @@ class AccountCreationService < ApplicationService
     self.moodle_lms_base_url = moodle_lms_base_url
     self.rise_up_session_mode = rise_up_session_mode
     self.payment_processor = payment_processor
-    self.rise_up_sso_secret = rise_up_sso_secret
     self.rise_up_sso_secret = rise_up_sso_secret
     self.rise_up_base_url = rise_up_base_url
     self.rise_up_private_api_key = rise_up_private_api_key
