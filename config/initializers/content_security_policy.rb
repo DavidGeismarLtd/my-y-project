@@ -26,6 +26,6 @@
 # config/initializers/content_security_policy.rb
 Rails.application.config.content_security_policy do |policy|
   # Allow all subdomains of riseup.a to embed your app
-  policy.frame_ancestors :self, "*.riseup.ai", "academy.groupe-legendre.com", "campus.groupe-atlantic.com"
+  policy.frame_ancestors :self, "*.riseup.ai", "academy.groupe-legendre.com", "campus.groupe-atlantic.com", "atelier-des-chefs.riseup.fr"
 end
 
