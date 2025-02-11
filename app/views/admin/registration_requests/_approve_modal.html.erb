@@ -1,7 +1,7 @@
 <%= form_with(local: true, model: registration_request, url: accept_admin_registration_request_path(registration_request)) do |f| %>
 
   <% if registration_request.purchasable? %>
-    <%= f.label :send_payment_link, "Send payment link" %>
+    <%= f.label :send_payment_link, I18n.t("admin.registration_requests.approve_modal.send_payment_link.lable") %>
     <%= f.check_box :send_payment_link %>
   <% end %>
 
