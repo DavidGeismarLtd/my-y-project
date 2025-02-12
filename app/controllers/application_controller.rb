@@ -2,10 +2,11 @@
 
 # application controller
 class ApplicationController < ActionController::Base
-  include CatalogScoped
   include PunditRescue
   include Pundit::Authorization
   include TenantSetter
+  # should be after TenantSetter !!
+  include CatalogScoped
   include ShopIdentification
   include LocaleHandler
   include DomainIdentification

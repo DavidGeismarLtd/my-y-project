@@ -11,7 +11,7 @@ module CatalogScoped
     @catalog = if params[:catalog_id]
                  Catalog.friendly.find(params[:catalog_id])
                else
-                 Catalog.find_by(is_default: true)
+                 current_tenant.default_catalog
                end
   end
 end
