@@ -67,6 +67,7 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     title
     subtitle
+    access_type
     allow_user_signin
     allow_user_signup
     products
