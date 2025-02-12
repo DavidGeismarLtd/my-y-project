@@ -226,7 +226,7 @@ h1 {
 }
 
 /* forms */
-input, textarea, .selectize-control .selectize-input {
+input, textarea, .selectize-control .selectize-input, select {
     border: 1px solid var(--border-color) !important;
     border-radius: 2rem !important;
     transition: 0.25s ease, padding 0s !important;
@@ -235,7 +235,7 @@ input, textarea, .selectize-control .selectize-input {
         color: var(--text-light-grey) !important;
     }
 
-    &[type="text"], &[type="email"], &[type="password"], &[type="number"], &:is(textarea), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
+    &[type="text"], &[type="email"], &[type="password"], &[type="number"], &:is(textarea), &:is(select), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
         background-color: var(--background-color-inputs);
         border: 1px solid var(--border-color);
         padding: 11px 16px;
@@ -256,7 +256,7 @@ input, textarea, .selectize-control .selectize-input {
             padding-left: 38px;
         }
         &:is(textarea, trix-editor) {
-            border-radius: var(--border-radius);
+            border-radius: var(--border-radius)!important;
             min-height: 124px;
             &:focus {
                 outline: none;
@@ -385,13 +385,17 @@ input, textarea, .selectize-control .selectize-input {
         align-items: center;
         align-content: center;
         margin-bottom: 6px;
-        label {
+        label, .label {
+            font-weight: 700;
             font-size: 14px;
             text-transform: uppercase;
             color: var(--text-light-grey);
             text-align: left;
             &:after {
                 color:var(--text-light-grey);
+            }
+            &:is(.label) {
+                margin-left: 0.25rem;
             }
         }
         .badge-locale {
@@ -490,21 +494,27 @@ input, textarea, .selectize-control .selectize-input {
                 margin-top: 0;
                 width: 100%;
             }
-            label {
+            label, .label {
                 font-size: 14px;
                 font-weight: normal;
                 margin-left: 0.5rem;
                 text-transform: none;
                 color: var(--text-default);
+                &:is(.label) {
+                    margin-left: 0.25rem;
+                }
             }
         }
         &:is(.field-unit--publication-status-field) .field-unit__field {
-            label {
+            label, .label {
                 font-size: 14px;
                 font-weight: normal;
                 margin-left: 0.5rem;
                 text-transform: none;
                 color: var(--text-default);
+                &:is(.label) {
+                    margin-left: 0.25rem;
+                }
             }
             > div {
                 &:not(:last-child) {
@@ -556,6 +566,15 @@ input, textarea, .selectize-control .selectize-input {
                 border-color: var(--primary-color);
                 i {
                     color: #fff;
+                }
+            }
+        }
+    }
+    &:has([required]) {
+        .field-unit__label {
+            label {
+                &:after {
+                    content: " *";
                 }
             }
         }

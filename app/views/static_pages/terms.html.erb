@@ -1,9 +1,13 @@
 <%= render 'metas', page: page %>
-<div class="container mx-auto px-4">
-  <section class="my-20">
-    <h1 class="text-3xl lg:text-6xl font-bold my-12 leading-none" <%= data_editables editables['title'] %>><%= sanitize editables['title'].value %></h1>
-  </section>
-  <section class="my-20">
+<section class="px-4 py-10 overflow-hidden relative border-b border-riseup-inputs-border-default bg-riseup-light-background">
+  <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+    <div class="max-w-[94.5rem] m-auto text-center">
+        <h1 class="text-[2.5rem] leading-[2.5rem] font-bold mb-4" <%= data_editables editables['title'] %>><%= sanitize editables['title'].value %></h1>
+    </div>
+  </div>
+</section>
+<div class="px-4 md:px-10 my-10 w-full">
+  <section class="max-w-[1160px] m-auto">
     <div class="body"<%= data_editables editables['body'] %>><%= sanitize editables['body'].value %></div>
   </section>
 </div>

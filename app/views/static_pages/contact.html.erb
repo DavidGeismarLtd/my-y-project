@@ -1,18 +1,28 @@
 <%= render 'metas', page: page %>
-<section class="px-4 py-20 pb-40 overflow-hidden relative bg-riseup-light-hero-background">
+<section class="px-4 py-20 pb-44 overflow-hidden relative bg-riseup-light-hero-background">
   <div class="container mx-auto px-4 sm:px-2 z-30 relative">
-    <div class="mx-auto text-center">
+    <div class="mx-auto max-w-[1000px] text-center">
         <h1 id='hero-title' class="text-2xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4" <%= data_editables editables['page_title_1']  %>>
           <%= sanitize editables['page_title_1'].value %>
         </h1>
-        <div class="text-[2.5rem] leading-[2.5rem] font-bold" <%= data_editables editables['page_description_1'] %>>
+        <h2 class="text-[2.5rem] leading-[2.5rem] font-bold mb-4"<%= data_editables editables['page_title_2'] %>><%= sanitize editables['page_title_2'].value %></h2>
+        <div class="text-2xl font-medium" <%= data_editables editables['page_description_1'] %>>
           <%= sanitize editables['page_description_1'].value %>
         </div>
-        <h3 class="text-2xl font-medium text-gray-900"<%= data_editables editables['page_title_2'] %>><%= sanitize editables['page_title_2'].value %></h3>
+        <% if current_tenant.support_phone_number.present? || current_tenant.support_email.present? %>
+          <div class="mt-8 flex gap-4 justify-center align-center">
+            <% if current_tenant.support_email.present? %>
+                  <a class="py-2 px-3 rounded-md border border-riseup-inputs-border-default transition hover:border-riseup-inputs-border-darker" href="mailto:<%= current_tenant.support_email %>"><i class="fa-fw fa-solid fa-envelope"></i> <%= current_tenant.support_email %></a>
+            <% end %>
+            <% if current_tenant.support_phone_number.present? %>
+                  <a class="py-2 px-3 rounded-md border border-riseup-inputs-border-default transition hover:border-riseup-inputs-border-darker" href="tel:<%= current_tenant.support_phone_number %>"><i class="fa-fw fa-solid fa-phone"></i> <%= current_tenant.support_phone_number %></a>
+            <% end %>
+          </div>
+        <% end %>
     </div>
   </div>
 </section>
-<div class='px-4 md:px-10 -mt-16'>
+<div class='px-4 md:px-10 -mt-24 mb-12'>
   <div class="max-w-7xl m-auto">
     <div class="relative bg-white rounded-lg border border-riseup-inputs-border-default">
       <div class="flex flex-col">
@@ -24,19 +34,3 @@
     </div>
   </div>
 </div>
-          <% if current_tenant.support_phone_number.present? %>
-              <dt><span class="sr-only">Phone number</span></dt>
-              <dd class="flex text-base text-color-primary flex items-center">
-                <!-- Heroicon name: outline/phone -->
-                <i class="fas fa-phone text-color-primary text-3xl"></i>
-                <div class="ml-3 text-color-primary"><%= current_tenant.support_phone_number %></div>
-              </dd>
-            <% end %>
-            <% if current_tenant.support_email.present? %>
-              <dt><span class="sr-only text-color-primary">Email</span></dt>
-              <dd class="flex text-base text-color-primary flex items-center">
-                <!-- Heroicon name: outline/mail -->
-                <i class="fas fa-envelope-square text-3xl text-color-primary"></i>
-                <div class="ml-3 text-color-primary"><a  href="mailto:<%= current_tenant.support_email %>"><%= current_tenant.support_email %></a></div>
-              </dd>
-            <% end %>
