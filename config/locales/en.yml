@@ -697,7 +697,7 @@ en:
       is_default: Default
       catalogs_products: Products
       allow_user_signup: Allow user sign-up
-      allow_user_signin: Allow user sign-up
+      allow_user_signin: Allow user sign in
     catalogs_product:
       catalog: Catalog
       product: Product
