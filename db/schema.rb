@@ -164,8 +164,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_17_114609) do
     t.string "callback_modal_background", default: "#0575e6"
     t.string "background_gradient_start", default: "#EDFBF4"
     t.string "background_gradient_end", default: "#EDFBF4"
-    t.string "font_href", default: "https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap"
-    t.string "font_css_rule", default: "'Raleway', sans-serif;"
+    t.string "font_href", default: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    t.string "font_css_rule", default: "'Open Sans', sans-serif;"
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

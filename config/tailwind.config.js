@@ -301,7 +301,7 @@ export default {
     },
     fontFamily: {
       sans: [
-        "Raleway",
+        "Open Sans",
         "sans-serif"
       ],
     }
