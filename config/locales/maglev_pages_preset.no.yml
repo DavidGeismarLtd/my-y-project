@@ -16,7 +16,7 @@
       contact:
         title: "Kontakt oss"
         sections:
-          contact_01:
+          contact_simple:
             title: "Kontakt oss"
             body: "Lorem ipsum..."
             form_title: "Send en melding"
@@ -34,12 +34,12 @@
       terms:
         title: "Vilkår og betingelser"
         sections:
-          text_01:
+          text_left:
             title: "Vilkår og betingelser"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Retningslinjer for personvern"
         sections:
-          text_01:
+          text_left:
             title: "Retningslinjer for personvern"
             body: "Lorem ipsum..."

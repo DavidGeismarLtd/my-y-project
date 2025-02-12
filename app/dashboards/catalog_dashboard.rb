@@ -27,6 +27,9 @@ class CatalogDashboard < Administrate::BaseDashboard
     catalogs_products: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     ),
+    access_type: ImprovedSelectField.with_options(
+      collection: Catalog.present_access_types
+    ),
     products: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? },
       scope: -> { Product.published_in_any_locale }

@@ -16,8 +16,8 @@ tr:
       contact:
         title: "Bize Ulaşın"
         sections:
-          contact_01:
-            title: "Bize Ulaşın"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Mesaj gönder"
       select_account:
@@ -34,12 +34,12 @@ tr:
       terms:
         title: "Şartlar ve Koşullar"
         sections:
-          text_01:
-            title: "Şartlar ve Koşullar"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Gizlilik Politikası"
         sections:
-          text_01:
+          text_left:
             title: "Gizlilik Politikası"
             body: "Lorem ipsum..."

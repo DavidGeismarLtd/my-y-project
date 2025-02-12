@@ -16,8 +16,8 @@ ar:
       contact:
         title: "اتصل بنا"
         sections:
-          contact_01:
-            title: "اتصل بنا"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "إرسال رسالة"
       select_account:
@@ -34,12 +34,12 @@ ar:
       terms:
         title: "الشروط والأحكام"
         sections:
-          text_01:
-            title: "الشروط والأحكام"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "سياسة الخصوصية"
         sections:
-          text_01:
+          text_left:
             title: "سياسة الخصوصية"
             body: "Lorem ipsum..."

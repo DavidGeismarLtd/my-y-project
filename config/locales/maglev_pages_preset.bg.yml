@@ -16,8 +16,8 @@ bg:
       contact:
         title: "Свържете се с нас"
         sections:
-          contact_01:
-            title: "Свържете се с нас"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Изпратете съобщение"
       select_account:
@@ -34,12 +34,12 @@ bg:
       terms:
         title: "Правила и условия"
         sections:
-          text_01:
-            title: "Правила и условия"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Политика за поверителност"
         sections:
-          text_01:
+          text_left:
             title: "Политика за поверителност"
             body: "Lorem ipsum..."

@@ -27,36 +27,36 @@ ko:
             background_gradient_end: "끝 색상"
             text_color_on_gradient: "그라데이션의 텍스트 색상"
         sections:
-          navbar_01:
-            name: "머리글"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "모바일 로고"
-              gradient_start: "시작 색상"
-              gradient_end: "끝 색상"
-          all_products:
-            name: "모든 제품"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "제목"
-              subtitle: "자막"
-              display_filters: "필터를 표시하시겠습니까?"
-              gradient_start: "시작 색상"
-              gradient_end: "끝 색상"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "제품"
+              label: "Products"
               list_item:
                 settings:
                   product: "제품"
-          text_01:
-            name: "단순 텍스트"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "제목"
-              body: "본문"
+              body: "Body"
               gradient_start:
-              gradient_end: "끝 색상"
-          account_01:
-            name: "계정 선택"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "기본 제목"
+              title: "Main title"
               individual_account_title: "제목"
               individual_account_body: "텍스트"
               team_account_title: "제목"
@@ -64,15 +64,15 @@ ko:
               existing_account_title: "제목"
               existing_account_body: "텍스트"
               gradient_start:
-              gradient_end: "종료 색상"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "당사에 연락하기"
             settings:
-              title: "왼쪽 제목"
-              body: "왼쪽 텍스트"
-              form_title: "양식 제목"
-              gradient_start: "시작 색상"
-              gradient_end: "종료 색상"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "바닥글"
             settings:

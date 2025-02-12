@@ -287,20 +287,25 @@ pt:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
-      unauthenticated: Você precisa fazer login ou se inscrever antes de continuar.
-      unconfirmed: Você precisa confirmar seu endereço de e-mail antes de continuar.
-      locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
-      invalid: '%{authentication_keys} ou senha inválidos.'
-      invalid_token: Token de autenticação incorreto.
-      timeout: Sua sessão expirou. Faça login novamente para continuar.
-      inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer o login porque sua conta ainda não foi ativada.
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
-        already_authenticated_as_admin: Você já está conectado como administrador, faça logout
-        already_authenticated: You are already signed in.
-        not_found_in_database: Invalid %{authentication_keys} or password.
+        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated: You're already authenticated
+        not_found_in_database: This account does'nt match our records
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
     sessions:
-      signed_out: Sessão terminada com sucesso.
-      signed_in: Sessão iniciada com sucesso.
       user:
         signed_out: Signed out successfully.
         signed_in: Signed in successfully.
@@ -324,8 +329,6 @@ pt:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common:
-    navigation:
-      back_to_ressource: Voltar para %{resource}
     page:
       meta_description: Meta descrição
       og_description: Descrição OG
@@ -559,6 +562,10 @@ pt:
       background_gradient_end: Cor final do gradiente (página inicial, objetivos na página de formação)
       font_css_rule: Css rule (font-family)
       font_href: Ligação tipográfica
+    account_owner:
+      first_name: Nome
+      last_name: Sobrenome
+      email: E-mail
     global_config:
       global_config: Configuração global
       rise_up_base_url: URL base do Rise Up
@@ -859,8 +866,6 @@ pt:
       user: Cliente
       registrations: Inscrições
       total_amount_with_tax: Preço total
-      unit_price: Preço Unitário
-      price: Preço
       total_amount_without_tax: Total sem impostos
       total_amount_tax: Valor do IVA
       total_amount_discount: Desconto total
@@ -1051,8 +1056,6 @@ pt:
       item: Item (Produto/Organização...)
   helpers:
     label:
-      navigation:
-        back_to_ressource: Voltar para %{resource}
       page:
         meta_description: Meta descrição
         og_description: OG descrição
@@ -1286,6 +1289,10 @@ pt:
         background_gradient_end: Cor final do gradiente (página inicial, metas na página de treinamento)
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
+      account_owner:
+        first_name: Nome
+        last_name: Sobrenome
+        email: E-mail
       global_config:
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
@@ -1586,8 +1593,6 @@ pt:
         user: Cliente
         registrations: Inscrições
         total_amount_with_tax: Preço total
-        unit_price: Preço unitário
-        price: Preço
         total_amount_without_tax: Total sem impostos
         total_amount_tax: Valor do imposto
         total_amount_discount: Desconto total
@@ -1778,8 +1783,6 @@ pt:
         item: Item (Produto/Organização...)
   activemodel:
     attributes:
-      navigation:
-        back_to_ressource: Voltar para %{resource}
       page:
         meta_description: Meta descrição
         og_description: OG descrição
@@ -2013,6 +2016,10 @@ pt:
         background_gradient_end: Cor de gradiente final (página inicial, metas na página de treinamento)
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
+      account_owner:
+        first_name: Nome
+        last_name: Sobrenome
+        email: E-mail
       global_config:
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
@@ -2313,8 +2320,6 @@ pt:
         user: Cliente
         registrations: Inscrições
         total_amount_with_tax: Preço total
-        unit_price: Preço Unitário
-        price: Preço
         total_amount_without_tax: Total sem impostos
         total_amount_tax: Valor do imposto
         total_amount_discount: Desconto total
@@ -2721,8 +2726,6 @@ pt:
         one: Orçamento
         other: Orçamentos
     attributes:
-      navigation:
-        back_to_ressource: Voltar para %{resource}
       page:
         meta_description: Meta descrição
         og_description: OG descrição
@@ -2956,6 +2959,10 @@ pt:
         background_gradient_end: Cor de fim do gradiente (página inicial, objetivos na página de formação)
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
+      account_owner:
+        first_name: Nome
+        last_name: Sobrenome
+        email: E-mail
       global_config:
         global_config: Configuração global
         rise_up_base_url: URL base do Rise Up
@@ -3256,8 +3263,6 @@ pt:
         user: Cliente
         registrations: Inscrições
         total_amount_with_tax: Preço Total
-        unit_price: Preço unitário
-        price: Preço
         total_amount_without_tax: Total sem impostos
         total_amount_tax: Valor do imposto
         total_amount_discount: Desconto Total
@@ -3668,10 +3673,6 @@ pt:
   callback_form_submission:
     success: Sua mensagem foi enviada com sucesso, entraremos em contato em breve
   views:
-    footer:
-      account: Conta
-      ressources: Recursos
-      links: Links
     learners:
       learner:
         organization_owner: Líder da equipe

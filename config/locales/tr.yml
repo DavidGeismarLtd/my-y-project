@@ -287,20 +287,25 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-      unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekir.
-      unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekmektedir.
-      locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için sizi giriş yapamadık.
-      invalid: Geçersiz %{authentication_keys} veya parola.
-      invalid_token: Geçersiz kimlik doğrulama jetonu.
-      timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
-      inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için giriş yapamadık.
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
-        already_authenticated_as_admin: Zaten yönetici olarak giriş yaptınız, lütfen çıkış yapın
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Zaten giriş yaptınız.
         not_found_in_database: Geçersiz %{authentication_keys} veya şifre.
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
     sessions:
-      signed_out: Başarıyla çıkış yapıldı.
-      signed_in: Başarıyla giriş yapıldı.
       user:
         signed_out: Başarıyla çıkış yapıldı.
         signed_in: Başarıyla giriş yapıldı.
@@ -324,8 +329,6 @@ tr:
         administrator:
           subject: "Yönetici olarak %{account_name} adresine katılmaya davet edildiniz"
   common:
-    navigation:
-      back_to_ressource: '%{resource} sayfasına geri dön'
     page:
       meta_description: Meta açıklaması
       og_description: OG açıklaması
@@ -559,6 +562,10 @@ tr:
       background_gradient_end: Bitiş gradyan rengi (anasayfa, eğitim sayfasındaki hedefler)
       font_css_rule: Css kuralı (font-family)
       font_href: Yazı tipi bağlantısı
+    account_owner:
+      first_name: Adı
+      last_name: Soyadı
+      email: E-posta
     global_config:
       global_config: Genel yapılandırma
       rise_up_base_url: Rise Up Temel URL'si
@@ -859,8 +866,6 @@ tr:
       user: Müşteri
       registrations: Kayıtlar
       total_amount_with_tax: Toplam Fiyat
-      unit_price: Birim Fiyat
-      price: Ücret
       total_amount_without_tax: Vergiler Hariç Toplam
       total_amount_tax: Vergi Tutarı
       total_amount_discount: Toplam İndirim
@@ -1051,8 +1056,6 @@ tr:
       item: Öğe (Ürün/Kuruluş...)
   helpers:
     label:
-      navigation:
-        back_to_ressource: '%{resource} sayfasına geri dön'
       page:
         meta_description: Meta açıklaması
         og_description: OG açıklaması
@@ -1286,6 +1289,10 @@ tr:
         background_gradient_end: Ana Sayfa bitiş gradyan rengi (ana sayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up Temel URL'si
@@ -1586,8 +1593,6 @@ tr:
         user: Müşteri
         registrations: Kayıtlar
         total_amount_with_tax: Toplam Fiyat
-        unit_price: Birim Fiyatı
-        price: Ücret
         total_amount_without_tax: Vergiler Hariç Toplam
         total_amount_tax: Vergi Tutarı
         total_amount_discount: Toplam İndirim
@@ -1778,8 +1783,6 @@ tr:
         item: Öğe (Ürün/Organizasyon...)
   activemodel:
     attributes:
-      navigation:
-        back_to_ressource: '%{resource} sayfasına geri dön'
       page:
         meta_description: Meta açıklaması
         og_description: OG açıklaması
@@ -2013,6 +2016,10 @@ tr:
         background_gradient_end: Sonlandırma gradyan rengi (ana sayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazım hatası bağlantısı
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
@@ -2313,8 +2320,6 @@ tr:
         user: Müşteri
         registrations: Kayıtlar
         total_amount_with_tax: Toplam Fiyat
-        unit_price: Birim Fiyat
-        price: Ücret
         total_amount_without_tax: Vergiler Hariç Toplam
         total_amount_tax: Vergi Tutarı
         total_amount_discount: Toplam İndirim
@@ -2721,8 +2726,6 @@ tr:
         one: Teklif
         other: Teklifler
     attributes:
-      navigation:
-        back_to_ressource: '%{resource} sayfasına geri dön'
       page:
         meta_description: Meta açıklaması
         og_description: OG açıklaması
@@ -2956,6 +2959,10 @@ tr:
         background_gradient_end: Bitiş gradyan rengi (anasayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
@@ -3256,8 +3263,6 @@ tr:
         user: Müşteri
         registrations: Kayıtlar
         total_amount_with_tax: Toplam Fiyat
-        unit_price: Birim Fiyatı
-        price: Ücret
         total_amount_without_tax: Vergiler Hariç Toplam
         total_amount_tax: Vergi tutarı
         total_amount_discount: Toplam İndirim
@@ -3668,10 +3673,6 @@ tr:
   callback_form_submission:
     success: Mesajınız başarıyla gönderildi, en kısa sürede size geri döneceğiz.
   views:
-    footer:
-      account: Hesap
-      ressources: Ressources
-      links: Links
     learners:
       learner:
         organization_owner: Ekip lideri

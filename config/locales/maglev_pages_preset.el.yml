@@ -16,8 +16,8 @@ el:
       contact:
         title: "Επικοινωνήστε μαζί μας"
         sections:
-          contact_01:
-            title: "Επικοινωνήστε μαζί μας"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Αποστολή μηνύματος"
       select_account:
@@ -34,12 +34,12 @@ el:
       terms:
         title: "Όροι και Προϋποθέσεις"
         sections:
-          text_01:
-            title: "Όροι και Προϋποθέσεις"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Πολιτική Απορρήτου"
         sections:
-          text_01:
+          text_left:
             title: "Πολιτική Απορρήτου"
             body: "Lorem ipsum..."

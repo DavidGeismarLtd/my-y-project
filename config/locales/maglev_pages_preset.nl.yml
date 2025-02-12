@@ -16,8 +16,8 @@ nl:
       contact:
         title: "Neem contact met ons op"
         sections:
-          contact_01:
-            title: "Neem contact met ons op"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Bericht sturen"
       select_account:
@@ -34,12 +34,12 @@ nl:
       terms:
         title: "Algemene voorwaarden"
         sections:
-          text_01:
-            title: "Algemene voorwaarden"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Privacybeleid"
         sections:
-          text_01:
+          text_left:
             title: "Privacybeleid"
             body: "Lorem ipsum..."

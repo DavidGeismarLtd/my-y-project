@@ -27,36 +27,36 @@ uk:
             background_gradient_end: "Кінцевий колір"
             text_color_on_gradient: "Колір тексту на градієнті"
         sections:
-          navbar_01:
-            name: "Заголовок"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "Мобільний логотип"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
-          all_products:
-            name: "Всі продукти"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "Заголовок"
-              subtitle: "Субтитри"
-              display_filters: "Відображати фільтр?"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "Продукти"
+              label: "Products"
               list_item:
                 settings:
                   product: "Продукт"
-          text_01:
-            name: "Простий текст"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "Заголовок"
-              body: "Текст"
+              body: "Body"
               gradient_start:
-              gradient_end: "Кінцевий колір"
-          account_01:
-            name: "Виберіть обліковий запис"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "Основний заголовок"
+              title: "Main title"
               individual_account_title: "Заголовок"
               individual_account_body: "Текст"
               team_account_title: "Заголовок"
@@ -64,15 +64,15 @@ uk:
               existing_account_title: "Заголовок"
               existing_account_body: "Текст"
               gradient_start:
-              gradient_end: "Кінцевий колір"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "Зв'яжіться з нами"
             settings:
-              title: "Заголовок ліворуч"
-              body: "Текст ліворуч"
-              form_title: "Назва форми"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "Нижній колонтитул"
             settings:

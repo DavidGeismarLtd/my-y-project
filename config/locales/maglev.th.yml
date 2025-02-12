@@ -27,36 +27,36 @@ th:
             background_gradient_end: "สีสิ้นสุด"
             text_color_on_gradient: "สีข้อความบนการไล่ระดับสี"
         sections:
-          navbar_01:
-            name: "ส่วนหัว"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "โลโก้บนมือถือ"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสิ้นสุด"
-          all_products:
-            name: "ผลิตภัณฑ์ทั้งหมด"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "ชื่อ"
-              subtitle: "คำบรรยาย"
-              display_filters: "แสดงตัวกรองหรือไม่"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสุดท้าย"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "ผลิตภัณฑ์"
+              label: "Products"
               list_item:
                 settings:
                   product: "ผลิตภัณฑ์"
-          text_01:
-            name: "ข้อความธรรมดา"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "ชื่อ"
-              body: "เนื้อหา"
+              body: "Body"
               gradient_start:
-              gradient_end: "สีสุดท้าย"
-          account_01:
-            name: "เลือกบัญชี"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "ชื่อเรื่องหลัก"
+              title: "Main title"
               individual_account_title: "ชื่อ"
               individual_account_body: "ข้อความ"
               team_account_title: "ชื่อ"
@@ -64,15 +64,15 @@ th:
               existing_account_title: "ชื่อ"
               existing_account_body: "ข้อความ"
               gradient_start:
-              gradient_end: "สีสุดท้าย"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "ติดต่อเรา"
             settings:
-              title: "ชื่อเรื่องด้านซ้าย"
-              body: "ข้อความด้านซ้าย"
-              form_title: "ชื่อฟอร์ม"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสิ้นสุด"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "ส่วนท้าย"
             settings:

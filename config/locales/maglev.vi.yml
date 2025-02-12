@@ -27,36 +27,36 @@ vi:
             background_gradient_end: "Màu kết thúc"
             text_color_on_gradient: "Màu văn bản trên chuyển sắc"
         sections:
-          navbar_01:
-            name: "Tiêu đề"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "Logo di động"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
-          all_products:
-            name: "Tất cả sản phẩm"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "Tiêu đề"
-              subtitle: "Phụ đề"
-              display_filters: "Hiển thị bộ lọc?"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "Sản phẩm"
+              label: "Products"
               list_item:
                 settings:
                   product: "Sản phẩm"
-          text_01:
-            name: "Văn bản đơn giản"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "Tiêu đề"
-              body: "Thân bài"
+              body: "Body"
               gradient_start:
-              gradient_end: "Màu kết thúc"
-          account_01:
-            name: "Chọn tài khoản"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "Tiêu đề chính"
+              title: "Main title"
               individual_account_title: "Tiêu đề"
               individual_account_body: "Văn bản"
               team_account_title: "Tiêu đề"
@@ -64,15 +64,15 @@ vi:
               existing_account_title: "Tiêu đề"
               existing_account_body: "Văn bản"
               gradient_start:
-              gradient_end: "Màu kết thúc"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "Liên hệ với chúng tôi"
             settings:
-              title: "Tiêu đề bên trái"
-              body: "Văn bản bên trái"
-              form_title: "Tiêu đề biểu mẫu"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "Chân trang"
             settings:

@@ -27,36 +27,36 @@ tr:
             background_gradient_end: "Bitiş rengi"
             text_color_on_gradient: "Gradyandaki metin rengi"
         sections:
-          navbar_01:
-            name: "Üstbilgi"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "Mobil logo"
-              gradient_start: "Başlangıç rengi"
-              gradient_end: "Bitiş rengi"
-          all_products:
-            name: "Tüm ürünler"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "Başlık"
-              subtitle: "Alt yazı"
-              display_filters: "Filtre görüntülesin mi?"
-              gradient_start: "Başlangıç rengi"
-              gradient_end: "Geçiş sonu rengi"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "Ürünler"
+              label: "Products"
               list_item:
                 settings:
                   product: "Ürün"
-          text_01:
-            name: "Basit metin"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "Başlık"
-              body: "Gövde"
+              body: "Body"
               gradient_start:
-              gradient_end: "Geçiş sonu rengi"
-          account_01:
-            name: "Hesap seçin"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "Ana başlık"
+              title: "Main title"
               individual_account_title: "Başlık"
               individual_account_body: "Metin"
               team_account_title: "Başlık"
@@ -64,15 +64,15 @@ tr:
               existing_account_title: "Başlık"
               existing_account_body: "Metin"
               gradient_start:
-              gradient_end: "Geçiş sonu rengi"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "Bize ulaşın"
             settings:
-              title: "Sol başlık"
-              body: "Sol metin"
-              form_title: "Form başlığı"
-              gradient_start: "Geçiş başlangıç rengi"
-              gradient_end: "Geçiş sonu rengi"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "Altbilgi"
             settings:

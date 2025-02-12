@@ -287,20 +287,25 @@ ja:
         already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
         already_authenticated: すでに管理者としてログインしています。ログアウトしてください
         not_found_in_database: このアカウントは、当社の記録と一致しません
-      unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
-      unconfirmed: 続行する前に、メールアドレスの確認を行う必要があります。
-      locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
-      invalid: 無効な%{authentication_keys}またはパスワード。
-      invalid_token: 認証トークンが無効です。
-      timeout: セッションの有効期限が切れました。続行するには、再度サインインしてください。
-      inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
+        unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
+        unconfirmed: 続行する前に、メールアドレスを確認する必要があります。
+        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているためサインインできませんでした。
+        invalid: 無効な%{authentication_keys}またはパスワード。
+        invalid_token: 認証トークンが正しくありません。
+        timeout: セッションの有効期限が切れました。続行するには、もう一度サインインしてください。
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
-        already_authenticated_as_admin: すでに管理者としてログインしています。ログアウトしてください
+        already_authenticated_as_user: すでにユーザーとしてログインしています。先にログアウトしてください
         already_authenticated: すでにサインインしています。
         not_found_in_database: 無効な%{authentication_keys}またはパスワード。
+        unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
     sessions:
-      signed_out: 正常にサインアウトしました。
-      signed_in: 正常にサインインしました。
       user:
         signed_out: 正常にサインアウトしました。
         signed_in: 正常にサインインしました。
@@ -324,8 +329,6 @@ ja:
         administrator:
           subject: "%{account_name}の管理者として招待されました"
   common:
-    navigation:
-      back_to_ressource: '%{resource}に戻る'
     page:
       meta_description: メタ説明
       og_description: OGの説明
@@ -559,6 +562,10 @@ ja:
       background_gradient_end: 終了グラデーションカラー（ホームページ、トレーニングページの目標）
       font_css_rule: Cssルール（font-family）
       font_href: タイポリンク
+    account_owner:
+      first_name: 名
+      last_name: 姓
+      email: メール
     global_config:
       global_config: グローバル構成
       rise_up_base_url: Rise Up ベースURL
@@ -859,8 +866,6 @@ ja:
       user: クライアント
       registrations: 登録
       total_amount_with_tax: 合計金額
-      unit_price: 単価
-      price: 価格
       total_amount_without_tax: 税引前合計
       total_amount_tax: 税額
       total_amount_discount: 合計割引額
@@ -1051,8 +1056,6 @@ ja:
       item: アイテム (製品/組織...)
   helpers:
     label:
-      navigation:
-        back_to_ressource: '%{resource}に戻る'
       page:
         meta_description: メタディスクリプション
         og_description: OG説明
@@ -1286,6 +1289,10 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -1586,8 +1593,6 @@ ja:
         user: クライアント
         registrations: 登録
         total_amount_with_tax: 合計金額
-        unit_price: 単価
-        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -1778,8 +1783,6 @@ ja:
         item: アイテム (製品/組織...)
   activemodel:
     attributes:
-      navigation:
-        back_to_ressource: <a href="%{resource}">リソースに戻る</a>
       page:
         meta_description: メタディスクリプション
         og_description: OG説明
@@ -2013,6 +2016,10 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -2313,8 +2320,6 @@ ja:
         user: クライアント
         registrations: 登録
         total_amount_with_tax: 合計金額
-        unit_price: 単価
-        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -2665,8 +2670,6 @@ ja:
       quote:
         other: 見積もり
     attributes:
-      navigation:
-        back_to_ressource: '%{resource}に戻る'
       page:
         meta_description: メタ説明
         og_description: OG説明
@@ -2900,6 +2903,10 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
       global_config:
         global_config: グローバル設定
         rise_up_base_url: Rise Up ベースURL
@@ -3200,8 +3207,6 @@ ja:
         user: Client
         registrations: 登録
         total_amount_with_tax: 税込み合計金額
-        unit_price: 単価
-        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -3612,10 +3617,6 @@ ja:
   callback_form_submission:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
-    footer:
-      account: アカウント
-      ressources: 資料
-      links: リンク
     learners:
       learner:
         organization_owner: チームリーダー

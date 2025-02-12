@@ -55,6 +55,7 @@ class Catalog < ApplicationRecord
     private: 'private'
   }, _prefix: :access_type
 
+  present_select_options(:access_type)
   # validation for is default scope account_id
   # def should_render_filters?
   #   @should_render_filters ||= filters_present? || params[:display_filters]

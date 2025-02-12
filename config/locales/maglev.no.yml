@@ -27,13 +27,13 @@
             background_gradient_end: "Slutt farge"
             text_color_on_gradient: "Tekstfarge på gradient"
         sections:
-          navbar_01:
+          navbar_simple:
             name: "Topptekst"
             settings:
               mobile_logo: "Mobil logo"
               gradient_start: "Start farge"
               gradient_end: "Slutt farge"
-          all_products:
+          shop_all_products:
             name: "Alle produkter"
             settings:
               title: "Tittel"
@@ -46,14 +46,14 @@
               list_item:
                 settings:
                   product: "Produkt"
-          text_01:
+          content_text_left:
             name: "Enkel tekst"
             settings:
               title: "Tittel"
               body: "Innhold"
               gradient_start:
               gradient_end: "Slutt farge"
-          account_01:
+          select_account:
             name: "Velg konto"
             settings:
               title: "Hoved tittel"
@@ -65,7 +65,7 @@
               existing_account_body: "Tekst"
               gradient_start:
               gradient_end: "Slutt farge"
-          contact_01:
+          contact_simple:
             name: "Kontakt oss"
             settings:
               title: "Venstre tittel"

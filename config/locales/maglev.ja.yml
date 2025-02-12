@@ -27,36 +27,36 @@ ja:
             background_gradient_end: "終了色"
             text_color_on_gradient: "グラデーションのテキストの色"
         sections:
-          navbar_01:
-            name: "ヘッダー"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "モバイルロゴ"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
-          all_products:
-            name: "すべての製品"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "タイトル"
-              subtitle: "字幕"
-              display_filters: "フィルターを表示しますか？"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "製品"
+              label: "Products"
               list_item:
                 settings:
                   product: "製品"
-          text_01:
-            name: "シンプルなテキスト"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "タイトル"
-              body: "本文"
+              body: "Body"
               gradient_start:
-              gradient_end: "終了色"
-          account_01:
-            name: "アカウントを選択"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "メインタイトル"
+              title: "Main title"
               individual_account_title: "タイトル"
               individual_account_body: "テキスト"
               team_account_title: "タイトル"
@@ -64,15 +64,15 @@ ja:
               existing_account_title: "タイトル"
               existing_account_body: "テキスト"
               gradient_start:
-              gradient_end: "終了色"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "お問い合わせ先"
             settings:
-              title: "左側のタイトル"
-              body: "左側のテキスト"
-              form_title: "フォームのタイトル"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "フッター"
             settings:

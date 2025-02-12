@@ -698,6 +698,10 @@ en:
       catalogs_products: Products
       allow_user_signup: Allow user sign-up
       allow_user_signin: Allow user sign in
+      access_type: Access type
+      access_types:
+        public: Public
+        private: Private
     catalogs_product:
       catalog: Catalog
       product: Product

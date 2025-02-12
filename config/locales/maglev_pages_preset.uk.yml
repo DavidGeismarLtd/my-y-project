@@ -16,8 +16,8 @@ uk:
       contact:
         title: "Зв'яжіться з нами"
         sections:
-          contact_01:
-            title: "Зв'яжіться з нами"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Написати"
       select_account:
@@ -34,12 +34,12 @@ uk:
       terms:
         title: "Умови та положення"
         sections:
-          text_01:
-            title: "Умови та положення"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Політика конфіденційности"
         sections:
-          text_01:
+          text_left:
             title: "Політика конфіденційности"
             body: "Lorem ipsum..."

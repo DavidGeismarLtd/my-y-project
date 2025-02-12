@@ -27,36 +27,36 @@ sr-Latn:
             background_gradient_end: "Krajnja boja"
             text_color_on_gradient: "Boja teksta na gradijentu"
         sections:
-          navbar_01:
-            name: "Zaglavlje"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "Mobilni logo"
-              gradient_start: "Početna boja"
-              gradient_end: "Krajnja boja"
-          all_products:
-            name: "Svi proizvodi"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "Naslov"
-              subtitle: "Titlovi"
-              display_filters: "Prikaz filtera?"
-              gradient_start: "Početna boja"
-              gradient_end: "Krajnja boja"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "Proizvodi"
+              label: "Products"
               list_item:
                 settings:
                   product: "Proizvod"
-          text_01:
-            name: "Jednostavan tekst"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "Naslov"
-              body: "Telo"
+              body: "Body"
               gradient_start:
-              gradient_end: "Krajnja boja"
-          account_01:
-            name: "Izaberi nalog"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "Glavni naslov"
+              title: "Main title"
               individual_account_title: "Naslov"
               individual_account_body: "Tekst"
               team_account_title: "Naslov"
@@ -64,15 +64,15 @@ sr-Latn:
               existing_account_title: "Naslov"
               existing_account_body: "Tekst"
               gradient_start:
-              gradient_end: "Krajnja boja"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "Kontaktirajte nas"
             settings:
-              title: "Levi naslov"
-              body: "Levi tekst"
-              form_title: "Naslov forme"
-              gradient_start: "Početna boja"
-              gradient_end: "Krajnja boja"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "Futer"
             settings:

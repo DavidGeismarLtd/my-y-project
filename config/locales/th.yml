@@ -287,20 +287,25 @@ th:
         already_authenticated_as_user: คุณได้ลงชื่อเข้าใช้ในฐานะผู้ใช้แล้ว โปรดออกจากระบบก่อน
         already_authenticated: คุณพิสูจน์ตัวจริงแล้ว
         not_found_in_database: บัญชีนี้ไม่ตรงกับบันทึกของเรา
-      unauthenticated: คุณต้องลงชื่อเข้าใช้หรือสมัครสมาชิกก่อนดำเนินการต่อ
-      unconfirmed: คุณต้องยืนยันที่อยู่อีเมลของคุณก่อนดำเนินการต่อ
-      locked: คุณสมัครสมาชิกเรียบร้อยแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อค
-      invalid: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
-      invalid_token: โทเค็นการตรวจสอบสิทธิ์ไม่ถูกต้อง
-      timeout: เซสชันของคุณหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
-      inactive: คุณลงทะเบียนเรียบร้อยแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อคุณเข้าใช้ได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
-        already_authenticated_as_admin: คุณลงชื่อเข้าใช้ในฐานะผู้ดูแลระบบแล้ว โปรดออกจากระบบ
+        already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: คุณลงชื่อเข้าใช้แล้ว
         not_found_in_database: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
+        unauthenticated: You need to sign in or sign up before continuing.
+        unconfirmed: You have to confirm your email address before continuing.
+        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        invalid: Invalid %{authentication_keys} or password.
+        invalid_token: Jeton d'authentification incorrect.
+        timeout: Your session expired. Please sign in again to continue.
+        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
     sessions:
-      signed_out: ลงชื่อออกสำเร็จ
-      signed_in: ลงชื่อเข้าใช้สำเร็จ
       user:
         signed_out: ออกจากระบบเรียบร้อยแล้ว
         signed_in: ลงชื่อเข้าใช้สำเร็จแล้ว
@@ -324,8 +329,6 @@ th:
         administrator:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
-    navigation:
-      back_to_ressource: กลับไปที่ %{resource}
     page:
       meta_description: คำอธิบายเมตา
       og_description: คำอธิบาย OG
@@ -559,6 +562,10 @@ th:
       background_gradient_end: สีไล่ระดับสีสิ้นสุด (หน้าแรก, เป้าหมายในหน้าการฝึกอบรม)
       font_css_rule: กฎ Css (font-family)
       font_href: ลิงก์ Typo
+    account_owner:
+      first_name: ชื่อ
+      last_name: นามสกุล
+      email: อีเมล
     global_config:
       global_config: การกำหนดค่าส่วนกลาง
       rise_up_base_url: Rise Up URL พื้นฐาน
@@ -859,8 +866,6 @@ th:
       user: ลูกค้า
       registrations: การลงทะเบียน
       total_amount_with_tax: ราคาสุทธิ
-      unit_price: ราคาต่อหน่วย
-      price: ราคา
       total_amount_without_tax: ยอดรวมก่อนหักภาษี
       total_amount_tax: จำนวนภาษี
       total_amount_discount: ส่วนลดทั้งหมด
@@ -1051,8 +1056,6 @@ th:
       item: รายการ (สินค้า/องค์กร...)
   helpers:
     label:
-      navigation:
-        back_to_ressource: กลับไปที่ %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -1286,6 +1289,10 @@ th:
         background_gradient_end: สีไล่ระดับสีสิ้นสุด (หน้าแรก เป้าหมายในหน้าการฝึกอบรม)
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
+      account_owner:
+        first_name: ชื่อ
+        last_name: นามสกุล
+        email: อีเมล
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
@@ -1586,8 +1593,6 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคารวม
-        unit_price: ราคาต่อหน่วย
-        price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
         total_amount_discount: ส่วนลดรวม
@@ -1778,8 +1783,6 @@ th:
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
   activemodel:
     attributes:
-      navigation:
-        back_to_ressource: กลับไปที่ %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -2013,6 +2016,10 @@ th:
         background_gradient_end: สีสิ้นสุดของการไล่ระดับสี (หน้าแรก เป้าหมายในหน้าการฝึกอบรม)
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
+      account_owner:
+        first_name: ชื่อ
+        last_name: นามสกุล
+        email: อีเมล
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
@@ -2313,8 +2320,6 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคารวม
-        unit_price: ราคาต่อหน่วย
-        price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
         total_amount_discount: ส่วนลดรวม
@@ -2665,8 +2670,6 @@ th:
       quote:
         other: ใบเสนอราคา
     attributes:
-      navigation:
-        back_to_ressource: กลับไปที่ %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -2900,6 +2903,10 @@ th:
         background_gradient_end: สีสิ้นสุดของการไล่ระดับสี (หน้าแรก เป้าหมายในหน้าการฝึกอบรม)
         font_css_rule: กฎ CSS (font-family)
         font_href: ลิงก์ Typo
+      account_owner:
+        first_name: ชื่อ
+        last_name: นามสกุล
+        email: อีเมล
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
@@ -3200,8 +3207,6 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคาทั้งหมด
-        unit_price: ราคาต่อหน่วย
-        price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
         total_amount_discount: ส่วนลดทั้งหมด
@@ -3612,10 +3617,6 @@ th:
   callback_form_submission:
     success: ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับหาคุณในเร็วๆ นี้
   views:
-    footer:
-      account: บัญชี
-      ressources: แหล่งข้อมูล
-      links: ลิงก์
     learners:
       learner:
         organization_owner: หัวหน้าทีม

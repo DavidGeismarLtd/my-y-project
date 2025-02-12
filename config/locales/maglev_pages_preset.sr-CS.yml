@@ -16,8 +16,8 @@ sr-Latn:
       contact:
         title: "Kontaktirajte nas"
         sections:
-          contact_01:
-            title: "Kontaktirajte nas"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Pošalji poruku"
       select_account:
@@ -34,12 +34,12 @@ sr-Latn:
       terms:
         title: "Uslovi i odredbe"
         sections:
-          text_01:
-            title: "Uslovi i odredbe"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Politika zaštite privatnosti"
         sections:
-          text_01:
+          text_left:
             title: "Politika zaštite privatnosti"
             body: "Lorem ipsum..."

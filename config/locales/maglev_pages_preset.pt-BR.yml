@@ -16,8 +16,8 @@ pt:
       contact:
         title: "Fale conosco"
         sections:
-          contact_01:
-            title: "Fale conosco"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "Enviar uma mensagem"
       select_account:
@@ -34,12 +34,12 @@ pt:
       terms:
         title: "Termos e Condições"
         sections:
-          text_01:
-            title: "Termos e Condições"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Política de Privacidade"
         sections:
-          text_01:
+          text_left:
             title: "Política de Privacidade"
             body: "Lorem ipsum..."

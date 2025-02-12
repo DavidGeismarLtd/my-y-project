@@ -16,8 +16,8 @@ ko:
       contact:
         title: "당사에 연락하기"
         sections:
-          contact_01:
-            title: "당사에 연락하기"
+          contact_simple:
+            title: "Contact Us"
             body: "Lorem ipsum..."
             form_title: "메시지 보내기"
       select_account:
@@ -34,12 +34,12 @@ ko:
       terms:
         title: "이용약관"
         sections:
-          text_01:
-            title: "이용약관"
+          text_left:
+            title: "Terms and Conditions"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "개인정보 취급방침"
         sections:
-          text_01:
+          text_left:
             title: "개인정보 취급방침"
             body: "Lorem ipsum..."

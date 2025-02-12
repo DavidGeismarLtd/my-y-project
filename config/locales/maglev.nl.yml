@@ -27,36 +27,36 @@ nl:
             background_gradient_end: "Eindkleur"
             text_color_on_gradient: "Tekstkleur op verloop"
         sections:
-          navbar_01:
-            name: "Koptekst"
+          navbar_simple:
+            name: "Header"
             settings:
-              mobile_logo: "Mobiel logo"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
-          all_products:
-            name: "Alle producten"
+              mobile_logo: "Mobile logo"
+              gradient_start: "Start color"
+              gradient_end: "End color"
+          shop_all_products:
+            name: "All products"
             settings:
               title: "Titel"
-              subtitle: "Ondertitel"
-              display_filters: "Filter weergeven?"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
+              subtitle: "Subtitle"
+              display_filters: "Display filter?"
+              gradient_start: "Start color"
+              gradient_end: "End color"
             blocks:
-              label: "Producten"
+              label: "Products"
               list_item:
                 settings:
                   product: "Product"
-          text_01:
-            name: "Eenvoudige tekst"
+          content_text_left:
+            name: "Simple text"
             settings:
               title: "Titel"
-              body: "Inhoud"
+              body: "Body"
               gradient_start:
-              gradient_end: "Eindkleur"
-          account_01:
-            name: "Selecteer account"
+              gradient_end: "End color"
+          select_account:
+            name: "Select account"
             settings:
-              title: "Hoofdtitel"
+              title: "Main title"
               individual_account_title: "Titel"
               individual_account_body: "Tekst"
               team_account_title: "Titel"
@@ -64,15 +64,15 @@ nl:
               existing_account_title: "Titel"
               existing_account_body: "Tekst"
               gradient_start:
-              gradient_end: "Eindkleur"
-          contact_01:
+              gradient_end: "End color"
+          contact_simple:
             name: "Neem contact met ons op"
             settings:
-              title: "Linkertitel"
-              body: "Linkertekst"
-              form_title: "Formuliertitel"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
+              title: "Left title"
+              body: "Left text"
+              form_title: "Form title"
+              gradient_start: "Start color"
+              gradient_end: "End color"
           footer_01:
             name: "Voettekst"
             settings:
