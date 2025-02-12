@@ -10,7 +10,7 @@ class RegistrationRequestMailer < ApplicationMailer
         from: 'noreply@yunoo.io',
         to: @account.email_delivery,
         subject: I18n.t(
-          'mailers.registration_request.request_created_notify_admin.subject'
+          'mailers.registration_request_mailer.request_created_notify_admin.subject'
         )
       )
     end
@@ -26,7 +26,7 @@ class RegistrationRequestMailer < ApplicationMailer
         from: 'noreply@yunoo.io',
         to: @account.email_delivery,
         subject: I18n.t(
-          'mailers.registration_request.request_created_notify_requester.subject'
+          'mailers.registration_request_mailer.request_created_notify_requester.subject'
         )
       )
     end

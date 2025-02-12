@@ -517,12 +517,14 @@ en:
       data: Data
       organization: Organization
       user: user
+      registrations: Inscriptions
       statuses:
         approved: Approved
         approved_subject_to_payment: Approved subject to payment
         pending: Pending
         accepted: Accepted
         rejected: Refused
+        payment_completed: Payment completed
     organization_form:
       password: Password
       name: Name of the organization
@@ -1415,6 +1417,7 @@ en:
         title: "A new registration request has been created"
         greeting: "Hello %{admin_email},"
         message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
+        button_text: "View Registration Request"
       request_approved_subject_to_payment:
         subject: "Your request was approved subject to payment"
         title: "Your request was approved subject to payment"
@@ -2034,7 +2037,7 @@ en:
       about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !
-      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      subtitle_registration_request: Your registration request has been sent. You will receive an email informing you of the next steps.
       cta: Access course
       important_informations: Important
       enterprise_space: Access Dashboard
@@ -2365,6 +2368,7 @@ en:
     registration_requests:
       approve_modal:
         title: Approve registration request
+        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
         send_payment_link:
           label: Send payment link
     organizations:

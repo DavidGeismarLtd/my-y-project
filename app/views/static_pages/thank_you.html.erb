@@ -84,7 +84,22 @@
             contact_path,
             class: "btn btn-secondary"
           )%>
-      </div>
+      <% end %>
+    <% end %>
+
+    <% if @registration_request&.status_accesses_unlocked? %>
+      <% if current_tenant.sso_active? %>
+        <%= turbo_frame_tag "registration_created_#{@reference}" do %>
+          <%= render "link_to_learning_item", registration: @registration %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section class="text-center p-8">
+    <h3 class="text-center text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.thank_you.support') %></h3>
+    <div class="text-center support-details">
+      <%= raw I18n.t('views.thank_you.support_details', contact_page_path: contact_path) %>
     </div>
   </div>
 </div>

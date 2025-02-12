@@ -44,12 +44,17 @@ class RegistrationRequest < ApplicationRecord
     approved: 'approved',
     rejected: 'rejected',
     approved_subject_to_payment: 'approved_subject_to_payment',
+    payment_completed: 'payment_completed',
   }, _prefix: true
 
   present_select_options(:status, :billable_kinds)
 
   def to_deliverable_full_name
     "#{user.first_name} #{user.last_name}"
+  end
+
+  def status_accesses_unlocked?
+    status.in?(%w[approved payment_completed])
   end
 
   def purchasable?

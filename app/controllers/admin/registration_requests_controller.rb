@@ -65,7 +65,7 @@ module Admin
         after_completion: {
           type: 'redirect',
           redirect: {
-            url: thank_you_url
+            url: "#{thank_you_url(locale: I18n.locale, host: current_tenant.app_host, registration_request_id: requested_resource.id)}?checkout_session_id={CHECKOUT_SESSION_ID}"
           }
         },
         metadata: base_stripe_metadata

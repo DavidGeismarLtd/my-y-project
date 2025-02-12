@@ -1,5 +1,5 @@
 class DeliverConsiderationForPaymentService < ApplicationService
-  attr_accessor :user, :account, :products_learning_items, :locale, :payment_transaction, :subscription
+  attr_accessor :user, :account, :products_learning_items, :locale, :payment_transaction, :subscription, :registration_request
 
   def initialize(user:, account:, products_learning_items:, locale:, payment_transaction:, subscription: nil, registration_request: nil)
     self.user = user
@@ -13,6 +13,9 @@ class DeliverConsiderationForPaymentService < ApplicationService
 
   def call
     # only organization_owner can buy
+    if registration_request
+      registration_request.update(status: "payment_completed")
+    end
     if user.organization_owner?
       create_organization_credits!
     elsif account.has_lms?
