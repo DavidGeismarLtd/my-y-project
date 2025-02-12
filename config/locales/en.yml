@@ -1405,6 +1405,16 @@ en:
     programs: courses
   mailers:
     registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Your training request has been sucessfully sent to our team"
+        title: "Your training request has been sucessfully sent to our team"
+        greeting: "Hello %{customer_full_name},"
+        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+      request_created_notify_admin:
+        subject: "A new registration request has been created"
+        title: "A new registration request has been created"
+        greeting: "Hello %{admin_email},"
+        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
       request_approved_subject_to_payment:
         subject: "Your request was approved subject to payment"
         title: "Your request was approved subject to payment"

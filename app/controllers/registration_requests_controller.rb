@@ -17,6 +17,7 @@ class RegistrationRequestsController < ApplicationController
     authorize @registration_request
 
     if @registration_request.save
+      # RegistrationRequestMailer.with(registration_request: @registration_request).request_created.deliver_later
       redirect_to thank_you_path(registration_request_id: @registration_request.id)
     else
       @billing_detail = current_billable.billing_detail

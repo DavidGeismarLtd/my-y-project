@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= t('registration_request_mailer.request_created_notify_admin.title') %></title>
+  </head>
+  <body>
+    <p><%= t('registration_request_mailer.request_created_notify_admin.greeting', admin_email: @account.email_delivery) %></p>
+    <p><%= t('registration_request_mailer.request_created_notify_admin.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
+    <%= link_to admin_registration_request_path(@registration_request), class: 'btn btn-primary' %>
+  </body>
+</html>

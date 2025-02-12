@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= t('registration_request_mailer.request_created_notify_requester.title') %></title>
+  </head>
+  <body>
+    <p><%= t('registration_request_mailer.request_created_notify_requester.greeting', requester_full_name: @registration_request.user.full_name) %></p>
+    <p><%= t('registration_request_mailer.request_created_notify_requester.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
+  </body>
+</html>
