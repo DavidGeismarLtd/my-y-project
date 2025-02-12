@@ -1,3 +1,4 @@
+<% menu_position ||= "right-0" %>
 <div data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="currency-selector" data-action="click->floating-menu#toggle" class="relative p-1 flex items-center gap-2">
   <div class="cursor-pointer currency-switch shrink-0 grow-0">
     <span class="ml-2"><%= currency_symbol(current_currency) %></span>
@@ -8,10 +9,10 @@
     <%= render(
     partial: 'shared/floating_menu',
     locals: {
-      partial_id: "lang-switch-items",
+      partial_id: "currency-switch-items",
       items: currency_selector_items,
       menu_name: "currency-selector",
-      classes: "absolute right-0 top-12 z-[100] min-w-[180px]",
+      classes: "absolute top-12 z-[100] min-w-[180px] #{menu_position}",
       icon_tag: "span",
       menu_title: t('common.shop.currency')
     }) %>
