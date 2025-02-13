@@ -227,7 +227,9 @@ h1 {
 
 /* forms */
 input, textarea, .selectize-control .selectize-input, select {
-    border: 1px solid var(--border-color) !important;
+    &:is(:not(.btn)) {
+        border: 1px solid var(--border-color) !important;
+    }
     border-radius: 2rem !important;
     transition: 0.25s ease, padding 0s !important;
 
