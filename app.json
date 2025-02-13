@@ -4,7 +4,7 @@
       "env": {
         "POSTGRESQL_VERSION": "16",
         "REDIS_VERSION": "7",
-        "BUNDLE_FROZEN": "false",
+        "BUNDLE_FROZEN": "false"
       },
       "buildpacks": [
         {
