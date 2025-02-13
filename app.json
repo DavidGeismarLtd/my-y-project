@@ -4,7 +4,8 @@
       "env": {
         "POSTGRESQL_VERSION": "16",
         "REDIS_VERSION": "7",
-        "BUNDLE_FROZEN": "false"
+        "BUNDLE_FROZEN": "false",
+        "NODE_VERSION": "16.13.1"
       },
       "buildpacks": [
         {
@@ -35,12 +36,12 @@
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake heroku:review_app_setup heroku:seed_accounts accounts:create_main_account"
+        "postdeploy": "bundle exec rake heroku:review_app_setup heroku:seed_accounts accounts:create_main_account heroku config:set NODE_VERSION=18"
       }
     },
     "test": {
       "env": {
-        "POSTGRESQL_VERSION": "16",
+        " ": "16",
         "REDIS_VERSION": "7",
         "WD_CHROME_PATH": "/app/.apt/usr/bin/google-chrome-stable"
       },
