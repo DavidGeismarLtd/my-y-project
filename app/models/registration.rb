@@ -65,7 +65,6 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :product, optional: true
   belongs_to :organization, optional: true
-  # replaced by originator
   belongs_to :payment_transaction, optional: true
   belongs_to :organization_credit, optional: true
   belongs_to :registration_request, optional: true
