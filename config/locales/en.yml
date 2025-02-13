@@ -340,6 +340,10 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    account_owner:
+      first_name: First name
+      last_name: Last name
+      email: Email
     navigation:
       back_to_ressource: Back to %{resource}
     page:
@@ -579,10 +583,6 @@ en:
       background_gradient_end: End gradient color (homepage, goals on training page)
       font_css_rule: Css rule (font-family)
       font_href: Typo link
-    account_owner:
-      first_name: First name
-      last_name: Last name
-      email: Email
     global_config:
       global_config: Global configuration
       rise_up_base_url: Rise Up base url
