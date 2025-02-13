@@ -27,6 +27,7 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (path_id => three_sixty_learning_paths.id)
+#  fk_rails_...  (path_id => three_sixty_learning_paths.id)
 #
 module ThreeSixtyLearning
   class PathSession < ApplicationRecord
