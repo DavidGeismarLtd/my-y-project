@@ -35,7 +35,7 @@
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake heroku:review_app_setup heroku:seed_accounts accounts:create_main_account"
+        "postdeploy": "bundle config set frozen false && bundle exec rake heroku:review_app_setup heroku:seed_accounts accounts:create_main_account"
       }
     },
     "test": {
