@@ -701,6 +701,10 @@ it:
       catalogs_products: Prodotti
       allow_user_signup: Consenti all'utente di registrarsi
       allow_user_signin: Consenti all'utente di registrarsi
+      access_type: Tipo di accesso
+      access_types:
+        public: Pubblico
+        private: Privata
     catalogs_product:
       catalog: Catalogo
       product: Prodotto
@@ -1428,6 +1432,10 @@ it:
         catalogs_products: Prodotti
         allow_user_signup: Consenti all'utente di registrarsi
         allow_user_signin: Consenti all'utente di registrarsi
+        access_type: Tipo di accesso
+        access_types:
+          public: Pubblico
+          private: Privata
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -2155,6 +2163,10 @@ it:
         catalogs_products: Prodotti
         allow_user_signup: Consenti all'utente di registrarsi
         allow_user_signin: Consenti all'utente di registrarsi
+        access_type: Tipo di accesso
+        access_types:
+          public: Pubblico
+          private: Privata
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -3098,6 +3110,10 @@ it:
         catalogs_products: Prodotti
         allow_user_signup: Consenti all'utente di registrarsi
         allow_user_signin: Consenti all'utente di registrarsi
+        access_type: Tipo di accesso
+        access_types:
+          public: Pubblico
+          private: Privata
       catalogs_product:
         catalog: Catalogo
         product: Prodotto

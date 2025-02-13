@@ -701,6 +701,10 @@ de:
       catalogs_products: Produkte
       allow_user_signup: Benutzer erlauben, sich anzumelden
       allow_user_signin: Benutzer erlauben, sich anzumelden
+      access_type: Zugriffsart
+      access_types:
+        public: Öffentlichkeit
+        private: Privat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1428,6 +1432,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzer erlauben, sich anzumelden
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2155,6 +2163,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzer erlauben, sich anzumelden
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3098,6 +3110,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzeranmeldung erlauben
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt

@@ -27,33 +27,33 @@ de:
             background_gradient_end: "Endfarbe"
             text_color_on_gradient: "Textfarbe im Farbverlauf"
         sections:
-          navbar_01:
+          navbar_simple:
             name: "Kopfzeile"
             settings:
-              mobile_logo: "Mobiles Logo"
-              gradient_start: "Anfangsfarbe"
+              mobile_logo: "Mobil-Logo"
+              gradient_start: "Anfangfarbe"
               gradient_end: "Endfarbe"
-          all_products:
+          shop_all_products:
             name: "Alle Produkte"
             settings:
               title: "Titel"
               subtitle: "Untertitel"
-              display_filters: "Filter anzeigen?"
-              gradient_start: "Anfangsfarbe"
+              display_filters: "Daten anzeigen nach Filter?"
+              gradient_start: "Anfangfarbe"
               gradient_end: "Endfarbe"
             blocks:
               label: "Produkte"
               list_item:
                 settings:
                   product: "Produkt"
-          text_01:
+          content_text_left:
             name: "Einfacher Text"
             settings:
               title: "Titel"
               body: "Textkörper"
               gradient_start:
               gradient_end: "Endfarbe"
-          account_01:
+          select_account:
             name: "Konto auswählen"
             settings:
               title: "Haupttitel"
@@ -65,13 +65,13 @@ de:
               existing_account_body: "Text"
               gradient_start:
               gradient_end: "Endfarbe"
-          contact_01:
+          contact_simple:
             name: "Uns kontaktieren"
             settings:
-              title: "Linker Titel"
-              body: "Linker Text"
+              title: "Titel links"
+              body: "Text links"
               form_title: "Formulartitel"
-              gradient_start: "Anfangsfarbe"
+              gradient_start: "Anfangfarbe"
               gradient_end: "Endfarbe"
           footer_01:
             name: "Fußzeile"

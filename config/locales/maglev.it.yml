@@ -27,18 +27,18 @@ it:
             background_gradient_end: "Colore finale"
             text_color_on_gradient: "Colore del testo su gradiente"
         sections:
-          navbar_01:
+          navbar_simple:
             name: "Intestazione"
             settings:
               mobile_logo: "Logo per cellulare"
               gradient_start: "Colore iniziale"
               gradient_end: "Colore finale"
-          all_products:
+          shop_all_products:
             name: "Tutti i prodotti"
             settings:
               title: "Titolo"
               subtitle: "Sottotitolo"
-              display_filters: "Visualizzare il filtro?"
+              display_filters: "Mostrare il filtro?"
               gradient_start: "Colore iniziale"
               gradient_end: "Colore finale"
             blocks:
@@ -46,14 +46,14 @@ it:
               list_item:
                 settings:
                   product: "Prodotto"
-          text_01:
+          content_text_left:
             name: "Testo semplice"
             settings:
               title: "Titolo"
               body: "Corpo"
               gradient_start:
               gradient_end: "Colore finale"
-          account_01:
+          select_account:
             name: "Seleziona account"
             settings:
               title: "Titolo principale"
@@ -65,7 +65,7 @@ it:
               existing_account_body: "Testo"
               gradient_start:
               gradient_end: "Colore finale"
-          contact_01:
+          contact_simple:
             name: "Contattaci"
             settings:
               title: "Titolo a sinistra"
