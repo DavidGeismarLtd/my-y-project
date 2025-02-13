@@ -20,7 +20,7 @@
 <% if product.display_image %>
   <%= render 'headband', product: product %>
 <% end %>
-<div class="bg-white">
+<div class="bg-white px-4 md:px-10">
   <div class="container md:-mt-16">
     <div class="lg:flex lg:gap-6">
     <!-- Contenu de la formation ---->
@@ -35,7 +35,7 @@
             <%= render 'title_and_headline', product: product %>
           </div>
         </div>
-      <div class="block lg:hidden">
+      <div class="block mb-8 lg:hidden">
         <%= render 'cta_card', product: product, cart_has_product: @current_cart_has_product %>
       </div>
       <% if product.main_video %>
@@ -86,7 +86,7 @@
       <% end %>
     </div>
     <!-- Arguments et prix de la formation ---->
-    <div class="lg:min-w-[384px]">
+    <div class="lg:min-w-[384px] mb-8">
       <div class="w-full lg:sticky top-2" style="z-index: 10;">
         <%= render 'cta_card', product: product, cart_has_product: @current_cart_has_product %>
       </div>

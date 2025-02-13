@@ -13,5 +13,6 @@ export default class extends Controller {
 
   show(){
     enter(this.containerTarget)
+    this.inputTarget.focus()
   }
 }

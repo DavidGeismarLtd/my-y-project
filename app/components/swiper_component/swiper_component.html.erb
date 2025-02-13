@@ -1,6 +1,6 @@
 <%= content_tag(
   :div,
-  class: "relative p-2",
+  class: "relative",
   data: {
     controller: "swiper",
     action: "resize@window->swiper#update",
@@ -9,7 +9,7 @@
   <div class="flex swiper overflow-hidden" data-swiper-target="container">
     <div class="swiper-wrapper flex-1">
       <% slides.each do |slide| %>
-        <div class="swiper-slide p-5 md:p-2">
+        <div class="swiper-slide px-0">
           <%= slide %>
         </div>
       <% end %>
