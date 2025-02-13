@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_11_162910) do
+ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1213,12 +1213,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_11_162910) do
     t.bigint "subscription_id"
     t.bigint "invoice_id"
     t.bigint "registration_request_id"
+    t.string "originator_type"
+    t.bigint "originator_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["invoice_id"], name: "index_registrations_on_invoice_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
+    t.index ["originator_type", "originator_id"], name: "index_registrations_on_originator"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["registration_request_id"], name: "index_registrations_on_registration_request_id"
@@ -2032,6 +2035,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_11_162910) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -2041,6 +2045,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_11_162910) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
