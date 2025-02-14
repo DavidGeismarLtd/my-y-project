@@ -36,7 +36,7 @@
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake heroku:review_app_setup rails db:seed"
+        "postdeploy": "sh -c 'bundle exec rake heroku:review_app_setup && bundle exec rails db:seed'"
       }
     },
     "test": {
