@@ -4183,6 +4183,7 @@ el:
           login: Είσοδος
     sessions:
       unlimited_seats: απεριόριστο
+      available_seats: αριθμός διαθέσιμων θέσεων
       starting_from: Από
       from: Από
       to: μέχρι

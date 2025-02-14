@@ -4406,6 +4406,7 @@ ar:
           login: تسجيل الدخول
     sessions:
       unlimited_seats: مقاعد غير محدودة
+      available_seats: عدد المقاعد المتاحة
       starting_from: ابتداءً من
       from: من
       to: إلى

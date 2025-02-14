@@ -4296,6 +4296,7 @@ cs:
           login: Přihlášení
     sessions:
       unlimited_seats: neomezené míst
+      available_seats: počet dostupných míst
       starting_from: Začátek od
       from: Od
       to: do

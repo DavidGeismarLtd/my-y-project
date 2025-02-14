@@ -4184,6 +4184,7 @@ pt:
           login: Início de sessão
     sessions:
       unlimited_seats: unlimited seats
+      available_seats: número de lugares disponíveis
       starting_from: Starting from
       from: De
       to: para

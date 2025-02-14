@@ -4150,6 +4150,7 @@ th:
           login: เข้าสู่ระบบ
     sessions:
       unlimited_seats: ที่นั่งไม่จำกัด
+      available_seats: จำนวนที่นั่งว่าง
       starting_from: เริ่มต้นจาก
       from: จาก
       to: ถึง

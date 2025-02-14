@@ -4126,6 +4126,7 @@ zh-CN:
           login: 登录
     sessions:
       unlimited_seats: 无限座位
+      available_seats: 可用坐席数量
       starting_from: 起始于
       from: 从
       to: 至

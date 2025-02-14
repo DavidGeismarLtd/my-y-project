@@ -4184,6 +4184,7 @@ tr:
           login: Giriş
     sessions:
       unlimited_seats: sınırsız koltuk
+      available_seats: boş yer sayısı
       starting_from: Başlangıç tarihi
       from: Kimden
       to: kime

@@ -4198,6 +4198,7 @@ de:
           login: Einloggen
     sessions:
       unlimited_seats: unbegrenzt Plätze
+      available_seats: anzahl der verfügbaren Plätze
       starting_from: Starten der
       from: Von
       to: bis

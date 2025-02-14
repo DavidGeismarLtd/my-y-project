@@ -2036,6 +2036,7 @@ en:
           login: Login
     sessions:
       unlimited_seats: unlimited seats
+      available_seats: available seats
       starting_from: Starting from
       from: From
       to: to

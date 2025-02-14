@@ -4184,6 +4184,7 @@ pt:
           login: Acessar
     sessions:
       unlimited_seats: vagas ilimitadas
+      available_seats: número de vagas disponíveis
       starting_from: A partir de
       from: De
       to: para

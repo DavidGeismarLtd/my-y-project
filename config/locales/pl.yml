@@ -4318,6 +4318,7 @@ pl:
           login: Zaloguj się
     sessions:
       unlimited_seats: nieograniczona liczba miejsc
+      available_seats: liczba dostępnych miejsc
       starting_from: Z
       from: Od
       to: do

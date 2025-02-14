@@ -4126,6 +4126,7 @@ vi:
           login: Đăng nhập
     sessions:
       unlimited_seats: không giới hạn chỗ ngồi
+      available_seats: số chỗ trống khả dụng
       starting_from: Bắt đầu từ
       from: Từ
       to: đến

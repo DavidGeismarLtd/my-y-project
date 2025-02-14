@@ -4128,6 +4128,7 @@ ko:
           login: 로그인
     sessions:
       unlimited_seats: 무제한 좌석
+      available_seats: 이용 가능한 좌석 수
       starting_from: 다음에서 시작
       from: '시작 날짜:'
       to: '종료 날짜:'

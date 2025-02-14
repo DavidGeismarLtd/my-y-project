@@ -4174,6 +4174,7 @@ fr:
           login: Se connecter
     sessions:
       unlimited_seats: Places illimitées
+      available_seats: nombre de places disponibles
       starting_from: À partir du
       from: Du
       to: au

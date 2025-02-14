@@ -4183,6 +4183,7 @@ nl:
           login: Inloggen
     sessions:
       unlimited_seats: onbeperkte plaatsen
+      available_seats: aantal beschikbare plaatsen
       starting_from: Vanaf
       from: Van
       to: tot

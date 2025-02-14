@@ -4128,6 +4128,7 @@ ja:
           login: ログイン
     sessions:
       unlimited_seats: unlimited seats
+      available_seats: 予約可能な座席数
       starting_from: Starting from
       from: から
       to: まで

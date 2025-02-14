@@ -4296,6 +4296,7 @@ uk:
           login: Вхід
     sessions:
       unlimited_seats: необмежена кількість місць
+      available_seats: наявні місця
       starting_from: Починаючи з
       from: Від
       to: до

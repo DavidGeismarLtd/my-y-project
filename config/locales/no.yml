@@ -4206,6 +4206,7 @@
           login: Innlogging
     sessions:
       unlimited_seats: ubegrensede seter
+      available_seats: tilgjengelige plasser
       starting_from: Starter fra
       from: Fra
       to: til
