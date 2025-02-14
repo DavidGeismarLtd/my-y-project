@@ -4080,6 +4080,7 @@ th:
         by_author: โดย
         remove: ลบ
         empty_cart: รถเข็นของคุณว่างเปล่า เลือกซื้อสินค้าต่อเพื่อค้นหาหลักสูตร
+        continue_shopping: Keep shopping to find a course
         continue_sales: เลือกซื้อสินค้าต่อ
         alert:
           added_successfully: 'เพิ่ม%{item_name} ลงในตะกร้าสำเร็จแล้ว'

@@ -4057,7 +4057,8 @@ ja:
         checkout: Checkout
         by_author: By
         remove: 削除する
-        empty_cart: Your cart is empty. Keep shopping to find a course!
+        empty_cart: Your cart is empty.
+        continue_shopping: コースを見つけるために買い物を続ける
         continue_sales: Keep shopping
         alert:
           added_successfully: '%{item_name} successfully added to cart'

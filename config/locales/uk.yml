@@ -4226,6 +4226,7 @@ uk:
         by_author: 'Автор:'
         remove: Видалити
         empty_cart: Ваш кошик порожній. Продовжуйте покупки, щоб знайти курс!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Продовжити покупки
         alert:
           added_successfully: '%{item_name} успішно додано до кошика'

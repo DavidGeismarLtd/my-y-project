@@ -4136,6 +4136,7 @@
         by_author: Av
         remove: Fjern
         empty_cart: Handlekurven er tom. Fortsett å finne kurven!
+        continue_shopping: Fortsett å handle for å finne et kurs
         continue_sales: Fortsett å handle
         alert:
           added_successfully: '%{item_name} ble lagt i handlevognen'

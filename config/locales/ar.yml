@@ -4336,6 +4336,7 @@ ar:
         by_author: بواسطة
         remove: إزالة
         empty_cart: سلة التسوق فارغة. استمر في التسوق للعثور على دورة تدريبية!
+        continue_shopping: أكمل التسوق للعثور على دورة تدريبية
         continue_sales: استمر في التسوق
         alert:
           added_successfully: 'تمت إضافة %{item_name} بنجاح إلى سلة التسوق'

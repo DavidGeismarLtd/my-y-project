@@ -4226,6 +4226,7 @@ ru:
         by_author: ' '
         remove: Удалить
         empty_cart: Ваша корзина пуста. Продолжайте покупки, чтобы найти тренинг!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Продолжить покупки
         alert:
           added_successfully: '%{item_name} успешно добавлен в корзину'

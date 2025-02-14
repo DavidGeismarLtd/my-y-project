@@ -4114,6 +4114,7 @@ tr:
         by_author: Tarafından
         remove: Kaldırın
         empty_cart: Sepetiniz boş. Bir eğitim bulmak için alışverişe devam edin!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Alışverişe devam et
         alert:
           added_successfully: '%{item_name} sepete başarıyla eklendi'

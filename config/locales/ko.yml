@@ -4058,6 +4058,7 @@ ko:
         by_author: By
         remove: 제거
         empty_cart: 장바구니가 비어 있습니다. 쇼핑을 계속하여 교육 과정을 찾아보세요!
+        continue_shopping: Keep shopping to find a course
         continue_sales: 쇼핑 계속하기
         alert:
           added_successfully: '%{item_name}이(가) 장바구니에 성공적으로 추가되었습니다.'

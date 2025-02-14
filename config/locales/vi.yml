@@ -4056,6 +4056,7 @@ vi:
         by_author: Bởi
         remove: Gỡ bỏ
         empty_cart: Giỏ hàng của bạn trống. Tiếp tục mua sắm để tìm một khóa học!
+        continue_shopping: Tiếp tục mua sắm để tìm kiếm khóa học
         continue_sales: Tiếp tục mua sắm
         alert:
           added_successfully: '%{item_name} đã được thêm thành công vào giỏ hàng'

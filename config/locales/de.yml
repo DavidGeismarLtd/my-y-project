@@ -4128,6 +4128,7 @@ de:
         by_author: von
         remove: Entfernen
         empty_cart: Ihr Warenkorb ist leer. Kaufen Sie weiter, um ein Training zu finden!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Weiter einkaufen
         alert:
           added_successfully: '%{item_name} erfolgreich zum Warenkorb hinzugefügt'

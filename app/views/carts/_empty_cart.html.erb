@@ -1,5 +1,5 @@
 <div class="flex flex-col m-auto text-center justify-center items-center min-h-500">
-  <div><i class="fas fa-cart-plus text-5xl" aria-hidden="true"></i></div>
-  <p class='mt-12 text-2xl'><%= I18n.t('views.cart.show.empty_cart') %></p>
-  <%= link_to I18n.t('views.cart.show.continue_sales'), products_path, class: 'btn btn-primary mt-12 max-w-xxs p-4' %>
+  <p class='text-xl font-semibold'><%= I18n.t('views.cart.show.empty_cart') %></p>
+  <p class='mt-2 text-riseup-text-light-gray'><%= I18n.t('views.cart.show.continue_shopping') %></p>
+  <%= link_to I18n.t('views.cart.show.continue_sales'), products_path, class: 'btn btn-primary mt-4' %>
 </div>

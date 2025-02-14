@@ -4248,6 +4248,7 @@ pl:
         by_author: '- '
         remove: Usuń
         empty_cart: Twój koszyk jest pusty. Kontynuuj zakupy, aby znaleźć kurs!
+        continue_shopping: Twój koszyk jest pusty. Kontynuuj zakupy, aby znaleźć kurs
         continue_sales: Kontynuuj zakupy
         alert:
           added_successfully: '%{item_name} pomyślnie dodano do koszyka'

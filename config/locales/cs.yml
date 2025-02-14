@@ -4226,6 +4226,7 @@ cs:
         by_author: '-'
         remove: Odebrat
         empty_cart: Váš košík je prázdný. Pokračujte v nakupování a najděte si kurz!
+        continue_shopping: Pokračovat v nakupování a najít kurz
         continue_sales: Pokračovat v nákupech
         alert:
           added_successfully: '%{item_name} bylo úspěšně přidáno do košíku'

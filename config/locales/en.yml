@@ -1965,7 +1965,8 @@ en:
         checkout: Checkout
         by_author: By
         remove: Remove
-        empty_cart: Your cart is empty. Keep shopping to find a course!
+        empty_cart: Your cart is empty.
+        continue_shopping: Keep shopping to find a course
         continue_sales: Keep shopping
         alert:
           added_successfully: '%{item_name} successfully added to cart'

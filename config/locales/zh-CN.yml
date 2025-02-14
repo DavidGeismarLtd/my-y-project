@@ -4056,6 +4056,7 @@ zh-CN:
         by_author: By
         remove: 移除
         empty_cart: 您的购物车是空的。继续购物以查找课程！
+        continue_shopping: 继续购物寻找课程
         continue_sales: 继续购物
         alert:
           added_successfully: '%{item_name}成功添加到购物车'
