@@ -7,6 +7,15 @@
         "BUNDLE_FROZEN": "false",
         "NODE_OPTIONS": "--openssl-legacy-provider"
       },
+      "formation": {
+        "web": {
+          "quantity": 1,
+          "size": "basic"
+        },
+        "worker": { 
+          "quantity": 1
+        }
+      },
       "buildpacks": [
         {
           "url": "heroku-community/apt"
