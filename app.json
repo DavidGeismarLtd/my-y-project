@@ -4,7 +4,8 @@
       "env": {
         "POSTGRESQL_VERSION": "16",
         "REDIS_VERSION": "7",
-        "BUNDLE_FROZEN": "false"
+        "BUNDLE_FROZEN": "false",
+        "NODE_OPTIONS": "--openssl-legacy-provider"
       },
       "buildpacks": [
         {
