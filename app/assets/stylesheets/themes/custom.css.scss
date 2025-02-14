@@ -38,6 +38,7 @@ body {
             padding-top: 0;
             padding-bottom: 0;
             height: 0px;
+            transform: translateY(-10px);
             pointer-events: none;
             overflow: hidden;
             [data-admin-accordion-target="subitem"] {
