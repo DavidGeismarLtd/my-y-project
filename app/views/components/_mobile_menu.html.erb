@@ -1,5 +1,5 @@
 <%# cache([@current_account, I18n.locale, skills, languages, categories, account_items]) do %>
-  <div id="mobile-menu" class="rounded-br-lg rounded-bl-lg absolute w-full z-[31] left-0 top-[76px] md:px-0 closed [&:is(.closed)]:top-0 [&:is(.closed)]:opacity-0 [&:is(.closed)]:pointer-events-none lg:hidden bg-white flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
+  <div id="mobile-menu" class="rounded-br-lg rounded-bl-lg absolute w-full z-[31] left-0 top-[76px] md:px-0 closed [&:is(.closed)]:top-0 [&:is(.closed)]:opacity-0 [&:is(.closed)]:pointer-events-none border-t border-t-riseup-inputs-border-default lg:hidden bg-white flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
     <% if current_user&.customer? %>
       <% if current_user&.registrations.any? && current_tenant.has_lms? %>
         <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition", target: '_blank' %>

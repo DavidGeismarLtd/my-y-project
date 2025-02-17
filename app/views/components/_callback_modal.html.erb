@@ -1,35 +1,45 @@
-<div class="relative bg-white rounded-lg dark:bg-gray-700">
+<div class="relative bg-white rounded-lg">
   <%= form_with local: true, model: ticket  do |f| %>
     <!-- Modal body -->
     <div class="px-2 sm:px-6">
       <div class="space-y-4">
-        <div>
-          <%= f.label :last_name, class: "block text-sm text-gray-700" %>
-          <div class="mt-1">
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= f.label :last_name, class: "block text-sm text-gray-700" %>
+          </div>
+          <div class="mt-1 field-unit__field">
             <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "appearance-none block w-full px-2 py-1 sm:px-3 s:py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500" %>
           </div>
         </div>
-        <div>
-          <%= f.label :first_name, class: "block text-sm font-medium text-gray-700" %>
-          <div class="mt-1">
-              <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "appearance-none block w-full px-2 py-1 sm:px-3 s:py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500" %>
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= f.label :first_name, class: "block text-sm text-gray-700" %>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "appearance-none block w-full px-2 py-1 sm:px-3 s:py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500" %>
           </div>
         </div>
-        <div>
-          <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
-          <div class="mt-1">
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= f.label :email, class: "block text-sm text-gray-700" %>
+          </div>
+          <div class="mt-1 field-unit__field">
             <%= f.email_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "appearance-none block w-full px-2 py-1 sm:px-3 s:py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500" %>
           </div>
         </div>
-        <div class="sm:col-span-2">
-          <%= f.label :phone_number, class: "block text-sm font-medium text-gray-700" %>
-          <div class="mt-1 relative rounded-md shadow-sm">
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= f.label :phone_number, class: "block text-sm text-gray-700" %>
+          </div>
+          <div class="mt-1 field-unit__field">
             <%= f.text_field :phone_number, placeholder: I18n.t('views.callback_modal.form.phone_number'), required: true, class: "appearance-none block w-full px-2 py-1 sm:px-3 s:py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500" %>
           </div>
         </div>
-        <div>
-          <%= f.label :message, class: "block text-sm font-medium text-gray-700" %>
-          <div class="mt-1">
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= f.label :message, class: "block text-sm text-gray-700" %>
+          </div>
+          <div class="mt-1 field-unit__field">
             <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, row: 5, class: "p-4 appearance-none block w-full border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500", style: 'color: black;' %>
           </div>
         </div>
@@ -41,8 +51,8 @@
     </div>
     <!-- Modal footer -->
     <div class="flex flex-row-reverse items-center p-6 space-x-2 rounded-b">
-      <%= f.submit I18n.t('views.callback_modal.form.submit'), class: "btn btn-primary lowercase capitalize font-medium rounded-lg text-sm px-5 py-2.5 text-center ml-3" %>
-      <button data-action="click->modal#close" type="button" class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 ml-3">
+      <%= f.submit I18n.t('views.callback_modal.form.submit'), class: "btn btn-primary ml-3" %>
+      <button data-action="click->modal#close" type="button" class="btn btn-secondary">
         <%= I18n.t('views.modal.cancel') %>
       </button>
     </div>
