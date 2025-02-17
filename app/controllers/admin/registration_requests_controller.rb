@@ -24,6 +24,7 @@ module Admin
       # 4 redirect to the registration_request index
       requested_resource.update(status: 'approved')
       requested_resource.create_registrations_and_unlock_access
+
       RegistrationRequestMailer.with(registration_request: requested_resource).request_approved.deliver_later
       flash[:notice] = I18n.t('admin.registration_requests.registration_request_approved')
       redirect_to admin_registration_requests_path(requested_resource)

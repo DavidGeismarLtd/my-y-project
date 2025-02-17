@@ -9,16 +9,6 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # Each different type represents an Administrate::Field object,
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
-  # belongs_to :product, optional: true
-  # belongs_to :organization, optional: true
-  # belongs_to :payment_transaction, optional: true
-  # belongs_to :organization_credit, optional: true
-  # belongs_to :registration_request, optional: true
-  # belongs_to :training_budget_transaction, optional: true
-  # has_many :stripe_events
-  # has_many :access_histories, dependent: :destroy
-  # belongs_to :subscription, optional: true
-  # belongs_to :invoice, optional: true
   ATTRIBUTE_TYPES = {
     user: Field::BelongsTo.with_options(
       searchable: true,
