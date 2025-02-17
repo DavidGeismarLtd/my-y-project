@@ -4,7 +4,7 @@
   <div id="header" class="px-4 md:px-10 lg:py-0 w-full py-4 border-b border-gray-200 bg-white">
     <div class="max-w-[94.5rem] m-auto flex items-center">
       <div class="flex items-center">
-        <div class="lg:hidden mr-[30px] flex items-center">
+        <div class="lg:hidden mr-2 md:mr-[30px] flex items-center">
           <div data-controller='mobile-menu' data-action='click->mobile-menu#toggleMobileMenu' class="group lg:hidden cursor-pointer">
             <i class="menu fa-fw fa-solid fa-bars text-[21px] icon-light-gray-color block group-[.open]:hidden"></i>
             <i class="close fa-fw fa-solid fa-xmark text-[21px] icon-light-gray-color block group-[&:not(.open)]:hidden"></i>
@@ -46,7 +46,7 @@
         <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
           <% if current_tenant.global_config.enable_search %>
-            <div data-controller='reveal'  data-reveal-hidden-class='hidden' class='flex items-center flex-grow duration-150 ease-in-out mr-6' id="search-products-desktop">
+            <div data-controller='reveal'  data-reveal-hidden-class='hidden' class='flex items-center flex-grow duration-150 ease-in-out mr-2 md:mr-6' id="search-products-desktop">
               <%= render 'shared/search_bar_mobile' %>
             </div>
           <% end %>

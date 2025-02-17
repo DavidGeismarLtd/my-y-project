@@ -4,8 +4,6 @@
       <% if current_user&.registrations.any? && current_tenant.has_lms? %>
         <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition", target: '_blank' %>
       <% end %>
-    <% elsif current_user&.admin? %>
-      <%= link_to I18n.t('menu.admin_space').capitalize, admin_root_path, class: "p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition", target: '_blank' %>
     <% end %>
     <%= link_to I18n.t('menu.categories'), categories_path, class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition' if categories.present? %>
     <%= link_to I18n.t('menu.authors'), authors_path, class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.activate_authors_module %>
