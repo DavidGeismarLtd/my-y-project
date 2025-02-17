@@ -40,7 +40,7 @@ style_settings:
 - label: "Base text color"
   id: base_text_color
   type: color
-  default: '#140027'
+  default: '#32325D'
 
 - label: "Primary button"
   id: btn_primary_divider
