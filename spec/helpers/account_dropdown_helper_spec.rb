@@ -7,6 +7,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
     let(:destroy_user_session_path) { '/logout' }
     let(:new_user_session_path) { '/login' }
     let(:sign_up_path) { '/sign_up' }
+    let(:signup_enabled) { true }
 
     before do
       allow(helper).to receive(:main_app).and_return(double(
@@ -19,6 +20,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
       allow(I18n).to receive(:t).with('menu.logout').and_return('Logout')
       allow(I18n).to receive(:t).with('menu.login').and_return('Login')
       allow(I18n).to receive(:t).with('menu.sign_up').and_return('Sign Up')
+      assign(:catalog, double('Catalog', signup_enabled?: signup_enabled))
     end
 
     context 'when user is present and is a customer' do
@@ -31,7 +33,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
       it 'includes profile and logout items' do
         expect(helper.account_items).to eq([
                                              { name: 'Profile', path: profile_path, method: :get },
-                                             { name: 'Logout', path: destroy_user_session_path, method: :delete }
+                                             { name: 'Logout', path: destroy_user_session_path, method: :delete, turbo: false }
                                            ])
       end
     end
@@ -46,7 +48,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
       it 'includes profile and logout items' do
         expect(helper.account_items).to eq([
                                              { name: 'Profile', path: profile_path, method: :get },
-                                             { name: 'Logout', path: destroy_user_session_path, method: :delete }
+                                             { name: 'Logout', path: destroy_user_session_path, method: :delete, turbo: false }
                                            ])
       end
     end
@@ -60,7 +62,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
 
       it 'includes only the logout item' do
         expect(helper.account_items).to eq([
-                                             { name: 'Logout', path: destroy_user_session_path, method: :delete }
+                                             { name: 'Logout', path: destroy_user_session_path, method: :delete, turbo: false }
                                            ])
       end
     end
@@ -85,6 +87,7 @@ RSpec.describe AccountDropdownHelper, type: :helper do
     context 'when user is not present and sign ups are disabled' do
       let(:current_user) { nil }
       let(:current_tenant) { double('Tenant') }
+      let(:signup_enabled) { false }
 
       before do
         allow(helper).to receive(:current_user).and_return(current_user)
