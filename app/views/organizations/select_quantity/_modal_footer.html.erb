@@ -2,18 +2,18 @@
   <% if (product.acquisition_mode_payment? || product.acquisition_mode_subscription? || product.acquisition_mode_tiered? || product.acquisition_mode_tiered_with_subscription?) && product.allow_online_payment %>
     <%= submit_tag(
       buy_cta_text(product),
-      class: 'w-full mb-2 py-2 btn btn-primary text-sm font-medium',
+      class: 'w-full mb-2 btn btn-primary',
       id: 'select-session-submit-buy-now',
       data: { turbo: false },
     ) %>
   <% end %> 
   <% if with_cancel_button %>
-    <%= link_to I18n.t('views.organizations.select_quantity.modal.cancel'), product_path(product), class: "w-full mb-2 py-2 btn bg-red-500 text-white text-sm font-medium" %>
+    <%= link_to I18n.t('views.organizations.select_quantity.modal.cancel'), product_path(product), class: "w-full mb-2 btn btn-secondary" %>
   <% end %>
   <% if product.acquisition_mode_payment? && with_add_to_cart && product.allow_online_payment %>
     <%= submit_tag(
       I18n.t('ctas.cart.add'),
-      class: 'w-full mb-2 py-2 btn btn-secondary text-sm font-medium',
+      class: 'w-full mb-2 btn btn-secondary',
       id: 'select-session-submit-add-cart',
       formaction: add_to_cart_path,
       method: :get

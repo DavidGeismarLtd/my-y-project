@@ -11,7 +11,7 @@
  <% end %>
 
   <% unless product.acquisition_mode_no_payment? %>
-    <div class="text-color-gradient-bg text-[28px] leading-[28px] font-semibold mb-4 flex flex-col">
+    <div class="text-[28px] leading-[28px] font-semibold mb-4 flex flex-col">
       <%= render('products/price_with_tax_details', product:) if product.show_price_details %>
     </div>
   <% end %>
