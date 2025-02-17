@@ -54,7 +54,7 @@
       <% if ActsAsTenant.current_tenant.blocked %>
         <%= I18n.t('views.free_trial_ended') %>
       <% else %>
-        <div class='flex flex-col'>
+        <div class='flex flex-col max-w-full overflow-x-hidden'>
           <%= render 'shared/free_trial_ending_banner' if current_tenant.within_free_trial_period? %>
           <%# render 'shared/demo_banner' if current_tenant.demo_status %>
           <% unless @hide_header %>
