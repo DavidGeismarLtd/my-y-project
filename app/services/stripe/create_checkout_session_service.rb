@@ -195,11 +195,15 @@ module Stripe
       {
         invoice_creation: {
           enabled: true,
-          invoice_data: {
-            metadata: stripe_metadata.merge(billing_reason: 'yunoo_checkout_session')
-          }
+          invoice_data: invoice_data
         }
       }
+    end
+
+    def invoice_data
+     @invoice_data ||= account.stripe_invoice_data.merge!(
+        metadata: stripe_metadata.merge!(billing_reason: 'yunoo_checkout_session')
+      )
     end
 
     def subscription_params

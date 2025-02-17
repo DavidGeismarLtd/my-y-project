@@ -22,6 +22,7 @@
 #  payment_processor                                        :string           default("stripe")
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)
 #  rise_up_session_mode                                     :string           default("session"), not null
+#  riseup_cloud                                             :string           default("aws")
 #  riseup_custom_headers_status                             :string           default("no_custom_header")
 #  riseup_mode                                              :string           default("production")
 #  self_register                                            :boolean          default(FALSE), not null
@@ -34,6 +35,7 @@
 #  stripe_checkout_custom_fields_indidividual_configuration :jsonb
 #  stripe_checkout_phone_number_collection                  :boolean          default(FALSE)
 #  stripe_checkout_ui_mode                                  :string           default("hosted_page")
+#  stripe_invoice_data                                      :jsonb
 #  stripe_payment_data                                      :jsonb
 #  subdomain                                                :string
 #  subscription_active                                      :boolean          default(FALSE), not null
