@@ -1,5 +1,5 @@
 <div class="relative">
-  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), method: :get do |f| %>
+  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), data: { target: 'mobile-search-bar.form' }, method: :get do |f| %>
   <div class="flex w-full items-center bg-white p-4 py-3 lg:max-w-[655px] rounded-[100px] m-auto">
   <div class="input flex-shrink mr-2 w-full icon-left">
     <%= text_field_tag :query,

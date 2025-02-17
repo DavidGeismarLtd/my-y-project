@@ -45,11 +45,16 @@ export default class extends Controller {
   get config() {
     let base = {
       watchOverflow: true,
+      speed: 500,
       breakpoints: {
         640: {},
         768: {},
         1024: {},
         1280: {}
+      },
+      navigation: {
+        nextEl: this.buttonNextTarget,
+        prevEl: this.buttonPrevTarget,
       },
       preloadImages: false,
       lazy: {

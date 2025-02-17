@@ -3,6 +3,7 @@ html {
     font-size: 16px;
     line-height: 16px;
     height: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -91,6 +92,60 @@ body {
         svg {
             path {
                 fill: var(--rating-star-color);
+            }
+        }
+    }
+}
+
+[data-controller="swiper"] {
+    .swiper {
+        .swiper-wrapper {
+            .swiper-slide {
+                opacity: 1;
+                transform: translatey(0px);
+                transition: 0.65s ease!important;
+                transition-property: opacity, transform!important;
+            }
+            @media (max-width: 639px) {
+                .swiper-slide {
+                    &:not(.swiper-slide-active) {
+                        opacity: 0;
+                        pointer-events: none;
+                        transform: translatey(6px);
+                    }
+                }
+            }
+            @media (min-width: 640px) {
+                .swiper-slide {
+                    &:not(.swiper-slide-active):not(.swiper-slide-next) {
+                        opacity: 0;
+                        pointer-events: none;
+                        transform: translatey(6px);
+                    }
+                }
+            }
+        }
+    }
+    .swiper-button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--background-color-inputs);
+        transition: 0.25s ease;
+        svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        &:hover {
+            background: var(--background-color-inputs-darken);
+        }
+        &.swiper-button-disabled {
+            background: transparent;
+            opacity: 0.2;
+            &:hover {
+                cursor: not-allowed;
             }
         }
     }

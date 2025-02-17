@@ -1,4 +1,4 @@
-<div aria-hidden="true" class="h-[130px] overflow-hidden">
+<div aria-hidden="true" class="h-[130px] overflow-hidden brightness-[70%]">
     <% if product.image_cover_3x1.attached? %>
       <source media="(min-width: 768px)" data-srcset="<%= cl_image_path(product.image_cover_3x1.key, secure: true) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
     <% end %>

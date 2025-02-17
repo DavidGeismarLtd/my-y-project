@@ -25,6 +25,7 @@
   --background-color-light: #FCFDFE;
   --background-color-dark: #c9d2e0;
   --background-color-inputs: #F2F7FC;
+  --background-color-inputs-darken: color-mix(in srgb, var(--background-color-inputs), black 5%);
   --text-default: #32325d;
   --text-grey: #8898AA;
   --text-light-grey: #b2bbcb;
