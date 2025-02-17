@@ -16,7 +16,7 @@
 %>
 
 <!-- bandeau only mobile -->
-<%= render 'mobile_cta_banner', product: product, cart_has_product: @current_cart_has_product %>
+<% render 'mobile_cta_banner', product: product, cart_has_product: @current_cart_has_product %>
 <% if product.display_image %>
   <%= render 'headband', product: product %>
 <% end %>

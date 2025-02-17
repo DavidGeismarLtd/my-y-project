@@ -1,7 +1,7 @@
 <% if maglev_layout? %>
   <%= render_maglev_section :footer %>
 <% else %>
-  <div id="footer" class="mt-auto relative px-4 md:px-10 py-8 w-full items-center bg-white border-b-4 border-b-primary border-t border-t-inputs-border-default">
+  <div id="footer" class="mt-auto relative px-4 md:px-10 py-8 w-full items-center bg-white border-b-4 border-b-primary border-t border-t-riseup-inputs-border-default">
     <div class="max-w-[94.5rem] m-auto flex flex-col text-center items-center md:flex-row md:text-left md:items-start">
       <div id="footer-logo-and-subtitle" class="z-1 mb-4 md:mb-0 md:pr-4">
         <%= link_to current_tenant.root_redirect_url || root_path, class:'block mb-4' do %>

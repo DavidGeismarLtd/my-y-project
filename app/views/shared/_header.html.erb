@@ -12,8 +12,8 @@
         </div>
         <%= link_to current_tenant.root_redirect_url || root_path do %>
           <div id='logo-header' class="lg:mr-2">
-            <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block h-[40px] w-[100%] max-w-[120px]') %>
-            <%= logo_mobile(raw_transformation: 'h_46', class: 'xl:hidden h-[40px] w-[100%] max-w-[120px]' ) %>
+            <%= logo(raw_transformation: 'h_66', class: 'hidden lg:block h-[44px] w-[100%] max-w-[120px] xl:max-w-[180px]') %>
+            <%= logo_mobile(raw_transformation: 'h_46', class: 'lg:hidden h-[44px] w-[100%] max-w-[180px]' ) %>
           </div>
         <% end %>
       </div>
@@ -91,15 +91,15 @@
           <% unless current_user %>
             <div class="hidden lg:flex">
               <%= link_to(
-                  I18n.t('menu.login'),
-                  new_user_session_path,
-                  class: 'btn btn-secondary ml-4 md:!text-xs xl:!text-sm'
-                ) if @catalog.signin_enabled? %>
-              <%= link_to(
                   I18n.t('menu.sign_up'),
                   sign_up_path,
-                  class: 'btn btn-primary ml-4 md:!text-xs xl:!text-sm'
+                  class: 'btn btn-secondary ml-4 md:!text-xs xl:!text-sm'
                 ) if @catalog.signup_enabled?%>
+              <%= link_to(
+                  I18n.t('menu.login'),
+                  new_user_session_path,
+                  class: 'btn btn-primary ml-4 md:!text-xs xl:!text-sm'
+                ) if @catalog.signin_enabled? %>
             </div>
           <% end %>
         </div>
