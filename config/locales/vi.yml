@@ -4126,7 +4126,9 @@ vi:
           login: Đăng nhập
     sessions:
       unlimited_seats: không giới hạn chỗ ngồi
-      available_seats: số chỗ trống khả dụng
+      no_seats_available: không còn chỗ trống trong lớp học này
+      available_seats:
+        other: "%{count} chỗ ngồi khả dụng"
       starting_from: Bắt đầu từ
       from: Từ
       to: đến

@@ -4184,7 +4184,10 @@ pt:
           login: Acessar
     sessions:
       unlimited_seats: vagas ilimitadas
-      available_seats: número de vagas disponíveis
+      no_seats_available: não há vagas disponíveis nas aulas
+      available_seats:
+        one: "1 vaga disponível"
+        other: "%{count} vagas disponíveis"
       starting_from: A partir de
       from: De
       to: para

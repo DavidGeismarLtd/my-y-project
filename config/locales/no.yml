@@ -4206,7 +4206,10 @@
           login: Innlogging
     sessions:
       unlimited_seats: ubegrensede seter
-      available_seats: tilgjengelige plasser
+      no_seats_available: ingen tilgjengelig plass
+      available_seats:
+        one: "1 setet tilgjengelig"
+        other: "%{count} tilgjengelige seter"
       starting_from: Starter fra
       from: Fra
       to: til

@@ -4184,7 +4184,10 @@ bg:
           login: Вход
     sessions:
       unlimited_seats: неограничени места
-      available_seats: брой налични места
+      no_seats_available: няма свободни места в класовете
+      available_seats:
+        one: "1 свободно място"
+        other: "%{count} свободни места"
       starting_from: Започвайки от
       from: От
       to: до

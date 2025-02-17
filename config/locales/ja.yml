@@ -4128,7 +4128,9 @@ ja:
           login: ログイン
     sessions:
       unlimited_seats: unlimited seats
-      available_seats: 予約可能な座席数
+      no_seats_available: クラスに空席はありません
+      available_seats:
+        other: "%{count} seats available"
       starting_from: Starting from
       from: から
       to: まで

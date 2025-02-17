@@ -4128,7 +4128,9 @@ ko:
           login: 로그인
     sessions:
       unlimited_seats: 무제한 좌석
-      available_seats: 이용 가능한 좌석 수
+      no_seats_available: 강의실에 남은 좌석이 없습니다
+      available_seats:
+        other: "%{count}개의 사용 가능한 좌석"
       starting_from: 다음에서 시작
       from: '시작 날짜:'
       to: '종료 날짜:'

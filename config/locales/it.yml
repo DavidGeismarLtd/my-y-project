@@ -4198,7 +4198,10 @@ it:
           login: Accedi
     sessions:
       unlimited_seats: posti illimitati
-      available_seats: numero di posti disponibili
+      no_seats_available: nessun posto disponibile nelle classi
+      available_seats:
+        one: "1 posto disponibile"
+        other: "%{count} posti disponibili"
       starting_from: A partire dal
       from: Da
       to: a

@@ -4296,7 +4296,12 @@ cs:
           login: Přihlášení
     sessions:
       unlimited_seats: neomezené míst
-      available_seats: počet dostupných míst
+      no_seats_available: v hodinách nejsou k dispozici žádná místa
+      available_seats:
+        one: "1 volné místo"
+        few: "%{count} volná místa"
+        many: "%{count} volných míst"
+        other: "%{count} volných míst"
       starting_from: Začátek od
       from: Od
       to: do

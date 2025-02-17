@@ -4184,7 +4184,10 @@ pt:
           login: Início de sessão
     sessions:
       unlimited_seats: unlimited seats
-      available_seats: número de lugares disponíveis
+      no_seats_available: não há vagas disponíveis nas aulas
+      available_seats:
+        one: "1 seat available"
+        other: "%{count} seats available"
       starting_from: Starting from
       from: De
       to: para

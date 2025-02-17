@@ -4183,7 +4183,10 @@ el:
           login: Είσοδος
     sessions:
       unlimited_seats: απεριόριστο
-      available_seats: αριθμός διαθέσιμων θέσεων
+      no_seats_available: δεν υπάρχουν διαθέσιμες θέσεις στις τάξεις
+      available_seats:
+        one: "1 θέση διαθέσιμη"
+        other: "%{count} θέσεις διαθέσιμες"
       starting_from: Από
       from: Από
       to: μέχρι

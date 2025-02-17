@@ -2036,7 +2036,10 @@ en:
           login: Login
     sessions:
       unlimited_seats: unlimited seats
-      available_seats: available seats
+      no_seats_available: no seats available
+      available_seats:
+        one: "1 seat available"
+        other: "%{count} seats available"
       starting_from: Starting from
       from: From
       to: to

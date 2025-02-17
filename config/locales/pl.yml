@@ -4318,7 +4318,12 @@ pl:
           login: Zaloguj się
     sessions:
       unlimited_seats: nieograniczona liczba miejsc
-      available_seats: liczba dostępnych miejsc
+      no_seats_available: brak wolnych miejsc w klasach
+      available_seats:
+        one: "1 miejsce dostępne"
+        few: "%{count} miejsca dostępne"
+        many: "%{count} miejsc dostępnych"
+        other: "%{count} miejsc dostępnych"
       starting_from: Z
       from: Od
       to: do

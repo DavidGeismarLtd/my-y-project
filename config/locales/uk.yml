@@ -4296,7 +4296,12 @@ uk:
           login: Вхід
     sessions:
       unlimited_seats: необмежена кількість місць
-      available_seats: наявні місця
+      no_seats_available: в аудиторіях немає вільних місць
+      available_seats:
+        one: "1 seat available"
+        few: "%{count} seats available"
+        many: "%{count} seats available"
+        other: "%{count} seats available"
       starting_from: Починаючи з
       from: Від
       to: до

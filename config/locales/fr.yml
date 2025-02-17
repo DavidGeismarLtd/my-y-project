@@ -4174,7 +4174,10 @@ fr:
           login: Se connecter
     sessions:
       unlimited_seats: Places illimitées
-      available_seats: nombre de places disponibles
+      no_seats_available: aucune place disponible
+      available_seats:
+        one: "1 place disponible"
+        other: "%{count} places disponibles"
       starting_from: À partir du
       from: Du
       to: au

@@ -4183,7 +4183,10 @@ nl:
           login: Inloggen
     sessions:
       unlimited_seats: onbeperkte plaatsen
-      available_seats: aantal beschikbare plaatsen
+      no_seats_available: geen plaatsen meer beschikbaar voor de trainingen
+      available_seats:
+        one: "1 plaats beschikbaar"
+        other: "%{count} plaatsen beschikbaar"
       starting_from: Vanaf
       from: Van
       to: tot

@@ -4240,7 +4240,11 @@ sr-Latn:
           login: Prijava
     sessions:
       unlimited_seats: neograničena mesta
-      available_seats: broj slobodnih mesta
+      no_seats_available: nema slobodnih mesta u učionicama
+      available_seats:
+        one: "1 mesto dostupno"
+        few: "%{count} mesta dostupna"
+        other: "%{count} mesta dostupno"
       starting_from: Početna cena od
       from: Od
       to: do

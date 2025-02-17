@@ -4126,7 +4126,9 @@ zh-CN:
           login: 登录
     sessions:
       unlimited_seats: 无限座位
-      available_seats: 可用坐席数量
+      no_seats_available: 班级中没有可用座位
+      available_seats:
+        other: "%{count}个座位可用"
       starting_from: 起始于
       from: 从
       to: 至

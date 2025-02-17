@@ -4198,7 +4198,10 @@ de:
           login: Einloggen
     sessions:
       unlimited_seats: unbegrenzt Plätze
-      available_seats: anzahl der verfügbaren Plätze
+      no_seats_available: keine Plätze in den Klassen verfügbar
+      available_seats:
+        one: "1 Platz verfügbar"
+        other: "%{count} Plätze verfügbar"
       starting_from: Starten der
       from: Von
       to: bis

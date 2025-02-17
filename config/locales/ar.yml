@@ -4406,7 +4406,14 @@ ar:
           login: تسجيل الدخول
     sessions:
       unlimited_seats: مقاعد غير محدودة
-      available_seats: عدد المقاعد المتاحة
+      no_seats_available: ليست هناك مقاعد متاحة في الدورات
+      available_seats:
+        zero: "%{count} مقعد متاح"
+        one: "مقعد واحد متاح"
+        two: "%{count} مقعدان متاحان"
+        few: "يتوفر %{count} مقاعد"
+        many: "يتوفر %{count} مقعدًا"
+        other: "%{count} مقعد متاح"
       starting_from: ابتداءً من
       from: من
       to: إلى
