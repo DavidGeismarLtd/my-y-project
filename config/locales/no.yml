@@ -287,13 +287,13 @@
         already_authenticated_as_user: Du er allerede logget inn som bruker, vennligst logg ut først
         already_authenticated: Du er allerede autentisert
         not_found_in_database: Kontoen stemmer ikke overens med postene våre
-        unauthenticated: Du må logge inn eller registrere deg før du fortsetter.
-        unconfirmed: Du må bekrefte e-postadressen din før du fortsetter.
-        locked: Du er registrert, men vi kan ikke logge deg på fordi kontoen din er låst.
-        invalid: Ugyldig %{authentication_keys} eller passord.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Økten din har utløpt. Vennligst logg inn igjen for å fortsette.
-        inactive: Du er registrert, men vi kan ikke logge deg på fordi kontoen ikke er aktivert ennå.
+      unauthenticated: Du må logge inn eller registrere deg før du fortsetter.
+      unconfirmed: Du må bekrefte e-postadressen din før du fortsetter.
+      locked: Du er registrert, men vi kan ikke logge deg på fordi kontoen din er låst.
+      invalid: Ugyldig %{authentication_keys} eller passord.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Økten din har utløpt. Vennligst logg inn igjen for å fortsette.
+      inactive: Du er registrert, men vi kan ikke logge deg på fordi kontoen ikke er aktivert ennå.
       user:
         already_authenticated_as_user: Du er allerede logget inn som bruker, vennligst logg ut først
         already_authenticated: Du allerede er logget på.
@@ -306,6 +306,8 @@
         timeout: Økten din har utløpt. Vennligst logg inn igjen for å fortsette.
         inactive: Du er registrert, men vi kan ikke logge deg på fordi kontoen ikke er aktivert ennå.
     sessions:
+      signed_out: Logget ut.
+      signed_in: Logget inn.
       user:
         signed_out: Logget ut.
         signed_in: Logget inn.
@@ -329,6 +331,12 @@
         administrator:
           subject: "Du ble invitert til å bli med i %{account_name} som en admin"
   common:
+    account_owner:
+      first_name: Fornavn
+      last_name: Etternavn
+      email: E-post
+    navigation:
+      back_to_ressource: Tilbake til %{resource}
     page:
       meta_description: Meta beskrivelse
       og_description: OG beskrivelse
@@ -562,10 +570,6 @@
       background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
       font_css_rule: Css regel (skriftfamilie)
       font_href: Typo link
-    account_owner:
-      first_name: Fornavn
-      last_name: Etternavn
-      email: E-post
     global_config:
       global_config: Global konfigurasjon
       rise_up_base_url: Gjør opp grunn-url
@@ -694,6 +698,10 @@
       catalogs_products: Produkter
       allow_user_signup: Tillat bruker registrering
       allow_user_signin: Tillat bruker registrering
+      access_type: Adgangstype (Automatic Translation)
+      access_types:
+        public: Offentlig
+        private: Privat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -866,6 +874,8 @@
       user: Klient
       registrations: Påmeldinger
       total_amount_with_tax: Total Pris Selges
+      unit_price: Enhetspris
+      price: Pris
       total_amount_without_tax: Totalt eksl. mva
       total_amount_tax: Mva beløp
       total_amount_discount: Totalt Rabatt
@@ -1056,6 +1066,12 @@
       item: Element (Produkt/organisasjon...)
   helpers:
     label:
+      account_owner:
+        first_name: Fornavn
+        last_name: Etternavn
+        email: E-post
+      navigation:
+        back_to_ressource: Tilbake til %{resource}
       page:
         meta_description: Meta beskrivelse
         og_description: OG beskrivelse
@@ -1289,10 +1305,6 @@
         background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
-      account_owner:
-        first_name: Fornavn
-        last_name: Etternavn
-        email: E-post
       global_config:
         global_config: Global konfigurasjon
         rise_up_base_url: Gjør opp grunn-url
@@ -1421,6 +1433,10 @@
         catalogs_products: Produkter
         allow_user_signup: Tillat bruker registrering
         allow_user_signin: Tillat bruker registrering
+        access_type: Adgangstype (Automatic Translation)
+        access_types:
+          public: Offentlig
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1593,6 +1609,8 @@
         user: Klient
         registrations: Påmeldinger
         total_amount_with_tax: Total Pris Selges
+        unit_price: Enhetspris
+        price: Pris
         total_amount_without_tax: Totalt eksl. mva
         total_amount_tax: Mva beløp
         total_amount_discount: Totalt Rabatt
@@ -1783,6 +1801,12 @@
         item: Element (Produkt/organisasjon...)
   activemodel:
     attributes:
+      account_owner:
+        first_name: Fornavn
+        last_name: Etternavn
+        email: E-post
+      navigation:
+        back_to_ressource: Tilbake til %{resource}
       page:
         meta_description: Meta beskrivelse
         og_description: OG beskrivelse
@@ -2016,10 +2040,6 @@
         background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
-      account_owner:
-        first_name: Fornavn
-        last_name: Etternavn
-        email: E-post
       global_config:
         global_config: Global konfigurasjon
         rise_up_base_url: Gjør opp grunn-url
@@ -2148,6 +2168,10 @@
         catalogs_products: Produkter
         allow_user_signup: Tillat bruker registrering
         allow_user_signin: Tillat bruker registrering
+        access_type: Adgangstype (Automatic Translation)
+        access_types:
+          public: Offentlig
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2320,6 +2344,8 @@
         user: Klient
         registrations: Påmeldinger
         total_amount_with_tax: Total Pris Selges
+        unit_price: Enhetspris
+        price: Pris
         total_amount_without_tax: Totalt eksl. mva
         total_amount_tax: Mva beløp
         total_amount_discount: Totalt Rabatt
@@ -2726,6 +2752,12 @@
         one: Sitat
         other: Tilbud
     attributes:
+      account_owner:
+        first_name: Fornavn
+        last_name: Etternavn
+        email: E-post
+      navigation:
+        back_to_ressource: Tilbake til %{resource}
       page:
         meta_description: Meta beskrivelse
         og_description: OG beskrivelse
@@ -2959,10 +2991,6 @@
         background_gradient_end: Sluttgradientfarge (hjemmeside, mål på opplæringssiden)
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
-      account_owner:
-        first_name: Fornavn
-        last_name: Etternavn
-        email: E-post
       global_config:
         global_config: Global konfigurasjon
         rise_up_base_url: Gjør opp grunn-url
@@ -3091,6 +3119,10 @@
         catalogs_products: Produkter
         allow_user_signup: Tillat bruker registrering
         allow_user_signin: Tillat bruker registrering
+        access_type: Adgangstype (Automatic Translation)
+        access_types:
+          public: Offentlig
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3263,6 +3295,8 @@
         user: Klient
         registrations: Påmeldinger
         total_amount_with_tax: Total Pris Selges
+        unit_price: Enhetspris
+        price: Pris
         total_amount_without_tax: Totalt eksl. mva
         total_amount_tax: Mva beløp
         total_amount_discount: Totalt Rabatt
@@ -3673,6 +3707,10 @@
   callback_form_submission:
     success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
   views:
+    footer:
+      account: Konto
+      ressources: Regnskap
+      links: Lenker
     learners:
       learner:
         organization_owner: Lag leder
@@ -4083,6 +4121,7 @@
         by_author: Av
         remove: Fjern
         empty_cart: Handlekurven er tom. Fortsett å finne kurven!
+        continue_shopping: Fortsett å handle for å finne et kurs
         continue_sales: Fortsett å handle
         alert:
           added_successfully: '%{item_name} ble lagt i handlevognen'
@@ -4152,6 +4191,10 @@
           login: Innlogging
     sessions:
       unlimited_seats: ubegrensede seter
+      no_seats_available: ingen tilgjengelig plass
+      available_seats:
+        one: "1 setet tilgjengelig"
+        other: "%{count} tilgjengelige seter"
       starting_from: Starter fra
       from: Fra
       to: til

@@ -58,7 +58,8 @@ RSpec.describe Stripe::Quotes::BuildParamsService do
           account_id: quote.account.id,
           user_locale: I18n.locale,
           user_id: quote.user.id,
-          products: products_metadata
+          products: products_metadata,
+          currency: "eur"
         }
       )
     end

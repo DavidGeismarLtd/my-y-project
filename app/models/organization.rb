@@ -50,7 +50,6 @@ class Organization < ApplicationRecord
   validates :name, presence: true
   # this leads to an error on update
   # dont know why
-  # validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
   validate :enable_buy_budget_if_budget_mode
   has_one_attached :logo, dependent: :detach
@@ -155,15 +154,6 @@ class Organization < ApplicationRecord
 
   def organization_owner_email
     organization_owner&.email
-  end
-
-  def validate_unique_name_for_live_organizations
-    return unless lifecycle == 'live'
-
-    # Check if there is any other live organization with the same name
-    return unless Organization.where(name:, lifecycle: 'live').where.not(id:).exists?
-
-    errors.add(:name, 'has already been taken')
   end
 
   def enable_buy_budget_if_budget_mode

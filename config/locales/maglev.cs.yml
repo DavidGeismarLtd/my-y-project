@@ -28,35 +28,35 @@ cs:
             text_color_on_gradient: "Barva textu na gradientu"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "Záhlaví"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Mobilní logo"
+              gradient_start: "Počáteční barva"
+              gradient_end: "Koncová barva"
           shop_all_products:
-            name: "All products"
+            name: "Všechny produkty"
             settings:
               title: "Název"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Titulky"
+              display_filters: "Zobrazit filtr?"
+              gradient_start: "Počáteční barva"
+              gradient_end: "Koncová barva"
             blocks:
-              label: "Products"
+              label: "Produkty"
               list_item:
                 settings:
                   product: "Produkt"
           content_text_left:
-            name: "Simple text"
+            name: "Jednoduchý text"
             settings:
               title: "Název"
-              body: "Body"
+              body: "Tělo"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Koncová barva"
           select_account:
-            name: "Select account"
+            name: "Vybrat účet"
             settings:
-              title: "Main title"
+              title: "Hlavní název"
               individual_account_title: "Název"
               individual_account_body: "Text"
               team_account_title: "Název"
@@ -64,15 +64,15 @@ cs:
               existing_account_title: "Název"
               existing_account_body: "Text"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Koncová barva"
           contact_simple:
             name: "Kontaktujte nás"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Levý název"
+              body: "Levý text"
+              form_title: "Název formuláře"
+              gradient_start: "Počáteční barva"
+              gradient_end: "Koncová barva"
           footer_01:
             name: "Zápatí"
             settings:

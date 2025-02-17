@@ -28,35 +28,35 @@ it:
             text_color_on_gradient: "Colore del testo su gradiente"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "Intestazione"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Logo per cellulare"
+              gradient_start: "Colore iniziale"
+              gradient_end: "Colore finale"
           shop_all_products:
-            name: "All products"
+            name: "Tutti i prodotti"
             settings:
               title: "Titolo"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Sottotitolo"
+              display_filters: "Mostrare il filtro?"
+              gradient_start: "Colore iniziale"
+              gradient_end: "Colore finale"
             blocks:
               label: "Prodotti"
               list_item:
                 settings:
                   product: "Prodotto"
           content_text_left:
-            name: "Simple text"
+            name: "Testo semplice"
             settings:
               title: "Titolo"
-              body: "Body"
+              body: "Corpo"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Colore finale"
           select_account:
-            name: "Select account"
+            name: "Seleziona account"
             settings:
-              title: "Main title"
+              title: "Titolo principale"
               individual_account_title: "Titolo"
               individual_account_body: "Testo"
               team_account_title: "Titolo"
@@ -64,15 +64,15 @@ it:
               existing_account_title: "Titolo"
               existing_account_body: "Testo"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Colore finale"
           contact_simple:
             name: "Contattaci"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Titolo a sinistra"
+              body: "Testo a sinistra"
+              form_title: "Titolo del modulo"
+              gradient_start: "Colore iniziale"
+              gradient_end: "Colore finale"
           footer_01:
             name: "Piè di pagina"
             settings:

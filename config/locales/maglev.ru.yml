@@ -28,35 +28,35 @@ ru:
             text_color_on_gradient: "Цвет текста на градиенте"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "Заголовок"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Логотип для мобильных устройств"
+              gradient_start: "Начальный цвет"
+              gradient_end: "Конечный цвет"
           shop_all_products:
-            name: "All products"
+            name: "Все товары"
             settings:
               title: "Заглавие"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Субтитры"
+              display_filters: "Отображать фильтр?"
+              gradient_start: "Начальный цвет"
+              gradient_end: "Конечный цвет"
             blocks:
-              label: "Products"
+              label: "Товары"
               list_item:
                 settings:
                   product: "Товар"
           content_text_left:
-            name: "Simple text"
+            name: "Простой текст"
             settings:
               title: "Заглавие"
-              body: "Body"
+              body: "Основная часть"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Конечный цвет"
           select_account:
-            name: "Select account"
+            name: "Выбрать аккаунт"
             settings:
-              title: "Main title"
+              title: "Основной заголовок"
               individual_account_title: "Заглавие"
               individual_account_body: "Текст"
               team_account_title: "Заглавие"
@@ -64,15 +64,15 @@ ru:
               existing_account_title: "Заглавие"
               existing_account_body: "Текст"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Конечный цвет"
           contact_simple:
             name: "Свяжитесь с нами"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Левый заголовок"
+              body: "Текст слева"
+              form_title: "Название формы"
+              gradient_start: "Начальный цвет"
+              gradient_end: "Конечный цвет"
           footer_01:
             name: "Футер"
             settings:

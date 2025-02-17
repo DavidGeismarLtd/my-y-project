@@ -287,25 +287,27 @@ th:
         already_authenticated_as_user: คุณได้ลงชื่อเข้าใช้ในฐานะผู้ใช้แล้ว โปรดออกจากระบบก่อน
         already_authenticated: คุณพิสูจน์ตัวจริงแล้ว
         not_found_in_database: บัญชีนี้ไม่ตรงกับบันทึกของเรา
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+      unauthenticated: You need to sign in or sign up before continuing.
+      unconfirmed: You have to confirm your email address before continuing.
+      locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+      invalid: Invalid %{authentication_keys} or password.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Your session expired. Please sign in again to continue.
+      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: คุณลงชื่อเข้าใช้เป็นผู้ใช้แล้ว โปรดออกจากระบบก่อน
         already_authenticated: คุณลงชื่อเข้าใช้แล้ว
         not_found_in_database: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
+        unauthenticated: คุณต้องลงชื่อเข้าใช้หรือลงทะเบียนก่อนดำเนินการต่อ
+        unconfirmed: คุณต้องยืนยันที่อยู่อีเมลของคุณก่อนดำเนินการต่อ
+        locked: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อก
+        invalid: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
         invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        timeout: เซสชันของคุณหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
+        inactive: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
     sessions:
+      signed_out: Signed out successfully.
+      signed_in: Signed in successfully.
       user:
         signed_out: ออกจากระบบเรียบร้อยแล้ว
         signed_in: ลงชื่อเข้าใช้สำเร็จแล้ว
@@ -329,6 +331,12 @@ th:
         administrator:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
+    account_owner:
+      first_name: ชื่อ
+      last_name: นามสกุล
+      email: อีเมล
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: คำอธิบายเมตา
       og_description: คำอธิบาย OG
@@ -562,10 +570,6 @@ th:
       background_gradient_end: สีไล่ระดับสีสิ้นสุด (หน้าแรก, เป้าหมายในหน้าการฝึกอบรม)
       font_css_rule: กฎ Css (font-family)
       font_href: ลิงก์ Typo
-    account_owner:
-      first_name: ชื่อ
-      last_name: นามสกุล
-      email: อีเมล
     global_config:
       global_config: การกำหนดค่าส่วนกลาง
       rise_up_base_url: Rise Up URL พื้นฐาน
@@ -694,6 +698,10 @@ th:
       catalogs_products: ผลิตภัณฑ์
       allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
       allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+      access_type: ประเภทการเข้าถึง
+      access_types:
+        public: สาธารณะ
+        private: ส่วนตัว
     catalogs_product:
       catalog: แค็ตตาล็อก
       product: ผลิตภัณฑ์
@@ -866,6 +874,8 @@ th:
       user: ลูกค้า
       registrations: การลงทะเบียน
       total_amount_with_tax: ราคาสุทธิ
+      unit_price: Unit Price
+      price: ราคา
       total_amount_without_tax: ยอดรวมก่อนหักภาษี
       total_amount_tax: จำนวนภาษี
       total_amount_discount: ส่วนลดทั้งหมด
@@ -1056,6 +1066,12 @@ th:
       item: รายการ (สินค้า/องค์กร...)
   helpers:
     label:
+      account_owner:
+        first_name: ชื่อ
+        last_name: นามสกุล
+        email: อีเมล
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -1289,10 +1305,6 @@ th:
         background_gradient_end: สีไล่ระดับสีสิ้นสุด (หน้าแรก เป้าหมายในหน้าการฝึกอบรม)
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
-      account_owner:
-        first_name: ชื่อ
-        last_name: นามสกุล
-        email: อีเมล
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
@@ -1421,6 +1433,10 @@ th:
         catalogs_products: ผลิตภัณฑ์
         allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
         allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+        access_type: ประเภทการเข้าถึง
+        access_types:
+          public: สาธารณะ
+          private: ส่วนตัว
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -1593,6 +1609,8 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคารวม
+        unit_price: Unit Price
+        price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
         total_amount_discount: ส่วนลดรวม
@@ -1783,6 +1801,12 @@ th:
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
   activemodel:
     attributes:
+      account_owner:
+        first_name: ชื่อ
+        last_name: นามสกุล
+        email: อีเมล
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -2016,10 +2040,6 @@ th:
         background_gradient_end: สีสิ้นสุดของการไล่ระดับสี (หน้าแรก เป้าหมายในหน้าการฝึกอบรม)
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
-      account_owner:
-        first_name: ชื่อ
-        last_name: นามสกุล
-        email: อีเมล
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
@@ -2148,6 +2168,10 @@ th:
         catalogs_products: ผลิตภัณฑ์
         allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
         allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+        access_type: ประเภทการเข้าถึง
+        access_types:
+          public: สาธารณะ
+          private: ส่วนตัว
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -2320,6 +2344,8 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคารวม
+        unit_price: Unit Price
+        price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
         total_amount_discount: ส่วนลดรวม
@@ -2670,6 +2696,12 @@ th:
       quote:
         other: ใบเสนอราคา
     attributes:
+      account_owner:
+        first_name: ชื่อ
+        last_name: นามสกุล
+        email: อีเมล
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -2903,10 +2935,6 @@ th:
         background_gradient_end: สีสิ้นสุดของการไล่ระดับสี (หน้าแรก เป้าหมายในหน้าการฝึกอบรม)
         font_css_rule: กฎ CSS (font-family)
         font_href: ลิงก์ Typo
-      account_owner:
-        first_name: ชื่อ
-        last_name: นามสกุล
-        email: อีเมล
       global_config:
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
@@ -3035,6 +3063,10 @@ th:
         catalogs_products: ผลิตภัณฑ์
         allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
         allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+        access_type: ประเภทการเข้าถึง
+        access_types:
+          public: สาธารณะ
+          private: ส่วนตัว
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -3207,6 +3239,8 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคาทั้งหมด
+        unit_price: Unit Price
+        price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
         total_amount_discount: ส่วนลดทั้งหมด
@@ -3617,6 +3651,10 @@ th:
   callback_form_submission:
     success: ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับหาคุณในเร็วๆ นี้
   views:
+    footer:
+      account: บัญชี
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: หัวหน้าทีม
@@ -4027,6 +4065,7 @@ th:
         by_author: โดย
         remove: ลบ
         empty_cart: รถเข็นของคุณว่างเปล่า เลือกซื้อสินค้าต่อเพื่อค้นหาหลักสูตร
+        continue_shopping: Keep shopping to find a course
         continue_sales: เลือกซื้อสินค้าต่อ
         alert:
           added_successfully: 'เพิ่ม%{item_name} ลงในตะกร้าสำเร็จแล้ว'
@@ -4096,6 +4135,9 @@ th:
           login: เข้าสู่ระบบ
     sessions:
       unlimited_seats: ที่นั่งไม่จำกัด
+      no_seats_available: ไม่มีที่นั่งในชั้นเรียน
+      available_seats:
+        other: "%{count} seats available"
       starting_from: เริ่มต้นจาก
       from: จาก
       to: ถึง

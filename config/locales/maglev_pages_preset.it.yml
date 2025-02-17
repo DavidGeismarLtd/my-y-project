@@ -17,7 +17,7 @@ it:
         title: "Contattaci"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "Contattaci"
             body: "Lorem ipsum..."
             form_title: "Invia un messaggio"
       select_account:
@@ -35,7 +35,7 @@ it:
         title: "Termini e Condizioni"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "Termini e Condizioni"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Informativa sulla privacy"

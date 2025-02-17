@@ -28,35 +28,35 @@ pl:
             text_color_on_gradient: "Kolor czcionki na gradiencie"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "Nagłówek"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Logo mobilne"
+              gradient_start: "Kolor początkowy"
+              gradient_end: "Kolor końcowy"
           shop_all_products:
-            name: "All products"
+            name: "Wszystkie produkty"
             settings:
               title: "Nazwa"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Napisy"
+              display_filters: "Wyświetlić filtr?"
+              gradient_start: "Kolor początkowy"
+              gradient_end: "Kolor końcowy"
             blocks:
-              label: "Products"
+              label: "Produkty"
               list_item:
                 settings:
                   product: "Produkt"
           content_text_left:
-            name: "Simple text"
+            name: "Prosty tekst"
             settings:
               title: "Nazwa"
-              body: "Body"
+              body: "Treść"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Kolor końcowy"
           select_account:
-            name: "Select account"
+            name: "Wybierz konto"
             settings:
-              title: "Main title"
+              title: "Główny tytuł"
               individual_account_title: "Nazwa"
               individual_account_body: "Tekst"
               team_account_title: "Nazwa"
@@ -64,15 +64,15 @@ pl:
               existing_account_title: "Nazwa"
               existing_account_body: "Tekst"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Kolor końcowy"
           contact_simple:
             name: "Skontaktuj się z nami"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Lewy tytuł"
+              body: "Lewy tekst"
+              form_title: "Tytuł formularza"
+              gradient_start: "Kolor początkowy"
+              gradient_end: "Kolor końcowy"
           footer_01:
             name: "Stopka"
             settings:

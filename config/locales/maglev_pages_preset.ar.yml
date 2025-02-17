@@ -17,8 +17,8 @@ ar:
         title: "اتصل بنا"
         sections:
           contact_simple:
-            title: "Contact Us"
-            body: "Lorem ipsum..."
+            title: "اتصل بنا"
+            body: "لوريم إيبسوم..."
             form_title: "إرسال رسالة"
       select_account:
         title: "حدد حسابًا"
@@ -35,11 +35,11 @@ ar:
         title: "الشروط والأحكام"
         sections:
           text_left:
-            title: "Terms and Conditions"
-            body: "Lorem ipsum..."
+            title: "الشروط والأحكام"
+            body: "لوريم إيبسوم..."
       privacy_policy:
         title: "سياسة الخصوصية"
         sections:
           text_left:
             title: "سياسة الخصوصية"
-            body: "Lorem ipsum..."
+            body: "لوريم إيبسوم..."

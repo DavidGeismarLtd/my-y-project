@@ -17,7 +17,7 @@ ko:
         title: "당사에 연락하기"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "문의하기"
             body: "Lorem ipsum..."
             form_title: "메시지 보내기"
       select_account:
@@ -35,7 +35,7 @@ ko:
         title: "이용약관"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "이용 약관"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "개인정보 취급방침"

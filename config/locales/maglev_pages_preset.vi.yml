@@ -17,7 +17,7 @@ vi:
         title: "Liên hệ với chúng tôi"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "Liên hệ với chúng tôi"
             body: "Lorem ipsum..."
             form_title: "Gửi một tin nhắn"
       select_account:
@@ -35,7 +35,7 @@ vi:
         title: "Điều khoản và Điều kiện"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "Điều khoản và Điều kiện"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Chính sách Bảo mật"

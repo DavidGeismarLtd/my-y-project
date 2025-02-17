@@ -36,7 +36,8 @@ RSpec.describe Stripe::Invoices::BuildParamsService, type: :service do
           account_id: invoice.account.id,
           user_locale: I18n.locale,
           user_id: invoice.user.id,
-          products: 'product_metadata'
+          products: 'product_metadata',
+          billing_reason: 'from_yunoo_invoice_request'
         },
         currency: 'EUR'
       )

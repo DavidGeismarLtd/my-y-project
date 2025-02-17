@@ -28,35 +28,35 @@ zh-CN:
             text_color_on_gradient: "渐变上的字体颜色"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "标题"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "移动版标志"
+              gradient_start: "起始颜色"
+              gradient_end: "结束颜色"
           shop_all_products:
-            name: "All products"
+            name: "所有产品"
             settings:
               title: "标题"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "字幕"
+              display_filters: "显示筛选器？"
+              gradient_start: "起始颜色"
+              gradient_end: "结束颜色"
             blocks:
-              label: "Products"
+              label: "产品"
               list_item:
                 settings:
                   product: "产品"
           content_text_left:
-            name: "Simple text"
+            name: "简单文本"
             settings:
               title: "标题"
-              body: "Body"
+              body: "正文"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "结束颜色"
           select_account:
-            name: "Select account"
+            name: "选择帐户"
             settings:
-              title: "Main title"
+              title: "主标题"
               individual_account_title: "标题"
               individual_account_body: "文本"
               team_account_title: "标题"
@@ -64,15 +64,15 @@ zh-CN:
               existing_account_title: "标题"
               existing_account_body: "文本"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "结束颜色"
           contact_simple:
             name: "联系我们"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "左标题"
+              body: "左文本"
+              form_title: "表单标题"
+              gradient_start: "起始颜色"
+              gradient_end: "结束颜色"
           footer_01:
             name: "页脚"
             settings:

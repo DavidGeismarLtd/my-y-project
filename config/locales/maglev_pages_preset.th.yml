@@ -17,7 +17,7 @@ th:
         title: "ติดต่อเรา"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "ติดต่อเรา"
             body: "Lorem ipsum..."
             form_title: "ส่งข้อความ"
       select_account:
@@ -35,7 +35,7 @@ th:
         title: "ข้อกำหนดและเงื่อนไข"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "ข้อกำหนดและเงื่อนไข"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "นโยบายความเป็นส่วนตัว"

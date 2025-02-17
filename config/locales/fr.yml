@@ -287,13 +287,13 @@ fr:
         already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
         not_found_in_database: Ce compte n'existe pas
-        unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
-        unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-        locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
-        invalid: Identifiant %{authentication_keys} ou mot de passe invalide.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
-        inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
+      unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
+      unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
+      locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
+      invalid: '%{authentication_keys} ou mot de passe invalide.'
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
+      inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
       user:
         already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté
@@ -306,6 +306,8 @@ fr:
         timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
         inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
     sessions:
+      signed_out: Vous êtes bien déconnecté
+      signed_in: vous êtes bien connecté
       user:
         signed_out: Vous êtes bien déconnecté
         signed_in: vous êtes bien connecté
@@ -329,6 +331,12 @@ fr:
         administrator:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
   common:
+    account_owner:
+      first_name: Prénom
+      last_name: Nom
+      email: Email
+    navigation:
+      back_to_ressource: Retour à %{resource}
     page:
       meta_description: Description Meta
       og_description: Description OG
@@ -562,10 +570,6 @@ fr:
       background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
-    account_owner:
-      first_name: Prénom
-      last_name: Nom
-      email: Email
     global_config:
       global_config: Configuration globale
       rise_up_base_url: URL de base de Rise Up
@@ -693,7 +697,11 @@ fr:
       is_default: Par défaut
       catalogs_products: Produits
       allow_user_signup: Autoriser les utilisateurs à s'inscrire
-      allow_user_signin: Autoriser les utilisateurs à s'inscrire
+      allow_user_signin: Autoriser les utilisateurs à se connecter
+      access_type: Type d'accès
+      access_types:
+        public: Publique
+        private: Privé
     catalogs_product:
       catalog: Catalogue
       product: Produit
@@ -866,6 +874,8 @@ fr:
       user: Client
       registrations: Inscriptions
       total_amount_with_tax: Total TTC
+      unit_price: Prix unitaire
+      price: Prix
       total_amount_without_tax: Total HT
       total_amount_tax: Montant taxes
       total_amount_discount: Total Remise
@@ -1056,6 +1066,12 @@ fr:
       item: Item
   helpers:
     label:
+      account_owner:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
+      navigation:
+        back_to_ressource: Retour à %{resource}
       page:
         meta_description: Description meta
         og_description: Description OG
@@ -1289,10 +1305,6 @@ fr:
         background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
-      account_owner:
-        first_name: Prénom
-        last_name: Nom
-        email: Email
       global_config:
         global_config: Configuration globale
         rise_up_base_url: URL de base de Rise Up
@@ -1420,7 +1432,11 @@ fr:
         is_default: Par défaut
         catalogs_products: Produits
         allow_user_signup: Autoriser les utilisateurs à s'inscrire
-        allow_user_signin: Autoriser les utilisateurs à s'inscrire
+        allow_user_signin: Autoriser les utilisateurs à se connecter
+        access_type: Type d'accès
+        access_types:
+          public: Publique
+          private: Privé
       catalogs_product:
         catalog: Catalogue
         product: Produit
@@ -1593,6 +1609,8 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
+        unit_price: Prix unitaire
+        price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
         total_amount_discount: Total Remise
@@ -1783,6 +1801,12 @@ fr:
         item: Item
   activemodel:
     attributes:
+      account_owner:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
+      navigation:
+        back_to_ressource: Retour à %{resource}
       page:
         meta_description: Description meta
         og_description: Description OG
@@ -2016,10 +2040,6 @@ fr:
         background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
-      account_owner:
-        first_name: Prénom
-        last_name: Nom
-        email: Email
       global_config:
         global_config: Configuration globale
         rise_up_base_url: URL de base de Rise Up
@@ -2147,7 +2167,11 @@ fr:
         is_default: Par défaut
         catalogs_products: Produits
         allow_user_signup: Autoriser les utilisateurs à s'inscrire
-        allow_user_signin: Autoriser les utilisateurs à s'inscrire
+        allow_user_signin: Autoriser les utilisateurs à se connecter
+        access_type: Type d'accès
+        access_types:
+          public: Publique
+          private: Privé
       catalogs_product:
         catalog: Catalogue
         product: Produit
@@ -2320,6 +2344,8 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
+        unit_price: Prix unitaire
+        price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
         total_amount_discount: Total Remise
@@ -2726,6 +2752,12 @@ fr:
         one: Devis
         other: Devis
     attributes:
+      account_owner:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
+      navigation:
+        back_to_ressource: Retour à %{resource}
       page:
         meta_description: Description meta
         og_description: Description OG
@@ -2959,10 +2991,6 @@ fr:
         background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
-      account_owner:
-        first_name: Prénom
-        last_name: Nom
-        email: Email
       global_config:
         global_config: Configuration globale
         rise_up_base_url: URL de base de Rise Up
@@ -3090,7 +3118,11 @@ fr:
         is_default: Par défaut
         catalogs_products: Produits
         allow_user_signup: Autoriser les utilisateurs à s'inscrire
-        allow_user_signin: Autoriser les utilisateurs à s'inscrire
+        allow_user_signin: Autoriser les utilisateurs à se connecter
+        access_type: Type d'accès
+        access_types:
+          public: Publique
+          private: Privé
       catalogs_product:
         catalog: Catalogue
         product: Produit
@@ -3263,6 +3295,8 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
+        unit_price: Prix unitaire
+        price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
         total_amount_discount: Total Remise
@@ -3452,7 +3486,7 @@ fr:
         present_group_name: Nom du groupe
         item: Item
   menu:
-    authors: Nos Formateurs
+    authors: Nos formateurs
     categories: Catégories
     admin:
       organizations: Organisations
@@ -3481,7 +3515,7 @@ fr:
     logout: Se déconnecter
     login: Se connecter
     sign_up_business: Inscrivez votre équipe
-    sign_up: Inscrivez vous
+    sign_up: Inscrivez-vous
     mission: notre mission
     contact: contact
     home: accueil
@@ -3664,6 +3698,10 @@ fr:
   callback_form_submission:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
+    footer:
+      account: Compte
+      ressources: Ressources
+      links: Liens
     learners:
       learner:
         organization_owner: Responsable d'organisation
@@ -4073,7 +4111,8 @@ fr:
         checkout: Payer
         by_author: Par
         remove: Enlever
-        empty_cart: Votre panier est vide. Continuez vos achats et trouvez un cours !
+        empty_cart: Votre panier est vide.
+        continue_shopping: Continuez vos achats pour trouver une formation
         continue_sales: Continuer vos achats
         alert:
           added_successfully: '%{item_name} a bien été ajouté au panier'
@@ -4143,10 +4182,14 @@ fr:
           login: Se connecter
     sessions:
       unlimited_seats: Places illimitées
+      no_seats_available: aucune place disponible
+      available_seats:
+        one: "1 place disponible"
+        other: "%{count} places disponibles"
       starting_from: À partir du
       from: Du
       to: au
-    terms_and_conditions: Conditions Générales
+    terms_and_conditions: Conditions générales
     training_request_modal:
       title: Faire une demande de formation
       subtitle: Nous vous recontacterons au plus vite

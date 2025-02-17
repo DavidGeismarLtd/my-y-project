@@ -28,35 +28,35 @@ pt:
             text_color_on_gradient: "Cor do texto no gradiente"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "Cabeçalho"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Logotipo móvel"
+              gradient_start: "Cor inicial"
+              gradient_end: "Cor final"
           shop_all_products:
-            name: "All products"
+            name: "Todos os produtos"
             settings:
               title: "Título"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Legendas"
+              display_filters: "Exibir filtro?"
+              gradient_start: "Cor inicial"
+              gradient_end: "Cor final"
             blocks:
-              label: "Products"
+              label: "Produtos"
               list_item:
                 settings:
                   product: "Produto"
           content_text_left:
-            name: "Simple text"
+            name: "Texto simples"
             settings:
               title: "Título"
-              body: "Body"
+              body: "Corpo"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Cor final"
           select_account:
-            name: "Select account"
+            name: "Selecionar conta"
             settings:
-              title: "Main title"
+              title: "Título principal"
               individual_account_title: "Título"
               individual_account_body: "Texto"
               team_account_title: "Título"
@@ -64,15 +64,15 @@ pt:
               existing_account_title: "Título"
               existing_account_body: "Texto"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Cor final"
           contact_simple:
             name: "Fale conosco"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Título à esquerda"
+              body: "Texto à esquerda"
+              form_title: "Título do formulário"
+              gradient_start: "Cor inicial"
+              gradient_end: "Cor final"
           footer_01:
             name: "Rodapé"
             settings:

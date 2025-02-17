@@ -287,25 +287,27 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+      unauthenticated: You need to sign in or sign up before continuing.
+      unconfirmed: You have to confirm your email address before continuing.
+      locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+      invalid: Invalid %{authentication_keys} or password.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Your session expired. Please sign in again to continue.
+      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
         not_found_in_database: Geçersiz %{authentication_keys} veya şifre.
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekir.
+        unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekir.
+        locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için sizi giriş yapamadık.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Geçersiz kimlik doğrulama jetonu.
+        timeout: Oturunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi giriş yapamadık.
     sessions:
+      signed_out: Signed out successfully.
+      signed_in: Signed in successfully.
       user:
         signed_out: Başarıyla çıkış yapıldı.
         signed_in: Başarıyla giriş yapıldı.
@@ -329,6 +331,12 @@ tr:
         administrator:
           subject: "Yönetici olarak %{account_name} adresine katılmaya davet edildiniz"
   common:
+    account_owner:
+      first_name: Adı
+      last_name: Soyadı
+      email: E-posta
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: Meta açıklaması
       og_description: OG açıklaması
@@ -562,10 +570,6 @@ tr:
       background_gradient_end: Bitiş gradyan rengi (anasayfa, eğitim sayfasındaki hedefler)
       font_css_rule: Css kuralı (font-family)
       font_href: Yazı tipi bağlantısı
-    account_owner:
-      first_name: Adı
-      last_name: Soyadı
-      email: E-posta
     global_config:
       global_config: Genel yapılandırma
       rise_up_base_url: Rise Up Temel URL'si
@@ -694,6 +698,10 @@ tr:
       catalogs_products: Ürünler
       allow_user_signup: Kullanıcının kaydolmasına izin ver
       allow_user_signin: Kullanıcının kaydolmasına izin verin
+      access_type: Erişim türü
+      access_types:
+        public: Genel
+        private: Özel
     catalogs_product:
       catalog: Katalog
       product: Ürün
@@ -866,6 +874,8 @@ tr:
       user: Müşteri
       registrations: Kayıtlar
       total_amount_with_tax: Toplam Fiyat
+      unit_price: Unit Price
+      price: Ücret
       total_amount_without_tax: Vergiler Hariç Toplam
       total_amount_tax: Vergi Tutarı
       total_amount_discount: Toplam İndirim
@@ -1056,6 +1066,12 @@ tr:
       item: Öğe (Ürün/Kuruluş...)
   helpers:
     label:
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta açıklaması
         og_description: OG açıklaması
@@ -1289,10 +1305,6 @@ tr:
         background_gradient_end: Ana Sayfa bitiş gradyan rengi (ana sayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
-      account_owner:
-        first_name: Adı
-        last_name: Soyadı
-        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up Temel URL'si
@@ -1421,6 +1433,10 @@ tr:
         catalogs_products: Ürünler
         allow_user_signup: Kullanıcının kaydolmasına izin verin
         allow_user_signin: Kullanıcının kaydolmasına izin verin
+        access_type: Erişim türü
+        access_types:
+          public: Genel
+          private: Özel
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -1593,6 +1609,8 @@ tr:
         user: Müşteri
         registrations: Kayıtlar
         total_amount_with_tax: Toplam Fiyat
+        unit_price: Unit Price
+        price: Ücret
         total_amount_without_tax: Vergiler Hariç Toplam
         total_amount_tax: Vergi Tutarı
         total_amount_discount: Toplam İndirim
@@ -1783,6 +1801,12 @@ tr:
         item: Öğe (Ürün/Organizasyon...)
   activemodel:
     attributes:
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta açıklaması
         og_description: OG açıklaması
@@ -2016,10 +2040,6 @@ tr:
         background_gradient_end: Sonlandırma gradyan rengi (ana sayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazım hatası bağlantısı
-      account_owner:
-        first_name: Adı
-        last_name: Soyadı
-        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
@@ -2148,6 +2168,10 @@ tr:
         catalogs_products: Ürünler
         allow_user_signup: Kullanıcının kaydolmasına izin verin
         allow_user_signin: Kullanıcının kaydolmasına izin verin
+        access_type: Erişim türü
+        access_types:
+          public: Genel
+          private: Özel
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -2320,6 +2344,8 @@ tr:
         user: Müşteri
         registrations: Kayıtlar
         total_amount_with_tax: Toplam Fiyat
+        unit_price: Unit Price
+        price: Ücret
         total_amount_without_tax: Vergiler Hariç Toplam
         total_amount_tax: Vergi Tutarı
         total_amount_discount: Toplam İndirim
@@ -2726,6 +2752,12 @@ tr:
         one: Teklif
         other: Teklifler
     attributes:
+      account_owner:
+        first_name: Adı
+        last_name: Soyadı
+        email: E-posta
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta açıklaması
         og_description: OG açıklaması
@@ -2959,10 +2991,6 @@ tr:
         background_gradient_end: Bitiş gradyan rengi (anasayfa, eğitim sayfasındaki hedefler)
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
-      account_owner:
-        first_name: Adı
-        last_name: Soyadı
-        email: E-posta
       global_config:
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
@@ -3091,6 +3119,10 @@ tr:
         catalogs_products: Ürünler
         allow_user_signup: Kullanıcının kaydolmasına izin verin
         allow_user_signin: Kullanıcının kaydolmasına izin verin
+        access_type: Erişim türü
+        access_types:
+          public: Genel
+          private: Özel
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -3263,6 +3295,8 @@ tr:
         user: Müşteri
         registrations: Kayıtlar
         total_amount_with_tax: Toplam Fiyat
+        unit_price: Unit Price
+        price: Ücret
         total_amount_without_tax: Vergiler Hariç Toplam
         total_amount_tax: Vergi tutarı
         total_amount_discount: Toplam İndirim
@@ -3673,6 +3707,10 @@ tr:
   callback_form_submission:
     success: Mesajınız başarıyla gönderildi, en kısa sürede size geri döneceğiz.
   views:
+    footer:
+      account: Hesap
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: Ekip lideri
@@ -4083,6 +4121,7 @@ tr:
         by_author: Tarafından
         remove: Kaldırın
         empty_cart: Sepetiniz boş. Bir eğitim bulmak için alışverişe devam edin!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Alışverişe devam et
         alert:
           added_successfully: '%{item_name} sepete başarıyla eklendi'
@@ -4152,6 +4191,10 @@ tr:
           login: Giriş
     sessions:
       unlimited_seats: sınırsız koltuk
+      no_seats_available: sınıflarda yer yok
+      available_seats:
+        one: "1 seat available"
+        other: "%{count} seats available"
       starting_from: Başlangıç tarihi
       from: Kimden
       to: kime

@@ -287,13 +287,13 @@ de:
         already_authenticated_as_user: Sie sind bereits als Benutzer angemeldet, bitte melden Sie sich zuerst ab
         already_authenticated: Du bist bereits authentifiziert
         not_found_in_database: Dieses Konto stimmt nicht mit unseren Aufzeichnungen überein
-        unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
-        unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren können.
-        locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto gesperrt ist.
-        invalid: Ungültiges %{authentication_keys} oder Passwort.
-        invalid_token: Falsches Authentifizierungstoken.
-        timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
-        inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
+      unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
+      unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren können.
+      locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto gesperrt ist.
+      invalid: Ungültiges %{authentication_keys} oder Passwort.
+      invalid_token: Falsches Authentifizierungstoken.
+      timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
+      inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
       user:
         already_authenticated_as_user: Sie sind bereits als Benutzer angemeldet, bitte melden Sie sich zuerst ab
         already_authenticated: Sie sind bereits angemeldet.
@@ -306,6 +306,8 @@ de:
         timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
         inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
     sessions:
+      signed_out: Erfolgreich Abgemeldet.
+      signed_in: Erfolgreich angemeldet.
       user:
         signed_out: Erfolgreich abgemeldet.
         signed_in: Erfolgreich angemeldet.
@@ -329,6 +331,12 @@ de:
         administrator:
           subject: "Du wurdest eingeladen, %{account_name} als Administrator beizutreten"
   common:
+    account_owner:
+      first_name: Vorname
+      last_name: Nachname
+      email: email
+    navigation:
+      back_to_ressource: Zurück zu %{resource}
     page:
       meta_description: Meta-Beschreibung
       og_description: OG-Beschreibung
@@ -562,10 +570,6 @@ de:
       background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
       font_css_rule: CSS-Regel (Schriftfamilie)
       font_href: Tippfehler-Link
-    account_owner:
-      first_name: Vorname
-      last_name: Nachname
-      email: email
     global_config:
       global_config: Globale Konfiguration
       rise_up_base_url: Rise Up Basis-URL
@@ -694,6 +698,10 @@ de:
       catalogs_products: Produkte
       allow_user_signup: Benutzer erlauben, sich anzumelden
       allow_user_signin: Benutzer erlauben, sich anzumelden
+      access_type: Zugriffsart
+      access_types:
+        public: Öffentlichkeit
+        private: Privat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -866,6 +874,8 @@ de:
       user: Kunde
       registrations: Anmeldungen
       total_amount_with_tax: Gesamtpreis
+      unit_price: Einzelpreis
+      price: Preis
       total_amount_without_tax: Gesamt ohne Steuern
       total_amount_tax: Steuerbetrag
       total_amount_discount: Totaler Rabatt
@@ -1056,6 +1066,12 @@ de:
       item: Item (Product/Organization...)
   helpers:
     label:
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
+      navigation:
+        back_to_ressource: Zurück zu %{resource}
       page:
         meta_description: Meta-Beschreibung
         og_description: OG-Beschreibung
@@ -1289,10 +1305,6 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
-      account_owner:
-        first_name: Vorname
-        last_name: Nachname
-        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -1421,6 +1433,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzer erlauben, sich anzumelden
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1593,6 +1609,8 @@ de:
         user: Kunde
         registrations: Anmeldungen
         total_amount_with_tax: Gesamtpreis
+        unit_price: Einzelpreis
+        price: Preis
         total_amount_without_tax: Gesamt ohne Steuern
         total_amount_tax: Steuerbetrag
         total_amount_discount: Totaler Rabatt
@@ -1783,6 +1801,12 @@ de:
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
   activemodel:
     attributes:
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
+      navigation:
+        back_to_ressource: Zurück zu %{resource}
       page:
         meta_description: Meta-Beschreibung
         og_description: OG-Beschreibung
@@ -2016,10 +2040,6 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
-      account_owner:
-        first_name: Vorname
-        last_name: Nachname
-        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -2148,6 +2168,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzer erlauben, sich anzumelden
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2320,6 +2344,8 @@ de:
         user: Kunde
         registrations: Anmeldungen
         total_amount_with_tax: Gesamtpreis
+        unit_price: Unit Price
+        price: Preis
         total_amount_without_tax: Gesamt ohne Steuern
         total_amount_tax: Steuerbetrag
         total_amount_discount: Totaler Rabatt
@@ -2726,6 +2752,12 @@ de:
         one: Angebot
         other: Angebote
     attributes:
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
+      navigation:
+        back_to_ressource: Zurück zu %{resource}
       page:
         meta_description: Meta-Beschreibung
         og_description: OG-Beschreibung
@@ -2959,10 +2991,6 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
-      account_owner:
-        first_name: Vorname
-        last_name: Nachname
-        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -3091,6 +3119,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzeranmeldung erlauben
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3263,6 +3295,8 @@ de:
         user: Klient
         registrations: Anmeldungen
         total_amount_with_tax: Gesamtpreis
+        unit_price: Einzelpreis
+        price: Preis
         total_amount_without_tax: Gesamt ohne Steuern
         total_amount_tax: Steuerbetrag
         total_amount_discount: Totaler Rabatt
@@ -3673,6 +3707,10 @@ de:
   callback_form_submission:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
+    footer:
+      account: Konto
+      ressources: Ressourcen
+      links: Links
     learners:
       learner:
         organization_owner: Teamleiter
@@ -4083,6 +4121,7 @@ de:
         by_author: von
         remove: Entfernen
         empty_cart: Ihr Warenkorb ist leer. Kaufen Sie weiter, um ein Training zu finden!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Weiter einkaufen
         alert:
           added_successfully: '%{item_name} erfolgreich zum Warenkorb hinzugefügt'
@@ -4152,6 +4191,10 @@ de:
           login: Einloggen
     sessions:
       unlimited_seats: unbegrenzt Plätze
+      no_seats_available: keine Plätze in den Klassen verfügbar
+      available_seats:
+        one: "1 seat available"
+        other: "%{count} seats available"
       starting_from: Starten der
       from: Von
       to: bis

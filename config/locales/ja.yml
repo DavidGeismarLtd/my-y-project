@@ -287,25 +287,27 @@ ja:
         already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
         already_authenticated: すでに管理者としてログインしています。ログアウトしてください
         not_found_in_database: このアカウントは、当社の記録と一致しません
-        unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
-        unconfirmed: 続行する前に、メールアドレスを確認する必要があります。
-        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているためサインインできませんでした。
-        invalid: 無効な%{authentication_keys}またはパスワード。
-        invalid_token: 認証トークンが正しくありません。
-        timeout: セッションの有効期限が切れました。続行するには、もう一度サインインしてください。
-        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
+      unauthenticated: You need to sign in or sign up before continuing.
+      unconfirmed: You have to confirm your email address before continuing.
+      locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+      invalid: Invalid %{authentication_keys} or password.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Your session expired. Please sign in again to continue.
+      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
         already_authenticated_as_user: すでにユーザーとしてログインしています。先にログアウトしてください
         already_authenticated: すでにサインインしています。
         not_found_in_database: 無効な%{authentication_keys}またはパスワード。
         unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unconfirmed: 続行するには、メールアドレスを確認する必要があります。
+        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
+        invalid: 無効な%{authentication_keys}またはパスワード。
+        invalid_token: 認証トークンが正しくありません。
+        timeout: セッションが期限切れになりました。続行するには、もう一度サインインしてください。
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
     sessions:
+      signed_out: Signed out successfully.
+      signed_in: Signed in successfully.
       user:
         signed_out: 正常にサインアウトしました。
         signed_in: 正常にサインインしました。
@@ -329,6 +331,12 @@ ja:
         administrator:
           subject: "%{account_name}の管理者として招待されました"
   common:
+    account_owner:
+      first_name: 名
+      last_name: 姓
+      email: メール
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: メタ説明
       og_description: OGの説明
@@ -562,10 +570,6 @@ ja:
       background_gradient_end: 終了グラデーションカラー（ホームページ、トレーニングページの目標）
       font_css_rule: Cssルール（font-family）
       font_href: タイポリンク
-    account_owner:
-      first_name: 名
-      last_name: 姓
-      email: メール
     global_config:
       global_config: グローバル構成
       rise_up_base_url: Rise Up ベースURL
@@ -694,6 +698,10 @@ ja:
       catalogs_products: 製品
       allow_user_signup: ユーザー登録を許可する
       allow_user_signin: ユーザーがサインアップできるようにする
+      access_type: アクセスタイプ
+      access_types:
+        public: パブリック
+        private: プライベート
     catalogs_product:
       catalog: カタログ
       product: 製品
@@ -866,6 +874,8 @@ ja:
       user: クライアント
       registrations: 登録
       total_amount_with_tax: 合計金額
+      unit_price: Unit Price
+      price: 価格
       total_amount_without_tax: 税引前合計
       total_amount_tax: 税額
       total_amount_discount: 合計割引額
@@ -1056,6 +1066,12 @@ ja:
       item: アイテム (製品/組織...)
   helpers:
     label:
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: メタディスクリプション
         og_description: OG説明
@@ -1289,10 +1305,6 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -1421,6 +1433,10 @@ ja:
         catalogs_products: 製品
         allow_user_signup: ユーザー登録を許可する
         allow_user_signin: ユーザーがサインアップできるようにする
+        access_type: アクセスタイプ
+        access_types:
+          public: パブリック
+          private: プライベート
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -1593,6 +1609,8 @@ ja:
         user: クライアント
         registrations: 登録
         total_amount_with_tax: 合計金額
+        unit_price: Unit Price
+        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -1783,6 +1801,12 @@ ja:
         item: アイテム (製品/組織...)
   activemodel:
     attributes:
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: メタディスクリプション
         og_description: OG説明
@@ -2016,10 +2040,6 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -2148,6 +2168,10 @@ ja:
         catalogs_products: 製品
         allow_user_signup: ユーザーがサインアップできるようにする
         allow_user_signin: ユーザーがサインアップできるようにする
+        access_type: アクセスタイプ
+        access_types:
+          public: パブリック
+          private: プライベート
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -2320,6 +2344,8 @@ ja:
         user: クライアント
         registrations: 登録
         total_amount_with_tax: 合計金額
+        unit_price: Unit Price
+        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -2670,6 +2696,12 @@ ja:
       quote:
         other: 見積もり
     attributes:
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: メタ説明
         og_description: OG説明
@@ -2903,10 +2935,6 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: メール
       global_config:
         global_config: グローバル設定
         rise_up_base_url: Rise Up ベースURL
@@ -3035,6 +3063,10 @@ ja:
         catalogs_products: 製品
         allow_user_signup: ユーザーがサインアップできるようにする
         allow_user_signin: ユーザーがサインアップできるようにする
+        access_type: アクセスタイプ
+        access_types:
+          public: パブリック
+          private: プライベート
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -3207,6 +3239,8 @@ ja:
         user: Client
         registrations: 登録
         total_amount_with_tax: 税込み合計金額
+        unit_price: Unit Price
+        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -3617,6 +3651,10 @@ ja:
   callback_form_submission:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
+    footer:
+      account: アカウント
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: チームリーダー
@@ -4026,7 +4064,8 @@ ja:
         checkout: Checkout
         by_author: By
         remove: 削除する
-        empty_cart: Your cart is empty. Keep shopping to find a course!
+        empty_cart: Your cart is empty.
+        continue_shopping: Keep shopping to find a course
         continue_sales: Keep shopping
         alert:
           added_successfully: '%{item_name} successfully added to cart'
@@ -4096,6 +4135,9 @@ ja:
           login: ログイン
     sessions:
       unlimited_seats: unlimited seats
+      no_seats_available: クラスに空席はありません
+      available_seats:
+        other: "%{count} seats available"
       starting_from: Starting from
       from: から
       to: まで

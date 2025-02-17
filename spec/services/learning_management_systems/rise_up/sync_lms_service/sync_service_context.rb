@@ -143,14 +143,15 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
   def setup_lms_calls_mocks
     allow_any_instance_of(RiseUp::Client).to receive(:authenticate).and_return(true)
     {
-      retrieve_categories: rise_up_training_categories,
-      retrieve_skills: rise_up_skills,
-      retrieve_trainings: rise_up_trainings,
-      retrieve_training_paths: rise_up_training_paths,
-      retrieve_groups: rise_up_groups,
-      retrieve_modules: rise_up_modules,
-      retrieve_session_groups: rise_up_sessions_groups,
-      retrieve_sessions: rise_up_sessions
+      retrieve_all_pages_training_categories: rise_up_training_categories,
+      retrieve_all_pages_skills: rise_up_skills,
+      retrieve_all_pages_trainings: rise_up_trainings,
+      retrieve_all_pages_training_paths: rise_up_training_paths,
+      retrieve_all_pages_groups: rise_up_groups,
+      retrieve_all_pages_modules: rise_up_modules,
+      retrieve_all_pages_session_groups: rise_up_sessions_groups,
+      retrieve_all_pages_sessions: rise_up_sessions,
+
     }.each do |fetch_lms_method, lms_resources|
       allow_any_instance_of(RiseUp::Client)
         .to receive(fetch_lms_method)

@@ -287,13 +287,13 @@ pl:
         already_authenticated_as_user: Jesteś już zalogowany jako użytkownik, najpierw wyloguj się
         already_authenticated: Jesteś już uwierzytelniony
         not_found_in_database: To konto nie pasuje do naszych rejestrów
-        unauthenticated: Aby kontynuować, musisz się zalogować lub zarejestrować.
-        unconfirmed: Aby kontynuować, musisz potwierdzić swój adres e-mail.
-        locked: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto jest zablokowane.
-        invalid: Nieprawidłowy %{authentication_keys} lub hasło.
-        invalid_token: Nieprawidłowy token uwierzytelniania.
-        timeout: Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować.
-        inactive: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto nie zostało jeszcze aktywowane.
+      unauthenticated: Aby kontynuować, musisz się zalogować lub zarejestrować.
+      unconfirmed: Aby kontynuować, musisz potwierdzić swój adres e-mail.
+      locked: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto jest zablokowane.
+      invalid: Nieprawidłowy %{authentication_keys} lub hasło.
+      invalid_token: Nieprawidłowy token uwierzytelniania.
+      timeout: Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować.
+      inactive: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto nie zostało jeszcze aktywowane.
       user:
         already_authenticated_as_user: Jesteś już zalogowany jako użytkownik, najpierw się wyloguj
         already_authenticated: Jesteś już zalogowany.
@@ -306,6 +306,8 @@ pl:
         timeout: Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować.
         inactive: Zarejestrowałeś się pomyślnie. Jednak nie mogliśmy Cię zalogować, ponieważ Twoje konto nie zostało jeszcze aktywowane.
     sessions:
+      signed_out: Wylogowano się pomyślnie.
+      signed_in: Zalogowano się pomyślnie.
       user:
         signed_out: Pomyślnie wylogowano.
         signed_in: Pomyślnie zalogowano.
@@ -329,6 +331,12 @@ pl:
         administrator:
           subject: "Zostałeś(-aś) zaproszony(-a) do dołączenia do %{account_name} jako administrator"
   common:
+    account_owner:
+      first_name: Imię
+      last_name: Nazwisko
+      email: Adres e-mail
+    navigation:
+      back_to_ressource: Powrót do %{resource}
     page:
       meta_description: Meta opis
       og_description: OG opis
@@ -562,10 +570,6 @@ pl:
       background_gradient_end: Kolor gradientu końcowego (strona główna, cele na stronie treningu)
       font_css_rule: Zasada CSS (rodzina czcionek)
       font_href: Link do literówki
-    account_owner:
-      first_name: Imię
-      last_name: Nazwisko
-      email: Adres e-mail
     global_config:
       global_config: Konfiguracja globalna
       rise_up_base_url: Rise Up baza url
@@ -694,6 +698,10 @@ pl:
       catalogs_products: Produkty
       allow_user_signup: Zezwalaj użytkownikom na rejestrację
       allow_user_signin: Zezwól na logowanie użytkowników
+      access_type: Typ dostępu
+      access_types:
+        public: Publiczny
+        private: Prywatny
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -866,6 +874,8 @@ pl:
       user: Klient
       registrations: Rejestracje
       total_amount_with_tax: Całkowita cena
+      unit_price: Unit Price
+      price: Cena £
       total_amount_without_tax: Razem bez podatków
       total_amount_tax: Wysokość podatku
       total_amount_discount: Całkowity rabat
@@ -1056,6 +1066,12 @@ pl:
       item: Nazwa programu lub sesji
   helpers:
     label:
+      account_owner:
+        first_name: Imię
+        last_name: Nazwisko
+        email: Adres e-mail
+      navigation:
+        back_to_ressource: Powrót do %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -1289,10 +1305,6 @@ pl:
         background_gradient_end: Kolor gradientu końcowego (strona główna, cele na stronie treningu)
         font_css_rule: Reguła CSS (rodzina czcionek)
         font_href: Link do literówki
-      account_owner:
-        first_name: Imię
-        last_name: Nazwisko
-        email: Adres e-mail
       global_config:
         global_config: Konfiguracja globalna
         rise_up_base_url: Rise Up baza url
@@ -1421,6 +1433,10 @@ pl:
         catalogs_products: Produkty
         allow_user_signup: Zezwalaj użytkownikom na rejestrację
         allow_user_signin: Zezwól na logowanie użytkowników
+        access_type: Typ dostępu
+        access_types:
+          public: Publiczny
+          private: Prywatny
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1593,6 +1609,8 @@ pl:
         user: Klient
         registrations: Rejestracje
         total_amount_with_tax: Całkowita cena
+        unit_price: Unit Price
+        price: Cena £
         total_amount_without_tax: Razem bez podatków
         total_amount_tax: Wysokość podatku
         total_amount_discount: Całkowity rabat
@@ -1783,6 +1801,12 @@ pl:
         item: Nazwa programu lub sesji
   activemodel:
     attributes:
+      account_owner:
+        first_name: Imię
+        last_name: Nazwisko
+        email: Adres e-mail
+      navigation:
+        back_to_ressource: Powrót do %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -2016,10 +2040,6 @@ pl:
         background_gradient_end: Kolor gradientu końcowego (strona główna, cele na stronie treningu)
         font_css_rule: Reguła CSS (rodzina czcionek)
         font_href: Link do literówki
-      account_owner:
-        first_name: Imię
-        last_name: Nazwisko
-        email: Adres e-mail
       global_config:
         global_config: Konfiguracja globalna
         rise_up_base_url: Rise Up baza url
@@ -2148,6 +2168,10 @@ pl:
         catalogs_products: Produkty
         allow_user_signup: Zezwalaj użytkownikom na rejestrację
         allow_user_signin: Zezwól na logowanie użytkowników
+        access_type: Typ dostępu
+        access_types:
+          public: Publiczny
+          private: Prywatny
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -2320,6 +2344,8 @@ pl:
         user: Klient
         registrations: Rejestracje
         total_amount_with_tax: Całkowita cena
+        unit_price: Unit Price
+        price: Cena £
         total_amount_without_tax: Razem bez podatków
         total_amount_tax: Wysokość podatku
         total_amount_discount: Całkowity rabat
@@ -2838,6 +2864,12 @@ pl:
         many: Wyceny
         other: Wyceny
     attributes:
+      account_owner:
+        first_name: Imię
+        last_name: Nazwisko
+        email: Adres e-mail
+      navigation:
+        back_to_ressource: Powrót do %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -3071,10 +3103,6 @@ pl:
         background_gradient_end: Kolor gradientu końcowego (strona główna, cele na stronie treningu)
         font_css_rule: Reguła CSS (rodzina czcionek)
         font_href: Link do literówki
-      account_owner:
-        first_name: Imię
-        last_name: Nazwisko
-        email: Adres e-mail
       global_config:
         global_config: Konfiguracja globalna
         rise_up_base_url: Rise Up baza url
@@ -3203,6 +3231,10 @@ pl:
         catalogs_products: Produkty
         allow_user_signup: Zezwalaj użytkownikom na rejestrację
         allow_user_signin: Zezwól na logowanie użytkowników
+        access_type: Typ dostępu
+        access_types:
+          public: Publiczny
+          private: Prywatny
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3375,6 +3407,8 @@ pl:
         user: Klient
         registrations: Rejestracje
         total_amount_with_tax: Całkowita cena
+        unit_price: Unit Price
+        price: Cena £
         total_amount_without_tax: Razem bez podatków
         total_amount_tax: Wysokość podatku
         total_amount_discount: Całkowity rabat
@@ -3785,6 +3819,10 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    footer:
+      account: Konto
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: Lider zespołu
@@ -4195,6 +4233,7 @@ pl:
         by_author: '- '
         remove: Usuń
         empty_cart: Twój koszyk jest pusty. Kontynuuj zakupy, aby znaleźć kurs!
+        continue_shopping: Keep shopping to find a course
         continue_sales: Kontynuuj zakupy
         alert:
           added_successfully: '%{item_name} pomyślnie dodano do koszyka'
@@ -4264,6 +4303,12 @@ pl:
           login: Zaloguj się
     sessions:
       unlimited_seats: nieograniczona liczba miejsc
+      no_seats_available: brak wolnych miejsc w klasach
+      available_seats:
+        one: "1 seat available"
+        few: "%{count} seats available"
+        many: "%{count} seats available"
+        other: "%{count} seats available"
       starting_from: Z
       from: Od
       to: do

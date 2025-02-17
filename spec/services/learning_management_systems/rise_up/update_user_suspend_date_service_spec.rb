@@ -7,7 +7,8 @@ RSpec.describe LearningManagementSystems::RiseUp::UpdateUserSuspendDateService, 
     instance_double(
       'User',
       account:,
-      lms_suspension_date: existing_suspension_date
+      lms_suspension_date: existing_suspension_date,
+      lms_id: '123'
     )
   end
 
@@ -17,7 +18,7 @@ RSpec.describe LearningManagementSystems::RiseUp::UpdateUserSuspendDateService, 
   # This represents the new date returned by the LMS after updating.
   # For simplicity, we can mock it as the same as the `new_suspension_date`,
   # or you can use any other value you want to test.
-  let(:rise_up_user) { instance_double('RiseUp::User', suspend_date: updated_lms_date) }
+  let(:rise_up_user) { instance_double('RiseUp::User', suspenddate: updated_lms_date) }
   let(:updated_lms_date) { (Time.current + product_access_period_in_days.days).strftime('%Y-%m-%d %H:%M:%S') }
 
   before do
@@ -41,6 +42,7 @@ RSpec.describe LearningManagementSystems::RiseUp::UpdateUserSuspendDateService, 
       it 'calls the LMS client to update the user' do
         service_call
         expect(lms_client).to have_received(:update_user).with(
+          "123",
           hash_including(:suspenddate)
         )
       end
@@ -73,6 +75,7 @@ RSpec.describe LearningManagementSystems::RiseUp::UpdateUserSuspendDateService, 
       it 'calls the LMS client to update the user' do
         service_call
         expect(lms_client).to have_received(:update_user).with(
+          "123",
           hash_including(:suspenddate)
         )
       end

@@ -17,7 +17,7 @@ ru:
         title: "Свяжитесь с нами"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "Свяжитесь с нами"
             body: "Lorem ipsum..."
             form_title: "Отправить сообщение"
       select_account:
@@ -35,7 +35,7 @@ ru:
         title: "Условия использования"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "Условия и положения"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Политика конфиденциальности"

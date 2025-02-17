@@ -287,13 +287,13 @@ nl:
         already_authenticated_as_user: U bent al ingelogd als gebruiker, log eerst uit alstublieft
         already_authenticated: U bent al geauthentiseerd
         not_found_in_database: Dit account komt niet overeen met onze gegevens
-        unauthenticated: Je moet je aanmelden of registreren voordat je doorgaat.
-        unconfirmed: Je moet je e-mailadres bevestigen voordat je doorgaat.
-        locked: Je bent succesvol geregistreerd. We konden je echter niet inloggen omdat je account is vergrendeld.
-        invalid: Ongeldige %{authentication_keys} of wachtwoord.
-        invalid_token: Onjuist authenticatietoken.
-        timeout: Je sessie is verlopen. Log opnieuw in om door te gaan.
-        inactive: Je bent succesvol geregistreerd. We konden je echter niet inloggen omdat je account nog niet is geactiveerd.
+      unauthenticated: Je moet inloggen of aanmelden voordat je verder gaat.
+      unconfirmed: Je moet je e-mailadres bevestigen voordat je verder gaat.
+      locked: U bent succesvol geregistreerd. We konden u echter niet inloggen omdat uw account vergrendeld is.
+      invalid: Ongeldige %{authentication_keys} of wachtwoord.
+      invalid_token: Ongeldig authenticatietoken.
+      timeout: Je sessie is verlopen. Log opnieuw in om door te gaan.
+      inactive: U heeft zich succesvol aangemeld. We konden u echter niet aanmelden omdat uw account nog niet is geactiveerd.
       user:
         already_authenticated_as_user: Je bent al ingelogd als gebruiker, log eerst uit
         already_authenticated: U bent al ingelogd.
@@ -306,6 +306,8 @@ nl:
         timeout: Je sessie is verlopen. Meld je opnieuw aan om door te gaan.
         inactive: Je hebt je succesvol geregistreerd. We konden je echter niet aanmelden omdat je account nog niet geactiveerd is.
     sessions:
+      signed_out: Succesvol afgemeld.
+      signed_in: Succesvol ingelogd.
       user:
         signed_out: Succesvol uitgelogd.
         signed_in: Succesvol ingelogd.
@@ -329,6 +331,12 @@ nl:
         administrator:
           subject: "U bent uitgenodigd om u aan te sluiten bij %{account_name} als beheerder"
   common:
+    account_owner:
+      first_name: Voornaam
+      last_name: Achternaam
+      email: E-mail
+    navigation:
+      back_to_ressource: Terug naar %{resource}
     page:
       meta_description: Meta-omschrijving
       og_description: OG-omschrijving
@@ -562,10 +570,6 @@ nl:
       background_gradient_end: Eindkleur van verloop (homepage, doelen op trainingspagina)
       font_css_rule: Css-regel (font-family)
       font_href: Typo link
-    account_owner:
-      first_name: Voornaam
-      last_name: Achternaam
-      email: E-mail
     global_config:
       global_config: Globale configuratie
       rise_up_base_url: Rise Up basis-URL
@@ -694,6 +698,10 @@ nl:
       catalogs_products: Producten
       allow_user_signup: Gebruiker registratie toestaan
       allow_user_signin: Gebruiker registratie toestaan
+      access_type: Toegangstype
+      access_types:
+        public: Openbaar
+        private: Privé
     catalogs_product:
       catalog: Catalogus
       product: Product
@@ -866,6 +874,8 @@ nl:
       user: Klant
       registrations: Registraties
       total_amount_with_tax: Totaalprijs
+      unit_price: Stukprijs
+      price: Prijs
       total_amount_without_tax: Totaal exclusief belasting
       total_amount_tax: Belastingbedrag
       total_amount_discount: Totale korting
@@ -1056,6 +1066,12 @@ nl:
       item: Item (Product/Organisatie...)
   helpers:
     label:
+      account_owner:
+        first_name: Voornaam
+        last_name: Achternaam
+        email: E-mail
+      navigation:
+        back_to_ressource: Terug naar %{resource}
       page:
         meta_description: Metabeschrijving
         og_description: OG-beschrijving
@@ -1289,10 +1305,6 @@ nl:
         background_gradient_end: Eindverloopkleur (homepage, doelen op trainingspagina)
         font_css_rule: Css-regel (lettertypefamilie)
         font_href: Typolink
-      account_owner:
-        first_name: Voornaam
-        last_name: Achternaam
-        email: E-mail
       global_config:
         global_config: Globale configuratie
         rise_up_base_url: Rise Up basis-URL
@@ -1421,6 +1433,10 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Gebruiker registratie toestaan
         allow_user_signin: Gebruiker registratie toestaan
+        access_type: Toegangstype
+        access_types:
+          public: Openbaar
+          private: Privé
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -1593,6 +1609,8 @@ nl:
         user: Klant
         registrations: Registraties
         total_amount_with_tax: Totaalprijs
+        unit_price: Stukprijs
+        price: Prijs
         total_amount_without_tax: Totaal zonder belastingen
         total_amount_tax: BTW-bedrag
         total_amount_discount: Totale korting
@@ -1783,6 +1801,12 @@ nl:
         item: Item (Product/Organisatie...)
   activemodel:
     attributes:
+      account_owner:
+        first_name: Voornaam
+        last_name: Achternaam
+        email: E-mail
+      navigation:
+        back_to_ressource: Terug naar %{resource}
       page:
         meta_description: Metabeschrijving
         og_description: OG-beschrijving
@@ -2016,10 +2040,6 @@ nl:
         background_gradient_end: Eind gradiënt kleur (homepage, doelen op opleidingspagina)
         font_css_rule: Css-regel (lettertypefamilie)
         font_href: Typo link
-      account_owner:
-        first_name: Voornaam
-        last_name: Achternaam
-        email: E-mail
       global_config:
         global_config: Globale configuratie
         rise_up_base_url: Rise Up basis-URL
@@ -2148,6 +2168,10 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Gebruiker registratie toestaan
         allow_user_signin: Gebruiker registratie toestaan
+        access_type: Toegangstype
+        access_types:
+          public: Openbaar
+          private: Privé
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -2320,6 +2344,8 @@ nl:
         user: Klant
         registrations: Registraties
         total_amount_with_tax: Totaalprijs
+        unit_price: Stukprijs
+        price: Prijs
         total_amount_without_tax: Totaal exclusief belasting
         total_amount_tax: Belastingbedrag
         total_amount_discount: Totale korting
@@ -2726,6 +2752,12 @@ nl:
         one: Quote
         other: Quotes
     attributes:
+      account_owner:
+        first_name: Voornaam
+        last_name: Achternaam
+        email: E-mail
+      navigation:
+        back_to_ressource: Terug naar %{resource}
       page:
         meta_description: Metabeschrijving
         og_description: OG-beschrijving
@@ -2959,10 +2991,6 @@ nl:
         background_gradient_end: Eindverloopkleur (homepage, doelen op trainingspagina)
         font_css_rule: Css rule (font-family)
         font_href: Typolink
-      account_owner:
-        first_name: Voornaam
-        last_name: Achternaam
-        email: E-mail
       global_config:
         global_config: Globale configuratie
         rise_up_base_url: Rise Up basis-URL
@@ -3091,6 +3119,10 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Gebruiker registratie toestaan
         allow_user_signin: Gebruiker registratie toestaan
+        access_type: Toegangstype
+        access_types:
+          public: Openbaar
+          private: Privé
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -3263,6 +3295,8 @@ nl:
         user: Klant
         registrations: Registraties
         total_amount_with_tax: Totaalprijs
+        unit_price: Eenheidsprijs
+        price: Prijs
         total_amount_without_tax: Totaal exclusief belasting
         total_amount_tax: Belastingsbedrag
         total_amount_discount: Totale korting
@@ -3673,6 +3707,10 @@ nl:
   callback_form_submission:
     success: Uw bericht is succesvol verzonden, we zullen zo snel mogelijk contact met u opnemen
   views:
+    footer:
+      account: Account
+      ressources: Hulpmiddelen
+      links: Links
     learners:
       learner:
         organization_owner: Teamleider
@@ -4082,7 +4120,8 @@ nl:
         checkout: Afrekenen
         by_author: Door
         remove: Verwijderen
-        empty_cart: Uw winkelwagen is leeg. Blijf winkelen om een training te vinden!
+        empty_cart: Je winkelwagen is leeg.
+        continue_shopping: Blijven winkelen om een cursus te vinden
         continue_sales: Verder winkelen
         alert:
           added_successfully: '%{item_name} is succesvol toegevoegd aan de winkelwagen'
@@ -4152,6 +4191,10 @@ nl:
           login: Inloggen
     sessions:
       unlimited_seats: onbeperkte plaatsen
+      no_seats_available: geen plaatsen meer beschikbaar voor de trainingen
+      available_seats:
+        one: "1 plaats beschikbaar"
+        other: "%{count} plaatsen beschikbaar"
       starting_from: Vanaf
       from: Van
       to: tot

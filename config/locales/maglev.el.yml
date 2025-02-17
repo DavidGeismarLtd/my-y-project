@@ -28,35 +28,35 @@ el:
             text_color_on_gradient: "Χρώμα κειμένου στη διαβάθμιση"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "Κεφαλίδα"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Λογότυπο κινητού"
+              gradient_start: "Χρώμα έναρξης"
+              gradient_end: "Χρώμα λήξης"
           shop_all_products:
-            name: "All products"
+            name: "Όλα τα προϊόντα"
             settings:
               title: "Τίτλος"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Υπότιτλος"
+              display_filters: "Εμφάνιση φίλτρου;"
+              gradient_start: "Χρώμα έναρξης"
+              gradient_end: "Χρώμα λήξης"
             blocks:
-              label: "Products"
+              label: "Προϊόντα"
               list_item:
                 settings:
                   product: "Προϊόν"
           content_text_left:
-            name: "Simple text"
+            name: "Απλό κείμενο"
             settings:
               title: "Τίτλος"
-              body: "Body"
+              body: "Σώμα"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Χρώμα λήξης"
           select_account:
-            name: "Select account"
+            name: "Επιλογή λογαριασμού"
             settings:
-              title: "Main title"
+              title: "Κεντρικός τίτλος"
               individual_account_title: "Τίτλος"
               individual_account_body: "Κείμενο"
               team_account_title: "Τίτλος"
@@ -64,15 +64,15 @@ el:
               existing_account_title: "Τίτλος"
               existing_account_body: "Κείμενο"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Χρώμα λήξης"
           contact_simple:
             name: "Επικοινωνήστε μαζί μας"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Τίτλος αριστερά"
+              body: "Κείμενο αριστερά"
+              form_title: "Τίτλος φόρμας"
+              gradient_start: "Χρώμα έναρξης"
+              gradient_end: "Χρώμα λήξης"
           footer_01:
             name: "Υποσέλιδο"
             settings:

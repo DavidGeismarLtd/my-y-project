@@ -17,8 +17,8 @@ zh-CN:
         title: "联系我们"
         sections:
           contact_simple:
-            title: "Contact Us"
-            body: "Lorem ipsum..."
+            title: "联系我们"
+            body: "Lorem ipsum……"
             form_title: "发送消息"
       select_account:
         title: "选择帐户"
@@ -35,11 +35,11 @@ zh-CN:
         title: "条款与条件"
         sections:
           text_left:
-            title: "Terms and Conditions"
-            body: "Lorem ipsum..."
+            title: "条款与条件"
+            body: "Lorem ipsum……"
       privacy_policy:
         title: "隐私政策"
         sections:
           text_left:
             title: "隐私政策"
-            body: "Lorem ipsum..."
+            body: "Lorem ipsum……"

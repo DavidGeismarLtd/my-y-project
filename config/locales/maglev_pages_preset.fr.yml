@@ -17,7 +17,7 @@ fr:
         title: "Contactez-nous"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "Contactez-nous"
             body: "Lorem ipsum..."
             form_title: "Envoyer un message"
       select_account:
@@ -35,7 +35,7 @@ fr:
         title: "Conditions Générales"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "Conditions Générales"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Politique de confidentialité"
