@@ -19,11 +19,6 @@
             <img data-src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';"  class="h-full w-full object-cover object-center lazy fade-in-img">
           </picture>
         </div>
-        <% if product.languages.present? %>
-          <span class='mr-6 text-xl mt-0 absolute bottom-0 right-0 mb-2 z-10'>
-            <%= render 'shared/available_languages', product: product %>
-          </span>
-        <% end %>
         <% if product.funding_cpf? %>
           <span class="absolute bottom-3 left-3 rounded-lg text-xs p-2 py-[6px] font-semibold bg-white z-1 border border-riseup-inputs-border-default">
             <i class="fa-fw fa-solid fa-graduation-cap mr-1"></i>
@@ -34,13 +29,20 @@
     <% end %>
       <div class='px-4 pt-4 flex flex-col h-full'>
         <!--TITLE-->
-        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
-          <%= product.yunoo_title&.truncate(69) %>
+        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold line-clamp-2">
+          <%= product.yunoo_title %>
         </h2>
 
         <!-- description -->
-        <div class="text-sm mt-2">
-          <%= product.short_description&.truncate(100) %>
+        <% description_line_clamp_class = if product.skills.present? && product.languages.present?
+              'line-clamp-3'
+            elsif product.skills.present? || product.languages.present?
+              'line-clamp-4'
+            else
+              'line-clamp-5'
+            end %>
+        <div class="text-sm mt-2 <%= description_line_clamp_class %>">
+          <%= product.short_description %>
         </div>
       </div>
       <!--Skills-->
@@ -52,6 +54,12 @@
         </div>
         <%= render 'components/duration', product: product if product.duration? %>
       </div>
+      <!-- languages -->
+      <% if product.languages.present? %>
+        <div class='flex gap-4 px-4 pt-2'>
+          <div class="text-sm p-2 pt-[10px] pb-[10px] border border-riseup-inputs-border-default text-nowrap overflow-hidden text-ellipsis rounded-lg" title="<%= product.languages_as_text %>"><i class="fa-fw fa-solid fa-globe mr-1 ml-1"></i> <%= I18n.t('languages.available_in') %> <%= product.languages_as_text %></div>
+        </div>
+      <% end %>
       <!-- author and CTA -->
       <div class="mt-auto flex justify-between items-center px-4 py-4">
         <%= render 'components/author', author: product.author if product.author %>
