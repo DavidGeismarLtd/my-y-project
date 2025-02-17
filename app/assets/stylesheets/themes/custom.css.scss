@@ -299,6 +299,10 @@ input, textarea, .selectize-control .selectize-input, select {
         font-size: 14px;
         font-weight: 400;
         line-height: 14px;
+        &::-webkit-search-decoration,
+        &::-webkit-search-cancel-button,
+        &::-webkit-search-results-button,
+        &::-webkit-search-results-decoration { display: none; }
         &:focus, &.focus {
             box-shadow: var(--box-shadow-focus);
             border-color: var(--focus-border-color-dark);
