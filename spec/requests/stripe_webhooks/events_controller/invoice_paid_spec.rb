@@ -96,7 +96,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
             'discount' => nil,
             'due_date' => nil,
             'livemode' => false,
-            'metadata' => {},
+            metadata: { 'shop_id' => '3', 'user_id' => '6292', account_id: "#{account.id}", 'user_locale' => 'fr' },
             'subtotal' => 2000,
             'attempted' => true,
             'discounts' => [],

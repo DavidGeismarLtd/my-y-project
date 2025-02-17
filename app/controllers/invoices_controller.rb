@@ -31,6 +31,7 @@ class InvoicesController < ApplicationController
       generate_invoice
       redirect_to @invoice
     else
+      @product = Product.find(params[:product_id])
       @billing_detail = current_billable.billing_detail
       render :new
     end

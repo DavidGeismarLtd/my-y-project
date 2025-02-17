@@ -48,7 +48,6 @@ module StripeWebhooks
 
       return render status: 200, json: { info: 'event_not_for_us' } unless account_id
 
-      # binding.pry if current_event.type == SUBSCRIPTION_CREATED_EVENT_TYPE
       handle_event!
       render status: 200, json: {}
     rescue JSON::ParserError
@@ -259,7 +258,7 @@ module StripeWebhooks
         products_learning_items: JSON.parse(payload_object[:metadata][:products]),
         locale: payload_object[:metadata][:user_locale],
         invoice:,
-        subscription: invoice.subscription
+        registration_originator: invoice.subscription
       )
     end
 
@@ -350,25 +349,10 @@ module StripeWebhooks
       case current_event.type
       when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE, INVOICE_PAID_EVENT_TYPE
         payload_object[:metadata][:account_id]
-        # when
-        # return payload_object[:metadata][:account_id] if payload_object[:metadata][:account_id]
-        # if payload_object[:lines][:data].first[:metadata][:account_id]
-        #   return payload_object[:lines][:data].first[:metadata][:account_id]
-        # end
-        # return account_id_from_invoice_payment_transaction if payload_object[:payment_intent]
-        # return account_id_from_subscription if payload_object[:subscription]
       when CUSTOMER_UPDATED_EVENT_TYPE
         billable.account.id
       end
     end
-
-    # def account_id_from_invoice_payment_transaction
-    #   PaymentTransaction.find_by("stripe_payment_intent->>'id' = ?", payload_object[:payment_intent]).account_id
-    # end
-
-    # def account_id_from_subscription
-    #   Subscription.find_by(stripe_id: payload_object[:subscription]).account_id
-    # end
 
     def current_event
       connected_account = !(payload_object[:metadata][:checkout_type] == 'yunoo_subscription')
