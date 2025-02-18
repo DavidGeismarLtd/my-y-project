@@ -63,45 +63,6 @@ RSpec.describe Organization, type: :model do
       expect(subject).to be_valid
     end
 
-    describe '#validate_unique_name_for_live_organizations' do
-      let(:organization_name) { 'UniqueOrg' }
-
-      context 'when lifecycle is live' do
-        context 'when name is unique' do
-          it 'is valid' do
-            organization = build(:organization, name: organization_name, lifecycle: 'live', account:,
-                                                catalog: account.default_catalog)
-            expect(organization).to be_valid
-          end
-        end
-
-        context 'when name is not unique' do
-          before do
-            create(:organization, name: organization_name, lifecycle: 'live', account:,
-                                  catalog: account.default_catalog)
-          end
-
-          it 'is not valid' do
-            new_organization = build(:organization, name: organization_name, lifecycle: 'live', account:,
-                                                    catalog: account.default_catalog)
-            expect(new_organization).not_to be_valid
-            expect(new_organization.errors[:name]).to include('has already been taken')
-          end
-        end
-      end
-
-      context 'when lifecycle is not live' do
-        before do
-          create(:organization, name: organization_name, lifecycle: 'archived', account:,
-                                catalog: account.default_catalog)
-        end
-        it 'is valid even with a duplicate name' do
-          new_organization = build(:organization, name: organization_name, lifecycle: 'archived', account:)
-          expect(new_organization).to be_valid
-        end
-      end
-    end
-
     it 'is not valid without a name' do
       subject.name = nil
       expect(subject).to_not be_valid

@@ -271,6 +271,8 @@ ar:
       back_to_app: الرجوع إلى الكتالوج
   devise:
     registrations:
+      user:
+        signed_up: "لقد سجّلت بنجاح!"
       alerts:
         sign_ups_not_enabled: عمليات التسجيل غير مصرح بها في الوقت الحالي
     collaborators_excluded: لا تتمتع حسابات المتعاونين بإمكانية الوصول إلى منصة الشراء، يُرجى الانتقال إلى منصة التعلم الإلكتروني الخاصة بنا
@@ -287,24 +289,24 @@ ar:
         already_authenticated_as_user: أنت مسجل الدخول بالفعل كمستخدم، يُرجى تسجيل الخروج أولاً
         already_authenticated: أنت مصدق بالفعل
         not_found_in_database: لا يتطابق هذا الحساب مع سجلاتنا
-        unauthenticated: يتعين عليك تسجيل الدخول أو إنشاء حساب للمتابعة.
-        unconfirmed: يتعين عليك تأكيد عنوان بريدك الإلكتروني قبل المتابعة.
-        locked: لقد تم تسجيلك بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك مقفل.
-        invalid: '%{authentication_keys} أو كلمة المرور غير صالحة.'
+        unauthenticated: يُرجى تسجيل الدخول أو إنشاء حساب للمتابعة.
+        unconfirmed: يجب تأكيد عنوان بريدك الإلكتروني قبل المتابعة.
+        locked: لقد سجلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك مقفل.
+        invalid: كلمة مرور أو %{authentication_keys} غير صالحة.
         invalid_token: رمز مصادقة غير صحيح.
         timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
-        inactive: لقد تم تسجيلك بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك لم يتم تنشيطه بعد.
+        inactive: لقد سجّلت بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك لم يتم تنشيطه بعد.
       user:
         already_authenticated_as_user: أنت مسجل الدخول بالفعل كـمستخدم، الرجاء تسجيل الخروج أولاً
         already_authenticated: أنت مسجّل الدخول بالفعل.
         not_found_in_database: '%{authentication_keys} أو كلمة المرور غير صالحة.'
         unauthenticated: يتعين عليك تسجيل الدخول أو إنشاء حساب للمتابعة.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unconfirmed: يجب تأكيد عنوان بريدك الإلكتروني قبل المتابعة.
+        locked: لقد سجّلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك مغلق.
+        invalid: '%{authentication_keys} أو كلمة المرور غير صالحة.'
+        invalid_token: رمز التحقق غير صحيح.
+        timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
+        inactive: لقد سجّلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك لم يتم تفعيله بعد.
     sessions:
       user:
         signed_out: تم تسجيل الخروج بنجاح.
@@ -694,6 +696,10 @@ ar:
       catalogs_products: المنتجات
       allow_user_signup: السماح للمستخدم بالتسجيل
       allow_user_signin: السماح للمستخدم بالتسجيل
+      access_type: نوع الحساب
+      access_types:
+        public: عام
+        private: خاص
     catalogs_product:
       catalog: الكتالوج
       product: المُنتج
@@ -1421,6 +1427,10 @@ ar:
         catalogs_products: المنتجات
         allow_user_signup: السماح للمستخدم بالتسجيل
         allow_user_signin: السماح للمستخدم بالتسجيل
+        access_type: نوع الحساب
+        access_types:
+          public: عام
+          private: خاص
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -1782,6 +1792,12 @@ ar:
         present_group_name: اسم المجموعة
         item: عنصر (منتج / منظمة ...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: الوصف التعريفي
@@ -2148,6 +2164,10 @@ ar:
         catalogs_products: المنتجات
         allow_user_signup: السماح للمستخدم بالتسجيل
         allow_user_signin: السماح للمستخدم بالتسجيل
+        access_type: نوع الحساب
+        access_types:
+          public: عام
+          private: خاص
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج
@@ -3315,6 +3335,10 @@ ar:
         catalogs_products: المنتجات
         allow_user_signup: السماح بتسجيل الدخول للمستخدم
         allow_user_signin: السماح بتسجيل الدخول للمستخدم
+        access_type: نوع الحساب
+        access_types:
+          public: عام
+          private: خاص
       catalogs_product:
         catalog: الكتالوج
         product: المُنتج

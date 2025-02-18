@@ -271,6 +271,8 @@ sr-Latn:
       back_to_app: Nazad na katalog
   devise:
     registrations:
+      user:
+        signed_up: "Uspešno ste se prijavili!"
       alerts:
         sign_ups_not_enabled: Registracija trenutno nije dozvoljena
     collaborators_excluded: Nalozi saradnika nemaju pristup platformi za kupovinu, molimo idite na našu e-learning platformu
@@ -289,22 +291,22 @@ sr-Latn:
         not_found_in_database: Ovaj nalog ne odgovara našim zapisima
         unauthenticated: Morate se prijaviti ili registrovati pre nego što nastavite.
         unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
-        locked: Uspešno ste se registrovali. Međutim, nismo vas mogli prijaviti jer je vaš nalog zaključan.
-        invalid: Nevažeći %{authentication_keys} ili lozinka.
-        invalid_token: Pogrešan token za autentifikaciju.
-        timeout: Vaša sesija je istekla. Molimo prijavite se ponovo da nastavite.
-        inactive: Uspešno ste se registrovali. Međutim, nismo vas mogli prijaviti jer vaš nalog još nije aktiviran.
+        locked: Uspešno ste se prijavili. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+        invalid: Neispravan %{authentication_keys} ili password.
+        invalid_token: Nepotrošan token za autentikaciju.
+        timeout: Vaša session je istekla. Molimo vas prijavite se ponovo da biste nastavili.
+        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije activated.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo odjavite se prvo
         already_authenticated: Već ste prijavljeni.
         not_found_in_database: Nevažeći %{authentication_keys} ili lozinka.
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Morate se prijaviti ili registrovati pre nego što nastavite.
+        unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
+        locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+        invalid: Nevažeći %{authentication_keys} ili lozinka.
+        invalid_token: Neispravan token za autentifikaciju.
+        timeout: Vaša sesija je istekla. Molimo prijavite se ponovo da biste nastavili.
+        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije aktiviran.
     sessions:
       user:
         signed_out: Uspešno odjavljeni.
@@ -694,6 +696,10 @@ sr-Latn:
       catalogs_products: Proizvodi
       allow_user_signup: Dozvolite korisniku da se prijavi
       allow_user_signin: Dozvolite korisniku da se prijavi
+      access_type: Vrsta pristupa
+      access_types:
+        public: Javno
+        private: Privatno
     catalogs_product:
       catalog: Katalog
       product: Proizvod
@@ -1421,6 +1427,10 @@ sr-Latn:
         catalogs_products: Proizvodi
         allow_user_signup: Dozvolite korisniku da se prijavi
         allow_user_signin: Dozvolite korisniku da se prijavi
+        access_type: Vrsta pristupa
+        access_types:
+          public: Javno
+          private: Privatno
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -1782,6 +1792,12 @@ sr-Latn:
         present_group_name: Naziv grupe
         item: Stavka (Proizvod/Organizacija...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Šifra valute nije važeća
     attributes:
       page:
         meta_description: Meta opis
@@ -2148,6 +2164,10 @@ sr-Latn:
         catalogs_products: Proizvodi
         allow_user_signup: Dozvolite korisniku da se prijavi
         allow_user_signin: Dozvolite korisniku da se prijavi
+        access_type: Vrsta pristupa
+        access_types:
+          public: Javno
+          private: Privatno
       catalogs_product:
         catalog: Katalog
         product: Proizvod
@@ -3147,6 +3167,10 @@ sr-Latn:
         catalogs_products: Proizvodi
         allow_user_signup: Dozvolite korisniku da se prijavi
         allow_user_signin: Dozvolite korisniku da se prijavi
+        access_type: Vrsta pristupa
+        access_types:
+          public: Javno
+          private: Privatno
       catalogs_product:
         catalog: Katalog
         product: Proizvod

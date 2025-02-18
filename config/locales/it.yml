@@ -271,6 +271,8 @@ it:
       back_to_app: Torna al catalogo
   devise:
     registrations:
+      user:
+        signed_up: "You have successfully signed up !"
       alerts:
         sign_ups_not_enabled: Le registrazioni non sono al momento autorizzate
     collaborators_excluded: Gli account collaboratore non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di e-learning
@@ -694,6 +696,10 @@ it:
       catalogs_products: Prodotti
       allow_user_signup: Consenti all'utente di registrarsi
       allow_user_signin: Consenti all'utente di registrarsi
+      access_type: Tipo di accesso
+      access_types:
+        public: Pubblico
+        private: Privata
     catalogs_product:
       catalog: Catalogo
       product: Prodotto
@@ -1421,6 +1427,10 @@ it:
         catalogs_products: Prodotti
         allow_user_signup: Consenti all'utente di registrarsi
         allow_user_signin: Consenti all'utente di registrarsi
+        access_type: Tipo di accesso
+        access_types:
+          public: Pubblico
+          private: Privata
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -1782,6 +1792,12 @@ it:
         present_group_name: Nome del gruppo
         item: Item (Product/Organization...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Codice valuta non valido
     attributes:
       page:
         meta_description: Meta descrizione
@@ -2148,6 +2164,10 @@ it:
         catalogs_products: Prodotti
         allow_user_signup: Consenti all'utente di registrarsi
         allow_user_signin: Consenti all'utente di registrarsi
+        access_type: Tipo di accesso
+        access_types:
+          public: Pubblico
+          private: Privata
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -3091,6 +3111,10 @@ it:
         catalogs_products: Prodotti
         allow_user_signup: Consenti all'utente di registrarsi
         allow_user_signin: Consenti all'utente di registrarsi
+        access_type: Tipo di accesso
+        access_types:
+          public: Pubblico
+          private: Privata
       catalogs_product:
         catalog: Catalogo
         product: Prodotto

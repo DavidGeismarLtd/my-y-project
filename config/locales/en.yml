@@ -172,7 +172,7 @@ en:
       add_budget: 'Purchase training budget for a value of:'
     errors:
       cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      full_session: "%{session_details} can no longer accommodate new participants. Please choose another session."
       stripe:
         api_error: 'An error has occurred, please try again in a few moments'
         invalid_request: 'An error has occured, please contact the site administrator : %{error}'
@@ -271,6 +271,8 @@ en:
       back_to_app: Back to catalog
   devise:
     registrations:
+      user:
+        signed_up: "You have successfully signed up !"
       alerts:
         sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
@@ -1068,6 +1070,12 @@ en:
     label:
        <<: *commons
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       <<: *commons
   activerecord:

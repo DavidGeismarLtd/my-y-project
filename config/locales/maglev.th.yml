@@ -28,35 +28,35 @@ th:
             text_color_on_gradient: "สีข้อความบนการไล่ระดับสี"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "ส่วนหัว"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "โลโก้สำหรับมือถือ"
+              gradient_start: "สีเริ่มต้น"
+              gradient_end: "สีสิ้นสุด"
           shop_all_products:
-            name: "All products"
+            name: "สินค้าทั้งหมด"
             settings:
               title: "ชื่อ"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "คำบรรยาย"
+              display_filters: "แสดงตัวกรอง?"
+              gradient_start: "สีเริ่มต้น"
+              gradient_end: "สีสิ้นสุด"
             blocks:
-              label: "Products"
+              label: "ผลิตภัณฑ์"
               list_item:
                 settings:
                   product: "ผลิตภัณฑ์"
           content_text_left:
-            name: "Simple text"
+            name: "ข้อความธรรมดา"
             settings:
               title: "ชื่อ"
               body: "Body"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "สีสิ้นสุด"
           select_account:
-            name: "Select account"
+            name: "เลือกบัญชี"
             settings:
-              title: "Main title"
+              title: "ชื่อเรื่องหลัก"
               individual_account_title: "ชื่อ"
               individual_account_body: "ข้อความ"
               team_account_title: "ชื่อ"
@@ -64,15 +64,15 @@ th:
               existing_account_title: "ชื่อ"
               existing_account_body: "ข้อความ"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "สีสิ้นสุด"
           contact_simple:
             name: "ติดต่อเรา"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "ชื่อเรื่องด้านซ้าย"
+              body: "ข้อความด้านซ้าย"
+              form_title: "ชื่อฟอร์ม"
+              gradient_start: "สีเริ่มต้น"
+              gradient_end: "สีสุดท้าย"
           footer_01:
             name: "ส่วนท้าย"
             settings:

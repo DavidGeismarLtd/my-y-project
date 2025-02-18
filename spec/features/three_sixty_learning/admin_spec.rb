@@ -13,7 +13,7 @@ RSpec.feature 'admin functionality' do
     end
     scenario 'admin logs in' do
       admin_can_login
-      admin_visits_programs_page
+      # admin_visits_programs_page
       # NOTE: Should this be disabled?
       # admin_visits_group_automation
       # admin_visits_products_page

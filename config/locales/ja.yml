@@ -271,6 +271,8 @@ ja:
       back_to_app: カタログに戻る
   devise:
     registrations:
+      user:
+        signed_up: "サインアップしました！"
       alerts:
         sign_ups_not_enabled: 現在、登録は許可されていません
     collaborators_excluded: コラボレーターアカウントは購買プラットフォームにアクセスできません。eラーニングプラットフォームにアクセスしてください。
@@ -287,24 +289,24 @@ ja:
         already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
         already_authenticated: すでに管理者としてログインしています。ログアウトしてください
         not_found_in_database: このアカウントは、当社の記録と一致しません
-        unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
-        unconfirmed: 続行する前に、メールアドレスを確認する必要があります。
-        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているためサインインできませんでした。
+        unauthenticated: 続行するには、サインインまたはサインアップする必要があります。
+        unconfirmed: 続行する前にメールアドレスを確認する必要があります。
+        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
         invalid: 無効な%{authentication_keys}またはパスワード。
         invalid_token: 認証トークンが正しくありません。
-        timeout: セッションの有効期限が切れました。続行するには、もう一度サインインしてください。
-        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
+        timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
+        inactive: サインアップは正常に完了しましたが、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
         already_authenticated_as_user: すでにユーザーとしてログインしています。先にログアウトしてください
         already_authenticated: すでにサインインしています。
         not_found_in_database: 無効な%{authentication_keys}またはパスワード。
         unauthenticated: 続行する前に、サインインまたはサインアップする必要があります。
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unconfirmed: 続行するには、メールアドレスを確認する必要があります。
+        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
+        invalid: 無効な%{authentication_keys}またはパスワード。
+        invalid_token: 認証トークンが正しくありません。
+        timeout: セッションが期限切れになりました。続行するには、もう一度サインインしてください。
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
     sessions:
       user:
         signed_out: 正常にサインアウトしました。
@@ -694,6 +696,10 @@ ja:
       catalogs_products: 製品
       allow_user_signup: ユーザー登録を許可する
       allow_user_signin: ユーザーがサインアップできるようにする
+      access_type: アクセスタイプ
+      access_types:
+        public: パブリック
+        private: プライベート
     catalogs_product:
       catalog: カタログ
       product: 製品
@@ -1421,6 +1427,10 @@ ja:
         catalogs_products: 製品
         allow_user_signup: ユーザー登録を許可する
         allow_user_signin: ユーザーがサインアップできるようにする
+        access_type: アクセスタイプ
+        access_types:
+          public: パブリック
+          private: プライベート
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -1782,6 +1792,12 @@ ja:
         present_group_name: グループ名
         item: アイテム (製品/組織...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: メタディスクリプション
@@ -2148,6 +2164,10 @@ ja:
         catalogs_products: 製品
         allow_user_signup: ユーザーがサインアップできるようにする
         allow_user_signin: ユーザーがサインアップできるようにする
+        access_type: アクセスタイプ
+        access_types:
+          public: パブリック
+          private: プライベート
       catalogs_product:
         catalog: カタログ
         product: 製品
@@ -3035,6 +3055,10 @@ ja:
         catalogs_products: 製品
         allow_user_signup: ユーザーがサインアップできるようにする
         allow_user_signin: ユーザーがサインアップできるようにする
+        access_type: アクセスタイプ
+        access_types:
+          public: パブリック
+          private: プライベート
       catalogs_product:
         catalog: カタログ
         product: 製品

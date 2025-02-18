@@ -271,6 +271,8 @@ de:
       back_to_app: Zurück zum Katalog
   devise:
     registrations:
+      user:
+        signed_up: "Sie haben sich erfolgreich angemeldet!"
       alerts:
         sign_ups_not_enabled: Anmeldungen sind derzeit nicht zulässig
     collaborators_excluded: Mitarbeiterkonten haben keinen Zugriff auf die Einkaufsplattform. Bitte gehen Sie zu unserer E-Learning-<platform/>
@@ -694,6 +696,10 @@ de:
       catalogs_products: Produkte
       allow_user_signup: Benutzer erlauben, sich anzumelden
       allow_user_signin: Benutzer erlauben, sich anzumelden
+      access_type: Zugriffsart
+      access_types:
+        public: Öffentlichkeit
+        private: Privat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1421,6 +1427,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzer erlauben, sich anzumelden
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1782,6 +1792,12 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Währungscode ist ungültig
     attributes:
       page:
         meta_description: Meta-Beschreibung
@@ -2148,6 +2164,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzer erlauben, sich anzumelden
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3091,6 +3111,10 @@ de:
         catalogs_products: Produkte
         allow_user_signup: Benutzer erlauben, sich anzumelden
         allow_user_signin: Benutzeranmeldung erlauben
+        access_type: Zugriffsart
+        access_types:
+          public: Öffentlichkeit
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt

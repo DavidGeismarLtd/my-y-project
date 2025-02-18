@@ -271,6 +271,8 @@ pt:
       back_to_app: Back to catalog
   devise:
     registrations:
+      user:
+        signed_up: "Você se inscreveu com sucesso!"
       alerts:
         sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
@@ -287,24 +289,24 @@ pt:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Você precisa entrar ou se inscrever antes de continuar.
+        unconfirmed: Você precisa confirmar seu endereço de e-mail antes de continuar.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
+        invalid: '%{authentication_keys} ou senha inválidos.'
+        invalid_token: Token de autenticação inválido.
+        timeout: Sua sessão expirou. Faça login novamente para continuar.
+        inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta ainda não foi ativada.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: Você já está conectado como um usuário, por favor, faça logout primeiro
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Você precisa fazer login ou se inscrever antes de continuar.
+        unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
+        invalid: '%{authentication_keys} ou senha inválidos.'
+        invalid_token: Token de autenticação inválido.
+        timeout: Sua sessão expirou. Faça login novamente para continuar.
+        inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta ainda não foi ativada.
     sessions:
       user:
         signed_out: Signed out successfully.
@@ -694,6 +696,10 @@ pt:
       catalogs_products: Produtos
       allow_user_signup: Permitir inscrição de usuário
       allow_user_signin: Permitir inscrição de usuário
+      access_type: Tipo de conta
+      access_types:
+        public: Público
+        private: Privado
     catalogs_product:
       catalog: Catálogo
       product: Produto
@@ -1421,6 +1427,10 @@ pt:
         catalogs_products: Produtos
         allow_user_signup: Permitir que o usuário se inscreva
         allow_user_signin: Permitir que o usuário se inscreva
+        access_type: Tipo de conta
+        access_types:
+          public: Público
+          private: Privado
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -1782,6 +1792,12 @@ pt:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Meta descrição
@@ -2148,6 +2164,10 @@ pt:
         catalogs_products: Produtos
         allow_user_signup: Permitir que o usuário se inscreva
         allow_user_signin: Permitir que o usuário se inscreva
+        access_type: Tipo de conta
+        access_types:
+          public: Público
+          private: Privado
       catalogs_product:
         catalog: Catálogo
         product: Produto
@@ -3091,6 +3111,10 @@ pt:
         catalogs_products: Produtos
         allow_user_signup: Permitir que o usuário se inscreva
         allow_user_signin: Permitir que o usuário se inscreva
+        access_type: Tipo de conta
+        access_types:
+          public: Público
+          private: Privado
       catalogs_product:
         catalog: Catálogo
         product: Produto

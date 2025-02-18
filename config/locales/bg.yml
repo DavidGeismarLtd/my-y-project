@@ -271,6 +271,8 @@ bg:
       back_to_app: Обратно към каталога
   devise:
     registrations:
+      user:
+        signed_up: "Регистрирахте се успешно!"
       alerts:
         sign_ups_not_enabled: Регистрациите не са оторизирани в момента
     collaborators_excluded: Профилите на сътрудниците нямат достъп до платформата за покупки, моля, отидете на нашата платформа за електронно обучение
@@ -289,22 +291,22 @@ bg:
         not_found_in_database: Този акаунт не съвпада с нашите записи
         unauthenticated: Трябва да влезете или да се регистрирате, за да продължите.
         unconfirmed: Трябва да потвърдите вашия имейл адрес, преди да продължите.
-        locked: Регистрирахте се успешно. Не можем да ви влезем, защото вашият акаунт е блокиран.
-        invalid: Невалидни %{authentication_keys} или парола.
-        invalid_token: Невалиден маркер за удостоверяване.
-        timeout: Вашата сесия е изтекла. Моля, влезте отново, за да продължите.
-        inactive: Регистрирахте се успешно. Не можем да ви влезем, защото вашият акаунт все още не е активиран.
+        locked: Регистрирахте се успешно. Не можахме обаче да ви регистрираме, защото профилът ви е заключен.
+        invalid: Невалиден %{authentication_keys} или парола.
+        invalid_token: Невалиден токен за удостоверяване.
+        timeout: Сесията ви е изтекла. Моля, влезте отново, за да продължите.
+        inactive: Регистрирахте се успешно. Не можем обаче да ви влезем, тъй като профилът ви все още не е активиран.
       user:
         already_authenticated_as_user: Вече сте влезли като потребител, моля, първо излезте
         already_authenticated: Вече сте влезли в системата.
         not_found_in_database: Невалидни %{authentication_keys} или парола.
         unauthenticated: Трябва да влезете или да се регистрирате, за да продължите.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unconfirmed: Трябва да потвърдите своя имейл адрес, преди да продължите.
+        locked: Регистрирахте се успешно. Не можем да ви влезем в профила ви, защото е заключен.
+        invalid: Невалиден %{authentication_keys} или парола.
+        invalid_token: Невалиден токен за удостоверяване.
+        timeout: Вашата сесия е изтекла. Моля, влезте отново, за да продължите.
+        inactive: Регистрирахте се успешно. Не можем да ви влезем в профила ви, защото все още не е активиран.
     sessions:
       user:
         signed_out: Успешно излизане от системата.
@@ -694,6 +696,10 @@ bg:
       catalogs_products: Продукти
       allow_user_signup: Позволете на потребителя да се регистрира
       allow_user_signin: Позволете на потребителя да се регистрира
+      access_type: Тип на профила
+      access_types:
+        public: Публични
+        private: Поверително
     catalogs_product:
       catalog: Каталог
       product: Продукт
@@ -1421,6 +1427,10 @@ bg:
         catalogs_products: Продукти
         allow_user_signup: Позволете на потребителя да се регистрира
         allow_user_signin: Позволете на потребителя да се регистрира
+        access_type: Тип на профила
+        access_types:
+          public: Публични
+          private: Поверително
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -1782,6 +1792,12 @@ bg:
         present_group_name: Име на групата
         item: Елемент (Продукт/Организация...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Мета описание
@@ -2148,6 +2164,10 @@ bg:
         catalogs_products: Продукти
         allow_user_signup: Позволете на потребителя да се регистрира
         allow_user_signin: Позволете на потребителя да се регистрира
+        access_type: Тип на профила
+        access_types:
+          public: Публични
+          private: Поверително
       catalogs_product:
         catalog: Каталог
         product: Продукт
@@ -3091,6 +3111,10 @@ bg:
         catalogs_products: Продукти
         allow_user_signup: Позволете на потребителя да се регистрира
         allow_user_signin: Позволете на потребителя да се регистрира
+        access_type: Тип на профила
+        access_types:
+          public: Публични
+          private: Поверително
       catalogs_product:
         catalog: Каталог
         product: Продукт

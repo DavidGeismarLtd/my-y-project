@@ -271,6 +271,8 @@ ru:
       back_to_app: Вернуться в каталог
   devise:
     registrations:
+      user:
+        signed_up: "Вы успешно зарегистрировались!"
       alerts:
         sign_ups_not_enabled: В настоящее время регистрация недоступна
     collaborators_excluded: Учетные записи партнеров не имеют доступа к платформе покупок, пожалуйста, перейдите на нашу платформу электронного обучения
@@ -287,24 +289,24 @@ ru:
         already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже прошли аутентификацию
         not_found_in_database: Эта учетная запись не соответствует нашим данным
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Чтобы продолжить, вам необходимо войти или зарегистрироваться.
+        unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
+        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, потому что ваша учетная запись заблокирована.
+        invalid: Неверные %{authentication_keys} или пароль.
+        invalid_token: Неверный токен аутентификации.
+        timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
+        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, так как ваша учетная запись еще не активирована.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже вошли в систему.
         not_found_in_database: Неверные %{authentication_keys} или пароль.
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Вам необходимо войти в систему или зарегистрироваться, прежде чем продолжить.
+        unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
+        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
+        invalid: Неверный %{authentication_keys} или пароль.
+        invalid_token: Неверный токен аутентификации.
+        timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
+        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
     sessions:
       user:
         signed_out: Выход из системы выполнен успешно.
@@ -694,6 +696,10 @@ ru:
       catalogs_products: Товары
       allow_user_signup: Разрешить пользователю зарегистрироваться
       allow_user_signin: Разрешить пользователю зарегистрироваться
+      access_type: Тип доступа
+      access_types:
+        public: Публичный
+        private: Частный
     catalogs_product:
       catalog: Каталог
       product: Товар
@@ -1421,6 +1427,10 @@ ru:
         catalogs_products: Товары
         allow_user_signup: Разрешить пользователю зарегистрироваться
         allow_user_signin: Разрешить пользователю регистрироваться
+        access_type: Тип доступа
+        access_types:
+          public: Публичный
+          private: Частный
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -1782,6 +1792,12 @@ ru:
         present_group_name: Имя группы
         item: Элемент (Товар/Организация...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Мета-описание
@@ -2148,6 +2164,10 @@ ru:
         catalogs_products: Товары
         allow_user_signup: Разрешить пользователю регистрироваться
         allow_user_signin: Разрешить пользователю регистрироваться
+        access_type: Тип доступа
+        access_types:
+          public: Публичный
+          private: Частный
       catalogs_product:
         catalog: Каталог
         product: Товар
@@ -3203,6 +3223,10 @@ ru:
         catalogs_products: Товары
         allow_user_signup: Разрешить пользователю регистрироваться
         allow_user_signin: Разрешить пользователю регистрироваться
+        access_type: Тип доступа
+        access_types:
+          public: Публичный
+          private: Частный
       catalogs_product:
         catalog: Каталог
         product: Товар

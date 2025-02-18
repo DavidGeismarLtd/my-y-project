@@ -271,6 +271,8 @@ tr:
       back_to_app: Kataloğa geri dön
   devise:
     registrations:
+      user:
+        signed_up: "Başarıyla kaydoldunuz!"
       alerts:
         sign_ups_not_enabled: Kayıtlar şu anda yetkilendirilmemiş
     collaborators_excluded: İş Birliği Hesapları, satın alma platformuna erişemez, lütfen E-öğrenme platformumuzu ziyaret edin
@@ -287,24 +289,24 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekir.
+        unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekir.
+        locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için giriş yapamadık.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Yanlış kimlik doğrulama jetonu.
+        timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar oturum açın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi oturum açamadık.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
         not_found_in_database: Geçersiz %{authentication_keys} veya şifre.
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekir.
+        unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekir.
+        locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için sizi giriş yapamadık.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Geçersiz kimlik doğrulama jetonu.
+        timeout: Oturunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi giriş yapamadık.
     sessions:
       user:
         signed_out: Başarıyla çıkış yapıldı.
@@ -694,6 +696,10 @@ tr:
       catalogs_products: Ürünler
       allow_user_signup: Kullanıcının kaydolmasına izin ver
       allow_user_signin: Kullanıcının kaydolmasına izin verin
+      access_type: Erişim türü
+      access_types:
+        public: Genel
+        private: Özel
     catalogs_product:
       catalog: Katalog
       product: Ürün
@@ -1421,6 +1427,10 @@ tr:
         catalogs_products: Ürünler
         allow_user_signup: Kullanıcının kaydolmasına izin verin
         allow_user_signin: Kullanıcının kaydolmasına izin verin
+        access_type: Erişim türü
+        access_types:
+          public: Genel
+          private: Özel
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -1782,6 +1792,12 @@ tr:
         present_group_name: Grup adı
         item: Öğe (Ürün/Organizasyon...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Meta açıklaması
@@ -2148,6 +2164,10 @@ tr:
         catalogs_products: Ürünler
         allow_user_signup: Kullanıcının kaydolmasına izin verin
         allow_user_signin: Kullanıcının kaydolmasına izin verin
+        access_type: Erişim türü
+        access_types:
+          public: Genel
+          private: Özel
       catalogs_product:
         catalog: Katalog
         product: Ürün
@@ -3091,6 +3111,10 @@ tr:
         catalogs_products: Ürünler
         allow_user_signup: Kullanıcının kaydolmasına izin verin
         allow_user_signin: Kullanıcının kaydolmasına izin verin
+        access_type: Erişim türü
+        access_types:
+          public: Genel
+          private: Özel
       catalogs_product:
         catalog: Katalog
         product: Ürün

@@ -38,11 +38,11 @@ FactoryBot.define do
       catalogs { [] }
     end
 
-    after(:build) do |product, evaluator|
-      evaluator.catalogs.each do |catalog|
-        product.catalogs_products.build(catalog:) # This assumes the join model is called catalogs_products
-      end
-    end
+    # after(:build) do |product, evaluator|
+    #   product.catalogs.each do |catalog|
+    #     catalog.catalogs_products.build(product:, catalog:, account: product.account) # This assumes the join model is called catalogs_products
+    #   end
+    # end
 
     # after(:create) do |product, evaluator|
     #   evaluator.catalogs.each do |catalog|

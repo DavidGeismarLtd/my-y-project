@@ -17,7 +17,7 @@ ja:
         title: "お問い合わせ先"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "お問い合わせ先"
             body: "Lorem ipsum..."
             form_title: "メッセージを送信"
       select_account:
@@ -35,7 +35,7 @@ ja:
         title: "利用規約"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "利用規約"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "プライバシーポリシー"

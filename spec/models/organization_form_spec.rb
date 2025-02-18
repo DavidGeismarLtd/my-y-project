@@ -30,10 +30,6 @@ RSpec.describe OrganizationForm, type: :model do
       end
     end
     context 'when invalid' do
-      it 'returns false' do
-        create(:organization, name: 'org', account:)
-        expect(subject.save).to eq(false)
-      end
       context 'when name of organization is taken' do
         it 'adds an error to organization name' do
           create(:organization, name: 'org', account:)

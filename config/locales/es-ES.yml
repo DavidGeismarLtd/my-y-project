@@ -271,6 +271,8 @@ es:
       back_to_app: Back to catalog
   devise:
     registrations:
+      user:
+        signed_up: "¡ Te has registrado correctamente!"
       alerts:
         sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
@@ -287,12 +289,12 @@ es:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, cierra la sesión primero
         already_authenticated: Ya estás autenticado
         not_found_in_database: This account does'nt match our records
-        unauthenticated: Debes iniciar sesión o registrarte para continuar.
-        unconfirmed: Debes confirmar tu dirección de correo electrónico antes de continuar.
+        unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
+        unconfirmed: Debe confirmar su dirección de correo electrónico antes de continuar.
         locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada.
         invalid: '%{authentication_keys} o contraseña no válidos.'
         invalid_token: Token de autenticación incorrecto.
-        timeout: Tu sesión expiró. Vuelve a iniciar sesión para continuar.
+        timeout: Tu sesión ha caducado. Inicia sesión de nuevo para continuar.
         inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
       user:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, primero cierra la sesión
@@ -694,6 +696,10 @@ es:
       catalogs_products: Productos
       allow_user_signup: Permitir que el usuario se registre
       allow_user_signin: Permitir que el usuario se registre
+      access_type: Tipo de acceso
+      access_types:
+        public: Público
+        private: Privada
     catalogs_product:
       catalog: Catálogo
       product: Producto
@@ -1421,6 +1427,10 @@ es:
         catalogs_products: Productos
         allow_user_signup: Permitir que el usuario se registre
         allow_user_signin: Permitir que el usuario se registre
+        access_type: Tipo de acceso
+        access_types:
+          public: Público
+          private: Privada
       catalogs_product:
         catalog: Catálogo
         product: Producto
@@ -1782,6 +1792,12 @@ es:
         present_group_name: Nombre del grupo
         item: Elemento (producto/organización, etc.)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: El código de moneda no es válido
     attributes:
       page:
         meta_description: Meta descripción
@@ -2148,6 +2164,10 @@ es:
         catalogs_products: Productos
         allow_user_signup: Permitir que el usuario se registre
         allow_user_signin: Permitir que el usuario se registre
+        access_type: Tipo de acceso
+        access_types:
+          public: Público
+          private: Privada
       catalogs_product:
         catalog: Catálogo
         product: Producto
@@ -3091,6 +3111,10 @@ es:
         catalogs_products: Productos
         allow_user_signup: Permitir que el usuario se registre
         allow_user_signin: Permitir que el usuario se registre
+        access_type: Tipo de acceso
+        access_types:
+          public: Público
+          private: Privada
       catalogs_product:
         catalog: Catálogo
         product: Producto
@@ -4082,7 +4106,7 @@ es:
         checkout: Pagar
         by_author: Al
         remove: Eliminar
-        empty_cart: Tu carrito está vacío. ¡Sigue comprando para encontrar un curso!
+        empty_cart: Su carrito está vacío.
         continue_sales: Seguir comprando
         alert:
           added_successfully: '%{item_name} se ha añadido correctamente al carrito'

@@ -30,7 +30,6 @@ RSpec.describe 'Visit catalog', type: :feature do
           :product,
           5,
           publication_status: { fr: false, en: false },
-          catalogs: [account.default_catalog],
           account:
         )
         visit products_path('fr')
@@ -44,7 +43,6 @@ RSpec.describe 'Visit catalog', type: :feature do
           :product,
           publication_status: { en: true, fr: false },
           account:,
-          catalogs: [account.default_catalog]
         )
         create_list(
           :product,
@@ -52,7 +50,6 @@ RSpec.describe 'Visit catalog', type: :feature do
           :published,
           publication_status: { en: false, fr: true },
           account:,
-          catalogs: [account.default_catalog]
         )
       end
 

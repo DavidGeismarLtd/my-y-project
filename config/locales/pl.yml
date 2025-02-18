@@ -271,6 +271,8 @@ pl:
       back_to_app: Powrót do katalogu
   devise:
     registrations:
+      user:
+        signed_up: "Pomyślnie zarejestrowano !"
       alerts:
         sign_ups_not_enabled: Rejestracje są obecnie niedozwolone
     collaborators_excluded: Konta współpracowników nie mają dostępu do platformy zakupowej, proszę przejść do naszej platformy e-learningowej
@@ -694,6 +696,10 @@ pl:
       catalogs_products: Produkty
       allow_user_signup: Zezwalaj użytkownikom na rejestrację
       allow_user_signin: Zezwól na logowanie użytkowników
+      access_type: Typ dostępu
+      access_types:
+        public: Publiczny
+        private: Prywatny
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1421,6 +1427,10 @@ pl:
         catalogs_products: Produkty
         allow_user_signup: Zezwalaj użytkownikom na rejestrację
         allow_user_signin: Zezwól na logowanie użytkowników
+        access_type: Typ dostępu
+        access_types:
+          public: Publiczny
+          private: Prywatny
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1782,6 +1792,12 @@ pl:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Kod waluty jest nieprawidłowy
     attributes:
       page:
         meta_description: Meta opis
@@ -2148,6 +2164,10 @@ pl:
         catalogs_products: Produkty
         allow_user_signup: Zezwalaj użytkownikom na rejestrację
         allow_user_signin: Zezwól na logowanie użytkowników
+        access_type: Typ dostępu
+        access_types:
+          public: Publiczny
+          private: Prywatny
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3203,6 +3223,10 @@ pl:
         catalogs_products: Produkty
         allow_user_signup: Zezwalaj użytkownikom na rejestrację
         allow_user_signin: Zezwól na logowanie użytkowników
+        access_type: Typ dostępu
+        access_types:
+          public: Publiczny
+          private: Prywatny
       catalogs_product:
         catalog: Katalog
         product: Produkt

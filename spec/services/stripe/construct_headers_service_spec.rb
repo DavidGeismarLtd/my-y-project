@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Stripe::ConstructHeadersService do
   let(:account) do
     double('Account', stripe_account: { 'id' => 'acc_123' }, stripe_platform_test_secret_key?: false,
-                      stripe_account_kind_connected?: true)
+                      stripe_account_kind_connected?: true, stripe_account_mode_test?: false)
   end
   let(:checkout_session) { { 'id' => 'cs_123' } }
   let(:service) { described_class.new(account:, checkout_session:, requested_mode: 'test') }

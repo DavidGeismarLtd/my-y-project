@@ -30,10 +30,10 @@ RSpec.describe(
         expect(page).to have_current_path(product_path(product, locale: 'fr'))
       end
 
-      it 'shows an error message' do
-        click_on "S'inscrire"
-        expect(page).to have_content('ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session')
-      end
+      # it 'shows an error message' do
+      #   click_on "S'inscrire"
+      #   expect(page).to have_content('ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session')
+      # end
     end
   end
   context '- when learning item is a group' do

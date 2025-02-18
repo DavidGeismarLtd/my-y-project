@@ -271,6 +271,8 @@
       back_to_app: Tilbake til katalogen
   devise:
     registrations:
+      user:
+        signed_up: "Du har nå registrert deg!"
       alerts:
         sign_ups_not_enabled: Registreringer er ikke godkjent for øyeblikket
     collaborators_excluded: Samarbeidskontoer har ikke tilgang til innkjøpsplattformen, vennligst gå til ELE-plattformen vår
@@ -694,6 +696,10 @@
       catalogs_products: Produkter
       allow_user_signup: Tillat bruker registrering
       allow_user_signin: Tillat bruker registrering
+      access_type: Adgangstype (Automatic Translation)
+      access_types:
+        public: Offentlig
+        private: Privat
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1421,6 +1427,10 @@
         catalogs_products: Produkter
         allow_user_signup: Tillat bruker registrering
         allow_user_signin: Tillat bruker registrering
+        access_type: Adgangstype (Automatic Translation)
+        access_types:
+          public: Offentlig
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1782,6 +1792,12 @@
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Valutakoden er ugyldig
     attributes:
       page:
         meta_description: Meta beskrivelse
@@ -2148,6 +2164,10 @@
         catalogs_products: Produkter
         allow_user_signup: Tillat bruker registrering
         allow_user_signin: Tillat bruker registrering
+        access_type: Adgangstype (Automatic Translation)
+        access_types:
+          public: Offentlig
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3091,6 +3111,10 @@
         catalogs_products: Produkter
         allow_user_signup: Tillat bruker registrering
         allow_user_signin: Tillat bruker registrering
+        access_type: Adgangstype (Automatic Translation)
+        access_types:
+          public: Offentlig
+          private: Privat
       catalogs_product:
         catalog: Katalog
         product: Produkt

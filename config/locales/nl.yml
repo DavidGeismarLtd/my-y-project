@@ -271,6 +271,8 @@ nl:
       back_to_app: Terug naar catalogus
   devise:
     registrations:
+      user:
+        signed_up: "Je bent succesvol geregistreerd!"
       alerts:
         sign_ups_not_enabled: Registraties zijn momenteel niet toegestaan
     collaborators_excluded: Medewerkeraccounts hebben geen toegang tot het aankoopplatform, ga naar ons E-learning platform
@@ -287,13 +289,13 @@ nl:
         already_authenticated_as_user: U bent al ingelogd als gebruiker, log eerst uit alstublieft
         already_authenticated: U bent al geauthentiseerd
         not_found_in_database: Dit account komt niet overeen met onze gegevens
-        unauthenticated: Je moet je aanmelden of registreren voordat je doorgaat.
-        unconfirmed: Je moet je e-mailadres bevestigen voordat je doorgaat.
-        locked: Je bent succesvol geregistreerd. We konden je echter niet inloggen omdat je account is vergrendeld.
+        unauthenticated: U moet inloggen of registreren voordat u verder gaat.
+        unconfirmed: U moet uw email adres bevestigen voordat u verder gaat.
+        locked: Je bent succesvol geregistreerd. We konden u echter niet inloggen omdat uw account is vergrendeld.
         invalid: Ongeldige %{authentication_keys} of wachtwoord.
-        invalid_token: Onjuist authenticatietoken.
-        timeout: Je sessie is verlopen. Log opnieuw in om door te gaan.
-        inactive: Je bent succesvol geregistreerd. We konden je echter niet inloggen omdat je account nog niet is geactiveerd.
+        invalid_token: Onjuist authenticatiesymbool.
+        timeout: Uw sessie is verlopen. Log alstublieft opnieuw in om verder te gaan.
+        inactive: Je bent succesvol geregistreerd. We konden u echter niet inloggen omdat uw account nog niet geactiveerd is.
       user:
         already_authenticated_as_user: Je bent al ingelogd als gebruiker, log eerst uit
         already_authenticated: U bent al ingelogd.
@@ -694,6 +696,10 @@ nl:
       catalogs_products: Producten
       allow_user_signup: Gebruiker registratie toestaan
       allow_user_signin: Gebruiker registratie toestaan
+      access_type: Toegangstype
+      access_types:
+        public: Openbaar
+        private: Privé
     catalogs_product:
       catalog: Catalogus
       product: Product
@@ -1421,6 +1427,10 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Gebruiker registratie toestaan
         allow_user_signin: Gebruiker registratie toestaan
+        access_type: Toegangstype
+        access_types:
+          public: Openbaar
+          private: Privé
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -1782,6 +1792,12 @@ nl:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Valutacode is ongeldig
     attributes:
       page:
         meta_description: Metabeschrijving
@@ -2148,6 +2164,10 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Gebruiker registratie toestaan
         allow_user_signin: Gebruiker registratie toestaan
+        access_type: Toegangstype
+        access_types:
+          public: Openbaar
+          private: Privé
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -3091,6 +3111,10 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Gebruiker registratie toestaan
         allow_user_signin: Gebruiker registratie toestaan
+        access_type: Toegangstype
+        access_types:
+          public: Openbaar
+          private: Privé
       catalogs_product:
         catalog: Catalogus
         product: Product
@@ -4082,7 +4106,7 @@ nl:
         checkout: Afrekenen
         by_author: Door
         remove: Verwijderen
-        empty_cart: Uw winkelwagen is leeg. Blijf winkelen om een training te vinden!
+        empty_cart: Je winkelwagen is leeg.
         continue_sales: Verder winkelen
         alert:
           added_successfully: '%{item_name} is succesvol toegevoegd aan de winkelwagen'

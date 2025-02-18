@@ -271,6 +271,8 @@ zh-CN:
       back_to_app: 返回目录
   devise:
     registrations:
+      user:
+        signed_up: "您已成功注册！"
       alerts:
         sign_ups_not_enabled: 目前不允许注册
     collaborators_excluded: 协作者账户没有访问购买平台的权限，请前往我们的E-learning平台
@@ -287,24 +289,24 @@ zh-CN:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已通过身份验证
         not_found_in_database: 此帐户与我们的记录不符
-        unauthenticated: 您需要登录或注册才能继续。
-        unconfirmed: 您需要确认您的电子邮件地址后才能继续。
-        locked: 您已成功注册。但是，由于您的账户已锁定，我们无法为您登录。
+        unauthenticated: 您需要登录或注册后才能继续。
+        unconfirmed: 在继续之前，您必须确认您的email地址。
+        locked: 您已成功注册。然而，由于您的帐户已被锁定，我们无法让您登录。
         invalid: 无效的%{authentication_keys}或密码。
-        invalid_token: 认证令牌不正确。
+        invalid_token: 认证令牌错误。
         timeout: 您的会话已过期。请重新登录以继续。
-        inactive: 您已成功注册。但是，由于您的账户尚未激活，我们无法为您登录。
+        inactive: 您已成功注册。但是，由于您的帐户尚未激活，我们无法为您登录。
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已登录。
         not_found_in_database: 无效的%{authentication_keys}或密码。
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: 在继续之前，您需要先登录或注册。
+        unconfirmed: 在继续之前，您需要确认您的邮箱地址。
+        locked: 您已成功注册。但由于您的账户已被锁定，我们无法让您登录。
+        invalid: 无效的%{authentication_keys}或密码。
+        invalid_token: 认证令牌错误。
+        timeout: 您的会话已过期。请重新登录以继续。
+        inactive: 您已成功注册。但由于您的账户尚未激活，我们无法让您登录。
     sessions:
       user:
         signed_out: 成功注销。
@@ -694,6 +696,10 @@ zh-CN:
       catalogs_products: 产品
       allow_user_signup: 允许用户注册
       allow_user_signin: 允许用户注册
+      access_type: 访问类型
+      access_types:
+        public: 公共
+        private: 私密
     catalogs_product:
       catalog: 目录
       product: 产品
@@ -1421,6 +1427,10 @@ zh-CN:
         catalogs_products: 产品
         allow_user_signup: 允许用户注册
         allow_user_signin: 允许用户注册
+        access_type: 访问类型
+        access_types:
+          public: 公共
+          private: 私密
       catalogs_product:
         catalog: 目录
         product: 产品
@@ -1782,6 +1792,12 @@ zh-CN:
         present_group_name: 群组名称
         item: 项目（产品/组织）
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: 货币代码无效
     attributes:
       page:
         meta_description: 元描述
@@ -2148,6 +2164,10 @@ zh-CN:
         catalogs_products: 产品
         allow_user_signup: 允许用户注册
         allow_user_signin: 允许用户注册
+        access_type: 访问类型
+        access_types:
+          public: 公共
+          private: 私密
       catalogs_product:
         catalog: 目录
         product: 产品
@@ -3035,6 +3055,10 @@ zh-CN:
         catalogs_products: 产品
         allow_user_signup: 允许用户注册
         allow_user_signin: 允许用户注册
+        access_type: 访问类型
+        access_types:
+          public: 公共
+          private: 私密
       catalogs_product:
         catalog: 目录
         product: 产品

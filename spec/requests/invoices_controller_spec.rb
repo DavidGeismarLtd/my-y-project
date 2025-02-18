@@ -38,13 +38,13 @@ RSpec.describe 'Invoices', type: :request do
 
   describe 'GET /new' do
     it 'renders the new template with a new invoice and billing detail' do
-      get new_invoice_path(locale: :fr)
+      get new_invoice_path(locale: :fr, product_id: product.id)
       expect(response).to have_http_status(:ok)
     end
 
     it 'authorizes the invoice' do
       expect_any_instance_of(InvoicesController).to receive(:authorize).with(instance_of(Invoice))
-      get new_invoice_path(locale: :fr)
+      get new_invoice_path(locale: :fr, product_id: product.id)
     end
   end
 
@@ -74,12 +74,12 @@ RSpec.describe 'Invoices', type: :request do
 
       it 'does not create a new Invoice' do
         expect do
-          post invoices_path, params: { invoice: invoice_params, locale: :fr }
+          post invoices_path, params: { invoice: invoice_params, locale: :fr, product_id: product.id }
         end.not_to change(Invoice, :count)
       end
 
       it 're-renders the new template with billing detail' do
-        post invoices_path, params: { invoice: invoice_params, locale: :fr }
+        post invoices_path, params: { invoice: invoice_params, locale: :fr, product_id: product.id }
         expect(response).to render_template(:new)
       end
     end

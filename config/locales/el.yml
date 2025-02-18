@@ -271,6 +271,8 @@ el:
       back_to_app: Επιστροφή στον κατάλογο
   devise:
     registrations:
+      user:
+        signed_up: "Έχετε εγγραφεί με επιτυχία!"
       alerts:
         sign_ups_not_enabled: Οι εγγραφές δεν είναι εξουσιοδοτημένες αυτή τη στιγμή
     collaborators_excluded: Οι λογαριασμοί συνεργατών δεν έχουν πρόσβαση στην πλατφόρμα αγορών, παρακαλώ πηγαίνετε στην εκπαιδευτική πλατφόρμα μας
@@ -289,11 +291,11 @@ el:
         not_found_in_database: Αυτός ο λογαριασμός δεν ταιριάζει με τα αρχεία μας
         unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
         unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
-        locked: Η εγγραφή σας ήταν επιτυχής. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας είναι κλειδωμένος.
-        invalid: Άκυρος %{authentication_keys} ή κωδικός πρόσβασης.
-        invalid_token: Λανθασμένο διακριτικό αυθεντικοποίησης.
+        locked: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε, διότι ο λογαριασμός σας είναι κλειδωμένος.
+        invalid: Μη έγκυρο %{authentication_keys} ή password.
+        invalid_token: Μη έγκυρο διακριτικό αυθεντικοποίησης.
         timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
-        inactive: Η εγγραφή σας ήταν επιτυχής. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας δεν έχει ακόμα ενεργοποιηθεί.
+        inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορούσαμε να σας συνδεθούμε επειδή ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
       user:
         already_authenticated_as_user: Είστε ήδη συνδεδεμένοι ως χρήστης, παρακαλώ αποσυνδεθείτε πρώτα
         already_authenticated: Έχετε ήδη συνδεθεί.
@@ -694,6 +696,10 @@ el:
       catalogs_products: Προϊόντα
       allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
       allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
+      access_type: Τύπος πρόσβασης
+      access_types:
+        public: Δημόσιο
+        private: Ιδιωτική
     catalogs_product:
       catalog: Κατάλογος
       product: Προϊόν
@@ -1421,6 +1427,10 @@ el:
         catalogs_products: Προϊόντα
         allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
         allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
+        access_type: Τύπος πρόσβασης
+        access_types:
+          public: Δημόσιο
+          private: Ιδιωτική
       catalogs_product:
         catalog: Κατάλογος
         product: Προϊόν
@@ -1782,6 +1792,12 @@ el:
         present_group_name: Όνομα ομάδας
         item: Στοιχείο (Προϊόν/Οργανισμός...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Ο κωδικός νομίσματος δεν είναι έγκυρος
     attributes:
       page:
         meta_description: Περιγραφή Meta
@@ -2148,6 +2164,10 @@ el:
         catalogs_products: Προϊόντα
         allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
         allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
+        access_type: Τύπος πρόσβασης
+        access_types:
+          public: Δημόσιο
+          private: Ιδιωτική
       catalogs_product:
         catalog: Κατάλογος
         product: Προϊόν
@@ -3091,6 +3111,10 @@ el:
         catalogs_products: Προϊόντα
         allow_user_signup: Επιτρέψτε στον χρήστη να εγγραφεί
         allow_user_signin: Επιτρέψτε στον χρήστη να εγγραφεί
+        access_type: Τύπος πρόσβασης
+        access_types:
+          public: Δημόσιο
+          private: Ιδιωτική
       catalogs_product:
         catalog: Κατάλογος
         product: Προϊόν
@@ -4082,7 +4106,7 @@ el:
         checkout: Ταμείο
         by_author: By
         remove: Κατάργηση
-        empty_cart: Το καλάθι σας είναι άδειο. Συνεχίστε τις αγορές για να βρείτε μια κατάρτιση!
+        empty_cart: Το καλάθι σας είναι άδειο.
         continue_sales: Συνεχίστε τις αγορές
         alert:
           added_successfully: '%{item_name} προστέθηκε επιτυχώς στο καλάθι'

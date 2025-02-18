@@ -8,7 +8,7 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
   end
   let(:shop) { create(:shop, account:) }
   let(:learner) { create(:user, :customer, account:, lms_id: 'random_360_id') }
-  let(:product) { create(:product, account:, learning_item:) }
+  let(:product) { create(:product, account:, learning_item:, product_access_period_in_days: nil) }
   let(:stripe_event) { create(:stripe_event, account:) }
   let(:user_locale) { :en }
   let(:payment_transaction) { nil }

@@ -271,6 +271,8 @@ th:
       back_to_app: กลับไปที่แค็ตตาล็อก
   devise:
     registrations:
+      user:
+        signed_up: "You have successfully signed up !"
       alerts:
         sign_ups_not_enabled: การลงทะเบียนไม่ได้รับอนุญาตในขณะนี้
     collaborators_excluded: บัญชีผู้ทำงานร่วมกันไม่สามารถเข้าถึงแพลตฟอร์มการซื้อ โปรดไปที่แพลตฟอร์ม Elearning ของเรา
@@ -288,23 +290,23 @@ th:
         already_authenticated: คุณพิสูจน์ตัวจริงแล้ว
         not_found_in_database: บัญชีนี้ไม่ตรงกับบันทึกของเรา
         unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        unconfirmed: คุณต้องยืนยันที่อยู่อีเมลของคุณก่อนดำเนินการต่อ
+        locked: คุณสมัครใช้งานสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อค
         invalid: Invalid %{authentication_keys} or password.
         invalid_token: Jeton d'authentification incorrect.
         timeout: Your session expired. Please sign in again to continue.
         inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: คุณลงชื่อเข้าใช้เป็นผู้ใช้แล้ว โปรดออกจากระบบก่อน
         already_authenticated: คุณลงชื่อเข้าใช้แล้ว
         not_found_in_database: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
-        unauthenticated: You need to sign in or sign up before continuing.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
+        unauthenticated: คุณต้องลงชื่อเข้าใช้หรือลงทะเบียนก่อนดำเนินการต่อ
+        unconfirmed: คุณต้องยืนยันที่อยู่อีเมลของคุณก่อนดำเนินการต่อ
+        locked: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อก
+        invalid: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
         invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        timeout: เซสชันของคุณหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
+        inactive: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
     sessions:
       user:
         signed_out: ออกจากระบบเรียบร้อยแล้ว
@@ -694,6 +696,10 @@ th:
       catalogs_products: ผลิตภัณฑ์
       allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
       allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+      access_type: ประเภทการเข้าถึง
+      access_types:
+        public: สาธารณะ
+        private: ส่วนตัว
     catalogs_product:
       catalog: แค็ตตาล็อก
       product: ผลิตภัณฑ์
@@ -1421,6 +1427,10 @@ th:
         catalogs_products: ผลิตภัณฑ์
         allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
         allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+        access_type: ประเภทการเข้าถึง
+        access_types:
+          public: สาธารณะ
+          private: ส่วนตัว
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -1782,6 +1792,12 @@ th:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: คำอธิบายเมตา
@@ -2148,6 +2164,10 @@ th:
         catalogs_products: ผลิตภัณฑ์
         allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
         allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+        access_type: ประเภทการเข้าถึง
+        access_types:
+          public: สาธารณะ
+          private: ส่วนตัว
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์
@@ -3035,6 +3055,10 @@ th:
         catalogs_products: ผลิตภัณฑ์
         allow_user_signup: อนุญาตให้ผู้ใช้สมัคร
         allow_user_signin: อนุญาตให้ผู้ใช้สมัคร
+        access_type: ประเภทการเข้าถึง
+        access_types:
+          public: สาธารณะ
+          private: ส่วนตัว
       catalogs_product:
         catalog: แค็ตตาล็อก
         product: ผลิตภัณฑ์

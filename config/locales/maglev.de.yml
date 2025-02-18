@@ -30,33 +30,33 @@ de:
           navbar_simple:
             name: "Kopfzeile"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "Mobil-Logo"
+              gradient_start: "Anfangfarbe"
+              gradient_end: "Endfarbe"
           shop_all_products:
-            name: "All products"
+            name: "Alle Produkte"
             settings:
               title: "Titel"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "Untertitel"
+              display_filters: "Daten anzeigen nach Filter?"
+              gradient_start: "Anfangfarbe"
+              gradient_end: "Endfarbe"
             blocks:
               label: "Produkte"
               list_item:
                 settings:
                   product: "Produkt"
           content_text_left:
-            name: "Simple text"
+            name: "Einfacher Text"
             settings:
               title: "Titel"
-              body: "Body"
+              body: "Textkörper"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Endfarbe"
           select_account:
-            name: "Select account"
+            name: "Konto auswählen"
             settings:
-              title: "Main title"
+              title: "Haupttitel"
               individual_account_title: "Titel"
               individual_account_body: "Text"
               team_account_title: "Titel"
@@ -64,15 +64,15 @@ de:
               existing_account_title: "Titel"
               existing_account_body: "Text"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "Endfarbe"
           contact_simple:
             name: "Uns kontaktieren"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "Titel links"
+              body: "Text links"
+              form_title: "Formulartitel"
+              gradient_start: "Anfangfarbe"
+              gradient_end: "Endfarbe"
           footer_01:
             name: "Fußzeile"
             settings:

@@ -271,6 +271,8 @@ cs:
       back_to_app: Zpět do katalogu
   devise:
     registrations:
+      user:
+        signed_up: "Úspěšně jste se zaregistrovali!"
       alerts:
         sign_ups_not_enabled: Registrace momentálně nejsou povoleny
     collaborators_excluded: Účty spolupracovníků nemají přístup k nákupní platformě, přejděte prosím na naši platformu Elearning
@@ -288,23 +290,23 @@ cs:
         already_authenticated: Již jste ověřeni
         not_found_in_database: Tento účet neodpovídá našim záznamům
         unauthenticated: Před pokračováním se musíte přihlásit nebo zaregistrovat.
-        unconfirmed: Než budete moci pokračovat, musíte potvrdit svou e-mailovou adresu.
-        locked: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet je zablokován.
+        unconfirmed: Před pokračováním je třeba potvrdit vaši e-mailovou adresu.
+        locked: Úspěšně jste se zaregistrovali. Do systému vás ale nemůžeme přihlásit, protože váš účet je uzamčený.
         invalid: Neplatný %{authentication_keys} nebo heslo.
         invalid_token: Neplatný ověřovací token.
-        timeout: Vypršela platnost vašeho sezení. Pokračujte prosím opětovným přihlášením.
-        inactive: Úspěšně jste se zaregistrovali. Nemohli jsme vás však přihlásit, protože váš účet ještě není aktivován.
+        timeout: Platnost vaší relace vypršela. Pokračujte prosím opětovným přihlášením.
+        inactive: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet ještě není aktivován.
       user:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Již jste přihlášen(a).
         not_found_in_database: Neplatný %{authentication_keys} nebo heslo.
         unauthenticated: Před pokračováním se musíte přihlásit nebo zaregistrovat.
-        unconfirmed: You have to confirm your email address before continuing.
-        locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unconfirmed: Před pokračováním potvrďte svou e-mailovou adresu.
+        locked: Úspěšně jste se zaregistrovali. Do systému se však nemůžete přihlásit, protože váš účet je uzamčen.
+        invalid: Neplatný %{authentication_keys} nebo heslo.
+        invalid_token: Neplatný ověřovací token.
+        timeout: Vypršela platnost vašeho přihlášení. Pokračujte prosím opětovným přihlášením.
+        inactive: Úspěšně jste se zaregistrovali. Do systému se však nemůžete přihlásit, protože váš účet ještě není aktivní.
     sessions:
       user:
         signed_out: Úspěšné odhlášení.
@@ -694,6 +696,10 @@ cs:
       catalogs_products: Produkty
       allow_user_signup: Povolit uživateli se zaregistrovat
       allow_user_signin: Povolit uživateli se zaregistrovat
+      access_type: Typ účtu
+      access_types:
+        public: Veřejné
+        private: Soukromé
     catalogs_product:
       catalog: Katalog
       product: Produkt
@@ -1421,6 +1427,10 @@ cs:
         catalogs_products: Produkty
         allow_user_signup: Povolit uživateli se zaregistrovat
         allow_user_signin: Povolit uživateli se zaregistrovat
+        access_type: Typ účtu
+        access_types:
+          public: Veřejné
+          private: Soukromé
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -1782,6 +1792,12 @@ cs:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Meta popis
@@ -2148,6 +2164,10 @@ cs:
         catalogs_products: Produkty
         allow_user_signup: Povolit uživateli registraci
         allow_user_signin: Povolit uživateli registraci
+        access_type: Typ účtu
+        access_types:
+          public: Veřejné
+          private: Soukromé
       catalogs_product:
         catalog: Katalog
         product: Produkt
@@ -3203,6 +3223,10 @@ cs:
         catalogs_products: Produkty
         allow_user_signup: Povolit uživateli registraci
         allow_user_signin: Povolit uživateli registraci
+        access_type: Typ účtu
+        access_types:
+          public: Veřejné
+          private: Soukromé
       catalogs_product:
         catalog: Katalog
         product: Produkt

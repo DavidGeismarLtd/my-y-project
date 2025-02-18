@@ -26,6 +26,7 @@ RSpec.describe 'Quotes', type: :request do
       to_contact_last_name: 'Doe',
       to_contact_email: 'john.doe@example.com',
       to_contact_phone: '123-456-7890',
+      product_id: product.id,
       line_items_attributes: [
         { product_id: product.id, quantity: 2 }
       ]
@@ -38,13 +39,13 @@ RSpec.describe 'Quotes', type: :request do
 
   describe 'GET /new' do
     it 'renders the new template with a new quote and billing detail' do
-      get new_quote_path(locale: :fr)
+      get new_quote_path(locale: :fr, product_id: product.id)
       expect(response).to have_http_status(:ok)
     end
 
     it 'authorizes the quote' do
       expect_any_instance_of(QuotesController).to receive(:authorize).with(instance_of(Quote))
-      get new_quote_path(locale: :fr)
+      get new_quote_path(locale: :fr, product_id: product.id)
     end
   end
 
@@ -52,7 +53,7 @@ RSpec.describe 'Quotes', type: :request do
     context 'with valid params' do
       it 'creates a new Quote' do
         expect do
-          post quotes_path, params: { quote: quote_params, locale: :fr }
+          post quotes_path, params: { quote: quote_params, locale: :fr}
         end.to change(Quote, :count).by(1)
       end
 

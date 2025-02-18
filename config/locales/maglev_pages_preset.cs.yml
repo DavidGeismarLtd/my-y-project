@@ -17,7 +17,7 @@ cs:
         title: "Kontaktujte nás"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "Kontaktujte nás"
             body: "Lorem ipsum..."
             form_title: "Poslat zprávu"
       select_account:
@@ -35,7 +35,7 @@ cs:
         title: "Smluvní podmínky"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "Smluvní podmínky"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Zásady ochrany osobních údajů"

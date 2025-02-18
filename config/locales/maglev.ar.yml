@@ -28,35 +28,35 @@ ar:
             text_color_on_gradient: "لون النص على التدرج"
         sections:
           navbar_simple:
-            name: "Header"
+            name: "عنوان"
             settings:
-              mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              mobile_logo: "شعار الجوال"
+              gradient_start: "لون البداية"
+              gradient_end: "لون النهاية"
           shop_all_products:
-            name: "All products"
+            name: "جميع المُنتجات"
             settings:
               title: "العنوان"
-              subtitle: "Subtitle"
-              display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              subtitle: "عنوان فرعي"
+              display_filters: "عرض عامل <span translate=\\\"no\\\">الترشيح</span>؟"
+              gradient_start: "لون البداية"
+              gradient_end: "لون النهاية"
             blocks:
-              label: "Products"
+              label: "المُنتجات"
               list_item:
                 settings:
                   product: "المُنتج"
           content_text_left:
-            name: "Simple text"
+            name: "نص بسيط"
             settings:
               title: "العنوان"
-              body: "Body"
+              body: "نص"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "لون النهاية"
           select_account:
-            name: "Select account"
+            name: "تحديد حساب"
             settings:
-              title: "Main title"
+              title: "العنوان الرئيسي"
               individual_account_title: "العنوان"
               individual_account_body: "نص"
               team_account_title: "العنوان"
@@ -64,15 +64,15 @@ ar:
               existing_account_title: "العنوان"
               existing_account_body: "نص"
               gradient_start:
-              gradient_end: "End color"
+              gradient_end: "لون النهاية"
           contact_simple:
             name: "اتصل بنا"
             settings:
-              title: "Left title"
-              body: "Left text"
-              form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              title: "العنوان الأيسر"
+              body: "النص الأيسر"
+              form_title: "عنوان النموذج"
+              gradient_start: "لون البداية"
+              gradient_end: "لون النهاية"
           footer_01:
             name: "التذييل"
             settings:
