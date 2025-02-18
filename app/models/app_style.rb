@@ -3,8 +3,8 @@
 # Table name: app_styles
 #
 #  id                             :bigint           not null, primary key
-#  background_gradient_end        :string           default("#EDFBF4")
-#  background_gradient_start      :string           default("#EDFBF4")
+#  background_gradient_end        :string           default("#C25549")
+#  background_gradient_start      :string           default("#C25549")
 #  base_text_color                :string           default("#32325D")
 #  btn_primary_background_color   :string           default("#F26A5B")
 #  btn_primary_text_color         :string           default("#FFFAFC")
@@ -17,7 +17,7 @@
 #  font_href                      :string           default("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap")
 #  tag_background_color           :string           default("#FFD029")
 #  tag_text_color                 :string           default("#32325D")
-#  text_color_on_gradient         :string           default("#2E3463")
+#  text_color_on_gradient         :string           default("#FFFFFF")
 #  created_at                     :datetime         not null
 #  updated_at                     :datetime         not null
 #  account_id                     :bigint           not null
