@@ -13,7 +13,7 @@ module Cache
     end
 
     def fetch(key, options = nil)
-      puts "Fetching KEY `#{key}`" # .green
+      # puts "Fetching KEY `#{key}`" # .green
       Rails.cache.fetch(key, options) do
         # puts "Building cache for KEY `#{key}`" # .green
         yield if block_given?
