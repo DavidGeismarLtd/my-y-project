@@ -101,6 +101,9 @@ module Api
           :rise_up_sso_secret,
           :rise_up_base_url,
           :logo_url,
+          :btn_primary_background_color,
+          :background_gradient_end,
+          :background_gradient_start,
           extra_language_codes: [],
           extra_currency_codes: [],
           managers: []

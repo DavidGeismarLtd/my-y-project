@@ -202,7 +202,11 @@ module Stripe
 
     def invoice_data
      @invoice_data ||= account.stripe_invoice_data.merge!(
-        metadata: stripe_metadata.merge!(billing_reason: 'yunoo_checkout_session')
+        ::Stripe::CheckoutSessionInvoiceDataService.call(
+          account: account,
+          user: user,
+          stripe_products_metadata: stripe_metadata[:products]
+        )
       )
     end
 
