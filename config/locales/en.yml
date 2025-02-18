@@ -271,6 +271,8 @@ en:
       back_to_app: Back to catalog
   devise:
     registrations:
+      user:
+        signed_up: "You have successfully signed up !"
       alerts:
         sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
@@ -1068,7 +1070,7 @@ en:
     label:
        <<: *commons
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

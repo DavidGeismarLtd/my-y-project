@@ -271,6 +271,8 @@ es:
       back_to_app: Back to catalog
   devise:
     registrations:
+      user:
+        signed_up: "¡ Te has registrado correctamente!"
       alerts:
         sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
@@ -287,13 +289,13 @@ es:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, cierra la sesión primero
         already_authenticated: Ya estás autenticado
         not_found_in_database: This account does'nt match our records
-      unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
-      unconfirmed: Debes confirmar tu dirección de correo electrónico antes de continuar.
-      locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada.
-      invalid: '%{authentication_keys} o contraseña no válidos.'
-      invalid_token: Token de autenticación incorrecto.
-      timeout: Tu sesión ha caducado. Vuelve a iniciar sesión para continuar.
-      inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
+        unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
+        unconfirmed: Debe confirmar su dirección de correo electrónico antes de continuar.
+        locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada.
+        invalid: '%{authentication_keys} o contraseña no válidos.'
+        invalid_token: Token de autenticación incorrecto.
+        timeout: Tu sesión ha caducado. Inicia sesión de nuevo para continuar.
+        inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
       user:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, primero cierra la sesión
         already_authenticated: You're already authenticated
@@ -306,8 +308,6 @@ es:
         timeout: Tu sesión expiró. Vuelve a iniciar sesión para continuar.
         inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
     sessions:
-      signed_out: Sesión cerrada correctamente.
-      signed_in: Inicio de sesión correcto.
       user:
         signed_out: Signed out successfully.
         signed_in: Signed in successfully.
@@ -331,12 +331,6 @@ es:
         administrator:
           subject: "Has sido invitado a unirte a %{account_name} como administrador"
   common:
-    account_owner:
-      first_name: Nombre
-      last_name: Apellidos
-      email: Correo electrónico
-    navigation:
-      back_to_ressource: Volver a %{resource}
     page:
       meta_description: Meta descripción
       og_description: Descripción OG
@@ -570,6 +564,10 @@ es:
       background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
       font_css_rule: Regla CSS (font-family)
       font_href: Enlace tipográfico
+    account_owner:
+      first_name: Nombre
+      last_name: Apellidos
+      email: Correo electrónico
     global_config:
       global_config: Configuración global
       rise_up_base_url: URL base de Rise Up
@@ -874,8 +872,6 @@ es:
       user: Cliente
       registrations: Registros
       total_amount_with_tax: Precio total
-      unit_price: Precio unitario
-      price: Precio
       total_amount_without_tax: Total sin impuestos
       total_amount_tax: Importe de los impuestos
       total_amount_discount: Descuento total
@@ -1066,12 +1062,6 @@ es:
       item: Elemento (Producto/Organización...)
   helpers:
     label:
-      account_owner:
-        first_name: Nombre
-        last_name: Apellidos
-        email: Correo electrónico
-      navigation:
-        back_to_ressource: Volver a %{resource}
       page:
         meta_description: Meta descripción
         og_description: Descripción OG
@@ -1305,6 +1295,10 @@ es:
         background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
+      account_owner:
+        first_name: Nombre
+        last_name: Apellidos
+        email: Correo electrónico
       global_config:
         global_config: Configuración global
         rise_up_base_url: URL base de Rise Up
@@ -1609,8 +1603,6 @@ es:
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
-        unit_price: Precio unitario
-        price: Precio
         total_amount_without_tax: Total sin impuestos
         total_amount_tax: Importe de los impuestos
         total_amount_discount: Descuento total
@@ -1800,13 +1792,13 @@ es:
         present_group_name: Nombre del grupo
         item: Elemento (producto/organización, etc.)
   activemodel:
+    errrors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: El código de moneda no es válido
     attributes:
-      account_owner:
-        first_name: Nombre
-        last_name: Apellidos
-        email: Correo electrónico
-      navigation:
-        back_to_ressource: Volver a %{resource}
       page:
         meta_description: Meta descripción
         og_description: Descripción OG
@@ -2040,6 +2032,10 @@ es:
         background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
+      account_owner:
+        first_name: Nombre
+        last_name: Apellidos
+        email: Correo electrónico
       global_config:
         global_config: Configuración global
         rise_up_base_url: URL base de Rise Up
@@ -2344,8 +2340,6 @@ es:
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
-        unit_price: Unit Price
-        price: Precio
         total_amount_without_tax: Total sin impuestos
         total_amount_tax: Importe de los impuestos
         total_amount_discount: Descuento total
@@ -2752,12 +2746,6 @@ es:
         one: Presupuesto
         other: Presupuestos
     attributes:
-      account_owner:
-        first_name: Nombre
-        last_name: Apellidos
-        email: Correo electrónico
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta descripción
         og_description: Descripción OG
@@ -2991,6 +2979,10 @@ es:
         background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
         font_css_rule: Regla CSS (font-family)
         font_href: Enlace tipográfico
+      account_owner:
+        first_name: Nombre
+        last_name: Apellidos
+        email: Correo electrónico
       global_config:
         global_config: Configuración global
         rise_up_base_url: URL base de Rise Up
@@ -3295,8 +3287,6 @@ es:
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
-        unit_price: Precio unitario
-        price: Precio
         total_amount_without_tax: Total sin impuestos
         total_amount_tax: Importe de los impuestos
         total_amount_discount: Descuento total
@@ -3707,10 +3697,6 @@ es:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
-    footer:
-      account: Cuenta
-      ressources: Recursos
-      links: Links
     learners:
       learner:
         organization_owner: Líder del equipo
@@ -4121,7 +4107,6 @@ es:
         by_author: Al
         remove: Eliminar
         empty_cart: Su carrito está vacío.
-        continue_shopping: Keep shopping to find a course
         continue_sales: Seguir comprando
         alert:
           added_successfully: '%{item_name} se ha añadido correctamente al carrito'
@@ -4191,10 +4176,6 @@ es:
           login: Iniciar sesión
     sessions:
       unlimited_seats: plazas ilimitadas
-      no_seats_available: no hay plazas disponibles en las clases
-      available_seats:
-        one: "1 seat available"
-        other: "%{count} seats available"
       starting_from: A partir de
       from: De
       to: a

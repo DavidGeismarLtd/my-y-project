@@ -11,7 +11,7 @@ RSpec.describe(
   let(:acquisition_mode) { 'free' }
   context 'when learning item is a training' do
     let(:learning_item) { create(:rise_up_training, account:) }
-    context 'When a signed in subscribing ot a free product' do
+    context 'When a signed in user registers to a free product' do
       it 'ends up on the thank you page' do
         click_on "S'inscrire"
         expect(page).to have_current_path("/fr/thank-you?free_product_id=#{product.id}")

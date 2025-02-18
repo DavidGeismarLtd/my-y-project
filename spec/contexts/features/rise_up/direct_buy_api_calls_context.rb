@@ -1,6 +1,7 @@
 require 'rails_helper'
 RSpec.shared_context 'rise_up/direct_buy_api_calls_context', shared_context: :metadata do
   before do
+    allow(LearningManagementSystems::RiseUp::UpdateUserSuspendDateService).to receive(:call).and_return(true)
     allow(LearningManagementSystems::RiseUp::UpdateSeatsAvailabilityService).to receive(:call).and_return(true)
     allow(LearningManagementSystems::RiseUp::UpdateSessionsAvailabilityService).to receive(:call).and_return(true)
     allow_any_instance_of(RiseUp::Client).to receive(:create_user).and_return(OpenStruct.new(id: 'random-id',

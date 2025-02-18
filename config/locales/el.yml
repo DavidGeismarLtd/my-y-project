@@ -271,6 +271,8 @@ el:
       back_to_app: Επιστροφή στον κατάλογο
   devise:
     registrations:
+      user:
+        signed_up: "Έχετε εγγραφεί με επιτυχία!"
       alerts:
         sign_ups_not_enabled: Οι εγγραφές δεν είναι εξουσιοδοτημένες αυτή τη στιγμή
     collaborators_excluded: Οι λογαριασμοί συνεργατών δεν έχουν πρόσβαση στην πλατφόρμα αγορών, παρακαλώ πηγαίνετε στην εκπαιδευτική πλατφόρμα μας
@@ -287,13 +289,13 @@ el:
         already_authenticated_as_user: Έχετε ήδη συνδεθεί ως χρήστης, παρακαλώ αποσυνδεθείτε πρώτα
         already_authenticated: Έχετε ήδη πιστοποιηθεί
         not_found_in_database: Αυτός ο λογαριασμός δεν ταιριάζει με τα αρχεία μας
-      unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
-      unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
-      locked: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορούσαμε να σας συνδέσουμε καθώς ο λογαριασμός σας είναι κλειδωμένος.
-      invalid: Μη έγκυρο %{authentication_keys} ή κωδικός πρόσβασης.
-      invalid_token: Εσφαλμένο διακριτικό πιστοποίησης.
-      timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
-      inactive: Η εγγραφή σας έγινε επιτυχώς. Ωστόσο, δεν μπορούσαμε να σας συνδεθούμε γιατί ο λογαριασμός σας δεν είναι ακόμα ενεργοποιημένος.
+        unauthenticated: Πρέπει να συνδεθείτε ή να εγγραφείτε πριν συνεχίσετε.
+        unconfirmed: Πρέπει να επιβεβαιώσετε τη διεύθυνση email σας πριν συνεχίσετε.
+        locked: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε, διότι ο λογαριασμός σας είναι κλειδωμένος.
+        invalid: Μη έγκυρο %{authentication_keys} ή password.
+        invalid_token: Μη έγκυρο διακριτικό αυθεντικοποίησης.
+        timeout: Η συνεδρία σας έληξε. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
+        inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορούσαμε να σας συνδεθούμε επειδή ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
       user:
         already_authenticated_as_user: Είστε ήδη συνδεδεμένοι ως χρήστης, παρακαλώ αποσυνδεθείτε πρώτα
         already_authenticated: Έχετε ήδη συνδεθεί.
@@ -306,8 +308,6 @@ el:
         timeout: Η συνεδρία σας έχει λήξει. Παρακαλώ συνδεθείτε ξανά για να συνεχίσετε.
         inactive: Έχετε εγγραφεί με επιτυχία. Ωστόσο, δεν μπορέσαμε να σας συνδέσουμε επειδή ο λογαριασμός σας δεν είναι ακόμη ενεργοποιημένος.
     sessions:
-      signed_out: Αποσυνδεθήκατε επιτυχώς.
-      signed_in: Συνδεθήκατε με επιτυχία.
       user:
         signed_out: Αποσυνδεθήκατε επιτυχώς.
         signed_in: Συνδεθήκατε επιτυχώς.
@@ -331,12 +331,6 @@ el:
         administrator:
           subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
   common:
-    account_owner:
-      first_name: Όνομα
-      last_name: Επώνυμο
-      email: Email
-    navigation:
-      back_to_ressource: Πίσω στο %{resource}
     page:
       meta_description: Meta περιγραφή
       og_description: OG περιγραφή
@@ -570,6 +564,10 @@ el:
       background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
       font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
       font_href: Σύνδεσμος τυπογραφίας
+    account_owner:
+      first_name: Όνομα
+      last_name: Επώνυμο
+      email: Email
     global_config:
       global_config: Διαμόρφωση παγκοσμίως
       rise_up_base_url: Rise Up βάση url
@@ -874,8 +872,6 @@ el:
       user: Πελάτης
       registrations: Εγγραφές
       total_amount_with_tax: Συνολική Τιμή
-      unit_price: Τιμή Μονάδας
-      price: Τιμή
       total_amount_without_tax: Σύνολο χωρίς φόρους
       total_amount_tax: Ποσό Φόρου
       total_amount_discount: Συνολική Έκπτωση
@@ -1066,12 +1062,6 @@ el:
       item: Αντικείμενο (Προϊόν/Οργανισμός...)
   helpers:
     label:
-      account_owner:
-        first_name: Όνομα
-        last_name: Επώνυμο
-        email: Email
-      navigation:
-        back_to_ressource: Πίσω στο %{resource}
       page:
         meta_description: Περιγραφή Meta
         og_description: Περιγραφή OG
@@ -1305,6 +1295,10 @@ el:
         background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στην εκπαιδευτική σελίδα)
         font_css_rule: Κανόνας CSS (font-family)
         font_href: Σύνδεσμος ορθογραφικού λάθους
+      account_owner:
+        first_name: Όνομα
+        last_name: Επώνυμο
+        email: Email
       global_config:
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url
@@ -1609,8 +1603,6 @@ el:
         user: Πελάτης
         registrations: Εγγραφές
         total_amount_with_tax: Συνολική τιμή
-        unit_price: Τιμή Μονάδας
-        price: Τιμή
         total_amount_without_tax: Σύνολο χωρίς φόρους
         total_amount_tax: Ποσό φόρου
         total_amount_discount: Συνολική έκπτωση
@@ -1800,13 +1792,13 @@ el:
         present_group_name: Όνομα ομάδας
         item: Στοιχείο (Προϊόν/Οργανισμός...)
   activemodel:
+    errrors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Ο κωδικός νομίσματος δεν είναι έγκυρος
     attributes:
-      account_owner:
-        first_name: Όνομα
-        last_name: Επώνυμο
-        email: Email
-      navigation:
-        back_to_ressource: Πίσω στο %{resource}
       page:
         meta_description: Περιγραφή Meta
         og_description: Περιγραφή OG
@@ -2040,6 +2032,10 @@ el:
         background_gradient_end: Χρώμα τέλους κλίσης (αρχική σελίδα, στόχοι στη σελίδα εκπαίδευσης)
         font_css_rule: Κανόνας Css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
+      account_owner:
+        first_name: Όνομα
+        last_name: Επώνυμο
+        email: Email
       global_config:
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url
@@ -2344,8 +2340,6 @@ el:
         user: Πελάτης
         registrations: Εγγραφές
         total_amount_with_tax: Συνολική τιμή
-        unit_price: Τιμή Μονάδας
-        price: Τιμή
         total_amount_without_tax: Σύνολο προ φόρων
         total_amount_tax: Ποσό φόρου
         total_amount_discount: Συνολική έκπτωση
@@ -2752,12 +2746,6 @@ el:
         one: Προσφορά
         other: Προσφορές
     attributes:
-      account_owner:
-        first_name: Όνομα
-        last_name: Επώνυμο
-        email: Email
-      navigation:
-        back_to_ressource: Πίσω στο %{resource}
       page:
         meta_description: Περιγραφή Meta
         og_description: Περιγραφή OG
@@ -2991,6 +2979,10 @@ el:
         background_gradient_end: Τελικό χρώμα διαβάθμισης (αρχική σελίδα, στόχοι στην σελίδα κατάρτισης)
         font_css_rule: Κανόνας css (οικογένεια γραμματοσειρών)
         font_href: Σύνδεσμος τυπογραφικού λάθους
+      account_owner:
+        first_name: Όνομα
+        last_name: Επώνυμο
+        email: Email
       global_config:
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url
@@ -3295,8 +3287,6 @@ el:
         user: Πελάτης
         registrations: Εγγραφές
         total_amount_with_tax: Συνολική τιμή
-        unit_price: Τιμή Μονάδας
-        price: Τιμή
         total_amount_without_tax: Σύνολο προ φόρων
         total_amount_tax: Ποσό φόρου
         total_amount_discount: Συνολική έκπτωση
@@ -3707,10 +3697,6 @@ el:
   callback_form_submission:
     success: Το μήνυμά σας στάλθηκε επιτυχώς, θα επικοινωνήσουμε μαζί σας σύντομα
   views:
-    footer:
-      account: Λογαριασμός
-      ressources: Πόροι
-      links: Σύνδεσμοι
     learners:
       learner:
         organization_owner: Αρχηγός ομάδας
@@ -4121,7 +4107,6 @@ el:
         by_author: By
         remove: Κατάργηση
         empty_cart: Το καλάθι σας είναι άδειο.
-        continue_shopping: Συνεχίστε τα ψώνια για να βρείτε ένα μάθημα
         continue_sales: Συνεχίστε τις αγορές
         alert:
           added_successfully: '%{item_name} προστέθηκε επιτυχώς στο καλάθι'
@@ -4191,10 +4176,6 @@ el:
           login: Είσοδος
     sessions:
       unlimited_seats: απεριόριστο
-      no_seats_available: δεν υπάρχουν διαθέσιμες θέσεις στις τάξεις
-      available_seats:
-        one: "1 διαθέσιμη θέση"
-        other: "%{count} διαθέσιμες θέσεις"
       starting_from: Από
       from: Από
       to: μέχρι

@@ -271,6 +271,8 @@ zh-CN:
       back_to_app: 返回目录
   devise:
     registrations:
+      user:
+        signed_up: "您已成功注册！"
       alerts:
         sign_ups_not_enabled: 目前不允许注册
     collaborators_excluded: 协作者账户没有访问购买平台的权限，请前往我们的E-learning平台
@@ -287,13 +289,13 @@ zh-CN:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已通过身份验证
         not_found_in_database: 此帐户与我们的记录不符
-      unauthenticated: 您需要登录或注册后才能继续。
-      unconfirmed: 在继续之前，您必须确认您的电子邮箱。
-      locked: 您已成功注册。但是，由于您的账户被锁定，我们无法让您登录。
-      invalid: 无效的%{authentication_keys}或密码。
-      invalid_token: Jeton d'authentification incorrect.
-      timeout: 您的会话已过期。请重新登录以继续。
-      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: 您需要登录或注册后才能继续。
+        unconfirmed: 在继续之前，您必须确认您的email地址。
+        locked: 您已成功注册。然而，由于您的帐户已被锁定，我们无法让您登录。
+        invalid: 无效的%{authentication_keys}或密码。
+        invalid_token: 认证令牌错误。
+        timeout: 您的会话已过期。请重新登录以继续。
+        inactive: 您已成功注册。但是，由于您的帐户尚未激活，我们无法为您登录。
       user:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已登录。
@@ -306,8 +308,6 @@ zh-CN:
         timeout: 您的会话已过期。请重新登录以继续。
         inactive: 您已成功注册。但由于您的账户尚未激活，我们无法让您登录。
     sessions:
-      signed_out: Signed out successfully.
-      signed_in: 登录成功。
       user:
         signed_out: 成功注销。
         signed_in: 成功登录。
@@ -331,12 +331,6 @@ zh-CN:
         administrator:
           subject: "您被邀请以管理员身份加入%{account_name}"
   common:
-    account_owner:
-      first_name: 名
-      last_name: 姓
-      email: 电子邮件地址
-    navigation:
-      back_to_ressource: Back to %{resource}
     page:
       meta_description: Meta 描述
       og_description: OG 描述
@@ -570,6 +564,10 @@ zh-CN:
       background_gradient_end: End gradient color (homepage, goals on training page)
       font_css_rule: Css 规则（字体系列）
       font_href: 排版链接
+    account_owner:
+      first_name: 名
+      last_name: 姓
+      email: 电子邮件地址
     global_config:
       global_config: 全局配置
       rise_up_base_url: Rise Up 基本网址
@@ -874,8 +872,6 @@ zh-CN:
       user: 客户
       registrations: 注册
       total_amount_with_tax: 总价
-      unit_price: Unit Price
-      price: 价格
       total_amount_without_tax: 税前总计
       total_amount_tax: 税额
       total_amount_discount: 总折扣
@@ -1066,12 +1062,6 @@ zh-CN:
       item: 项目 (产品/组织...)
   helpers:
     label:
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: 电子邮件地址
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: 元描述
         og_description: OG描述
@@ -1305,6 +1295,10 @@ zh-CN:
         background_gradient_end: 结束渐变颜色（主页，培训页面上的目标）
         font_css_rule: CSS 规则 （字体家族）
         font_href: 排版链接
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: 电子邮件地址
       global_config:
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
@@ -1609,8 +1603,6 @@ zh-CN:
         user: 客户
         registrations: 注册
         total_amount_with_tax: 总价
-        unit_price: Unit Price
-        price: 价格
         total_amount_without_tax: 税前总计
         total_amount_tax: 税额
         total_amount_discount: 总折扣
@@ -1800,13 +1792,13 @@ zh-CN:
         present_group_name: 群组名称
         item: 项目（产品/组织）
   activemodel:
+    errrors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: 货币代码无效
     attributes:
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: 电子邮件地址
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: 元描述
         og_description: OG描述
@@ -2040,6 +2032,10 @@ zh-CN:
         background_gradient_end: 结束梯度颜色<b>(</b>主页，培训页面上的目标）
         font_css_rule: CSS规则<b>(</b>font-family)
         font_href: 排版链接
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: 电子邮件地址
       global_config:
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
@@ -2344,8 +2340,6 @@ zh-CN:
         user: 客户
         registrations: 注册
         total_amount_with_tax: 总价
-        unit_price: Unit Price
-        price: 价格
         total_amount_without_tax: 税前总计
         total_amount_tax: 税额
         total_amount_discount: 总折扣
@@ -2696,12 +2690,6 @@ zh-CN:
       quote:
         other: 报价
     attributes:
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: 电子邮件地址
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: 元描述
         og_description: OG描述
@@ -2935,6 +2923,10 @@ zh-CN:
         background_gradient_end: 结束渐变颜色（主页，培训页目标）
         font_css_rule: CSS规则（字体族）
         font_href: 链接排版
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: 电子邮件地址
       global_config:
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
@@ -3239,8 +3231,6 @@ zh-CN:
         user: 客户
         registrations: 注册
         total_amount_with_tax: 总价
-        unit_price: Unit Price
-        price: 价格
         total_amount_without_tax: 税前总计
         total_amount_tax: 税额
         total_amount_discount: 总折扣
@@ -3649,10 +3639,6 @@ zh-CN:
   callback_form_submission:
     success: 您的消息已成功发送，我们将很快回复您
   views:
-    footer:
-      account: 帐户
-      ressources: Ressources
-      links: Links
     learners:
       learner:
         organization_owner: 团队负责人
@@ -4063,7 +4049,6 @@ zh-CN:
         by_author: By
         remove: 移除
         empty_cart: 您的购物车是空的。继续购物以查找课程！
-        continue_shopping: Keep shopping to find a course
         continue_sales: 继续购物
         alert:
           added_successfully: '%{item_name}成功添加到购物车'
@@ -4133,9 +4118,6 @@ zh-CN:
           login: 登录
     sessions:
       unlimited_seats: 无限座位
-      no_seats_available: 班级中没有可用座位
-      available_seats:
-        other: "%{count} seats available"
       starting_from: 起始于
       from: 从
       to: 至

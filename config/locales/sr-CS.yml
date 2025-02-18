@@ -271,6 +271,8 @@ sr-Latn:
       back_to_app: Nazad na katalog
   devise:
     registrations:
+      user:
+        signed_up: "Uspešno ste se prijavili!"
       alerts:
         sign_ups_not_enabled: Registracija trenutno nije dozvoljena
     collaborators_excluded: Nalozi saradnika nemaju pristup platformi za kupovinu, molimo idite na našu e-learning platformu
@@ -287,13 +289,13 @@ sr-Latn:
         already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo prvo se odjavite
         already_authenticated: Već ste autentifikovani
         not_found_in_database: Ovaj nalog ne odgovara našim zapisima
-      unauthenticated: Potrebno je da se prijavite ili registrujete pre nego što nastavite.
-      unconfirmed: Morate da potvrdite svoju email adresu pre nego što nastavite.
-      locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
-      invalid: Nevažeći %{authentication_keys} ili lozinka.
-      invalid_token: Jeton d'authentification incorrect.
-      timeout: Vaša sesija je istekla. Molimo vas da se ponovo prijavite da biste nastavili.
-      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        unauthenticated: Morate se prijaviti ili registrovati pre nego što nastavite.
+        unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
+        locked: Uspešno ste se prijavili. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+        invalid: Neispravan %{authentication_keys} ili password.
+        invalid_token: Nepotrošan token za autentikaciju.
+        timeout: Vaša session je istekla. Molimo vas prijavite se ponovo da biste nastavili.
+        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije activated.
       user:
         already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo odjavite se prvo
         already_authenticated: Već ste prijavljeni.
@@ -306,8 +308,6 @@ sr-Latn:
         timeout: Vaša sesija je istekla. Molimo prijavite se ponovo da biste nastavili.
         inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije aktiviran.
     sessions:
-      signed_out: Signed out successfully.
-      signed_in: Uspešno ste se prijavili.
       user:
         signed_out: Uspešno odjavljeni.
         signed_in: Uspešno prijavljeni.
@@ -331,12 +331,6 @@ sr-Latn:
         administrator:
           subject: "Pozvani ste da se pridružite %{account_name} kao administrator"
   common:
-    account_owner:
-      first_name: Ime
-      last_name: Prezime
-      email: E-pošta
-    navigation:
-      back_to_ressource: Back to %{resource}
     page:
       meta_description: Meta opis
       og_description: OG opis
@@ -570,6 +564,10 @@ sr-Latn:
       background_gradient_end: Krajnja boja gradijenta (početna stranica, ciljevi na stranici obuke)
       font_css_rule: Css pravilo (porodica fontova)
       font_href: Tipografska veza
+    account_owner:
+      first_name: Ime
+      last_name: Prezime
+      email: E-pošta
     global_config:
       global_config: Globalna konfiguracija
       rise_up_base_url: Rise Up osnovni URL
@@ -874,8 +872,6 @@ sr-Latn:
       user: Klijent
       registrations: Registracije
       total_amount_with_tax: Ukupna cena
-      unit_price: Unit Price
-      price: Cena
       total_amount_without_tax: Ukupno bez poreza
       total_amount_tax: Iznos poreza
       total_amount_discount: Ukupni popust
@@ -1066,12 +1062,6 @@ sr-Latn:
       item: Stavka (Proizvod/Organizacija...)
   helpers:
     label:
-      account_owner:
-        first_name: Ime
-        last_name: Prezime
-        email: E-pošta
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -1305,6 +1295,10 @@ sr-Latn:
         background_gradient_end: Krajnja boja gradijenta (početna stranica, ciljevi na stranici obuke)
         font_css_rule: Css pravilo (font-family)
         font_href: Typo link
+      account_owner:
+        first_name: Ime
+        last_name: Prezime
+        email: E-pošta
       global_config:
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
@@ -1609,8 +1603,6 @@ sr-Latn:
         user: Klijent
         registrations: Registracije
         total_amount_with_tax: Ukupna cena
-        unit_price: Unit Price
-        price: Cena
         total_amount_without_tax: Ukupno bez poreza
         total_amount_tax: Iznos poreza
         total_amount_discount: Ukupan popust
@@ -1800,13 +1792,13 @@ sr-Latn:
         present_group_name: Naziv grupe
         item: Stavka (Proizvod/Organizacija...)
   activemodel:
+    errrors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Kod valute je neispravan
     attributes:
-      account_owner:
-        first_name: Ime
-        last_name: Prezime
-        email: E-pošta
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -2040,6 +2032,10 @@ sr-Latn:
         background_gradient_end: Krajnja boja gradijenta (početna stranica, ciljevi na stranici obuke)
         font_css_rule: Css pravilo (font-family)
         font_href: Link za tipografiju
+      account_owner:
+        first_name: Ime
+        last_name: Prezime
+        email: E-pošta
       global_config:
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
@@ -2344,8 +2340,6 @@ sr-Latn:
         user: Klijent
         registrations: Registracije
         total_amount_with_tax: Ukupna cena
-        unit_price: Unit Price
-        price: Cena
         total_amount_without_tax: Ukupno bez poreza
         total_amount_tax: Iznos poreza
         total_amount_discount: Ukupan popust
@@ -2808,12 +2802,6 @@ sr-Latn:
         few: Ponude
         other: Ponude
     attributes:
-      account_owner:
-        first_name: Ime
-        last_name: Prezime
-        email: E-pošta
-      navigation:
-        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta opis
         og_description: OG opis
@@ -3047,6 +3035,10 @@ sr-Latn:
         background_gradient_end: Krajnja boja gradijenta (početna strana, ciljevi na stranici obuke)
         font_css_rule: Css pravilo (font-family)
         font_href: Tipografski link
+      account_owner:
+        first_name: Ime
+        last_name: Prezime
+        email: E-pošta
       global_config:
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
@@ -3351,8 +3343,6 @@ sr-Latn:
         user: Klijent
         registrations: Registracije
         total_amount_with_tax: Ukupna cena
-        unit_price: Unit Price
-        price: Cena
         total_amount_without_tax: Ukupno bez poreza
         total_amount_tax: Iznos poreza
         total_amount_discount: Ukupan popust
@@ -3763,10 +3753,6 @@ sr-Latn:
   callback_form_submission:
     success: Vaša poruka je uspešno poslata, uskoro ćemo vam se javiti
   views:
-    footer:
-      account: Nalog
-      ressources: Ressources
-      links: Links
     learners:
       learner:
         organization_owner: Vođa tima
@@ -4177,7 +4163,6 @@ sr-Latn:
         by_author: Od
         remove: Uklonite
         empty_cart: Vaša korpa je prazna. Nastavite sa kupovinom kako biste pronašli kurs!
-        continue_shopping: Keep shopping to find a course
         continue_sales: Nastavite sa kupovinom
         alert:
           added_successfully: '%{item_name} je uspešno dodato u korpu'
@@ -4247,11 +4232,6 @@ sr-Latn:
           login: Prijava
     sessions:
       unlimited_seats: neograničena mesta
-      no_seats_available: nema slobodnih mesta u učionicama
-      available_seats:
-        one: "1 seat available"
-        few: "%{count} seats available"
-        other: "%{count} seats available"
       starting_from: Početna cena od
       from: Od
       to: do
