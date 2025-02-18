@@ -1792,7 +1792,7 @@
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

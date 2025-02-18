@@ -1792,7 +1792,7 @@ vi:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

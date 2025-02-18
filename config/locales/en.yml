@@ -172,7 +172,7 @@ en:
       add_budget: 'Purchase training budget for a value of:'
     errors:
       cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      full_session: "%{session_details} can no longer accommodate new participants. Please choose another session."
       stripe:
         api_error: 'An error has occurred, please try again in a few moments'
         invalid_request: 'An error has occured, please contact the site administrator : %{error}'

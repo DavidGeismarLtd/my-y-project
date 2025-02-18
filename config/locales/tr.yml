@@ -272,7 +272,7 @@ tr:
   devise:
     registrations:
       user:
-        signed_up: "You have successfully signed up !"
+        signed_up: "Başarıyla kaydoldunuz!"
       alerts:
         sign_ups_not_enabled: Kayıtlar şu anda yetkilendirilmemiş
     collaborators_excluded: İş Birliği Hesapları, satın alma platformuna erişemez, lütfen E-öğrenme platformumuzu ziyaret edin
@@ -289,13 +289,13 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-        unauthenticated: You need to sign in or sign up before continuing.
+        unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekir.
         unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekir.
         locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için giriş yapamadık.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Geçersiz %{authentication_keys} veya parola.
+        invalid_token: Yanlış kimlik doğrulama jetonu.
+        timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar oturum açın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi oturum açamadık.
       user:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
@@ -1792,7 +1792,7 @@ tr:
         present_group_name: Grup adı
         item: Öğe (Ürün/Organizasyon...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

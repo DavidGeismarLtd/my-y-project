@@ -1792,12 +1792,12 @@ ko:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: 통화 코드가 잘못되었습니다.
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: 메타 설명

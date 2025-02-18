@@ -1792,12 +1792,12 @@ ar:
         present_group_name: اسم المجموعة
         item: عنصر (منتج / منظمة ...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: رمز العملة غير صالح
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: الوصف التعريفي

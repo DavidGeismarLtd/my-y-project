@@ -1792,12 +1792,12 @@ it:
         present_group_name: Nome del gruppo
         item: Item (Product/Organization...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Codice valuta non valido
     attributes:
       page:
         meta_description: Meta descrizione

@@ -1792,7 +1792,7 @@ pl:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

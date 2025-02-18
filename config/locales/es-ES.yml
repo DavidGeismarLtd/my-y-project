@@ -1792,7 +1792,7 @@ es:
         present_group_name: Nombre del grupo
         item: Elemento (producto/organización, etc.)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

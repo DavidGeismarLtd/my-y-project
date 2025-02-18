@@ -1792,7 +1792,7 @@ el:
         present_group_name: Όνομα ομάδας
         item: Στοιχείο (Προϊόν/Οργανισμός...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

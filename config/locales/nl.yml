@@ -1792,7 +1792,7 @@ nl:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

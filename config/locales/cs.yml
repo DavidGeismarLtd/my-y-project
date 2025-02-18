@@ -1792,12 +1792,12 @@ cs:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Neplatný kód měny
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Meta popis

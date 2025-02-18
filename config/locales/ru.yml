@@ -272,7 +272,7 @@ ru:
   devise:
     registrations:
       user:
-        signed_up: "You have successfully signed up !"
+        signed_up: "Вы успешно зарегистрировались!"
       alerts:
         sign_ups_not_enabled: В настоящее время регистрация недоступна
     collaborators_excluded: Учетные записи партнеров не имеют доступа к платформе покупок, пожалуйста, перейдите на нашу платформу электронного обучения
@@ -289,13 +289,13 @@ ru:
         already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже прошли аутентификацию
         not_found_in_database: Эта учетная запись не соответствует нашим данным
-        unauthenticated: You need to sign in or sign up before continuing.
+        unauthenticated: Чтобы продолжить, вам необходимо войти или зарегистрироваться.
         unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
         locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, потому что ваша учетная запись заблокирована.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Неверные %{authentication_keys} или пароль.
+        invalid_token: Неверный токен аутентификации.
+        timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
+        inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, так как ваша учетная запись еще не активирована.
       user:
         already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже вошли в систему.
@@ -1792,7 +1792,7 @@ ru:
         present_group_name: Имя группы
         item: Элемент (Товар/Организация...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

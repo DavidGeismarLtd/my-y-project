@@ -1792,12 +1792,12 @@ ja:
         present_group_name: グループ名
         item: アイテム (製品/組織...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: 通貨コードが無効です
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: メタディスクリプション

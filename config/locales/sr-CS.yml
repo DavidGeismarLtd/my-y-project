@@ -1792,12 +1792,12 @@ sr-Latn:
         present_group_name: Naziv grupe
         item: Stavka (Proizvod/Organizacija...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Kod valute je neispravan
+              invalid_currency_code: Šifra valute nije važeća
     attributes:
       page:
         meta_description: Meta opis

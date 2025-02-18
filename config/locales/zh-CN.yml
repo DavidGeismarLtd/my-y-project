@@ -1792,7 +1792,7 @@ zh-CN:
         present_group_name: 群组名称
         item: 项目（产品/组织）
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

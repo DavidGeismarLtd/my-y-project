@@ -272,7 +272,7 @@ uk:
   devise:
     registrations:
       user:
-        signed_up: "You have successfully signed up !"
+        signed_up: "Ви успішно зареєструвалися!"
       alerts:
         sign_ups_not_enabled: Наразі реєстрація не дозволена
     collaborators_excluded: Облікові записи партнерів не мають доступу до платформи покупок, будь ласка, перейдіть на нашу платформу електронного навчання
@@ -289,13 +289,13 @@ uk:
         already_authenticated_as_user: Ви вже ввійшли як користувач, будь ласка, спочатку вийдіть
         already_authenticated: Ви вже автентифіковані
         not_found_in_database: Цей обліковий запис не відповідає нашим записам
-        unauthenticated: You need to sign in or sign up before continuing.
+        unauthenticated: Щоб продовжити, вам потрібно увійти або зареєструватися.
         unconfirmed: Ви повинні підтвердити свою адресу електронної пошти, перш ніж продовжити.
         locked: Ви успішно зареєструвалися. Однак ми не змогли вас авторизувати, оскільки ваш обліковий запис заблоковано.
-        invalid: Invalid %{authentication_keys} or password.
-        invalid_token: Jeton d'authentification incorrect.
-        timeout: Your session expired. Please sign in again to continue.
-        inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+        invalid: Невірний %{authentication_keys} або пароль.
+        invalid_token: Невірний маркер автентифікації.
+        timeout: Час дії вашого сеансу вичерпано. Увійдіть ще раз, щоб продовжити.
+        inactive: Ви успішно зареєструвались. Однак ми не можемо увійти у ваш обліковий запис, оскільки він ще не активований.
       user:
         already_authenticated_as_user: Ви вже увійшли як користувач, будь ласка, спочатку вийдіть з системи
         already_authenticated: Ви вже ввійшли в систему.
@@ -1792,7 +1792,7 @@ uk:
         present_group_name: Назва групи
         item: Елемент (Продукт/Організація...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

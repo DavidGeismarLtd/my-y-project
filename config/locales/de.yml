@@ -1792,7 +1792,7 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:

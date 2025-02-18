@@ -1792,12 +1792,12 @@ bg:
         present_group_name: Име на групата
         item: Елемент (Продукт/Организация...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Кодът на валутата е невалиден
+              invalid_currency_code: Currency Code is invalid
     attributes:
       page:
         meta_description: Мета описание

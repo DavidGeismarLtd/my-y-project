@@ -1792,7 +1792,7 @@ th:
         present_group_name: ชื่อกลุ่ม
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
   activemodel:
-    errrors:
+    errors:
       models:
         product_price:
           attributes:
