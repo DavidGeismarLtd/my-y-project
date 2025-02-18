@@ -8,14 +8,14 @@ module Cache
 
     def build_cache_key(account_id, *params)
       key = "data/accounts/#{account_id}/#{I18n.locale}/#{params.join('/')}"
-      puts "Building KEY `#{key}`"
+      # puts "Building KEY `#{key}`"
       key
     end
 
     def fetch(key, options = nil)
       puts "Fetching KEY `#{key}`" # .green
       Rails.cache.fetch(key, options) do
-        puts "Building cache for KEY `#{key}`" # .green
+        # puts "Building cache for KEY `#{key}`" # .green
         yield if block_given?
       end
     end
