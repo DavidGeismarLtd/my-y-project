@@ -1,9 +1,9 @@
 class AddNewDefaultsToAppStyles < ActiveRecord::Migration[7.0]
   def change
     remove_column :app_styles, :callback_modal_text_color
-    change_column_default :app_styles, :background_gradient_end, '#EDFBF4'
-    change_column_default :app_styles, :background_gradient_start, '#EDFBF4'
-    change_column_default :app_styles, :text_color_on_gradient, '#2E3463'
+    change_column_default :app_styles, :background_gradient_end, '#C25549'
+    change_column_default :app_styles, :background_gradient_start, '#C25549'
+    change_column_default :app_styles, :text_color_on_gradient, '#FFFFFF'
     # change_column_default :app_styles, :base_text_color, '#32325D'
     change_column_default :app_styles, :btn_primary_background_color, '#F26A5B'
     change_column_default :app_styles, :btn_primary_text_color, '#FFFAFC'
