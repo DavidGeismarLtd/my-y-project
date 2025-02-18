@@ -17,7 +17,7 @@ RSpec.describe ProductPrice, type: :model do
 
     it 'shouldn\'t be valid' do
       expect(instance.valid?).to eq false
-      expect(instance.errors[:currency]).to eq ['a une devise inconnue pour ce compte']
+      expect(instance.errors[:currency]).to eq [I18n.t("activemodel.errors.models.product_price.attributes.currency.invalid_currency_code")]
     end
   end
 

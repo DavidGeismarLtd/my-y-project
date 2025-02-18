@@ -47,7 +47,7 @@ class Organization < ApplicationRecord
   before_validation do
     set_catalog if catalog_id.nil?
   end
-  validates :name, presence: true
+  validates :name, presence: true, uniqueness: { scope: :account_id }
   # this leads to an error on update
   # dont know why
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
