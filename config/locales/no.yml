@@ -2538,10 +2538,6 @@
   activerecord:
     errors:
       models:
-        product_price:
-          attributes:
-            currency:
-              invalid_currency_code: Valutakoden er ugyldig
         ticket:
           attributes:
             contact_kind:

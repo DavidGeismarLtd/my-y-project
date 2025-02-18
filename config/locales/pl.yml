@@ -2538,10 +2538,6 @@ pl:
   activerecord:
     errors:
       models:
-        product_price:
-          attributes:
-            currency:
-              invalid_currency_code: Kod waluty jest nieprawidłowy
         ticket:
           attributes:
             contact_kind:

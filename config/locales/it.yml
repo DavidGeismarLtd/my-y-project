@@ -278,6 +278,8 @@ it:
       back_to_app: Torna al catalogo
   devise:
     registrations:
+      user:
+        signed_up: "You have successfully signed up !"
       alerts:
         sign_ups_not_enabled: Le registrazioni non sono al momento autorizzate
     collaborators_excluded: Gli account collaboratore non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di e-learning
@@ -1797,6 +1799,12 @@ it:
         present_group_name: Nome del gruppo
         item: Item (Product/Organization...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Codice valuta non valido
     attributes:
       page:
         meta_description: Meta descrizione
@@ -2530,10 +2538,6 @@ it:
   activerecord:
     errors:
       models:
-        product_price:
-          attributes:
-            currency:
-              invalid_currency_code: Currency Code is invalid
         ticket:
           attributes:
             contact_kind:

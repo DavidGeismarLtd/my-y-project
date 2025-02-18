@@ -278,6 +278,8 @@ de:
       back_to_app: Zurück zum Katalog
   devise:
     registrations:
+      user:
+        signed_up: "Sie haben sich erfolgreich angemeldet!"
       alerts:
         sign_ups_not_enabled: Anmeldungen sind derzeit nicht zulässig
     collaborators_excluded: Mitarbeiterkonten haben keinen Zugriff auf die Einkaufsplattform. Bitte gehen Sie zu unserer E-Learning-<platform/>
@@ -1797,6 +1799,12 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
   activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: Währungscode ist ungültig
     attributes:
       page:
         meta_description: Meta-Beschreibung
@@ -2530,10 +2538,6 @@ de:
   activerecord:
     errors:
       models:
-        product_price:
-          attributes:
-            currency:
-              invalid_currency_code: Währungscode ist ungültig
         ticket:
           attributes:
             contact_kind:
