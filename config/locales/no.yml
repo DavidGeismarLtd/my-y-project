@@ -58,6 +58,13 @@
   magic_forms:
     domain: Din konto vil bli distribuert den
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Kjøper fullt navn
+            learner_full_name: Lærerens fulle navn
+            training_details: Opplæring detaljer
     connected_accounts:
       registration_completed: Din stripe konto ble opprettet
   register:

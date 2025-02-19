@@ -58,6 +58,13 @@ cs:
   magic_forms:
     domain: Váš účet bude nasazen na
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Jméno a příjmení kupujícího
+            learner_full_name: Jméno a příjmení studenta
+            training_details: Údaje o školení
     connected_accounts:
       registration_completed: Váš účet Stripe byl úspěšně vytvořen
   register:
@@ -289,13 +296,13 @@ cs:
         already_authenticated_as_user: Již jste přihlášen(a) jako uživatel, nejdříve se prosím odhlaste
         already_authenticated: Již jste ověřeni
         not_found_in_database: Tento účet neodpovídá našim záznamům
-        unauthenticated: Před pokračováním se musíte přihlásit nebo zaregistrovat.
-        unconfirmed: Před pokračováním je třeba potvrdit vaši e-mailovou adresu.
-        locked: Úspěšně jste se zaregistrovali. Do systému vás ale nemůžeme přihlásit, protože váš účet je uzamčený.
+        unauthenticated: Před pokračováním se musíte přihlásit nebo se zaregistrovat.
+        unconfirmed: Než budete moci pokračovat, musíte potvrdit svou e-mailovou adresu.
+        locked: Úspěšně jste se zaregistrovali. Do systému Vás ale nemůžeme přihlásit, protože Váš účet je zablokován.
         invalid: Neplatný %{authentication_keys} nebo heslo.
         invalid_token: Neplatný ověřovací token.
-        timeout: Platnost vaší relace vypršela. Pokračujte prosím opětovným přihlášením.
-        inactive: Úspěšně jste se zaregistrovali. Nemůžeme vás však přihlásit, protože váš účet ještě není aktivován.
+        timeout: Vypršela platnost Vašeho sezení. Pokračujte prosím opětovným přihlášením.
+        inactive: Úspěšně jste se zaregistrovali. Do systému Vás ale nemůžeme přihlásit, protože Váš účet ještě není aktivován.
       user:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: Již jste přihlášen(a).
@@ -1797,7 +1804,7 @@ cs:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Kód měny je neplatný
     attributes:
       page:
         meta_description: Meta popis

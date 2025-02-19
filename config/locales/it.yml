@@ -58,6 +58,13 @@ it:
   magic_forms:
     domain: Il tuo account verrà distribuito su
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Cognome e nome dell'acquirente
+            learner_full_name: Nome completo dello studente
+            training_details: Dettagli della formazione
     connected_accounts:
       registration_completed: Il tuo account Stripe è stato creato correttamente
   register:

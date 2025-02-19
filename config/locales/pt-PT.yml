@@ -58,6 +58,13 @@ pt:
   magic_forms:
     domain: A sua conta será implementada em
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Nome completo do comprador
+            learner_full_name: Nome completo do formando
+            training_details: Detalhes da formação
     connected_accounts:
       registration_completed: A sua conta stripe foi criada com sucesso
   register:
@@ -289,13 +296,13 @@ pt:
         already_authenticated_as_user: Já está conectado como utilizador, termine a sessão primeiro
         already_authenticated: Já se encontra autenticado
         not_found_in_database: Esta conta não coincide com os nossos registos
-        unauthenticated: Você precisa entrar ou se inscrever antes de continuar.
-        unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
-        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
+        unauthenticated: Você precisa fazer login ou se inscrever antes de continuar.
+        unconfirmed: Você precisa confirmar seu endereço de e-mail antes de continuar.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer o login porque sua conta está bloqueada.
         invalid: Senha ou %{authentication_keys} inválidos.
         invalid_token: Token de autenticação inválido.
         timeout: Sua sessão expirou. Faça login novamente para continuar.
-        inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta ainda não foi ativada.
+        inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer o login porque sua conta ainda não foi ativada.
       user:
         already_authenticated_as_user: Você já está conectado como um %{user}, por favor, faça logout primeiro
         already_authenticated: Já está registado.
@@ -1797,7 +1804,7 @@ pt:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Código de Moeda inválido
     attributes:
       page:
         meta_description: Meta descrição

@@ -58,6 +58,13 @@ vi:
   magic_forms:
     domain: Tài khoản của bạn sẽ được triển khai trên
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Họ và tên người mua
+            learner_full_name: Họ tên người học
+            training_details: Chi tiết của khóa học
     connected_accounts:
       registration_completed: Tài khoản stripe của bạn đã được tạo thành công
   register:
@@ -291,11 +298,11 @@ vi:
         not_found_in_database: Tài khoản này không khớp với hồ sơ của chúng tôi
         unauthenticated: Bạn cần đăng nhập hoặc đăng ký trước khi tiếp tục.
         unconfirmed: Bạn phải xác nhận địa chỉ email của mình trước khi tiếp tục.
-        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn đã bị khoá.
-        invalid: Không hợp lệ %{authentication_keys} hoặc mật khẩu.
-        invalid_token: Sai mã thông báo xác thực.
-        timeout: Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
-        inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập bạn vì tài khoản của bạn chưa được kích hoạt.
+        locked: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn đã bị khóa.
+        invalid: '%{authentication_keys} hoặc mật khẩu không hợp lệ.'
+        invalid_token: Mã xác thực không đúng.
+        timeout: Phiên làm việc của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
+        inactive: Bạn đã đăng ký thành công. Tuy nhiên, chúng tôi không thể đăng nhập cho bạn vì tài khoản của bạn chưa được kích hoạt.
       user:
         already_authenticated_as_user: Bạn đã đăng nhập với tư cách người dùng, vui lòng đăng xuất trước tiên
         already_authenticated: Bạn đã đăng nhập.

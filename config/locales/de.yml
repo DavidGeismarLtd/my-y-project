@@ -58,6 +58,13 @@ de:
   magic_forms:
     domain: Ihr Konto wird bereitgestellt auf
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Buyer Full name
+            learner_full_name: Vollständiger Name des Lernenden
+            training_details: Trainingsdetails
     connected_accounts:
       registration_completed: Ihr Stripe-Konto wurde erfolgreich erstellt
   register:

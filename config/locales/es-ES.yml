@@ -58,6 +58,13 @@ es:
   magic_forms:
     domain: Su cuenta estará disponible en
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Nombre completo del comprador
+            learner_full_name: Nombre completo del alumno
+            training_details: Datos de la formación
     connected_accounts:
       registration_completed: Su cuenta de Stripe se ha creado correctamente
   register:
@@ -172,7 +179,7 @@ es:
       add_budget: 'Purchase training budget for a value of:'
     errors:
       cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      full_session: "%{session_details} can no longer accommodate new participants. Please choose another session."
       stripe:
         api_error: 'An error has occurred, please try again in a few moments'
         invalid_request: 'An error has occured, please contact the site administrator : %{error}'
@@ -291,11 +298,11 @@ es:
         not_found_in_database: This account does'nt match our records
         unauthenticated: Debes iniciar sesión o registrarte antes de continuar.
         unconfirmed: Debe confirmar su dirección de correo electrónico antes de continuar.
-        locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada.
+        locked: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta está bloqueada.
         invalid: '%{authentication_keys} o contraseña no válidos.'
-        invalid_token: Token de autenticación incorrecto.
-        timeout: Tu sesión ha caducado. Inicia sesión de nuevo para continuar.
-        inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada.
+        invalid_token: Token de autenticación inválido.
+        timeout: Su sesión expiró. Vuelva a iniciar sesión para continuar.
+        inactive: Te has registrado correctamente. Sin embargo, no pudimos iniciar sesión porque su cuenta aún no está activada.
       user:
         already_authenticated_as_user: Ya has iniciado sesión como usuario, primero cierra la sesión
         already_authenticated: You're already authenticated

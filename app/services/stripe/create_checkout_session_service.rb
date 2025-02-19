@@ -202,10 +202,10 @@ module Stripe
 
     def invoice_data
      @invoice_data ||= account.stripe_invoice_data.merge!(
-        ::Stripe::CheckoutSessionInvoiceDataService.call(
+        CheckoutSessionInvoiceDataService.call(
           account: account,
           user: user,
-          stripe_products_metadata: stripe_metadata[:products]
+          stripe_products_metadata: JSON.parse(stripe_metadata[:products])
         )
       )
     end

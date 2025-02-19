@@ -58,6 +58,13 @@ sr-Latn:
   magic_forms:
     domain: Vaš nalog će biti postavljen na
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Puno ime kupca
+            learner_full_name: Puno ime učenika
+            training_details: Pojedinosti obuke
     connected_accounts:
       registration_completed: Vaš stripe nalog je uspešno kreiran
   register:
@@ -289,13 +296,13 @@ sr-Latn:
         already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo prvo se odjavite
         already_authenticated: Već ste autentifikovani
         not_found_in_database: Ovaj nalog ne odgovara našim zapisima
-        unauthenticated: Morate se prijaviti ili registrovati pre nego što nastavite.
-        unconfirmed: Morate potvrditi svoju email adresu pre nego što nastavite.
-        locked: Uspešno ste se prijavili. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
-        invalid: Neispravan %{authentication_keys} ili password.
-        invalid_token: Nepotrošan token za autentikaciju.
-        timeout: Vaša session je istekla. Molimo vas prijavite se ponovo da biste nastavili.
-        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije activated.
+        unauthenticated: Morate se prijaviti ili registrirati pre nego što nastavite.
+        unconfirmed: Morate potvrditi vašu email adresu pre nego što nastavite.
+        locked: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer je vaš nalog zaključan.
+        invalid: Nevažeći %{authentication_keys} ili password.
+        invalid_token: Nevažeći token za autentifikaciju.
+        timeout: Vaša sesija je istekla. Molimo prijavite se ponovo da biste nastavili.
+        inactive: Uspešno ste se registrovali. Međutim, nismo mogli da vas prijavimo jer vaš nalog još nije aktiviran.
       user:
         already_authenticated_as_user: Već ste prijavljeni kao korisnik, molimo odjavite se prvo
         already_authenticated: Već ste prijavljeni.

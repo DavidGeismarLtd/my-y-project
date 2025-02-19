@@ -58,6 +58,13 @@ pt:
   magic_forms:
     domain: A sua conta será implementada em
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Buyer Full name
+            learner_full_name: Nome completo do aluno
+            training_details: Detalhes do treinamento
     connected_accounts:
       registration_completed: A sua conta stripe foi criada com sucesso
   register:
@@ -172,7 +179,7 @@ pt:
       add_budget: 'Purchase training budget for a value of:'
     errors:
       cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
+      full_session: "%{session_details} can no longer accommodate new participants. Please choose another session."
       stripe:
         api_error: 'An error has occurred, please try again in a few moments'
         invalid_request: 'An error has occured, please contact the site administrator : %{error}'
@@ -289,13 +296,13 @@ pt:
         already_authenticated_as_user: You're already logged in as a user, please logout first
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
-        unauthenticated: Você precisa entrar ou se inscrever antes de continuar.
+        unauthenticated: Você precisa fazer login ou se inscrever antes de continuar.
         unconfirmed: Você precisa confirmar seu endereço de e-mail antes de continuar.
-        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
+        locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer o login porque sua conta está bloqueada.
         invalid: '%{authentication_keys} ou senha inválidos.'
         invalid_token: Token de autenticação inválido.
         timeout: Sua sessão expirou. Faça login novamente para continuar.
-        inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta ainda não foi ativada.
+        inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer o login porque sua conta ainda não foi ativada.
       user:
         already_authenticated_as_user: Você já está conectado como um usuário, por favor, faça logout primeiro
         already_authenticated: You're already authenticated
@@ -1797,7 +1804,7 @@ pt:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Código de Moeda inválido
     attributes:
       page:
         meta_description: Meta descrição

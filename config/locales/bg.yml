@@ -58,6 +58,13 @@ bg:
   magic_forms:
     domain: Вашият профил ще бъде разположен на
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Пълно име на купувача
+            learner_full_name: Пълно име на обучаемия
+            training_details: Информация за обучението
     connected_accounts:
       registration_completed: Вашият профил в Stripe беше създаден успешно
   register:
@@ -289,13 +296,13 @@ bg:
         already_authenticated_as_user: Вече сте влезли като потребител, моля, излезте първо
         already_authenticated: Вече сте аутентикирани
         not_found_in_database: Този акаунт не съвпада с нашите записи
-        unauthenticated: Трябва да влезете или да се регистрирате, за да продължите.
-        unconfirmed: Трябва да потвърдите вашия имейл адрес, преди да продължите.
-        locked: Регистрирахте се успешно. Не можахме обаче да ви регистрираме, защото профилът ви е заключен.
-        invalid: Невалиден %{authentication_keys} или парола.
+        unauthenticated: Трябва да влезете в профила си или да се регистрирате, за да продължите.
+        unconfirmed: Трябва да потвърдите имейл адреса си, преди да продължите.
+        locked: Регистрирахте се успешно. Не можем да ви влезем в профила ви, защото е блокиран.
+        invalid: Невалидни %{authentication_keys} или парола.
         invalid_token: Невалиден токен за удостоверяване.
-        timeout: Сесията ви е изтекла. Моля, влезте отново, за да продължите.
-        inactive: Регистрирахте се успешно. Не можем обаче да ви влезем, тъй като профилът ви все още не е активиран.
+        timeout: Сесията ви е изтекла. Влезте отново, за да продължите.
+        inactive: Регистрирахте се успешно. Не можем да ви влезем в профила, защото все още не е активиран.
       user:
         already_authenticated_as_user: Вече сте влезли като потребител, моля, първо излезте
         already_authenticated: Вече сте влезли в системата.
@@ -1797,7 +1804,7 @@ bg:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Кодът на валутата е невалиден
     attributes:
       page:
         meta_description: Мета описание

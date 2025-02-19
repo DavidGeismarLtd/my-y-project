@@ -58,6 +58,13 @@ en:
   magic_forms:
     domain: Your account will be deployed on
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Buyer Full name
+            learner_full_name: Learner Full name
+            training_details: Training details
     connected_accounts:
       registration_completed: Your stripe account was successfully created
   register:

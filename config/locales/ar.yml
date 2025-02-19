@@ -58,6 +58,13 @@ ar:
   magic_forms:
     domain: سيتم نشر حسابك على
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: الاسم الكامل للمشتري
+            learner_full_name: اسم المتعلم الكامل
+            training_details: تفاصيل التدريب
     connected_accounts:
       registration_completed: تم إنشاء حساب Stripe الخاص بك بنجاح
   register:
@@ -290,12 +297,12 @@ ar:
         already_authenticated: أنت مصدق بالفعل
         not_found_in_database: لا يتطابق هذا الحساب مع سجلاتنا
         unauthenticated: يُرجى تسجيل الدخول أو إنشاء حساب للمتابعة.
-        unconfirmed: يجب تأكيد عنوان بريدك الإلكتروني قبل المتابعة.
-        locked: لقد سجلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك مقفل.
-        invalid: كلمة مرور أو %{authentication_keys} غير صالحة.
+        unconfirmed: يُرجى تأكيد عنوان بريدك الإلكتروني للمتابعة.
+        locked: لقد تم تسجيل حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك مُغلق.
+        invalid: '%{authentication_keys} غير صحيحة أو كلمة المرور غير صحيحة.'
         invalid_token: رمز مصادقة غير صحيح.
         timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
-        inactive: لقد سجّلت بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك لم يتم تنشيطه بعد.
+        inactive: لقد تم تسجيل حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك لم يتم تنشيطه بعد.
       user:
         already_authenticated_as_user: أنت مسجل الدخول بالفعل كـمستخدم، الرجاء تسجيل الخروج أولاً
         already_authenticated: أنت مسجّل الدخول بالفعل.
@@ -1797,7 +1804,7 @@ ar:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: رمز العملة غير صالح
     attributes:
       page:
         meta_description: الوصف التعريفي

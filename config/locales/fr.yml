@@ -58,6 +58,13 @@ fr:
   magic_forms:
     domain: Votre compte sera déployé sur
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Nom et Prénom de l'acheteur
+            learner_full_name: Nom de l'apprenant complet
+            training_details: Détails de la formation
     connected_accounts:
       registration_completed: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
   register:
@@ -172,7 +179,7 @@ fr:
       add_budget: 'Achat budget de formation pour une valeur de :'
     errors:
       cart_already_includes_item: Ce produit à déjà été ajouté au panier
-      full_session: "%{session_details} ne peut plus accueillir de nouveaux participants. Veuillez choisir une autre session."
+      full_session: "%{session details} ne peut plus accueillir de nouveaux participants. Veuillez choisir une autre session."
       stripe:
         api_error: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
         invalid_request: 'Une erreur est survenue. Merci de contacter l''administrateur du site : %{error}'
@@ -291,11 +298,11 @@ fr:
         not_found_in_database: Ce compte n'existe pas
         unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
         unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-        locked: Votre inscription a été réussie. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
+        locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
         invalid: '%{authentication_keys} ou mot de passe invalide.'
         invalid_token: Jeton d'authentification incorrect.
         timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
-        inactive: Votre inscription a été réussie. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
+        inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
       user:
         already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
         already_authenticated: Vous êtes déjà connecté

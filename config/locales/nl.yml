@@ -58,6 +58,13 @@ nl:
   magic_forms:
     domain: Uw account wordt geïmplementeerd op
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Koper volledige naam
+            learner_full_name: Volledige naam van de cursist
+            training_details: Trainingsdetails
     connected_accounts:
       registration_completed: Uw stripe-account is succesvol aangemaakt
   register:
@@ -289,13 +296,13 @@ nl:
         already_authenticated_as_user: U bent al ingelogd als gebruiker, log eerst uit alstublieft
         already_authenticated: U bent al geauthentiseerd
         not_found_in_database: Dit account komt niet overeen met onze gegevens
-        unauthenticated: U moet inloggen of registreren voordat u verder gaat.
-        unconfirmed: U moet uw email adres bevestigen voordat u verder gaat.
-        locked: Je bent succesvol geregistreerd. We konden u echter niet inloggen omdat uw account is vergrendeld.
+        unauthenticated: U moet zich aanmelden of registreren voordat u verdergaat.
+        unconfirmed: U moet uw e-mailadres bevestigen voordat u verdergaat.
+        locked: U bent succesvol geregistreerd. We konden u echter niet aanmelden omdat uw account is vergrendeld.
         invalid: Ongeldige %{authentication_keys} of wachtwoord.
-        invalid_token: Onjuist authenticatiesymbool.
-        timeout: Uw sessie is verlopen. Log alstublieft opnieuw in om verder te gaan.
-        inactive: Je bent succesvol geregistreerd. We konden u echter niet inloggen omdat uw account nog niet geactiveerd is.
+        invalid_token: Ongeldig authenticatie-token.
+        timeout: Uw sessie is verlopen. Log opnieuw in om verder te gaan.
+        inactive: U bent succesvol geregistreerd. We konden u echter niet aanmelden omdat uw account nog niet geactiveerd is.
       user:
         already_authenticated_as_user: Je bent al ingelogd als gebruiker, log eerst uit
         already_authenticated: U bent al ingelogd.

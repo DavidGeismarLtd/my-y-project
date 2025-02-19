@@ -58,6 +58,13 @@ zh-CN:
   magic_forms:
     domain: 您的帐户将部署于
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: 买家全名
+            learner_full_name: 学员全名
+            training_details: 培训详情
     connected_accounts:
       registration_completed: 您的Stripe账户已成功创建
   register:
@@ -289,13 +296,13 @@ zh-CN:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已通过身份验证
         not_found_in_database: 此帐户与我们的记录不符
-        unauthenticated: 您需要登录或注册后才能继续。
-        unconfirmed: 在继续之前，您必须确认您的email地址。
-        locked: 您已成功注册。然而，由于您的帐户已被锁定，我们无法让您登录。
+        unauthenticated: 您需要先登录或注册，然后才能继续。
+        unconfirmed: 在继续之前，您需要确认您的电子邮件地址。
+        locked: 您已成功注册。但是，由于您的帐户已锁定，我们无法让您登录。
         invalid: 无效的%{authentication_keys}或密码。
-        invalid_token: 认证令牌错误。
+        invalid_token: 认证令牌不正确。
         timeout: 您的会话已过期。请重新登录以继续。
-        inactive: 您已成功注册。但是，由于您的帐户尚未激活，我们无法为您登录。
+        inactive: 您已成功注册。但是，由于您的账户尚未激活，我们无法让您登录。
       user:
         already_authenticated_as_user: 您已作为用户登录，请先注销
         already_authenticated: 您已登录。

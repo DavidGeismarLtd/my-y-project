@@ -58,6 +58,13 @@ pl:
   magic_forms:
     domain: Twoje konto zostanie wdrożone na
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Nazwisko i imię
+            learner_full_name: Pełne imię i nazwisko ucznia
+            training_details: Informacje o szkoleniu
     connected_accounts:
       registration_completed: Twoje konto stripe zostało pomyślnie utworzone
   register:

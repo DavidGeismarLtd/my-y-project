@@ -58,6 +58,13 @@ tr:
   magic_forms:
     domain: 'Hesabınız şu tarihte kullanıma sunulacak:'
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Buyer Full name
+            learner_full_name: Öğrencinin adı soyadı
+            training_details: Eğitim detayları
     connected_accounts:
       registration_completed: Stripe hesabınız başarıyla oluşturuldu
   register:
@@ -289,13 +296,13 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-        unauthenticated: Devam etmeden önce oturum açmanız veya kaydolmanız gerekir.
-        unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekir.
+        unauthenticated: Devam etmek için giriş yapmanız veya kaydolmanız gerekiyor.
+        unconfirmed: Devam etmeden önce e-posta adresinizi onaylamanız gerekiyor.
         locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için giriş yapamadık.
-        invalid: Geçersiz %{authentication_keys} veya parola.
-        invalid_token: Yanlış kimlik doğrulama jetonu.
-        timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar oturum açın.
-        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi oturum açamadık.
+        invalid: Geçersiz %{authentication_keys} veya şifre.
+        invalid_token: Geçersiz kimlik doğrulama belirteci.
+        timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar giriş yapın.
+        inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için sizi oturum açamazdık.
       user:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
@@ -1797,7 +1804,7 @@ tr:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Para Birimi Kodu geçersiz
     attributes:
       page:
         meta_description: Meta açıklaması

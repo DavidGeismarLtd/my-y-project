@@ -58,6 +58,13 @@ ja:
   magic_forms:
     domain: アカウントは次の場所でデプロイされます
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: 購入者氏名
+            learner_full_name: 学習者の氏名
+            training_details: トレーニングの詳細
     connected_accounts:
       registration_completed: Stripe アカウントが正常に作成されました
   register:
@@ -289,13 +296,13 @@ ja:
         already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
         already_authenticated: すでに管理者としてログインしています。ログアウトしてください
         not_found_in_database: このアカウントは、当社の記録と一致しません
-        unauthenticated: 続行するには、サインインまたはサインアップする必要があります。
+        unauthenticated: 続行する前にサインインまたはサインアップする必要があります。
         unconfirmed: 続行する前にメールアドレスを確認する必要があります。
         locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
         invalid: 無効な%{authentication_keys}またはパスワード。
-        invalid_token: 認証トークンが正しくありません。
+        invalid_token: 認証トークンが無効です。
         timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
-        inactive: サインアップは正常に完了しましたが、アカウントがまだ有効になっていないため、サインインできませんでした。
+        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
         already_authenticated_as_user: すでにユーザーとしてログインしています。先にログアウトしてください
         already_authenticated: すでにサインインしています。
@@ -1797,7 +1804,7 @@ ja:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: 通貨コードが無効です
     attributes:
       page:
         meta_description: メタディスクリプション

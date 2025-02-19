@@ -58,6 +58,13 @@ uk:
   magic_forms:
     domain: Ваш обліковий запис буде розгорнуто на
   stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: Buyer Full name
+            learner_full_name: Повне ім'я учня
+            training_details: Детальніше про тренінг
     connected_accounts:
       registration_completed: Ваш обліковий запис Stripe успішно створено
   register:
@@ -291,11 +298,11 @@ uk:
         not_found_in_database: Цей обліковий запис не відповідає нашим записам
         unauthenticated: Щоб продовжити, вам потрібно увійти або зареєструватися.
         unconfirmed: Ви повинні підтвердити свою адресу електронної пошти, перш ніж продовжити.
-        locked: Ви успішно зареєструвалися. Однак ми не змогли вас авторизувати, оскільки ваш обліковий запис заблоковано.
+        locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він заблокований.
         invalid: Невірний %{authentication_keys} або пароль.
-        invalid_token: Невірний маркер автентифікації.
-        timeout: Час дії вашого сеансу вичерпано. Увійдіть ще раз, щоб продовжити.
-        inactive: Ви успішно зареєструвались. Однак ми не можемо увійти у ваш обліковий запис, оскільки він ще не активований.
+        invalid_token: Недійсний маркер автентифікації.
+        timeout: Час дії вашого сеансу минув. Щоб продовжити, увійдіть ще раз.
+        inactive: Ви успішно зареєструвалися. Однак, ми не можемо увійти у ваш обліковий запис, оскільки він ще не активований.
       user:
         already_authenticated_as_user: Ви вже увійшли як користувач, будь ласка, спочатку вийдіть з системи
         already_authenticated: Ви вже ввійшли в систему.
@@ -1797,7 +1804,7 @@ uk:
         product_price:
           attributes:
             currency:
-              invalid_currency_code: Currency Code is invalid
+              invalid_currency_code: Недійсний код валюти
     attributes:
       page:
         meta_description: Мета-опис
