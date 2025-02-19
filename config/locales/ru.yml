@@ -299,7 +299,7 @@ ru:
       unauthenticated: Для продолжения вам необходимо войти или зарегистрироваться.
       unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
       locked: Вы успешно зарегистрировались. Однако мы не смогли войти в вашу учетную запись, поскольку она заблокирована.
-      invalid: Invalid %{authentication_keys} or password.
+      invalid: Неверный %{authentication_keys} или пароль.
       invalid_token: Jeton d'authentification incorrect.
       timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
       inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в вашу учетную запись, поскольку она еще не активирована.
@@ -315,8 +315,8 @@ ru:
         timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
         inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
     sessions:
-      signed_out: Signed out successfully.
-      signed_in: Signed in successfully.
+      signed_out: Выход из системы выполнен успешно.
+      signed_in: Успешный вход в систему.
       user:
         signed_out: Выход из системы выполнен успешно.
         signed_in: Успешный вход в систему.
@@ -345,7 +345,7 @@ ru:
       last_name: Фамилия
       email: Эл. почта
     navigation:
-      back_to_ressource: Back to %{resource}
+      back_to_ressource: Вернуться к %{resource}
     page:
       meta_description: Мета-описание
       og_description: Описание OG
@@ -883,7 +883,7 @@ ru:
       user: Клиент
       registrations: Регистрации
       total_amount_with_tax: Итоговая цена
-      unit_price: Unit Price
+      unit_price: Цена за единицу
       price: Цена
       total_amount_without_tax: Всего до вычета налогов
       total_amount_tax: Сумма налога
@@ -1080,7 +1080,7 @@ ru:
         last_name: Фамилия
         email: Эл. почта
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Вернуться к %{resource}
       page:
         meta_description: Мета-описание
         og_description: Описание для Open Graph
@@ -1618,7 +1618,7 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
-        unit_price: Unit Price
+        unit_price: Цена за единицу
         price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
@@ -1821,7 +1821,7 @@ ru:
         last_name: Фамилия
         email: Эл. почта
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Вернуться к %{resource}
       page:
         meta_description: Мета-описание
         og_description: Описание для Open Graph
@@ -2359,7 +2359,7 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
-        unit_price: Unit Price
+        unit_price: Цена за единицу
         price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
@@ -2884,7 +2884,7 @@ ru:
         last_name: Фамилия
         email: Эл. почта
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Вернуться к %{resource}
       page:
         meta_description: Meta описание
         og_description: OG описание
@@ -3422,7 +3422,7 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
-        unit_price: Unit Price
+        unit_price: Цена за единицу
         price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
@@ -3836,8 +3836,8 @@ ru:
   views:
     footer:
       account: Аккаунт
-      ressources: Ressources
-      links: Links
+      ressources: Ресурсы
+      links: Ссылки
     learners:
       learner:
         organization_owner: Руководитель группы
@@ -4238,8 +4238,8 @@ ru:
         no_access_training_button: Ваш тренинг доступен в вашем учебном кабинете. Вы получите электронное письмо с вашими учетными данными для доступа.
       support: Поддержка
       support_details: Если у вас возникнут какие-либо проблемы с тренингом, вы можете связаться с нами через нашу <a href=%{contact_page_path}>страницу контактов<a/>.
-      contect_page: Contact page
-      training_available: Your training is available!
+      contect_page: Страница контактов
+      training_available: Ваш тренинг доступен!
     cart:
       show:
         tax_info: Налоги, если применимо, будут рассчитываться при оформлении заказа.
@@ -4250,7 +4250,7 @@ ru:
         by_author: ' '
         remove: Удалить
         empty_cart: Ваша корзина пуста. Продолжайте покупки, чтобы найти тренинг!
-        continue_shopping: Keep shopping to find a course
+        continue_shopping: Продолжайте покупки, чтобы найти курс
         continue_sales: Продолжить покупки
         alert:
           added_successfully: '%{item_name} успешно добавлен в корзину'
@@ -4319,14 +4319,14 @@ ru:
           not_received_confirmation_email: Не получили письмо с подтверждением?
           login: Вход
     sessions:
-      info: The learner will have access to all the sessions
+      info: У учащегося будет доступ ко всем занятиям
       unlimited_seats: неограниченное количество мест
       no_seats_available: нет свободных мест в классах
       available_seats:
-        one: "1 seat available"
-        few: "%{count} seats available"
-        many: "%{count} seats available"
-        other: "%{count} seats available"
+        one: "1 место доступно"
+        few: "%{count} места доступны"
+        many: "%{count} мест доступно"
+        other: "%{count} мест доступно"
       starting_from: Начиная с
       from: С
       to: до
@@ -4633,6 +4633,8 @@ ru:
       remove: Убрать из корзины
       access: Перейти в корзину
   cookie_banner:
+    cookies: Файлы cookie
+    authorizations: Авторизации
     accept: Принять все
     choose: Выбрать
     no_thanks: Отклонить все

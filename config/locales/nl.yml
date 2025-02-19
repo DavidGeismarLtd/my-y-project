@@ -4519,6 +4519,8 @@ nl:
       remove: Verwijderen uit winkelwagen
       access: Ga naar winkelwagen
   cookie_banner:
+    cookies: Cookies
+    authorizations: Autorisaties
     accept: Accepteer alles
     choose: Kiezen
     no_thanks: Weiger alles

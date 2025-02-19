@@ -4510,6 +4510,8 @@ fr:
       remove: Enlever du panier
       access: Accéder au panier
   cookie_banner:
+    cookies: Cookies
+    authorizations: Autorisations
     accept: Accepter tout
     choose: Je choisis
     no_thanks: Refuser tout

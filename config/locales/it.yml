@@ -4519,6 +4519,8 @@ it:
       remove: Rimuovi dal carrello
       access: Vai al carrello
   cookie_banner:
+    cookies: Cookie
+    authorizations: Autorizzazioni
     accept: Accetta tutto
     choose: Scegli
     no_thanks: Rifiuta tutto

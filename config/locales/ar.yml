@@ -4433,7 +4433,7 @@ ar:
       unlimited_seats: مقاعد غير محدودة
       no_seats_available: ليست هناك مقاعد متاحة في الدورات
       available_seats:
-        zero: "%{count} seats available"
+        zero: "%{count} مقعدًا متاحًا"
         one: "مقعد واحد متاح"
         two: "%{count} مقعدان متاحان"
         few: "%{count} مقاعد متاحة"
@@ -4745,6 +4745,8 @@ ar:
       remove: إزالة من سلة التسوق
       access: انتقل إلى التدريب
   cookie_banner:
+    cookies: ملفات تعريف الارتباط
+    authorizations: التخويلات
     accept: قبول الكل
     choose: اختيار
     no_thanks: رفض الكل

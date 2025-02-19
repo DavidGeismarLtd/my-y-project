@@ -299,7 +299,7 @@ th:
       unauthenticated: คุณต้องลงชื่อเข้าใช้หรืลงทะเบียนก่อนดำเนินการต่อ
       unconfirmed: คุณต้องยืนยันที่อยู่อีเมลก่อนดำเนินการต่อ
       locked: คุณลงทะเบียนเรียบร้อยแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อก
-      invalid: Invalid %{authentication_keys} or password.
+      invalid: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
       invalid_token: Jeton d'authentification incorrect.
       timeout: เซสชันของคุณหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
       inactive: คุณลงทะเบียนเรียบร้อยแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
@@ -315,8 +315,8 @@ th:
         timeout: เซสชันของคุณหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
         inactive: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
     sessions:
-      signed_out: Signed out successfully.
-      signed_in: Signed in successfully.
+      signed_out: ออกจากระบบสำเร็จแล้ว
+      signed_in: ลงชื่อเข้าใช้สำเร็จแล้ว
       user:
         signed_out: ออกจากระบบเรียบร้อยแล้ว
         signed_in: ลงชื่อเข้าใช้สำเร็จแล้ว
@@ -345,7 +345,7 @@ th:
       last_name: นามสกุล
       email: อีเมล
     navigation:
-      back_to_ressource: Back to %{resource}
+      back_to_ressource: กลับไปที่ %{resource}
     page:
       meta_description: คำอธิบายเมตา
       og_description: คำอธิบาย OG
@@ -883,7 +883,7 @@ th:
       user: ลูกค้า
       registrations: การลงทะเบียน
       total_amount_with_tax: ราคาสุทธิ
-      unit_price: Unit Price
+      unit_price: ราคาต่อหน่วย
       price: ราคา
       total_amount_without_tax: ยอดรวมก่อนหักภาษี
       total_amount_tax: จำนวนภาษี
@@ -1080,7 +1080,7 @@ th:
         last_name: นามสกุล
         email: อีเมล
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: กลับไปที่ %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -1618,7 +1618,7 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคารวม
-        unit_price: Unit Price
+        unit_price: ราคาต่อหน่วย
         price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
@@ -1821,7 +1821,7 @@ th:
         last_name: นามสกุล
         email: อีเมล
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: กลับไปที่ %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -2359,7 +2359,7 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคารวม
-        unit_price: Unit Price
+        unit_price: ราคาต่อหน่วย
         price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
@@ -2716,7 +2716,7 @@ th:
         last_name: นามสกุล
         email: อีเมล
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: กลับไปที่ %{resource}
       page:
         meta_description: คำอธิบายเมตา
         og_description: คำอธิบาย OG
@@ -3254,7 +3254,7 @@ th:
         user: ลูกค้า
         registrations: การลงทะเบียน
         total_amount_with_tax: ราคาทั้งหมด
-        unit_price: Unit Price
+        unit_price: ราคาต่อหน่วย
         price: ราคา
         total_amount_without_tax: ยอดรวมก่อนหักภาษี
         total_amount_tax: จำนวนภาษี
@@ -3668,8 +3668,8 @@ th:
   views:
     footer:
       account: บัญชี
-      ressources: Ressources
-      links: Links
+      ressources: แหล่งข้อมูล
+      links: ลิงก์
     learners:
       learner:
         organization_owner: หัวหน้าทีม
@@ -4070,8 +4070,8 @@ th:
         no_access_training_button: การฝึกอบรมของคุณมีอยู่ในพื้นที่การฝึกอบรมของคุณ คุณจะได้รับอีเมลพร้อมข้อมูลประจำตัวสำหรับการเข้าถึง
       support: ฝ่ายสนับสนุน
       support_details: หากคุณมีปัญหาใดๆ กับการฝึกอบรมของคุณ คุณสามารถติดต่อเราได้ทาง <a href=%{contact_page_path}>หน้าติดต่อ<a/>
-      contect_page: Contact page
-      training_available: Your training is available!
+      contect_page: หน้าติดต่อ
+      training_available: การฝึกอบรมของคุณพร้อมใช้งานแล้ว!
     cart:
       show:
         tax_info: ภาษี (ถ้ามี) จะถูกคำนวณเมื่อชำระเงิน
@@ -4082,7 +4082,7 @@ th:
         by_author: โดย
         remove: ลบ
         empty_cart: รถเข็นของคุณว่างเปล่า เลือกซื้อสินค้าต่อเพื่อค้นหาหลักสูตร
-        continue_shopping: Keep shopping to find a course
+        continue_shopping: เลือกซื้อหลักสูตรต่อ
         continue_sales: เลือกซื้อสินค้าต่อ
         alert:
           added_successfully: 'เพิ่ม%{item_name} ลงในตะกร้าสำเร็จแล้ว'
@@ -4151,11 +4151,11 @@ th:
           not_received_confirmation_email: ไม่ได้รับอีเมลยืนยันใช่หรือไม่
           login: เข้าสู่ระบบ
     sessions:
-      info: The learner will have access to all the sessions
+      info: ผู้เรียนจะสามารถเข้าถึงเซสชันทั้งหมดได้
       unlimited_seats: ที่นั่งไม่จำกัด
       no_seats_available: ไม่มีที่นั่งในชั้นเรียน
       available_seats:
-        other: "%{count} seats available"
+        other: "มีที่นั่งว่าง %{count} ที่"
       starting_from: เริ่มต้นจาก
       from: จาก
       to: ถึง
@@ -4462,6 +4462,8 @@ th:
       remove: ลบออกจากรายการโปรด
       access: ไปที่การฝึกอบรม
   cookie_banner:
+    cookies: คุกกี้
+    authorizations: Authorizations
     accept: ยอมรับทั้งหมด
     choose: เลือก
     no_thanks: ปฏิเสธทั้งหมด

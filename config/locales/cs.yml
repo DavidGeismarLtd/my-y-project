@@ -4633,6 +4633,8 @@ cs:
       remove: Odebrat z košíku
       access: Přejít do košíku
   cookie_banner:
+    cookies: Soubory cookie
+    authorizations: Autorizace
     accept: Přijmout vše
     choose: Vybrat
     no_thanks: Odmítnout vše

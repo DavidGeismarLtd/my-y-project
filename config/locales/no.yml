@@ -4519,6 +4519,8 @@
       remove: Fjern fra handlevogn
       access: Gå til handlekurv
   cookie_banner:
+    cookies: Informasjonskapsler
+    authorizations: Tillatelser
     accept: Godta alle
     choose: Velg
     no_thanks: Avslå alle

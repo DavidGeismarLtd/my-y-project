@@ -2349,6 +2349,8 @@ en:
       remove: Remove from cart
       access: Go to cart
   cookie_banner:
+    cookies: Cookies
+    authorizations: Authorizations
     accept: Accept all
     choose: Choose
     no_thanks: Decline all

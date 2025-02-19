@@ -299,7 +299,7 @@ pt:
       unauthenticated: É necessário fazer login ou cadastrar-se antes de continuar.
       unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
       locked: Você se cadastrou com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
-      invalid: Invalid %{authentication_keys} or password.
+      invalid: '%{authentication_keys} ou palavra-passe inválidos.'
       invalid_token: Token de autenticação inválido.
       timeout: Sua sessão expirou. Faça login novamente para continuar.
       inactive: Você se cadastrou com sucesso. No entanto, não foi possível fazer seu login porque sua conta ainda não foi ativada.
@@ -315,8 +315,8 @@ pt:
         timeout: Sua sessão expirou. Faça login novamente para continuar.
         inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta ainda não foi ativada.
     sessions:
-      signed_out: Signed out successfully.
-      signed_in: Signed in successfully.
+      signed_out: Sessão terminada com sucesso.
+      signed_in: Sessão iniciada com sucesso.
       user:
         signed_out: Sessão terminada com sucesso.
         signed_in: Sessão iniciada com sucesso.
@@ -345,7 +345,7 @@ pt:
       last_name: Apelido
       email: E-mail
     navigation:
-      back_to_ressource: Back to %{resource}
+      back_to_ressource: Voltar a %{resource}
     page:
       meta_description: Meta descrição
       og_description: Descrição OG
@@ -883,7 +883,7 @@ pt:
       user: Cliente
       registrations: Inscrições
       total_amount_with_tax: Preço total
-      unit_price: Unit Price
+      unit_price: Preço unitário
       price: Preço
       total_amount_without_tax: Total sem impostos
       total_amount_tax: Valor do IVA
@@ -1080,7 +1080,7 @@ pt:
         last_name: Apelido
         email: E-mail
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Voltar a %{resource}
       page:
         meta_description: Meta descrição
         og_description: OG descrição
@@ -1618,7 +1618,7 @@ pt:
         user: Cliente
         registrations: Inscrições
         total_amount_with_tax: Preço total
-        unit_price: Unit Price
+        unit_price: Preço unitário
         price: Preço
         total_amount_without_tax: Total sem impostos
         total_amount_tax: Valor do imposto
@@ -1821,7 +1821,7 @@ pt:
         last_name: Apelido
         email: E-mail
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Voltar a %{resource}
       page:
         meta_description: Meta descrição
         og_description: OG descrição
@@ -2359,7 +2359,7 @@ pt:
         user: Cliente
         registrations: Inscrições
         total_amount_with_tax: Preço total
-        unit_price: Unit Price
+        unit_price: Preço unitário
         price: Preço
         total_amount_without_tax: Total sem impostos
         total_amount_tax: Valor do imposto
@@ -2772,7 +2772,7 @@ pt:
         last_name: Apelido
         email: E-mail
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Voltar a %{resource}
       page:
         meta_description: Meta descrição
         og_description: OG descrição
@@ -3310,7 +3310,7 @@ pt:
         user: Cliente
         registrations: Inscrições
         total_amount_with_tax: Preço total
-        unit_price: Unit Price
+        unit_price: Preço unitário
         price: Preço
         total_amount_without_tax: Total sem impostos
         total_amount_tax: Valor do imposto
@@ -3725,7 +3725,7 @@ pt:
     footer:
       account: Conta
       ressources: Recursos
-      links: Links
+      links: Ligações
     learners:
       learner:
         organization_owner: Líder da equipa
@@ -4126,8 +4126,8 @@ pt:
         no_access_training_button: Your training is available in your training space. You will receive an email with your access credentials.
       support: Suporte
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
-      contect_page: Contact page
-      training_available: Your training is available!
+      contect_page: Página de contacto
+      training_available: A sua formação está disponível!
     cart:
       show:
         tax_info: Taxes, if applicable, will be calculated at checkout.
@@ -4138,7 +4138,7 @@ pt:
         by_author: Por
         remove: Remover
         empty_cart: Your cart is empty.
-        continue_shopping: Keep shopping to find a course
+        continue_shopping: Continue a comprar para encontrar um curso
         continue_sales: Keep shopping
         alert:
           added_successfully: '%{item_name} successfully added to cart'
@@ -4207,12 +4207,12 @@ pt:
           not_received_confirmation_email: Didnt receive confirmation email ?
           login: Início de sessão
     sessions:
-      info: The learner will have access to all the sessions
+      info: O formando terá acesso a todas as sessões
       unlimited_seats: unlimited seats
       no_seats_available: não há vagas disponíveis nas aulas
       available_seats:
-        one: "1 seat available"
-        other: "%{count} seats available"
+        one: "1 lugar disponível"
+        other: "%{count} lugares disponíveis"
       starting_from: Starting from
       from: De
       to: para
@@ -4519,6 +4519,8 @@ pt:
       remove: Remover do carrinho
       access: Ir para o carrinho
   cookie_banner:
+    cookies: Cookies
+    authorizations: Autorizações
     accept: Aceitar todos
     choose: Escolher
     no_thanks: Recusar tudo

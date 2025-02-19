@@ -4519,6 +4519,8 @@ el:
       remove: Αφαίρεση από το καλάθι
       access: Μετάβαση στο καλάθι
   cookie_banner:
+    cookies: Cookies
+    authorizations: Εξουσιοδοτήσεις
     accept: Αποδοχή όλων
     choose: Επιλέξτε
     no_thanks: Απόρριψη όλων

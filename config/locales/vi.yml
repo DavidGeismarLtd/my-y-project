@@ -4460,6 +4460,8 @@ vi:
       remove: Xóa khỏi giỏ hàng
       access: Đi tới giỏ hàng
   cookie_banner:
+    cookies: Cookie
+    authorizations: Ủy quyền
     accept: Chấp nhận tất cả
     choose: Chọn
     no_thanks: Từ chối tất cả

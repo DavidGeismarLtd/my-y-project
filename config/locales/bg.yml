@@ -4519,6 +4519,8 @@ bg:
       remove: Премахване от кошницата
       access: Към кошницата
   cookie_banner:
+    cookies: Бисквитки
+    authorizations: Упълномощаване
     accept: Приемам всичко
     choose: Изберете
     no_thanks: Отказвам всичко

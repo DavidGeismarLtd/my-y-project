@@ -4460,6 +4460,8 @@ zh-CN:
       remove: 从购物车中移除
       access: 前往购物车
   cookie_banner:
+    cookies: Cookies
+    authorizations: 授权
     accept: 全盘接受
     choose: 选择
     no_thanks: 全盘拒绝

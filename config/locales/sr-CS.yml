@@ -4576,6 +4576,8 @@ sr-Latn:
       remove: Ukloni iz korpe
       access: Idi na korpu
   cookie_banner:
+    cookies: Kolačići
+    authorizations: Autorizacije
     accept: Prihvati sve
     choose: Odaberite
     no_thanks: Odbij sve

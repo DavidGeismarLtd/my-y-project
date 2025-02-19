@@ -299,7 +299,7 @@ uk:
       unauthenticated: You need to sign in or sign up before continuing.
       unconfirmed: You have to confirm your email address before continuing.
       locked: You have signed up successfully. However, we could not sign you in because your account is locked.
-      invalid: Invalid %{authentication_keys} or password.
+      invalid: Недійсні %{authentication_keys} або пароль.
       invalid_token: Jeton d'authentification incorrect.
       timeout: Your session expired. Please sign in again to continue.
       inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
@@ -315,8 +315,8 @@ uk:
         timeout: Час дії вашого сеансу минув. Увійдіть ще раз, щоб продовжити.
         inactive: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він ще не активований.
     sessions:
-      signed_out: Signed out successfully.
-      signed_in: Signed in successfully.
+      signed_out: Вихід з системи виконано успішно.
+      signed_in: Вхід у систему виконано успішно.
       user:
         signed_out: Ви успішно вийшли з системи.
         signed_in: Ви успішно увійшли в систему.
@@ -345,7 +345,7 @@ uk:
       last_name: Прізвище
       email: Ел. адреса
     navigation:
-      back_to_ressource: Back to %{resource}
+      back_to_ressource: Повернутися до %{resource}
     page:
       meta_description: Мета-опис
       og_description: OG опис
@@ -883,7 +883,7 @@ uk:
       user: Клієнт
       registrations: Реєстрації
       total_amount_with_tax: Загальна ціна
-      unit_price: Unit Price
+      unit_price: Ціна за одиницю
       price: Ціна
       total_amount_without_tax: Всього до сплати податків
       total_amount_tax: Сума податку
@@ -1080,7 +1080,7 @@ uk:
         last_name: Прізвище
         email: Ел. адреса
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Повернутися до %{resource}
       page:
         meta_description: Мета-опис
         og_description: Опис OG
@@ -1618,7 +1618,7 @@ uk:
         user: Клієнт
         registrations: Реєстрації
         total_amount_with_tax: Загальна ціна
-        unit_price: Unit Price
+        unit_price: Ціна за одиницю
         price: Ціна
         total_amount_without_tax: Всього до сплати податків
         total_amount_tax: Сума податку
@@ -1821,7 +1821,7 @@ uk:
         last_name: Прізвище
         email: Ел. адреса
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Повернутися до %{resource}
       page:
         meta_description: Мета-опис
         og_description: Опис OG
@@ -2359,7 +2359,7 @@ uk:
         user: Клієнт
         registrations: Реєстрації
         total_amount_with_tax: Загальна ціна
-        unit_price: Unit Price
+        unit_price: Ціна за одиницю
         price: Ціна
         total_amount_without_tax: Загальна сума без урахування податків
         total_amount_tax: Сума податку
@@ -2884,7 +2884,7 @@ uk:
         last_name: Прізвище
         email: Ел. адреса
       navigation:
-        back_to_ressource: Back to %{resource}
+        back_to_ressource: Повернутися до %{resource}
       page:
         meta_description: Мета-опис
         og_description: Опис OG
@@ -3422,7 +3422,7 @@ uk:
         user: Клієнт
         registrations: Реєстрації
         total_amount_with_tax: Загальна ціна
-        unit_price: Unit Price
+        unit_price: Ціна за одиницю
         price: Ціна
         total_amount_without_tax: Всього до сплати податків
         total_amount_tax: Сума податку
@@ -3836,8 +3836,8 @@ uk:
   views:
     footer:
       account: Обліковий запис
-      ressources: Ressources
-      links: Links
+      ressources: Ресурси
+      links: Посилання
     learners:
       learner:
         organization_owner: Керівник команди
@@ -4238,8 +4238,8 @@ uk:
         no_access_training_button: Ваш тренінг доступний у вашому навчальному просторі. Ви отримаєте електронний лист із вашими обліковими даними для доступу.
       support: Підтримка
       support_details: Якщо у вас виникли проблеми з навчанням, ви можете зв'язатися з нами через нашу <a href=%{contact_page_path}>контактну сторінку<a/>.
-      contect_page: Contact page
-      training_available: Your training is available!
+      contect_page: Контактна сторінка
+      training_available: Ваш тренінг доступний!
     cart:
       show:
         tax_info: Податки, якщо такі застосовуються, будуть розраховані при оформленні замовлення.
@@ -4250,7 +4250,7 @@ uk:
         by_author: 'Автор:'
         remove: Видалити
         empty_cart: Ваш кошик порожній. Продовжуйте покупки, щоб знайти курс!
-        continue_shopping: Keep shopping to find a course
+        continue_shopping: Продовжити покупки, щоб знайти курс
         continue_sales: Продовжити покупки
         alert:
           added_successfully: '%{item_name} успішно додано до кошика'
@@ -4319,14 +4319,14 @@ uk:
           not_received_confirmation_email: Не отримали листа з підтвердженням?
           login: Вхід
     sessions:
-      info: The learner will have access to all the sessions
+      info: Слухач матиме доступ до всіх занять
       unlimited_seats: необмежена кількість місць
       no_seats_available: в аудиторіях немає вільних місць
       available_seats:
-        one: "1 seat available"
-        few: "%{count} seats available"
-        many: "%{count} seats available"
-        other: "%{count} seats available"
+        one: "Доступне 1 місце"
+        few: "Доступно %{count} місця"
+        many: "Доступно %{count} місць"
+        other: "Доступно %{count} місць"
       starting_from: Починаючи з
       from: Від
       to: до
@@ -4633,6 +4633,8 @@ uk:
       remove: Видалити з кошика
       access: Перейти до кошика
   cookie_banner:
+    cookies: Файли cookie
+    authorizations: Authorizations
     accept: Прийняти всі
     choose: Вибрати
     no_thanks: Відхилити всі

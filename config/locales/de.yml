@@ -4519,6 +4519,8 @@ de:
       remove: Aus dem Warenkorb entfernen
       access: Zum Einkaufskorb gehen
   cookie_banner:
+    cookies: Cookies
+    authorizations: Autorisierungen
     accept: Akzeptieren
     choose: Wählen
     no_thanks: Nein Danke

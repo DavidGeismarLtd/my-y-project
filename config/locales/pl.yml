@@ -4633,6 +4633,8 @@ pl:
       remove: Usuń z koszyka
       access: Idź do wózka
   cookie_banner:
+    cookies: Pliki cookie
+    authorizations: Autoryzacje
     accept: Zaakceptować
     choose: Wybierz
     no_thanks: Nie dziękuję
