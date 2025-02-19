@@ -89,28 +89,4 @@ RSpec.describe 'Visit product page', type: :feature do
       end.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
-
-  # context 'when I visit a product with a program with no upcoming sessions' do
-  #   let(:program) do
-  #     create(
-  #       :three_sixty_learning_program,
-  #       account:
-  #     )
-  #   end
-  #   let(:product) do
-  #     create(
-  #       :product,
-  #       publication_status: { fr: true, en: true },
-  #       sessions_selection_mode: 'automatic_next_earliest_future_start_date',
-  #       learning_item: program,
-  #       account:
-  #     )
-  #   end
-
-  #   it 'has a upcoming tag' do
-  #     visit "/products/#{product.id}"
-  #     binding.pry
-  #     expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
-  #   end
-  # end
 end

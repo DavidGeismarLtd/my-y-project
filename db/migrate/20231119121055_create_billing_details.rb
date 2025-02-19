@@ -4,19 +4,6 @@ class CreateBillingDetails < ActiveRecord::Migration[7.0]
     Customer.find_each do |customer|
       next if customer.billing_detail.present?
       account = customer.account
-      # if customer.stripe_live_customer_id.present?
-      #   stripe_customer = Stripe::Customer.retrieve(
-      #     customer.stripe_live_customer_id,
-      #     stripe_headers(account:, requested_mode: 'live')
-      #   )
-      #   binding.pry
-      # elsif customer.stripe_test_customer_id.present?
-      #   stripe_customer = Stripe::Customer.retrieve(
-      #     customer.stripe_test_customer_id,
-      #     stripe_headers(account:, requested_mode: 'test')
-      #   )
-      #   binding.pry
-      # end
       customer.create_billing_detail!(
         account: account,
         name: customer.full_name,
@@ -79,19 +66,6 @@ class CreateBillingDetails < ActiveRecord::Migration[7.0]
       next if organization.billing_detail.present?
       organization_owner = organization.organization_owner
       account = organization.account
-      # if organization_owner.stripe_live_customer_id.present?
-      #   stripe_customer = Stripe::Customer.retrieve(
-      #     organization_owner.stripe_live_customer_id,
-      #     stripe_headers(account:, requested_mode: 'live')
-      #   )
-      #   binding.pry
-      # elsif organization_owner.stripe_test_customer_id.present?
-      #   stripe_customer = Stripe::Customer.retrieve(
-      #     organization_owner.stripe_test_customer_id,
-      #     stripe_headers(account:, requested_mode: 'test')
-      #   )
-      #   binding.pry
-      # end
       email = if organization.email.present?
         organization.email
       elsif organization_owner&.email&.present?

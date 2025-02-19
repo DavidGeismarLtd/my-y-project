@@ -106,7 +106,7 @@ module RiseUp
       )
       sync_with_lms if with_lms_sync
       app_style = @account.app_style
-      app_style.update(style_config) if base_style_config?
+      app_style.update(style_config_params) if base_style_config?
       attach_logos if logo_url.present?
       @account
     end
@@ -125,8 +125,7 @@ module RiseUp
     end
 
     def base_style_config?
-      background_gradient_end.present? && background_gradient_start.present? && base_text_color.present? && btn_primary_background_color.present? &&
-        btn_primary_text_color.present? && btn_secondary_background_color.present? && btn_secondary_text_color.present? && text_color_on_gradient.present?
+      background_gradient_end.present? && background_gradient_start.present? && btn_primary_background_color.present?
     end
 
     def style_config_params

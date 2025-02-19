@@ -120,6 +120,15 @@ unless Rails.env.production?
     lms_type: 'no_lms',
     email: 'davidgeismar@yunoo.io'
   )
+
+  Account.create!(
+    name: 'api', 
+    subdomain: 'api', 
+    domain: ENV.fetch('APP_DOMAIN'), 
+    email: "davidgeismar@yunoo.io", 
+    lms_type: "rise_up"
+  )
+
   [
     # {
     #   subdomain: '360L-fr-eur-nomaglev-with-stripe-no-enterprise',
