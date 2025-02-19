@@ -12,6 +12,12 @@ body {
     }
 }
 
+.overflow-x-mobile-hidden {
+    @media (max-width: 639px) {
+        overflow-x: hidden;
+    }
+}
+
 /* custom accordions animation */
 [data-controller="admin-accordion"] {
     [data-admin-accordion-target="expandable"] {
