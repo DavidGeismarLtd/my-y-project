@@ -14,6 +14,43 @@
   --primary-hover: #e65c00; /* Darker orange for hover */
 }
 
+.shepherd-header {
+  background: white!important;
+  padding: 16px!important;
+  padding-bottom: 8px!important;
+}
+
+.shepherd-header h3 {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.shepherd-header .shepherd-cancel-icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.5;
+}
+
+.shepherd-header .shepherd-cancel-icon span {
+  font-size: 26px;
+  line-height: 26px;
+}
+
+.shepherd-text {
+  padding: 16px!important;
+  padding-top: 8px!important;
+  padding-bottom: 0px!important;
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.shepherd-footer {
+  padding: 16px!important;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
 /* Next button styles */
 .tour.tour-next {
   background-color: var(--green-base);
