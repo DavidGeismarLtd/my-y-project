@@ -1,14 +1,17 @@
-<div data-controller='cookie-banner' data-target='cookie-banner.banner' class='text-gray-900 bg-white fixed p-4 md:rounded z-50 w-full transition duration-500 md:max-w-lg md:items-center opacity-100 sm:bottom-0 sm:left-0 md:left-16 md:bottom-16'>
+<div data-controller='cookie-banner' data-target='cookie-banner.banner' class='text-gray-900 bg-white border border-riseup-inputs-border-default fixed p-4 md:rounded z-50 w-full transition duration-500 md:max-w-lg md:items-center opacity-100 sm:bottom-0 sm:left-0 md:left-16 md:bottom-16'>
   <%= render 'shared/select_cookies' %>
   <div data-target='cookie-banner.baseCookieChoice'>
     <div class="flex items-center justify-center flex-row ">
-      <div class= "flex flex-col">
-        <div class='mb-2'>
+      <div class= "flex flex-col text-sm">
+        <div>
           <%= I18n.t('cookie_banner.accept_general') %>
         </div>
-        <button class="text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1 accent-tag" data-action='click->cookie-banner#acceptAll'><%= I18n.t('cookie_banner.accept') %></button>
-        <button type="button" name="button" class="text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1 btn-primary" data-action='click->cookie-banner#showCookieOptions'><%= I18n.t('cookie_banner.choose') %></button>
-        <button type="button" name="button" data-action='click->cookie-banner#refuseAll'><%= I18n.t('cookie_banner.no_thanks') %></button>
+        <div class="flex justify-end relative pt-4 mt-4 w-full">
+          <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] bg-riseup-inputs-border-default absolute"></div>
+          <button type="button" class="btn btn-secondary ghost" name="button" data-action='click->cookie-banner#refuseAll'><%= I18n.t('cookie_banner.no_thanks') %></button>
+          <button type="button" name="button" class="btn btn-secondary mr-4" data-action='click->cookie-banner#showCookieOptions'><%= I18n.t('cookie_banner.choose') %></button>
+          <button class="btn btn-primary" data-action='click->cookie-banner#acceptAll'><%= I18n.t('cookie_banner.accept') %></button>
+        </div>
       </div>
     </div>
   </div>

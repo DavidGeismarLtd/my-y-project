@@ -1952,10 +1952,12 @@ en:
       important_informations: Important
       enterprise_space: Access Dashboard
       about_training:
-        access_training_button: Your training is available in your training space. You can access it directly by clicking on the button below. You will also receive an email with your access credentials.
+        access_training_button: Your training is available in your training space. You can access it directly by clicking on the button next to this message. You will also receive an email with your access credentials.
         no_access_training_button: Your training is available in your training space. You will receive an email with your access credentials.
       support: Support
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+      contect_page: Contact page
+      training_available: Your training is available!
     cart:
       show:
         tax_info: Taxes, if applicable, will be calculated at checkout.
@@ -2035,6 +2037,7 @@ en:
           not_received_confirmation_email: Didnt receive confirmation email ?
           login: Login
     sessions:
+      info: The learner will have access to all the sessions
       unlimited_seats: unlimited seats
       no_seats_available: no seats available
       available_seats:

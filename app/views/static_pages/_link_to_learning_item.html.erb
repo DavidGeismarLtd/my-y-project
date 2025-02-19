@@ -7,16 +7,12 @@
           data: {
             confirm: I18n.t("views.products.show.access_course.confirm_redirection")
           },
-          class: "btn btn-primary px-4",
+          class: "btn btn-primary",
           target: '_blank'
       )%>
 <% else %>
-   <div class="flex flex-col items-center justify-center ">
-    <div class="mb-3 text-center p-4"> 
-         <%= I18n.t("views.products.show.access_course.wait") %>
-    </div>
-    <div>
-      <i class="fas fa-spinner fa-spin text-6xl"></i>
-    </div>
-  </div>
+   <div class="btn btn-primary loading">
+      <span><%= I18n.t('views.thank_you.cta') %></span>
+      <%= svg_icon(name: 'spiner') %>
+   </div>
 <% end %>

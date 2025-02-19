@@ -18,7 +18,11 @@ module SessionsHelper
 
   def available_seats_tag(session)
     if session.available_seats_count.present?
-      I18n.t('views.sessions.available_seats', available_seats_count: session.available_seats_count)
+      if session.available_seats_count.zero?
+        I18n.t('views.sessions.no_seats_available')
+      else
+        I18n.t('views.sessions.available_seats', count: session.available_seats_count)
+      end
     else
       I18n.t('views.sessions.unlimited_seats')
     end

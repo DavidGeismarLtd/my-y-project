@@ -20,6 +20,22 @@
 
       <div class="field-unit mb-4">
         <div class="field-unit__label">
+          <%= f.label :last_name %>
+        </div>
+          <div class="mt-1 field-unit__field">
+            <%= f.text_field(
+              :last_name,
+              autofocus: true,
+              autocomplete: "family-name",
+              class: "w-full",
+              placeholder: I18n.t('views.devise.registrations.new.last_name'),
+              required: true )%>
+          </div>
+        </div>
+
+
+      <div class="field-unit mb-4">
+        <div class="field-unit__label">
           <%= f.label :email %>
         </div>
         <div class="mt-1 field-unit__field">

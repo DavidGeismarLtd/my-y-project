@@ -31,19 +31,6 @@
                 target: '_blank'
             )%>
         <% end %>
-        <% if current_user&.customer? || current_user&.collaborator? %>
-          <% if current_user.registrations.access_status_granted.any? %>
-            <%= link_to(
-                  I18n.t('menu.pedagogical_space'),
-                  pedagogical_space_path,
-                  data: {
-                    confirm: I18n.t("views.products.show.access_course.confirm_redirection")
-                  },
-                  class: "block text-center uppercase rounded-lg shadow-lg tracking-wide btn-primary px-2 py-2 mx-4 font-semibold ",
-                  target: '_blank'
-              ) %>
-            <% end %>
-        <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
           <% if current_tenant.global_config.enable_search %>
             <div data-controller='reveal'  data-reveal-hidden-class='hidden' class='flex items-center flex-grow duration-150 ease-in-out mr-2 md:mr-6' id="search-products-desktop">
