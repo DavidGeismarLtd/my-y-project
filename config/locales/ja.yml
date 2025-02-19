@@ -296,13 +296,13 @@ ja:
         already_authenticated_as_user: すでにユーザーとしてログインしています。最初にログアウトしてください。
         already_authenticated: すでに管理者としてログインしています。ログアウトしてください
         not_found_in_database: このアカウントは、当社の記録と一致しません
-        unauthenticated: 続行する前にサインインまたはサインアップする必要があります。
-        unconfirmed: 続行する前にメールアドレスを確認する必要があります。
-        locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
-        invalid: 無効な%{authentication_keys}またはパスワード。
-        invalid_token: 認証トークンが無効です。
-        timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
-        inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
+      unauthenticated: 続行する前にサインインまたはサインアップする必要があります。
+      unconfirmed: 続行する前にメールアドレスを確認する必要があります。
+      locked: サインアップは正常に完了しました。ただし、アカウントがロックされているため、サインインできませんでした。
+      invalid: Invalid %{authentication_keys} or password.
+      invalid_token: 無効な認証トークン。
+      timeout: セッションの期限が切れました。続行するには、もう一度サインインしてください。
+      inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
       user:
         already_authenticated_as_user: すでにユーザーとしてログインしています。先にログアウトしてください
         already_authenticated: すでにサインインしています。
@@ -315,6 +315,8 @@ ja:
         timeout: セッションが期限切れになりました。続行するには、もう一度サインインしてください。
         inactive: サインアップは正常に完了しました。ただし、アカウントがまだ有効になっていないため、サインインできませんでした。
     sessions:
+      signed_out: Signed out successfully.
+      signed_in: Signed in successfully.
       user:
         signed_out: 正常にサインアウトしました。
         signed_in: 正常にサインインしました。
@@ -338,6 +340,12 @@ ja:
         administrator:
           subject: "%{account_name}の管理者として招待されました"
   common:
+    account_owner:
+      first_name: 名
+      last_name: 姓
+      email: メール
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: メタ説明
       og_description: OGの説明
@@ -571,10 +579,6 @@ ja:
       background_gradient_end: 終了グラデーションカラー（ホームページ、トレーニングページの目標）
       font_css_rule: Cssルール（font-family）
       font_href: タイポリンク
-    account_owner:
-      first_name: 名
-      last_name: 姓
-      email: メール
     global_config:
       global_config: グローバル構成
       rise_up_base_url: Rise Up ベースURL
@@ -879,6 +883,8 @@ ja:
       user: クライアント
       registrations: 登録
       total_amount_with_tax: 合計金額
+      unit_price: Unit Price
+      price: 価格
       total_amount_without_tax: 税引前合計
       total_amount_tax: 税額
       total_amount_discount: 合計割引額
@@ -1069,6 +1075,12 @@ ja:
       item: アイテム (製品/組織...)
   helpers:
     label:
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: メタディスクリプション
         og_description: OG説明
@@ -1302,10 +1314,6 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -1610,6 +1618,8 @@ ja:
         user: クライアント
         registrations: 登録
         total_amount_with_tax: 合計金額
+        unit_price: Unit Price
+        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -1806,6 +1816,12 @@ ja:
             currency:
               invalid_currency_code: 通貨コードが無効です
     attributes:
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: メタディスクリプション
         og_description: OG説明
@@ -2039,10 +2055,6 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: メール
       global_config:
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
@@ -2347,6 +2359,8 @@ ja:
         user: クライアント
         registrations: 登録
         total_amount_with_tax: 合計金額
+        unit_price: Unit Price
+        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -2697,6 +2711,12 @@ ja:
       quote:
         other: 見積もり
     attributes:
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: メール
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: メタ説明
         og_description: OG説明
@@ -2930,10 +2950,6 @@ ja:
         background_gradient_end: 終了グラデーションの色（ホームページ、トレーニングページの目標）
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
-      account_owner:
-        first_name: 名
-        last_name: 姓
-        email: メール
       global_config:
         global_config: グローバル設定
         rise_up_base_url: Rise Up ベースURL
@@ -3238,6 +3254,8 @@ ja:
         user: Client
         registrations: 登録
         total_amount_with_tax: 税込み合計金額
+        unit_price: Unit Price
+        price: 価格
         total_amount_without_tax: 税抜合計
         total_amount_tax: 税額
         total_amount_discount: 合計割引額
@@ -3648,6 +3666,10 @@ ja:
   callback_form_submission:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
+    footer:
+      account: アカウント
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: チームリーダー
@@ -4048,6 +4070,8 @@ ja:
         no_access_training_button: トレーニングはトレーニングスペースで受講できます。アクセス認証情報が記載されたメールが届きます。
       support: サポート
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+      contect_page: Contact page
+      training_available: Your training is available!
     cart:
       show:
         tax_info: 該当する場合、税金はチェックアウト時に計算されます。
@@ -4058,7 +4082,7 @@ ja:
         by_author: By
         remove: 削除する
         empty_cart: Your cart is empty.
-        continue_shopping: コースを見つけるために買い物を続ける
+        continue_shopping: Keep shopping to find a course
         continue_sales: Keep shopping
         alert:
           added_successfully: '%{item_name} successfully added to cart'
@@ -4127,6 +4151,7 @@ ja:
           not_received_confirmation_email: Didnt receive confirmation email ?
           login: ログイン
     sessions:
+      info: The learner will have access to all the sessions
       unlimited_seats: unlimited seats
       no_seats_available: クラスに空席はありません
       available_seats:

@@ -296,13 +296,13 @@ bg:
         already_authenticated_as_user: Вече сте влезли като потребител, моля, излезте първо
         already_authenticated: Вече сте аутентикирани
         not_found_in_database: Този акаунт не съвпада с нашите записи
-        unauthenticated: Трябва да влезете в профила си или да се регистрирате, за да продължите.
-        unconfirmed: Трябва да потвърдите имейл адреса си, преди да продължите.
-        locked: Регистрирахте се успешно. Не можем да ви влезем в профила ви, защото е блокиран.
-        invalid: Невалидни %{authentication_keys} или парола.
-        invalid_token: Невалиден токен за удостоверяване.
-        timeout: Сесията ви е изтекла. Влезте отново, за да продължите.
-        inactive: Регистрирахте се успешно. Не можем да ви влезем в профила, защото все още не е активиран.
+      unauthenticated: Трябва да влезете в профила си или да се регистрирате, за да продължите.
+      unconfirmed: Трябва да потвърдите вашия имейл адрес, за да продължите.
+      locked: Регистрирахте се успешно. Не можем обаче да ви влезем в профила, тъй като акаунтът ви е блокиран.
+      invalid: Невалидни %{authentication_keys} или парола.
+      invalid_token: Невалиден токен за удостоверяване.
+      timeout: Вашата сесия е изтекла. Моля, влезте отново, за да продължите.
+      inactive: Регистрирахте се успешно. Не можем обаче да ви влезем в профила, тъй като акаунтът ви все още не е активиран.
       user:
         already_authenticated_as_user: Вече сте влезли като потребител, моля, първо излезте
         already_authenticated: Вече сте влезли в системата.
@@ -315,6 +315,8 @@ bg:
         timeout: Вашата сесия е изтекла. Моля, влезте отново, за да продължите.
         inactive: Регистрирахте се успешно. Не можем да ви влезем в профила ви, защото все още не е активиран.
     sessions:
+      signed_out: Успешно излизане.
+      signed_in: Успешно влизане.
       user:
         signed_out: Успешно излизане от системата.
         signed_in: Успешно влизане.
@@ -338,6 +340,12 @@ bg:
         administrator:
           subject: "Бяхте поканени да се присъедините към %{account_name} като администратор"
   common:
+    account_owner:
+      first_name: Собствено име
+      last_name: Фамилия
+      email: Имейл
+    navigation:
+      back_to_ressource: Обратно към %{resource}
     page:
       meta_description: Meta описание
       og_description: OG описание
@@ -571,10 +579,6 @@ bg:
       background_gradient_end: Краен цвят на градиента (начална страница, цели на страницата за обучение)
       font_css_rule: Css rule (font-family)
       font_href: Връзка към шрифта
-    account_owner:
-      first_name: Собствено име
-      last_name: Фамилия
-      email: Имейл
     global_config:
       global_config: Глобална конфигурация
       rise_up_base_url: Базов URL адрес на Rise Up
@@ -879,6 +883,8 @@ bg:
       user: Клиент
       registrations: Регистрации
       total_amount_with_tax: Обща цена
+      unit_price: Единична цена
+      price: Цена
       total_amount_without_tax: Общо без данък
       total_amount_tax: Данък
       total_amount_discount: Обща отстъпка
@@ -1069,6 +1075,12 @@ bg:
       item: Елемент (Продукт/Организация...)
   helpers:
     label:
+      account_owner:
+        first_name: Собствено име
+        last_name: Фамилия
+        email: Имейл
+      navigation:
+        back_to_ressource: Обратно към %{resource}
       page:
         meta_description: Мета описание
         og_description: OG описание
@@ -1302,10 +1314,6 @@ bg:
         background_gradient_end: Краен цвят на градиента (начална страница, цели на страницата за обучение)
         font_css_rule: Правило за Css (font-family)
         font_href: Връзка към Typo
-      account_owner:
-        first_name: Собствено име
-        last_name: Фамилия
-        email: Имейл
       global_config:
         global_config: Глобална конфигурация
         rise_up_base_url: Базов URL адрес на Rise Up
@@ -1610,6 +1618,8 @@ bg:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Обща цена
+        unit_price: Единична цена
+        price: Цена
         total_amount_without_tax: Общо преди облагането с данъци
         total_amount_tax: Данъчна сума
         total_amount_discount: Обща отстъпка
@@ -1806,6 +1816,12 @@ bg:
             currency:
               invalid_currency_code: Кодът на валутата е невалиден
     attributes:
+      account_owner:
+        first_name: Собствено име
+        last_name: Фамилия
+        email: Имейл
+      navigation:
+        back_to_ressource: Обратно към %{resource}
       page:
         meta_description: Мета описание
         og_description: OG описание
@@ -2039,10 +2055,6 @@ bg:
         background_gradient_end: Краен цвят на градиента (начална страница, цели на страницата за обучение)
         font_css_rule: Правило Css (font-family)
         font_href: Връзка към Typo
-      account_owner:
-        first_name: Собствено име
-        last_name: Фамилия
-        email: Имейл
       global_config:
         global_config: Глобална конфигурация
         rise_up_base_url: Базов URL адрес на Rise Up
@@ -2347,6 +2359,8 @@ bg:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Обща цена
+        unit_price: Единична цена
+        price: Цена
         total_amount_without_tax: Общо преди облагането с данъци
         total_amount_tax: Данък
         total_amount_discount: Тотал отстъпка
@@ -2753,6 +2767,12 @@ bg:
         one: Оферта
         other: Оферти
     attributes:
+      account_owner:
+        first_name: Собствено име
+        last_name: Фамилия
+        email: Имейл
+      navigation:
+        back_to_ressource: Обратно към %{resource}
       page:
         meta_description: Мета описание
         og_description: OG описание
@@ -2986,10 +3006,6 @@ bg:
         background_gradient_end: Цвят на краен градиент (начална страница, цели на страницата за обучение)
         font_css_rule: Правило на Css (font-family)
         font_href: Връзка към Typo
-      account_owner:
-        first_name: Собствено име
-        last_name: Фамилия
-        email: Имейл
       global_config:
         global_config: Глобална конфигурация
         rise_up_base_url: Базов URL адрес на Rise Up
@@ -3294,6 +3310,8 @@ bg:
         user: Client
         registrations: Регистрации
         total_amount_with_tax: Total Price
+        unit_price: Единична цена
+        price: Цена
         total_amount_without_tax: Total without taxes
         total_amount_tax: Tax amount
         total_amount_discount: Total Discount
@@ -3704,6 +3722,10 @@ bg:
   callback_form_submission:
     success: Вашето съобщение беше изпратено успешно. Ще се свържем с вас скоро.
   views:
+    footer:
+      account: Профил
+      ressources: Ресурси
+      links: Връзки
     learners:
       learner:
         organization_owner: Ръководител екип
@@ -4104,6 +4126,8 @@ bg:
         no_access_training_button: Обучението ви е достъпно във вашето пространство за обучение. Ще получите имейл с вашите идентификационни данни за достъп.
       support: Поддръжка
       support_details: Ако имате проблеми с обучението си, можете да се свържете с нас чрез нашата <a href=%{contact_page_path}>страница за контакт<a/>.
+      contect_page: Страница за контакт
+      training_available: Вашето обучение е налично!
     cart:
       show:
         tax_info: Данъците, ако е приложимо, ще бъдат калкулирани при финализиране на покупката.
@@ -4183,11 +4207,12 @@ bg:
           not_received_confirmation_email: Не получихте имейл за потвърждение?
           login: Вход
     sessions:
+      info: Обучаемият ще има достъп до всички сесии
       unlimited_seats: неограничени места
       no_seats_available: няма свободни места в класовете
       available_seats:
-        one: "1 свободно място"
-        other: "%{count} свободни места"
+        one: "1 място в клас"
+        other: "%{count} места в клас"
       starting_from: Започвайки от
       from: От
       to: до

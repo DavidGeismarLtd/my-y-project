@@ -296,13 +296,13 @@ ko:
         already_authenticated_as_user: 이미 사용자로 로그인되어 있습니다. 먼저 로그아웃하십시오.
         already_authenticated: 이미 인증되었습니다.
         not_found_in_database: 이 계정은 당사 기록과 일치하지 않습니다.
-        unauthenticated: 계속하려면 로그인하거나 가입해야 합니다.
-        unconfirmed: 계속하려면 이메일 주소를 확인해야 합니다.
-        locked: 가입되었습니다. 하지만 계정이 잠겨 있어 로그인할 수 없습니다.
-        invalid: 잘못된 %{authentication_keys} 또는 비밀번호입니다.
-        invalid_token: 잘못된 인증 토큰입니다.
-        timeout: 세션이 만료되었습니다. 계속하려면 다시 로그인하세요.
-        inactive: 가입되었습니다. 하지만 계정이 아직 활성화되지 않아 로그인할 수 없습니다.
+      unauthenticated: 계속하려면 로그인하거나 가입해야 합니다.
+      unconfirmed: 계속하려면 먼저 이메일 주소를 확인해야 합니다.
+      locked: 가입되었습니다. 하지만 계정이 잠겨 있어 로그인할 수 없습니다.
+      invalid: Invalid %{authentication_keys} or password.
+      invalid_token: 잘못된 인증 토큰입니다.
+      timeout: 세션이 만료되었습니다. 계속하려면 다시 로그인하세요.
+      inactive: 가입되었습니다. 하지만 계정이 아직 활성화되지 않아 로그인할 수 없습니다.
       user:
         already_authenticated_as_user: 이미 사용자로 로그인되어 있습니다. 먼저 로그아웃하세요
         already_authenticated: 이미 로그인했습니다.
@@ -315,6 +315,8 @@ ko:
         timeout: 세션이 만료되었습니다. 계속하려면 다시 로그인하세요.
         inactive: 성공적으로 가입했습니다. 그러나 계정이 아직 활성화되지 않아 로그인할 수 없습니다.
     sessions:
+      signed_out: Signed out successfully.
+      signed_in: Signed in successfully.
       user:
         signed_out: 로그아웃되었습니다.
         signed_in: 로그인되었습니다.
@@ -338,6 +340,12 @@ ko:
         administrator:
           subject: "%{account_name}에 관리자로 가입하도록 초대되었습니다."
   common:
+    account_owner:
+      first_name: 이름
+      last_name: 성
+      email: 이메일
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: 메타 설명
       og_description: OG 설명
@@ -571,10 +579,6 @@ ko:
       background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
       font_css_rule: CSS 규칙(font-family)
       font_href: 타이포 링크
-    account_owner:
-      first_name: 이름
-      last_name: 성
-      email: 이메일
     global_config:
       global_config: 전역 구성
       rise_up_base_url: Rise Up 기본 URL
@@ -879,6 +883,8 @@ ko:
       user: 고객
       registrations: 등록
       total_amount_with_tax: 총 가격
+      unit_price: Unit Price
+      price: 가격
       total_amount_without_tax: 세금 제외 총액
       total_amount_tax: 세액
       total_amount_discount: 총 할인 금액
@@ -1069,6 +1075,12 @@ ko:
       item: 항목(제품/조직...)
   helpers:
     label:
+      account_owner:
+        first_name: 이름
+        last_name: 성
+        email: 이메일
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: 메타 설명
         og_description: OG 설명
@@ -1302,10 +1314,6 @@ ko:
         background_gradient_end: 끝 그라데이션 색상(홈페이지, 교육 페이지의 목표)
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
-      account_owner:
-        first_name: 이름
-        last_name: 성
-        email: 이메일
       global_config:
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
@@ -1610,6 +1618,8 @@ ko:
         user: 고객
         registrations: 등록
         total_amount_with_tax: 총 가격
+        unit_price: Unit Price
+        price: 가격
         total_amount_without_tax: 세금 제외 총액
         total_amount_tax: 세액
         total_amount_discount: 총 할인 금액
@@ -1806,6 +1816,12 @@ ko:
             currency:
               invalid_currency_code: 통화 코드가 올바르지 않습니다
     attributes:
+      account_owner:
+        first_name: 이름
+        last_name: 성
+        email: 이메일
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: 메타 설명
         og_description: OG 설명
@@ -2039,10 +2055,6 @@ ko:
         background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
-      account_owner:
-        first_name: 이름
-        last_name: 성
-        email: 이메일
       global_config:
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
@@ -2347,6 +2359,8 @@ ko:
         user: 고객
         registrations: 등록
         total_amount_with_tax: 총 가격
+        unit_price: Unit Price
+        price: 가격
         total_amount_without_tax: 세전 합계
         total_amount_tax: 세금
         total_amount_discount: 총 할인
@@ -2697,6 +2711,12 @@ ko:
       quote:
         other: 견적
     attributes:
+      account_owner:
+        first_name: 이름
+        last_name: 성
+        email: 이메일
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: 메타 설명
         og_description: OG 설명
@@ -2930,10 +2950,6 @@ ko:
         background_gradient_end: 종료 그라데이션 색상(홈페이지, 교육 페이지의 목표)
         font_css_rule: CSS 규칙 (font-family)
         font_href: 오타 링크
-      account_owner:
-        first_name: 이름
-        last_name: 성
-        email: 이메일
       global_config:
         global_config: 전역 구성
         rise_up_base_url: Rise Up 기본 URL
@@ -3238,6 +3254,8 @@ ko:
         user: 고객
         registrations: 등록
         total_amount_with_tax: 총 가격
+        unit_price: Unit Price
+        price: 가격
         total_amount_without_tax: 세전 합계
         total_amount_tax: 세액
         total_amount_discount: 총 할인
@@ -3648,6 +3666,10 @@ ko:
   callback_form_submission:
     success: 메시지가 성공적으로 전송되었습니다. 곧 연락드리겠습니다
   views:
+    footer:
+      account: 계정
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: 팀 리더
@@ -4048,6 +4070,8 @@ ko:
         no_access_training_button: 교육 공간에서 교육을 이용할 수 있습니다. 액세스 자격 증명이 포함된 이메일을 받게 됩니다.
       support: 지원
       support_details: 교육과 관련하여 문제가 발생하면 <a href=%{contact_page_path}>문의 페이지<a/>를 통해 문의해 주십시오.
+      contect_page: Contact page
+      training_available: Your training is available!
     cart:
       show:
         tax_info: 세금이 부과되는 경우 결제 시 계산됩니다.
@@ -4127,10 +4151,11 @@ ko:
           not_received_confirmation_email: 확인 이메일을 받지 못하셨습니까?
           login: 로그인
     sessions:
+      info: The learner will have access to all the sessions
       unlimited_seats: 무제한 좌석
       no_seats_available: 강의실에 남은 좌석이 없습니다
       available_seats:
-        other: "%{count}개의 사용 가능한 좌석"
+        other: "%{count} seats available"
       starting_from: 다음에서 시작
       from: '시작 날짜:'
       to: '종료 날짜:'

@@ -296,13 +296,13 @@ ar:
         already_authenticated_as_user: أنت مسجل الدخول بالفعل كمستخدم، يُرجى تسجيل الخروج أولاً
         already_authenticated: أنت مصدق بالفعل
         not_found_in_database: لا يتطابق هذا الحساب مع سجلاتنا
-        unauthenticated: يُرجى تسجيل الدخول أو إنشاء حساب للمتابعة.
-        unconfirmed: يُرجى تأكيد عنوان بريدك الإلكتروني للمتابعة.
-        locked: لقد تم تسجيل حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك مُغلق.
-        invalid: '%{authentication_keys} غير صحيحة أو كلمة المرور غير صحيحة.'
-        invalid_token: رمز مصادقة غير صحيح.
-        timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
-        inactive: لقد تم تسجيل حسابك بنجاح. ومع ذلك، لا يمكننا تسجيل دخولك لأن حسابك لم يتم تنشيطه بعد.
+      unauthenticated: يُرجى تسجيل الدخول أو إنشاء حساب للمتابعة.
+      unconfirmed: يُرجى تأكيد عنوان بريدك الإلكتروني للمتابعة.
+      locked: لقد تم إنشاء حسابك بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك مقفل.
+      invalid: مفتاح %{authentication_keys} أو كلمة المرور غير صالحة.
+      invalid_token: رمز مميز غير صالح
+      timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
+      inactive: لقد تم إنشاء حسابك بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك غير مُفعّل بعد.
       user:
         already_authenticated_as_user: أنت مسجل الدخول بالفعل كـمستخدم، الرجاء تسجيل الخروج أولاً
         already_authenticated: أنت مسجّل الدخول بالفعل.
@@ -315,6 +315,8 @@ ar:
         timeout: انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.
         inactive: لقد سجّلت بنجاح. ومع ذلك، لم نتمكن من تسجيل دخولك لأن حسابك لم يتم تفعيله بعد.
     sessions:
+      signed_out: تم تسجيل الخروج بنجاح.
+      signed_in: تم تسجيل الدخول بنجاح.
       user:
         signed_out: تم تسجيل الخروج بنجاح.
         signed_in: تم تسجيل الدخول بنجاح.
@@ -338,6 +340,12 @@ ar:
         administrator:
           subject: "لقد تمت دعوتك للانضمام إلى %{account_name} كمسؤول"
   common:
+    account_owner:
+      first_name: الاسم الأول
+      last_name: الاسم الأخير
+      email: البريد الإلكتروني
+    navigation:
+      back_to_ressource: رجوع إلى %{resource}
     page:
       meta_description: الوصف التعريفي
       og_description: وصف OG
@@ -571,10 +579,6 @@ ar:
       background_gradient_end: إنهاء لون التدرج (الصفحة الرئيسية، الأهداف على صفحة التدريب)
       font_css_rule: قاعدة Css (عائلة الخطوط)
       font_href: رابط خطأ مطبعي
-    account_owner:
-      first_name: الاسم الأول
-      last_name: الاسم الأخير
-      email: البريد الإلكتروني
     global_config:
       global_config: التكوين العام
       rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -879,6 +883,8 @@ ar:
       user: العميل
       registrations: التسجيلات
       total_amount_with_tax: السعر الكلي
+      unit_price: سعر الوحدة
+      price: السعر
       total_amount_without_tax: الإجمالي بدون ضرائب
       total_amount_tax: مبلغ الضريبة
       total_amount_discount: إجمالي الخصم
@@ -1069,6 +1075,12 @@ ar:
       item: عنصر (منتج / منظمة‬...)
   helpers:
     label:
+      account_owner:
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
+        email: البريد الإلكتروني
+      navigation:
+        back_to_ressource: رجوع إلى %{resource}
       page:
         meta_description: الوصف التعريفي
         og_description: وصف OG
@@ -1302,10 +1314,6 @@ ar:
         background_gradient_end: إنهاء لون التدرج (الصفحة الرئيسية، الأهداف في صفحة التدريب)
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط الطباعة
-      account_owner:
-        first_name: الاسم الأول
-        last_name: الاسم الأخير
-        email: البريد الإلكتروني
       global_config:
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -1610,6 +1618,8 @@ ar:
         user: العميل
         registrations: التسجيلات
         total_amount_with_tax: السعر الإجمالي
+        unit_price: سعر الوحدة
+        price: السعر
         total_amount_without_tax: الإجمالي قبل الضرائب
         total_amount_tax: مبلغ الضريبة
         total_amount_discount: إجمالي الخصم
@@ -1806,6 +1816,12 @@ ar:
             currency:
               invalid_currency_code: رمز العملة غير صالح
     attributes:
+      account_owner:
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
+        email: البريد الإلكتروني
+      navigation:
+        back_to_ressource: رجوع إلى %{resource}
       page:
         meta_description: الوصف التعريفي
         og_description: وصف OG
@@ -2039,10 +2055,6 @@ ar:
         background_gradient_end: لون التدرج النهائي (الصفحة الرئيسية، الأهداف على صفحة التدريب)
         font_css_rule: قاعدة Css (عائلة الخطوط)
         font_href: رابط الطباعة
-      account_owner:
-        first_name: الاسم الأول
-        last_name: الاسم الأخير
-        email: البريد الإلكتروني
       global_config:
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -2347,6 +2359,8 @@ ar:
         user: عميل
         registrations: التسجيلات
         total_amount_with_tax: السعر الإجمالي
+        unit_price: سعر الوحدة
+        price: السعر
         total_amount_without_tax: الإجمالي قبل الضرائب
         total_amount_tax: مبلغ الضريبة
         total_amount_discount: إجمالي الخصم
@@ -2977,6 +2991,12 @@ ar:
         many: عروض أسعار
         other: عروض أسعار
     attributes:
+      account_owner:
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
+        email: البريد الإلكتروني
+      navigation:
+        back_to_ressource: رجوع إلى %{resource}
       page:
         meta_description: الوصف التعريفي
         og_description: وصف OG
@@ -3210,10 +3230,6 @@ ar:
         background_gradient_end: لون التدرج الختامي (الصفحة الرئيسية، الأهداف على صفحة التدريب)
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط Typo
-      account_owner:
-        first_name: الاسم الأول
-        last_name: الاسم الأخير
-        email: البريد الإلكتروني
       global_config:
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
@@ -3518,6 +3534,8 @@ ar:
         user: عميل
         registrations: التسجيلات
         total_amount_with_tax: السعر الإجمالي
+        unit_price: سعر الوحدة
+        price: السعر
         total_amount_without_tax: الإجمالي بدون ضرائب
         total_amount_tax: قيمة الضريبة
         total_amount_discount: إجمالي الخصم
@@ -3926,6 +3944,10 @@ ar:
   callback_form_submission:
     success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
   views:
+    footer:
+      account: الحساب
+      ressources: Ressources
+      links: الروابط
     learners:
       learner:
         organization_owner: مدير الفريق
@@ -4326,6 +4348,8 @@ ar:
         no_access_training_button: تدريبك متاح في مساحتك التدريبية. ستتلقى رسالة بريد إلكتروني تتضمن بيانات اعتماد الوصول الخاصة بك.
       support: الدعم
       support_details: إذا واجهت أي مشكلات في تدريبك، فيُمكنك الاتصال بنا عبر <a href=%{contact_page_path}>صفحة الاتصال<a/> الخاصة بنا.
+      contect_page: صفحة الاتصال
+      training_available: التدريب الخاص بك متاح!
     cart:
       show:
         tax_info: سيتم احتساب الضرائب، إن وجدت، عند الدفع.
@@ -4405,14 +4429,15 @@ ar:
           not_received_confirmation_email: ألم يصلك بريد التأكيد الإلكتروني؟
           login: تسجيل الدخول
     sessions:
+      info: سيتمكن المتعلم من الوصول إلى جميع الجلسات
       unlimited_seats: مقاعد غير محدودة
       no_seats_available: ليست هناك مقاعد متاحة في الدورات
       available_seats:
-        zero: "%{count} مقعد متاح"
+        zero: "%{count} seats available"
         one: "مقعد واحد متاح"
         two: "%{count} مقعدان متاحان"
-        few: "يتوفر %{count} مقاعد"
-        many: "يتوفر %{count} مقعدًا"
+        few: "%{count} مقاعد متاحة"
+        many: "%{count} مقعدًا متاحًا"
         other: "%{count} مقعد متاح"
       starting_from: ابتداءً من
       from: من

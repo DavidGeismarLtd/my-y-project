@@ -296,13 +296,13 @@ de:
         already_authenticated_as_user: Sie sind bereits als Benutzer angemeldet, bitte melden Sie sich zuerst ab
         already_authenticated: Du bist bereits authentifiziert
         not_found_in_database: Dieses Konto stimmt nicht mit unseren Aufzeichnungen überein
-        unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
-        unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren können.
-        locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto gesperrt ist.
-        invalid: Ungültiges %{authentication_keys} oder Passwort.
-        invalid_token: Falsches Authentifizierungstoken.
-        timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
-        inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
+      unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
+      unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren können.
+      locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto gesperrt ist.
+      invalid: Ungültiges %{authentication_keys} oder Passwort.
+      invalid_token: Falsches Authentifizierungstoken.
+      timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
+      inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
       user:
         already_authenticated_as_user: Sie sind bereits als Benutzer angemeldet, bitte melden Sie sich zuerst ab
         already_authenticated: Sie sind bereits angemeldet.
@@ -315,6 +315,8 @@ de:
         timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.
         inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht anmelden, da Ihr Konto noch nicht aktiviert ist.
     sessions:
+      signed_out: Erfolgreich Abgemeldet.
+      signed_in: Erfolgreich angemeldet.
       user:
         signed_out: Erfolgreich abgemeldet.
         signed_in: Erfolgreich angemeldet.
@@ -338,6 +340,12 @@ de:
         administrator:
           subject: "Du wurdest eingeladen, %{account_name} als Administrator beizutreten"
   common:
+    account_owner:
+      first_name: Vorname
+      last_name: Nachname
+      email: email
+    navigation:
+      back_to_ressource: Zurück zu %{resource}
     page:
       meta_description: Meta-Beschreibung
       og_description: OG-Beschreibung
@@ -571,10 +579,6 @@ de:
       background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
       font_css_rule: CSS-Regel (Schriftfamilie)
       font_href: Tippfehler-Link
-    account_owner:
-      first_name: Vorname
-      last_name: Nachname
-      email: email
     global_config:
       global_config: Globale Konfiguration
       rise_up_base_url: Rise Up Basis-URL
@@ -879,6 +883,8 @@ de:
       user: Kunde
       registrations: Anmeldungen
       total_amount_with_tax: Gesamtpreis
+      unit_price: Stückpreis
+      price: Preis
       total_amount_without_tax: Gesamt ohne Steuern
       total_amount_tax: Steuerbetrag
       total_amount_discount: Totaler Rabatt
@@ -1069,6 +1075,12 @@ de:
       item: Item (Product/Organization...)
   helpers:
     label:
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
+      navigation:
+        back_to_ressource: Zurück zu %{resource}
       page:
         meta_description: Meta-Beschreibung
         og_description: OG-Beschreibung
@@ -1302,10 +1314,6 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
-      account_owner:
-        first_name: Vorname
-        last_name: Nachname
-        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -1610,6 +1618,8 @@ de:
         user: Kunde
         registrations: Anmeldungen
         total_amount_with_tax: Gesamtpreis
+        unit_price: Stückpreis
+        price: Preis
         total_amount_without_tax: Gesamt ohne Steuern
         total_amount_tax: Steuerbetrag
         total_amount_discount: Totaler Rabatt
@@ -1806,6 +1816,12 @@ de:
             currency:
               invalid_currency_code: Währungscode ist ungültig
     attributes:
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
+      navigation:
+        back_to_ressource: Zurück zu %{resource}
       page:
         meta_description: Meta-Beschreibung
         og_description: OG-Beschreibung
@@ -2039,10 +2055,6 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
-      account_owner:
-        first_name: Vorname
-        last_name: Nachname
-        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -2347,6 +2359,8 @@ de:
         user: Kunde
         registrations: Anmeldungen
         total_amount_with_tax: Gesamtpreis
+        unit_price: Stückpreis
+        price: Preis
         total_amount_without_tax: Gesamt ohne Steuern
         total_amount_tax: Steuerbetrag
         total_amount_discount: Totaler Rabatt
@@ -2753,6 +2767,12 @@ de:
         one: Angebot
         other: Angebote
     attributes:
+      account_owner:
+        first_name: Vorname
+        last_name: Nachname
+        email: email
+      navigation:
+        back_to_ressource: Zurück zu %{resource}
       page:
         meta_description: Meta-Beschreibung
         og_description: OG-Beschreibung
@@ -2986,10 +3006,6 @@ de:
         background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
         font_css_rule: CSS-Regel (Schriftfamilie)
         font_href: Tippfehler-Link
-      account_owner:
-        first_name: Vorname
-        last_name: Nachname
-        email: email
       global_config:
         global_config: Globale Konfiguration
         rise_up_base_url: Rise Up Basis-URL
@@ -3294,6 +3310,8 @@ de:
         user: Klient
         registrations: Anmeldungen
         total_amount_with_tax: Gesamtpreis
+        unit_price: Stückpreis
+        price: Preis
         total_amount_without_tax: Gesamt ohne Steuern
         total_amount_tax: Steuerbetrag
         total_amount_discount: Totaler Rabatt
@@ -3704,6 +3722,10 @@ de:
   callback_form_submission:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
+    footer:
+      account: Konto
+      ressources: Ressourcen
+      links: Links
     learners:
       learner:
         organization_owner: Teamleiter
@@ -4104,6 +4126,8 @@ de:
         no_access_training_button: Ihr Training ist in Ihrem Trainingsbereich verfügbar. Sie erhalten eine E-Mail mit Ihren Zugangsdaten.
       support: Support
       support_details: Wenn Sie Probleme mit Ihrem Training haben, können Sie uns über unsere <a href=%{contact_page_path}>Kontaktseite<a/> kontaktieren.
+      contect_page: Kontaktseite
+      training_available: Ihr Training ist verfügbar!
     cart:
       show:
         tax_info: Die Steuern werden in der Zahlungsphase berechnet.
@@ -4114,6 +4138,7 @@ de:
         by_author: von
         remove: Entfernen
         empty_cart: Ihr Warenkorb ist leer. Kaufen Sie weiter, um ein Training zu finden!
+        continue_shopping: Kaufen Sie weiter ein, um einen Kurs zu finden
         continue_sales: Weiter einkaufen
         alert:
           added_successfully: '%{item_name} erfolgreich zum Warenkorb hinzugefügt'
@@ -4182,7 +4207,12 @@ de:
           not_received_confirmation_email: Keine Bestätigungs-E-Mail erhalten?
           login: Einloggen
     sessions:
+      info: Der Lernende hat Zugriff auf alle Sitzungen.
       unlimited_seats: unbegrenzt Plätze
+      no_seats_available: keine Plätze in den Klassen verfügbar
+      available_seats:
+        one: "1 Platz verfügbar"
+        other: "%{count} Plätze verfügbar"
       starting_from: Starten der
       from: Von
       to: bis

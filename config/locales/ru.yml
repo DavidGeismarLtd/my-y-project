@@ -296,13 +296,13 @@ ru:
         already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже прошли аутентификацию
         not_found_in_database: Эта учетная запись не соответствует нашим данным
-        unauthenticated: Вам необходимо войти или зарегистрироваться для продолжения.
-        unconfirmed: Прежде чем продолжить, необходимо подтвердить адрес электронной почты.
-        locked: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись заблокирована.
-        invalid: Неверный %{authentication_keys} или пароль.
-        invalid_token: Неверный токен аутентификации.
-        timeout: Ваша сессия истекла. Пожалуйста, войдите снова, чтобы продолжить.
-        inactive: Вы успешно зарегистрировались. Тем не менее, мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
+      unauthenticated: Для продолжения вам необходимо войти или зарегистрироваться.
+      unconfirmed: Вы должны подтвердить свой адрес электронной почты, прежде чем продолжить.
+      locked: Вы успешно зарегистрировались. Однако мы не смогли войти в вашу учетную запись, поскольку она заблокирована.
+      invalid: Invalid %{authentication_keys} or password.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
+      inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в вашу учетную запись, поскольку она еще не активирована.
       user:
         already_authenticated_as_user: Вы уже вошли в систему как пользователь, пожалуйста, сначала выйдите из системы
         already_authenticated: Вы уже вошли в систему.
@@ -315,6 +315,8 @@ ru:
         timeout: Время сеанса истекло. Пожалуйста, войдите снова, чтобы продолжить.
         inactive: Вы успешно зарегистрировались. Однако мы не смогли войти в систему, поскольку ваша учетная запись еще не активирована.
     sessions:
+      signed_out: Signed out successfully.
+      signed_in: Signed in successfully.
       user:
         signed_out: Выход из системы выполнен успешно.
         signed_in: Успешный вход в систему.
@@ -338,6 +340,12 @@ ru:
         administrator:
           subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
+    account_owner:
+      first_name: Имя
+      last_name: Фамилия
+      email: Эл. почта
+    navigation:
+      back_to_ressource: Back to %{resource}
     page:
       meta_description: Мета-описание
       og_description: Описание OG
@@ -571,10 +579,6 @@ ru:
       background_gradient_end: Цвет окончания градиента (главная страница, цели на странице тренинга)
       font_css_rule: Правило Css (font-family)
       font_href: Ссылка на шрифт
-    account_owner:
-      first_name: Имя
-      last_name: Фамилия
-      email: Эл. почта
     global_config:
       global_config: Глобальная конфигурация
       rise_up_base_url: Базовый URL Rise Up
@@ -879,6 +883,8 @@ ru:
       user: Клиент
       registrations: Регистрации
       total_amount_with_tax: Итоговая цена
+      unit_price: Unit Price
+      price: Цена
       total_amount_without_tax: Всего до вычета налогов
       total_amount_tax: Сумма налога
       total_amount_discount: Общая скидка
@@ -1069,6 +1075,12 @@ ru:
       item: Элемент (Продукт/Организация...)
   helpers:
     label:
+      account_owner:
+        first_name: Имя
+        last_name: Фамилия
+        email: Эл. почта
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: Мета-описание
         og_description: Описание для Open Graph
@@ -1302,10 +1314,6 @@ ru:
         background_gradient_end: Цвет градиента в конце (домашняя страница, цели на странице обучения)
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка шрифта
-      account_owner:
-        first_name: Имя
-        last_name: Фамилия
-        email: Эл. почта
       global_config:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL Rise Up
@@ -1610,6 +1618,8 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
+        unit_price: Unit Price
+        price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
         total_amount_discount: Общая скидка
@@ -1806,6 +1816,12 @@ ru:
             currency:
               invalid_currency_code: Неверный код валюты
     attributes:
+      account_owner:
+        first_name: Имя
+        last_name: Фамилия
+        email: Эл. почта
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: Мета-описание
         og_description: Описание для Open Graph
@@ -2039,10 +2055,6 @@ ru:
         background_gradient_end: Конечный цвет градиента (главная страница, цели на странице обучения)
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка на шрифт
-      account_owner:
-        first_name: Имя
-        last_name: Фамилия
-        email: Эл. почта
       global_config:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
@@ -2347,6 +2359,8 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
+        unit_price: Unit Price
+        price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
         total_amount_discount: Общая скидка
@@ -2865,6 +2879,12 @@ ru:
         many: Коммерческих предложений
         other: Коммерческие предложения
     attributes:
+      account_owner:
+        first_name: Имя
+        last_name: Фамилия
+        email: Эл. почта
+      navigation:
+        back_to_ressource: Back to %{resource}
       page:
         meta_description: Meta описание
         og_description: OG описание
@@ -3098,10 +3118,6 @@ ru:
         background_gradient_end: Конечный цвет градиента (главная страница, цели на странице обучения)
         font_css_rule: Css правило (font-family)
         font_href: Типографическая ссылка
-      account_owner:
-        first_name: Имя
-        last_name: Фамилия
-        email: Эл. почта
       global_config:
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
@@ -3406,6 +3422,8 @@ ru:
         user: Клиент
         registrations: Регистрации
         total_amount_with_tax: Итоговая цена
+        unit_price: Unit Price
+        price: Цена
         total_amount_without_tax: Всего до вычета налогов
         total_amount_tax: Сумма налога
         total_amount_discount: Общая скидка
@@ -3816,6 +3834,10 @@ ru:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    footer:
+      account: Аккаунт
+      ressources: Ressources
+      links: Links
     learners:
       learner:
         organization_owner: Руководитель группы
@@ -4216,6 +4238,8 @@ ru:
         no_access_training_button: Ваш тренинг доступен в вашем учебном кабинете. Вы получите электронное письмо с вашими учетными данными для доступа.
       support: Поддержка
       support_details: Если у вас возникнут какие-либо проблемы с тренингом, вы можете связаться с нами через нашу <a href=%{contact_page_path}>страницу контактов<a/>.
+      contect_page: Contact page
+      training_available: Your training is available!
     cart:
       show:
         tax_info: Налоги, если применимо, будут рассчитываться при оформлении заказа.
@@ -4295,6 +4319,7 @@ ru:
           not_received_confirmation_email: Не получили письмо с подтверждением?
           login: Вход
     sessions:
+      info: The learner will have access to all the sessions
       unlimited_seats: неограниченное количество мест
       no_seats_available: нет свободных мест в классах
       available_seats:
