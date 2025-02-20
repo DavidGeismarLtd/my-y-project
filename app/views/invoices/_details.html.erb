@@ -2,34 +2,38 @@
 
 <% pdf_status = invoice.pdf_record.attached? ? "generated" : "generating" %>
 
-<div class="flex flex-col items-center justify-center mt-8 h-full">
-  <div class="my-6">
+
+  <section class="flex flex-col items-center justify-center mb-6">
     <% if invoice.status_draft? %>
-      <i class="far fa-handshake text-5xl text-orange-500"></i>
+      <div class="w-[64px] h-[64px] mb-2">
+        <div id="lottie-invoice" class="w-full h-full"></div>
+      </div>
     <% elsif invoice.status_open? %>
-      <i class="fas fa-file-contract text-5xl text-green-500"></i>
+      <div class="w-[64px] h-[64px] mb-2">
+        <div id="lottie-invoice" class="w-full h-full"></div>
+      </div>
     <% elsif invoice.status_paid? %>
-      <i class="far fa-handshake text-5xl text-green-500"></i>
+      <div class="w-[64px] h-[64px] mb-2">
+        <div id="lottie-invoice" class="w-full h-full"></div>
+      </div>
     <% end %>
-  </div>
-  <h1 class="text-xl lg:text-3xl font-bold leading-none text-center"> 
-    <%= t("views.invoices.show.title.#{invoice.status}") %>
-    <% if invoice.pdf_record.attached? %>
-      <span >🎉</span>
+    <h1 class="text-xl lg:text-3xl font-bold leading-none text-center"> 
+      <%= t("views.invoices.show.title.#{invoice.status}") %>
+    </h1>
+    <% unless pdf_status = "generated" %>
+      <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center"><%= t("views.invoices.show.subtitle.#{pdf_status}") %></h2>
     <% end %>
-  </h1>
-  <% unless pdf_status = "generated" %>
-    <h2 class="font-light text-xl md:text-2xl pb-8 px-8 text-center"><%= t("views.invoices.show.subtitle.#{pdf_status}") %></h2>
-  <% end %>
-  <% if !invoice.pdf_record.attached? %>
-    <div class="mt-4"><i class="fas fa-spinner fa-spin text-6xl"></i></div>
-  <% end %>
-</div>
+    <% if !invoice.pdf_record.attached? %>
+      <div class="mt-4"><i class="fas fa-spinner fa-spin text-6xl"></i></div>
+    <% end %>
+  </section>
+
+
 <% if invoice.pdf_record.attached? %>
-  <div class='flex flex-col px-4 w-full md:px-1 items-center mt-4' id="invoice_details">
+  <div class='flex flex-col w-full md:px-1 items-center mt-4' id="invoice_details">
     <!-- Embed the PDF in the page -->
-    <%= link_to invoice.hosted_invoice_url, target: "_blank", class: "font-bold text-lg" do %>
-      <i class="fas fa-file-pdf text-xl text-blue-500"></i>
+    <%= link_to invoice.hosted_invoice_url, target: "_blank", class: "btn btn-primary icon-left mb-6" do %>
+            <i class="fas fa-file-pdf text-xl"></i>
         <%= I18n.t('views.invoices.show.download_invoice') %>
     <% end %>
     <!-- Provide a download button -->
@@ -43,7 +47,7 @@
               data: {
                 confirm: I18n.t("views.products.show.access_course.confirm_redirection")
               },
-              class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
+              class: "btn btn-primary",
               target: '_blank'
           ) %>
       <% elsif invoice.billable.is_a?(Organization) %>
@@ -52,14 +56,14 @@
           organization_path(
             invoice.billable
           ),
-          class: "btn btn-primary px-4",
+          class: "btn btn-primary",
           target: '_blank'
         )%>
       <% end %>
     </div>
   <% else %>
     <% if invoice.account.invoice_payable_online? %>
-      <div class="flex flex-col items-center bg-yellow-100 mt-4 p-3 space-y-8 rounded">
+      <div class="flex flex-col items-center mt-4 space-y-8 rounded">
         <p class="text-lg font-bold text-center">
           <%= I18n.t('views.invoices.show.pay_invoice_now') %>
         </p>
@@ -67,7 +71,7 @@
           <%= link_to(
               I18n.t('views.users.show.pay_invoice'), 
               invoice.hosted_invoice_url, 
-              class: "uppercase text-white font-bold bg-green-500 hover:bg-green-700 py-3 px-3 rounded focus:outline-none focus:shadow-outline", target: "_blank" 
+              class: "btn btn-primary", target: "_blank" 
             )%>
         </div>
         <div class="text-xl font-bold"> 
@@ -80,24 +84,25 @@
         </div>
         
         <%#  create a table with the BIC IBAN BANK NAME %>
-        <div class="max-w-3xl w-full bg-white rounded-lg shadow-lg p-6">            
+        <div class="w-full bg-white rounded-lg border border-riseup-inputs-border-default">            
           <div class="space-y-4">
-            <div class="flex justify-between">
-              <span class="text-sm font-medium text-gray-600"><%= I18n.t("views.invoices.show.bic") %></span>
-              <span class="text-sm text-gray-900 font-bold"><%= invoice.account.bic %></span>
+            <div class="flex flex-col md:flex-row justify-between px-6 pt-4 pb-4 border-b border-riseup-inputs-border-default">
+              <span class="text-sm font-medium"><%= I18n.t("views.invoices.show.bic") %></span>
+              <span class="text-sm mt-2 font-bold"><%= invoice.account.bic %></span>
             </div>
             
-            <div class="flex justify-between">
-              <span class="text-sm font-medium text-gray-600"><%= I18n.t("views.invoices.show.iban") %></span>
-              <span class="text-sm text-gray-900 font-bold"><%= invoice.account.iban %></span>
+            <div class="flex flex-col md:flex-row justify-between px-6 pb-4 pt-0 border-b border-riseup-inputs-border-default">
+              <span class="text-sm font-medium"><%= I18n.t("views.invoices.show.iban") %></span>
+              <span class="text-sm mt-2 font-bold"><%= invoice.account.iban %></span>
             </div>
 
-            <div class="flex justify-between">
-              <span class="text-sm font-medium text-gray-600"><%= I18n.t("views.invoices.show.bank_name") %> </span>
-              <span class="text-sm text-gray-900 font-bold" ><%= invoice.account.bank_account_name %></span>
+            <div class="flex flex-col md:flex-row justify-between px-6 pt-0 pb-4">
+              <span class="text-sm font-medium"><%= I18n.t("views.invoices.show.bank_name") %> </span>
+              <span class="text-sm mt-2 font-bold" ><%= invoice.account.bank_account_name %></span>
             </div>
           </div>
         </div>
+      </div>
 
 
     <% else %>
@@ -107,7 +112,7 @@
         </div>
         <%#  create a table with the BIC IBAN BANK NAME %>
 
-        <table class="bg-yellow-100 px-2 min-w-full table-fixed divide-y divide-gray-300">
+        <table class="px-2 min-w-full table-fixed divide-y divide-gray-300">
           <thead>
             <tr>
               <th scope="col" class="min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">
@@ -135,4 +140,18 @@
       </div>
     <% end %>
   <% end %>
+<% end %>
+
+<% content_for :head do %>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      lottie.loadAnimation({
+        container: document.getElementById('lottie-invoice'),
+        renderer: 'svg',
+        loop: false,
+        autoplay: true,
+        path: '<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>'
+      });
+    });
+  </script>
 <% end %>
