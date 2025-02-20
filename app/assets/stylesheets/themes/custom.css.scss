@@ -325,7 +325,7 @@ input, textarea, .selectize-control .selectize-input, select {
         color: var(--text-light-grey) !important;
     }
 
-    &[type="text"], &[type="email"], &[type="password"], &[type="number"], &:is(textarea), &:is(select), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
+    &[type="text"], &[type="email"], &[type="password"], &[type="number"], &[type="tel"], &:is(textarea), &:is(select), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
         background-color: var(--background-color-inputs);
         border: 1px solid var(--border-color);
         padding: 11px 16px;
@@ -1101,5 +1101,11 @@ div:has(> input[type="radio"]) {
                 fill: var(--warning-icon-color);
             }
         }
+    }
+}
+
+[data-controller="cookie-banner"] {
+    &.opacity-0 {
+        pointer-events: none;
     }
 }
