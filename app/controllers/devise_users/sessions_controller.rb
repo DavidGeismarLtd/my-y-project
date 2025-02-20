@@ -41,7 +41,9 @@ class DeviseUsers::SessionsController < Devise::SessionsController
       session["cart_#{current_tenant.id}"] = nil
       session["direct_buy_#{current_tenant.id}"] = nil
     end
-    super
+    signed_out = (Devise.sign_out_all_scopes ? sign_out : sign_out(resource_name))
+    yield if block_given?
+    respond_to_on_destroy
   end
 
   private
