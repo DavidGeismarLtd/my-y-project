@@ -8,9 +8,9 @@
               <img data-src="<%= category.image.attached? ? cl_image_path(category.image.key, { aspect_ratio: "3", crop: "fill", gravity: "auto", secure: true }) : Product::DEFAULT_IMG_COVER %>" class= "fade-in-img h-full w-full object-cover object-center lazy">
             </div>
           <% end %>
-          <h3 class="mt-4 text-base font-semibold text-gray-900"><%= category.name.truncate(40) %></h3>
+          <h3 class="mt-4 text-base font-semibold"><%= category.name.truncate(40) %></h3>
           <% if category.description.present? %>
-            <p class="mt-2 text-sm text-gray-500"><%= description_text_truncated(category.description)%></p>
+            <p class="mt-2 text-sm"><%= description_text_truncated(category.description)%></p>
           <% end %>
         <% end %>
       <% end %>

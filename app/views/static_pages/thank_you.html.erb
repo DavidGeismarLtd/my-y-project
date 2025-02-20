@@ -45,7 +45,7 @@
         <% end %>
         </div>
       </div>
-      <div class="flex-shrink-0 mt-4 sm:mt-0">
+      <div class="flex-shrink-0 mt-4 sm:ml-auto sm:mt-0">
         <% if current_tenant.sso_active? %>
           <% if current_user&.customer? && current_tenant.has_lms? && @reference %>
             <%= turbo_frame_tag "registration_created_#{@reference}" do %>
@@ -76,7 +76,7 @@
                 <%= raw I18n.t('views.thank_you.support_details', contact_page_path: contact_path) %>
           </div>
       </div>
-      <div class="flex-shrink-0 mt-4 sm:mt-0">
+      <div class="flex-shrink-0 mt-4 sm:ml-auto sm:mt-0">
           <%= link_to(
             I18n.t('views.thank_you.contect_page'),
             contact_path,

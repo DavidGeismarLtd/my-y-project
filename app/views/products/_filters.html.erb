@@ -8,15 +8,10 @@
       <div class="border-t first-of-type:border-t-0 border-inputs-border-default" data-controller="admin-accordion" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>">
         <h3 class="flow-root">
           <!-- Expand/collapse section button -->
-          <button data-action="click->admin-accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-gray-400 hover:text-gray-500 text-left" aria-controls="filter-section-0">
-            <span class="font-medium text-gray-900 text-sm font-semibold"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
+          <button data-action="click->admin-accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-left" aria-controls="filter-section-0">
+            <span class="text-sm font-semibold"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
             <span class="ml-6 flex items-center">
-              <!--
-                Expand icon, show/hide based on section open state.
-
-                Heroicon name: mini/plus
-              -->
-              <%= svg_icon name: "chevron_up", classes: "h-5 w-5" %>
+              <i class="text-[16px] fa-solid fa-chevron-up"></i>
             </span>
           </button>
         </h3>
