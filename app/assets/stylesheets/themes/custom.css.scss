@@ -1029,3 +1029,77 @@ div:has(> input[type="radio"]) {
         transform: translateY(20px);
     }
 }
+
+.flash {
+    display: flex!important;
+    align-items: center!important;
+    padding: 1rem;
+    border-radius: .25rem;
+    box-shadow: 0 1px 7.4px #4b4b7b1f;
+    i, svg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        margin-right: 0.5rem;
+    }
+    &:is(li) {
+        margin-left: 0;
+        margin-bottom: 1rem;
+        &:first-child {
+            margin-top: 1rem;
+        }
+    }
+    &.flash-notice {
+        border: 1px solid var(--notice-border-color);
+        background-color: var(--notice-bg-color);
+        .flash-message {
+            color: var(--notice-text-color);
+        }
+        i, svg path {
+            color: var(--notice-icon-color);
+            path {
+                fill: var(--notice-icon-color);
+            }
+        }
+    }
+    &.flash-error {
+        border: 1px solid var(--alert-border-color);
+        background-color: var(--alert-bg-color);
+        .flash-message {
+            color: var(--alert-text-color);
+        }
+        i, svg path {
+            color: var(--alert-icon-color);
+            path {
+                fill: var(--alert-icon-color);
+            }
+        }
+    }
+    &.flash-success {
+        border: 1px solid var(--success-border-color);
+        background-color: var(--success-bg-color);
+        .flash-message {
+            color: var(--success-text-color);
+        }
+        i, svg path {
+            color: var(--success-icon-color);
+            path {
+                fill: var(--success-icon-color);
+            }
+        }
+    }
+    &.flash-alert {
+        border: 1px solid var(--warning-border-color);
+        background-color: var(--warning-bg-color);
+        .flash-message {
+            color: var(--warning-text-color);
+        }
+        i, svg path {
+            color: var(--warning-icon-color);
+            path {
+                fill: var(--warning-icon-color);
+            }
+        }
+    }
+}
