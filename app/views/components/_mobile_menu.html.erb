@@ -44,13 +44,15 @@
       <% end %>
       <% if current_tenant.multicurrency? || current_tenant.multilingual? %>
         <div class="flex p-4 pt-2">
-          <% if current_tenant.multicurrency? %>
-            <div class="rounded-tl-md rounded-bl-md border border-riseup-inputs-border-default flex self-stretch ">
+          <% if current_tenant.multicurrency? && current_tenant.currencies.length > 1 %>
+            <% rounded_class = current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'rounded-tl-md rounded-bl-md' : 'rounded-md' %>
+            <div class="<%= rounded_class %> border border-riseup-inputs-border-default flex self-stretch ">
               <%= render "shared/currency_selector", menu_position: "left-0" %>
             </div>
           <% end %>
-          <% if current_tenant.multilingual? %>
-            <div class="rounded-tr-md rounded-br-md border border border-l-0 border-riseup-inputs-border-default flex self-stretch">
+          <% if current_tenant.multilingual? && current_tenant.languages.length > 1 %>
+            <% rounded_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 ? 'rounded-tr-md rounded-br-md border-l-0' : 'rounded-md' %>
+            <div class="<%= rounded_class %> border border-riseup-inputs-border-default flex self-stretch">
                 <%= render 'shared/lang_switch' %>
             </div>
           <% end %>

@@ -12,12 +12,12 @@
         </div>
         <%= link_to current_tenant.root_redirect_url || root_path do %>
           <div id='logo-header' class="lg:mr-2">
-            <%= logo(raw_transformation: 'h_66', class: 'hidden lg:block h-[44px] w-[100%] max-w-[120px] xl:max-w-[180px]') %>
-            <%= logo_mobile(raw_transformation: 'h_46', class: 'lg:hidden h-[44px] w-[100%] max-w-[180px]' ) %>
+            <%= logo(raw_transformation: 'h_66', class: 'hidden lg:block h-[44px] w-[100%] max-w-[120px] xl:max-w-[180px] object-contain') %>
+            <%= logo_mobile(raw_transformation: 'h_46', class: 'lg:hidden h-[44px] w-[100%] max-w-[180px] object-contain' ) %>
           </div>
         <% end %>
       </div>
-      <div class="flex gap-8 flex-grow justify-center">
+      <div class="flex gap-8 flex-grow ml-[30px]">
         <%= link_to I18n.t('menu.categories'), categories_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if categories.present? %>
         <%= link_to I18n.t('menu.authors'), authors_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.activate_authors_module %>
         <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.enable_contact_page %>
@@ -37,13 +37,15 @@
               <%= render 'shared/search_bar_mobile' %>
             </div>
           <% end %>
-          <% if current_tenant.multicurrency? %>
-            <div class="rounded-tl-md shrink-0 rounded-bl-md border border-riseup-inputs-border-default hidden lg:flex self-stretch ">
+          <% if current_tenant.multicurrency? && current_tenant.currencies.length > 1 %>
+            <% rounded_class = current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'rounded-tl-md rounded-bl-md' : 'rounded-md' %>
+            <div class="shrink-0 <%= rounded_class %> border border-riseup-inputs-border-default hidden lg:flex self-stretch ">
               <%= render "shared/currency_selector" %>
             </div>
           <% end %>
-          <% if current_tenant.multilingual? %>
-            <div class="rounded-tr-md shrink-0 rounded-br-md border border border-l-0 border-riseup-inputs-border-default hidden lg:flex flex self-stretch">
+          <% if current_tenant.multilingual? && current_tenant.languages.length > 1 %>
+            <% rounded_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 ? 'rounded-tr-md rounded-br-md border-l-0' : 'rounded-md' %>
+            <div class="<%= rounded_class %> shrink-0 border border-riseup-inputs-border-default hidden lg:flex self-stretch">
                 <%= render 'shared/lang_switch' %>
             </div>
           <% end %>

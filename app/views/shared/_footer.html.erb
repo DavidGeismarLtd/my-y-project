@@ -5,8 +5,8 @@
     <div class="max-w-[94.5rem] m-auto flex flex-col text-center items-center md:flex-row md:text-left md:items-start">
       <div id="footer-logo-and-subtitle" class="z-1 mb-4 md:mb-0 md:pr-4">
         <%= link_to current_tenant.root_redirect_url || root_path, class:'block mb-4' do %>
-          <div class="max-h-[60px] inline-block">
-            <%= logo_footer(raw_transformation: 'h_122', class: "w-full h-full") %>
+          <div class="inline-block">
+            <%= logo_footer(raw_transformation: 'h_122', class: "w-full h-full max-h-[60px] max-w-[250px] object-contain") %>
           </div>
         <% end %>
         <div class="text-sm" <%= data_editables @global_editables['footer_catch_phrase']  %>><%= sanitize @global_editables['footer_catch_phrase'].value %></div>
