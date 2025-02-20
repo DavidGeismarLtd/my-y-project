@@ -86,8 +86,8 @@
       <% end %>
     </div>
     <!-- Arguments et prix de la formation ---->
-    <div class="lg:min-w-[384px] mb-8">
-      <div class="w-full lg:sticky top-2" style="z-index: 10;">
+    <div class="lg:min-w-[384px] mb-8 relative">
+      <div class="w-full" style="z-index: 10;" data-controller="sticky">
         <%= render 'cta_card', product: product, cart_has_product: @current_cart_has_product %>
       </div>
     </div>
