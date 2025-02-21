@@ -3,7 +3,7 @@ module AppStylesHelper
     if current_tenant.app_style&.app_logo&.attached?
       cl_image_tag(current_tenant.app_style.app_logo.key, options)
     else
-      svg_icon(name: 'logos_yunoo/logo-yunoo-66px', classes: options[:class] || 'hidden lg:block')
+      svg_icon(name: 'logos_monetisation/primary', classes: options[:class] || 'hidden lg:block')
     end
   end
 
@@ -13,7 +13,7 @@ module AppStylesHelper
     elsif current_tenant.app_style&.app_logo&.attached?
       cl_image_tag(current_tenant.app_style.app_logo.key, options)
     else
-      svg_icon(name: 'logos_yunoo/logo-yunoo-mobile', classes: options[:class] || 'block lg:hidden')
+      svg_icon(name: 'logos_monetisation/primary', classes: options[:class] || 'block lg:hidden')
     end
   end
 
@@ -21,7 +21,7 @@ module AppStylesHelper
     if current_tenant.app_style&.app_logo_footer&.attached?
       cl_image_tag(current_tenant.app_style.app_logo_footer.key, options)
     else
-      svg_icon(name: 'logos_yunoo/logo-yunoo-122px')
+      svg_icon(name: 'logos_monetisation/primary', classes: options[:class] || '')
     end
   end
 

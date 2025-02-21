@@ -3,36 +3,37 @@
   <div class="swiper-slide cursor-pointer h-12"
     data-swiper-target="slide"
   >
-    <div class="bg-white dark:bg-gray-800  border rounded-md border-gray-200 dark:border-gray-700 relative p-3">
+    <div class="bg-riseup-subtle-background border border-riseup-inputs-border-default rounded-md relative p-4 h-full flex flex-col">
         <div>
           <%= svg_icon(
             name: 'quote',
-            width: 26,
-            height: 27,
-            fill: 'black',
-            stroke: 'black'
+            width: 40,
+            height: 28,
+            fill: '#E7EDF7',
+            stroke: '#E7EDF7'
           ) %>
         </div>
 
-        <p class="h-32 overflow-hidden text-md leading-6 text-gray-600 dark:text-white mt-4 trunc trunc-5">
+        <p class="text-sm mt-4 mb-4 trunc trunc-5">
           <%= raw testimonial.content %>
         </p>
+
+        <div class="flex items-center mt-auto">
+            <div class="rounded-full flex items-center justify-center">
+                <% if testimonial.image.attached? %>
+                  <%= image_tag testimonial.image, class: "w-8 h-8 rounded-full object-cover"  %>
+                <% else %>
+                  <%= image_tag 'user_icon.png', class: "w-8 h-8 rounded-full object-cover"  %>
+                <% end %>
+            </div>
+            <div class="flex flex-col items-start ml-4">
+                <p class="text-sm font-semibold"><%= testimonial.learner_full_name %></p>
+                <p class="text-xs not-first:mt-2"><%= testimonial.learner_title %></p>
+            </div>
+        </div>
+
         <div class="absolute bottom-0 -mb-4 ml-10">
             <img class="dark:hidden" src="https://tuk-cdn.s3.amazonaws.com/can-uploader/testimonials-4-svg2.svg" alt="sharp">
-        </div>
-    </div>
-
-    <div class="flex items-center mt-7">
-        <div class="w-12 h-12 border border-bg-primary rounded-full flex items-center justify-center">
-            <% if testimonial.image.attached? %>
-              <%= image_tag testimonial.image, class: "w-10 h-10 rounded-full"  %>
-            <% else %>
-              <%= image_tag 'user_icon.png', class: "w-10 h-10 rounded-full"  %>
-            <% end %>
-        </div>
-        <div class="flex flex-col items-start ml-4">
-            <p class="text-base font-semibold leading-4 text-gray-800 dark:text-white"><%= testimonial.learner_full_name %></p>
-            <p class="text-base leading-4 mt-2 text-center text-gray-600 dark:text-white "><%= testimonial.learner_title %></p>
         </div>
     </div>
   </div>

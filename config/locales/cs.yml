@@ -1,4 +1,30 @@
 cs:
+  screen_reader:
+    cart:
+      heading: "Položky ve vašem nákupním košíku"
+      remove_item: "Odebrat"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Otevřít hlavní nabídku"
+      close: "Zavřít nabídku"
+    filters:
+      title: "Filtry"
+    pagination:
+      previous: "Předchozí"
+      next: "Další"
+    contact:
+      phone: "Telefonní číslo"
+      email: "E-mail"
+      address: "Adresa"
+    quantity:
+      label: "Množství, Basic Tee"
+    organizations:
+      phone: "Telefonní číslo"
+      email: "E-mail"
+    newsletter:
+      email: "E-mailová adresa"
   demos:
     catalog:
       title: Váš zbrusu nový katalog je k dispozici
@@ -296,15 +322,15 @@ cs:
         already_authenticated_as_user: Již jste přihlášen(a) jako uživatel, nejdříve se prosím odhlaste
         already_authenticated: Již jste ověřeni
         not_found_in_database: Tento účet neodpovídá našim záznamům
-        unauthenticated: Před pokračováním se musíte přihlásit nebo se zaregistrovat.
-        unconfirmed: Než budete moci pokračovat, musíte potvrdit svou e-mailovou adresu.
-        locked: Úspěšně jste se zaregistrovali. Do systému Vás ale nemůžeme přihlásit, protože Váš účet je zablokován.
-        invalid: Neplatný %{authentication_keys} nebo heslo.
-        invalid_token: Neplatný ověřovací token.
-        timeout: Vypršela platnost Vašeho sezení. Pokračujte prosím opětovným přihlášením.
-        inactive: Úspěšně jste se zaregistrovali. Do systému Vás ale nemůžeme přihlásit, protože Váš účet ještě není aktivován.
+      unauthenticated: Před pokračováním se musíte přihlásit nebo zaregistrovat.
+      unconfirmed: Před pokračováním je třeba potvrdit vaši e-mailovou adresu.
+      locked: Úspěšně jste se zaregistrovali. Do systému vás ale nemůžeme přihlásit, protože váš účet je zablokovaný.
+      invalid: Neplatný %{authentication_keys} nebo heslo.
+      invalid_token: Jeton d'authentification incorrect.
+      timeout: Platnost vašeho sezení vypršela. Pokračujte prosím opětovným přihlášením.
+      inactive: Registrace proběhla úspěšně. Nemůžeme vás ale přihlásit, protože váš účet ještě není aktivován.
       user:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: You're already logged in as a user, please sign out first
         already_authenticated: Již jste přihlášen(a).
         not_found_in_database: Neplatný %{authentication_keys} nebo heslo.
         unauthenticated: Před pokračováním se musíte přihlásit nebo zaregistrovat.
@@ -315,6 +341,8 @@ cs:
         timeout: Vypršela platnost vašeho přihlášení. Pokračujte prosím opětovným přihlášením.
         inactive: Úspěšně jste se zaregistrovali. Do systému se však nemůžete přihlásit, protože váš účet ještě není aktivní.
     sessions:
+      signed_out: Úspěšné odhlášení.
+      signed_in: Úspěšné přihlášení.
       user:
         signed_out: Úspěšné odhlášení.
         signed_in: Úspěšné přihlášení.
@@ -338,6 +366,12 @@ cs:
         administrator:
           subject: "Byl(a) jste pozván(a), abyste se připojil(a) k %{account_name} jako správce."
   common:
+    account_owner:
+      first_name: Jméno
+      last_name: Příjmení
+      email: E-mail
+    navigation:
+      back_to_ressource: Zpět na %{resource}
     page:
       meta_description: Meta popis
       og_description: OG popis
@@ -571,10 +605,6 @@ cs:
       background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
       font_css_rule: Css rule (font-family)
       font_href: Typo odkaz
-    account_owner:
-      first_name: Jméno
-      last_name: Příjmení
-      email: E-mail
     global_config:
       global_config: Globální konfigurace
       rise_up_base_url: Základní adresa URL Rise Up
@@ -879,6 +909,8 @@ cs:
       user: Klient
       registrations: Registrace
       total_amount_with_tax: Celková cena
+      unit_price: Cena za jednotku
+      price: Cena
       total_amount_without_tax: Celkem bez daně
       total_amount_tax: Výše daně
       total_amount_discount: Celková sleva
@@ -1069,6 +1101,12 @@ cs:
       item: Item (Product/Organization...)
   helpers:
     label:
+      account_owner:
+        first_name: Jméno
+        last_name: Příjmení
+        email: E-mail
+      navigation:
+        back_to_ressource: Zpět na %{resource}
       page:
         meta_description: Meta popis
         og_description: OG popis
@@ -1302,10 +1340,6 @@ cs:
         background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
-      account_owner:
-        first_name: Jméno
-        last_name: Příjmení
-        email: E-mail
       global_config:
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
@@ -1610,6 +1644,8 @@ cs:
         user: Klient
         registrations: Registrace
         total_amount_with_tax: Celková cena
+        unit_price: Cena za jednotku
+        price: Cena
         total_amount_without_tax: Celkem bez DPH
         total_amount_tax: Částka daně
         total_amount_discount: Celková sleva
@@ -1806,6 +1842,12 @@ cs:
             currency:
               invalid_currency_code: Kód měny je neplatný
     attributes:
+      account_owner:
+        first_name: Jméno
+        last_name: Příjmení
+        email: E-mail
+      navigation:
+        back_to_ressource: Zpět na %{resource}
       page:
         meta_description: Meta popis
         og_description: OG popis
@@ -2039,10 +2081,6 @@ cs:
         background_gradient_end: Konečná barva přechodu (domovská stránka, cíle na stránce školení)
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
-      account_owner:
-        first_name: Jméno
-        last_name: Příjmení
-        email: E-mail
       global_config:
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
@@ -2347,6 +2385,8 @@ cs:
         user: Klient
         registrations: Registrace
         total_amount_with_tax: Celková cena
+        unit_price: Cena za jednotku
+        price: Cena
         total_amount_without_tax: Celkem bez DPH
         total_amount_tax: Částka daně
         total_amount_discount: Celková sleva
@@ -2865,6 +2905,12 @@ cs:
         many: Poptávky
         other: Poptávky
     attributes:
+      account_owner:
+        first_name: Jméno
+        last_name: Příjmení
+        email: E-mail
+      navigation:
+        back_to_ressource: Zpět na %{resource}
       page:
         meta_description: Meta popis
         og_description: OG popis
@@ -3098,10 +3144,6 @@ cs:
         background_gradient_end: Koncová barva přechodu (domovská stránka, cíle na stránce školení)
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typografický odkaz
-      account_owner:
-        first_name: Jméno
-        last_name: Příjmení
-        email: E-mail
       global_config:
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
@@ -3406,6 +3448,8 @@ cs:
         user: Klient
         registrations: Registrace
         total_amount_with_tax: Celková cena
+        unit_price: Cena za jednotku
+        price: Cena
         total_amount_without_tax: Celkem bez DPH
         total_amount_tax: Výše daně
         total_amount_discount: Celková sleva
@@ -3816,6 +3860,10 @@ cs:
   callback_form_submission:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
+    footer:
+      account: Účet
+      ressources: Zdroje
+      links: Odkazy
     learners:
       learner:
         organization_owner: Vedoucí týmu
@@ -4216,6 +4264,8 @@ cs:
         no_access_training_button: Vaše školení je k dispozici ve vašem vzdělávacím prostoru. E-mailem obdržíte své přihlašovací údaje.
       support: Podpora
       support_details: V případě jakýchkoli problémů se školením nás můžete kontaktovat prostřednictvím naší <a href=%{contact_page_path}>kontaktní stránky<a/>.
+      contect_page: Kontaktní stránka
+      training_available: Vaše školení je k dispozici!
     cart:
       show:
         tax_info: Daně, pokud se uplatňují, budou vypočítány při platbě.
@@ -4226,6 +4276,7 @@ cs:
         by_author: '-'
         remove: Odebrat
         empty_cart: Váš košík je prázdný. Pokračujte v nakupování a najděte si kurz!
+        continue_shopping: Pokračovat v nakupování a najít kurz
         continue_sales: Pokračovat v nákupech
         alert:
           added_successfully: '%{item_name} bylo úspěšně přidáno do košíku'
@@ -4294,7 +4345,14 @@ cs:
           not_received_confirmation_email: Nedostali jste potvrzovací e-mail?
           login: Přihlášení
     sessions:
+      info: Student bude mít přístup ke všem lekcím
       unlimited_seats: neomezené míst
+      no_seats_available: v hodinách nejsou k dispozici žádná místa
+      available_seats:
+        one: "1 volné místo"
+        few: "%{count} volná místa"
+        many: "%{count} volných míst"
+        other: "%{count} volných míst"
       starting_from: Začátek od
       from: Od
       to: do
@@ -4601,6 +4659,8 @@ cs:
       remove: Odebrat z košíku
       access: Přejít do košíku
   cookie_banner:
+    cookies: Soubory cookie
+    authorizations: Autorizace
     accept: Přijmout vše
     choose: Vybrat
     no_thanks: Odmítnout vše

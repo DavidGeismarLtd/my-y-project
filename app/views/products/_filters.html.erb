@@ -1,28 +1,22 @@
-
-  <!-- Filters -->
+<!-- Filters -->
 <%= form_with url: url, id: "filters", local: false, method: :get, data: { controller: 'filter-products', target: "filter-products.form", action: "change->filter-products#filter" } do |f| %>
   <%= f.hidden_field :query, value: params[:query] %>
-  <h3 class="sr-only">Filters</h3>
+  <h3 class="sr-only"><%= t('screen_reader.filters.title') %></h3>
   <% filters_config.each do |filter_param, display_condition| %>
     <% if display_condition %>
-      <div class="border-b border-gray-200 py-6" data-controller='reveal' data-reveal-hidden-class='hidden'>
-        <h3 class="-my-3 flow-root px-2">
+      <div class="border-t first-of-type:border-t-0 border-inputs-border-default" data-controller="accordion" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>">
+        <h3 class="flow-root">
           <!-- Expand/collapse section button -->
-          <button data-action="click->reveal#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500" aria-controls="filter-section-0" aria-expanded="false">
-            <span class="font-medium text-gray-900 text-base xl:text-lg"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
+          <button data-action="click->accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-left" aria-controls="filter-section-0">
+            <span class="text-sm font-semibold"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
             <span class="ml-6 flex items-center">
-              <!--
-                Expand icon, show/hide based on section open state.
-
-                Heroicon name: mini/plus
-              -->
-              <%= svg_icon name: "tw_mini_plus", classes: "h-5 w-5" %>
+              <i class="text-[16px] fa-solid fa-chevron-up"></i>
             </span>
           </button>
         </h3>
         <!-- Filter section, show/hide based on section state. -->
-         <div class="pt-6 <%= should_display_filter_submenu?(filter_param) ? '' : 'hidden' %>" id="filter-section-<%= filter_param %>" data-reveal-target="item">
-          <div class="space-y-4 px-2">
+         <div id="filter-section-<%= filter_param %>" data-accordion-target="expandable">
+          <div class="space-y-6 px-4 pb-5 pt-3">
              <%= render "products/filters/#{filter_param.to_s.pluralize}", f: f %>
           </div>
         </div>

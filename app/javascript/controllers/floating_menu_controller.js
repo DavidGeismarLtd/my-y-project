@@ -17,9 +17,21 @@ export default class extends Controller {
     const menu = this.menuTargets.find(menu => 
       menu.getAttribute('data-floating-menu') === menuId
     )
-    
-    if (menu) {
-      menu.classList.toggle('closed')
+
+    document.querySelectorAll("[data-floating-menu]:not(.closed)").forEach(m => {
+      if (menuId === m.getAttribute('data-floating-menu')) return
+      m.classList.add('closed')
+      m.closest('[data-floating-menu-trigger]').classList.remove('open')
+    })
+
+    if (!menu) return
+
+    if (menu.classList.contains('closed')) {
+      menu.classList.remove('closed')
+      event.currentTarget.classList.add('open')
+    } else {
+      menu.classList.add('closed')
+      event.currentTarget.classList.remove('open')
     }
   }
 
@@ -30,6 +42,7 @@ export default class extends Controller {
           !event.target.hasAttribute('data-floating-menu-trigger') &&
           event.target.closest('[data-floating-menu-trigger]')?.getAttribute('data-floating-menu-trigger') !== menu.getAttribute('data-floating-menu')) {
         menu.classList.add('closed')
+        menu.closest('[data-floating-menu-trigger]').classList.remove('open')
       }
     })
   }

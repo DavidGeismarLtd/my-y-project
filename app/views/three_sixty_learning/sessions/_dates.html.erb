@@ -1,10 +1,10 @@
 <div>
-  <p class="text-sm font-medium text-gray-400 mb-2">
+  <p class="text-sm">
     <%= render 'three_sixty_learning/sessions/interval', session: session %>
   </p>
 </div>
 <% if session.details.present? %>
-  <div class="text-xs md:text-sm text-gray-600">
+  <div class="text-sm mt-2">
     <%= session.details %>
   </div>
 <% end %>

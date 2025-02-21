@@ -55,6 +55,12 @@ export default {
     }
   },
   theme: {
+    transitionDuration: {
+      DEFAULT: '250ms'
+    },
+    TransitionEvent: {
+      DEFAULT: 'ease'
+    },
     container: {
       center: true
     },
@@ -73,6 +79,13 @@ export default {
         current: 'currentColor',
         error: '#FF0034',
         riseup:  {
+          'inputs-background-blue': '#F2F7FC',
+          'inputs-border-default': '#E7EDF7',
+          'inputs-border-darker': '#B2BBCB',
+          'subtle-background': '#F8FCFD',
+          'light-background': '#FDFEFF',
+          'light-hero-background': '#F7F9FC',
+          'text-light-gray': '#8898AA',
           primary: {
             50: '#ffedeb',
             100: '#fce1de',
@@ -288,7 +301,7 @@ export default {
     },
     fontFamily: {
       sans: [
-        "Raleway",
+        "Open Sans",
         "sans-serif"
       ],
     }

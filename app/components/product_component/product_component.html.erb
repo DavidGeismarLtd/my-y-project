@@ -7,11 +7,11 @@
         datalayer_params_value: datalayer_params,
         datalayer_target_url_value: product_path(I18n.locale, product)
       },
-      class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
+      class: 'h-full flex flex-col hover:border-riseup-inputs-border-darker border border-riseup-inputs-border-default rounded-lg w-full bg-white overflow-hidden z-30 relative small-card transition'
     ) do %>
     <% if product.display_image %>
       <div class="relative">
-        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
+        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 grid h-[216px]">
           <picture>
             <% if product.image_cover_5x2.attached? %>
               <source media="(min-width: 250px)" data-srcset="<%= cl_image_path(product.image_cover_5x2.key) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">
@@ -19,41 +19,42 @@
             <img data-src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';"  class="h-full w-full object-cover object-center lazy fade-in-img">
           </picture>
         </div>
-        <% if product.languages.present? %>
-          <span class='mr-6 text-xl mt-0 absolute bottom-0 right-0 mb-2 z-10'>
-            <%= render 'shared/available_languages', product: product %>
-          </span>
-        <% end %>
         <% if product.funding_cpf? %>
-          <span class="absolute top-0 right-0 rounded text-xs p-2 font-bold bg-green-500 text-white z-10">
+          <span class="absolute bottom-3 left-3 rounded-lg text-xs p-2 py-[6px] font-semibold bg-white z-1 border border-riseup-inputs-border-default">
+            <i class="fa-fw fa-solid fa-graduation-cap mr-1"></i>
             <%= t('.cpf_funding_available') %>
           </span>
         <% end %>
       </div>
     <% end %>
+      <div class='px-4 pt-4 flex flex-col h-full'>
+        <!--TITLE-->
+        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold line-clamp-2">
+          <%= product.yunoo_title %>
+        </h2>
+
+        <!-- description -->
+        <div class="text-sm mt-2 <%= product_component_description_line_clamp_class(product) %>">
+          <%= product.short_description %>
+        </div>
+      </div>
       <!--Skills-->
-      <div class="flex justify-between px-6 pt-2">
-        <div class='flex'>
+      <div class="flex gap-4 px-4 pt-2">
+        <div class='flex gap-2 flex-wrap'>
           <% product.skills.first(2).each_with_index do |skill, index| %>
-              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
+              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 active-tag text-xs font-semibold whitespace-nowrap transition rounded-lg', index: index } %>
           <% end %>
         </div>
         <%= render 'components/duration', product: product if product.duration? %>
       </div>
-      <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
-        <!--TITLE-->
-        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
-          <%= product.yunoo_title&.truncate(69) %>
-        </h2>
-
-        <!-- description -->
-        <div class="text-base sm:text-sm xl:text-base">
-          <%= product.short_description&.truncate(100) %>
+      <!-- languages -->
+      <% if product.languages.present? %>
+        <div class='flex gap-4 px-4 pt-2'>
+          <div class="text-sm p-2 pt-[10px] pb-[10px] border border-riseup-inputs-border-default text-nowrap overflow-hidden text-ellipsis rounded-lg" title="<%= product.languages_as_text %>"><i class="fa-fw fa-solid fa-globe mr-1 ml-1"></i> <%= I18n.t('languages.available_in') %> <%= product.languages_as_text %></div>
         </div>
-      </div>
-
+      <% end %>
       <!-- author and CTA -->
-      <div class="mt-auto flex justify-between items-center px-6 py-4">
+      <div class="mt-auto flex justify-between items-center px-4 py-4">
         <%= render 'components/author', author: product.author if product.author %>
         <% if product.acquisition_mode && product.show_price_details &&!product.acquisition_mode_no_payment? %>
           <div class= "btn btn-primary p-2 ml-auto">

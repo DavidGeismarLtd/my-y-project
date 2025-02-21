@@ -1,10 +1,20 @@
-<div class="relative w-full">
-  <%= svg_icon(name: 'magnifying_glass', classes: "pointer-events-none absolute top-2 right-1 h-6 w-6 fill-slate-400")%>
-  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), method: :get do %>
+<div class="relative">
+  <%= form_with url: main_app.catalog_search_products_path(params[:id] || current_tenant.default_catalog), data: { target: 'mobile-search-bar.form' }, method: :get do |f| %>
+  <div class="flex w-full items-center bg-white p-4 py-3 lg:max-w-[655px] rounded-[100px] m-auto">
+  <div class="input flex-shrink mr-2 w-full icon-left">
     <%= text_field_tag :query,
       params[:query],
-      class: "block w-full appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6",
+      type: "search",
+      data: { target: 'mobile-search-bar.input' },
+      class: "ghost w-full",
       placeholder: I18n.t('views.products.search_bar.placeholder')
     %>
+    <i class="fa-regular fa-magnifying-glass"></i>
+  </div>
+    <div class="shrink-0 btn btn-primary btn-submit">
+      <%= f.submit "search", class: "submit" %>
+      <%= t('common.global_config.search') %>
+    </div>
+  </div>
   <% end %>
 </div>

@@ -1,71 +1,60 @@
 <%# cache([@current_account, I18n.locale, skills, languages, categories, account_items]) do %>
-  <div id="mobile-menu" class="px-4 md:px-0 hidden lg:hidden bg-white overflow-hidden flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
-    <div data-controller='accordion'>
-      <div data-action='click->accordion#expand' data-target='accordion.header' data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
-        <%= I18n.t('menu.trainings').capitalize %>
-      </div>
-      <div data-target='accordion.expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
-        <% if current_tenant.active_fundings_filter %>
-          <% Product.published_in_locale.pluck(:funding).compact.uniq.each do |funding| %>
-            <%= link_to products_path(funding: funding), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-              <%= I18n.t("menu.submenus.funding.#{funding}") %>
-            <% end %>
-          <% end %>
-        <% end %>
-        <% if current_tenant.active_checkout_types_filter %>
-          <% Product.published_in_locale.pluck(:acquisition_mode).reject { |mode| mode == 'no_payment' }.uniq.each do |checkout_mode| %>
-            <%= link_to products_path(acquisition_mode: checkout_mode), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-              <%= I18n.t("menu.submenus.checkout_mode.#{checkout_mode}") %>
-            <% end %>
-          <% end %>
-        <% end %>
-        <% if skills.present? && current_tenant.active_skills_filter%>
-          <% skills.each do |skill| %>
-            <%= link_to skill_products_path(skill.slug), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-              <%= I18n.t('menu.submenus.courses_in') %> <%= skill.yunoo_name %>
-            <% end %>
-          <% end %>
-        <% end %>
-        <% if languages.present? && current_tenant.active_languages_filter %>
-          <% languages.each do |language| %>
-            <%= link_to language_products_path(language), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do%>
-              <%= I18n.t('menu.submenus.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
-            <% end %>
-          <% end %>
-        <% end %>
-      </div>
-    </div>
-    <% if categories.present? %>
-      <div data-controller='accordion'>
-        <div data-action='click->accordion#expand' data-target='accordion.header' data-submenu-target='categories-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='categories-mobile-menu-toggle'>
-          <%= I18n.t('menu.categories').capitalize %>
-        </div>
-        <div data-target='accordion.expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='categories-mobile-menu'>
-          <% categories.each do |category| %>
-            <%= link_to category_products_path(category), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-              <%= category.name %>
-            <% end %>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
-      <% if current_tenant.multicurrency? %>
-      <%= render 'shared/mobile_currency_selector' %>
-    <% end %>
-    <% if current_tenant.multilingual? %>
-      <%= render 'shared/mobile_lang_switch' %>
-    <% end %>
-    <%= link_to I18n.t('menu.authors'), authors_path, class: 'text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' if current_tenant.activate_authors_module %>
-    <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
+  <div id="mobile-menu" class="rounded-br-lg rounded-bl-lg absolute w-full z-[31] left-0 top-[76px] md:px-0 closed [&:is(.closed)]:top-0 [&:is(.closed)]:opacity-0 [&:is(.closed)]:pointer-events-none border-t border-t-riseup-inputs-border-default lg:hidden bg-white flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
     <% if current_user&.customer? %>
       <% if current_user&.registrations.any? && current_tenant.has_lms? %>
-        <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
+        <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition", target: '_blank' %>
       <% end %>
-    <% elsif current_user&.admin? %>
-      <%= link_to I18n.t('menu.admin_space').capitalize, admin_root_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
     <% end %>
-    <% account_items.each_with_index do |item, index| %>
-      <%= link_to item[:name].capitalize, item[:path], class: "h-12 text-xl border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary", data: { turbo: false }, method: item[:method].present? && item[:method] != :get ? item[:method] : nil  %>
-    <% end %>
+    <%= link_to I18n.t('menu.categories'), categories_path, class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition' if categories.present? %>
+    <%= link_to I18n.t('menu.authors'), authors_path, class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.activate_authors_module %>
+    <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'p-4 text-sm inline-flex items-center border-b border-riseup-inputs-border-default hover:bg-primary-as-text transition' %>
+    <% if current_user.present? %>
+        <div class="self-baseline p-4 relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
+          <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
+            <%= current_user.initials %>
+          </div>
+          <div class="user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex flex-col">
+            <span class="user-name text-sm text-ellipsis overflow-hidden font-semibold" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
+            <span class="user-email text-sm text-riseup-text-light-gray text-ellipsis overflow-hidden" title="<%= current_user.email %>"><%= current_user.email %></span>
+          </div>
+          <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
+            <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
+          </div>
+          <%= render(
+            partial: 'shared/floating_menu_user',
+            locals: {
+              partial_id: "account-items",
+              classes: "absolute right-0 top-18 z-[100] min-w-[12.5rem]"
+            }) %>
+        </div>
+      <% end %>
+      <% unless current_user %>
+        <%= link_to(
+            I18n.t('menu.login'),
+            new_user_session_path,
+            class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition'
+          ) if @catalog.signin_enabled? %>
+        <%= link_to(
+            I18n.t('menu.sign_up'),
+            sign_up_path,
+            class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition'
+          ) if @catalog.signup_enabled?%>
+      <% end %>
+      <% if current_tenant.multicurrency? || current_tenant.multilingual? %>
+        <div class="flex p-4 pt-2">
+          <% if current_tenant.multicurrency? && current_tenant.currencies.length > 1 %>
+            <% rounded_class = current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'rounded-tl-md rounded-bl-md' : 'rounded-md' %>
+            <div class="<%= rounded_class %> border border-riseup-inputs-border-default flex self-stretch ">
+              <%= render "shared/currency_selector", menu_position: "left-0" %>
+            </div>
+          <% end %>
+          <% if current_tenant.multilingual? && current_tenant.languages.length > 1 %>
+            <% rounded_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 ? 'rounded-tr-md rounded-br-md border-l-0' : 'rounded-md' %>
+            <div class="<%= rounded_class %> border border-riseup-inputs-border-default flex self-stretch">
+                <%= render 'shared/lang_switch' %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
   </div>
 <%# end %>

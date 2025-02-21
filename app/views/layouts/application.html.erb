@@ -25,12 +25,14 @@
     
     <%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag 'themes/custom', media: 'all', 'data-turbo-track': 'reload' %>
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application' %>
     
     <%= yield :head %>
 
-    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+    <script src="https://kit.fontawesome.com/d7c95a53d0.js" crossorigin=“anonymous”></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <% if current_tenant.google_map_api_key %>
       <script src="https://maps.googleapis.com/maps/api/js?key=<%= current_tenant.google_map_api_key %>&libraries=places"></script>
@@ -53,7 +55,7 @@
       <% if ActsAsTenant.current_tenant.blocked %>
         <%= I18n.t('views.free_trial_ended') %>
       <% else %>
-        <div class='flex flex-col'>
+        <div class='flex flex-col max-w-full overflow-x-hidden'>
           <%= render 'shared/free_trial_ending_banner' if current_tenant.within_free_trial_period? %>
           <%# render 'shared/demo_banner' if current_tenant.demo_status %>
           <% unless @hide_header %>

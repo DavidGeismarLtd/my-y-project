@@ -5,7 +5,10 @@ export default class extends Controller {
 
   connect(){
     document.addEventListener("click", (event) => {
-      if (!this.inputTarget.contains(event.target) && !this.containerTarget.classList.contains('hidden') && this.backdropTarget.contains(event.target)) {
+      if ((!this.inputTarget.contains(event.target) &&
+      !this.containerTarget.classList.contains('hidden') &&
+      this.backdropTarget.contains(event.target)) ||
+      event.target.tagName.toLowerCase() === 'form') {
         leave(this.containerTarget)
       }
     });
@@ -13,5 +16,6 @@ export default class extends Controller {
 
   show(){
     enter(this.containerTarget)
+    this.inputTarget.focus()
   }
 }

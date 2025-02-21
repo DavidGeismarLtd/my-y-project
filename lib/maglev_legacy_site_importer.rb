@@ -71,7 +71,7 @@ module MaglevLegacySiteImporter
     end
 
     def primary_font
-      'Raleway'
+      'Open Sans'
     end
 
     def liquid_method_missing(attribute)

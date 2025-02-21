@@ -5,13 +5,13 @@
     data-select-quantity-billing-interval-value="<%= product.price_recurring_interval %>"
     data-select-quantity-price-tiers-value="<%= product.tiered_pricing? ? product.price_tiers.to_json : [] %>">
     <div class="w-full">
-      <div class="bg-gray-100 rounded-lg border-0 my-4">
-        <div class="p-5">
+      <div class="rounded-lg border-0 my-4">
+        <div class="py-5">
           <ul role="list" class="-my-4 divide-y divide-gray-200">
             <li class="md:flex sm:items-center sm:justify-between items-center py-4 space-x-3">
               <div class="sm:flex sm:space-x-3 text-left">
                 <div class="flex-shrink-0">
-                  <img data-src="<%= product.image_cover_url_with_fallbacks %>"  class="lg:h-36 lg:w-36 h-16 w-16 rounded lazy">
+                  <img data-src="<%= product.image_cover_url_with_fallbacks %>"  class="lg:h-36 lg:w-36 h-16 w-16 rounded lazy object-cover">
                 </div>
                 <div class="min-w-0">
                   <div class="min-w-0 ">
@@ -19,28 +19,32 @@
                     <p class="flex items-center text-sm text-gray-500 py-2">
                       <%= product.short_description %>
                     </p>
-
-                    <div class="custom-number-input h-10 md:w-56 w-46">
-                      <div class="flex flex-row h-10 w-full rounded-lg relative bg-transparent border border-gray-200 rounded mt-1">
-                        <button data-action="click->select-quantity#decrement" class="text-black hover:text-gray-700 hover:bg-gray-200 h-full w-20 rounded-l cursor-pointer outline-none border-r px-2 border-gray-200">
-                          <span class="m-auto text-2xl font-thin">−</span>
-                        </button>
-                        <%= svg_icon name: "learners", classes: "w-15 h-15  md:block" %>
-                        <input 
-                          name="checkout[quantity]"
-                           type="number" 
-                           class="no-spinner px-0 outline-none focus:outline-none text-center w-10 font-semibold text-md hover:text-black focus:text-black  md:text-basecursor-default flex items-center text-gray-700 outline-none" 
-                           name="custom-input-number" 
-                           size="5" 
-                           value="1" 
-                           data-select-quantity-target="number"
-                            data-action="input->select-quantity#handleDirectInput"
-                           max="<%=  product.max_quantity %>"
-                           >
-                        <span class="inline-block pt-2 pr-3"><%= I18n.t("views.organizations.select_quantity.modal.learner") %></span>
-                        <button data-action="click->select-quantity#increment" class="text-black hover:text-gray-700 hover:bg-gray-200 h-full w-20 rounded-r cursor-pointer border-l border-gray-200 px-2">
-                          <span class="m-auto text-2xl font-thin">+</span>
-                        </button>
+                    <div class="field-unit mt-2">
+                      <div class="field-unit__label">
+                        <label><%= I18n.t("views.organizations.select_quantity.modal.learner") %></label>
+                      </div>
+                      <div class="mt-1 field-unit__field">
+                        <div class="custom-number-input">
+                            <input 
+                              name="checkout[quantity]"
+                              type="number" 
+                              class="no-spinner" 
+                              name="custom-input-number" 
+                              size="5" 
+                              value="1" 
+                              data-select-quantity-target="number"
+                                data-action="input->select-quantity#handleDirectInput"
+                              max="<%=  product.max_quantity %>"
+                              >
+                            <div class="buttons">
+                              <button data-action="click->select-quantity#increment" class="increment">
+                                <span class="m-auto text-sm font-bold">+</span>
+                              </button>
+                              <button data-action="click->select-quantity#decrement" class="decrement">
+                                <span class="m-auto text-sm font-bold">−</span>
+                              </button>
+                            </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -56,7 +60,7 @@
         <div class="rounded-lg">
           <div class="inline-block min-w-full align-middle">
             <div class="relative mb-2">
-              <label class="relative flex px-3 gap-y-2">
+              <label class="relative flex gap-y-2">
                 <div class="flex items-center text-sm">
                   <div class="min-w-0 flex-1 grid grid-cols-1">
                     <p class="text-sm font-medium text-gray-800 truncate">

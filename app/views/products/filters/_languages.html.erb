@@ -1,5 +1,5 @@
 <% languages.each do |available_language| %>
-  <div class="flex items-center">
+  <div class="flex items-center" data-accordion-target="subitem">
     <%= f.check_box(
       :language_ids, 
       { 
@@ -7,7 +7,7 @@
         class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", 
         checked: filter_checked?(available_language, params[:language_ids])  
       }, available_language.slug, nil) %>
-    <label class="ml-3 text-sm xl:text-base text-gray-600">
+    <label class="ml-2 text-sm" title="<%= I18n.t("languages.#{available_language.code}") %>">
       <%= I18n.t("languages.#{available_language.code}") %>
     </label>
   </div>

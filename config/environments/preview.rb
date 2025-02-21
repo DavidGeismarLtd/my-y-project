@@ -1,3 +1,5 @@
+require(Rails.root.join('app', 'lib', 'custom_domain_cookie.rb'))
+
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
@@ -24,6 +26,7 @@ Rails.application.configure do
 
   # Compress CSS using a preprocessor.
   # config.assets.css_compressor = :sass
+  config.assets.css_compressor = nil
 
   # Do not fallback to assets pipeline if a precompiled asset is missed.
   config.assets.compile = false
@@ -56,8 +59,22 @@ Rails.application.configure do
   # Use a different cache store in production.
   # config.cache_store = :mem_cache_store
   config.cache_store = :redis_cache_store, {
-    url: "#{ ENV['REDIS_URL'] }/0"
+    url: "#{ ENV['REDIS_URL'] }/0",
+    ssl_params: { verify_mode: OpenSSL::SSL::VERIFY_NONE },
+    timeout: 5, 
+    connect_timeout: 10, 
+    reconnect_attempts: [
+      0, # retry immediately
+      0.25, # retry a second time after 250ms
+      1, # retry a third and final time after another 1s
+    ],
+    error_handler: -> (method:, returning:, exception:) {
+      # Report errors to Sentry as warnings
+      Sentry.capture_exception exception, level: "warning",
+        tags: { method: method, returning: returning }
+    }
   }
+  
 
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
@@ -94,6 +111,9 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 
+  config.action_mailer.perform_deliveries = false
+
+
   config.action_mailer.default_url_options = { host: 'http://app.yunoo-staging.com/' }
 
   config.action_mailer.delivery_method = :test
@@ -117,4 +137,7 @@ Rails.application.configure do
   # config.active_record.database_selector = { delay: 2.seconds }
   # config.active_record.database_resolver = ActiveRecord::Middleware::DatabaseSelector::Resolver
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
+  config.middleware.use CustomDomainCookie, 'yunoo-b2c-pi-feature-sy-unitzm.herokuapp.com'
+
+  config.session_store :cookie_store, key: 'yunoo_preview', :domain => 'yunoo-b2c-pi-feature-sy-unitzm.herokuapp.com'
 end

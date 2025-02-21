@@ -1,11 +1,9 @@
-<div aria-hidden="true" class="md:rounded-lg overflow-hidden relative lazy aspect-w-6 aspect-h-3 md:aspect-h-2">
-  <picture>
+<div aria-hidden="true" class="w-full h-full max-h-[400px] md:w-[280px] md:h-[280px] overflow-hidden rounded-[16px]">
     <% if product.image_cover_3x1.attached? %>
       <source media="(min-width: 768px)" data-srcset="<%= cl_image_path(product.image_cover_3x1.key, secure: true) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
     <% end %>
     <% if product.image_cover_2x1.attached? %>
       <source media="(min-width: 250px)" data-srcset="<%= cl_image_path(product.image_cover_2x1.key, secure: true) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
     <% end %>
-    <img data-src="<%= product.image_cover_url_with_fallbacks %>"  class="h-full w-full object-cover object-center lazy" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
-  </picture>
+    <img data-src="<%= product.image_cover_url_with_fallbacks %>"  class="h-full w-full object-cover object-center lazy" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">
 </div>

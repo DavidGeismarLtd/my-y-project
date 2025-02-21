@@ -1,7 +1,7 @@
 <%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-10', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <% if maglev_section.settings.display_filters.true? %>
     <aside class='lg:col-span-2 hidden lg:block shadow-md'>
-      <h2 class="sr-only">Filters</h2>
+      <h2 class="sr-only"><%= t('screen_reader.filters.title') %></h2>
       <%= render 'products/filters', url: main_app.products_path %>
     </aside>
   <% end %>

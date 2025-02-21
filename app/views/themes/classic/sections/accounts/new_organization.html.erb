@@ -52,7 +52,7 @@
 
           <dl class="mt-8 space-y-6">
             <% if current_tenant.support_phone_number.present? %>
-              <dt><span class="sr-only">Phone number</span></dt>
+              <dt><span class="sr-only"><%= t('screen_reader.contact.phone') %></span></dt>
               <dd class="flex text-base text-color-primary flex items-center">
                 <!-- Heroicon name: outline/phone -->
                 <i class="fas fa-phone text-color-primary text-3xl"></i>
@@ -60,7 +60,7 @@
               </dd>
             <% end %>
             <% if current_tenant.support_email.present? %>
-              <dt><span class="sr-only text-color-primary">Email</span></dt>
+              <dt><span class="sr-only"><%= t('screen_reader.contact.email') %></span></dt>
               <dd class="flex text-base text-color-primary flex items-center">
                 <!-- Heroicon name: outline/mail -->
                 <i class="fas fa-envelope-square text-3xl text-color-primary"></i>

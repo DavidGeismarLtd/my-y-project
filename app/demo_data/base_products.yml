@@ -206,6 +206,16 @@
   paystack_live_product_id: 1717358
   paystack_test_product_id: 1717359
   image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Data Science is a rapidly growing field that combines programming, statistics, and domain knowledge. This training provides you with a <strong>comprehensive introduction</strong> to Data Science.</div>
+    <div><strong>By taking this training, you will:</strong></div>
+    <ul>
+      <li>Understand the <strong>fundamental principles</strong> of Data Science.</li>
+      <li>Discover the tools and techniques used by professionals.</li>
+      <li>Learn to analyze and visualize data to extract useful information.</li>
+      <li>Master the basics of Machine Learning and prediction.</li>
+    </ul>
+    <div>Whether you're a professional looking to add Data Science to your skills or a curious student, this training is for you.</div>
   description_fr: 
     <div>La Data Science est un domaine en plein essor qui combine la programmation, les statistiques et la connaissance métier. Cette formation vous offre une <strong>introduction complète</strong> à la Data Science.</div>
     <div><strong>En suivant cette formation, vous allez :</strong></div>
@@ -217,6 +227,15 @@
     </ul>
     <div>Que vous soyez un professionnel cherchant à ajouter la Data Science à vos compétences ou un étudiant curieux, cette formation est faite pour vous.</div>
   short_description_fr: Découvrez les bases de la Data Science et lancez-vous dans ce domaine passionnant.
+  short_description_en: Discover the fundamentals of Data Science and dive into this exciting field.
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Acquire a solid understanding of Data Science concepts.</li>
+      <li>Learn to use tools such as Python, R, and SQL for data analysis.</li>
+      <li>Develop data visualization skills with tools like Matplotlib and Seaborn.</li>
+      <li>Understand the basics of Machine Learning algorithms and how to apply them.</li>
+    </ul>
   goals_fr: 
     <div><strong>Objectifs de cette formation :</strong></div>
     <ul>
@@ -225,6 +244,13 @@
       <li>Développer des compétences en visualisation de données avec des outils comme Matplotlib et Seaborn.</li>
       <li>Comprendre les bases des algorithmes de Machine Learning et comment les appliquer.</li>
     </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>Basic knowledge of mathematics.</li>
+      <li>Experience in programming, ideally in Python.</li>
+      <li>Curiosity and desire to learn.</li>
+    </ul>
   prerequisites_fr: 
     <div><strong>Prérequis :</strong></div>
     <ul>
@@ -232,8 +258,10 @@
       <li>Expérience en programmation, idéalement en Python.</li>
       <li>Curiosité et désir d'apprendre.</li>
     </ul>
+  headline_en: Dive into the fascinating world of Data Science.
   headline_fr: Plongez dans le monde fascinant de la Data Science.
   yunoo_title_fr: Introduction à la Data Science
+  yunoo_title_en: Introduction to Data Science
   main_video_fr: https://www.youtube.com/embed/N4gDikiec8E
   publication_status:
     en: false
@@ -268,6 +296,16 @@
   paystack_live_product_id: 1717358
   paystack_test_product_id: 1717359
   image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Artificial Intelligence is at the heart of the current technological revolution. This training offers you an exploration of <strong>advanced techniques</strong> in AI.</div>
+    <div><strong>By taking this training, you will:</strong></div>
+    <ul>
+      <li>Discover cutting-edge <strong>algorithms</strong> in AI.</li>
+      <li>Understand the challenges and opportunities of AI in the real world.</li>
+      <li>Learn to develop intelligent systems capable of learning and acting autonomously.</li>
+      <li>Explore the ethical and societal implications of advanced AI.</li>
+    </ul>
+    <div>This training is designed for those who already have a foundation in AI and want to deepen their knowledge.</div>
   description_fr: 
     <div>L'intelligence artificielle est au cœur de la révolution technologique actuelle. Cette formation vous offre une exploration des <strong>techniques avancées</strong> en IA.</div>
     <div><strong>En suivant cette formation, vous allez :</strong></div>
@@ -279,6 +317,15 @@
     </ul>
     <div>Cette formation est conçue pour ceux qui ont déjà une base en IA et souhaitent approfondir leurs connaissances.</div>
   short_description_fr: Plongez dans les techniques avancées de l'Intelligence Artificielle.
+  short_description_en: Dive into advanced Artificial Intelligence techniques.
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Master advanced techniques in artificial intelligence.</li>
+      <li>Understand the current and future challenges of AI.</li>
+      <li>Develop skills to create innovative AI solutions.</li>
+      <li>Evaluate the implications of AI on society and ethics.</li>
+    </ul>
   goals_fr: 
     <div><strong>Objectifs de cette formation :</strong></div>
     <ul>
@@ -286,6 +333,13 @@
       <li>Comprendre les enjeux actuels et futurs de l'IA.</li>
       <li>Développer des compétences pour créer des solutions IA innovantes.</li>
       <li>Évaluer les implications de l'IA sur la société et l'éthique.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>Basic knowledge of artificial intelligence concepts.</li>
+      <li>Experience in programming, ideally in Python or R.</li>
+      <li>Understanding of the mathematics related to AI.</li>
     </ul>
   prerequisites_fr: 
     <div><strong>Prérequis :</strong></div>
@@ -295,7 +349,9 @@
       <li>Compréhension des mathématiques liées à l'IA.</li>
     </ul>
   headline_fr: Découvrez les techniques avancées de l'Intelligence Artificielle.
+  headline_en: Explore advanced Artificial Intelligence techniques.
   yunoo_title_fr: Techniques Avancées en Intelligence Artificielle
+  yunoo_title_en: Advanced Artificial Intelligence Techniques
   main_video_fr: https://www.youtube.com/embed/9aCg7jH4S1w?si=G38sv1PJiNikWFTm
   publication_status:
     en: false
@@ -343,7 +399,18 @@
       <li>Webinaires exclusifs avec des experts du domaine.</li>
     </ul>
     <div>Ne manquez pas cette opportunité de développer vos compétences en marketing digital à votre rythme.</div>
+  description_en:
+    <div>Join our subscription platform and access a wealth of <strong>digital marketing</strong> training. Whether you're a beginner or an expert, our catalog is constantly updated to offer you the best of digital marketing.</div>
+    <div><strong>By subscribing, you get:</strong></div>
+    <ul>
+      <li>Unlimited access to all our digital marketing training.</li>
+      <li>Regular content updates.</li>
+      <li>Online support to answer all your questions.</li>
+      <li>Exclusive webinars with industry experts.</li>
+    </ul>
+    <div>Don't miss this opportunity to develop your digital marketing skills at your own pace.</div>
   short_description_fr: Abonnez-vous et accédez à un vaste catalogue de formations en marketing digital.
+  short_description_en: Subscribe and access a vast catalog of digital marketing training.
   goals_fr: 
     <div><strong>Objectifs de cet abonnement :</strong></div>
     <ul>
@@ -351,14 +418,29 @@
       <li>Accéder à des ressources exclusives et à des experts du domaine.</li>
       <li>Améliorer ses compétences et rester à jour dans un domaine en constante évolution.</li>
     </ul>
+  goals_en:
+    <div><strong>Objectives of this subscription:</strong></div>
+    <ul>
+      <li>Continuously train on new digital marketing techniques.</li>
+      <li>Access exclusive resources and industry experts.</li>
+      <li>Improve skills and stay up-to-date in a constantly evolving field.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>An interest in digital marketing.</li>
+      <li>Access to a computer and a stable Internet connection.</li>
+    </ul>
   prerequisites_fr: 
     <div><strong>Prérequis :</strong></div>
     <ul>
       <li>Un intérêt pour le marketing digital.</li>
       <li>Accès à un ordinateur et à une connexion Internet stable.</li>
     </ul>
+  headline_en: Access a world of digital marketing knowledge.
   headline_fr: Accédez à un monde de connaissances en marketing digital.
   yunoo_title_fr: Abonnement Marketing Digital
+  yunoo_title_en: Digital Marketing Subscription
   main_video_fr: https://www.youtube.com/embed/bixR-KIJKYM?si=3KLoYgPsD4bCQhs-
   quote_request: true
   invoice_request: false
@@ -393,10 +475,14 @@
   paystack_live_product_id: 1717358
   paystack_test_product_id: 1717359
   image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Project management is essential for the success of modern businesses. This training is specially designed for companies looking to train a large number of employees or collaborators. The more employees you register, the lower the cost per employee, thanks to our <strong>volume-based pricing</strong>.</div>
+    <div>Whether you have a small team or hundreds of employees, this training offers a flexible and cost-effective solution to improve project management skills within your organization.</div>
   description_fr: 
     <div>La gestion de projet est essentielle pour la réussite des entreprises modernes. Cette formation est spécialement conçue pour les entreprises qui souhaitent former un grand nombre de salariés ou collaborateurs. Plus vous inscrivez de salariés, plus le coût par salarié diminue, grâce à notre <strong>tarification dégressive au volume</strong>.</div>
     <div>Que vous ayez une petite équipe ou des centaines de salariés, cette formation offre une solution flexible et économique pour améliorer les compétences en gestion de projet au sein de votre organisation.</div>
   short_description_fr: Formation en gestion de projet avec tarification dégressive pour les entreprises.
+  short_description_en: Project management training with tiered pricing for businesses.
   goals_fr: 
     <div><strong>Objectifs de cette formation :</strong></div>
     <ul>
@@ -405,6 +491,20 @@
       <li>Améliorer la collaboration et la communication au sein des équipes.</li>
       <li>Optimiser les ressources et respecter les délais et budgets.</li>
     </ul>
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Understand the fundamental principles of project management.</li>
+      <li>Apply best practices to effectively manage projects.</li>
+      <li>Improve collaboration and communication within teams.</li>
+      <li>Optimize resources and meet deadlines and budgets.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>No prior knowledge of project management is required.</li>
+      <li>Suitable for businesses of all sizes.</li>
+    </ul>
   prerequisites_fr: 
     <div><strong>Prérequis :</strong></div>
     <ul>
@@ -412,7 +512,9 @@
       <li>Convient aux entreprises de toutes tailles.</li>
     </ul>
   headline_fr: Formez vos salariés en gestion de projet avec une tarification avantageuse.
+  headline_en: Train your employees in project management with tiered pricing.
   yunoo_title_fr: Formation en Gestion de Projet pour Entreprises
+  yunoo_title_en: Project Management Training for Enterprises
   main_video_fr: https://www.youtube.com/embed/5qap5aO4i9A
   publication_status:
     en: false
@@ -629,6 +731,14 @@
   stripe_test_product_id: prod_OllX9lOY4gfoE0
   stripe_live_product_id: prod_OllXxzrwMqjyc1
   image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Project management is essential for the success of any business. With our subscription offer, train your teams in effective project management. The more employees you have to train, the less you pay per employee.</div>
+    <div><strong>Key points of this offer:</strong></div>
+    <ul>
+      <li>Comprehensive project management training.</li>
+      <li>Volume-based pricing.</li>
+      <li>Ideal for companies with many employees.</li>
+    </ul>
   description_fr: 
     <div>La gestion de projet est essentielle pour le succès de toute entreprise. Avec notre offre d'abonnement, formez vos équipes à la gestion de projet efficace. Plus vous avez d'employés à former, moins vous payez par employé.</div>
     <div><strong>Points forts de cette offre :</strong></div>
@@ -638,6 +748,7 @@
       <li>Idéal pour les entreprises avec de nombreux salariés.</li>
     </ul>
   short_description_fr: Formation en gestion de projet avec tarification dégressive pour les entreprises.
+  short_description_en: Project management training with tiered pricing for businesses.
   goals_fr: 
     <div><strong>Objectifs de cette formation :</strong></div>
     <ul>
@@ -646,6 +757,14 @@
       <li>Optimiser les ressources et le temps.</li>
       <li>Améliorer la collaboration d'équipe.</li>
     </ul>
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Understand the fundamentals of project management.</li>
+      <li>Apply best practices in business.</li>
+      <li>Optimize resources and time.</li>
+      <li>Improve team collaboration.</li>
+    </ul>
   prerequisites_fr: 
     <div><strong>Prérequis :</strong></div>
     <ul>
@@ -653,7 +772,9 @@
       <li>Être motivé pour améliorer ses compétences.</li>
     </ul>
   headline_fr: Formation Gestion de Projet
+  headline_en: Project Management Training
   yunoo_title_fr: Gestion de Projet pour Entreprises
+  yunoo_title_en: Project Management for Businesses
   main_video_fr: https://www.youtube.com/embed/3f4K17Ec37Q
   publication_status:
     en: false

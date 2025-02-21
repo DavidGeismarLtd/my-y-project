@@ -933,9 +933,8 @@ body,
             font-weight: 600;
         }
         .elements {
-            margin-top: 1.5rem;
-            &:first-child {
-                margin-top: 0;
+            > :first-child {
+                padding-top: 1.5rem;
             }
             .elements-section {
                 &:last-of-type {
@@ -1316,10 +1315,9 @@ body,
         &[aria-expanded="false"] {
             .elements {
                 opacity: 0;
-                margin-top: 0px;
-                transform: translateY(8px);
-                transform-origin: center;
                 height: 0px;
+                transform: translateY(-10px);
+                transform-origin: center;
                 pointer-events: none;
                 overflow: hidden;
                 .field-unit {

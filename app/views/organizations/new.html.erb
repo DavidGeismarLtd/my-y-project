@@ -5,11 +5,5 @@
   <% content_for(:og_description) { maglev_page.og_description } %>
   <% content_for(:og_image) { maglev_page.og_image_url } %>
 <% else %>
-  <div class='bg-gray-100'>
-    <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
-      <div class="relative bg-white shadow-xl">
-        <%= render 'organizations/form_and_editables' %>
-      </div>
-    </div>
-  </div>
+  <%= render 'organizations/form_and_editables' %>
 <% end %>

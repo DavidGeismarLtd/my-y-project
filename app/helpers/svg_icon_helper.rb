@@ -27,6 +27,13 @@ module SvgIconHelper
     )
     add_data_attributes(svg_node, data_attributes) if data_attributes
     add_classes(svg_node, classes) unless classes.empty?
+
+    if fill
+      svg_node.css('path').each do |path|
+        path['fill'] = fill
+      end
+    end
+
     raw svg_node.to_html
   end
 

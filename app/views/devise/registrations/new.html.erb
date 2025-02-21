@@ -1,17 +1,18 @@
-<% title 'Créer un compte' %>
-<div>
-  <div class="mx-auto w-full lg:w-500 p-8">
-    <div class='text-bold text-2xl py-4 border-black border-b-2 text-center'>
-      <% if params[:checkout_type] && params[:checkout_mode]%>
-        <%= raw I18n.t("views.devise.registrations.new.title_checkout_started_html.#{params[:checkout_mode]}") %>
-      <% elsif params[:checkout_type] %>
-          <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html.default') %>
-      <% else %>
-        <%= I18n.t('views.devise.registrations.new.title') %>
-      <% end %>
+<div class="bg-riseup-light-hero-background h-full flex-grow flex flex-col justify-center">
+  <section class="px-4 py-10 overflow-hidden relative">
+    <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+      <div class="max-w-[94.5rem] m-auto text-center">
+          <h1 class="text-[2.5rem] leading-[2.5rem] font-bold mb-4">
+            <% if params[:checkout_type] && params[:checkout_mode]%>
+              <%= raw I18n.t("views.devise.registrations.new.title_checkout_started_html.#{params[:checkout_mode]}") %>
+            <% elsif params[:checkout_type] %>
+                <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html.default') %>
+            <% else %>
+              <%= I18n.t('views.devise.registrations.new.title') %>
+            <% end %>
+          </h1>
+      </div>
     </div>
-  </div>
-  <div class="mx-auto w-full lg:w-500 mb-4 px-8 md:px-0" id='new-customer'>
-    <%= render 'new_customer' %>
-  </div>  
+  </section>
+  <%= render 'new_customer' %>
 </div>

@@ -65,24 +65,34 @@ export default class extends Controller {
   getStepButtons(tour) {
     const buttonConfig = this.configValue.buttons; // Extract button config
     const buttons = [];
+    const buttonOrder = ['done', 'back', 'next'];
   
-    Object.keys(buttonConfig).forEach(key => {
+    buttonOrder.forEach(key => {
       const button = buttonConfig[key];
-      if (button[this.languageValue]) {
+      if (button && button[this.languageValue]) {
         let action;
+        let classes = '';
         if (key === 'done') { // Assuming 'done' is the key for the "Terminer" button
           action = () => {
             this.finishWizard();
             tour.complete(); // Close the tour
           };
+          classes += 'btn btn-secondary ghost';
+        } else if (key === 'next') {
+          action = tour[key];
+          classes += 'btn btn-primary';
+        } else if (key === 'back') {
+          action = tour[key];
+          classes += 'btn btn-primary';
         } else {
-          action = tour[key]; // Default action for other buttons
+          action = tour[key];
+          classes += button.classes || 'btn btn-default';
         }
   
         buttons.push({
           text: button[this.languageValue],
           action: action,
-          classes: button.classes || '',
+          classes: classes,
           // Add other options like 'secondary' or 'disabled' as needed
         });
       }

@@ -2,29 +2,34 @@
   <%= form_tag(direct_checkouts_path, data: { turbo: false }) do %>
     <%= hidden_field_tag "checkout[product_id]", product.id %>
     <!-- Modal body -->
-    <div class="px-6">
+    <div class="">
       <div class="w-full">
         <div class="hidden md:block">
           <%= render 'products/summary', product: product, learning_item: learning_item %>
         </div>
-        <div class="flex flex-col mt-0 md:mt-5">
+        <div class="flex flex-col">
           <div class="rounded-lg">
             <div class="inline-block min-w-full align-middle">
               <div class="relative mb-2">
-                <div class="border rounded-lg mb-2">
+                <div class="rounded-lg mb-2">
                   <div class="relative overflow-y-auto max-h-100">
                     <table class="min-w-full">
-                      <tbody class="divide-y divide-gray-200">
+                      <tbody>
                         <tr>
                           <td colspan="4">
                               <!--Open Content-->
                               <div class="relative">
                                 <div class="min-w-full rounded-lg">
-                                  <div class="relative bg-white rounded-lg -space-y-px">
+                                  <div class="relative bg-white rounded-lg">
                                     <% if product.available_sessions.present? %>
                                         <%= render product.available_sessions %>
                                     <% else %>
-                                      <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
+                                        <div class="flash flash-alert !p-2 !shadow-none text-sm">
+                                          <i class="<%= flash_icon(:alert) %>"></i>
+                                          <div class="flash-message">
+                                            <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
+                                          </div>
+                                        </div>
                                     <% end %>
                                   </div>
                                 </div>
@@ -43,22 +48,27 @@
     </div>
     <!-- Modal footer -->
     <% if product.available_sessions.present? && !product.acquisition_mode_no_payment? %>
-      <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
+      <div class="min-w-full py-4 px-2 flex md:px-5 justify-end">
         <% if should_show_add_to_cart(product) %>
-          <%= submit_tag(
-            I18n.t('ctas.cart.add'),
-            class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
-            id: 'select-session-submit-add-cart',
-            formaction: add_to_cart_path,
-            method: :get
-          ) %>
-        <% end %>
-        <%= submit_tag(
-          buy_cta_text(product),
-          class: 'btn btn-primary w-full mb-2 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
+        <%= button_tag(
+          type: 'submit',
+          class: 'btn btn-secondary mr-2 icon-left',
           id: 'select-session-submit-buy-now'
-        ) %>
-      </div>
+        ) do %>
+          <i class="fa-solid fa-cart-shopping-fast"></i>
+          <%= buy_cta_text(product) %>
+        <% end %>
+        <%= button_tag(
+          type: 'submit',
+          class: 'btn btn-primary mr-2 icon-left add-to-cart-selectable-session',
+          id: 'select-session-submit-add-cart',
+          formaction: add_to_cart_path,
+          method: :get
+        ) do %>
+          <i class="fa-solid fa-cart-shopping"></i>
+          <%= I18n.t('ctas.cart.add') %>
+        <% end %>
+      <% end %>
     <% end %>
   <% end %>
 <% end %>

@@ -9,6 +9,10 @@ module ProductHelper
     return price_format_for_subscription(product, humanized_price(price_cents)) if product.subscription_pricing?
   end
 
+  def currency_symbol(currency)
+    Money::Currency.new(currency.code).symbol
+  end
+
   def humanized_price(price_cents)
     Money.from_cents(price_cents, current_currency.code).format
   end
@@ -41,6 +45,16 @@ module ProductHelper
   def available_products_for_invoicing
     Product.available_for_invoicing(current_tenant.invoicing_service).map do |product|
       { id: product.id, yunoo_title: product.yunoo_title }
+    end
+  end
+
+  def product_component_description_line_clamp_class(product)
+    if product.skills.present? && product.languages.present?
+      'line-clamp-3'
+    elsif product.skills.present? || product.languages.present?
+      'line-clamp-4'
+    else
+      'line-clamp-5'
     end
   end
 end

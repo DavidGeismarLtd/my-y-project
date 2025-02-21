@@ -2,8 +2,19 @@
   "environments": {
     "review": {
       "env": {
-        "POSTGRESQL_VERSION": "13",
-        "REDIS_VERSION": "6"
+        "POSTGRESQL_VERSION": "16",
+        "REDIS_VERSION": "7",
+        "BUNDLE_FROZEN": "false",
+        "NODE_OPTIONS": "--openssl-legacy-provider"
+      },
+      "formation": {
+        "web": {
+          "quantity": 1,
+          "size": "basic"
+        },
+        "worker": { 
+          "quantity": 1
+        }
       },
       "buildpacks": [
         {
@@ -23,24 +34,24 @@
         {
           "plan": "heroku-postgresql:mini",
           "options": {
-            "version": "13"
+            "version": "16"
           }
         },
         {
           "plan": "heroku-redis:mini",
           "options": {
-            "version": "6"
+            "version": "7"
           }
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake heroku:review_app_setup heroku:seed_accounts accounts:create_main_account"
+        "postdeploy": "sh -c 'bundle exec rake heroku:review_app_setup && bundle exec rails db:seed'"
       }
     },
     "test": {
       "env": {
-        "POSTGRESQL_VERSION": "13",
-        "REDIS_VERSION": "4",
+        " ": "16",
+        "REDIS_VERSION": "7",
         "WD_CHROME_PATH": "/app/.apt/usr/bin/google-chrome-stable"
       },
       "buildpacks": [

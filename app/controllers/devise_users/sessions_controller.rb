@@ -14,7 +14,10 @@ class DeviseUsers::SessionsController < Devise::SessionsController
       flash[:error] = I18n.t('devise.collaborators_excluded')
       return redirect_to root_path
     end
-    super
+    self.resource = warden.authenticate!(auth_options)
+    sign_in(resource_name, resource)
+    yield resource if block_given?
+    respond_with resource, location: after_sign_in_path_for(resource)
   end
 
   def new_admin
@@ -38,7 +41,9 @@ class DeviseUsers::SessionsController < Devise::SessionsController
       session["cart_#{current_tenant.id}"] = nil
       session["direct_buy_#{current_tenant.id}"] = nil
     end
-    super
+    signed_out = (Devise.sign_out_all_scopes ? sign_out : sign_out(resource_name))
+    yield if block_given?
+    respond_to_on_destroy
   end
 
   private

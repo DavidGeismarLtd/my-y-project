@@ -10,4 +10,5 @@ Rails.application.config.assets.paths << Rails.root.join('node_modules')
 
 
 Rails.application.config.assets.paths << Rails.root.join('app', 'assets', 'images', 'logos_monetisation')
-Rails.application.config.assets.precompile += %w( tailwind.css themes/original.scss logos_monetisation/primary.svg)
+Rails.application.config.assets.paths << Rails.root.join('app', 'assets', 'images', 'animations')
+Rails.application.config.assets.precompile += %w( tailwind.css themes/original.scss logos_monetisation/primary.svg animations/*.json)

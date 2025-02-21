@@ -1,9 +1,9 @@
 <div id="mobile-menu" class="px-4 md:px-0 hidden lg:hidden bg-white overflow-hidden flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
   <div data-controller='accordion'>
-    <div data-action='click->accordion#expand' data-target='accordion.header' data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
+    <div data-action='click->accordion#toogle' data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
       <%= I18n.t('menu.trainings').capitalize %>
     </div>
-    <div data-target='accordion.expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
+    <div data-target='expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
       <% if current_tenant.active_fundings_filter %>
         <% Product.published_in_locale.pluck(:funding).uniq.compact.each do |funding| %>
           <%= link_to main_app.products_path(funding: funding), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
@@ -36,10 +36,10 @@
   </div>
   <% if categories.present? %>
     <div data-controller='accordion'>
-      <div data-action='click->accordion#expand' data-target='accordion.header' data-submenu-target='categories-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='categories-mobile-menu-toggle'>
+      <div data-action='click->accordion#toogle' data-submenu-target='categories-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='categories-mobile-menu-toggle'>
         <%= I18n.t('menu.categories').capitalize %>
       </div>
-      <div data-target='accordion.expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='categories-mobile-menu'>
+      <div data-target='expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='categories-mobile-menu'>
         <% categories.each do |category| %>
           <%= link_to main_app.category_products_path(category), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
             <%= category.name %>

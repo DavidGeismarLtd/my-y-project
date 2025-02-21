@@ -35,12 +35,12 @@ style_settings:
   id: primary_font
   type: select
   select_options: ["Montserrat", "Roboto Condensed", "Raleway", "Inter", "Open Sans"]
-  default: "Raleway"
+  default: "Open Sans"
 
 - label: "Base text color"
   id: base_text_color
   type: color
-  default: '#140027'
+  default: '#32325D'
 
 - label: "Primary button"
   id: btn_primary_divider
@@ -272,7 +272,7 @@ presets:
         blocks: []
   import:
     style:
-      primary_font: 'Raleway' # TODO: how many fonts are we using in production?
+      primary_font: 'Open Sans' # TODO: how many fonts are we using in production?
       background_gradient_end: "{{ legacy_app_style.background_gradient_end }}"
       background_gradient_start: "{{ legacy_app_style.background_gradient_start }}"
       text_color_on_gradient: "{{ legacy_app_style.text_color_on_gradient }}"

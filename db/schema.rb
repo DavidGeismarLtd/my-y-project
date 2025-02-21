@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_17_114609) do
+ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -158,22 +158,22 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_17_114609) do
   end
 
   create_table "app_styles", force: :cascade do |t|
-    t.string "btn_primary_background_color", default: "#F44B02"
+    t.string "btn_primary_background_color", default: "#F26A5B"
     t.string "btn_primary_text_color", default: "#FFFAFC"
-    t.string "base_text_color", default: "#140027"
+    t.string "base_text_color", default: "#32325D"
     t.string "callback_modal_background", default: "#0575e6"
-    t.string "background_gradient_start", default: "#EDFBF4"
-    t.string "background_gradient_end", default: "#EDFBF4"
-    t.string "font_href", default: "https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap"
-    t.string "font_css_rule", default: "'Raleway', sans-serif;"
+    t.string "background_gradient_start", default: "#C25549"
+    t.string "background_gradient_end", default: "#C25549"
+    t.string "font_href", default: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    t.string "font_css_rule", default: "'Open Sans', sans-serif;"
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "btn_secondary_background_color", default: "#2E3463"
     t.string "btn_secondary_text_color", default: "#FFFAFC"
-    t.string "text_color_on_gradient", default: "#2E3463"
+    t.string "text_color_on_gradient", default: "#FFFFFF"
     t.string "tag_background_color", default: "#FFD029"
-    t.string "tag_text_color", default: "#140027"
+    t.string "tag_text_color", default: "#32325D"
     t.string "btn_tertiary_background_color", default: "#E4F3EF"
     t.string "btn_tertiary_text_color", default: "#2E3463"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
@@ -577,7 +577,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_17_114609) do
     t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
