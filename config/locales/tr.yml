@@ -1,4 +1,30 @@
 tr:
+  screen_reader:
+    cart:
+      heading: "Items in your shopping cart"
+      remove_item: "Kaldırın"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Open main menu"
+      close: "Close menu"
+    filters:
+      title: "Filtreler"
+    pagination:
+      previous: "Önceki"
+      next: "Sonraki"
+    contact:
+      phone: "Telefon numarası"
+      email: "E-posta"
+      address: "Adres"
+    quantity:
+      label: "Quantity, Basic Tee"
+    organizations:
+      phone: "Telefon numarası"
+      email: "E-posta"
+    newsletter:
+      email: "E-posta adresi"
   demos:
     catalog:
       title: Yepyeni kataloğunuz hazır
@@ -3857,7 +3883,7 @@ tr:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
       already_have_account:
-        title: Already have an account ? Login
+        title: Already have an account ? Sign in
         description: ''
       team_account:
         title: Create a business account

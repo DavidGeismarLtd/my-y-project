@@ -1,4 +1,30 @@
 vi:
+  screen_reader:
+    cart:
+      heading: "Các mặt hàng trong giỏ hàng của bạn"
+      remove_item: "Gỡ bỏ"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Mở menu chính"
+      close: "Đóng menu"
+    filters:
+      title: "Bộ lọc"
+    pagination:
+      previous: "Trước"
+      next: "Tiếp theo"
+    contact:
+      phone: "Số điện thoại"
+      email: "Email"
+      address: "Địa chỉ"
+    quantity:
+      label: "Số lượng, Áo thun cơ bản"
+    organizations:
+      phone: "Số điện thoại"
+      email: "Email"
+    newsletter:
+      email: "Địa chỉ email"
   demos:
     catalog:
       title: Danh mục hoàn toàn mới của bạn đã sẵn sàng

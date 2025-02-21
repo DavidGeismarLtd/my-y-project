@@ -1,4 +1,30 @@
 sr-Latn:
+  screen_reader:
+    cart:
+      heading: "Stavke u vašoj korpi za kupovinu"
+      remove_item: "Uklonite"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Otvorite glavni meni"
+      close: "Zatvorite meni"
+    filters:
+      title: "Filteri"
+    pagination:
+      previous: "Prethodno"
+      next: "Sledeće"
+    contact:
+      phone: "Broj telefona"
+      email: "E-pošta"
+      address: "Adresa"
+    quantity:
+      label: "Količina, Basic Tee"
+    organizations:
+      phone: "Broj telefona"
+      email: "E-pošta"
+    newsletter:
+      email: "Adresa e-pošte"
   demos:
     catalog:
       title: Vaš potpuno novi katalog je dostupan

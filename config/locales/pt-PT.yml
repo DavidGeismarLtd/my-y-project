@@ -1,4 +1,30 @@
 pt:
+  screen_reader:
+    cart:
+      heading: "Itens no seu carrinho de compras"
+      remove_item: "Remover"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Abrir menu principal"
+      close: "Fechar menu"
+    filters:
+      title: "Filtros"
+    pagination:
+      previous: "Anterior"
+      next: "Seguinte"
+    contact:
+      phone: "Número de telefone"
+      email: "E-mail"
+      address: "Morada"
+    quantity:
+      label: "Quantidade, Camiseta básica"
+    organizations:
+      phone: "Número de telefone"
+      email: "E-mail"
+    newsletter:
+      email: "Endereço de e-mail"
   demos:
     catalog:
       title: Seu novo catálogo está disponível
@@ -3857,7 +3883,7 @@ pt:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
       already_have_account:
-        title: Already have an account ? Login
+        title: Already have an account ? Sign in
         description: ''
       team_account:
         title: Create a business account
@@ -4474,7 +4500,7 @@ pt:
       administer: Administrar
     select_version_language: Selecionar idioma da versão
     translatable_field: Campo traduzível
-    logout: Logout
+    logout: Sign out
     import_cta: Importar %{lms_name}
     boolean:
       false: "Falso"

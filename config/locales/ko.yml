@@ -1,4 +1,30 @@
 ko:
+  screen_reader:
+    cart:
+      heading: "장바구니의 상품"
+      remove_item: "제거"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "메인 메뉴 열기"
+      close: "메뉴 닫기"
+    filters:
+      title: "필터"
+    pagination:
+      previous: "이전"
+      next: "다음"
+    contact:
+      phone: "전화번호"
+      email: "이메일"
+      address: "주소"
+    quantity:
+      label: "수량, 기본 티셔츠"
+    organizations:
+      phone: "전화번호"
+      email: "이메일"
+    newsletter:
+      email: "이메일 주소"
   demos:
     catalog:
       title: 새로운 카탈로그를 이용할 수 있습니다

@@ -1,4 +1,30 @@
 fr:
+  screen_reader:
+    cart:
+      heading: "Articles dans votre panier"
+      remove_item: "Enlever"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Ouvrir le menu principal"
+      close: "Fermer le menu"
+    filters:
+      title: "Filtres"
+    pagination:
+      previous: "Précédent"
+      next: "Suivant"
+    contact:
+      phone: "Téléphone"
+      email: "Email"
+      address: "Adresse de facturation"
+    quantity:
+      label: "Quantité, T-shirt basique"
+    organizations:
+      phone: "Téléphone"
+      email: "Email"
+    newsletter:
+      email: "Adresse e-mail"
   demos:
     catalog:
       title: Découvrez votre catalogue de formations

@@ -1,4 +1,30 @@
 ja:
+  screen_reader:
+    cart:
+      heading: "ショッピングカート内のアイテム"
+      remove_item: "削除する"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "メインメニューを開く"
+      close: "メニューを閉じる"
+    filters:
+      title: "絞り込み"
+    pagination:
+      previous: "前"
+      next: "次へ"
+    contact:
+      phone: "電話番号"
+      email: "メール"
+      address: "住所"
+    quantity:
+      label: "数量、ベーシックTシャツ"
+    organizations:
+      phone: "電話番号"
+      email: "メール"
+    newsletter:
+      email: "メールアドレス"
   demos:
     catalog:
       title: あなたの真新しいカタログが利用可能です

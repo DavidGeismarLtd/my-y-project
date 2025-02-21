@@ -1,4 +1,30 @@
 "no":
+  screen_reader:
+    cart:
+      heading: "Varer i handlekurven"
+      remove_item: "Fjern"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Åpne hovedmeny"
+      close: "Lukk meny"
+    filters:
+      title: "Filtre"
+    pagination:
+      previous: "Forrige"
+      next: "Neste"
+    contact:
+      phone: "Telefonnummer"
+      email: "E-post"
+      address: "Adresse"
+    quantity:
+      label: "Kvantum, grunnleggende te"
+    organizations:
+      phone: "Telefonnummer"
+      email: "E-post"
+    newsletter:
+      email: "E-postadresse"
   demos:
     catalog:
       title: Din nye katalog er tilgjengelig

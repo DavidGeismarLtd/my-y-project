@@ -1,4 +1,30 @@
 de:
+  screen_reader:
+    cart:
+      heading: "Artikel in Ihrem Warenkorb"
+      remove_item: "Löschen"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Hauptmenü öffnen"
+      close: "Menü schließen"
+    filters:
+      title: "Filter"
+    pagination:
+      previous: "Zurück"
+      next: "Weiter"
+    contact:
+      phone: "Telefonnummer"
+      email: "email"
+      address: "Adresse"
+    quantity:
+      label: "Menge, Basic-T-Shirt"
+    organizations:
+      phone: "Telefonnummer"
+      email: "email"
+    newsletter:
+      email: "E-Mail-Adresse"
   demos:
     catalog:
       title: Ihr brandneuer Katalog ist verfügbar

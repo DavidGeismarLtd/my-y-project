@@ -1,4 +1,30 @@
 pl:
+  screen_reader:
+    cart:
+      heading: "Elementy w twoim koszyku"
+      remove_item: "Usunąć"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Otwórz menu główne"
+      close: "Zamknij menu"
+    filters:
+      title: "filtry"
+    pagination:
+      previous: "Poprzedni"
+      next: "Następny"
+    contact:
+      phone: "Numer telefonu"
+      email: "Adres e-mail"
+      address: "Adres"
+    quantity:
+      label: "Ilość, Basic Tee"
+    organizations:
+      phone: "Numer telefonu"
+      email: "Adres e-mail"
+    newsletter:
+      email: "Adres e-mail"
   demos:
     catalog:
       title: Twój zupełnie nowy katalog jest dostępny

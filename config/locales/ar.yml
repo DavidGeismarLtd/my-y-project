@@ -1,4 +1,30 @@
 ar:
+  screen_reader:
+    cart:
+      heading: "العناصر الموجودة في سلة التسوق"
+      remove_item: "إزالة"
+    social:
+      linkedin: "لينكدين"
+      twitter: "تويتر"
+    menu:
+      main: "فتح القائمة الرئيسية"
+      close: "إغلاق القائمة"
+    filters:
+      title: "عوامل التصفية"
+    pagination:
+      previous: "السابق"
+      next: "التالي"
+    contact:
+      phone: "رقم الهاتف"
+      email: "البريد الإلكتروني"
+      address: "العنوان"
+    quantity:
+      label: "الكمية، تي شيرت أساسي"
+    organizations:
+      phone: "رقم الهاتف"
+      email: "البريد الإلكتروني"
+    newsletter:
+      email: "عنوان البريد الإلكتروني"
   demos:
     catalog:
       title: كتالوجك الجديد متاح

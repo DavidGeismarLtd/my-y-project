@@ -1,4 +1,30 @@
 bg:
+  screen_reader:
+    cart:
+      heading: "Артикули във вашата кошница"
+      remove_item: "Премахване"
+    social:
+      linkedin: "Linkedin"
+      twitter: "Twitter"
+    menu:
+      main: "Отваряне на главно меню"
+      close: "Затваряне на менюто"
+    filters:
+      title: "Филтри"
+    pagination:
+      previous: "Предишни"
+      next: "Следващо"
+    contact:
+      phone: "Телефонен номер"
+      email: "Имейл"
+      address: "Адрес"
+    quantity:
+      label: "Количество, Basic Tee"
+    organizations:
+      phone: "Телефонен номер"
+      email: "Имейл"
+    newsletter:
+      email: "Имейл адрес"
   demos:
     catalog:
       title: Вашият чисто нов каталог е наличен

@@ -1,4 +1,30 @@
 uk:
+  screen_reader:
+    cart:
+      heading: "Елементи у вашому кошику"
+      remove_item: "Видалити"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Відкрити головне меню"
+      close: "Закрити меню"
+    filters:
+      title: "Фільтри"
+    pagination:
+      previous: "Попередній"
+      next: "Далі"
+    contact:
+      phone: "Номер телефону"
+      email: "Ел. адреса"
+      address: "Адреса"
+    quantity:
+      label: "Кількість, Basic Tee"
+    organizations:
+      phone: "Номер телефону"
+      email: "Ел. адреса"
+    newsletter:
+      email: "Адреса електронної пошти"
   demos:
     catalog:
       title: Ваш новий каталог доступний

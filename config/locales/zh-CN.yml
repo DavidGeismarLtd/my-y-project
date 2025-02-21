@@ -1,4 +1,30 @@
 zh-CN:
+  screen_reader:
+    cart:
+      heading: "购物车中的商品"
+      remove_item: "移除"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "打开主菜单"
+      close: "关闭菜单"
+    filters:
+      title: "Filtry"
+    pagination:
+      previous: "Předchozí"
+      next: "下一步"
+    contact:
+      phone: "电话号码"
+      email: "电子邮件地址"
+      address: "地址"
+    quantity:
+      label: "数量，基础T恤"
+    organizations:
+      phone: "电话号码"
+      email: "电子邮件地址"
+    newsletter:
+      email: "电子邮件地址"
   demos:
     catalog:
       title: 您的全新目录已上线

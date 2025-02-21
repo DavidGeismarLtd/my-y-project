@@ -1,4 +1,30 @@
 pt:
+  screen_reader:
+    cart:
+      heading: "Itens no seu carrinho de compras"
+      remove_item: "Remover"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Abrir menu principal"
+      close: "Fechar menu"
+    filters:
+      title: "Filtros"
+    pagination:
+      previous: "Anterior"
+      next: "Próximo"
+    contact:
+      phone: "Número de telefone"
+      email: "E-mail"
+      address: "Endereço"
+    quantity:
+      label: "Quantidade, Camiseta básica"
+    organizations:
+      phone: "Número de telefone"
+      email: "E-mail"
+    newsletter:
+      email: "Endereço de email"
   demos:
     catalog:
       title: Seu novo catálogo está disponível
@@ -293,7 +319,7 @@ pt:
         success: You successfully logged in
     failure:
       administrator:
-        already_authenticated_as_user: You're already logged in as a user, please logout first
+        already_authenticated_as_user: You're already logged in as a user, please sign out first
         already_authenticated: You're already authenticated
         not_found_in_database: This account does'nt match our records
       unauthenticated: You need to sign in or sign up before continuing.

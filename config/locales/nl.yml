@@ -1,4 +1,30 @@
 nl:
+  screen_reader:
+    cart:
+      heading: "Artikelen in uw winkelwagen"
+      remove_item: "Verwijderen"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Open hoofdmenu"
+      close: "Sluit menu"
+    filters:
+      title: "Filters"
+    pagination:
+      previous: "Vorige"
+      next: "Volgende"
+    contact:
+      phone: "Telefoonnummer"
+      email: "E-mail"
+      address: "Adres"
+    quantity:
+      label: "Hoeveelheid, Basis T-shirt"
+    organizations:
+      phone: "Telefoonnummer"
+      email: "E-mail"
+    newsletter:
+      email: "E-mailadres"
   demos:
     catalog:
       title: Je gloednieuwe catalogus is beschikbaar

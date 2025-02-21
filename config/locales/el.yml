@@ -1,4 +1,30 @@
 el:
+  screen_reader:
+    cart:
+      heading: "Αντικείμενα στο καλάθι αγορών σας"
+      remove_item: "Κατάργηση"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Άνοιγμα κύριου μενού"
+      close: "Κλείσιμο μενού"
+    filters:
+      title: "Φίλτρα"
+    pagination:
+      previous: "Προηγούμενα"
+      next: "Επόμενο"
+    contact:
+      phone: "Αριθμός τηλεφώνου"
+      email: "Email"
+      address: "Διεύθυνση"
+    quantity:
+      label: "Ποσότητα, Βασικό μπλουζάκι"
+    organizations:
+      phone: "Αριθμός τηλεφώνου"
+      email: "Email"
+    newsletter:
+      email: "Διεύθυνση e-mail"
   demos:
     catalog:
       title: Ο ολοκαίνουργιος κατάλογός σας είναι διαθέσιμος

@@ -1,4 +1,30 @@
 it:
+  screen_reader:
+    cart:
+      heading: "Articoli nel tuo carrello"
+      remove_item: "Rimuovere"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Apri il menu principale"
+      close: "Chiudi menu"
+    filters:
+      title: "Filtri"
+    pagination:
+      previous: "Precedente"
+      next: "Avanti"
+    contact:
+      phone: "Numero di telefono"
+      email: "E-mail"
+      address: "Indirizzo"
+    quantity:
+      label: "Quantità, T-shirt basic"
+    organizations:
+      phone: "Numero di telefono"
+      email: "E-mail"
+    newsletter:
+      email: "Indirizzo email"
   demos:
     catalog:
       title: Il tuo nuovissimo catalogo è disponibile
@@ -3857,7 +3883,7 @@ it:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
       already_have_account:
-        title: Already have an account ? Login
+        title: Already have an account ? Sign in
         description: ''
       team_account:
         title: Create a business account

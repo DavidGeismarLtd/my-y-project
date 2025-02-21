@@ -1,4 +1,30 @@
 ru:
+  screen_reader:
+    cart:
+      heading: "Items in your shopping cart"
+      remove_item: "Удалить"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Open main menu"
+      close: "Close menu"
+    filters:
+      title: "Фильтры"
+    pagination:
+      previous: "Предыдущий"
+      next: "Далее"
+    contact:
+      phone: "Номер телефона"
+      email: "Эл. почта"
+      address: "Адрес"
+    quantity:
+      label: "Quantity, Basic Tee"
+    organizations:
+      phone: "Номер телефона"
+      email: "Эл. почта"
+    newsletter:
+      email: "Адрес email"
   demos:
     catalog:
       title: Ваш новый каталог доступен

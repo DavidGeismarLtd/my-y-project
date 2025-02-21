@@ -1,4 +1,30 @@
 th:
+  screen_reader:
+    cart:
+      heading: "รายการในรถเข็นของคุณ"
+      remove_item: "ลบ"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "เปิดเมนูหลัก"
+      close: "ปิดเมนู"
+    filters:
+      title: "ฟิลเตอร์"
+    pagination:
+      previous: "ก่อนหน้า"
+      next: "ถัดไป"
+    contact:
+      phone: "หมายเลขโทรศัพท์"
+      email: "อีเมล"
+      address: "ที่อยู่"
+    quantity:
+      label: "จำนวน, เสื้อยืดเบสิค"
+    organizations:
+      phone: "หมายเลขโทรศัพท์"
+      email: "อีเมล"
+    newsletter:
+      email: "ที่อยู่อีเมล"
   demos:
     catalog:
       title: มีแค็ตตาล็อกใหม่เอี่ยมสำหรับคุณแล้ว

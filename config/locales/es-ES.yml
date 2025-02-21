@@ -1,4 +1,30 @@
 es:
+  screen_reader:
+    cart:
+      heading: "Artículos en tu carrito de compras"
+      remove_item: "Eliminar"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Abrir menú principal"
+      close: "Cerrar menú"
+    filters:
+      title: "Filtros"
+    pagination:
+      previous: "Anterior"
+      next: "Siguiente"
+    contact:
+      phone: "Número de teléfono"
+      email: "Correo electrónico"
+      address: "Dirección"
+    quantity:
+      label: "Cantidad, Camiseta básica"
+    organizations:
+      phone: "Número de teléfono"
+      email: "Correo electrónico"
+    newsletter:
+      email: "Dirección de correo electrónico"
   demos:
     catalog:
       title: Tu nuevo catálogo ya está disponible
