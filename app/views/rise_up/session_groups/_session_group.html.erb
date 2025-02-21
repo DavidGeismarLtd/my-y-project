@@ -1,11 +1,11 @@
-<div data-controller="accordion" aria-expanded="false" class="relative p-2 lg:p-6 mb-2 last:mb-0 border rounded-lg border-riseup-inputs-border-default bg-riseup-inputs-background-blue">
+<div data-controller="accordion session" data-action="click->session#select" aria-expanded="false" class="relative p-2 lg:p-6 mb-2 last:mb-0 border rounded-lg border-riseup-inputs-border-default bg-riseup-inputs-background-blue cursor-pointer transition hover:border-riseup-inputs-border-darker">
   <div class="flex">
     <div class="flex items-center text-sm">
-      <div>
+      <div data-session-target="radio">
         <%= radio_button_tag(
             "checkout[learning_item_global_id]",
             session_group.to_global_id.to_s,
-            class: ':hover:cursor-pointer cursor-pointer',
+            class: ':hover:cursor-pointer cursor-pointer'
           ) %>
       </div>
       <div class="ml-4 hidden lg:flex items-center">

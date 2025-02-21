@@ -13,7 +13,7 @@ body {
 }
 
 /* custom accordions animation */
-[data-controller="accordion"] {
+[data-controller*="accordion"] {
     [data-accordion-target="expandable"] {
         transition: 0.5s ease;
         [data-accordion-target="subitem"] {
