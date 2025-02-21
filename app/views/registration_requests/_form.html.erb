@@ -57,22 +57,22 @@
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <div class="col-span-3">
           <%= form.label :to_first_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_first_name]", value: @registration_request.data["to_first_name"] || billing_detail.first_name || current_user.first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_first_name]", value: @registration_request.data["to_first_name"] || billing_detail.first_name || current_user.first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_last_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_last_name]", value: @registration_request.data["to_last_name"] || billing_detail.last_name || current_user.last_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_last_name]", value: @registration_request.data["to_last_name"] || billing_detail.last_name || current_user.last_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_email, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_phone, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.telephone_field "data[to_phone]", value: @registration_request.data["to_phone"] || billing_detail.phone, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.telephone_field "data[to_phone]", value: @registration_request.data["to_phone"] || billing_detail.phone, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
       </div>
     </div>
@@ -86,31 +86,31 @@
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <div class="col-span-3">
           <%= form.label :to_contact_first_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail.contact_first_name || current_user.first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail.contact_first_name || current_user.first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_contact_last_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_first_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_contact_email, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_contact_phone, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.telephone_field "data[to_contact_phone]",  value: @registration_request.data["to_contact_phone"] || billing_detail.contact_phone, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.telephone_field "data[to_contact_phone]",  value: @registration_request.data["to_contact_phone"] || billing_detail.contact_phone, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
         <div class="col-span-3">
           <%= form.label :to_company_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-3">
           <%= form.label :to_tax_number, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_tax_number]", class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_tax_number]", class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
       </div>
     </div>
@@ -127,30 +127,30 @@
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="autocomplete">
           <div class="col-span-6">
           <%= form.label :to_line_1, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_line_one]", value: registration_request.data["to_line_1"] || billing_detail.line_1, data: { autocomplete_target: "address" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_line_one]", value: registration_request.data["to_line_1"] || billing_detail.line_1, data: { autocomplete_target: "address" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-6">
           <%= form.label :to_line_2, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field :to_line_2, value: registration_request.data["to_line_2"] || billing_detail.line_2, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field :to_line_2, value: registration_request.data["to_line_2"] || billing_detail.line_2, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
         <div class="col-span-6 md:col-span-3">
           <%= form.label :to_city, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_city]", value: registration_request.data["to_city"] || billing_detail.city, data: { autocomplete_target: "city" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+          <%= form.text_field "data[to_city]", value: registration_request.data["to_city"] || billing_detail.city, data: { autocomplete_target: "city" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6" %>
         </div>
 
         <div class="col-span-6 md:col-span-3">
           <%= form.label :to_country, class: "block text-sm font-medium leading-6 text-gray-900" %>
           <%= form.country_select "data[to_country]",
                               { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country },
-                        { class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6",
+                        { class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6",
                           data: { autocomplete_target: "country" } } %>
 
         </div>
 
         <div class="col-span-6 md:col-span-3">
           <%= form.label :to_postal_code, class: "block text-sm font-medium leading-6 text-gray-900" %>
-          <%= form.text_field "data[to_postal_code]", value: registration_request.data["to_postal_code"] || billing_detail.postal_code, data: { autocomplete_target: "postalCode" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6." %>
+          <%= form.text_field "data[to_postal_code]", value: registration_request.data["to_postal_code"] || billing_detail.postal_code, data: { autocomplete_target: "postalCode" }, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6." %>
         </div>
       </div>
     </div>
@@ -167,8 +167,8 @@
           <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.registration_requests.new.finalize_registration_request.title' %></h2>
           <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.finalize_registration_request.description' %></p>
         </div>
-        <div class="mt-6 flex items-center justify-end gap-x-6">
-          <%= form.submit t('views.registration_requests.new.actions.create_registration_request'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary", data: { line_items_target: "submitButton" } %>
+        <div class="flex items-center justify-end gap-x-6">
+          <%= form.submit t('views.registration_requests.new.actions.create_registration_request'), class: "btn btn-primary", data: { line_items_target: "submitButton" } %>
         </div>
       </div>
     <% end %>
