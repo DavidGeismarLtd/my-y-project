@@ -38,8 +38,8 @@
   <% elsif quote.status_accepted? && quote.invoice.pdf_record.attached? %>
       <iframe src="<%= cl_image_path(quote.invoice.pdf_record.key, secure: true) %>" width="100%" height="450px" style="border: none;"></iframe>
   <% else %>
-    <div>
-      <p><%= I18n.t("views.quotes.show.important_informations.#{quote.status}") %></p>
+    <div class="p-4">
+      <p class="text-sm text-center"><%= I18n.t("views.quotes.show.important_informations.#{quote.status}") %></p>
       <!-- Include a spinner image or use CSS animations -->
     </div>
   <% end %>

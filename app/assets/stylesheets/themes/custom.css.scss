@@ -174,6 +174,20 @@ body {
     &:hover {
         background: var(--btn-primary-background-color-darken)!important;
     }
+    &.btn-primary {
+        &.danger {
+            background: var(--btn-danger-background-color)!important;
+            &:hover {
+                background: var(--btn-danger-background-color-darken)!important;
+            }
+        }
+        &.validate {
+            background: var(--btn-validate-background-color)!important;
+            &:hover {
+                background: var(--btn-validate-background-color-darken)!important;
+            }
+        }
+    }
     &.btn-secondary {
         border-color: var(--btn-primary-background-color);
         color: var(--btn-primary-background-color);
@@ -195,6 +209,32 @@ body {
             svg {
                 path {
                     fill: var(--btn-primary-background-color-darken);
+                }
+            }
+        }
+        &.danger {
+            border-color: var(--btn-danger-background-color);
+            color: var(--btn-danger-background-color);
+            &:hover {
+                border-color: var(--btn-danger-background-color-darken);
+                color: var(--btn-danger-background-color-darken);
+                svg {
+                    path {
+                        fill: var(--btn-danger-background-color-darken);
+                    }
+                }
+            }
+        }
+        &.validate {
+            border-color: var(--btn-validate-background-color);
+            color: var(--btn-validate-background-color);
+            &:hover {
+                border-color: var(--btn-danger-background-color-darken);
+                color: var(--btn-validate-background-color-darken);
+                svg {
+                    path {
+                        fill: var(--btn-validate-background-color-darken);
+                    }
                 }
             }
         }

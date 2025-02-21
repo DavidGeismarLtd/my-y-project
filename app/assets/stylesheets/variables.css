@@ -17,8 +17,10 @@
   --tag-background-color: #FFD029;
   --tag-text-color: #32325D;
   /* rise up */
-  --btn-danger-background: #DC3545;
-  --btn-danger-darken: color-mix(in srgb, var(--btn-danger-background), black 20%);
+  --btn-danger-background-color: #DC3545;
+  --btn-danger-background-color-darken: color-mix(in srgb, var(--btn-danger-background-color), black 20%);
+  --btn-validate-background-color: #007831;
+  --btn-validate-background-color-darken: color-mix(in srgb, var(--btn-validate-background-color), black 20%);
   --rating-star-color: #FFD029;
   --border-radius: 0.5rem;
   --border-color: #e7edf7;
