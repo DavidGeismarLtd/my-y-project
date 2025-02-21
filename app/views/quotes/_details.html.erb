@@ -3,7 +3,7 @@
     <% if quote.status_accepted? %>
       <div class="w-[64px] h-[64px] mb-2" 
           data-controller="lottie-animation"
-          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: account.app_host) %>"
           data-lottie-animation-loop-value="false"
           data-lottie-animation-autoplay-value="true">
         <div data-lottie-animation-target="container" class="w-full h-full"></div>
@@ -13,7 +13,7 @@
     <% elsif quote.status_open? %>
       <div class="w-[64px] h-[64px] mb-2" 
           data-controller="lottie-animation"
-          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: account.app_host) %>"
           data-lottie-animation-loop-value="false"
           data-lottie-animation-autoplay-value="true">
         <div data-lottie-animation-target="container" class="w-full h-full"></div>

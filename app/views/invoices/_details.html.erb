@@ -7,7 +7,7 @@
     <% if invoice.status_draft? %>
       <div class="w-[64px] h-[64px] mb-2" 
           data-controller="lottie-animation"
-          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: account.app_host) %>"
           data-lottie-animation-loop-value="false"
           data-lottie-animation-autoplay-value="true">
         <div data-lottie-animation-target="container" class="w-full h-full"></div>
@@ -15,7 +15,7 @@
     <% elsif invoice.status_open? %>
       <div class="w-[64px] h-[64px] mb-2" 
           data-controller="lottie-animation"
-          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: account.app_host) %>"
           data-lottie-animation-loop-value="false"
           data-lottie-animation-autoplay-value="true">
         <div data-lottie-animation-target="container" class="w-full h-full"></div>
@@ -23,7 +23,7 @@
     <% elsif invoice.status_paid? %>
       <div class="w-[64px] h-[64px] mb-2" 
           data-controller="lottie-animation"
-          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: account.app_host) %>"
           data-lottie-animation-loop-value="false"
           data-lottie-animation-autoplay-value="true">
         <div data-lottie-animation-target="container" class="w-full h-full"></div>

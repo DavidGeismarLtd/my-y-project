@@ -248,7 +248,7 @@ module StripeWebhooks
         "invoice_#{invoice.id}",
         target: "invoice_details_#{invoice.id}",
         partial: 'invoices/details',
-        locals: { invoice: }
+        locals: { invoice:, account: }
       )
     end
 

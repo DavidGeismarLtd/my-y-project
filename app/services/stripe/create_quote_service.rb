@@ -43,7 +43,7 @@ module Stripe
         "quote_#{quote.id}",
         target: "quote_details_#{quote.id}",
         partial: 'quotes/details',
-        locals: { quote: }
+        locals: { quote:, account:}
       )
     end
 
