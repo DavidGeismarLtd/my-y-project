@@ -2,6 +2,8 @@
 
 # A card representing a product
 class ProductComponent < ViewComponent::Base
+  include ProductHelper
+
   attr_accessor(
     :product,
     :currency

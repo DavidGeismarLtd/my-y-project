@@ -34,14 +34,7 @@
         </h2>
 
         <!-- description -->
-        <% description_line_clamp_class = if product.skills.present? && product.languages.present?
-              'line-clamp-3'
-            elsif product.skills.present? || product.languages.present?
-              'line-clamp-4'
-            else
-              'line-clamp-5'
-            end %>
-        <div class="text-sm mt-2 <%= description_line_clamp_class %>">
+        <div class="text-sm mt-2 <%= product_component_description_line_clamp_class(product) %>">
           <%= product.short_description %>
         </div>
       </div>

@@ -47,4 +47,14 @@ module ProductHelper
       { id: product.id, yunoo_title: product.yunoo_title }
     end
   end
+
+  def product_component_description_line_clamp_class(product)
+    if product.skills.present? && product.languages.present?
+      'line-clamp-3'
+    elsif product.skills.present? || product.languages.present?
+      'line-clamp-4'
+    else
+      'line-clamp-5'
+    end
+  end
 end
