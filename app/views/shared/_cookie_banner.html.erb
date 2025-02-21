@@ -8,15 +8,15 @@
         <div class="text-sm">
           <%= I18n.t('cookie_banner.accept_general') %>
         </div>
-        <div class="relative pt-4 mt-4" data-controller="admin-accordion" aria-expanded="false">
+        <div class="relative pt-4 mt-4" data-controller="accordion" aria-expanded="false">
           <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] bg-riseup-inputs-border-default absolute"></div>
-            <button data-action="click->admin-accordion#toggle" type="button" class="flex w-full items-center justify-between text-sm" aria-controls="filter-section-0">
+            <button data-action="click->accordion#toggle" type="button" class="flex w-full items-center justify-between text-sm" aria-controls="filter-section-0">
               <span class="text-sm font-semibold"><%= I18n.t('cookie_banner.authorizations') %></span>
               <span class="ml-6 flex items-center">
                 <i class="text-[16px] fa-solid fa-chevron-up"></i>
               </span>
             </button>
-            <div data-admin-accordion-target="expandable">
+            <div data-accordion-target="expandable">
               <div class="mt-4">
                 <%= render 'shared/select_cookies' %>
               </div>

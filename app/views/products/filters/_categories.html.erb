@@ -1,6 +1,6 @@
 <% categories.each do |category| %>
   <% if category.name.present? %>
-    <div class="flex items-center" data-admin-accordion-target="subitem">
+    <div class="flex items-center" data-accordion-target="subitem">
       <%= f.check_box :category_ids, { multiple: true, class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", checked: filter_checked?(category, params[:category_ids])}, category.slug, nil %>
       <label for="filter-<%= category.slug %>" title="<%= category.name.truncate(35) %>" class="ml-2 text-sm"><%= category.name.truncate(35) %></label>
     </div>

@@ -13,14 +13,14 @@ body {
 }
 
 /* custom accordions animation */
-[data-controller="admin-accordion"] {
-    [data-admin-accordion-target="expandable"] {
+[data-controller="accordion"] {
+    [data-accordion-target="expandable"] {
         transition: 0.5s ease;
-        [data-admin-accordion-target="subitem"] {
+        [data-accordion-target="subitem"] {
             transition: 0.75s ease;
         }
     }
-    [data-action="click->admin-accordion#toggle"] {
+    [data-action="click->accordion#toggle"] {
         svg {
             transition: 0.5s ease;
         }
@@ -33,7 +33,7 @@ body {
                 }
             }
         }
-        [data-admin-accordion-target="expandable"] {
+        [data-accordion-target="expandable"] {
             opacity: 0;
             padding-top: 0;
             padding-bottom: 0;
@@ -41,13 +41,13 @@ body {
             transform: translateY(-10px);
             pointer-events: none;
             overflow: hidden;
-            [data-admin-accordion-target="subitem"] {
+            [data-accordion-target="subitem"] {
                 opacity: 0;
             }
         }
     }
-    &:not(:has([data-admin-accordion-target="expandable"])) {
-        [data-action="click->admin-accordion#toggle"] {
+    &:not(:has([data-accordion-target="expandable"])) {
+        [data-action="click->accordion#toggle"] {
             pointer-events: none;
         }
     }

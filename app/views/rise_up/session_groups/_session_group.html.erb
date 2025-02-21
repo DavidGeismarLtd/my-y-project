@@ -1,4 +1,4 @@
-<div data-controller="admin-accordion" aria-expanded="false" class="relative p-2 lg:p-6 mb-2 last:mb-0 border rounded-lg border-riseup-inputs-border-default bg-riseup-inputs-background-blue">
+<div data-controller="accordion" aria-expanded="false" class="relative p-2 lg:p-6 mb-2 last:mb-0 border rounded-lg border-riseup-inputs-border-default bg-riseup-inputs-background-blue">
   <div class="flex">
     <div class="flex items-center text-sm">
       <div>
@@ -28,11 +28,11 @@
         <i class="ml-2 fa-solid fa-users"></i>
       </span>
     </div>
-    <div data-action="click->admin-accordion#toggle" class="ml-2 flex items-start :hover:cursor-pointer cursor-pointer">
-      <i data-admin-accordion-target="icon" data-transform="rotate(-180deg)" class="mt-1 fa-solid fa-chevron-down text-sm transition transition-all ease-in-out duration-500"></i>
+    <div data-action="click->accordion#toggle" class="ml-2 flex items-start :hover:cursor-pointer cursor-pointer">
+      <i data-accordion-target="icon" data-transform="rotate(-180deg)" class="mt-1 fa-solid fa-chevron-down text-sm transition transition-all ease-in-out duration-500"></i>
     </div>
   </div>
-  <div data-admin-accordion-target="expandable">
+  <div data-accordion-target="expandable">
     <div class="flash flash-notice mt-6 !p-2 !shadow-none text-sm">
       <i class="<%= flash_icon(:notice) %>"></i>
       <div class="flash-message">

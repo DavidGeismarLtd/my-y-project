@@ -1,5 +1,5 @@
 <% Product.published_in_locale.pluck(:acquisition_mode).uniq.compact.each do |checkout_mode| %>
-   <div class="flex items-center" data-admin-accordion-target="subitem">
+   <div class="flex items-center" data-accordion-target="subitem">
       <%= f.check_box :acquisition_mode_ids, { multiple: true, class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", checked: filter_checked?(checkout_mode, params[:acquisition_mode_ids]) }, checkout_mode, nil%>
       <label class="ml-2 text-sm" title="<%= I18n.t("activemodel.attributes.product.acquisition_modes.#{checkout_mode}") %>"><%= I18n.t("activemodel.attributes.product.acquisition_modes.#{checkout_mode}") %></label>
     </div>

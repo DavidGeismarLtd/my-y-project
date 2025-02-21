@@ -5,10 +5,10 @@
   <h3 class="sr-only">Filters</h3>
   <% filters_config.each do |filter_param, display_condition| %>
     <% if display_condition %>
-      <div class="border-t first-of-type:border-t-0 border-inputs-border-default" data-controller="admin-accordion" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>">
+      <div class="border-t first-of-type:border-t-0 border-inputs-border-default" data-controller="accordion" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>">
         <h3 class="flow-root">
           <!-- Expand/collapse section button -->
-          <button data-action="click->admin-accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-left" aria-controls="filter-section-0">
+          <button data-action="click->accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-left" aria-controls="filter-section-0">
             <span class="text-sm font-semibold"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
             <span class="ml-6 flex items-center">
               <i class="text-[16px] fa-solid fa-chevron-up"></i>
@@ -16,7 +16,7 @@
           </button>
         </h3>
         <!-- Filter section, show/hide based on section state. -->
-         <div id="filter-section-<%= filter_param %>" data-admin-accordion-target="expandable">
+         <div id="filter-section-<%= filter_param %>" data-accordion-target="expandable">
           <div class="space-y-6 px-4 pb-5 pt-3">
              <%= render "products/filters/#{filter_param.to_s.pluralize}", f: f %>
           </div>

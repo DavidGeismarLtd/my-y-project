@@ -1,6 +1,6 @@
 <% Product.fundings.each do |funding| %>
   <% if Product.where("publication_status ->> ? = ?", I18n.locale, 'true').where(funding: funding).present? %>
-   <div class="flex items-center" data-admin-accordion-target="subitem">
+   <div class="flex items-center" data-accordion-target="subitem">
       <%= f.check_box(
           :funding_ids, 
           { 
