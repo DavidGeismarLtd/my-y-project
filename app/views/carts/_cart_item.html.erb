@@ -6,7 +6,7 @@
       )) do %>
     <div class="absolute top-4 right-4">
         <button type="button" class="inline-flex">
-          <span class="sr-only">Remove</span>
+          <span class="sr-only"><%= t('screen_reader.cart.remove_item') %></span>
           <i class="fa-fw fa-regular fa-xmark text-sm icon-light-gray-color"></i>
         </button>
     </div>
@@ -73,7 +73,7 @@
   <div class="hidden mt-4 flex-1 flex flex-col justify-between">
     <div class="relative pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0">
       <div class="mt-4 sm:mt-0 sm:pr-9">
-        <label for="quantity-0" class="sr-only">Quantity, Basic Tee</label>
+        <label for="quantity-0" class="sr-only"><%= t('screen_reader.quantity.label') %></label>
         <%= form.fields_for :cart_items, cart_item do |cart_item_form| %>
           <%= cart_item_form.hidden_field "learning_item_global_id", value: cart_item.learning_item_global_id if current_user&.customer? || current_user.nil? %>
           <%= cart_item_form.hidden_field "product_id", value: product.id %>

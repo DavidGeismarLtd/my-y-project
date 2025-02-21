@@ -1,8 +1,7 @@
-
-  <!-- Filters -->
+<!-- Filters -->
 <%= form_with url: url, id: "filters", local: false, method: :get, data: { controller: 'filter-products', target: "filter-products.form", action: "change->filter-products#filter" } do |f| %>
   <%= f.hidden_field :query, value: params[:query] %>
-  <h3 class="sr-only">Filters</h3>
+  <h3 class="sr-only"><%= t('screen_reader.filters.title') %></h3>
   <% filters_config.each do |filter_param, display_condition| %>
     <% if display_condition %>
       <div class="border-t first-of-type:border-t-0 border-inputs-border-default" data-controller="accordion" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>">

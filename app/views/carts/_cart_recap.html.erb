@@ -1,4 +1,4 @@
-  <%= form_with(
+<%= form_with(
         model: @cart,
         url: cart_checkouts_path,
         local: true,
@@ -6,7 +6,7 @@
         html: { data: { target: "cart.form", controller: "cart", action: "cart-item-removed@window->cart#update", 'cart-currency-value': current_currency }},
         class: "mt-10 mb-10 lg:grid lg:grid-cols-12 lg:gap-x-[24px] lg:items-start") do |f| %>
         <section aria-labelledby="cart-heading" class="lg:col-span-8">
-          <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
+          <h2 id="cart-heading" class="sr-only"><%= t('screen_reader.cart.heading') %></h2>
                 <div class="flex items-center mb-4">
                   <div class="text-xl font-semibold">
                     <%= t('activerecord.models.courses_program.one') if @cart.cart_items.size == 1 %>

@@ -1,5 +1,5 @@
 <% fill = 'black' if local_assigns[:fill].nil? %>
 <button data-action="slide-over#show" type="button" class="lg:hidden">
-  <span class="sr-only">Filters</span>
+  <span class="sr-only"><%= t('screen_reader.filters.title') %></span>
   <%= svg_icon name: "mini_funnel", classes: "h-5 w-5", fill: fill  %>
 </button>

@@ -17,8 +17,8 @@
           <% if should_render_filters_on_homepage? %>
             <aside class='min-w-[290px] hidden lg:block'>
               <div class="border border-inputs-border-default bg-white rounded-lg overflow-hidden">
-                <div class="sr-only">Filters</div>
-                <h2 class="sr-only">Filters</h2>
+                <div class="sr-only"><%= t('screen_reader.filters.title') %></div>
+                <h2 class="sr-only"><%= t('screen_reader.filters.title') %></h2>
                 <%= render 'filters', url: products_path %>
               </div>
             </aside>

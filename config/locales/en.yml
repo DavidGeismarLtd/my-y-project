@@ -1,4 +1,30 @@
 en:
+  screen_reader:
+    cart:
+      heading: "Items in your shopping cart"
+      remove_item: "Remove"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "Open main menu"
+      close: "Close menu"
+    filters:
+      title: "Filters"
+    pagination:
+      previous: "Previous"
+      next: "Next"
+    contact:
+      phone: "Phone number"
+      email: "Email"
+      address: "Address"
+    quantity:
+      label: "Quantity, Basic Tee"
+    organizations:
+      phone: "Phone number"
+      email: "Email"
+    newsletter:
+      email: "Email address"
   demos:
     catalog:
       title: Your brand new catalog is available
