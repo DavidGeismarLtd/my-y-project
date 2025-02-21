@@ -70,7 +70,7 @@ RSpec.describe Stripe::CreateInvoiceService, type: :service do
         "invoice_#{invoice.id}",
         target: "invoice_details_#{invoice.id}",
         partial: 'invoices/details',
-        locals: { invoice: }
+        locals: { invoice:, account: }
       )
       subject.call
     end
@@ -89,7 +89,7 @@ RSpec.describe Stripe::CreateInvoiceService, type: :service do
         "invoice_#{invoice.id}",
         target: "invoice_details_#{invoice.id}",
         partial: 'invoices/details',
-        locals: { invoice: }
+        locals: { invoice:, account: }
       )
       subject.send(:broadcast_invoice, invoice)
     end

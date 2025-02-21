@@ -3,7 +3,7 @@
 <div class="max-w-[1100px] mx-auto py-4 px-4 h-full flex-grow flex flex-col justify-center">
   <section class="flex flex-col items-center justify-center">
     <%= turbo_frame_tag "quote_details_#{@quote.id}" do %>
-      <%= render partial: "quotes/details", locals: { quote: @quote } %>
+      <%= render partial: "quotes/details", locals: { quote: @quote, account: current_tenant} %>
     <% end %>
   </section>
 
