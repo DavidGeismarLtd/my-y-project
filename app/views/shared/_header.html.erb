@@ -69,11 +69,9 @@
                 <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
               </div>
               <%= render(
-                partial: 'shared/floating_menu',
+                partial: 'shared/floating_menu_user',
                 locals: {
                   partial_id: "account-items",
-                  items: account_items,
-                  menu_name: "user-settings",
                   classes: "absolute right-0 top-12 z-[100] min-w-[12.5rem]"
                 }) %>
             </div>

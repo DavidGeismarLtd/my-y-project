@@ -5,14 +5,19 @@
   <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
     <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
   </div>
-  <%= render(
-    partial: 'shared/floating_menu',
-    locals: {
-      partial_id: "lang-switch-items",
-      items: lang_switch_items,
-      menu_name: "lang-switch",
-      classes: "absolute left-0 top-12 z-[100] min-w-[180px]",
-      menu_title: t('common.shop.locale'),
-      icon_tag: "span"
-    }) %>
+  <div class="floating-menu closed absolute left-0 top-12 z-[100] min-w-[180px]" data-floating-menu="lang-switch" data-floating-menu-target="menu">
+      <div class="title">
+          <span class="text-sm text-riseup-text-light-gray px-3 py-2"><%= t('common.shop.locale') %></span>
+      </div>
+      <ul>
+          <% current_tenant.languages.each do |language| %>
+              <li>
+                  <%= link_to maglev_switch_locale_path(language.code), class: "block px-3 py-2 rounded-md text-sm font-medium #{language.code == I18n.locale.to_s ? 'selected' : '' }", data: { turbo: false } do %>
+                    <span class="mr-2 <%= lang_switch_flag(language, "text-lg") %>"></span>
+                    <span class="navigation__link__title"><%= raw t("languages.#{language.code}") %></span>
+                  <% end %>
+              </li>
+          <% end %>
+      </ul>
+  </div> 
 </div>

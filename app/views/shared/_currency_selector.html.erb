@@ -6,14 +6,19 @@
   <div class="cursor-pointer toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
     <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
   </div>
-    <%= render(
-    partial: 'shared/floating_menu',
-    locals: {
-      partial_id: "currency-switch-items",
-      items: currency_selector_items,
-      menu_name: "currency-selector",
-      classes: "absolute top-12 z-[100] min-w-[180px] #{menu_position}",
-      icon_tag: "span",
-      menu_title: t('common.shop.currency')
-    }) %>
+    <div class="floating-menu closed absolute top-12 z-[100] min-w-[180px] <%= menu_position %>" data-floating-menu="currency-selector" data-floating-menu-target="menu">
+      <div class="title">
+          <span class="text-sm text-riseup-text-light-gray px-3 py-2"><%= t('common.shop.currency') %></span>
+      </div>
+      <ul>
+          <% current_tenant.currencies.each do |currency| %>
+              <li>
+                    <%= link_to main_app.switch_currency_path(currency: currency.code, current_path: request.path), class: "block px-3 py-2 rounded-md text-sm font-medium #{current_currency.code == currency.code ? 'selected' : '' }", data: { turbo: false } do %>
+                      <span class="font-semibold mr-2"><%= currency_symbol(currency) %></span>
+                      <span class="navigation__link__title"><%= currency.code %></span>
+                  <% end %>
+              </li>
+          <% end %>
+      </ul>
+  </div>
 </div>
