@@ -5,16 +5,28 @@
 
   <section class="flex flex-col items-center justify-center mb-6">
     <% if invoice.status_draft? %>
-      <div class="w-[64px] h-[64px] mb-2">
-        <div id="lottie-invoice" class="w-full h-full"></div>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
       </div>
     <% elsif invoice.status_open? %>
-      <div class="w-[64px] h-[64px] mb-2">
-        <div id="lottie-invoice" class="w-full h-full"></div>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
       </div>
     <% elsif invoice.status_paid? %>
-      <div class="w-[64px] h-[64px] mb-2">
-        <div id="lottie-invoice" class="w-full h-full"></div>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
       </div>
     <% end %>
     <h1 class="text-xl lg:text-3xl font-bold leading-none text-center"> 
@@ -140,18 +152,4 @@
       </div>
     <% end %>
   <% end %>
-<% end %>
-
-<% content_for :head do %>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      lottie.loadAnimation({
-        container: document.getElementById('lottie-invoice'),
-        renderer: 'svg',
-        loop: false,
-        autoplay: true,
-        path: '<%= asset_url('animations/invoice_animation.json', host: current_tenant.app_host) %>'
-      });
-    });
-  </script>
 <% end %>

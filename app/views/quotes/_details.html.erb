@@ -1,14 +1,22 @@
 
   <section class="flex flex-col items-center justify-center mb-12">
     <% if quote.status_accepted? %>
-      <div class="w-[64px] h-[64px] mb-2">
-        <div id="lottie-thankyou" class="w-full h-full"></div>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
       </div>
     <% elsif quote.status_draft? %>
       <i class="fas fa-file-contract text-5xl mt-8 mb-4"></i>
     <% elsif quote.status_open? %>
-      <div class="w-[64px] h-[64px] mb-2">
-        <div id="lottie-thankyou" class="w-full h-full"></div>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
       </div>
     <% end %>
     <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center mb-6">
@@ -55,17 +63,3 @@
   <% end %>
   </div>
   </div>
-
-  <% content_for :head do %>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      lottie.loadAnimation({
-        container: document.getElementById('lottie-thankyou'),
-        renderer: 'svg',
-        loop: false,
-        autoplay: true,
-        path: '<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>' // Path to your Lottie JSON file
-      });
-    });
-  </script>
-<% end %>

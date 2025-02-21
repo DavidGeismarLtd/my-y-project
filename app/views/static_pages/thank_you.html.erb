@@ -5,8 +5,12 @@
 
 <div class="max-w-[840px] mx-auto py-4 px-4 h-full flex-grow flex flex-col justify-center">
   <section class="flex flex-col items-center justify-center mb-12">
-      <div class="w-[64px] h-[64px] mb-2">
-        <div id="lottie-thankyou" class="w-full h-full"></div>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
       </div>
     <h1 class="text-[32px] leading-8 text-center mb-6"><%= I18n.t('views.thank_you.title') %></h1>
     <% unless params[:free_product_id] %>
@@ -106,18 +110,4 @@
       });
     </script>
   <% end %>
-<% end %>
-
-<% content_for :head do %>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      lottie.loadAnimation({
-        container: document.getElementById('lottie-thankyou'),
-        renderer: 'svg',
-        loop: false,
-        autoplay: true,
-        path: '<%= asset_url('animations/thankyou_animation.json', host: current_tenant.app_host) %>' // Path to your Lottie JSON file
-      });
-    });
-  </script>
 <% end %>
