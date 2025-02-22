@@ -33,7 +33,7 @@
         <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
           <% if current_tenant.global_config.enable_search %>
-            <% margin_right_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 || current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'mr-2 md:mr-6' : 'mr-2 md:mr-0' %>
+            <% margin_right_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 || current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'mr-2 lg:mr-6' : 'mr-2 lg:mr-0' %>
             <div data-controller='reveal'  data-reveal-hidden-class='hidden' class='flex items-center flex-grow duration-150 ease-in-out <%= margin_right_class %>' id="search-products-desktop">
               <%= render 'shared/search_bar_mobile' %>
             </div>
