@@ -23,14 +23,6 @@
         <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex lg:min-h-[4.688rem] inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.enable_contact_page %>
       </div>
       <div class="flex items-center">
-        <% if current_user&.organization_manager? %>
-          <%= link_to(
-                I18n.t('menu.organization_space'),
-                organization_path(current_user.organization),
-                class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
-                target: '_blank'
-            )%>
-        <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
           <% if current_tenant.global_config.enable_search %>
             <% margin_right_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 || current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'mr-2 lg:mr-6' : 'mr-2 lg:mr-0' %>
