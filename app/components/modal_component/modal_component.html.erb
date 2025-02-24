@@ -33,11 +33,11 @@
           <div class="w-full">
             <div class="flex justify-between items-start rounded-t">
               <div class="w-full">
-                <h3 class="text-lg sm:text-xl font-semibold text-gray-900 lg:text-2xl mb-5">
+                <h3 class="text-lg sm:text-xl font-semibold lg:text-2xl mb-2">
                   <%= title %>
                 </h3>
                 <% if subtitle %>
-                  <p class="text-sm mb-4"> <%= subtitle %></p>
+                  <p class="text-sm mb-2"> <%= subtitle %></p>
                 <% end %>
               </div>
               <button data-action="click->modal#close" type="button" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:text-white">
@@ -46,7 +46,7 @@
             </div>
           </div>
 
-          <div class="">
+          <div class="mt-2">
             <%= content %>
           </div>
         </div>
