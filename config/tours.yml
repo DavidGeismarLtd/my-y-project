@@ -92,7 +92,7 @@ tours:
         position: right-start
       - title: 
           fr: Espace Admin
-          en: Admin Space
+          en: Admin
         description: 
           fr: "Vous pouvez accéder à votre espace admin en cliquant sur le bouton ci-dessous"
           en: "You can access your admin area by clicking on the button below"
