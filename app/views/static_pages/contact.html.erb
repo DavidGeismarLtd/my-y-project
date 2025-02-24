@@ -2,11 +2,11 @@
 <section class="px-4 py-20 pb-44 overflow-hidden relative bg-riseup-light-hero-background">
   <div class="container mx-auto px-4 sm:px-2 z-30 relative">
     <div class="mx-auto max-w-[1000px] text-center">
-        <h1 id='hero-title' class="text-2xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4" <%= data_editables editables['page_title_1']  %>>
+        <h1 id='hero-title' class="text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4" <%= data_editables editables['page_title_1']  %>>
           <%= sanitize editables['page_title_1'].value %>
         </h1>
-        <h2 class="text-[2.5rem] leading-[2.5rem] font-bold mb-4"<%= data_editables editables['page_title_2'] %>><%= sanitize editables['page_title_2'].value %></h2>
-        <div class="text-2xl font-medium" <%= data_editables editables['page_description_1'] %>>
+        <h2 class="text-xl leading-xl font-bold mb-4"<%= data_editables editables['page_title_2'] %>><%= sanitize editables['page_title_2'].value %></h2>
+        <div class="text-lg font-medium" <%= data_editables editables['page_description_1'] %>>
           <%= sanitize editables['page_description_1'].value %>
         </div>
         <% if current_tenant.support_phone_number.present? || current_tenant.support_email.present? %>

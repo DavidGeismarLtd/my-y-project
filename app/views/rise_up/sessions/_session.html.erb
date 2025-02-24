@@ -1,7 +1,7 @@
-<label class="relative p-2 lg:p-6 mb-2 last:mb-0 border rounded-lg border-riseup-inputs-border-default bg-riseup-inputs-background-blue cursor-pointer">
+<div data-controller="session" data-action="click->session#select" class="relative p-2 lg:p-6 mb-2 last:mb-0 border rounded-lg border-riseup-inputs-border-default bg-riseup-inputs-background-blue cursor-pointer transition hover:border-riseup-inputs-border-darker">
   <div class="flex">
     <div class="flex items-center text-sm">
-      <div>
+      <div data-session-target="radio">
         <%= radio_button_tag(
             "checkout[learning_item_global_id]",
             session.to_global_id.to_s,
@@ -49,4 +49,4 @@
       </div>
     </div>
   </div>
-</label>
+</div>

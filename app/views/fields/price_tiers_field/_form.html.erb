@@ -25,5 +25,8 @@
     </template>
 
   </table>
-  <%= link_to 'Add a tier', '#', data: { action: "nested-form#add"} %>
+  <%= link_to '#', class: 'button icon-left secondary w-fit mt-4', data: { action: "nested-form#add"} do %>
+    <i class="fas fa-plus"></i>
+    <%= I18n.t("common.add_tier") %>
+  <% end %>
 </div>

@@ -57,7 +57,7 @@ module StripeProductSupport
   def should_create_stripe_price?
     return false if Rails.env.test?
 
-    return false if acquisition_mode_tiered?
+    # return false if acquisition_mode_tiered?
 
     !acquisition_mode_free? &&
       (stripe_test_price_id.nil? ||

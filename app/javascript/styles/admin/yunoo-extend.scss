@@ -622,19 +622,21 @@ body,
         }
 
         a, form {
-            transition: 0.25s ease;
-
-            span,
-            i {
+            &:not(:is(.button)) {
                 transition: 0.25s ease;
-            }
-
-            &:hover {
-                color: var(--text-default);
 
                 span,
                 i {
+                    transition: 0.25s ease;
+                }
+    
+                &:hover {
                     color: var(--text-default);
+    
+                    span,
+                    i {
+                        color: var(--text-default);
+                    }
                 }
             }
         }

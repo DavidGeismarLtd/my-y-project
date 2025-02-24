@@ -1099,6 +1099,8 @@ ja:
     group_item:
       present_group_name: グループ名
       item: アイテム (製品/組織...)
+    remove_tier: ティアを削除
+    add_tier: ティアを追加
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ ja:
       group_item:
         present_group_name: グループ名
         item: アイテム (製品/組織...)
+      remove_tier: 階層を削除する
+      add_tier: 階層を追加する
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ ja:
       group_item:
         present_group_name: グループ名
         item: アイテム（製品／組織...）
+      remove_tier: 階層を削除する
+      add_tier: 階層を追加する
   activerecord:
     errors:
       models:
@@ -3470,6 +3476,8 @@ ja:
       group_item:
         present_group_name: グループ名
         item: アイテム (製品/組織...)
+      remove_tier: 階層を削除する
+      add_tier: 階層を追加する
   menu:
     authors: 講師陣
     categories: カテゴリ

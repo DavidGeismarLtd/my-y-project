@@ -1,14 +1,40 @@
-<div class="border bg-gray-200 p-3 rounded-xl nested-form-wrapper col-span-6 grid grid-cols-9 gap-x-6 gap-y-8 items-center">
-  <div class="col-span-9 md:col-span-6">
+<div class="border border-riseup-inputs-border-default p-4 rounded-xl nested-form-wrapper col-span-6 flex flex-col xl:flex-row gap-x-4 gap-y-4 items-start xl:items-center">
+  <div>
     <h2 class="font-bold"><%= product.yunoo_title %></h2>
     <%= form.hidden_field :product_id, value: product.id, class: "product-select mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
   </div>
-  
 
-  <div class="col-span-9 md:col-span-1">
+  <div class="xl:ml-auto"
+    data-controller="select-quantity"
+    data-select-quantity-currency-value="<%= current_currency.code %>">
     <% if current_user.is_a?(OrganizationOwner) %>
-      <%= form.label :quantity, class: "block text-sm font-medium leading-6 text-gray-900" %>
-      <%= form.number_field :quantity, min: 1, default: 1, class: "mt-2 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+      <div class="field-unit mt-2">
+        <div class="field-unit__label">
+          <%= form.label :quantity %>
+        </div>
+        <div class="mt-1 field-unit__field">
+          <div class="custom-number-input">
+              <%= form.number_field :quantity,
+                min: 1,
+                default: 1,
+                class: "no-spinner",
+                data: { 
+                  select_quantity_target: "number",
+                  action: "input->select-quantity#handleDirectInput"
+                }
+              %>
+              <div class="buttons">
+                <button data-action="click->select-quantity#increment" class="increment">
+                  <span class="m-auto text-sm font-bold">+</span>
+                </button>
+                <button data-action="click->select-quantity#decrement" class="decrement">
+                  <span class="m-auto text-sm font-bold">−</span>
+                </button>
+              </div>
+          </div>
+          <div class="hidden" data-select-quantity-target="total"></div>
+        </div>
+      </div>
     <% else %>
       <%= form.hidden_field :quantity, value: 1, class: "hidden" %>
     <% end %>

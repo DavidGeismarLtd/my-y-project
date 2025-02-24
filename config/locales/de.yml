@@ -1099,6 +1099,8 @@ de:
     group_item:
       present_group_name: Gruppenname
       item: Item (Product/Organization...)
+    remove_tier: Stufe entfernen
+    add_tier: Stufe hinzufügen
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ de:
       group_item:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
+      remove_tier: Stufe entfernen
+      add_tier: Stufe hinzufügen
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ de:
       group_item:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
+      remove_tier: Stufe entfernen
+      add_tier: Add a tier
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ de:
       group_item:
         present_group_name: Gruppenname
         item: Item (Product/Organization...)
+      remove_tier: Stufe entfernen
+      add_tier: Add a tier
   menu:
     authors: Unsere Moderatoren
     categories: Kategorien

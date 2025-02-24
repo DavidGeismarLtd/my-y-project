@@ -1,10 +1,10 @@
 <% if course.display_in_catalog %>
   <%= link_to(
       main_app.moodle_course_path(course),
-      class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
+      class: 'h-full flex flex-col hover:border-riseup-inputs-border-darker border border-riseup-inputs-border-default rounded-lg w-full bg-white overflow-hidden z-30 relative small-card transition'
     ) do %>
       <div class="relative">
-        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
+        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 grid h-[216px]">
           <picture>
             <img data-src="<%= course.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>"  class="h-full w-full object-cover object-center lazy fade-in-img">
           </picture>
@@ -28,18 +28,18 @@
           <% end %>
         </div>
       </div>
-      <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
+      <div class='px-4 pt-4 flex flex-col h-full'>
         <!--TITLE-->
-        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
-          <%= raw course.displayname&.truncate(69) %>
+        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold line-clamp-2">
+          <%= raw course.displayname %>
         </h2>
 
         <!-- description -->
-        <div class="text-base sm:text-sm xl:text-base">
-          <%= course.summary&.truncate(100) %>
+        <div class="text-sm mt-2 line-clamp-4">
+          <%= course.summary %>
         </div>
       </div>
-      <div class="mt-auto flex justify-between items-center px-6 py-4">
+      <div class="mt-auto flex justify-between items-center px-4 py-4">
         <%# synchro only trainers %>
         <%# affichage du premier trainer %>
         <%= render 'components/author', author: course.authors.first if course.authors.first %>

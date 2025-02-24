@@ -1099,6 +1099,8 @@ ko:
     group_item:
       present_group_name: 그룹 이름
       item: 항목(제품/조직...)
+    remove_tier: 티어 삭제
+    add_tier: 티어 추가
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ ko:
       group_item:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
+      remove_tier: Remove tier
+      add_tier: Add a tier
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ ko:
       group_item:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
+      remove_tier: Remove tier
+      add_tier: Add a tier
   activerecord:
     errors:
       models:
@@ -3470,6 +3476,8 @@ ko:
       group_item:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
+      remove_tier: Remove tier
+      add_tier: Add a tier
   menu:
     authors: 우리 진행자
     categories: 카테고리
