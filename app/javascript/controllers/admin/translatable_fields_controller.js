@@ -5,7 +5,28 @@ export default class extends Controller {
 
   connect() {
     this.makeButtonActive()
-    this.handleTranslatableLocale()
+    this.translatableSelector = document.getElementById('translatable_locale')
+    if (!this.translatableSelector) {
+      return
+    }
+    this.selectizeInstance = this.translatableSelector.selectize
+    this.handleLangChange()
+    this.initializeTranslatableLocale()
+  }
+
+  initializeTranslatableLocale(){
+    const firstOptionValue = this.selectizeInstance.options[Object.keys(this.selectizeInstance.options)[0]].value
+    this.selectizeInstance.setValue(firstOptionValue)
+  }
+
+  handleLangChange() {
+    this.selectizeInstance.on('change', (value) => {
+      console.log(value)
+      if (value == "") {
+        return
+      }
+      this.showFields(value)
+    })
   }
 
   showFields(lang) {
@@ -20,33 +41,6 @@ export default class extends Controller {
     });
   }
 
-  /**
-   * Handles the translatable locale selection from select input.
-   * 
-   * This method initializes the translatable locale select input, sets its value to the first option on page load,
-   * and adds an event listener to handle changes in the select input value. When the value changes,
-   * it calls the `showFields` method with the selected value.
-   * 
-   * Translatable locale view path is `app/views/admin/application/_locales_tabs.html.erb`.
-   * 
-   * @returns {void}
-   */
-  handleTranslatableLocale(){
-    this.translatableSelector = document.getElementById('translatable_locale')
-    if (!this.translatableSelector) {
-      return
-    }
-    const selectizeInstance = this.translatableSelector.selectize
-    const firstOptionValue = selectizeInstance.options[Object.keys(selectizeInstance.options)[0]].value
-    selectizeInstance.setValue(firstOptionValue)
-    selectizeInstance.on('change', (value) => {
-      console.log(value)
-      if (value == "") {
-        return
-      }
-      this.showFields(value)
-    })
-  }
 
   makeButtonActive() {
     this.buttonTargets.forEach(buttonTarget => {
