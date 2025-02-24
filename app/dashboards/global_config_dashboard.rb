@@ -152,13 +152,13 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       email_recipient
       backoffice_language
       activate_authors_module
+      show_filters_on_homepage
+      enable_search
+      enable_contact_page
       active_languages_filter
       active_skills_filter
       active_checkout_types_filter
       active_fundings_filter
-      show_filters_on_homepage
-      enable_search
-      enable_contact_page
       google_map_api_key
       timezone
       maintenance_mode
@@ -236,13 +236,13 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       email_recipient
       backoffice_language
       activate_authors_module
+      show_filters_on_homepage
+      enable_search
+      enable_contact_page
       active_languages_filter
       active_skills_filter
       active_checkout_types_filter
       active_fundings_filter
-      show_filters_on_homepage
-      enable_search
-      enable_contact_page
       google_map_api_key
       timezone
       maintenance_mode
