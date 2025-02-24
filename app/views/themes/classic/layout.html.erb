@@ -12,7 +12,8 @@
   <%= javascript_pack_tag 'application' %>
 
   <%= preload_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>
-  <%= stylesheet_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>  
+  <%= stylesheet_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag 'themes/custom', media: 'all', 'data-turbo-track': 'reload' %>
 
   <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="preload" as="style">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
@@ -42,7 +43,8 @@
 
   <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
 
-  <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
+  <script src="https://kit.fontawesome.com/d7c95a53d0.js" crossorigin=“anonymous”></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
 <body class="bg-white" data-controller='lazyload'>
   <%= render 'shared/google_tag_manager_no_script' %>
