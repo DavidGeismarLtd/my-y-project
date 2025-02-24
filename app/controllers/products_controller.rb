@@ -37,7 +37,8 @@ class ProductsController < ApplicationController
     @editables = EditableFieldsCollection.new(editables_config)
   end
 
-  def search; end
+  def search
+  end
 
   def show
     update_sessions_availabilities if product.available_sessions.present?
