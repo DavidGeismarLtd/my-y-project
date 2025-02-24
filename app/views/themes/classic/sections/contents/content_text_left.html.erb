@@ -1,13 +1,16 @@
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-24" : "py-4" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-4xl lg:text-6xl" : "text-3xl lg:text-6xl"  %>
-<% body_klasses = maglev_section.settings.with_large_padding.true? ? "text-xl" : "text-lg"  %>
+<%= maglev_section.wrapper_tag.div do %>
+  <section class="px-4 py-10 overflow-hidden relative border-b border-riseup-inputs-border-default bg-riseup-light-background">
+    <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+      <div class="max-w-[94.5rem] m-auto text-center">
+        <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-[2.5rem] leading-[2.5rem] font-bold mb-4", style: "color: #{section.settings.title_color};" %>
+      </div>
+    </div>
+  </section>
 
-
-<%= maglev_section.wrapper_tag.section  class: "bg-white px-6 lg:px-8 #{wrapper_klasses} relative", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;" do %>
-  <div class="absolute inset-0  z-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
-  <div class="relative z-10 xl:max-w-7xl xl:mx-auto">
-      <%= maglev_section.setting_tag :title, html_tag: "h1", class:"font-bold leading-none #{title_klasses}", style: "color: #{section.settings.title_color};"  %>
-      <%= maglev_section.setting_tag :body, html_tag: 'p', class: "mt-6 leading-none  #{body_klasses}", style: "color: #{section.settings.body_color}; overflow-wrap: break-word;"  %>
+  <div class="px-4 md:px-10 my-10 w-full" style="background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;">
+    <section class="max-w-[1160px] m-auto relative z-10">
+      <%= maglev_section.setting_tag :body, html_tag: 'div', class: "body", style: "color: #{section.settings.body_color}; overflow-wrap: break-word;" %>
+    </section>
   </div>
 <% end %>
 
