@@ -74,7 +74,11 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
-  config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+  config.hosts << "example-sub-7.lvh.me"
+  config.hosts << "example-sub-6.lvh.me"
+  config.hosts << "example-sub-5.lvh.me"
+  config.hosts << "example-sub-4.lvh.me"
+  config.hosts << "example-sub-3.lvh.me"
   config.hosts << "example-sub-2.lvh.me"
   config.hosts << "example-sub.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
@@ -495,6 +499,10 @@ Rails.application.configure do
   config.hosts << "api.lvh.me:3000"
   config.hosts << "example-sub.lvh.me:3000"
   config.hosts << "example-sub-2.lvh.me:3000"
+  config.hosts << "example-sub-3.lvh.me:3000"
+  config.hosts << "example-sub-6.lvh.me:3000"
+   config.hosts << "example-sub-7.lvh.me:3000"
+  
 
 
   # In the development environment your application's code is reloaded on

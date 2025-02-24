@@ -174,7 +174,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
     t.string "text_color_on_gradient", default: "#FFFFFF"
     t.string "tag_background_color", default: "#FFD029"
     t.string "tag_text_color", default: "#32325D"
-    t.string "btn_tertiary_background_color", default: "#E4F3EF"
+    t.string "btn_tertiary_background_color", default: "#FFFFFF"
     t.string "btn_tertiary_text_color", default: "#2E3463"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
@@ -577,7 +577,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
     t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
