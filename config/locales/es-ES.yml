@@ -1099,6 +1099,8 @@ es:
     group_item:
       present_group_name: Nombre del grupo
       item: Elemento (Producto/Organización...)
+    remove_tier: Eliminar nivel
+    add_tier: Añadir un nivel
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ es:
       group_item:
         present_group_name: Nombre del grupo
         item: Elemento (producto/organización, etc.)
+      remove_tier: Eliminar nivel
+      add_tier: Añadir un nivel
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ es:
       group_item:
         present_group_name: Nombre del grupo
         item: Elemento (Producto/Organización...)
+      remove_tier: Eliminar nivel
+      add_tier: Add a tier
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ es:
       group_item:
         present_group_name: Nombre del grupo
         item: Elemento (Producto/Organización...)
+      remove_tier: Eliminar nivel
+      add_tier: Add a tier
   menu:
     authors: Nuestros moderadores
     categories: Categorías

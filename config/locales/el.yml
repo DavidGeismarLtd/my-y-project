@@ -1099,6 +1099,8 @@ el:
     group_item:
       present_group_name: Όνομα ομάδας
       item: Αντικείμενο (Προϊόν/Οργανισμός...)
+    remove_tier: Κατάργηση επιπέδου
+    add_tier: Προσθήκη επιπέδου
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ el:
       group_item:
         present_group_name: Όνομα ομάδας
         item: Στοιχείο (Προϊόν/Οργανισμός...)
+      remove_tier: Κατάργηση επιπέδου
+      add_tier: Προσθήκη επιπέδου
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ el:
       group_item:
         present_group_name: Όνομα ομάδας
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
+      remove_tier: Κατάργηση επιπέδου
+      add_tier: Προσθήκη επιπέδου
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ el:
       group_item:
         present_group_name: Όνομα ομάδας
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
+      remove_tier: Κατάργηση επιπέδου
+      add_tier: Προσθήκη επιπέδου
   menu:
     authors: Οι διευκολυντές μας
     categories: Κατηγορίες

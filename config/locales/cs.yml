@@ -1099,6 +1099,8 @@ cs:
     group_item:
       present_group_name: Název skupiny
       item: Item (Product/Organization...)
+    remove_tier: Odebrat úroveň
+    add_tier: Přidat úroveň
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ cs:
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
+      remove_tier: Odebrat úroveň
+      add_tier: Přidat úroveň
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ cs:
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
+      remove_tier: Odebrat úroveň
+      add_tier: Přidat úroveň
   activerecord:
     errors:
       models:
@@ -3638,6 +3644,8 @@ cs:
       group_item:
         present_group_name: Název skupiny
         item: Položka (produkt/organizace...)
+      remove_tier: Odebrat úroveň
+      add_tier: Přidat úroveň
   menu:
     authors: Naši asistenti
     categories: Kategorie

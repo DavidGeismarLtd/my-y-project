@@ -1099,6 +1099,8 @@ zh-CN:
     group_item:
       present_group_name: 群组名称
       item: 项目 (产品/组织...)
+    remove_tier: 移除级别
+    add_tier: 添加级别
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ zh-CN:
       group_item:
         present_group_name: 群组名称
         item: 项目（产品/组织）
+      remove_tier: 移除层级
+      add_tier: 添加层级
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ zh-CN:
       group_item:
         present_group_name: 群组名称
         item: 项目 (产品/组织...)
+      remove_tier: 移除层级
+      add_tier: 添加层级
   activerecord:
     errors:
       models:
@@ -3470,6 +3476,8 @@ zh-CN:
       group_item:
         present_group_name: 群组名称
         item: 项目（产品/组织...）
+      remove_tier: 移除层级
+      add_tier: 添加层级
   menu:
     authors: 我们的协调人
     categories: 类别

@@ -1099,6 +1099,8 @@ nl:
     group_item:
       present_group_name: Groepsnaam
       item: Item (Product/Organisatie...)
+    remove_tier: Verwijder niveau
+    add_tier: Niveau toevoegen
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ nl:
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
+      remove_tier: Verwijder niveau
+      add_tier: Niveau toevoegen
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ nl:
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
+      remove_tier: Verwijder niveau
+      add_tier: Een niveau toevoegen
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ nl:
       group_item:
         present_group_name: Groepsnaam
         item: Item (Product/Organisatie...)
+      remove_tier: Verwijder niveau
+      add_tier: Een niveau toevoegen
   menu:
     authors: Onze begeleiders
     categories: Categorieën

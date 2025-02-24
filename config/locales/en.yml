@@ -1105,6 +1105,8 @@ en:
     group_item:
       present_group_name: Group name
       item:  Item (Product/Organization...)
+    remove_tier: Remove tier
+    add_tier: Add a tier
   helpers:
     label:
        <<: *commons

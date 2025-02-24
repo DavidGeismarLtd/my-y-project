@@ -1099,6 +1099,8 @@ pt:
     group_item:
       present_group_name: Nome do grupo
       item: Item (Produto/Organização...)
+    remove_tier: Remove tier
+    add_tier: Add a tier
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ pt:
       group_item:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)
+      remove_tier: Remover camada
+      add_tier: Adicionar uma camada
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ pt:
       group_item:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)
+      remove_tier: Remover camada
+      add_tier: Adicionar uma camada
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ pt:
       group_item:
         present_group_name: Nome do grupo
         item: Item (Produto/Organização...)
+      remove_tier: Remover camada
+      add_tier: Adicionar uma camada
   menu:
     authors: Nossos facilitadores
     categories: Categorias

@@ -1099,6 +1099,8 @@ it:
     group_item:
       present_group_name: Nome del gruppo
       item: Elemento (Prodotto/Organizzazione...)
+    remove_tier: Remove tier
+    add_tier: Add a tier
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ it:
       group_item:
         present_group_name: Nome del gruppo
         item: Item (Product/Organization...)
+      remove_tier: Remove tier
+      add_tier: Add a tier
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ it:
       group_item:
         present_group_name: Nome del gruppo
         item: Nome del programma o della sessione (Prodotto/Organizzazione...)
+      remove_tier: Remove tier
+      add_tier: Add a tier
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ it:
       group_item:
         present_group_name: Nome del gruppo
         item: <b>(</b>Nome del programma o della sessione<b>)</b>
+      remove_tier: Remove tier
+      add_tier: Add a tier
   menu:
     authors: Nuestros facilitadores
     categories: Categorie

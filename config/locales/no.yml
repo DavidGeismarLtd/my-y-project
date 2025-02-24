@@ -1099,6 +1099,8 @@
     group_item:
       present_group_name: Gruppenavn
       item: Element (Produkt/organisasjon...)
+    remove_tier: Fjern nivå
+    add_tier: Legg til et nivå
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@
       group_item:
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
+      remove_tier: Fjern nivå
+      add_tier: Legg til et nivå
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@
       group_item:
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
+      remove_tier: Fjern nivå
+      add_tier: Legg til et nivå
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@
       group_item:
         present_group_name: Gruppenavn
         item: Element (Produkt/organisasjon...)
+      remove_tier: Fjern nivå
+      add_tier: Legg til et nivå
   menu:
     authors: Våre tilretteleggere
     categories: Kategorier

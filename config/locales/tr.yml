@@ -1099,6 +1099,8 @@ tr:
     group_item:
       present_group_name: Grup adı
       item: Öğe (Ürün/Kuruluş...)
+    remove_tier: Remove tier
+    add_tier: Add a tier
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ tr:
       group_item:
         present_group_name: Grup adı
         item: Öğe (Ürün/Organizasyon...)
+      remove_tier: Katmanı kaldır
+      add_tier: Katman ekle
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ tr:
       group_item:
         present_group_name: Grup adı
         item: Ürün (Ürün/Kuruluş...)
+      remove_tier: Katmanı kaldır
+      add_tier: Katman ekle
   activerecord:
     errors:
       models:
@@ -3526,6 +3532,8 @@ tr:
       group_item:
         present_group_name: Grup adı
         item: Öğe (Ürün/Organizasyon...)
+      remove_tier: Katmanı kaldır
+      add_tier: Katman ekle
   menu:
     authors: Eğitmenlerimiz
     categories: Kategoriler

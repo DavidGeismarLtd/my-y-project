@@ -1099,6 +1099,8 @@ vi:
     group_item:
       present_group_name: Tên nhóm
       item: Mục (Sản phẩm/Tổ chức...)
+    remove_tier: Gỡ bỏ tầng
+    add_tier: Thêm tầng
   helpers:
     label:
       account_owner:
@@ -1834,6 +1836,8 @@ vi:
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
+      remove_tier: Gỡ bỏ cấp độ
+      add_tier: Thêm cấp độ
   activemodel:
     errors:
       models:
@@ -2575,6 +2579,8 @@ vi:
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
+      remove_tier: Gỡ bỏ cấp độ
+      add_tier: Thêm cấp độ
   activerecord:
     errors:
       models:
@@ -3470,6 +3476,8 @@ vi:
       group_item:
         present_group_name: Tên nhóm
         item: Mục (Sản phẩm/Tổ chức...)
+      remove_tier: Gỡ bỏ cấp độ
+      add_tier: Thêm cấp độ
   menu:
     authors: Người hướng dẫn của chúng tôi
     categories: Chuyên mục
