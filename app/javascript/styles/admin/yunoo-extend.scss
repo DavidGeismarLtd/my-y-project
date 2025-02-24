@@ -742,6 +742,9 @@ body,
 
         &[type="text"], &[type="email"], &[type="password"], &[type="number"], &:is(textarea), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
             background-color: var(--background-color-inputs);
+            &.white-input {
+                background-color: #fff;
+            }
             border: 1px solid var(--border-color);
             padding: 11px 16px;
             font-size: 14px;
