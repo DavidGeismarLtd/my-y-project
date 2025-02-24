@@ -25,19 +25,19 @@
   <div class="space-y-12 container" data-controller="billing-informations">
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
       <div>
-        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.company_or_individual.title' %></h2>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.company_or_individual.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"></p>
       </div>
 
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <div class="col-span-3 flex">
           <div class="flex items-center mr-2">
-            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: @quote.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: { billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
-            <%= form.label :billable_kind, I18n.t('activemodel.attributes.quote.billable_kinds.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6", checked: @quote.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: { billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.quote.billable_kinds.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6" %>
           </div>
           <div class="flex items-center">
-            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: @quote.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: { billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
-            <%= form.label :billable_kind, I18n.t('activemodel.attributes.quote.billable_kinds.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6", checked: @quote.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: { billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.quote.billable_kinds.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6" %>
           </div>
         </div>
       </div>
@@ -45,7 +45,7 @@
 
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="individualInfo" >
       <div>
-        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.personal_informations.title' %></h2>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.personal_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.personal_informations.description' %></p>
       </div>
 
@@ -98,7 +98,7 @@
 
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
       <div>
-        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.company_informations.title' %></h2>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.company_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.company_informations.description' %></p>
       </div>
 
@@ -174,7 +174,7 @@
   <div class="space-y-12 container">
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3 mt-12">
       <div>
-        <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.address.title' %></h2>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.address.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.address.description' %></p>
       </div>
 
@@ -244,7 +244,7 @@
       <% if current_user.is_customer_or_owns_organization_with_buy_mode? %>
         <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
           <div>
-            <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.choose_items.title' %></h2>
+            <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.choose_items.title' %></h2>
             <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.choose_items.description' %></p>
           </div>
           <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
@@ -258,7 +258,7 @@
       <% end %>
       <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
         <div>
-          <h2 class="text-base font-semibold leading-7 text-gray-900"><%= t 'views.quotes.new.finalize_quote.title' %></h2>
+          <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.finalize_quote.title' %></h2>
           <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.finalize_quote.description' %></p>
         </div>
         <div class="flex items-center justify-end gap-x-6">
