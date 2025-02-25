@@ -1,27 +1,13 @@
-<% if current_user&.admin? %>
-  <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
-    <div>
+<%= content_tag(link && !current_user&.admin? ? :a : :div, link && !current_user&.admin? ? {href: link, class: "[&:not(:first-of-type)]:mt-2"} : {class: "[&:not(:first-of-type)]:mt-2"}) do %>
+  <div class="flex items-start cursor-pointer p-6 border border-riseup-inputs-border-default bg-white rounded-lg transition hover:border-riseup-inputs-border-darker">
+    <div class="mr-6">
       <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
       <div class='text-sm text-gray-500 mt-2' <%= data_editables editable if editable %>>
         <%= sanitize description %>
       </div>
     </div>
-    <div class='text-xl md:text-2xl mt-4'>
-      <i class="fas fa-arrow-right"></i>
+    <div class="btn btn-primary btn-icon ml-auto">
+      <i class="fa-solid fa-arrow-right"></i>
     </div>
   </div>
-<% else %>
-  <%= link_to(link, class: 'hover:bg-gray-100') do %>
-    <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
-      <div>
-        <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
-        <div class='text-sm text-gray-500 mt-2'>
-          <%= sanitize description %>
-        </div>
-      </div>
-      <div class='text-xl md:text-2xl mt-4'>
-        <i class="fas fa-arrow-right"></i>
-      </div>
-    </div>
-  <% end %>
 <% end %>

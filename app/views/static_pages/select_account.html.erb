@@ -1,7 +1,7 @@
 <% title 'Sélectionner un compte' %>
-<div class="h-full">
-  <div class="flex flex-col mx-auto w-full lg:max-w-2xl py-12 md:py-24 px-2 md:px-0">
-    <h1 class='text-2xl md:text-3xl text-center mb-2 md:mb-8'>
+<div class="flex flex-grow items-center bg-riseup-light-hero-background">
+  <div class="flex flex-col m-auto max-w-[716px] py-12 md:py-24 px-4 md:px-0 justify-center">
+    <h1 class='text-[32px] leading-[32px] text-center mb-6 md:mb-12'>
       <% if params[:checkout_type] && params[:checkout_mode]%>
         <%= raw I18n.t("views.select_account.select_account_type.title.#{params[:checkout_mode]}") %>
       <% elsif params[:checkout_type] %>
