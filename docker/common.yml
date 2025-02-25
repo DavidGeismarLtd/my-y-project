@@ -18,6 +18,8 @@ services:
             POSTGRES_PASSWORD: password
         ports:
             - "5432:5432"
+        volumes:
+            - postgres:/var/lib/postgresql/data
         networks:
             riseup-monetisation:
                 aliases:
@@ -33,3 +35,5 @@ services:
 networks:
     riseup-monetisation:
         name: riseup-monetisation
+volumes:
+    postgres: ~

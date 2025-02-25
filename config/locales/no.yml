@@ -3539,6 +3539,7 @@
     categories: Kategorier
     admin:
       organizations: Organisasjoner
+    dashboard: Dashbord
     organization_space: Dashbord
     site_currencies: Nettsted valuta
     site_languages: Nettsted språk

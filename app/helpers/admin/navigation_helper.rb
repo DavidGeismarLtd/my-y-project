@@ -125,10 +125,14 @@ module Admin
       if resource_name == 'catalogs' && current_tenant.catalog_mode_single?
         return display_resource_name(resource).singularize
       end
+
+      if resource_name == 'stats'
+        return I18n.t('menu.dashboard')
+      end
+
       if resource_name == 'global_configs'
         return I18n.t('activerecord.models.global_config.one')
       end
-
 
       return t('admin.page_builder') if resource_name == 'app_styles' && @current_account.maglev_site
 

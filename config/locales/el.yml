@@ -3539,6 +3539,7 @@ el:
     categories: Κατηγορίες
     admin:
       organizations: Οργανισμοί
+    dashboard: πίνακας επισκόπησης
     organization_space: πίνακας επισκόπησης
     site_currencies: Νόμισμα ιστοσελίδας
     site_languages: Γλώσσα ιστοσελίδας

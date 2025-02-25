@@ -20,7 +20,7 @@ DOCKER_EXEC_NODE_18 = docker run --rm -v .:${WORKDIR} -w ${WORKDIR} ${NODE_IMAGE
 up: ## Start the Docker containers
 	@$(DOCKER_COMP) -f docker/common.yml -p riseup-monetisation down || true
 	@$(DOCKER_COMP) -f docker/common.yml -p riseup-monetisation up -d --build
-	@make install && make assets-install && make reset-db
+	@test -d vendor/bundle || (make install && make assets-install && make reset-db)
 	@echo "✅ Everything is set up successfully! You can now run the following commands in separate terminal tabs:"
 	@echo "➡️  make dev-server   # Starts the rails development server"
 	@echo "➡️  make sidekiq      # Starts Sidekiq for background jobs"

@@ -3483,6 +3483,7 @@ vi:
     categories: Chuyên mục
     admin:
       organizations: Tổ chức
+    dashboard: Bảng điều khiển
     organization_space: Bảng điều khiển
     site_currencies: Tiền tệ của trang web
     site_languages: Ngôn ngữ của trang web

@@ -44,7 +44,7 @@ en:
         title: "Account Email"
         subtitle: "Provide your email address."
       subdomain_configuration:
-        title: "Subdomain Configuration"
+        title: "Subdomain configuration"
         subtitle: "This is the subdomain on which your site will be deployed. For example: myshop.yunoo.io. You will be able to deploy your site on your own domain name later."
         site_url: "Your catalog will be available at :"
       language_selection:
@@ -535,12 +535,12 @@ en:
       organization_owner: Propriétaire du compte
     organization:
       organization_title: Organization
-      general_informations: General informations
+      general_informations: General information
       Configuration: Configuration
-      lms_configuration: LMS Configuration
+      lms_configuration: LMS configuration
       consumption: Consumption
       financials: Financials
-      stripe_configuration: Stripe Configuration
+      stripe_configuration: Stripe configuration
       billing_details: Billing details
       catalog_and_collaborators: Catalog and Collaborators
       three_sixty_learning_groups: Associated Groups
@@ -978,14 +978,14 @@ en:
       access_control_list: Permissions
     product:
       general_informations: General informations
-      seo_configuration: SEO Configuration
+      seo_configuration: SEO configuration
       marketing: Marketing
-      learning_configuration: Learning Configuration
+      learning_configuration: Learning configuration
       funding_configuration: Fundings available
-      registration_configuration: Registration Configuration
-      pricing_configuration: Pricing Configuration
-      publication_configuration: Publication Configuration
-      stripe_integration: Stripe Integration
+      registration_configuration: Registration configuration
+      pricing_configuration: Pricing configuration
+      publication_configuration: Publication configuration
+      stripe_integration: Stripe integration
       invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment
@@ -1172,8 +1172,8 @@ en:
         one: Category
         other: Categories
       global_config:
-        one: Global Configuration
-        other: Global Configurations
+        one: Global configuration
+        other: Global configurations
       custom_field_value:
         one: Custom field value
         other: Custom field value
@@ -1289,8 +1289,8 @@ en:
         one: Customer
         other: Customers
       app_style:
-        one: Design settings
-        other: Design settings
+        one: Design
+        other: Design
       argument:
         one: Selling point
         other: Selling points
@@ -1349,6 +1349,7 @@ en:
     categories: Categories
     admin:
       organizations: Organizations
+    dashboard: Dashboard
     organization_space: Dashboard
     site_currencies: Website Currency
     site_languages: Website language

@@ -3539,6 +3539,7 @@ nl:
     categories: Categorieën
     admin:
       organizations: Organisaties
+    dashboard: Dashboard
     organization_space: Dashboard
     site_currencies: Websitevaluta
     site_languages: Websitetaal

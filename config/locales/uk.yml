@@ -3651,6 +3651,7 @@ uk:
     categories: Категорії
     admin:
       organizations: Організації
+    dashboard: Панель керування
     organization_space: Панель керування
     site_currencies: Валюта вебсайту
     site_languages: Мова вебсайту

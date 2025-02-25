@@ -3539,6 +3539,7 @@ pt:
     categories: Categorias
     admin:
       organizations: Organizações
+    dashboard: Painel
     organization_space: Painel
     site_currencies: Moeda do website
     site_languages: Idioma do website
