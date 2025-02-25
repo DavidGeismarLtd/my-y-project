@@ -74,6 +74,7 @@ Rails.application.configure do
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
   # INSERT_NEW_HOST
+  config.hosts << "blinkist-paystack-4.lvh.me"
   config.hosts << "example-sub-7.lvh.me"
   config.hosts << "example-sub-6.lvh.me"
   config.hosts << "example-sub-5.lvh.me"
