@@ -3595,6 +3595,7 @@ sr-Latn:
     categories: Kategorije
     admin:
       organizations: Organizacije
+    dashboard: Kontrolna tabla
     organization_space: Kontrolna tabla
     site_currencies: Valuta sajta
     site_languages: Jezik sajta

@@ -3651,6 +3651,7 @@ ru:
     categories: Категории
     admin:
       organizations: Организации
+    dashboard: Панель
     organization_space: Панель
     site_currencies: Валюта сайта
     site_languages: Язык сайта

@@ -3483,6 +3483,7 @@ ko:
     categories: 카테고리
     admin:
       organizations: 조직
+    dashboard: 대시보드
     organization_space: 대시보드
     site_currencies: 웹사이트 통화
     site_languages: 웹사이트 언어

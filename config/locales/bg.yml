@@ -3539,6 +3539,7 @@ bg:
     categories: Категории
     admin:
       organizations: Организации
+    dashboard: Табло
     organization_space: Табло
     site_currencies: Валута на уебсайта
     site_languages: Език на уебсайта

@@ -3483,6 +3483,7 @@ ja:
     categories: カテゴリ
     admin:
       organizations: 組織
+    dashboard: ダッシュボード
     organization_space: ダッシュボード
     site_currencies: Webサイトの通貨
     site_languages: Webサイトの言語

@@ -3651,6 +3651,7 @@ pl:
     categories: Kategorie
     admin:
       organizations: Vos Organisations
+    dashboard: Tablica
     organization_space: Tablica
     site_currencies: Waluta strony
     site_languages: Język strony

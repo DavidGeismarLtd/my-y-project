@@ -974,14 +974,14 @@ cs:
       access_control_list: Oprávnění
     product:
       general_informations: General informations
-      seo_configuration: SEO Configuration
+      seo_configuration: SEO configuration
       marketing: Marketing
-      learning_configuration: Learning Configuration
+      learning_configuration: Learning configuration
       funding_configuration: Fundings available
-      registration_configuration: Registration Configuration
-      pricing_configuration: Pricing Configuration
-      publication_configuration: Publication Configuration
-      stripe_integration: Stripe Integration
+      registration_configuration: Registration configuration
+      pricing_configuration: Pricing configuration
+      publication_configuration: Publication configuration
+      stripe_integration: Stripe integration
       invoice_request: Allow invoice request
       show_price_details: Show price details
       allow_online_payment: Allow online payment
@@ -1268,12 +1268,12 @@ cs:
         organization_owner: Propriétaire du compte
       organization:
         organization_title: Organizace
-        general_informations: General informations
+        general_informations: General information
         Configuration: Konfigurace
-        lms_configuration: LMS Configuration
+        lms_configuration: LMS configuration
         consumption: Spotřeba
         financials: Financials
-        stripe_configuration: Stripe Configuration
+        stripe_configuration: Stripe configuration
         billing_details: Billing details
         catalog_and_collaborators: Catalog and Collaborators
         three_sixty_learning_groups: Associated Groups
@@ -3651,6 +3651,7 @@ cs:
     categories: Kategorie
     admin:
       organizations: Organizace
+    dashboard: Nástěnka
     organization_space: Nástěnka
     site_currencies: Měna webu
     site_languages: Jazyk webu

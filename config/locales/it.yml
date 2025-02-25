@@ -3539,6 +3539,7 @@ it:
     categories: Categorie
     admin:
       organizations: Vos Organisations
+    dashboard: Pannello di controllo
     organization_space: Pannello di controllo
     site_currencies: Valuta del sito web
     site_languages: Lingua del sito web

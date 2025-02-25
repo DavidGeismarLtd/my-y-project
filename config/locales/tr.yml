@@ -3539,6 +3539,7 @@ tr:
     categories: Kategoriler
     admin:
       organizations: Organizasyonlar
+    dashboard: Panel
     organization_space: Panel
     site_currencies: Web Sitesi Para Birimi
     site_languages: Web Sitesi Dili

@@ -3539,6 +3539,7 @@ es:
     categories: Categorías
     admin:
       organizations: Organizaciones
+    dashboard: Panel
     organization_space: Panel
     site_currencies: Divisa del sitio web
     site_languages: Idioma del sitio web

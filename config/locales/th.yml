@@ -3483,6 +3483,7 @@ th:
     categories: หมวดหมู่
     admin:
       organizations: องค์กร
+    dashboard: แดชบอร์ด
     organization_space: แดชบอร์ด
     site_currencies: สกุลเงินของเว็บไซต์
     site_languages: ภาษาของเว็บไซต์

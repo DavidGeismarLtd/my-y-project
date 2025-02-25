@@ -3539,6 +3539,7 @@ de:
     categories: Kategorien
     admin:
       organizations: Vos Organisations
+    dashboard: Dashboard
     organization_space: Dashboard
     site_currencies: Währung
     site_languages: Website-Sprache

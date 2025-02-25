@@ -3763,6 +3763,7 @@ ar:
     categories: الفئات
     admin:
       organizations: المنظمات
+    dashboard: لوحة المعلومات
     organization_space: لوحة المعلومات
     site_currencies: عملة الموقع الإلكتروني
     site_languages: لغة الموقع الإلكتروني

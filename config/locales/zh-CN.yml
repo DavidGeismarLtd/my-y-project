@@ -3483,6 +3483,7 @@ zh-CN:
     categories: 类别
     admin:
       organizations: 组织
+    dashboard: 信息中心
     organization_space: 信息中心
     site_currencies: 网站货币
     site_languages: 网站语言

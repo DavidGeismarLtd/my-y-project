@@ -1349,6 +1349,7 @@ en:
     categories: Categories
     admin:
       organizations: Organizations
+    dashboard: Dashboard
     organization_space: Dashboard
     site_currencies: Website Currency
     site_languages: Website language

@@ -1045,7 +1045,7 @@ fr:
       marketplace: Place de marché
       users_and_role: Utilisateurs et Rôle
       sales_and_billing: Ventes et Facturation
-      settings: Espace Admin
+      settings: Réglages
       content: Contenu
       ranking_percentage: Taux de satisfaction (%)
       learning_item: Objet LMS lié
@@ -1782,7 +1782,7 @@ fr:
         marketplace: Place de marché
         users_and_role: Utilisateurs et Rôle
         sales_and_billing: Ventes et Facturation
-        settings: Espace Admin
+        settings: Réglages
         content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
@@ -2525,7 +2525,7 @@ fr:
         marketplace: Place de marché
         users_and_role: Utilisateurs et Rôle
         sales_and_billing: Ventes et Facturation
-        settings: Espace Admin
+        settings: Réglages
         content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
@@ -3478,7 +3478,7 @@ fr:
         marketplace: Place de marché
         users_and_role: Utilisateurs et Rôle
         sales_and_billing: Ventes et Facturation
-        settings: Espace Admin
+        settings: Réglages
         content: Contenu
         ranking_percentage: Taux de satisfaction (%)
         learning_item: Objet LMS lié
@@ -3539,6 +3539,7 @@ fr:
     categories: Catégories
     admin:
       organizations: Organisations
+    dashboard: Espace Entreprise
     organization_space: Espace Entreprise
     site_currencies: Devise du site
     site_languages: Langue du site
@@ -3558,7 +3559,7 @@ fr:
     contact_us: Nous contacter
     all_programs: Toutes les Formations
     skills: Catégories
-    admin_space: Espace Admin
+    admin_space: Administration
     trainings: formations
     profile: Mon profil
     logout: Se déconnecter
