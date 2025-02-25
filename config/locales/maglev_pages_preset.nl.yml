@@ -24,11 +24,11 @@ nl:
         title: "Selecteer een account"
         sections:
           select_account:
-            individual_account_title: "Account aanmaken"
-            individual_account_body: "Het individuele account stelt u in staat om de catalogus te raadplegen en trainingen te kopen om uzelf te trainen."
-            team_account_title: "Zakelijk account aanmaken"
-            team_account_body: "<strong>Waarom een zakelijk account aanmaken?</strong>Een zakelijk account stelt u als Teamleider in staat om meerdere trainingen aan te schaffen en elk daarvan toe te wijzen aan de betrokken medewerkers. <br> <strong>Hoe registreert u uw team?</strong> Alle aangeschafte trainingen worden op uw account vermeld. Zodra u de informatie van uw teamleden heeft ingevoerd (achternaam, voornaam, emailadres), ontvangen zij een email zodat zij de trainingen kunnen volgen die u aan hen heeft toegewezen"
-            existing_account_title: "Heeft u al een account? Sign in"
+            individual_account_title: "Account aanmaken voor individueel gebruik"
+            individual_account_body: "Met een individueel account kunt u de catalogus raadplegen en trainingscursussen kopen om uzelf te trainen."
+            team_account_title: "Account voor zakelijk gebruik aanmaken"
+            team_account_body: "<strong>Waarom een zakelijk account aanmaken?</strong>Een zakelijk account stelt u als Teamleider in staat om meerdere trainingscursussen aan te schaffen en deze aan de betrokken werknemers toe te wijzen. <br> <strong>Hoe registreert u uw team?</strong> Alle aangeschafte trainingscursussen worden in uw account vermeld. Zodra u de gegevens van uw teamleden (achternaam, voornaam, e-mailadres) hebt ingevoerd, ontvangen zij een e-mail zodat zij de aan hen toegewezen trainingscursussen kunnen volgen"
+            existing_account_title: "Heeft u al een account? Inloggen"
             existing_account_body: ""
           account_01:
             title: "Selecteer het type account dat u wilt aanmaken"

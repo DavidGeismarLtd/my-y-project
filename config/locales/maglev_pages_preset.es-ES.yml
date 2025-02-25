@@ -25,10 +25,10 @@ es:
         sections:
           select_account:
             individual_account_title: "Crear una cuenta individual"
-            individual_account_body: "La cuenta individual te permite consultar el catálogo y comprar cursos de formación para tu propio desarrollo."
-            team_account_title: "Crear una cuenta de empresa"
-            team_account_body: "<strong>¿Por qué crear una cuenta de empresa?</strong>Una cuenta de empresa te permite, como jefe de equipo, comprar varios cursos de formación y asignarlos a los empleados correspondientes. <br> <strong>¿Cómo registrar a tu equipo?</strong> Todos los cursos de formación adquiridos aparecen en tu cuenta. Una vez que hayas introducido los datos de los miembros de tu equipo (apellidos, nombre, dirección de correo electrónico), recibirán un correo electrónico para que puedan seguir los cursos de formación que les hayas asignado"
-            existing_account_title: "¿Ya tiene una cuenta? Iniciar sesión"
+            individual_account_body: "La cuenta individual te permite consultar el catálogo y comprar cursos formativos para tu propia capacitación."
+            team_account_title: "Crear una cuenta empresarial"
+            team_account_body: "<strong>¿Por qué crear una cuenta empresarial?</strong> Una cuenta empresarial te permite, como jefe de equipo, adquirir varias formaciones y asignar cada una de ellas a los empleados correspondientes. <br> <strong>¿Cómo registrar a tu equipo?</strong> Todas las formaciones adquiridas aparecen en tu cuenta. Una vez que hayas introducido los datos de los miembros de tu equipo (nombre, apellidos, dirección de correo electrónico), recibirán un correo electrónico para que puedan seguir las formaciones que les hayas asignado"
+            existing_account_title: "¿Ya tiene una cuenta? Sign in"
             existing_account_body: ""
           account_01:
             title: "Selecciona el tipo de cuenta que deseas crear"
