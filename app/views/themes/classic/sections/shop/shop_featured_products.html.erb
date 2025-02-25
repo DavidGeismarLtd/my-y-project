@@ -1,5 +1,6 @@
-<%= maglev_section.wrapper_tag.div class: 'lg:col-span-12 overflow-hidden relative' do %>
-  <% if section.settings.with_text.true? %>
+<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-12 min-h-screen' do %>
+  <div class="lg:col-span-12 relative bg-riseup-light-hero-background">
+    <% if section.settings.with_text.true? %>
     <section class="px-4 py-5 md:px-10 md:py-20 overflow-hidden relative">
       <div class="container max-w-[94.5rem] m-auto sm:px-2 z-30 relative">
         <div class="mx-auto w-full md:mx-0 lg:w-3/4">
@@ -13,19 +14,20 @@
           </div>
         </div>
       </div>
+      <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20"></div>
+      <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0" 
+        style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);"></div>
     </section>
-  <% end %>
-  <div class="px-4 md:px-10">
-    <div class="max-w-[94.5rem] m-auto">
-      <div class="lg:flex gap-6 py-6 items-start">
-          <div id="products" class="gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-controller="lazyload">
-            <% products = section.blocks.map { |maglev_block| maglev_block.settings.product.item }.compact %>
-            <%= render ProductComponent.with_collection(products) %>
-          </div>
+    <% end %>
+    <div class="px-4 md:px-10">
+      <div class="max-w-[94.5rem] m-auto">
+        <div class="lg:flex gap-6 py-6 items-start">
+            <div id="products" class="gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-controller="lazyload">
+              <% products = section.blocks.map { |maglev_block| maglev_block.settings.product.item }.compact %>
+              <%= render ProductComponent.with_collection(products) %>
+            </div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20"></div>
-  <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0" 
-        style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);"></div>
 <% end %>
