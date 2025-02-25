@@ -19,7 +19,7 @@ By default, it renders:
     <meta name="robots" content="noodp, noydir, index, follow">
     <meta name="viewport" content="initial-scale=1">
     <title>
-      <%= yield(:title) || 'Dashboard' %> - <%= Rails.application.class.module_parent_name.titlecase %>
+      <%= yield(:title) || 'Dashboard' %>
     </title>
 
     <%= csp_meta_tag %>
@@ -31,6 +31,8 @@ By default, it renders:
     <%= javascript_pack_tag 'administrate' %>
     <%# this is a stylesheet %>
     <%= stylesheet_pack_tag 'administrate' %>
+
+    <%= render 'shared/favicon' %>
     <%# renders every stylesheet from engines %>
     <%# base application stylesheet, trix stylesheet... %>
     <%= render "stylesheet" %>

@@ -37,6 +37,14 @@ module Admin
     #   end
     # end
 
+    def after_resource_created_path(requested_resource)
+      [namespace, requested_resource]
+    end
+
+    def after_resource_updated_path(requested_resource)
+      [namespace, requested_resource]
+    end
+
     # def valid_action?(name, resource = resource_class)
     #   %w[new].exclude?(name.to_s) && super
     # end

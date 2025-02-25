@@ -128,6 +128,15 @@ module Admin
       end
     end
 
+    def after_resource_created_path(requested_resource)
+      [namespace, requested_resource.class]
+    end
+    
+    def after_resource_updated_path(requested_resource)
+      [namespace, requested_resource.class]
+    end
+    
+
     protected
 
     def set_translation_locale

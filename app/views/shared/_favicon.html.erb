@@ -1,4 +1,4 @@
-<% if maglev_site_enabled? && current_tenant.global_config.favicon&.attached? %>
+<% if current_tenant.maglev_site.present? && current_tenant.global_config.favicon&.attached? %>
   <link rel="shortcut icon" href="<%= cloudinary_url(current_tenant.global_config.favicon.key, secure: true) %>" />
 <% elsif current_tenant.app_style.app_favicon&.attached? %>
   <link rel="shortcut icon" href="<%= cloudinary_url(current_tenant.app_style.app_favicon.key, secure: true) %>" />
