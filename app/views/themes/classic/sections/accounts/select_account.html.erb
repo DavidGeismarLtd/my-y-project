@@ -1,6 +1,6 @@
 <%= maglev_section.wrapper_tag.div class: 'h-full flex flex-grow items-center bg-riseup-light-hero-background' do %>
   <div class="flex flex-col m-auto max-w-[716px] py-12 md:py-24 px-4 md:px-0 justify-center">
-    <h1 class='text-[32px] leading-[32px] text-center mb-6 md:mb-12'>
+    <h1 class='text-[32px] leading-[42px] text-center mb-6 md:mb-12'>
       <% if params[:checkout_type] && params[:checkout_mode]%>
         <%= raw I18n.t("views.select_account.select_account_type.title.#{params[:checkout_mode]}") %>
       <% elsif params[:checkout_type] %>

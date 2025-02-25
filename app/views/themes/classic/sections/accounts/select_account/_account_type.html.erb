@@ -1,10 +1,10 @@
 <%= content_tag(link && !current_user&.admin? ? :a : :div, link && !current_user&.admin? ? {href: link, class: "[&:not(:first-of-type)]:mt-2"} : {class: "[&:not(:first-of-type)]:mt-2"}) do %>
   <div class="flex items-start cursor-pointer p-6 border border-riseup-inputs-border-default bg-white rounded-lg transition hover:border-riseup-inputs-border-darker">
     <div class="mr-6">
-      <h2 class='mt-4 text-xl md:text-2xl'>
+      <h2 class='text-xl md:text-2xl'>
         <%= maglev_section.setting_tag :"#{type}_account_title" %>
       </h2>
-      <%= maglev_section.setting_tag :"#{type}_account_body", html_tag: :div, class: 'text-sm text-gray-500 mt-2' %>
+      <%= maglev_section.setting_tag :"#{type}_account_body", html_tag: :div, class: 'text-sm mt-2 empty:mt-0' %>
     </div>
     <div class="btn btn-primary btn-icon ml-auto">
       <i class="fa-solid fa-arrow-right"></i>
