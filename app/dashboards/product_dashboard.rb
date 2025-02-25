@@ -480,6 +480,7 @@ class ProductDashboard < Administrate::BaseDashboard
   end
 
   def display_resource(product)
-    product.yunoo_title&.truncate(69)
+
+    product.slug
   end
 end
