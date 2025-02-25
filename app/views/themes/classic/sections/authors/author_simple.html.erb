@@ -1,5 +1,5 @@
 <%= maglev_section.wrapper_tag.div do %>
-  <section class="px-4 py-20 pb-40 overflow-hidden relative bg-riseup-light-hero-background">
+  <section class="px-4 py-20 pb-40 overflow-hidden relative bg-riseup-light-hero-background" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
     <div class="container mx-auto px-4 sm:px-2 z-30 relative">
       <div class="mx-auto text-center">
         <%= maglev_section.setting_tag :title, html_tag: 'h1', class: "text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4", style: "color: #{section.settings.title_color};" %>
