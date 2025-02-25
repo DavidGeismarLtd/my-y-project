@@ -10,7 +10,7 @@ module Lms
             lms_name: lms_course.name,
             account_id: account.id
           }
-          existing_course = find_by(lms_id: lms_course.id.to_s)
+          existing_course = find_by(lms_id: lms_course.id.to_s, account_id: account.id)
           if existing_course
             #   destroy_diff_sections(existing_course, account)
             destroy_diff_modules(existing_course, account)
