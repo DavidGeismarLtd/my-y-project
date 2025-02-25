@@ -23,6 +23,13 @@ th:
       select_account:
         title: "เลือกบัญชี"
         sections:
+          select_account:
+            individual_account_title: "Create an individual account"
+            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            team_account_title: "Create a business account"
+            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
           account_01:
             title: "โปรดเลือกประเภทบัญชีที่คุณต้องการสร้าง"
             individual_account_title: "สร้างบัญชี"

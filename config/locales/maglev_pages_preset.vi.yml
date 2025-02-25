@@ -23,6 +23,13 @@ vi:
       select_account:
         title: "Chọn tài khoản"
         sections:
+          select_account:
+            individual_account_title: "Tạo một tài khoản cá nhân"
+            individual_account_body: "Tài khoản cá nhân cho phép bạn tham khảo danh mục và mua các khóa đào tạo để tự rèn luyện."
+            team_account_title: "Tạo một tài khoản doanh nghiệp"
+            team_account_body: "<strong>Tại sao tạo một tài khoản doanh nghiệp?</strong>Một tài khoản doanh nghiệp cho phép bạn, với tư cách là Trưởng nhóm, mua nhiều khóa đào tạo và phân công từng khóa cho các nhân viên có liên quan <br><strong>Cách đăng ký đội ngũ của bạn?</strong> Tất cả các khóa đào tạo đã mua được liệt kê trên tài khoản của bạn. Sau khi bạn đã nhập thông tin của các thành viên trong nhóm (họ, tên, địa chỉ email), họ sẽ nhận được một email để có thể theo dõi các khóa đào tạo mà bạn đã phân công cho họ"
+            existing_account_title: "Bạn đã có tài khoản? Đăng nhập"
+            existing_account_body: ""
           account_01:
             title: "Vui lòng chọn loại tài khoản bạn muốn tạo"
             individual_account_title: "Tạo tài khoản cá nhân"

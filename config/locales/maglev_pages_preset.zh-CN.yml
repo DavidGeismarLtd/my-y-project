@@ -23,6 +23,13 @@ zh-CN:
       select_account:
         title: "选择帐户"
         sections:
+          select_account:
+            individual_account_title: "创建个人帐户"
+            individual_account_body: "个人帐户允许您查看目录并购买培训课程以自我培训。"
+            team_account_title: "创建商务帐户"
+            team_account_body: "<strong>为什么创建商务帐户？</strong>商务帐户允许您作为团队负责人购买多个培训课程并将其分配给相关员工。<br> <strong>如何注册您的团队？</strong>所有购买的培训课程都会列在您的帐户中。输入团队成员的信息（姓氏、名字、email address）后，他们将收到email以跟随您分配给他们的培训课程"
+            existing_account_title: "已经有帐户了？登录"
+            existing_account_body: ""
           account_01:
             title: "请选择您要创建的帐户类型"
             individual_account_title: "创建个人帐户"

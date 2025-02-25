@@ -23,6 +23,13 @@ pt:
       select_account:
         title: "Selecionar uma conta"
         sections:
+          select_account:
+            individual_account_title: "Criar uma conta individual"
+            individual_account_body: "A conta individual permite que você consulte o Catálogo e compre cursos de treinamento para treinar você mesmo."
+            team_account_title: "Create a business account"
+            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+            existing_account_title: "Já tem uma conta? Entrar"
+            existing_account_body: ""
           account_01:
             title: "Selecione o tipo de conta que pretende criar"
             individual_account_title: "Criar uma conta individual"
