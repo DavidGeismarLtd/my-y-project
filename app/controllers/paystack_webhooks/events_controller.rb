@@ -42,8 +42,9 @@ module PaystackWebhooks
       return render status: 200, json: { info: 'event_already_processed' } if paystack_event_exists?
 
       # return render status: 200, json: { info: 'event_not_for_us' } unless account_id
-
-      handle_event!
+      ActsAsTenant.without_tenant do
+        handle_event!
+      end
 
       render status: 200, json: {}
       # rescue JSON::ParserError
