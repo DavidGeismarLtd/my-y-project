@@ -90,7 +90,7 @@ class DemoAccountCreationService < AccountCreationService
       test_paystack_private_key:,
       test_paystack_public_key:,
       live_paystack_private_key:,
-      live_paystack_private_key:,
+      live_paystack_public_key:,
       google_map_api_key:,
       iban:,
       bic:,
