@@ -192,6 +192,7 @@ class Account < ApplicationRecord
   has_many :arguments, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
+  has_many :paystack_events, dependent: :destroy
   has_many :payment_transactions, dependent: :destroy
   has_many :organizations, dependent: :destroy
   has_many :products_testimonials, dependent: :destroy
