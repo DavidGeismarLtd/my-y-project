@@ -82,6 +82,10 @@ class AccountCreationService < ApplicationService
     default_canvas_instructure_account_id: nil,
     test_stripe_account_api_key: nil,
     live_stripe_account_api_key: nil,
+    test_paystack_private_key: nil,
+    test_paystack_public_key: nil,
+    live_paystack_private_key: nil,
+    live_paystack_public_key: nil,
     google_map_api_key: nil,
     iban: nil,
     bic: nil,
@@ -122,6 +126,10 @@ class AccountCreationService < ApplicationService
     self.default_canvas_instructure_account_id = default_canvas_instructure_account_id
     self.test_stripe_account_api_key = test_stripe_account_api_key
     self.live_stripe_account_api_key = live_stripe_account_api_key
+    self.test_paystack_private_key = test_paystack_private_key
+    self.test_paystack_public_key = test_paystack_public_key
+    self.live_paystack_private_key = live_paystack_private_key
+    self.live_paystack_public_key = live_paystack_public_key
     self.google_map_api_key = google_map_api_key
     self.iban = iban
     self.bic = bic
