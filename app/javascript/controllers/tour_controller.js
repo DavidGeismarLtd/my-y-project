@@ -83,7 +83,7 @@ export default class extends Controller {
           classes += 'btn btn-primary';
         } else if (key === 'back') {
           action = tour[key];
-          classes += 'btn btn-primary';
+          classes += 'btn btn-secondary';
         } else {
           action = tour[key];
           classes += button.classes || 'btn btn-default';
