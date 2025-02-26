@@ -23,6 +23,13 @@ pt:
       select_account:
         title: "Selecionar uma conta"
         sections:
+          select_account:
+            individual_account_title: "Criar uma conta individual"
+            individual_account_body: "A conta individual permite que você consulte o Catálogo e compre cursos de treinamento para você mesmo."
+            team_account_title: "Criar uma conta empresarial"
+            team_account_body: "<strong>Por que criar uma conta empresarial?</strong>Uma conta empresarial permite que você, como Líder de Equipe, adquira diversos cursos de treinamento e atribua cada um deles aos funcionários Concerned. <br> <strong>Como registrar sua equipe?</strong> Todos os cursos de treinamento adquiridos são listados em sua conta. Assim que você inserir as informações de seus membros da equipe (sobrenome, nome, email address), eles receberão um email para que possam acompanhar os cursos de treinamento que você atribuiu a eles"
+            existing_account_title: "Já tem uma conta? Sign in"
+            existing_account_body: ""
           account_01:
             title: "Selecione o tipo de conta que pretende criar"
             individual_account_title: "Criar uma conta individual"

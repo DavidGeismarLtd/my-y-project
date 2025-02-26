@@ -23,6 +23,13 @@ uk:
       select_account:
         title: "Виберіть обліковий запис"
         sections:
+          select_account:
+            individual_account_title: "Створити індивідуальний обліковий запис"
+            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            team_account_title: "Створити бізнес-акаунт"
+            team_account_body: "<strong>Навіщо створювати бізнес-акаунт?</strong> Бізнес-акаунт дозволяє вам як керівнику групи купувати кілька навчальних курсів та призначати кожен із них відповідним співробітникам. <br> <strong>Як зареєструвати свою команду?</strong> Усі придбані навчальні курси перелічені у вашому обліковому записі. Щойно ви введете інформацію про членів вашої команди (прізвище, ім'я, електронна адреса), вони отримають електронного листа, щоб вони могли слідкувати за навчальними курсами, які ви їм призначили"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
           account_01:
             title: "Виберіть тип облікового запису, який ви хочете створити"
             individual_account_title: "Створити обліковий запис"

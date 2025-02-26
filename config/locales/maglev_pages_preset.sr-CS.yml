@@ -23,6 +23,13 @@ sr-Latn:
       select_account:
         title: "Odaberite nalog"
         sections:
+          select_account:
+            individual_account_title: "Krеirajte lični nalog"
+            individual_account_body: "Individualni nalog vam omogućava da pregledate katalog i kupite obuke kako biste se sami obučili."
+            team_account_title: "Krеirajte poslovni nalog"
+            team_account_body: "<strong>Zašto kreirati poslovni nalog?</strong> Poslovni nalog vam kao vođi tima omogućava da kupite nekoliko kurseva obuke i dodelite ih zaposlenima kojima su namenjeni. <br> <strong>Kako registrovati vaš tim?</strong> Svi kupljeni kursevi obuke su navedeni na vašem nalogu. Kada unesete informacije o članovima vašeg tima (prezime, ime, email adresa), oni će dobiti email kako bi mogli pratiti kurseve obuke koje ste im dodelili"
+            existing_account_title: "Već imate nalog? Prijavite se"
+            existing_account_body: ""
           account_01:
             title: "Molimo odaberite tip naloga koji želite da kreirate"
             individual_account_title: "Kreirajte individualni nalog"

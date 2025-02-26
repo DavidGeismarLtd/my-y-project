@@ -23,6 +23,13 @@ de:
       select_account:
         title: "Konto auswählen"
         sections:
+          select_account:
+            individual_account_title: "Erstellen Sie ein individuelles Konto"
+            individual_account_body: "Mit dem individuellen Konto können Sie den Katalog einsehen und Schulungen kaufen, um sich weiterzubilden."
+            team_account_title: "Erstellen Sie ein Geschäftskonto"
+            team_account_body: "<strong>Warum ein Geschäftskonto erstellen?</strong> Mit einem Geschäftskonto können Sie als Teamleiter mehrere Schulungen erwerben und diese jeweils den betreffenden Mitarbeitern zuweisen. <br> <strong>Wie registriere ich mein Team?< /strong> Alle gekauften Schulungen werden in Ihrem Konto aufgelistet. Sobald Sie die Informationen Ihrer Teammitglieder (Nachname, Vorname, E-Mail-Adresse) eingegeben haben, erhalten diese eine E-Mail, damit sie die von Ihnen zugewiesenen Schulungen verfolgen können Sie"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
           account_01:
             title: "Bitte wählen Sie den Kontotyp aus, den Sie erstellen möchten"
             individual_account_title: "Erstellen Sie ein individuelles Konto"

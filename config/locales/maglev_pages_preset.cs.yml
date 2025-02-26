@@ -23,6 +23,13 @@ cs:
       select_account:
         title: "Vyberte účet"
         sections:
+          select_account:
+            individual_account_title: "Vytvořit účet"
+            individual_account_body: "Individuální účet vám umožňuje prohlížet si katalog a nakupovat kurzy pro vaše vlastní vzdělávání."
+            team_account_title: "Vytvořit firemní účet"
+            team_account_body: "<strong>Proč si vytvářet firemní účet?</strong> Firemní účet vám jako vedoucímu týmu umožňuje nakupovat několik kurzů a přiřadit každý z nich příslušným zaměstnancům. <br> <strong>Jak zaregistrovat svůj tým?</strong> Všechny zakoupené kurzy jsou uvedeny ve vašem účtu. Jakmile zadáte informace o členech svého týmu (příjmení, jméno, emailová adresa), obdrží email, aby se mohli přihlásit ke kurzům, které jste jim přiřadili"
+            existing_account_title: "Máte už založený účet? Přihlásit se"
+            existing_account_body: ""
           account_01:
             title: "Vyberte typ účtu, který chcete vytvořit"
             individual_account_title: "Vytvořit účet"

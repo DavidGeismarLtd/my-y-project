@@ -23,6 +23,13 @@ ko:
       select_account:
         title: "계정 선택"
         sections:
+          select_account:
+            individual_account_title: "개인 계정 생성"
+            individual_account_body: "개인 계정을 사용하면 카탈로그를 참조하고 교육 과정을 구매하여 스스로 교육할 수 있습니다."
+            team_account_title: "비즈니스 계정 생성"
+            team_account_body: "<strong>비즈니스 계정을 생성해야 하는 이유는 무엇인가요?</strong>비즈니스 계정을 사용하면 팀 리더로서 여러 교육 과정을 구매하고 해당 과정을 담당 직원에게 할당할 수 있습니다. <br> <strong>팀을 등록하려면 어떻게 해야 하나요?</strong> 구매한 모든 교육 과정은 계정에 나열됩니다. 팀원의 정보(성, 이름, 이메일 주소)를 입력하면 해당 팀원에게 이메일이 전송되어 할당된 교육 과정을 따를 수 있습니다."
+            existing_account_title: "이미 계정이 있으세요? 로그인"
+            existing_account_body: ""
           account_01:
             title: "생성할 계정 유형을 선택하세요."
             individual_account_title: "개인 계정 생성"

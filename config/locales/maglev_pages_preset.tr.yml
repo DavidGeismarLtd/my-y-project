@@ -23,6 +23,13 @@ tr:
       select_account:
         title: "Bir hesap seçin"
         sections:
+          select_account:
+            individual_account_title: "Bireysel hesap oluştur"
+            individual_account_body: "Bireysel hesap, kataloğa başvurmanıza ve kendinizi eğitmek için eğitim kursları satın almanıza olanak tanır."
+            team_account_title: "Kurumsal hesap oluştur"
+            team_account_body: "<strong>Neden kurumsal hesap oluşturmalısınız?</strong>Bir kurumsal hesap, Ekip Lideri olarak birkaç eğitim kursu satın almanızı ve bunların her birini ilgili çalışanlara atamanızı sağlar. <br> <strong>Ekibiniz nasıl kaydedilir?</strong> Satın alınan tüm eğitim kursları hesabınızda listelenir. Ekip üyelerinizin bilgilerini (soyadı, adı, e-posta adresi) girdikten sonra, kendilerine atadığınız eğitim kurslarını takip edebilmeleri için bir e-posta alacaklardır"
+            existing_account_title: "Zaten bir hesabınız mı var? Oturum Aç"
+            existing_account_body: ""
           account_01:
             title: "Lütfen oluşturmak istediğiniz hesap türünü seçin"
             individual_account_title: "Hesap oluştur"

@@ -180,6 +180,23 @@ unless Rails.env.production?
     #   openai: false
     # },
     {
+      subdomain: 'riseup-fr-en-eur-gbp-with-stripe-enterprise',
+      name: 'riseup-fr-en-eur-gbp-with-stripe-enterprise',
+      human_name: 'riseup-fr-en-eur-gbp-with-stripe-enterprise',
+      account_owner_email: 'davidgeismar@yunoo.io',
+      rise_up_session_mode: 'session_group',
+      default_language_code: 'fr',
+      extra_language_codes: ['en'],
+      default_currency_code: 'EUR',
+      extra_currency_codes: ['GBP'],
+      lms_type: 'rise_up',
+      with_maglev: false,
+      payment_processor: 'stripe',
+      with_payment_processor_sync: true,
+      enterprise_features: true,
+      openai: false
+    },
+    {
       subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
@@ -190,7 +207,7 @@ unless Rails.env.production?
       default_currency_code: 'EUR',
       extra_currency_codes: ['GBP'],
       lms_type: 'rise_up',
-      with_maglev: false,
+      with_maglev: true,
       payment_processor: 'stripe',
       with_payment_processor_sync: true,
       enterprise_features: true,

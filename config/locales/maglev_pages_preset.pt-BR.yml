@@ -23,6 +23,13 @@ pt:
       select_account:
         title: "Selecionar uma conta"
         sections:
+          select_account:
+            individual_account_title: "Criar uma conta individual"
+            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            team_account_title: "Criar uma conta comercial"
+            team_account_body: "<strong>Por que criar uma conta comercial?</strong>Uma conta comercial permite que você, como líder de equipe, adquira diversos cursos de treinamento e atribua cada um deles aos funcionários em questão. <br> <strong>Como registrar sua equipe?</strong> Todos os cursos de treinamento adquiridos são listados em sua conta. Assim que você inserir as informações de seus membros da equipe (sobrenome, nome, endereço de e-mail), eles receberão um e-mail para que possam acompanhar os cursos de treinamento que você atribuiu a eles"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
           account_01:
             title: "Selecione o tipo de conta que pretende criar"
             individual_account_title: "Criar uma conta individual"

@@ -1703,15 +1703,14 @@ en:
       select_account_type:
         title:
           default: Please select the type of account you wish to create
-          registration_request: To complete your registration request, please <strong>Please select the type of account you wish to create</strong>
-          tiered_with_subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
-          subscription: To complete your subscription, please <strong>Please select the type of account you wish to create</strong>
-          default: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
-          tiered: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
-          free: To complete your registration, please <strong>Please select the type of account you wish to create</strong>
-          payment: To complete your purchase, please <strong>Please select the type of account you wish to create</strong>
-          invoice: To complete your invoice request, please <strong>Please select the type of account you wish to create</strong>
-          quote:  To complete your quote request, please <strong>Please select the type of account you wish to create</strong>
+          registration_request: To complete your registration request, please select the type of account you wish to create
+          tiered_with_subscription: To complete your subscription, please select the type of account you wish to create
+          subscription: To complete your subscription, please select the type of account you wish to create
+          tiered: To complete your purchase, please select the type of account you wish to create
+          free: To complete your registration, please select the type of account you wish to create
+          payment: To complete your purchase, please select the type of account you wish to create
+          invoice: To complete your invoice request, please select the type of account you wish to create
+          quote: To complete your quote request, please select the type of account you wish to create
       individual_account:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.

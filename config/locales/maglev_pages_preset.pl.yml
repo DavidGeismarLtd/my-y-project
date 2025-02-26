@@ -23,6 +23,13 @@ pl:
       select_account:
         title: "Wybierz konto"
         sections:
+          select_account:
+            individual_account_title: "Utwórz konto indywidualne"
+            individual_account_body: "Konto indywidualne umożliwia zapoznanie się z katalogiem i zakup szkoleń do samodzielnego szkolenia."
+            team_account_title: "Zadbaj o szkolenie Twoich zespołów"
+            team_account_body: "<strong>Po co zakładać konto firmowe?</strong>Konto firmowe pozwala managerowi zespołu na zakup kilku szkoleń i przypisanie każdego z nich do danych pracowników. </br> <strong>Jak zarejestrować zespół?</strong>Wszystkie zakupione przez Ciebie szkolenia znajdują się na Twoim koncie. Po wprowadzeniu danych członków Twojego zespołu (imię, nazwisko, adres e-mail), zostanie do nich wysłana wiadomość e-mail z dostępem do szkoleń, które zostały im przydzielone."
+            existing_account_title: "Posiadasz już konto? Zalogować się"
+            existing_account_body: ""
           account_01:
             title: "Proszę wybrać typ konta, które chcesz utworzyć"
             individual_account_title: "Utwórz konto indywidualne"

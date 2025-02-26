@@ -23,6 +23,13 @@ it:
       select_account:
         title: "Seleziona un account"
         sections:
+          select_account:
+            individual_account_title: "Crea un account individuale"
+            individual_account_body: "L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi."
+            team_account_title: "Forma il tuo team"
+            team_account_body: "<strong>Perché creare un account aziendale? </strong> In qualità di team manager, un account aziendale consente di acquistare diversi corsi e di assegnare ogni corso ai vari collaboratori interessati. </br> <strong>Come iscrivere il tuo team?</strong>Tutte i corsi acquistati sono elencati nel tuo conto. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, e-mail), questi riceveranno una e-mail per poter seguire i corsi che gli hai assegnato."
+            existing_account_title: "Hai già un account? Accedi"
+            existing_account_body: ""
           account_01:
             title: "Seleziona il tipo di account che desideri creare"
             individual_account_title: "Crea un account individuale"

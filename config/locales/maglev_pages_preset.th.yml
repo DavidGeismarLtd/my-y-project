@@ -23,6 +23,13 @@ th:
       select_account:
         title: "เลือกบัญชี"
         sections:
+          select_account:
+            individual_account_title: "สร้างบัญชี"
+            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            team_account_title: "สร้างบัญชีธุรกิจ"
+            team_account_body: "<strong>ทำไมต้องสร้างบัญชีธุรกิจ</strong>บัญชีธุรกิจให้คุณในฐานะหัวหน้าทีมสามารถซื้อหลักสูตรฝึกอบรมหลายหลักสูตรและมอบหมายหลักสูตรแต่ละหลักสูตรให้กับพนักงานที่เกี่ยวข้อง <br> <strong>วิธีลงทะเบียนทีมของคุณ</strong> หลักสูตรฝึกอบรมทั้งหมดที่ซื้อจะแสดงอยู่ในบัญชีของคุณ เมื่อคุณป้อนข้อมูลสมาชิกในทีมของคุณแล้ว (นามสกุล ชื่อ อีเมลแอดเดรส) พวกเขาจะได้รับอีเมลเพื่อให้พวกเขาสามารถติดตามหลักสูตรฝึกอบรมที่คุณมอบหมายให้กับพวกเขาได้"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
           account_01:
             title: "โปรดเลือกประเภทบัญชีที่คุณต้องการสร้าง"
             individual_account_title: "สร้างบัญชี"

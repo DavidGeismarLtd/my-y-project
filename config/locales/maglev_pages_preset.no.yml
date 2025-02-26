@@ -23,6 +23,13 @@
       select_account:
         title: "Velg en konto"
         sections:
+          select_account:
+            individual_account_title: "Opprett en enkelt konto"
+            individual_account_body: "Den enkelte kontoen lar deg se i katalogen og kjøpe opplæringskurs for å trene selv."
+            team_account_title: "Opprett en bedriftskonto"
+            team_account_body: "<strong>Hvorfor opprette en firmakon?</strong>En forretningskonto tillater deg som gruppeleder å kjøpe flere opplæringskurs og tildele hver av dem til de ansatte det gjelder. <br> <strong>Hvordan du registrerer ditt team?</strong> Alle opplæringskurs som kjøpes er listet opp på din konto. Når du har skrevet inn dine teammedlemmers informasjon (etternavn, fornavn, E-postadresse), de vil motta en e-post slik at de kan følge opplæringskursene du har tildelt dem"
+            existing_account_title: "Har du allerede en konto? Logg inn"
+            existing_account_body: ""
           account_01:
             title: "Vennligst velg type konto du vil opprette"
             individual_account_title: "Opprett en enkelt konto"
