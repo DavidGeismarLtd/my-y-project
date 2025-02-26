@@ -30,6 +30,7 @@ class AccessHistory < ApplicationRecord
   include Tenantable
   belongs_to :registration
   belongs_to :stripe_event, optional: true
+  # belongs_to paystack_event?
   belongs_to :forced_revocation_link, optional: true
   # validate status values
   validates :status, presence: true, inclusion: { in: %w[granted revoked] }

@@ -19,7 +19,8 @@ module LearningManagementSystems
             skill_ids:,
             language_id:,
             category_ids:,
-            duration_in_minutes:
+            duration_in_minutes:,
+            goals:
           }
         end
 
@@ -41,6 +42,10 @@ module LearningManagementSystems
 
         def language_id
           Language.find_by(code: lms_training['language']&.split('-')&.first)&.id
+        end
+
+        def goals
+          Nokogiri::HTML(lms_training['objective']).text
         end
 
         def description

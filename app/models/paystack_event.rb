@@ -34,7 +34,8 @@ class PaystackEvent < ApplicationRecord
   has_one :payment_transaction
   belongs_to :subscription, optional: true
   belongs_to :invoice, optional: true
-  has_many :access_histories, dependent: :destroy
+  # check if necessary 
+  # has_many :access_histories, dependent: :destroy
   has_many :registrations, through: :access_histories
   # validations
   validates :paystack_event_id, uniqueness: true

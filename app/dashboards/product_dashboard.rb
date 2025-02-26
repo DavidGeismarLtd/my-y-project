@@ -303,11 +303,11 @@ class ProductDashboard < Administrate::BaseDashboard
     marketing: %i[
       arguments
       testimonials
-      prerequisites
       goals
       skills
       languages
       frequently_asked_questions
+      prerequisites
       recommended_products
       ranking_percentage
       display_image
