@@ -3,7 +3,7 @@
 module Paystack
   class UnexpectedEventTypeError < StandardError; end
 end
-
+# paystack event are not handled on the app subdomain but on the custom subdomain of the account
 module PaystackWebhooks
   # controller receiving paystack events from webhoo
   # Order in which events are received:
@@ -42,9 +42,7 @@ module PaystackWebhooks
       return render status: 200, json: { info: 'event_already_processed' } if paystack_event_exists?
 
       # return render status: 200, json: { info: 'event_not_for_us' } unless account_id
-      ActsAsTenant.without_tenant do
-        handle_event!
-      end
+      handle_event!
 
       render status: 200, json: {}
       # rescue JSON::ParserError
