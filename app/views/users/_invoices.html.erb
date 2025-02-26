@@ -1,6 +1,6 @@
 <% if invoices.present? %>
   <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-    <ul role="list" class="border border-gray-200 rounded-md divide-y divide-gray-200">
+    <ul role="list" class="border border-riseup-inputs-border-default rounded-md divide-y divide-riseup-inputs-border-default">
       <% invoices.each do |invoice| %>
         <% if invoice.pdf_record.attached? %>
           <%= link_to invoice.pdf_record.url do %>
@@ -14,7 +14,7 @@
                   <%= I18n.t('views.users.show.download_invoice', invoice_number: invoice.number, invoice_date: invoice.created_at.strftime('%d/%m/%Y')) %>
                 </span>
               </div>
-              <div class="ml-4 flex-shrink-0 font-medium bg-primary-as-text hover:text-indigo-500">
+              <div class="ml-4 flex-shrink-0 font-medium bg-primary-as-text hover:bg-primary-as-text-darken">
                 <%= I18n.t('views.users.show.download') %>
               </div>
             </li>

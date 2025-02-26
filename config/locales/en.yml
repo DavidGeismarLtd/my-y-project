@@ -2277,7 +2277,7 @@ en:
         pay_invoice: "Pay invoice online"
         see_invoice: "See invoice"
         are_you_sure: "Are you sure?"
-        handle_subscriptions: '-> Manage your subscriptions and related invoices'
+        handle_subscriptions: 'Manage your subscriptions'
         subscriptions: Your subscriptions
         edit: Edit
         no_registrations: You haven't purchased any courses.

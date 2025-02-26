@@ -139,6 +139,18 @@
   color: var(--btn-primary-background-color);
 }
 
+.bg-primary-as-text-darken {
+  color: var(--btn-primary-background-color-darken);
+}
+
+.bg-primary-as-text-darken {
+  color: var(--btn-primary-background-color-darken);
+}
+
+.hover\:bg-primary-as-text-darken:hover {
+  color: var(--btn-primary-background-color-darken);
+}
+
 .btn-text-primary {
   color: var(--btn-primary-text-color);
 }

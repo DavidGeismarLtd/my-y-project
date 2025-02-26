@@ -9,8 +9,13 @@
     <% end %>
   <% end %>
 <% else %>
-  <p>
-    <%= I18n.t('views.users.show.no_registrations') %>
-    <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), default_catalog_path %></strong>
-  </p>
+  <div class="flex flex-col items-start">
+    <div class="text-riseup-light-gray text-sm"><%= I18n.t('views.users.show.no_registrations') %>
+    <div class="mt-4">
+      <%= link_to default_catalog_path, class: "btn btn-secondary icon-left" do %>
+        <i class="fa-solid fa-book"></i>
+        <%= I18n.t('views.users.show.access_catalog') %>
+      <% end %>
+    </div>
+  </div>
 <% end %>

@@ -563,7 +563,6 @@ input, textarea, .selectize-control .selectize-input, select {
 }
 
 
-
 .field-unit {
     min-width: 1px;
     flex-direction: column;
@@ -765,6 +764,105 @@ input, textarea, .selectize-control .selectize-input, select {
             label {
                 &:after {
                     content: " *";
+                }
+            }
+        }
+    }
+}
+
+table:not(:is([class*="jsoneditor"])) {
+    border-style: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 0 1px var(--border-color);
+
+    &:hover {
+        cursor: unset;
+    }
+
+    a, form {
+        &:not(:is(.button)) {
+            transition: 0.25s ease;
+
+            span,
+            i {
+                transition: 0.25s ease;
+            }
+
+            &:hover {
+                color: var(--text-default);
+
+                span,
+                i {
+                    color: var(--text-default);
+                }
+            }
+        }
+    }
+
+    .item-actions {
+        a, form {
+            border-radius: 50%;
+
+            &:hover {
+                background-color: var(--background-color-dark);
+            }
+        }
+    }
+
+    thead {
+        &:hover {
+            cursor: unset;
+        }
+
+        tr {
+            &:hover {
+                cursor: unset;
+            }
+
+            border-color: var(--border-color);
+
+            th {
+                &:hover {
+                    cursor: unset;
+                }
+
+                padding: 16px;
+            }
+        }
+    }
+
+    tbody {
+        tr {
+            &:hover {
+                cursor: unset;
+                background-color: inherit;
+            }
+
+            border-color: var(--border-color);
+        }
+
+        td {
+            &:hover {
+                cursor: unset;
+            }
+
+            padding: 28px 16px;
+
+            i {
+                color: var(--text-default);
+            }
+
+            .attachments-listing {
+                img {
+                    width: 40px;
+                    height: 40px;
+                    object-fit: cover;
+                    object-position: center;
+                    border-radius: var(--border-radius);
+                    border: none;
+                }
+                .attachment-name {
+                    display: none;
                 }
             }
         }
