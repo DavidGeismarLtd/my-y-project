@@ -1,7 +1,7 @@
 module Learnable
   extend ActiveSupport::Concern
   included do
-    belongs_to :learning_item, polymorphic: true, optional: true
+    belongs_to :learning_item, polymorphic: true
     has_one :self_ref, class_name: name.split('::').last, foreign_key: :id
     # prefix all those association with the LMS
     has_one :three_sixty_learning_program, through: :self_ref, source: :learning_item, source_type: ThreeSixtyLearning::Program.name,

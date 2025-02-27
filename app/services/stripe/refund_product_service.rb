@@ -1,3 +1,4 @@
+# refunds learner when registration to a learning item fails
 module Stripe
   class RefundProductService < ApplicationService
     include StripeSupport
