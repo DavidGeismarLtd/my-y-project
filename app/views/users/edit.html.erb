@@ -8,7 +8,7 @@
       </div>
       <div class="mt-5 md:mt-0 md:col-span-2">
         <%= render "devise/shared/error_messages", resource: current_user %>
-        <%= form_with local: true, url: user_path(current_user), model: current_user, scope: 'user' do |f| %>
+        <%= form_with local: true, url: user_path, model: current_user, scope: 'user', method: :patch do |f| %>
           <div class="shadow overflow-hidden sm:rounded-md">
             <div class="px-4 py-5 bg-white sm:p-6">
               <div class="grid grid-cols-6 gap-6">
@@ -20,10 +20,6 @@
                 <div class="col-span-6 sm:col-span-3">
                   <%= f.label :last_name, I18n.t('views.users.edit.form.last_name'), class: "block text-sm font-medium text-gray-700" %>
                   <%= f.text_field :last_name, placeholder: I18n.t('views.users.edit.form.last_name'), required: true, class: "mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" %>
-                </div>
-                <div class="col-span-6 sm:col-span-4">
-                  <%= f.label :email, I18n.t('views.users.edit.form.email'), class: "block text-sm font-medium text-gray-700" %>
-                  <%= f.email_field :email, placeholder: I18n.t('views.users.edit.form.email'), required: true, class: "mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" %>
                 </div>
                 <div class="col-span-6 sm:col-span-4">
                   <%= f.label :email, I18n.t('views.users.edit.form.email'), class: "block text-sm font-medium text-gray-700" %>
