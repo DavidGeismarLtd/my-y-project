@@ -1,4 +1,4 @@
-<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-12 min-h-screen' do %>
+<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-12' do %>
   <div class="lg:col-span-12 relative bg-riseup-light-hero-background">
     <% if section.settings.with_text.true? %>
     <section class="px-4 py-5 md:px-10 md:py-20 overflow-hidden relative">
@@ -23,8 +23,9 @@
       <div class="max-w-[94.5rem] m-auto">
         <div class="lg:flex gap-6 py-6 items-start">
             <div id="products" class="gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-controller="lazyload">
-              <% products = section.blocks.map { |maglev_block| maglev_block.settings.product.item }.compact %>
-              <%= render ProductComponent.with_collection(products) %>
+              <% section.blocks.each do |block| %>
+                <%= render ProductComponent.new(product: block.settings.product.item) %>
+              <% end %>
             </div>
         </div>
       </div>

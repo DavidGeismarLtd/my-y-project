@@ -7,6 +7,28 @@ module LearningManagementSystems
       include Rails.application.routes.url_helpers
       attr_accessor :account
 
+      # add new resource Partner from riseup api
+      # https://api.riseup.ai/documentation/#api-Partners-GetPartners
+      # to associate Training with partners
+      # I should use the attribute scopes “scopes”: [
+      #       {
+      #         “partner”: 38092
+      #     },
+      #     {
+      #         “internal”: true
+      #     }
+      # ],-> scopes https://api.riseup.ai/documentation/#api-Courses-GetCourses
+      # to associate TrainingPath with partners 
+      # https://api.riseup.ai/documentation/#api-LearningPaths-GetLearningPaths
+      # idpartner
+
+      # chez partner 
+      # color
+      # img -> copy from ru
+      # name -> name copy from riseup
+      # description
+
+      # 
       REMOTE_RESOURCES = %w[
         category
         skill
@@ -64,6 +86,8 @@ module LearningManagementSystems
           self.resource_name = resource_name
         end
 
+        # syncWithMarketplace-> false I dont sync but if the key does not exist I sync
+        # true as string
         def synchronize!
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
           absent_from_lms_scope.update_all(lifecycle: 'archived')
