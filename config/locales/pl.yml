@@ -4568,7 +4568,6 @@ pl:
         pay_invoice: "Zapłać fakturę"
         see_invoice: "Zobacz fakturę"
         are_you_sure: "Czy jesteś pewny?"
-        handle_subscriptions: '-> Zarządzaj swoimi subskrypcjami i powiązanymi fakturami'
         subscriptions: Twoje subskrypcje
         edit: Edytuj
         no_registrations: Nie masz jeszcze dostępu do szkoleń.
@@ -4583,8 +4582,9 @@ pl:
         download_invoice: Pobierz fakturę N* %{invoice_number} wyemitowaną dnia %{invoice_date}
         access_catalog: Uzyskaj dostęp do katalogu szkoleń
         no_invoices: W tej chwili nie masz faktur.
-        stripe_invoicing:
-          access: Dostęp do Twoich faktur
+        stripe_customer_portal:
+          access: Zarządzaj płatnościami
+          handle_subscriptions: i subskrypcjami
     contact:
       submit: Prześlij
       optional: Opcjonalne

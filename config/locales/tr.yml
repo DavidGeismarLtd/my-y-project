@@ -4454,7 +4454,6 @@ tr:
         pay_invoice: "Faturayı çevrimiçi öde"
         see_invoice: "Faturaya bakın"
         are_you_sure: "Emin misiniz?"
-        handle_subscriptions: '-> Aboneliklerinizi ve ilgili faturaları yönetin'
         subscriptions: Abonelikleriniz
         edit: Düzenleyin
         no_registrations: Henüz herhangi bir eğitime kaydolmadınız.
@@ -4469,8 +4468,9 @@ tr:
         download_invoice: '%{invoice_date} tarihinde düzenlenen %{invoice_number} Numaralı Fatura'
         access_catalog: Eğitim kataloğuna git
         no_invoices: Herhangi bir faturanız yok.
-        stripe_invoicing:
-          access: Faturalarınıza erişin
+        stripe_customer_portal:
+          access: Manage payments
+          handle_subscriptions: and subscriptions
     contact:
       submit: Gönder
       optional: İsteğe bağlı

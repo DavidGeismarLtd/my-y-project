@@ -4568,7 +4568,6 @@ ru:
         pay_invoice: "Оплатить счет онлайн"
         see_invoice: "См. счет"
         are_you_sure: "Are you sure?"
-        handle_subscriptions: '-> Управляйте своими подписками и связанными с ними счетами'
         subscriptions: Ваши подписки
         edit: Редактировать
         no_registrations: Вы еще не приобрели никаких тренингов.
@@ -4583,8 +4582,9 @@ ru:
         download_invoice: Счет № %{invoice_number} от %{invoice_date}
         access_catalog: Доступ к каталогу тренинга
         no_invoices: У вас нет счетов.
-        stripe_invoicing:
-          access: Доступ к вашим счетам
+        stripe_customer_portal:
+          access: Управление платежами
+          handle_subscriptions: и подписками
     contact:
       submit: Отправить
       optional: Необязательно

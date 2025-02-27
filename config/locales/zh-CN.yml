@@ -4395,7 +4395,6 @@ zh-CN:
         pay_invoice: "在线支付发票"
         see_invoice: "查看账单"
         are_you_sure: "确定吗？"
-        handle_subscriptions: '-> 管理您的订阅和相关发票'
         subscriptions: 您的订阅
         edit: 编辑
         no_registrations: 您尚未购买任何课程。
@@ -4410,8 +4409,9 @@ zh-CN:
         download_invoice: 发票编号%{invoice_number}于%{invoice_date}开具
         access_catalog: 访问课程目录
         no_invoices: 您没有任何发票。
-        stripe_invoicing:
-          access: 访问您的发票
+        stripe_customer_portal:
+          access: 管理付款
+          handle_subscriptions: 和订阅
     contact:
       submit: 提交
       optional: 可选

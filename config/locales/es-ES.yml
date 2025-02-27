@@ -4454,7 +4454,6 @@ es:
         pay_invoice: "Pagar la factura en línea"
         see_invoice: "Ver factura"
         are_you_sure: "¿Seguro?"
-        handle_subscriptions: '-> Gestione suscripciones y facturas asociadas'
         subscriptions: Sus suscripciones
         edit: Editar
         no_registrations: Aún no has comprado ninguna formación.
@@ -4469,8 +4468,9 @@ es:
         download_invoice: Factura N* %{invoice_number} emitida el %{invoice_date}
         access_catalog: Acceder al catálogo de formación
         no_invoices: No tiene ninguna factura.
-        stripe_invoicing:
-          access: Acceder a tus facturas
+        stripe_customer_portal:
+          access: Gestionar pagos
+          handle_subscriptions: y suscripciones
     contact:
       submit: Enviar
       optional: Opcional

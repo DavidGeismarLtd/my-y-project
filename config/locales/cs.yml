@@ -4568,7 +4568,6 @@ cs:
         pay_invoice: "Zaplatit fakturu online"
         see_invoice: "Zobrazit fakturu"
         are_you_sure: "Opravdu?"
-        handle_subscriptions: '-> Spravovat vaše předplatné a související faktury'
         subscriptions: Vaše předplatné
         edit: Upravit
         no_registrations: Ještě jste si nekoupili žádné školení.
@@ -4583,8 +4582,9 @@ cs:
         download_invoice: Faktura č. %{invoice_number} vystavena dne %{invoice_date}
         access_catalog: Přístup do katalogu školení
         no_invoices: Nemáte žádné faktury.
-        stripe_invoicing:
-          access: Přístup k vašim fakturám
+        stripe_customer_portal:
+          access: Spravovat platby
+          handle_subscriptions: a odběry
     contact:
       submit: Odeslat
       optional: Volitelné
