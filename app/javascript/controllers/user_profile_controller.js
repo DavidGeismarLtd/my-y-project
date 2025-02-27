@@ -2,9 +2,6 @@ import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
   static targets = ['main', 'form', 'formwrapper', 'editbtn', 'cancelbtn']
 
-  connect() {
-  }
-
   calculateFormHeight() {
     const formEl = this.formwrapperTarget;
     const actualHeight = formEl.getBoundingClientRect().height;
