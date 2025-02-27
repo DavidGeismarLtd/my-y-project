@@ -4511,7 +4511,6 @@ sr-Latn:
         pay_invoice: "Platite fakturu online"
         see_invoice: "Pogledajte fakturu"
         are_you_sure: "Da li ste sigurni?"
-        handle_subscriptions: '-> Upravljajte vašim pretplatama i povezanim fakturama'
         subscriptions: Vaše pretplate
         edit: Urеdite
         no_registrations: Niste kupili nijedan kurs.
@@ -4526,8 +4525,9 @@ sr-Latn:
         download_invoice: Faktura br. %{invoice_number} izdata dana %{invoice_date}
         access_catalog: Pristup katalogu kurseva
         no_invoices: Nemate fakture.
-        stripe_invoicing:
-          access: Pristupite vašim fakturama
+        stripe_customer_portal:
+          access: Upravljanje plaćanjima
+          handle_subscriptions: i pretplatama
     contact:
       submit: Pošalji
       optional: Opciono

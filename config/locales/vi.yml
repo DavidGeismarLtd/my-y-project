@@ -4395,7 +4395,6 @@ vi:
         pay_invoice: "Thanh toán hóa đơn trực tuyến"
         see_invoice: "Xem hóa đơn"
         are_you_sure: "Bạn có chắc không?"
-        handle_subscriptions: '-> Quản lý các đặt mua và hóa đơn liên quan của bạn'
         subscriptions: Các đặt mua của bạn
         edit: Chỉnh sửa
         no_registrations: Bạn chưa mua bất kỳ khóa học nào.
@@ -4410,8 +4409,9 @@ vi:
         download_invoice: Hóa đơn số %{invoice_number} được phát hành vào %{invoice_date}
         access_catalog: Truy cập vào danh mục khóa học
         no_invoices: Bạn không có hóa đơn nào.
-        stripe_invoicing:
-          access: Truy cập hóa đơn của bạn
+        stripe_customer_portal:
+          access: Quản lý thanh toán
+          handle_subscriptions: và đăng ký dịch vụ
     contact:
       submit: Nộp
       optional: Tùy chọn

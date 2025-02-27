@@ -4454,7 +4454,6 @@ el:
         pay_invoice: "Πληρώστε το τιμολόγιο ηλεκτρονικά"
         see_invoice: "Δείτε το τιμολόγιο"
         are_you_sure: "Είστε σίγουροι;"
-        handle_subscriptions: '-> Διαχειριστείτε τις συνδρομές και τα σχετικά τιμολόγια σας'
         subscriptions: Οι συνδρομές σας
         edit: Επεξεργασία
         no_registrations: Δεν έχετε αγοράσει καταρτίσεις.
@@ -4469,8 +4468,9 @@ el:
         download_invoice: Τιμολόγιο N* %{invoice_number} εκδόθηκε στις %{invoice_date}
         access_catalog: Πρόσβαση στον κατάλογο καταρτίσεων
         no_invoices: Δεν έχετε τιμολόγια.
-        stripe_invoicing:
-          access: Πρόσβαση στα τιμολόγιά σας
+        stripe_customer_portal:
+          access: Διαχείριση πληρωμών
+          handle_subscriptions: και συνδρομές
     contact:
       submit: Υποβολή
       optional: Προαιρετικό

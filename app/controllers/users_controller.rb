@@ -23,7 +23,7 @@ class UsersController < ApplicationController
       flash[:success] = I18n.t('views.users.update.success')
       redirect_to profile_path
     else
-      render :edit
+      render :show
     end
   end
 

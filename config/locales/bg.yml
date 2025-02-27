@@ -4454,7 +4454,6 @@ bg:
         pay_invoice: "Платете фактура онлайн"
         see_invoice: "Вижте фактурата"
         are_you_sure: "Сигурни ли сте?"
-        handle_subscriptions: '-> Управлявайте вашите абонаменти и свързаните с тях фактури'
         subscriptions: Вашите абонаменти
         edit: Редактиране
         no_registrations: Все още не сте закупили обучения.
@@ -4469,8 +4468,9 @@ bg:
         download_invoice: Фактура N* %{invoice_number}, издадена на %{invoice_date}
         access_catalog: Достъп до каталога на обучение
         no_invoices: Нямате фактури.
-        stripe_invoicing:
-          access: Достъп до вашите фактури
+        stripe_customer_portal:
+          access: Управление на плащанията
+          handle_subscriptions: и абонаменти
     contact:
       submit: Изпращане
       optional: По избор

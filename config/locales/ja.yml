@@ -4397,7 +4397,6 @@ ja:
         pay_invoice: "請求書をオンラインで支払う"
         see_invoice: "請求書を見る"
         are_you_sure: "よろしいですか？"
-        handle_subscriptions: '-> サブスクリプションと関連する請求書を管理する'
         subscriptions: サブスクリプション
         edit: 編集する
         no_registrations: トレーニングはまだ購入されていません。
@@ -4412,8 +4411,9 @@ ja:
         download_invoice: '%{invoice_date}発行の請求書番号* %{invoice_number}'
         access_catalog: トレーニングカタログにアクセスする
         no_invoices: 請求書はありません。
-        stripe_invoicing:
-          access: 請求書にアクセスする
+        stripe_customer_portal:
+          access: 支払いを管理する
+          handle_subscriptions: とサブスクリプション
     contact:
       submit: 送信
       optional: 任意

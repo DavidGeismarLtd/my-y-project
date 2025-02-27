@@ -4454,7 +4454,6 @@
         pay_invoice: "Betal faktura pålogget"
         see_invoice: "Se faktura"
         are_you_sure: "Er du sikker?"
-        handle_subscriptions: '-> Behandle abonnementene og relaterte fakturaer'
         subscriptions: Dine abonnementer
         edit: Rediger
         no_registrations: Du har ikke kjøpt noen kurs.
@@ -4469,8 +4468,9 @@
         download_invoice: Faktura N* %{invoice_number} sendt ut på %{invoice_date}
         access_catalog: Tilgang til kurskatalogen
         no_invoices: Du har ingen fakturaer.
-        stripe_invoicing:
-          access: Tilgang til fakturaene dine
+        stripe_customer_portal:
+          access: Behandle betalinger
+          handle_subscriptions: og abonnementer
     contact:
       submit: Send
       optional: Valgfritt

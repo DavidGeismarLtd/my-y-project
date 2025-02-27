@@ -2277,7 +2277,6 @@ en:
         pay_invoice: "Pay invoice online"
         see_invoice: "See invoice"
         are_you_sure: "Are you sure?"
-        handle_subscriptions: 'Manage your subscriptions'
         subscriptions: Your subscriptions
         edit: Edit
         no_registrations: You haven't purchased any courses.
@@ -2292,8 +2291,9 @@ en:
         download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
         access_catalog: Access the course catalog
         no_invoices: You don't have any invoices.
-        stripe_invoicing:
-          access: Access your invoices
+        stripe_customer_portal:
+          access: Manage payments
+          handle_subscriptions: and subscriptions
     contact:
       submit: Submit
       optional: Optional

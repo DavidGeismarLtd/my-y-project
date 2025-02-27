@@ -4397,7 +4397,6 @@ ko:
         pay_invoice: "온라인으로 청구서 지불"
         see_invoice: "인보이스 보기"
         are_you_sure: "정말 진행하시겠습니까?"
-        handle_subscriptions: '-> 구독 및 관련 청구서 관리'
         subscriptions: 귀하의 구독
         edit: 편집
         no_registrations: 사용자가 교육을 구매하지 않았습니다.
@@ -4412,8 +4411,9 @@ ko:
         download_invoice: 청구서 번호 N* %{invoice_number} 발행일 %{invoice_date}
         access_catalog: 교육 카탈로그에 액세스
         no_invoices: 청구서가 없습니다.
-        stripe_invoicing:
-          access: 청구서에 액세스
+        stripe_customer_portal:
+          access: 결제 관리
+          handle_subscriptions: 및 구독
     contact:
       submit: 제출
       optional: 선택 사항

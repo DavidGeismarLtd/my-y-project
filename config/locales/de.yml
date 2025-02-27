@@ -4454,7 +4454,6 @@ de:
         pay_invoice: "Rechnung bezahlen"
         see_invoice: "Siehe Rechnung"
         are_you_sure: "Sind Sie sicher?"
-        handle_subscriptions: '-> Verwalten Sie Ihre Abonnements und zugehörigen Rechnungen'
         subscriptions: Ihre Abonnements
         edit: Bearbeiten
         no_registrations: Sie haben noch keinen Zugang zum Training.
@@ -4469,8 +4468,9 @@ de:
         download_invoice: Rechnung herunterladen N* %{invoice_number} ausgestellt am %{invoice_date}
         access_catalog: Greifen Sie auf den Trainingskatalog zu
         no_invoices: Sie haben im Moment keine Rechnungen.
-        stripe_invoicing:
-          access: Greifen Sie auf Ihre Rechnungen zu
+        stripe_customer_portal:
+          access: Zahlungen verwalten
+          handle_subscriptions: und Abonnements
     contact:
       submit: Senden
       optional: Optional

@@ -4568,7 +4568,6 @@ uk:
         pay_invoice: "Оплатити рахунок онлайн"
         see_invoice: "Переглянути рахунок"
         are_you_sure: "Ви впевнені?"
-        handle_subscriptions: '-> Керуйте своїми передплатами та пов''язаними з ними рахунками'
         subscriptions: Ваші передплати
         edit: Редагувати
         no_registrations: Ви ще не придбали жодних тренінгів.
@@ -4583,8 +4582,9 @@ uk:
         download_invoice: Рахунок № %{invoice_number} від %{invoice_date}
         access_catalog: Доступ до каталогу тренінгів
         no_invoices: У вас немає рахунків.
-        stripe_invoicing:
-          access: Доступ до ваших рахунків
+        stripe_customer_portal:
+          access: Керування платежами
+          handle_subscriptions: та підписками
     contact:
       submit: Надіслати
       optional: Необов'язкове поле

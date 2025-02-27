@@ -4680,7 +4680,6 @@ ar:
         pay_invoice: "ادفع الفاتورة عبر الإنترنت"
         see_invoice: "عرض الفاتورة"
         are_you_sure: "هل أنت متأكد؟"
-        handle_subscriptions: '-> إدارة اشتراكاتك والفواتير ذات الصلة'
         subscriptions: اشتراكاتك
         edit: تحرير
         no_registrations: لم تشترِ أي تدريبات بعد.
@@ -4695,8 +4694,9 @@ ar:
         download_invoice: تم إصدار الفاتورة رقم * %{invoice_number} في %{invoice_date}
         access_catalog: الوصول إلى كتالوج التدريب
         no_invoices: ليست لديك أي فواتير.
-        stripe_invoicing:
-          access: الوصول إلى فواتيرك
+        stripe_customer_portal:
+          access: إدارة المدفوعات
+          handle_subscriptions: و الاشتراكات
     contact:
       submit: إرسال
       optional: اختياري
