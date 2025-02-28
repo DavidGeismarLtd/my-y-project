@@ -1,4 +1,4 @@
-<%= maglev_section.wrapper_tag.section class: 'py-12', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: 'py-12 maglev-featured-courses', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <!-- Title -->
     <% if maglev_section.settings.with_title.true? %>
@@ -39,10 +39,20 @@
                 </div>
               </div>
             <% end %>
+            <style>
+              .cta-btn a {
+                background-color: <%= section.settings.button_color %>;
+                color: <%= section.settings.button_text_color %>;
+              }
+
+              .cta-btn span {
+                color: <%= section.settings.button_text_color %>;
+              }
+            </style>
 
             <!-- Centered See More Button -->
-            <div class="mt-6 mb-4 text-center">
-              <%= block.setting_tag :cta, html_tag: "a", class: "py-4 px-4 text-white font-bold rounded-3xl", style: "background-color: #{section.settings.button_color}; color: #{section.settings.button_text_color}"%>
+            <div class="mt-6 mb-4 text-center cta-btn">
+              <%= block.setting_tag :cta, html_tag: "a", class: "py-4 px-4 font-bold rounded-3xl"%>
             </div>
           </div>
         <% end %>
