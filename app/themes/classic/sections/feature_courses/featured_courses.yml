@@ -51,7 +51,7 @@ settings:
   advanced: true
 
 - label: "Button text color"
-  id: button_color
+  id: button_text_color
   type: color
   default: "#FFFFFF"
   advanced: true
