@@ -280,7 +280,7 @@ en:
       back_to_app: Back to site
       search_results: Search results
       results_count: "%{resources_count} results"
-      no_results: No results
+      no_results: No result
       responsive_tabs:
         content: Content
         filter: Filters
