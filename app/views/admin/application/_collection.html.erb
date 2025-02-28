@@ -58,10 +58,10 @@
                       <% if accessible_action?(resource, :show) -%>
                         <a href="<%= polymorphic_path([namespace, resource]) -%>"
                           tabindex="-1">
-                          <%= render_field attribute %>
+                          <%= attribute.data.blank? ? "—" : render_field(attribute) %>
                         </a>
                       <% else %>
-                        <%= render_field attribute %>
+                        <%= attribute.data.blank? ? "—" : render_field(attribute) %>
                       <% end -%>
                     </div>
                   </div>
