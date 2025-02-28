@@ -4,15 +4,15 @@ require 'maglev/get_page_fullpath_with_default_locale'
 
 Maglev.configure do |config|
   # Title of the Editor window
-  config.title = 'Yunoo Page builder'
+  config.title = 'Rise Up Monetisation Page builder'
 
   # Logo of the Editor (top left corner).
   # Put your custom logo in the app/assets/images folder of your Rails application.
-  config.logo = ->(site) { site.siteable.global_config.favicon&.url || 'https://assets-global.website-files.com/655388d3ae9ff26904820370/65560e1b5261ce763e8b2a85_favicon-yunoo.png' }
+  config.logo = ->(site) { site.siteable.global_config.favicon&.url || ActionController::Base.helpers.asset_path('favicon.svg') }
 
   # Favicon (window tab)
   # Put your custom favicon in the app/assets/images folder of your Rails application.
-  config.favicon = ->(site) { site.siteable.global_config.favicon&.url || 'https://assets-global.website-files.com/655388d3ae9ff26904820370/65560e1b5261ce763e8b2a85_favicon-yunoo.png' }
+  config.favicon = ->(site) { site.siteable.global_config.favicon&.url || ActionController::Base.helpers.asset_path('favicon.svg') }
 
   # Primary color of the Editor
   # config.primary_color = '#7E6EDB'
