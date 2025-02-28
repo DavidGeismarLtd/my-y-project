@@ -4,23 +4,35 @@
     controller: 'table-search'
   }
 ) do %>
-  <div class="flex items-center justify-between">
-    <h3 class="text-lg leading-6 font-medium text-gray-900">
-      <%= title %>
-    </h3>
-    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-      <div class="mt-3 sm:mt-0 sm:ml-4">
-        <%= render(
-            'organizations/tables/search_bar',
-            placeholder: search_placeholder
-          ) %>
-      </div>
-    </div>
+<div class="flex flex-col lg:flex-row mb-4">
+  <div class="lg:max-w-[300px] xl:max-w-[500px] w-full">
+    <%= render(
+        'organizations/tables/search_bar',
+        placeholder: search_placeholder
+      ) %>
   </div>
-  <hr class="border-b border-gray-200 block w-full mt-5">
-  <div class="w-full">
-    <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-      <%= yield %>
+  <div class="lg:ml-auto">
+    <% if defined?(current_resource) && current_resource  == 'collaborators' %>
+      <%= render 'add_collaborators' %>
+    <% end %>
+    <% if defined?(current_resource) && current_resource == 'products' && organization.allow_quote_requests %>
+      <%= link_to  new_quote_path, class: "btn btn-primary icon-left mt-4 lg:mt-0" do %>
+        <i class="fa-fw fa-solid fa-comments"></i>
+        <% t('views.organizations.request_quote') %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+  <div class="">
+    <div class="flex hidden items-center justify-between ">
+      <h3 class="text-lg leading-6 font-medium text-gray-900">
+        <%= title %>
+      </h3>
+    </div>
+    <div class="w-full">
+      <div class="">
+        <%= yield %>
+      </div>
     </div>
   </div>
 <% end %>

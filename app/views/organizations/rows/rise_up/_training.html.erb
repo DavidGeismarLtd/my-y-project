@@ -13,16 +13,16 @@
 <%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes) do %>
   <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
     <% if form && organization.can_spend_on_product(product)%>
-      <td class="whitespace-nowrap px-3 py-4">
+      <td class="whitespace-nowrap p-4 w-[82px] text-center">
         <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
       </td>
     <% end %>
-    <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
+    <td class="whitespace-nowrap p-4 text-sm font-medium align-baseline">
       <%= render(
         'organizations/rows/product/title_and_image',
         product: product) %>
     </td>
-    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <td class="whitespace-nowrap p-4 text-sm display">
       <%= render('organizations/rows/product/pricing', product: product) %>
       <%= render(
           'organizations/rows/sessionable/available_sessions_count',
@@ -35,13 +35,13 @@
         free: product.acquisition_mode_free?
       ) %>
     </td>
-    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <td class="whitespace-nowrap p-4 text-sm">
       <div class="flex-shrink-0">
         <%= render 'organizations/rows/product/skills', product: product %>
       </div>
     </td>
     <% if product.available_sessions.count.positive? %>
-      <td class='cursor-pointer text-right pr-4' colspan="2">
+      <td class='cursor-pointer p-4 text-right' colspan="2">
         <%= render(
           'organizations/rows/sessionable/expand_sessions_caret',
           product: product
@@ -50,7 +50,7 @@
     <% else %>
     <td>
       <% if organization.can_spend_on_product(product) && show_enroll_button %>
-        <div class="ml-auto py-3.5 p-3 text-right">
+        <div class="ml-auto p-4 text-right">
           <%= render(
               'organizations/rows/product/enroll_collaborators_button',
               product: product,
@@ -59,7 +59,7 @@
             ) %>
         </div>
       <% elsif show_buy_button%>
-        <div class="ml-auto py-3.5 p-3 text-right">
+        <div class="ml-auto p-4 text-right">
           <%= render(
               'organizations/rows/buy_product_button',
               product: product,

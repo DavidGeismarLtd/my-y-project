@@ -249,6 +249,10 @@
   left: 1rem;
 }
 
+.text-white path {
+  @apply fill-white;
+}
+
 .input-icon path {
   @apply text-riseup-inputs-border-darker;
 }

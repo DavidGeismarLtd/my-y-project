@@ -3,7 +3,7 @@
 <% with_details_modal = false if local_assigns[:with_details_modal].nil? %>
 <% form = false if local_assigns[:form].nil? %>
 
-<thead class="bg-gray-50 sticky top-0 z-10">
+<thead class="bg-gray-50 sticky top-0 z-10 hidden">
   <tr>
     <% if form %>
       <th scope="col" class="px-6 py-3">
@@ -32,7 +32,7 @@
     <% end %>
   </tr>
 </thead>
-<tbody class="bg-white divide-y divide-gray-200 overflow-y-auto h-48 max-h-full">
+<tbody class="w-full h-full divide-y divide-riseup-inputs-border-default !border-t-0">
   <% collaborators.each do |collaborator| %>
     <%= render(
       'organizations/collaborators/row',

@@ -1749,6 +1749,7 @@ en:
         update: Update
         cancel: Cancel
     organizations:
+      request_quote: Request a quote
       sessionable_sessions_details:
         no_available_sessions: No available sessions
       select_quantity:

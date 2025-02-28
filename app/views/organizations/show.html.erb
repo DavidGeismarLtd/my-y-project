@@ -1,32 +1,65 @@
-<div class="pt-10 pb-10" id="organization-wrapper" data-organization-id="<%= organization.id %>" id='welcome'>
-  <div class="px-5 mx-auto container">
-    <%= render 'hero_banner' %>
-    <%= render 'header' %>
-    <section class="report-card mt-10">
-      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <%= render 'add_collaborators' %>
-        <%= render 'universal_credits_count' if organization.organization_credits.status_valid.kind_universal.count.positive? %>
-        <% if organization.management_mode_budget? %>
-          <%= render 'add_budget'%>
-        <% end %>
+<div class="flex-grow h-full flex min-h-[742px]" id="organization-wrapper" data-organization-id="<%= organization.id %>" id='welcome'>
+  <div class="flex w-full flex-col lg:flex-row">
+    <div class="lg:min-w-[374px] lg:w-[374px] border-r border-riseup-inputs-border-default p-8">
+      <div class="mb-8">
+        <div class="text-2xl font-bold mb-4"><%= current_user.full_name %></div>
+        <div class="text-base"><%= organization.name %></div>
       </div>
-    </section>
-    <section class="dash-data mt-10">
-      <div data-controller="tabs" class="col-span-1 bg-white rounded-lg shadow divide-y divide-gray-200">
-        <%= render "organizations/tabs/header" %>
-        <div class="flex flex-col mx-auto lg\:px-8 sm:px-6 lg:px-8 gap-1" id="tabContents">
-          <% %w[products collaborators].each do |resource| %>
-            <%= render(
-              partial: "organizations/tabs/#{resource}",
-              layout: 'organizations/tabs/layout',
-              locals: {
-                title: I18n.t("views.organizations.show.tab.#{resource}.title"),
-                search_placeholder: I18n.t("views.search.#{resource}.placeholder"),
-              }) %>
-          <% end %>
+      <div class="flex flex-col gap-4 mb-8 pb-8 relative">
+        <% {
+          products: products_available_for_registrations.count,
+          collaborators: organization.users.count
+        }.each do |resource, count| %>
+          <div class="flex items-center">
+            <div class="text-sm w-8 h-8 mr-4 border border-riseup-inputs-border-default rounded-lg flex items-center justify-center bg-riseup-dark-blue-background text-white">
+              <%= resource == :products ? raw('<i class="fa-fw fa-solid fa-book"></i>') : raw('<i class="fa-fw fa-solid fa-users"></i>') %>
+            </div>
+            <div>
+              <div class="text-sm leading-[20px]"><%= I18n.t("views.organizations.show.tab.#{resource}.title") %></div>
+              <div class="text-base leading-[20px] font-semibold"><%= count %></div>
+            </div>
+          </div>
+        <% end %>
+        <div class="bottom-0 left-[-32px] h-px w-[calc(100%+64px)] bg-riseup-inputs-border-default absolute"></div>
+      </div>
+      <div class="p-4 border border-riseup-inputs-border-default rounded-lg bg-riseup-subtle-background">
+        <div class="text-base font-semibold mb-4"><%= I18n.t('views.organizations.show.hero_banner.title') %></div>
+        <div class="text-sm"><%= I18n.t('views.organizations.show.hero_banner.subtitle') %></div>
+        <iframe class="rounded-lg mt-4 w-full" src="https://www.loom.com/embed/510b280710fb4c58a98829e5232f9c56" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="aspect-ratio: 16/9;">
+        </iframe>
+      </div>
+    </div>
+    <div class="bg-riseup-light-hero-background flex-grow min-w-[1px]" data-controller="tabs">
+      <%= render "organizations/tabs/header" %>
+      <div class="max-w-[94.5rem] m-auto px-4 py-6 pt-4">
+        <div class="h-full w-full flex flex-col lg:flex-row gap-4">
+            <section class="hidden report-card">
+              <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <%= render 'universal_credits_count' if organization.organization_credits.status_valid.kind_universal.count.positive? %>
+                <% if organization.management_mode_budget? %>
+                  <%= render 'add_budget'%>
+                <% end %>
+              </div>
+            </section>
+            <section class="dash-data w-full">
+              <div class="col-span-1">
+                <div class="flex flex-col mx-auto gap-1" id="tabContents">
+                  <% %w[products collaborators].each do |resource| %>
+                    <%= render(
+                      partial: "organizations/tabs/#{resource}",
+                      layout: 'organizations/tabs/layout',
+                      locals: {
+                        title: I18n.t("views.organizations.show.tab.#{resource}.title"),
+                        search_placeholder: I18n.t("views.search.#{resource}.placeholder"),
+                        current_resource: resource
+                      }) %>
+                  <% end %>
+                </div>
+              </div>
+            </section>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 </div>
 <%= render_tour('onboarding_organization_owner') if should_render_onboarding_organization_owner_tour? %>

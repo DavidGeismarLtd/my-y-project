@@ -150,6 +150,13 @@ body {
     }
 }
 
+[data-controller="tabs"] {
+    .active {
+        border-bottom: 2px solid var(--btn-primary-background-color);
+        color: var(--btn-primary-background-color);
+    }
+}
+
 .btn, .shepherd-button.btn {
     border-radius: 3rem;
     font-size: 0.875rem;
@@ -239,6 +246,9 @@ body {
             }
         }
     }
+    &.small-size {
+        font-size: 12px;
+    }
     &.ghost {
         border-color: transparent;
         &:hover,
@@ -326,6 +336,11 @@ body {
             animation: spin 3s linear infinite;
         }
     }
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.5;
+        filter: grayscale(1);
+    }
 }
 
 @keyframes spin {
@@ -361,6 +376,9 @@ input, textarea, .selectize-control .selectize-input, select {
 
     &[type="text"], &[type="email"], &[type="password"], &[type="number"], &[type="tel"], &:is(textarea), &:is(select), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
         background-color: var(--background-color-inputs);
+        &.white-input {
+            background-color: #fff;
+        }
         border: 1px solid var(--border-color);
         padding: 11px 16px;
         font-size: 14px;
@@ -770,7 +788,7 @@ input, textarea, .selectize-control .selectize-input, select {
     }
 }
 
-table:not(:is([class*="jsoneditor"])) {
+.table:not(:is([class*="jsoneditor"])) {
     border-style: hidden;
     border-radius: var(--border-radius);
     box-shadow: 0 0 0 1px var(--border-color);
