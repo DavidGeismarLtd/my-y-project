@@ -936,13 +936,15 @@ body,
             font-size: 20px;
             font-weight: 600;
         }
+        &:not(:has(.head .title)) {
+            .elements  > .field-unit:first-child {
+                padding-top: 0;
+              }
+        }
         .elements {
             > :first-child {
                 padding-top: 1.5rem;
             }
-            > .field-unit:first-child {
-                padding-top: 0;
-              }
             .elements-section {
                 &:last-of-type {
                     > .field-unit {
