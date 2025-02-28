@@ -3926,6 +3926,7 @@ el:
         update: Ενημέρωση
         cancel: Ακύρωση
     organizations:
+      request_quote: Αίτηση για προσφορά
       sessionable_sessions_details:
         no_available_sessions: Δεν υπάρχουν διαθέσιμες συνεδρίες
       select_quantity:

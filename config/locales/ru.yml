@@ -4038,6 +4038,7 @@ ru:
         update: Обновить
         cancel: Отмена
     organizations:
+      request_quote: Запросить расчёт стоимости
       sessionable_sessions_details:
         no_available_sessions: Нет доступных сессий
       select_quantity:

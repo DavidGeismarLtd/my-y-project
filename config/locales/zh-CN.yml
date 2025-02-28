@@ -3868,6 +3868,7 @@ zh-CN:
         update: 更新
         cancel: 取消
     organizations:
+      request_quote: 请求报价
       sessionable_sessions_details:
         no_available_sessions: 没有可用的课程时段
       select_quantity:

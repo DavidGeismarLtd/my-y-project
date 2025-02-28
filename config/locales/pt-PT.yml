@@ -3926,6 +3926,7 @@ pt:
         update: Atualizar
         cancel: Cancelar
     organizations:
+      request_quote: Solicitar um orçamento
       sessionable_sessions_details:
         no_available_sessions: No available sessions
       select_quantity:

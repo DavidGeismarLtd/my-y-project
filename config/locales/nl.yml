@@ -3926,6 +3926,7 @@ nl:
         update: Update
         cancel: Annuleren
     organizations:
+      request_quote: Offerte aanvragen
       sessionable_sessions_details:
         no_available_sessions: Geen beschikbare sessies
       select_quantity:

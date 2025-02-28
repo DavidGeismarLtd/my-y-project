@@ -4038,6 +4038,7 @@ pl:
         update: Zaktualizuj
         cancel: Anuluj
     organizations:
+      request_quote: Zapytaj o wycenę
       sessionable_sessions_details:
         no_available_sessions: Brak dostępnych sesji
       select_quantity:

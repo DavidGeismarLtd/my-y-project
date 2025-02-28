@@ -3870,6 +3870,7 @@ ja:
         update: 更新する
         cancel: キャンセル
     organizations:
+      request_quote: 見積依頼
       sessionable_sessions_details:
         no_available_sessions: 利用可能なセッションはありません
       select_quantity:

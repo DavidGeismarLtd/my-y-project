@@ -3926,6 +3926,7 @@ it:
         update: Aggiornamento
         cancel: Annulla
     organizations:
+      request_quote: Richiedi un preventivo
       sessionable_sessions_details:
         no_available_sessions: No available sessions
       select_quantity:

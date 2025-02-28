@@ -4038,6 +4038,7 @@ uk:
         update: Оновити
         cancel: Скасувати
     organizations:
+      request_quote: Request a quote
       sessionable_sessions_details:
         no_available_sessions: Немає доступних занять
       select_quantity:

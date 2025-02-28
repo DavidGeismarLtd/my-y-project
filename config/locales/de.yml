@@ -3926,6 +3926,7 @@ de:
         update: Aktualisieren
         cancel: Abbrechen
     organizations:
+      request_quote: Angebot anfordern
       sessionable_sessions_details:
         no_available_sessions: Keine verfügbaren Sitzungen
       select_quantity:

@@ -3868,6 +3868,7 @@ vi:
         update: Cập nhật
         cancel: Hủy bỏ
     organizations:
+      request_quote: Yêu cầu báo giá
       sessionable_sessions_details:
         no_available_sessions: Không có lớp học khả dụng
       select_quantity:

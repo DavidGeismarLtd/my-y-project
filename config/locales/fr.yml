@@ -3917,6 +3917,7 @@ fr:
         update: Mettre à jour
         cancel: Annuler
     organizations:
+      request_quote: Demander un devis
       sessionable_sessions_details:
         no_available_sessions: Pas de sessions disponibles
       select_quantity:

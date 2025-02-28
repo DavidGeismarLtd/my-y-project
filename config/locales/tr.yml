@@ -3926,6 +3926,7 @@ tr:
         update: Güncelleyin
         cancel: İptal
     organizations:
+      request_quote: Teklif isteyin
       sessionable_sessions_details:
         no_available_sessions: No available sessions
       select_quantity:

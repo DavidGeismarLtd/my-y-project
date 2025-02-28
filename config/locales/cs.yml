@@ -4038,6 +4038,7 @@ cs:
         update: Aktualizovat
         cancel: Zrušit
     organizations:
+      request_quote: Požádat o cenovou nabídku
       sessionable_sessions_details:
         no_available_sessions: Žádné dostupné hodiny školení
       select_quantity:

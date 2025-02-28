@@ -3926,6 +3926,7 @@
         update: Oppdater
         cancel: Kansellere
     organizations:
+      request_quote: Be om et tilbud
       sessionable_sessions_details:
         no_available_sessions: Ingen tilgjengelige økter
       select_quantity:

@@ -3870,6 +3870,7 @@ th:
         update: อัปเดต
         cancel: ยกเลิก
     organizations:
+      request_quote: Request a quote
       sessionable_sessions_details:
         no_available_sessions: ไม่มีเซสชันการฝึกอบรมว่าง
       select_quantity:

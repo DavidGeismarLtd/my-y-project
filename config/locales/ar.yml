@@ -4148,6 +4148,7 @@ ar:
         update: تحديث
         cancel: إلغاء
     organizations:
+      request_quote: طلب عرض أسعار
       sessionable_sessions_details:
         no_available_sessions: لا توجد دورات تدريبية متاحة
       select_quantity:

@@ -3870,6 +3870,7 @@ ko:
         update: 업데이트
         cancel: 취소
     organizations:
+      request_quote: 견적 요청
       sessionable_sessions_details:
         no_available_sessions: 이용 가능한 세션이 없습니다.
       select_quantity:

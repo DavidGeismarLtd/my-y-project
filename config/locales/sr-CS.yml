@@ -3982,6 +3982,7 @@ sr-Latn:
         update: Ažuriraj
         cancel: Otkaži
     organizations:
+      request_quote: Zatražite ponudu
       sessionable_sessions_details:
         no_available_sessions: Nema dostupnih sesija
       select_quantity:
