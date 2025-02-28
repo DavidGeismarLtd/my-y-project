@@ -2366,7 +2366,7 @@ en:
           no_creds: Please fill your LMS api credentials in the Global configuration tab
         wait: Currently importing from LMS, please reload the page in a few seconds
     form:
-      submit: Save changes
+      submit: Save
       create: Create
     placeholders:
       font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography

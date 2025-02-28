@@ -4657,7 +4657,7 @@ ru:
           no_creds: Пожалуйста, введите учетные данные API вашей СДО на вкладке "Глобальная конфигурация"
         wait: В настоящее время выполняется импорт из СДО, перезагрузите страницу через несколько секунд
     form:
-      submit: Save changes
+      submit: Save
       create: Создать
     placeholders:
       font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography
