@@ -13,11 +13,13 @@
 <%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes) do %>
   <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
     <% if form && organization.can_spend_on_product(product)%>
-      <td class="whitespace-nowrap p-4 w-[82px] text-center">
-        <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
-      </td>
+      <td class="whitespace-nowrap p-4 pr-0 w-8 text-center">
+        <div class="!inline-flex">
+          <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
+        </div>
+      </td>form
     <% end %>
-    <td class="whitespace-nowrap p-4 text-sm font-medium align-baseline">
+    <td class="<%= form && organization.can_spend_on_product(product) ? "pl-4" : "" %>  whitespace-nowrap p-4 text-sm font-medium align-baseline">
       <%= render(
         'organizations/rows/product/title_and_image',
         product: product) %>
