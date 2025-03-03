@@ -3969,6 +3969,7 @@ ja:
           title: コラボレーターのリストをアップロードする
           subtitle: リストはCSV形式である必要があります
           example_file: サンプルファイルをダウンロードする
+          upload_text: csv ファイルをアップロードするか、ドラッグアンドドロップしてください
         add_collaborator_modal:
           title: コラボレーターを追加する
           subtitle: コラボレーターの詳細を入力してください
@@ -3987,7 +3988,9 @@ ja:
           free_of_charge: 無料
           always_available: 無料アクセス
           collaborators_enrolled: 登録済みコラボレーター
-          credits_left: 利用可能なクレジット
+          no_seats_available: クラスに空席はありません
+          available_seats:
+            other: "空席 %{count}"
           submit: 登録
     modal:
       cancel: キャンセル

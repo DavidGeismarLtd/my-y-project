@@ -20,6 +20,7 @@ module Organizations
 
     def register_to_learning_items
       authorize organization
+      @account = organization.account
       register_collaborator_to_learning_item_job
     end
 

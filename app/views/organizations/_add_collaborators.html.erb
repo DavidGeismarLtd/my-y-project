@@ -1,5 +1,16 @@
 <% i18n_scope = %i[views organizations show] %>
 <div class="text-sm flex mt-4 lg:mt-0">
+  <% if organization.enable_collaborator_upload %>
+    <%= component :modal, title: t("views.organizations.show.upload_collaborators_list_modal.title"), subtitle: t("views.organizations.show.upload_collaborators_list_modal.subtitle") do |c| %>
+      <% c.with_button do %>
+        <%= link_to '#', class: "btn btn-primary mr-4 icon-left", data: { action: 'click->modal#open' } do %>
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+          <%= t('add_collaborators.button', scope: i18n_scope) %>
+        <% end %>
+      <% end %>
+      <%= render 'organizations/modals/upload_collaborators_list' %>
+    <% end %>
+  <% end %>
   <%= component :modal, title: t("views.organizations.show.add_collaborator_modal.title"), subtitle: t("views.organizations.show.add_collaborator_modal.subtitle") do |c| %>
     <% c.with_button do %>
       <%= link_to '#', class: "btn btn-primary icon-left", data: { action: 'click->modal#open' } do %>
@@ -8,13 +19,5 @@
       <% end %>
     <% end %>
     <%= render 'organizations/modals/add_collaborator' %>
-  <% end %>
-  <% if organization.enable_collaborator_upload %>
-    <%= component :modal, title: t("views.organizations.show.upload_collaborators_list_modal.title"), subtitle: t("views.organizations.show.upload_collaborators_list_modal.subtitle") do |c| %>
-      <% c.with_button do %>
-        <%= link_to t('add_collaborators.button', scope: i18n_scope), '#', class: "btn btn-primary ml-4", data: { action: 'click->modal#open' } %>
-      <% end %>
-      <%= render 'organizations/modals/upload_collaborators_list' %>
-    <% end %>
   <% end %>
 </div>

@@ -4247,6 +4247,7 @@ ar:
           title: تحميل قائمة المتعاونين معك
           subtitle: يجب أن تحترم القائمة تنسيق CSV
           example_file: تنزيل قالب
+          upload_text: حمّل ملف csv أو قم بسحبه وإفلاته
         add_collaborator_modal:
           title: إضافة متعاون
           subtitle: يرجى ملء بيانات المُشارِك
@@ -4265,7 +4266,14 @@ ar:
           free_of_charge: متاح
           always_available: وصول مجاني
           collaborators_enrolled: المساهمون المسجلون
-          credits_left: الرصيد المتاح
+          no_seats_available: ليست هناك مقاعد متاحة في الدورات
+          available_seats:
+            zero: "يتوفر %{count} مقعد"
+            one: "يتوفر مقعد واحد"
+            two: "%{count} seats available"
+            few: "يتوفر %{count} مقاعد"
+            many: "يتوفر %{count} مقعدًا"
+            other: "يتوفر %{count} مقعد"
           submit: تسجيل
     modal:
       cancel: إلغاء

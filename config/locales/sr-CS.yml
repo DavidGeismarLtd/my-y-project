@@ -4081,6 +4081,7 @@ sr-Latn:
           title: Otpremite listu vaših saradnika
           subtitle: Lista mora biti u CSV formatu
           example_file: Preuzmite šablon
+          upload_text: Otpremite vaš csv fajl ili ga prevucite i otpustite
         add_collaborator_modal:
           title: Dodajte saradnika
           subtitle: Molimo vas da popunite detalje o saradniku
@@ -4099,7 +4100,11 @@ sr-Latn:
           free_of_charge: Besplatno
           always_available: Besplatan pristup
           collaborators_enrolled: Registrovani saradnici
-          credits_left: Dostupni krediti
+          no_seats_available: nema slobodnih mesta u učionicama
+          available_seats:
+            one: "1 mesto dostupno"
+            few: "%{count} mesta dostupno"
+            other: "%{count} mesta dostupno"
           submit: Rеgistrujte sе
     modal:
       cancel: Otkaži

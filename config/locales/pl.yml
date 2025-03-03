@@ -4137,6 +4137,7 @@ pl:
           title: Prześlij listę swoich współpracowników
           subtitle: Lista musi być zgodna z formatem CSV
           example_file: Pobierz przykładowy plik
+          upload_text: Przekaż swój plik CSV lub przeciągnij i upuść
         add_collaborator_modal:
           title: Dodaj współpracownika
           subtitle: Podaj dane współpracownika
@@ -4155,7 +4156,12 @@ pl:
           free_of_charge: Darmowe
           always_available: Darmowy dostęp
           collaborators_enrolled: Zarejestrowani współpracownicy
-          credits_left: Dostępne kredyty
+          no_seats_available: brak wolnych miejsc w klasach
+          available_seats:
+            one: "1 dostępne miejsce"
+            few: "%{count} dostępne miejsca"
+            many: "%{count} dostępnych miejsc"
+            other: "%{count} dostępnych miejsc"
           submit: Zarejestruj
     modal:
       cancel: Anuluj

@@ -4137,6 +4137,7 @@ ru:
           title: Загрузить список сотрудников
           subtitle: Список должен быть в формате CSV
           example_file: Загрузить шаблон
+          upload_text: Загрузите ваш файл csv или перетащите его
         add_collaborator_modal:
           title: Добавить сотрудника
           subtitle: Укажите информацию о сотруднике
@@ -4155,7 +4156,12 @@ ru:
           free_of_charge: Бесплатно
           always_available: Бесплатный доступ
           collaborators_enrolled: Зарегистрированные сотрудники
-          credits_left: Доступные кредиты
+          no_seats_available: нет свободных мест в классах
+          available_seats:
+            one: "1 seat available"
+            few: "%{count} seats available"
+            many: "%{count} seats available"
+            other: "%{count} seats available"
           submit: Зарегистрировать
     modal:
       cancel: Отмена

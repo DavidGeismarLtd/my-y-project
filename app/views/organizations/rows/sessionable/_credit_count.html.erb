@@ -5,7 +5,7 @@
         <circle cx="4" cy="4" r="3" />
     </svg>
     <% if credit_count && !free %>
-      <%= credit_count %> <%= I18n.t('views.organizations.show.rows.credits_left') %>
+      <%= available_seats_tag_organization_session(credit_count) %>
     <% end %>
     <% if free %>
       <%= I18n.t('views.organizations.show.rows.free_of_charge') %>

@@ -4137,6 +4137,7 @@ uk:
           title: Завантажити список ваших співавторів
           subtitle: Список має відповідати формату CSV
           example_file: Завантажити шаблон
+          upload_text: Upload your csv file or drag and drop
         add_collaborator_modal:
           title: Додати співавтора
           subtitle: Будь ласка, вкажіть інформацію про співавтора
@@ -4155,7 +4156,12 @@ uk:
           free_of_charge: Безкоштовно
           always_available: Вільний доступ
           collaborators_enrolled: Зареєстровані співавтори
-          credits_left: Доступні кредити
+          no_seats_available: в аудиторіях немає вільних місць
+          available_seats:
+            one: "1 seat available"
+            few: "%{count} seats available"
+            many: "%{count} seats available"
+            other: "%{count} seats available"
           submit: Зареєструвати
     modal:
       cancel: Скасувати

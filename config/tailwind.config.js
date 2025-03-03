@@ -87,6 +87,7 @@ export default {
           'light-background': '#FDFEFF',
           'light-hero-background': '#F7F9FC',
           'text-light-gray': '#8898AA',
+          'text-dark-gray': '#8B8E94',
           'text-light-blue': '#1796C1',
           primary: {
             50: '#ffedeb',

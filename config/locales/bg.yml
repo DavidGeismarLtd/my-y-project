@@ -4025,6 +4025,7 @@ bg:
           title: Качете списък на вашите сътрудници
           subtitle: Списъкът трябва да е във формат CSV
           example_file: Изтегляне на шаблон
+          upload_text: Качете вашия csv file или го плъзнете и пуснете
         add_collaborator_modal:
           title: Добавяне на сътрудник
           subtitle: Моля, попълнете данните на сътрудника
@@ -4043,7 +4044,10 @@ bg:
           free_of_charge: Безплатно
           always_available: Свободен достъп
           collaborators_enrolled: Регистрирани сътрудници
-          credits_left: Налични кредити
+          no_seats_available: няма свободни места в класовете
+          available_seats:
+            one: "1 място в клас е налично"
+            other: "%{count} места в клас са налични"
           submit: Регистриране
     modal:
       cancel: Отмяна

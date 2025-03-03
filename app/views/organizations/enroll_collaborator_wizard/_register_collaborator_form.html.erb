@@ -16,7 +16,7 @@
    <% learning_item_global_product_ids.each do |learning_item_product_id| %>
     <%= form.hidden_field("learning_item_global_product_ids", multiple: true, value: learning_item_product_id) %>
    <% end %>
-   <div class='text-green-500 px-6 py-2'>
+   <div class='text-sm py-2'>
      <%= I18n.t('views.organizations.enroll_collaborators_wizard.expected_collaborators_enrolled') %>
    </div>
    <%= render(

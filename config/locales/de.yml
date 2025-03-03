@@ -4025,6 +4025,7 @@ de:
           title: Laden Sie die Liste Ihrer Mitarbeiter hoch
           subtitle: Die Liste muss das CSV-Format einhalten
           example_file: Beispieldatei herunterladen
+          upload_text: Laden Sie Ihre CSV-Datei hoch oder ziehen Sie sie per Drag & Drop.
         add_collaborator_modal:
           title: Fügen Sie einen Mitarbeiter hinzu
           subtitle: Bitte geben Sie die Daten des Mitarbeiters ein
@@ -4043,7 +4044,10 @@ de:
           free_of_charge: Kostenlos
           always_available: Den freien Zugang
           collaborators_enrolled: Registrierte Mitarbeiter
-          credits_left: Verfügbare Credits
+          no_seats_available: keine Plätze in den Klassen verfügbar
+          available_seats:
+            one: "1 Platz verfügbar"
+            other: "%{count} Plätze verfügbar"
           submit: Anmelden
     modal:
       cancel: Abbrechen

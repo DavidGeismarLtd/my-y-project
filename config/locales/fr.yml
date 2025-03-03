@@ -3539,7 +3539,7 @@ fr:
     categories: Catégories
     admin:
       organizations: Organisations
-    dashboard: Espace Entreprise
+    dashboard: Tableau de bord
     organization_space: Espace Entreprise
     site_currencies: Devise du site
     site_languages: Langue du site
@@ -4003,10 +4003,10 @@ fr:
             title: Racheter du budget de formation
             subtitle: Veuillez renseigner le montant que vous souhaitez acheter
         add_collaborator:
-          button: Ajouter un collaborateur
+          button: Ajouter
         add_collaborators:
           title: Collaborateurs
-          button: Uploader la liste de vos collaborateurs
+          button: Uploader une liste
         hero_banner:
           title: Apprenez comment utilisez votre pannel d'administration
           subtitle: Le pannel d'administration vous permet d'assigner vos collaborateurs à des formations
@@ -4016,6 +4016,7 @@ fr:
           title: Uploader la liste de vos collaborateurs
           subtitle: La liste doit respecter le format CSV
           example_file: Télécharger le fichier d'exemple
+          upload_text: Téléchargez votre fichier csv ou glissez-déposez
         add_collaborator_modal:
           title: Ajouter un collaborateur
           subtitle: Veuillez renseigner les détails du collborateur
@@ -4034,7 +4035,10 @@ fr:
           free_of_charge: Gratuit
           always_available: Accès libre
           collaborators_enrolled: Collaborateurs inscrits
-          credits_left: Crédits disponibles
+          no_seats_available: aucune place disponible
+          available_seats:
+            one: "1 place disponible"
+            other: "%{count} seats available"
           submit: Inscrire
     modal:
       cancel: Annuler

@@ -4025,6 +4025,7 @@ el:
           title: Φορτώστε τη λίστα των συνεργατών σας
           subtitle: Η λίστα πρέπει να είναι σύμφωνη με τη μορφή CSV
           example_file: Λήψη αρχείου δείγματος
+          upload_text: Ανεβάστε το αρχείο csv σας ή σύρετε και αποθέστε
         add_collaborator_modal:
           title: Προσθέστε έναν συνεργάτη
           subtitle: Παρακαλώ συμπληρώστε τις λεπτομέρειες του συνεργάτη
@@ -4043,7 +4044,10 @@ el:
           free_of_charge: Δωρεάν
           always_available: Ελεύθερη πρόσβαση
           collaborators_enrolled: Εγγεγραμμένοι συνεργάτες
-          credits_left: Διαθέσιμες μονάδες
+          no_seats_available: δεν υπάρχουν διαθέσιμες θέσεις στις τάξεις
+          available_seats:
+            one: "1 διαθέσιμη θέση"
+            other: "%{count} διαθέσιμες θέσεις"
           submit: Εγγραφείτε
     modal:
       cancel: Ακύρωση

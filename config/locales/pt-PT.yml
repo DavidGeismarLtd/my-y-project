@@ -4012,10 +4012,10 @@ pt:
             title: Redeem training budget
             subtitle: Please enter the amount you wish to redeem
         add_collaborator:
-          button: Add a collaborator
+          button: Add
         add_collaborators:
           title: Collaborators
-          button: Upload the list of your collaborators
+          button: Upload a list
         hero_banner:
           title: Learn how to use your admin panel
           subtitle: The administration panel allows you to assign your employees to training
@@ -4025,6 +4025,7 @@ pt:
           title: Upload the list of your collaborators
           subtitle: The list must respect the CSV format
           example_file: Download sample file
+          upload_text: Carregue seu arquivo csv ou arraste e solte
         add_collaborator_modal:
           title: Add a collaborator
           subtitle: Please fill in the details of the collaborator
@@ -4043,7 +4044,10 @@ pt:
           free_of_charge: Grátis
           always_available: Acesso livre
           collaborators_enrolled: Colaboradores registados
-          credits_left: Créditos disponíveis
+          no_seats_available: não há vagas disponíveis nas aulas
+          available_seats:
+            one: "1 seat available"
+            other: "%{count} seats available"
           submit: Registar
     modal:
       cancel: Cancelar

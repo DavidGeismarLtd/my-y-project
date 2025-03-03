@@ -3969,6 +3969,7 @@ th:
           title: อัปโหลดรายชื่อผู้ทำงานร่วมกันของคุณ
           subtitle: รายการต้องเป็นไปตามรูปแบบ CSV
           example_file: ดาวน์โหลดไฟล์ตัวอย่าง
+          upload_text: Upload your csv file or drag and drop
         add_collaborator_modal:
           title: เพิ่มผู้ทำงานร่วมกัน
           subtitle: กรุณากรอกรายละเอียดของผู้ทำงานร่วมกัน
@@ -3987,7 +3988,9 @@ th:
           free_of_charge: ฟรี
           always_available: เข้าใช้งานฟรี
           collaborators_enrolled: ผู้ทำงานร่วมกันที่ลงทะเบียนแล้ว
-          credits_left: เครดิตที่ใช้ได้
+          no_seats_available: ไม่มีที่นั่งในชั้นเรียน
+          available_seats:
+            other: "มีที่นั่งว่าง %{count} ที่"
           submit: ลงทะเบียน
     modal:
       cancel: ยกเลิก

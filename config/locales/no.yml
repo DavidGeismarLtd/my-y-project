@@ -4025,6 +4025,7 @@
           title: Last opp listen over samarbeidspartnerne dine
           subtitle: Listen må respektere CSV-formatet
           example_file: Last ned eksempelfil
+          upload_text: Last opp csv-filen din eller dra og slipp
         add_collaborator_modal:
           title: Legg til en samarbeidspartner
           subtitle: Vennligst fyll ut detaljer om samarbeidspartneren
@@ -4043,7 +4044,10 @@
           free_of_charge: Gratis
           always_available: Gratis tilgang
           collaborators_enrolled: Registrerte samarbeidspartnere
-          credits_left: Kreditt tilgjengelig
+          no_seats_available: ingen tilgjengelig plass
+          available_seats:
+            one: "1 setet tilgjengelig"
+            other: "%{count} tilgjengelige seter"
           submit: Påmelde
     modal:
       cancel: Kansellere

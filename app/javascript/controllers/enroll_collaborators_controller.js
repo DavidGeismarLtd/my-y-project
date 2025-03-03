@@ -12,6 +12,7 @@ export default class extends Controller {
   ]
 
   validate(event) {
+    console.log(event)
     var formData = Object.fromEntries(new FormData(this.selectCollaboratorsFormTarget).entries());
     let collaboratorIds = formData['collaborator_ids[]']
     let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
