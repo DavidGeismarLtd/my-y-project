@@ -13,6 +13,7 @@
 #  domain                                                   :string           default("lvh.me")
 #  email                                                    :string
 #  end_free_trial_date                                      :date
+#  entity_enabled                                           :boolean          default(FALSE)
 #  human_name                                               :string
 #  invoicing_service                                        :string           default("stripe")
 #  last_lms_sync_date                                       :datetime
@@ -208,6 +209,8 @@ class Account < ApplicationRecord
   has_many :customers, dependent: :destroy
   has_many :managers, dependent: :destroy
   has_many :published_products, -> { published_in_any_locale }, class_name: 'Product'
+  has_many :entities, dependent: :destroy
+  has_many :entities_products, dependent: :destroy
   delegate :app_logo, to: :app_style
   scope :auto_sync, -> { where(auto_sync: true) }
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :backoffice_language,

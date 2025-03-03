@@ -8,10 +8,14 @@ class EntitiesController < ApplicationController
     # editables_config = {
     #   value: page.editable_fields
     # }
+    # check authorization
+    authorize Entity
     @entities = Entity.published_products_in_catalog(@catalog, I18n.locale)
   end
 
   def show
+    # authorize
+    authorize Entity
     @entity = Entity.friendly.find(params[:id])
   end
 end

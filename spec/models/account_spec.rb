@@ -11,6 +11,7 @@
 #  domain                                                   :string           default("lvh.me")
 #  email                                                    :string
 #  end_free_trial_date                                      :date
+#  entity_enabled                                           :boolean          default(FALSE)
 #  human_name                                               :string
 #  invoicing_service                                        :string           default("stripe")
 #  last_lms_sync_date                                       :datetime

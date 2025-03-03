@@ -43,4 +43,9 @@ class Entity < ApplicationRecord
   validates :description, presence: true, length: { minimum: 2, maximum: 40 }
   validates :color, presence: true, format: { with: HEX_COLOR_REGEX, message: "must be a valid hex color code" }
 
+
+  def to_param
+    # the expression (id && id.to_s) is the original active record implementation
+    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+  end
 end

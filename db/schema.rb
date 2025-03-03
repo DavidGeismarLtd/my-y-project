@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_01_004919) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -74,6 +74,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_01_004919) do
     t.boolean "stripe_checkout_phone_number_collection", default: false
     t.string "riseup_cloud", default: "aws"
     t.jsonb "stripe_invoice_data", default: {}
+    t.boolean "entity_enabled", default: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
