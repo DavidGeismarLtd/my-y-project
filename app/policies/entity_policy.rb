@@ -1,0 +1,3 @@
+class EntityPolicy < AdministrationPolicy
+
+end

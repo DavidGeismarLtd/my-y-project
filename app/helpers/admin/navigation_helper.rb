@@ -156,7 +156,7 @@ module Admin
         },
         {
           section: t('common.product.users_and_role'),
-          items: %w[managers customers authors organizations registrations registration_requests
+          items: %w[managers customers authors organizations entities registrations registration_requests
                     tickets admin_import_from_lms_path stripe]
         },
         {

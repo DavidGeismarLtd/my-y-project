@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_28_082414) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_01_004919) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -406,6 +406,27 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_28_082414) do
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["label", "page_id"], name: "index_editable_fields_on_label_and_page_id", unique: true
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "entities", force: :cascade do |t|
+    t.string "name"
+    t.string "slug"
+    t.string "color"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_entities_on_account_id"
+  end
+
+  create_table "entities_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id"
+    t.bigint "entity_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_entities_products_on_account_id"
+    t.index ["entity_id"], name: "index_entities_products_on_entity_id"
+    t.index ["product_id"], name: "index_entities_products_on_product_id"
   end
 
   create_table "forced_revocation_links", force: :cascade do |t|
@@ -1873,6 +1894,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_28_082414) do
   add_foreign_key "categories_products", "products"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "entities", "accounts"
+  add_foreign_key "entities_products", "accounts"
   add_foreign_key "forced_revocation_links", "accounts"
   add_foreign_key "forced_revocation_links", "organizations"
   add_foreign_key "forced_revocation_links", "products"
