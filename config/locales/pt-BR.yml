@@ -3926,6 +3926,7 @@ pt:
         update: Atualizar
         cancel: Cancelar
     organizations:
+      request_quote: Request a quote
       sessionable_sessions_details:
         no_available_sessions: Nenhuma sessão disponível
       select_quantity:
@@ -4024,6 +4025,7 @@ pt:
           title: Upload the list of your collaborators
           subtitle: The list must respect the CSV format
           example_file: Download sample file
+          upload_text: Upload your csv file or drag and drop
         add_collaborator_modal:
           title: Add a collaborator
           subtitle: Please fill in the details of the collaborator
@@ -4042,7 +4044,10 @@ pt:
           free_of_charge: Gratuito
           always_available: Acesso livre
           collaborators_enrolled: Colaboradores registados
-          credits_left: Créditos disponíveis
+          no_seats_available: não há vagas disponíveis nas aulas
+          available_seats:
+            one: "1 vaga disponível"
+            other: "%{count} vagas disponíveis"
           submit: Inscrever
     modal:
       cancel: Cancelar

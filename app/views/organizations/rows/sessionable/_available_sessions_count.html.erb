@@ -1,7 +1,7 @@
-<p class="mb-1 flex items-center text-sm text-gray-500">
-  <%= svg_icon(name: "session", classes: "h-5 w-5", stroke: 'black') %>
+<p class="mb-2 flex items-center text-sm">
+  <i class="fa-fw fa-regular fa-screen-users mr-1 w-4 h-4"></i>
   <% if sessionable.available_sessions %>
-    <span class="truncate">
+    <span class="truncate" title="<%= sessionable.available_sessions.count %> <%= I18n.t('views.organizations.show.rows.sessions') %>">
       <%= sessionable.available_sessions.count %>
         <%= I18n.t('views.organizations.show.rows.sessions') %>
     </span>

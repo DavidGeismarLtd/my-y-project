@@ -3868,6 +3868,7 @@ zh-CN:
         update: 更新
         cancel: 取消
     organizations:
+      request_quote: 请求报价
       sessionable_sessions_details:
         no_available_sessions: 没有可用的课程时段
       select_quantity:
@@ -3966,6 +3967,7 @@ zh-CN:
           title: 上传您的合作者列表
           subtitle: 列表必须符合CSV格式
           example_file: 下载示例文件
+          upload_text: 上传您的CSV文件或拖放
         add_collaborator_modal:
           title: 添加合作者
           subtitle: 请填写合作者的详细信息
@@ -3984,7 +3986,9 @@ zh-CN:
           free_of_charge: 免费
           always_available: 免费访问
           collaborators_enrolled: 注册合作者
-          credits_left: 可用积分
+          no_seats_available: 班级中没有可用座位
+          available_seats:
+            other: "%{count}个席位可用"
           submit: 注册
     modal:
       cancel: 取消

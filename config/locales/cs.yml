@@ -4038,6 +4038,7 @@ cs:
         update: Aktualizovat
         cancel: Zrušit
     organizations:
+      request_quote: Požádat o cenovou nabídku
       sessionable_sessions_details:
         no_available_sessions: Žádné dostupné hodiny školení
       select_quantity:
@@ -4136,6 +4137,7 @@ cs:
           title: Nahrát seznam spolupracovníků
           subtitle: Seznam musí být ve formátu CSV
           example_file: Stáhnout vzorový soubor
+          upload_text: Nahrát soubor csv nebo přetáhnout
         add_collaborator_modal:
           title: Přidat spolupracovníka
           subtitle: Vyplňte prosím údaje o spolupracovníkovi
@@ -4154,7 +4156,12 @@ cs:
           free_of_charge: Zdarma
           always_available: Volný přístup
           collaborators_enrolled: Registrovaní spolupracovníci
-          credits_left: Dostupné kredity
+          no_seats_available: v hodinách nejsou k dispozici žádná místa
+          available_seats:
+            one: "1 volné místo"
+            few: "%{count} volná místa"
+            many: "%{count} volných míst"
+            other: "%{count} volných míst"
           submit: Registrovat
     modal:
       cancel: Zrušit

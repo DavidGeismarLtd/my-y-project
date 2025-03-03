@@ -1,11 +1,4 @@
-<div class="relative">
-  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-    <!-- Heroicon name: solid/search -->
-    <%= svg_icon(
-        name: "search",
-        classes: "h-5 w-5 text-gray-400",
-      ) %>
-  </div>
+<div class="input white flex-shrink mr-2 w-full icon-left">
   <%= text_field_tag(
     'search',
     nil,
@@ -14,6 +7,7 @@
       action: 'input->table-search#filter',
       table_search_target: 'query'
     },
-    class: 'p-2 border focus:ring-indigo-500 focus:border-indigo-500 w-full rounded-none rounded-l-md pl-10 sm:block sm:text-sm border-gray-300'
+    class: 'white-input w-full'
   ) %>
+  <i class="fa-regular fa-magnifying-glass"></i>
 </div>

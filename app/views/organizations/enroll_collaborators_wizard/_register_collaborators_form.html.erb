@@ -20,7 +20,7 @@
     <%= form.hidden_field :collaborator_ids, multiple: true, value: collaborator.id %>
    <% end %>
 
-  <div class='text-green-500 px-6 py-2'><%= I18n.t('views.organizations.enroll_collaborator_wizard.expected_collaborators_enrolled') %></div>
+  <div class='text-sm py-4'><%= I18n.t('views.organizations.enroll_collaborator_wizard.expected_collaborators_enrolled') %></div>
   <%= render(
     partial: 'expected_assignations_rows',
     layout: 'layouts/organizations/recap_table',

@@ -3926,6 +3926,7 @@ nl:
         update: Update
         cancel: Annuleren
     organizations:
+      request_quote: Offerte aanvragen
       sessionable_sessions_details:
         no_available_sessions: Geen beschikbare sessies
       select_quantity:
@@ -4024,6 +4025,7 @@ nl:
           title: Upload de lijst van uw medewerkers
           subtitle: De lijst moet voldoen aan het CSV-formaat
           example_file: Voorbeeldbestand downloaden
+          upload_text: Upload uw csv-bestand of sleep it erheen
         add_collaborator_modal:
           title: Een medewerker toevoegen
           subtitle: Gelieve de gegevens van de medewerker in te vullen
@@ -4042,7 +4044,10 @@ nl:
           free_of_charge: Gratis
           always_available: Vrije toegang
           collaborators_enrolled: Ingeschreven medewerkers
-          credits_left: Beschikbare credits
+          no_seats_available: geen plaatsen meer beschikbaar voor de trainingen
+          available_seats:
+            one: "1 plaats beschikbaar"
+            other: "%{count} plaatsen beschikbaar"
           submit: Registreren
     modal:
       cancel: Annuleren

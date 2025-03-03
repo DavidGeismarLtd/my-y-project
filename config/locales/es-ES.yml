@@ -3926,6 +3926,7 @@ es:
         update: Actualizar
         cancel: Cancelar
     organizations:
+      request_quote: Solicitar presupuesto
       sessionable_sessions_details:
         no_available_sessions: No hay sesiones disponibles
       select_quantity:
@@ -4024,6 +4025,7 @@ es:
           title: Subir la lista de sus colaboradores
           subtitle: La lista debe respetar el formato CSV
           example_file: Descargar archivo de ejemplo
+          upload_text: Suba su archivo csv o arrástrelo y suéltelo
         add_collaborator_modal:
           title: Añadir un colaborador
           subtitle: Por favor, rellene los datos del colaborador
@@ -4042,7 +4044,10 @@ es:
           free_of_charge: Gratis
           always_available: Acceso libre
           collaborators_enrolled: Colaboradores registrados
-          credits_left: Créditos disponibles
+          no_seats_available: no hay plazas disponibles en las clases
+          available_seats:
+            one: "1 plaza disponible"
+            other: "%{count} plazas disponibles"
           submit: Registro
     modal:
       cancel: Cancelar

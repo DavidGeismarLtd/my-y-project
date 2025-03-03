@@ -3868,6 +3868,7 @@ vi:
         update: Cập nhật
         cancel: Hủy bỏ
     organizations:
+      request_quote: Yêu cầu báo giá
       sessionable_sessions_details:
         no_available_sessions: Không có lớp học khả dụng
       select_quantity:
@@ -3966,6 +3967,7 @@ vi:
           title: Tải lên danh sách cộng tác viên của bạn
           subtitle: Danh sách phải theo định dạng CSV
           example_file: Tải xuống tệp mẫu
+          upload_text: Tải lên tệp csv của bạn hoặc kéo và thả
         add_collaborator_modal:
           title: Thêm một cộng tác viên
           subtitle: Vui lòng điền thông tin chi tiết của cộng tác viên
@@ -3984,7 +3986,9 @@ vi:
           free_of_charge: Miễn phí
           always_available: Truy cập miễn phí
           collaborators_enrolled: Cộng tác viên đã đăng ký
-          credits_left: Tín dụng khả dụng
+          no_seats_available: không còn chỗ trống trong lớp học này
+          available_seats:
+            other: "%{count} chỗ khả dụng"
           submit: Đăng ký
     modal:
       cancel: Hủy bỏ

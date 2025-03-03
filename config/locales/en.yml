@@ -280,7 +280,7 @@ en:
       back_to_app: Back to site
       search_results: Search results
       results_count: "%{resources_count} results"
-      no_results: No results
+      no_results: No result
       responsive_tabs:
         content: Content
         filter: Filters
@@ -1749,6 +1749,7 @@ en:
         update: Update
         cancel: Cancel
     organizations:
+      request_quote: Request a quote
       sessionable_sessions_details:
         no_available_sessions: No available sessions
       select_quantity:
@@ -1834,10 +1835,10 @@ en:
             title: Redeem training budget
             subtitle: Please enter the amount you wish to redeem
         add_collaborator:
-          button: Add a collaborator
+          button: Add
         add_collaborators:
           title: Collaborators
-          button: Upload the list of your collaborators
+          button: Upload a list
         hero_banner:
           title: Learn how to use your admin panel
           subtitle: The administration panel allows you to assign your employees to training
@@ -1847,6 +1848,7 @@ en:
           title: Upload the list of your collaborators
           subtitle: The list must respect the CSV format
           example_file: Download sample file
+          upload_text: Upload your csv file or drag and drop 
         add_collaborator_modal:
           title: Add a collaborator
           subtitle: Please fill in the details of the collaborator
@@ -1865,7 +1867,10 @@ en:
           free_of_charge: Free
           always_available: Free access
           collaborators_enrolled: Registered collaborators
-          credits_left: Credits available
+          no_seats_available: no seats available
+          available_seats:
+            one: "1 seat available"
+            other: "%{count} seats available"
           submit: Register
     modal:
       cancel: Cancel
@@ -2365,7 +2370,7 @@ en:
           no_creds: Please fill your LMS api credentials in the Global configuration tab
         wait: Currently importing from LMS, please reload the page in a few seconds
     form:
-      submit: Save changes
+      submit: Save
       create: Create
     placeholders:
       font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography

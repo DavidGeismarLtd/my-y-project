@@ -21,4 +21,12 @@ module OrganizationHelper
 
     return valid_credit_for_product_count unless valid_credit_for_product_count.zero?
   end
+
+  def available_seats_tag_organization_session(count)
+    if count.zero?
+      I18n.t('views.organizations.show.rows.no_seats_available')
+    else
+      I18n.t('views.organizations.show.rows.available_seats', count: count)
+    end
+  end
 end

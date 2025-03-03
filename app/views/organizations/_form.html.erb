@@ -13,7 +13,7 @@
       <%= f.label :learners_count %>
     </div>
     <div class="mt-1 field-unit__field">
-      <%= f.select :learners_count, learners_count_select_values, {prompt: :learners_count}, {class: "w-full py-3 px-4 shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md"} %>
+      <%= f.select :learners_count, learners_count_select_values, {prompt: :learners_count}, {class: "w-full"} %>
     </div>
   </div>
 
@@ -22,7 +22,7 @@
       <%= f.label :last_name %>
     </div>
     <div class="mt-1 field-unit__field">
-      <%= f.text_field :last_name, required: true, placeholder: I18n.t('common.organization_form.organization_owner_last_name'), class: "w-full py-3 px-4 shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :last_name, required: true, placeholder: I18n.t('common.organization_form.organization_owner_last_name'), class: "w-full" %>
     </div>
   </div>
 
@@ -31,7 +31,7 @@
       <%= f.label :first_name %>
     </div>
     <div class="mt-1 field-unit__field">
-      <%= f.text_field :first_name, required: true, placeholder: I18n.t('common.organization_form.organization_owner_first_name'), class: "w-full py-3 px-4 shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :first_name, required: true, placeholder: I18n.t('common.organization_form.organization_owner_first_name'), class: "w-full" %>
     </div>
   </div>
 
@@ -40,7 +40,7 @@
       <%= f.label :email %>
     </div>
     <div class="mt-1 field-unit__field">
-      <%= f.text_field :email, required: true, placeholder: I18n.t('common.organization_form.email'), class: "w-full py-3 px-4 shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      <%= f.text_field :email, required: true, placeholder: I18n.t('common.organization_form.email'), class: "w-full" %>
     </div>
   </div>
 
@@ -49,7 +49,7 @@
       <%= f.label :password %>
     </div>
     <div class="mt-1 field-unit__field">
-      <%= f.password_field :password, required: true, autocomplete: "new-password", class: "w-full py-3 px-4 shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md", placeholder: I18n.t('views.devise.registrations.new.password') %>
+      <%= f.password_field :password, required: true, autocomplete: "new-password", class: "w-full", placeholder: I18n.t('views.devise.registrations.new.password') %>
     </div>
   </div>
   

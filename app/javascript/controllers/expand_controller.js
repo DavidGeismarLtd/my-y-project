@@ -23,13 +23,17 @@ export default class extends Controller {
   }
 
   _expanded() {
-    return this.caretTarget.classList.contains(this.activeClassValue)
+    if (this.hasCaretTarget) {
+      return this.caretTarget.classList.contains(this.activeClassValue)
+    }
   }
 
   _expand() {
-    this.caretTarget.classList.add(this.activeClassValue)
-    this.expandableTarget.classList.remove("max-h-0")
-    this.expandableTarget.classList.add("max-h-100")
+    if (this.hasCaretTarget)  {
+      this.caretTarget.classList.add(this.activeClassValue)
+      this.expandableTarget.classList.remove("max-h-0")
+      this.expandableTarget.classList.add("max-h-100")
+    }
   }
 
   _collapse() {

@@ -3870,6 +3870,7 @@ ko:
         update: 업데이트
         cancel: 취소
     organizations:
+      request_quote: 견적 요청
       sessionable_sessions_details:
         no_available_sessions: 이용 가능한 세션이 없습니다.
       select_quantity:
@@ -3968,6 +3969,7 @@ ko:
           title: 공동 작업자 목록 업로드
           subtitle: 목록은 CSV 형식을 따라야 합니다.
           example_file: 샘플 파일 다운로드
+          upload_text: csv 파일을 업로드하거나 끌어서 놓으세요
         add_collaborator_modal:
           title: 공동 작업자 추가
           subtitle: 공동 작업자의 세부 정보를 입력하세요.
@@ -3986,7 +3988,9 @@ ko:
           free_of_charge: 무료
           always_available: 무료 액세스
           collaborators_enrolled: 등록된 공동 작업자
-          credits_left: 사용 가능한 크레딧
+          no_seats_available: 강의실에 남은 좌석이 없습니다
+          available_seats:
+            other: "%{count} seats available"
           submit: 등록
     modal:
       cancel: 취소

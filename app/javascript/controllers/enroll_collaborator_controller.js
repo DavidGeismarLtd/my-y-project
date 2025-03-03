@@ -18,11 +18,11 @@ export default class extends Controller {
     let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
     if (learningItemGlobalProductIds) {
       this.submitButtonTarget.classList.add('btn-active-primary')
-      this.submitButtonTarget.classList.remove('btn-disabled')
+      this.submitButtonTarget.classList.remove('disabled')
       this.submitButtonTarget.disabled = false
     } else {
       this.submitButtonTarget.classList.remove('btn-active-primary')
-      this.submitButtonTarget.classList.add('btn-disabled')
+      this.submitButtonTarget.classList.add('disabled')
       this.submitButtonTarget.disabled = true
     }
   }

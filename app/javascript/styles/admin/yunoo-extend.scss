@@ -43,7 +43,6 @@
     align-items: center!important;
     padding: 1rem;
     border-radius: .25rem;
-    box-shadow: 0 1px 7.4px #4b4b7b1f;
     i {
         display: flex;
         align-items: center;
@@ -937,6 +936,11 @@ body,
             font-size: 20px;
             font-weight: 600;
         }
+        &:not(:has(.head .title)) {
+            .elements  > .field-unit:first-child {
+                padding-top: 0;
+              }
+        }
         .elements {
             > :first-child {
                 padding-top: 1.5rem;
@@ -964,6 +968,7 @@ body,
                     margin-top: 2rem;
                 }
             }
+
         }
         .head {
             &:not(:has(.title)) {

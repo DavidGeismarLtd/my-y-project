@@ -14,7 +14,7 @@
   </div>
 <% end %>
 
-<%= form_with local: true, model: organization_form, url: admin_organizations_path, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8" do |f| %>
+<%= form_with local: true, model: organization_form, url: admin_organizations_path, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8 bg-white border border-riseup-inputs-border-default p-[24px] rounded-md" do |f| %>
   <div class="field-unit field-unit--string field-unit--required">
     <div class="field-unit__label">
       <%= f.label :name, required: false %>

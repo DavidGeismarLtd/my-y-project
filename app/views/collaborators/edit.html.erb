@@ -1,5 +1,5 @@
-<div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-  <%= form_with(model: @collaborator, url: organization_collaborator_url(params[:organization_id]), method: :patch, local: true, data: { turbo: false }) do |form| %>
+<div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 flex-grow flex flex-col">
+  <%= form_with(model: @collaborator, url: organization_collaborator_url(params[:organization_id]), method: :patch, local: true, data: { turbo: false }, class: "m-auto") do |form| %>
     <% if @collaborator.errors.any? %>
       <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
         <strong class="font-bold"><%= pluralize(quote.errors.count, "error") %></strong> prohibited this quote from being saved:
@@ -16,48 +16,52 @@
       </div>
     <% end %>
 
-  <div class="space-y-12">
-    <div class="border-gray-900/10 pb-12">
-      <h2 class="text-base font-semibold leading-7"><%=  I18n.t('views.collaborators.edit.personal_informations.title') %> </h2>
-      <p class="mt-1 text-sm leading-6 text-gray-600"><%=  I18n.t('views.collaborators.edit.personal_informations.description') %></p>
-
-      <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-        <div class="sm:col-span-3">
-          <%= form.label :first_name, class: "block text-sm font-medium leading-6" %>
-          <div class="mt-2">
-            <%= form.text_field :first_name,  class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+    <div class="space-y-12">
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%=  I18n.t('views.collaborators.edit.personal_informations.title') %> </h2>
+        <p class="mt-1 text-sm leading-6"><%=  I18n.t('views.collaborators.edit.personal_informations.description') %></p>
+        <div class="grid grid-cols-1 gap-y-4 lg:grid-cols-2 lg:gap-x-4 mt-4">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :first_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :first_name,  class: "block w-full" %>
+            </div>
           </div>
+
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :last_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :last_name,  class: "block w-full" %>
+            </div>
+          </div>
+
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :email %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.email_field :email, class: "block w-full"%>
+            </div>
+          </div>
+          <%#
+            <div class="sm:col-span-4">
+              <%= form.label :avatar, class: "block text-sm font-medium leading-6" %>
+          <%#
+              <div class="mt-2">
+                <%= form.file_field :avatar, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"%>
+          <%#    </div> 
+            </div> %>
         </div>
-
-        <div class="sm:col-span-3">
-            <%= form.label :last_name, class: "block text-sm font-medium leading-6" %>          
-          <div class="mt-2">
-            <%= form.text_field :last_name,  class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
-          </div>
-        </div>
-
-        <div class="sm:col-span-4">
-          <%= form.label :email, class: "block text-sm font-medium leading-6" %>
-          <div class="mt-2">
-            <%= form.email_field :email, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"%>
-          </div>
-        </div>
-
-        <div class="sm:col-span-4">
-          <%= form.label :avatar, class: "block text-sm font-medium leading-6" %>
-          <div class="mt-2">
-            <%= form.file_field :avatar, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"%>
-          </div>
+        
+        <div class="mt-4 flex items-center justify-end gap-x-4">
+          <%= link_to I18n.t('views.collaborators.action.cancel'), organization_path(params[:organization_id]),  class: "btn btn-secondary" %>
+          <%= form.submit I18n.t('views.collaborators.action.update'), class: "btn btn-primary" %>
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="mt-6 flex items-center justify-end gap-x-6">
-    <%= link_to I18n.t('views.collaborators.action.cancel'), organization_path(params[:organization_id]),  class: "cursor-pointer rounded-md bg-gray-100 px-6 py-3 text-sm font-semibold text-black shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary" %>
-    <%= form.submit I18n.t('views.collaborators.action.update'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary" %>
-  </div>
-
-  
   <% end %>
 </div>

@@ -35,20 +35,20 @@
         I18n.t('register', scope: i18n_scope),
         organization_enroll_collaborator_wizard_select_learning_items_path(organization, collaborator_id: collaborator.id, locale: I18n.locale),
         remote: true,
-        class: "bg-primary-as-text enroll-collaborator-to-learning-items",
+        class: "btn btn-primary !inline-flex small-size enroll-collaborator-to-learning-items",
         data: data_remote_modal
       )%>
       <% if collaborator.is_a?(Collaborator) %>
         <%= link_to(
           I18n.t('edit', scope: i18n_scope),
           edit_organization_collaborator_path(organization, collaborator),
-          class: "ml-4 text-orange-500 enroll-collaborator-to-learning-items",
+          class: "ml-2 btn btn-primary !inline-flex small-size enroll-collaborator-to-learning-items",
         ) %>
       <% end %>
       <%= link_to(
         I18n.t('remove_collaborator_from_organization.remove', scope: i18n_scope),
         organization_organizations_user_path(organization, collaborator),
-        class: "ml-4 text-red-500 enroll-collaborator-to-learning-items",
+        class: "ml-2 btn btn-secondary !inline-flex small-size enroll-collaborator-to-learning-items",
         data: {
           method: :delete,
           confirm: I18n.t('remove_collaborator_from_organization.confirm', scope: i18n_scope)
