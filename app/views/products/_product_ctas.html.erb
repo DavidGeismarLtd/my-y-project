@@ -14,7 +14,7 @@
   <%= render "products/ctas/product_cta_for_organization_owner", user: current_user, product: %>
 <% elsif current_user&.has_access_to_product?(product) %>
   <%= render "products/ctas/current_user_has_access_to_product_cta", user: current_user, product: %>
-<% elsif product.should_display_sessions_selector? %>
+<% elsif product.should_display_sessions? %>
   <%= render "products/ctas/display_sessions_selector_cta", product:, cart_has_product: %>
 <% elsif product.acquisition_mode_free? %>
   <%= render "products/ctas/acquisition_mode_free_cta", product: %>

@@ -88,7 +88,8 @@ class Product < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
   PAYSTACK_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription].freeze
   STRIPE_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription tiered_with_subscription tiered].freeze
-
+  DISPLAYABLE_SESSION_TYPES = %w[display_sessions_with_future_end_date display_sessions_with_future_start_date custom].freeze
+  PURCHASABLE_MODES = %w[payment subscription tiered tiered_with_subscription].freeze
   attr_accessor :valid_credits_count
 
   present_select_options(
@@ -376,17 +377,8 @@ class Product < ApplicationRecord
     LmsType.namespace_for(account.lms_type)::FetchAvailableSessionsForProduct.call(product: self)
   end
 
-  def should_display_sessions_selector?
-    display_sessions_sessions_selection_mode? && learning_item&.sessionable?
-  end
-
-  def display_sessions_sessions_selection_mode?
-    %w[display_sessions_with_future_end_date display_sessions_with_future_start_date
-       custom].include?(sessions_selection_mode)
-  end
-
   def purchasable?
-    %w[payment subscription tiered tiered_with_subscription].include?(acquisition_mode)
+    PURCHASABLE_MODES.include?(acquisition_mode)
   end
 
   def non_tiered_purchasable?
@@ -514,6 +506,12 @@ class Product < ApplicationRecord
     ::FriendlyId::Disabler.disabled? ? id&.to_s : super
   end
 
+
+  def should_display_sessions?
+    return true if account.lms_type == 'three_sixty_learning'
+    
+    DISPLAYABLE_SESSION_TYPES.include?(sessions_selection_mode) && learning_item&.sessionable?
+  end
   private
 
 

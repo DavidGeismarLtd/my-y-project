@@ -19,7 +19,7 @@ module LearningManagementSystems
         when 'custom'
           product.send(session_method).order_by_start_date_asc.available_seats
         else
-          learning_item.rise_up_session_groups.future_end_date.order_by_start_date_asc.available_seats
+          []
         end
       end
 

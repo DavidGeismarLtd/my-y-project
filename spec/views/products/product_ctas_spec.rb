@@ -44,7 +44,7 @@ RSpec.describe 'products/_product_ctas.html.erb', type: :view do
 
       context 'when product should display sessions selector' do
         before do
-          allow(product).to receive(:should_display_sessions_selector?).and_return(true)
+          allow(product).to receive(:should_display_sessions?).and_return(true)
           render partial: 'products/product_ctas', locals: { product:, cart_has_product: false }
         end
 

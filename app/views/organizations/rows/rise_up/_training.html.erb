@@ -24,11 +24,12 @@
     </td>
     <td class="whitespace-nowrap p-4 text-sm display">
       <%= render('organizations/rows/product/pricing', product: product) %>
+
       <%= render(
           'organizations/rows/sessionable/available_sessions_count',
           show_enroll_button: show_enroll_button,
           sessionable: learning_item
-        ) %>
+        ) if product.should_display_sessions? %>
       <%= render(
         'organizations/rows/product/credit_count',
         credit_count: credit_count,
@@ -40,7 +41,7 @@
         <%= render 'organizations/rows/product/skills', product: product %>
       </div>
     </td>
-    <% if product.available_sessions.count.positive? %>
+    <% if product.should_display_sessions? %>
       <td class='cursor-pointer p-4 text-right' colspan="2">
         <%= render(
           'organizations/rows/sessionable/expand_sessions_caret',
@@ -69,7 +70,7 @@
     </td>
     <% end %>
   <% end %>
-  <% if product.available_sessions.count.positive? %>
+  <% if product.should_display_sessions?  %>
     <tr>
       <td colspan="4">
         <%= content_tag(
