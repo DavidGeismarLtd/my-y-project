@@ -35,10 +35,11 @@
 <tbody class="w-full h-full divide-y divide-riseup-inputs-border-default !border-t-0">
   <% collaborators.each do |collaborator| %>
     <%= render(
-      'organizations/collaborators/row',
-      collaborator: collaborator,
-      with_actions: with_actions,
-      with_details_modal: with_details_modal,
-      form: form) %>
+        'organizations/collaborators/row',
+        collaborator: collaborator,
+        with_actions: with_actions,
+        with_details_modal: with_details_modal,
+        form: form
+      ) %>
   <% end %>
 </tbody>

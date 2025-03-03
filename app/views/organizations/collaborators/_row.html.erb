@@ -25,7 +25,7 @@
   <% end %>
   <td class="px-6 py-4 whitespace-nowrap">
     <% link_path = with_details_modal ? organization_registrations_for_user_path(organization, collaborator.id, locale: I18n.locale) : "#" %>
-    <%= link_to link_path, remote: with_details_modal,  data: data_remote_modal do %>
+    <%= link_to link_path, remote: with_details_modal, data: form ? nil : data_remote_modal do %>
       <%= render 'learners/learner', learner: collaborator %>
     <% end %>
   </td>

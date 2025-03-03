@@ -31,12 +31,6 @@ module Organizations
         "#{sessionable.open_for_registrations_session.to_global_id}-#{product.id}"
       end
 
-      def can_be_selected?
-        form &&
-          organization.can_spend_on_product(product, credit_count) &&
-          sessionable&.future_end_date_sessions.present?
-      end
-
       def tr_data_attributes
         return {} unless sessionable.sessionable?
 
