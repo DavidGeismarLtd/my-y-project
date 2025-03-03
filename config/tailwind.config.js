@@ -89,6 +89,12 @@ export default {
           'text-light-gray': '#8898AA',
           'text-dark-gray': '#8B8E94',
           'text-light-blue': '#1796C1',
+          'text-success': '#007831',
+          'border-success': '#00C851',
+          'bg-success': '#F7FDFA',
+          'text-empty': '#8B8E94',
+          'border-empty': '#8B8E94',
+          'bg-empty': '#F3F3F3',
           primary: {
             50: '#ffedeb',
             100: '#fce1de',

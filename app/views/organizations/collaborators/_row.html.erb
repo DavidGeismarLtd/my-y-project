@@ -6,9 +6,10 @@
 <tr class='searchable'>
   <!-- data-target-id="collaborator-modal-<%# collaborator.id %>" -->
   <% if form %>
-    <td class="relative w-12 px-6 sm:w-16 sm:px-8">
+    <td class="relative w-8 p-4 pr-0">
       <div class="absolute inset-y-0 left-0"></div>
-      <%= form.check_box(
+      <div class="!inline-flex">
+          <%= form.check_box(
             :collaborator_ids,
             {
               data: {
@@ -16,14 +17,15 @@
                 action: "change->enroll-collaborators#validate",
               },
               multiple: true,
-              class: "collaborator-checkbox absolute left-4 top-1/2 -mt-2 h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:ring-indigo-500 sm:left-6"
+              class: "!inline-flex"
             },
             collaborator.id,
             nil
           ) %>
+      </div>
     </td>
   <% end %>
-  <td class="px-6 py-4 whitespace-nowrap">
+  <td class="<%= form ? "pl-4" : "" %> px-6 py-4 whitespace-nowrap">
     <% link_path = with_details_modal ? organization_registrations_for_user_path(organization, collaborator.id, locale: I18n.locale) : "#" %>
     <%= link_to link_path, remote: with_details_modal, data: form ? nil : data_remote_modal do %>
       <%= render 'learners/learner', learner: collaborator %>

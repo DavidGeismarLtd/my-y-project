@@ -1,12 +1,14 @@
 <% if credit_count || free %>
-  <div class="space-x-2 space-y-2 border border-riseup-inputs-border-default rounded-md inline">
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm">
-          <% if credit_count && !free %>
-            <%= available_seats_tag_organization_session(credit_count) %>
-          <% end %>
-          <% if free %>
-            <%= I18n.t('views.organizations.show.rows.free_of_charge') %>
-          <% end %>
-      </span>
+  <div class="space-x-2 space-y-2">  
+    <% if credit_count && !free %>
+    <span class="inline-flex space-x-2 space-y-2 border <%= credit_count.zero? ? "border-riseup-border-empty text-riseup-text-empty bg-riseup-bg-empty" : "border-riseup-border-success text-riseup-text-success bg-riseup-bg-success" %> rounded-md px-2.5 py-0.5 text-sm">
+      <%= available_seats_tag_organization_session(credit_count) %>
+    </span>
+    <% end %>
+    <% if free %>
+    <span class="inline-flex space-x-2 space-y-2 border border-riseup-inputs-border-default rounded-md px-2.5 py-0.5 text-sm">
+      <%= I18n.t('views.organizations.show.rows.free_of_charge') %>
+    </span>
+    <% end %>
   </div>
 <% end %>
