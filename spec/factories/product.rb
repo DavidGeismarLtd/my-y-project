@@ -249,6 +249,16 @@ FactoryBot.define do
       end
     end
 
+    trait :with_rise_up_training do
+      after(:build) do |product|
+        training = create(
+          :rise_up_training,
+          account: product.account
+        )
+        product.learning_item = training
+      end
+    end
+
     trait :with_training_with_future_start_date_session_groups do
       after(:build) do |product|
         training = create(

@@ -16,7 +16,8 @@ RSpec.shared_context 'requests_context', shared_context: :metadata do
       :with_currency_usd,
       :with_shop,
       :with_app_style,
-      lms_type:
+      lms_type:,
+      entity_enabled: true
     )
   end
 
