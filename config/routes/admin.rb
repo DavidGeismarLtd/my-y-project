@@ -21,6 +21,9 @@ namespace :admin do
     delete :image_cover_5x2, on: :member, action: :detach_image_cover_5x2
     delete :course_program_pdf, on: :member, action: :detach_course_program_pdf
   end
+
+  resources :entities
+  resources :entities_products, only: [:create, :destroy]
   # product dependencies
   resources :authors
   resources :testimonials

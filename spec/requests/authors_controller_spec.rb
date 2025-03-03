@@ -8,7 +8,7 @@ RSpec.describe 'Authors', type: :request do
   end
   describe 'GET /index' do
     let!(:author) { create(:author, account:) }
-    let!(:product) { create(:product, author:, publication_status: { fr: true }, account:) }
+    let!(:product) { create(:product, :with_rise_up_training, author:, publication_status: { fr: true }, account:) }
 
     it 'returns http success' do
       get '/fr/authors'

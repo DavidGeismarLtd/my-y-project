@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -74,6 +74,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
     t.boolean "stripe_checkout_phone_number_collection", default: false
     t.string "riseup_cloud", default: "aws"
     t.jsonb "stripe_invoice_data", default: {}
+    t.boolean "entity_enabled", default: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -406,6 +407,27 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["label", "page_id"], name: "index_editable_fields_on_label_and_page_id", unique: true
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "entities", force: :cascade do |t|
+    t.string "name"
+    t.string "slug"
+    t.string "color"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_entities_on_account_id"
+  end
+
+  create_table "entities_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id"
+    t.bigint "entity_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_entities_products_on_account_id"
+    t.index ["entity_id"], name: "index_entities_products_on_entity_id"
+    t.index ["product_id"], name: "index_entities_products_on_product_id"
   end
 
   create_table "forced_revocation_links", force: :cascade do |t|
@@ -1273,6 +1295,44 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
     t.index ["rise_up_training_id"], name: "index_rise_up_modules_on_rise_up_training_id"
   end
 
+  create_table "rise_up_partners", force: :cascade do |t|
+    t.string "slug"
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data"
+    t.string "lifecycle", default: "live"
+    t.string "color"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_partners_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_rise_up_partners_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "rise_up_partners_training_paths", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.bigint "training_path_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "partner_id", "training_path_id"], name: "index_unique_partners_training_paths", unique: true
+    t.index ["account_id"], name: "index_rise_up_partners_training_paths_on_account_id"
+    t.index ["partner_id"], name: "index_rise_up_partners_training_paths_on_partner_id"
+    t.index ["training_path_id"], name: "index_rise_up_partners_training_paths_on_training_path_id"
+  end
+
+  create_table "rise_up_partners_trainings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.bigint "training_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "partner_id", "training_id"], name: "index_unique_partners_trainings", unique: true
+    t.index ["account_id"], name: "index_rise_up_partners_trainings_on_account_id"
+    t.index ["partner_id"], name: "index_rise_up_partners_trainings_on_partner_id"
+    t.index ["training_id"], name: "index_rise_up_partners_trainings_on_training_id"
+  end
+
   create_table "rise_up_products_session_groups", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
@@ -1835,6 +1895,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
   add_foreign_key "categories_products", "products"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "entities", "accounts"
+  add_foreign_key "entities_products", "accounts"
   add_foreign_key "forced_revocation_links", "accounts"
   add_foreign_key "forced_revocation_links", "organizations"
   add_foreign_key "forced_revocation_links", "products"
@@ -1916,6 +1978,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_21_151959) do
   add_foreign_key "rise_up_groups", "accounts"
   add_foreign_key "rise_up_modules", "accounts"
   add_foreign_key "rise_up_modules", "rise_up_trainings"
+  add_foreign_key "rise_up_partners", "accounts"
   add_foreign_key "rise_up_products_session_groups", "accounts"
   add_foreign_key "rise_up_products_session_groups", "products"
   add_foreign_key "rise_up_products_session_groups", "rise_up_session_groups"

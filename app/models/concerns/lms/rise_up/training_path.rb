@@ -8,86 +8,96 @@ module Lms
       extend ActiveSupport::Concern
       class_methods do
         def upsert_from_rise_up(lms_training_path, account)
-          upsert(
-            {
+          ActiveRecord::Base.transaction do
+            training_path = ::RiseUp::TrainingPath.find_or_initialize_by(
               lms_id: lms_training_path.id,
-              lms_name: lms_training_path.title,
-              lms_data: lms_training_path,
               account_id: account.id
-            },
-            unique_by: %i[lms_id account_id]
-          )
+            )
+            training_path.assign_attributes(
+              lms_name: lms_training_path.title,
+              lms_data: lms_training_path
+            )
+            training_path.save!
 
-          training_path = find_by(lms_id: lms_training_path.id, account_id: account.id)
-          raise "Training path not found for #{lms_training_path.id}" unless training_path
+            create_trainings_training_path(training_path, account)
 
-          create_trainings_training_path(training_path, account.id)
+            # Associate the partner based on the "idpartner" attribute.
+            associate_partner(training_path, account)
+          end
         end
 
-        # trainings are created beforehand during the sync process
-        # we just need to create a trainings_training_path
-        # lms_data:
-        # {"id"=>116748,
-        #  "img"=>nil,
-        #  "title"=>"Core Leadership training_path 2024 St. Louis cohort ",
-        #  "logger"=>
-        #   {"level"=>0,
-        #    "logdev"=>{"dev"=>"#<IO:0x00000001054497c8>", "binmode"=>false, "filename"=>nil, "mon_data"=>{}, "shift_age"=>nil, "shift_size"=>nil, "shift_period_suffix"=>nil, "mon_data_owner_object_id"=>41580},
-        #    "progname"=>nil,
-        #    "formatter"=>nil,
-        #    "level_override"=>{},
-        #    "default_formatter"=>{"datetime_format"=>nil}},
-        #  "pathref"=>nil,
-        #  "trainings"=>[{"id"=>1034215}],
-        #  "sequential"=>false,
-        #  "description"=>"",
-        #  "creationdate"=>"2024-07-15 19:55:05",
-        #  "forumcategory"=>true,
-        #  "modificationdate"=>"2024-07-22 15:31:43"},
-        def create_trainings_training_path(training_path, account_id)
+        def create_trainings_training_path(training_path, account)
           destroy_diff_trainings_training_path(training_path)
-          training_path.lms_data['trainings'].each_with_index do |training, index|
+          lms_trainings = training_path.lms_data['trainings'] || []
+
+          lms_trainings.each_with_index do |lms_training_data, index|
             training = ::RiseUp::Training.find_by(
-              lms_id: training['id'],
-              account_id:
+              lms_id: lms_training_data['id'],
+              account_id: account.id
             )
             next unless training
 
-            existing_trainings_training_path = ::RiseUp::TrainingsTrainingPath.find_by(
-              training_id: training.id,
-              training_path_id: training_path.id
-            )
-            if existing_trainings_training_path
-              existing_trainings_training_path.update(position: index)
-              next
-            end
-            ::RiseUp::TrainingsTrainingPath.create(
-              position: index,
+            association = ::RiseUp::TrainingsTrainingPath.find_or_initialize_by(
               training_id: training.id,
               training_path_id: training_path.id,
-              account_id:
+              account_id: account.id
             )
+            association.position = index
+            association.save!
           end
         end
+
+        # Associate the training_path with a partner based on the "idpartner" attribute.
+        # If no partner is specified or the partner is not found, remove any existing association.
+        def associate_partner(training_path, account)
+          # Extract the LMS partner ID from the training_path's data.
+          lms_partner_id = training_path.lms_data['idpartner']
+
+          # If no partner is specified, remove any existing partner association.
+          unless lms_partner_id.present?
+            ::RiseUp::PartnersTrainingPath.where(training_path_id: training_path.id, account_id: account.id).destroy_all
+            return
+          end
+
+          # Find the partner using the LMS partner ID and account scope.
+          partner = ::RiseUp::Partner.find_by(lms_id: lms_partner_id, account_id: account.id)
+
+          # If the partner is not found, remove any existing partner association.
+          unless partner
+            ::RiseUp::PartnersTrainingPath.where(training_path_id: training_path.id, account_id: account.id).destroy_all
+            return
+          end
+
+          # Create or update the partner association.
+          association = ::RiseUp::PartnersTrainingPath.find_or_initialize_by(
+            training_path_id: training_path.id,
+            account_id: account.id
+          )
+          association.partner_id = partner.id
+          association.save!
+        end
+
 
         private
 
         def destroy_diff_trainings_training_path(training_path)
-          puts "--------destroying diff trainings_training_path or training_path #{training_path.lms_id}----------"
-          training_ids = trainings_training_path_to_destroy_training__ids(training_path)
-          return unless training_ids.present?
-
-          ::RiseUp::TrainingsTrainingPath
-            .find_by_training_path_and_training_ids(training_path.id, training_ids)
-            .destroy_all
-          puts "--------finished destroying diff trainings_training_paths for training_path #{training_path.lms_id}----------"
-        end
-
-        def trainings_training_path_to_destroy_training__ids(training_path)
+          Rails.logger.info "Destroying stale trainings_training_path associations for training_path #{training_path.lms_id}"
+          # Gather the LMS training IDs that are still present in the LMS data
+          lms_training_ids = (training_path.lms_data['trainings'] || []).map { |training| training['id'].to_s }
+          # Determine which associated trainings (by their lms_id) are no longer present
           current_training_ids = training_path.trainings.pluck(:lms_id)
-          return [] if current_training_ids.blank?
+          training_ids_to_destroy = current_training_ids - lms_training_ids
+          return if training_ids_to_destroy.empty?
 
-          current_training_ids - training_path.lms_data['trainings'].map { |training| training['id'].to_s }
+          # Delete the associations whose training's lms_id is no longer in the LMS data.
+          training_table = ::RiseUp::Training.table_name
+          ::RiseUp::TrainingsTrainingPath
+            .joins(:training)
+            .where(training_path_id: training_path.id)
+            .where("#{training_table}.lms_id": training_ids_to_destroy)
+            .destroy_all
+
+          Rails.logger.info "Finished destroying stale trainings_training_path associations for training_path #{training_path.lms_id}"
         end
       end
     end

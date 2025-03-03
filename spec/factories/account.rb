@@ -16,6 +16,7 @@ FactoryBot.define do
     stripe_account_kind { 'connected' }
     catalog_mode { 'single' }
     rise_up_session_mode { 'session_group' }
+    entity_enabled { false }
 
     after(:create) do |account|
       if account.default_catalog.nil?

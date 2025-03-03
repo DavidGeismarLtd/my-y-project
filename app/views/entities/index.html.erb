@@ -1,0 +1,42 @@
+<section class="px-4 py-20 pb-40 overflow-hidden relative bg-riseup-light-hero-background">
+  <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+    <div class="mx-auto text-center">
+        <h1 id='hero-title' class="text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4">
+        </h1>
+        <div class="text-xl leading-xl font-bold" >
+        </div>
+    </div>
+  </div>
+</section>
+<div class="bg-white pb-12">
+  <div class="max-w-[94.5rem] mx-auto px-12">
+    <ul role="list" class="flex flex-wrap justify-center gap-y-20 text-center -mx-2 -mt-8 relative z-1">
+      <% @entities.each do |entity|  %>
+        <%#
+        This view implements a responsive grid layout for displaying entity links.
+
+        Responsive Grid Breakpoints:
+        - Mobile (default): 100% width (1 item per row)
+        - Small (sm): 50% width (2 items per row)
+        - Medium (md): 33.33% width (3 items per row)
+        - Large (lg): 25% width (4 items per row)
+        - Extra Large (xl): 20% width (5 items per row)
+
+        The layout uses Tailwind CSS flex-basis utilities (basis-[calc(...)]) for responsive sizing
+        Each item includes 1rem total margin spacing between grid elements
+
+        Complex flex layout because we need to align last items center and grid can't be used
+        %>
+        <%= link_to entity_path(entity.slug), class: "basis-[calc((100%)-(0.5rem*2))] sm:basis-[calc((100%/2)-(0.5rem*2))] md:basis-[calc((100%/3)-(0.5rem*2))] lg:basis-[calc((100%/4)-(0.5rem*2))] xl:basis-[calc((100%/5)-(0.5rem*2))] mx-2 bg-white rounded-lg border border-riseup-inputs-border-default group transition hover:border-riseup-inputs-border-darker" do %>
+
+          <li class="px-6">
+            <%= image_tag entity_logo_url(entity), class: "mx-auto h-[7.5rem] w-[7.5rem] rounded-full -mt-[calc(7.5rem/2)] border border-riseup-inputs-border-default transition group-hover:border-riseup-inputs-border-darker" %>
+            <h3 class="mt-8 text-xl font-bold tracking-tight"><%= entity.name %></h3>
+            <p class="text-sm mb-8 mt-2"><%= entity.description %></p>
+          </li>
+        <% end %>
+      <% end %>
+      <!-- More people... -->
+    </ul>
+  </div>
+</div>
