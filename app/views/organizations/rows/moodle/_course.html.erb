@@ -1,6 +1,6 @@
 <!-- renders path session as well as normal sessions -->
-<tbody>
-  <tr class='searchable'>
+<tbody class='searchable'>
+  <tr>
     <% if form && organization.can_spend_on_product(product)%>
       <td class="whitespace-nowrap px-3 py-4">
         <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>

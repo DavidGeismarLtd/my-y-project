@@ -24,7 +24,7 @@ module Organizations
       end
 
       def tr_class
-        'cursor-pointer searchable'
+        'cursor-pointer'
       end
 
       def check_box_value

@@ -10,7 +10,7 @@
   credit_count: credit_count,
   show_enroll_button: show_enroll_button
 ) %>
-<%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes) do %>
+<%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes, class: "searchable") do %>
   <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
     <% if form && organization.can_spend_on_product(product)%>
       <td class="whitespace-nowrap px-3 py-4">
