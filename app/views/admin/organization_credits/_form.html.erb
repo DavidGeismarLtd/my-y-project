@@ -18,18 +18,21 @@
     </div>
   <% end %>
   <%# quantity input number %>
-  <div class="field-unit field-unit--quantity field-unit--required">
-    <label class="field-unit__label" for="organization_credit_quantity">
-      <%= I18n.t("helpers.label.organization_credit.quantity")%>
-    </label>
-
-    <div class="field-unit__field">
-      <%= number_field_tag "organization_credit[quantity]", class: "form-control", min: 0, step: 1 %>
+  <fieldset>
+    <div class="field-unit field-unit--quantity field-unit--required">
+      <div class="field-unit__label">
+        <label class="field-unit__label" for="organization_credit_quantity">
+          <%= I18n.t("helpers.label.organization_credit.quantity")%>
+        </label>
+      </div>
+      <div class="field-unit__field">
+        <%= number_field_tag "organization_credit[quantity]", class: "form-control", min: 0, step: 1 %>
+      </div>
     </div>
-  </div>
+  </fieldset>
   <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
 
-  <div class="form-actions">
+  <fieldset class="form-actions field-unit--nested">
     <%= f.submit page.resource.persisted? ? t('admin.form.submit') : t('admin.form.create') %>
-  </div>
+  </fieldset>
 <% end %>
