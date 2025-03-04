@@ -17,7 +17,7 @@
         <div class="!inline-flex">
           <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
         </div>
-      </td>form
+      </td>
     <% end %>
     <td class="<%= form && organization.can_spend_on_product(product) ? "pl-4" : "" %>  whitespace-nowrap p-4 text-sm font-medium align-baseline">
       <%= render(
@@ -80,10 +80,10 @@
         <%= content_tag(
           :div,
           nil,
-          class: "transition-all ease-out duration-400 relative overflow-y-auto max-h-0 sessions-wrapper",
+          class: "",
           data: {
+            accordion_target: 'expandable',
             remote_ui_target: 'container',
-            expand_target: 'expandable'
           }
         ) %>
       </td>

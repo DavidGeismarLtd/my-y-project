@@ -35,7 +35,7 @@ module Organizations
         return {} unless sessionable.sessionable?
 
         {
-          controller: 'expand remote-ui',
+          controller: 'accordion remote-ui',
           remote_ui_url_value: sessionable_sessions_details_path(locale: I18n.locale),
           remote_uri_loaded_value: false,
           remote_ui_params_value: {
@@ -48,7 +48,7 @@ module Organizations
           },
           # expand_elements_to_expand_selector_value: ".sessions-for-program-#{sessionable.id}",
           expand_active_class_value: 'fa-rotate-90',
-          action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
+          action: 'click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         }
       end
 
