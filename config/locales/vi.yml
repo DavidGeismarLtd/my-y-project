@@ -3918,6 +3918,7 @@ vi:
           subtitle: 'Trong vài phút, bạn sẽ nhận được email tóm tắt về giao dịch này. Để xem các cập nhật trên bảng điều khiển của bạn, vui lòng tải lại trang.'
           reload_dashboard: Cập nhật Bảng điều khiển
       enroll_collaborators_wizard:
+        select_all: Chọn tất cả
         expected_collaborators_enrolled: Bạn sẽ gửi lời mời cho các cộng tác viên sau
         expected_budget_expenditure: Bạn sẽ chi %{expected_budget_expenditure} cho giao dịch này
         expected_credit_expenditure: Bạn sẽ chi %{expected_credit_expenditure} tín dụng cho %{product_title}

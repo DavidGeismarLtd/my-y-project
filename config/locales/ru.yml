@@ -4088,6 +4088,7 @@ ru:
           subtitle: 'Через несколько минут вы получите электронное письмо с кратким описанием этой транзакции. Чтобы увидеть обновления на панели управления, перезагрузите страницу.'
           reload_dashboard: Обновить панель управления
       enroll_collaborators_wizard:
+        select_all: Выбрать все
         expected_collaborators_enrolled: Вы отправите приглашения следующим компаньонам
         expected_budget_expenditure: Вы потратите %{expected_budget_expenditure} на эту транзакцию
         expected_credit_expenditure: Вы потратите %{expected_credit_expenditure} кредит(ов) на %{product_title}

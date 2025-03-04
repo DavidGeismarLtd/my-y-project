@@ -3920,6 +3920,7 @@ th:
           subtitle: 'ในอีกไม่กี่นาทีข้างหน้า คุณจะได้รับอีเมลสรุปธุรกรรมนี้ หากต้องการดูข้อมูลอัปเดตบนแดชบอร์ดของคุณ โปรดโหลดหน้านี้ใหม่'
           reload_dashboard: อัพเดตแดชบอร์ด
       enroll_collaborators_wizard:
+        select_all: เลือก​ทั้ง​หมด
         expected_collaborators_enrolled: คุณจะส่งคำเชิญสำหรับผู้ทำงานร่วมกันต่อไปนี้
         expected_budget_expenditure: คุณจะใช้จ่าย %{expected_budget_expenditure} สำหรับธุรกรรมนี้
         expected_credit_expenditure: คุณจะใช้จ่าย %{expected_credit_expenditure} เครดิตสำหรับ %{product_title}

@@ -3920,6 +3920,7 @@ ko:
           subtitle: '몇 분 안에 이 거래에 대한 요약 이메일을 받으시게 됩니다. 대시보드에서 업데이트를 확인하려면 페이지를 새로 고침하세요.'
           reload_dashboard: 대시보드 업데이트
       enroll_collaborators_wizard:
+        select_all: 모두 선택
         expected_collaborators_enrolled: 다음 공동 작업자에게 초대장을 보냅니다.
         expected_budget_expenditure: 이 거래에 대해 %{expected_budget_expenditure}가 청구됩니다.
         expected_credit_expenditure: '%{product_title}에 대해 %{expected_credit_expenditure} 크레딧을(를) 사용합니다.'

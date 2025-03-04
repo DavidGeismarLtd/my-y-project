@@ -4088,6 +4088,7 @@ cs:
           subtitle: 'Během několika minut obdržíte e-mailem shrnutí této transakce. Chcete-li zobrazit aktualizace na svém panelu, stránku prosím znovu načtěte.'
           reload_dashboard: Aktualizovat panel
       enroll_collaborators_wizard:
+        select_all: Vybrat vše
         expected_collaborators_enrolled: Těmto spolupracovníkům odešlete pozvánky
         expected_budget_expenditure: Za tuto transakci utratíte %{expected_budget_expenditure}
         expected_credit_expenditure: Za produkt %{product_title} utratíte %{expected_credit_expenditure} kreditů<b>)</b>

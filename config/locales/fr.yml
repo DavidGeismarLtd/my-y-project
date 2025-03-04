@@ -3967,6 +3967,7 @@ fr:
           subtitle: 'Dans quelques minutes, vous recevrez un e-mail récapitulatif de cette transaction. Pour voir les mises à jour sur votre tableau de bord, veuillez recharger la page.'
           reload_dashboard: Mettre à jour le tableau de bord
       enroll_collaborators_wizard:
+        select_all: Tout sélectionner
         expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
         expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
         expected_credit_expenditure: Vous allez dépenser %{expected_credit_expenditure} crédit(s) pour %{product_title}

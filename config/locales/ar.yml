@@ -4198,6 +4198,7 @@ ar:
           subtitle: 'ستتلقى في غضون بضع دقائق بريدًا إلكترونيًا يحتوي على ملخص لهذه المعاملة. لرؤية التحديثات على لوحة المعلومات، يُرجى إعادة تحميل الصفحة.'
           reload_dashboard: تحديث لوحة المعلومات
       enroll_collaborators_wizard:
+        select_all: تحديد الكل
         expected_collaborators_enrolled: سترسل دعوات للمتعاونين التاليين
         expected_budget_expenditure: ستقوم بإنفاق %{expected_budget_expenditure} لهذه العملية
         expected_credit_expenditure: ستقوم بإنفاق %{expected_credit_expenditure} رصيدًا على %{product_title}

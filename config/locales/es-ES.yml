@@ -3976,6 +3976,7 @@ es:
           subtitle: 'En unos minutos recibirá un correo electrónico con el resumen de esta transacción. Para ver las actualizaciones en su panel de control, vuelva a cargar la página.'
           reload_dashboard: Actualizar el Panel de control
       enroll_collaborators_wizard:
+        select_all: Seleccionar todo
         expected_collaborators_enrolled: Enviará invitaciones a los siguientes colaboradores
         expected_budget_expenditure: Gastará %{expected_budget_expenditure} para esta transacción
         expected_credit_expenditure: Gastará %{expected_credit_expenditure} crédito(s) para %{product_title}

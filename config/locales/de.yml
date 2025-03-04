@@ -3976,6 +3976,7 @@ de:
           subtitle: 'In wenigen Minuten erhalten Sie eine E-Mail-Zusammenfassung dieser Transaktion. Um Aktualisierungen auf Ihrem Dashboard anzuzeigen, laden Sie bitte die Seite neu.'
           reload_dashboard: Dashboard aktualisieren
       enroll_collaborators_wizard:
+        select_all: Alle auswählen
         expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
         expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
         expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
