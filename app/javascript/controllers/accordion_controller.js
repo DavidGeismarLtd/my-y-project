@@ -21,20 +21,24 @@ export default class extends Controller {
     return item.scrollHeight + paddingTop + paddingBottom + marginTop + marginBottom
   }
 
-  toggle() {
+  toggle(event) {
     if (this.animating) return
-    
+
+    const clickedElement = event.currentTarget
     const expandableHeight = this.totalHeight(this.expandableTarget)
     if (this.element.getAttribute('aria-expanded') === 'true') {
       this.collapse(expandableHeight)
+      clickedElement.setAttribute('aria-expanded', 'false')
     } else {
       this.expand(expandableHeight)
+      clickedElement.setAttribute('aria-expanded', 'true')
     }
   }
 
   collapse(expandableHeight) {
     this.animating = true
     this.element.setAttribute('aria-expanded', 'false')
+    this.expandableTarget.setAttribute('aria-expanded', 'false')
     this.expandableTarget.style.height = `${expandableHeight}px`
     if (this.hasIconTarget) {
       this.iconTarget.style.transform = ""
@@ -56,6 +60,7 @@ export default class extends Controller {
   expand(expandableHeight) {
     this.animating = true
     this.element.setAttribute('aria-expanded', 'true')
+    this.expandableTarget.setAttribute('aria-expanded', 'true')
     this.expandableTarget.style.height = `${expandableHeight}px`
     this.expandableTarget.style.overflow = 'hidden'
     if (this.hasIconTarget) {

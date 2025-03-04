@@ -9,12 +9,12 @@
         :tbody,
         class: "divide-y divide-gray-200 bg-white",
         data: {
-          controller: 'expand remote-ui',
+          controller: 'accordion remote-ui',
           remote_ui_url_value: registration_statistics_path(registration),
           remote_uri_loaded_value: false,
           # expand_elements_to_expand_selector_value: ".sessions-for-program-#{sessionable.id}",
           expand_active_class_value: 'fa-rotate-90',
-          action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
+          action: 'click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         }
       ) do %>
       <tr class="<%= 'cursor-pointer' if with_stats %>">
@@ -53,10 +53,10 @@
             <%= content_tag(
               :div,
               nil,
-              class: "transition-all ease-out duration-400 relative overflow-y-auto max-h-0 sessions-wrapper",
+              class: "transition-all ease-out duration-400 relative overflow-y-autosessions-wrapper",
               data: {
                 remote_ui_target: 'container',
-                expand_target: 'expandable'
+                accordion_target: 'expandable'
               }
             ) %>
           </td>
