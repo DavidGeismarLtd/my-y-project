@@ -3976,6 +3976,7 @@ pt:
           subtitle: 'Em alguns minutos, você receberá um resumo desta transação por e-mail. Para ver as atualizações no seu painel, recarregue a página.'
           reload_dashboard: Atualizar Painel
       enroll_collaborators_wizard:
+        select_all: Selecionar tudo
         expected_collaborators_enrolled: Você enviará convites para os seguintes colaboradores
         expected_budget_expenditure: Você gastará %{expected_budget_expenditure} para esta transação
         expected_credit_expenditure: Você gastará %{expected_credit_expenditure} crédito(s) para %{product_title}

@@ -12,19 +12,22 @@ export default class extends Controller {
   ]
 
   validate(event) {
-    console.log(event)
-    var formData = Object.fromEntries(new FormData(this.selectCollaboratorsFormTarget).entries());
-    let collaboratorIds = formData['collaborator_ids[]']
-    let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
-    if (collaboratorIds || learningItemGlobalProductIds) {
-      this.submitButtonTarget.classList.add('btn-active-primary')
-      this.submitButtonTarget.classList.remove('disabled')
-      this.submitButtonTarget.disabled = false
-    } else {
-      this.submitButtonTarget.classList.remove('btn-active-primary')
-      this.submitButtonTarget.classList.add('disabled')
-      this.submitButtonTarget.disabled = true
-    }
+    // Add a small delay to allow checkbox state changes to be reflected in the form data (select all button)
+    setTimeout(() => {
+      var formData = Object.fromEntries(new FormData(this.selectCollaboratorsFormTarget).entries());
+      let collaboratorIds = formData['collaborator_ids[]']
+      let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
+      
+      if (collaboratorIds || learningItemGlobalProductIds) {
+        this.submitButtonTarget.classList.add('btn-active-primary')
+        this.submitButtonTarget.classList.remove('disabled')
+        this.submitButtonTarget.disabled = false
+      } else {
+        this.submitButtonTarget.classList.remove('btn-active-primary')
+        this.submitButtonTarget.classList.add('disabled')
+        this.submitButtonTarget.disabled = true
+      }
+    }, 10); // Small delay (10ms) to let checkbox changes apply
   }
 
   resultSelectCollaborators(event){

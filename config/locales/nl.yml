@@ -3976,6 +3976,7 @@ nl:
           subtitle: 'Binnen enkele minuten ontvangt u een e-mailoverzicht van deze transactie. Om updates op uw dashboard te zien, herlaad de pagina alstublieft.'
           reload_dashboard: Dashboard bijwerken
       enroll_collaborators_wizard:
+        select_all: Alles selecteren
         expected_collaborators_enrolled: U zult uitnodigingen sturen voor de volgende medewerkers
         expected_budget_expenditure: U zult %{expected_budget_expenditure} uitgeven voor deze transactie
         expected_credit_expenditure: U zult %{expected_credit_expenditure} krediet(en) uitgeven voor %{product_title}

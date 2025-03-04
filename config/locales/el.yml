@@ -3976,6 +3976,7 @@ el:
           subtitle: 'Σε λίγα λεπτά θα λάβετε ένα email με την περίληψη αυτής της συναλλαγής. Για να δείτε τις ενημερώσεις στον πίνακα επισκόπησης, ανανεώστε τη σελίδα.'
           reload_dashboard: Ενημέρωση πίνακα επισκόπησης
       enroll_collaborators_wizard:
+        select_all: Επιλογή όλων
         expected_collaborators_enrolled: Θα αποστείλετε προσκλήσεις για τους ακόλουθους συνεργάτες
         expected_budget_expenditure: Θα ξοδέψετε %{expected_budget_expenditure} για αυτή τη συναλλαγή
         expected_credit_expenditure: Θα ξοδέψετε %{expected_credit_expenditure} μονάδες για %{product_title}

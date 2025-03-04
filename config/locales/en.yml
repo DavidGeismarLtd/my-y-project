@@ -1799,6 +1799,7 @@ en:
           subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
           reload_dashboard: Update Dashboard
       enroll_collaborators_wizard:
+        select_all: Select all
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
         expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}

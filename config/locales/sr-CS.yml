@@ -4032,6 +4032,7 @@ sr-Latn:
           subtitle: 'Za nekoliko minuta dobićete email sa rezimeom ove transakcije. Da biste videli ažuriranja na vašem Kontrolna tabla, molimo vas da osvežite stranicu.'
           reload_dashboard: Ažuriraj Kontrolna tabla
       enroll_collaborators_wizard:
+        select_all: Izaberi sve
         expected_collaborators_enrolled: Poslaćete pozivnice za sledeće saradnike
         expected_budget_expenditure: Potrošićete %{expected_budget_expenditure} za ovu transakciju
         expected_credit_expenditure: Potrošićete %{expected_credit_expenditure} kredit(a) za %{product_title}

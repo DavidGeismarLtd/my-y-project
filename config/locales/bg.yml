@@ -3976,6 +3976,7 @@ bg:
           subtitle: 'След няколко минути ще получите имейл с обобщение на тази транзакция. За да видите актуализации на вашето табло, моля, презаредете страницата.'
           reload_dashboard: Актуализиране на таблото
       enroll_collaborators_wizard:
+        select_all: Изберете всички
         expected_collaborators_enrolled: Ще изпратите покани за следните сътрудници
         expected_budget_expenditure: Ще похарчите %{expected_budget_expenditure} за тази транзакция
         expected_credit_expenditure: Ще изразходвате %{expected_credit_expenditure} кредит(а) за %{product_title}

@@ -4088,6 +4088,7 @@ pl:
           subtitle: 'Za kilka minut otrzymasz e-mail z podsumowaniem tej transakcji. Aby zobaczyć aktualizacje na pulpicie nawigacyjnym, odśwież stronę.'
           reload_dashboard: Zaktualizuj pulpit nawigacyjny
       enroll_collaborators_wizard:
+        select_all: Wybierz wszystko
         expected_collaborators_enrolled: Wyślesz zaproszenia do następujących współpracowników
         expected_budget_expenditure: Wydasz %{expected_budget_expenditure} na tę transakcję
         expected_credit_expenditure: Wydasz %{expected_credit_expenditure} kredytu na %{product_title}

@@ -4088,6 +4088,7 @@ uk:
           subtitle: 'Через кілька хвилин ви отримаєте електронний лист із підсумком цієї транзакції. Щоб переглянути оновлення на приладній дошці, перезавантажте сторінку.'
           reload_dashboard: Оновити приладну дошку
       enroll_collaborators_wizard:
+        select_all: Вибрати все
         expected_collaborators_enrolled: Ви надішлете запрошення для наступних співавторів
         expected_budget_expenditure: Ви витратите %{expected_budget_expenditure} на цю транзакцію
         expected_credit_expenditure: Ви витратите %{expected_credit_expenditure} кредит(и) на %{product_title}

@@ -3918,6 +3918,7 @@ zh-CN:
           subtitle: '几分钟后您将收到此交易的电子邮件摘要。要查看仪表盘上的更新，请重新加载页面。'
           reload_dashboard: 更新仪表盘
       enroll_collaborators_wizard:
+        select_all: 选择全部
         expected_collaborators_enrolled: 您将为以下合作者发送邀请
         expected_budget_expenditure: 您将为此交易花费%{expected_budget_expenditure}
         expected_credit_expenditure: 您将为%{product_title}花费%{expected_credit_expenditure}积分

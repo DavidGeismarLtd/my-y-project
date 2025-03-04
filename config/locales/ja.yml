@@ -3920,6 +3920,7 @@ ja:
           subtitle: 'この処理内容をまとめたメールが数分以内に届きます。ダッシュボードで更新を確認するには、ページを再読み込みしてください。'
           reload_dashboard: ダッシュボードの更新
       enroll_collaborators_wizard:
+        select_all: すべて選択
         expected_collaborators_enrolled: 次のコラボレーターに招待状を送信します
         expected_budget_expenditure: この取引には%{expected_budget_expenditure}をお支払いいただきます。
         expected_credit_expenditure: '%{product_title}に%{expected_credit_expenditure}クレジットを使用します<b>)</b>'
