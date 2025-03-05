@@ -4063,7 +4063,7 @@ fr:
           no_seats_available: aucune place disponible
           available_seats:
             one: "1 place disponible"
-            other: "%{count} seats available"
+            other: "%{count} places disponibles"
           submit: Inscrire
     modal:
       cancel: Annuler
