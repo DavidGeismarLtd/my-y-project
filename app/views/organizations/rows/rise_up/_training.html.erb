@@ -12,7 +12,7 @@
 ) %>
 <%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes, class: "searchable") do %>
   <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
-    <% if form && organization.can_spend_on_product(product)%>
+    <% if form && organization.can_spend_on_product(product) && !product.should_display_sessions? %>
       <td class="whitespace-nowrap p-4 pr-0 w-8 text-center">
         <div class="!inline-flex">
           <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>

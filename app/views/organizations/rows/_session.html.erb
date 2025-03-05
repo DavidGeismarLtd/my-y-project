@@ -2,7 +2,7 @@
 <div class="relative border-t p-4 flex flex-col cursor-pointer md:pl-4 md:pr-6 md:grid md:grid-cols-3 focus:outline-none">
   <div class="flex items-center text-sm">
     <% if form && organization.can_spend_on_product(product) %>
-      <%= check_box_tag(
+      <%= radio_button_tag(
         'learning_item_global_product_ids[]',
         "#{session.to_global_id}-#{product.id}",
         false,
