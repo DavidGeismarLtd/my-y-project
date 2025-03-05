@@ -561,6 +561,8 @@ ru:
       allow_buy_budget: Включить бюджетный режим
       enable_collaborator_upload: Разрешить загрузку списка сотрудников
       organization_owner: Руководитель организации
+      tax_number: Tax Number
+      phone: Телефон
     organization_credit:
       swappable: Перераспределяемый
       organization: Организация
@@ -1298,6 +1300,8 @@ ru:
         allow_buy_budget: Включить бюджетный режим
         enable_collaborator_upload: Разрешить выгрузку данных о сотрудниках
         organization_owner: Руководитель организации
+        tax_number: Tax Number
+        phone: Телефон
       organization_credit:
         swappable: Взаимозаменяемый
         organization: Организация
@@ -2041,6 +2045,8 @@ ru:
         allow_buy_budget: Включить бюджетный режим
         enable_collaborator_upload: Разрешить загрузку сотрудников
         organization_owner: Менеджер организации
+        tax_number: Tax Number
+        phone: Телефон
       organization_credit:
         swappable: Взаимозаменяемый
         organization: Организация
@@ -3106,6 +3112,8 @@ ru:
         allow_buy_budget: Включить бюджетный режим
         enable_collaborator_upload: Разрешить загрузку сотрудников
         organization_owner: Менеджер организации
+        tax_number: ИНН
+        phone: Телефон
       organization_credit:
         swappable: Взаимозаменяемый
         organization: Организация

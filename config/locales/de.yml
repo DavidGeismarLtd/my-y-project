@@ -561,6 +561,8 @@ de:
       allow_buy_budget: Budgetmodus aktivieren
       enable_collaborator_upload: Hochladen durch Mitarbeiter aktivieren
       organization_owner: Organisationsmanager
+      tax_number: Steuernummer
+      phone: Telefon
     organization_credit:
       swappable: Austauschbar
       organization: Organisation
@@ -1298,6 +1300,8 @@ de:
         allow_buy_budget: Budgetmodus aktivieren
         enable_collaborator_upload: Mitarbeiter-Upload aktivieren
         organization_owner: Organisationsmanager
+        tax_number: Steuernummer
+        phone: Telefon
       organization_credit:
         swappable: Austauschbar
         organization: Organisation
@@ -2041,6 +2045,8 @@ de:
         allow_buy_budget: Budgetmodus aktivieren
         enable_collaborator_upload: Mitarbeiter-Upload aktivieren
         organization_owner: Organisationsleiter
+        tax_number: Steuernummer
+        phone: Telefon
       organization_credit:
         swappable: Austauschbar
         organization: Organisation
@@ -2994,6 +3000,8 @@ de:
         allow_buy_budget: Budgetmodus aktivieren
         enable_collaborator_upload: Upload für Mitarbeiter aktivieren
         organization_owner: Organisationsmanager
+        tax_number: Tax Number
+        phone: Telefon
       organization_credit:
         swappable: Austauschbar
         organization: Organisation

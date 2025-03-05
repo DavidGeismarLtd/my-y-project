@@ -561,6 +561,8 @@ pt:
       allow_buy_budget: Ativar modo de orçamento
       enable_collaborator_upload: Permitir que os colaboradores adicionem
       organization_owner: Gestor da Organização
+      tax_number: Tax Number
+      phone: Telefone
     organization_credit:
       swappable: Trocável
       organization: Organização
@@ -1285,10 +1287,10 @@ pt:
           budget: Orçamento
           buy: Venda
         management_mode: Modo de Gestão
-        valid_credits: Valid credits
-        used_credits: Used credits
-        valid_grouped_organization_credits: Valid credits (total)
-        used_grouped_organization_credits: Used credits (total)
+        valid_credits: Valid seats
+        used_credits: Used seats
+        valid_grouped_organization_credits: Valid seats (total)
+        used_grouped_organization_credits: Used seats (total)
         create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
         name: Nome da Organização
         learners_count: Número de formandos
@@ -1298,6 +1300,8 @@ pt:
         allow_buy_budget: Enable budget mode
         enable_collaborator_upload: Enable collaborators upload
         organization_owner: Organization manager
+        tax_number: Tax Number
+        phone: Telefone
       organization_credit:
         swappable: Swappable
         organization: Organização
@@ -2041,6 +2045,8 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Ativar carregamento de colaboradores
         organization_owner: Gestor da organização
+        tax_number: Tax Number
+        phone: Telefone
       organization_credit:
         swappable: Trocável
         organization: Organização
@@ -2994,6 +3000,8 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Permitir carregamento de colaboradores
         organization_owner: Gestor da Organização
+        tax_number: Tax Number
+        phone: Telefone
       organization_credit:
         swappable: Trocável
         organization: Organização
@@ -3979,13 +3987,13 @@ pt:
         select_all: Selecionar tudo
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
         free_transaction: This transaction is free
       enroll_collaborator_wizard:
         select_learning_items:
           title: Select training sessions
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_credit_expenditure: You will spend 1 seat for %{product_title}
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_expenditure:
           product_free_of_charge: This transaction is free

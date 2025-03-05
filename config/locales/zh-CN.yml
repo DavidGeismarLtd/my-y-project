@@ -561,6 +561,8 @@ zh-CN:
       allow_buy_budget: 启用预算模式
       enable_collaborator_upload: 启用合作者上传
       organization_owner: 组织管理员
+      tax_number: 税号
+      phone: 电话
     organization_credit:
       swappable: 可交换
       organization: 组织
@@ -1298,6 +1300,8 @@ zh-CN:
         allow_buy_budget: 启用预算模式
         enable_collaborator_upload: 启用合作者上传
         organization_owner: 组织经理
+        tax_number: 税号
+        phone: 电话
       organization_credit:
         swappable: 可交换
         organization: 组织
@@ -2041,6 +2045,8 @@ zh-CN:
         allow_buy_budget: 启用预算模式
         enable_collaborator_upload: 启用协作者上传
         organization_owner: 组织经理
+        tax_number: 税号
+        phone: 电话
       organization_credit:
         swappable: 可交换的
         organization: 组织
@@ -2938,6 +2944,8 @@ zh-CN:
         allow_buy_budget: 启用预算模式
         enable_collaborator_upload: 启用协作伙伴上传
         organization_owner: 组织管理员
+        tax_number: 税号
+        phone: 电话
       organization_credit:
         swappable: 可互换
         organization: 组织

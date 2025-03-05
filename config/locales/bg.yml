@@ -561,6 +561,8 @@ bg:
       allow_buy_budget: Активиране на бюджетен режим
       enable_collaborator_upload: Разрешаване на качването от сътрудници
       organization_owner: Мениджър на организацията
+      tax_number: Данъчен номер
+      phone: Телефон
     organization_credit:
       swappable: Разменяем
       organization: Организация
@@ -1298,6 +1300,8 @@ bg:
         allow_buy_budget: Активиране на бюджетен режим
         enable_collaborator_upload: Разрешаване на качването на сътрудници
         organization_owner: Мениджър на организация
+        tax_number: Данъчен номер
+        phone: Телефон
       organization_credit:
         swappable: Разменяем
         organization: Организация
@@ -2041,6 +2045,8 @@ bg:
         allow_buy_budget: Активиране на бюджетен режим
         enable_collaborator_upload: Разрешаване на качването на сътрудници
         organization_owner: Мениджър на организацията
+        tax_number: Данъчен номер
+        phone: Телефон
       organization_credit:
         swappable: Разменяем
         organization: Организация
@@ -2994,6 +3000,8 @@ bg:
         allow_buy_budget: Активиране на бюджетен режим
         enable_collaborator_upload: Разрешаване на качване от сътрудници
         organization_owner: Мениджър на организация
+        tax_number: Данъчен номер
+        phone: Телефон
       organization_credit:
         swappable: Заменяем
         organization: Организация

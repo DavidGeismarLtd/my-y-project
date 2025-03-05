@@ -561,6 +561,8 @@ pl:
       allow_buy_budget: Włącz tryb budżetu
       enable_collaborator_upload: Włącz przesyłanie współpracowników
       organization_owner: Menedżer organizacji
+      tax_number: Numer podatkowy
+      phone: Telefon
     organization_credit:
       swappable: Wymienny
       organization: Organizacja
@@ -1298,6 +1300,8 @@ pl:
         allow_buy_budget: Włącz tryb budżetu
         enable_collaborator_upload: Włącz przesyłanie współpracowników
         organization_owner: Menedżer organizacji
+        tax_number: Numer podatkowy
+        phone: Telefon
       organization_credit:
         swappable: Zamienny
         organization: Organizacja
@@ -2041,6 +2045,8 @@ pl:
         allow_buy_budget: Włącz tryb budżetowy
         enable_collaborator_upload: Włącz przesyłanie współpracowników
         organization_owner: Manager organizacji
+        tax_number: Numer podatkowy
+        phone: Telefon
       organization_credit:
         swappable: Wymienne
         organization: Organizacja
@@ -3106,6 +3112,8 @@ pl:
         allow_buy_budget: Włącz tryb budżetowy
         enable_collaborator_upload: Włącz przesyłanie współpracowników
         organization_owner: Kierownik organizacji
+        tax_number: Numer podatkowy
+        phone: Telefon
       organization_credit:
         swappable: Wymienny
         organization: Organizacja

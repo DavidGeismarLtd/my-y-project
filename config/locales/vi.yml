@@ -561,6 +561,8 @@ vi:
       allow_buy_budget: Bật chế độ ngân sách
       enable_collaborator_upload: Cho phép tải lên cộng tác viên
       organization_owner: Quản lý tổ chức
+      tax_number: Số RCS
+      phone: Điện thoại
     organization_credit:
       swappable: Có thể hoán đổi
       organization: Tổ chức
@@ -1298,6 +1300,8 @@ vi:
         allow_buy_budget: Kích hoạt chế độ ngân sách
         enable_collaborator_upload: Kích hoạt tải lên cộng tác viên
         organization_owner: Quản lý tổ chức
+        tax_number: Số RCS
+        phone: Điện thoại
       organization_credit:
         swappable: Có thể hoán đổi
         organization: Tổ chức
@@ -2041,6 +2045,8 @@ vi:
         allow_buy_budget: Bật chế độ ngân sách
         enable_collaborator_upload: Bật tải lên cộng tác viên
         organization_owner: Người quản lý Tổ chức
+        tax_number: Số RCS
+        phone: Điện thoại
       organization_credit:
         swappable: Có thể hoán đổi
         organization: Tổ chức
@@ -2938,6 +2944,8 @@ vi:
         allow_buy_budget: Kích hoạt chế độ ngân sách
         enable_collaborator_upload: Kích hoạt tải lên cộng tác viên
         organization_owner: Quản lý tổ chức
+        tax_number: Số Tax Number
+        phone: Điện thoại
       organization_credit:
         swappable: Có thể trao đổi
         organization: Tổ chức

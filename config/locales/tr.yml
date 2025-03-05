@@ -561,6 +561,8 @@ tr:
       allow_buy_budget: Bütçe modunu etkinleştir
       enable_collaborator_upload: İş Birlikçilerin Yükleme Yapmasını Etkinleştir
       organization_owner: Kuruluş Yöneticisi
+      tax_number: Vergi Numarası
+      phone: Telefon
     organization_credit:
       swappable: Değiştirilebilir
       organization: Organizasyon
@@ -1298,6 +1300,8 @@ tr:
         allow_buy_budget: Bütçe modunu etkinleştir
         enable_collaborator_upload: İş birlikçilerinin yüklemelerini etkinleştir
         organization_owner: Kuruluş yöneticisi
+        tax_number: Vergi Numarası
+        phone: Telefon
       organization_credit:
         swappable: Değiştirilebilir
         organization: Organizasyon
@@ -2041,6 +2045,8 @@ tr:
         allow_buy_budget: Bütçe modunu etkinleştir
         enable_collaborator_upload: İş birlikçilerinin yüklemelerini etkinleştir
         organization_owner: Organizasyon yöneticisi
+        tax_number: Vergi Numarası
+        phone: Telefon
       organization_credit:
         swappable: Değiştirilebilir
         organization: Organizasyon
@@ -2994,6 +3000,8 @@ tr:
         allow_buy_budget: Bütçe modunu etkinleştir
         enable_collaborator_upload: İş Birlikçilerin Yüklemesini Etkinleştir
         organization_owner: Organizasyon Yöneticisi
+        tax_number: Tax Number
+        phone: Telefon
       organization_credit:
         swappable: Takas Edilebilir
         organization: Organizasyon
@@ -3979,13 +3987,13 @@ tr:
         select_all: Tümünü seçin
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
         free_transaction: This transaction is free
       enroll_collaborator_wizard:
         select_learning_items:
           title: Select training sessions
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_credit_expenditure: You will spend 1 seat for %{product_title}
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_expenditure:
           product_free_of_charge: This transaction is free

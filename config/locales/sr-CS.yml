@@ -561,6 +561,8 @@ sr-Latn:
       allow_buy_budget: Omogući režim budžeta
       enable_collaborator_upload: Omogući dodavanje saradnika
       organization_owner: Menadžer organizacije
+      tax_number: Poreski broj
+      phone: Telefon
     organization_credit:
       swappable: Zamenjiv
       organization: Organizacija
@@ -1298,6 +1300,8 @@ sr-Latn:
         allow_buy_budget: Omogući režim budžeta
         enable_collaborator_upload: Omogući upload saradnika
         organization_owner: Menadžer organizacije
+        tax_number: Poreski broj
+        phone: Telefon
       organization_credit:
         swappable: Zamenljivo
         organization: Organizacija
@@ -2041,6 +2045,8 @@ sr-Latn:
         allow_buy_budget: Omogući budžetski mod
         enable_collaborator_upload: Omogući otpremu saradnika
         organization_owner: Menadžer organizacije
+        tax_number: Poreski broj
+        phone: Telefon
       organization_credit:
         swappable: Zamenjivo
         organization: Organizacija
@@ -3050,6 +3056,8 @@ sr-Latn:
         allow_buy_budget: Omogući režim budžeta
         enable_collaborator_upload: Omogući učitavanje saradnika
         organization_owner: Menadžer organizacije
+        tax_number: Poreski broj
+        phone: Telefon
       organization_credit:
         swappable: Zamenljivo
         organization: Organizacija

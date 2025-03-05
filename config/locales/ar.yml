@@ -561,6 +561,8 @@ ar:
       allow_buy_budget: تفعيل وضع الميزانية
       enable_collaborator_upload: السماح للمتعاونين بالتحميل
       organization_owner: مدير المؤسسة
+      tax_number: رقم الضريبة
+      phone: الهاتف
     organization_credit:
       swappable: قابلة للتبديل
       organization: المنظمة
@@ -1298,6 +1300,8 @@ ar:
         allow_buy_budget: تفعيل وضع الميزانية
         enable_collaborator_upload: تمكين تحميل المتعاونين
         organization_owner: مدير المنظمة
+        tax_number: رقم الضريبة
+        phone: الهاتف
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
@@ -2041,6 +2045,8 @@ ar:
         allow_buy_budget: تفعيل وضع الميزانية
         enable_collaborator_upload: تفعيل تحميل المتعاونين
         organization_owner: مدير المنظمة
+        tax_number: رقم الضريبة
+        phone: الهاتف
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
@@ -3218,6 +3224,8 @@ ar:
         allow_buy_budget: تمكين وضع الميزانية
         enable_collaborator_upload: تمكين تحميل المتعاونين
         organization_owner: مدير المؤسسة
+        tax_number: رقم الضريبة
+        phone: الهاتف
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة

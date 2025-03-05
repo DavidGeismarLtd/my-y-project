@@ -561,6 +561,8 @@ nl:
       allow_buy_budget: Budge modus inschakelen
       enable_collaborator_upload: Samenwerkers uploaden inschakelen
       organization_owner: Organisatiemanager
+      tax_number: BTW-nummer
+      phone: Telefoon
     organization_credit:
       swappable: Wisselbaar
       organization: Organisatie
@@ -1298,6 +1300,8 @@ nl:
         allow_buy_budget: Budgeermodus inschakelen
         enable_collaborator_upload: Upload van Samenwerkers inschakelen
         organization_owner: Organisatie manager
+        tax_number: BTW-nummer
+        phone: Telefoon
       organization_credit:
         swappable: Uitwisselbaar
         organization: Organisatie
@@ -2041,6 +2045,8 @@ nl:
         allow_buy_budget: Budgetmodus inschakelen
         enable_collaborator_upload: Uploaden van medewerkers inschakelen
         organization_owner: Organisatiemanager
+        tax_number: BTW-nummer
+        phone: Telefoon
       organization_credit:
         swappable: Uitwisselbaar
         organization: Organisatie
@@ -2994,6 +3000,8 @@ nl:
         allow_buy_budget: Enable budget mode
         enable_collaborator_upload: Enable collaborators upload
         organization_owner: Organisatiemanager
+        tax_number: BTW-nummer
+        phone: Telefoon
       organization_credit:
         swappable: Verwisselbaar
         organization: Organisatie

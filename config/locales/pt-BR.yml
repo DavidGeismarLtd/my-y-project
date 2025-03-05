@@ -561,6 +561,8 @@ pt:
       allow_buy_budget: Ativar modo de orçamento
       enable_collaborator_upload: Permitir que os colaboradores adicionem
       organization_owner: Gestor da Organização
+      tax_number: Número da Inscrição Fiscal
+      phone: Telefone
     organization_credit:
       swappable: Trocável
       organization: Organização
@@ -1298,6 +1300,8 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Ativar upload de colaboradores
         organization_owner: Gerente da Organização
+        tax_number: Número da Inscrição Fiscal
+        phone: Telefone
       organization_credit:
         swappable: Trocáveis
         organization: Organização
@@ -2041,6 +2045,8 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Ativar carregamento de colaboradores
         organization_owner: Gestor da organização
+        tax_number: Número da Inscrição Fiscal
+        phone: Telefone
       organization_credit:
         swappable: Trocável
         organization: Organização
@@ -2994,6 +3000,8 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Permitir carregamento de colaboradores
         organization_owner: Gestor da Organização
+        tax_number: Número da Inscrição Fiscal
+        phone: Telefone
       organization_credit:
         swappable: Trocável
         organization: Organização

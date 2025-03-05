@@ -561,6 +561,8 @@ th:
       allow_buy_budget: เปิดใช้งานโหมดกำหนดงบประมาณ
       enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
       organization_owner: ผู้จัดการองค์กร
+      tax_number: Tax Number
+      phone: โทรศัพท์
     organization_credit:
       swappable: แลกเปลี่ยนได้
       organization: องค์กร
@@ -1298,6 +1300,8 @@ th:
         allow_buy_budget: เปิดใช้งานโหมด бюджет
         enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
         organization_owner: ผู้จัดการองค์กร
+        tax_number: Tax Number
+        phone: โทรศัพท์
       organization_credit:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
@@ -2041,6 +2045,8 @@ th:
         allow_buy_budget: เปิดใช้งานโหมดกำหนดงบประมาณ
         enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
         organization_owner: ผู้จัดการองค์กร
+        tax_number: Tax Number
+        phone: โทรศัพท์
       organization_credit:
         swappable: สามารถสลับเปลี่ยนได้
         organization: องค์กร
@@ -2938,6 +2944,8 @@ th:
         allow_buy_budget: เปิดใช้งานโหมด Budget
         enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
         organization_owner: ผู้จัดการองค์กร
+        tax_number: เลขประจำตัวผู้เสียภาษี
+        phone: โทรศัพท์
       organization_credit:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
