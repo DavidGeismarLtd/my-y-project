@@ -14,7 +14,7 @@
   </div>
 <% end %>
 
-<%= form_with local: true, model: organization_form, url: admin_organizations_path, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8 bg-white border border-riseup-inputs-border-default p-[24px] rounded-md" do |f| %>
+<%= form_with local: true, model: organization_form, url: admin_organizations_path, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8 bg-white border border-riseup-inputs-border-default p-[24px] rounded-md", data: { controller: page_resource }  do |f| %>
   <div class="field-unit field-unit--string field-unit--required">
     <div class="field-unit__label">
       <%= f.label :name, required: false %>
@@ -41,44 +41,53 @@
     </div>
     </div>
   </div>
-  <div class="field-unit field-unit--file">
+
+  <% if current_tenant.catalog_mode_multi? %>
+    <div class="field-unit field-unit--file">
+      <div class="field-unit__label">
+        <%= f.label :catalog_id, required: false %>
+      </div>
+      <div class="field-unit__field">
+        <%= f.select :catalog_id, Catalog.all.collect { |p| [ p.name, p.id ] } %>
+      </div>
+    </div>
+  <% else %>
+    <%# hidden field tag with default cataog id %>
+    <%= f.hidden_field :catalog_id, value: current_tenant.default_catalog.id %>
+  <% end %>
+  <div class="field-unit field-unit--string field-unit">
     <div class="field-unit__label">
-      <%= f.label :catalog_id, required: false %>
+      <%= label_tag "Inviter un responsable d'organisation " %>
     </div>
     <div class="field-unit__field">
-      <%= f.select :catalog_id, Catalog.all.collect { |p| [ p.name, p.id ] } %>
+      <%= check_box_tag :invite_organization_owner, "1", true, data: { target: "organization.inviteCheckbox", action: "change->organization#update" } %>
     </div>
   </div>
-  <div class="field-unit field-unit--string field-unit--required">
-    <div class="field-unit__label">
-      <%= f.label :learners_count, required: false %>
+    
+  <div data-target="organization.ownerContainer">
+    <div class="field-unit field-unit--string field-unit--required">
+      <div class="field-unit__label">
+        <%= f.label :last_name %>
+      </div>
+      <div class="field-unit__field">
+        <%= f.text_field :last_name %>
+      </div>
     </div>
-    <div class="field-unit__field">
-      <%= f.select :learners_count, learners_count_select_values, {} %>
+    <div class="field-unit field-unit--string field-unit--required">
+      <div class="field-unit__label">
+        <%= f.label :first_name %>
+      </div>
+      <div class="field-unit__field">
+        <%= f.text_field :first_name %>
+      </div>
     </div>
-  </div>
-  <div class="field-unit field-unit--string field-unit--required">
-    <div class="field-unit__label">
-      <%= f.label :last_name %>
-    </div>
-    <div class="field-unit__field">
-      <%= f.text_field :last_name, required: true %>
-    </div>
-  </div>
-  <div class="field-unit field-unit--string field-unit--required">
-    <div class="field-unit__label">
-      <%= f.label :first_name %>
-    </div>
-    <div class="field-unit__field">
-      <%= f.text_field :first_name, required: true %>
-    </div>
-  </div>
-  <div class="field-unit field-unit--string field-unit--required">
-    <div class="field-unit__label">
-      <%= f.label :email, required: true%>
-    </div>
-    <div class="field-unit__field">
-      <%= f.text_field :email, required: true %>
+    <div class="field-unit field-unit--string field-unit field-unit--required">
+      <div class="field-unit__label">
+        <%= f.label :email %>
+      </div>
+      <div class="field-unit__field">
+        <%= f.text_field :email %>
+      </div>
     </div>
   </div>
   <div class="form-actions flex items-end justify-end">

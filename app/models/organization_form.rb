@@ -22,8 +22,14 @@ class OrganizationForm
     catalog_id
   ]
 
-  def initialize(params = {}, form_type = 'create_organization_owner')
-    self.form_type = form_type
+ 
+  #'create_organization_owner'
+  # When initializing, determine the form type based on the email presence
+  # unless a form_type is already provided.
+  def initialize(params = {}, form_type = nil)
+    # If no form type is provided, use 'invite_organization_owner' when an email is given,
+    # or 'without_owner' when it is not.
+    self.form_type = form_type || (params[:email].present? ? 'invite_organization_owner' : 'without_owner')
     (OWNER_ATTRS + ORGANIZATION_ATTRS).each do |key|
       send("#{key}=", params[key])
     end
@@ -38,7 +44,7 @@ class OrganizationForm
     # RESET_ERROR
     ActiveRecord::Base.transaction do
       create_organization
-      create_organization_owner
+      create_organization_owner if create_owner?
       create_billing_detail
     end
     errors.empty?
@@ -130,5 +136,12 @@ class OrganizationForm
       email:,
       password:
     }
+  end
+
+
+  private
+
+  def create_owner?
+    form_type != 'without_owner'
   end
 end

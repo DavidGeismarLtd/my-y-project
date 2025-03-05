@@ -20,7 +20,7 @@ class OrganizationsController < ApplicationController
   end
 
   def create
-    @organization_form = OrganizationForm.new(organization_form_params)
+    @organization_form = OrganizationForm.new(organization_form_params, 'create_organization_owner')
     authorize Organization.new
     if @organization_form.save
       notify_tenant!

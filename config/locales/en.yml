@@ -2351,7 +2351,7 @@ en:
     organizations_owners:
       errors:
         invalid_email: Merci d'indiquer un email valide
-        organization_owner_already_exists: Un compte existe déjà avec cet email
+        organization_owner_already_exists: Un responsable existe déjà pour cette organisation, veuillez le supprimer avant d'en ajoutter un nouveau
     mobility_translations:
       title_form: Translation for
       title_form_in: in

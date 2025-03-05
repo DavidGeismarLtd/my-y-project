@@ -50,7 +50,8 @@ class Organization < ApplicationRecord
   validates :name, presence: true, uniqueness: { scope: :account_id }
   # this leads to an error on update
   # dont know why
-  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :create
+  # we dont need a validation on email
+  # validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, on: :update
   validate :enable_buy_budget_if_budget_mode
   has_one_attached :logo, dependent: :detach
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
