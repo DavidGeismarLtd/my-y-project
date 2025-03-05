@@ -97,7 +97,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
       billing_detail
     ],
     configuration: %i[
-      management_mode
       allow_buy_budget
       allow_quote_requests
       enable_collaborator_upload
@@ -139,9 +138,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
       catalog
     ],
     configuration: %i[
-      management_mode
-      allow_buy_budget
-      allow_quote_requests
       enable_collaborator_upload
       create_collaborator_on_lms_from_import
     ],
