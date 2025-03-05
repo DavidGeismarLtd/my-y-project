@@ -4017,6 +4017,8 @@ th:
           available_seats:
             other: "มีที่นั่งว่าง %{count} ที่"
           submit: ลงทะเบียน
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: ยกเลิก
       submit: ส่ง

@@ -4074,6 +4074,8 @@
             one: "1 setet tilgjengelig"
             other: "%{count} tilgjengelige seter"
           submit: Påmelde
+        universal_credits:
+          title: Universale kreditter
     modal:
       cancel: Kansellere
       submit: Send

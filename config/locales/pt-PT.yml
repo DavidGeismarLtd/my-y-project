@@ -4074,6 +4074,8 @@ pt:
             one: "1 seat available"
             other: "%{count} seats available"
           submit: Registar
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Cancelar
       submit: Submeter

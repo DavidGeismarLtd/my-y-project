@@ -3,7 +3,7 @@
 
 <!--Open Content-->
 <div class="min-w-full">
-  <div class="relative bg-white rounded-md -space-y-px">
+  <div class="relative rounded-md -space-y-px flex flex-col gap-2 px-4 mb-4">
     <% product.available_sessions.each do |session| %>
       <%= render(
         'organizations/rows/session',

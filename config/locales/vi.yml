@@ -4015,6 +4015,8 @@ vi:
           available_seats:
             other: "%{count} chỗ khả dụng"
           submit: Đăng ký
+        universal_credits:
+          title: Tín dụng phổ quát
     modal:
       cancel: Hủy bỏ
       submit: Nộp

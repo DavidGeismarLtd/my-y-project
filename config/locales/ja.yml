@@ -4017,6 +4017,8 @@ ja:
           available_seats:
             other: "空席 %{count}"
           submit: 登録
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: キャンセル
       submit: 送信

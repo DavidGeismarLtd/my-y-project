@@ -4131,6 +4131,8 @@ sr-Latn:
             few: "%{count} mesta dostupno"
             other: "%{count} mesta dostupno"
           submit: Rеgistrujte sе
+        universal_credits:
+          title: Univerzalni krediti
     modal:
       cancel: Otkaži
       submit: Pošalji

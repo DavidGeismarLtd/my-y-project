@@ -4074,6 +4074,8 @@ de:
             one: "1 Platz verfügbar"
             other: "%{count} Plätze verfügbar"
           submit: Anmelden
+        universal_credits:
+          title: Universelle Credits
     modal:
       cancel: Abbrechen
       submit: Senden

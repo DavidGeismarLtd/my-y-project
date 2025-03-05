@@ -4188,6 +4188,8 @@ uk:
             many: "%{count} seats available"
             other: "%{count} seats available"
           submit: Зареєструвати
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Скасувати
       submit: Надіслати

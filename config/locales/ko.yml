@@ -4017,6 +4017,8 @@ ko:
           available_seats:
             other: "%{count} seats available"
           submit: 등록
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: 취소
       submit: 제출

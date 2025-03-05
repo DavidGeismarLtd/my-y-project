@@ -4074,6 +4074,8 @@ tr:
             one: "1 seat available"
             other: "%{count} seats available"
           submit: Kayıt olun
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: İptal
       submit: Gönder

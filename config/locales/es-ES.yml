@@ -4074,6 +4074,8 @@ es:
             one: "1 plaza disponible"
             other: "%{count} plazas disponibles"
           submit: Registro
+        universal_credits:
+          title: Créditos universales
     modal:
       cancel: Cancelar
       submit: Enviar

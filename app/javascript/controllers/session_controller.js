@@ -4,9 +4,8 @@ export default class extends Controller {
   static targets = ["radio"]
 
   select(event) {
-    if (event.target.closest('[data-action*="accordion#toggle"]')) {
-      return
-    }
+    if (!this.hasRadioTarget) return
+    if (event.target.closest('[data-action*="accordion#toggle"]')) return
 
     const radio = this.radioTarget.querySelector('input[type="radio"]')
     

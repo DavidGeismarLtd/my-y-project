@@ -30,14 +30,28 @@ export default class extends Controller {
     }, 10); // Small delay (10ms) to let checkbox changes apply
   }
 
+  applyClasses(item) {
+    this.selectCollaboratorsStepTarget.classList.remove('border-bg-primary')
+    this.selectCollaboratorsStepTarget.classList.add('border-transparent')
+    this.confirmExpectedTransactionStepTarget.classList.remove('border-bg-primary')
+    this.confirmExpectedTransactionStepTarget.classList.add('border-transparent')
+    this.finalStepTarget.classList.remove('border-bg-primary')
+    this.finalStepTarget.classList.add('border-transparent')
+    const icon = item.querySelector('.step-icon')
+    const stepNumber = item.querySelector('.step-number')
+    item.classList.remove('border-transparent')
+    item.classList.add('border-bg-primary')
+    icon.classList.remove('bg-transparent')
+    icon.classList.add('bg-primary')
+    stepNumber.classList.remove('bg-primary-as-text')
+    stepNumber.classList.add('text-white')
+  }
+
   resultSelectCollaborators(event){
     // event is ajax success
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
-      this.confirmExpectedTransactionStepTarget.classList.remove('border-gray-200')
-      this.confirmExpectedTransactionStepTarget.classList.add('border-bg-primary')
-      this.confirmExpectedTransactionStepTarget.classList.remove('text-gray-500')
-      this.confirmExpectedTransactionStepTarget.classList.add('bg-primary-as-text')
+      this.applyClasses(this.confirmExpectedTransactionStepTarget)
       return this.contentTarget.innerHTML = xhr.response
     }
 
@@ -56,10 +70,7 @@ export default class extends Controller {
     // event is ajax success
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
-      this.finalStepTarget.classList.remove('border-gray-200')
-      this.finalStepTarget.classList.add('border-bg-primary')
-      this.finalStepTarget.classList.remove('text-gray-500')
-      this.finalStepTarget.classList.add('bg-primary-as-text')
+      this.applyClasses(this.finalStepTarget)
       return this.contentTarget.innerHTML = xhr.response
     }
   }

@@ -20,6 +20,33 @@
             </div>
           </div>
         <% end %>
+        <% if organization.organization_credits.status_valid.kind_universal.count.positive? %>
+          <div class="flex items-center">
+            <div class="text-sm w-8 h-8 mr-4 border border-riseup-inputs-border-default rounded-lg flex items-center justify-center bg-riseup-dark-blue-background text-white">
+              <i class="fa-solid fa-ticket"></i>
+            </div>
+            <div>
+              <div class="text-sm leading-[20px]"><%= I18n.t('views.organizations.show.universal_credits.title') %></div>
+              <div class="text-base leading-[20px] font-semibold"><%= organization.organization_credits.status_valid.kind_universal.count %></div>
+            </div>
+          </div>
+        <% end %>
+        <% if organization.management_mode_budget? %>
+          <div class="flex items-center">
+            <div class="text-sm w-8 h-8 mr-4 border border-riseup-inputs-border-default rounded-lg flex items-center justify-center bg-riseup-dark-blue-background text-white">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+              <div class="text-sm leading-[20px]"><%= I18n.t('views.organizations.show.budget.available_budget') %></div>
+              <div class="text-base leading-[20px] font-semibold"><%= Money.from_cents(organization.training_budget_total_cents, current_currency.code).format %></div>
+              <% if organization.allow_buy_budget %>
+                <div>
+                  <%= render 'organizations/modals/add_budget', organization: organization %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
         <div class="bottom-0 left-[-32px] h-px w-[calc(100%+64px)] bg-riseup-inputs-border-default absolute"></div>
       </div>
       <div class="p-4 border border-riseup-inputs-border-default rounded-lg bg-riseup-subtle-background">
@@ -33,14 +60,6 @@
       <%= render "organizations/tabs/header" %>
       <div class="max-w-[94.5rem] m-auto px-4 py-6 pt-4">
         <div class="h-full w-full flex flex-col lg:flex-row gap-4">
-            <section class="hidden report-card">
-              <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <%= render 'universal_credits_count' if organization.organization_credits.status_valid.kind_universal.count.positive? %>
-                <% if organization.management_mode_budget? %>
-                  <%= render 'add_budget'%>
-                <% end %>
-              </div>
-            </section>
             <section class="dash-data w-full">
               <div class="col-span-1">
                 <div class="flex flex-col mx-auto gap-1" id="tabContents">

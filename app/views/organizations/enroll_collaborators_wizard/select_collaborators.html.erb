@@ -15,15 +15,15 @@
      value: learning_item.to_global_id.to_s) %>
    <%= form.hidden_field "product_id", value: product.id %>
    <!-- Modal body -->
-   <div class="px-6">
+   <div>
      <div class="w-full">
-       <%= render('collaborators', form: form, collaborators: assignable_collaborators) %>
-       <%= render(
+        <%= render(
           partial: 'products/summary',
           layout: 'layouts/gray_rectangle',
           product: product,
           learning_item: learning_item
         ) %>
+       <%= render('collaborators', form: form, collaborators: assignable_collaborators) %>
      </div>
    </div>
 

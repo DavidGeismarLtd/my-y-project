@@ -1,27 +1,48 @@
 <!-- This example requires Tailwind CSS v2.0+ -->
 
 <!-- This example requires Tailwind CSS v2.0+ -->
-<div class="px-6">
+<div class="relative mb-4">
+  <div class="bottom-0 left-[-24px] h-px w-[calc(100%+48px)] bg-riseup-inputs-border-default absolute"></div>
   <nav aria-label="Progress">
-    <ul class="space-y-4 md:flex md:space-y-0 md:space-x-8">
+    <ul class="steps-list flex">
       <% if steps.include?(:select_collaborators) %>
-        <li data-enroll-collaborators-target='selectCollaboratorsStep'  class="text-center text-sm font-medium bg-primary-as-text group flex flex-col border-l-4 border-bg-primary py-2 md:border-l-0 md:border-t-4 md:pl-0 md:pt-4 md:pb-0 md:flex-1">
-            <%= I18n.t('views.organizations.enrollment_wizard.steps.select_collaborators') %>
+        <li data-enroll-collaborators-target='selectCollaboratorsStep'  class="steps-item items-center flex bg-primary-as-text group border-b border-bg-primary p-4">
+            <div class="step-icon shrink-0 mr-2 w-6 h-6 flex items-center justify-center bg-primary outline outline-1 outline-bg-primary rounded-full">
+              <span class="step-number text-white text-sm font-semibold"></span>
+            </div>
+            <div class="step-title text-sm font-semibold bg-primary-as-text">
+              <%= I18n.t('views.organizations.enrollment_wizard.steps.select_collaborators') %>
+            </div>
         </li>
       <% end %>
       <% if steps.include?(:select_learning_items) %>
-        <li data-enroll-collaborator-target='selectLearningItemsStep' class="text-center text-sm font-medium bg-primary-as-text group flex flex-col border-l-4 border-bg-primary py-2 md:border-l-0 md:border-t-4 md:pl-0 md:pt-4 md:pb-0 md:flex-1">
-            <%= I18n.t('views.organizations.enrollment_wizard.steps.select_courses') %>
+        <li data-enroll-collaborator-target='selectLearningItemsStep' class="steps-item items-center flex bg-primary-as-text group border-b border-transparent p-4">
+            <div class="step-icon shrink-0 mr-2 w-6 h-6 flex items-center justify-center bg-primary outline outline-1 outline-bg-primary rounded-full">
+              <span class="step-number text-white text-sm font-semibold"></span>
+            </div>
+            <div class="step-title text-sm font-semibold bg-primary-as-text">
+              <%= I18n.t('views.organizations.enrollment_wizard.steps.select_courses') %>
+            </div>
         </li>
       <% end %>
       <% if steps.include?(:validate_assignations) %>
-        <li data-enroll-collaborators-target='confirmExpectedTransactionStep' data-enroll-collaborator-target='confirmExpectedTransactionStep' class="text-sm text-center text-gray-500 font-medium flex flex-col border-l-4 border-gray-200 py-2 pl-4 md:border-l-0 md:border-t-4 md:pl-0 md:pt-4 md:pb-0 md:flex-1">
-            <%= I18n.t('views.organizations.enrollment_wizard.steps.validate_assignations') %>
+        <li data-enroll-collaborators-target='confirmExpectedTransactionStep' data-enroll-collaborator-target='confirmExpectedTransactionStep' class="steps-item items-center flex bg-primary-as-text group border-b border-transparent p-4">
+            <div class="step-icon shrink-0 mr-2 w-6 h-6 flex items-center justify-center bg-transparent outline outline-1 outline-bg-primary rounded-full">
+              <span class="step-number bg-primary-as-text text-sm font-semibold"></span>
+            </div>
+            <div class="step-title text-sm font-semibold bg-primary-as-text">
+              <%= I18n.t('views.organizations.enrollment_wizard.steps.validate_assignations') %>
+            </div>
         </li>
       <% end %>
       <% if steps.include?(:success) %>
-        <li data-enroll-collaborators-target='finalStep' data-enroll-collaborator-target='finalStep' class="text-center text-gray-500 text-sm font-medium group flex flex-col border-l-4 border-gray-200 py-2 pl-4 md:border-l-0 md:border-t-4 md:pl-0 md:pt-4 md:pb-0 md:flex-1">
-          <%= I18n.t('views.organizations.enrollment_wizard.steps.success') %>
+        <li data-enroll-collaborators-target='finalStep' data-enroll-collaborator-target='finalStep' class="steps-item items-center flex bg-primary-as-text group border-b border-transparent p-4">
+            <div class="step-icon shrink-0 mr-2 w-6 h-6 flex items-center justify-center bg-transparent outline outline-1 outline-bg-primary rounded-full">
+              <span class="step-number bg-primary-as-text text-sm font-semibold"></span>
+            </div>
+            <div class="step-title text-sm font-semibold bg-primary-as-text">
+              <%= I18n.t('views.organizations.enrollment_wizard.steps.success') %>
+            </div>
         </li>
       <% end %>
     </ul>

@@ -1,0 +1,52 @@
+ro:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "New Organization"
+      authors:
+        title: "Authors"
+      index:
+        title: "Home"
+        sections:
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "We have been training you in cloud computing for 30 years!"
+          footer_01:
+            catch_phrase: "Preparing employees for career changes through upskilling"
+      contact:
+        title: "Contact Us"
+        sections:
+          contact_simple:
+            title: "Contact Us"
+            body: "Lorem ipsum..."
+            form_title: "Send a message"
+      select_account:
+        title: "Select an account"
+        sections:
+          select_account:
+            individual_account_title: "Create an individual account"
+            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            team_account_title: "Create a business account"
+            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
+          account_01:
+            title: "Please select the type of account you wish to create"
+            individual_account_title: "Create an individual account"
+            individual_account_body: ""
+            team_account_title: "Create a business account"
+            team_account_body: ""
+            existing_account_title: "Already have an account? Log in"
+            existing_account_body: ""
+      terms:
+        title: "Terms and Conditions"
+        sections:
+          text_left:
+            title: "Terms and Conditions"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Privacy Policy"
+        sections:
+          text_left:
+            title: "Privacy Policy"
+            body: "Lorem ipsum..."
