@@ -563,6 +563,10 @@ tr:
       organization_owner: Kuruluş Yöneticisi
       tax_number: Vergi Numarası
       phone: Telefon
+    organization_owner:
+      email: E-posta
+      first_name: Adı
+      last_name: Soyadı
     organization_credit:
       swappable: Değiştirilebilir
       organization: Organizasyon
@@ -1302,6 +1306,10 @@ tr:
         organization_owner: Kuruluş yöneticisi
         tax_number: Vergi Numarası
         phone: Telefon
+      organization_owner:
+        email: E-posta
+        first_name: Adı
+        last_name: Soyadı
       organization_credit:
         swappable: Değiştirilebilir
         organization: Organizasyon
@@ -2047,6 +2055,10 @@ tr:
         organization_owner: Organizasyon yöneticisi
         tax_number: Vergi Numarası
         phone: Telefon
+      organization_owner:
+        email: E-posta
+        first_name: Adı
+        last_name: Soyadı
       organization_credit:
         swappable: Değiştirilebilir
         organization: Organizasyon
@@ -3002,6 +3014,10 @@ tr:
         organization_owner: Organizasyon Yöneticisi
         tax_number: Tax Number
         phone: Telefon
+      organization_owner:
+        email: E-posta
+        first_name: Adı
+        last_name: Soyadı
       organization_credit:
         swappable: Takas Edilebilir
         organization: Organizasyon

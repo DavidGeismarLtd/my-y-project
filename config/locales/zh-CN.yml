@@ -563,6 +563,10 @@ zh-CN:
       organization_owner: 组织管理员
       tax_number: 税号
       phone: 电话
+    organization_owner:
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
     organization_credit:
       swappable: 可交换
       organization: 组织
@@ -1302,6 +1306,10 @@ zh-CN:
         organization_owner: 组织经理
         tax_number: 税号
         phone: 电话
+      organization_owner:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
       organization_credit:
         swappable: 可交换
         organization: 组织
@@ -2047,6 +2055,10 @@ zh-CN:
         organization_owner: 组织经理
         tax_number: 税号
         phone: 电话
+      organization_owner:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
       organization_credit:
         swappable: 可交换的
         organization: 组织
@@ -2946,6 +2958,10 @@ zh-CN:
         organization_owner: 组织管理员
         tax_number: 税号
         phone: 电话
+      organization_owner:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
       organization_credit:
         swappable: 可互换
         organization: 组织

@@ -563,6 +563,10 @@ uk:
       organization_owner: Керівник організації
       tax_number: Tax Number
       phone: Телефон
+    organization_owner:
+      email: Ел. адреса
+      first_name: Ім'я
+      last_name: Прізвище
     organization_credit:
       swappable: Взаємозамінні
       organization: Організація
@@ -1302,6 +1306,10 @@ uk:
         organization_owner: Керівник організації
         tax_number: Tax Number
         phone: Телефон
+      organization_owner:
+        email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
@@ -2047,6 +2055,10 @@ uk:
         organization_owner: Керівник організації
         tax_number: Tax Number
         phone: Телефон
+      organization_owner:
+        email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
@@ -3114,6 +3126,10 @@ uk:
         organization_owner: Керівник організації
         tax_number: Ідентифікаційний номер платника податків
         phone: Телефон
+      organization_owner:
+        email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація

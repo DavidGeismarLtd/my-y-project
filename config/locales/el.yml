@@ -563,6 +563,10 @@ el:
       organization_owner: Διαχειριστής οργανισμού
       tax_number: Αριθμός RCS
       phone: Τηλέφωνο
+    organization_owner:
+      email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
     organization_credit:
       swappable: Ανταλλάξιμο
       organization: Οργανισμός
@@ -1302,6 +1306,10 @@ el:
         organization_owner: Διαχειριστής Οργανισμού
         tax_number: Αριθμός RCS
         phone: Τηλέφωνο
+      organization_owner:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
@@ -2047,6 +2055,10 @@ el:
         organization_owner: Διαχειριστής οργανισμού
         tax_number: Αριθμός RCS
         phone: Τηλέφωνο
+      organization_owner:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
@@ -3002,6 +3014,10 @@ el:
         organization_owner: Διαχειριστής οργανισμού
         tax_number: Αριθμός Φορολογικού Μητρώου
         phone: Τηλέφωνο
+      organization_owner:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός

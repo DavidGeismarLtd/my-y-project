@@ -563,6 +563,10 @@ vi:
       organization_owner: Quản lý tổ chức
       tax_number: Số RCS
       phone: Điện thoại
+    organization_owner:
+      email: Email
+      first_name: Tên
+      last_name: Họ
     organization_credit:
       swappable: Có thể hoán đổi
       organization: Tổ chức
@@ -1302,6 +1306,10 @@ vi:
         organization_owner: Quản lý tổ chức
         tax_number: Số RCS
         phone: Điện thoại
+      organization_owner:
+        email: Email
+        first_name: Tên
+        last_name: Họ
       organization_credit:
         swappable: Có thể hoán đổi
         organization: Tổ chức
@@ -2047,6 +2055,10 @@ vi:
         organization_owner: Người quản lý Tổ chức
         tax_number: Số RCS
         phone: Điện thoại
+      organization_owner:
+        email: Email
+        first_name: Tên
+        last_name: Họ
       organization_credit:
         swappable: Có thể hoán đổi
         organization: Tổ chức
@@ -2946,6 +2958,10 @@ vi:
         organization_owner: Quản lý tổ chức
         tax_number: Số Tax Number
         phone: Điện thoại
+      organization_owner:
+        email: Email
+        first_name: Tên
+        last_name: Họ
       organization_credit:
         swappable: Có thể trao đổi
         organization: Tổ chức

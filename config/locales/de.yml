@@ -563,6 +563,10 @@ de:
       organization_owner: Organisationsmanager
       tax_number: Steuernummer
       phone: Telefon
+    organization_owner:
+      email: email
+      first_name: Vorname
+      last_name: Nachname
     organization_credit:
       swappable: Austauschbar
       organization: Organisation
@@ -1302,6 +1306,10 @@ de:
         organization_owner: Organisationsmanager
         tax_number: Steuernummer
         phone: Telefon
+      organization_owner:
+        email: email
+        first_name: Vorname
+        last_name: Nachname
       organization_credit:
         swappable: Austauschbar
         organization: Organisation
@@ -2047,6 +2055,10 @@ de:
         organization_owner: Organisationsleiter
         tax_number: Steuernummer
         phone: Telefon
+      organization_owner:
+        email: email
+        first_name: Vorname
+        last_name: Nachname
       organization_credit:
         swappable: Austauschbar
         organization: Organisation
@@ -3002,6 +3014,10 @@ de:
         organization_owner: Organisationsmanager
         tax_number: Tax Number
         phone: Telefon
+      organization_owner:
+        email: email
+        first_name: Vorname
+        last_name: Nachname
       organization_credit:
         swappable: Austauschbar
         organization: Organisation

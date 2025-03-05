@@ -563,6 +563,10 @@ ar:
       organization_owner: مدير المؤسسة
       tax_number: رقم الضريبة
       phone: الهاتف
+    organization_owner:
+      email: البريد الإلكتروني
+      first_name: الاسم الأول
+      last_name: الاسم الأخير
     organization_credit:
       swappable: قابلة للتبديل
       organization: المنظمة
@@ -1302,6 +1306,10 @@ ar:
         organization_owner: مدير المنظمة
         tax_number: رقم الضريبة
         phone: الهاتف
+      organization_owner:
+        email: البريد الإلكتروني
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
@@ -2047,6 +2055,10 @@ ar:
         organization_owner: مدير المنظمة
         tax_number: رقم الضريبة
         phone: الهاتف
+      organization_owner:
+        email: البريد الإلكتروني
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
@@ -3226,6 +3238,10 @@ ar:
         organization_owner: مدير المؤسسة
         tax_number: رقم الضريبة
         phone: الهاتف
+      organization_owner:
+        email: البريد الإلكتروني
+        first_name: الاسم الأول
+        last_name: الاسم الأخير
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة

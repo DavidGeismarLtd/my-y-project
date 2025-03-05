@@ -563,6 +563,10 @@ ja:
       organization_owner: 組織責任者
       tax_number: Tax Number
       phone: 電話
+    organization_owner:
+      email: メール
+      first_name: 名
+      last_name: 姓
     organization_credit:
       swappable: 交換可能
       organization: 組織
@@ -1302,6 +1306,10 @@ ja:
         organization_owner: 組織管理者
         tax_number: Tax Number
         phone: 電話
+      organization_owner:
+        email: メール
+        first_name: 名
+        last_name: 姓
       organization_credit:
         swappable: 交換可能
         organization: 組織
@@ -2047,6 +2055,10 @@ ja:
         organization_owner: 組織管理者
         tax_number: Tax Number
         phone: 電話
+      organization_owner:
+        email: メール
+        first_name: 名
+        last_name: 姓
       organization_credit:
         swappable: 交換可能
         organization: 組織
@@ -2946,6 +2958,10 @@ ja:
         organization_owner: 組織管理者
         tax_number: 税番号
         phone: 電話
+      organization_owner:
+        email: メール
+        first_name: 名
+        last_name: 姓
       organization_credit:
         swappable: 交換可能
         organization: 組織

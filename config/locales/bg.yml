@@ -563,6 +563,10 @@ bg:
       organization_owner: Мениджър на организацията
       tax_number: Данъчен номер
       phone: Телефон
+    organization_owner:
+      email: Имейл
+      first_name: Собствено име
+      last_name: Фамилия
     organization_credit:
       swappable: Разменяем
       organization: Организация
@@ -1302,6 +1306,10 @@ bg:
         organization_owner: Мениджър на организация
         tax_number: Данъчен номер
         phone: Телефон
+      organization_owner:
+        email: Имейл
+        first_name: Собствено име
+        last_name: Фамилия
       organization_credit:
         swappable: Разменяем
         organization: Организация
@@ -2047,6 +2055,10 @@ bg:
         organization_owner: Мениджър на организацията
         tax_number: Данъчен номер
         phone: Телефон
+      organization_owner:
+        email: Имейл
+        first_name: Собствено име
+        last_name: Фамилия
       organization_credit:
         swappable: Разменяем
         organization: Организация
@@ -3002,6 +3014,10 @@ bg:
         organization_owner: Мениджър на организация
         tax_number: Данъчен номер
         phone: Телефон
+      organization_owner:
+        email: Имейл
+        first_name: Собствено име
+        last_name: Фамилия
       organization_credit:
         swappable: Заменяем
         organization: Организация

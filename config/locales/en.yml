@@ -567,6 +567,10 @@ en:
       organization_owner: Organization manager
       tax_number: Tax Number
       phone: Phone
+    organization_owner:
+      email: Email
+      first_name: First name
+      last_name: Last name
     organization_credit:
       swappable: Swappable
       organization: Organization

@@ -563,6 +563,10 @@ pl:
       organization_owner: Menedżer organizacji
       tax_number: Numer podatkowy
       phone: Telefon
+    organization_owner:
+      email: Adres e-mail
+      first_name: Imię
+      last_name: Nazwisko
     organization_credit:
       swappable: Wymienny
       organization: Organizacja
@@ -1302,6 +1306,10 @@ pl:
         organization_owner: Menedżer organizacji
         tax_number: Numer podatkowy
         phone: Telefon
+      organization_owner:
+        email: Adres e-mail
+        first_name: Imię
+        last_name: Nazwisko
       organization_credit:
         swappable: Zamienny
         organization: Organizacja
@@ -2047,6 +2055,10 @@ pl:
         organization_owner: Manager organizacji
         tax_number: Numer podatkowy
         phone: Telefon
+      organization_owner:
+        email: Adres e-mail
+        first_name: Imię
+        last_name: Nazwisko
       organization_credit:
         swappable: Wymienne
         organization: Organizacja
@@ -3114,6 +3126,10 @@ pl:
         organization_owner: Kierownik organizacji
         tax_number: Numer podatkowy
         phone: Telefon
+      organization_owner:
+        email: Adres e-mail
+        first_name: Imię
+        last_name: Nazwisko
       organization_credit:
         swappable: Wymienny
         organization: Organizacja

@@ -563,6 +563,10 @@
       organization_owner: Organisasjonens leder
       tax_number: MVA nummer
       phone: Telefon
+    organization_owner:
+      email: E-post
+      first_name: Fornavn
+      last_name: Etternavn
     organization_credit:
       swappable: Byttbar
       organization: Organisasjon
@@ -1302,6 +1306,10 @@
         organization_owner: Organisasjonens leder
         tax_number: MVA nummer
         phone: Telefon
+      organization_owner:
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
       organization_credit:
         swappable: Byttbar
         organization: Organisasjon
@@ -2047,6 +2055,10 @@
         organization_owner: Organisasjonens leder
         tax_number: MVA nummer
         phone: Telefon
+      organization_owner:
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
       organization_credit:
         swappable: Byttbar
         organization: Organisasjon
@@ -3002,6 +3014,10 @@
         organization_owner: Organisasjonens leder
         tax_number: MVA nummer
         phone: Telefon
+      organization_owner:
+        email: E-post
+        first_name: Fornavn
+        last_name: Etternavn
       organization_credit:
         swappable: Byttbar
         organization: Organisasjon

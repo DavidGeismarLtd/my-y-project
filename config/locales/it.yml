@@ -563,6 +563,10 @@ it:
       organization_owner: Responsabile organizzazione
       tax_number: Partita IVA
       phone: Telefono/Cellulare
+    organization_owner:
+      email: E-mail
+      first_name: Nome
+      last_name: Cognome
     organization_credit:
       swappable: Scambiabile
       organization: Organizzazione
@@ -1302,6 +1306,10 @@ it:
         organization_owner: Responsabile dell'organizzazione
         tax_number: Partita IVA
         phone: Telefono/Cellulare
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Cognome
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
@@ -2047,6 +2055,10 @@ it:
         organization_owner: Responsabile organizzazione
         tax_number: Partita IVA
         phone: Telefono/Cellulare
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Cognome
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
@@ -3002,6 +3014,10 @@ it:
         organization_owner: Responsabile dell'organizzazione
         tax_number: Partita IVA
         phone: Telefono/Cellulare
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Cognome
       organization_credit:
         swappable: Sostituibile
         organization: Organizzazione

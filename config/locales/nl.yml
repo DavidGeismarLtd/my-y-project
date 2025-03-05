@@ -563,6 +563,10 @@ nl:
       organization_owner: Organisatiemanager
       tax_number: BTW-nummer
       phone: Telefoon
+    organization_owner:
+      email: E-mail
+      first_name: Voornaam
+      last_name: Achternaam
     organization_credit:
       swappable: Wisselbaar
       organization: Organisatie
@@ -1302,6 +1306,10 @@ nl:
         organization_owner: Organisatie manager
         tax_number: BTW-nummer
         phone: Telefoon
+      organization_owner:
+        email: E-mail
+        first_name: Voornaam
+        last_name: Achternaam
       organization_credit:
         swappable: Uitwisselbaar
         organization: Organisatie
@@ -2047,6 +2055,10 @@ nl:
         organization_owner: Organisatiemanager
         tax_number: BTW-nummer
         phone: Telefoon
+      organization_owner:
+        email: E-mail
+        first_name: Voornaam
+        last_name: Achternaam
       organization_credit:
         swappable: Uitwisselbaar
         organization: Organisatie
@@ -3002,6 +3014,10 @@ nl:
         organization_owner: Organisatiemanager
         tax_number: BTW-nummer
         phone: Telefoon
+      organization_owner:
+        email: E-mail
+        first_name: Voornaam
+        last_name: Achternaam
       organization_credit:
         swappable: Verwisselbaar
         organization: Organisatie

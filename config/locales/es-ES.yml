@@ -563,6 +563,10 @@ es:
       organization_owner: Administrador de la organización
       tax_number: Número Fiscal
       phone: Teléfono
+    organization_owner:
+      email: Correo electrónico
+      first_name: Nombre
+      last_name: Apellidos
     organization_credit:
       swappable: Intercambiable
       organization: Organización
@@ -1302,6 +1306,10 @@ es:
         organization_owner: Gerente de organización
         tax_number: Número Fiscal
         phone: Teléfono
+      organization_owner:
+        email: Correo electrónico
+        first_name: Nombre
+        last_name: Apellidos
       organization_credit:
         swappable: Intercambiable
         organization: Organización
@@ -2047,6 +2055,10 @@ es:
         organization_owner: Gerente de organización
         tax_number: Número Fiscal
         phone: Teléfono
+      organization_owner:
+        email: Correo electrónico
+        first_name: Nombre
+        last_name: Apellidos
       organization_credit:
         swappable: Intercambiable
         organization: Organización
@@ -3002,6 +3014,10 @@ es:
         organization_owner: Administrador de la organización
         tax_number: Tax Number
         phone: Teléfono
+      organization_owner:
+        email: Correo electrónico
+        first_name: Nombre
+        last_name: Apellidos
       organization_credit:
         swappable: Intercambiable
         organization: Organización

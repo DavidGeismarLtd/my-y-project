@@ -563,6 +563,10 @@ fr:
       organization_owner: Responsable
       tax_number: Numéro de TVA
       phone: Téléphone
+    organization_owner:
+      email: Email
+      first_name: Prénom
+      last_name: Nom
     organization_credit:
       swappable: Echangeable
       organization: Organisation
@@ -1302,6 +1306,10 @@ fr:
         organization_owner: Responsable
         tax_number: Numéro de TVA
         phone: Téléphone
+      organization_owner:
+        email: Email
+        first_name: Prénom
+        last_name: Nom
       organization_credit:
         swappable: Echangeable
         organization: Organisation
@@ -2047,6 +2055,10 @@ fr:
         organization_owner: Responsable
         tax_number: Numéro de TVA
         phone: Téléphone
+      organization_owner:
+        email: Email
+        first_name: Prénom
+        last_name: Nom
       organization_credit:
         swappable: Echangeable
         organization: Organisation
@@ -3002,6 +3014,10 @@ fr:
         organization_owner: Responsable
         tax_number: Numéro de TVA
         phone: Téléphone
+      organization_owner:
+        email: Email
+        first_name: Prénom
+        last_name: Nom
       organization_credit:
         swappable: Echangeable
         organization: Organisation

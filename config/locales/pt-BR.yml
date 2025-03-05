@@ -563,6 +563,10 @@ pt:
       organization_owner: Gestor da Organização
       tax_number: Número da Inscrição Fiscal
       phone: Telefone
+    organization_owner:
+      email: E-mail
+      first_name: Nome
+      last_name: Sobrenome
     organization_credit:
       swappable: Trocável
       organization: Organização
@@ -1302,6 +1306,10 @@ pt:
         organization_owner: Gerente da Organização
         tax_number: Número da Inscrição Fiscal
         phone: Telefone
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Sobrenome
       organization_credit:
         swappable: Trocáveis
         organization: Organização
@@ -2047,6 +2055,10 @@ pt:
         organization_owner: Gestor da organização
         tax_number: Número da Inscrição Fiscal
         phone: Telefone
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Sobrenome
       organization_credit:
         swappable: Trocável
         organization: Organização
@@ -3002,6 +3014,10 @@ pt:
         organization_owner: Gestor da Organização
         tax_number: Número da Inscrição Fiscal
         phone: Telefone
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Sobrenome
       organization_credit:
         swappable: Trocável
         organization: Organização

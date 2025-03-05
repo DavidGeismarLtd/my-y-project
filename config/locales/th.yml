@@ -563,6 +563,10 @@ th:
       organization_owner: ผู้จัดการองค์กร
       tax_number: Tax Number
       phone: โทรศัพท์
+    organization_owner:
+      email: อีเมล
+      first_name: ชื่อ
+      last_name: นามสกุล
     organization_credit:
       swappable: แลกเปลี่ยนได้
       organization: องค์กร
@@ -1302,6 +1306,10 @@ th:
         organization_owner: ผู้จัดการองค์กร
         tax_number: Tax Number
         phone: โทรศัพท์
+      organization_owner:
+        email: อีเมล
+        first_name: ชื่อ
+        last_name: นามสกุล
       organization_credit:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
@@ -2047,6 +2055,10 @@ th:
         organization_owner: ผู้จัดการองค์กร
         tax_number: Tax Number
         phone: โทรศัพท์
+      organization_owner:
+        email: อีเมล
+        first_name: ชื่อ
+        last_name: นามสกุล
       organization_credit:
         swappable: สามารถสลับเปลี่ยนได้
         organization: องค์กร
@@ -2946,6 +2958,10 @@ th:
         organization_owner: ผู้จัดการองค์กร
         tax_number: เลขประจำตัวผู้เสียภาษี
         phone: โทรศัพท์
+      organization_owner:
+        email: อีเมล
+        first_name: ชื่อ
+        last_name: นามสกุล
       organization_credit:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร

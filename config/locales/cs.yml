@@ -563,6 +563,10 @@ cs:
       organization_owner: Manažer organizace
       tax_number: Daňové identifikační číslo
       phone: Telefon
+    organization_owner:
+      email: E-mail
+      first_name: Jméno
+      last_name: Příjmení
     organization_credit:
       swappable: Vyměnitelný
       organization: Organizace
@@ -1302,6 +1306,10 @@ cs:
         organization_owner: Organization manager
         tax_number: Daňové identifikační číslo
         phone: Telefon
+      organization_owner:
+        email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
       organization_credit:
         swappable: Swappable
         organization: Organizace
@@ -2047,6 +2055,10 @@ cs:
         organization_owner: Manažer organizace
         tax_number: Daňové identifikační číslo
         phone: Telefon
+      organization_owner:
+        email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
       organization_credit:
         swappable: Vyměnitelné
         organization: Organizace
@@ -3114,6 +3126,10 @@ cs:
         organization_owner: Manažer organizace
         tax_number: Daňové identifikační číslo
         phone: Telefon
+      organization_owner:
+        email: E-mail
+        first_name: Jméno
+        last_name: Příjmení
       organization_credit:
         swappable: Vyměnitelné
         organization: Organizace

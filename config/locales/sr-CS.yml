@@ -563,6 +563,10 @@ sr-Latn:
       organization_owner: Menadžer organizacije
       tax_number: Poreski broj
       phone: Telefon
+    organization_owner:
+      email: E-pošta
+      first_name: Ime
+      last_name: Prezime
     organization_credit:
       swappable: Zamenjiv
       organization: Organizacija
@@ -1302,6 +1306,10 @@ sr-Latn:
         organization_owner: Menadžer organizacije
         tax_number: Poreski broj
         phone: Telefon
+      organization_owner:
+        email: E-pošta
+        first_name: Ime
+        last_name: Prezime
       organization_credit:
         swappable: Zamenljivo
         organization: Organizacija
@@ -2047,6 +2055,10 @@ sr-Latn:
         organization_owner: Menadžer organizacije
         tax_number: Poreski broj
         phone: Telefon
+      organization_owner:
+        email: E-pošta
+        first_name: Ime
+        last_name: Prezime
       organization_credit:
         swappable: Zamenjivo
         organization: Organizacija
@@ -3058,6 +3070,10 @@ sr-Latn:
         organization_owner: Menadžer organizacije
         tax_number: Poreski broj
         phone: Telefon
+      organization_owner:
+        email: E-pošta
+        first_name: Ime
+        last_name: Prezime
       organization_credit:
         swappable: Zamenljivo
         organization: Organizacija
