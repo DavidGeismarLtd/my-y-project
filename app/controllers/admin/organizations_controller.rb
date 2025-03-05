@@ -12,7 +12,7 @@ module Admin
     end
 
     def create
-      @organization_form = OrganizationForm.new(organization_form_params, 'invite_organization_owner')
+      @organization_form = OrganizationForm.new(organization_form_params, nil)
       authorize_resource(@organization_form.organization)
       if @organization_form.save
         redirect_to(

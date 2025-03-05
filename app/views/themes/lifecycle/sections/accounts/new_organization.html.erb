@@ -66,7 +66,7 @@
 
         <!-- Contact form -->
         <div class="py-10 px-6 sm:px-10 lg:col-span-2 xl:p-12">
-          <%= render 'organizations/form', organization_form: @organization_form || OrganizationForm.new %>
+          <%= render 'organizations/form', organization_form: @organization_form || OrganizationForm.new({}, 'create_organization_owner') %>
           <div id='devise-links'>
             <span class="mr-2"><%= I18n.t('views.devise.shared.links.already_client') %></span>
             <%= link_to(

@@ -4,16 +4,7 @@
       <%= f.label :name %>
     </div>
     <div class="mt-1 field-unit__field">
-      <%= f.text_field :name, required: false, class: "w-full", placeholder: I18n.t('common.organization_form.name'), required: false %>
-    </div>
-  </div>
-  
-  <div class="field-unit mb-4">
-    <div class="field-unit__label">
-      <%= f.label :learners_count %>
-    </div>
-    <div class="mt-1 field-unit__field">
-      <%= f.select :learners_count, learners_count_select_values, {prompt: :learners_count}, {class: "w-full"} %>
+      <%= f.text_field :name, class: "w-full", placeholder: I18n.t('common.organization_form.name'), required: true %>
     </div>
   </div>
 

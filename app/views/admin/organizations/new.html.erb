@@ -16,5 +16,5 @@
 <%= render "flashes" -%>
 
 <div class="main-content__body">
-  <%= render 'new_organization_form', organization_form: @organization_form %>
+  <%= render 'new_organization_form', organization_form: @organization_form, page_resource: page.resource_name %>
 </div>
