@@ -561,6 +561,12 @@ el:
       allow_buy_budget: Ενεργοποίηση λειτουργίας προϋπολογισμού
       enable_collaborator_upload: Ενεργοποίηση φόρτωσης συνεργατών
       organization_owner: Διαχειριστής οργανισμού
+      tax_number: Αριθμός RCS
+      phone: Τηλέφωνο
+    organization_owner:
+      email: Email
+      first_name: Όνομα
+      last_name: Επώνυμο
     organization_credit:
       swappable: Ανταλλάξιμο
       organization: Οργανισμός
@@ -1298,6 +1304,12 @@ el:
         allow_buy_budget: Ενεργοποίηση λειτουργίας προϋπολογισμού
         enable_collaborator_upload: Ενεργοποίηση ανεβάσματος συνεργατών
         organization_owner: Διαχειριστής Οργανισμού
+        tax_number: Αριθμός RCS
+        phone: Τηλέφωνο
+      organization_owner:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
@@ -2041,6 +2053,12 @@ el:
         allow_buy_budget: Ενεργοποίηση λειτουργίας προϋπολογισμού
         enable_collaborator_upload: Ενεργοποίηση φόρτωσης συνεργατών
         organization_owner: Διαχειριστής οργανισμού
+        tax_number: Αριθμός RCS
+        phone: Τηλέφωνο
+      organization_owner:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
@@ -2994,6 +3012,12 @@ el:
         allow_buy_budget: Ενεργοποίηση λειτουργίας προϋπολογισμού
         enable_collaborator_upload: Ενεργοποίηση μεταφόρτωσης συνεργατών
         organization_owner: Διαχειριστής οργανισμού
+        tax_number: Αριθμός Φορολογικού Μητρώου
+        phone: Τηλέφωνο
+      organization_owner:
+        email: Email
+        first_name: Όνομα
+        last_name: Επώνυμο
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός

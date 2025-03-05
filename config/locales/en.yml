@@ -552,10 +552,10 @@ en:
         budget: Budget
         buy: Sale
       management_mode: Management Mode
-      valid_credits: Valid credits
-      used_credits: Used credits
-      valid_grouped_organization_credits: Valid credits (total)
-      used_grouped_organization_credits: Used credits (total)
+      valid_credits: Valid seats
+      used_credits: Used seats
+      valid_grouped_organization_credits: Valid seats (total)
+      used_grouped_organization_credits: Used seats (total)
       create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
       name: Name of the organization
       learners_count: Number of learners
@@ -565,6 +565,12 @@ en:
       allow_buy_budget: Enable budget mode
       enable_collaborator_upload: Enable collaborators upload
       organization_owner: Organization manager
+      tax_number: Tax Number
+      phone: Phone
+    organization_owner:
+      email: Email
+      first_name: First name
+      last_name: Last name
     organization_credit:
       swappable: Swappable
       organization: Organization
@@ -582,7 +588,7 @@ en:
     grouped_organization_credit:
       universal: Universal
       product: Product
-      organization_credits_count: Number of credits
+      organization_credits_count: Number of seats
     app_style:
       personalisation: Personalisation
       logos: Logos
@@ -1166,8 +1172,8 @@ en:
               not_found: Email not found
     models:
       organization_credit:
-        one: Crédit
-        other: Crédits
+        one: Seat
+        other: Seats
       category:
         one: Category
         other: Categories
@@ -1802,13 +1808,13 @@ en:
         select_all: Select all
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
         free_transaction: This transaction is free
       enroll_collaborator_wizard:
         select_learning_items:
           title: Select training sessions
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_credit_expenditure: You will spend 1 seat for %{product_title}
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_expenditure:
           product_free_of_charge: This transaction is free
@@ -2334,7 +2340,7 @@ en:
         cta: Regenerate invoice
         success: Invoice is regenerating, come back in a few seconds to download it again
     actions:
-      new_organization_credit: Create credits
+      new_organization_credit: Create seats
       administer: Administer
     select_version_language: Select version language
     translatable_field: Translatable field

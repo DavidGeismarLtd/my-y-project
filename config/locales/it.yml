@@ -561,6 +561,12 @@ it:
       allow_buy_budget: Abilita la modalità budget
       enable_collaborator_upload: Abilita caricamento collaboratori
       organization_owner: Responsabile organizzazione
+      tax_number: Partita IVA
+      phone: Telefono/Cellulare
+    organization_owner:
+      email: E-mail
+      first_name: Nome
+      last_name: Cognome
     organization_credit:
       swappable: Scambiabile
       organization: Organizzazione
@@ -1298,6 +1304,12 @@ it:
         allow_buy_budget: Abilita la modalità budget
         enable_collaborator_upload: Abilita caricamento collaboratori
         organization_owner: Responsabile dell'organizzazione
+        tax_number: Partita IVA
+        phone: Telefono/Cellulare
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Cognome
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
@@ -2041,6 +2053,12 @@ it:
         allow_buy_budget: Abilita la modalità budget
         enable_collaborator_upload: Abilita caricamento collaboratori
         organization_owner: Responsabile organizzazione
+        tax_number: Partita IVA
+        phone: Telefono/Cellulare
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Cognome
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
@@ -2994,6 +3012,12 @@ it:
         allow_buy_budget: Attiva modalità budget
         enable_collaborator_upload: Abilita caricamento collaboratori
         organization_owner: Responsabile dell'organizzazione
+        tax_number: Partita IVA
+        phone: Telefono/Cellulare
+      organization_owner:
+        email: E-mail
+        first_name: Nome
+        last_name: Cognome
       organization_credit:
         swappable: Sostituibile
         organization: Organizzazione
@@ -3979,13 +4003,13 @@ it:
         select_all: Seleziona tutti
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
         free_transaction: This transaction is free
       enroll_collaborator_wizard:
         select_learning_items:
           title: Select training sessions
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_credit_expenditure: You will spend 1 seat for %{product_title}
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_expenditure:
           product_free_of_charge: This transaction is free

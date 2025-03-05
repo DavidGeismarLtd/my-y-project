@@ -561,6 +561,12 @@ uk:
       allow_buy_budget: Увімкнути бюджетний режим
       enable_collaborator_upload: Дозволити завантаження списку співробітників
       organization_owner: Керівник організації
+      tax_number: Tax Number
+      phone: Телефон
+    organization_owner:
+      email: Ел. адреса
+      first_name: Ім'я
+      last_name: Прізвище
     organization_credit:
       swappable: Взаємозамінні
       organization: Організація
@@ -1298,6 +1304,12 @@ uk:
         allow_buy_budget: Увімкнути бюджетний режим
         enable_collaborator_upload: Увімкнути завантаження співавторів
         organization_owner: Керівник організації
+        tax_number: Tax Number
+        phone: Телефон
+      organization_owner:
+        email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
@@ -2041,6 +2053,12 @@ uk:
         allow_buy_budget: Активувати бюджетний режим
         enable_collaborator_upload: Дозволити завантаження співробітників
         organization_owner: Керівник організації
+        tax_number: Tax Number
+        phone: Телефон
+      organization_owner:
+        email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
@@ -3106,6 +3124,12 @@ uk:
         allow_buy_budget: Увімкнути бюджетний режим
         enable_collaborator_upload: Увімкнути завантаження співробітників
         organization_owner: Керівник організації
+        tax_number: Ідентифікаційний номер платника податків
+        phone: Телефон
+      organization_owner:
+        email: Ел. адреса
+        first_name: Ім'я
+        last_name: Прізвище
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація

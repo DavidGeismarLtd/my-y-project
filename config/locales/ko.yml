@@ -561,6 +561,12 @@ ko:
       allow_buy_budget: 예산 모드 활성화
       enable_collaborator_upload: 공동 작업자 업로드 활성화
       organization_owner: 조직 관리자
+      tax_number: 세무 번호
+      phone: 전화
+    organization_owner:
+      email: 이메일
+      first_name: 이름
+      last_name: 성
     organization_credit:
       swappable: 교환 가능
       organization: 조직
@@ -1298,6 +1304,12 @@ ko:
         allow_buy_budget: 예산 모드 활성화
         enable_collaborator_upload: 공동 작업자 업로드 활성화
         organization_owner: 조직 관리자
+        tax_number: 세무 번호
+        phone: 전화
+      organization_owner:
+        email: 이메일
+        first_name: 이름
+        last_name: 성
       organization_credit:
         swappable: 교환 가능
         organization: 조직
@@ -2041,6 +2053,12 @@ ko:
         allow_buy_budget: 예산 모드 활성화
         enable_collaborator_upload: 협업자 업로드 활성화
         organization_owner: 조직 관리자
+        tax_number: 세무 번호
+        phone: 전화
+      organization_owner:
+        email: 이메일
+        first_name: 이름
+        last_name: 성
       organization_credit:
         swappable: 교환 가능
         organization: 조직
@@ -2938,6 +2956,12 @@ ko:
         allow_buy_budget: 예산 모드 활성화
         enable_collaborator_upload: 공동 작업자 업로드 활성화
         organization_owner: 조직 관리자
+        tax_number: 세금 번호
+        phone: 전화
+      organization_owner:
+        email: 이메일
+        first_name: 이름
+        last_name: 성
       organization_credit:
         swappable: 교환 가능
         organization: 조직

@@ -548,10 +548,10 @@ fr:
         budget: au budget
         buy: à l'achat
       management_mode: Mode de management
-      valid_credits: Crédits disponibles
-      used_credits: Crédits utilisés
-      valid_grouped_organization_credits: Crédits disponibles (total)
-      used_grouped_organization_credits: Crédits utilisés (total)
+      valid_credits: Places valides
+      used_credits: Places utilisées
+      valid_grouped_organization_credits: Places disponibles (total)
+      used_grouped_organization_credits: Places utilisées (total)
       create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
@@ -561,6 +561,12 @@ fr:
       allow_buy_budget: Autoriser l'achat de budget de formation
       enable_collaborator_upload: Autoriser l'upload de collaborateurs
       organization_owner: Responsable
+      tax_number: Numéro de TVA
+      phone: Téléphone
+    organization_owner:
+      email: Email
+      first_name: Prénom
+      last_name: Nom
     organization_credit:
       swappable: Echangeable
       organization: Organisation
@@ -578,7 +584,7 @@ fr:
     grouped_organization_credit:
       universal: Universel
       product: Produit
-      organization_credits_count: Nombre de crédits
+      organization_credits_count: Nombre de places
     app_style:
       personalisation: Personnalisation
       logos: Logos
@@ -1285,10 +1291,10 @@ fr:
           budget: au budget
           buy: à l'achat
         management_mode: Mode de management
-        valid_credits: Crédits disponibles
-        used_credits: Crédits utilisés
-        valid_grouped_organization_credits: Crédits disponibles (total)
-        used_grouped_organization_credits: Crédits utilisés (total)
+        valid_credits: Places disponibles
+        used_credits: Places utilisées
+        valid_grouped_organization_credits: Places valides (total)
+        used_grouped_organization_credits: Places utilisées (total)
         create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
         name: Nom de l'organisation
         learners_count: Nombre d'apprenant
@@ -1298,6 +1304,12 @@ fr:
         allow_buy_budget: Autoriser l'achat de budget de formation
         enable_collaborator_upload: Autoriser l'upload de collaborateurs
         organization_owner: Responsable
+        tax_number: Numéro de TVA
+        phone: Téléphone
+      organization_owner:
+        email: Email
+        first_name: Prénom
+        last_name: Nom
       organization_credit:
         swappable: Echangeable
         organization: Organisation
@@ -1315,7 +1327,7 @@ fr:
       grouped_organization_credit:
         universal: Universel
         product: Produit
-        organization_credits_count: Nombre de crédits
+        organization_credits_count: Nombre de places
       app_style:
         personalisation: Personnalisation
         logos: Logos
@@ -2028,10 +2040,10 @@ fr:
           budget: au budget
           buy: à l'achat
         management_mode: Mode de management
-        valid_credits: Crédits disponibles
-        used_credits: Crédits utilisés
-        valid_grouped_organization_credits: Crédits disponibles (total)
-        used_grouped_organization_credits: Crédits utilisés (total)
+        valid_credits: Places disponibles
+        used_credits: Places utilisées
+        valid_grouped_organization_credits: Places disponibles (total)
+        used_grouped_organization_credits: Places utilisées (total)
         create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
         name: Nom de l'organisation
         learners_count: Nombre d'apprenant
@@ -2041,6 +2053,12 @@ fr:
         allow_buy_budget: Autoriser l'achat de budget de formation
         enable_collaborator_upload: Autoriser l'upload de collaborateurs
         organization_owner: Responsable
+        tax_number: Numéro de TVA
+        phone: Téléphone
+      organization_owner:
+        email: Email
+        first_name: Prénom
+        last_name: Nom
       organization_credit:
         swappable: Echangeable
         organization: Organisation
@@ -2058,7 +2076,7 @@ fr:
       grouped_organization_credit:
         universal: Universel
         product: Produit
-        organization_credits_count: Nombre de crédits
+        organization_credits_count: Nombre de places
       app_style:
         personalisation: Personnalisation
         logos: Logos
@@ -2628,8 +2646,8 @@ fr:
               not_found: n'existe pas
     models:
       organization_credit:
-        one: Crédit
-        other: Crédits
+        one: Place
+        other: Places
       category:
         one: Catégorie
         other: Catégories
@@ -2981,10 +2999,10 @@ fr:
           budget: au budget
           buy: à l'achat
         management_mode: Mode de management
-        valid_credits: Crédits disponibles
-        used_credits: Crédits utilisés
-        valid_grouped_organization_credits: Crédits disponibles (total)
-        used_grouped_organization_credits: Crédits utilisés (total)
+        valid_credits: Places disponibles
+        used_credits: Places utilisées
+        valid_grouped_organization_credits: Places disponibles (total)
+        used_grouped_organization_credits: Places utilisées (total)
         create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
         name: Nom de l'organisation
         learners_count: Nombre d'apprenant
@@ -2994,6 +3012,12 @@ fr:
         allow_buy_budget: Autoriser l'achat de budget de formation
         enable_collaborator_upload: Autoriser l'upload de collaborateurs
         organization_owner: Responsable
+        tax_number: Numéro de TVA
+        phone: Téléphone
+      organization_owner:
+        email: Email
+        first_name: Prénom
+        last_name: Nom
       organization_credit:
         swappable: Echangeable
         organization: Organisation
@@ -3011,7 +3035,7 @@ fr:
       grouped_organization_credit:
         universal: Universel
         product: Produit
-        organization_credits_count: Nombre de crédits
+        organization_credits_count: Nombre de places
       app_style:
         personalisation: Personnalisation
         logos: Logos
@@ -3970,13 +3994,13 @@ fr:
         select_all: Tout sélectionner
         expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
         expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
-        expected_credit_expenditure: Vous allez dépenser %{expected_credit_expenditure} crédit(s) pour %{product_title}
+        expected_credit_expenditure: Vous allez dépenser %{expected_credit_expenditure} place(s) pour %{product_title}
         free_transaction: Cette transaction est gratuite
       enroll_collaborator_wizard:
         select_learning_items:
           title: Séléctionner une ou plusieurs sessions de formation
         expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
-        expected_credit_expenditure: Vous allez dépenser 1 crédit pour %{product_title}
+        expected_credit_expenditure: Vous allez dépenser 1 place pour %{product_title}
         expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
         expected_expenditure:
           product_free_of_charge: Cette transaction est gratuite
@@ -4502,7 +4526,7 @@ fr:
         cta: Regénérer la facture
         success: La facture est en cours de regénération, veuillez revenir dans quelque secondes pour la télécharger
     actions:
-      new_organization_credit: Créer des crédits
+      new_organization_credit: Créer des places
       administer: Administrer
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible
