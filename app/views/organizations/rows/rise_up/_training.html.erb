@@ -28,9 +28,11 @@
     </td>
     <td class="whitespace-nowrap p-4 text-sm display">
       <%= render('organizations/rows/product/pricing', product: product) %>
-      <div class="my-2">
-        <%= render 'organizations/rows/collaborators_enrolled', organization: organization, learning_item: learning_item %>
-      </div>
+      <% unless form %>
+        <div class="my-2">
+          <%= render 'organizations/rows/collaborators_enrolled', organization: organization, learning_item: learning_item %>
+        </div>
+      <% end %>
       <%= render(
           'organizations/rows/sessionable/available_sessions_count',
           show_enroll_button: show_enroll_button,

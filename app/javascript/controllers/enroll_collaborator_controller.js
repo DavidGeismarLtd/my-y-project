@@ -12,6 +12,20 @@ export default class extends Controller {
     'collaboratorCheckboxes'
   ]
 
+  connect() {
+    this.enableReloadPage = false
+    this.modalCloseButton = this.element.closest('.modal')?.querySelector('button[data-action="click->modal#close"]')
+    this.modalCloseButton?.addEventListener('click', this.reloadPage.bind(this))
+  }
+
+  disconnect() {
+    this.modalCloseButton?.removeEventListener('click', this.reloadPage.bind(this))
+  }
+
+  reloadPage() {
+    if (!this.enableReloadPage) return
+    window.location.reload()
+  }
 
   validate(event) {
     setTimeout(() => {
@@ -69,6 +83,7 @@ export default class extends Controller {
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
       this.applyClasses(this.finalStepTarget)
+      this.enableReloadPage = true
       return this.contentTarget.innerHTML = xhr.response
     }
   }
