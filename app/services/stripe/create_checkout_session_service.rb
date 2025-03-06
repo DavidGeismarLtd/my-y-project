@@ -184,7 +184,11 @@ module Stripe
     end
 
     def adjustable_quantity
-      { enabled: user.organization_owner? }
+      { enabled: adjustable_quantity_enabled  }
+    end
+
+    def adjustable_quantity_enabled
+      user.organization_owner? && !acquisition_mode_tiered?
     end
 
     def stripe_invoicing_enabled?
@@ -308,6 +312,10 @@ module Stripe
     end
 
     def build_stripe_item(item)
+      # prices are handled automatically in stripe only for tiered with subscription
+      # tarification echelonnée recurrente en francaise
+      # thus for this kind of acquisition mode we build the different tiers
+      # and we dont allow modification of the quantity in the stripe checkout page
       if item[:product].acquisition_mode_tiered?
         build_stripe_tiered_item(item)
       else
