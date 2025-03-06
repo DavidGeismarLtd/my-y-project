@@ -65,13 +65,11 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :product, optional: true
   belongs_to :organization, optional: true
-  # Instead of multiple `belongs_to`, we now use a polymorphic association
-  belongs_to :originator, polymorphic: true, optional: true
   # replaced by originator
-  # belongs_to :payment_transaction, optional: true
-  # belongs_to :organization_credit, optional: true
-  # belongs_to :registration_request, optional: true
-  # belongs_to :training_budget_transaction, optional: true
+  belongs_to :payment_transaction, optional: true
+  belongs_to :organization_credit, optional: true
+  belongs_to :registration_request, optional: true
+  belongs_to :training_budget_transaction, optional: true
   has_many :stripe_events
   has_many :access_histories, dependent: :destroy
   belongs_to :subscription, optional: true
