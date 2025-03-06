@@ -15,7 +15,8 @@ module Organizations
       def call
         products.each do |product|
           next if product.acquisition_mode_free?
-          return false unless organization.valid_credits_for(product).present?
+
+          return false unless organization.has_universal_or_specific_credits_for_product?(product)
         end
         true
       end

@@ -119,6 +119,10 @@ class Organization < ApplicationRecord
     used_credits.group(:product).count
   end
 
+  def has_universal_or_specific_credits_for_product?(product)
+    valid_credits.where(product: product).present? || valid_universal_credits.present?
+  end
+
   def valid_credits_for(product)
     valid_credits.where(product:)
   end
