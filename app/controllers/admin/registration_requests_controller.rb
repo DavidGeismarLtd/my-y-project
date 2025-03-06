@@ -31,11 +31,7 @@ module Admin
     end
 
     def approve_subject_to_payment
-      payment_link = Stripe::PaymentLink.create(
-        payment_link_params,
-        stripe_headers(account: current_tenant)
-      )
-      requested_resource.update!(stripe_payment_link_data: payment_link, status: 'approved_subject_to_payment')
+      ::RegistrationRequests::ApproveSubjectToPaymentService.call(requested_resource)
       RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
       flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
       redirect_to admin_registration_requests_path(requested_resource)
@@ -46,44 +42,6 @@ module Admin
       requested_resource.update!(status: 'rejected')
       flash[:notice] = I18n.t('admin.registration_requests.registration_request_rejected')
       redirect_to admin_registration_requests_path
-    end
-
-
-    private
-
-    def payment_link_params
-      { 
-        line_items: requested_resource.build_stripe_line_items,
-        automatic_tax: {  enabled: current_tenant.global_config.stripe_tax },
-        billing_address_collection: 'auto',
-        restrictions: {
-          # just change this to 1 after
-          completed_sessions: {
-            limit: 10
-        }
-        },
-        allow_promotion_codes: true,
-        after_completion: {
-          type: 'redirect',
-          redirect: {
-            url: "#{thank_you_url(locale: I18n.locale, host: current_tenant.app_host, registration_request_id: requested_resource.id)}?checkout_session_id={CHECKOUT_SESSION_ID}"
-          }
-        },
-        metadata: base_stripe_metadata
-      }
-    end
-
-    def base_stripe_metadata
-      {
-        user_id: requested_resource.user_id,
-        registration_request_id: requested_resource.id,
-        products: requested_resource.products_metadata.to_json,
-        account_id: current_tenant.id
-      }
-    end
-
-    def build_line_items
-      requested_resource.build_stripe_line_items
     end
   end
 end

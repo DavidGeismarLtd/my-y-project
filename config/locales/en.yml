@@ -2037,7 +2037,12 @@ en:
       about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !
-      subtitle_registration_request: Your registration request has been sent. You will receive an email informing you of the next steps.
+      subtitle_registration_request:
+        pending: Your registration request has been sent. You will be notified by email when its status changes
+        approved: Your registration request has been approved. You will be notified by email when your training is available
+        rejected: Your registration request has been rejected. You will be notified by email
+        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
+        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
       cta: Access course
       important_informations: Important
       enterprise_space: Access Dashboard

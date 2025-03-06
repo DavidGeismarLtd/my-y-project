@@ -8,7 +8,7 @@
 #  catalog_mode                                             :string           default("single")
 #  default_catalog_entity                                   :string           default("product"), not null
 #  demo_status                                              :boolean          default(FALSE), not null
-#  domain                                                   :string           default("yunoo.io")
+#  domain                                                   :string           default("lvh.me")
 #  email                                                    :string
 #  end_free_trial_date                                      :date
 #  entity_enabled                                           :boolean          default(FALSE)
@@ -19,6 +19,7 @@
 #  lms_type                                                 :string
 #  moodle_competencies_activated                            :boolean          default(TRUE)
 #  name                                                     :string
+#  payment_mode                                             :string           default("test")
 #  payment_processor                                        :string           default("stripe")
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)
 #  rise_up_session_mode                                     :string           default("session"), not null
@@ -37,7 +38,6 @@
 #  stripe_checkout_ui_mode                                  :string           default("hosted_page")
 #  stripe_invoice_data                                      :jsonb
 #  stripe_payment_data                                      :jsonb
-#  stripe_payment_mode                                      :string           default("test")
 #  subdomain                                                :string
 #  subscription_active                                      :boolean          default(FALSE), not null
 #  sync_moodle_tenant                                       :boolean          default(FALSE), not null
