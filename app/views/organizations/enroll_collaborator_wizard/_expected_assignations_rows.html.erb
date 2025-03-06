@@ -3,8 +3,13 @@
     <td class="px-6 py-4 whitespace-nowrap">
         <div class="flex items-center">
             <div class="min-w-0 flex-1 flex items-center">
-                <div class="flex-shrink-0">
-                    <%= avatar(collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+                <div class="hidden flex-shrink-0">
+                  <%= avatar(collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+                </div>
+                <div class="flex-shrink-0 h-10 w-10">
+                  <div class="user-initials-icon shrink-0 grow-0 font-bold w-full h-full rounded-full bg-primary text-white text-sm  flex items-center justify-center">
+                    <%= collaborator.initials %>
+                  </div>
                 </div>
                 <div class="min-w-0 flex-1 flex items-center">
                     <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
