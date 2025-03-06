@@ -2541,8 +2541,8 @@ ru:
         languages: Доступные языки
         testimonials: Отзывы
         marketplace: Торговая площадка
-        users_and_role: Users & Role
-        sales_and_billing: Sales & Billing
+        users_and_role: Пользователи и роли
+        sales_and_billing: Продажи и выставление счетов
         settings: Настройки
         content: Содержание
         ranking_percentage: Процент удовлетворенности (%)
@@ -3149,13 +3149,13 @@ ru:
         product: Товар
         organization_credits_count: Количество кредитов
       app_style:
-        personalisation: Personalisation
+        personalisation: Персонализация
         logos: Логотипы
         colors: Цвета
         general: Общие
-        buttons: Buttons
-        gradient_banner: Gradient banner
-        tags: Tags
+        buttons: Кнопки
+        gradient_banner: Градиентный баннер
+        tags: Теги
         font: Font
         app_logo_footer: Логотип для ПК (футер)
         app_logo: Логотип для ПК (шапка)
@@ -3370,7 +3370,7 @@ ru:
         argument_ids: Аргументы
       skill:
         slug: Идентификатор
-        identifier: Identifier
+        identifier: Идентификатор
         order: Заказать
         yunoo_name: Название в Yunoo
       frequently_asked_question:
@@ -3611,9 +3611,9 @@ ru:
         goals: Цели обучения
         languages: Доступные языки
         testimonials: Отзывы
-        marketplace: Marketplace
-        users_and_role: Users & Role
-        sales_and_billing: Sales & Billing
+        marketplace: Торговая площадка
+        users_and_role: Пользователи и роли
+        sales_and_billing: Продажи и выставление счетов
         settings: Настройки
         content: Содержание
         ranking_percentage: Коэффициент участия (%)
@@ -3804,22 +3804,22 @@ ru:
       accept_invitation_v2: принять приглашение
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>Мы рады приветствовать вас в этой демо-учетной записи. Чтобы начать работу, выполните следующие действия:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Шаг 1. Подтверждение учетной записи и настройка пароля</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Подтвердите свою учетную запись</strong></p>
+                  <p>Сначала <a href='%{accept_invitation_url}'>подтвердите свою учетную запись</a>. Это важный первый шаг для доступа к нашим услугам.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Создайте свой личный пароль</strong></p>
+                  <p>После подтверждения создайте безопасный пароль для защиты вашего доступа.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Шаг 2. Посмотрите вводное видео</h3>
+          <p>Мы подготовили видеоролик, который поможет вам сделать первые шаги в Yunoo. В нем объясняется, как эффективно настроить ваш интернет-магазин.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3828,32 +3828,32 @@ ru:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Вы уже подключены к демо-счету Stripe</h3>
+          <p>Чтобы протестировать оплату, вам просто нужно использовать тестовую карту Stripe 42424242424242442</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Ваш сайт каталога тренингов уже находится в сети и доступен по следующему адресу: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Мы будем рады помочь вам в развертывании вашего каталога онлайн-тренингов с помощью Yunoo.</p>
       account_owner:
         confirm_stripe: "Чтобы начать продавать курсы онлайн, вам необходимо создать учетную запись Stripe, перейдя по этой ссылке "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>Мы рады приветствовать вас на борту. Чтобы начать работу, выполните следующие действия:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Шаг 1. Подтверждение учетной записи и настройка пароля</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Подтвердите свою учетную запись</strong></p>
+                  <p>Сначала <a href='%{accept_invitation_url}'>подтвердите свою учетную запись</a>. Это важный первый шаг для доступа к нашим услугам.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Создайте свой личный пароль</strong></p>
+                  <p>После подтверждения создайте безопасный пароль для защиты своего доступа.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Шаг 2. Посмотрите вводное видео</h3>
+          <p>Мы подготовили видеоролик, который поможет вам сделать первые шаги в Yunoo. В нем объясняется, как эффективно настроить ваш интернет-магазин.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3864,18 +3864,18 @@ ru:
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>Шаг 3. Настройте свою учетную запись Stripe для онлайн-продаж</h3>
+          <p>Если вы хотите продавать свои курсы онлайн, необходимо завершить настройку учетной записи Stripe. Это позволит вам безопасно управлять платежами.</p>
+          <a href='%{stripe_url}'>Настройте свою учетную запись Stripe</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>Шаг 4. Запланируйте индивидуальную демонстрацию</h3>
+          <p>Чтобы узнать обо всех наших возможностях и функциях, назначьте встречу для индивидуальной демонстрации через мой календарь.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Запланируйте демонстрацию</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Ваш сайт каталога тренингов уже находится в сети и доступен по следующему адресу: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Мы будем рады помочь вам в развертывании вашего каталога онлайн-тренингов с помощью Yunoo.</p>
       administrator:
         content_html: "<p>Вас пригласили присоединиться к %{account_name} в качестве администратора.</p><p>В качестве администратора вы можете:</p><ul><li>Редактировать содержимое веб-сайта</li><li>Импортировать курсы из вашей СДО</li><li>Управлять продуктами и ценами</li><li>И многое другое!</li></ul><p>Чтобы начать использовать свою учетную запись, примите это приглашение %{accept_invitation_link}.</p>"
       user:
@@ -4642,9 +4642,9 @@ ru:
         currency: Валюта
         price_without_tax: Цена без НДС
         price_with_tax: Цена с НДС
-        create_product: Create product
+        create_product: Создать продукт
       new:
-        prefill_inputs_title: Prefill with existing data
+        prefill_inputs_title: Заполнить существующими данными
         prefill_inputs: Хотите ли вы предварительно заполнить форму (название, описание, навыки, автор, категории) данными из вашей СДО?
         cancel: Отмена
         validate: Подтвердить
@@ -4690,11 +4690,11 @@ ru:
           no_creds: Пожалуйста, введите учетные данные API вашей СДО на вкладке "Глобальная конфигурация"
         wait: В настоящее время выполняется импорт из СДО, перезагрузите страницу через несколько секунд
     form:
-      submit: Save
+      submit: Сохранить
       create: Создать
     placeholders:
-      font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography
-      font_href: Enter the link to your font (e.g., https://fonts.googleapis.com/css2?family=Raleway)
+      font_css_rule: Добавьте правило CSS font-family (например, 'Raleway', sans-serif;) для вашей типографии
+      font_href: Введите ссылку на ваш шрифт (например, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Авторы
   ctas:
     cart:

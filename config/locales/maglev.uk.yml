@@ -50,13 +50,13 @@ uk:
             name: "Простий текст"
             settings:
               title: "Заголовок"
-              body: "Body"
+              body: "Текст"
               gradient_start:
               gradient_end: "Кінцевий колір"
           select_account:
             name: "Виберіть обліковий запис"
             settings:
-              title: "Main title"
+              title: "Основний заголовок"
               individual_account_title: "Заголовок"
               individual_account_body: "Текст"
               team_account_title: "Заголовок"
@@ -68,7 +68,7 @@ uk:
           contact_simple:
             name: "Зв'яжіться з нами"
             settings:
-              title: "Left title"
+              title: "Лівий заголовок"
               body: "Текст зліва"
               form_title: "Назва форми"
               gradient_start: "Початковий колір"

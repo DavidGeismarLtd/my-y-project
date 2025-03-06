@@ -24,7 +24,7 @@ module Organizations
       end
 
       def tr_class
-        'cursor-pointer'
+        'cursor-pointer border-t border-riseup-inputs-border-default searchable'
       end
 
       def check_box_value
@@ -47,8 +47,7 @@ module Organizations
             form: form.present?
           },
           # expand_elements_to_expand_selector_value: ".sessions-for-program-#{sessionable.id}",
-          expand_active_class_value: 'fa-rotate-90',
-          action: 'click->remote-ui#fetchUI toggle_all@window->expand#toggle'
+          expand_active_class_value: 'fa-rotate-90'
         }
       end
 

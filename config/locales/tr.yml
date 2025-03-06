@@ -1,14 +1,14 @@
 tr:
   screen_reader:
     cart:
-      heading: "Items in your shopping cart"
+      heading: "Alışveriş sepetinizdeki öğeler"
       remove_item: "Kaldırın"
     social:
       linkedin: "LinkedIn"
       twitter: "Twitter"
     menu:
-      main: "Open main menu"
-      close: "Close menu"
+      main: "Ana menüyü aç"
+      close: "Menüyü kapat"
     filters:
       title: "Filtreler"
     pagination:
@@ -19,7 +19,7 @@ tr:
       email: "E-posta"
       address: "Adres"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Miktar, Basic Tee"
     organizations:
       phone: "Telefon numarası"
       email: "E-posta"
@@ -88,7 +88,7 @@ tr:
       invoice_data:
         custom_fields:
           name:
-            buyer_full_name: Buyer Full name
+            buyer_full_name: Alıcının Adı Soyadı
             learner_full_name: Öğrencinin adı soyadı
             training_details: Eğitim detayları
     connected_accounts:
@@ -322,13 +322,13 @@ tr:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten kimliğiniz doğrulandı
         not_found_in_database: Bu hesap kayıtlarımızla eşleşmiyor
-      unauthenticated: You need to sign in or sign up before continuing.
-      unconfirmed: You have to confirm your email address before continuing.
-      locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+      unauthenticated: Devam etmek için oturum açmanız veya kaydolmanız gerekiyor.
+      unconfirmed: Devam etmek için e-posta adresinizi onaylamanız gerekiyor.
+      locked: Başarıyla kaydoldunuz. Ancak, hesabınız kilitlendiği için oturumunuzu açamadık.
       invalid: Geçersiz %{authentication_keys} veya şifre.
-      invalid_token: Jeton d'authentification incorrect.
-      timeout: Your session expired. Please sign in again to continue.
-      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+      invalid_token: Kimlik doğrulama jetonu geçersiz.
+      timeout: Oturumunuzun süresi doldu. Devam etmek için lütfen tekrar oturum açın.
+      inactive: Başarıyla kaydoldunuz. Ancak, hesabınız henüz etkinleştirilmediği için oturumunuzu açamadık.
       user:
         already_authenticated_as_user: Zaten bir kullanıcı olarak giriş yaptınız, lütfen önce çıkış yapın
         already_authenticated: Zaten giriş yaptınız.
@@ -1105,8 +1105,8 @@ tr:
     group_item:
       present_group_name: Grup adı
       item: Öğe (Ürün/Kuruluş...)
-    remove_tier: Remove tier
-    add_tier: Add a tier
+    remove_tier: Kademeyi kaldır
+    add_tier: Kademe ekle
   helpers:
     label:
       account_owner:
@@ -2540,7 +2540,7 @@ tr:
         goals: Öğrenme Hedefleri
         languages: Mevcut diller
         testimonials: Görüşler
-        marketplace: Marketplace
+        marketplace: Pazar Yeri
         users_and_role: Kullanıcılar ve Rolü
         sales_and_billing: Satış ve Faturalandırma
         settings: Ayarlar
@@ -3012,7 +3012,7 @@ tr:
         allow_buy_budget: Bütçe modunu etkinleştir
         enable_collaborator_upload: İş Birlikçilerin Yüklemesini Etkinleştir
         organization_owner: Organizasyon Yöneticisi
-        tax_number: Tax Number
+        tax_number: Vergi Numarası
         phone: Telefon
       organization_owner:
         email: E-posta
@@ -3037,7 +3037,7 @@ tr:
         product: Ürün
         organization_credits_count: Kredi sayısı
       app_style:
-        personalisation: Personalisation
+        personalisation: Kişiselleştirme
         logos: Logolar
         colors: Renkler
         general: Genel
@@ -3499,7 +3499,7 @@ tr:
         goals: Öğrenme Hedefleri
         languages: Kullanılabilir diller
         testimonials: Referanslar
-        marketplace: Marketplace
+        marketplace: Pazar Yeri
         users_and_role: Kullanıcılar ve Rolü
         sales_and_billing: Satış ve Faturalandırma
         settings: Ayarlar
@@ -3692,22 +3692,22 @@ tr:
       accept_invitation_v2: davetiyeyi kabul et
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>Bu demo hesabında sizi aramızda görmekten mutluluk duyuyoruz. Başlamak için şu önemli adımları izleyin:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>1. Adım: Hesap Onayı ve Şifre Ayarlama</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Hesabınızı Onaylayın</strong></p>
+                  <p>İlk olarak, <a href='%{accept_invitation_url}'>hesabınızı onaylayın</a>. Hizmetlerimize erişmek için bu ilk adım çok önemlidir.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Kişisel Şifrenizi Oluşturun</strong></p>
+                  <p>Onaylamadan sonra, erişiminizi korumak için güvenli bir şifre oluşturun.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>2. Adım: Tanıtım Videosunu İzleyin</h3>
+          <p>Yunoo'daki ilk adımlarınızda size yol göstermesi için bir video hazırladık. Çevrimiçi mağazanızı nasıl verimli bir şekilde kuracağınızı açıklayacaktır.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3716,32 +3716,32 @@ tr:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Demo Stripe hesabınıza zaten bağlısınız</h3>
+          <p>Ödemeyi test etmek için 42424242424242442 numaralı Stripe test kartını kullanmanız yeterlidir</p>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- 2. Adım için içeriğin geri kalanı -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Eğitim kataloğu siteniz zaten çevrimiçi ve şu adresten erişilebilir durumda: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Yunoo ile çevrimiçi eğitim kataloğunuzu dağıtmanızda size destek olmaktan mutluluk duyarız.</p>
       account_owner:
         confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>Sizi aramızda görmekten mutluluk duyuyoruz. Başlamak için şu önemli adımları izleyin:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>1. Adım: Hesap Onayı ve Şifre Ayarlama</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Hesabınızı Onaylayın</strong></p>
+                  <p>İlk olarak, <a href='%{accept_invitation_url}'>hesabınızı onaylayın</a>. Hizmetlerimize erişmek için bu ilk adım çok önemlidir.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Kişisel Şifrenizi Oluşturun</strong></p>
+                  <p>Onaylamadan sonra, erişiminizi korumak için güvenli bir şifre oluşturun.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>2. Adım: Tanıtım Videosunu İzleyin</h3>
+          <p>Yunoo'daki ilk adımlarınızda size yol göstermesi için bir video hazırladık. Çevrimiçi mağazanızı nasıl verimli bir şekilde kuracağınızı açıklayacaktır.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3750,20 +3750,20 @@ tr:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- 2. Adım için içeriğin geri kalanı -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
-          <!-- Rest of the content for Step 3 -->
+          <h3>3. Adım: Çevrimiçi Satışlar için Stripe Hesabınızı Kurun</h3>
+          <p>Eğitimlerinizi çevrimiçi satmak istiyorsanız, Stripe hesabınızın kurulumunu tamamlamanız gerekir. Bu, ödemeleri güvenli bir şekilde yönetmenizi sağlayacaktır.</p>
+          <a href='%{stripe_url}'>Stripe Hesabınızı Kurun</a>
+          <!-- 3. Adım için içeriğin geri kalanı -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
-          <!-- Rest of the content for Step 4 -->
+          <h3>4. Adım: Kişiselleştirilmiş Bir Demo Planlayın</h3>
+          <p>Tüm seçeneklerimizi ve özelliklerimizi keşfetmek için takvimim aracılığıyla kişiselleştirilmiş bir demo randevusu planlayın.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Demo Planlayın</a>
+          <!-- 4. Adım için içeriğin geri kalanı -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Eğitim kataloğu siteniz zaten çevrimiçi ve şu adresten erişilebilir durumda: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Yunoo ile çevrimiçi eğitim kataloğunuzu dağıtmanızda size destek olmaktan mutluluk duyarız.</p>
       administrator:
         content_html: "<p>Yönetici olarak %{account_name}’e katılmaya davet edildiniz.</p><p>Yönetici olarak şunları yapabilirsiniz:</p><ul><li>Web sitesi içeriklerini düzenleme</li><li>LMS'nizden kurslar 가져atma</li><li>Ürün ve fiyatları yönetme</li><li>Ve çok daha fazlası!</li></ul><p>Hesabınızı kullanmaya başlamak için lütfen bu daveti %{accept_invitation_link} kabul edin.</p>"
       user:
@@ -3844,221 +3844,221 @@ tr:
           canceled: Teklifiniz iptal edildi
         important_informations:
           draft: Teklifiniz sonlandırılıyor. Birkaç dakika içinde görünmezse, lütfen posta kutunuzu kontrol edin veya destek ekibimizle iletişime geçin.
-          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
-          canceled: You have canceled this quote and it is now no longer valid
+          open: Teklifiniz onayınızı bekliyor. Devam etmek istiyorsanız lütfen "kabul et" seçeneğine tıklayın. Ardından faturanızı otomatik olarak göndereceğiz.
+          canceled: Bu teklifi iptal ettiniz ve artık geçerli değil
       new:
         get_back: Geri
-        title: Request a quote
-        description: Please fill out the form below to create a quote
+        title: Teklif isteyin
+        description: Teklif oluşturmak için lütfen aşağıdaki formu doldurun
         company_or_individual:
-          title: "Are you a company or an individual?"
+          title: "Şirket misiniz yoksa bireysel misiniz?"
         personal_informations:
-          title: "Personal Information"
-          description: "Please fill out your personal information"
+          title: "Kişisel bilgiler"
+          description: "Lütfen kişisel bilgilerinizi doldurun"
         company_informations:
-          title: "Company Information"
-          description: "Please fill out your company information"
+          title: "Şirket bilgileri"
+          description: "Lütfen şirket bilgilerinizi doldurun"
         address:
           title: "Adres"
-          description: "Please fill out your address details"
+          description: "Lütfen adres bilgilerinizi doldurun"
         choose_items:
-          title: "Choose items"
-          description: "Please choose items for your quote"
+          title: "Öğeleri seçin"
+          description: "Lütfen teklifiniz için öğeleri seçin"
         finalize_quote:
-          title: "Finalize your quote"
-          description: "Please fill out your company information"
+          title: "Teklifinizi sonlandırın"
+          description: "Lütfen şirket bilgilerinizi doldurun"
         actions:
           cancel: "İptal"
-          create_quote: "Create Quote"
-          add_line_item: "Add Line Item"
+          create_quote: "Teklif Oluştur"
+          add_line_item: "Kalem Ekleyin"
       line_items:
-        add_item: Add item
+        add_item: Öğe ekle
         partials:
           line_item_fields:
-            remove: "Remove Line Item"
+            remove: "Kalemi Kaldır"
     forced_revocation_links:
       edit:
-        title: Please choose %{required_revocation_count} registrations to revoke
-        submit: Revoke the required registrations
+        title: Lütfen iptal etmek için %{required_revocation_count} kayıt seçin
+        submit: Gerekli kayıtları iptal et
     authors:
       show:
-        discover_trainings: Discover their trainings
+        discover_trainings: Eğitimlerini keşfedin
     registration_details:
       total_time: Toplam süre
-      no_data: No data available
+      no_data: Kullanılabilir veri yok
       progress: İlerleme
       global_time: Harcanan zaman
-      certifications: Certifications
+      certifications: Sertifikalar
       score: Puan
       status: Aşama
-      completed_at: Completed at
+      completed_at: Tamamlanma tarihi
       result: Sonuç
     registration:
-      granted_on: Registered on
+      granted_on: Kayıt tarihi
     collaborator_modal:
-      registrations: Inscriptions
+      registrations: Kayıtlar
     collaborator_details:
-      registered_on: Crée le
+      registered_on: Oluşturulma tarihi
       email: E-posta
     select_account:
       select_account_type:
         title:
-          default: Please select the type of account you wish to create
-          registration_request: To complete your registration request, please select the type of account you wish to create
-          tiered_with_subscription: To complete your subscription, please select the type of account you wish to create
-          subscription: To complete your subscription, please select the type of account you wish to create
-          tiered: To complete your purchase, please select the type of account you wish to create
-          free: To complete your registration, please select the type of account you wish to create
-          payment: To complete your purchase, please select the type of account you wish to create
-          invoice: To complete your invoice request, please select the type of account you wish to create
-          quote: To complete your quote request, please select the type of account you wish to create
+          default: Lütfen oluşturmak istediğiniz hesap türünü seçin
+          registration_request: Kayıt talebinizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          tiered_with_subscription: Aboneliğinizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          subscription: Aboneliğinizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          tiered: Satın alma işleminizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          free: Kaydınızı tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          payment: Satın alma işleminizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          invoice: Fatura isteğinizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
+          quote: Teklif isteğinizi tamamlamak için lütfen oluşturmak istediğiniz hesap türünü seçin
       individual_account:
-        title: Create an individual account
-        description: The individual account allows you to consult the catalog and buy training courses to train yourself.
+        title: Hesap oluştur
+        description: Bireysel hesap, kataloğa başvurmanızı ve kendinizi eğitmeniz için eğitimler satın almanızı sağlar.
       already_have_account:
-        title: Already have an account ? Sign in
+        title: Zaten bir hesabınız mı var? Giriş yapın
         description: ''
       team_account:
-        title: Create a business account
-        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+        title: Kurumsal hesap oluştur
+        description: "<strong>Neden bir kurumsal hesap oluşturmalısınız?</strong> Bir kurumsal hesap, Ekip Lideri olarak birkaç eğitim satın almanızı ve bunların her birini ilgili çalışanlara atamanızı sağlar. <br> <strong>Ekibinizi nasıl kaydedersiniz?</strong> Satın alınan tüm eğitimler hesabınızda listelenir. Ekip üyelerinizin bilgilerini (soyadı, adı, e-posta adresi) girdikten sonra, onlara atadığınız eğitimleri takip edebilmeleri için bir e-posta alacaklardır"
     organization_form:
-      submit: Create an enterprise account
+      submit: Kurumsal hesap oluştur
     layouts:
       organizations:
         recap_table:
-          collaborator: Collaborator
-          learning_item: Training/course
+          collaborator: Ortak çalışan
+          learning_item: Eğitim
     partials:
       enroll_collaborator_to_learning_items_modal:
-        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
+        confirm: "Dikkat, atamalar gönderildikten sonra geri alınamaz. Lütfen ortak çalışanınızı atamadan önce herhangi bir hata yapmadığınızdan emin olun."
       enroll_collaborators_modal:
-        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborators."
+        confirm: "Dikkat, gönderildikten sonra atamalar geri alınamaz. Lütfen ortak çalışanlarınızı atamadan önce herhangi bir hata yapmadığınızdan emin olun."
     search:
       label: Arama
       collaborators:
-        placeholder: Search collaborators
+        placeholder: Ortak çalışan ara
       products:
         placeholder: Eğitimleri arayın
     collaborators:
       show:
-        back_to_organization: Back to organization
+        back_to_organization: Kuruluşa geri dön
       edit:
         personal_informations:
-          title: Personal Informations
-          description: Please note that once the learner is created on the LMS, you can't change it's email address. Also the information updated here won't be updated on the LMS if the learner is already created there.
+          title: Kişisel Bilgiler
+          description: Öğrenci LMS'de oluşturulduktan sonra e-posta adresini değiştiremeyeceğinizi lütfen unutmayın. Ayrıca, öğrenci zaten orada oluşturulmuşsa, burada güncellenen bilgiler LMS'de güncellenmeyecektir.
       action:
         update: Güncelleyin
         cancel: İptal
     organizations:
       request_quote: Teklif isteyin
       sessionable_sessions_details:
-        no_available_sessions: No available sessions
+        no_available_sessions: Kullanılabilir oturum yok
       select_quantity:
         modal:
-          title: Select the number of learners you would like to train on this course
-          subtitle: Once your purchase is made, you will be able to assign the trainings to your learners.
+          title: Bu eğitimde eğitmek istediğiniz öğrenci sayısını seçin
+          subtitle: Satın alma işleminiz gerçekleştirildikten sonra, eğitimleri öğrencilerinize atayabileceksiniz.
           learner: Öğrenciler
-          total: Total - any taxes will be calculated at payment
+          total: Toplam - varsa vergiler ödeme sırasında hesaplanacaktır
           cancel: İptal
       registrations:
         registrations_for_learning_item:
-          title: Registrations for à %{learning_item_title}
+          title: Kayıtlar %{learning_item_title} tarihten itibaren
         registrations_for_user:
-          title: Learner personal details
+          title: Öğrenci kişisel bilgileri
       collaborators:
         action:
           update: Güncelleyin
           cancel: İptal
         table:
           header:
-            collaborator: Collaborator
+            collaborator: Ortak çalışan
             action: Eylem
           row:
             edit: Düzenleyin
             remove_collaborator_from_organization:
-              confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+              confirm: Bu yıkıcı bir işlemdir, ortak çalışanla ilgili tüm veriler kaybolacaktır. Emin misiniz?
               remove: Kaldırın
             register: Kayıt olun
       new:
         title:
-          quote: To complete your quote request, please <strong>Create an account</strong>
-          default: Create enterprise account
-          registration_request: To complete your registration request, please <strong>Create an account</strong>
-          tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-          subscription: To complete your subscription, please <strong>Create an account</strong>
-          free: To complete your registration, please <strong>Create an account</strong>
-          payment: To complete your purchase, please <strong>Create an account</strong>
-          tiered: To complete your purchase, please <strong>Create an account</strong>
+          quote: Teklifinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
+          default: Kurumsal hesap oluştur
+          registration_request: Kayıt talebinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
+          tiered_with_subscription: Aboneliğinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
+          subscription: Aboneliğinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
+          free: Kaydınızı tamamlamak için lütfen <strong>Hesap oluştur</strong>
+          payment: Satın alma işleminizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
+          tiered: Satın alma işleminizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
       enrollment_wizard:
         steps:
-          select_collaborators: Select your collaborators
-          select_courses: Select courses
-          validate_assignations: Check your registrations
+          select_collaborators: Ortaklarınızı seçin
+          select_courses: Eğitimleri seçin
+          validate_assignations: Kayıtlarınızı kontrol edin
           success: "Bitti !"
         success:
-          title: Congratulations your invitations have been sent.
-          subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
-          reload_dashboard: Update Dashboard
+          title: Tebrikler, davetiyeleriniz gönderildi.
+          subtitle: 'Birkaç dakika içinde bu işlemle ilgili bir özet e-posta alacaksınız. Kontrol panelinizdeki güncellemeleri görmek için lütfen sayfayı yeniden yükleyin.'
+          reload_dashboard: Kontrol Panelini Güncelle
       enroll_collaborators_wizard:
         select_all: Tümünü seçin
-        expected_collaborators_enrolled: You will send invitations for the following collaborators
-        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
-        free_transaction: This transaction is free
+        expected_collaborators_enrolled: Aşağıdaki ortaklar için davetiye göndereceksiniz
+        expected_budget_expenditure: Bu işlem için %{expected_budget_expenditure} harcayacaksınız
+        expected_credit_expenditure: '%{product_title} için %{expected_credit_expenditure} koltuk harcayacaksınız'
+        free_transaction: Bu işlem ücretsizdir
       enroll_collaborator_wizard:
         select_learning_items:
-          title: Select training sessions
-        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 seat for %{product_title}
-        expected_collaborators_enrolled: You will send invitations for the following collaborators
+          title: Eğitim oturumlarını seçin
+        expected_budget_expenditure: Bu işlem için %{expected_budget_expenditure} harcayacaksınız
+        expected_credit_expenditure: '%{product_title} için 1 koltuk harcayacaksınız'
+        expected_collaborators_enrolled: Aşağıdaki ortaklar için davetiye göndereceksiniz
         expected_expenditure:
-          product_free_of_charge: This transaction is free
+          product_free_of_charge: Bu işlem ücretsizdir
       index:
-        title: Organizations
+        title: Organizasyonlar
         table:
           header:
-            collaborators_count: Collaborators Count
-            allow_buy_budget: Buy budget
-            enable_collaborator_upload: Upload collaborators (csv)
+            collaborators_count: Ortak Sayısı
+            allow_buy_budget: Bütçe Satın Al
+            enable_collaborator_upload: Ortakları Yükle (csv)
             organization: Organizasyon
-            learners_count: Learner count
+            learners_count: Öğrenci sayısı
             organization_owner: Yönetici
             action: Eylem
-            management_mode: Management mode
+            management_mode: Yönetim şekli
       collaborator_list:
-        title: Employees eligible for this training
+        title: Bu eğitime uygun çalışanlar
       show:
         learn_more: Daha fazla bilgi alın
-        buy_credit: Buy
+        buy_credit: Satın Al
         budget:
-          available_budget: Available Budget
-          add_budget: Redeem training budget
+          available_budget: Kullanılabilir Bütçe
+          add_budget: Eğitim bütçesini kullan
           modal:
-            title: Redeem training budget
-            subtitle: Please enter the amount you wish to redeem
+            title: Eğitim bütçesini kullan
+            subtitle: Lütfen kullanmak istediğiniz tutarı girin
         add_collaborator:
-          button: Add
+          button: Ekle
         add_collaborators:
-          title: Collaborators
-          button: Upload a list
+          title: Ortak çalışanlar
+          button: Liste yükle
         hero_banner:
-          title: Learn how to use your admin panel
-          subtitle: The administration panel allows you to assign your employees to training
+          title: Yönetici panelinizi nasıl kullanacağınızı öğrenin
+          subtitle: Yönetici paneli, çalışanlarınızı eğitime atamanızı sağlar
           welcome: Hoşgeldiniz
           view_tutorial: Keşfet
         upload_collaborators_list_modal:
-          title: Upload the list of your collaborators
-          subtitle: The list must respect the CSV format
-          example_file: Download sample file
-          upload_text: Upload your csv file or drag and drop
+          title: Ortak çalışanlarınızın listesini yükleyin
+          subtitle: Liste CSV biçimine uygun olmalıdır
+          example_file: Örnek dosyayı indirin
+          upload_text: Csv dosyanızı yükleyin veya sürükleyip bırakın
         add_collaborator_modal:
-          title: Add a collaborator
-          subtitle: Please fill in the details of the collaborator
+          title: Ortak çalışan ekle
+          subtitle: Lütfen ortak çalışanın bilgilerini doldurun
         tab:
           collaborators:
-            title: Your collaborators
+            title: Ortak çalışanlarınız
             no_collaborator:
-              title: You have not yet added collaborators
+              title: Henüz ortak çalışan eklemediniz
               subtitle: Devam etmek için ortak ekleyin
               add_collaborator: Ortak ekle
               add_collaborators: Ortakları ekleyin (csv)
@@ -4071,11 +4071,11 @@ tr:
           collaborators_enrolled: Kayıtlı ortak çalışanlar
           no_seats_available: sınıflarda yer yok
           available_seats:
-            one: "1 seat available"
-            other: "%{count} seats available"
+            one: "1 koltuk mevcut"
+            other: "%{count} koltuk mevcut"
           submit: Kayıt olun
         universal_credits:
-          title: Universal seats
+          title: Üniversal koltuklar
     modal:
       cancel: İptal
       submit: Gönder
@@ -4501,8 +4501,8 @@ tr:
         access_catalog: Eğitim kataloğuna git
         no_invoices: Herhangi bir faturanız yok.
         stripe_customer_portal:
-          access: Manage payments
-          handle_subscriptions: and subscriptions
+          access: Ödemeleri yönet
+          handle_subscriptions: ve abonelikler
     contact:
       submit: Gönder
       optional: İsteğe bağlı

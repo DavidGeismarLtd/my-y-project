@@ -4105,7 +4105,7 @@ ro:
         upload_collaborators_list_modal:
           title: Upload the list of your collaborators
           subtitle: The list must respect the CSV format
-          example_file: Download sample file
+          example_file: Sample file
           upload_text: Upload your csv file or drag and drop
         add_collaborator_modal:
           title: Add a collaborator

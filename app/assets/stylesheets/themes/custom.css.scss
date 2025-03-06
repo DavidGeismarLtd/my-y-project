@@ -13,20 +13,20 @@ body {
 }
 
 /* custom accordions animation */
-[data-controller*="accordion"] {
-    [data-accordion-target="expandable"] {
-        transition: 0.5s ease;
-        [data-accordion-target="subitem"] {
-            transition: 0.75s ease;
-        }
+[data-accordion-target="expandable"] {
+    transition: 0.5s ease;
+    [data-accordion-target="subitem"] {
+        transition: 0.75s ease;
     }
-    [data-action="click->accordion#toggle"] {
+}
+[data-controller*="accordion"] {
+    [data-action*="click->accordion#toggle"] {
         svg {
             transition: 0.5s ease;
         }
     }
 
-        [data-action="click->accordion#toggle"] {
+        [data-action*="click->accordion#toggle"] {
             &[aria-expanded="false"], &:not([aria-expanded]) {
                 svg {
                     &:not([data-transform]) {

@@ -1291,19 +1291,19 @@ pt:
           budget: Orçamento
           buy: Venda
         management_mode: Modo de Gestão
-        valid_credits: Valid seats
-        used_credits: Used seats
-        valid_grouped_organization_credits: Valid seats (total)
-        used_grouped_organization_credits: Used seats (total)
-        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
+        valid_credits: Lugares válidos
+        used_credits: Lugares utilizados
+        valid_grouped_organization_credits: Lugares válidos (total)
+        used_grouped_organization_credits: Lugares utilizados (total)
+        create_collaborator_on_lms_from_import: Criação de colaborador no LMS durante a importação (ou criar)
         name: Nome da Organização
         learners_count: Número de formandos
-        last_name: Manager's last name
-        first_name: Manager's first name
-        email: Manager email
-        allow_buy_budget: Enable budget mode
-        enable_collaborator_upload: Enable collaborators upload
-        organization_owner: Organization manager
+        last_name: Apelido do Gestor
+        first_name: Nome próprio do Gestor
+        email: E-mail do Gestor
+        allow_buy_budget: Ativar modo de orçamento
+        enable_collaborator_upload: Ativar carregamento de colaboradores
+        organization_owner: Gestor da organização
         tax_number: Tax Number
         phone: Telefone
       organization_owner:
@@ -1311,26 +1311,26 @@ pt:
         first_name: Nome
         last_name: Apelido
       organization_credit:
-        swappable: Swappable
+        swappable: Trocável
         organization: Organização
         Product: Produto
         registration: Inscrição
         quantity: Quantidade
-        kind: Kind
+        kind: Tipo
         kinds:
           universal: Universal
           product: Produto
         statuses:
-          open: Open
-          used: Used
-          canceled: Canceled
+          open: Aberto
+          used: Utilizado
+          canceled: Cancelado
       grouped_organization_credit:
         universal: Universal
         product: Produto
         organization_credits_count: Número de créditos
       app_style:
         personalisation: Personalização
-        logos: Logos
+        logos: Logótipos
         colors: Cores
         general: Geral
         buttons: Botões
@@ -3692,22 +3692,22 @@ pt:
       accept_invitation_v2: aceitar convite
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>É com grande entusiasmo que lhe damos as boas-vindas a esta conta de demonstração. Para começar, siga estas etapas-chave:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Etapa 1: Confirmação da Conta e Configuração da Palavra-Passe</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Confirme a Sua Conta</strong></p>
+                  <p>Primeiro, <a href='%{accept_invitation_url}'>confirme a sua conta</a>. Esta é uma primeira Etapa essencial para aceder aos nossos serviços.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Crie a Sua Palavra-Passe Pessoal</strong></p>
+                  <p>Após a confirmação, crie uma palavra-passe segura para proteger o seu acesso.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Etapa 2: Assista ao Vídeo de Introdução</h3>
+          <p>Preparámos um vídeo para o guiar nos seus primeiros passos com a Yunoo. Este explicará como configurar eficazmente a sua loja online.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3716,32 +3716,32 @@ pt:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Já está ligado a uma conta Stripe de demonstração</h3>
+          <p>Para testar o pagamento, basta utilizar o cartão de teste Stripe 42424242424242442</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>O seu site de Catálogo de formação já está online e acessível no seguinte endereço: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Estamos ansiosos por acompanhá-lo na implementação do seu Catálogo de formação online com a Yunoo.</p>
       account_owner:
         confirm_stripe: "Para começar a vender formações online, tem de criar a sua conta Stripe clicando neste link "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>É com grande entusiasmo que lhe damos as boas-vindas. Para começar, siga estes passos chave:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Etapa 1: Confirmação da conta e Configuração da palavra-passe</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Confirme a sua conta</strong></p>
+                  <p>Primeiro, <a href='%{accept_invitation_url}'>confirme a sua conta</a>. Este é um primeiro passo essencial para aceder aos nossos serviços.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Crie a sua palavra-passe pessoal</strong></p>
+                  <p>Após a confirmação, crie uma palavra-passe segura para proteger o seu acesso.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Etapa 2: Assista ao Vídeo de Introdução</h3>
+          <p>Preparámos um vídeo para o guiar nos seus primeiros passos com a Yunoo. Este vídeo explicará como configurar eficazmente a sua loja online.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3752,18 +3752,18 @@ pt:
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>Etapa 3: Configurar a sua conta Stripe para Vendas Online</h3>
+          <p>Se pretende vender os seus cursos online, é necessário finalizar a configuração da sua conta Stripe. Isto permitir-lhe-á gerir pagamentos com segurança.</p>
+          <a href='%{stripe_url}'>Configurar a sua conta Stripe</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>Etapa 4: Agendar uma Demonstração Personalizada</h3>
+          <p>Para descobrir todas as nossas opções e funcionalidades, agende uma demonstração personalizada através do meu calendário.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Agendar uma Demonstração</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>O seu site de catálogo de formação já está online e acessível no seguinte endereço: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Estamos ansiosos por ajudá-lo a implementar o seu catálogo de formação online com a Yunoo.</p>
       administrator:
         content_html: "<p>Você foi convidado(a) para participar de %{account_name} como administrador(a).</p><p>Como administrador(a), você pode:</p><ul><li>Editar conteúdos do site</li><li>Importar cursos do seu LMS</li><li>Gerenciar produtos e preços</li><li>E muito mais!</li></ul><p>Para começar a usar sua conta, aceite este convite %{accept_invitation_link}.</p>"
       user:
@@ -3843,222 +3843,222 @@ pt:
           open: A sua proposta de orçamento está a aguardar a sua confirmação. Por favor, clique em "aceitar" se pretende continuar. Depois, enviar-lhe-emos automaticamente a sua fatura.
           canceled: A sua solicitação de orçamento foi cancelada
         important_informations:
-          draft: Your quote is in the process of finalization. If it does not appear in a few moments, please check your mailbox or contact our support.
-          open: Your quote is waiting for your confirmation. Please click "accept" if you wish to continue. We will then automatically send you your invoice.
-          canceled: You have canceled this quote and it is now no longer valid
+          draft: Seu orçamento está em processo de finalização. Se ele não aparecer em alguns instantes, verifique sua caixa de correio ou entre em contato com nosso suporte.
+          open: A sua proposta está a aguardar a sua confirmação. Por favor, clique em "aceitar" se desejar continuar. Em seguida, enviar-lhe-emos automaticamente a sua fatura.
+          canceled: Cancelou esta proposta e esta já não é válida
       new:
         get_back: Voltar
-        title: Request a quote
-        description: Please fill out the form below to create a quote
+        title: Solicitar uma proposta
+        description: Por favor, preencha o formulário abaixo para criar uma proposta
         company_or_individual:
-          title: "Are you a company or an individual?"
+          title: "É uma empresa ou um particular?"
         personal_informations:
-          title: "Personal Information"
-          description: "Please fill out your personal information"
+          title: "Informação pessoal"
+          description: "Por favor, preencha as suas informações pessoais"
         company_informations:
-          title: "Company Information"
-          description: "Please fill out your company information"
+          title: "Informação sobre a empresa"
+          description: "Por favor, preencha as informações da sua empresa"
         address:
           title: "Morada"
-          description: "Please fill out your address details"
+          description: "Por favor, preencha os detalhes do seu endereço"
         choose_items:
-          title: "Choose items"
-          description: "Please choose items for your quote"
+          title: "Escolher itens"
+          description: "Por favor, escolha os itens para a sua proposta"
         finalize_quote:
-          title: "Finalize your quote"
-          description: "Please fill out your company information"
+          title: "Finalize a sua proposta"
+          description: "Por favor, preencha as informações da sua empresa"
         actions:
           cancel: "Cancelar"
-          create_quote: "Create Quote"
-          add_line_item: "Add Line Item"
+          create_quote: "Criar Proposta"
+          add_line_item: "Adicionar item de linha"
       line_items:
-        add_item: Add item
+        add_item: Adicionar item
         partials:
           line_item_fields:
-            remove: "Remove Line Item"
+            remove: "Remover Item de Linha"
     forced_revocation_links:
       edit:
-        title: Please choose %{required_revocation_count} registrations to revoke
-        submit: Revoke the required registrations
+        title: Por favor, escolha %{required_revocation_count} inscrições para revogar
+        submit: Revogar as inscrições selecionadas
     authors:
       show:
-        discover_trainings: Discover their trainings
+        discover_trainings: Descubra as suas formações
     registration_details:
       total_time: Tempo total
-      no_data: No data available
+      no_data: Não há dados disponíveis
       progress: Progresso
       global_time: Tempo investido
-      certifications: Certifications
+      certifications: Certificações
       score: Pontuação
       status: Estado
-      completed_at: Completed at
+      completed_at: Concluído em
       result: Resultado
     registration:
-      granted_on: Registered on
+      granted_on: Inscrito em
     collaborator_modal:
-      registrations: Inscriptions
+      registrations: Inscrições
     collaborator_details:
-      registered_on: Crée le
+      registered_on: Criada em
       email: E-mail
     select_account:
       select_account_type:
         title:
-          default: Please select the type of account you wish to create
-          registration_request: To complete your registration request, please select the type of account you wish to create
-          tiered_with_subscription: To complete your subscription, please select the type of account you wish to create
-          subscription: To complete your subscription, please select the type of account you wish to create
-          tiered: To complete your purchase, please select the type of account you wish to create
-          free: To complete your registration, please select the type of account you wish to create
-          payment: To complete your purchase, please select the type of account you wish to create
-          invoice: To complete your invoice request, please select the type of account you wish to create
-          quote: To complete your quote request, please select the type of account you wish to create
+          default: Por favor, selecione o tipo de conta que deseja criar
+          registration_request: Para concluir o seu pedido de inscrição, selecione o tipo de conta que pretende criar
+          tiered_with_subscription: Para concluir a sua subscrição, selecione o tipo de conta que pretende criar
+          subscription: Para concluir a sua subscrição, selecione o tipo de conta que pretende criar
+          tiered: Para concluir a sua compra, selecione o tipo de conta que pretende criar
+          free: Para concluir o seu registo, selecione o tipo de conta que pretende criar
+          payment: Para concluir a sua compra, selecione o tipo de conta que pretende criar
+          invoice: Para concluir o seu pedido de fatura, selecione o tipo de conta que pretende criar
+          quote: Para concluir o seu pedido de proposta, selecione o tipo de conta que pretende criar
       individual_account:
-        title: Create an individual account
-        description: The individual account allows you to consult the catalog and buy training courses to train yourself.
+        title: Criar uma conta individual
+        description: A conta individual permite-lhe consultar o Catálogo e comprar cursos de formação para se formar.
       already_have_account:
-        title: Already have an account ? Sign in
+        title: Já tem uma conta? Iniciar Sessão
         description: ''
       team_account:
-        title: Create a business account
-        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+        title: Criar uma conta empresarial
+        description: "<strong>Porquê criar uma conta empresarial?</strong> Uma conta empresarial permite-lhe, como Líder de Equipa, adquirir vários cursos de formação e atribuir cada um deles aos colaboradores em questão. <br> <strong>Como inscrever a sua equipa?</strong> Todos os cursos de formação adquiridos estão listados na sua conta. Assim que tiver introduzido as informações dos membros da sua equipa (apelido, nome, endereço de e-mail), estes receberão um e-mail para que possam acompanhar os cursos de formação que lhes atribuiu"
     organization_form:
-      submit: Create an enterprise account
+      submit: Criar uma conta empresarial
     layouts:
       organizations:
         recap_table:
-          collaborator: Collaborator
-          learning_item: Training/course
+          collaborator: Colaborador
+          learning_item: Formação/curso
     partials:
       enroll_collaborator_to_learning_items_modal:
-        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
+        confirm: "Aviso: depois de enviadas, as atribuições são irreversíveis. Certifique-se de que não cometeu nenhum erro antes de atribuir o seu colaborador."
       enroll_collaborators_modal:
-        confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborators."
+        confirm: "Aviso: depois de enviadas, as atribuições são irreversíveis. Certifique-se de que não cometeu nenhum erro antes de atribuir os seus colaboradores."
     search:
       label: Pesquisar
       collaborators:
-        placeholder: Search collaborators
+        placeholder: Pesquisar colaboradores
       products:
         placeholder: Pesquisar formações
     collaborators:
       show:
-        back_to_organization: Back to organization
+        back_to_organization: Voltar à organização
       edit:
         personal_informations:
-          title: Personal Informations
-          description: Please note that once the learner is created on the LMS, you can't change it's email address. Also the information updated here won't be updated on the LMS if the learner is already created there.
+          title: Informação pessoal
+          description: Tenha em atenção que, depois de o formando ser criado no LMS, não poderá alterar o seu endereço de email. Além disso, as informações atualizadas aqui não serão atualizadas no LMS se o formando já tiver sido criado lá.
       action:
         update: Atualizar
         cancel: Cancelar
     organizations:
       request_quote: Solicitar um orçamento
       sessionable_sessions_details:
-        no_available_sessions: No available sessions
+        no_available_sessions: Não existem sessões disponíveis
       select_quantity:
         modal:
-          title: Select the number of learners you would like to train on this course
-          subtitle: Once your purchase is made, you will be able to assign the trainings to your learners.
+          title: Selecione o número de formandos que pretende formar neste curso
+          subtitle: Assim que a sua compra for efetuada, poderá atribuir as formações aos seus formandos.
           learner: Formandos
-          total: Total - any taxes will be calculated at payment
+          total: Total - quaisquer impostos serão calculados no pagamento
           cancel: Cancelar
       registrations:
         registrations_for_learning_item:
-          title: Registrations for à %{learning_item_title}
+          title: Inscrições para a %{learning_item_title}
         registrations_for_user:
-          title: Learner personal details
+          title: Detalhes pessoais do formando
       collaborators:
         action:
           update: Atualizar
           cancel: Cancelar
         table:
           header:
-            collaborator: Collaborator
+            collaborator: Colaborador
             action: Ação
           row:
             edit: Editar
             remove_collaborator_from_organization:
-              confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+              confirm: Esta é uma ação destrutiva, todos os dados sobre o colaborador serão perdidos. Tem a certeza?
               remove: Remover
             register: Registar
       new:
         title:
-          quote: To complete your quote request, please <strong>Create an account</strong>
-          default: Create enterprise account
-          registration_request: To complete your registration request, please <strong>Create an account</strong>
-          tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-          subscription: To complete your subscription, please <strong>Create an account</strong>
-          free: To complete your registration, please <strong>Create an account</strong>
-          payment: To complete your purchase, please <strong>Create an account</strong>
-          tiered: To complete your purchase, please <strong>Create an account</strong>
+          quote: Para concluir o seu pedido de orçamento, por favor <strong>Crie uma conta</strong>
+          default: Criar uma conta empresarial
+          registration_request: Para concluir o seu pedido de inscrição, por favor <strong>Crie uma conta</strong>
+          tiered_with_subscription: Para concluir a sua subscrição, por favor <strong>Crie uma conta</strong>
+          subscription: Para concluir a sua subscrição, por favor <strong>Crie uma conta</strong>
+          free: Para concluir o seu registo, por favor <strong>Crie uma conta</strong>
+          payment: Para concluir a sua compra, por favor <strong>Crie uma conta</strong>
+          tiered: Para concluir a sua compra, por favor <strong>Crie uma conta</strong>
       enrollment_wizard:
         steps:
-          select_collaborators: Select your collaborators
-          select_courses: Select courses
-          validate_assignations: Check your registrations
+          select_collaborators: Selecione os seus colaboradores
+          select_courses: Selecionar cursos
+          validate_assignations: Verifique as suas inscrições
           success: "Concluído !"
         success:
-          title: Congratulations your invitations have been sent.
-          subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
-          reload_dashboard: Update Dashboard
+          title: Parabéns, os seus convites foram enviados.
+          subtitle: 'Em alguns minutos, irá receber um email com o resumo desta transação. Para ver as atualizações no seu painel, por favor atualize a página.'
+          reload_dashboard: Atualizar Painel
       enroll_collaborators_wizard:
         select_all: Selecionar tudo
-        expected_collaborators_enrolled: You will send invitations for the following collaborators
-        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
-        free_transaction: This transaction is free
+        expected_collaborators_enrolled: Vai enviar convites para os seguintes colaboradores
+        expected_budget_expenditure: Vai gastar %{expected_budget_expenditure} para esta transação
+        expected_credit_expenditure: Vai gastar %{expected_credit_expenditure} lugar(es) para %{product_title}
+        free_transaction: Esta transação é gratuita
       enroll_collaborator_wizard:
         select_learning_items:
-          title: Select training sessions
-        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
-        expected_credit_expenditure: You will spend 1 seat for %{product_title}
-        expected_collaborators_enrolled: You will send invitations for the following collaborators
+          title: Selecionar Sessões de formação
+        expected_budget_expenditure: Vai gastar %{expected_budget_expenditure} para esta transação
+        expected_credit_expenditure: Vai gastar 1 lugar para %{product_title}
+        expected_collaborators_enrolled: Vai enviar convites para os seguintes colaboradores
         expected_expenditure:
-          product_free_of_charge: This transaction is free
+          product_free_of_charge: Esta transação é gratuita
       index:
-        title: Organizations
+        title: Organizações
         table:
           header:
-            collaborators_count: Collaborators Count
-            allow_buy_budget: Buy budget
-            enable_collaborator_upload: Upload collaborators (csv)
+            collaborators_count: Número de colaboradores
+            allow_buy_budget: Comprar orçamento
+            enable_collaborator_upload: Carregar colaboradores (csv)
             organization: Organização
-            learners_count: Learner count
+            learners_count: Número de formandos
             organization_owner: Gestor
             action: Ação
-            management_mode: Management mode
+            management_mode: Modo de gestão
       collaborator_list:
-        title: Employees eligible for this training
+        title: Colaboradores elegíveis para esta formação
       show:
         learn_more: Saber mais
-        buy_credit: Buy
+        buy_credit: Comprar
         budget:
-          available_budget: Available Budget
-          add_budget: Redeem training budget
+          available_budget: Orçamento disponível
+          add_budget: Resgatar orçamento de formação
           modal:
-            title: Redeem training budget
-            subtitle: Please enter the amount you wish to redeem
+            title: Resgatar orçamento de formação
+            subtitle: Por favor, insira o montante que pretende resgatar
         add_collaborator:
-          button: Add
+          button: Adicionar
         add_collaborators:
-          title: Collaborators
-          button: Upload a list
+          title: Colaboradores
+          button: Carregar uma lista
         hero_banner:
-          title: Learn how to use your admin panel
-          subtitle: The administration panel allows you to assign your employees to training
+          title: Saiba como utilizar o seu painel de administração
+          subtitle: O painel de administração permite-lhe atribuir os seus colaboradores a formação
           welcome: Damos-lhe as boas-vindas
           view_tutorial: Explorar
         upload_collaborators_list_modal:
-          title: Upload the list of your collaborators
-          subtitle: The list must respect the CSV format
-          example_file: Download sample file
+          title: Carregue a lista dos seus colaboradores
+          subtitle: A lista deve respeitar o formato CSV
+          example_file: Descarregar ficheiro de exemplo
           upload_text: Carregue seu arquivo csv ou arraste e solte
         add_collaborator_modal:
-          title: Add a collaborator
-          subtitle: Please fill in the details of the collaborator
+          title: Adicionar colaborador
+          subtitle: Preencha os dados do colaborador
         tab:
           collaborators:
-            title: Your collaborators
+            title: Seus colaboradores
             no_collaborator:
-              title: You have not yet added collaborators
+              title: Você ainda não adicionou colaboradores
               subtitle: Adicione colaboradores para continuar
               add_collaborator: Adicionar um colaborador
               add_collaborators: Adicionar colaboradores (csv)
@@ -4180,84 +4180,84 @@ pt:
     privacy_policy: Política de Privacidade
     thank_you:
       no_sso: Verifique o seu email para aceder à sua formação na nossa plataforma.
-      no_lms: You will be contacted shortly by a member of our team who will give you access to your training
-      about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
+      no_lms: Será contactado em breve por um membro da nossa equipa que lhe dará acesso à sua formação
+      about_enterprise_training: Deve agora ir ao seu espaço empresarial para atribuir os seus colaboradores às diferentes formações que adquiriu.
       title: Obrigado
-      subtitle: Your payment was successfull and you will be able to start your course soon !
-      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      subtitle: O seu pagamento foi efetuado com sucesso e poderá iniciar a sua formação em breve!
+      subtitle_registration_request: O seu pedido de inscrição foi bem-sucedido, entraremos em contacto consigo brevemente
       cta: Aceder à formação
       important_informations: Importante
-      enterprise_space: Access Dashboard
+      enterprise_space: Aceder ao Painel
       about_training:
-        access_training_button: Your training is available in your training space. You can access it directly by clicking on the button next to this message. You will also receive an email with your access credentials.
-        no_access_training_button: Your training is available in your training space. You will receive an email with your access credentials.
+        access_training_button: A sua formação está disponível no seu espaço de formação. Pode aceder a ela diretamente clicando no botão ao lado desta mensagem. Também receberá um email com as suas credenciais de acesso.
+        no_access_training_button: A sua formação está disponível na sua área de formação. Receberá um email com as suas credenciais de acesso.
       support: Suporte
-      support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+      support_details: Se tiver algum problema com a sua formação, pode contactar-nos através da nossa <a href=%{contact_page_path}>página de contacto<a/>.
       contect_page: Página de contacto
       training_available: A sua formação está disponível!
     cart:
       show:
-        tax_info: Taxes, if applicable, will be calculated at checkout.
-        order_summary: Order summary
+        tax_info: Os impostos, se aplicáveis, serão calculados na finalização da compra.
+        order_summary: Resumo da encomenda
         total: Total
-        title: Your Cart
-        checkout: Checkout
+        title: O seu carrinho
+        checkout: Finalizar compra
         by_author: Por
         remove: Remover
-        empty_cart: Your cart is empty.
+        empty_cart: O seu carrinho está vazio.
         continue_shopping: Continue a comprar para encontrar um curso
-        continue_sales: Keep shopping
+        continue_sales: Continuar a comprar
         alert:
-          added_successfully: '%{item_name} successfully added to cart'
-          removed_successfully: '%{item_name} successfully removed from cart'
+          added_successfully: '%{item_name} adicionado com sucesso ao carrinho'
+          removed_successfully: '%{item_name} removido com sucesso do carrinho'
     header:
       search_input:
-        placeholder: Search for courses
+        placeholder: Pesquisar formações
     devise:
       omniauth:
-        google_auth: Continue with Google
-        facebook_auth: Continue with Facebook
+        google_auth: Continuar com o Google
+        facebook_auth: Continuar com o Facebook
       passwords:
         new:
           title: Esqueceu-se da palavra-passe
-          change_password: Change your password
+          change_password: Alterar a sua palavra-passe
         edit:
           new_password: Nova palavra-passe
           confirm_password: "Confirmar nova palavra-passe"
           change_password: "Alterar palavra-passe"
       confirmations:
         new:
-          title: Send confirmation instructions
-          cta: Send instructions
+          title: Enviar instruções de confirmação
+          cta: Enviar instruções
       invitations:
         edit:
           first_name: Nome
           last_name: Apelido
           password: Palavra-passe
-          password_confirmation: Password confirmation
+          password_confirmation: Confirmação da palavra-passe
       registrations:
         new:
           account_type:
-            label: What type of account do you want to create?
-            individual_learner: Individual account (for you train yourself)
-            team: Collective account (to train your team)
+            label: Que tipo de conta pretende criar?
+            individual_learner: Conta individual (para se formar a si próprio)
+            team: Conta coletiva (para formar a sua equipa)
           title_checkout_started_html:
-            registration_request: To complete your registration request, please <strong>Create an account</strong>
-            tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-            subscription: To complete your subscription, please <strong>Create an account</strong>
-            default: To complete your purchase, please <strong>Create an account</strong>
-            free: To complete your registration, please <strong>Create an account</strong>
-            payment: To complete your purchase, please <strong>Create an account</strong>
-            tiered: To complete your purchase, please <strong>Create an account</strong>
-            invoice: To complete your invoice request, please <strong>Create an account</strong>
-            quote: To complete your quote request, please <strong>Create an account</strong>
+            registration_request: Para finalizar o seu pedido de inscrição, por favor <strong>Crie uma conta</strong>
+            tiered_with_subscription: Para completar a sua subscrição, por favor <strong>Crie uma conta</strong>
+            subscription: Para completar a sua subscrição, por favor <strong>Crie uma conta</strong>
+            default: Para concluir a sua compra, por favor <strong>Crie uma conta</strong>
+            free: Para completar o seu registo, por favor <strong>Crie uma conta</strong>
+            payment: Para concluir a sua compra, por favor <strong>Crie uma conta</strong>
+            tiered: Para completar o seu registo, por favor <strong>Crie uma conta</strong>
+            invoice: Para finalizar o seu pedido de fatura, por favor <strong>Crie uma conta</strong>
+            quote: Para finalizar o seu pedido de orçamento, por favor <strong>Crie uma conta</strong>
           title: Criar uma conta
           first_name: Nome
           last_name: Apelido
           email: E-mail
           password: Palavra-passe
-          password_confirmation: Password confirmation
-          create_account: Create my account
+          password_confirmation: Confirmação da palavra-passe
+          create_account: Criar a minha conta
       sessions:
         new:
           title: Iniciar sessão
@@ -4267,59 +4267,59 @@ pt:
           password: Palavra-passe
       shared:
         links:
-          already_client: Already a client ?
-          not_client_yet: Not client yet ?
-          create_account: Create account
+          already_client: Já é cliente?
+          not_client_yet: Ainda não é cliente?
+          create_account: Criar conta
           forgot_password: Palavra-passe esquecida
-          not_received_confirmation_email: Didnt receive confirmation email ?
+          not_received_confirmation_email: Não recebeu o email de confirmação?
           login: Início de sessão
     sessions:
       info: O formando terá acesso a todas as sessões
-      unlimited_seats: unlimited seats
+      unlimited_seats: lugares ilimitados
       no_seats_available: não há vagas disponíveis nas aulas
       available_seats:
         one: "1 lugar disponível"
         other: "%{count} lugares disponíveis"
-      starting_from: Starting from
+      starting_from: A partir de
       from: De
       to: para
-    terms_and_conditions: Terms and conditions
+    terms_and_conditions: Termos e condições
     training_request_modal:
-      title: Submit your training request
-      subtitle: We will come back to you as soon as possible.
+      title: Enviar um pedido de formação
+      subtitle: Entraremos em contacto consigo o mais breve possível.
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: Ao submeter este formulário, concorda que os seus dados podem ser utilizados pela %{account_name} para o contactar e apresentar as nossas ofertas de formação.<br/> <a class='font-bold' href=%{privacy_policy_url}>Saiba mais sobre a gestão dos seus dados e os seus direitos.</a>
         first_name: Nome
         last_name: Nome
         company_name: Empresa
-        learner_count: Number of learners to train
+        learner_count: Número de formandos a formar
         phone_number: Telefone
         email: E-mail
         message: Mensagem
-        submit: Confirm
+        submit: Confirmar
     callback_modal:
-      title: Contact form
-      subtitle: We will come back to you as soon as possible.
+      title: Formulário de contacto
+      subtitle: Entraremos em contacto consigo o mais breve possível.
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: Ao submeter este formulário, concorda que os seus dados podem ser utilizados pela %{account_name} para o contactar e apresentar as nossas ofertas de formação.<br/> <a class='font-bold' href=%{privacy_policy_url}>Saiba mais sobre a gestão dos seus dados e os seus direitos.</a>
         first_name: Nome
         last_name: Nome
         phone_number: Telefone
         email: E-mail
         message: Mensagem
-        submit: Confirm
+        submit: Confirmar
     products:
       search_bar:
-        placeholder: Search a training
+        placeholder: Pesquisar uma formação
       search:
         without_query:
-          result: "%{results_count} result"
+          result: "%{results_count} resultado"
           results: "%{results_count} resultados"
-        result: '%{results_count} result for "%{query}"'
-        results: '%{results_count} results for "%{query}"'
+        result: '%{results_count} resultado para "%{query}"'
+        results: '%{results_count} resultados para "%{query}"'
       price:
-        with_tax: tax included
-        without_tax: excluding tax
+        with_tax: impostos incluídos
+        without_tax: sem impostos incluídos
       filters:
         title: Filtros
         fundings:
@@ -4327,140 +4327,140 @@ pt:
         checkout_types:
           payment: Formações
           subscription: Assinaturas
-          free: Free Courses
+          free: Formações Gratuitas
       show:
         registration_request: Registar
-        invoice_request: Request an invoice
-        request_quote: Request a quote
+        invoice_request: Solicitar uma fatura
+        request_quote: Solicitar um orçamento
         register: Registar
         duration:
-          content: of content
+          content: de conteúdo
         cpf_info:
-          cta_text: Check your CPF rights
-          title: This training can be financed by your CPF rights
+          cta_text: Verifique os seus direitos de CPF
+          title: Esta formação pode ser financiada pelos seus direitos de CPF
         cpf_modal:
-          title: I inform myself free of charge and without obligation
+          title: Informo-me gratuitamente e sem compromisso
           success:
-            title: Congratulations, your request has been taken into account.
-            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            title: Parabéns, o seu pedido foi tido em conta.
+            subtitle: Para finalizar esta inscrição, deve aceder ao site do governo e seguir os seguintes passos
             finalize_subscription_step_1:
-              title: Create a training account on the government site (1 minute)
-              subtitle: Create your training account or log in
+              title: Criar uma conta de formação no site do governo (1 minuto)
+              subtitle: Crie a sua conta de formação ou inicie sessão
             finalize_subscription_step_2:
-              title: Go to the training sheet
-              subtitle: Click on "Create My registration file" and fill in the requested information
+              title: Aceda à ficha de formação
+              subtitle: Clique em "Criar o Meu ficheiro de inscrição" e preencha as informações solicitadas
             finalize_subscription_step_3:
-              title: Pay the rest
-              subtitle: If an outstanding balance remains after deduction of the amount of your training rights, you must pay it on the government site to finalize your registration.
+              title: Pagar o restante
+              subtitle: Se houver um saldo pendente após a dedução do montante dos seus direitos de formação, deve pagá-lo no site do governo para finalizar a sua inscrição.
           cpf_form:
             contact_level:
-              prompt: Select your level
+              prompt: Selecione o seu nível
             contact_kind:
               prompt: Escolher
-        frequently_asked_questions: Frequently asked Questions
+        frequently_asked_questions: Perguntas frequentes
         testimonials: Avaliações
-        download_course_program_pdf: Download the training program
+        download_course_program_pdf: Descarregar programa de formação
         select_quantity:
-          label: Select the number of employees you want to train
-        buy_for_collaborators: Train your employees
-        train_collaborators: Train your employees
+          label: Selecione o número de colaboradores que pretende formar
+        buy_for_collaborators: Formar os seus colaboradores
+        train_collaborators: Formar os seus colaboradores
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+        indicative_price: O preço pode variar dependendo da sessão
         select_session:
-          no_available_sessions: No sessions available at the moment
-          subtitle: Please choose a session
-          label: Please choose a session
+          no_available_sessions: Não há sessões disponíveis no momento
+          subtitle: Por favor, escolha uma sessão
+          label: Por favor, escolha uma sessão
           price: Preço
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
+          advantages: Especiais
+          add_to_cart: Adicionar ao carrinho
+          buy_now_cta: Comprar agora
+        buy_now_cta: Comprar agora
         subscribe_cta: Assinar
         free_subscribe_cta: registar
         price_free: Grátis
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+        recommendation: Outra formação que lhe pode interessar
+        recommendations: Outras formações que lhe podem interessar
         access_course:
           cta_text: Aceder à formação
-          confirm_redirection: You are about to be redirected to our elearning platform.
-          wait: Please wait... your registration is being processed. If the access button does not appear. Please check your mailbox to access your training space.
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In summary
+          confirm_redirection: Está prestes a ser redirecionado para a nossa plataforma de e-learning.
+          wait: Aguarde um momento... a sua inscrição está a ser processada. Se o botão de acesso não aparecer, verifique a sua caixa de correio para aceder ao seu espaço de formação.
+        session_selectable_cta: ESCOLHER UMA SESSÃO
+        callback_cta: Solicitar detalhes
+        description: Resumo
         prerequisites: Pré-requisitos
         goals: Objetivos
-        view_more_course_modules: View more
-        view_less_course_modules: View less
-        course_modules: Course modules
+        view_more_course_modules: Ver mais
+        view_less_course_modules: Ver menos
+        course_modules: Módulos da formação
         trainer: Formador
       index:
         featured_funding:
-          cpf: Courses funded by CPF
+          cpf: Formações financiadas pelo CPF
         featured_checkout_mode:
-          payment: Courses on demand
-          subscription: Subscriptions deals
-          free: Free courses
-        filter_by_funding: Filter by funding type
-        filter_by_acquisition_mode: Filter by offers
-        filter_by_language: Filter by language
-        filter_by_skill: Filter by skill
-        filter_by_category: Filter by category
-        featured_category: '%{category} courses'
-        featured_language: 'Courses in'
+          payment: Formações à la carte
+          subscription: Assinaturas
+          free: Formações gratuitas
+        filter_by_funding: Filtrar por tipo de financiamento
+        filter_by_acquisition_mode: Filtrar por ofertas
+        filter_by_language: Filtrar por idioma
+        filter_by_skill: Filtrar por competências
+        filter_by_category: Filtrar por categoria
+        featured_category: 'Formações %{category}'
+        featured_language: 'Formações em'
         admin:
           no_programs:
-            subtitle: Please navigate to your
-            title: You haven't published a course yet
-            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+            subtitle: Por favor, navegue até à sua
+            title: Ainda não publicou nenhuma formação
+            message: Poderá personalizar o design do seu website e importar todas as suas formações do 360Learning.
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
-            message: Come back soon to discover our courses...
+            subtitle: Ainda não temos formações disponíveis
+            message: Volte em breve para descobrir as nossas formações...
     programs:
       date:
-        starting_from: Starting the
+        starting_from: Início em
       price:
         starting_from: De
-      next_session_tag: 'Next session : '
+      next_session_tag: 'Nova sessão : '
       upcoming_tag: Brevemente
       index:
-        featured_category: '%{category} courses'
-        featured_language: 'Courses in'
+        featured_category: 'Formações %{category}'
+        featured_language: 'Formações em'
         admin:
           no_programs:
-            subtitle: Please navigate to your
-            title: You haven't published a course yet
-            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+            subtitle: Por favor, navegue até à sua
+            title: Ainda não publicou nenhuma formação
+            message: Poderá personalizar o design do seu website e importar todas as suas formações do 360Learning.
         customer:
           no_programs:
-            subtitle: We don't have any courses available yet
-            message: Come back soon to discover our courses...
+            subtitle: Ainda não temos formações disponíveis
+            message: Volte em breve para descobrir as nossas formações...
       show:
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+        indicative_price: O preço pode variar dependendo da sessão
         select_session:
-          label: Please choose a session
+          label: Por favor escolha uma sessão
           price: Preço
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+          advantages: Especiais
+          add_to_cart: Adicionar ao carrinho
+          buy_now_cta: Comprar agora
+        buy_now_cta: Comprar agora
+        recommendation: Outro curso que você pode achar interessante
+        recommendations: Outros cursos que você pode achar interessantes
         access_course: Aceder à formação
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In a few words
+        session_selectable_cta: ESCOLHA UMA SESSÃO
+        callback_cta: Solicitar detalhes
+        description: Em algumas palavras
         goals: Objetivos
-        course_modules: Course modules
+        course_modules: Módulos do curso
         trainer: Formador
     users:
       update:
-        success: Personal Infos successfully updated
+        success: Informações pessoais atualizadas com sucesso
       edit:
         title: Informação pessoal
         form:
@@ -4541,7 +4541,7 @@ pt:
       administer: Administrar
     select_version_language: Selecionar idioma da versão
     translatable_field: Campo traduzível
-    logout: Sign out
+    logout: Terminar sessão
     import_cta: Importar %{lms_name}
     boolean:
       false: "Falso"

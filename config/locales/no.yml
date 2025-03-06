@@ -3672,7 +3672,7 @@
         content_html: "En ny ordre er oppfylt av %{full_name} - %{email}. Finn detaljene nedenfor:"
       confirm:
         customer:
-          content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p> <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p> <p>Please find a recap of your order here and your invoice attached:</p>"
+          content_html: "<p>Betalingen din var vellykket. Vi takker for at du stoler på oss med opplæringen din.</p> <p>Du har fått tilgang til vår opplæringsplattform. Hvis dette ikke er tilfelle, kan du kontakte oss på: %{invoice_email}</p> <p>Du finner en oversikt over bestillingen din her og fakturaen din er vedlagt:</p>"
         organization_owner:
           content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p> <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p> <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
@@ -3692,22 +3692,22 @@
       accept_invitation_v2: godta invitasjon
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>Vi er glade for å ha deg med på denne demokontoen. Følg disse viktige stegene for å komme i gang:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Trinn 1: Bekreftelse av konto og konfigurering av passord</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Bekreft kontoen din</strong></p>
+                  <p>Først må du <a href='%{accept_invitation_url}'>bekrefte kontoen din</a>. Dette er et viktig første skritt for å få tilgang til tjenestene våre.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Opprett ditt personlige passord</strong></p>
+                  <p>Etter at du har bekreftet, må du opprette et sikkert passord for å beskytte tilgangen din.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Trinn 2: Se introduksjonsvideoen</h3>
+          <p>Vi har laget en video som veileder deg gjennom de første stegene med Yunoo. Den forklarer hvordan du konfigurerer nettbutikken din på en effektiv måte.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3716,32 +3716,32 @@
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Du er allerede koblet til en Stripe-testkonto</h3>
+          <p>For å teste betalingen trenger du bare å bruke Stripe-testkortet 42424242424242442</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Nettstedet for opplæringskatalogen din er allerede online og tilgjengelig på følgende adresse: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Vi ser frem til å hjelpe deg med å distribuere din online opplæringskatalog med Yunoo.</p>
       account_owner:
         confirm_stripe: "For å begynne å selge kurs på nett må du opprette din stripe konto ved å klikke på denne lenken "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>Vi er glade for å ha deg med på laget. Følg disse viktige stegene for å komme i gang:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Trinn 1: Bekreftelse av konto og konfigurering av passord</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Bekreft kontoen din</strong></p>
+                  <p>Først må du <a href='%{accept_invitation_url}'>bekrefte kontoen din</a>. Dette er et viktig første skritt for å få tilgang til tjenestene våre.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Opprett ditt personlige passord</strong></p>
+                  <p>Etter at du har bekreftet, må du opprette et sikkert passord for å beskytte tilgangen din.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Trinn 2: Se introduksjonsvideoen</h3>
+          <p>Vi har laget en video som veileder deg gjennom de første stegene med Yunoo. Den forklarer hvordan du konfigurerer nettbutikken din på en effektiv måte.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3752,18 +3752,18 @@
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>Trinn 3: Konfigurer Stripe-kontoen din for nettsalg</h3>
+          <p>Hvis du ønsker å selge kursene dine på nettet, må du fullføre konfigurasjonen av Stripe-kontoen din. Dette lar deg administrere betalinger på en sikker måte.</p>
+          <a href='%{stripe_url}'>Konfigurer Stripe-kontoen din</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>Trinn 4: Planlegg en personlig demonstrasjon</h3>
+          <p>For å finne ut mer om alle alternativene og funksjonene våre kan du planlegge en avtale for en personlig demonstrasjon via kalenderen min.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Planlegg en demonstrasjon</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Nettstedet for opplæringskatalogen din er allerede online og tilgjengelig på følgende adresse: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Vi ser frem til å hjelpe deg med å distribuere din online opplæringskatalog med Yunoo.</p>
       administrator:
         content_html: "<p>Du var invitert til å bli med i %{account_name} som en administrator.</p><p>som administrator du kan :</p><ul><li>Endre webinnhold</li><li>Importer kurs fra LMS</li><li>Handle produkter og priser</li><li>Og mye mer!</li></ul><p>For å begynne å bruke kontoen din, aksepter du denne invitasjonen %{accept_invitation_link}.</p>"
       user:

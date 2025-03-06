@@ -1,3 +1,5 @@
+<% accordion_id = SecureRandom.uuid %>
+<% remote_ui_id = SecureRandom.uuid %>
 <% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
 <% show_buy_button = true if local_assigns[:show_buy_button].nil? %>
 <% credit_count = nil if local_assigns[:credit_count].nil? %>
@@ -10,8 +12,8 @@
   credit_count: credit_count,
   show_enroll_button: show_enroll_button
 ) %>
-<%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes, class: "searchable") do %>
-  <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
+
+  <%= content_tag(:tr, class: "#{sessionable_row_presenter.tr_class} first:border-t-0", data: sessionable_row_presenter.tr_data_attributes.merge({ accordion_id_value: accordion_id, remote_ui_id_value: remote_ui_id })) do %>
     <% if form %>
       <td class="whitespace-nowrap p-4 pr-0 w-8 text-center">
         <% if  organization.can_spend_on_product(product) && !product.should_display_sessions? %>
@@ -79,7 +81,7 @@
     <% end %>
   <% end %>
   <% if product.should_display_sessions?  %>
-    <tr>
+    <tr data-accordion-target="expandable" class="[&:has(div:empty)]:hidden">
       <td colspan="<%= form && organization.can_spend_on_product(product) ? "5" : "4" %>">
         <%= content_tag(
           :div,
@@ -88,9 +90,11 @@
           data: {
             accordion_target: 'expandable',
             remote_ui_target: 'container',
+            accordion_id: accordion_id,
+            remote_ui_id: remote_ui_id
           }
         ) %>
       </td>
     </tr>
   <% end %>
-<% end %>
+

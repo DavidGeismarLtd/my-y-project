@@ -76,7 +76,7 @@ ar:
           footer_01:
             name: "التذييل"
             settings:
-              catch_phrase: "Catchphrase"
+              catch_phrase: "عبارة عامة"
               logo: "شعار"
               gradient_start: "لون البداية"
               gradient_end: "لون النهاية"

@@ -88,7 +88,7 @@ de:
       invoice_data:
         custom_fields:
           name:
-            buyer_full_name: Buyer Full name
+            buyer_full_name: Vollständiger Name des Käufers
             learner_full_name: Vollständiger Name des Lernenden
             training_details: Trainingsdetails
     connected_accounts:
@@ -1550,7 +1550,7 @@ de:
         argument_ids: Argumente
       skill:
         slug: Kennung
-        identifier: Identifier
+        identifier: Kennung
         order: Bestellung
         yunoo_name: Yunoo-Name
       frequently_asked_question:
@@ -2299,7 +2299,7 @@ de:
         argument_ids: Argumente
       skill:
         slug: Identifier
-        identifier: Identifier
+        identifier: Kennung
         order: Order
         yunoo_name: Yunoo name
       frequently_asked_question:
@@ -2598,7 +2598,7 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
       remove_tier: Stufe entfernen
-      add_tier: Add a tier
+      add_tier: Tarif hinzufügen
   activerecord:
     errors:
       models:
@@ -3012,7 +3012,7 @@ de:
         allow_buy_budget: Budgetmodus aktivieren
         enable_collaborator_upload: Upload für Mitarbeiter aktivieren
         organization_owner: Organisationsmanager
-        tax_number: Tax Number
+        tax_number: Steuernummer
         phone: Telefon
       organization_owner:
         email: email
@@ -3258,7 +3258,7 @@ de:
         argument_ids: Argumente
       skill:
         slug: kennung
-        identifier: Identifier
+        identifier: Kennung
         order: Bestellung
         yunoo_name: Yunoo-Titel
       frequently_asked_question:
@@ -3557,7 +3557,7 @@ de:
         present_group_name: Gruppenname
         item: Item (Product/Organization...)
       remove_tier: Stufe entfernen
-      add_tier: Add a tier
+      add_tier: Tarif hinzufügen
   menu:
     authors: Unsere Moderatoren
     categories: Kategorien
@@ -3692,22 +3692,22 @@ de:
       accept_invitation_v2: die Einladung annehmen
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>Wir freuen uns, Sie bei diesem Demo-Konto an Bord begrüßen zu dürfen. Um zu beginnen, befolgen Sie bitte diese wichtigen Schritte:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Schritt 1: Kontobestätigung und Passworteinrichtung</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Bestätigen Sie Ihr Konto</strong></p>
+                  <p>Zuerst, <a href='%{accept_invitation_url}'>bestätigen Sie Ihr Konto</a>. Dies ist ein wesentlicher erster Schritt, um auf unsere Dienste zugreifen zu können.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Erstellen Sie Ihr persönliches Passwort</strong></p>
+                  <p>Nachdem Sie Ihr Konto bestätigt haben, erstellen Sie bitte ein sicheres Passwort, um Ihren Zugang zu schützen.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Schritt 2: Sehen Sie sich das Einführungsvideo an</h3>
+          <p>Wir haben ein Video vorbereitet, das Sie durch Ihre ersten Schritte mit Yunoo führt. Es erklärt Ihnen, wie Sie Ihren Online-Shop effizient einrichten.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3716,32 +3716,32 @@ de:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Sie sind bereits mit einem Stripe-Demo-Konto verbunden</h3>
+          <p>Um die Zahlung zu testen, müssen Sie nur die Stripe-Testkarte 42424242424242442 verwenden</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Ihr Trainingskatalog ist bereits online und unter folgender Adresse erreichbar: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Wir freuen uns darauf, Sie bei der Bereitstellung Ihres Online-Trainingskatalogs mit Yunoo zu unterstützen.</p>
       account_owner:
         confirm_stripe: "Um mit dem Online-Verkauf von Trainings zu beginnen, müssen Sie Ihr Stripe-Konto erstellen, indem Sie auf diesen Link klicken "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>Wir freuen uns, Sie an Bord zu haben. Um zu beginnen, befolgen Sie bitte diese wichtigen Schritte:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Schritt 1: Kontobestätigung und Passworteinrichtung</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Bestätigen Sie Ihr Konto</strong></p>
+                  <p>Zuerst, <a href='%{accept_invitation_url}'>bestätigen Sie Ihr Konto</a>. Dies ist ein wesentlicher erster Schritt, um auf unsere Dienste zugreifen zu können.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Erstellen Sie Ihr persönliches Passwort</strong></p>
+                  <p>Nachdem Sie Ihr Konto bestätigt haben, erstellen Sie bitte ein sicheres Passwort, um Ihren Zugang zu schützen.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Schritt 2: Sehen Sie sich das Einführungsvideo an</h3>
+          <p>Wir haben ein Video vorbereitet, das Sie durch Ihre ersten Schritte mit Yunoo führt. Es erklärt Ihnen, wie Sie Ihren Online-Shop effizient einrichten.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3752,18 +3752,18 @@ de:
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>Schritt 3: Richten Sie Ihr Stripe-Konto für Online-Verkäufe ein</h3>
+          <p>Wenn Sie Ihre Trainings online verkaufen möchten, müssen Sie die Einrichtung Ihres Stripe-Kontos abschließen. Dies ermöglicht es Ihnen, Zahlungen sicher zu verwalten.</p>
+          <a href='%{stripe_url}'>Richten Sie Ihr Stripe-Konto ein</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>Schritt 4: Vereinbaren Sie eine persönliche Demonstration</h3>
+          <p>Um alle unsere Möglichkeiten und Funktionen kennenzulernen, vereinbaren Sie bitte einen Termin für eine persönliche Demo über meinen Kalender.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Vereinbaren Sie eine Demo</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Ihr Trainingskatalog ist bereits online und unter folgender Adresse erreichbar: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Wir freuen uns darauf, Sie bei der Bereitstellung Ihres Online-Trainingskatalogs mit Yunoo zu unterstützen.</p>
       administrator:
         content_html: "<p>Sie wurden eingeladen, %{account_name} als Administrator beizutreten.</p><p> Als Administrator können Sie:</p><ul><li> Website-Inhalte bearbeiten</li><li>Kurse von Ihrem LMS importieren</li><li> Produkt und Preise bearbeiten</li><li> Und vieles mehr !</li></ul><p> Um Ihr Konto zu verwenden, nehmen Sie bitte diese Einladung %{accept_invitation_link} an.</p>"
       user:
