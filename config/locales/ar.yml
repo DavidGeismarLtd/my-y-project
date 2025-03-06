@@ -4300,6 +4300,8 @@ ar:
             many: "يتوفر %{count} مقعدًا"
             other: "يتوفر %{count} مقعد"
           submit: تسجيل
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: إلغاء
       submit: إرسال

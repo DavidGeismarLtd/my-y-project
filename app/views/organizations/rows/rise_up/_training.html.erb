@@ -12,11 +12,13 @@
 ) %>
 <%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes, class: "searchable") do %>
   <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
-    <% if form && organization.can_spend_on_product(product) && !product.should_display_sessions? %>
+    <% if form %>
       <td class="whitespace-nowrap p-4 pr-0 w-8 text-center">
-        <div class="!inline-flex">
-          <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
-        </div>
+        <% if  organization.can_spend_on_product(product) && !product.should_display_sessions? %>
+          <div class="!inline-flex">
+            <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
+          </div>
+        <% end %>
       </td>
     <% end %>
     <td class="<%= form && organization.can_spend_on_product(product) ? "pl-4" : "" %>  whitespace-nowrap p-4 text-sm font-medium align-baseline">
@@ -26,9 +28,11 @@
     </td>
     <td class="whitespace-nowrap p-4 text-sm display">
       <%= render('organizations/rows/product/pricing', product: product) %>
-      <div class="my-2">
-        <%= render 'organizations/rows/collaborators_enrolled', organization: organization, learning_item: learning_item %>
-      </div>
+      <% unless form %>
+        <div class="my-2">
+          <%= render 'organizations/rows/collaborators_enrolled', organization: organization, learning_item: learning_item %>
+        </div>
+      <% end %>
       <%= render(
           'organizations/rows/sessionable/available_sessions_count',
           show_enroll_button: show_enroll_button,
@@ -76,7 +80,7 @@
   <% end %>
   <% if product.should_display_sessions?  %>
     <tr>
-      <td colspan="4">
+      <td colspan="<%= form && organization.can_spend_on_product(product) ? "5" : "4" %>">
         <%= content_tag(
           :div,
           nil,

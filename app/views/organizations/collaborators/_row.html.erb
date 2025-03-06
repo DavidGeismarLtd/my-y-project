@@ -32,7 +32,7 @@
     <% end %>
   </td>
   <% if with_actions %>
-    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium flex justify-end">
       <%= link_to(
         I18n.t('register', scope: i18n_scope),
         organization_enroll_collaborator_wizard_select_learning_items_path(organization, collaborator_id: collaborator.id, locale: I18n.locale),

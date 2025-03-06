@@ -4074,6 +4074,8 @@ nl:
             one: "1 plaats beschikbaar"
             other: "%{count} plaatsen beschikbaar"
           submit: Registreren
+        universal_credits:
+          title: Universele credits
     modal:
       cancel: Annuleren
       submit: Verzenden

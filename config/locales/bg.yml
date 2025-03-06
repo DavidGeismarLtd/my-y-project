@@ -4074,6 +4074,8 @@ bg:
             one: "1 място в клас е налично"
             other: "%{count} места в клас са налични"
           submit: Регистриране
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Отмяна
       submit: Изпращане

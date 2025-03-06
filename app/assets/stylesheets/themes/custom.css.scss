@@ -1266,3 +1266,14 @@ div:has(> input[type="radio"]) {
         pointer-events: none;
     }
 }
+
+.steps-list {
+    counter-reset: step;
+    .steps-item {
+        position: relative;
+    }
+    .step-number::before {
+        counter-increment: step;
+        content: counter(step);
+    }
+}

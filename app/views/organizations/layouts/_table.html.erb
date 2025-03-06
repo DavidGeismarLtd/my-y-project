@@ -1,10 +1,10 @@
 <div class="flex flex-col">
   <div class="overflow-x-auto bg-white rounded-lg border border-riseup-inputs-border-default">
     <div class="inline-block min-w-full align-middle">
-      <div class="overflow-y-auto h-full max-h-[600px] relative">
+      <div class="overflow-y-auto h-full <%= local_assigns[:form].present? ? 'max-h-[400px]' : 'max-h-[600px]' %> relative">
         <%= content_tag(
           :table,
-          class: 'min-w-[1000px] w-full divide-y divide-riseup-inputs-border-default',
+          class: "min-w-[1000px] w-full divide-y divide-riseup-inputs-border-default",
           data: {
             target: 'table-search.table'
           }

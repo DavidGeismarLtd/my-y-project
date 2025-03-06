@@ -12,19 +12,52 @@ export default class extends Controller {
     'collaboratorCheckboxes'
   ]
 
+  connect() {
+    this.enableReloadPage = false
+    this.modalCloseButton = this.element.closest('.modal')?.querySelector('button[data-action="click->modal#close"]')
+    this.modalCloseButton?.addEventListener('click', this.reloadPage.bind(this))
+  }
+
+  disconnect() {
+    this.modalCloseButton?.removeEventListener('click', this.reloadPage.bind(this))
+  }
+
+  reloadPage() {
+    if (!this.enableReloadPage) return
+    window.location.reload()
+  }
 
   validate(event) {
-    var formData = Object.fromEntries(new FormData(this.selectLearningItemsFormTarget).entries());
-    let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
-    if (learningItemGlobalProductIds) {
-      this.submitButtonTarget.classList.add('btn-active-primary')
-      this.submitButtonTarget.classList.remove('disabled')
-      this.submitButtonTarget.disabled = false
-    } else {
-      this.submitButtonTarget.classList.remove('btn-active-primary')
-      this.submitButtonTarget.classList.add('disabled')
-      this.submitButtonTarget.disabled = true
-    }
+    setTimeout(() => {
+      var formData = Object.fromEntries(new FormData(this.selectLearningItemsFormTarget).entries());
+      let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
+      if (learningItemGlobalProductIds) {
+        this.submitButtonTarget.classList.add('btn-active-primary')
+        this.submitButtonTarget.classList.remove('disabled')
+        this.submitButtonTarget.disabled = false
+      } else {
+        this.submitButtonTarget.classList.remove('btn-active-primary')
+        this.submitButtonTarget.classList.add('disabled')
+        this.submitButtonTarget.disabled = true
+      }
+    }, 10)
+  }
+
+  applyClasses(item) {
+    this.selectLearningItemsStepTarget.classList.remove('border-bg-primary')
+    this.selectLearningItemsStepTarget.classList.add('border-transparent')
+    this.confirmExpectedTransactionStepTarget.classList.remove('border-bg-primary')
+    this.confirmExpectedTransactionStepTarget.classList.add('border-transparent')
+    this.finalStepTarget.classList.remove('border-bg-primary')
+    this.finalStepTarget.classList.add('border-transparent')
+    const icon = item.querySelector('.step-icon')
+    const stepNumber = item.querySelector('.step-number')
+    item.classList.remove('border-transparent')
+    item.classList.add('border-bg-primary')
+    icon.classList.remove('bg-transparent')
+    icon.classList.add('bg-primary')
+    stepNumber.classList.remove('bg-primary-as-text')
+    stepNumber.classList.add('text-white')
   }
 
   resultSelectLearningItems(event){
@@ -32,10 +65,7 @@ export default class extends Controller {
 
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
-      this.confirmExpectedTransactionStepTarget.classList.remove('border-gray-200')
-      this.confirmExpectedTransactionStepTarget.classList.add('border-bg-primary')
-      this.confirmExpectedTransactionStepTarget.classList.remove('text-gray-500')
-      this.confirmExpectedTransactionStepTarget.classList.add('bg-primary-as-text')
+      this.applyClasses(this.confirmExpectedTransactionStepTarget)
       return this.contentTarget.innerHTML = xhr.response
     }
   }
@@ -52,10 +82,8 @@ export default class extends Controller {
     // event is ajax success
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
-      this.finalStepTarget.classList.remove('border-gray-200')
-      this.finalStepTarget.classList.add('border-bg-primary')
-      this.finalStepTarget.classList.remove('text-gray-500')
-      this.finalStepTarget.classList.add('bg-primary-as-text')
+      this.applyClasses(this.finalStepTarget)
+      this.enableReloadPage = true
       return this.contentTarget.innerHTML = xhr.response
     }
   }

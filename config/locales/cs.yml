@@ -4188,6 +4188,8 @@ cs:
             many: "%{count} volných míst"
             other: "%{count} volných míst"
           submit: Registrovat
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Zrušit
       submit: Odeslat

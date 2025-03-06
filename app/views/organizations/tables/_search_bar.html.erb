@@ -7,7 +7,7 @@
       action: 'input->table-search#filter',
       table_search_target: 'query'
     },
-    class: 'white-input w-full'
+    class: "w-full #{locals[:form].present? ? '' : 'white-input'}"
   ) %>
   <i class="fa-regular fa-magnifying-glass"></i>
 </div>

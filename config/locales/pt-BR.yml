@@ -4074,6 +4074,8 @@ pt:
             one: "1 vaga disponível"
             other: "%{count} vagas disponíveis"
           submit: Inscrever
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Cancelar
       submit: Enviar

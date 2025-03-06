@@ -4,10 +4,10 @@
 <% form = nil if local_assigns[:form].nil? %>
 
 <tr>
-  <table class="min-w-full divide-y divide-gray-300 border-t">
+  <table class="min-w-full divide-y">
     <%= content_tag(
         :tbody,
-        class: "divide-y divide-gray-200 bg-white searchable",
+        class: "divide-y divide-riseup-inputs-border-default bg-white searchable",
         data: {
           controller: 'accordion remote-ui',
           remote_ui_url_value: registration_statistics_path(registration),
@@ -19,26 +19,26 @@
       ) do %>
       <tr class="<%= 'cursor-pointer' if with_stats %>">
         <% if form %>
-          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium">
             <%= form.check_box :registrations, { multiple: true, checked: false, value: registration.id }, registration.id, false %>
           </td>
         <% end %>
         <% if show_product %>
-          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium">
             <%= render partial: 'registrations/product', locals: { registration: registration } %>
           </td>
         <% end %>
         <% if show_learner %>
-          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium">
             <%= render 'learners/learner', learner: registration.user %>
           </td>
         <% end %>
-          <td class="whitespace-nowrap px-5 py-4 text-sm text-right text-gray-500">
+          <td class="whitespace-nowrap px-5 py-4 text-sm text-right">
              <%= render partial: "access_histories/access_history", collection: registration.access_histories %>
           </td>
         <% if registration.swappable? %>
            <td>
-            <%= button_to I18n.t("views.registration.swap_button.#{registration.access_status}"), swap_registration_path(registration), class: "p-2 rounded-sm text-sm text-white #{registration.access_status_revoked? ? 'bg-green-500' : 'bg-red-500'}", method: :post %>
+            <%= button_to I18n.t("views.registration.swap_button.#{registration.access_status}"), swap_registration_path(registration), class: "btn btn-primary #{registration.access_status_revoked? ? 'validate' : 'danger'}", method: :post %>
           </td>
         <% end %>
         <% if registration.learning_item && with_stats %>

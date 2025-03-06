@@ -11,7 +11,7 @@
       url: organization_enroll_collaborator_wizard_validate_assignations_path(organization),
     ) do |form| %>
       <%= form.hidden_field "collaborator_id", value: collaborator.id %>
-      <div class="px-6">
+      <div>
         <div class="w-full">
           <div class="mt-4">
             <%= render 'organizations/collaborators/details', collaborator: collaborator %>
@@ -20,6 +20,7 @@
             <%= render(
                 layout: 'organizations/layouts/search_and_table',
                 locals: {
+                  form: form,
                   title: I18n.t('views.organizations.enroll_collaborator_wizard.select_learning_items.title'),
                   search_placeholder: I18n.t('views.search.products.placeholder') }
               ) do %>

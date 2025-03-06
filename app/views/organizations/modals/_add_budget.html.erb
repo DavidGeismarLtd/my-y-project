@@ -1,6 +1,6 @@
 <%= component :modal, wide: false, title: t('views.organizations.show.budget.modal.title'), subtitle: t('views.organizations.show.budget.modal.subtitle') do |c| %>
     <% c.with_button do %>
-        <%= link_to t('views.organizations.show.budget.add_budget'), '#', class: "text-sm bg-primary-as-text cursor-pointer modal open-modal font-medium", data: { action: 'click->modal#open' } %>
+        <%= link_to t('views.organizations.show.budget.add_budget'), '#', class: "text-xs bg-primary-as-text modal open-modal font-medium", data: { action: 'click->modal#open' } %>
     <% end %>
     <%= form_with url: organization_add_budget_path(organization), local: true do |form| %>
         <!-- Modal body -->

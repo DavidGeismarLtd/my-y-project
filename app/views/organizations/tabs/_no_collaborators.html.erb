@@ -1,4 +1,4 @@
-<div class="w-full my-4">
+<div class="w-full my-4" data-controller="modal">
   <div class="block text-center p-6">
     <h2 class="mt-2 text-dark-900 font-bold text-2xl">
       <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.title') %>
@@ -6,20 +6,8 @@
     <p class="mt-1 text-sm text-gray-500 pb-6">
         <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.subtitle') %>
     </p>
-    <button type="button"
-        data-target-id='add-collaborator-modal'
-        class="open-modal inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-        <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.add_collaborator') %>
-    </button>
-    <% if organization.enable_collaborator_upload %>
-      <button type="button"
-          data-target-id='upload-collaborators-list'
-          class="open-modal inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-          <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.add_collaborators') %>
-      </button>
-    <% end %>
-    <div class="block text-center p-6">
-        <img class="inline-block mx-auto" src="../src/img/empty_collaborators.svg" alt="">
+    <div class="flex justify-center">
+      <%= render 'organizations/add_collaborators' %>
     </div>
   </div>
 </div>

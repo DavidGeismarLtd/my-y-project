@@ -1879,6 +1879,8 @@ en:
             one: "1 seat available"
             other: "%{count} seats available"
           submit: Register
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Cancel
       submit: Submit

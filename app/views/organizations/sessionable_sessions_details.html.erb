@@ -9,7 +9,12 @@
     )
   %>
 <% else %>
-  <span class="text-red-500">
-    <%= I18n.t("views.organizations.sessionable_sessions_details.no_available_sessions") %>
-  </span>
+  <div class="px-4">
+    <li class="flash flash-error">
+        <i class="fa-fw fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        <div class="flash-message">
+          <%= I18n.t("views.organizations.sessionable_sessions_details.no_available_sessions") %>
+        </div>
+    </li>
+  </div>
 <% end %>

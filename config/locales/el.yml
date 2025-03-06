@@ -4074,6 +4074,8 @@ el:
             one: "1 διαθέσιμη θέση"
             other: "%{count} διαθέσιμες θέσεις"
           submit: Εγγραφείτε
+        universal_credits:
+          title: Καθολικές μονάδες
     modal:
       cancel: Ακύρωση
       submit: Υποβολή

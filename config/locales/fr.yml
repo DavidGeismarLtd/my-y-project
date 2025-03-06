@@ -4063,8 +4063,10 @@ fr:
           no_seats_available: aucune place disponible
           available_seats:
             one: "1 place disponible"
-            other: "%{count} seats available"
+            other: "%{count} places disponibles"
           submit: Inscrire
+        universal_credits:
+          title: Places universelles
     modal:
       cancel: Annuler
       submit: Valider

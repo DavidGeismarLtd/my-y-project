@@ -4015,6 +4015,8 @@ zh-CN:
           available_seats:
             other: "%{count}个席位可用"
           submit: 注册
+        universal_credits:
+          title: 通用积分
     modal:
       cancel: 取消
       submit: 提交

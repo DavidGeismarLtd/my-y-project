@@ -4188,6 +4188,8 @@ pl:
             many: "%{count} dostępnych miejsc"
             other: "%{count} dostępnych miejsc"
           submit: Zarejestruj
+        universal_credits:
+          title: Punkty uniwersalne
     modal:
       cancel: Anuluj
       submit: Prześlij

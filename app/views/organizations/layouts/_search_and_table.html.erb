@@ -5,10 +5,11 @@
   }
 ) do %>
 <div class="flex flex-col lg:flex-row mb-4">
-  <div class="lg:max-w-[300px] xl:max-w-[500px] w-full">
+  <div class="<%= local_assigns[:form].present? ? '' : 'lg:max-w-[300px] xl:max-w-[500px]' %> w-full">
     <%= render(
         'organizations/tables/search_bar',
-        placeholder: search_placeholder
+        placeholder: search_placeholder,
+        locals: { form: local_assigns[:form] }
       ) %>
   </div>
   <div class="lg:ml-auto">

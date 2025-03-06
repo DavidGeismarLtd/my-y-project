@@ -4188,6 +4188,8 @@ ru:
             many: "%{count} seats available"
             other: "%{count} seats available"
           submit: Зарегистрировать
+        universal_credits:
+          title: Universal seats
     modal:
       cancel: Отмена
       submit: Отправить
