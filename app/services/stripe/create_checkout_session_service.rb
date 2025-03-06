@@ -259,6 +259,10 @@ module Stripe
       end
     end
 
+    def acquisition_mode_tiered?
+      products.any?(&:acquisition_mode_tiered?)
+    end
+
     def acquisition_mode
       product_modes = products.pluck(:acquisition_mode)
       @acquisition_mode ||= if product_modes.any? do |mode|
