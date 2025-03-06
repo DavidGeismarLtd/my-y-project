@@ -4295,13 +4295,13 @@ ar:
           available_seats:
             zero: "يتوفر %{count} مقعد"
             one: "يتوفر مقعد واحد"
-            two: "%{count} seats available"
+            two: "يتوفر <span class=\"notranslate\">%{count}</span> مقاعد"
             few: "يتوفر %{count} مقاعد"
             many: "يتوفر %{count} مقعدًا"
             other: "يتوفر %{count} مقعد"
           submit: تسجيل
         universal_credits:
-          title: Universal seats
+          title: المقاعد العامة
     modal:
       cancel: إلغاء
       submit: إرسال

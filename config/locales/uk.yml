@@ -88,7 +88,7 @@ uk:
       invoice_data:
         custom_fields:
           name:
-            buyer_full_name: Buyer Full name
+            buyer_full_name: Повне ім'я покупця
             learner_full_name: Повне ім'я учня
             training_details: Детальніше про тренінг
     connected_accounts:
@@ -322,13 +322,13 @@ uk:
         already_authenticated_as_user: Ви вже ввійшли як користувач, будь ласка, спочатку вийдіть
         already_authenticated: Ви вже автентифіковані
         not_found_in_database: Цей обліковий запис не відповідає нашим записам
-      unauthenticated: You need to sign in or sign up before continuing.
-      unconfirmed: You have to confirm your email address before continuing.
-      locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+      unauthenticated: Вам потрібно увійти або зареєструватися, перш ніж продовжити.
+      unconfirmed: Ви повинні підтвердити свою адресу електронної пошти, перш ніж продовжити.
+      locked: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він заблокований.
       invalid: Недійсні %{authentication_keys} або пароль.
-      invalid_token: Jeton d'authentification incorrect.
-      timeout: Your session expired. Please sign in again to continue.
-      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+      invalid_token: Недійсний маркер автентифікації.
+      timeout: Час дії вашого сеансу вичерпано. Будь ласка, увійдіть ще раз, щоб продовжити.
+      inactive: Ви успішно зареєструвалися. Однак ми не можемо увійти у ваш обліковий запис, оскільки він ще не активований.
       user:
         already_authenticated_as_user: Ви вже увійшли як користувач, будь ласка, спочатку вийдіть з системи
         already_authenticated: Ви вже ввійшли в систему.
@@ -561,7 +561,7 @@ uk:
       allow_buy_budget: Увімкнути бюджетний режим
       enable_collaborator_upload: Дозволити завантаження списку співробітників
       organization_owner: Керівник організації
-      tax_number: Tax Number
+      tax_number: Ідентифікаційний номер платника податків
       phone: Телефон
     organization_owner:
       email: Ел. адреса
@@ -1105,8 +1105,8 @@ uk:
     group_item:
       present_group_name: Назва групи
       item: Елемент (Продукт/Організація...)
-    remove_tier: Remove tier
-    add_tier: Add a tier
+    remove_tier: Видалити рівень
+    add_tier: Додати рівень
   helpers:
     label:
       account_owner:
@@ -1304,7 +1304,7 @@ uk:
         allow_buy_budget: Увімкнути бюджетний режим
         enable_collaborator_upload: Увімкнути завантаження співавторів
         organization_owner: Керівник організації
-        tax_number: Tax Number
+        tax_number: Ідентифікаційний номер платника податків
         phone: Телефон
       organization_owner:
         email: Ел. адреса
@@ -2053,7 +2053,7 @@ uk:
         allow_buy_budget: Активувати бюджетний режим
         enable_collaborator_upload: Дозволити завантаження співробітників
         organization_owner: Керівник організації
-        tax_number: Tax Number
+        tax_number: Ідентифікаційний номер платника податків
         phone: Телефон
       organization_owner:
         email: Ел. адреса
@@ -3804,22 +3804,22 @@ uk:
       accept_invitation_v2: прийняти запрошення
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>Ми раді вітати вас на борту цього демонстраційного облікового запису. Щоб розпочати роботу, виконайте такі ключові кроки:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Етап 1: Підтвердження облікового запису та налаштування пароля</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Підтвердьте свій обліковий запис</strong></p>
+                  <p>Спочатку <a href='%{accept_invitation_url}'>підтвердіть свій обліковий запис</a>. Це важливий перший крок для отримання доступу до наших послуг.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Створіть свій особистий пароль</strong></p>
+                  <p>Після підтвердження створіть надійний пароль, щоб захистити свій доступ.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Етап 2: Перегляньте вступне відео</h3>
+          <p>Ми підготували відео, щоб допомогти вам зробити перші кроки з Yunoo. У ньому буде пояснено, як ефективно налаштувати свій інтернет-магазин.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3828,32 +3828,32 @@ uk:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Ви вже підключені до демонстраційного облікового запису Stripe</h3>
+          <p>Щоб протестувати оплату, вам просто потрібно скористатися тестовою карткою Stripe 42424242424242442</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Ваш сайт каталогу навчання вже працює в Інтернеті та доступний за такою адресою: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Ми з нетерпінням чекаємо на можливість допомогти вам у розгортанні вашого каталогу онлайн-навчання за допомогою Yunoo.</p>
       account_owner:
         confirm_stripe: "Щоб розпочати продаж тренінгів онлайн, вам потрібно створити свій обліковий запис Stripe, перейшовши за цим посиланням "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>Ми раді вітати вас на борту. Щоб розпочати роботу, виконайте такі ключові кроки:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Етап 1: Підтвердження облікового запису та налаштування пароля</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Підтвердьте свій обліковий запис</strong></p>
+                  <p>Спочатку <a href='%{accept_invitation_url}'>підтвердіть свій обліковий запис</a>. Це важливий перший крок для отримання доступу до наших послуг.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Створіть свій особистий пароль</strong></p>
+                  <p>Після підтвердження створіть надійний пароль, щоб захистити свій доступ.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Етап 2: Перегляньте вступне відео</h3>
+          <p>Ми підготували відео, щоб допомогти вам зробити перші кроки з Yunoo. У ньому буде пояснено, як ефективно налаштувати свій інтернет-магазин.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3864,18 +3864,18 @@ uk:
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>Етап 3: Налаштуйте свій обліковий запис Stripe для онлайн-продажів</h3>
+          <p>Якщо ви хочете продавати свої курси онлайн, необхідно завершити налаштування облікового запису Stripe. Це дозволить вам безпечно керувати платежами.</p>
+          <a href='%{stripe_url}'>Налаштуйте свій обліковий запис Stripe</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>Етап 4: Заплануйте персональну демонстрацію</h3>
+          <p>Щоб ознайомитися з усіма нашими опціями та функціями, запишіться на персональну демонстрацію через мій календар.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Запланувати демонстрацію</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Ваш сайт каталогу навчання вже працює в Інтернеті та доступний за такою адресою: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Ми з нетерпінням чекаємо на можливість допомогти вам у розгортанні вашого каталогу онлайн-навчання за допомогою Yunoo.</p>
       administrator:
         content_html: "<p>Вас запросили приєднатися до %{account_name} як адміністратора.</p><p>Як адміністратор ви можете:</p><ul><li>Редагувати вміст вебсайту</li><li>Імпортувати курси з вашої СДО</li><li>Керувати продуктами та цінами</li><li>І багато іншого!</li></ul><p>Щоб почати користуватися своїм обліковим записом, прийміть це запрошення %{accept_invitation_link}.</p>"
       user:
@@ -4062,7 +4062,7 @@ uk:
         update: Оновити
         cancel: Скасувати
     organizations:
-      request_quote: Request a quote
+      request_quote: Запит на пропозицію
       sessionable_sessions_details:
         no_available_sessions: Немає доступних занять
       select_quantity:
@@ -4162,7 +4162,7 @@ uk:
           title: Завантажити список ваших співавторів
           subtitle: Список має відповідати формату CSV
           example_file: Завантажити шаблон
-          upload_text: Upload your csv file or drag and drop
+          upload_text: Завантажте ваш файл csv або перетягніть його
         add_collaborator_modal:
           title: Додати співавтора
           subtitle: Будь ласка, вкажіть інформацію про співавтора
@@ -4183,13 +4183,13 @@ uk:
           collaborators_enrolled: Зареєстровані співавтори
           no_seats_available: в аудиторіях немає вільних місць
           available_seats:
-            one: "1 seat available"
-            few: "%{count} seats available"
-            many: "%{count} seats available"
-            other: "%{count} seats available"
+            one: "Доступне 1 місце"
+            few: "Доступно %{count} місця"
+            many: "Доступно %{count} місць"
+            other: "Доступно %{count} місць"
           submit: Зареєструвати
         universal_credits:
-          title: Universal seats
+          title: Універсальні місця
     modal:
       cancel: Скасувати
       submit: Надіслати
@@ -4703,7 +4703,7 @@ uk:
       access: Перейти до кошика
   cookie_banner:
     cookies: Файли cookie
-    authorizations: Authorizations
+    authorizations: Авторизації
     accept: Прийняти всі
     choose: Вибрати
     no_thanks: Відхилити всі

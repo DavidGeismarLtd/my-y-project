@@ -88,7 +88,7 @@ pt:
       invoice_data:
         custom_fields:
           name:
-            buyer_full_name: Buyer Full name
+            buyer_full_name: Nome completo do comprador
             learner_full_name: Nome completo do aluno
             training_details: Detalhes do treinamento
     connected_accounts:
@@ -162,123 +162,123 @@ pt:
       failure: 'Não foi possível salvar o colaborador'
   organizations_controller:
     upload_collaborators:
-      success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
-      error_message: "An error happened importing your file, please try again later : %{errors}"
+      success_message: "Estamos processando seu arquivo. Recarregue a página em alguns instantes para ver os colaboradores"
+      error_message: "Ocorreu um erro ao importar seu arquivo. Tente novamente mais tarde: %{errors}"
     create:
-      success_message: 'Thank you for creating a business account. You can now buy training for your teams.'
-      error_message: 'The following errors prevented your account from being created %{errors}'
+      success_message: 'Obrigado por criar uma conta comercial. Agora você pode comprar treinamento para suas equipes.'
+      error_message: 'Os seguintes erros impediram a criação da sua conta %{errors}'
     register_collaborators_to_learning_item:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: Suas atribuições foram enviadas, verifique seus e-mails para ver o resumo.
     register_collaborator_to_learning_items:
-      notice_message: Your assignments have been sent, check your emails for the summary.
+      notice_message: Suas atribuições foram enviadas, verifique seus e-mails para ver o resumo.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Não foi possível criar os colaboradores
+      not_created: Ocorreram erros durante a importação e alguns colaboradores não puderam ser registrados
       not_registered_header:
-        collaborator: Erreurs
+        collaborator: Erros
   register_collaborators_mailer:
-    subject: Review of your assignment
+    subject: Revisão da sua atribuição
     recap:
-      successfully_created: The following employees have been registered for training
+      successfully_created: Os seguintes funcionários foram registrados para treinamento
       registered_header:
-        collaborator: Collaborators
+        collaborator: Colaboradores
         learning_item: Treinamentos
-      not_created: The following employees could not be registered for training
+      not_created: Os seguintes funcionários não puderam ser registrados para treinamento
       not_registered_header:
-        collaborator: Collaborators
+        collaborator: Colaboradores
         learning_item: Treinamentos
-        error: Error Message
+        error: Mensagem de erro
   recap:
-    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_created: Não foi possível registrar os seguintes colaboradores nos treinamentos
     not_registered_header:
-      collaborator: Collaborateurs
-      learning_item: Formations
-      error: Message d'erreur
+      collaborator: Colaboradores
+      learning_item: Treinamentos
+      error: Mensagem de erro
   banner:
-    free_trial_ending: "Your free trial is ending in <strong style='color: white'> %{remaining_free_trial_days} days</strong>. Please <a href='https://www.yunoo.io/en/request-a-demo'>contact us</a> to continue using Yunoo."
-    contact_us: This is a demo version, contact us to get your own platform at contact@yunoo.io ou au +33622247331
-    training_teams: Training a team ? This way to create a
-    organization_account: Enterprise Account
+    free_trial_ending: "Sua avaliação gratuita terminará em <strong style='color: white'> %{remaining_free_trial_days} dias</strong>. Entre em <a href='https://www.yunoo.io/en/request-a-demo'>contato conosco</a> para continuar usando o Yunoo."
+    contact_us: Esta é uma versão demo, entre em contato conosco para obter sua própria plataforma em contact@yunoo.io ou em +33622247331
+    training_teams: Treinando uma equipe? Esta é a maneira de criar um
+    organization_account: Conta Empresarial
   checkout:
     organizations:
-      add_budget: 'Purchase training budget for a value of:'
+      add_budget: 'Comprar orçamento de treinamento no valor de:'
     errors:
-      cart_already_includes_item: This product was already added to the cart
-      full_session: "%{session_details} can no longer accommodate new participants. Please choose another session."
+      cart_already_includes_item: Este produto já foi adicionado ao carrinho
+      full_session: "%{session_details} não podem mais acomodar novos participantes. Escolha outra sessão."
       stripe:
-        api_error: 'An error has occurred, please try again in a few moments'
-        invalid_request: 'An error has occured, please contact the site administrator : %{error}'
-        live_key_for_test_user_mismatch: You are using a test user but this account is now live.
-        cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
+        api_error: 'Ocorreu um erro, tente novamente em alguns instantes'
+        invalid_request: 'Ocorreu um erro, entre em contato com o administrador do site: %{error}'
+        live_key_for_test_user_mismatch: Você está usando um usuário de teste, mas esta conta agora está ativa.
+        cart_total_max_amount_exceeded: Suas compras não podem exceder € 10.000
   errors:
-    invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
-    missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
+    invalid_sessions_selection_mode: "Selecione 'não aplicável' para o Modo de Seleção de Sessões"
+    missing_sessions_selection_mode: "Selecione um valor para o Modo de Seleção de Sessões"
     messages:
-      blank_in_locale: "can't be blank"
-      conflict_with_subscription_pricing: "Can't be activated if 'allow online payment' is enabled"
-      conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
-      not_saved: We were unable to register your account
+      blank_in_locale: "não pode estar em branco"
+      conflict_with_subscription_pricing: "Não pode ser ativado se 'permitir pagamento online' estiver ativado"
+      conflict_with_registration_request: "Não pode ser ativado se 'permitir solicitação de inscrição por meio de formulário' estiver ativado"
+      not_saved: Não foi possível registrar sua conta
   stripe_account_created:
-    success: Your stripe account was successfully connected to Yunoo !
+    success: Sua conta stripe foi conectada com sucesso ao Yunoo!
   embedded_videos:
-    wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
+    wrong_format: 'Formato não suportado. Os provedores suportados são Youtube ou Vimeo'
     youtube:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: Formato errado, siga %{embed_pattern} ou %{watch_pattern}
     vimeo:
-      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
+      wrong_format: Formato errado, siga %{embed_pattern} ou %{watch_pattern}
   user:
     delete:
-      cta: Delete your account
-      success: Your account was deleted. We are sorry to see you go
+      cta: Excluir sua conta
+      success: Sua conta foi excluída. Lamentamos sua saída
   popup:
     confirm: Tem certeza?
-  user_not_authorized: You are not authorized to access this resource
+  user_not_authorized: Você não está autorizado a acessar este recurso
   administrate:
     greetings: "Bom dia, %{name}!"
     syncs:
-      last_lms_sync_date: Last LMS synchronization
+      last_lms_sync_date: Última sincronização do LMS
     field_hints:
       product:
-        main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
-        sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
-        rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
-        payment_mode: "The payment mode for your product. In test mode, if you are using Stripe, you can use a test card to make purchases - 4242424242424242."
-        stripe_payment_mode: "The payment mode for your product. In test mode, you can use a test card to make purchases - 4242424242424242."
-        display_price_kind: "The type of price displayed on the product page."
-        publication_status: "The languages in which the product will be published."
-        catalogs: "The catalogs in which this product will be displayed."
+        main_video: "Um vídeo do YouTube ou Vimeo que será exibido na parte superior da página do produto - recupere a URL do YouTube -> Compartilhar -> Incorporar (apenas URL)."
+        sessions_selection_mode: "O modo de seleção da sessão determina se você deseja permitir que o cliente selecione a sessão na qual deseja se registrar."
+        rise_up_groups: "Os grupos Riseup associados a este curso - os alunos serão adicionados automaticamente a esses grupos."
+        payment_mode: "O modo de pagamento do seu produto. No modo de teste, se você estiver usando o Stripe, poderá usar um cartão de teste para fazer compras - 4242424242424242."
+        stripe_payment_mode: "O modo de pagamento do seu produto. No modo de teste, você pode usar um cartão de teste para fazer compras - 4242424242424242."
+        display_price_kind: "O tipo de preço exibido na página do produto."
+        publication_status: "Os idiomas nos quais o produto será publicado."
+        catalogs: "Os catálogos nos quais este produto será exibido."
       global_config:
-        timezone: "Timezone - Your learners will be created in the LMS with this timezone."
-        email_recipient: "Notification recipient email (account creation, purchases, etc.)."
-        backoffice_language: "Backoffice language."
-        activate_authors_module: "A dedicated page for authors will be created in the catalog."
-        active_languages_filter: "Allows filtering courses by language."
-        active_skills_filter: "Allows filtering courses by skills."
-        active_checkout_types_filter: "Allows filtering courses by economic model."
-        active_fundings_filter: "Allows filtering courses by funding."
-        show_filters_on_homepage: "Allows displaying filters on the homepage."
-        enable_search: "Enables search in the catalog."
-        google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
-        maintenance_mode: "Allows setting the site to maintenance mode."
-        revocation_notice_period_in_days: "The number of days before the automatic revocation of licenses. From this point, notifications will be sent to the organization's manager to select the learners to revoke in case of a reduction in the number of licenses for a B2B subscription. If no choice is made, some learners will be automatically revoked."
-        subscription_grace_period_in_days: "The grace period before the automatic revocation of licenses. Example: if the subscription ends on 12/10 and the grace period is 7 days, the licenses will be revoked on 12/17."
+        timezone: "Fuso horário - Seus alunos serão criados no LMS com este fuso horário."
+        email_recipient: "E-mail do destinatário da notificação (criação de conta, compras, etc.)."
+        backoffice_language: "Idioma do backoffice."
+        activate_authors_module: "Uma página dedicada para autores será criada no Catálogo."
+        active_languages_filter: "Permite filtrar cursos por idioma."
+        active_skills_filter: "Permite filtrar cursos por habilidades."
+        active_checkout_types_filter: "Permite filtrar cursos por modelo econômico."
+        active_fundings_filter: "Permite filtrar cursos por financiamento."
+        show_filters_on_homepage: "Permite exibir filtros na página inicial."
+        enable_search: "Ativa a pesquisa no Catálogo."
+        google_map_api_key: "Permite ativar o preenchimento automático de endereço em seus formulários (por exemplo, para registro)."
+        maintenance_mode: "Permite definir o site para o modo de manutenção."
+        revocation_notice_period_in_days: "O número de dias antes da revogação automática das licenças. A partir deste ponto, as notificações serão enviadas ao gerente da organização para selecionar os alunos a serem revogados em caso de redução do número de licenças para uma Assinatura B2B. Se nenhuma escolha for feita, alguns alunos serão automaticamente revogados."
+        subscription_grace_period_in_days: "O período de carência antes da revogação automática das licenças. Exemplo: se a assinatura terminar em 10/12 e o período de carência for de 7 dias, as licenças serão revogadas em 17/12."
     fields:
       active_storage:
         upload_a_file: Enviar um arquivo
         actual_file: Ficheiro atual
     stats:
-      customer_count: Number of accounts created
-      total_turnover: Total revenue
-      ticket_todo_count: Number of tickets to process
-      ticket_done_count: Number of tickets processed
-      payment_transaction_count: Number of transactions
+      customer_count: Número de contas criadas
+      total_turnover: Receita total
+      ticket_todo_count: Número de tickets para processar
+      ticket_done_count: Número de tickets processados
+      payment_transaction_count: Número de transações
       registration_count: Número de inscrições
     rise_up:
       collection_header:
         actions: Ações
-      back_to_app: Back to site
-      search_results: Search results
+      back_to_app: Voltar ao site
+      search_results: Resultados da pesquisa
       results_count: "%{resources_count} resultados"
       no_results: Nenhum resultado
       responsive_tabs:
@@ -290,49 +290,49 @@ pt:
         security: Segurança
       actions:
         view_resource: Visualizar
-        new_resource: Create %{resource}
-        edit_resource: Edit %{resource}
-        show_resource: Details %{resource}
+        new_resource: Criar %{resource}
+        edit_resource: Editar %{resource}
+        show_resource: Detalhes %{resource}
         back_to_list: Voltar à lista
         create: Criar
     actions:
       create: Criar
       destroy: Excluir
-      show_resource: Back to %{name}
+      show_resource: Voltar para %{name}
       back_to_list: Voltar à lista
     navigation:
-      back_to_app: Back to catalog
+      back_to_app: Voltar ao catálogo
   devise:
     registrations:
       user:
         signed_up: "Você se inscreveu com sucesso!"
       alerts:
-        sign_ups_not_enabled: Registrations are not authorized at the moment
-    collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
+        sign_ups_not_enabled: Os cadastros não estão autorizados no momento
+    collaborators_excluded: As contas de colaborador não têm acesso à plataforma de compras, acesse nossa plataforma de E-learning
     registration:
-      terms_of_use: Terms of Use
-      and: and our
-      accept_terms: By signing up, you agree to our
+      terms_of_use: Termos de Uso
+      and: e nosso
+      accept_terms: Ao inscrever-se, você concorda com os nossos
     omniauth_callbacks:
       user:
-        failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
-        success: You successfully logged in
+        failure: "Não foi possível autenticá-lo de %{kind} porque \"%{reason}\"."
+        success: Você fez login com sucesso
     failure:
       administrator:
-        already_authenticated_as_user: You're already logged in as a user, please sign out first
-        already_authenticated: You're already authenticated
-        not_found_in_database: This account does'nt match our records
-      unauthenticated: You need to sign in or sign up before continuing.
-      unconfirmed: You have to confirm your email address before continuing.
-      locked: You have signed up successfully. However, we could not sign you in because your account is locked.
+        already_authenticated_as_user: Você já está logado como um usuário, saia primeiro
+        already_authenticated: Você já está autenticado
+        not_found_in_database: Esta conta não corresponde aos nossos registros
+      unauthenticated: Você precisa fazer login ou cadastrar-se para continuar.
+      unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
+      locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer login porque sua conta está bloqueada.
       invalid: Chave de %{authentication_keys} ou senha inválidas.
-      invalid_token: Jeton d'authentification incorrect.
-      timeout: Your session expired. Please sign in again to continue.
-      inactive: You have signed up successfully. However, we could not sign you in because your account is not yet activated.
+      invalid_token: Token de autenticação inválido.
+      timeout: Sua sessão expirou. Faça login novamente para continuar.
+      inactive: Você se inscreveu com sucesso. No entanto, não foi possível fazer login porque sua conta ainda não foi ativada.
       user:
         already_authenticated_as_user: Você já está conectado como um usuário, por favor, faça logout primeiro
-        already_authenticated: You're already authenticated
-        not_found_in_database: This account does'nt match our records
+        already_authenticated: Você já está autenticado
+        not_found_in_database: Esta conta não corresponde aos nossos registros
         unauthenticated: Você precisa fazer login ou se inscrever antes de continuar.
         unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
         locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
@@ -344,27 +344,27 @@ pt:
       signed_out: Sessão encerrada com sucesso.
       signed_in: Conectado com sucesso.
       user:
-        signed_out: Signed out successfully.
-        signed_in: Signed in successfully.
+        signed_out: Desconectado com sucesso.
+        signed_in: Conectado com sucesso.
       administrator:
-        signed_in: Signed in successfully.
-        signed_out: Signed out successfully.
+        signed_in: Conectado com sucesso.
+        signed_out: Desconectado com sucesso.
     passwords:
       edit:
-        change_your_password: Please change your password
-        change_my_password: Please change your password
+        change_your_password: Altere sua senha
+        change_my_password: Por favor, altere sua senha
     mailer:
       confirmation_instructions:
-        subject: "%{account_name} - Confirmation Instructions"
+        subject: "%{account_name} - Instruções de Confirmação"
       invitation_instructions:
         organization_owner:
-          subject: "Congratulations on creating your business account on %{account_name}!"
+          subject: "Parabéns por criar sua conta comercial na %{account_name}!"
         account_owner:
-          subject: "Your subscription to Yunoo is now active! %{account_name} is deployed and running."
+          subject: "Sua assinatura do Yunoo já está ativa! %{account_name} está implantado e funcionando."
         user:
-          subject: "You are invited to join %{account_name} to follow a course"
+          subject: "Você foi convidado a se juntar à %{account_name} para acompanhar um curso"
         administrator:
-          subject: "You were invited to join %{account_name} as an admin"
+          subject: "Você foi convidado a se juntar à %{account_name} como administrador"
   common:
     account_owner:
       first_name: Nome
@@ -378,28 +378,28 @@ pt:
       og_title: Título OG
       seo_title: Título SEO
     rise_up/custom_header:
-      tab: Tab name
-      embedded_url: Embedded URL
-      kind: Kind
-      rise_up_groups: Associated groups
-      rise_up_id: RiseUp Id
-      full_width: Full width
-      hide_breadcrumb: Hide breadcrumb
-      open_in_new_window: Open in new window
+      tab: Nome da guia
+      embedded_url: URL incorporado
+      kind: Tipo
+      rise_up_groups: Grupos associados
+      rise_up_id: ID do RiseUp
+      full_width: Largura total
+      hide_breadcrumb: Ocultar breadcrumbs
+      open_in_new_window: Abrir em nova janela
     custom_field_definition:
       name: Nome
       description: Descrição
       field_type: Tipo
       field_types:
         text: Texto
-        integer: Integer
+        integer: Inteiro
         date: Data
-        boolean: Boolean
+        boolean: Booleano
       required: Obrigatório
     custom_field_value:
       value: Valor
-      entity: Entity
-      custom_field_definition: Definition
+      entity: Entidade
+      custom_field_definition: Definição
     collaborator:
       email: E-mail
       first_name: Nome
@@ -407,40 +407,40 @@ pt:
       organization: Organização
       user: Utilizador
       full_name: Nome completo
-      avatar: Profile Picture
+      avatar: Foto do perfil
     invoice_billing_detail_form:
       billable_kind:
-        individual: 'Individual'
+        individual: 'Pessoa física'
         company: 'Empresa'
       to_first_name: "Nome"
       to_last_name: "Sobrenome"
       to_email: "E-mail"
       to_phone: "Telefone"
-      to_contact_first_name: "Contact First Name"
-      to_contact_last_name: "Contact Last Name"
-      to_contact_email: "Contact Email"
-      to_contact_phone: "Contact Phone"
-      to_company_name: "Company Name"
-      to_tax_number: "Tax Number"
-      to_line_1: "Address Line 1"
-      to_line_2: "Address Line 2"
+      to_contact_first_name: "Nome de contato"
+      to_contact_last_name: "Sobrenome de contato"
+      to_contact_email: "Email de contato"
+      to_contact_phone: "Telefone de contato"
+      to_company_name: "Nome da Empresa"
+      to_tax_number: "Número da Inscrição Fiscal"
+      to_line_1: "Endereço (linha 1)"
+      to_line_2: "Endereço (linha 2)"
       to_city: "Cidade"
       to_country: "País"
-      to_postal_code: "Postal Code"
+      to_postal_code: "Código postal"
     quote:
-      purchase_order_number: Purchase order number
-      billable_kind: Billable kind
+      purchase_order_number: Número do pedido de compra
+      billable_kind: Tipo de cobrança
       billable_kinds:
-        individual: Individual
+        individual: Particular
         company: Empresa
-      to_tax_number: Tax number
-      user: Customer
+      to_tax_number: Número da Inscrição Fiscal
+      user: Cliente
       pdf_record: PDF
-      number: Number
+      number: Número
       to_city: Cidade
       to_country: País
-      to_line_1: Line 1
-      to_line_2: Line 2
+      to_line_1: Linha 1
+      to_line_2: Linha 2
       to_phone: Telefone
       to_postal_code: Código postal
       to_company_name: Nome da empresa
@@ -448,10 +448,10 @@ pt:
       to_first_name: Nome
       to_last_name: Sobrenome
       to_contact_first_name: Nome próprio do contato
-      to_contact_last_name: Contact Last name
-      to_contact_email: Contact Email
-      to_contact_phone: Contact Phone
-      line_items: Line items
+      to_contact_last_name: Sobrenome do contato
+      to_contact_email: Email de contato
+      to_contact_phone: Telefone de contato
+      line_items: Itens de linha
       pdf: PDF
       city: Cidade
       country: País
@@ -464,43 +464,43 @@ pt:
       first_name: Nome
       last_name: Sobrenome
       phone_number: Número de telefone
-      stripe_quote: Stripe quote
+      stripe_quote: Fatura do Stripe
       invoice: Fatura
       statuses:
         open: Aberto
         accepted: Aceito
-        canceled: Canceled
+        canceled: Cancelado
     line_item:
       product_id: Produto
       quantity: Quantidade
     registration_request:
       billable_kind: Tipo de cliente
       billable_kinds:
-        individual: Individual
+        individual: Particular
         company: Empresa
-      to_tax_number: Tax number
+      to_tax_number: Número da Inscrição Fiscal
       user: utilizador
       pdf_record: PDF
-      number: Number
+      number: Número
       to_city: Cidade
       to_country: País
       to_line_1: Linha 1
-      to_line_2: Line 2
+      to_line_2: Linha 2
       to_phone: Telefone
       to_postal_code: Código postal
       to_company_name: Nome da empresa
       to_email: E-mail
       to_first_name: Nome
       to_last_name: Sobrenome
-      to_contact_first_name: Contact First name
+      to_contact_first_name: Nome do contato
       to_contact_last_name: Apelido do contato
-      to_contact_email: Contact Email
+      to_contact_email: Email de contato
       to_contact_phone: Telefone do contato
       line_items: Artigos de linha
       pdf: PDF
       city: Cidade
       country: País
-      line_1: Line 1
+      line_1: Linha 1
       line_2: Linha 2
       phone: Telefone
       postal_code: Código postal
@@ -511,7 +511,7 @@ pt:
       phone_number: Número de telefone
       created_at: Criação
       status: Estado
-      data: Data
+      data: Dados
       organization: Organização
       statuses:
         pending: Pendente
@@ -522,9 +522,9 @@ pt:
       name: Nome da organização
       learners_count: Número de alunos
       organization_owner_last_name: Apelido do Gestor
-      organization_owner_first_name: Manager's first name
+      organization_owner_first_name: Nome do gerente
       first_name: Nome próprio do Gestor
-      last_name: Manager's last name
+      last_name: Sobrenome do gerente
       organization_owner_email: E-mail do Gestor
       email: E-mail do Gestor
       organization: Organização
@@ -535,7 +535,7 @@ pt:
       Configuration: Configuração
       lms_configuration: Configuração LMS
       consumption: Consumo
-      financials: Financials
+      financials: Finanças
       stripe_configuration: Configuração do Stripe
       billing_details: Informação de faturação
       catalog_and_collaborators: Catálogo e colaboradores
@@ -606,10 +606,10 @@ pt:
       btn_secondary_background_color: Cor de fundo dos botões secundários (Adicionar ao carrinho)
       btn_secondary_text_color: Cor do texto dos botões secundários (Adicionar ao carrinho)
       btn_tertiary_background_color: Cor de fundo dos botões terciários (Aceder ao carrinho)
-      btn_tertiary_text_color: Text color secondary buttons (Access cart)
+      btn_tertiary_text_color: Cor do texto dos botões secundários (Acessar carrinho)
       background_gradient_start: Cor de início do gradiente (página inicial, objetivos na página de formação)
       background_gradient_end: Cor final do gradiente (página inicial, objetivos na página de formação)
-      font_css_rule: Css rule (font-family)
+      font_css_rule: Regra Css (font-family)
       font_href: Ligação tipográfica
     global_config:
       global_config: Configuração global
@@ -1105,8 +1105,8 @@ pt:
     group_item:
       present_group_name: Nome do grupo
       item: Item (Produto/Organização...)
-    remove_tier: Remove tier
-    add_tier: Add a tier
+    remove_tier: Remover faixa de preço
+    add_tier: Adicionar faixa de preço
   helpers:
     label:
       account_owner:
@@ -3692,22 +3692,22 @@ pt:
       accept_invitation_v2: aceitar convite
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>É com grande entusiasmo que damos as boas-vindas a você a esta conta de demonstração. Para começar, siga estas etapas importantes:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Etapa 1: Confirmação da Conta e Configuração da Senha</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Confirme Sua Conta</strong></p>
+                  <p>Primeiro, <a href='%{accept_invitation_url}'>confirme sua conta</a>. Esta é uma etapa inicial essencial para acessar nossos serviços.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Crie Sua Senha Pessoal</strong></p>
+                  <p>Após a confirmação, crie uma senha segura para proteger seu acesso.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Etapa 2: Assista ao Vídeo de Introdução</h3>
+          <p>Preparamos um vídeo para guiá-lo em seus primeiros passos com o Yunoo. Ele explicará como configurar sua loja online com eficiência.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3716,32 +3716,32 @@ pt:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Você já está conectado a uma conta Stripe de demonstração</h3>
+          <p>Para testar o pagamento, basta usar o cartão de teste Stripe 42424242424242442</p>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- Restante do conteúdo da Etapa 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Seu site de catálogo de cursos já está online e acessível no seguinte endereço: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Estamos ansiosos para apoiá-lo na implantação do seu catálogo de cursos online com o Yunoo.</p>
       account_owner:
         confirm_stripe: "Para começar a vender cursos online, você deve criar sua conta Stripe clicando neste link. "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>É com grande entusiasmo que damos as boas-vindas a você. Para começar, siga estas etapas importantes:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Etapa 1: Confirmação da Conta e Configuração da Senha</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Confirme Sua Conta</strong></p>
+                  <p>Primeiro, <a href='%{accept_invitation_url}'>confirme sua conta</a>. Esta é uma etapa inicial essencial para acessar nossos serviços.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Crie Sua Senha Pessoal</strong></p>
+                  <p>Após a confirmação, crie uma senha segura para proteger seu acesso.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Etapa 2: Assista ao Vídeo de Introdução</h3>
+          <p>Preparamos um vídeo para guiá-lo em seus primeiros passos com o Yunoo. Ele explicará como configurar sua loja online com eficiência.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3750,20 +3750,20 @@ pt:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- Restante do conteúdo da Etapa 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
-          <!-- Rest of the content for Step 3 -->
+          <h3>Etapa 3: Configure Sua Conta Stripe para Vendas Online</h3>
+          <p>Se você deseja vender seus cursos online, é necessário finalizar a configuração da sua conta Stripe. Isso permitirá que você gerencie pagamentos com segurança.</p>
+          <a href='%{stripe_url}'>Configurar Sua Conta Stripe</a>
+          <!-- Restante do conteúdo da Etapa 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
-          <!-- Rest of the content for Step 4 -->
+          <h3>Etapa 4: Agende uma Demonstração Personalizada</h3>
+          <p>Para descobrir todas as nossas opções e recursos, agende um horário para uma demonstração personalizada através do meu calendário.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Agendar uma Demonstração</a>
+          <!-- Restante do conteúdo da Etapa 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Seu site de catálogo de cursos já está online e acessível no seguinte endereço: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Estamos ansiosos para apoiá-lo na implantação do seu catálogo de cursos online com o Yunoo.</p>
       administrator:
         content_html: "<p>Você foi convidado a participar de %{account_name} como administrador.</p><p>Como administrador, você pode:</p><ul><li>Editar conteúdo do site</li><li>Importar cursos do seu LMS</li><li>Gerenciar produtos e preços</li><li>E muito mais!</li></ul><p>Para começar a usar sua conta, aceite este convite %{accept_invitation_link}.</p>"
       user:
@@ -3950,7 +3950,7 @@ pt:
         update: Atualizar
         cancel: Cancelar
     organizations:
-      request_quote: Request a quote
+      request_quote: Solicitar orçamento
       sessionable_sessions_details:
         no_available_sessions: Nenhuma sessão disponível
       select_quantity:
@@ -4042,23 +4042,23 @@ pt:
           title: Colaboradores
           button: Carregar a lista de seus colaboradores
         hero_banner:
-          title: Learn how to use your admin panel
-          subtitle: The administration panel allows you to assign your employees to training
+          title: Aprenda como usar seu painel administrativo
+          subtitle: O painel de administração permite que você atribua seus funcionários ao treinamento
           welcome: Bem-vindo
           view_tutorial: Conhecer
         upload_collaborators_list_modal:
-          title: Upload the list of your collaborators
-          subtitle: The list must respect the CSV format
-          example_file: Download sample file
-          upload_text: Upload your csv file or drag and drop
+          title: Carregar a lista de seus colaboradores
+          subtitle: A lista deve respeitar o formato CSV
+          example_file: Baixar modelo
+          upload_text: Carregue seu arquivo CSV ou arraste e solte
         add_collaborator_modal:
-          title: Add a collaborator
-          subtitle: Please fill in the details of the collaborator
+          title: Adicionar um colaborador
+          subtitle: Por favor, preencha os detalhes do colaborador
         tab:
           collaborators:
-            title: Your collaborators
+            title: Seus colaboradores
             no_collaborator:
-              title: You have not yet added collaborators
+              title: Você ainda não adicionou colaboradores
               subtitle: Adicione colaboradores para continuar
               add_collaborator: Adicionar um colaborador
               add_collaborators: Adicionar colaboradores (csv)
@@ -4075,7 +4075,7 @@ pt:
             other: "%{count} vagas disponíveis"
           submit: Inscrever
         universal_credits:
-          title: Universal seats
+          title: Assentos universais
     modal:
       cancel: Cancelar
       submit: Enviar
@@ -4501,8 +4501,8 @@ pt:
         access_catalog: Acesse o catálogo de treinamento
         no_invoices: Você não tem nenhuma fatura.
         stripe_customer_portal:
-          access: Manage payments
-          handle_subscriptions: and subscriptions
+          access: Gerenciar pagamentos
+          handle_subscriptions: e assinaturas
     contact:
       submit: Enviar
       optional: Opcional
@@ -4577,7 +4577,7 @@ pt:
       submit: Guardar alterações
       create: Criar
     placeholders:
-      font_css_rule: Add the CSS font-family rule (e.g., 'Raleway', sans-serif;) for your typography
+      font_css_rule: Adicione a regra CSS font-family (por exemplo, 'Raleway', sans-serif;) para sua tipografia
       font_href: Insira o link para sua fonte (por exemplo, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autores
   ctas:

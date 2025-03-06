@@ -10,8 +10,8 @@
   credit_count: credit_count,
   show_enroll_button: show_enroll_button
 ) %>
-<%= content_tag(:tbody, data: sessionable_row_presenter.tr_data_attributes, class: "searchable") do %>
-  <%= content_tag(:tr, class: sessionable_row_presenter.tr_class) do %>
+
+  <%= content_tag(:tr, class: "#{sessionable_row_presenter.tr_class} first:border-t-0",  data: sessionable_row_presenter.tr_data_attributes) do %>
     <% if form && organization.can_spend_on_product(product)%>
       <td class="whitespace-nowrap p-4 pr-0 w-8 text-center">
         <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
@@ -56,4 +56,4 @@
       <% end %>
     </td>
     <% end %>
-<% end %>
+

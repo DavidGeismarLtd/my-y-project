@@ -561,7 +561,7 @@ ja:
       allow_buy_budget: 予算モードを有効にする
       enable_collaborator_upload: コラボレーターのアップロードを有効にする
       organization_owner: 組織責任者
-      tax_number: Tax Number
+      tax_number: 納税者番号
       phone: 電話
     organization_owner:
       email: メール
@@ -921,9 +921,9 @@ ja:
       total_amount_tax: 税額
       total_amount_discount: 合計割引額
       created_at: 日付
-      total_with_tax: Total with tax
-      total_without_tax: Total without tax
-      total_tax: Total tax
+      total_with_tax: 税込合計
+      total_without_tax: 税抜合計
+      total_tax: 合計税額
       total_discount: 合計割引
     registration:
       learning_item: トレーニング
@@ -1304,7 +1304,7 @@ ja:
         allow_buy_budget: 予算モードを有効にする
         enable_collaborator_upload: コラボレーターのアップロードを有効にする
         organization_owner: 組織管理者
-        tax_number: Tax Number
+        tax_number: 納税者番号
         phone: 電話
       organization_owner:
         email: メール
@@ -2053,7 +2053,7 @@ ja:
         allow_buy_budget: 予算モードを有効にする
         enable_collaborator_upload: コラボレーターのアップロードを有効にする
         organization_owner: 組織管理者
-        tax_number: Tax Number
+        tax_number: 納税者番号
         phone: 電話
       organization_owner:
         email: メール
@@ -3636,22 +3636,22 @@ ja:
       accept_invitation_v2: 招待を受諾する
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>このデモアカウントにご参加いただきありがとうございます。開始するには、次の重要なステップに従ってください。</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>ステップ <b>1</b>：アカウントの確認とパスワードの設定</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>アカウントの確認</strong></p>
+                  <p>まず、<a href='%{accept_invitation_url}'>アカウントの確認</a>を行ってください。これは、当社のサービスにアクセスするための不可欠な最初のステップです。</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>個人用パスワードの作成</strong></p>
+                  <p>確認後、アクセスを保護するための安全なパスワードを作成してください。</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>ステップ <b>2</b>：紹介ビデオを見る</h3>
+          <p>Yunooの最初のステップをご案内するビデオをご用意しました。オンラインストアを効率的に設定する方法について説明します。</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3660,32 +3660,32 @@ ja:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>すでにデモStripeアカウントに接続されています</h3>
+          <p>支払いをテストするには、Stripeテストカード42424242424242442を使用するだけです</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>トレーニングカタログサイトはすでにオンラインになっており、次のアドレスからアクセスできます：<a href='%{site_url}'>%{site_url}</a></p>
+          <p>Yunooでオンライントレーニングカタログの展開をサポートできることを楽しみにしています。</p>
       account_owner:
         confirm_stripe: "オンラインでトレーニングの販売を開始するには、このリンクをクリックしてstripeアカウントを作成する必要があります。"
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>この度はおめでとうございます。開始するには、次の重要なステップに従ってください。</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>ステップ <b>1</b>：アカウントの確認とパスワードの設定</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>アカウントの確認</strong></p>
+                  <p>まず、<a href='%{accept_invitation_url}'>アカウントの確認</a>を行ってください。これは、当社のサービスにアクセスするための不可欠な最初のステップです。</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>個人用パスワードの作成</strong></p>
+                  <p>確認後、アクセスを保護するための安全なパスワードを作成してください。</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>ステップ <b>2</b>：紹介ビデオを見る</h3>
+          <p>Yunooの最初のステップをご案内するビデオをご用意しました。オンラインストアを効率的に設定する方法について説明します。</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3696,18 +3696,18 @@ ja:
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>ステップ <b>3</b>：オンライン販売用のStripeアカウントの設定</h3>
+          <p>コースをオンラインで販売する場合は、Stripeアカウントの設定を完了する必要があります。これにより、支払いを安全に管理できます。</p>
+          <a href='%{stripe_url}'>Stripeアカウントを設定する</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>ステップ <b>4</b>：個別デモの予約</h3>
+          <p>すべてのオプションと機能をご覧ください。カレンダーから個別デモの予約をお取りください。</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>デモの予約</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>トレーニングカタログサイトはすでにオンラインになっており、次のアドレスからアクセスできます：<a href='%{site_url}'>%{site_url}</a></p>
+          <p>Yunooでオンライントレーニングカタログの展開をサポートできることを楽しみにしています。</p>
       administrator:
         content_html: "<p>%{account_name}の管理者として招待されました。</p><p>管理者として、次のことができます。</p><ul><li>ウェブサイトのコンテンツを編集する</li><li>LMSからコースをインポートする</li><li>商品と価格を処理する</li><li>その他にもたくさん！</li></ul><p>アカウントの使用を開始するには、この招待%{accept_invitation_link}を承諾してください。</p>"
       user:
@@ -4018,7 +4018,7 @@ ja:
             other: "空席 %{count}"
           submit: 登録
         universal_credits:
-          title: Universal seats
+          title: ユニバーサルシート
     modal:
       cancel: キャンセル
       submit: 送信
@@ -4135,7 +4135,7 @@ ja:
         access_training_button: トレーニングはトレーニングスペースで受講できます。下のボタンをクリックすると、すぐにアクセスできます。アクセス認証情報が記載されたメールも送信されます。
         no_access_training_button: トレーニングはトレーニングスペースで受講できます。アクセス認証情報が記載されたメールが届きます。
       support: サポート
-      support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
+      support_details: トレーニングに関して問題が発生した場合は、<a href=%{contact_page_path}>お問い合わせページ<a/>からお問い合わせください。
       contect_page: お問い合わせ
       training_available: トレーニングは利用可能です！
     cart:
@@ -4143,64 +4143,64 @@ ja:
         tax_info: 該当する場合、税金はチェックアウト時に計算されます。
         order_summary: 注文の概要
         total: 合計
-        title: Your Cart
-        checkout: Checkout
+        title: カート
+        checkout: チェックアウト
         by_author: By
         remove: 削除する
-        empty_cart: Your cart is empty.
+        empty_cart: カートは空です。
         continue_shopping: 買い物を続けてコースを探す
-        continue_sales: Keep shopping
+        continue_sales: 買い物を続ける
         alert:
-          added_successfully: '%{item_name} successfully added to cart'
-          removed_successfully: '%{item_name} successfully removed from cart'
+          added_successfully: '%{item_name} がカートに追加されました'
+          removed_successfully: '%{item_name} がカートから削除されました'
     header:
       search_input:
-        placeholder: Search for courses
+        placeholder: トレーニングを検索する
     devise:
       omniauth:
-        google_auth: Continue with Google
-        facebook_auth: Continue with Facebook
+        google_auth: Googleアカウントで続行
+        facebook_auth: Facebookアカウントで続行
       passwords:
         new:
-          title: Forgot your password
-          change_password: Change your password
+          title: パスワードをお忘れですか？
+          change_password: パスワードを変更する
         edit:
           new_password: 新規のパスワード
           confirm_password: "新しいパスワードの確認入力"
           change_password: "パスワードを変更する"
       confirmations:
         new:
-          title: Send confirmation instructions
-          cta: Send instructions
+          title: 確認メールを再送
+          cta: メールを再送
       invitations:
         edit:
           first_name: 名
           last_name: 姓
           password: パスワード
-          password_confirmation: Password confirmation
+          password_confirmation: パスワードの確認
       registrations:
         new:
           account_type:
-            label: What type of account do you want to create?
-            individual_learner: Individual account (for you train yourself)
-            team: Collective account (to train your team)
+            label: どのようなアカウントを作成しますか？
+            individual_learner: 個人アカウント（自己学習用）
+            team: 団体アカウント (チームトレーニング用)
           title_checkout_started_html:
-            registration_request: To complete your registration request, please <strong>Create an account</strong>
-            tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-            subscription: To complete your subscription, please <strong>Create an account</strong>
-            default: To complete your purchase, please <strong>Create an account</strong>
-            free: To complete your registration, please <strong>Create an account</strong>
-            payment: To complete your purchase, please <strong>Create an account</strong>
-            tiered: To complete your purchase, please <strong>Create an account</strong>
-            invoice: To complete your invoice request, please <strong>Create an account</strong>
-            quote: To complete your quote request, please <strong>Create an account</strong>
+            registration_request: 登録リクエストを完了するには、<strong>アカウントを作成</strong>してください
+            tiered_with_subscription: サブスクリプションを完了するには、<strong>アカウントを作成</strong>してください
+            subscription: サブスクリプションを完了するには、<strong>アカウントを作成</strong>してください
+            default: 購入を完了するには、<strong>アカウントを作成</strong>してください
+            free: 登録を完了するには、<strong>アカウントを作成</strong>してください
+            payment: 購入を完了するには、<strong>アカウントを作成</strong>してください
+            tiered: 登録を完了するには、<strong>アカウントを作成</strong>してください
+            invoice: 請求書の依頼を完了するには、<strong>アカウントを作成</strong>してください
+            quote: 見積もりの依頼を完了するには、<strong>アカウントを作成</strong>してください
           title: アカウントを作成する
           first_name: 名
           last_name: 姓
           email: メール
           password: パスワード
-          password_confirmation: Password confirmation
-          create_account: Create my account
+          password_confirmation: パスワードの確認
+          create_account: アカウントを作成する
       sessions:
         new:
           title: サインイン
@@ -4210,58 +4210,58 @@ ja:
           password: パスワード
       shared:
         links:
-          already_client: Already a client ?
-          not_client_yet: Not client yet ?
-          create_account: Create account
+          already_client: すでにクライアントですか？
+          not_client_yet: まだクライアントではありませんか？
+          create_account: アカウントを作成する
           forgot_password: パスワードをお忘れですか？
-          not_received_confirmation_email: Didnt receive confirmation email ?
+          not_received_confirmation_email: 確認メールが届きませんでしたか？
           login: ログイン
     sessions:
       info: 受講者はすべてのセッションにアクセスできます
-      unlimited_seats: unlimited seats
+      unlimited_seats: 無制限の座席数
       no_seats_available: クラスに空席はありません
       available_seats:
         other: "%{count}席利用可能"
-      starting_from: Starting from
+      starting_from: 開始日
       from: から
       to: まで
-    terms_and_conditions: Terms and conditions
+    terms_and_conditions: 利用条件
     training_request_modal:
-      title: Submit your training request
-      subtitle: We will come back to you as soon as possible.
+      title: トレーニングリクエストの送信
+      subtitle: できるだけ早くご連絡いたします。
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: このフォームを送信することにより、お客様は、お客様のデータが%{account_name}によって、お客様への連絡およびトレーニングオファーの提供のために使用される可能性があることに同意するものとします。<br/> <a class='font-bold' href=%{privacy_policy_url}>お客様のデータの管理とお客様の権利の詳細はこちら</a>
         first_name: 名
         last_name: 名前
         company_name: 会社
-        learner_count: Number of learners to train
+        learner_count: トレーニングを受ける学習者数
         phone_number: 電話
         email: メール
         message: メッセージ
-        submit: Confirm
+        submit: 確認
     callback_modal:
-      title: Contact form
-      subtitle: We will come back to you as soon as possible.
+      title: お問い合わせフォーム
+      subtitle: できるだけ早くご連絡いたします。
       form:
-        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: このフォームを送信することにより、お客様は、お客様のデータが%{account_name}によって、お客様への連絡およびトレーニングオファーの提供のために使用される可能性があることに同意するものとします。<br/> <a class='font-bold' href=%{privacy_policy_url}>お客様のデータの管理とお客様の権利の詳細はこちら</a>
         first_name: 名
         last_name: 名前
         phone_number: 電話
         email: メール
         message: メッセージ
-        submit: Confirm
+        submit: 確認
     products:
       search_bar:
-        placeholder: Search a training
+        placeholder: トレーニングを検索
       search:
         without_query:
-          result: "%{results_count} result"
+          result: "%{results_count} 件の検索結果"
           results: "%{results_count} 件の検索結果"
-        result: '%{results_count} result for "%{query}"'
-        results: '%{results_count} results for "%{query}"'
+        result: '"%{query}" の検索結果：%{results_count} 件'
+        results: '"%{query}" の検索結果：%{results_count} 件'
       price:
-        with_tax: tax included
-        without_tax: excluding tax
+        with_tax: 税込
+        without_tax: 税抜
       filters:
         title: 絞り込み
         fundings:
@@ -4269,82 +4269,82 @@ ja:
         checkout_types:
           payment: トレーニング
           subscription: サブスクリプション
-          free: Free Courses
+          free: 無料トレーニング
       show:
         registration_request: 登録
-        invoice_request: Request an invoice
-        request_quote: Request a quote
+        invoice_request: 請求書を依頼する
+        request_quote: 見積もりを依頼する
         register: 登録
         duration:
-          content: of content
+          content: のコンテンツ
         cpf_info:
-          cta_text: Check your CPF rights
-          title: This training can be financed by your CPF rights
+          cta_text: CPFの権利を確認する
+          title: このトレーニングは、CPFの権利によって資金提供を受けることができます
         cpf_modal:
-          title: I inform myself free of charge and without obligation
+          title: 無料で、義務なく、情報を提供します
           success:
-            title: Congratulations, your request has been taken into account.
-            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            title: おめでとうございます。リクエストは受理されました。
+            subtitle: この登録を完了するには、政府のウェブサイトにアクセスして、次のステップに従ってください
             finalize_subscription_step_1:
-              title: Create a training account on the government site (1 minute)
-              subtitle: Create your training account or log in
+              title: 政府のウェブサイトでトレーニングアカウントを作成する（<b>1</b>分）
+              subtitle: トレーニングアカウントを作成するか、ログインしてください
             finalize_subscription_step_2:
-              title: Go to the training sheet
-              subtitle: Click on "Create My registration file" and fill in the requested information
+              title: トレーニングシートに移動する
+              subtitle: '「登録ファイルを作成する」をクリックして、要求された情報を入力します'
             finalize_subscription_step_3:
-              title: Pay the rest
-              subtitle: If an outstanding balance remains after deduction of the amount of your training rights, you must pay it on the government site to finalize your registration.
+              title: 残りを支払う
+              subtitle: トレーニング権の金額を差し引いた後も残高が残っている場合は、登録を完了するために政府のサイトで支払う必要があります。
           cpf_form:
             contact_level:
-              prompt: Select your level
+              prompt: レベルを選択
             contact_kind:
               prompt: 選ぶ
-        frequently_asked_questions: Frequently asked Questions
+        frequently_asked_questions: よくある質問
         testimonials: レビュー
-        download_course_program_pdf: Download the training program
+        download_course_program_pdf: トレーニング プログラムをダウンロードする
         select_quantity:
-          label: Select the number of employees you want to train
-        buy_for_collaborators: Train your employees
-        train_collaborators: Train your employees
+          label: トレーニングを受けさせたい従業員の数を選択してください
+        buy_for_collaborators: 従業員のトレーニング
+        train_collaborators: 従業員のトレーニング
         program_duration:
           hours: '%{hours} 時間.'
-          minutes: '%{minutes} min'
-        indicative_price: Price can vary depending on the session
+          minutes: '%{minutes}分'
+        indicative_price: 料金はセッションによって異なる場合があります
         select_session:
-          no_available_sessions: No sessions available at the moment
-          subtitle: Please choose a session
-          label: Please choose a session
+          no_available_sessions: 現在利用可能なセッションはありません
+          subtitle: セッションを選択してください
+          label: セッションを選択してください
           price: 価格
-          advantages: Specials
-          add_to_cart: Add to cart
-          buy_now_cta: Buy now
-        buy_now_cta: Buy now
+          advantages: スペシャル
+          add_to_cart: カートに追加する
+          buy_now_cta: 今すぐ購入
+        buy_now_cta: 今すぐ購入
         subscribe_cta: 申し込む
         free_subscribe_cta: 登録
         price_free: 無料
-        recommendation: Another course that you might find interesting
-        recommendations: Other courses that you might find interesting
+        recommendation: 興味のあるコース
+        recommendations: 興味のあるその他のコース
         access_course:
           cta_text: トレーニングへアクセス
-          confirm_redirection: You are about to be redirected to our elearning platform.
-          wait: Please wait... your registration is being processed. If the access button does not appear. Please check your mailbox to access your training space.
-        session_selectable_cta: PICK A SESSION
-        callback_cta: Request details
-        description: In summary
+          confirm_redirection: eラーニングプラットフォームにリダイレクトされます。
+          wait: しばらくお待ちください...登録処理中です。 アクセスボタンが表示されない場合。 トレーニングスペースにアクセスするには、メールボックスを確認してください。
+        session_selectable_cta: セッションを選択
+        callback_cta: リクエストの詳細
+        description: 概要
         prerequisites: 前提条件
         goals: 目標
-        view_more_course_modules: View more
-        view_less_course_modules: View less
-        course_modules: Course modules
-        trainer: Trainer
+        view_more_course_modules: もっと詳しく見る
+        view_less_course_modules: 閉じる
+        course_modules: コースモジュール
+        trainer: トレーナー
       index:
         featured_funding:
-          cpf: Courses funded by CPF
+          cpf: CPFが資金提供するコース
         featured_checkout_mode:
-          payment: Courses on demand
-          subscription: Subscriptions deals
-          free: Free courses
-        filter_by_funding: Filter by funding type
+          payment: オンデマンドコース
+          subscription: サブスクリプションのお得な情報
+          free: 無料コース
+        filter_by_funding: 資金調達タイプで絞り込む
         filter_by_acquisition_mode: プラン別で絞り込む
         filter_by_language: ユーザーの言語
         filter_by_skill: スキル別で絞り込む
@@ -4500,7 +4500,7 @@ ja:
         organization_owner_already_exists: このメールアドレスのアカウントはすでに存在します
     mobility_translations:
       title_form: 以下の翻訳
-      title_form_in: in
+      title_form_in: '～に'
       new: この翻訳を作成する
       edit: この翻訳を編集する
     programs:

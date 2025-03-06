@@ -6,19 +6,21 @@
 <% credit_count = nil if local_assigns[:collaborator].nil? %>
 
 <div>
-<!-- accessible products -->
-<% products.each do |product| %>
-  <% next if product.learning_item.nil? %>
-  <%= render(
-      "/organizations/rows/#{product.learning_item_type.underscore}",
-      product: product,
-      learning_item: product.learning_item,
-      credit_count: product.valid_credits_count,
-      show_enroll_button: show_enroll_button,
-      show_buy_button: show_buy_button,
-      organization: organization,
-      form: form,
-      collaborator: collaborator
-    ) %>
-  <% end %>
+  <tbody>
+  <!-- accessible products -->
+  <% products.each do |product| %>
+    <% next if product.learning_item.nil? %>
+    <%= render(
+        "/organizations/rows/#{product.learning_item_type.underscore}",
+        product: product,
+        learning_item: product.learning_item,
+        credit_count: product.valid_credits_count,
+        show_enroll_button: show_enroll_button,
+        show_buy_button: show_buy_button,
+        organization: organization,
+        form: form,
+        collaborator: collaborator
+      ) %>
+    <% end %>
+  </tbody>
 </div>

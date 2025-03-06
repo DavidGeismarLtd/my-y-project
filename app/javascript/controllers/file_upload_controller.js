@@ -4,8 +4,6 @@ export default class extends Controller {
   static targets = ["input", "filename"]
 
   connect() {
-    console.log("connect")
-    
     // Define the preventDefaults function properly
     const preventDefaults = (e) => {
       e.preventDefault()

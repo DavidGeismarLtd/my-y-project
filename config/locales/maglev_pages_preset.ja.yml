@@ -24,10 +24,10 @@ ja:
         title: "アカウントを選択"
         sections:
           select_account:
-            individual_account_title: "Create an individual account"
+            individual_account_title: "個人アカウントを作成する"
             individual_account_body: "個人アカウントでは、カタログを閲覧したり、トレーニングコースを購入して、自分でトレーニングしたりできます。"
-            team_account_title: "Create a business account"
-            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+            team_account_title: "法人アカウントを作成する"
+            team_account_body: "<strong>法人アカウントを作成する理由</strong>法人アカウントをご利用いただくと、チームリーダーは複数の研修コースを購入し、関係する従業員に割り当てることができます。<br><strong>チームを登録するには？</strong>購入されたすべての研修コースは、お客様のアカウントに一覧表示されます。チームメンバーの情報（姓、名、メールアドレス）を入力すると、メールアドレスにメールが届き、割り当てられた研修コースを受講できるようになります。"
             existing_account_title: "すでにアカウントをお持ちですか？ サインイン"
             existing_account_body: ""
           account_01:

@@ -6,7 +6,7 @@ fr:
       authors:
         title: "Auteurs"
       index:
-        title: "accueil"
+        title: "Accueil"
         sections:
           all_products:
             title: "Cloud Academy"

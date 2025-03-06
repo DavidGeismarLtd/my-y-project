@@ -2580,8 +2580,8 @@ bg:
           payment: Еднократно плащане
           subscription: Абонамент
           training_request: Искане за обучение
-          tiered: Tiered
-          tiered_with_subscription: Tiered with subscription
+          tiered: На нива
+          tiered_with_subscription: На нива с абонамент
         publication_statuses:
           published: Публикувано
           draft: Проект
@@ -2872,22 +2872,22 @@ bg:
         to_contact_email: Имейл за контакт
         to_contact_phone: Телефон за контакт
         to_company_name: Име на фирмата
-        to_tax_number: Tax Number
+        to_tax_number: Данъчен номер
         to_line_1: Адрес ред 1
         to_line_2: Адрес ред 2
         to_city: Град
         to_country: Държава
         to_postal_code: Пощенски код
       quote:
-        purchase_order_number: Purchase order number
-        billable_kind: Billable kind
+        purchase_order_number: Номер на поръчката
+        billable_kind: Тип на клиента
         billable_kinds:
-          individual: Individual
+          individual: Физическо лице
           company: Компания
-        to_tax_number: Tax number
-        user: Customer
+        to_tax_number: Данъчен номер
+        user: Kлиент
         pdf_record: PDF
-        number: Number
+        number: Номер
         to_city: Град
         to_country: Държава
         to_line_1: Ред 1
@@ -2901,8 +2901,8 @@ bg:
         to_contact_first_name: Име за контакт
         to_contact_last_name: Фамилия за контакт
         to_contact_email: Имейл за контакт
-        to_contact_phone: Contact Phone
-        line_items: Line items
+        to_contact_phone: Телефон за контакт
+        line_items: Елементи по статия
         pdf: PDF
         city: Град
         country: Държава
@@ -2918,16 +2918,16 @@ bg:
         stripe_quote: Stripe оферта
         invoice: Фактура
         statuses:
-          open: Open
+          open: Отворен
           accepted: Прието
           canceled: Отменено
       line_item:
         product_id: Продукт
         quantity: Количество
       registration_request:
-        billable_kind: Billable kind
+        billable_kind: Тип на клиента
         billable_kinds:
-          individual: Individual
+          individual: Физическо лице
           company: Компания
         to_tax_number: Данъчен номер
         user: потребител
@@ -3068,12 +3068,12 @@ bg:
         iban: IBAN
         bic: BIC
         search: Търсене
-        root_redirect_url: URL racine de redirection
+        root_redirect_url: URL адрес за пренасочване
         options: Опции
         billing_details: Данни за фактуриране
         support: Поддръжка
         social_logins: Социални медии
-        stripe_integration: Stripe integration
+        stripe_integration: Интеграция със Stripe
         payment_integration: Интеграция за плащане
         website_tracking: Проследяване на уебсайтове
         bank_account_details: Данни за банкова сметка
@@ -3312,70 +3312,70 @@ bg:
         courses_programs: Обучения
         image_cover: Корица на изображението
         upcoming_date: Предстояща дата
-        argument_ids: Arguments
+        argument_ids: Аргументи
         publication_status: Състояние
         author: Автор
         category: Категория
         goals: Цели
-        yunoo_title: Yunoo Title
-        headline: Headline
+        yunoo_title: Заглавие в Yunoo
+        headline: Заглавие
         description: Описание
         created_at: Създадено в
-        updated_at: Updated at
+        updated_at: Актуализирано на
         author_id: Автор
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: Customers will be added to the following session
+        no_available_open_session: Няма сесия, която да съответства на избрания от вас режим
+        open_for_registrations_session_presenter: Клиентите ще бъдат добавени към следващата сесия
         session_subscription_modes:
-          unique: Unique
-          selectable: Selectable
+          unique: Уникална
+          selectable: Избираема
       shop:
-        currency: Currency
+        currency: Валута
         locale: Език
-        current_month_revenue: Current month revenue
-        total_revenue: Total revenue
-        total_application_fee_amount: Application Fee
+        current_month_revenue: Приходи за текущия месец
+        total_revenue: Общи приходи
+        total_application_fee_amount: Такса за приложение
       administrator:
         email: Имейл
         password: Парола
-        email_recipient: Email notifications receiver
-        password_confirmation: Password confirmation
+        email_recipient: Получател на известия по имейл
+        password_confirmation: Потвърждение на паролата
         accepted_legal_notice_at: Правна информация
         first_name: Собствено име
         last_name: Фамилия
       user:
         types:
-          collaborator: Collaborator
+          collaborator: Сътрудник
           administrator: Администратор
           manager: Мениджър
-          account_owner: Account owner
-        created_at: Créé le
-        payment_transactions: Achats
-        registrations: Inscriptions
+          account_owner: Собственик на профила
+        created_at: Създаден на
+        payment_transactions: Покупки
+        registrations: Регистрации
         email: имейл
         password: парола
-        password_confirmation: Password confirmation
+        password_confirmation: Потвърждение на паролата
         accepted_legal_notice_at: Правна информация
         first_name: Собствено име
         last_name: Фамилия
-        custom_field_values: Custom field values
+        custom_field_values: Стойности на персонализирани полета
       payment_transaction:
         invoice: Фактура
-        stripe_charge_ids: Stripe charge Ids
-        discount_coupons: Discount coupons
-        lms_learning_item_names: Trainings (LMS title)
-        user: Client
+        stripe_charge_ids: Идентификатори на такси на Stripe
+        discount_coupons: Купони за отстъпка
+        lms_learning_item_names: Обучения (заглавие в LMS)
+        user: Клиент
         registrations: Регистрации
-        total_amount_with_tax: Total Price
+        total_amount_with_tax: Обща цена с ДДС
         unit_price: Единична цена
         price: Цена
-        total_amount_without_tax: Total without taxes
-        total_amount_tax: Tax amount
-        total_amount_discount: Total Discount
+        total_amount_without_tax: Общо без ДДС
+        total_amount_tax: Размер на данъка
+        total_amount_discount: Обща отстъпка
         created_at: Дата
-        total_with_tax: Total with tax
-        total_without_tax: Total without tax
-        total_tax: Total tax
-        total_discount: Total discount
+        total_with_tax: Общо с ДДС
+        total_without_tax: Общо без ДДС
+        total_tax: Общ данък
+        total_discount: Обща отстъпка
       registration:
         learning_item: Обучение
         user_id: Обучаващ се
@@ -3385,18 +3385,18 @@ bg:
       faq_item:
         answer: Отговор
         question: Въпрос
-        position: Position
+        position: Позиция
       course:
-        duration_in_minutes: Duration in minutes
-        preview_video_url: Preview video
+        duration_in_minutes: Продължителност в минути
+        preview_video_url: Видео за преглед
         description: Описание
         yunoo_title: Заглавие
       courses_program:
         visible: Показване
         program_id: Програма
         course_id: Обучение
-        yunoo_title: Yunoo title
-        preview_video_url: Video Preview (URL embedded youtube)
+        yunoo_title: Заглавие в Yunoo
+        preview_video_url: Видео преглед (вграден URL адрес от YouTube)
       testimonial:
         ranking_percentage: Степен на удовлетвореност (%)
         identifier: Идентификатор
@@ -3692,22 +3692,22 @@ bg:
       accept_invitation_v2: приемане на поканата
       account_owner_demo:
         congrats_html: |
-          <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
+          <p>Радваме се да ви приветстваме в този демо профил. За да започнете, следвайте тези ключови стъпки:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Стъпка 1: Потвърждение на профила и задаване на парола</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Потвърдете вашия профил</strong></p>
+                  <p>Първо, <a href='%{accept_invitation_url}'>потвърдете вашия профил</a>. Това е съществена първа стъпка за достъп до нашите услуги.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Създайте вашата лична парола</strong></p>
+                  <p>След потвърждение създайте сигурна парола, за да защитите достъпа си.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Стъпка 2: Гледайте въвеждащото видео</h3>
+          <p>Подготвили сме видео, което да ви преведе през първите ви стъпки с Yunoo. То ще ви обясни как ефективно да настроите вашия онлайн магазин.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3716,32 +3716,32 @@ bg:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>You are already connected to a demo stripe account</h3>
-          <p>To test payment you just have to use the Stripe test card 42424242424242442</p>
+           <h3>Вече сте свързани с демо профил в Stripe</h3>
+          <p>За да тествате плащането, просто трябва да използвате тестовата карта на Stripe 42424242424242442</p>
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Вашият сайт за каталог на обучения вече е онлайн и е достъпен на следния адрес: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Очакваме с нетърпение да ви помогнем да внедрите своя онлайн каталог за обучения с Yunoo.</p>
       account_owner:
         confirm_stripe: "За да започнете да продавате обучения онлайн, трябва да създадете вашия Stripe профил, като кликнете на този линк "
         congrats_html: |
-          <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
+          <p>Радваме се да ви приветстваме при нас. За да започнете, следвайте тези ключови стъпки:</p>
 
-          <h3>Step 1: Account Confirmation and Password Setup</h3>
+          <h3>Стъпка 1: Потвърждение на акаунта и задаване на парола</h3>
           <ol>
               <li>
-                  <p><strong>Confirm Your Account</strong></p>
-                  <p>First, <a href='%{accept_invitation_url}'>confirm your account</a>. This is an essential first step to access our services.</p>
+                  <p><strong>Потвърдете вашия акаунт</strong></p>
+                  <p>Първо, <a href='%{accept_invitation_url}'>потвърдете вашия акаунт</a>. Това е съществена първа стъпка за достъп до нашите услуги.</p>
               </li>
               <li>
-                  <p><strong>Create Your Personal Password</strong></p>
-                  <p>After confirming, create a secure password to protect your access.</p>
+                  <p><strong>Създайте вашата лична парола</strong></p>
+                  <p>След потвърждаване, създайте сигурна парола, за да защитите достъпа си.</p>
               </li>
           </ol>
 
-          <h3>Step 2: Watch the Introduction Video</h3>
-          <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
+          <h3>Стъпка 2: Гледайте въвеждащото видео</h3>
+          <p>Подготвили сме видео, което ще ви преведе през първите ви стъпки с Yunoo. То ще ви обясни как ефективно да настроите вашия онлайн магазин.</p>
           <div>
             <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
                 <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
@@ -3752,18 +3752,18 @@ bg:
           </div>
           <!-- Rest of the content for Step 2 -->
 
-          <h3>Step 3: Set Up Your Stripe Account for Online Sales</h3>
-          <p>If you wish to sell your courses online, it is necessary to finalize the setup of your Stripe account. This will allow you to manage payments securely.</p>
-          <a href='%{stripe_url}'>Set Up Your Stripe Account</a>
+          <h3>Стъпка 3: Настройте вашия Stripe акаунт за онлайн продажби</h3>
+          <p>Ако желаете да продавате вашите курсове онлайн, е необходимо да финализирате настройката на вашия Stripe акаунт. Това ще ви позволи да управлявате плащанията сигурно.</p>
+          <a href='%{stripe_url}'>Настройте вашия Stripe акаунт</a>
           <!-- Rest of the content for Step 3 -->
 
-          <h3>Step 4: Schedule a Personalized Demonstration</h3>
-          <p>To discover all our options and features, schedule an appointment for a personalized demo through my calendar.</p>
-          <a href='https://calendly.com/davidgeismaryunoo'>Schedule a Demo</a>
+          <h3>Стъпка 4: Запишете час за персонализирана демонстрация</h3>
+          <p>За да откриете всички наши опции и функции, запишете час за персонализирана демонстрация чрез моя календар.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>Запишете час за демонстрация</a>
           <!-- Rest of the content for Step 4 -->
 
-          <p>Your training catalog site is already online and accessible at the following address: <a href='%{site_url}'>%{site_url}</a></p>
-          <p>We look forward to supporting you in deploying your online training catalog with Yunoo.</p>
+          <p>Вашият сайт за каталог за обучения вече е онлайн и е достъпен на следния адрес: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>Очакваме с нетърпение да ви помогнем да внедрите своя онлайн каталог за обучения с Yunoo.</p>
       administrator:
         content_html: "<p>Бяхте поканен да се присъедините към %{account_name} като администратор.</p><p>Като администратор, можете:</p><ul><li>Да редактирате съдържанието на уебсайта</li><li>Да импортирате курсове от вашата LMS</li><li>Да управлявате продукти и цени</li><li>И много други!</li></ul><p>За да започнете да използвате профила си, моля, приемете тази покана %{accept_invitation_link}.</p>"
       user:
@@ -4075,7 +4075,7 @@ bg:
             other: "%{count} места в клас са налични"
           submit: Регистриране
         universal_credits:
-          title: Universal seats
+          title: Универсални места
     modal:
       cancel: Отмяна
       submit: Изпращане

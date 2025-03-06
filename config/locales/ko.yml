@@ -807,7 +807,7 @@ ko:
       argument_ids: 인수
     skill:
       slug: 식별자
-      identifier: Identifier
+      identifier: 식별자
       order: 주문
       yunoo_name: Yunoo 이름
     frequently_asked_question:
@@ -1048,7 +1048,7 @@ ko:
       goals: 학습 목표
       languages: 사용 가능한 언어
       testimonials: 추천 글
-      marketplace: Marketplace
+      marketplace: 마켓플레이스
       users_and_role: 사용자 및 사용자 역할
       sales_and_billing: 판매 및 청구
       settings: 설정
@@ -1550,7 +1550,7 @@ ko:
         argument_ids: 인수
       skill:
         slug: 식별자
-        identifier: Identifier
+        identifier: 식별자
         order: 주문
         yunoo_name: Yunoo 이름
       frequently_asked_question:
@@ -1791,7 +1791,7 @@ ko:
         goals: 학습 목표
         languages: 사용 가능한 언어
         testimonials: 추천글
-        marketplace: Marketplace
+        marketplace: 마켓플레이스
         users_and_role: 사용자 및 사용자 역할
         sales_and_billing: 판매 및 청구
         settings: 설정
@@ -2299,7 +2299,7 @@ ko:
         argument_ids: 인수
       skill:
         slug: 식별자
-        identifier: Identifier
+        identifier: 식별자
         order: 주문
         yunoo_name: Yunoo 이름
       frequently_asked_question:
@@ -2540,7 +2540,7 @@ ko:
         goals: 학습 목표
         languages: 사용 가능한 언어
         testimonials: 사용 후기
-        marketplace: Marketplace
+        marketplace: 마켓플레이스
         users_and_role: 사용자 및 사용자 역할
         sales_and_billing: 판매 및 결제
         settings: 설정
