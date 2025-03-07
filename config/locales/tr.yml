@@ -4522,6 +4522,10 @@ tr:
       submit: Gönder
       optional: İsteğe bağlı
       max_chars: En fazla %{max} karakter
+    pagination:
+      previous: Önceki
+      next: Sonraki
+      truncate: ...
   admin:
     organizations:
       buttons:

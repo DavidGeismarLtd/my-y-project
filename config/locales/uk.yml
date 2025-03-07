@@ -4642,6 +4642,10 @@ uk:
       submit: Надіслати
       optional: Необов'язкове поле
       max_chars: Максимум %{max} символів
+    pagination:
+      previous: Попередній
+      next: Далі
+      truncate: ...
   admin:
     organizations:
       buttons:

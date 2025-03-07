@@ -4462,6 +4462,10 @@ th:
       submit: ส่ง
       optional: เผื่อเลือก
       max_chars: จำนวนอักขระสูงสุด %{max} ตัว
+    pagination:
+      previous: ก่อนหน้า
+      next: ถัดไป
+      truncate: ...
   admin:
     organizations:
       buttons:

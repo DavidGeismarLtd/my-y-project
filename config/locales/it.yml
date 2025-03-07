@@ -4522,6 +4522,10 @@ it:
       submit: Invia
       optional: Opzionale
       max_chars: Max. %{max} caratteri
+    pagination:
+      previous: Precedente
+      next: Avanti
+      truncate: ...
   admin:
     organizations:
       buttons:

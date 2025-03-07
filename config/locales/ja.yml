@@ -4462,6 +4462,10 @@ ja:
       submit: 送信
       optional: 任意
       max_chars: 最大 %{max} 文字
+    pagination:
+      previous: 前
+      next: 次へ
+      truncate: ...
   admin:
     organizations:
       buttons:

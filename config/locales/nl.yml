@@ -4522,6 +4522,10 @@ nl:
       submit: Verzenden
       optional: Optioneel
       max_chars: Max. %{max} tekens
+    pagination:
+      previous: Vorige
+      next: Volgende
+      truncate: ...
   admin:
     organizations:
       buttons:

@@ -4582,6 +4582,10 @@ ro:
       submit: Trimite
       optional: Opțional
       max_chars: Max. %{max} caractere
+    pagination:
+      previous: Anterior
+      next: Următorul
+      truncate: ...
   admin:
     organizations:
       buttons:

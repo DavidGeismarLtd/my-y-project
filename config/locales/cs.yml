@@ -4642,6 +4642,10 @@ cs:
       submit: Odeslat
       optional: Volitelné
       max_chars: Znaků maximálně %{max}
+    pagination:
+      previous: Předchozí
+      next: Další
+      truncate: ...
   admin:
     organizations:
       buttons:

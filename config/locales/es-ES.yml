@@ -376,7 +376,7 @@ es:
       meta_description: Metadescripción
       og_description: Descripción OG
       og_title: Título OG
-      seo_title: Título SEO
+      seo_title: Título de SEO
     rise_up/custom_header:
       tab: Nombre de la pestaña
       embedded_url: URL incrustada
@@ -665,7 +665,7 @@ es:
       maintenance_mode: Modo de mantenimiento
       backoffice_language: Idioma del Backoffice
       default_locale: Idioma predeterminado
-      program_index_seo_title: Título SEO de página de catálogo (índice)
+      program_index_seo_title: Título de SEO de página de catálogo (índice)
       program_index_meta_description: Metadescripción de página de catálogo (índice)
       program_index_og_title: Título OG de página de catálogo (índice)
       program_index_og_description: Descripción OG de página de catálogo (índice)
@@ -906,7 +906,7 @@ es:
       accepted_legal_notice_at: Aviso legal
       first_name: Nombre
       last_name: Apellidos
-      custom_field_values: Valores de los campos personalizados
+      custom_field_values: Valores de campos personalizados
     payment_transaction:
       invoice: Factura
       stripe_charge_ids: Id. de cargo de Stripe
@@ -980,7 +980,7 @@ es:
       access_control_list: Permisos
     product:
       general_informations: Información general
-      seo_configuration: Configuración SEO
+      seo_configuration: Configuración de SEO
       marketing: Marketing
       learning_configuration: Configuración del aprendizaje
       funding_configuration: Financiaciones disponibles
@@ -1004,7 +1004,7 @@ es:
         price_with_tax_cents: Precio con impuestos
       fundings:
         cpf: CPF
-      seo_title: Título SEO
+      seo_title: Título de SEO
       og_title: Título de OG
       arguments: Argumentos de venta
       meta_description: Metadescripción
@@ -1119,7 +1119,7 @@ es:
         meta_description: Metadescripción
         og_description: Descripción de OG
         og_title: Título de OG
-        seo_title: Título SEO
+        seo_title: Título de SEO
       rise_up/custom_header:
         tab: Nombre de la pestaña
         embedded_url: URL incrustada
@@ -1408,7 +1408,7 @@ es:
         maintenance_mode: Modo de mantenimiento
         backoffice_language: Idioma de «backoffice»
         default_locale: Idioma predeterminado
-        program_index_seo_title: Título SEO de página de catálogo (índice)
+        program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Metadescripción de página de catálogo (índice)
         program_index_og_title: Título OG de página de catálogo (índice)
         program_index_og_description: Descripción OG de página de catálogo (índice)
@@ -1723,7 +1723,7 @@ es:
         access_control_list: Permisos
       product:
         general_informations: Información general
-        seo_configuration: Configuración SEO
+        seo_configuration: Configuración de SEO
         marketing: Marketing
         learning_configuration: Configuración de aprendizaje
         funding_configuration: Financiación disponible
@@ -1747,7 +1747,7 @@ es:
           price_with_tax_cents: Precio con impuestos
         fundings:
           cpf: CPF
-        seo_title: Título SEO
+        seo_title: Título de SEO
         og_title: Título de OG
         arguments: Argumentos de venta
         meta_description: Metadescripción
@@ -1868,7 +1868,7 @@ es:
         meta_description: Metadescripción
         og_description: Descripción de OG
         og_title: Título de OG
-        seo_title: Título SEO
+        seo_title: Título de SEO
       rise_up/custom_header:
         tab: Nombre de la pestaña
         embedded_url: URL incrustada
@@ -2157,7 +2157,7 @@ es:
         maintenance_mode: Modo de mantenimiento
         backoffice_language: Idioma del Backoffice
         default_locale: Idioma predeterminado
-        program_index_seo_title: Título SEO de página de catálogo (índice)
+        program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Metadescripción de página de catálogo (índice)
         program_index_og_title: Título OG de página de catálogo (índice)
         program_index_og_description: Descripción OG de página de catálogo (índice)
@@ -2336,21 +2336,21 @@ es:
         steps: etapas
       three_sixty_learning/step:
         yunoo_title: Título de Yunoo
-        lms_id: ID de LMS
+        lms_id: Id. de LMS
       three_sixty_learning/program:
         group_items: Grupos asociados
         best_seller_tag: Etiqueta de éxito de ventas
-        short_description: Breve descripción (máx. 120 c)
+        short_description: Descripción breve (máx. 120 caracteres)
         recommended_programs: Programas recomendados
-        og_title: Título OG
-        og_description: Descripción OG
-        meta_description: Meta descripción
+        og_title: Título de OG
+        og_description: Descripción de OG
+        meta_description: Metadescripción
         languages: Idiomas
         programs_skills: Habilidades
-        future_sessions: Próximas sesiones
+        future_sessions: Sesiones futuras
         default_lms_image: Imagen predeterminada de LMS
-        lms_name: Título LMS
-        courses_programs: Formaciones
+        lms_name: Título de LMS
+        courses_programs: Cursos
         image_cover: Portada de la imagen
         upcoming_date: Próxima fecha
         argument_ids: Argumentos
@@ -2362,7 +2362,7 @@ es:
         headline: Titular
         description: Descripción
         created_at: Creado a las
-        updated_at: Mejorado el
+        updated_at: Actualizado a las
         author_id: Autor
         no_available_open_session: No hay ninguna sesión que coincida con el modo seleccionado
         open_for_registrations_session_presenter: Los clientes se añadirán a la siguiente sesión
@@ -2372,7 +2372,7 @@ es:
       shop:
         currency: Moneda
         locale: Idioma
-        current_month_revenue: Ingresos del mes en curso
+        current_month_revenue: Ingresos del mes actual
         total_revenue: Ingresos totales
         total_application_fee_amount: Tarifa de la aplicación
       administrator:
@@ -2386,9 +2386,9 @@ es:
       user:
         types:
           collaborator: Colaborador
-          administrator: administrador
-          manager: Administrador
-          account_owner: Propietario de la cuenta
+          administrator: Administrador
+          manager: Gestor
+          account_owner: Titular de la cuenta
         created_at: Creado el
         payment_transactions: Compras
         registrations: Inscripciones
@@ -2398,12 +2398,12 @@ es:
         accepted_legal_notice_at: Aviso legal
         first_name: Nombre
         last_name: Apellidos
-        custom_field_values: Valores de los campos personalizados
+        custom_field_values: Valores de campos personalizados
       payment_transaction:
         invoice: Factura
-        stripe_charge_ids: ID de cargo de Stripe
+        stripe_charge_ids: Id. de cargo de Stripe
         discount_coupons: Cupones de descuento
-        lms_learning_item_names: Formaciones (título LMS)
+        lms_learning_item_names: Formaciones (título de LMS)
         user: Cliente
         registrations: Registros
         total_amount_with_tax: Precio total
@@ -2419,31 +2419,31 @@ es:
         total_discount: Descuento total
       registration:
         learning_item: Formación
-        user_id: alumno
-        user: alumno
+        user_id: Alumno
+        user: Alumno
         session_id: Sesión
         created_at: Fecha
       faq_item:
-        answer: Responder
+        answer: Respuesta
         question: Pregunta
         position: Posición
       course:
         duration_in_minutes: Duración en minutos
-        preview_video_url: Previsualizar vídeo
+        preview_video_url: Vídeo de previsualización
         description: Descripción
         yunoo_title: Título
       courses_program:
         visible: Mostrar
         program_id: Programa
-        course_id: Formación
-        yunoo_title: Título Yunoo
+        course_id: Curso
+        yunoo_title: Título de Yunoo
         preview_video_url: Previsualización de vídeo (URL incrustada en YouTube)
       testimonial:
         ranking_percentage: Índice de satisfacción (%)
         identifier: Identificador
         content: Contenido
         image: Imagen
-        learner_title: Puesto del estudiante
+        learner_title: Título del alumno
         name: Nombre
         learner_full_name: Nombre completo
       category:
@@ -2456,10 +2456,10 @@ es:
       learning_items_skill:
         skill: Nombre
       subscription:
-        canceled_at: Cancelado el
+        canceled_at: Cancelado a las
         current_period_end: Fin del período actual
         current_period_start: Inicio del período actual
-        cancel_at: Cancelar el
+        cancel_at: Cancelar a las
         status: Estado
         user: Comprador
         registrations: Registros
@@ -2472,7 +2472,7 @@ es:
         access_control_list: Permisos
       product:
         general_informations: Información general
-        seo_configuration: Configuración SEO
+        seo_configuration: Configuración de SEO
         marketing: Marketing
         learning_configuration: Configuración del aprendizaje
         funding_configuration: Financiación disponible
@@ -2480,37 +2480,37 @@ es:
         pricing_configuration: Configuración de precios
         publication_configuration: Configuración de publicación
         stripe_integration: Integración de Stripe
-        invoice_request: Permitir la solicitud de Factura
+        invoice_request: Permitir la solicitud de factura
         show_price_details: Mostrar los detalles del precio
         allow_online_payment: Permitir el pago en línea
-        allow_registration_request: Permitir la solicitud de registro a través del formulario
+        allow_registration_request: Permitir solicitud de registro a través de formulario
         quote_request: Permitir solicitud de presupuesto
-        redirect_to_contact_form_for_registration: Redirigir al formulario de contacto para registrarse
-        price_cents_currencies: Precio en otras monedas
+        redirect_to_contact_form_for_registration: Redireccionar al formulario de contacto para registrarse
+        price_cents_currencies: Precio en monedas alternativas
         price_tiers: Niveles de precios
         price_tiers_attributes:
           currency: Moneda
           min: Mínimo
           max: Máximo
-          price_without_tax_cents: Precio sin IVA
-          price_with_tax_cents: Precio con IVA
+          price_without_tax_cents: Precio sin impuestos
+          price_with_tax_cents: Precio con impuestos
         fundings:
           cpf: CPF
-        seo_title: Título SEO
-        og_title: Título OG
+        seo_title: Título de SEO
+        og_title: Título de OG
         arguments: Argumentos de venta
-        meta_description: Meta descripción
-        og_description: Descripción OG
+        meta_description: Metadescripción
+        og_description: Descripción de OG
         frequently_asked_questions: Preguntas frecuentes
         rise_up_groups: Grupos LMS asociados
         three_sixty_learning_groups: Grupos LMS asociados
-        three_sixty_learning_sessions: Sesiones seleccionables (si se eligió el modo personalizado en la etapa anterior)
-        three_sixty_learning_path_sessions: Sesiones de ruta seleccionables (si se eligió el modo personalizado en la etapa anterior)
+        three_sixty_learning_sessions: Sesiones seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
+        three_sixty_learning_path_sessions: Sesiones de ruta seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
         group_items: Grupos asociados
-        yunoo_title: Título Yunoo
+        yunoo_title: Título de Yunoo
         display_image: Mostrar imagen
-        argument_ids: Puntos clave de venta
-        author: Instructor de la sesión
+        argument_ids: Argumentos de venta
+        author: Facilitador
         publication_status: Publicado en
         categories: Categorías
         author_id: Autor
@@ -2521,48 +2521,48 @@ es:
         image_cover_5x2: 'Portada de imagen (5x2) (dimensiones recomendadas: 1821 x 728)'
         duration_in_minutes: Duración (minutos)
         groups: Grupos asociados
-        products_sessions: Sesiones seleccionables (si se selecciona el modo personalizado)
-        path_sessions: Sesiones de ruta disponibles (si se elige el modo personalizado)
+        products_sessions: Sesiones seleccionables (si se seleccionó el modo personalizado)
+        path_sessions: Sesiones de ruta disponibles (si se seleccionó el modo personalizado)
         sessions_selection_modes:
           not_applicable: No aplicable
-          automatic_earliest_start_date_with_future_end_date: Selección automática (fecha de inicio más temprana, pasada o futura, y fecha de finalización futura)
+          automatic_earliest_start_date_with_future_end_date: Selección automática (fecha de inicio más temprana (pasada o futura) y fecha de finalización futura)
           automatic_next_earliest_future_start_date: Selección automática (fecha de inicio futura más temprana)
           display_sessions_with_future_end_date: Mostrar sesiones con una fecha de finalización futura
           display_sessions_with_future_start_date: Mostrar sesiones con una fecha de inicio futura
-          custom: Mostrar sesión personalizada (seleccionar del selector de sesiones)
-        sessions: Sesiones disponibles para la selección (de forma predeterminada, si se deja en blanco, se seleccionan todas las sesiones futuras del programa)
+          custom: Mostrar sesión personalizada (elegir en el selector de sesiones)
+        sessions: Sesiones disponibles para su selección (de forma predeterminada, si se deja en blanco, se seleccionan todas las sesiones futuras del programa)
         sessions_selection_mode: Modo de visualización de sesiones
         funding: Tipo de financiación
         cpf_training_url: URL de formación de CPF
         stripe_product_name: Nombre de producto de Stripe
         stripe_product_description: Descripción del producto de Stripe
-        short_description: Breve descripción
+        short_description: Descripción breve
         goals: Objetivos de aprendizaje
         languages: Idiomas disponibles
         testimonials: Testimonios
-        marketplace: Mercado
-        users_and_role: Usuarios y Rol
-        sales_and_billing: Ventas y Facturación
+        marketplace: Mercado digital
+        users_and_role: Usuarios y rol
+        sales_and_billing: Ventas y facturación
         settings: Ajustes
         content: Contenido
         ranking_percentage: Índice de satisfacción (%)
-        learning_item: Objeto Lms relacionado
+        learning_item: Objeto LMS relacionado
         display_price_kind: Mostrar precio
         display_price_kinds:
-          price_with_tax: Precio con IVA
-          price_without_tax: Precio sin IVA
+          price_with_tax: Precio con impuestos
+          price_without_tax: Precio sin impuestos
         course_program_pdf: Programa de formación (PDF)
         prerequisites: Requisitos previos
-        main_video: Video principal (youtube o vimeo)
-        price_cents: Precio con IVA incluido (en céntimos)
-        default_price_without_tax_cents: Precio sin IVA, en moneda predeterminada
-        default_price_with_tax_cents: Precio con IVA, en moneda predeterminada
-        default_price_with_tax: Precio con IVA, en moneda predeterminada
-        default_price_without_tax: Precio sin IVA, en moneda predeterminada
+        main_video: Vídeo principal (youtube o vimeo)
+        price_cents: Precio con impuestos incluidos (en céntimos)
+        default_price_without_tax_cents: Precio sin impuestos - en moneda predeterminada
+        default_price_with_tax_cents: Precio con impuestos - en moneda predeterminada
+        default_price_with_tax: Precio con impuestos - en moneda predeterminada
+        default_price_without_tax: Precio sin impuestos - en moneda predeterminada
         price_currency: Moneda
         price_in_euros: Precio
         headline: Titular
-        order: Ordenar
+        order: Pedido
         price_recurring_interval: Intervalo de facturación
         price_recurring_intervals:
           day: Diario
@@ -2572,7 +2572,7 @@ es:
         acquisition_mode: Modo de pago
         payment_mode: Modo de pago
         payment_modes:
-          live: Producción
+          live: En vivo
           test: Prueba
         acquisition_modes:
           no_payment: Sin pago
@@ -2596,7 +2596,7 @@ es:
         linkedin_url: URL de Linkedin
       group_item:
         present_group_name: Nombre del grupo
-        item: Elemento (Producto/Organización...)
+        item: Partida (Producto/Organización...)
       remove_tier: Eliminar nivel
       add_tier: Add a tier
   activerecord:
@@ -2611,43 +2611,43 @@ es:
             first_name:
               blank: El nombre no puede estar vacío
             last_name:
-              blank: El apellido no puede estar vacío
+              blank: Los apellidos no pueden estar vacíos
             phone_number:
               blank: El número de teléfono no puede estar vacío
             email:
               blank: El correo electrónico no puede estar vacío
-        file_size_to_big: El archivo que intentas cargar es demasiado grande. Elige uno más pequeño (máximo 1 MB)
+        file_size_to_big: El archivo que intenta cargar es demasiado grande. Elija uno más pequeño (máximo 1 MB)
         programs_skill:
-          too_many_visible_skills: Solo puedes tener dos habilidades visibles por programa
+          too_many_visible_skills: Solo puede tener dos habilidades visibles por programa
         shop:
-          prevent_update_currency_after_first_transaction: No puedes cambiar la moneda de la tienda
-          single_shop_per_account: Solo puedes tener una tienda por cuenta
+          prevent_update_currency_after_first_transaction: No puede cambiar la moneda de la tienda
+          single_shop_per_account: Solo puede tener una tienda por cuenta
         registration:
           attributes:
             user_id:
               taken: ya registrado
         administrator:
           already_email_recipient: Ya ha definido un destinatario de correo electrónico
-          max_reached: No puedes tener más de 3 administradores
+          max_reached: No puede tener más de 3 administradores
           attributes:
             email:
               not_found: Correo electrónico no encontrado
         organization_owner:
           attributes:
             email:
-              already_confirmed: Su correo electrónico ya ha sido confirmado, puede iniciar sesión.
+              already_confirmed: Su correo electrónico ya se ha confirmado, puede iniciar sesión.
         customer:
           attributes:
             email:
-              already_confirmed: Su correo electrónico ya ha sido confirmado, puede iniciar sesión.
+              already_confirmed: Su correo electrónico ya se ha confirmado, puede iniciar sesión.
         user:
           attributes:
             email:
               not_found: Correo electrónico no encontrado
     models:
       organization_credit:
-        one: Crédito
-        other: Créditos
+        one: Plaza
+        other: Plazas
       category:
         one: Categoría
         other: Categorías
@@ -2655,53 +2655,53 @@ es:
         one: Configuración global
         other: Configuraciones globales
       custom_field_value:
-        one: Valor del campo personalizado
-        other: Valor del campo personalizado
+        one: Valor de campo personalizado
+        other: Valores de campo personalizado
       custom_field_definition:
-        one: Definición del campo personalizado
-        other: Definición del campo personalizado
+        one: Definición de campo personalizado
+        other: Definiciones de campo personalizado
       yunoo/custom_field_values:
-        one: Valor del campo personalizado
-        other: Valores de campos personalizados
+        one: Valor de campo personalizado
+        other: Valores de campo personalizado
       yunoo/custom_field_definitions:
         one: Definición del campo personalizado
-        other: Definiciones de campos personalizados
+        other: Definiciones de campo personalizado
       catalogs_product:
         one: Producto
         other: Productos
       registration_request:
-        one: Solicitud de inscripción
-        other: Solicitudes de inscripción
+        one: Solicitud de registro
+        other: Solicitudes de registro
       catalog:
         one: Catálogo
         other: Catálogos
       subscription:
         one: Suscripción
-        other: Subscripciones
+        other: Suscripciones
       three_sixty_learning/session:
         one: Sesión
         other: Sesiones
       three_sixty_learning/step:
         one: Etapa
-        other: Pasos
+        other: Etapas
       three_sixty_learning/path:
         one: Ruta
         other: Rutas
       three_sixty_learning/path_session:
         one: Sesión de ruta
-        other: Sesiones de rutas
+        other: Sesiones de ruta
       three_sixty_learning/course:
         one: Formación
-        other: Formaciones
+        other: Cursos
       skill:
         one: Habilidad
         other: Habilidades
       yunoo/path:
         one: Ruta Yunoo
-        other: Rutas Yunoo
+        other: Rutas de Yunoo
       yunoo/course:
         one: Módulo Yunoo
-        other: Módulos Yunoo
+        other: Módulos de Yunoo
       three_sixty_learning/group:
         one: Grupo
         other: Grupos
@@ -2713,40 +2713,40 @@ es:
         other: Programas
       moodle/course:
         one: Formación
-        other: Formaciones
+        other: Cursos
       moodle/tenant:
         one: Inquilino
-        other: Tenants
+        other: Inquilinos
       rise_up/session_group:
         one: Grupo de Sesiones de Rise Up
-        other: Grupos de Sesiones de Rise Up
+        other: Grupos de sesiones de Rise Up
       rise_up/group:
         one: Grupo de Rise Up
         other: Grupos de Rise Up
       rise_up/training:
         one: Formación Rise Up
-        other: Formaciones Rise Up
+        other: Formaciones de Rise Up
       rise_up/training_path:
         one: Itinerario Rise Up
-        other: Itinerarios Rise Up
+        other: Rutas de Rise Up
       rise_up/session:
         one: Sesión Rise Up
-        other: Sesiones Rise Up
+        other: Sesiones de Rise Up
       canvas_instructure/section:
         one: Sección
         other: Secciones
       canvas_instructure/course:
         one: Formación
-        other: Formaciones
+        other: Cursos
       courses_program:
         one: Formación
-        other: Formaciones
+        other: Cursos
       payment_transaction:
         one: Pago
         other: Pagos
       organization_owner:
         one: Responsable de la organización
-        other: Responsables de la organización
+        other: Propietarios de la organización
       frequently_asked_question:
         one: Pregunta frecuente
         other: Preguntas frecuentes
@@ -2770,16 +2770,16 @@ es:
         other: Clientes
       app_style:
         one: Ajustes de diseño
-        other: Ajustes de diseño
+        other: Diseño
       argument:
         one: Argumento
-        other: Argumentos
+        other: Argumentos de venta
       training_budget_transaction:
         one: Presupuesto de formación
         other: Presupuesto de formación
       testimonial:
         one: Repaso
-        other: Repasos
+        other: Reseñas
       invoice:
         one: Factura
         other: Facturas
@@ -2794,7 +2794,7 @@ es:
         other: Productos
       author:
         one: Instructor de la sesión
-        other: Moderadores
+        other: Facilitadores
       faq_item:
         one: Preguntas frecuentes
         other: Preguntas frecuentes
@@ -2824,16 +2824,16 @@ es:
       navigation:
         back_to_ressource: Volver a %{resource}
       page:
-        meta_description: Meta descripción
-        og_description: Descripción OG
-        og_title: Título OG
-        seo_title: Título SEO
+        meta_description: Metadescripción
+        og_description: Descripción de OG
+        og_title: Título de OG
+        seo_title: Título de SEO
       rise_up/custom_header:
         tab: Nombre de la pestaña
         embedded_url: URL incrustada
         kind: Tipo
         rise_up_groups: Grupos asociados
-        rise_up_id: ID de RiseUp
+        rise_up_id: Id. de RiseUp
         full_width: Ancho completo
         hide_breadcrumb: Ocultar ruta de navegación
         open_in_new_window: Abrir en una nueva ventana
@@ -2843,7 +2843,7 @@ es:
         field_type: Tipo
         field_types:
           text: Texto
-          integer: Entero
+          integer: Número entero
           date: Fecha
           boolean: Booleano
         required: Necesario
@@ -2856,15 +2856,15 @@ es:
         first_name: Nombre
         last_name: Apellidos
         organization: Organización
-        user: usuario
+        user: Usuario
         full_name: Nombre completo
         avatar: Foto de perfil
       invoice_billing_detail_form:
         billable_kind:
           individual: Particular
-          company: empresa
+          company: Empresa
         to_first_name: Nombre
-        to_last_name: Apellido
+        to_last_name: Apellidos
         to_email: Correo electrónico
         to_phone: Teléfono
         to_contact_first_name: Nombre del contacto
@@ -2880,10 +2880,10 @@ es:
         to_postal_code: Código postal
       quote:
         purchase_order_number: Número de orden de compra
-        billable_kind: Tipo de facturación
+        billable_kind: Tipo facturable
         billable_kinds:
           individual: Particular
-          company: empresa
+          company: Empresa
         to_tax_number: Número de identificación fiscal
         user: Cliente
         pdf_record: PDF
@@ -2899,10 +2899,10 @@ es:
         to_first_name: Nombre
         to_last_name: Apellidos
         to_contact_first_name: Nombre del contacto
-        to_contact_last_name: Apellido del contacto
-        to_contact_email: Correo electrónico de contacto
+        to_contact_last_name: Apellidos del contacto
+        to_contact_email: Correo electrónico del contacto
         to_contact_phone: Teléfono del contacto
-        line_items: Artículos de línea
+        line_items: Partidas
         pdf: PDF
         city: Ciudad
         country: País
@@ -3116,7 +3116,7 @@ es:
         maintenance_mode: Modo mantenimiento
         backoffice_language: Idioma del Backoffice
         default_locale: Idioma predeterminado
-        program_index_seo_title: Título SEO página del catálogo (índice)
+        program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Meta descripción página del catálogo (índice)
         program_index_og_title: Título OG página del catálogo (índice)
         program_index_og_description: Descripción OG página del catálogo (índice)
@@ -3357,7 +3357,7 @@ es:
         accepted_legal_notice_at: Aviso legal
         first_name: Nombre
         last_name: Apellidos
-        custom_field_values: Valores de los campos personalizados
+        custom_field_values: Valores de campos personalizados
       payment_transaction:
         invoice: Factura
         stripe_charge_ids: ID de cargo de Stripe
@@ -3431,7 +3431,7 @@ es:
         access_control_list: Permisos
       product:
         general_informations: Información general
-        seo_configuration: Configuración SEO
+        seo_configuration: Configuración de SEO
         marketing: Márketing
         learning_configuration: Configuración del aprendizaje
         funding_configuration: Financiación disponible
@@ -3455,7 +3455,7 @@ es:
           price_with_tax_cents: Precio con IVA
         fundings:
           cpf: CPF
-        seo_title: Título SEO
+        seo_title: Título de SEO
         og_title: Título OG
         arguments: Argumentos de venta
         meta_description: Meta descripción
@@ -4522,6 +4522,10 @@ es:
       submit: Enviar
       optional: Opcional
       max_chars: Máx. %{max} caracteres
+    pagination:
+      previous: Anterior
+      next: Siguiente
+      truncate: ...
   admin:
     organizations:
       buttons:

@@ -4522,6 +4522,10 @@
       submit: Send
       optional: Valgfritt
       max_chars: Maks %{max} tegn
+    pagination:
+      previous: Forrige
+      next: Neste
+      truncate: ...
   admin:
     organizations:
       buttons:

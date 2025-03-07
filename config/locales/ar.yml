@@ -4760,6 +4760,10 @@ ar:
       submit: إرسال
       optional: اختياري
       max_chars: الحد الأقصى %{max} حرفًا
+    pagination:
+      previous: السابق
+      next: التالي
+      truncate: ...
   admin:
     organizations:
       buttons:

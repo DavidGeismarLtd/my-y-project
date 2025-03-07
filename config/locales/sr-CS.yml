@@ -4582,6 +4582,10 @@ sr-Latn:
       submit: Pošalji
       optional: Opciono
       max_chars: Maks. %{max} znakova
+    pagination:
+      previous: Prethodno
+      next: Sledeće
+      truncate: ...
   admin:
     organizations:
       buttons:
