@@ -6,8 +6,8 @@
 <thead class="sticky bg-white top-0 z-10 box-shadow-border">
   <tr>
     <% if form %>
-      <th scope="col" class="px-4 py-4">
-        <div>
+      <th scope="col" width="18px" class="relative p-4 pr-0">
+        <div class="!inline-flex">
           <%= check_box_tag(
               nil,
               nil,
@@ -30,8 +30,6 @@
       <th scope="col"
           class="p-4 text-right text-xs text-riseup-inputs-border-darker font-bold uppercase">
           <%= I18n.t('actions', scope: i18n_scope) %></th>
-    <% else %>
-      <th scope="col"></th>
     <% end %>
   </tr>
 </thead>

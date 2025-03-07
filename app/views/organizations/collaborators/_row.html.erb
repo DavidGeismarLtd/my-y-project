@@ -6,8 +6,7 @@
 <tr class='searchable'>
   <!-- data-target-id="collaborator-modal-<%# collaborator.id %>" -->
   <% if form %>
-    <td class="relative w-8 p-4 pr-0">
-      <div class="absolute inset-y-0 left-0"></div>
+    <td width="18px" class="relative box-content p-4 pr-0">
       <div class="!inline-flex">
           <%= form.check_box(
             :collaborator_ids,
@@ -25,14 +24,14 @@
       </div>
     </td>
   <% end %>
-  <td class="<%= form ? "pl-4" : "" %> px-6 py-4 whitespace-nowrap">
+  <td class="<%= form ? "pl-4" : "" %> px-4 py-4 whitespace-nowrap">
     <% link_path = with_details_modal ? organization_registrations_for_user_path(organization, collaborator.id, locale: I18n.locale) : "#" %>
     <%= link_to link_path, remote: with_details_modal, data: form ? nil : data_remote_modal do %>
       <%= render 'learners/learner', learner: collaborator %>
     <% end %>
   </td>
   <% if with_actions %>
-    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium flex justify-end">
+    <td class="px-4 py-4 whitespace-nowrap text-right text-sm font-medium flex justify-end">
       <%= link_to(
         I18n.t('register', scope: i18n_scope),
         organization_enroll_collaborator_wizard_select_learning_items_path(organization, collaborator_id: collaborator.id, locale: I18n.locale),
