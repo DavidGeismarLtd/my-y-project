@@ -4522,6 +4522,10 @@ bg:
       submit: Изпращане
       optional: По избор
       max_chars: Макс. %{max} знаци
+    pagination:
+      previous: Предишни
+      next: Следващо
+      truncate: ...
   admin:
     organizations:
       buttons:

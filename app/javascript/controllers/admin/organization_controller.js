@@ -11,9 +11,13 @@ export default class extends Controller {
 
   toggleOwnerFields() {
     if (this.inviteCheckboxTarget.checked) {
-      this.ownerContainerTarget.classList.remove("hidden");
+      this.ownerContainerTargets.forEach((element) => {
+        element.classList.remove("hidden");
+      });
     } else {
-      this.ownerContainerTarget.classList.add("hidden");
+      this.ownerContainerTargets.forEach((element) => {
+        element.classList.add("hidden");
+      });
     }
   }
 

@@ -4460,6 +4460,10 @@ zh-CN:
       submit: 提交
       optional: 可选
       max_chars: 最大%{max}字符
+    pagination:
+      previous: Předchozí
+      next: 下一步
+      truncate: '……'
   admin:
     organizations:
       buttons:

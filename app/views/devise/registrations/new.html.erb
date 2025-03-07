@@ -2,7 +2,7 @@
   <section class="px-4 py-10 overflow-hidden relative">
     <div class="container mx-auto px-4 sm:px-2 z-30 relative">
       <div class="max-w-[94.5rem] m-auto text-center">
-          <h1 class="text-[2.5rem] leading-[2.5rem] font-bold mb-4">
+          <h1 class="text-4xl font-bold mb-4">
             <% if params[:checkout_type] && params[:checkout_mode]%>
               <%= raw I18n.t("views.devise.registrations.new.title_checkout_started_html.#{params[:checkout_mode]}") %>
             <% elsif params[:checkout_type] %>

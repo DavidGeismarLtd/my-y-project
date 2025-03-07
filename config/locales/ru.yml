@@ -4642,6 +4642,10 @@ ru:
       submit: Отправить
       optional: Необязательно
       max_chars: Макс. %{max} символов
+    pagination:
+      previous: Предыдущий
+      next: Далее
+      truncate: ...
   admin:
     organizations:
       buttons:

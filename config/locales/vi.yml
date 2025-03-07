@@ -4460,6 +4460,10 @@ vi:
       submit: Nộp
       optional: Tùy chọn
       max_chars: Số kí tự tối đa. %{max} ký tự
+    pagination:
+      previous: Trước
+      next: Tiếp theo
+      truncate: ...
   admin:
     organizations:
       buttons:

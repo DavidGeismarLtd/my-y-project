@@ -1,17 +1,17 @@
 <% if @featured_skill %>
-  <h1 class="text-4xl lg:text-[2.5rem] lg:leading-[2.5rem] font-bold my-12 text-color-gradient-bg mt-0 mb-4">
+  <h1 class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t(
           'views.products.index.featured_category',
           category: @featured_skill.yunoo_name) %>
   </h1>
 <% elsif @featured_language %>
-  <h1 class="text-4xl lg:text-[2.5rem] lg:leading-[2.5rem] font-bold my-12 text-color-gradient-bg mt-0 mb-4">
+  <h1 class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t('views.products.index.featured_language') %>
     <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>">
     </span>
   </h1>
 <% elsif @featured_category %>
-  <h1 class="text-4xl lg:text-[2.5rem] lg:leading-[2.5rem] font-bold my-12 text-color-gradient-bg mt-0 mb-4">
+  <h1 class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
     <%= @featured_category.name %>
   </h1>
   <% if @featured_category.description.present? %>
@@ -20,21 +20,21 @@
     </div>
   <% end %>
 <% elsif params[:acquisition_mode] %>
-  <h1 class="text-4xl lg:text-[2.5rem] lg:leading-[2.5rem] font-bold my-12 text-color-gradient-bg mt-0 mb-4">
+  <h1 class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t(
           "views.products.index.featured_checkout_mode.#{params[:acquisition_mode]}"
         ) %>
   </h1>
 
 <% elsif params[:funding] %>
-  <h1 class="text-4xl lg:text-[2.5rem] lg:leading-[2.5rem] font-bold my-12 text-color-gradient-bg mt-0 mb-4">
+  <h1 class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t(
           "views.products.index.featured_funding.#{params[:funding]}"
         ) %>
   </h1>
 <% else %>
   <div id="editables-texts-catalog-page">
-    <h1 id='hero-title' class="text-4xl lg:text-[2.5rem] lg:leading-[2.5rem] font-bold my-12 text-color-gradient-bg mt-0 mb-4" <%= data_editables @editables['title']  %>>
+    <h1 id='hero-title' class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4" <%= data_editables @editables['title']  %>>
       <%= sanitize @editables['title'].value %>
     </h1>
     <div class="text-md text-2xl text-color-gradient-bg" <%= data_editables @editables['subtitle']  %>>

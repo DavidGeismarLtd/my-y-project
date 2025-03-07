@@ -2327,6 +2327,10 @@ en:
       submit: Submit
       optional: Optional
       max_chars: Max. %{max} characters
+    pagination:
+      previous: Previous
+      next: Next
+      truncate: ...
   admin:
     organizations:
       buttons:

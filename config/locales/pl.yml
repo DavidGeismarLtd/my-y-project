@@ -4642,6 +4642,10 @@ pl:
       submit: Prześlij
       optional: Opcjonalne
       max_chars: Maks. %{max} znaków
+    pagination:
+      previous: Poprzedni
+      next: Następny
+      truncate: ...
   admin:
     organizations:
       buttons:

@@ -4513,6 +4513,10 @@ fr:
       submit: Envoyer
       optional: Optionnel
       max_chars: Max. %{max} caractères
+    pagination:
+      previous: Précédent
+      next: Suivant
+      truncate: ...
   admin:
     organizations:
       buttons:

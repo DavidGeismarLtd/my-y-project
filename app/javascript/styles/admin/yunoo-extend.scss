@@ -14,6 +14,8 @@
     --primary-color: #363A71;
     --primary-active-color: #202344;
     --primary-hover-color: #2B2E5A;
+    --primary-lighten-color: color-mix(in srgb, var(--primary-color), white 80%);
+    --primary-darken-color: color-mix(in srgb, var(--primary-color), black 20%);
     --danger-color: #DC3545;
     --user-initials-bg-color: #5C7454;
     --floating-menu-shadow: 0px 1px 7.4px 0px rgba(75, 75, 123, 0.1);
@@ -124,6 +126,61 @@ body,
     color: var(--text-default);
     background: var(--background-color);
     font-family: Open Sans, sans-serif;
+
+    nav {
+        &.pagination {
+            ul {
+                list-style: none;
+                display: flex;
+                justify-content: center;
+                gap: 0.5rem;
+                margin: 0;
+                padding: 0;
+                li {
+                    transition: 0.25s ease;
+                    margin: 0;
+                    min-width: 1.5rem;
+                    height: 1.5rem;
+                    border: 1px solid var(--primary-color);
+                    border-color: transparent;
+                    border-radius: .5rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--text-default);
+                    a {
+                        border-radius: .5rem;
+                    }
+                    a, i {
+                        color: var(--text-default);
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    &.current {
+                        color: white;
+                        background: var(--primary-color);
+                    }
+                    &:not(.current) {
+                        &:hover {
+                            cursor: pointer;
+                            background: var(--primary-lighten-color);
+                            border-color: var(--primary-color);
+                        }
+                    }
+                    &:has(i) {}
+                }
+                span.page {
+                    margin: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+        }
+    }
 
     .app-container {
         padding: 0;
