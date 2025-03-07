@@ -6,9 +6,15 @@ module LearningManagementSystems
       include Rails.application.routes.url_helpers
 
       REMOTE_RESOURCES = %w[
-        rise_up/partner
+        category
+        skill
         rise_up/training
         rise_up/training_path
+        rise_up/module
+        rise_up/group
+        rise_up/session
+        rise_up/session_group
+        rise_up/custom_header
       ].freeze
 
       attr_reader :account
