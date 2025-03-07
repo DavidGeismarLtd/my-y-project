@@ -31,10 +31,15 @@ module Admin
     end
 
     def approve_subject_to_payment
-      ::RegistrationRequests::ApproveSubjectToPaymentService.call(requested_resource)
-      RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
-      flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
-      redirect_to admin_registration_requests_path(requested_resource)
+      begin
+        ::RegistrationRequests::ApproveSubjectToPaymentService.call(requested_resource)
+        RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
+        flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
+      rescue MissingStripePriceId => e
+        flash[:error] = I18n.t('admin.registration_requests.missing_stripe_price_id')
+      ensure
+        redirect_to admin_registration_requests_path(requested_resource)
+      end
     end
 
     def reject
