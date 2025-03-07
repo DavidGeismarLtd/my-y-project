@@ -3464,49 +3464,49 @@ it:
         rise_up_groups: Gruppi LMS associati
         three_sixty_learning_groups: Gruppi LMS associati
         three_sixty_learning_sessions: Sessioni selezionabili (se è stata scelta la modalità personalizzata nel passaggio precedente)
-        three_sixty_learning_path_sessions: Sessioni del percorso selezionabili (se è stata scelta la modalità personalizzata nel passaggio precedente)
+        three_sixty_learning_path_sessions: Sessioni di percorso selezionabili (se è stata scelta la modalità personalizzata nel passaggio precedente)
         group_items: Gruppi associati
         yunoo_title: Titolo Yunoo
-        display_image: Visualizza immagine
+        display_image: Immagine visualizzata
         argument_ids: Punti vendita
-        author: Istruttore della sessione
+        author: Facilitatore
         publication_status: Pubblicato in
         categories: Categorie
         author_id: Autore
         skills: Competenze
-        image_cover: Copertina immagine predefinita
-        image_cover_2x1: 'Copertina immagine (2x1) (Dimensioni consigliate: 1920 x 960)'
-        image_cover_3x1: 'Copertina immagine (3x1) (Dimensioni consigliate: 3057 x 1019)'
-        image_cover_5x2: 'Copertina immagine (5x2) (Dimensioni consigliate: 1821 x 728)'
+        image_cover: Immagine di copertina predefinita
+        image_cover_2x1: 'Immagine di copertina (2x1) (dimensioni consigliate: 1920 x 960)'
+        image_cover_3x1: 'Immagine di copertina (3x1) (dimensioni consigliate: 3057 x 1019)'
+        image_cover_5x2: 'Immagine di copertina (5x2) (dimensioni consigliate: 1821 x 728)'
         duration_in_minutes: Durata (minuti)
         groups: Gruppi associati
         products_sessions: Sessioni selezionabili (se è selezionata la modalità personalizzata)
-        path_sessions: Sessioni percorso disponibili (se è stata scelta la modalità personalizzata)
+        path_sessions: Sessioni di percorso disponibili (se è stata scelta la modalità personalizzata)
         sessions_selection_modes:
-          not_applicable: Non contiene
-          automatic_earliest_start_date_with_future_end_date: Selezione automatica (data di inizio più vecchia - passata o futura - e data di fine futura)
-          automatic_next_earliest_future_start_date: Selezione automatica (prossima data di inizio futura più vecchia)
-          display_sessions_with_future_end_date: Mostra le sessioni con una data di fine futura
-          display_sessions_with_future_start_date: Mostra le sessioni con una data di inizio futura
-          custom: Mostra sessione personalizzata (scegli dal selettore sessioni)
+          not_applicable: Non applicabile
+          automatic_earliest_start_date_with_future_end_date: Selezione automatica (data di inizio precedente - passata o futura - e data di fine futura)
+          automatic_next_earliest_future_start_date: Selezione automatica (data di inizio futura precedente)
+          display_sessions_with_future_end_date: Visualizza sessioni con una data di fine futura
+          display_sessions_with_future_start_date: Visualizza sessioni con una data di inizio futura
+          custom: Visualizza sessione personalizzata (scegli da selettore di sessioni)
         sessions: Sessioni disponibili per la selezione (per impostazione predefinita - se lasciato vuoto - tutte le sessioni future dal programma selezionato)
-        sessions_selection_mode: Modalità di visualizzazione delle sessioni
-        funding: Type de financement
-        cpf_training_url: URL de la formation sur site CPF
-        stripe_product_name: Nome del prodotto Stripe
-        stripe_product_description: Descrizione del prodotto Stripe
-        short_description: Breve descrizione
+        sessions_selection_mode: Modalità di visualizzazione sessioni
+        funding: Tipo di finanziamento
+        cpf_training_url: URL formazione CPF
+        stripe_product_name: Nome prodotto Stripe
+        stripe_product_description: Descrizione prodotto Stripe
+        short_description: Descrizione breve
         goals: Obiettivi formativi
         languages: Lingue disponibili
         testimonials: Testimonianze
-        marketplace: Mercato
-        users_and_role: Utenti e Ruolo
-        sales_and_billing: Vendite e Fatturazione
+        marketplace: Marketplace
+        users_and_role: Utenti e ruolo
+        sales_and_billing: Vendite e fatturazione
         settings: Impostazioni
         content: Contenuto
-        ranking_percentage: Tasso di partecipazione (%)
-        learning_item: Oggetto Lms correlato
-        display_price_kind: Visualizza prezzo
+        ranking_percentage: Tasso di soddisfazione (%)
+        learning_item: Oggetto LMS correlato
+        display_price_kind: Prezzo visualizzato
         display_price_kinds:
           price_with_tax: Prezzo con tasse
           price_without_tax: Prezzo senza tasse
