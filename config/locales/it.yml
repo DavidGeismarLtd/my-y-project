@@ -3458,55 +3458,55 @@ it:
         seo_title: Titolo SEO
         og_title: Titolo OG
         arguments: Punti vendita
-        meta_description: Meta Description
-        og_description: OG Description
+        meta_description: Meta descrizione
+        og_description: Descrizione OG
         frequently_asked_questions: Domande frequenti
         rise_up_groups: Gruppi LMS associati
         three_sixty_learning_groups: Gruppi LMS associati
         three_sixty_learning_sessions: Sessioni selezionabili (se è stata scelta la modalità personalizzata nel passaggio precedente)
-        three_sixty_learning_path_sessions: Sessioni del percorso selezionabili (se è stata scelta la modalità personalizzata nel passaggio precedente)
+        three_sixty_learning_path_sessions: Sessioni di percorso selezionabili (se è stata scelta la modalità personalizzata nel passaggio precedente)
         group_items: Gruppi associati
         yunoo_title: Titolo Yunoo
-        display_image: Visualizza immagine
+        display_image: Immagine visualizzata
         argument_ids: Punti vendita
-        author: Istruttore della sessione
+        author: Facilitatore
         publication_status: Pubblicato in
         categories: Categorie
         author_id: Autore
         skills: Competenze
-        image_cover: Copertina immagine predefinita
-        image_cover_2x1: 'Copertina immagine (2x1) (Dimensioni consigliate: 1920 x 960)'
-        image_cover_3x1: 'Copertina immagine (3x1) (Dimensioni consigliate: 3057 x 1019)'
-        image_cover_5x2: 'Copertina immagine (5x2) (Dimensioni consigliate: 1821 x 728)'
+        image_cover: Immagine di copertina predefinita
+        image_cover_2x1: 'Immagine di copertina (2x1) (dimensioni consigliate: 1920 x 960)'
+        image_cover_3x1: 'Immagine di copertina (3x1) (dimensioni consigliate: 3057 x 1019)'
+        image_cover_5x2: 'Immagine di copertina (5x2) (dimensioni consigliate: 1821 x 728)'
         duration_in_minutes: Durata (minuti)
         groups: Gruppi associati
         products_sessions: Sessioni selezionabili (se è selezionata la modalità personalizzata)
-        path_sessions: Sessioni percorso disponibili (se è stata scelta la modalità personalizzata)
+        path_sessions: Sessioni di percorso disponibili (se è stata scelta la modalità personalizzata)
         sessions_selection_modes:
-          not_applicable: Non contiene
-          automatic_earliest_start_date_with_future_end_date: Selezione automatica (data di inizio più vecchia - passata o futura - e data di fine futura)
-          automatic_next_earliest_future_start_date: Selezione automatica (prossima data di inizio futura più vecchia)
-          display_sessions_with_future_end_date: Mostra le sessioni con una data di fine futura
-          display_sessions_with_future_start_date: Mostra le sessioni con una data di inizio futura
-          custom: Mostra sessione personalizzata (scegli dal selettore sessioni)
+          not_applicable: Non applicabile
+          automatic_earliest_start_date_with_future_end_date: Selezione automatica (data di inizio precedente - passata o futura - e data di fine futura)
+          automatic_next_earliest_future_start_date: Selezione automatica (data di inizio futura precedente)
+          display_sessions_with_future_end_date: Visualizza sessioni con una data di fine futura
+          display_sessions_with_future_start_date: Visualizza sessioni con una data di inizio futura
+          custom: Visualizza sessione personalizzata (scegli da selettore di sessioni)
         sessions: Sessioni disponibili per la selezione (per impostazione predefinita - se lasciato vuoto - tutte le sessioni future dal programma selezionato)
-        sessions_selection_mode: Modalità di visualizzazione delle sessioni
-        funding: Type de financement
-        cpf_training_url: URL de la formation sur site CPF
-        stripe_product_name: Nome del prodotto Stripe
-        stripe_product_description: Descrizione del prodotto Stripe
-        short_description: Breve descrizione
+        sessions_selection_mode: Modalità di visualizzazione sessioni
+        funding: Tipo di finanziamento
+        cpf_training_url: URL formazione CPF
+        stripe_product_name: Nome prodotto Stripe
+        stripe_product_description: Descrizione prodotto Stripe
+        short_description: Descrizione breve
         goals: Obiettivi formativi
         languages: Lingue disponibili
         testimonials: Testimonianze
-        marketplace: Mercato
-        users_and_role: Utenti e Ruolo
-        sales_and_billing: Vendite e Fatturazione
+        marketplace: Marketplace
+        users_and_role: Utenti e ruolo
+        sales_and_billing: Vendite e fatturazione
         settings: Impostazioni
         content: Contenuto
-        ranking_percentage: Tasso di partecipazione (%)
-        learning_item: Oggetto Lms correlato
-        display_price_kind: Visualizza prezzo
+        ranking_percentage: Tasso di soddisfazione (%)
+        learning_item: Oggetto LMS correlato
+        display_price_kind: Prezzo visualizzato
         display_price_kinds:
           price_with_tax: Prezzo con tasse
           price_without_tax: Prezzo senza tasse
@@ -3514,8 +3514,8 @@ it:
         prerequisites: Prerequisiti
         main_video: Video principale (youtube o vimeo)
         price_cents: Prezzo tasse incluse (in centesimi)
-        default_price_without_tax_cents: Prezzo senza tasse (in centesimi)
-        default_price_with_tax_cents: Prezzo con tasse (in centesimi)
+        default_price_without_tax_cents: Prezzo senza tasse - in valuta predefinita
+        default_price_with_tax_cents: Prezzo con tasse - in valuta predefinita
         default_price_with_tax: Prezzo con tasse - in valuta predefinita
         default_price_without_tax: Prezzo senza tasse - in valuta predefinita
         price_currency: Valuta
@@ -3525,18 +3525,18 @@ it:
         price_recurring_interval: Intervallo di fatturazione
         price_recurring_intervals:
           day: Giornaliero
-          week: Ogni settimana
+          week: Settimanale
           month: Mensile
           year: Annuale
-        acquisition_mode: Modalità di pagamento
-        payment_mode: Metodo di pagamento
+        acquisition_mode: Modalità di checkout
+        payment_mode: Modalità di pagamento
         payment_modes:
-          live: Dal vivo
+          live: Live
           test: Test
         acquisition_modes:
           no_payment: Nessun pagamento
           free: Gratis
-          payment: Alla carta
+          payment: Pagamento una tantum
           subscription: Abbonamento
           training_request: Richiesta di formazione
           tiered: Livello
@@ -3554,23 +3554,23 @@ it:
         twitter_url: URL Twitter
         linkedin_url: URL Linkedin
       group_item:
-        present_group_name: Nome del gruppo
-        item: <b>(</b>Nome del programma o della sessione<b>)</b>
+        present_group_name: Nome gruppo
+        item: Elemento (Prodotto/Organizzazione...)
       remove_tier: Remove tier
       add_tier: Add a tier
   menu:
-    authors: Nuestros facilitadores
+    authors: I nostri facilitatori
     categories: Categorie
     admin:
-      organizations: Vos Organisations
+      organizations: Organizzazioni
     dashboard: Pannello di controllo
     organization_space: Pannello di controllo
-    site_currencies: Valuta del sito web
-    site_languages: Lingua del sito web
+    site_currencies: Valuta sito web
+    site_languages: Lingua sito web
     languages: Lingue
     submenus:
       funding:
-        cpf: Corsi finanziati dal CPF
+        cpf: Corsi finanziati da CPF
       checkout_mode:
         payment: Corsi su richiesta
         subscription: Offerte di abbonamenti
@@ -3583,17 +3583,17 @@ it:
     contact_us: Contatto
     all_programs: Tutti i corsi
     skills: Competenze
-    admin_space: Impostazioni
+    admin_space: Amministratore
     trainings: Corsi
     profile: Profilo
-    logout: disconnettiti
+    logout: Disconnettiti
     login: Accedi
-    sign_up_business: Iscrivi la tua squadra
+    sign_up_business: Registra il tuo team
     sign_up: Registra
     mission: La nostra visione
     contact: Contatto
     home: Home
-    pedagogical_space: I miei corsi
+    pedagogical_space: Le mie formazioni
     about: Informazioni
     help: Aiuto
   product_card:
@@ -3608,47 +3608,47 @@ it:
     errors:
       buy_as_admin: "L'amministratore non può acquistare i corsi"
   path:
-    programs: corsi di formazione
+    programs: corsi
   mailers:
     account_notifications_mailer:
-      new_customer: "Un nuovo cliente si è registrato sul tuo sito web :"
-      new_organization: "Un nuovo account aziendale è stato creato sul tuo sito web :"
-      new_ticket: "Un nuovo ticket è stato creato sul tuo sito web :"
+      new_customer: "Registrazione nuovo cliente:"
+      new_organization: "Registrazione nuova organizzazione:"
+      new_ticket: "Nuovo ticket :"
     quote_mailer:
       send_quote:
         subject: "Il tuo preventivo da %{account_name}"
         title: "Il tuo preventivo"
         greeting: "Ciao %{customer_name},"
-        message: "Grazie per aver richiesto un preventivo. Ti preghiamo di esaminarlo e accettarlo se sei pronto a procedere."
-        button_text: "Accetta il preventivo"
+        message: "Grazie per aver richiesto un preventivo. Esaminalo e accettalo per procedere."
+        button_text: "Accetta preventivo"
     invoice_mailer:
       invoice_paid_by_customer:
-        subject: "Grazie per il pagamento"
+        subject: "Grazie per il tuo pagamento"
         message: "Hai pagato la fattura %{invoice_number}. Ora puoi accedere al tuo spazio di formazione cliccando <a href='%{customer_space_url}'> qui</a>"
       invoice_paid_by_organization:
         subject: "Grazie per il tuo pagamento"
-        message: "Hai pagato la fattura %{invoice_number}. Ora puoi accedere al tuo spazio di formazione facendo clic <a href='%{organization_space_url}'> qui</a>"
+        message: "Hai pagato la fattura %{invoice_number}. Ora puoi accedere al tuo spazio di formazione cliccando <a href='%{organization_space_url}'> qui</a>"
       send_invoice_from_quote:
         subject: "La tua fattura da %{account_name}"
         title: "La tua fattura"
         greeting: "Ciao %{customer_name},"
-        message: "Grazie per aver accettato il preventivo. Si prega di rivedere la fattura e pagarla se si è pronti a procedere."
-        button_text: "Paga la fattura"
+        message: "Grazie per aver accettato il preventivo. Rivedi la fattura e pagala per procedere."
+        button_text: "Paga fattura"
     organization:
       notify_organization_manager_revocation_done:
         subject: Abbiamo revocato le registrazioni collegate al tuo abbonamento
-        content_html: "Non hai revocato le registrazioni collegate all'abbonamento %{subscription_name} in tempo. Abbiamo quindi proceduto con le revoche necessarie per te. Ecco le registrazioni che sono state revocate:"
+        content_html: "Non hai revocato le registrazioni collegate all'abbonamento %{subscription_name} in tempo. Abbiamo quindi proceduto con le revoche necessarie per conto tuo. Ecco le registrazioni che sono state revocate:"
     forced_revocation_link_mailer:
       alert:
         subject: Revoca le registrazioni collegate al tuo abbonamento.
-        content_html: "A seguito della modifica del tuo abbonamento %{subscription_title} (riduzione del numero di posti), devi ora revocare %{count} registrazioni attive. Segui questo <a href=\"%{link}\">collegamento</a> per revocare le registrazioni"
+        content_html: "A seguito della modifica del tuo abbonamento %{subscription_title} (riduzione del numero di posti), ora devi revocare %{count} registrazioni attive. Segui questo <a href=\"%{link}\">link</a> per revocare le registrazioni"
     yunoo_name: Team @Yunoo
     products:
       alert_products_with_archived_related_lms_objects:
-        subject: Attenzione, sono presenti prodotti collegati a oggetti LMS archiviati nel tuo negozio Yunoo.
-        content_html: Il prodotto <strong>%{product_slug}</strong> è collegato a un oggetto LMS archiviato. Gli elementi archiviati sono i seguenti - %{archived_items}. Le registrazioni sull'LMS non andranno a buon fine <a href="%{product_url}">Visualizza il prodotto</a>.
+        subject: Attenzione, sono presenti prodotti collegati a oggetti LMS archiviati nel tuo Yunoo store.
+        content_html: 'Il prodotto <strong>%{product_slug}</strong> è collegato a un oggetto LMS archiviato. Gli elementi archiviati sono i seguenti: %{archived_items}. Le registrazioni sull''LMS non andranno a buon fine <a href="%{product_url}">Visualizza il prodotto</a>.'
       alert_products_published_in_test_mode:
-        subject: Attenzione, sono presenti prodotti pubblicati in modalità 'test' nel tuo negozio Yunoo.
+        subject: Attenzione, sono presenti prodotti pubblicati in modalità 'test' nel tuo Yunoo store.
         content_html: Il prodotto <strong>%{product_slug}</strong> è pubblicato in modalità test e pertanto non può ancora essere acquistato. Se si tratta di un errore, impostalo in modalità 'live' per iniziare a venderlo. <a href='%{product_url}'>Visualizza il prodotto</a>
     link: link
     team_with_name: Team @%{account_name}.
@@ -3665,31 +3665,31 @@ it:
       subject: "Abbonamento di %{customer_email} per %{learning_item_title} non riuscito"
       recap:
         account_owner:
-          content_html: "<p>Non è stato possibile creare un abbonamento per il seguente motivo: %{failure_reason}</p> <p>Il cliente %{customer_email}, che ha acquistato il prodotto %{product_title} non ha potuto essere iscritto a %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>Per i tuoi archivi, questo è l'ID della sessione di pagamento Stripe: %{stripe_checkout_session_id}</p>"
+          content_html: "<p>Non è stato possibile creare un abbonamento per il seguente motivo: %{failure_reason}</p> <p>Il cliente %{customer_email}, che ha acquistato il prodotto %{product_title} non ha potuto abbonarsi a %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>A scopo di registrazione, questo è l'Id della sessione di checkout Stripe: %{stripe_checkout_session_id}"
     order_fulfillment:
       new_order_fulfilled:
         subject: "Un nuovo ordine è stato creato sul tuo negozio di formazione Yunoo"
-        content_html: "<p>Un nuovo ordine è stato evaso da %{full_name} - %{email}.</p> <p>Di seguito i dettagli:</p>"
+        content_html: "Un nuovo ordine è stato completato da %{full_name} - %{email}. Trovi i dettagli qui sotto:"
       confirm:
         customer:
           content_html: "<p>Il tuo pagamento è andato a buon fine. Ti ringraziamo per la fiducia accordataci per la tua formazione.</p> <p>Hai ricevuto l'accesso alla nostra piattaforma di formazione, in caso contrario contattaci a: %{invoice_email}</p> <p>Trovi qui un riepilogo del tuo ordine e la tua fattura allegata:</p>"
         organization_owner:
-          content_html: "<p>Abbiamo ricevuto il tuo pagamento e ti ringraziamo per la tua fiducia.</p> <p>Hai accesso alla tua area aziendale, da cui puoi gestire i tuoi studenti.</p> <p>Di seguito è riportato il riepilogo dei tuoi acquisti e la tua fattura allegata:</p>"
+          content_html: "<p>Abbiamo ricevuto il tuo pagamento e ti ringraziamo per la tua fiducia.</p> <p>Hai accesso al tuo spazio business, da cui puoi gestire i tuoi studenti.</p> <p>Di seguito è riportato il riepilogo dei tuoi acquisti e la tua fattura allegata:</p>"
     unlock_instructions:
       unlock: 'Sblocca il mio account'
-      locked_reason: Il tuo account è stato bloccato dopo troppi tentativi di accesso
-      click_to_unlock: Fai clic per sbloccare il tuo account
+      locked_reason: Il tuo account è stato bloccato dopo troppi tentativi di connessione
+      click_to_unlock: Clicca per sbloccare il tuo account
     email_changed:
-      unconfirmed_email: 'Ti contattiamo per informarti che la tua email è stata cambiata in %{unconfirmed_email}.'
-      confirmed_email: 'Ti contattiamo per informarti che la tua email è stata cambiata: %{email}'
+      unconfirmed_email: 'Ti contattiamo per informarti che la tua e-mail è stata cambiata in %{unconfirmed_email}.'
+      confirmed_email: 'Ti contattiamo per informarti che la tua e-mail è stata cambiata: %{email}'
     password_change:
-      confirm: Questa email conferma che la tua password è stata cambiata
+      confirm: Questa e-mail conferma che la tua password è stata cambiata
     invitation_instructions:
       organization_owner:
-        content_html: "<p>Congratulazioni, hai ricevuto un invito come responsabile del team</p> <p>Tieni presente che accedendo come responsabile del team, hai la possibilità di:</p> <ul> <li>Assegnare corsi di formazione ai membri del tuo team</li> </ul> <p>Per finalizzare la tua registrazione, fai clic sul seguente collegamento: %{accept_invitation_link}.</p>"
+        content_html: "<p>Congratulazioni, hai ricevuto un invito come responsabile del team</p> <p>Tieni presente che accedendo come responsabile del team, hai la possibilità di:</p> <ul> <li>Assegnare formazioni ai membri del tuo team</li> </ul> <p>Per finalizzare la tua registrazione, clicca sul link seguente: %{accept_invitation_link}.</p>"
       confirm_yunoo_account_html: "<p>Il tuo account Yunoo è stato creato correttamente, accetta questo invito %{accept_invitation_link} per iniziare a usare Yunoo.</p>"
-      accept_invitation: Accetta l'invito
-      accept_invitation_v2: accetta l'invito
+      accept_invitation: Accetta invito
+      accept_invitation_v2: accetta invito
       account_owner_demo:
         congrats_html: |
           <p>Siamo entusiasti di averti a bordo su questo account demo. Per iniziare, segui questi passaggi chiave:</p>
@@ -3724,7 +3724,7 @@ it:
           <p>Il tuo sito di catalogo di formazione è già online e accessibile al seguente indirizzo: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Non vediamo l'ora di supportarti nell'implementazione del tuo catalogo di formazione online con Yunoo.</p>
       account_owner:
-        confirm_stripe: "Per iniziare a vendere corsi online, è necessario creare il proprio account stripe cliccando su questo link "
+        confirm_stripe: "Per iniziare a vendere corsi online, devi creare il tuo account stripe cliccando su questo link "
         congrats_html: |
           <p>Siamo entusiasti di averti a bordo. Per iniziare, segui questi passaggi chiave:</p>
 
@@ -3765,14 +3765,14 @@ it:
           <p>Il tuo sito di catalogo di formazione è già online e accessibile al seguente indirizzo: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Non vediamo l'ora di supportarti nell'implementazione del tuo catalogo di formazione online con Yunoo.</p>
       administrator:
-        content_html: "<p>Sei stato invitato ad entrare in %{account_name} come amministratore.</p><p>Come amministratore, puoi:</p><ul><li>Modificare i contenuti del sito web</li><li>Importare corsi dal tuo LMS</li><li>Gestire prodotti e prezzi</li><li>E molto altro ancora!</li></ul><p>Per iniziare a usare il tuo account, ti preghiamo di accettare questo invito %{accept_invitation_link}.</p>"
+        content_html: "<p>Sei stato invitato a entrare in %{account_name} come amministratore.</p><p>Come amministratore, puoi:</p><ul><li>Modificare i contenuti del sito web</li><li>Importare corsi dal tuo LMS</li><li>Gestire prodotti e prezzi</li><li>E molto altro ancora!</li></ul><p>Per iniziare a usare il tuo account, accetta questo invito %{accept_invitation_link}.</p>"
       user:
         content_html: <p>Sei invitato a creare un account su %{account_name} per accedere al tuo corso.</p>
     confirmation_instructions:
-      main_content_html: "<p>Hai creato con successo un account su %{account_name}.</p><p>Fai clic sul collegamento seguente per confermare il tuo account.</p>"
+      main_content_html: "<p>Hai creato correttamente un account su %{account_name}.</p><p>Clicca sul link seguente per confermare il tuo account.</p>"
       confirm_account: Conferma account
     reset_password_instructions:
-      change_password: Cambia la password
+      change_password: Cambia password
       click_to_change_password_html: '<p>Questa email è stata inviata a seguito di una richiesta di modifica delle password.</p><p>Fai clic sul seguente link per cambiare la tua password</p>'
       how_to_change_password_html: '<p></p>'
   contact_form_submission:
@@ -3938,7 +3938,7 @@ it:
       collaborators:
         placeholder: Cerca collaboratori
       products:
-        placeholder: Ricerca corsi di formazione
+        placeholder: Cerca formazioni
     collaborators:
       show:
         back_to_organization: Torna all'organizzazione
@@ -3947,7 +3947,7 @@ it:
           title: Informazioni personali
           description: Tieni presente che una volta che lo studente è stato creato sull'LMS, non puoi modificarne l'indirizzo email. Inoltre, le informazioni qui aggiornate non saranno aggiornate sull'LMS se lo studente è già stato creato lì.
       action:
-        update: Aggiornamento
+        update: Aggiorna
         cancel: Annulla
     organizations:
       request_quote: Richiedi un preventivo
@@ -3967,18 +3967,25 @@ it:
           title: Dettagli dello studente
       collaborators:
         action:
-          update: Aggiornamento
+          update: Aggiorna
           cancel: Annulla
         table:
           header:
-            collaborator: Collaboratore
-            action: Azione
+            collaborators: Collaboratori
+            actions: Azioni
           row:
             edit: Modifica
             remove_collaborator_from_organization:
               confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
               remove: Rimuovi
-            register: Registra
+            register: Registrati
+      courses:
+        table:
+          header:
+            title: Titolo
+            informations: Informazioni
+            categories: Categorie
+            actions: Azioni
       new:
         title:
           quote: Per completare la tua richiesta di preventivo, <strong>crea un account</strong>
@@ -4005,6 +4012,10 @@ it:
         expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
         expected_credit_expenditure: Spenderai %{expected_credit_expenditure} posti per %{product_title}
         free_transaction: Questa transazione è gratuita
+        course: Corso
+        selected_collaborators:
+          one: "Collaboratore selezionato"
+          other: "Collaboratori selezionati"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Seleziona una o più sessioni di formazione
@@ -4013,6 +4024,10 @@ it:
         expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
         expected_expenditure:
           product_free_of_charge: Questa transazione è gratuita
+        collaborator: Collaboratore
+        selected_courses:
+          one: "Corso selezionato"
+          other: "Corsi selezionati"
       index:
         title: Vos Organisations
         table:
@@ -4022,13 +4037,13 @@ it:
             enable_collaborator_upload: Carica collaboratori (csv)
             organization: Organizzazione
             learners_count: Nombre d'apprenants
-            organization_owner: Manager
+            organization_owner: Proprietario
             action: Azione
             management_mode: Modalità di gestione
       collaborator_list:
         title: Dipendenti ammissibili a questa formazione
       show:
-        learn_more: Per saperne di più
+        learn_more: Scopri di più
         buy_credit: Acquistare
         budget:
           available_budget: Budget disponibile
@@ -4063,12 +4078,12 @@ it:
               add_collaborator: Aggiungi un collaboratore
               add_collaborators: Aggiungi collaboratori (csv)
           products:
-            title: I tuoi allenamenti
+            title: Le tue formazioni
         rows:
           sessions: Sessioni
           free_of_charge: Gratis
-          always_available: Accesso libero
-          collaborators_enrolled: Collaboratori iscritti
+          always_available: Accesso gratuito
+          collaborators_enrolled: Collaboratori registrati
           no_seats_available: nessun posto disponibile nelle classi
           available_seats:
             one: "1 posto disponibile"
@@ -4085,62 +4100,62 @@ it:
         submit: Invia
       enroll_collaborator_wizard:
         no_assignable_collaborators: Non hai dipendenti idonei per questa formazione
-        title: Iscrivi i tuoi dipendenti a un corso
+        title: Registra i tuoi dipendenti a un corso
         subtitle: Segui i diversi passaggi per inviare i tuoi inviti
         submit: Invia
     price_recurring_interval:
       short:
-        day: gio.
-        week: mer.
-        month: me.
+        day: g.
+        week: s.
+        month: m.
         year: a.
     maintenances:
       show:
         title: '%{account_name} è in manutenzione!'
         message: Ci scusiamo per l'inconveniente, ma al momento stiamo eseguendo un po' di manutenzione. Torneremo online a breve!
-        team: '%{account_name} squadra.'
+        team: 'Team %{account_name}.'
     invoices:
       line_items:
-        add_item: Aggiungi un articolo
+        add_item: Aggiungi un prodotto
         partials:
           line_item_fields:
             remove: Rimuovi prodotto
       new:
         line_items:
-          add_item: Aggiungi un articolo
-        title: Richiedi un preventivo
-        description: Si prega di compilare il modulo sottostante per creare una fattura - sarà possibile pagarla successivamente online o tramite bonifico bancario
+          add_item: Aggiungi un prodotto
+        title: Richiedi una fattura
+        description: Compila il modulo sottostante per creare una fattura. Potrai pagarla successivamente online o tramite bonifico bancario
         finalize_invoice_billing_detail_form:
           title: "Finalizza la creazione della tua fattura"
-          description: "Fai clic sul pulsante qui sotto per finalizzare la creazione della tua fattura"
+          description: "Clicca sul pulsante qui sotto per finalizzare la creazione della tua fattura"
         company_or_individual:
           title: "Sei un'azienda o un privato?"
         personal_informations:
           title: "Informazioni personali"
-          description: "Si prega di compilare le informazioni personali"
+          description: "Compila le informazioni personali"
         purchase_order:
           title: "Numero ordine di acquisto"
-          description: "Si prega di inserire il numero dell'ordine di acquisto se si desidera che venga visualizzato sulla fattura"
+          description: "Inserisci il numero dell'ordine di acquisto se desideri che venga visualizzato sulla fattura"
         company_informations:
-          title: "Informazioni sull'azienda"
-          description: "Si prega di compilare le informazioni sull'azienda"
+          title: "Informazioni azienda"
+          description: "Compila le informazioni sull'azienda"
         address:
           title: "Indirizzo"
-          description: "Si prega di compilare i dettagli del proprio indirizzo"
+          description: "Compila i dettagli del tuo indirizzo"
         choose_items:
-          title: "Scegli Articoli"
-          description: "Si prega di scegliere gli articoli per il proprio preventivo"
+          title: "Scegli articoli"
+          description: "Scegli gli articoli per la tua fattura"
         finalize_invoice:
-          title: "Finalizza il Preventivo"
-          description: "Si prega di compilare le informazioni sull'azienda"
+          title: "Finalizza la fattura"
+          description: "Compila le informazioni sull'azienda"
         actions:
-          create_invoice: "Crea Fattura"
+          create_invoice: "Crea fattura"
       show:
         bic: BIC
         iban: IBAN
         bank_name: Banca
-        access_trainings: Accedi ai miei corsi di formazione
-        download_invoice: Scarica fattura
+        access_trainings: Accedi alle tue formazioni
+        download_invoice: Scarica la tua fattura
         pay_invoice_now: Puoi pagare la tua fattura online cliccando sul seguente pulsante
         or: OPPURE
         pay_by_wire_transfer: "puoi pagare tramite bonifico bancario sul seguente conto bancario:"
@@ -4151,17 +4166,17 @@ it:
         support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
         subtotal: Totale (HT)
         title:
-          draft: La tua fattura è in fase di generazione...
+          draft: Attendi, stiamo generando la tua fattura...
           open: La tua fattura è pronta
           paid: Grazie per il tuo pagamento
-          generating: La tua fattura è in fase di generazione...
+          generating: Attendi, stiamo generando la tua fattura...
           generated: La tua fattura è pronta
         subtitle:
-          generating: "Si prega di attendere la generazione della fattura."
-          generated: "È possibile scaricare la fattura facendo clic sul pulsante sottostante. La riceverai anche via e-mail."
+          generating: "Attendi mentre generiamo la fattura."
+          generated: "Puoi scaricare la fattura cliccando sul pulsante qui sotto. La riceverai anche via e-mail."
       yunoo_invoice:
         title: La tua fattura
-        created_at: Creato il
+        created_at: Creata il
         tax_number: Partita IVA
         payment_method:
           label: Metodo di pagamento
@@ -4174,22 +4189,22 @@ it:
             total_without_tax: Totale (tasse escluse)
           total_without_tax: Totale (tasse escluse)
           total_discount: Sconto
-          total_tax: Imposta
+          total_tax: Imposte
           total_with_tax: Totale (tasse incluse)
           total_with_tax_and_discount: Totale (tasse incluse)
     privacy_policy: Informativa sulla privacy
     thank_you:
-      no_sso: Controlla la tua email per accedere alla tua formazione sulla nostra piattaforma di formazione.
+      no_sso: Controlla la tua e-mail per accedere alla tua formazione sulla nostra piattaforma di formazione.
       no_lms: Sarai contattato a breve da un membro del nostro team che ti darà accesso alla tua formazione
-      about_enterprise_training: Ora devi andare nel tuo spazio aziendale per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.
+      about_enterprise_training: Ora devi andare nel tuo spazio business per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.
       title: Grazie
       subtitle: Il tuo pagamento è andato a buon fine e presto potrai iniziare il tuo corso!
       subtitle_registration_request: La tua richiesta di registrazione è stata presa in carico, ti ricontatteremo a breve
-      cta: Accedi alla formazione
+      cta: Accedi al corso
       important_informations: Importante
-      enterprise_space: Cruscotto della squadra
+      enterprise_space: Accedi al pannello di controllo
       about_training:
-        access_training_button: La tua formazione è disponibile nel tuo spazio di formazione. Puoi accedervi direttamente facendo clic sul pulsante qui sotto. Riceverai anche un'e-mail con le tue credenziali di accesso.
+        access_training_button: La tua formazione è disponibile nel tuo spazio di formazione. Puoi accedervi direttamente cliccando sul pulsante qui sotto. Riceverai anche un'e-mail con le tue credenziali di accesso.
         no_access_training_button: La tua formazione è disponibile nel tuo spazio di formazione. Riceverai un'e-mail con le tue credenziali di accesso.
       support: Assistenza
       support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
@@ -4197,19 +4212,19 @@ it:
       training_available: Your training is available!
     cart:
       show:
-        tax_info: Eventuali tasse verranno calcolate in fase di pagamento
+        tax_info: Eventuali tasse verranno calcolate al checkout.
         order_summary: Riepilogo ordine
         total: Totale
         title: Il tuo carrello
-        checkout: Guardare
-        by_author: By
+        checkout: Checkout
+        by_author: Per
         remove: Rimuovi
-        empty_cart: Il tuo carrello è vuoto. Continua a fare acquisti per trovare un corso!
+        empty_cart: Il tuo carrello è vuoto.
         continue_shopping: Keep shopping to find a course
-        continue_sales: Fare shopping
+        continue_sales: Continua con gli acquisti
         alert:
-          added_successfully: '%{item_name} è stato aggiunto con successo al carrello'
-          removed_successfully: '%{item_name} rimosso con successo dal carrello'
+          added_successfully: 'Hai aggiunto correttamente %{item_name} al carrello'
+          removed_successfully: 'Hai rimosso correttamente %{item_name} dal carrello'
     header:
       search_input:
         placeholder: Cerca corsi
@@ -4219,12 +4234,12 @@ it:
         facebook_auth: Continua con Facebook
       passwords:
         new:
-          title: Hai dimenticato la password
+          title: Password dimenticata
           change_password: Cambia la tua password
         edit:
           new_password: Nuova password
           confirm_password: "Conferma nuova password"
-          change_password: "Cambia la password"
+          change_password: "Cambia password"
       confirmations:
         new:
           title: Invia istruzioni di conferma
@@ -4238,17 +4253,17 @@ it:
       registrations:
         new:
           account_type:
-            label: What type of account do you want to create?
-            individual_learner: Individual account (for you train yourself)
-            team: Collective account (to train your team)
+            label: Che tipo di account vuoi creare?
+            individual_learner: Account individuale (per la tua formazione personale)
+            team: Account collettivo (per la formazione in team)
           title_checkout_started_html:
             registration_request: Per completare la tua richiesta di registrazione, <strong>Crea un account</strong>
-            tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
-            subscription: To complete your subscription, please <strong>Create an account</strong>
-            default: Per completare l'acquisto, <strong>Crea un account</strong>
-            free: Per completare la registrazione, <strong>Crea un account</strong>
-            payment: Per completare l'acquisto, <strong>Crea un account</strong>
-            tiered: Per completare la registrazione, <strong>Crea un account</strong>
+            tiered_with_subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
+            subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
+            default: Per completare il tuo acquisto, <strong>Crea un account</strong>
+            free: Per completare la tua registrazione, <strong>Crea un account</strong>
+            payment: Per completare il tuo acquisto, <strong>Crea un account</strong>
+            tiered: Per completare il tuo acquisto, <strong>Crea un account</strong>
             invoice: Per completare la tua richiesta di fattura, <strong>Crea un account</strong>
             quote: Per completare la tua richiesta di preventivo, <strong>Crea un account</strong>
           title: Crea un account
@@ -4257,7 +4272,7 @@ it:
           email: E-mail
           password: Password
           password_confirmation: Conferma password
-          create_account: Creare il mio account
+          create_account: Crea il mio account
       sessions:
         new:
           title: Accedi
@@ -4267,16 +4282,16 @@ it:
           password: Password
       shared:
         links:
-          already_client: Già cliente?
+          already_client: Sei già un cliente?
           not_client_yet: Non sei ancora cliente?
-          create_account: Crea un account
+          create_account: Crea account
           forgot_password: Password dimenticata
-          not_received_confirmation_email: Non hai ricevuto l'email di conferma?
+          not_received_confirmation_email: Non hai ricevuto l'e-mail di conferma?
           login: Accedi
     sessions:
       info: Lo studente avrà accesso a tutte le sessioni
       unlimited_seats: posti illimitati
-      no_seats_available: nessun posto disponibile nelle classi
+      no_seats_available: nessun posto disponibile
       available_seats:
         one: "1 posto disponibile"
         other: "%{count} posti disponibili"
@@ -4288,32 +4303,32 @@ it:
       title: Invia la tua richiesta di formazione
       subtitle: Torneremo da te il prima possibile.
       form:
-        info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e offrirti le nostre offerte di formazione.<br/> <a class='font-bold' href=%{privacy_policy_url}>Ulteriori informazioni sulla gestione dei tuoi dati e dei tuoi diritti.</a>
+        info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e proporti le nostre offerte formative.<br/> <a class='font-bold' href=%{privacy_policy_url}>Scopri di più sulla gestione dei tuoi dati e dei tuoi diritti.</a>
         first_name: Nome
-        last_name: Nome
+        last_name: Cognome
         company_name: Azienda
         learner_count: Numero di studenti da formare
         phone_number: Telefono
         email: E-mail
         message: Messaggio
-        submit: Confermare
+        submit: Conferma
     callback_modal:
-      title: Modulo di Contatto
+      title: Modulo di contatto
       subtitle: Torneremo da te il prima possibile.
       form:
-        info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e offrirti le nostre offerte di formazione.<br/> <a class='font-bold' href=%{privacy_policy_url}>Ulteriori informazioni sulla gestione dei tuoi dati e dei tuoi diritti.</a>
+        info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e proporti le nostre offerte formative.<br/> <a class='font-bold' href=%{privacy_policy_url}>Scopri di più sulla gestione dei tuoi dati e dei tuoi diritti.</a>
         first_name: Nome
-        last_name: Nome
+        last_name: Cognome
         phone_number: Telefono
         email: E-mail
         message: Messaggio
-        submit: Confermare
+        submit: Conferma
     products:
       search_bar:
         placeholder: Cerca una formazione
       search:
         without_query:
-          result: "%{results_count} risultatop"
+          result: "%{results_count} risultato"
           results: "%{results_count} risultati"
         result: '%{results_count} risultato per "%{query}"'
         results: '%{results_count} risultati per "%{query}"'
@@ -4327,12 +4342,12 @@ it:
         checkout_types:
           payment: Corsi
           subscription: Abbonamenti
-          free: Formazione gratuita
+          free: Corsi gratuiti
       show:
-        registration_request: Registra
-        invoice_request: Richiedi un preventivo
+        registration_request: Registrati
+        invoice_request: Richiedi una fattura
         request_quote: Richiedi un preventivo
-        register: Registra
+        register: Registrati
         duration:
           content: di contenuti
         cpf_info:
@@ -4342,13 +4357,13 @@ it:
           title: Ricevo informazioni gratuitamente e senza impegno
           success:
             title: Congratulazioni, la tua richiesta è stata presa in considerazione.
-            subtitle: Per finalizzare questa registrazione, devi andare sul sito del governo e seguire i seguenti passaggi
+            subtitle: Per finalizzare questa registrazione, devi andare sul sito del governo e osservare i seguenti passaggi
             finalize_subscription_step_1:
               title: Crea un account di formazione sul sito del governo (1 minuto)
               subtitle: Crea il tuo account di formazione o accedi
             finalize_subscription_step_2:
               title: Vai alla scheda di formazione
-              subtitle: Clicca su "Crea il mio file di registrazione" e inserisci le informazioni richieste
+              subtitle: Clicca su "Crea il mio file di registrazione" e compila le informazioni richieste
             finalize_subscription_step_3:
               title: Paga il resto
               subtitle: Se rimane un saldo residuo dopo la detrazione dell'importo dei tuoi diritti di formazione, devi pagarlo sul sito del governo per finalizzare la tua registrazione.
@@ -4370,31 +4385,31 @@ it:
         indicative_price: Il prezzo può variare a seconda della sessione
         select_session:
           no_available_sessions: Nessuna sessione disponibile al momento
-          subtitle: Per favore scegli una sessione
-          label: Per favore scegli una sessione
+          subtitle: Scegli una sessione
+          label: Scegli una sessione
           price: Prezzo
           advantages: Speciali
           add_to_cart: Aggiungi al carrello
           buy_now_cta: Acquista ora
         buy_now_cta: Acquista ora
         subscribe_cta: Abbonati
-        free_subscribe_cta: registra
+        free_subscribe_cta: registrati
         price_free: Gratis
-        recommendation: Un altro corso che potresti trovare interessante
-        recommendations: Corsi di formazione che potrebbero interessarti
+        recommendation: Un altro corso che potrebbe interessarti
+        recommendations: Altri corsi che potrebbero interessarti
         access_course:
-          cta_text: Accedi alla formazione
-          confirm_redirection: Stai per essere reindirizzato alla nostra piattaforma elearning.
-          wait: Attendere prego... la tua registrazione è in corso di elaborazione. Se il pulsante di accesso non appare. Si prega di controllare la propria casella di posta per accedere allo spazio di formazione.
-        session_selectable_cta: SCEGLI UNA SEDUTA
-        callback_cta: Richiedi dettagli
-        description: In poche parole
+          cta_text: Accedi al corso
+          confirm_redirection: Stai per essere reindirizzato alla nostra piattaforma di elearning.
+          wait: Attendi... La tua registrazione è in corso di elaborazione. Se il pulsante di accesso non appare, controlla la tua casella di posta per accedere allo spazio di formazione.
+        session_selectable_cta: SCEGLI UNA SESSIONE
+        callback_cta: Dettagli richiesta
+        description: In sintesi
         prerequisites: Prerequisiti
         goals: Obiettivi
         view_more_course_modules: Visualizza di più
-        view_less_course_modules: Visualizza meno
+        view_less_course_modules: Visualizza di meno
         course_modules: Moduli del corso
-        trainer: Allenatore
+        trainer: Formatore
       index:
         featured_funding:
           cpf: Corsi finanziati con CPF
@@ -4407,17 +4422,17 @@ it:
         filter_by_language: Filtra per lingua
         filter_by_skill: Filtra per competenza
         filter_by_category: Filtra per categoria
-        featured_category: '%{category} corsi'
+        featured_category: 'Corsi %{category}'
         featured_language: 'Corsi in'
         admin:
           no_programs:
-            subtitle: Per favore, vai al tuo
+            subtitle: Vai al tuo
             title: Non hai ancora pubblicato un corso
             message: Potrai personalizzare il design del tuo sito web e importare tutti i tuoi corsi da 360Learning.
         customer:
           no_programs:
-            subtitle: Non abbiamo ancora nessun corso disponibile
-            message: Torna presto a scoprire i nostri corsi...
+            subtitle: Non abbiamo ancora alcun corso disponibile
+            message: Torna presto per scoprire i nostri corsi...
     programs:
       date:
         starting_from: A partire dal
@@ -4426,87 +4441,87 @@ it:
       next_session_tag: 'Prossima sessione: '
       upcoming_tag: Prossimamente
       index:
-        featured_category: '%{category} corsi'
+        featured_category: 'Corsi %{category}'
         featured_language: 'Corsi in'
         admin:
           no_programs:
-            subtitle: Per favore, vai al tuo
+            subtitle: Vai al tuo
             title: Non hai ancora pubblicato un corso
             message: Potrai personalizzare il design del tuo sito web e importare tutti i tuoi corsi da 360Learning.
         customer:
           no_programs:
-            subtitle: Non abbiamo ancora nessun corso disponibile
-            message: Torna presto a scoprire i nostri corsi...
+            subtitle: Non abbiamo ancora alcun corso disponibile
+            message: Torna presto per scoprire i nostri corsi...
       show:
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
         indicative_price: Il prezzo può variare a seconda della sessione
         select_session:
-          label: Per favore scegli una sessione
+          label: Scegli una sessione
           price: Prezzo
           advantages: Speciali
           add_to_cart: Aggiungi al carrello
           buy_now_cta: Acquista ora
         buy_now_cta: Acquista ora
-        recommendation: Un altro corso che potresti trovare interessante
-        recommendations: Corsi di formazione che potrebbero interessarti
-        access_course: Accedi alla formazione
-        session_selectable_cta: SCEGLI UNA SEDUTA
-        callback_cta: Richiedi dettagli
+        recommendation: Un altro corso che potrebbe interessarti
+        recommendations: Altri corsi che potrebbero interessarti
+        access_course: Accedi al corso
+        session_selectable_cta: SCEGLI UNA SESSIONE
+        callback_cta: Dettagli richiesta
         description: In poche parole
         goals: Obiettivi
         course_modules: Moduli del corso
-        trainer: Allenatore
+        trainer: Formatore
     users:
       update:
-        success: Informazioni personali aggiornate con successo
+        success: Informazioni personali aggiornate correttamente
       edit:
         title: Informazioni personali
         form:
-          info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e offrirti le nostre offerte di formazione.<br/> <a class='font-bold' href=%{privacy_policy_url}>Ulteriori informazioni sulla gestione dei tuoi dati e dei tuoi diritti.</a>
+          info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e proporti le nostre offerte formative.<br/> <a class='font-bold' href=%{privacy_policy_url}>Scopri di più sulla gestione dei tuoi dati e dei tuoi diritti.</a>
           first_name: Nome
-          last_name: Nome
+          last_name: Cognome
           phone_number: Telefono
           email: E-mail
           message: Messaggio
           submit: Salva
       show:
-        registration_request: Crea un account aziendale
+        registration_request: Richieste di registrazione
         organization: Organizzazione
         quotes: "Preventivi"
         pdf_link: "Link PDF"
         status: "Stato"
-        creation_date: "Data di Creazione"
+        creation_date: "Data di creazione"
         actions: "Azioni"
         view_pdf: "Visualizza PDF"
         no_pdf_attached: "Nessun PDF allegato"
         accept: "Accetta"
         cancel: "Annulla"
-        pay_invoice: "Paga fattura"
+        pay_invoice: "Paga fattura online"
         see_invoice: "Vedi fattura"
         are_you_sure: "Sei sicuro?"
         subscriptions: I tuoi abbonamenti
         edit: Modifica
-        no_registrations: Non hai ancora accesso alla formazione.
-        cta_text: 'Accesso'
-        heading: Profilo
-        courses: La tua formazione
+        no_registrations: Non hai acquistato alcun corso.
+        cta_text: 'Accedi'
+        heading: Il mio profilo
+        courses: I tuoi corsi
         download: Scarica
         full_name: Nome completo
         email: E-mail
         subtitle: Dati personali, fatture e corsi
         invoices: Fatture
-        download_invoice: Scarica la fattura N* %{invoice_number} emessa il %{invoice_date}
-        access_catalog: Accedi al catalogo delle formazioni
-        no_invoices: Non hai fatture al momento.
+        download_invoice: Fattura n. %{invoice_number} emessa il %{invoice_date}
+        access_catalog: Accedi al catalogo dei corsi
+        no_invoices: Non hai fatture.
         stripe_customer_portal:
           access: Gestisci i pagamenti
           handle_subscriptions: e abbonamenti
     contact:
       submit: Invia
       optional: Opzionale
-      max_chars: Mass. %{max} caratteri
+      max_chars: Max. %{max} caratteri
   admin:
     organizations:
       buttons:
@@ -4530,32 +4545,32 @@ it:
       new:
         prefill_inputs_title: Precompila con i dati esistenti
         prefill_inputs: Vuoi precompilare il modulo (titolo, descrizione, competenze, autore, categorie) con i dati del tuo LMS?
-        cancel: cancellare
+        cancel: Annulla
         validate: Convalida
     payment_transactions:
       regenerate_invoice:
-        cta: Rigenera la fattura
+        cta: Rigenera fattura
         success: La fattura è in fase di rigenerazione, torna tra qualche secondo per scaricarla di nuovo
     actions:
-      new_organization_credit: Crea crediti
-      administer: Amministrare
-    select_version_language: Seleziona la lingua della versione
+      new_organization_credit: Crea posti
+      administer: Amministra
+    select_version_language: Seleziona lingua versione
     translatable_field: Campo traducibile
     logout: Disconnettiti
     import_cta: Importa %{lms_name}
     boolean:
-      false: "Falso"
-      true: "Vero"
+      false: "False"
+      true: "True"
     administrators:
       errors:
-        invalid_email: Questa non è una email valida
+        invalid_email: Questa non è un'e-mail valida
     users:
       errors:
-        invalid_email: Questa non è una email valida
+        invalid_email: Questa non è un'e-mail valida
     organizations_owners:
       errors:
-        invalid_email: Inserisci un indirizzo email valido
-        organization_owner_already_exists: Esiste già un account con questa email
+        invalid_email: Indica un'e-mail valida
+        organization_owner_already_exists: Un proprietario dell'organizzazione esiste già, rimuoverlo prima di aggiungerne uno nuovo
     mobility_translations:
       title_form: Traduzione per
       title_form_in: in
@@ -4565,16 +4580,16 @@ it:
       session_subscription_mode:
         explanations:
           title: Yunoo consente di configurare diverse modalità di registrazione
-          unique: '<strong>Unica</strong> : è disponibile una sola sessione lunga per il programma. L''utente viene aggiunto automaticamente alla sessione con <strong>la data di inizio più prossima - passata o futura -</strong> e con una <strong>data di fine futura</strong>.'
-          selectable: '<strong>Selezionabile</strong> : l''utente può selezionare le sessioni che preferisce. Le sessioni disponibili per gli utenti avranno necessariamente una <strong>data di fine futura</strong>'
+          unique: '<strong>Unica</strong>: è disponibile una sola sessione lunga per il programma. L''utente viene aggiunto automaticamente alla sessione con <strong>la data di inizio più prossima - passata o futura -</strong> e con una <strong>data di fine futura</strong>.'
+          selectable: '<strong>Selezionabile</strong>: l''utente può selezionare le sessioni che preferisce. Le sessioni disponibili per gli utenti avranno necessariamente una <strong>data di fine futura</strong>'
       image_cover_purge:
-        success: Image cover successfully deleted
+        success: Immagine di copertina eliminata correttamente
       import:
         errors:
-          no_creds: Si prega di compilare le credenziali API LMS nella scheda Configurazione globale
-        wait: Importazione da LMS in corso. Ricaricare la pagina tra qualche secondo.
+          no_creds: Compila le credenziali API LMS nella scheda Configurazione globale
+        wait: Importazione da LMS in corso. Ricarica la pagina tra qualche secondo
     form:
-      submit: Salva modifiche
+      submit: Salva
       create: Crea
     placeholders:
       font_css_rule: Aggiungi la regola CSS font-family (ad esempio, 'Raleway', sans-serif;) per la tua tipografia
@@ -4591,11 +4606,11 @@ it:
     accept: Accetta tutto
     choose: Scegli
     no_thanks: Rifiuta tutto
-    accept_general: Questo sito utilizza i cookie, che puoi accettare facendo clic su questo pulsante
-    authorizing: Puoi scegliere cosa autorizzi
+    accept_general: Questo sito utilizza i cookie, che puoi accettare cliccando su questo pulsante
+    authorizing: Puoi scegliere cosa autorizzare
     required: Solo cookie necessari
     performance: Cookie di performance
     features: Cookie di funzionalità
-    personnalization: Personalizzazione dei cookie
+    personnalization: Cookie personalizzati
     advertising: Cookie pubblicitari
     save: Salva

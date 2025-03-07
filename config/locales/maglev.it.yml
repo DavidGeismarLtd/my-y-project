@@ -4,33 +4,33 @@ it:
       classic:
         style:
           settings:
-            primary_font: "Carattere primario"
-            tag_background_color: "Colore sfondo tag (cartellino del prezzo)"
-            tag_text_color: "Colore testo tag (cartellino del prezzo)"
+            primary_font: "Font primario"
+            tag_background_color: "Colore sfondo tag (prossimamente)"
+            tag_text_color: "Colore testo tag (prossimamente)"
             callback_modal_divider: "Modale"
-            base_text_color: "Colore del testo di base"
+            base_text_color: "Colore testo base"
             btn_primary_divider: "Pulsante primario"
-            btn_primary_hint: "Esempi di pulsanti primari: Scopri, acquista ora"
-            btn_primary_background_color: "Colore di sfondo"
-            btn_primary_text_color: "Colore del testo"
-            btn_secondary_divider: "Pulsante Secondario"
+            btn_primary_hint: "Esempi di pulsanti primari: Scopri, Acquista ora"
+            btn_primary_background_color: "Colore sfondo"
+            btn_primary_text_color: "Colore testo"
+            btn_secondary_divider: "Pulsante secondario"
             btn_secondary_hint: "Esempio di pulsante secondario: Aggiungi al carrello"
-            btn_secondary_background_color: "Colore di sfondo"
-            btn_secondary_text_color: "Colore del testo"
+            btn_secondary_background_color: "Colore sfondo"
+            btn_secondary_text_color: "Colore testo"
             btn_tertiary_divider: "Pulsante terziario"
             btn_tertiary_hint: "Esempio di pulsante terziario: Vai al carrello"
-            btn_tertiary_background_color: "Colore di sfondo"
-            btn_tertiary_text_color: "Colore carattere"
+            btn_tertiary_background_color: "Colore sfondo"
+            btn_tertiary_text_color: "Colore testo"
             background_gradient_divider: "Gradiente"
             background_gradient_hint: "Pagine di esempio: homepage, scheda obiettivi di formazione"
             background_gradient_start: "Colore iniziale"
             background_gradient_end: "Colore finale"
-            text_color_on_gradient: "Colore del testo su gradiente"
+            text_color_on_gradient: "Colore testo su gradiente"
         sections:
           navbar_simple:
             name: "Intestazione"
             settings:
-              mobile_logo: "Logo per cellulare"
+              mobile_logo: "Logo mobile"
               gradient_start: "Colore iniziale"
               gradient_end: "Colore finale"
           shop_all_products:
@@ -38,7 +38,7 @@ it:
             settings:
               title: "Titolo"
               subtitle: "Sottotitolo"
-              display_filters: "Mostrare il filtro?"
+              display_filters: "Visualizzare il filtro?"
               gradient_start: "Colore iniziale"
               gradient_end: "Colore finale"
             blocks:

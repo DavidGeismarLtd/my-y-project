@@ -6,7 +6,7 @@ it:
       authors:
         title: "Autori"
       index:
-        title: "Casa"
+        title: "Home"
         sections:
           all_products:
             title: "Cloud Academy"
@@ -34,9 +34,9 @@ it:
             title: "Seleziona il tipo di account che desideri creare"
             individual_account_title: "Crea un account individuale"
             individual_account_body: ""
-            team_account_title: "Forma il tuo team"
+            team_account_title: "Crea un account business"
             team_account_body: ""
-            existing_account_title: "Hai già un account? Per accedere"
+            existing_account_title: "Hai già un account? Accedi"
             existing_account_body: ""
       terms:
         title: "Termini e Condizioni"

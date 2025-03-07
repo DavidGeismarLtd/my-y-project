@@ -3913,14 +3913,21 @@ vi:
           cancel: Hủy bỏ
         table:
           header:
-            collaborator: Cộng tác viên
-            action: Hành động
+            collaborators: Cộng tác viên
+            actions: Hành động
           row:
             edit: Chỉnh sửa
             remove_collaborator_from_organization:
               confirm: Đây là một hành động phá hủy, tất cả dữ liệu về cộng tác viên sẽ bị mất. Bạn có chắc không?
               remove: Gỡ bỏ
             register: Đăng ký
+      courses:
+        table:
+          header:
+            title: Tiêu đề
+            informations: Thông tin
+            categories: Chuyên mục
+            actions: Hành động
       new:
         title:
           quote: Để hoàn tất yêu cầu báo giá của bạn, xin vui lòng <strong>Tạo một tài khoản</strong>
@@ -3947,6 +3954,9 @@ vi:
         expected_budget_expenditure: Bạn sẽ chi %{expected_budget_expenditure} cho giao dịch này
         expected_credit_expenditure: Bạn sẽ chi %{expected_credit_expenditure} tín dụng cho %{product_title}
         free_transaction: Giao dịch này miễn phí
+        course: Khoá học
+        selected_collaborators:
+          other: "Cộng tác viên đã chọn"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Chọn lớp học đào tạo
@@ -3955,6 +3965,9 @@ vi:
         expected_collaborators_enrolled: Bạn sẽ gửi lời mời cho các cộng tác viên sau
         expected_expenditure:
           product_free_of_charge: Giao dịch này miễn phí
+        collaborator: Cộng tác viên
+        selected_courses:
+          other: "Khóa học đã chọn"
       index:
         title: Tổ chức
         table:

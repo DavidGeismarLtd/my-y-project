@@ -39,10 +39,10 @@ fr:
             existing_account_title: "Vous avez déjà un compte ? Se connecter"
             existing_account_body: ""
       terms:
-        title: "Conditions Générales"
+        title: "Conditions générales"
         sections:
           text_left:
-            title: "Conditions Générales"
+            title: "Conditions générales"
             body: "Lorem ipsum..."
       privacy_policy:
         title: "Politique de confidentialité"

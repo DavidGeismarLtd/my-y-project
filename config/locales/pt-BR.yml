@@ -3971,14 +3971,21 @@ pt:
           cancel: Cancelar
         table:
           header:
-            collaborator: Colaborador
-            action: Ação
+            collaborators: Colaboradores
+            actions: Ações
           row:
             edit: Editar
             remove_collaborator_from_organization:
               confirm: Esta é uma ação destrutiva, todos os dados sobre o colaborador serão perdidos. Tem certeza?
               remove: Remover
             register: Inscrever
+      courses:
+        table:
+          header:
+            title: Título
+            informations: Informações
+            categories: Categorias
+            actions: Ações
       new:
         title:
           quote: Para concluir sua solicitação de orçamento, <strong>Crie uma conta</strong>
@@ -4005,6 +4012,10 @@ pt:
         expected_budget_expenditure: Você gastará %{expected_budget_expenditure} para esta transação
         expected_credit_expenditure: Você gastará %{expected_credit_expenditure} crédito(s) para %{product_title}
         free_transaction: Esta transação é gratuita
+        course: Treinamento
+        selected_collaborators:
+          one: "Colaborador selecionado"
+          other: "Colaboradores selecionados"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Selecionar sessões de treinamento
@@ -4013,6 +4024,10 @@ pt:
         expected_collaborators_enrolled: Você enviará convites para os seguintes colaboradores
         expected_expenditure:
           product_free_of_charge: Esta transação é gratuita
+        collaborator: Colaborador
+        selected_courses:
+          one: "Treinamento selecionado"
+          other: "Treinamentos selecionados"
       index:
         title: Organizações
         table:

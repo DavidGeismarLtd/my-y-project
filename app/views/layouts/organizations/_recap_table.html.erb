@@ -1,10 +1,10 @@
 <div>
   <div class="w-full">
-    <div class="overflow-x-auto">
-      <div class="inline-block min-w-full py-2 align-middle">
-        <div class="overflow-hidden rounded-md border border-riseup-inputs-border-default">
+    <div class="overflow-x-auto bg-white rounded-lg border border-riseup-inputs-border-default">
+      <div class="inline-block min-w-full align-middle">
+        <div class="overflow-y-auto h-full max-h-[600px] relative">
           <table class="min-w-full divide-y divide-riseup-inputs-border-default rounded-md">
-            <thead class="bg-white">
+            <thead class="bg-white hidden">
               <tr>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
                   <%= I18n.t('views.layouts.organizations.recap_table.collaborator') %>
@@ -14,7 +14,7 @@
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="w-full h-full divide-y divide-riseup-inputs-border-default !border-t-0">
               <%= yield %>
             </tbody>
           </table>

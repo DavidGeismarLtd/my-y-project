@@ -12,13 +12,55 @@
      organization
    )
  )  do |form| %>
-   <%= form.hidden_field("collaborator_id", value: collaborator.id) %>
-   <% learning_item_global_product_ids.each do |learning_item_product_id| %>
-    <%= form.hidden_field("learning_item_global_product_ids", multiple: true, value: learning_item_product_id) %>
-   <% end %>
-   <div class='text-sm py-2'>
-     <%= I18n.t('views.organizations.enroll_collaborators_wizard.expected_collaborators_enrolled') %>
-   </div>
+  <div class="hidden">
+    <%= form.hidden_field("collaborator_id", value: collaborator.id) %>
+    <% learning_item_global_product_ids.each do |learning_item_product_id| %>
+      <%= form.hidden_field("learning_item_global_product_ids", multiple: true, value: learning_item_product_id) %>
+    <% end %>
+    <div class='text-sm py-2'>
+      <%= I18n.t('views.organizations.enroll_collaborators_wizard.expected_collaborators_enrolled') %>
+    </div>
+  </div>
+
+  <div>
+    <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase mb-2"><%= I18n.t('views.organizations.enroll_collaborator_wizard.collaborator') %></div>
+      <div class="bg-white rounded-lg border border-riseup-inputs-border-default mt-4">
+        <div class="p-4">
+          <div>
+            <div class="md:flex sm:items-center sm:justify-between items-center">
+              <div class="flex text-left items-center">
+                <div class="hidden flex-shrink-0">
+                  <%= avatar(collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+                </div>
+                <div class="flex-shrink-0 h-10 w-10">
+                  <div class="user-initials-icon shrink-0 grow-0 font-bold w-full h-full rounded-full bg-primary text-white text-sm  flex items-center justify-center">
+                    <%= collaborator.initials %>
+                  </div>
+                </div>
+                <div class="min-w-0 ml-4">
+                  <div class="min-w-0 ">
+                    <p class="text-sm font-medium truncate mb-1">
+                      <%= collaborator.full_name %>
+                    </p>
+                    <p class="flex items-center text-xs">
+                      <span class="truncate text-xs text-riseup-text-light-gray"><%= collaborator.email %></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="flex items-center mb-2">
+      <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.enroll_collaborator_wizard.selected_courses', count: learning_items_products.count) %></div>
+      <div class="ml-2 flex items-center border px-2 py-1 border-riseup-inputs-border-default text-sm font-normal rounded-md">
+        <%= learning_items_products.count %>
+      </div>
+    </div>
    <%= render(
     partial: 'expected_assignations_rows',
     layout: 'layouts/organizations/recap_table',
@@ -32,3 +74,4 @@
         )
     ) %>
 <% end %>
+</div>

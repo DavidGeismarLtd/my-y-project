@@ -4027,14 +4027,21 @@ sr-Latn:
           cancel: Otkaži
         table:
           header:
-            collaborator: Saradnik
-            action: Radnja
+            collaborators: Saradnici
+            actions: Radnje
           row:
             edit: Urеdite
             remove_collaborator_from_organization:
               confirm: Ovo je destruktivna akcija, svi podaci o saradniku će biti izgubljeni. Da li ste sigurni?
               remove: Uklonite
             register: Rеgistrujte sе
+      courses:
+        table:
+          header:
+            title: Naslov
+            informations: Informacije
+            categories: Kategorije
+            actions: Radnje
       new:
         title:
           quote: Da biste završili sa zahtevom za ponudu, molimo vas <strong>Krеirajte nalog</strong>
@@ -4061,6 +4068,11 @@ sr-Latn:
         expected_budget_expenditure: Potrošićete %{expected_budget_expenditure} za ovu transakciju
         expected_credit_expenditure: Potrošićete %{expected_credit_expenditure} kredit(a) za %{product_title}
         free_transaction: Ova transakcija je besplatna
+        course: Kurs
+        selected_collaborators:
+          one: "Izabrani saradnik"
+          few: "Izabrani saradnici"
+          other: "Izabrani saradnici"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Izaberite sesije obuke
@@ -4069,6 +4081,11 @@ sr-Latn:
         expected_collaborators_enrolled: Poslaćete pozivnice za sledeće saradnike
         expected_expenditure:
           product_free_of_charge: Ova transakcija je besplatna
+        collaborator: Saradnik
+        selected_courses:
+          one: "Izabrana obuka"
+          few: "Izabrane obuke"
+          other: "Izabrane obuke"
       index:
         title: Organizacije
         table:

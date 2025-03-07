@@ -3971,14 +3971,21 @@ de:
           cancel: Abbrechen
         table:
           header:
-            collaborator: Mitarbeiter
-            action: Aktion
+            collaborators: Mitarbeiter
+            actions: Aktionen
           row:
             edit: Bearbeiten
             remove_collaborator_from_organization:
               confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
               remove: Entfernen
             register: Anmelden
+      courses:
+        table:
+          header:
+            title: Titel
+            informations: Informationen
+            categories: Kategorien
+            actions: Aktionen
       new:
         title:
           quote: Um Ihre Anfrage für ein Angebot abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
@@ -4005,6 +4012,10 @@ de:
         expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
         expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
         free_transaction: Diese Transaktion ist kostenlos
+        course: Kurs
+        selected_collaborators:
+          one: "Ausgewählter Mitarbeiter"
+          other: "Ausgewählte Mitarbeiter"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Wählen Sie Trainingssitzungen aus
@@ -4013,6 +4024,10 @@ de:
         expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
         expected_expenditure:
           product_free_of_charge: Diese Transaktion ist kostenlos
+        collaborator: Mitarbeiter
+        selected_courses:
+          one: "Ausgewähltes Training"
+          other: "Ausgewählte Trainings"
       index:
         title: Vos Organisations
         table:

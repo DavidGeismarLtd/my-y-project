@@ -3971,14 +3971,21 @@ nl:
           cancel: Annuleren
         table:
           header:
-            collaborator: Medewerker
-            action: Actie
+            collaborators: Samenwerkers
+            actions: Acties
           row:
             edit: Bewerken
             remove_collaborator_from_organization:
               confirm: Dit is een destructieve handeling, alle gegevens over de medewerker gaan verloren. Weet u het zeker?
               remove: Verwijderen
             register: Registreren
+      courses:
+        table:
+          header:
+            title: Titel
+            informations: Informatie
+            categories: Categorieën
+            actions: Acties
       new:
         title:
           quote: Om uw offerteaanvraag te voltooien, gelieve <strong>Maak een account aan</strong>
@@ -4005,6 +4012,10 @@ nl:
         expected_budget_expenditure: U zult %{expected_budget_expenditure} uitgeven voor deze transactie
         expected_credit_expenditure: U zult %{expected_credit_expenditure} krediet(en) uitgeven voor %{product_title}
         free_transaction: Deze transactie is gratis
+        course: Training
+        selected_collaborators:
+          one: "Geselecteerde medewerker"
+          other: "Geselecteerde medewerkers"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Selecteer training sessies
@@ -4013,6 +4024,10 @@ nl:
         expected_collaborators_enrolled: U zult uitnodigingen sturen voor de volgende medewerkers
         expected_expenditure:
           product_free_of_charge: Deze transactie is gratis
+        collaborator: Medewerker
+        selected_courses:
+          one: "Geselecteerde cursus"
+          other: "Geselecteerde cursussen"
       index:
         title: Organisaties
         table:

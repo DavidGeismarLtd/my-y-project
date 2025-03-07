@@ -3971,14 +3971,21 @@ pt:
           cancel: Cancelar
         table:
           header:
-            collaborator: Colaborador
-            action: Ação
+            collaborators: Colaboradores
+            actions: Ações
           row:
             edit: Editar
             remove_collaborator_from_organization:
               confirm: Esta é uma ação destrutiva, todos os dados sobre o colaborador serão perdidos. Tem a certeza?
               remove: Remover
             register: Registar
+      courses:
+        table:
+          header:
+            title: Título
+            informations: Informações
+            categories: Categorias
+            actions: Ações
       new:
         title:
           quote: Para concluir o seu pedido de orçamento, por favor <strong>Crie uma conta</strong>
@@ -4005,6 +4012,10 @@ pt:
         expected_budget_expenditure: Vai gastar %{expected_budget_expenditure} para esta transação
         expected_credit_expenditure: Vai gastar %{expected_credit_expenditure} lugar(es) para %{product_title}
         free_transaction: Esta transação é gratuita
+        course: Formação
+        selected_collaborators:
+          one: "Colaborador selecionado"
+          other: "Colaboradores selecionados"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Selecionar Sessões de formação
@@ -4013,6 +4024,10 @@ pt:
         expected_collaborators_enrolled: Vai enviar convites para os seguintes colaboradores
         expected_expenditure:
           product_free_of_charge: Esta transação é gratuita
+        collaborator: Colaborador
+        selected_courses:
+          one: "Formação selecionada"
+          other: "Formações selecionadas"
       index:
         title: Organizações
         table:
@@ -4075,7 +4090,7 @@ pt:
             other: "%{count} seats available"
           submit: Registar
         universal_credits:
-          title: Universal seats
+          title: Créditos universais
     modal:
       cancel: Cancelar
       submit: Submeter

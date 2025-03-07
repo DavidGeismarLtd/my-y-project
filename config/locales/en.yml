@@ -1776,14 +1776,21 @@ en:
           cancel: Cancel
         table:
           header:
-            collaborator: Collaborator
-            action: Action
+            collaborators: Collaborators
+            actions: Actions
           row:
             edit: Edit
             remove_collaborator_from_organization:
               confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
               remove: Remove
             register: Register
+      courses:
+        table:
+          header:
+            title: Title
+            informations: Informations
+            categories: Categories
+            actions: Actions
       new:
         title:
           quote: To complete your quote request, please <strong>Create an account</strong>
@@ -1810,6 +1817,10 @@ en:
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
         expected_credit_expenditure: You will spend %{expected_credit_expenditure} seat(s) for %{product_title}
         free_transaction: This transaction is free
+        course: Course
+        selected_collaborators:
+          one: "Selected collaborator"
+          other: "Selected collaborators"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Select training sessions
@@ -1818,6 +1829,10 @@ en:
         expected_collaborators_enrolled: You will send invitations for the following collaborators
         expected_expenditure:
           product_free_of_charge: This transaction is free
+        collaborator: Collaborator
+        selected_courses:
+          one: "Selected course"
+          other: "Selected courses"
       index:
         title: Organizations
         table:

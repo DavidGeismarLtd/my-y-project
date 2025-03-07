@@ -7,11 +7,7 @@
       form: form,
       search_placeholder: I18n.t('views.search.collaborators.placeholder') }
     ) do %>
-    <div data-controller="checkbox-select-all">
-    <label class="flex mb-4">
-      <input class="hidden" type="checkbox" data-checkbox-select-all-target="checkboxAll" />
-      <span data-action="click->enroll-collaborators#validate" class="btn btn-primary !inline-flex"><%= I18n.t('views.organizations.enroll_collaborators_wizard.select_all') %></span>
-    </label>
+    <div>
       <%= render(
           partial: 'organizations/collaborators/table',
           layout: 'organizations/layouts/table',

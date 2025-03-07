@@ -3971,14 +3971,21 @@ tr:
           cancel: İptal
         table:
           header:
-            collaborator: Ortak çalışan
-            action: Eylem
+            collaborators: Collaborators
+            actions: Eylemler
           row:
             edit: Düzenleyin
             remove_collaborator_from_organization:
               confirm: Bu yıkıcı bir işlemdir, ortak çalışanla ilgili tüm veriler kaybolacaktır. Emin misiniz?
               remove: Kaldırın
             register: Kayıt olun
+      courses:
+        table:
+          header:
+            title: Başlık
+            informations: Bilgiler
+            categories: Kategoriler
+            actions: Eylemler
       new:
         title:
           quote: Teklifinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
@@ -4005,6 +4012,10 @@ tr:
         expected_budget_expenditure: Bu işlem için %{expected_budget_expenditure} harcayacaksınız
         expected_credit_expenditure: '%{product_title} için %{expected_credit_expenditure} koltuk harcayacaksınız'
         free_transaction: Bu işlem ücretsizdir
+        course: Eğitim
+        selected_collaborators:
+          one: "Seçilen iş birlikçi"
+          other: "Seçilen iş birlikçiler"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Eğitim oturumlarını seçin
@@ -4013,6 +4024,10 @@ tr:
         expected_collaborators_enrolled: Aşağıdaki ortaklar için davetiye göndereceksiniz
         expected_expenditure:
           product_free_of_charge: Bu işlem ücretsizdir
+        collaborator: İş birlikçi
+        selected_courses:
+          one: "Selected course"
+          other: "Selected courses"
       index:
         title: Organizasyonlar
         table:
