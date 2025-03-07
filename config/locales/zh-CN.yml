@@ -3913,14 +3913,21 @@ zh-CN:
           cancel: 取消
         table:
           header:
-            collaborator: 合作者
-            action: 操作
+            collaborators: 合作伙伴
+            actions: 操作
           row:
             edit: 编辑
             remove_collaborator_from_organization:
               confirm: 这是一个破坏性操作，关于合作者的所有数据将丢失。你确定吗？
               remove: 移除
             register: 注册
+      courses:
+        table:
+          header:
+            title: 标题
+            informations: 信息
+            categories: 类别
+            actions: 操作
       new:
         title:
           quote: 为了完成您的报价请求，请 <strong>创建一个帐户</strong>
@@ -3947,6 +3954,9 @@ zh-CN:
         expected_budget_expenditure: 您将为此交易花费%{expected_budget_expenditure}
         expected_credit_expenditure: 您将为%{product_title}花费%{expected_credit_expenditure}积分
         free_transaction: 此次交易免费
+        course: 课程
+        selected_collaborators:
+          other: "选择的合作者"
       enroll_collaborator_wizard:
         select_learning_items:
           title: 选择培训课程
@@ -3955,6 +3965,9 @@ zh-CN:
         expected_collaborators_enrolled: 您将为以下合作者发送邀请
         expected_expenditure:
           product_free_of_charge: 此次交易免费
+        collaborator: 合作者
+        selected_courses:
+          other: "选择的课程"
       index:
         title: 组织
         table:

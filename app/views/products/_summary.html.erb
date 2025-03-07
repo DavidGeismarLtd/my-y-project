@@ -2,7 +2,7 @@
   <div>
     <div>
       <div class="md:flex sm:items-center sm:justify-between items-center">
-        <div class="sm:flex sm:space-x-3 text-left">
+        <div class="sm:flex sm:space-x-3 text-left items-center">
           <div class="flex-shrink-0 hidden md:flex">
               <%= image_tag(
                product.image_cover_url_with_fallbacks(
@@ -13,7 +13,7 @@
           </div>
           <div class="min-w-0">
             <div class="min-w-0">
-              <p class="text-xl font-bold">
+              <p class="text-sm font-semibold">
                 <%= product.yunoo_title %>
               </p>
               <% if learning_item && learning_item.is_a?(ThreeSixtyLearning::Session) %>
@@ -24,7 +24,7 @@
                       ) %>
                 </p>
               <% end %>
-              <p class="flex items-center text-sm text-riseup-text-light-gray">
+              <p class="flex items-center text-xs text-riseup-text-light-gray">
                 <%= product.short_description %>
               </p>
             </div>

@@ -3971,14 +3971,21 @@
           cancel: Kansellere
         table:
           header:
-            collaborator: Samarbeider
-            action: Handling
+            collaborators: Samarbeidspartnere
+            actions: Handlinger
           row:
             edit: Rediger
             remove_collaborator_from_organization:
               confirm: Dette er en destruktiv handling, alle data om samarbeid vil gå tapt. Er du sikker ?
               remove: Fjern
             register: Påmelde
+      courses:
+        table:
+          header:
+            title: Tittel
+            informations: Informasjon
+            categories: Kategorier
+            actions: Handlinger
       new:
         title:
           quote: For å fullføre tilbudsforespørselen, vennligst <strong>Opprett en konto</strong>
@@ -4005,6 +4012,10 @@
         expected_budget_expenditure: Du vil bruke %{expected_budget_expenditure} til denne transaksjonen
         expected_credit_expenditure: Du vil bruke %{expected_credit_expenditure} studiepoeng for %{product_title}
         free_transaction: Denne transaksjonen er gratis
+        course: Kurs
+        selected_collaborators:
+          one: "Valgt samarbeidspartner"
+          other: "Utvalgte samarbeidspartnere"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Velg treningsøkter
@@ -4013,6 +4024,10 @@
         expected_collaborators_enrolled: Du vil sende invitasjoner til følgende samarbeidspartnere
         expected_expenditure:
           product_free_of_charge: Denne transaksjonen er gratis
+        collaborator: Samarbeider
+        selected_courses:
+          one: "Valgt kurs"
+          other: "Valgte kurs"
       index:
         title: Organisasjoner
         table:

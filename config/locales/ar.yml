@@ -4193,14 +4193,21 @@ ar:
           cancel: إلغاء
         table:
           header:
-            collaborator: المتعاون
-            action: إجراء
+            collaborators: المتعاونون
+            actions: الإجراءت
           row:
             edit: تحرير
             remove_collaborator_from_organization:
               confirm: هذا إجراء غير قابل للإلغاء، سيتم فقد جميع البيانات المتعلقة بالمتعاون. هل أنت متأكد؟
               remove: إزالة
             register: تسجيل
+      courses:
+        table:
+          header:
+            title: العنوان
+            informations: المعلومات
+            categories: الفئات
+            actions: الإجراءت
       new:
         title:
           quote: لإكمال طلب عرض الأسعار، يُرجى <strong>إنشاء حساب</strong>
@@ -4227,6 +4234,14 @@ ar:
         expected_budget_expenditure: ستقوم بإنفاق %{expected_budget_expenditure} لهذه العملية
         expected_credit_expenditure: ستقوم بإنفاق %{expected_credit_expenditure} رصيدًا على %{product_title}
         free_transaction: هذه العملية مجانية
+        course: الدورة التدريبية
+        selected_collaborators:
+          zero: "المتعاونون المحددون"
+          one: "المتعاون المحدد"
+          two: "المتعاونان المحددان"
+          few: "المتعاونون المحددون"
+          many: "المتعاونون المحددون"
+          other: "المتعاونون المحددون"
       enroll_collaborator_wizard:
         select_learning_items:
           title: تحديد الدورات التدريبية
@@ -4235,6 +4250,14 @@ ar:
         expected_collaborators_enrolled: سترسل دعوات للمتعاونين التاليين
         expected_expenditure:
           product_free_of_charge: هذه العملية مجانية
+        collaborator: المتعاون
+        selected_courses:
+          zero: "التدريبات المختارة"
+          one: "التدريب المختار"
+          two: "التدريبان المختاران"
+          few: "التدريبات المختارة"
+          many: "التدريبات المختارة"
+          other: "التدريبات المختارة"
       index:
         title: المنظمات
         table:

@@ -4083,14 +4083,21 @@ cs:
           cancel: Zrušit
         table:
           header:
-            collaborator: Spolupracovník
-            action: Akce
+            collaborators: Spolupracovníci
+            actions: Akce
           row:
             edit: Upravit
             remove_collaborator_from_organization:
               confirm: Toto je nevratná akce, všechna data o spolupracovníkovi budou ztracena. Jste si jisti?
               remove: Odebrat
             register: Registrovat
+      courses:
+        table:
+          header:
+            title: Název
+            informations: Informace
+            categories: Kategorie
+            actions: Akce
       new:
         title:
           quote: Chcete-li dokončit žádost o cenovou nabídku, prosím, <strong>Vytvořit účet</strong>
@@ -4117,6 +4124,12 @@ cs:
         expected_budget_expenditure: Za tuto transakci utratíte %{expected_budget_expenditure}
         expected_credit_expenditure: Za produkt %{product_title} utratíte %{expected_credit_expenditure} kreditů<b>)</b>
         free_transaction: Tato transakce je zdarma
+        course: Kurz
+        selected_collaborators:
+          one: "Vybraný spolupracovník"
+          few: "Vybraní spolupracovníci"
+          many: "Vybraní spolupracovníci"
+          other: "Vybraní spolupracovníci"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Vyberte hodiny školení
@@ -4125,6 +4138,12 @@ cs:
         expected_collaborators_enrolled: Odešlete pozvánky pro následující spolupracovníky
         expected_expenditure:
           product_free_of_charge: Tato transakce je zdarma
+        collaborator: Spolupracovník
+        selected_courses:
+          one: "Vybrané školení"
+          few: "Vybraná školení"
+          many: "Vybraná školení"
+          other: "Vybraná školení"
       index:
         title: Organizace
         table:

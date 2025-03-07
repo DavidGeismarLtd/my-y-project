@@ -4083,14 +4083,21 @@ ru:
           cancel: Отмена
         table:
           header:
-            collaborator: Компаньон
-            action: Действие
+            collaborators: Collaborators
+            actions: Действия
           row:
             edit: Редактировать
             remove_collaborator_from_organization:
               confirm: Это необратимое действие, все данные о компаньоне будут утеряны. Вы уверены?
               remove: Удалить
             register: Зарегистрировать
+      courses:
+        table:
+          header:
+            title: Заглавие
+            informations: Информация
+            categories: Категории
+            actions: Действия
       new:
         title:
           quote: Чтобы завершить запрос на получение коммерческого предложения, <strong>Создать аккаунт</strong>
@@ -4117,6 +4124,12 @@ ru:
         expected_budget_expenditure: Вы потратите %{expected_budget_expenditure} на эту транзакцию
         expected_credit_expenditure: Вы потратите %{expected_credit_expenditure} кредит(ов) на %{product_title}
         free_transaction: Эта транзакция бесплатна
+        course: Тренинг
+        selected_collaborators:
+          one: "Выбранный компаньон"
+          few: "Выбранные компаньоны"
+          many: "Выбранные компаньоны"
+          other: "Выбранные компаньоны"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Выберите тренинговые сессии
@@ -4125,6 +4138,12 @@ ru:
         expected_collaborators_enrolled: Вы отправите приглашения следующим сотрудникам
         expected_expenditure:
           product_free_of_charge: Эта транзакция бесплатна
+        collaborator: Компаньон
+        selected_courses:
+          one: "Выбранный курс"
+          few: "Выбранные курсы"
+          many: "Выбранные курсы"
+          other: "Выбранные курсы"
       index:
         title: Организации
         table:
@@ -4189,7 +4208,7 @@ ru:
             other: "%{count} seats available"
           submit: Зарегистрировать
         universal_credits:
-          title: Universal seats
+          title: Универсальные места
     modal:
       cancel: Отмена
       submit: Отправить

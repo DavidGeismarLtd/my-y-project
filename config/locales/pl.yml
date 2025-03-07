@@ -4083,14 +4083,21 @@ pl:
           cancel: Anuluj
         table:
           header:
-            collaborator: Współpracownik
-            action: Działanie
+            collaborators: Współpracownicy
+            actions: Działania
           row:
             edit: Edytuj
             remove_collaborator_from_organization:
               confirm: To destrukcyjna akcja, wszystkie dane o współpracowniku zostaną utracone. Jesteś pewny?
               remove: Usuń
             register: Zarejestruj
+      courses:
+        table:
+          header:
+            title: Nazwa
+            informations: Informacje
+            categories: Kategorie
+            actions: Działania
       new:
         title:
           quote: Aby sfinalizować zapytanie o wycenę, <strong>Utwórz konto</strong>
@@ -4117,6 +4124,12 @@ pl:
         expected_budget_expenditure: Wydasz %{expected_budget_expenditure} na tę transakcję
         expected_credit_expenditure: Wydasz %{expected_credit_expenditure} kredytu na %{product_title}
         free_transaction: Ta transakcja jest bezpłatna
+        course: Kurs
+        selected_collaborators:
+          one: "Wybrany współpracownik"
+          few: "Wybrani współpracownicy"
+          many: "Wybrani współpracownicy"
+          other: "Wybrani współpracownicy"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Wybierz jedną lub więcej sesji szkoleniowych
@@ -4125,6 +4138,12 @@ pl:
         expected_collaborators_enrolled: Wyślesz zaproszenia do następujących współpracowników
         expected_expenditure:
           product_free_of_charge: Ta transakcja jest bezpłatna
+        collaborator: Współpracownik
+        selected_courses:
+          one: "Wybrany kurs"
+          few: "Wybrane kursy"
+          many: "Wybrane kursy"
+          other: "Wybrane kursy"
       index:
         title: Organizacje
         table:

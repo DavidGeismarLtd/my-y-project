@@ -159,7 +159,7 @@ fr:
   collaborators_controller:
     create:
       success: 'Collaborateur créé avec succès'
-      failure: 'Impossible de sauvegarder le collaborateur'
+      failure: 'Impossible d''enregistrer le collaborateur'
   organizations_controller:
     upload_collaborators:
       success_message: "Nous traitons actuellement votre fichier, merci de recharger votre page dans quelques instants pour voir les collaborateurs"
@@ -173,8 +173,8 @@ fr:
       notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
   import_collaborators_mailer:
     errors:
-      subject: Des collaborateurs n'ont pas pu être créée
-      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      subject: Des collaborateurs n'ont pas pu être créés
+      not_created: Des erreurs sont survenues durant l'import et certains collaborateurs n'ont pas pu être enregistré
       not_registered_header:
         collaborator: Erreurs
   register_collaborators_mailer:
@@ -205,7 +205,7 @@ fr:
       add_budget: 'Achat budget de formation pour une valeur de :'
     errors:
       cart_already_includes_item: Ce produit à déjà été ajouté au panier
-      full_session: "%{session details} ne peut plus accueillir de nouveaux participants. Veuillez choisir une autre session."
+      full_session: "%{session_details} ne peut plus accueillir de nouveaux participants. Veuillez choisir une autre session."
       stripe:
         api_error: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
         invalid_request: 'Une erreur est survenue. Merci de contacter l''administrateur du site : %{error}'
@@ -324,25 +324,25 @@ fr:
         not_found_in_database: Ce compte n'existe pas
       unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
       unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-      locked: Votre inscription a été réalisée avec succès. Cependant, nous ne pouvons pas vous connecter car votre compte est verrouillé.
+      locked: Votre inscription a réussi. Cependant, nous ne pouvons pas vous connecter car votre compte est verrouillé.
       invalid: '%{authentication_keys} ou mot de passe invalide.'
       invalid_token: Jeton d'authentification incorrect.
       timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
-      inactive: Votre inscription a été réalisée avec succès. Cependant, nous ne pouvons pas vous connecter car votre compte n'est pas encore activé.
+      inactive: Votre inscription a réussi. Cependant, nous ne pouvons pas vous connecter car votre compte n'est pas encore activé.
       user:
         already_authenticated_as_user: Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter
-        already_authenticated: Vous êtes déjà connecté
-        not_found_in_database: '%{authentication_keys} ou mot de passe invalide.'
+        already_authenticated: Vous êtes déjà authentifié
+        not_found_in_database: Ce compte n'existe pas
         unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
         unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-        locked: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
-        invalid: Identifiant %{authentication_keys} ou mot de passe invalide.
+        locked: Vous vous êtes bien inscrit. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
+        invalid: '%{authentication_keys} ou mot de passe invalide.'
         invalid_token: Jeton d'authentification incorrect.
         timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
-        inactive: Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
+        inactive: Vous vous êtes bien inscrit. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé.
     sessions:
-      signed_out: Vous êtes bien déconnecté
-      signed_in: vous êtes bien connecté
+      signed_out: Déconnexion réussie.
+      signed_in: Connexion réussie.
       user:
         signed_out: Vous êtes bien déconnecté
         signed_in: vous êtes bien connecté
@@ -594,7 +594,7 @@ fr:
       gradient_banner: Bannière en dégradé
       tags: Étiquettes
       font: Typographie
-      app_logo_footer: Logo Footer
+      app_logo_footer: Logo de pied de page pour ordinateur
       app_logo: Logo
       logo_1x1: Logo mobile
       tag_background_color: Couleur de fond des tags (à venir)
@@ -1337,8 +1337,8 @@ fr:
         gradient_banner: Bannière dégradée
         tags: Étiquettes
         font: Typographie
-        app_logo_footer: Logo Footer
-        app_logo: Logo
+        app_logo_footer: Logo de pied de page pour ordinateur
+        app_logo: Logo d'en-tête pour ordinateur
         logo_1x1: Logo mobile
         tag_background_color: Couleur de fond des tags (à venir)
         tag_text_color: Couleur du texte des tags (à venir)
@@ -2086,8 +2086,8 @@ fr:
         gradient_banner: Bannière dégradée
         tags: Étiquettes
         font: Typographie
-        app_logo_footer: Logo Footer
-        app_logo: Logo
+        app_logo_footer: Logo de pied de page pour ordinateur
+        app_logo: Logo d'en-tête pour ordinateur
         logo_1x1: Logo mobile
         tag_background_color: Couleur de fond des tags (à venir)
         tag_text_color: Couleur du texte des tags (à venir)
@@ -2665,7 +2665,7 @@ fr:
         other: Valeurs des champs personnalisés
       yunoo/custom_field_definitions:
         one: Définition de champ personnalisé
-        other: Définition de champ personnalisé
+        other: Définitions de champ personnalisé
       catalogs_product:
         one: Produit
         other: Produits
@@ -3045,7 +3045,7 @@ fr:
         gradient_banner: Bannière dégradée
         tags: Étiquettes
         font: Typographie
-        app_logo_footer: Logo Footer
+        app_logo_footer: Logo de pied de page pour ordinateur
         app_logo: Logo
         logo_1x1: Logo mobile
         tag_background_color: Couleur de fond des tags (à venir)
@@ -3720,7 +3720,7 @@ fr:
           <p>Votre site de catalogue de formations est déjà en ligne et accessible à l'adresse suivante : <a href='%{site_url}'>%{site_url}</a></p>
           <p>Nous sommes impatients de vous accompagner dans le déploiement de votre catalogue de formations en ligne avec Yunoo.</p>
       account_owner:
-        confirm_stripe: "Pour commencer à vendre des formations en ligne, vous devez créer votre compte stripe en cliquant sur ce lien "
+        confirm_stripe: "Pour commencer à vendre des formations en ligne, vous devez créer votre compte Stripe en cliquant sur ce lien "
         congrats_html: |
           <p>Nous sommes ravis de vous avoir parmi nous. Pour bien démarrer, suivez ces étapes clés :</p>
 
@@ -3962,14 +3962,21 @@ fr:
           cancel: Annuler
         table:
           header:
-            collaborator: Collaborateur
-            action: Action
+            collaborators: Collaborateurs
+            actions: Actions
           row:
             edit: Modifier
             remove_collaborator_from_organization:
               confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
               remove: Supprimer
             register: Inscrire
+      courses:
+        table:
+          header:
+            title: Titre
+            informations: Informations
+            categories: Catégories
+            actions: Actions
       new:
         title:
           quote: Pour finaliser votre demande de devis, veuillez <strong>Créer un compte</strong>
@@ -3996,6 +4003,10 @@ fr:
         expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
         expected_credit_expenditure: Vous allez dépenser %{expected_credit_expenditure} place(s) pour %{product_title}
         free_transaction: Cette transaction est gratuite
+        course: Formation
+        selected_collaborators:
+          one: "Collaborateur sélectionné"
+          other: "Collaborateurs sélectionnés"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Séléctionner une ou plusieurs sessions de formation
@@ -4004,6 +4015,10 @@ fr:
         expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
         expected_expenditure:
           product_free_of_charge: Cette transaction est gratuite
+        collaborator: Collaborateur
+        selected_courses:
+          one: "Formation sélectionnée"
+          other: "Formations sélectionnées"
       index:
         title: Vos Organisations
         table:
@@ -4185,7 +4200,7 @@ fr:
       support: Support
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
       contect_page: Page de contact
-      training_available: La formation est disponible!
+      training_available: Votre formation est disponible !
     cart:
       show:
         tax_info: Les éventuelles taxes seront calculées à l'étape de paiement
@@ -4545,8 +4560,8 @@ fr:
         invalid_email: Merci d'indiquer un email valide
     organizations_owners:
       errors:
-        invalid_email: Merci d'indiquer un e-mail valide
-        organization_owner_already_exists: Un compte existe déjà avec cet e-mail
+        invalid_email: Merci d'indiquer une adresse e-mail valide
+        organization_owner_already_exists: Un compte existe déjà avec cette adresse e-mail
     mobility_translations:
       title_form: Traduction pour
       title_form_in: en
@@ -4568,7 +4583,7 @@ fr:
       submit: Sauvegarder
       create: Créer
     placeholders:
-      font_css_rule: Ajouter la règle CSS de police (par exemple, 'Raleway', sans-serif;) pour votre typographie
+      font_css_rule: Ajouter la règle CSS de police (par exemple, « Raleway », sans-serif;) pour votre typographie
       font_href: Entrez le lien vers votre police (par exemple, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
   ctas:

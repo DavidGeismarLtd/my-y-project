@@ -3971,14 +3971,21 @@ el:
           cancel: Ακύρωση
         table:
           header:
-            collaborator: Συνεργάτης
-            action: Ενέργεια
+            collaborators: Συνεργάτες
+            actions: Ενέργειες
           row:
             edit: Επεξεργασία
             remove_collaborator_from_organization:
               confirm: Αυτή είναι μια καταστροφική ενέργεια, όλα τα δεδομένα για τον συνεργάτη θα χαθούν. Είστε σίγουροι;
               remove: Κατάργηση
             register: Εγγραφείτε
+      courses:
+        table:
+          header:
+            title: Τίτλος
+            informations: Πληροφορίες
+            categories: Κατηγορίες
+            actions: Ενέργειες
       new:
         title:
           quote: Για να ολοκληρώσετε το αίτημα προσφοράς σας, παρακαλώ <strong>Δημιουργία λογαριασμού</strong>
@@ -4005,6 +4012,10 @@ el:
         expected_budget_expenditure: Θα ξοδέψετε %{expected_budget_expenditure} για αυτή τη συναλλαγή
         expected_credit_expenditure: Θα ξοδέψετε %{expected_credit_expenditure} μονάδες για %{product_title}
         free_transaction: Αυτή η συναλλαγή είναι δωρεάν
+        course: Κατάρτιση
+        selected_collaborators:
+          one: "Επιλεγμένος συνεργάτης"
+          other: "Επιλεγμένοι συνεργάτες"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Επιλέξτε συνεδρίες κατάρτισης
@@ -4013,6 +4024,10 @@ el:
         expected_collaborators_enrolled: Θα αποστείλετε προσκλήσεις για τους ακόλουθους συνεργάτες
         expected_expenditure:
           product_free_of_charge: Αυτή η συναλλαγή είναι δωρεάν
+        collaborator: Συνεργάτης
+        selected_courses:
+          one: "Επιλεγμένο εκπαιδευτικό πρόγραμμα"
+          other: "Επιλεγμένα εκπαιδευτικά προγράμματα"
       index:
         title: Οργανισμοί
         table:

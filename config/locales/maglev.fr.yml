@@ -5,12 +5,12 @@ fr:
         style:
           settings:
             primary_font: "Police principale"
-            tag_background_color: "Couleur de fond des tags (à venir)"
-            tag_text_color: "Couleur du texte des tags (à venir)"
+            tag_background_color: "Couleur de fond des étiquettes (à venir)"
+            tag_text_color: "Couleur du texte des étiquettes (à venir)"
             callback_modal_divider: "Modale"
             base_text_color: "Couleur de base texte"
             btn_primary_divider: "Bouton principal"
-            btn_primary_hint: "Exemples de boutons principaux : Découvrir, acheter maintenant"
+            btn_primary_hint: "Exemples de boutons principaux : Découvrir, Acheter maintenant"
             btn_primary_background_color: "Couleur d’arrière-plan"
             btn_primary_text_color: "Couleur du texte"
             btn_secondary_divider: "Bouton secondaire"

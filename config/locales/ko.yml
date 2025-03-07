@@ -3915,14 +3915,21 @@ ko:
           cancel: 취소
         table:
           header:
-            collaborator: 공동 작업자
-            action: 작업
+            collaborators: 공동 작업자
+            actions: 작업
           row:
             edit: 편집
             remove_collaborator_from_organization:
               confirm: 이 작업은 취소할 수 없으며, 공동 작업자에 대한 모든 데이터가 손실됩니다. 계속하시겠습니까?
               remove: 제거
             register: 등록
+      courses:
+        table:
+          header:
+            title: 제목
+            informations: 정보
+            categories: 카테고리
+            actions: 작업
       new:
         title:
           quote: 견적 요청을 완료하려면 <strong>계정을 생성하세요</strong>
@@ -3949,6 +3956,9 @@ ko:
         expected_budget_expenditure: 이 거래에 대해 %{expected_budget_expenditure}가 청구됩니다.
         expected_credit_expenditure: '%{product_title}에 대해 %{expected_credit_expenditure} 크레딧을(를) 사용합니다.'
         free_transaction: 이 거래는 무료입니다.
+        course: 교육
+        selected_collaborators:
+          other: "선택된 공동 작업자"
       enroll_collaborator_wizard:
         select_learning_items:
           title: 교육 세션 선택
@@ -3957,6 +3967,9 @@ ko:
         expected_collaborators_enrolled: 다음 공동 작업자에 대한 초대를 보내드립니다.
         expected_expenditure:
           product_free_of_charge: 이 거래는 무료입니다.
+        collaborator: 공동 작업자
+        selected_courses:
+          other: "선택한 교육"
       index:
         title: 조직
         table:
@@ -4018,7 +4031,7 @@ ko:
             other: "%{count} seats available"
           submit: 등록
         universal_credits:
-          title: Universal seats
+          title: 유니버설 시트
     modal:
       cancel: 취소
       submit: 제출

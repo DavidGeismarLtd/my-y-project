@@ -2,51 +2,51 @@ ro:
   maglev_preset:
     pages:
       new_organization:
-        title: "New Organization"
+        title: "Organizație nouă"
       authors:
-        title: "Authors"
+        title: "Autori"
       index:
-        title: "Home"
+        title: "Acasă"
         sections:
           all_products:
             title: "Cloud Academy"
-            subtitle: "We have been training you in cloud computing for 30 years!"
+            subtitle: "Vă oferim cursuri de cloud computing de 30 de ani!"
           footer_01:
-            catch_phrase: "Preparing employees for career changes through upskilling"
+            catch_phrase: "Pregătim angajații pentru schimbări de carieră prin perfecționare"
       contact:
-        title: "Contact Us"
+        title: "Contactați-ne"
         sections:
           contact_simple:
-            title: "Contact Us"
+            title: "Contactați-ne"
             body: "Lorem ipsum..."
-            form_title: "Send a message"
+            form_title: "Trimiteți un mesaj"
       select_account:
-        title: "Select an account"
+        title: "Selectați un cont"
         sections:
           select_account:
-            individual_account_title: "Create an individual account"
-            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
-            team_account_title: "Create a business account"
-            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
-            existing_account_title: "Already have an account? Sign in"
+            individual_account_title: "Creați un cont individual"
+            individual_account_body: "Contul individual vă permite să consultați catalogul și să cumpărați cursuri de training pentru a vă instrui."
+            team_account_title: "Creați un cont de afaceri"
+            team_account_body: "<strong>De ce să creați un cont de afaceri?</strong>Un cont de afaceri vă permite, în calitate de lider de echipă, să achiziționați mai multe cursuri de training și să le atribuiți fiecăruia dintre angajații vizați. <br> <strong>Cum vă înregistrați echipa?</strong> Toate cursurile de training achiziționate sunt listate în contul dvs. După ce ați introdus informațiile membrilor echipei dvs. (nume, prenume, adresă de email), aceștia vor primi un email pentru a putea urmări cursurile de training pe care le-ați atribuit."
+            existing_account_title: "Aveți deja un cont? Conectați-vă"
             existing_account_body: ""
           account_01:
-            title: "Please select the type of account you wish to create"
-            individual_account_title: "Create an individual account"
+            title: "Vă rugăm să selectați tipul de cont pe care doriți să îl creați"
+            individual_account_title: "Creați un cont individual"
             individual_account_body: ""
-            team_account_title: "Create a business account"
+            team_account_title: "Creați un cont de afaceri"
             team_account_body: ""
-            existing_account_title: "Already have an account? Log in"
+            existing_account_title: "Aveți deja un cont? Conectați-vă"
             existing_account_body: ""
       terms:
-        title: "Terms and Conditions"
+        title: "Termeni și condiții"
         sections:
           text_left:
-            title: "Terms and Conditions"
+            title: "Termeni și condiții"
             body: "Lorem ipsum..."
       privacy_policy:
-        title: "Privacy Policy"
+        title: "Politica de confidențialitate"
         sections:
           text_left:
-            title: "Privacy Policy"
+            title: "Politica de confidențialitate"
             body: "Lorem ipsum..."

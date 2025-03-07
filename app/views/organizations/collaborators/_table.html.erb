@@ -3,32 +3,35 @@
 <% with_details_modal = false if local_assigns[:with_details_modal].nil? %>
 <% form = false if local_assigns[:form].nil? %>
 
-<thead class="bg-gray-50 sticky top-0 z-10 hidden">
+<thead class="sticky bg-white top-0 z-10 box-shadow-border">
   <tr>
     <% if form %>
-      <th scope="col" class="px-6 py-3">
-                 <%= check_box_tag(
-                     nil,
-                     nil,
-                     false,
-                     data: {
-                       controller: "checkbox",
-                       action: "click->checkbox#selectAll change->enroll-collaborators#validate",
-                       target: 'checkbox.selectAllCheckbox',
-                       checkbox_checkoxes_target_selector_value: '.collaborator-checkbox'
-                     },
-                     class: "absolute left-4 top-1/2 -mt-2 h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:ring-indigo-500 sm:left-6"
-                   )
-                 %>
+      <th scope="col" class="px-4 py-4">
+        <div>
+          <%= check_box_tag(
+              nil,
+              nil,
+              false,
+              data: {
+                controller: "checkbox",
+                action: "click->checkbox#selectAll change->enroll-collaborators#validate",
+                target: 'checkbox.selectAllCheckbox',
+                checkbox_checkoxes_target_selector_value: '.collaborator-checkbox'
+              },
+            )
+          %>
+        </div>
         </th>
     <% end %>
     <th scope="col"
-        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-        <%= I18n.t('collaborator', scope: i18n_scope) %></th>
+        class="p-4 text-left text-xs text-riseup-inputs-border-darker font-bold uppercase">
+        <%= I18n.t('collaborators', scope: i18n_scope) %></th>
     <% if with_actions %>
       <th scope="col"
-          class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-          <%= I18n.t('action', scope: i18n_scope) %></th>
+          class="p-4 text-right text-xs text-riseup-inputs-border-darker font-bold uppercase">
+          <%= I18n.t('actions', scope: i18n_scope) %></th>
+    <% else %>
+      <th scope="col"></th>
     <% end %>
   </tr>
 </thead>

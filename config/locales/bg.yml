@@ -3971,14 +3971,21 @@ bg:
           cancel: Отмяна
         table:
           header:
-            collaborator: Сътрудник
-            action: Действие
+            collaborators: Сътрудници
+            actions: Действия
           row:
             edit: Редактиране
             remove_collaborator_from_organization:
               confirm: Това е деструктивно действие, всички данни за сътрудника ще бъдат загубени. Сигурни ли сте?
               remove: Премахване
             register: Регистриране
+      courses:
+        table:
+          header:
+            title: Заглавие
+            informations: Информации
+            categories: Категории
+            actions: Действия
       new:
         title:
           quote: За да завършите заявката си за оферта, моля, <strong>Създаване на профил</strong>
@@ -4005,6 +4012,10 @@ bg:
         expected_budget_expenditure: Ще похарчите %{expected_budget_expenditure} за тази транзакция
         expected_credit_expenditure: Ще изразходвате %{expected_credit_expenditure} кредит(а) за %{product_title}
         free_transaction: Тази транзакция е безплатна
+        course: Обучение
+        selected_collaborators:
+          one: "Избран сътрудник"
+          other: "Избрани сътрудници"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Изберете сесии на обучение
@@ -4013,6 +4024,10 @@ bg:
         expected_collaborators_enrolled: Ще изпратите покани за следните сътрудници
         expected_expenditure:
           product_free_of_charge: Тази транзакция е безплатна
+        collaborator: Сътрудник
+        selected_courses:
+          one: "Избран курс"
+          other: "Избрани курсове"
       index:
         title: Организации
         table:

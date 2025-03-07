@@ -3915,14 +3915,21 @@ th:
           cancel: ยกเลิก
         table:
           header:
-            collaborator: ผู้ทำงานร่วมกัน
-            action: การดำเนินการ
+            collaborators: Collaborators
+            actions: การดำเนินการ
           row:
             edit: แก้ไข
             remove_collaborator_from_organization:
               confirm: นี่เป็นการดำเนินการที่ไม่สามารถย้อนกลับได้ ข้อมูลทั้งหมดเกี่ยวกับผู้ทำงานร่วมกันจะสูญหาย คุณแน่ใจหรือไม่
               remove: ลบ
             register: ลงทะเบียน
+      courses:
+        table:
+          header:
+            title: ชื่อ
+            informations: ข้อมูล
+            categories: หมวดหมู่
+            actions: การดำเนินการ
       new:
         title:
           quote: ในการกรอกคำขอใบเสนอราคาของคุณ โปรด<strong>สร้างบัญชี</strong>
@@ -3949,6 +3956,9 @@ th:
         expected_budget_expenditure: คุณจะใช้จ่าย %{expected_budget_expenditure} สำหรับธุรกรรมนี้
         expected_credit_expenditure: คุณจะใช้จ่าย %{expected_credit_expenditure} เครดิตสำหรับ %{product_title}
         free_transaction: ธุรกรรมนี้ฟรี
+        course: หลักสูตร
+        selected_collaborators:
+          other: "ผู้ทำงานร่วมกันที่เลือก"
       enroll_collaborator_wizard:
         select_learning_items:
           title: เลือกเซสชันการฝึกอบรม
@@ -3957,6 +3967,9 @@ th:
         expected_collaborators_enrolled: คุณจะส่งคำเชิญสำหรับผู้ทำงานร่วมกันต่อไปนี้
         expected_expenditure:
           product_free_of_charge: ธุรกรรมนี้ฟรี
+        collaborator: ผู้ทำงานร่วมกัน
+        selected_courses:
+          other: "หลักสูตรที่เลือก"
       index:
         title: องค์กร
         table:
@@ -4018,7 +4031,7 @@ th:
             other: "มีที่นั่งว่าง %{count} ที่"
           submit: ลงทะเบียน
         universal_credits:
-          title: Universal seats
+          title: Universal Seats
     modal:
       cancel: ยกเลิก
       submit: ส่ง

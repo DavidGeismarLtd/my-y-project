@@ -3915,14 +3915,21 @@ ja:
           cancel: キャンセル
         table:
           header:
-            collaborator: コラボレーター
-            action: 操作
+            collaborators: コラボレーター
+            actions: 操作
           row:
             edit: 編集する
             remove_collaborator_from_organization:
               confirm: これは破壊的なアクションです。コラボレーターに関するすべてのデータが失われます。本当によろしいですか？
               remove: 削除する
             register: 登録
+      courses:
+        table:
+          header:
+            title: タイトル
+            informations: 情報
+            categories: カテゴリ
+            actions: 操作
       new:
         title:
           quote: 見積依頼を完了するには、<strong>アカウントを作成する</strong>
@@ -3949,6 +3956,9 @@ ja:
         expected_budget_expenditure: この取引には%{expected_budget_expenditure}をお支払いいただきます。
         expected_credit_expenditure: '%{product_title}に%{expected_credit_expenditure}クレジットを使用します<b>)</b>'
         free_transaction: この取引は無料です。
+        course: トレーニング
+        selected_collaborators:
+          other: "選択済みのコラボレーター"
       enroll_collaborator_wizard:
         select_learning_items:
           title: トレーニングセッションを選択する
@@ -3957,6 +3967,9 @@ ja:
         expected_collaborators_enrolled: 以下のコラボレーターに招待状を送信します
         expected_expenditure:
           product_free_of_charge: この取引は無料です
+        collaborator: コラボレーター
+        selected_courses:
+          other: "選択されたコース"
       index:
         title: 組織
         table:

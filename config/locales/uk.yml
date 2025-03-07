@@ -4083,14 +4083,21 @@ uk:
           cancel: Скасувати
         table:
           header:
-            collaborator: Співавтор
-            action: Дія
+            collaborators: Співробітники
+            actions: Дії
           row:
             edit: Редагувати
             remove_collaborator_from_organization:
               confirm: Це незворотна дія, всі дані про співавтора буде втрачено. Ви впевнені?
               remove: Видалити
             register: Зареєструвати
+      courses:
+        table:
+          header:
+            title: Заголовок
+            informations: Відомості
+            categories: Категорії
+            actions: Дії
       new:
         title:
           quote: Щоб завершити ваш запит на комерційну пропозицію, будь ласка, <strong>створіть обліковий запис</strong>
@@ -4117,6 +4124,12 @@ uk:
         expected_budget_expenditure: Ви витратите %{expected_budget_expenditure} на цю транзакцію
         expected_credit_expenditure: Ви витратите %{expected_credit_expenditure} кредит(и) на %{product_title}
         free_transaction: Ця транзакція безкоштовна
+        course: Тренінг
+        selected_collaborators:
+          one: "Вибраний співавтор"
+          few: "Вибрані співавтори"
+          many: "Вибрані співавтори"
+          other: "Вибрані співавтори"
       enroll_collaborator_wizard:
         select_learning_items:
           title: Виберіть навчальні сесії
@@ -4125,6 +4138,12 @@ uk:
         expected_collaborators_enrolled: Ви надішлете запрошення наступним співавторам
         expected_expenditure:
           product_free_of_charge: Ця транзакція безкоштовна
+        collaborator: Співавтор
+        selected_courses:
+          one: "Selected course"
+          few: "Selected courses"
+          many: "Selected courses"
+          other: "Selected courses"
       index:
         title: Організації
         table:
