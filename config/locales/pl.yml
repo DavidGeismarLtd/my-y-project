@@ -3671,6 +3671,7 @@ pl:
       remove_tier: Usuń poziom
       add_tier: Dodaj poziom
   menu:
+    syncs: Synchronizacje
     authors: Nasi facylitatorzy
     categories: Kategorie
     admin:

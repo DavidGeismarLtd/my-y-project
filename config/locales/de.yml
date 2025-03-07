@@ -3559,6 +3559,7 @@ de:
       remove_tier: Stufe entfernen
       add_tier: Tarif hinzufügen
   menu:
+    syncs: Synchronisierungen
     authors: Unsere Moderatoren
     categories: Kategorien
     admin:

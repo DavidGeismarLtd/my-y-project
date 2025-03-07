@@ -3615,6 +3615,7 @@ ro:
       remove_tier: Eliminați nivel
       add_tier: Adăugați un nivel
   menu:
+    syncs: Sincronizări
     authors: Formatorii noștri
     categories: Categorii
     admin:

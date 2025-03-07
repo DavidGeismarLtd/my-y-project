@@ -3559,6 +3559,7 @@ el:
       remove_tier: Κατάργηση επιπέδου
       add_tier: Προσθήκη επιπέδου
   menu:
+    syncs: Συγχρονισμοί
     authors: Οι διευκολυντές μας
     categories: Κατηγορίες
     admin:

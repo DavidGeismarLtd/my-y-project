@@ -3671,6 +3671,7 @@ cs:
       remove_tier: Odebrat úroveň
       add_tier: Přidat úroveň
   menu:
+    syncs: Synchronizace
     authors: Naši asistenti
     categories: Kategorie
     admin:

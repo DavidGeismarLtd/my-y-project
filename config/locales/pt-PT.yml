@@ -3559,6 +3559,7 @@ pt:
       remove_tier: Remover nível
       add_tier: Adicionar um nível
   menu:
+    syncs: Sincronizações
     authors: Os nossos formadores
     categories: Categorias
     admin:

@@ -3671,6 +3671,7 @@ ru:
       remove_tier: Удалить уровень
       add_tier: Добавить уровень
   menu:
+    syncs: Синхронизации
     authors: Наши инструкторы
     categories: Категории
     admin:

@@ -3503,6 +3503,7 @@ vi:
       remove_tier: Gỡ bỏ cấp độ
       add_tier: Thêm cấp độ
   menu:
+    syncs: Đồng bộ hóa
     authors: Người hướng dẫn của chúng tôi
     categories: Chuyên mục
     admin:

@@ -3615,6 +3615,7 @@ sr-Latn:
       remove_tier: Ukloni nivo
       add_tier: Dodaj nivo
   menu:
+    syncs: Sinhronizacije
     authors: Naši facilitatori
     categories: Kategorije
     admin:

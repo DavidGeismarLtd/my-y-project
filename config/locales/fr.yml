@@ -3559,6 +3559,7 @@ fr:
       remove_tier: Supprimer le niveau
       add_tier: Ajouter un niveau
   menu:
+    syncs: Synchronisations
     authors: Nos formateurs
     categories: Catégories
     admin:
@@ -3593,7 +3594,7 @@ fr:
     mission: notre mission
     contact: contact
     home: accueil
-    pedagogical_space: mon espace pédagogique
+    pedagogical_space: Mon espace pédagogique
     about: à propos
     help: aide
   product_card:

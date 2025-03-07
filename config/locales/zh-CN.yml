@@ -3503,6 +3503,7 @@ zh-CN:
       remove_tier: 移除层级
       add_tier: 添加层级
   menu:
+    syncs: 同步
     authors: 我们的协调人
     categories: 类别
     admin:

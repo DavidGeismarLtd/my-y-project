@@ -3503,6 +3503,7 @@ ko:
       remove_tier: Remove tier
       add_tier: Add a tier
   menu:
+    syncs: Synchronizations
     authors: 우리 진행자
     categories: 카테고리
     admin:

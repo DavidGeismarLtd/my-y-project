@@ -3559,6 +3559,7 @@ it:
       remove_tier: Remove tier
       add_tier: Add a tier
   menu:
+    syncs: Sincronizzazioni
     authors: I nostri facilitatori
     categories: Categorie
     admin:

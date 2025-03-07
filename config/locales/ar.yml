@@ -3783,6 +3783,7 @@ ar:
       remove_tier: إزالة الشريحة
       add_tier: إضافة شريحة
   menu:
+    syncs: عمليات المزامنة
     authors: الميسرون لدينا
     categories: الفئات
     admin:

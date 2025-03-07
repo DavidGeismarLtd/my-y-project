@@ -3559,6 +3559,7 @@
       remove_tier: Fjern nivå
       add_tier: Legg til et nivå
   menu:
+    syncs: Synkroniseringer
     authors: Våre tilretteleggere
     categories: Kategorier
     admin:

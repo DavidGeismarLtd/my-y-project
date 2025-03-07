@@ -3503,6 +3503,7 @@ ja:
       remove_tier: 階層を削除する
       add_tier: 階層を追加する
   menu:
+    syncs: 同期
     authors: 講師陣
     categories: カテゴリ
     admin:

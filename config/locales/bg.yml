@@ -3559,6 +3559,7 @@ bg:
       remove_tier: Премахване на ниво
       add_tier: Добавяне на ниво
   menu:
+    syncs: Синхронизация
     authors: Нашите фасилитатори
     categories: Категории
     admin:

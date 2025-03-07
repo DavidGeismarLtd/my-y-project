@@ -3559,6 +3559,7 @@ tr:
       remove_tier: Katmanı kaldır
       add_tier: Katman ekle
   menu:
+    syncs: Synchronizations
     authors: Eğitmenlerimiz
     categories: Kategoriler
     admin:

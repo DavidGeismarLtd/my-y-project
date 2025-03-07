@@ -3503,6 +3503,7 @@ th:
       remove_tier: ลบระดับราคา
       add_tier: เพิ่มระดับราคา
   menu:
+    syncs: การประสานข้อมูล
     authors: ผู้ให้บริการของเรา
     categories: หมวดหมู่
     admin:

@@ -3559,6 +3559,7 @@ nl:
       remove_tier: Verwijder niveau
       add_tier: Een niveau toevoegen
   menu:
+    syncs: Synchronisaties
     authors: Onze begeleiders
     categories: Categorieën
     admin:
