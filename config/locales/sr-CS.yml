@@ -513,14 +513,14 @@ sr-Latn:
       status: Status
       data: Podaci
       organization: Organizacija
-      registrations: Inskripcije
+      registrations: Registracije
       statuses:
-        approved: Odobreno
-        approved_subject_to_payment: Odobreno uz uslov da se izvrši plaćanje
+        approved: Approved
+        approved_subject_to_payment: Odobreno uz plaćanje
         pending: Na čekanju
         accepted: Prihvaćeno
         rejected: Odbijeno
-        payment_completed: Plaćanje dovršeno
+        payment_completed: Plaćanje završeno
     organization_form:
       password: Lozinka
       name: Naziv organizacije
@@ -1111,6 +1111,13 @@ sr-Latn:
       item: Stavka (Proizvod/Organizacija...)
     remove_tier: Uklonite nivo
     add_tier: Dodajte nivo
+    registration_requests:
+      statuses:
+        approved: Odobreno
+        pending: Na čekanju
+        rejected: Odbijeno
+        payment_completed: Plaćanje završeno
+        approved_subject_to_payment: Odobreno uz plaćanje
   helpers:
     label:
       account_owner:
@@ -1260,10 +1267,10 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Registracija
+        registrations: Registracije
         statuses:
           approved: Odobreno
-          approved_subject_to_payment: Odobreno uz uslov da se izvrši plaćanje
+          approved_subject_to_payment: Approved subject to payment
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
@@ -1858,6 +1865,13 @@ sr-Latn:
         item: Stavka (Proizvod/Organizacija...)
       remove_tier: Ukloni nivo
       add_tier: Dodaj nivo
+      registration_requests:
+        statuses:
+          approved: Odobreno
+          pending: Na čekanju
+          rejected: Odbijeno
+          payment_completed: Plaćanje završeno
+          approved_subject_to_payment: Odobreno uz uslov plaćanja
   activemodel:
     errors:
       models:
@@ -2013,10 +2027,10 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Registracija
+        registrations: Registracije
         statuses:
           approved: Odobreno
-          approved_subject_to_payment: Odobreno uz uslov da se izvrši plaćanje
+          approved_subject_to_payment: Odobreno uz plaćanje
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
@@ -2611,6 +2625,13 @@ sr-Latn:
         item: Stavka (Proizvod/Organizacija...)
       remove_tier: Ukloni nivo
       add_tier: Dodaj nivo
+      registration_requests:
+        statuses:
+          approved: Odobri
+          pending: Na čekanju
+          rejected: Odbijeno
+          payment_completed: Plaćanje završeno
+          approved_subject_to_payment: Odobreno uz uslov plaćanja
   activerecord:
     errors:
       models:
@@ -3032,14 +3053,14 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Registracija
+        registrations: Inscriptions
         statuses:
-          approved: Odobreno
-          approved_subject_to_payment: Odobreno uz uslov plaćanja
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
-          payment_completed: Plaćanje dovršeno
+          payment_completed: Payment completed
       organization_form:
         password: Lozinka
         name: Naziv organizacije
@@ -3630,8 +3651,15 @@ sr-Latn:
         item: Stavka (proizvod/organizacija...)
       remove_tier: Ukloni nivo
       add_tier: Dodaj nivo
+      registration_requests:
+        statuses:
+          approved: Odobri
+          pending: Na čekanju
+          rejected: Odbijeno
+          payment_completed: Plaćanje završeno
+          approved_subject_to_payment: Odobreno uz uslov plaćanja
   menu:
-    syncs: Sinhronizacije
+    syncs: Synchronizations
     authors: Naši facilitatori
     categories: Kategorije
     admin:
@@ -3685,32 +3713,32 @@ sr-Latn:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Vaš zahtev za trening je uspešno poslat našem timu"
-        title: "Vaš zahtev za training je uspešno poslat našem timu"
+        subject: "Your training request has been sucessfully sent to our team"
+        title: "Your training request has been sucessfully sent to our team"
         greeting: "Zdravo %{customer_full_name},"
-        message: "Vaš zahtev za trening %{learning_items_titles} je kreiran. Bićete obavešteni o njegovom odobrenju ili odbijanju"
+        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
-        subject: "Novi zahtev za registraciju je kreiran"
-        title: "Novi zahtev za registraciju je kreiran"
+        subject: "A new registration request has been created"
+        title: "A new registration request has been created"
         greeting: "Zdravo %{admin_email},"
-        message: "Novi zahtev za registraciju je kreiran za trening %{learning_items_titles}. Možete ga pregledati klikom na dugme ispod"
-        button_text: "Prikaži zahtev za registraciju"
+        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
+        button_text: "View Registration Request"
       request_approved_subject_to_payment:
-        subject: "Vaš zahtev je odobren uz uslov da se izvrši plaćanje"
-        title: "Vaš zahtev je odobren uz uslov da se izvrši plaćanje"
+        subject: "Your request was approved subject to payment"
+        title: "Your request was approved subject to payment"
         greeting: "Zdravo %{customer_name},"
-        message: "Vaš zahtev za trening %{learning_items_titles} je odobren. Sada možete nastaviti sa plaćanjem kako biste dobili pristup vašem treningu"
-        button_text: "Plati sada"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
+        button_text: "Pay now"
       request_approved:
-        title: "Vaš zahtev je odobren"
+        title: "Your request was approved"
         greeting: "Zdravo %{customer_name},"
-        message: "Vaš zahtev za trening %{learning_items_titles} je odobren. Sada možete pristupiti vašem treningu"
-        button_text: "Pristupi treningu"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        button_text: "Access training"
       request_rejected:
-        subject: "Vaš zahtev je odbijen"
-        title: "Vaš zahtev je odbijen"
+        subject: "Your request was rejected"
+        title: "Your request was rejected"
         greeting: "Zdravo %{customer_name},"
-        message: "Vaš zahtev za trening %{learning_items_titles} je odbijen. Ako imate bilo kakvih pitanja, molimo vas da nas kontaktirate"
+        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
         button_text: "Kontaktirajte nas"
     account_notifications_mailer:
       new_customer: "Nova registracija za korisnika :"
@@ -4065,8 +4093,12 @@ sr-Latn:
       registrations:
         registrations_for_learning_item:
           title: Registracije za à %{learning_item_title}
+          collaborators: Registrovani saradnik(ci)
+          no_collaborator: Nema registrovanih saradnika
         registrations_for_user:
           title: Lični podaci polaznika
+          registrations: Registracija(e)
+          no_registration: Nema registracije
       collaborators:
         action:
           update: Ažuriraj
@@ -4199,6 +4231,7 @@ sr-Latn:
     modal:
       cancel: Otkaži
       submit: Pošalji
+      close: Zatvori
       enroll_collaborators_wizard:
         title: Registrujte korisnika na obuku
         subtitle: Molimo vas pratite sledeće korake da pošaljete vaše pozivnice
@@ -4305,11 +4338,11 @@ sr-Latn:
       title: Hvala
       subtitle: Vaša uplata je uspešna i uskoro ćete moći da započnete vaš kurs!
       subtitle_registration_request:
-        pending: Vaš zahtev za registraciju je poslat. Bićete obavešteni e-poštom kada se status promeni
-        approved: Vaš zahtev za registraciju je odobren. Bićete obavešteni e-poštom kada vaš trening bude dostupan
-        rejected: Vaš zahtev za registraciju je odbijen. Bićete obavešteni e-poštom
-        approved_subject_to_payment: Vaš zahtev za registraciju je odobren uz uslov da se izvrši plaćanje. Dobićete e-poštom vezu za plaćanje radi završetka registracije
-        payment_completed: Vaše plaćanje je primljeno. Dobijaćete e-poštom vaš pristup treninzima
+        pending: Your registration request has been sent. You will be notified by email when its status changes
+        approved: Your registration request has been approved. You will be notified by email when your training is available
+        rejected: Your registration request has been rejected. You will be notified by email
+        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
+        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
       cta: Pristupite obuci
       important_informations: Važno
       enterprise_space: Pristupite Kontrolnoj tabli korisnika

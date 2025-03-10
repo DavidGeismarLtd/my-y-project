@@ -513,14 +513,14 @@ uk:
       status: Стан
       data: Дані
       organization: Організація
-      registrations: Записи
+      registrations: Реєстрацій
       statuses:
-        approved: Схвалено
-        approved_subject_to_payment: Approved subject to payment
+        approved: Approved
+        approved_subject_to_payment: Схвалено, очікується оплата
         pending: Очікування
         accepted: Схвалено
         rejected: Відмовлено
-        payment_completed: Payment completed
+        payment_completed: Оплата завершена
     organization_form:
       password: Пароль
       name: Назва організації
@@ -1111,6 +1111,13 @@ uk:
       item: Елемент (Продукт/Організація...)
     remove_tier: Видалити рівень
     add_tier: Додати рівень
+    registration_requests:
+      statuses:
+        approved: Схвалено
+        pending: Очікування
+        rejected: Відхилено
+        payment_completed: Оплату завершено
+        approved_subject_to_payment: Схвалено, очікується оплата
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ uk:
         status: Стан
         data: Дані
         organization: Організація
-        registrations: Inscriptions
+        registrations: Реєстрацій
         statuses:
-          approved: Approved
+          approved: Схвалено
           approved_subject_to_payment: Approved subject to payment
           pending: Очікування
           accepted: Схвалено
           rejected: Відмовлено
-          payment_completed: Оплату завершено
+          payment_completed: Оплата завершена
       organization_form:
         password: Пароль
         name: Назва організації
@@ -1858,6 +1865,13 @@ uk:
         item: Елемент (Продукт/Організація...)
       remove_tier: Видалити рівень
       add_tier: Додати рівень
+      registration_requests:
+        statuses:
+          approved: Схвалено
+          pending: Очікування
+          rejected: Відхилено
+          payment_completed: Оплату завершено
+          approved_subject_to_payment: Схвалено за умови оплати
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ uk:
         status: Стан
         data: Дані
         organization: Організація
-        registrations: Inscriptions
+        registrations: Реєстрацій
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Схвалено
+          approved_subject_to_payment: Схвалено, очікується оплата
           pending: Очікування
           accepted: Схвалено
           rejected: Відмовлено
-          payment_completed: Оплату завершено
+          payment_completed: Оплата завершена
       organization_form:
         password: Пароль
         name: Назва організації
@@ -2611,6 +2625,13 @@ uk:
         item: Елемент (Продукт/Організація...)
       remove_tier: Видалити рівень
       add_tier: Додати рівень
+      registration_requests:
+        statuses:
+          approved: Схвалено
+          pending: Очікування
+          rejected: Відхилено
+          payment_completed: Оплату завершено
+          approved_subject_to_payment: Схвалено за умови оплати
   activerecord:
     errors:
       models:
@@ -3090,12 +3111,12 @@ uk:
         organization: Організація
         registrations: Inscriptions
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Схвалено за умови оплати
+          approved: Схвалено
+          approved_subject_to_payment: Схвалено, очікується оплата
           pending: Очікування
           accepted: Схвалено
           rejected: Відмовлено
-          payment_completed: Payment completed
+          payment_completed: Оплата завершена
       organization_form:
         password: Пароль
         name: Назва організації
@@ -3686,8 +3707,15 @@ uk:
         item: Позиція (Тренінг/Організація...)
       remove_tier: Видалити рівень
       add_tier: Додати рівень
+      registration_requests:
+        statuses:
+          approved: Схвалено
+          pending: Очікування
+          rejected: Відхилено
+          payment_completed: Оплату завершено
+          approved_subject_to_payment: Схвалено за умови оплати
   menu:
-    syncs: Synchronizations
+    syncs: Синхронізації
     authors: Наші координатори
     categories: Категорії
     admin:
@@ -3742,11 +3770,11 @@ uk:
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Your training request has been sucessfully sent to our team"
-        title: "Ваш запит на тренінг успішно надіслано нашій команді"
+        title: "Your training request has been sucessfully sent to our team"
         greeting: "Вітаємо, %{customer_full_name},"
         message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
+        subject: "Створено новий запит на реєстрацію"
         title: "A new registration request has been created"
         greeting: "Вітаємо, %{admin_email},"
         message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
@@ -4121,8 +4149,12 @@ uk:
       registrations:
         registrations_for_learning_item:
           title: Реєстрації на %{learning_item_title}
+          collaborators: Зареєстрований(-ні) співробітник(-ки)
+          no_collaborator: Жодного співробітника не зареєстровано
         registrations_for_user:
           title: Особисті дані учня
+          registrations: Реєстрація(-ції)
+          no_registration: Немає реєстрації
       collaborators:
         action:
           update: Оновити
@@ -4258,6 +4290,7 @@ uk:
     modal:
       cancel: Скасувати
       submit: Надіслати
+      close: Закрити
       enroll_collaborators_wizard:
         title: Зареєструвати співавтора на курси
         subtitle: Будь ласка, виконайте різні Етапи, щоб надіслати свої запрошення
@@ -4701,13 +4734,13 @@ uk:
     registration_requests:
       missing_stripe_price_id: Please fill the Stripe price id
       approve_modal:
-        title: Approve registration request
-        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        title: Схвалити запит на реєстрацію
+        description: Виберіть, як ви хочете обробити цей запит на реєстрацію. Ви можете схвалити його негайно, схвалити за умови оплати або відхилити, якщо необхідно.
         send_payment_link:
-          label: Send payment link
-        reject: Reject
+          label: Надіслати посилання для оплати
+        reject: Відхилити
         approve: Схвалити
-        approve_subject_to_payment: Approve subject to payment
+        approve_subject_to_payment: Схвалити за умови оплати
     organizations:
       buttons:
         add_organization_owner: Додати власника організації

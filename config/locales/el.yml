@@ -516,7 +516,7 @@ el:
       registrations: Εγγραφές
       statuses:
         approved: Έγκριση
-        approved_subject_to_payment: Εγκρίθηκε υπό την προϋπόθεση της πληρωμής
+        approved_subject_to_payment: Έγκριση υπό την προϋπόθεση πληρωμής
         pending: Εκκρεμεί
         accepted: Έγινε αποδεκτό
         rejected: Απορρίφθηκε
@@ -1111,6 +1111,13 @@ el:
       item: Αντικείμενο (Προϊόν/Οργανισμός...)
     remove_tier: Κατάργηση επιπέδου
     add_tier: Προσθήκη επιπέδου
+    registration_requests:
+      statuses:
+        approved: Έγκριση
+        pending: Εκκρεμεί
+        rejected: Απορρίφθηκε
+        payment_completed: Η πληρωμή ολοκληρώθηκε
+        approved_subject_to_payment: Εγκρίθηκε με την προϋπόθεση πληρωμής
   helpers:
     label:
       account_owner:
@@ -1262,8 +1269,8 @@ el:
         organization: Οργανισμός
         registrations: Εγγραφές
         statuses:
-          approved: Εγκρίθηκε
-          approved_subject_to_payment: Εγκρίθηκε υπό την προϋπόθεση της πληρωμής
+          approved: Έγκριση
+          approved_subject_to_payment: Έγκριση υπό την προϋπόθεση της πληρωμής
           pending: Εκκρεμεί
           accepted: Έγινε αποδεκτό
           rejected: Απορρίφθηκε
@@ -1858,6 +1865,13 @@ el:
         item: Στοιχείο (Προϊόν/Οργανισμός...)
       remove_tier: Κατάργηση επιπέδου
       add_tier: Προσθήκη επιπέδου
+      registration_requests:
+        statuses:
+          approved: Έγκριση
+          pending: Εκκρεμεί
+          rejected: Απορρίφθηκε
+          payment_completed: Η πληρωμή ολοκληρώθηκε
+          approved_subject_to_payment: Εγκρίθηκε υπό την προϋπόθεση της πληρωμής
   activemodel:
     errors:
       models:
@@ -2015,8 +2029,8 @@ el:
         organization: Οργανισμός
         registrations: Εγγραφές
         statuses:
-          approved: Εγκρίθηκε
-          approved_subject_to_payment: Εγκρίθηκε υπό την προϋπόθεση της πληρωμής
+          approved: Έγκριση
+          approved_subject_to_payment: Έγκριση υπό την προϋπόθεση πληρωμής
           pending: Εκκρεμεί
           accepted: Έγινε αποδεκτό
           rejected: Απορρίφθηκε
@@ -2611,6 +2625,13 @@ el:
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
       remove_tier: Κατάργηση επιπέδου
       add_tier: Προσθήκη επιπέδου
+      registration_requests:
+        statuses:
+          approved: Έγκριση
+          pending: Εκκρεμεί
+          rejected: Απορρίφθηκε
+          payment_completed: Η πληρωμή ολοκληρώθηκε
+          approved_subject_to_payment: Εγκρίθηκε υπό την προϋπόθεση της πληρωμής
   activerecord:
     errors:
       models:
@@ -2978,8 +2999,8 @@ el:
         organization: Οργανισμός
         registrations: Εγγραφές
         statuses:
-          approved: Εγκρίθηκε
-          approved_subject_to_payment: Εγκρίθηκε με την προϋπόθεση της πληρωμής
+          approved: Έγκριση
+          approved_subject_to_payment: Έγκριση υπό την προϋπόθεση της πληρωμής
           pending: Εκκρεμεί
           accepted: Έγινε αποδεκτό
           rejected: Απορρίφθηκε
@@ -3574,6 +3595,13 @@ el:
         item: Αντικείμενο (Προϊόν/Οργάνωση...)
       remove_tier: Κατάργηση επιπέδου
       add_tier: Προσθήκη επιπέδου
+      registration_requests:
+        statuses:
+          approved: Έγκριση
+          pending: Εκκρεμεί
+          rejected: Απορρίφθηκε
+          payment_completed: Η πληρωμή ολοκληρώθηκε
+          approved_subject_to_payment: Εγκρίθηκε υπό την προϋπόθεση της πληρωμής
   menu:
     syncs: Συγχρονισμοί
     authors: Οι διευκολυντές μας
@@ -3629,32 +3657,32 @@ el:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Η αίτησή σας για training έχει σταλεί επιτυχώς στην ομάδα μας"
-        title: "Το αίτημα για το training σας στάλθηκε επιτυχώς στην ομάδα μας"
+        subject: "Το αίτημα training σας εστάλη επιτυχώς στην ομάδα μας"
+        title: "Το αίτημα training σας εστάλη επιτυχώς στην ομάδα μας"
         greeting: "Γεια %{customer_full_name},"
-        message: "Η αίτησή σας για το training %{learning_items_titles} έχει δημιουργηθεί. Θα ενημερωθείτε για την έγκριση ή την απόρριψη της"
+        message: "Το αίτημα σας για το training %{learning_items_titles} έχει δημιουργηθεί. Θα ειδοποιηθείτε για την έγκριση ή την απόρριψή του"
       request_created_notify_admin:
-        subject: "Δημιουργήθηκε νέα αίτηση εγγραφής"
-        title: "Δημιουργήθηκε νέα αίτηση εγγραφής"
+        subject: "Δημιουργήθηκε νέο αίτημα εγγραφής"
+        title: "Δημιουργήθηκε νέο αίτημα εγγραφής"
         greeting: "Γεια %{admin_email},"
-        message: "Δημιουργήθηκε νέα αίτηση εγγραφής για το training %{learning_items_titles}. Μπορείτε να την κριτική κάνοντας κλικ στο κουμπί παρακάτω"
-        button_text: "Προβολή Αιτήματος Εγγραφής"
+        message: "Δημιουργήθηκε νέο αίτημα εγγραφής για το training %{learning_items_titles}. Μπορείτε να το κριτική κάνοντας κλικ στο παρακάτω κουμπί"
+        button_text: "Προβολή αιτήματος εγγραφής"
       request_approved_subject_to_payment:
-        subject: "Η αίτησή σας εγκρίθηκε υπό την προϋπόθεση της πληρωμής"
-        title: "Η αίτησή σας εγκρίθηκε υπό την προϋπόθεση της πληρωμής"
+        subject: "Το αίτημά σας εγκρίθηκε υπό την προϋπόθεση της πληρωμής"
+        title: "Το αίτημά σας εγκρίθηκε υπό την προϋπόθεση της πληρωμής"
         greeting: "Γεια %{customer_name},"
-        message: "Η αίτησή σας για το training %{learning_items_titles} έχει εγκριθεί. Μπορείτε τώρα να προχωρήσετε σε πληρωμή για να αποκτήσετε πρόσβαση στο training σας"
+        message: "Το αίτημά σας για το training %{learning_items_titles} εγκρίθηκε. Τώρα μπορείτε να προχωρήσετε στην πληρωμή για να έχετε πρόσβαση στο training σας"
         button_text: "Πληρώστε τώρα"
       request_approved:
-        title: "Η αίτησή σας εγκρίθηκε"
+        title: "Το αίτημά σας εγκρίθηκε"
         greeting: "Γεια %{customer_name},"
-        message: "Η αίτησή σας για το training %{learning_items_titles} έχει εγκριθεί. Μπορείτε τώρα να έχετε πρόσβαση στο training σας"
+        message: "Το αίτημά σας για το training %{learning_items_titles} εγκρίθηκε. Τώρα μπορείτε να έχετε πρόσβαση στο training σας"
         button_text: "Προσπέλαση κατάρτισης"
       request_rejected:
-        subject: "Η αίτησή σας απορρίφθηκε"
-        title: "Η αίτησή σας απορρίφθηκε"
+        subject: "Το αίτημά σας απορρίφθηκε"
+        title: "Το αίτημά σας απορρίφθηκε"
         greeting: "Γεια %{customer_name},"
-        message: "Η αίτησή σας για το training %{learning_items_titles} έχει απορριφθεί. Αν έχετε απορίες, παρακαλώ επικοινωνήστε μαζί μας"
+        message: "Το αίτημά σας για το training %{learning_items_titles} απορρίφθηκε. Αν έχετε οποιεσδήποτε ερωτήσεις, παρακαλώ επικοινωνήστε μαζί μας"
         button_text: "Επικοινωνήστε μαζί μας"
     account_notifications_mailer:
       new_customer: "Νέα εγγραφή πελάτη :"
@@ -4009,8 +4037,12 @@ el:
       registrations:
         registrations_for_learning_item:
           title: Εγγραφές για το à %{learning_item_title}
+          collaborators: Εγγεγραμμένος συνεργάτης (-ες)
+          no_collaborator: Κανένας εγγεγραμμένος συνεργάτης
         registrations_for_user:
           title: Προσωπικά στοιχεία μαθητή
+          registrations: Εγγραφή(ες)
+          no_registration: Δεν υπάρχει εγγραφή
       collaborators:
         action:
           update: Ενημέρωση
@@ -4140,6 +4172,7 @@ el:
     modal:
       cancel: Ακύρωση
       submit: Υποβολή
+      close: Κλείσιμο
       enroll_collaborators_wizard:
         title: Εγγραφή συνεργάτη σε εκπαιδευτικά προγράμματα
         subtitle: Παρακαλώ ακολουθήστε τα διάφορα βήματα για να αποστείλετε τις προσκλήσεις σας
@@ -4246,10 +4279,10 @@ el:
       title: Ευχαριστούμε
       subtitle: Η πληρωμή σας ήταν επιτυχής και θα μπορείτε να ξεκινήσετε το μάθημα σας σύντομα!
       subtitle_registration_request:
-        pending: Το αίτημα εγγραφής σας έχει σταλεί. Θα ενημερωθείτε μέσω email όταν αλλάξει η κατάστασή του
-        approved: Η αίτηση εγγραφής σας έχει εγκριθεί. Θα ενημερωθείτε μέσω email όταν το training σας είναι διαθέσιμο
-        rejected: Η αίτηση εγγραφής σας έχει απορριφθεί. Θα ενημερωθείτε μέσω email
-        approved_subject_to_payment: Η αίτηση εγγραφής σας έχει εγκριθεί υπό την προϋπόθεση της πληρωμής. Θα λάβετε έναν σύνδεσμο πληρωμής μέσω email για να ολοκληρώσετε την εγγραφή σας
+        pending: Το αίτημα εγγραφής σας εστάλη. Θα ειδοποιηθείτε με email όταν αλλάξει η κατάστασή του
+        approved: Το αίτημα εγγραφής σας έχει εγκριθεί. Θα ειδοποιηθείτε με email όταν το training σας είναι διαθέσιμο
+        rejected: Το αίτημα εγγραφής σας απορρίφθηκε. Θα ειδοποιηθείτε με email
+        approved_subject_to_payment: Το αίτημα εγγραφής σας εγκρίθηκε υπό την προϋπόθεση της πληρωμής. Θα λάβετε έναν σύνδεσμο πληρωμής μέσω email για να ολοκληρώσετε την εγγραφή σας
         payment_completed: Η πληρωμή σας έχει ληφθεί. Θα λάβετε ένα email με την πρόσβασή σας στα trainings σας
       cta: Προσπέλαση κατάρτισης
       important_informations: Σημαντικό

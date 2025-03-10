@@ -515,7 +515,7 @@ es:
       organization: Organización
       registrations: Inscripciones
       statuses:
-        approved: Aprobada
+        approved: Aprobado
         approved_subject_to_payment: Aprobado sujeto a pago
         pending: Pendiente
         accepted: Aceptado
@@ -1111,6 +1111,13 @@ es:
       item: Partida (Producto/Organización...)
     remove_tier: Eliminar nivel
     add_tier: Añadir un nivel
+    registration_requests:
+      statuses:
+        approved: Aprobado
+        pending: Pendiente
+        rejected: Rechazado
+        payment_completed: Pago completado
+        approved_subject_to_payment: Aprobado sujeto a pago
   helpers:
     label:
       account_owner:
@@ -1679,7 +1686,7 @@ es:
       registration:
         learning_item: Formación
         user_id: Alumno
-        user: alumno
+        user: Alumno
         session_id: Sesión
         created_at: Fecha
       faq_item:
@@ -1858,6 +1865,13 @@ es:
         item: Partida (Producto/Organización...)
       remove_tier: Eliminar nivel
       add_tier: Añadir un nivel
+      registration_requests:
+        statuses:
+          approved: Aprobado
+          pending: Pendiente
+          rejected: Rechazado
+          payment_completed: Pago completado
+          approved_subject_to_payment: Aprobado sujeto a pago
   activemodel:
     errors:
       models:
@@ -1926,7 +1940,7 @@ es:
         to_line_2: Línea de dirección 2
         to_city: Ciudad
         to_country: País
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
       quote:
         purchase_order_number: Número de orden de compra
         billable_kind: Tipo facturable
@@ -1942,7 +1956,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -1958,7 +1972,7 @@ es:
         line_1: Línea 1
         line_2: Línea 2
         phone: Teléfono
-        postal_code: Codigo postal
+        postal_code: Código postal
         company_name: Nombre de la empresa
         email: Correo electrónico
         first_name: Nombre
@@ -1987,7 +2001,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -2003,7 +2017,7 @@ es:
         line_1: Línea 1
         line_2: Línea 2
         phone: Teléfono
-        postal_code: Codigo postal
+        postal_code: Código postal
         company_name: Nombre de la empresa
         email: Correo electrónico
         first_name: Nombre
@@ -2140,7 +2154,7 @@ es:
         billing_details_line_1: Línea de dirección 1
         billing_details_line_2: Línea de dirección 2
         billing_details_city: Ciudad
-        billing_details_zip_code: Codigo postal
+        billing_details_zip_code: Código postal
         billing_details_country: País
         billing_details_email: Correo electrónico
         billing_details_tax_number: Número de identificación fiscal
@@ -2199,7 +2213,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -2227,7 +2241,7 @@ es:
         line_2: Línea de dirección 2
         city: Ciudad
         country: País
-        postal_code: Codigo postal
+        postal_code: Código postal
       argument:
         description: Descripción
         identifier: Identificador
@@ -2611,6 +2625,13 @@ es:
         item: Partida (Producto/Organización...)
       remove_tier: Eliminar nivel
       add_tier: Add a tier
+      registration_requests:
+        statuses:
+          approved: Aprobado
+          pending: Pendiente
+          rejected: Rechazado
+          payment_completed: Pago completado
+          approved_subject_to_payment: Aprobado sujeto a pago
   activerecord:
     errors:
       models:
@@ -2703,7 +2724,7 @@ es:
         one: Sesión de ruta
         other: Sesiones de ruta
       three_sixty_learning/course:
-        one: Formación
+        one: Curso
         other: Cursos
       skill:
         one: Habilidad
@@ -2712,7 +2733,7 @@ es:
         one: Ruta de Yunoo
         other: Rutas de Yunoo
       yunoo/course:
-        one: Módulo Yunoo
+        one: Módulo de Yunoo
         other: Módulos de Yunoo
       three_sixty_learning/group:
         one: Grupo
@@ -2724,7 +2745,7 @@ es:
         one: Programa
         other: Programas
       moodle/course:
-        one: Formación
+        one: Curso
         other: Cursos
       moodle/tenant:
         one: Inquilino
@@ -2739,7 +2760,7 @@ es:
         one: Formación Rise Up
         other: Formaciones de Rise Up
       rise_up/training_path:
-        one: Itinerario Rise Up
+        one: Ruta de Rise Up
         other: Rutas de Rise Up
       rise_up/session:
         one: Sesión Rise Up
@@ -2748,10 +2769,10 @@ es:
         one: Sección
         other: Secciones
       canvas_instructure/course:
-        one: Formación
+        one: Curso
         other: Cursos
       courses_program:
-        one: Formación
+        one: Curso
         other: Cursos
       payment_transaction:
         one: Pago
@@ -2763,7 +2784,7 @@ es:
         one: Pregunta frecuente
         other: Preguntas frecuentes
       billing_detail:
-        one: Detalles de facturación
+        one: Detalle de facturación
         other: Detalles de facturación
       shop:
         one: Tienda
@@ -2781,14 +2802,14 @@ es:
         one: Cliente
         other: Clientes
       app_style:
-        one: Ajustes de diseño
-        other: Diseño
+        one: Diseño
+        other: Diseños
       argument:
         one: Argumento de venta
         other: Argumentos de venta
       training_budget_transaction:
         one: Presupuesto de formación
-        other: Presupuesto de formación
+        other: Presupuestos de formación
       testimonial:
         one: Reseña
         other: Reseñas
@@ -2805,10 +2826,10 @@ es:
         one: Producto
         other: Productos
       author:
-        one: Instructor de la sesión
+        one: Facilitador
         other: Facilitadores
       faq_item:
-        one: Preguntas frecuentes
+        one: Pregunta frecuente
         other: Preguntas frecuentes
       registration:
         one: Registro
@@ -2905,7 +2926,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -2921,7 +2942,7 @@ es:
         line_1: Línea 1
         line_2: Línea 2
         phone: Teléfono
-        postal_code: Codigo postal
+        postal_code: Código postal
         company_name: Nombre de la empresa
         email: Correo electrónico
         first_name: Nombre
@@ -2950,7 +2971,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -2966,7 +2987,7 @@ es:
         line_1: Línea 1
         line_2: Línea 2
         phone: Teléfono
-        postal_code: Codigo postal
+        postal_code: Código postal
         company_name: Nombre de la empresa
         email: Correo electrónico
         first_name: Nombre
@@ -2979,7 +3000,7 @@ es:
         registrations: Inscripciones
         statuses:
           approved: Aprobado
-          approved_subject_to_payment: Aprobada sujeta a pago
+          approved_subject_to_payment: Aprobado sujeto a pago
           pending: Pendiente
           accepted: Aceptado
           rejected: Rechazado
@@ -3103,7 +3124,7 @@ es:
         billing_details_line_1: Línea de dirección 1
         billing_details_line_2: Línea de dirección 2
         billing_details_city: Ciudad
-        billing_details_zip_code: Codigo postal
+        billing_details_zip_code: Código postal
         billing_details_country: País
         billing_details_email: Correo electrónico
         billing_details_tax_number: Número de identificación fiscal
@@ -3162,7 +3183,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -3190,7 +3211,7 @@ es:
         line_2: Línea de dirección 2
         city: Ciudad
         country: País
-        postal_code: Codigo postal
+        postal_code: Código postal
       argument:
         description: Descripción
         identifier: Identificador
@@ -3448,7 +3469,7 @@ es:
       product:
         general_informations: Información general
         seo_configuration: Configuración de SEO
-        marketing: Márketing
+        marketing: Marketing
         learning_configuration: Configuración de aprendizaje
         funding_configuration: Financiación disponible
         registration_configuration: Configuración del registro
@@ -3574,6 +3595,13 @@ es:
         item: Partida (Producto/Organización...)
       remove_tier: Eliminar nivel
       add_tier: Add a tier
+      registration_requests:
+        statuses:
+          approved: Aprobado
+          pending: Pendiente
+          rejected: Rechazado
+          payment_completed: Pago completado
+          approved_subject_to_payment: Aprobado sujeto a pago
   menu:
     syncs: Sincronizaciones
     authors: Nuestros facilitadores
@@ -3632,16 +3660,16 @@ es:
         subject: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
         title: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
         greeting: "Hola, %{customer_full_name}:"
-        message: "Se ha creado su solicitud para la formación %{learning_items_titles}. Se le notificará de su aprobación o rechazo"
+        message: "Se ha creado su solicitud para la formación %{learning_items_titles}. Se le notificará su aprobación o rechazo"
       request_created_notify_admin:
         subject: "Se ha creado una nueva solicitud de registro"
         title: "Se ha creado una nueva solicitud de registro"
         greeting: "Hola, %{admin_email}:"
-        message: "Se ha creado una nueva solicitud de registro para la formación %{learning_items_titles}. Puede repasarla haciendo clic en el botón de abajo"
+        message: "Se ha creado una nueva solicitud de registro para la formación %{learning_items_titles}. Puede repasarla haciendo clic en el botón a continuación"
         button_text: "Ver solicitud de registro"
       request_approved_subject_to_payment:
-        subject: "Su solicitud fue aprobada sujeta a pago"
-        title: "Su solicitud fue aprobada sujeta a pago"
+        subject: "Su solicitud ha sido aprobada sujeta a pago"
+        title: "Su solicitud ha sido aprobada sujeta a pago"
         greeting: "Hola, %{customer_name}:"
         message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede proceder al pago para obtener acceso a su formación"
         button_text: "Pagar ahora"
@@ -4009,8 +4037,12 @@ es:
       registrations:
         registrations_for_learning_item:
           title: Registros para %{learning_item_title}
+          collaborators: Colaborador(es) registrado(s)
+          no_collaborator: Ningún colaborador registrado
         registrations_for_user:
           title: Datos personales del alumno
+          registrations: Registro(s)
+          no_registration: No hay registro
       collaborators:
         action:
           update: Actualizar
@@ -4140,6 +4172,7 @@ es:
     modal:
       cancel: Cancelar
       submit: Enviar
+      close: Cerrar
       enroll_collaborators_wizard:
         title: Registrar a un colaborador en los cursos
         subtitle: Siga las distintas etapas para enviar sus invitaciones
@@ -4246,7 +4279,7 @@ es:
       title: Gracias
       subtitle: Su pago se ha realizado correctamente y podrá comenzar su curso pronto.
       subtitle_registration_request:
-        pending: Su solicitud de registro ha sido enviada. Se le notificará por correo electrónico cuando cambie su estado
+        pending: Se ha enviado su solicitud de registro. Se le notificará por correo electrónico cuando cambie su estado
         approved: Su solicitud de registro ha sido aprobada. Se le notificará por correo electrónico cuando su formación esté disponible
         rejected: Su solicitud de registro ha sido rechazada. Se le notificará por correo electrónico
         approved_subject_to_payment: Su solicitud de registro ha sido aprobada sujeta a pago. Recibirá un enlace de pago por correo electrónico para finalizar su registro
@@ -4667,7 +4700,7 @@ es:
       access: Ir al carrito
   cookie_banner:
     cookies: Cookies
-    authorizations: Authorizations
+    authorizations: Autorizaciones
     accept: Aceptar todo
     choose: Elegir
     no_thanks: Rechazar todo

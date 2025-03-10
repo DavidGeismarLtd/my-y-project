@@ -513,14 +513,14 @@ pt:
       status: Estado
       data: Dados
       organization: Organização
-      registrations: Inscriptions
+      registrations: Inscrições
       statuses:
         approved: Approved
-        approved_subject_to_payment: Approved subject to payment
+        approved_subject_to_payment: Aprovado sujeito a pagamento
         pending: Pendente
         accepted: Aceite
         rejected: Recusado
-        payment_completed: Payment completed
+        payment_completed: Pagamento concluído
     organization_form:
       password: Palavra-passe
       name: Nome da organização
@@ -1111,6 +1111,13 @@ pt:
       item: Item (Produto/Organização...)
     remove_tier: Remover nível
     add_tier: Adicionar um nível
+    registration_requests:
+      statuses:
+        approved: Aprovado
+        pending: Pendente
+        rejected: Rejeitado
+        payment_completed: Pagamento concluído
+        approved_subject_to_payment: Aprovado sujeito a pagamento
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
-        registrations: Inscriptions
+        registrations: Inscrições
         statuses:
-          approved: Approved
+          approved: Aprovado
           approved_subject_to_payment: Approved subject to payment
           pending: Pendente
           accepted: Aceite
           rejected: Recusado
-          payment_completed: Payment completed
+          payment_completed: Pagamento concluído
       organization_form:
         password: Palavra-passe
         name: Nome da Organização
@@ -1858,6 +1865,13 @@ pt:
         item: Item (Produto/Organização...)
       remove_tier: Remover nível
       add_tier: Adicionar um nível
+      registration_requests:
+        statuses:
+          approved: Aprovado
+          pending: Pendente
+          rejected: Rejeitado
+          payment_completed: Pagamento concluído
+          approved_subject_to_payment: Aprovado sujeito a pagamento
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
-        registrations: Inscriptions
+        registrations: Inscrições
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Aprovado
+          approved_subject_to_payment: Aprovado sujeito a pagamento
           pending: Pendente
           accepted: Aceite
           rejected: Recusado
-          payment_completed: Payment completed
+          payment_completed: Pagamento concluído
       organization_form:
         password: Palavra-passe
         name: Nome da organização
@@ -2611,6 +2625,13 @@ pt:
         item: Item (Produto/Organização...)
       remove_tier: Remover nível
       add_tier: Adicionar um nível
+      registration_requests:
+        statuses:
+          approved: Aprovado
+          pending: Pendente
+          rejected: Rejeitado
+          payment_completed: Pagamento concluído
+          approved_subject_to_payment: Aprovado sujeito a pagamento
   activerecord:
     errors:
       models:
@@ -2978,12 +2999,12 @@ pt:
         organization: Organização
         registrations: Inscriptions
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Aprovado
+          approved_subject_to_payment: Aprovado sujeito a pagamento
           pending: Pendente
           accepted: Aceite
           rejected: Recusado
-          payment_completed: Payment completed
+          payment_completed: Pagamento concluído
       organization_form:
         password: Palavra-passe
         name: Nome da organização
@@ -3574,8 +3595,15 @@ pt:
         item: Item (Produto/Organização...)
       remove_tier: Remover nível
       add_tier: Adicionar um nível
+      registration_requests:
+        statuses:
+          approved: Aprovado
+          pending: Pendente
+          rejected: Rejeitado
+          payment_completed: Pagamento concluído
+          approved_subject_to_payment: Aprovado sujeito a pagamento
   menu:
-    syncs: Synchronizations
+    syncs: Sincronizações
     authors: Os nossos formadores
     categories: Categorias
     admin:
@@ -3634,7 +3662,7 @@ pt:
         greeting: "Olá, %{customer_full_name},"
         message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
+        subject: "Foi criada uma nova solicitação de inscrição"
         title: "A new registration request has been created"
         greeting: "Olá, %{admin_email},"
         message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
@@ -4009,8 +4037,12 @@ pt:
       registrations:
         registrations_for_learning_item:
           title: Inscrições para a %{learning_item_title}
+          collaborators: Colaborador(es) inscrito(s)
+          no_collaborator: Nenhum colaborador registrado
         registrations_for_user:
           title: Detalhes pessoais do formando
+          registrations: Inscrição(ões)
+          no_registration: Nenhum registo
       collaborators:
         action:
           update: Atualizar
@@ -4140,6 +4172,7 @@ pt:
     modal:
       cancel: Cancelar
       submit: Submeter
+      close: Fechar
       enroll_collaborators_wizard:
         title: Inscrever um colaborador em formações
         subtitle: Siga as diferentes Etapas para enviar os seus convites
@@ -4579,15 +4612,15 @@ pt:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Por favor, preencha o ID de preço do Stripe
       approve_modal:
-        title: Approve registration request
-        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        title: Aprovar pedido de inscrição
+        description: Por favor, escolha como pretende prosseguir com este pedido de inscrição. Pode aprová-lo imediatamente, aprová-lo sujeito a pagamento ou rejeitá-lo se necessário.
         send_payment_link:
-          label: Send payment link
-        reject: Reject
+          label: Enviar link de pagamento
+        reject: Rejeitar
         approve: Aprovar
-        approve_subject_to_payment: Approve subject to payment
+        approve_subject_to_payment: Aprovar sujeito a pagamento
     organizations:
       buttons:
         add_organization_owner: Adicionar responsável da organização

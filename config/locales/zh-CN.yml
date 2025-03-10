@@ -516,11 +516,11 @@ zh-CN:
       registrations: 注册
       statuses:
         approved: 批准
-        approved_subject_to_payment: 付款批准
+        approved_subject_to_payment: 待付款批准
         pending: 待定
         accepted: 已接受
         rejected: 已拒绝
-        payment_completed: 付款完成
+        payment_completed: 付款已完成
     organization_form:
       password: 密码
       name: 组织名称
@@ -1111,6 +1111,13 @@ zh-CN:
       item: 项目 (产品/组织...)
     remove_tier: 移除级别
     add_tier: 添加级别
+    registration_requests:
+      statuses:
+        approved: 批准
+        pending: 待定
+        rejected: 拒绝
+        payment_completed: 付款完成
+        approved_subject_to_payment: 批准但需付款
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ zh-CN:
         status: 状态
         data: 数据
         organization: 组织
-        registrations: 个注册
+        registrations: 注册
         statuses:
           approved: 批准
-          approved_subject_to_payment: 付款批准
+          approved_subject_to_payment: 付款后批准
           pending: 待定
           accepted: 已接受
           rejected: 已拒绝
-          payment_completed: 付款完成
+          payment_completed: 付款已完成
       organization_form:
         password: 密码
         name: 组织名称
@@ -1858,6 +1865,13 @@ zh-CN:
         item: 项目（产品/组织）
       remove_tier: 移除层级
       add_tier: 添加层级
+      registration_requests:
+        statuses:
+          approved: 批准
+          pending: 待定
+          rejected: 拒绝
+          payment_completed: 付款完成
+          approved_subject_to_payment: 批准，需付款
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ zh-CN:
         status: 状态
         data: 数据
         organization: 组织
-        registrations: 个注册
+        registrations: 注册
         statuses:
           approved: 批准
-          approved_subject_to_payment: 付款批准
+          approved_subject_to_payment: 待付款批准
           pending: 待定
           accepted: 已接受
           rejected: 已拒绝
-          payment_completed: 付款完成
+          payment_completed: 付款已完成
       organization_form:
         password: 密码
         name: 组织名称
@@ -2611,6 +2625,13 @@ zh-CN:
         item: 项目 (产品/组织...)
       remove_tier: 移除层级
       add_tier: 添加层级
+      registration_requests:
+        statuses:
+          approved: 批准
+          pending: 待定
+          rejected: 拒绝
+          payment_completed: 付款已完成
+          approved_subject_to_payment: 批准，需付款
   activerecord:
     errors:
       models:
@@ -2923,11 +2944,11 @@ zh-CN:
         registrations: 个注册
         statuses:
           approved: 批准
-          approved_subject_to_payment: 经批准付款
+          approved_subject_to_payment: 付款后批准
           pending: 待定
           accepted: 已接受
           rejected: 已拒绝
-          payment_completed: 付款完成
+          payment_completed: 付款已完成
       organization_form:
         password: 密码
         name: 组织名称
@@ -3518,6 +3539,13 @@ zh-CN:
         item: 项目（产品/组织...）
       remove_tier: 移除层级
       add_tier: 添加层级
+      registration_requests:
+        statuses:
+          approved: 批准
+          pending: 待定
+          rejected: 拒绝
+          payment_completed: 付款已完成
+          approved_subject_to_payment: 批准，需付款
   menu:
     syncs: 同步
     authors: 我们的协调人
@@ -3573,32 +3601,32 @@ zh-CN:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "您的培训请求已成功发送给我们团队"
-        title: "您的 training 请求已成功发送至我们的团队"
+        subject: "您的培训请求已成功发送到我们的团队"
+        title: "您的培训请求已成功发送到我们的团队"
         greeting: "您好 %{customer_full_name},"
-        message: "您申请的%{learning_items_titles}培训请求已创建。您将收到其批准或拒绝的通知"
+        message: "您对 training %{learning_items_titles} 的请求已经创建。 您将被通知其批准或拒绝"
       request_created_notify_admin:
-        subject: "已创建新注册请求"
-        title: "已创建新注册请求"
+        subject: "已创建新的个注册请求"
+        title: "已创建新的个注册请求"
         greeting: "您好 %{admin_email},"
-        message: "已为%{learning_items_titles}培训创建了一个新注册请求。您可以点击下方按钮评价"
-        button_text: "查看注册请求"
+        message: "已为 training %{learning_items_titles} 创建新的个注册请求。 您可以通过单击下面的按钮进行评价"
+        button_text: "查看个注册请求"
       request_approved_subject_to_payment:
-        subject: "您的请求已被批准，需付款"
-        title: "您的请求已被批准，需付款"
+        subject: "您的请求已获批准，需付款"
+        title: "您的请求已获批准，需付款"
         greeting: "您好 %{customer_name},"
-        message: "您申请的%{learning_items_titles}培训请求已批准。您可以继续付款以获取该培训的访问权限"
-        button_text: "立即支付"
+        message: "您对 training %{learning_items_titles} 的请求已获批准。 您现在可以进行付款以获得培训的访问权限"
+        button_text: "立即付款"
       request_approved:
-        title: "您的请求已被批准"
+        title: "您的请求已获批准"
         greeting: "您好 %{customer_name},"
-        message: "您申请的%{learning_items_titles}培训请求已批准。您现在可以访问您的培训"
+        message: "您对 training %{learning_items_titles} 的请求已被批准。 您现在可以访问您的培训"
         button_text: "访问培训"
       request_rejected:
-        subject: "您的请求已被拒绝"
-        title: "您的请求已被拒绝"
+        subject: "您的请求被拒绝"
+        title: "您的请求被拒绝"
         greeting: "您好 %{customer_name},"
-        message: "您对 %{learning_items_titles} training 的请求已被拒绝。如果您有任何问题，请联系我们"
+        message: "您对 training %{learning_items_titles} 的请求已被拒绝。 如果您有任何疑问，请联系我们"
         button_text: "联系我们"
     account_notifications_mailer:
       new_customer: "新客户注册："
@@ -3951,8 +3979,12 @@ zh-CN:
       registrations:
         registrations_for_learning_item:
           title: 从%{learning_item_title}注册
+          collaborators: 注册合作者<b>(</b>)
+          no_collaborator: 没有注册的合作者
         registrations_for_user:
           title: 学员个人详情
+          registrations: 个注册<b>(</b>)
+          no_registration: 无注册
       collaborators:
         action:
           update: 更新
@@ -4079,6 +4111,7 @@ zh-CN:
     modal:
       cancel: 取消
       submit: 提交
+      close: 关闭
       enroll_collaborators_wizard:
         title: 将合作者注册到课程中
         subtitle: 请按照不同的步骤发送您的邀请
@@ -4185,11 +4218,11 @@ zh-CN:
       title: 谢谢！
       subtitle: 您的付款成功了，您将很快就可以开始您的课程！
       subtitle_registration_request:
-        pending: 您的个注册请求已发送。当状态发生更改时，您将通过电子邮件地址收到通知
-        approved: 您的个注册请求已获批准。当您的training可用时，您将通过电子邮件地址收到通知
-        rejected: 您的个注册请求已被拒绝。您将通过电子邮件地址收到通知
-        approved_subject_to_payment: 您的个注册请求已获批准，需付款。您将通过电子邮件地址收到付款链接以完成注册
-        payment_completed: 您的付款已收到。您将收到电子邮件地址，其中包含您对training的访问权限
+        pending: 您的个注册请求已发送。 状态更改后，您将收到电子邮件地址通知
+        approved: 您的个注册请求已获批准。 培训可用时，您将收到电子邮件地址通知
+        rejected: 您的个注册请求被拒绝。您将收到电子邮件地址通知
+        approved_subject_to_payment: 您的个注册请求已获批准，需付款。 您将收到电子邮件地址中的付款链接以完成注册
+        payment_completed: 您的付款已收到。您将收到一封电子邮件地址，其中包含您对培训的访问权限
       cta: 访问课程
       important_informations: 重要说明
       enterprise_space: 访问用户信息中心

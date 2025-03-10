@@ -513,10 +513,10 @@ cs:
       status: Stav
       data: Data
       organization: Organizace
-      registrations: Inscriptions
+      registrations: Registrace
       statuses:
         approved: Approved
-        approved_subject_to_payment: Schváleno s podmínkou platby
+        approved_subject_to_payment: Schváleno po zaplacení
         pending: Čeká
         accepted: Přijato
         rejected: Zamítnuto
@@ -1111,6 +1111,13 @@ cs:
       item: Položka (produkt/organizace...)
     remove_tier: Odebrat úroveň
     add_tier: Přidat úroveň
+    registration_requests:
+      statuses:
+        approved: Schváleno
+        pending: Čeká
+        rejected: Odmítnuto
+        payment_completed: Platba dokončena
+        approved_subject_to_payment: Schváleno podmíněně zaplacením
   helpers:
     label:
       account_owner:
@@ -1263,11 +1270,11 @@ cs:
         registrations: Registrace
         statuses:
           approved: Schváleno
-          approved_subject_to_payment: Schváleno s podmínkou platby
+          approved_subject_to_payment: Approved subject to payment
           pending: Čeká
           accepted: Přijato
           rejected: Zamítnuto
-          payment_completed: Payment completed
+          payment_completed: Platba dokončena
       organization_form:
         password: Heslo
         name: Název organizace
@@ -1858,6 +1865,13 @@ cs:
         item: Položka (produkt/organizace...)
       remove_tier: Odebrat úroveň
       add_tier: Přidat úroveň
+      registration_requests:
+        statuses:
+          approved: Schváleno
+          pending: Čeká
+          rejected: Odmítnuto
+          payment_completed: Platba dokončena
+          approved_subject_to_payment: Schváleno po zaplacení
   activemodel:
     errors:
       models:
@@ -2016,11 +2030,11 @@ cs:
         registrations: Registrace
         statuses:
           approved: Schváleno
-          approved_subject_to_payment: Schváleno s podmínkou platby
+          approved_subject_to_payment: Schváleno po zaplacení
           pending: Čeká
           accepted: Přijato
           rejected: Zamítnuto
-          payment_completed: Payment completed
+          payment_completed: Platba dokončena
       organization_form:
         password: Heslo
         name: Název organizace
@@ -2611,6 +2625,13 @@ cs:
         item: Položka (produkt/organizace...)
       remove_tier: Odebrat úroveň
       add_tier: Přidat úroveň
+      registration_requests:
+        statuses:
+          approved: Schváleno
+          pending: Čeká
+          rejected: Odmítnuto
+          payment_completed: Platba dokončena
+          approved_subject_to_payment: Schváleno po zaplacení
   activerecord:
     errors:
       models:
@@ -3088,10 +3109,10 @@ cs:
         status: Stav
         data: Data
         organization: Organizace
-        registrations: Registrace
+        registrations: Inscriptions
         statuses:
           approved: Schváleno
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Schváleno po zaplacení
           pending: Čeká
           accepted: Přijato
           rejected: Zamítnuto
@@ -3686,8 +3707,15 @@ cs:
         item: Položka (produkt/organizace...)
       remove_tier: Odebrat úroveň
       add_tier: Přidat úroveň
+      registration_requests:
+        statuses:
+          approved: Schváleno
+          pending: Čeká
+          rejected: Odmítnuto
+          payment_completed: Platba dokončena
+          approved_subject_to_payment: Schváleno po zaplacení
   menu:
-    syncs: Synchronizations
+    syncs: Synchronizace
     authors: Naši asistenti
     categories: Kategorie
     admin:
@@ -3741,32 +3769,32 @@ cs:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Váš požadavek na školení byl úspěšně odeslán našemu týmu"
+        subject: "Your training request has been sucessfully sent to our team"
         title: "Your training request has been sucessfully sent to our team"
         greeting: "Dobrý den, %{customer_full_name},"
-        message: "Váš požadavek na školeni %{learning_items_titles} byl vytvořen. O jeho schválení nebo zamítnutí budete informováni"
+        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
         subject: "Byl vytvořen nový požadavek na registraci"
-        title: "Byl vytvořen nový požadavek na registraci"
+        title: "A new registration request has been created"
         greeting: "Dobrý den, %{admin_email},"
-        message: "Byl vytvořen nový požadavek na registraci na školení %{learning_items_titles}. Můžete si ho prohlédnout kliknutím na tlačítko níže"
-        button_text: "Zobrazit žádost o registraci"
+        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
+        button_text: "View Registration Request"
       request_approved_subject_to_payment:
-        subject: "Vaše žádost byla schválena s podmínkou platby"
-        title: "Vaše žádost byla schválena s podmínkou platby"
+        subject: "Your request was approved subject to payment"
+        title: "Your request was approved subject to payment"
         greeting: "Dobrý den, %{customer_name},"
-        message: "Vaše žádost o školení %{learning_items_titles} byla schválena. Nyní můžete pokračovat k platbě a získat přístup ke svému školení"
-        button_text: "Zaplatit nyní"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
+        button_text: "Pay now"
       request_approved:
-        title: "Vaše žádost byla schválena"
+        title: "Your request was approved"
         greeting: "Dobrý den, %{customer_name},"
-        message: "Váš požadavek na školení %{learning_items_titles} byl schválen. Nyní máte přístup ke svému školení"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
         button_text: "Přístup ke školení"
       request_rejected:
-        subject: "Váš požadavek byl zamítnut"
-        title: "Váš požadavek byl zamítnut"
+        subject: "Your request was rejected"
+        title: "Your request was rejected"
         greeting: "Dobrý den, %{customer_name},"
-        message: "Vaše žádost o školení %{learning_items_titles} byla zamítnuta. V případě jakýchkoli dotazů nás prosím kontaktujte"
+        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
         button_text: "Kontaktujte nás"
     account_notifications_mailer:
       new_customer: "Nová registrace zákazníka:"
@@ -4121,8 +4149,12 @@ cs:
       registrations:
         registrations_for_learning_item:
           title: Registrace na %{learning_item_title}
+          collaborators: Registrovaný spolupracovník(spolupracovníci)
+          no_collaborator: Žádný registrovaný spolupracovník
         registrations_for_user:
           title: Osobní údaje studenta
+          registrations: Registrace(Registrací)
+          no_registration: Žádná registrace
       collaborators:
         action:
           update: Aktualizovat
@@ -4258,6 +4290,7 @@ cs:
     modal:
       cancel: Zrušit
       submit: Odeslat
+      close: Zavřít
       enroll_collaborators_wizard:
         title: Registrovat spolupracovníka na školení
         subtitle: Postupujte prosím podle jednotlivých kroků a odešlete své pozvánky
@@ -4364,11 +4397,11 @@ cs:
       title: Děkujeme
       subtitle: Platba proběhla úspěšně a vy brzy budete moci začít se školením!
       subtitle_registration_request:
-        pending: Vaše žádost o registraci byla odeslána. O změně jejího stavu budete informováni e-mailem
-        approved: Vaše žádost o registraci byla schválena. O dostupnosti školení budete informováni e-mailem
-        rejected: Vaše žádost o registraci byla zamítnuta. Budete informováni e-mailem
-        approved_subject_to_payment: Vaše žádost o registraci byla schválena s podmínkou platby. E-mailem obdržíte odkaz k platbě, abyste mohli registraci dokončit
-        payment_completed: Vaše platba byla přijata. Obdržíte e-mail s přístupem k vašim školením
+        pending: Your registration request has been sent. You will be notified by email when its status changes
+        approved: Your registration request has been approved. You will be notified by email when your training is available
+        rejected: Your registration request has been rejected. You will be notified by email
+        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
+        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
       cta: Přístup ke školení
       important_informations: Důležité
       enterprise_space: Přístup na Panel uživatele
@@ -4699,7 +4732,7 @@ cs:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Vyplňte Stripe price id
       approve_modal:
         title: Schválit žádost o registraci
         description: Vyberte, jak chcete s touto žádostí o registraci pokračovat. Můžete ji schválit okamžitě, schválit ji s podmínkou platby nebo ji v případě potřeby zamítnout.

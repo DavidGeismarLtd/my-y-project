@@ -513,14 +513,14 @@ ru:
       status: Состояние
       data: Данные
       organization: Организация
-      registrations: Inscriptions
+      registrations: Заявки на регистрацию
       statuses:
         approved: Approved
-        approved_subject_to_payment: Approved subject to payment
+        approved_subject_to_payment: Одобрено при условии оплаты
         pending: В ожидании
         accepted: Принято
         rejected: Отказано
-        payment_completed: Payment completed
+        payment_completed: Оплата завершена
     organization_form:
       password: Пароль
       name: Название организации
@@ -1111,6 +1111,13 @@ ru:
       item: Элемент (Продукт/Организация...)
     remove_tier: Удалить уровень
     add_tier: Добавить уровень
+    registration_requests:
+      statuses:
+        approved: Одобрено
+        pending: В ожидании
+        rejected: Отклонено
+        payment_completed: Оплата завершена
+        approved_subject_to_payment: Одобрено при условии оплаты
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ ru:
         status: Состояние
         data: Данные
         organization: Организация
-        registrations: Inscriptions
+        registrations: Заявки на регистрацию
         statuses:
-          approved: Approved
+          approved: Одобрено
           approved_subject_to_payment: Approved subject to payment
           pending: В ожидании
           accepted: Принято
           rejected: Отказано
-          payment_completed: Payment completed
+          payment_completed: Оплата завершена
       organization_form:
         password: Пароль
         name: Название компании
@@ -1858,6 +1865,13 @@ ru:
         item: Элемент (Товар/Организация...)
       remove_tier: Удалить уровень
       add_tier: Добавить уровень
+      registration_requests:
+        statuses:
+          approved: Одобрено
+          pending: В ожидании
+          rejected: Отклонено
+          payment_completed: Оплата завершена
+          approved_subject_to_payment: Одобрено при условии оплаты
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ ru:
         status: Состояние
         data: Данные
         organization: Организация
-        registrations: Inscriptions
+        registrations: Заявки на регистрацию
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Одобрено
+          approved_subject_to_payment: Одобрено при условии оплаты
           pending: В ожидании
           accepted: Принято
           rejected: Отказано
-          payment_completed: Payment completed
+          payment_completed: Оплата завершена
       organization_form:
         password: Пароль
         name: Название компании
@@ -2611,6 +2625,13 @@ ru:
         item: Программа или название сессии (Товар/Организация...)
       remove_tier: Удалить уровень
       add_tier: Добавить уровень
+      registration_requests:
+        statuses:
+          approved: Одобрено
+          pending: В ожидании
+          rejected: Отклонено
+          payment_completed: Оплата завершена
+          approved_subject_to_payment: Одобрено при условии оплаты
   activerecord:
     errors:
       models:
@@ -3090,12 +3111,12 @@ ru:
         organization: Организация
         registrations: Inscriptions
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Одобрено
+          approved_subject_to_payment: Одобрено при условии оплаты
           pending: В ожидании
           accepted: Принято
           rejected: Отказано
-          payment_completed: Payment completed
+          payment_completed: Оплата завершена
       organization_form:
         password: Пароль
         name: Название компании
@@ -3686,8 +3707,15 @@ ru:
         item: Позиция (продукт/организация...)
       remove_tier: Удалить уровень
       add_tier: Добавить уровень
+      registration_requests:
+        statuses:
+          approved: Одобрено
+          pending: В ожидании
+          rejected: Отклонено
+          payment_completed: Оплата завершена
+          approved_subject_to_payment: Одобрено при условии оплаты
   menu:
-    syncs: Synchronizations
+    syncs: Синхронизации
     authors: Наши инструкторы
     categories: Категории
     admin:
@@ -3746,7 +3774,7 @@ ru:
         greeting: "Привет, %{customer_full_name},"
         message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
+        subject: "Создан новый запрос на регистрацию"
         title: "A new registration request has been created"
         greeting: "Привет, %{admin_email},"
         message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
@@ -4121,8 +4149,12 @@ ru:
       registrations:
         registrations_for_learning_item:
           title: Регистрации на %{learning_item_title}
+          collaborators: Зарегистрированный(-е) компаньон(-ы)
+          no_collaborator: Нет зарегистрированных участников
         registrations_for_user:
           title: Личные данные ученика
+          registrations: Регистрация(и)
+          no_registration: Нет регистрации
       collaborators:
         action:
           update: Обновить
@@ -4258,6 +4290,7 @@ ru:
     modal:
       cancel: Отмена
       submit: Отправить
+      close: Закрыть
       enroll_collaborators_wizard:
         title: Зарегистрировать пользователя на тренинг
         subtitle: Следуйте инструкциям, чтобы отправить приглашения
@@ -4699,15 +4732,15 @@ ru:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Заполните идентификатор цены Stripe
       approve_modal:
-        title: Approve registration request
-        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        title: Одобрить запрос на регистрацию
+        description: Пожалуйста, выберите, как вы хотите поступить с этим запросом на регистрацию. Вы можете одобрить его немедленно, одобрить его при условии оплаты или отклонить, если необходимо.
         send_payment_link:
-          label: Send payment link
-        reject: Reject
+          label: Отправить ссылку для оплаты
+        reject: Отклонить
         approve: Одобрить
-        approve_subject_to_payment: Approve subject to payment
+        approve_subject_to_payment: Одобрить при условии оплаты
     organizations:
       buttons:
         add_organization_owner: Добавить владельца организации

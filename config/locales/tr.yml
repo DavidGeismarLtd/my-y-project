@@ -513,14 +513,14 @@ tr:
       status: Aşama
       data: Veri
       organization: Organizasyon
-      registrations: Inscriptions
+      registrations: Kayıtlar
       statuses:
         approved: Approved
-        approved_subject_to_payment: Approved subject to payment
+        approved_subject_to_payment: Ödemeye tabi onaylandı
         pending: Bekleyen
         accepted: Kabul edildi
         rejected: Reddedildi
-        payment_completed: Payment completed
+        payment_completed: Ödeme tamamlandı
     organization_form:
       password: Şifre
       name: Kuruluşun Adı
@@ -1111,6 +1111,13 @@ tr:
       item: Öğe (Ürün/Kuruluş...)
     remove_tier: Kademeyi kaldır
     add_tier: Kademe ekle
+    registration_requests:
+      statuses:
+        approved: Onaylandı
+        pending: Bekleyen
+        rejected: Reddedildi
+        payment_completed: Ödeme tamamlandı
+        approved_subject_to_payment: Ödeme şartına bağlı olarak onaylandı
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ tr:
         status: Aşama
         data: Veri
         organization: Organizasyon
-        registrations: Inscriptions
+        registrations: Kayıtlar
         statuses:
-          approved: Approved
+          approved: Onayla
           approved_subject_to_payment: Approved subject to payment
           pending: Bekleyen
           accepted: Kabul edildi
           rejected: Reddedildi
-          payment_completed: Payment completed
+          payment_completed: Ödeme tamamlandı
       organization_form:
         password: Şifre
         name: Kuruluşun Adı
@@ -1858,6 +1865,13 @@ tr:
         item: Öğe (Ürün/Organizasyon...)
       remove_tier: Katmanı kaldır
       add_tier: Katman ekle
+      registration_requests:
+        statuses:
+          approved: Onaylandı
+          pending: Bekleyen
+          rejected: Reddedildi
+          payment_completed: Ödeme tamamlandı
+          approved_subject_to_payment: Ödeme şartına bağlı olarak onaylandı
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ tr:
         status: Aşama
         data: Veri
         organization: Organizasyon
-        registrations: Inscriptions
+        registrations: Kayıtlar
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Onayla
+          approved_subject_to_payment: Ödemeye tabi onaylandı
           pending: Bekleyen
           accepted: Kabul edildi
           rejected: Reddedildi
-          payment_completed: Payment completed
+          payment_completed: Ödeme tamamlandı
       organization_form:
         password: Şifre
         name: Kuruluşun adı
@@ -2611,6 +2625,13 @@ tr:
         item: Ürün (Ürün/Kuruluş...)
       remove_tier: Katmanı kaldır
       add_tier: Katman ekle
+      registration_requests:
+        statuses:
+          approved: Onaylandı
+          pending: Bekleyen
+          rejected: Reddedildi
+          payment_completed: Ödeme tamamlandı
+          approved_subject_to_payment: Ödeme şartına bağlı olarak onaylandı
   activerecord:
     errors:
       models:
@@ -2978,12 +2999,12 @@ tr:
         organization: Organizasyon
         registrations: Inscriptions
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Onayla
+          approved_subject_to_payment: Ödemeye tabi onaylandı
           pending: Bekleyen
           accepted: Kabul edildi
           rejected: Reddedildi
-          payment_completed: Payment completed
+          payment_completed: Ödeme tamamlandı
       organization_form:
         password: Şifre
         name: Kuruluşun adı
@@ -3574,8 +3595,15 @@ tr:
         item: Öğe (Ürün/Organizasyon...)
       remove_tier: Katmanı kaldır
       add_tier: Katman ekle
+      registration_requests:
+        statuses:
+          approved: Onaylandı
+          pending: Bekleyen
+          rejected: Reddedildi
+          payment_completed: Ödeme tamamlandı
+          approved_subject_to_payment: Ödeme şartına bağlı olarak onaylandı
   menu:
-    syncs: Synchronizations
+    syncs: Senkronizasyonlar
     authors: Eğitmenlerimiz
     categories: Kategoriler
     admin:
@@ -3634,7 +3662,7 @@ tr:
         greeting: "Merhaba %{customer_full_name},"
         message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
+        subject: "Yeni bir kayıt isteği oluşturuldu"
         title: "A new registration request has been created"
         greeting: "Merhaba %{admin_email},"
         message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
@@ -4009,8 +4037,12 @@ tr:
       registrations:
         registrations_for_learning_item:
           title: Kayıtlar %{learning_item_title} tarihten itibaren
+          collaborators: Kayıtlı ortak(lar)
+          no_collaborator: Kayıtlı ortak yok
         registrations_for_user:
           title: Öğrenci kişisel bilgileri
+          registrations: Kayıt(lar)
+          no_registration: Kayıt yok
       collaborators:
         action:
           update: Güncelleyin
@@ -4140,6 +4172,7 @@ tr:
     modal:
       cancel: İptal
       submit: Gönder
+      close: Kapat
       enroll_collaborators_wizard:
         title: Bir ortak çalışanı eğitimlere kaydedin
         subtitle: Davetiyelerinizi göndermek için lütfen farklı adımları izleyin
@@ -4579,15 +4612,15 @@ tr:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Lütfen Stripe fiyat kimliğini doldurun
       approve_modal:
-        title: Approve registration request
-        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        title: Kayıt isteğini onayla
+        description: Lütfen bu kayıt isteğiyle nasıl devam etmek istediğinizi seçin. İsteği hemen onaylayabilir, ödemeye tabi olarak onaylayabilir veya gerekirse reddedebilirsiniz.
         send_payment_link:
-          label: Send payment link
-        reject: Reject
+          label: Ödeme bağlantısı gönder
+        reject: Reddet
         approve: Onayla
-        approve_subject_to_payment: Approve subject to payment
+        approve_subject_to_payment: Ödemeye tabi onayla
     organizations:
       buttons:
         add_organization_owner: Kuruluş sahibi ekle

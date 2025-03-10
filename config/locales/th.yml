@@ -513,14 +513,14 @@ th:
       status: สถานะ
       data: ข้อมูล
       organization: องค์กร
-      registrations: Inscriptions
+      registrations: การลงทะเบียน
       statuses:
         approved: Approved
-        approved_subject_to_payment: Approved subject to payment
+        approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
         pending: รอดำเนินการ
         accepted: ยอมรับแล้ว
         rejected: ปฏิเสธแล้ว
-        payment_completed: Payment completed
+        payment_completed: ชำระเงินเรียบร้อยแล้ว
     organization_form:
       password: รหัสผ่าน
       name: ชื่อขององค์กร
@@ -1111,6 +1111,13 @@ th:
       item: รายการ (สินค้า/องค์กร...)
     remove_tier: Remove tier
     add_tier: Add a tier
+    registration_requests:
+      statuses:
+        approved: อนุมัติแล้ว
+        pending: รอดำเนินการ
+        rejected: ปฏิเสธแล้ว
+        payment_completed: การชำระเงินเสร็จสมบูรณ์
+        approved_subject_to_payment: อนุมัติแล้วขึ้นอยู่กับการชำระเงิน
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ th:
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
-        registrations: Inscriptions
+        registrations: การลงทะเบียน
         statuses:
-          approved: Approved
+          approved: อนุมัติ
           approved_subject_to_payment: Approved subject to payment
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
-          payment_completed: Payment completed
+          payment_completed: ชำระเงินเรียบร้อยแล้ว
       organization_form:
         password: รหัสผ่าน
         name: ชื่อขององค์กร
@@ -1858,6 +1865,13 @@ th:
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
       remove_tier: ลบระดับราคา
       add_tier: เพิ่มระดับราคา
+      registration_requests:
+        statuses:
+          approved: อนุมัติ
+          pending: รอดำเนินการ
+          rejected: ปฏิเสธ
+          payment_completed: การชำระเงินเสร็จสมบูรณ์
+          approved_subject_to_payment: อนุมัติ โดยมีเงื่อนไขว่าต้องชำระเงิน
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ th:
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
-        registrations: Inscriptions
+        registrations: การลงทะเบียน
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: อนุมัติ
+          approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
-          payment_completed: Payment completed
+          payment_completed: ชำระเงินเรียบร้อยแล้ว
       organization_form:
         password: รหัสผ่าน
         name: ชื่อขององค์กร
@@ -2611,6 +2625,13 @@ th:
         item: รายการ (ผลิตภัณฑ์/องค์กร...)
       remove_tier: ลบระดับราคา
       add_tier: เพิ่มระดับราคา
+      registration_requests:
+        statuses:
+          approved: อนุมัติ
+          pending: รอดำเนินการ
+          rejected: ปฏิเสธ
+          payment_completed: การชำระเงินเสร็จสมบูรณ์
+          approved_subject_to_payment: อนุมัติ โดยมีเงื่อนไขว่าต้องชำระเงิน
   activerecord:
     errors:
       models:
@@ -2922,12 +2943,12 @@ th:
         organization: องค์กร
         registrations: Inscriptions
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: อนุมัติ
+          approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
-          payment_completed: Payment completed
+          payment_completed: ชำระเงินเรียบร้อยแล้ว
       organization_form:
         password: รหัสผ่าน
         name: ชื่อขององค์กร
@@ -3518,8 +3539,15 @@ th:
         item: รายการ (สินค้า/องค์กร...)
       remove_tier: ลบระดับราคา
       add_tier: เพิ่มระดับราคา
+      registration_requests:
+        statuses:
+          approved: อนุมัติ
+          pending: รอดำเนินการ
+          rejected: ปฏิเสธ
+          payment_completed: การชำระเงินเสร็จสมบูรณ์
+          approved_subject_to_payment: อนุมัติ โดยมีเงื่อนไขว่าต้องชำระเงิน
   menu:
-    syncs: Synchronizations
+    syncs: การประสานข้อมูล
     authors: ผู้ให้บริการของเรา
     categories: หมวดหมู่
     admin:
@@ -3578,7 +3606,7 @@ th:
         greeting: "สวัสดี %{customer_full_name}"
         message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
+        subject: "มีการสร้างคำขอการลงทะเบียนใหม่"
         title: "A new registration request has been created"
         greeting: "สวัสดี %{admin_email}"
         message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
@@ -3953,8 +3981,12 @@ th:
       registrations:
         registrations_for_learning_item:
           title: การลงทะเบียนสำหรับ %{learning_item_title}
+          collaborators: ผู้ทำงานร่วมที่ลงทะเบียนแล้ว
+          no_collaborator: ไม่มีผู้ทำงานร่วมกันที่ลงทะเบียน
         registrations_for_user:
           title: รายละเอียดส่วนตัวของผู้เรียน
+          registrations: การลงทะเบียน
+          no_registration: ไม่มีการลงทะเบียน
       collaborators:
         action:
           update: อัปเดต
@@ -4081,6 +4113,7 @@ th:
     modal:
       cancel: ยกเลิก
       submit: ส่ง
+      close: ปิด
       enroll_collaborators_wizard:
         title: ลงทะเบียนผู้ทำงานร่วมกันเข้าหลักสูตร
         subtitle: โปรดทำตามขั้นตอนต่างๆ เพื่อส่งคำเชิญของคุณ
@@ -4521,13 +4554,13 @@ th:
     registration_requests:
       missing_stripe_price_id: Please fill the Stripe price id
       approve_modal:
-        title: Approve registration request
-        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        title: อนุมัติคำขอการลงทะเบียน
+        description: โปรดเลือกว่าคุณต้องการดำเนินการอย่างไรกับคำขอการลงทะเบียนนี้ คุณสามารถอนุมัติได้ทันที อนุมัติเมื่อชำระเงินแล้ว หรือปฏิเสธได้หากจำเป็น
         send_payment_link:
-          label: Send payment link
-        reject: Reject
+          label: ส่งลิงก์การชำระเงิน
+        reject: ปฏิเสธ
         approve: อนุมัติ
-        approve_subject_to_payment: Approve subject to payment
+        approve_subject_to_payment: อนุมัติเมื่อชำระเงินแล้ว
     organizations:
       buttons:
         add_organization_owner: เพิ่มเจ้าขององค์กร

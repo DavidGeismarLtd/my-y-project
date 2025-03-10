@@ -513,7 +513,7 @@ de:
       status: Status
       data: Daten
       organization: Organisation
-      registrations: Anmeldungen
+      registrations: Einschreibungen
       statuses:
         approved: Bestätigt
         approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
@@ -1111,6 +1111,13 @@ de:
       item: Item (Product/Organization...)
     remove_tier: Stufe entfernen
     add_tier: Stufe hinzufügen
+    registration_requests:
+      statuses:
+        approved: Bestätigt
+        pending: Ausstehend
+        rejected: Abgelehnt
+        payment_completed: Zahlung abgeschlossen
+        approved_subject_to_payment: Genehmigung vorbehaltlich der Zahlung
   helpers:
     label:
       account_owner:
@@ -1260,7 +1267,7 @@ de:
         status: Status
         data: Daten
         organization: Organisation
-        registrations: Anmeldungen
+        registrations: Einschreibungen
         statuses:
           approved: Genehmigt
           approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
@@ -1858,6 +1865,13 @@ de:
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
       remove_tier: Stufe entfernen
       add_tier: Stufe hinzufügen
+      registration_requests:
+        statuses:
+          approved: Bestätigt
+          pending: Ausstehend
+          rejected: Abgelehnt
+          payment_completed: Zahlung abgeschlossen
+          approved_subject_to_payment: Genehmigung vorbehaltlich der Zahlung
   activemodel:
     errors:
       models:
@@ -2013,7 +2027,7 @@ de:
         status: Status
         data: Daten
         organization: Organisation
-        registrations: Anmeldungen
+        registrations: Einschreibungen
         statuses:
           approved: Genehmigt
           approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
@@ -2611,6 +2625,13 @@ de:
         item: Programm- oder Sitzungsname (Produkt/Organisation...)
       remove_tier: Stufe entfernen
       add_tier: Tarif hinzufügen
+      registration_requests:
+        statuses:
+          approved: Bestätigt
+          pending: Ausstehend
+          rejected: Abgelehnt
+          payment_completed: Zahlung abgeschlossen
+          approved_subject_to_payment: Genehmigung abhängig von der Zahlung
   activerecord:
     errors:
       models:
@@ -2979,7 +3000,7 @@ de:
         registrations: Anmeldungen
         statuses:
           approved: Genehmigt
-          approved_subject_to_payment: Genehmigt vorbehaltlich der Zahlung
+          approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
@@ -3574,6 +3595,13 @@ de:
         item: Item (Product/Organization...)
       remove_tier: Stufe entfernen
       add_tier: Tarif hinzufügen
+      registration_requests:
+        statuses:
+          approved: Bestätigt
+          pending: Ausstehend
+          rejected: Abgelehnt
+          payment_completed: Zahlung abgeschlossen
+          approved_subject_to_payment: Genehmigung abhängig von der Zahlung
   menu:
     syncs: Synchronisierungen
     authors: Unsere Moderatoren
@@ -3629,32 +3657,32 @@ de:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Ihre Trainingsanfrage wurde erfolgreich an unser Team gesendet"
-        title: "Ihre Anfrage für eine Schulung wurde erfolgreich an unser Team gesendet"
+        subject: "Ihre Klassenanfrage wurde erfolgreich an unser Team gesendet"
+        title: "Ihre Klassenanfrage wurde erfolgreich an unser Team gesendet"
         greeting: "Hallo %{customer_full_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde erstellt. Sie werden über die Genehmigung oder Ablehnung informiert."
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde erstellt. Sie werden über die Genehmigung oder Ablehnung benachrichtigt"
       request_created_notify_admin:
-        subject: "Es wurde eine neue Anmeldeanfrage erstellt"
-        title: "Es wurde eine neue Anmeldeanfrage erstellt"
+        subject: "Eine neue Anmeldeanfrage wurde erstellt"
+        title: "Eine neue Anmeldeanfrage wurde erstellt"
         greeting: "Hallo %{admin_email},"
-        message: "Für die Klassen %{learning_items_titles} wurde eine neue Anmeldeanfrage erstellt. Klicken Sie auf die Schaltfläche unten, um sie zu wiederholung."
-        button_text: "Anfrage für eine Anmeldung anzeigen"
+        message: "Eine neue Anmeldeanfrage für die Klassen %{learning_items_titles} wurde erstellt. Sie können sie wiederholung, indem Sie auf die Schaltfläche unten klicken"
+        button_text: "Anmeldeanfrage anzeigen"
       request_approved_subject_to_payment:
         subject: "Ihre Anfrage wurde vorbehaltlich Zahlung genehmigt"
         title: "Ihre Anfrage wurde vorbehaltlich Zahlung genehmigt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihren Klassen zu erhalten."
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihren Klassen zu erhalten"
         button_text: "Jetzt bezahlen"
       request_approved:
         title: "Ihre Anfrage wurde genehmigt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können jetzt auf Ihre Klassen zugreifen."
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können jetzt auf Ihre Klassen zugreifen"
         button_text: "Auf Training zugreifen"
       request_rejected:
         subject: "Ihre Anfrage wurde abgelehnt"
         title: "Ihre Anfrage wurde abgelehnt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde abgelehnt. Bei Fragen wenden Sie sich bitte an uns."
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde abgelehnt. Wenn Sie Fragen haben, kontaktieren Sie uns bitte"
         button_text: "Uns kontaktieren"
     account_notifications_mailer:
       new_customer: "Ein neuer Kunde hat sich registriert :"
@@ -4009,8 +4037,12 @@ de:
       registrations:
         registrations_for_learning_item:
           title: Anmeldungen für %{learning_item_title}
+          collaborators: Registrierte/r Mitarbeiter/in(en)
+          no_collaborator: Kein Mitarbeiter registriert
         registrations_for_user:
           title: Details zum Lernenden
+          registrations: Anmeldung(en)
+          no_registration: Keine Anmeldung
       collaborators:
         action:
           update: Aktualisieren
@@ -4140,6 +4172,7 @@ de:
     modal:
       cancel: Abbrechen
       submit: Senden
+      close: Schließen
       enroll_collaborators_wizard:
         title: Melden Sie einen Mitarbeiter für Trainings an
         subtitle: Bitte befolgen Sie die verschiedenen Schritte, um Ihre Einladungen zu versenden
@@ -4246,11 +4279,11 @@ de:
       title: Dankeschön
       subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Kurs beginnen!
       subtitle_registration_request:
-        pending: Ihre Anmeldeanfrage wurde gesendet. Sie werden per E-Mail benachrichtigt, wenn sich der Status ändert.
-        approved: Ihre Anmeldeanfrage wurde genehmigt. Sie werden per E-Mail benachrichtigt, sobald Ihre Klassen verfügbar sind.
-        rejected: Ihre Anmeldeanfrage wurde abgelehnt. Sie werden per E-Mail benachrichtigt.
-        approved_subject_to_payment: Ihre Anmeldeanfrage wurde unter dem Vorbehalt der Zahlung genehmigt. Sie erhalten in Kürze einen Zahlungslink per E-Mail, um Ihre Anmeldung abzuschließen.
-        payment_completed: Ihre Zahlung ist eingegangen. Sie erhalten in Kürze eine E-Mail mit dem Zugang zu Ihren Klassen.
+        pending: Ihre Anmeldeanfrage wurde gesendet. Sie werden per E-Mail benachrichtigt, wenn sich der Status ändert
+        approved: Ihre Anmeldeanfrage wurde genehmigt. Sie werden per E-Mail benachrichtigt, sobald Ihre Klassen verfügbar sind
+        rejected: Ihre Anmeldeanfrage wurde abgelehnt. Sie werden per E-Mail benachrichtigt
+        approved_subject_to_payment: Ihre Anmeldeanfrage wurde vorbehaltlich Zahlung genehmigt. Sie erhalten einen Zahlungslink per E-Mail, um Ihre Anmeldung abzuschließen
+        payment_completed: Ihre Zahlung ist eingegangen. Sie erhalten in Kürze eine E-Mail mit Ihren Zugangsdaten zu Ihren Klassen
       cta: Auf Training zugreifen
       important_informations: Wichtig
       enterprise_space: Team-Dashboard
