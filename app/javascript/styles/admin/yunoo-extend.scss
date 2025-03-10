@@ -251,6 +251,15 @@ body,
         &:last-child {
             padding-bottom: 0;
         }
+        > dl {
+            .attribute-label {
+                font-size: 14px;
+                text-transform: uppercase;
+                color: var(--text-light-grey);
+                font-weight: bold;
+                text-align: left;
+            }
+        }
     }
 
     .user-initials-icon {
@@ -1024,7 +1033,7 @@ body,
               }
         }
         .elements {
-            > :first-child {
+            > :first-child, dd:first-of-type {
                 padding-top: 1.5rem;
             }
             .elements-section {
