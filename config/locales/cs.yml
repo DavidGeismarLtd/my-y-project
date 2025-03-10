@@ -513,10 +513,14 @@ cs:
       status: Stav
       data: Data
       organization: Organizace
+      registrations: Inscriptions
       statuses:
+        approved: Approved
+        approved_subject_to_payment: Schváleno s podmínkou platby
         pending: Čeká
         accepted: Přijato
         rejected: Zamítnuto
+        payment_completed: Platba dokončena
     organization_form:
       password: Heslo
       name: Název organizace
@@ -1256,10 +1260,14 @@ cs:
         status: Stav
         data: Data
         organization: Organizace
+        registrations: Registrace
         statuses:
+          approved: Schváleno
+          approved_subject_to_payment: Schváleno s podmínkou platby
           pending: Čeká
           accepted: Přijato
           rejected: Zamítnuto
+          payment_completed: Payment completed
       organization_form:
         password: Heslo
         name: Název organizace
@@ -2005,10 +2013,14 @@ cs:
         status: Stav
         data: Data
         organization: Organizace
+        registrations: Registrace
         statuses:
+          approved: Schváleno
+          approved_subject_to_payment: Schváleno s podmínkou platby
           pending: Čeká
           accepted: Přijato
           rejected: Zamítnuto
+          payment_completed: Payment completed
       organization_form:
         password: Heslo
         name: Název organizace
@@ -3076,10 +3088,14 @@ cs:
         status: Stav
         data: Data
         organization: Organizace
+        registrations: Registrace
         statuses:
+          approved: Schváleno
+          approved_subject_to_payment: Approved subject to payment
           pending: Čeká
           accepted: Přijato
           rejected: Zamítnuto
+          payment_completed: Platba dokončena
       organization_form:
         password: Heslo
         name: Název organizace
@@ -3671,7 +3687,7 @@ cs:
       remove_tier: Odebrat úroveň
       add_tier: Přidat úroveň
   menu:
-    syncs: Synchronizace
+    syncs: Synchronizations
     authors: Naši asistenti
     categories: Kategorie
     admin:
@@ -3723,6 +3739,35 @@ cs:
   path:
     programs: školení
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Váš požadavek na školení byl úspěšně odeslán našemu týmu"
+        title: "Your training request has been sucessfully sent to our team"
+        greeting: "Dobrý den, %{customer_full_name},"
+        message: "Váš požadavek na školeni %{learning_items_titles} byl vytvořen. O jeho schválení nebo zamítnutí budete informováni"
+      request_created_notify_admin:
+        subject: "Byl vytvořen nový požadavek na registraci"
+        title: "Byl vytvořen nový požadavek na registraci"
+        greeting: "Dobrý den, %{admin_email},"
+        message: "Byl vytvořen nový požadavek na registraci na školení %{learning_items_titles}. Můžete si ho prohlédnout kliknutím na tlačítko níže"
+        button_text: "Zobrazit žádost o registraci"
+      request_approved_subject_to_payment:
+        subject: "Vaše žádost byla schválena s podmínkou platby"
+        title: "Vaše žádost byla schválena s podmínkou platby"
+        greeting: "Dobrý den, %{customer_name},"
+        message: "Vaše žádost o školení %{learning_items_titles} byla schválena. Nyní můžete pokračovat k platbě a získat přístup ke svému školení"
+        button_text: "Zaplatit nyní"
+      request_approved:
+        title: "Vaše žádost byla schválena"
+        greeting: "Dobrý den, %{customer_name},"
+        message: "Váš požadavek na školení %{learning_items_titles} byl schválen. Nyní máte přístup ke svému školení"
+        button_text: "Přístup ke školení"
+      request_rejected:
+        subject: "Váš požadavek byl zamítnut"
+        title: "Váš požadavek byl zamítnut"
+        greeting: "Dobrý den, %{customer_name},"
+        message: "Vaše žádost o školení %{learning_items_titles} byla zamítnuta. V případě jakýchkoli dotazů nás prosím kontaktujte"
+        button_text: "Kontaktujte nás"
     account_notifications_mailer:
       new_customer: "Nová registrace zákazníka:"
       new_organization: "Nová registrace organizace:"
@@ -4318,7 +4363,12 @@ cs:
       about_enterprise_training: Nyní přejděte do svého firemního prostoru a přiřaďte své zaměstnance k různým zakoupeným školením.
       title: Děkujeme
       subtitle: Platba proběhla úspěšně a vy brzy budete moci začít se školením!
-      subtitle_registration_request: Vaše žádost o registraci byla zohledněna, brzy se vám ozveme
+      subtitle_registration_request:
+        pending: Vaše žádost o registraci byla odeslána. O změně jejího stavu budete informováni e-mailem
+        approved: Vaše žádost o registraci byla schválena. O dostupnosti školení budete informováni e-mailem
+        rejected: Vaše žádost o registraci byla zamítnuta. Budete informováni e-mailem
+        approved_subject_to_payment: Vaše žádost o registraci byla schválena s podmínkou platby. E-mailem obdržíte odkaz k platbě, abyste mohli registraci dokončit
+        payment_completed: Vaše platba byla přijata. Obdržíte e-mail s přístupem k vašim školením
       cta: Přístup ke školení
       important_informations: Důležité
       enterprise_space: Přístup na Panel uživatele
@@ -4648,6 +4698,16 @@ cs:
       next: Další
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Please fill the Stripe price id
+      approve_modal:
+        title: Schválit žádost o registraci
+        description: Vyberte, jak chcete s touto žádostí o registraci pokračovat. Můžete ji schválit okamžitě, schválit ji s podmínkou platby nebo ji v případě potřeby zamítnout.
+        send_payment_link:
+          label: Odeslat odkaz k platbě
+        reject: Zamítnout
+        approve: Schválit
+        approve_subject_to_payment: Schválit s podmínkou platby
     organizations:
       buttons:
         add_organization_owner: Přidat vlastníka organizace

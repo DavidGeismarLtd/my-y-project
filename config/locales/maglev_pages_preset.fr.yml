@@ -2,7 +2,7 @@ fr:
   maglev_preset:
     pages:
       new_organization:
-        title: "Nouvelle Organisation"
+        title: "Nouvelle organisation"
       authors:
         title: "Auteurs"
       index:
@@ -14,10 +14,10 @@ fr:
           footer_01:
             catch_phrase: "Préparer les employés aux changements de carrière grâce à la montée en compétences"
       contact:
-        title: "Contactez-nous"
+        title: "Nous contacter"
         sections:
           contact_simple:
-            title: "Contactez-nous"
+            title: "Nous contacter"
             body: "Lorem ipsum..."
             form_title: "Envoyer un message"
       select_account:

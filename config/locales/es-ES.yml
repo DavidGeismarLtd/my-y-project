@@ -374,7 +374,7 @@ es:
       back_to_ressource: Volver a %{resource}
     page:
       meta_description: Metadescripción
-      og_description: Descripción OG
+      og_description: Descripción de OG
       og_title: Título de OG
       seo_title: Título de SEO
     rise_up/custom_header:
@@ -405,7 +405,7 @@ es:
       first_name: Nombre
       last_name: Apellidos
       organization: Organización
-      user: usuario
+      user: Usuario
       full_name: Nombre completo
       avatar: Foto de perfil
     invoice_billing_detail_form:
@@ -426,7 +426,7 @@ es:
       to_line_2: "Línea de dirección 2"
       to_city: "Ciudad"
       to_country: "País"
-      to_postal_code: "Codigo postal"
+      to_postal_code: "Código postal"
     quote:
       purchase_order_number: Número de orden de compra
       billable_kind: Tipo facturable
@@ -442,7 +442,7 @@ es:
       to_line_1: Línea 1
       to_line_2: Línea 2
       to_phone: Teléfono
-      to_postal_code: Codigo postal
+      to_postal_code: Código postal
       to_company_name: Nombre de la empresa
       to_email: Correo electrónico
       to_first_name: Nombre
@@ -458,7 +458,7 @@ es:
       line_1: Línea 1
       line_2: Línea 2
       phone: Teléfono
-      postal_code: Codigo postal
+      postal_code: Código postal
       company_name: Nombre de la empresa
       email: Correo electrónico
       first_name: Nombre
@@ -487,7 +487,7 @@ es:
       to_line_1: Línea 1
       to_line_2: Línea 2
       to_phone: Teléfono
-      to_postal_code: Codigo postal
+      to_postal_code: Código postal
       to_company_name: Nombre de la empresa
       to_email: Correo electrónico
       to_first_name: Nombre
@@ -503,7 +503,7 @@ es:
       line_1: Línea 1
       line_2: Línea 2
       phone: Teléfono
-      postal_code: Codigo postal
+      postal_code: Código postal
       company_name: Nombre de la empresa
       email: Correo electrónico
       first_name: Nombre
@@ -513,10 +513,14 @@ es:
       status: Estado
       data: Datos
       organization: Organización
+      registrations: Inscripciones
       statuses:
+        approved: Aprobada
+        approved_subject_to_payment: Aprobado sujeto a pago
         pending: Pendiente
         accepted: Aceptado
         rejected: Rechazado
+        payment_completed: Pago completado
     organization_form:
       password: Contraseña
       name: Nombre de la organización
@@ -636,7 +640,7 @@ es:
       billing_details_line_1: Línea de dirección 1
       billing_details_line_2: Línea de dirección 2
       billing_details_city: Ciudad
-      billing_details_zip_code: Codigo postal
+      billing_details_zip_code: Código postal
       billing_details_country: País
       billing_details_email: Correo electrónico
       billing_details_tax_number: Número de identificación fiscal
@@ -663,7 +667,7 @@ es:
       send_customer_confirmation_email: Enviar correo electrónico de confirmación al cliente
       maintenance_message: Mensaje de mantenimiento
       maintenance_mode: Modo de mantenimiento
-      backoffice_language: Idioma del Backoffice
+      backoffice_language: Idioma de «backoffice»
       default_locale: Idioma predeterminado
       program_index_seo_title: Título de SEO de página de catálogo (índice)
       program_index_meta_description: Metadescripción de página de catálogo (índice)
@@ -695,7 +699,7 @@ es:
       to_line_1: Línea 1
       to_line_2: Línea 2
       to_phone: Teléfono
-      to_postal_code: Codigo postal
+      to_postal_code: Código postal
       to_company_name: Nombre de la empresa
       to_email: Correo electrónico
       to_first_name: Nombre
@@ -723,7 +727,7 @@ es:
       line_2: Línea de dirección 2
       city: Ciudad
       country: País
-      postal_code: Codigo postal
+      postal_code: Código postal
     argument:
       description: Descripción
       identifier: Identificador
@@ -795,7 +799,7 @@ es:
       contact_kinds:
         current_employee: Empleado actual
         job_seeker: Solicitante de empleo
-        company: empresa
+        company: Empresa
         student: Estudiante
     session:
       fully_booked: Completo
@@ -808,7 +812,7 @@ es:
     skill:
       slug: Identificador
       identifier: Identificador
-      order: Orden
+      order: Pedido
       yunoo_name: Nombre de Yunoo
     frequently_asked_question:
       identifier: Identificador
@@ -1070,7 +1074,7 @@ es:
       price_currency: Moneda
       price_in_euros: Precio
       headline: Titular
-      order: Orden
+      order: Pedido
       price_recurring_interval: Intervalo de facturación
       price_recurring_intervals:
         day: Diario
@@ -1169,7 +1173,7 @@ es:
         to_line_2: Línea de dirección 2
         to_city: Ciudad
         to_country: País
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
       quote:
         purchase_order_number: Número de orden de compra
         billable_kind: Tipo facturable
@@ -1185,7 +1189,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -1201,7 +1205,7 @@ es:
         line_1: Línea 1
         line_2: Línea 2
         phone: Teléfono
-        postal_code: Codigo postal
+        postal_code: Código postal
         company_name: Nombre de la empresa
         email: Correo electrónico
         first_name: Nombre
@@ -1230,7 +1234,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -1246,7 +1250,7 @@ es:
         line_1: Línea 1
         line_2: Línea 2
         phone: Teléfono
-        postal_code: Codigo postal
+        postal_code: Código postal
         company_name: Nombre de la empresa
         email: Correo electrónico
         first_name: Nombre
@@ -1256,10 +1260,14 @@ es:
         status: Estado
         data: Datos
         organization: Organización
+        registrations: Inscripciones
         statuses:
+          approved: Aprobado
+          approved_subject_to_payment: Aprobado sujeto a pago
           pending: Pendiente
           accepted: Aceptado
           rejected: Rechazado
+          payment_completed: Pago completado
       organization_form:
         password: Contraseña
         name: Nombre de la organización
@@ -1379,7 +1387,7 @@ es:
         billing_details_line_1: Línea de dirección 1
         billing_details_line_2: Línea de dirección 2
         billing_details_city: Ciudad
-        billing_details_zip_code: Codigo postal
+        billing_details_zip_code: Código postal
         billing_details_country: País
         billing_details_email: Correo electrónico
         billing_details_tax_number: Número de identificación fiscal
@@ -1438,7 +1446,7 @@ es:
         to_line_1: Línea 1
         to_line_2: Línea 2
         to_phone: Teléfono
-        to_postal_code: Codigo postal
+        to_postal_code: Código postal
         to_company_name: Nombre de la empresa
         to_email: Correo electrónico
         to_first_name: Nombre
@@ -1466,7 +1474,7 @@ es:
         line_2: Línea de dirección 2
         city: Ciudad
         country: País
-        postal_code: Codigo postal
+        postal_code: Código postal
       argument:
         description: Descripción
         identifier: Identificador
@@ -2005,10 +2013,14 @@ es:
         status: Estado
         data: Datos
         organization: Organización
+        registrations: Inscripciones
         statuses:
+          approved: Aprobado
+          approved_subject_to_payment: Aprobado sujeto a pago
           pending: Pendiente
           accepted: Aceptado
           rejected: Rechazado
+          payment_completed: Pago completado
       organization_form:
         password: Contraseña
         name: Nombre de la organización
@@ -2155,7 +2167,7 @@ es:
         send_customer_confirmation_email: Enviar correo electrónico de confirmación al cliente
         maintenance_message: Mensaje de mantenimiento
         maintenance_mode: Modo de mantenimiento
-        backoffice_language: Idioma del Backoffice
+        backoffice_language: Idioma de «backoffice»
         default_locale: Idioma predeterminado
         program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Metadescripción de página de catálogo (índice)
@@ -2697,7 +2709,7 @@ es:
         one: Habilidad
         other: Habilidades
       yunoo/path:
-        one: Ruta Yunoo
+        one: Ruta de Yunoo
         other: Rutas de Yunoo
       yunoo/course:
         one: Módulo Yunoo
@@ -2718,7 +2730,7 @@ es:
         one: Inquilino
         other: Inquilinos
       rise_up/session_group:
-        one: Grupo de Sesiones de Rise Up
+        one: Grupo de sesiones de Rise Up
         other: Grupos de sesiones de Rise Up
       rise_up/group:
         one: Grupo de Rise Up
@@ -2745,7 +2757,7 @@ es:
         one: Pago
         other: Pagos
       organization_owner:
-        one: Responsable de la organización
+        one: Propietario de la organización
         other: Propietarios de la organización
       frequently_asked_question:
         one: Pregunta frecuente
@@ -2772,13 +2784,13 @@ es:
         one: Ajustes de diseño
         other: Diseño
       argument:
-        one: Argumento
+        one: Argumento de venta
         other: Argumentos de venta
       training_budget_transaction:
         one: Presupuesto de formación
         other: Presupuesto de formación
       testimonial:
-        one: Repaso
+        one: Reseña
         other: Reseñas
       invoice:
         one: Factura
@@ -2964,10 +2976,14 @@ es:
         status: Estado
         data: Datos
         organization: Organización
+        registrations: Inscripciones
         statuses:
+          approved: Aprobado
+          approved_subject_to_payment: Aprobada sujeta a pago
           pending: Pendiente
           accepted: Aceptado
           rejected: Rechazado
+          payment_completed: Pago completado
       organization_form:
         password: Contraseña
         name: Nombre de la organización
@@ -3555,41 +3571,41 @@ es:
         linkedin_url: URL de Linkedin
       group_item:
         present_group_name: Nombre del grupo
-        item: Elemento (Producto/Organización...)
+        item: Partida (Producto/Organización...)
       remove_tier: Eliminar nivel
       add_tier: Add a tier
   menu:
-    syncs: Synchronizations
-    authors: Nuestros moderadores
+    syncs: Sincronizaciones
+    authors: Nuestros facilitadores
     categories: Categorías
     admin:
       organizations: Organizaciones
     dashboard: Panel
-    organization_space: Panel
-    site_currencies: Divisa del sitio web
+    organization_space: Panel de control
+    site_currencies: Moneda del sitio web
     site_languages: Idioma del sitio web
     languages: Idiomas
     submenus:
       funding:
-        cpf: Formaciones financiables CPF
+        cpf: Cursos financiados por CPF
       checkout_mode:
-        payment: A la carta
-        subscription: Fórmulas de suscripción
-        free: Formaciones gratuitas
-      courses_in: Formaciones en
+        payment: Cursos a la carta
+        subscription: Ofertas de suscripción
+        free: Cursos gratis
+      courses_in: Cursos en
       browse_languages: Idiomas
       browse_skills: Habilidades
       title: Categorías
       view_more: Ver más
     contact_us: Contacto
-    all_programs: Todas las formaciones
+    all_programs: Todos los cursos
     skills: Habilidades
-    admin_space: Ajustes
-    trainings: Formaciones
+    admin_space: Administrador
+    trainings: Cursos
     profile: Perfil
     logout: Cerrar sesión
     login: Iniciar sesión
-    sign_up_business: Inscriba a su equipo
+    sign_up_business: Registre a su equipo
     sign_up: Registro
     mission: Nuestra visión
     contact: Contacto
@@ -3598,7 +3614,7 @@ es:
     about: Acerca de
     help: Ayuda
   product_card:
-    cta_text: Descubre más
+    cta_text: Descubra más
     duration_unit:
       hours: horas
       hour: hora
@@ -3609,30 +3625,59 @@ es:
     errors:
       buy_as_admin: "El administrador no puede comprar cursos"
   path:
-    programs: formaciones
+    programs: cursos
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
+        title: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
+        greeting: "Hola, %{customer_full_name}:"
+        message: "Se ha creado su solicitud para la formación %{learning_items_titles}. Se le notificará de su aprobación o rechazo"
+      request_created_notify_admin:
+        subject: "Se ha creado una nueva solicitud de registro"
+        title: "Se ha creado una nueva solicitud de registro"
+        greeting: "Hola, %{admin_email}:"
+        message: "Se ha creado una nueva solicitud de registro para la formación %{learning_items_titles}. Puede repasarla haciendo clic en el botón de abajo"
+        button_text: "Ver solicitud de registro"
+      request_approved_subject_to_payment:
+        subject: "Su solicitud fue aprobada sujeta a pago"
+        title: "Su solicitud fue aprobada sujeta a pago"
+        greeting: "Hola, %{customer_name}:"
+        message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede proceder al pago para obtener acceso a su formación"
+        button_text: "Pagar ahora"
+      request_approved:
+        title: "Su solicitud fue aprobada"
+        greeting: "Hola, %{customer_name}:"
+        message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede acceder a su formación"
+        button_text: "Acceder a la formación"
+      request_rejected:
+        subject: "Su solicitud fue rechazada"
+        title: "Su solicitud fue rechazada"
+        greeting: "Hola, %{customer_name}:"
+        message: "Su solicitud para la formación %{learning_items_titles} ha sido rechazada. Si tiene alguna pregunta, por favor contáctenos"
+        button_text: "Contacte con nosotros"
     account_notifications_mailer:
-      new_customer: "Inscripción en un nuevo cliente :"
-      new_organization: "Inscripción en una nueva organización :"
-      new_ticket: "Nuevo ticket :"
+      new_customer: "Nuevo registro de cliente:"
+      new_organization: "Nuevo registro de organización:"
+      new_ticket: "Nueva incidencia:"
     quote_mailer:
       send_quote:
         subject: "Su presupuesto de %{account_name}"
         title: "Su presupuesto"
-        greeting: "Hola %{customer_name},"
+        greeting: "Hola, %{customer_name}:"
         message: "Gracias por solicitar un presupuesto. Revíselo y acéptelo si está listo para continuar."
         button_text: "Aceptar el presupuesto"
     invoice_mailer:
       invoice_paid_by_customer:
         subject: "Gracias por su pago"
-        message: "Ha pagado la factura %{invoice_number}. Ahora puede acceder a su espacio de formación haciendo clic en <a href='%{customer_space_url}'> aquí</a>"
+        message: "Ha pagado la factura %{invoice_number}. Ahora puede acceder a su espacio de formación haciendo clic <a href='%{customer_space_url}'> aquí</a>"
       invoice_paid_by_organization:
         subject: "Gracias por su pago"
-        message: "Ha pagado la factura %{invoice_number}. Ahora puede acceder a su espacio de formación haciendo clic en <a href='%{organization_space_url}'> aquí</a>"
+        message: "Ha pagado la factura %{invoice_number}. Ahora puede acceder a su espacio de formación haciendo clic <a href='%{organization_space_url}'> aquí</a>"
       send_invoice_from_quote:
         subject: "Su factura de %{account_name}"
         title: "Su factura"
-        greeting: "Hola %{customer_name},"
+        greeting: "Hola, %{customer_name}:"
         message: "Gracias por aceptar el presupuesto. Revise la factura y páguela si está listo para continuar."
         button_text: "Pagar la factura"
     organization:
@@ -3643,52 +3688,52 @@ es:
       alert:
         subject: Revoque los registros vinculados a su suscripción.
         content_html: "Tras la modificación de su suscripción %{subscription_title} (reducción del número de plazas), ahora debe revocar %{count} registros activos. Siga este <a href=\"%{link}\">enlace</a> para revocar los registros"
-    yunoo_name: Equipo @Yunoo
+    yunoo_name: Equipo de @Yunoo
     products:
       alert_products_with_archived_related_lms_objects:
-        subject: Tenga en cuenta que tiene productos vinculados a objetos LMS archivados en su tienda Yunoo.
-        content_html: 'El producto <strong>%{product_slug}</strong> está vinculado a un objeto LMS archivado. Los elementos archivados son los siguientes: %{archived_items}. Las inscripciones en el LMS no se realizarán correctamente. <a href="%{product_url}">Ver el producto</a>.'
+        subject: Tenga en cuenta que tiene productos vinculados a objetos LMS archivados en su tienda de Yunoo.
+        content_html: 'El producto <strong>%{product_slug}</strong> está vinculado a un objeto LMS archivado. Los elementos archivados son los siguientes: %{archived_items}. Los registros en LMS no se realizarán correctamente <a href="%{product_url}">Ver el producto</a>.'
       alert_products_published_in_test_mode:
-        subject: Tenga en cuenta que tiene productos publicados en modo 'prueba' en su tienda Yunoo.
-        content_html: El producto <strong>%{product_slug}</strong> está publicado en modo de prueba y, por lo tanto, aún no se puede comprar. Si esto es un error, cámbielo al modo 'en vivo' para comenzar a venderlo. <a href='%{product_url}'>Ver el producto</a>
+        subject: Tenga en cuenta que tiene productos publicados en modo de «prueba» en su tienda de Yunoo.
+        content_html: El producto <strong>%{product_slug}</strong> está publicado en modo de prueba y, por lo tanto, aún no se puede comprar. Si esto es un error, cámbielo al modo «en vivo» para comenzar a venderlo. <a href='%{product_url}'>Ver el producto</a>
     link: enlace
-    team_with_name: Equipo @%{account_name}.
+    team_with_name: Equipo de @%{account_name}.
     team: Equipo
-    hello: "Hola %{identifier},"
+    hello: "Hola, %{identifier}:"
     thank_you: Gracias
     invoice:
-      subject: Su factura por su formación con %{account_name}
+      subject: Su factura por la formación con %{account_name}
     user_creation_failure:
-      subject: "La creación de la cuenta en el LMS para %{customer_email} falló"
+      subject: "Error al crear la cuenta en LMS para %{customer_email}"
       recap:
-        content_html: "<p>No se pudo crear una cuenta de usuario en su LMS por el siguiente motivo: %{failure_reason}</p>"
+        content_html: "<p>No se ha podido crear una cuenta de usuario en su LMS por el siguiente motivo: %{failure_reason}</p>"
     registration_failure:
-      subject: "La suscripción de %{customer_email} para %{learning_item_title} falló"
+      subject: "Error en la suscripción de %{customer_email} para %{learning_item_title}"
       recap:
         account_owner:
-          content_html: "<p>No se pudo realizar una suscripción por el siguiente motivo: %{failure_reason}</p> <p>El cliente %{customer_email}, que compró el producto %{product_title} no pudo suscribirse a %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>Para su información, este es el ID de sesión de pago de Stripe: %{stripe_checkout_session_id}"
+          content_html: "<p>No se ha podido realizar una suscripción por el siguiente motivo: %{failure_reason}</p> <p>El cliente %{customer_email}, que compró el producto %{product_title} no ha podido suscribirse a %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>Para su información, este es el Id. de sesión de pago de Stripe: %{stripe_checkout_session_id}"
     order_fulfillment:
       new_order_fulfilled:
-        subject: "Se creó un nuevo pedido en su tienda de formación de Yunoo"
-        content_html: "Se completó un nuevo pedido por %{full_name} - %{email}. A continuación, se incluyen los detalles:"
+        subject: "Se ha creado un nuevo pedido en su tienda de formación de Yunoo"
+        content_html: "Se ha completado un nuevo pedido por %{full_name} - %{email}. A continuación, se incluyen los detalles:"
       confirm:
         customer:
-          content_html: "<p>Su pago se realizó correctamente. Le agradecemos que haya confiado en nosotros para su formación.</p> <p>Ha recibido acceso a nuestra plataforma de formación; si no es así, póngase en contacto con nosotros en: %{invoice_email}</p> <p>Aquí encontrará un resumen de su pedido y su factura adjunta:</p>"
+          content_html: "<p>Su pago se ha realizado correctamente. Le agradecemos que haya confiado en nosotros para su formación.</p> <p>Ha recibido acceso a nuestra plataforma de formación; si no es así, póngase en contacto con nosotros en: %{invoice_email}</p> <p>Aquí encontrará un resumen de su pedido y su factura adjunta:</p>"
         organization_owner:
-          content_html: "<p>Hemos recibido correctamente su pago y le agradecemos su confianza.</p> <p>Tiene acceso a su espacio de empresa, desde donde puede administrar a sus alumnos.</p> <p>Aquí encontrará un resumen de sus compras y su factura adjunta:</p>"
+          content_html: "<p>Hemos recibido correctamente su pago y le agradecemos su confianza.</p> <p>Tiene acceso a su espacio de empresa, desde donde puede gestionar sus alumnos.</p> <p>Aquí encontrará un resumen de sus compras y su factura adjunta:</p>"
     unlock_instructions:
       unlock: 'Desbloquear mi cuenta'
-      locked_reason: Su cuenta se bloqueó después de demasiados intentos de conexión
+      locked_reason: Su cuenta se ha bloqueado tras demasiados intentos de conexión
       click_to_unlock: Haga clic para desbloquear su cuenta
     email_changed:
-      unconfirmed_email: 'Nos ponemos en contacto con usted para informarle que su correo electrónico se cambió a %{unconfirmed_email}.'
-      confirmed_email: 'Nos ponemos en contacto con usted para informarle que su correo electrónico se cambió a: %{email}'
+      unconfirmed_email: 'Nos ponemos en contacto con usted para informarle que su correo electrónico ha cambiado a %{unconfirmed_email}.'
+      confirmed_email: 'Nos ponemos en contacto con usted para informarle que su correo electrónico ha cambiado: %{email}'
     password_change:
-      confirm: Este correo electrónico es para confirmar que su contraseña ha sido cambiada
+      confirm: Este correo electrónico es para confirmar que se ha cambiado su contraseña
     invitation_instructions:
       organization_owner:
         content_html: "<p>¡Enhorabuena, ha recibido una invitación como jefe de equipo!</p> <p>Tenga en cuenta que, al iniciar sesión como jefe de equipo, tiene la opción de:</p> <ul> <li>Asignar formaciones a los miembros de su equipo</li> </ul> <p>Para finalizar su registro, haga clic en el siguiente enlace: %{accept_invitation_link}.</p>"
-      confirm_yunoo_account_html: "<p>Su cuenta de Yunoo se creó correctamente. Acepte esta invitación %{accept_invitation_link} para empezar a usar Yunoo.</p>"
+      confirm_yunoo_account_html: "<p>Su cuenta de Yunoo se ha creado correctamente. Acepte esta invitación %{accept_invitation_link} para empezar a usar Yunoo.</p>"
       accept_invitation: Aceptar invitación
       accept_invitation_v2: aceptar invitación
       account_owner_demo:
@@ -3766,9 +3811,9 @@ es:
           <p>Su sitio de catálogo de formación ya está en línea y es accesible en la siguiente dirección: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Estamos deseando ayudarle a desplegar su catálogo de formación en línea con Yunoo.</p>
       administrator:
-        content_html: "<p>Ha sido invitado a unirse a %{account_name} como administrador.</p><p>Como administrador, puede:</p><ul><li>Editar el contenido del sitio web</li><li>Importar cursos desde su LMS</li><li>Gestionar productos y precios</li><li>¡Y mucho más!</li></ul><p>Para empezar a usar su cuenta, acepte esta invitación: %{accept_invitation_link}.</p>"
+        content_html: "<p>Le han invitado a unirse a %{account_name} como administrador.</p><p>Como administrador, puede:</p><ul><li>Editar el contenido del sitio web</li><li>Importar cursos desde su LMS</li><li>Gestionar productos y precios</li><li>¡Y mucho más!</li></ul><p>Para empezar a usar su cuenta, acepte esta invitación: %{accept_invitation_link}.</p>"
       user:
-        content_html: <p>Está invitado a crear una cuenta en %{account_name} para acceder a su curso.</p>
+        content_html: <p>Le han invitado a crear una cuenta en %{account_name} para acceder a su curso.</p>
     confirmation_instructions:
       main_content_html: "<p>Ha creado correctamente una cuenta en %{account_name}.</p><p>Haga clic en el siguiente enlace para confirmar su cuenta.</p>"
       confirm_account: Confirmar cuenta
@@ -3777,10 +3822,10 @@ es:
       click_to_change_password_html: '<p>Este correo electrónico se ha enviado tras una solicitud de cambio de contraseña.</p><p>Haga clic en el siguiente enlace para cambiar su contraseña</p>'
       how_to_change_password_html: '<p></p>'
   contact_form_submission:
-    success: Your message was successfully sent, we will come back to you shortly
+    success: Su mensaje se ha enviado correctamente. Contactaremos con usted en breve
     error: "Su mensaje no se ha podido enviar por el siguiente motivo: %{error_message}"
   callback_form_submission:
-    success: Your message was successfully sent, we will come back to you shortly
+    success: Su mensaje se ha enviado correctamente. Contactaremos con usted en breve
   views:
     footer:
       account: Cuenta
@@ -3788,47 +3833,47 @@ es:
       links: Enlaces
     learners:
       learner:
-        organization_owner: Líder del equipo
+        organization_owner: Jefe del equipo
         created_on_lms: Creado en LMS
     accounts:
       new:
-        title: Let's get started. We'll set up your account in a few steps. Ready ?
-    free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
+        title: Empecemos. Configuraremos su cuenta en unos pocos pasos. ¿Todo listo?
+    free_trial_ended: "Su prueba gratuita ha finalizado, <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contacte con nosotros</a> para seguir usando Yunoo"
     register:
       title: Lance su catálogo de formación conectado en menos de un minuto
       thank_you:
         title: Gracias por registrarse
-        next_steps: "Recibirá un correo electrónico de confirmación en unos minutos. <br> <br> Si no lo recibe, compruebe su carpeta de correo no deseado. <br> <br> Si tiene alguna pregunta, póngase en contacto con nosotros en la siguiente dirección:"
+        next_steps: "Recibirá un correo electrónico de confirmación en unos minutos. <br> <br> Si no lo recibe, mire en su carpeta de correo no deseado. <br> <br> Si tiene alguna pregunta, póngase en contacto con nosotros en la siguiente dirección:"
         support: Puede ponerse en contacto con nosotros en contact@yunoo.io o en el <a href=%{link}> formulario de contacto </a>
     registration_requests:
       new:
         title: Solicitud de registro
-        description: Please fill out the form below to request a registration
+        description: Rellene el formulario de abajo para solicitar un registro
         get_back: Atrás
         company_or_individual:
           title: "¿Es usted una empresa o un particular?"
         personal_informations:
           title: "Información personal"
-          description: "Por favor, rellene su información personal"
+          description: "Rellene su información personal"
         company_informations:
           title: "Información de la empresa"
-          description: "Por favor, rellene la información de su empresa"
+          description: "Rellene la información de su empresa"
         address:
           title: "Dirección"
-          description: "Por favor, rellene los datos de su dirección"
+          description: "Rellene los datos de su dirección"
         choose_items:
-          title: "Elegir artículos"
-          description: "Por favor, elija los artículos para su solicitud"
+          title: "Elegir partidas"
+          description: "Elija las partidas de su solicitud"
         finalize_quote:
           title: "Finalice su solicitud"
-          description: "Por favor, rellene la información de su empresa"
+          description: "Rellene la información de su empresa"
         actions:
           cancel: "Cancelar"
-          create_registration_request: "Request Registration"
-          add_line_item: "Añadir artículo de línea"
+          create_registration_request: "Solicitar registro"
+          add_line_item: "Añadir partida"
     quotes:
       accept_modal:
-        title: '¿Desea añadir un número de pedido?'
+        title: '¿Desea añadir un número de orden de compra?'
       show:
         accept: Aceptar el presupuesto
         cancel: Cancelar el presupuesto
@@ -3841,16 +3886,16 @@ es:
         subtitle:
           draft: ""
           accepted: "Aquí tiene su factura (también la recibirá por correo electrónico). Solo tiene que proceder al pago para poder acceder a su formación."
-          open: Su presupuesto está esperando su confirmación. Haga clic en "aceptar" si desea continuar. A continuación, le enviaremos automáticamente su factura.
-          canceled: Su presupuesto ha sido cancelado
+          open: Su presupuesto está esperando su confirmación. Haga clic en «Aceptar» si desea continuar. A continuación, le enviaremos automáticamente su factura.
+          canceled: Se ha cancelado su presupuesto
         important_informations:
           draft: Su presupuesto está en proceso de finalización. Si no aparece en unos instantes, consulte su buzón de correo o póngase en contacto con nuestro servicio de asistencia.
-          open: Su presupuesto está esperando su confirmación. Haga clic en "aceptar" si desea continuar. A continuación, le enviaremos automáticamente su factura.
+          open: Su presupuesto está esperando su confirmación. Haga clic en «Aceptar» si desea continuar. A continuación, le enviaremos automáticamente su factura.
           canceled: Ha cancelado este presupuesto y ya no es válido
       new:
         get_back: Atrás
-        title: Solicitar presupuesto
-        description: Rellene el siguiente formulario para crear un presupuesto
+        title: Solicitar un presupuesto
+        description: Rellene el formulario de abajo para crear un presupuesto
         company_or_individual:
           title: "¿Es usted una empresa o un particular?"
         personal_informations:
@@ -3861,61 +3906,61 @@ es:
           description: "Rellene la información de su empresa"
         address:
           title: "Dirección"
-          description: "Por favor, rellene los datos de su dirección"
+          description: "Rellene los datos de su dirección"
         choose_items:
-          title: "Elegir artículos"
-          description: "Por favor, elija los artículos para su presupuesto"
+          title: "Elegir partidas"
+          description: "Elija las partidas de su presupuesto"
         finalize_quote:
           title: "Finalice su presupuesto"
           description: "Rellene la información de su empresa"
         actions:
           cancel: "Cancelar"
           create_quote: "Crear presupuesto"
-          add_line_item: "Añadir línea de pedido"
+          add_line_item: "Añadir partida"
       line_items:
-        add_item: Añadir artículo
+        add_item: Añadir partida
         partials:
           line_item_fields:
-            remove: "Eliminar línea de pedido"
+            remove: "Eliminar partida"
     forced_revocation_links:
       edit:
-        title: Por favor, elija %{required_revocation_count} inscripciones para revocar
+        title: Elija %{required_revocation_count} registros para revocar
         submit: Revocar los registros requeridos
     authors:
       show:
-        discover_trainings: Descubra sus entrenamientos
+        discover_trainings: Descubra sus formaciones
     registration_details:
       total_time: Tiempo total
-      no_data: Datos no disponibles
+      no_data: No hay datos disponibles
       progress: Progreso
       global_time: Tiempo invertido
       certifications: Certificaciones
       score: Puntuación
       status: Estado
-      completed_at: Finalizado el
+      completed_at: Completado a las
       result: Resultado
     registration:
       granted_on: Registrado el
     collaborator_modal:
       registrations: Inscripciones
     collaborator_details:
-      registered_on: Creada el
+      registered_on: Creado el
       email: Correo electrónico
     select_account:
       select_account_type:
         title:
-          default: Para completar su compra, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          registration_request: Para completar su solicitud de inscripción, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          tiered_with_subscription: Para completar su suscripción, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          subscription: Para completar su suscripción, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          tiered: Para completar su compra, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          free: Para completar su registro, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          payment: Para completar su compra, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          invoice: Para completar su solicitud de factura, por favor <strong>seleccione el tipo de cuenta que desea crear</strong>
-          quote: Para completar su solicitud de presupuesto, <strong>seleccione el tipo de cuenta que desea crear</strong>
+          default: Seleccione el tipo de cuenta que desea crear
+          registration_request: Para completar su solicitud de registro, seleccione el tipo de cuenta que desea crear
+          tiered_with_subscription: Para completar su suscripción, seleccione el tipo de cuenta que desea crear
+          subscription: Para completar su suscripción, seleccione el tipo de cuenta que desea crear
+          tiered: Para completar su compra, seleccione el tipo de cuenta que desea crear
+          free: Para completar su registro, seleccione el tipo de cuenta que desea crear
+          payment: Para completar su compra, seleccione el tipo de cuenta que desea crear
+          invoice: Para completar su solicitud de factura, seleccione el tipo de cuenta que desea crear
+          quote: Para completar su solicitud de presupuesto, seleccione el tipo de cuenta que desea crear
       individual_account:
-        title: Crear una cuenta individual
-        description: La cuenta individual te permite consultar el catálogo y comprar cursos para formarte tú mismo.
+        title: Crear una cuenta personal
+        description: La cuenta personal le permite consultar el catálogo y comprar cursos para formarse usted mismo.
       already_have_account:
         title: '¿Ya tiene una cuenta? Iniciar sesión'
         description: ''
@@ -3931,9 +3976,9 @@ es:
           learning_item: Formación/curso
     partials:
       enroll_collaborator_to_learning_items_modal:
-        confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a tu colaborador."
+        confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a su colaborador."
       enroll_collaborators_modal:
-        confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a tus colaboradores."
+        confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a sus colaboradores."
     search:
       label: Buscar
       collaborators:
@@ -3977,8 +4022,8 @@ es:
           row:
             edit: Editar
             remove_collaborator_from_organization:
-              confirm: Esta es una acción destructiva, se perderán todos los datos del colaborador. ¿Está seguro?
-              remove: Eliminar
+              confirm: Esta es una acción destructiva, se perderán todos los datos del colaborador. ¿Seguro que quiere hacerla?
+              remove: Quitar
             register: Registro
       courses:
         table:
@@ -3991,27 +4036,27 @@ es:
         title:
           quote: Para completar su solicitud de presupuesto, <strong>cree una cuenta</strong>
           default: Crear una cuenta de empresa
-          registration_request: Para completar su solicitud de registro, <strong>Cree una cuenta</strong>
-          tiered_with_subscription: Para completar su suscripción, <strong>Cree una cuenta</strong>
-          subscription: Para completar su suscripción, <strong>Cree una cuenta</strong>
-          free: Para completar su registro, <strong>Cree una cuenta</strong>
-          payment: Para completar su compra, <strong>Cree una cuenta</strong>
-          tiered: Para completar su compra, <strong>Cree una cuenta</strong>
+          registration_request: Para completar su solicitud de registro, <strong>cree una cuenta</strong>
+          tiered_with_subscription: Para completar su suscripción, <strong>cree una cuenta</strong>
+          subscription: Para completar su suscripción, <strong>cree una cuenta</strong>
+          free: Para completar su registro, <strong>cree una cuenta</strong>
+          payment: Para completar su compra, <strong>cree una cuenta</strong>
+          tiered: Para completar su compra, <strong>cree una cuenta</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Seleccione a sus colaboradores
-          select_courses: Seleccionar formaciones
+          select_courses: Seleccionar cursos
           validate_assignations: Compruebe sus registros
-          success: "Terminado !"
+          success: "¡Finalizado!"
         success:
-          title: Enhorabuena, sus invitaciones han sido enviadas.
+          title: Enhorabuena, se han enviado sus invitaciones.
           subtitle: 'En unos minutos recibirá un correo electrónico con el resumen de esta transacción. Para ver las actualizaciones en su panel de control, vuelva a cargar la página.'
-          reload_dashboard: Actualizar el Panel de control
+          reload_dashboard: Actualizar el panel de control
       enroll_collaborators_wizard:
         select_all: Seleccionar todo
         expected_collaborators_enrolled: Enviará invitaciones a los siguientes colaboradores
-        expected_budget_expenditure: Gastará %{expected_budget_expenditure} para esta transacción
-        expected_credit_expenditure: Gastará %{expected_credit_expenditure} crédito(s) para %{product_title}
+        expected_budget_expenditure: Gastará %{expected_budget_expenditure} en esta transacción
+        expected_credit_expenditure: Ocupará %{expected_credit_expenditure} plaza(s) en %{product_title}
         free_transaction: Esta transacción es gratuita
         course: Curso
         selected_collaborators:
@@ -4020,8 +4065,8 @@ es:
       enroll_collaborator_wizard:
         select_learning_items:
           title: Seleccionar sesiones de formación
-        expected_budget_expenditure: Gastará %{expected_budget_expenditure} para esta transacción
-        expected_credit_expenditure: Gastará 1 crédito para %{product_title}
+        expected_budget_expenditure: Gastará %{expected_budget_expenditure} en esta transacción
+        expected_credit_expenditure: Ocupará 1 plaza en %{product_title}
         expected_collaborators_enrolled: Enviará invitaciones a los siguientes colaboradores
         expected_expenditure:
           product_free_of_charge: Esta transacción es gratuita
@@ -4038,7 +4083,7 @@ es:
             enable_collaborator_upload: Cargar colaboradores (csv)
             organization: Organización
             learners_count: Número de alumnos
-            organization_owner: Administrador
+            organization_owner: Gestor
             action: Acción
             management_mode: Modo de gestión
       collaborator_list:
@@ -4051,39 +4096,39 @@ es:
           add_budget: Canjear presupuesto de formación
           modal:
             title: Canjear presupuesto de formación
-            subtitle: Por favor, introduzca la cantidad que desea canjear
+            subtitle: Introduzca el importe que desea canjear
         add_collaborator:
-          button: Añadir un colaborador
+          button: Añadir
         add_collaborators:
           title: Colaboradores
-          button: Subir la lista de sus colaboradores
+          button: Cargar una lista
         hero_banner:
-          title: Aprenda a utilizar su panel de administración
-          subtitle: El panel de administración le permite asignar a sus empleados a la formación
+          title: Aprenda a utilizar el panel de administración
+          subtitle: El panel de administración le permite asignar sus empleados a la formación
           welcome: Bienvenida
-          view_tutorial: Ver
+          view_tutorial: Descubrir
         upload_collaborators_list_modal:
-          title: Subir la lista de sus colaboradores
+          title: Cargar la lista de sus colaboradores
           subtitle: La lista debe respetar el formato CSV
-          example_file: Descargar archivo de ejemplo
+          example_file: Archivo de ejemplo
           upload_text: Suba su archivo csv o arrástrelo y suéltelo
         add_collaborator_modal:
           title: Añadir un colaborador
-          subtitle: Por favor, rellene los datos del colaborador
+          subtitle: Rellene los datos del colaborador
         tab:
           collaborators:
-            title: Tus colaboradores
+            title: Sus colaboradores
             no_collaborator:
-              title: Aún no has añadido colaboradores
-              subtitle: Por favor, añada colaboradores para continuar
+              title: Aún no ha añadido ningún colaborador
+              subtitle: Añada colaboradores para continuar
               add_collaborator: Añadir un colaborador
               add_collaborators: Añadir colaboradores (csv)
           products:
-            title: Tus formaciones
+            title: Sus formaciones
         rows:
           sessions: Sesiones
           free_of_charge: Gratis
-          always_available: Acceso libre
+          always_available: Acceso gratis
           collaborators_enrolled: Colaboradores registrados
           no_seats_available: no hay plazas disponibles en las clases
           available_seats:
@@ -4096,18 +4141,18 @@ es:
       cancel: Cancelar
       submit: Enviar
       enroll_collaborators_wizard:
-        title: Inscribir a un colaborador en los cursos
-        subtitle: Por favor, siga los diferentes etapas para enviar sus invitaciones
+        title: Registrar a un colaborador en los cursos
+        subtitle: Siga las distintas etapas para enviar sus invitaciones
         submit: Enviar
       enroll_collaborator_wizard:
         no_assignable_collaborators: No tiene empleados elegibles para esta formación
-        title: Registrar a sus empleados para una formación
-        subtitle: Por favor, siga los diferentes etapas para enviar sus invitaciones
+        title: Registrar a sus empleados en un curso
+        subtitle: Siga las distintas etapas para enviar sus invitaciones
         submit: Enviar
     price_recurring_interval:
       short:
         day: d.
-        week: mi.
+        week: se.
         month: m.
         year: a.
     maintenances:
@@ -4125,7 +4170,7 @@ es:
         line_items:
           add_item: Añadir un producto
         title: Solicitar una factura
-        description: Rellene el siguiente formulario para crear una factura; podrá pagarla más tarde en línea o por transferencia bancaria
+        description: Rellene el formulario de abajo para crear una factura; podrá pagarla más tarde en línea o por transferencia bancaria
         finalize_invoice_billing_detail_form:
           title: "Finalizar la creación de su factura"
           description: "Haga clic en el botón de abajo para finalizar la creación de su factura"
@@ -4135,8 +4180,8 @@ es:
           title: "Información personal"
           description: "Rellene su información personal"
         purchase_order:
-          title: "Número de pedido de compra"
-          description: "Indique su número de pedido de compra si desea que aparezca en la factura"
+          title: "Número de orden de compra"
+          description: "Indique su número de orden de compra si desea que aparezca en la factura"
         company_informations:
           title: "Información de la empresa"
           description: "Rellene la información de su empresa"
@@ -4144,8 +4189,8 @@ es:
           title: "Dirección"
           description: "Rellene los datos de su dirección"
         choose_items:
-          title: "Elegir artículos"
-          description: "Elija los artículos para su factura"
+          title: "Elegir partidas"
+          description: "Elija las partidas de su factura"
         finalize_invoice:
           title: "Finalice su factura"
           description: "Rellene la información de su empresa"
@@ -4156,7 +4201,7 @@ es:
         iban: IBAN
         bank_name: Banco
         access_trainings: Acceda a sus formaciones
-        download_invoice: Descargar factura
+        download_invoice: Descargue su factura
         pay_invoice_now: Puede pagar su factura en línea haciendo clic en el siguiente botón
         or: O
         pay_by_wire_transfer: "puede pagar mediante transferencia bancaria a la siguiente cuenta bancaria:"
@@ -4167,13 +4212,13 @@ es:
         support_details: Si tiene algún problema con su formación, puede ponerse en contacto con nosotros a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
         subtotal: Total (HT)
         title:
-          draft: Espere, su factura se está generando...
+          draft: Por favor espere, su factura se está generando...
           open: Su factura está lista
           paid: Gracias por su pago
-          generating: Espere, su factura se está generando...
+          generating: Por favor espere, su factura se está generando...
           generated: Su factura está lista
         subtitle:
-          generating: "Espere mientras generamos su factura."
+          generating: "Por favor espere mientras generamos su factura."
           generated: "Puede descargar su factura haciendo clic en el botón de abajo. También la recibirá por correo electrónico."
       yunoo_invoice:
         title: Su factura
@@ -4195,48 +4240,53 @@ es:
           total_with_tax_and_discount: Total (impuestos incluidos)
     privacy_policy: Política de privacidad
     thank_you:
-      no_sso: Revise su correo electrónico para acceder a su formación en nuestra plataforma de formación.
+      no_sso: Consulte su correo electrónico para acceder a su formación en nuestra plataforma de formación.
       no_lms: En breve se pondrá en contacto con usted un miembro de nuestro equipo que le dará acceso a su formación
-      about_enterprise_training: Ahora debe ir a su espacio empresarial para asignar a sus empleados a los diferentes cursos de formación que ha adquirido.
+      about_enterprise_training: Ahora debe ir a su espacio de empresa para asignar sus empleados a los diferentes cursos de formación que ha adquirido.
       title: Gracias
-      subtitle: Tu pago se ha realizado correctamente y podrás comenzar tu curso pronto!
-      subtitle_registration_request: Su solicitud de inscripción se ha tenido en cuenta, nos pondremos en contacto con usted rápidamente
-      cta: Acceder a la formación
+      subtitle: Su pago se ha realizado correctamente y podrá comenzar su curso pronto.
+      subtitle_registration_request:
+        pending: Su solicitud de registro ha sido enviada. Se le notificará por correo electrónico cuando cambie su estado
+        approved: Su solicitud de registro ha sido aprobada. Se le notificará por correo electrónico cuando su formación esté disponible
+        rejected: Su solicitud de registro ha sido rechazada. Se le notificará por correo electrónico
+        approved_subject_to_payment: Su solicitud de registro ha sido aprobada sujeta a pago. Recibirá un enlace de pago por correo electrónico para finalizar su registro
+        payment_completed: Su pago ha sido recibido. Recibirá un correo electrónico con su acceso a sus formaciones
+      cta: Acceder al curso
       important_informations: Importante
-      enterprise_space: Acceder al Panel de control
+      enterprise_space: Acceder al panel de control
       about_training:
-        access_training_button: Tu formación está disponible en tu espacio de formación. Puedes acceder a ella directamente haciendo clic en el botón de abajo. También recibirás un correo electrónico con tus credenciales de acceso.
-        no_access_training_button: Tu formación está disponible en tu espacio de formación. Recibirás un correo electrónico con tus credenciales de acceso.
+        access_training_button: Su formación está disponible en su espacio de formación. Puede acceder a ella directamente haciendo clic en el botón de abajo. También recibirá un correo electrónico con sus credenciales de acceso.
+        no_access_training_button: Su formación está disponible en su espacio de formación. Recibirá un correo electrónico con sus credenciales de acceso.
       support: Asistencia
-      support_details: Si tienes algún problema con tu formación, puedes contactarnos a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
+      support_details: Si tiene algún problema con su formación, puede contactarnos a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
       contect_page: Página de contacto
-      training_available: '¡Tu formación está disponible!'
+      training_available: '¡Su formación está disponible!'
     cart:
       show:
-        tax_info: Los impuestos, si procede, se calcularán al finalizar la compra.
+        tax_info: Los impuestos, si proceden, se calcularán al realizar el pago.
         order_summary: Resumen del pedido
         total: Total
-        title: Tu carrito
+        title: Su carrito
         checkout: Pagar
-        by_author: Al
+        by_author: Por
         remove: Eliminar
         empty_cart: Su carrito está vacío.
-        continue_shopping: Sigue comprando para encontrar un curso
+        continue_shopping: Siga comprando para encontrar un curso
         continue_sales: Seguir comprando
         alert:
           added_successfully: '%{item_name} se ha añadido correctamente al carrito'
           removed_successfully: '%{item_name} se ha eliminado correctamente del carrito'
     header:
       search_input:
-        placeholder: Buscar formaciones
+        placeholder: Buscar cursos
     devise:
       omniauth:
         google_auth: Continuar con Google
         facebook_auth: Continuar con Facebook
       passwords:
         new:
-          title: Olvidó su contraseña
-          change_password: Cambiar mi contraseña
+          title: '¿Ha olvidado su contraseña?'
+          change_password: Cambiar su contraseña
         edit:
           new_password: Nueva contraseña
           confirm_password: "Confirmar la contraseña nueva"
@@ -4254,19 +4304,19 @@ es:
       registrations:
         new:
           account_type:
-            label: '¿Qué tipo de cuenta quieres crear?'
-            individual_learner: Cuenta individual (para que te formes tú mismo)
-            team: Cuenta colectiva (para formar a tu equipo)
+            label: '¿Qué tipo de cuenta quiere crear?'
+            individual_learner: Cuenta personal (para que se forme usted mismo)
+            team: Cuenta colectiva (para formar a su equipo)
           title_checkout_started_html:
-            registration_request: Para completar tu solicitud de inscripción, <strong>Crea una cuenta</strong>
-            tiered_with_subscription: Para completar tu suscripción, <strong>Crea una cuenta</strong>
-            subscription: Para completar tu suscripción, <strong>Crea una cuenta</strong>
-            default: Para completar tu compra, <strong>Crea una cuenta</strong>
-            free: Para completar tu registro, <strong>Crea una cuenta</strong>
-            payment: Para completar tu compra, <strong>Crea una cuenta</strong>
-            tiered: Para completar tu compra, <strong>Crea una cuenta</strong>
-            invoice: Para completar tu solicitud de factura, <strong>Crea una cuenta</strong>
-            quote: Para completar tu solicitud de presupuesto, <strong>Crea una cuenta</strong>
+            registration_request: Para completar su solicitud de registro, <strong>cree una cuenta</strong>
+            tiered_with_subscription: Para completar su suscripción, <strong>cree una cuenta</strong>
+            subscription: Para completar su suscripción, <strong>cree una cuenta</strong>
+            default: Para completar su compra, <strong>cree una cuenta</strong>
+            free: Para completar su registro, <strong>cree una cuenta</strong>
+            payment: Para completar su compra, <strong>cree una cuenta</strong>
+            tiered: Para completar su compra, <strong>cree una cuenta</strong>
+            invoice: Para completar su solicitud de factura, <strong>cree una cuenta</strong>
+            quote: Para completar su solicitud de presupuesto, <strong>cree una cuenta</strong>
           title: Crear una cuenta
           first_name: Nombre
           last_name: Apellidos
@@ -4283,16 +4333,16 @@ es:
           password: Contraseña
       shared:
         links:
-          already_client: '¿Ya eres cliente?'
-          not_client_yet: '¿Aún no eres cliente?'
+          already_client: '¿Ya es cliente?'
+          not_client_yet: '¿Aún no es cliente?'
           create_account: Crear una cuenta
           forgot_password: Contraseña olvidada
-          not_received_confirmation_email: '¿No recibiste el correo electrónico de confirmación?'
+          not_received_confirmation_email: '¿No ha recibido el correo electrónico de confirmación?'
           login: Iniciar sesión
     sessions:
       info: El alumno tendrá acceso a todas las sesiones
       unlimited_seats: plazas ilimitadas
-      no_seats_available: no hay plazas disponibles en las clases
+      no_seats_available: no hay plazas disponibles
       available_seats:
         one: "1 plaza disponible"
         other: "%{count} plazas disponibles"
@@ -4301,23 +4351,23 @@ es:
       to: a
     terms_and_conditions: Términos y condiciones
     training_request_modal:
-      title: Envía tu solicitud de formación
-      subtitle: Nos pondremos en contacto contigo lo antes posible.
+      title: Envíe su solicitud de formación
+      subtitle: Nos pondremos en contacto con usted lo antes posible.
       form:
-        info: Al enviar este formulario, aceptas que %{account_name} utilice tus datos para ponerse en contacto contigo y ofrecerte nuestras ofertas de formación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Más información sobre la gestión de tus datos y tus derechos.</a>
+        info: Al enviar este formulario, acepta que %{account_name} utilice sus datos para ponerse en contacto con usted y ofrecerle nuestras ofertas de formación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la gestión de sus datos y derechos.</a>
         first_name: Nombre
         last_name: Nombre
-        company_name: empresa
+        company_name: Empresa
         learner_count: Número de alumnos a formar
         phone_number: Teléfono
         email: Correo electrónico
         message: Mensaje
-        submit: Confirmado
+        submit: Confirmar
     callback_modal:
       title: Formulario de contacto
-      subtitle: Nos pondremos en contacto contigo lo antes posible.
+      subtitle: Nos pondremos en contacto con usted lo antes posible.
       form:
-        info: Al enviar este formulario, acepta que %{account_name} puede utilizar sus datos para ponerse en contacto con usted y ofrecerle nuestras ofertas de formación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Más información sobre la gestión de sus datos y sus derechos.</a>
+        info: Al enviar este formulario, acepta que %{account_name} utilice sus datos para ponerse en contacto con usted y ofrecerle nuestras ofertas de formación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la gestión de sus datos y derechos.</a>
         first_name: Nombre
         last_name: Nombre
         phone_number: Teléfono
@@ -4341,41 +4391,41 @@ es:
         fundings:
           cpf: CPF
         checkout_types:
-          payment: Formaciones
+          payment: Cursos
           subscription: Subscripciones
-          free: Formaciones gratuitas
+          free: Cursos gratuitos
       show:
         registration_request: Registro
         invoice_request: Solicitar una factura
-        request_quote: Solicitar presupuesto
+        request_quote: Solicitar un presupuesto
         register: Registro
         duration:
           content: de contenido
         cpf_info:
-          cta_text: Consulta tus derechos de CPF
+          cta_text: Consulte sus derechos de CPF
           title: Esta formación puede financiarse con sus derechos de CPF
         cpf_modal:
-          title: Me informo gratuitamente y sin compromiso
+          title: Me informo gratuitamente y sin ninguna obligación
           success:
-            title: Enhorabuena, su solicitud ha sido tenida en cuenta.
+            title: Enhorabuena, su solicitud se ha tenido en cuenta.
             subtitle: Para finalizar este registro, debe ir al sitio web del gobierno y seguir las siguientes etapas
             finalize_subscription_step_1:
               title: Crear una cuenta de formación en el sitio web del gobierno (1 minuto)
-              subtitle: Crea tu cuenta de formación o inicia sesión
+              subtitle: Cree su cuenta de formación o inicie sesión
             finalize_subscription_step_2:
-              title: Ir a la ficha de formación
-              subtitle: Haz clic en "Crear mi archivo de inscripción" y rellena la información solicitada
+              title: Vaya a la hoja de formación
+              subtitle: Haga clic en «Crear mi archivo de registro» y rellene la información solicitada
             finalize_subscription_step_3:
               title: Pagar el resto
-              subtitle: Si tras la deducción del importe de sus derechos de formación queda un saldo pendiente, deberá abonarlo en el sitio web del gobierno para finalizar su inscripción.
+              subtitle: Si tras la deducción del importe de sus derechos de formación queda un saldo pendiente, deberá abonarlo en el sitio web del gobierno para finalizar su registro.
           cpf_form:
             contact_level:
               prompt: Seleccione su nivel
             contact_kind:
               prompt: Elegir
         frequently_asked_questions: Preguntas frecuentes
-        testimonials: Repasos
-        download_course_program_pdf: Descargar programa de la formación
+        testimonials: Reseñas
+        download_course_program_pdf: Descargar el programa de formación
         select_quantity:
           label: Seleccione el número de empleados que desea formar
         buy_for_collaborators: Formar a sus empleados
@@ -4386,8 +4436,8 @@ es:
         indicative_price: El precio puede variar en función de la sesión
         select_session:
           no_available_sessions: No hay sesiones disponibles en este momento
-          subtitle: Por favor, elija una sesión
-          label: Por favor, elija una sesión
+          subtitle: Elija una sesión
+          label: Elija una sesión
           price: Precio
           advantages: Especiales
           add_to_cart: Añadir al carrito
@@ -4396,12 +4446,12 @@ es:
         subscribe_cta: Suscribirse
         free_subscribe_cta: registro
         price_free: Gratis
-        recommendation: Otra formación que puede resultarle interesante
-        recommendations: Otras formaciones que pueden resultarle interesantes
+        recommendation: Otro curso que puede resultarle interesante
+        recommendations: Otros cursos que pueden resultarle interesantes
         access_course:
-          cta_text: Acceder a la formación
-          confirm_redirection: Está a punto de ser redirigido a nuestra plataforma de e-learning.
-          wait: Por favor, espere... su inscripción está siendo procesada. Si el botón de acceso no aparece. Por favor, revise su correo electrónico para acceder a su espacio de formación.
+          cta_text: Acceder al curso
+          confirm_redirection: Está a punto de ser redirigido a nuestra plataforma de aprendizaje en línea.
+          wait: Por favor, espere... su registro está siendo procesado. Si el botón de acceso no aparece. Consulte su correo electrónico para acceder a su espacio de formación.
         session_selectable_cta: ELEGIR UNA SESIÓN
         callback_cta: Detalles de la solicitud
         description: Resumen
@@ -4413,74 +4463,74 @@ es:
         trainer: Formador
       index:
         featured_funding:
-          cpf: Formaciones financiables por el CPF
+          cpf: Cursos financiados por CPF
         featured_checkout_mode:
-          payment: Formaciones a la carta
-          subscription: Suscripciones
-          free: Formaciones gratuitas
+          payment: Cursos a la carta
+          subscription: Ofertas de suscripción
+          free: Cursos gratuitos
         filter_by_funding: Filtrar por tipo de financiación
         filter_by_acquisition_mode: Filtrar por ofertas
-        filter_by_language: Filtrar por idiomas
-        filter_by_skill: Filtrar por habilidades
-        filter_by_category: Filtrar por categorías
-        featured_category: 'Formaciones %{category}'
-        featured_language: 'Formaciones en'
+        filter_by_language: Filtrar por idioma
+        filter_by_skill: Filtrar por habilidad
+        filter_by_category: Filtrar por categoría
+        featured_category: 'Cursos de %{category}'
+        featured_language: 'Cursos en'
         admin:
           no_programs:
-            subtitle: Por favor, navegue hasta su
-            title: Todavía no has publicado ninguna formación
-            message: Podrás personalizar el diseño de tu sitio web e importar todas tus formaciones desde 360Learning.
+            subtitle: Navegue hasta su
+            title: Aún no ha publicado ningún curso
+            message: Podrá personalizar el diseño de su sitio web e importar todos sus cursos desde 360Learning.
         customer:
           no_programs:
-            subtitle: Todavía no tenemos cursos disponibles
-            message: Vuelve pronto para descubrir nuestras formaciones...
+            subtitle: Aún no tenemos ningún curso disponible
+            message: Vuelva pronto para descubrir nuestros cursos...
     programs:
       date:
         starting_from: A partir del
       price:
         starting_from: De
-      next_session_tag: 'Nueva sesión : '
+      next_session_tag: 'Siguiente sesión: '
       upcoming_tag: Próximamente
       index:
-        featured_category: 'Formaciones %{category}'
-        featured_language: 'Formaciones en'
+        featured_category: 'Cursos de %{category}'
+        featured_language: 'Cursos en'
         admin:
           no_programs:
-            subtitle: Por favor, navegue hasta su
-            title: Todavía no has publicado ninguna formación
-            message: Podrás personalizar el diseño de tu sitio web e importar todas tus formaciones desde 360Learning.
+            subtitle: Navegue hasta su
+            title: Aún no ha publicado ningún curso
+            message: Podrá personalizar el diseño de su sitio web e importar todos sus cursos desde 360Learning.
         customer:
           no_programs:
-            subtitle: Todavía no tenemos cursos disponibles
-            message: Vuelve pronto para descubrir nuestras formaciones...
+            subtitle: Aún no tenemos ningún curso disponible
+            message: Vuelva pronto para descubrir nuestros cursos...
       show:
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
-        indicative_price: Este precio es indicativo y puede variar en función de las diferentes sesiones propuestas
+        indicative_price: El precio puede variar en función de la sesión
         select_session:
-          label: Elegir sesión de formación
+          label: Elija una sesión
           price: Precio
           advantages: Ventajas
-          add_to_cart: Añadir al catálogo
+          add_to_cart: Añadir al carrito
           buy_now_cta: Comprar ahora
         buy_now_cta: Comprar ahora
         recommendation: Otro curso que puede resultarle interesante
-        recommendations: Otras formaciones que podrían interesarte
-        access_course: Acceder a la formación
+        recommendations: Otros cursos que pueden resultarle interesantes
+        access_course: Acceder al curso
         session_selectable_cta: ELEGIR UNA SESIÓN
         callback_cta: Detalles de la solicitud
         description: En pocas palabras
         goals: Objetivos
-        course_modules: Módulos de la formación
+        course_modules: Módulos del curso
         trainer: Formador
     users:
       update:
-        success: Información personal actualizada con éxito
+        success: Información personal actualizada correctamente
       edit:
         title: Información personal
         form:
-          info: Al enviar este formulario, usted acepta que %{account_name} utilice sus datos para ponerse en contacto con usted y proponerle nuestras ofertas de formación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Más información sobre la gestión de sus datos y sus derechos.</a>
+          info: Al enviar este formulario, acepta que %{account_name} utilice sus datos para ponerse en contacto con usted y ofrecerle nuestras ofertas de formación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la gestión de sus datos y derechos.</a>
           first_name: Nombre
           last_name: Nombre
           phone_number: Teléfono
@@ -4488,7 +4538,7 @@ es:
           message: Mensaje
           submit: Guardar
       show:
-        registration_request: Solicitudes de inscripción
+        registration_request: Solicitudes de registro
         organization: Organización
         quotes: "Presupuestos"
         pdf_link: "Enlace PDF"
@@ -4496,7 +4546,7 @@ es:
         creation_date: "Fecha de creación"
         actions: "Acciones"
         view_pdf: "Ver PDF"
-        no_pdf_attached: "No se adjuntó ningún PDF"
+        no_pdf_attached: "No hay ningún PDF adjunto"
         accept: "Aceptar"
         cancel: "Cancelar"
         pay_invoice: "Pagar la factura en línea"
@@ -4504,17 +4554,17 @@ es:
         are_you_sure: "¿Seguro?"
         subscriptions: Sus suscripciones
         edit: Editar
-        no_registrations: Aún no has comprado ninguna formación.
+        no_registrations: Aún no ha comprado ningún curso.
         cta_text: 'Acceder'
         heading: Mi perfil
-        courses: Tus formaciones
+        courses: Sus cursos
         download: Descargar
         full_name: Nombre completo
         email: Correo electrónico
         subtitle: Información personal, facturas y cursos
         invoices: Facturas
-        download_invoice: Factura N* %{invoice_number} emitida el %{invoice_date}
-        access_catalog: Acceder al catálogo de formación
+        download_invoice: Factura n.º* %{invoice_number} emitida el %{invoice_date}
+        access_catalog: Acceder al catálogo de cursos
         no_invoices: No tiene ninguna factura.
         stripe_customer_portal:
           access: Gestionar pagos
@@ -4528,17 +4578,27 @@ es:
       next: Siguiente
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Por favor, rellene el ID de precio de Stripe
+      approve_modal:
+        title: Aprobar solicitud de registro
+        description: Elija cómo desea proceder con esta solicitud de registro. Puede aprobarla inmediatamente, aprobarla sujeta a pago o rechazarla si es necesario.
+        send_payment_link:
+          label: Enviar enlace de pago
+        reject: Rechazar
+        approve: Aprobar
+        approve_subject_to_payment: Aprobar sujeto a pago
     organizations:
       buttons:
-        add_organization_owner: Añadir responsable de la organización
-        remove_organization_owner: Eliminar responsable de la organización
+        add_organization_owner: Añadir propietario de la organización
+        remove_organization_owner: Quitar propietario de la organización
       remove_organization_owner:
-        success: El responsable ha sido eliminado correctamente
-    page_builder: Sistema de gestión de contenidos
+        success: El propietario se ha quitado correctamente
+    page_builder: CMS
     activate_stripe: Activar Stripe
     translatable_attributes:
       title: Atributos traducibles
-      description: Estos son los atributos que se pueden traducir a los idiomas definidos para esta cuenta.
+      description: Esos son los atributos que se pueden traducir a los idiomas definidos para esta cuenta.
     draft: Borrador
     published_in: Publicado en
     products:
@@ -4548,16 +4608,16 @@ es:
         price_with_tax: Precio con impuestos
         create_product: Crear producto
       new:
-        prefill_inputs_title: Rellenar con datos existentes
+        prefill_inputs_title: Rellenar previamente con datos existentes
         prefill_inputs: '¿Desea rellenar previamente el formulario (título, descripción, habilidades, autor, categorías) con los datos de su LMS?'
         cancel: Cancelar
         validate: Validar
     payment_transactions:
       regenerate_invoice:
         cta: Regenerar factura
-        success: La factura se está regenerando, vuelva en unos segundos para descargarla de nuevo
+        success: La factura se está regenerando. Vuelva en unos segundos para descargarla de nuevo
     actions:
-      new_organization_credit: Crear créditos
+      new_organization_credit: Crear plazas
       administer: Administrar
     select_version_language: Seleccionar idioma de versión
     translatable_field: Campo traducible
@@ -4568,14 +4628,14 @@ es:
       true: "Verdadero"
     administrators:
       errors:
-        invalid_email: Este correo electrónico no es válido
+        invalid_email: Este no es un correo electrónico válido
     users:
       errors:
-        invalid_email: Este correo electrónico no es válido
+        invalid_email: Este no es un correo electrónico válido
     organizations_owners:
       errors:
-        invalid_email: Por favor, introduce un correo electrónico válido
-        organization_owner_already_exists: Ya existe una cuenta con este correo electrónico
+        invalid_email: Introduzca un correo electrónico válido
+        organization_owner_already_exists: Ya hay un propietario de organización, quítelo antes de añadir otro nuevo
     mobility_translations:
       title_form: Traducción para
       title_form_in: en
@@ -4584,21 +4644,21 @@ es:
     programs:
       session_subscription_mode:
         explanations:
-          title: Yunoo le permite configurar diferentes modos de inscripción
-          unique: '<strong>Única</strong> : Solo tienes una sesión larga para el programa. El usuario se añade automáticamente a la sesión con <strong>la fecha de inicio más próxima, ya sea pasada o futura</strong> y que tenga una <strong>fecha de finalización futura</strong>.'
-          selectable: '<strong>Seleccionable</strong>: el usuario puede seleccionar las sesiones que mejor le convengan. Las sesiones disponibles para los usuarios tendrán necesariamente una <strong>fecha de finalización futura</strong>'
+          title: Yunoo le permite configurar diferentes modos de registro
+          unique: '<strong>Única</strong> : Solo tiene una única sesión larga para el programa. El usuario se añade automáticamente a la sesión con <strong>la fecha de inicio más temprana (pasada o futura)</strong> y que tenga una <strong>fecha de finalización futura</strong>.'
+          selectable: '<strong>Seleccionable</strong>: El usuario puede seleccionar las sesiones que mejor le convengan. Las sesiones disponibles para los usuarios tendrán necesariamente una <strong>fecha de finalización futura</strong>'
       image_cover_purge:
         success: Imagen de portada eliminada correctamente
       import:
         errors:
           no_creds: Rellene las credenciales de la API de su LMS en la pestaña Configuración global
-        wait: Importando actualmente desde LMS, vuelva a cargar la página en unos segundos
+        wait: Importando actualmente desde LMS. Vuelva a cargar la página en unos segundos
     form:
-      submit: Guardar cambios
+      submit: Guardar
       create: Crear
     placeholders:
-      font_css_rule: Agregue la regla CSS font-family (por ejemplo, 'Raleway', sans-serif;) para su tipografía
-      font_href: Ingrese el enlace a su fuente (por ejemplo, https://fonts.googleapis.com/css2?family=Raleway)
+      font_css_rule: Añada la regla de familia de fuentes CSS (por ejemplo, «Raleway», sans-serif;) para su tipografía
+      font_href: Introduzca el enlace a su fuente (por ejemplo, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autores
   ctas:
     cart:
@@ -4611,8 +4671,8 @@ es:
     accept: Aceptar todo
     choose: Elegir
     no_thanks: Rechazar todo
-    accept_general: Este sitio utiliza cookies, que puedes aceptar haciendo clic en este botón
-    authorizing: Puedes elegir lo que autorizas
+    accept_general: Este sitio utiliza cookies, que puede aceptar haciendo clic en este botón
+    authorizing: Puede elegir lo que autoriza
     required: Solo cookies necesarias
     performance: Cookies de rendimiento
     features: Cookies de funciones

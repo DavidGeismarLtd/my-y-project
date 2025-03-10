@@ -21,7 +21,7 @@ fr:
     quantity:
       label: "Quantité, T-shirt basique"
     organizations:
-      phone: "Téléphone"
+      phone: "Numéro de téléphone"
       email: "E-mail"
     newsletter:
       email: "Adresse e-mail"
@@ -88,8 +88,8 @@ fr:
       invoice_data:
         custom_fields:
           name:
-            buyer_full_name: Nom et Prénom de l'acheteur
-            learner_full_name: Nom de l'apprenant complet
+            buyer_full_name: Nom et prénom de l'acheteur
+            learner_full_name: Nom complet de l'apprenant
             training_details: Détails de la formation
     connected_accounts:
       registration_completed: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
@@ -265,7 +265,7 @@ fr:
         subscription_grace_period_in_days: "La période de grace avant la révocation automatique des licences. Exemple : si l'abonnement se termine le 10/12 et que la période de grace est de 7 jours, les licences seront révoquées le 17/12"
     fields:
       active_storage:
-        upload_a_file: Importer un fichier
+        upload_a_file: Téléverser un fichier
         actual_file: Fichier actuel
     stats:
       customer_count: Nombre de comptes crées
@@ -373,7 +373,7 @@ fr:
     navigation:
       back_to_ressource: Retour à %{resource}
     page:
-      meta_description: Description Meta
+      meta_description: Méta description
       og_description: Description OG
       og_title: Titre OG
       seo_title: Titre SEO
@@ -513,10 +513,14 @@ fr:
       status: État
       data: Données
       organization: Organisation
+      registrations: Inscriptions
       statuses:
+        approved: Valider
+        approved_subject_to_payment: Approuvée sous réserve d'achat
         pending: En attente
         accepted: Accepté
         rejected: Refusé
+        payment_completed: Achat complété
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -613,15 +617,15 @@ fr:
       font_href: Lien typo
     global_config:
       global_config: Configuration globale
-      rise_up_base_url: URL de base de Rise Up
+      rise_up_base_url: URL de base Rise Up
       iban: IBAN
       bic: BIC
       search: Recherche
       root_redirect_url: URL racine de redirection
       options: "Options"
       billing_details: "Détails de facturation"
-      support: "Support"
-      social_logins: "Connexion via réseaux sociaux"
+      support: "Assistance"
+      social_logins: "Connexion via les réseaux sociaux"
       stripe_integration: "Intégration Stripe"
       payment_integration: Intégration de paiement
       website_tracking: "Tracking site web"
@@ -659,7 +663,7 @@ fr:
       active_checkout_types_filter: Fitres de modèle économique visibles
       active_languages_filter: Filtres de langues visibles
       active_skills_filter: Filtres de compétences visibles
-      google_tag_manager_container_id: GTM container id
+      google_tag_manager_container_id: ID de conteneur GTM
       send_customer_confirmation_email: Email de confirmation du compte client
       maintenance_message: Message de maintenance
       maintenance_mode: Mode maintenance
@@ -915,7 +919,7 @@ fr:
       user: Client
       registrations: Inscriptions
       total_amount_with_tax: Total TTC
-      unit_price: Prix Unitaire
+      unit_price: Prix unitaire
       price: Prix
       total_amount_without_tax: Total HT
       total_amount_tax: Montant taxes
@@ -937,7 +941,7 @@ fr:
       position: Position
     course:
       duration_in_minutes: Durée en minutes
-      preview_video_url: Vidéo de prévisualisation
+      preview_video_url: Aperçu de la vidéo
       description: Description
       yunoo_title: Titre
     courses_program:
@@ -1049,8 +1053,8 @@ fr:
       languages: Langues disponibles
       testimonials: Témoignages
       marketplace: Place de marché
-      users_and_role: Utilisateurs et Rôle
-      sales_and_billing: Ventes et Facturation
+      users_and_role: Utilisateurs et rôle
+      sales_and_billing: Ventes et facturation
       settings: Réglages
       content: Contenu
       ranking_percentage: Taux de satisfaction (%)
@@ -1100,8 +1104,8 @@ fr:
       last_name: Nom
       headline: Accroche
       email: E-mail
-      twitter_url: Twitter URL
-      linkedin_url: Linkedin URL
+      twitter_url: URL Twitter
+      linkedin_url: URL Linkedin
     group_item:
       present_group_name: Nom du groupe
       item: Item
@@ -1116,7 +1120,7 @@ fr:
       navigation:
         back_to_ressource: Retour à %{resource}
       page:
-        meta_description: Description meta
+        meta_description: Méta description
         og_description: Description OG
         og_title: Titre OG
         seo_title: Titre SEO
@@ -1256,10 +1260,14 @@ fr:
         status: État
         data: Données
         organization: Organisation
+        registrations: Inscriptions
         statuses:
+          approved: Approuvé
+          approved_subject_to_payment: Approuvée sous réserve d'achat
           pending: En attente
           accepted: Accepté
           rejected: Refusé
+          payment_completed: Achat terminé
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -1334,7 +1342,7 @@ fr:
         colors: Couleurs
         general: Général
         buttons: Boutons
-        gradient_banner: Bannière dégradée
+        gradient_banner: Bannière en dégradé
         tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo de pied de page pour ordinateur
@@ -1356,7 +1364,7 @@ fr:
         font_href: Lien typo
       global_config:
         global_config: Configuration globale
-        rise_up_base_url: URL de base de Rise Up
+        rise_up_base_url: URL de base Rise Up
         iban: IBAN
         bic: BIC
         search: Rechercher
@@ -1364,7 +1372,7 @@ fr:
         options: Options
         billing_details: Détails de facturation
         support: Support
-        social_logins: Connexion via réseaux sociaux
+        social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
         payment_integration: Intégration de paiement
         website_tracking: Tracking site web
@@ -1402,7 +1410,7 @@ fr:
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
         active_skills_filter: Filtres de compétences visibles
-        google_tag_manager_container_id: GTM container id
+        google_tag_manager_container_id: ID de conteneur GTM
         send_customer_confirmation_email: Email de confirmation du compte client
         maintenance_message: Message de maintenance
         maintenance_mode: Mode maintenance
@@ -1587,7 +1595,7 @@ fr:
         steps: Étapes
       three_sixty_learning/step:
         yunoo_title: Titre
-        lms_id: Id LMS
+        lms_id: ID LMS
       three_sixty_learning/program:
         group_items: Groupes associés
         best_seller_tag: Tag Meilleure vente
@@ -1658,7 +1666,7 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
-        unit_price: Prix Unitaire
+        unit_price: Prix unitaire
         price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
@@ -1680,7 +1688,7 @@ fr:
         position: Position
       course:
         duration_in_minutes: Durée en minutes
-        preview_video_url: Vidéo de prévisualisation
+        preview_video_url: Aperçu de la vidéo
         description: Description
         yunoo_title: Titre
       courses_program:
@@ -1792,8 +1800,8 @@ fr:
         languages: Langues disponibles
         testimonials: Témoignages
         marketplace: Place de marché
-        users_and_role: Utilisateurs et Rôle
-        sales_and_billing: Ventes et Facturation
+        users_and_role: Utilisateurs et rôle
+        sales_and_billing: Ventes et facturation
         settings: Réglages
         content: Contenu
         ranking_percentage: Taux de satisfaction (%)
@@ -1843,8 +1851,8 @@ fr:
         last_name: Nom
         headline: Accroche
         email: E-mail
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -1865,7 +1873,7 @@ fr:
       navigation:
         back_to_ressource: Retour à %{resource}
       page:
-        meta_description: Description meta
+        meta_description: Méta description
         og_description: Description OG
         og_title: Titre OG
         seo_title: Titre SEO
@@ -2005,10 +2013,14 @@ fr:
         status: État
         data: Données
         organization: Organisation
+        registrations: Inscriptions
         statuses:
+          approved: Approuvé
+          approved_subject_to_payment: Approuvée sous réserve d'achat
           pending: En attente
           accepted: Accepté
           rejected: Refusé
+          payment_completed: Achat terminé
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -2105,7 +2117,7 @@ fr:
         font_href: Lien typo
       global_config:
         global_config: Configuration globale
-        rise_up_base_url: URL de base de Rise Up
+        rise_up_base_url: URL de base Rise Up
         iban: IBAN
         bic: BIC
         search: Rechercher
@@ -2113,7 +2125,7 @@ fr:
         options: Options
         billing_details: Détails de facturation
         support: Support
-        social_logins: Connexion via réseaux sociaux
+        social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
         payment_integration: Intégration de paiement
         website_tracking: Tracking site web
@@ -2151,7 +2163,7 @@ fr:
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
         active_skills_filter: Filtres de compétences visibles
-        google_tag_manager_container_id: GTM container id
+        google_tag_manager_container_id: ID de conteneur GTM
         send_customer_confirmation_email: Email de confirmation du compte client
         maintenance_message: Message de maintenance
         maintenance_mode: Mode maintenance
@@ -2336,7 +2348,7 @@ fr:
         steps: Étapes
       three_sixty_learning/step:
         yunoo_title: Titre
-        lms_id: Id LMS
+        lms_id: ID LMS
       three_sixty_learning/program:
         group_items: Groupes associés
         best_seller_tag: Tag Meilleure vente
@@ -2407,7 +2419,7 @@ fr:
         user: Client
         registrations: Inscriptions
         total_amount_with_tax: Total TTC
-        unit_price: Prix Unitaire
+        unit_price: Prix unitaire
         price: Prix
         total_amount_without_tax: Total HT
         total_amount_tax: Montant taxes
@@ -2429,7 +2441,7 @@ fr:
         position: Position
       course:
         duration_in_minutes: Durée en minutes
-        preview_video_url: Vidéo de prévisualisation
+        preview_video_url: Aperçu de la vidéo
         description: Description
         yunoo_title: Titre
       courses_program:
@@ -2541,8 +2553,8 @@ fr:
         languages: Langues disponibles
         testimonials: Témoignages
         marketplace: Place de marché
-        users_and_role: Utilisateurs et Rôle
-        sales_and_billing: Ventes et Facturation
+        users_and_role: Utilisateurs et rôle
+        sales_and_billing: Ventes et facturation
         settings: Réglages
         content: Contenu
         ranking_percentage: Taux de satisfaction (%)
@@ -2592,8 +2604,8 @@ fr:
         last_name: Nom
         headline: Accroche
         email: E-mail
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -2824,7 +2836,7 @@ fr:
       navigation:
         back_to_ressource: Retour à %{resource}
       page:
-        meta_description: Description meta
+        meta_description: Méta description
         og_description: Description OG
         og_title: Titre OG
         seo_title: Titre SEO
@@ -2964,10 +2976,14 @@ fr:
         status: État
         data: Données
         organization: Organisation
+        registrations: Inscriptions
         statuses:
+          approved: Approuvé
+          approved_subject_to_payment: Validé sous réserve d'achat
           pending: En attente
           accepted: Accepté
           rejected: Refusé
+          payment_completed: Achat complété
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -3064,7 +3080,7 @@ fr:
         font_href: Lien typo
       global_config:
         global_config: Configuration globale
-        rise_up_base_url: URL de base de Rise Up
+        rise_up_base_url: URL de base Rise Up
         iban: IBAN
         bic: BIC
         search: Rechercher
@@ -3072,7 +3088,7 @@ fr:
         options: Options
         billing_details: Détails de facturation
         support: Support
-        social_logins: Connexion via réseaux sociaux
+        social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
         payment_integration: Intégration de paiement
         website_tracking: Tracking site web
@@ -3110,7 +3126,7 @@ fr:
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
         active_skills_filter: Filtres de compétences visibles
-        google_tag_manager_container_id: GTM container id
+        google_tag_manager_container_id: ID de conteneur GTM
         send_customer_confirmation_email: Email de confirmation du compte client
         maintenance_message: Message de maintenance
         maintenance_mode: Mode maintenance
@@ -3295,7 +3311,7 @@ fr:
         steps: Étapes
       three_sixty_learning/step:
         yunoo_title: Titre
-        lms_id: Id LMS
+        lms_id: ID LMS
       three_sixty_learning/program:
         group_items: Groupes associés
         best_seller_tag: Tag Meilleure vente
@@ -3388,7 +3404,7 @@ fr:
         position: Position
       course:
         duration_in_minutes: Durée en minutes
-        preview_video_url: Vidéo de prévisualisation
+        preview_video_url: Aperçu de la vidéo
         description: Description
         yunoo_title: Titre
       courses_program:
@@ -3500,8 +3516,8 @@ fr:
         languages: Langues disponibles
         testimonials: Témoignages
         marketplace: Place de marché
-        users_and_role: Utilisateurs et Rôle
-        sales_and_billing: Ventes et Facturation
+        users_and_role: Utilisateurs et rôle
+        sales_and_billing: Ventes et facturation
         settings: Réglages
         content: Contenu
         ranking_percentage: Taux de satisfaction (%)
@@ -3551,8 +3567,8 @@ fr:
         last_name: Nom
         headline: Accroche
         email: E-mail
-        twitter_url: Twitter URL
-        linkedin_url: Linkedin URL
+        twitter_url: URL Twitter
+        linkedin_url: URL Linkedin
       group_item:
         present_group_name: Nom du groupe
         item: Item
@@ -3587,7 +3603,7 @@ fr:
     admin_space: Administration
     trainings: formations
     profile: Mon profil
-    logout: Se déconnecter
+    logout: Déconnexion
     login: Se connecter
     sign_up_business: Inscrivez votre équipe
     sign_up: Inscrivez-vous
@@ -3611,6 +3627,35 @@ fr:
   path:
     programs: formations
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Votre demande de formation a bien été envoyée à notre équipe"
+        title: "Votre demande de formation a été envoyée avec succès à notre équipe"
+        greeting: "Bonjour %{customer_full_name},"
+        message: "Votre demande pour la formation %{learning_items_titles} a été créée. Vous serez informé de son approbation ou de son rejet"
+      request_created_notify_admin:
+        subject: "Une nouvelle demande d'inscription LMS a été créée"
+        title: "Une nouvelle demande d'inscription LMS a été créée"
+        greeting: "Bonjour %{admin_email},"
+        message: "Une nouvelle demande d'inscription LMS a été créée pour la formation %{learning_items_titles}. Vous pouvez la témoignage en cliquant sur le bouton ci-dessous"
+        button_text: "Voir la demande d'inscription LMS"
+      request_approved_subject_to_payment:
+        subject: "Votre demande a été approuvée sous réserve d'achat"
+        title: "Votre demande a été approuvée sous réserve d'achat"
+        greeting: "Bonjour %{customer_name},"
+        message: "Votre demande pour la formation %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder à l'achat pour accéder à votre formation"
+        button_text: "Acheter dès maintenant"
+      request_approved:
+        title: "Votre demande a été approuvée"
+        greeting: "Bonjour %{customer_name},"
+        message: "Votre demande pour la formation %{learning_items_titles} a été approuvée. Vous pouvez maintenant accéder à votre formation"
+        button_text: "Accéder à la formation"
+      request_rejected:
+        subject: "Votre demande a été refusée"
+        title: "Votre demande a été refusée"
+        greeting: "Bonjour %{customer_name},"
+        message: "Votre demande pour la formation %{learning_items_titles} a été refusée. Si vous avez des questions, veuillez nous contacter"
+        button_text: "Nous contacter"
     account_notifications_mailer:
       new_customer: "Nouveau client inscrit :"
       new_organization: "Nouvelle organisation inscrite :"
@@ -4191,7 +4236,12 @@ fr:
       about_enterprise_training: Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
-      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      subtitle_registration_request:
+        pending: Votre demande d'inscription LMS a été envoyée. Vous serez informé par e-mail lorsque son statut changera
+        approved: Votre demande d'inscription LMS a été approuvée. Vous serez informé par e-mail lorsque votre formation sera disponible
+        rejected: Votre demande d'inscription LMS a été refusée. Vous serez informé par e-mail
+        approved_subject_to_payment: Votre demande d'inscription LMS a été approuvée sous réserve d'achat. Vous recevrez un lien de paiement par e-mail pour finaliser votre inscription
+        payment_completed: Votre achat a été reçu. Vous recevrez un e-mail avec votre accès à vos formations
       cta: Accéder au cours
       important_informations: Informations importantes
       enterprise_space: Espace Entreprise
@@ -4268,7 +4318,7 @@ fr:
       sessions:
         new:
           title: Connexion
-          connect: Se connecter
+          connect: Connexion
           remember_me: Se souvenir de moi
           email: E-mail
           password: Mot de passe
@@ -4279,7 +4329,7 @@ fr:
           create_account: Créer un compte
           forgot_password: Mot de passe oublié ?
           not_received_confirmation_email: Vous n'avez pas reçu d'email de confirmation ?
-          login: Se connecter
+          login: Connexion
     sessions:
       info: L'apprenant aura accès à toutes les sessions
       unlimited_seats: Places illimitées
@@ -4373,7 +4423,7 @@ fr:
         train_collaborators: Former vos collaborateurs
         program_duration:
           hours: '%{hours} h.'
-          minutes: '%{minutes}min'
+          minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
         select_session:
           no_available_sessions: Pas de sessions disponible pour le moment
@@ -4447,7 +4497,7 @@ fr:
       show:
         program_duration:
           hours: '%{hours} h.'
-          minutes: '%{minutes}min'
+          minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
         select_session:
           label: Veuillez selectionner une session
@@ -4519,6 +4569,16 @@ fr:
       next: Suivant
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Veuillez remplir le champ de l'identifiant de prix Stripe
+      approve_modal:
+        title: Valider la demande d'inscription LMS
+        description: Veuillez choisir comment vous souhaitez procéder avec cette demande d'inscription LMS. Vous pouvez l'approuver immédiatement, l'approuver sous réserve d'achat, ou la refuser si nécessaire.
+        send_payment_link:
+          label: Envoyer un lien d'achat
+        reject: Refuser
+        approve: Valider
+        approve_subject_to_payment: Approuver sous réserve d'achat
     organizations:
       buttons:
         add_organization_owner: Ajouter le responsable
@@ -4552,7 +4612,7 @@ fr:
       administer: Administrer
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible
-    logout: Se déconnecter
+    logout: Déconnexion
     import_cta: Importer %{lms_name}
     boolean:
       false: "Non"

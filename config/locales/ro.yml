@@ -513,10 +513,14 @@ ro:
       status: Stare
       data: Date
       organization: Organizație
+      registrations: Înregistrări
       statuses:
+        approved: Aprobat
+        approved_subject_to_payment: Aprobat sub rezerva plății
         pending: În așteptare
         accepted: Acceptat
         rejected: Refuzat
+        payment_completed: Plată finalizată
     organization_form:
       password: Parolă
       name: Numele organizației
@@ -1256,10 +1260,14 @@ ro:
         status: Stare
         data: Date
         organization: Organizație
+        registrations: Înscrieri
         statuses:
+          approved: Aprobat
+          approved_subject_to_payment: Aprobat sub rezerva plății
           pending: În așteptare
           accepted: Acceptat
           rejected: Refuzat
+          payment_completed: Plată finalizată
       organization_form:
         password: Parolă
         name: Numele organizației
@@ -2005,10 +2013,14 @@ ro:
         status: Stare
         data: Date
         organization: Organizație
+        registrations: Înscrieri
         statuses:
+          approved: Aprobat
+          approved_subject_to_payment: Aprobat sub rezerva plății
           pending: În așteptare
           accepted: Acceptat
           rejected: Refuzat
+          payment_completed: Plată finalizată
       organization_form:
         password: Parolă
         name: Numele organizației
@@ -3020,10 +3032,14 @@ ro:
         status: Stare
         data: Date
         organization: Organizație
+        registrations: Înscrieri
         statuses:
+          approved: Aprobat
+          approved_subject_to_payment: Aprobat sub rezerva plății
           pending: În așteptare
           accepted: Acceptat
           rejected: Refuzat
+          payment_completed: Plată finalizată
       organization_form:
         password: Parolă
         name: Denumirea organizației
@@ -3615,7 +3631,7 @@ ro:
       remove_tier: Eliminați nivel
       add_tier: Adăugați un nivel
   menu:
-    syncs: Sincronizări
+    syncs: Synchronizations
     authors: Formatorii noștri
     categories: Categorii
     admin:
@@ -3667,6 +3683,35 @@ ro:
   path:
     programs: cursuri
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Solicitarea dvs. de instruire a fost trimisă cu succes echipei noastre"
+        title: "Solicitarea dumneavoastră de instruire a fost trimisă cu succes echipei noastre"
+        greeting: "Bună %{customer_full_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost creată. Veți fi notificat cu privire la aprobarea sau respingerea acesteia"
+      request_created_notify_admin:
+        subject: "O nouă solicitare de înregistrare a fost creată"
+        title: "O nouă solicitare de înregistrare a fost creată"
+        greeting: "Bună %{admin_email},"
+        message: "O nouă solicitare de înregistrare a fost creată pentru instruirea %{learning_items_titles}. Puteți să o revizuiți făcând clic pe butonul de mai jos"
+        button_text: "Vizualizați solicitarea de înregistrare"
+      request_approved_subject_to_payment:
+        subject: "Solicitarea dvs. a fost aprobată sub rezerva plății"
+        title: "Solicitarea dvs. a fost aprobată sub rezerva plății"
+        greeting: "Bună %{customer_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți trece la plată pentru a obține acces la instruire"
+        button_text: "Plătiți acum"
+      request_approved:
+        title: "Solicitarea dvs. a fost aprobată"
+        greeting: "Bună %{customer_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți accesa instruirea"
+        button_text: "Accesați instruirea"
+      request_rejected:
+        subject: "Solicitarea dvs. a fost respinsă"
+        title: "Solicitarea dvs. a fost respinsă"
+        greeting: "Bună %{customer_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost respinsă. Dacă aveți întrebări, vă rugăm să ne contactați"
+        button_text: "Contactați-ne"
     account_notifications_mailer:
       new_customer: "Înregistrare client nou:"
       new_organization: "Înregistrare organizație nouă:"
@@ -4259,7 +4304,12 @@ ro:
       about_enterprise_training: Acum trebuie să mergeți la spațiul dvs. de afaceri pentru a vă aloca angajații la diferitele cursuri de instruire pe care le-ați achiziționat.
       title: Mulțumesc
       subtitle: Plata dvs. a fost efectuată cu succes și veți putea începe cursul în curând!
-      subtitle_registration_request: Cererea dumneavoastră de înscriere a fost înregistrată cu succes. Vă vom contacta în cel mai scurt timp.
+      subtitle_registration_request:
+        pending: Solicitarea dvs. de înregistrare a fost trimisă. Veți fi notificat prin e-mail când starea acesteia se schimbă
+        approved: Solicitarea dvs. de înregistrare a fost aprobată. Veți fi notificat prin e-mail când instruirea dvs. este disponibilă
+        rejected: Solicitarea dvs. de înregistrare a fost respinsă. Veți fi notificat prin e-mail
+        approved_subject_to_payment: Solicitarea dvs. de înregistrare a fost aprobată sub rezerva plății. Veți primi un link de plată prin e-mail pentru a vă finaliza înregistrarea
+        payment_completed: Plata dvs. a fost primită. Veți primi un e-mail cu accesul la instruirile dvs.
       cta: Accesează cursul
       important_informations: Informații importante
       enterprise_space: Accesează Panoul de control
@@ -4588,6 +4638,16 @@ ro:
       next: Următorul
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Please fill the Stripe price id
+      approve_modal:
+        title: Aprobați solicitarea de înregistrare
+        description: Vă rugăm să alegeți cum doriți să procedați cu privire la această solicitare de înregistrare. O puteți aproba imediat, o puteți aproba sub rezerva plății sau o puteți respinge, dacă este necesar.
+        send_payment_link:
+          label: Trimiteți linkul de plată
+        reject: Respingeți
+        approve: Aprobați
+        approve_subject_to_payment: Aprobați sub rezerva plății
     organizations:
       buttons:
         add_organization_owner: Adăugați proprietarul organizației

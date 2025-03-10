@@ -513,10 +513,14 @@ vi:
       status: Trạng thái
       data: Dữ liệu
       organization: Tổ chức
+      registrations: Yêu cầu đăng ký
       statuses:
+        approved: Phê duyệt
+        approved_subject_to_payment: Phê duyệt tùy thuộc vào thanh toán
         pending: Chờ xử lý
         accepted: Đã chấp nhận
         rejected: Đã từ chối
+        payment_completed: Thanh toán đã hoàn thành
     organization_form:
       password: Mật khẩu
       name: Tên của tổ chức
@@ -1256,10 +1260,14 @@ vi:
         status: Trạng thái
         data: Dữ liệu
         organization: Tổ chức
+        registrations: Đăng ký
         statuses:
+          approved: Phê duyệt
+          approved_subject_to_payment: Phê duyệt tùy thuộc vào thanh toán
           pending: Chờ xử lý
           accepted: Đã chấp nhận
           rejected: Đã từ chối
+          payment_completed: Thanh toán hoàn tất
       organization_form:
         password: Mật khẩu
         name: Tên tổ chức
@@ -2005,10 +2013,14 @@ vi:
         status: Trạng thái
         data: Dữ liệu
         organization: Tổ chức
+        registrations: Đăng ký
         statuses:
+          approved: Phê duyệt
+          approved_subject_to_payment: Phê duyệt tùy thuộc vào thanh toán
           pending: Chờ xử lý
           accepted: Đã chấp nhận
           rejected: Đã từ chối
+          payment_completed: Thanh toán hoàn tất
       organization_form:
         password: Mật khẩu
         name: Tên của tổ chức
@@ -2908,10 +2920,14 @@ vi:
         status: Trạng thái
         data: Dữ liệu
         organization: Tổ chức
+        registrations: Đăng ký
         statuses:
+          approved: Phê duyệt
+          approved_subject_to_payment: Phê duyệt tùy thuộc vào thanh toán
           pending: Chờ xử lý
           accepted: Đã chấp nhận
           rejected: Đã từ chối
+          payment_completed: Thanh toán đã hoàn thành
       organization_form:
         password: Mật khẩu
         name: Tên tổ chức
@@ -3555,6 +3571,35 @@ vi:
   path:
     programs: khóa học
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Yêu cầu training của bạn đã được gửi thành công đến đội ngũ của chúng tôi"
+        title: "Yêu cầu training của bạn đã được gửi thành công đến đội ngũ của chúng tôi"
+        greeting: "Xin chào %{customer_full_name},"
+        message: "Yêu cầu của bạn cho khóa training %{learning_items_titles} đã được tạo. Bạn sẽ nhận được thông báo về việc phê duyệt hoặc từ chối"
+      request_created_notify_admin:
+        subject: "Một yêu cầu đăng ký mới đã được tạo"
+        title: "Một yêu cầu đăng ký mới đã được tạo"
+        greeting: "Xin chào %{admin_email},"
+        message: "Một yêu cầu đăng ký mới đã được tạo cho khóa training %{learning_items_titles}. Bạn có thể đánh giá nó bằng cách nhấp vào nút dưới đây"
+        button_text: "Xem Yêu cầu Đăng ký"
+      request_approved_subject_to_payment:
+        subject: "Yêu cầu của bạn đã được phê duyệt tùy thuộc vào thanh toán"
+        title: "Yêu cầu của bạn đã được phê duyệt tùy thuộc vào thanh toán"
+        greeting: "Xin chào %{customer_name},"
+        message: "Yêu cầu của bạn cho khóa training %{learning_items_titles} đã được phê duyệt. Bạn có thể tiến hành thanh toán để truy cập vào khóa training của bạn"
+        button_text: "Thanh toán ngay"
+      request_approved:
+        title: "Yêu cầu của bạn đã được phê duyệt"
+        greeting: "Xin chào %{customer_name},"
+        message: "Yêu cầu của bạn cho khóa training %{learning_items_titles} đã được phê duyệt. Bạn có thể truy cập vào khóa training của mình"
+        button_text: "Truy cập vào khóa học"
+      request_rejected:
+        subject: "Yêu cầu của bạn đã bị từ chối"
+        title: "Yêu cầu của bạn đã bị từ chối"
+        greeting: "Xin chào %{customer_name},"
+        message: "Yêu cầu của bạn cho khóa training %{learning_items_titles} đã bị từ chối. Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi"
+        button_text: "Liên hệ với chúng tôi"
     account_notifications_mailer:
       new_customer: "Đăng ký khách hàng mới :"
       new_organization: "Đăng ký tổ chức mới :"
@@ -4139,7 +4184,12 @@ vi:
       about_enterprise_training: Bây giờ bạn phải vào không gian doanh nghiệp của mình để gán nhân viên của bạn cho các khóa đào tạo khác nhau mà bạn đã mua.
       title: Cảm ơn bạn
       subtitle: Thanh toán của bạn đã thành công và bạn sẽ có thể bắt đầu khóa học của mình sớm!
-      subtitle_registration_request: Yêu cầu đăng ký của bạn đã được tiếp nhận, chúng tôi sẽ liên lạc lại với bạn nhanh chóng
+      subtitle_registration_request:
+        pending: Yêu cầu đăng ký của bạn đã được gửi. Bạn sẽ nhận được thông báo qua email khi trạng thái của nó thay đổi
+        approved: Yêu cầu đăng ký của bạn đã được phê duyệt. Bạn sẽ nhận được thông báo qua email khi training của bạn có sẵn
+        rejected: Yêu cầu đăng ký của bạn đã bị từ chối. Bạn sẽ nhận được thông báo qua email
+        approved_subject_to_payment: Yêu cầu đăng ký của bạn đã được phê duyệt tùy thuộc vào thanh toán. Bạn sẽ nhận được link thanh toán qua email để hoàn tất đăng ký của mình
+        payment_completed: Thanh toán của bạn đã được nhận. Bạn sẽ nhận được email với thông tin truy cập vào các khóa training của bạn
       cta: Truy cập vào khóa học
       important_informations: Quan trọng
       enterprise_space: Truy cập bảng điều khiển
@@ -4466,6 +4516,16 @@ vi:
       next: Tiếp theo
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Hãy điền vào trường này
+      approve_modal:
+        title: Phê duyệt yêu cầu đăng ký
+        description: Vui lòng chọn cách bạn muốn tiến hành với yêu cầu đăng ký này. Bạn có thể phê duyệt ngay lập tức, phê duyệt tùy thuộc vào thanh toán, hoặc từ chối nếu cần thiết.
+        send_payment_link:
+          label: Gửi link thanh toán
+        reject: Từ chối
+        approve: Phê duyệt
+        approve_subject_to_payment: Phê duyệt tùy thuộc vào thanh toán
     organizations:
       buttons:
         add_organization_owner: Thêm chủ sở hữu tổ chức

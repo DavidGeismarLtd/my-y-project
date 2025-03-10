@@ -513,10 +513,14 @@
       status: 'Status:'
       data: Data
       organization: Organisasjon
+      registrations: Innskrifter
       statuses:
+        approved: Godkjent
+        approved_subject_to_payment: Godkjent under betaling
         pending: Ventende
         accepted: Godtatt
         rejected: Avvist
+        payment_completed: Betaling fullført
     organization_form:
       password: Passord
       name: Navn på organisasjonen
@@ -1256,10 +1260,14 @@
         status: 'Status:'
         data: Data
         organization: Organisasjon
+        registrations: Innskrifter
         statuses:
+          approved: Godkjent
+          approved_subject_to_payment: Godkjent under betaling
           pending: Ventende
           accepted: Godtatt
           rejected: Avvist
+          payment_completed: Betaling fullført
       organization_form:
         password: Passord
         name: Navn på organisasjonen
@@ -2005,10 +2013,14 @@
         status: 'Status:'
         data: Data
         organization: Organisasjon
+        registrations: Innskrifter
         statuses:
+          approved: Godkjent
+          approved_subject_to_payment: Godkjent under betaling
           pending: Ventende
           accepted: Godtatt
           rejected: Avvist
+          payment_completed: Betaling fullført
       organization_form:
         password: Passord
         name: Navn på organisasjonen
@@ -2964,10 +2976,14 @@
         status: 'Status:'
         data: Data
         organization: Organisasjon
+        registrations: Innskrifter
         statuses:
+          approved: Godkjent
+          approved_subject_to_payment: Godkjent under betaling
           pending: Ventende
           accepted: Godtatt
           rejected: Avvist
+          payment_completed: Betaling fullført
       organization_form:
         password: Passord
         name: Navn på organisasjonen
@@ -3611,6 +3627,35 @@
   path:
     programs: kurs
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Din opplæringsforespørsel har blitt sendt til teamet vårt"
+        title: "Din opplæringsforespørsel har blitt sendt til teamet vårt"
+        greeting: "Hei %{customer_full_name},"
+        message: "Din forespørsel om opplæring %{learning_items_titles} er opprettet. Du vil få beskjed om godkjenning eller avslag"
+      request_created_notify_admin:
+        subject: "En ny registreringsforespørsel er opprettet"
+        title: "En ny registreringsforespørsel er opprettet"
+        greeting: "Hei %{admin_email},"
+        message: "En ny registreringsforespørsel har blitt opprettet for opplæringen %{learning_items_titles}. Du kan se den ved å klikke på knappen nedenfor"
+        button_text: "Vis registreringsforespørsel"
+      request_approved_subject_to_payment:
+        subject: "Forespørselen din ble godkjent på bakgrunn av betaling"
+        title: "Forespørselen din ble godkjent på bakgrunn av betaling"
+        greeting: "Hei %{customer_name},"
+        message: "Din forespørsel om trening %{learning_items_titles} har blitt godkjent. Du kan nå fortsette med å betale for å få tilgang til trening"
+        button_text: "Betal nå"
+      request_approved:
+        title: "Forespørselen din ble godkjent"
+        greeting: "Hei %{customer_name},"
+        message: "Din forespørsel om trening %{learning_items_titles} har blitt godkjent. Du kan nå få tilgang til treningen din"
+        button_text: "Tilgang til trening"
+      request_rejected:
+        subject: "Forespørselen din ble avvist"
+        title: "Forespørselen din ble avvist"
+        greeting: "Hei %{customer_name},"
+        message: "Din forespørsel om trening %{learning_items_titles} har blitt avvist. Hvis du har spørsmål, vennligst kontakt oss"
+        button_text: "Kontakt oss"
     account_notifications_mailer:
       new_customer: "Ny kunde registrering:"
       new_organization: "Registrering av ny organisasjon:"
@@ -4200,7 +4245,12 @@
       about_enterprise_training: Nå må du gå til forretningsplassen din for å tilordne ansatte til de forskjellige opplæringskursene du har kjøpt.
       title: Tusen takk
       subtitle: Betalingen var vellykket, og du vil kunne starte kurset snart!
-      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      subtitle_registration_request:
+        pending: Registreringsforespørselen din er sendt. Du vil bli varslet på e-post når den har status endringer
+        approved: Din registreringsforespørsel er godkjent. Du vil bli varslet via e-post når din trening er tilgjengelig
+        rejected: Din registreringsforespørsel er avvist. Du vil bli varslet på e-post
+        approved_subject_to_payment: Registreringsforespørselen er godkjent for betaling. Du vil motta en betalingslink via e-post for å fullføre registreringen
+        payment_completed: Din betaling har blitt mottatt. Du vil motta en e-post med din tilgang til treningen
       cta: Gå inn i kurset
       important_informations: Viktig
       enterprise_space: Tilgang til dashbord
@@ -4528,6 +4578,16 @@
       next: Neste
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Vennligst fyll inn Stripe pris-id
+      approve_modal:
+        title: Godkjenn registreringsforespørsel
+        description: Vennligst velg hvordan du vil fortsette med denne registreringsforespørselen. Du kan godkjenne den umiddelbart, Godkjenn den som blir betalt, eller avslå det om nødvendig.
+        send_payment_link:
+          label: Send betalingslink
+        reject: Avvis
+        approve: Godkjenn
+        approve_subject_to_payment: Godkjenn som skal betales
     organizations:
       buttons:
         add_organization_owner: Legg til organisasjonseier

@@ -1117,6 +1117,13 @@ en:
       item:  Item (Product/Organization...)
     remove_tier: Remove tier
     add_tier: Add a tier
+    registration_requests:
+      statuses:
+        approved: Approved
+        pending: Pending
+        rejected: Rejected
+        payment_completed: Payment completed
+        approved_subject_to_payment: Approved subject to payment
   helpers:
     label:
        <<: *commons
@@ -2372,6 +2379,7 @@ en:
       truncate: ...
   admin:
     registration_requests:
+      missing_stripe_price_id: Please fill the Stripe price id
       approve_modal:
         title: Approve registration request
         description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.

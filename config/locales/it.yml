@@ -513,10 +513,14 @@ it:
       status: Stato
       data: Dati
       organization: Organizzazione
+      registrations: Iscrizioni
       statuses:
+        approved: Approvata
+        approved_subject_to_payment: Approvato salvo pagamento
         pending: In sospeso
         accepted: Accettato
         rejected: Rifiutato
+        payment_completed: Pagamento completato
     organization_form:
       password: Password
       name: Nome dell'organizzazione
@@ -1256,10 +1260,14 @@ it:
         status: Stato
         data: Dati
         organization: Organizzazione
+        registrations: Iscrizioni
         statuses:
+          approved: Approvata
+          approved_subject_to_payment: Approvato salvo pagamento
           pending: In sospeso
           accepted: Accettato
           rejected: Rifiutato
+          payment_completed: Pagamento completato
       organization_form:
         password: Password
         name: Nome dell'organizzazione
@@ -2005,10 +2013,14 @@ it:
         status: Stato
         data: Dati
         organization: Organizzazione
+        registrations: Iscrizioni
         statuses:
+          approved: Approvata
+          approved_subject_to_payment: Approvato salvo pagamento
           pending: In sospeso
           accepted: Accettato
           rejected: Rifiutato
+          payment_completed: Pagamento completato
       organization_form:
         password: Password
         name: Nome dell'organizzazione
@@ -2964,10 +2976,14 @@ it:
         status: Stato
         data: Dati
         organization: Organizzazione
+        registrations: Iscrizioni
         statuses:
+          approved: Approvata
+          approved_subject_to_payment: Approvata salvo pagamento
           pending: In sospeso
           accepted: Accettato
           rejected: Rifiutato
+          payment_completed: Pagamento completato
       organization_form:
         password: Password
         name: Nome dell'organizzazione
@@ -3228,8 +3244,8 @@ it:
         themes_of_interest: Argomenti di interesse
         statuses:
           to_do: Da fare
-          doing: Facendo
-          done: Fatto
+          doing: In corso
+          done: Completati
         learners_counts:
           one: 1
           two_to_ten: Tra 2 e 10
@@ -3244,7 +3260,7 @@ it:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Salarié en poste
+          current_employee: Dipendente corrente
           job_seeker: Demandeur d'emploi
           company: Azienda
           student: Étudiant
@@ -3283,7 +3299,7 @@ it:
         yunoo_title: Titolo
       three_sixty_learning/path_session:
         lms_name: Titolo LMS
-        end_date: Data fine
+        end_date: Data di fine
         details: Dettagli
         lms_id: ID LMS
       three_sixty_learning/group:
@@ -3298,9 +3314,9 @@ it:
         lms_id: ID LMS
       three_sixty_learning/program:
         group_items: Gruppi associati
-        best_seller_tag: Etichetta bestseller
+        best_seller_tag: Tag bestseller
         short_description: Breve descrizione (Max 120 c)
-        recommended_programs: Addestramenti raccomandati
+        recommended_programs: Programmi consigliati
         og_title: Titolo OG
         og_description: Descrizione OG
         meta_description: Meta descrizione
@@ -3310,8 +3326,8 @@ it:
         default_lms_image: Immagine predefinita da LMS
         lms_name: Titolo LMS
         courses_programs: Corsi
-        image_cover: Copertina dell'immagine
-        upcoming_date: Data imminente
+        image_cover: Immagine di copertina
+        upcoming_date: Prossima data
         argument_ids: Argomenti
         publication_status: Stato
         author: Autore
@@ -3323,8 +3339,8 @@ it:
         created_at: Creato il
         updated_at: Aggiornato alle
         author_id: Autore
-        no_available_open_session: Non ci sono sessioni che corrispondono alla modalità selezionata
-        open_for_registrations_session_presenter: I clienti saranno aggiunti alla seguente sessione
+        no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
+        open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
         session_subscription_modes:
           unique: Unico
           selectable: Selezionabile
@@ -3337,7 +3353,7 @@ it:
       administrator:
         email: E-mail
         password: Password
-        email_recipient: Ricevitore notifiche e-mail
+        email_recipient: Destinatario notifiche e-mail
         password_confirmation: Conferma password
         accepted_legal_notice_at: Avviso legale
         first_name: Nome
@@ -3346,8 +3362,8 @@ it:
         types:
           collaborator: Collaboratore
           administrator: Amministratore
-          manager: Manager
-          account_owner: Titolare dell'account
+          manager: Proprietario
+          account_owner: Titolare account
         created_at: Creato il
         payment_transactions: Acquisti
         registrations: Iscrizioni
@@ -3357,29 +3373,29 @@ it:
         accepted_legal_notice_at: Avviso legale
         first_name: Nome
         last_name: Cognome
-        custom_field_values: Valori dei campi personalizzati
+        custom_field_values: Valori campi personalizzati
       payment_transaction:
         invoice: Fattura
         stripe_charge_ids: ID addebito Stripe
         discount_coupons: Buoni sconto
-        lms_learning_item_names: Addestramenti (Titolo LMS)
+        lms_learning_item_names: Formazioni (titolo LMS)
         user: Cliente
         registrations: Registrazioni
         total_amount_with_tax: Prezzo totale
         unit_price: Unit Price
         price: Prezzo
         total_amount_without_tax: Totale senza tasse
-        total_amount_tax: Ammontare della tassa
+        total_amount_tax: Ammontare tassa
         total_amount_discount: Sconto totale
         created_at: Data
-        total_with_tax: Totale tasse incluse
+        total_with_tax: Totale con tasse
         total_without_tax: Totale senza tasse
         total_tax: Totale tasse
         total_discount: Sconto totale
       registration:
-        learning_item: Corso
-        user_id: studente
-        user: studente
+        learning_item: Formazione
+        user_id: Studente
+        user: Studente
         session_id: Sessione
         created_at: Data
       faq_item:
@@ -3402,7 +3418,7 @@ it:
         identifier: Identificatore
         content: Contenuti
         image: Immagine
-        learner_title: Titolo
+        learner_title: Titolo dello studente
         name: Nome
         learner_full_name: Nome completo
       category:
@@ -3411,7 +3427,7 @@ it:
         name: Titolo
         description: Descrizione
         image: 'Immagine (dimensioni consigliate: 1185 x 396)'
-        display_image: Visualizza immagine
+        display_image: Immagine visualizzata
       learning_items_skill:
         skill: Nome
       subscription:
@@ -3423,7 +3439,7 @@ it:
         user: Acquirente
         registrations: Registrazioni
         access_histories: Cronologia degli accessi
-        start_date: Data inizio
+        start_date: Data di inizio
       manager:
         email: E-mail
         first_name: Nome
@@ -3438,13 +3454,13 @@ it:
         registration_configuration: Configurazione della registrazione
         pricing_configuration: Configurazione dei prezzi
         publication_configuration: Configurazione della pubblicazione
-        stripe_integration: Integrazione con Stripe
+        stripe_integration: Integrazione Stripe
         invoice_request: Consenti richiesta di fattura
-        show_price_details: Mostra i dettagli del prezzo
-        allow_online_payment: Consenti il pagamento online
-        allow_registration_request: Consenti la richiesta di registrazione tramite modulo
+        show_price_details: Mostra dettagli del prezzo
+        allow_online_payment: Consenti pagamento online
+        allow_registration_request: Consenti richiesta di registrazione tramite modulo
         quote_request: Consenti richiesta di preventivo
-        redirect_to_contact_form_for_registration: Reindirizzare al modulo di contatto per la registrazione
+        redirect_to_contact_form_for_registration: Reindirizza al modulo di contatto per la registrazione
         price_cents_currencies: Prezzo in valute alternative
         price_tiers: Livelli di prezzo
         price_tiers_attributes:
@@ -3611,6 +3627,35 @@ it:
   path:
     programs: corsi
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "La tua richiesta di formazione è stata inviata con successo al nostro team"
+        title: "La tua richiesta di formazione è stata inviata con successo al nostro team"
+        greeting: "Ciao %{customer_full_name},"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata creata. Sarai avvisato della sua approvazione o rifiuto"
+      request_created_notify_admin:
+        subject: "È stata creata una nuova richiesta di registrazione"
+        title: "È stata creata una nuova richiesta di registrazione"
+        greeting: "Ciao %{admin_email},"
+        message: "È stata creata una nuova richiesta di registrazione per la formazione %{learning_items_titles}. Puoi ripassarla cliccando sul pulsante qui sotto"
+        button_text: "Visualizza la richiesta di iscrizione"
+      request_approved_subject_to_payment:
+        subject: "La tua richiesta è stata approvata salvo pagamento"
+        title: "La tua richiesta è stata approvata salvo pagamento"
+        greeting: "Ciao %{customer_name},"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi procedere al pagamento per accedere alla tua formazione"
+        button_text: "Paga ora"
+      request_approved:
+        title: "La tua richiesta è stata approvata"
+        greeting: "Ciao %{customer_name},"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi accedere alla tua formazione"
+        button_text: "Accedi alla formazione"
+      request_rejected:
+        subject: "La tua richiesta è stata respinta"
+        title: "La tua richiesta è stata respinta"
+        greeting: "Ciao %{customer_name},"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata respinta. Se hai domande, ti preghiamo di contattarci"
+        button_text: "Contattaci"
     account_notifications_mailer:
       new_customer: "Registrazione nuovo cliente:"
       new_organization: "Registrazione nuova organizzazione:"
@@ -4200,7 +4245,12 @@ it:
       about_enterprise_training: Ora devi andare nel tuo spazio business per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.
       title: Grazie
       subtitle: Il tuo pagamento è andato a buon fine e presto potrai iniziare il tuo corso!
-      subtitle_registration_request: La tua richiesta di registrazione è stata presa in carico, ti ricontatteremo a breve
+      subtitle_registration_request:
+        pending: La tua richiesta di registrazione è stata inviata. Riceverai una notifica via e-mail quando il suo stato cambierà
+        approved: La tua richiesta di registrazione è stata approvata. Riceverai una notifica via e-mail quando la tua formazione sarà disponibile
+        rejected: La tua richiesta di registrazione è stata rifiutata. Riceverai una notifica via e-mail
+        approved_subject_to_payment: La tua richiesta di iscrizione è stata approvata salvo pagamento. Riceverai un link di pagamento via e-mail per completare la registrazione
+        payment_completed: Il tuo pagamento è stato ricevuto. Riceverai un'e-mail con l'accesso ai tuoi corsi di formazione
       cta: Accedi al corso
       important_informations: Importante
       enterprise_space: Accedi al pannello di controllo
@@ -4528,6 +4578,16 @@ it:
       next: Avanti
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Compila questo campo Stripe price id
+      approve_modal:
+        title: Approva la richiesta di registrazione
+        description: Scegli come desideri procedere con questa richiesta di registrazione. Puoi approvarla immediatamente, approvarla previo pagamento o rifiutarla se necessario.
+        send_payment_link:
+          label: Invia link di pagamento
+        reject: Rifiuta
+        approve: Approva
+        approve_subject_to_payment: Approva salvo pagamento
     organizations:
       buttons:
         add_organization_owner: Aggiungi proprietario dell'organizzazione

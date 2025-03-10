@@ -513,10 +513,14 @@ sr-Latn:
       status: Status
       data: Podaci
       organization: Organizacija
+      registrations: Inskripcije
       statuses:
+        approved: Odobreno
+        approved_subject_to_payment: Odobreno uz uslov da se izvrši plaćanje
         pending: Na čekanju
         accepted: Prihvaćeno
         rejected: Odbijeno
+        payment_completed: Plaćanje dovršeno
     organization_form:
       password: Lozinka
       name: Naziv organizacije
@@ -1256,10 +1260,14 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
+        registrations: Registracija
         statuses:
+          approved: Odobreno
+          approved_subject_to_payment: Odobreno uz uslov da se izvrši plaćanje
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
+          payment_completed: Plaćanje završeno
       organization_form:
         password: Lozinka
         name: Naziv organizacije
@@ -2005,10 +2013,14 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
+        registrations: Registracija
         statuses:
+          approved: Odobreno
+          approved_subject_to_payment: Odobreno uz uslov da se izvrši plaćanje
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
+          payment_completed: Plaćanje završeno
       organization_form:
         password: Lozinka
         name: Naziv organizacije
@@ -3020,10 +3032,14 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
+        registrations: Registracija
         statuses:
+          approved: Odobreno
+          approved_subject_to_payment: Odobreno uz uslov plaćanja
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
+          payment_completed: Plaćanje dovršeno
       organization_form:
         password: Lozinka
         name: Naziv organizacije
@@ -3667,6 +3683,35 @@ sr-Latn:
   path:
     programs: kursevi
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Vaš zahtev za trening je uspešno poslat našem timu"
+        title: "Vaš zahtev za training je uspešno poslat našem timu"
+        greeting: "Zdravo %{customer_full_name},"
+        message: "Vaš zahtev za trening %{learning_items_titles} je kreiran. Bićete obavešteni o njegovom odobrenju ili odbijanju"
+      request_created_notify_admin:
+        subject: "Novi zahtev za registraciju je kreiran"
+        title: "Novi zahtev za registraciju je kreiran"
+        greeting: "Zdravo %{admin_email},"
+        message: "Novi zahtev za registraciju je kreiran za trening %{learning_items_titles}. Možete ga pregledati klikom na dugme ispod"
+        button_text: "Prikaži zahtev za registraciju"
+      request_approved_subject_to_payment:
+        subject: "Vaš zahtev je odobren uz uslov da se izvrši plaćanje"
+        title: "Vaš zahtev je odobren uz uslov da se izvrši plaćanje"
+        greeting: "Zdravo %{customer_name},"
+        message: "Vaš zahtev za trening %{learning_items_titles} je odobren. Sada možete nastaviti sa plaćanjem kako biste dobili pristup vašem treningu"
+        button_text: "Plati sada"
+      request_approved:
+        title: "Vaš zahtev je odobren"
+        greeting: "Zdravo %{customer_name},"
+        message: "Vaš zahtev za trening %{learning_items_titles} je odobren. Sada možete pristupiti vašem treningu"
+        button_text: "Pristupi treningu"
+      request_rejected:
+        subject: "Vaš zahtev je odbijen"
+        title: "Vaš zahtev je odbijen"
+        greeting: "Zdravo %{customer_name},"
+        message: "Vaš zahtev za trening %{learning_items_titles} je odbijen. Ako imate bilo kakvih pitanja, molimo vas da nas kontaktirate"
+        button_text: "Kontaktirajte nas"
     account_notifications_mailer:
       new_customer: "Nova registracija za korisnika :"
       new_organization: "Nova registracija za organizaciju :"
@@ -4259,7 +4304,12 @@ sr-Latn:
       about_enterprise_training: Morate sada otići na vašu poslovnu stranicu da dodate vaše zaposlene u različite obuke koje ste kupili.
       title: Hvala
       subtitle: Vaša uplata je uspešna i uskoro ćete moći da započnete vaš kurs!
-      subtitle_registration_request: Vaš zahtev za registraciju je prihvaćen, uskoro ćemo vas kontaktirati
+      subtitle_registration_request:
+        pending: Vaš zahtev za registraciju je poslat. Bićete obavešteni e-poštom kada se status promeni
+        approved: Vaš zahtev za registraciju je odobren. Bićete obavešteni e-poštom kada vaš trening bude dostupan
+        rejected: Vaš zahtev za registraciju je odbijen. Bićete obavešteni e-poštom
+        approved_subject_to_payment: Vaš zahtev za registraciju je odobren uz uslov da se izvrši plaćanje. Dobićete e-poštom vezu za plaćanje radi završetka registracije
+        payment_completed: Vaše plaćanje je primljeno. Dobijaćete e-poštom vaš pristup treninzima
       cta: Pristupite obuci
       important_informations: Važno
       enterprise_space: Pristupite Kontrolnoj tabli korisnika
@@ -4588,6 +4638,16 @@ sr-Latn:
       next: Sledeće
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Popunite Stripe cenu id
+      approve_modal:
+        title: Odobri zahtev za registraciju
+        description: Molimo vas da odaberete kako želite da nastavite sa ovim zahtevom za registraciju. Možete ga odmah odobriti, odobriti ga uz uslov da se izvrši plaćanje ili ga odbaciti ako je potrebno.
+        send_payment_link:
+          label: Pošalji vezu za plaćanje
+        reject: Odbaci
+        approve: Odobri
+        approve_subject_to_payment: Odobri uz uslov da se izvrši plaćanje
     organizations:
       buttons:
         add_organization_owner: Dodajte vlasnika organizacije

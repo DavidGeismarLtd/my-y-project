@@ -513,10 +513,14 @@ de:
       status: Status
       data: Daten
       organization: Organisation
+      registrations: Anmeldungen
       statuses:
+        approved: Bestätigt
+        approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
         pending: Ausstehend
         accepted: Akzeptiert
         rejected: Abgelehnt
+        payment_completed: Zahlung abgeschlossen
     organization_form:
       password: Passwort
       name: Name der Organisation
@@ -1256,10 +1260,14 @@ de:
         status: Status
         data: Daten
         organization: Organisation
+        registrations: Anmeldungen
         statuses:
+          approved: Genehmigt
+          approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
+          payment_completed: Zahlung abgeschlossen
       organization_form:
         password: Passwort
         name: Name der Organisation
@@ -2005,10 +2013,14 @@ de:
         status: Status
         data: Daten
         organization: Organisation
+        registrations: Anmeldungen
         statuses:
+          approved: Genehmigt
+          approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
+          payment_completed: Zahlung abgeschlossen
       organization_form:
         password: Passwort
         name: Organisationsname
@@ -2964,10 +2976,14 @@ de:
         status: Status
         data: Daten
         organization: Organisation
+        registrations: Anmeldungen
         statuses:
+          approved: Genehmigt
+          approved_subject_to_payment: Genehmigt vorbehaltlich der Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
+          payment_completed: Zahlung abgeschlossen
       organization_form:
         password: Passwort
         name: Name der Organisation
@@ -3611,6 +3627,35 @@ de:
   path:
     programs: Schulungen
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Ihre Trainingsanfrage wurde erfolgreich an unser Team gesendet"
+        title: "Ihre Anfrage für eine Schulung wurde erfolgreich an unser Team gesendet"
+        greeting: "Hallo %{customer_full_name},"
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde erstellt. Sie werden über die Genehmigung oder Ablehnung informiert."
+      request_created_notify_admin:
+        subject: "Es wurde eine neue Anmeldeanfrage erstellt"
+        title: "Es wurde eine neue Anmeldeanfrage erstellt"
+        greeting: "Hallo %{admin_email},"
+        message: "Für die Klassen %{learning_items_titles} wurde eine neue Anmeldeanfrage erstellt. Klicken Sie auf die Schaltfläche unten, um sie zu wiederholung."
+        button_text: "Anfrage für eine Anmeldung anzeigen"
+      request_approved_subject_to_payment:
+        subject: "Ihre Anfrage wurde vorbehaltlich Zahlung genehmigt"
+        title: "Ihre Anfrage wurde vorbehaltlich Zahlung genehmigt"
+        greeting: "Hallo %{customer_name},"
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihren Klassen zu erhalten."
+        button_text: "Jetzt bezahlen"
+      request_approved:
+        title: "Ihre Anfrage wurde genehmigt"
+        greeting: "Hallo %{customer_name},"
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können jetzt auf Ihre Klassen zugreifen."
+        button_text: "Auf Training zugreifen"
+      request_rejected:
+        subject: "Ihre Anfrage wurde abgelehnt"
+        title: "Ihre Anfrage wurde abgelehnt"
+        greeting: "Hallo %{customer_name},"
+        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde abgelehnt. Bei Fragen wenden Sie sich bitte an uns."
+        button_text: "Uns kontaktieren"
     account_notifications_mailer:
       new_customer: "Ein neuer Kunde hat sich registriert :"
       new_organization: "Eine neue Organisation hat sich registriert :"
@@ -4200,7 +4245,12 @@ de:
       about_enterprise_training: Sie müssen nun zu Ihrem Geschäftsraum gehen, um Ihre Mitarbeiter den verschiedenen Kursen zuzuweisen, die Sie erworben haben.
       title: Dankeschön
       subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Kurs beginnen!
-      subtitle_registration_request: Ihre Registrierungsanfrage wurde berücksichtigt. Wir werden uns in Kürze bei Ihnen melden
+      subtitle_registration_request:
+        pending: Ihre Anmeldeanfrage wurde gesendet. Sie werden per E-Mail benachrichtigt, wenn sich der Status ändert.
+        approved: Ihre Anmeldeanfrage wurde genehmigt. Sie werden per E-Mail benachrichtigt, sobald Ihre Klassen verfügbar sind.
+        rejected: Ihre Anmeldeanfrage wurde abgelehnt. Sie werden per E-Mail benachrichtigt.
+        approved_subject_to_payment: Ihre Anmeldeanfrage wurde unter dem Vorbehalt der Zahlung genehmigt. Sie erhalten in Kürze einen Zahlungslink per E-Mail, um Ihre Anmeldung abzuschließen.
+        payment_completed: Ihre Zahlung ist eingegangen. Sie erhalten in Kürze eine E-Mail mit dem Zugang zu Ihren Klassen.
       cta: Auf Training zugreifen
       important_informations: Wichtig
       enterprise_space: Team-Dashboard
@@ -4528,6 +4578,16 @@ de:
       next: Weiter
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Bitte füllen Sie die Stripe-Preis-ID aus
+      approve_modal:
+        title: Anmeldeanfrage genehmigen
+        description: Bitte wählen Sie, wie Sie mit dieser Anmeldeanfrage fortfahren möchten. Sie können sie sofort genehmigen, vorbehaltlich Zahlung genehmigen oder bei Bedarf ablehnen.
+        send_payment_link:
+          label: Zahlungslink senden
+        reject: Ablehnen
+        approve: Bestätigen
+        approve_subject_to_payment: Genehmigen vorbehaltlich Zahlung
     organizations:
       buttons:
         add_organization_owner: Organisationsinhaber hinzufügen

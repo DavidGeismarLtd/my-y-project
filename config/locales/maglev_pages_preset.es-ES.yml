@@ -10,9 +10,9 @@ es:
         sections:
           all_products:
             title: "Cloud Academy"
-            subtitle: "¡Te hemos estado capacitando en computación en la nube durante 30 años!"
+            subtitle: "¡Hace 30 años que impartimos formación de computación en la nube!"
           footer_01:
-            catch_phrase: "Preparando a los empleados para los cambios profesionales a través del desarrollo de habilidades"
+            catch_phrase: "Preparamos a los empleados para los cambios profesionales a través del desarrollo de habilidades"
       contact:
         title: "Contacte con nosotros"
         sections:
@@ -31,15 +31,15 @@ es:
             existing_account_title: "¿Ya tiene una cuenta? Sign in"
             existing_account_body: ""
           account_01:
-            title: "Selecciona el tipo de cuenta que deseas crear"
-            individual_account_title: "Crear una cuenta individual"
+            title: "Seleccione el tipo de cuenta que desea crear"
+            individual_account_title: "Crear una cuenta personal"
             individual_account_body: ""
-            team_account_title: "Crear una cuenta empresarial"
+            team_account_title: "Crear una cuenta de empresa"
             team_account_body: ""
             existing_account_title: "¿Ya tiene una cuenta? Iniciar sesión"
             existing_account_body: ""
       terms:
-        title: "Términos y Condiciones"
+        title: "Términos y condiciones"
         sections:
           text_left:
             title: "Términos y condiciones"
