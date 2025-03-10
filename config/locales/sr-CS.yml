@@ -515,7 +515,7 @@ sr-Latn:
       organization: Organizacija
       registrations: Registracije
       statuses:
-        approved: Approved
+        approved: Odobri
         approved_subject_to_payment: Odobreno uz plaćanje
         pending: Na čekanju
         accepted: Prihvaćeno
@@ -1270,7 +1270,7 @@ sr-Latn:
         registrations: Registracije
         statuses:
           approved: Odobreno
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Odobreno pod uslovom plaćanja
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
@@ -3053,14 +3053,14 @@ sr-Latn:
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Inscriptions
+        registrations: Registracije
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Odobri
+          approved_subject_to_payment: Odobreno pod uslovom plaćanja
           pending: Na čekanju
           accepted: Prihvaćeno
           rejected: Odbijeno
-          payment_completed: Payment completed
+          payment_completed: Plaćanje završeno
       organization_form:
         password: Lozinka
         name: Naziv organizacije
@@ -3659,7 +3659,7 @@ sr-Latn:
           payment_completed: Plaćanje završeno
           approved_subject_to_payment: Odobreno uz uslov plaćanja
   menu:
-    syncs: Synchronizations
+    syncs: Sinhronizacije
     authors: Naši facilitatori
     categories: Kategorije
     admin:
@@ -3713,32 +3713,32 @@ sr-Latn:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "Vaš zahtev za training je uspešno poslat našem timu"
+        title: "Vaš zahtev za training je uspešno poslat našem timu"
         greeting: "Zdravo %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Vaš zahtev za training %{learning_items_titles} je kreiran. O njegovom odobravanju ili odbijanju bićete obavešteni"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
-        title: "A new registration request has been created"
+        subject: "Kreiran je novi zahtev za registraciju"
+        title: "Kreiran je novi zahtev za registraciju"
         greeting: "Zdravo %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "Kreiran je novi zahtev za registraciju za training %{learning_items_titles}. Možete ga pregledati klikom na dugme ispod"
+        button_text: "Prikaži zahtev za registraciju"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "Vaš zahtev je odobren pod uslovom plaćanja"
+        title: "Vaš zahtev je odobren pod uslovom plaćanja"
         greeting: "Zdravo %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "Vaš zahtev za training %{learning_items_titles} je odobren. Sada možete izvršiti plaćanje da biste dobili pristup training-u"
+        button_text: "Plati sada"
       request_approved:
-        title: "Your request was approved"
+        title: "Vaš zahtev je odobren"
         greeting: "Zdravo %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
-        button_text: "Access training"
+        message: "Vaš zahtev za training %{learning_items_titles} je odobren. Sada možete pristupiti vašem training-u"
+        button_text: "Pristupi training-u"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "Vaš zahtev je odbijen"
+        title: "Vaš zahtev je odbijen"
         greeting: "Zdravo %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "Vaš zahtev za training %{learning_items_titles} je odbijen. Ukoliko imate pitanja, kontaktirajte nas"
         button_text: "Kontaktirajte nas"
     account_notifications_mailer:
       new_customer: "Nova registracija za korisnika :"
@@ -4338,11 +4338,11 @@ sr-Latn:
       title: Hvala
       subtitle: Vaša uplata je uspešna i uskoro ćete moći da započnete vaš kurs!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Vaš zahtev za registraciju je poslat. O promeni njegovog statusa bićete obavešteni putem e-pošte
+        approved: Vaš zahtev za registraciju je odobren. Bićete obavešteni putem e-pošte kada vaš training bude dostupan
+        rejected: Vaš zahtev za registraciju je odbijen. Bićete obavešteni putem e-pošte
+        approved_subject_to_payment: Vaš zahtev za registraciju je odobren pod uslovom plaćanja. Dobićete link za plaćanje putem e-pošte da finalizujete vašu registraciju
+        payment_completed: Vaše plaćanje je primljeno. Dobićete e-poštu sa pristupom vašim training-ima
       cta: Pristupite obuci
       important_informations: Važno
       enterprise_space: Pristupite Kontrolnoj tabli korisnika

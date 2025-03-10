@@ -515,7 +515,7 @@ pt:
       organization: Organização
       registrations: Inscrições
       statuses:
-        approved: Approved
+        approved: Aprovado
         approved_subject_to_payment: Aprovado sujeito a pagamento
         pending: Pendente
         accepted: Aceito
@@ -1270,7 +1270,7 @@ pt:
         registrations: Inscrições
         statuses:
           approved: Aprovado
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Aprovado sujeito a pagamento
           pending: Pendente
           accepted: Aceito
           rejected: Recusado
@@ -2997,7 +2997,7 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
-        registrations: Inscriptions
+        registrations: Inscrições
         statuses:
           approved: Aprovado
           approved_subject_to_payment: Aprovado sujeito a pagamento
@@ -3657,32 +3657,32 @@ pt:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "Sua solicitação de treinamento foi enviada com sucesso à nossa equipe"
+        title: "Sua solicitação de treinamento foi enviada com sucesso à nossa equipe"
         greeting: "Olá, %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi criada. Você será notificado sobre sua aprovação ou rejeição"
       request_created_notify_admin:
         subject: "Uma nova solicitação de inscrição foi criada"
-        title: "A new registration request has been created"
+        title: "Uma nova solicitação de inscrição foi criada"
         greeting: "Olá, %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "Uma nova solicitação de inscrição foi criada para o treinamento %{learning_items_titles}. Você pode analisá-la clicando no botão abaixo"
+        button_text: "Visualizar Solicitação de Inscrição"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "Sua solicitação foi aprovada sujeita a pagamento"
+        title: "Sua solicitação foi aprovada sujeita a pagamento"
         greeting: "Olá, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi aprovada. Você já pode efetuar o pagamento para ter acesso ao seu treinamento"
+        button_text: "Pagar agora"
       request_approved:
-        title: "Your request was approved"
+        title: "Sua solicitação foi aprovada"
         greeting: "Olá, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi aprovada. Agora você pode acessar seu treinamento"
         button_text: "Acessar o treinamento"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "Sua solicitação foi rejeitada"
+        title: "Sua solicitação foi rejeitada"
         greeting: "Olá, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi rejeitada. Entre em contato conosco se tiver alguma dúvida"
         button_text: "Fale conosco"
     account_notifications_mailer:
       new_customer: "Nova inscrição de cliente:"
@@ -4279,11 +4279,11 @@ pt:
       title: Obrigado
       subtitle: Seu pagamento foi efetuado com sucesso e você poderá iniciar seu curso em breve!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Sua solicitação de inscrição foi enviada. Você será notificado por e-mail quando o status for alterado
+        approved: Sua solicitação de inscrição foi aprovada. Você será notificado por e-mail quando seu treinamento estiver disponível
+        rejected: Sua solicitação de inscrição foi rejeitada. Você será notificado por e-mail
+        approved_subject_to_payment: Sua solicitação de inscrição foi aprovada sujeita a pagamento. Você receberá um link de pagamento por e-mail para finalizar sua inscrição
+        payment_completed: Seu pagamento foi recebido. Você receberá um e-mail com o acesso aos seus treinamentos
       cta: Acessar o treinamento
       important_informations: Importante
       enterprise_space: Acesse o Painel do usuário

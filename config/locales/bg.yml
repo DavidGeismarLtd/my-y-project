@@ -515,7 +515,7 @@ bg:
       organization: Организация
       registrations: Регистрации
       statuses:
-        approved: Approved
+        approved: Одобрено
         approved_subject_to_payment: Одобрено при условие за плащане
         pending: Чкалаща
         accepted: Прието
@@ -1270,7 +1270,7 @@ bg:
         registrations: Регистрации
         statuses:
           approved: Одобрено
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Одобрено при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
@@ -2997,7 +2997,7 @@ bg:
         status: Състояние
         data: Данни
         organization: Организация
-        registrations: Inscriptions
+        registrations: Регистрации
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условие за плащане
@@ -3657,32 +3657,32 @@ bg:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "Вашето искане за обучение е изпратено успешно до нашия екип"
+        title: "Вашето искане за обучение е изпратено успешно до нашия екип"
         greeting: "Здравейте, %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Вашето искане за обучението %{learning_items_titles} е създадено. Ще бъдете уведомени за неговото одобрение или отхвърляне"
       request_created_notify_admin:
         subject: "Получена е нова заявка за регистрация"
-        title: "A new registration request has been created"
+        title: "Създадено е ново искане за регистрация"
         greeting: "Здравейте, %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "Създадено е ново искане за регистрация за обучението %{learning_items_titles}. Можете да го прегледате, като кликнете върху бутона по-долу"
+        button_text: "Преглед на искане за регистрация"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "Вашето искане беше одобрено при условие за плащане"
+        title: "Вашето искане беше одобрено при условие за плащане"
         greeting: "Здравейте, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече можете да продължите към плащане, за да получите достъп до вашето обучение"
+        button_text: "Платете сега"
       request_approved:
-        title: "Your request was approved"
+        title: "Вашето искане е одобрено"
         greeting: "Здравейте, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече имате достъп до обучението си"
         button_text: "Достъп до обучение"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "Вашето искане беше отхвърлено"
+        title: "Вашето искане беше отхвърлено"
         greeting: "Здравейте, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "Вашето искане за обучението %{learning_items_titles} е отхвърлено. Ако имате въпроси, моля, свържете се с нас"
         button_text: "Свържете се с нас"
     account_notifications_mailer:
       new_customer: "Нова регистрация за клиент :"
@@ -4279,11 +4279,11 @@ bg:
       title: Благодарим ви
       subtitle: Плащането ви беше успешно и скоро ще можете да започнете обучението си!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Вашето искане за регистрация е изпратено. Ще бъдете уведомени по имейл, когато статусът му се промени
+        approved: Вашето искане за регистрация е одобрено. Ще бъдете уведомени по имейл, когато обучението ви е налично
+        rejected: Вашето искане за регистрация е отхвърлено. Ще бъдете уведомени по имейл
+        approved_subject_to_payment: Вашето искане за регистрация е одобрено при условие за плащане. Ще получите линк за плащане по имейл, за да финализирате регистрацията си
+        payment_completed: Вашето плащане е получено. Ще получите имейл с достъп до вашите обучения
       cta: Достъп до обучение
       important_informations: Важно
       enterprise_space: Достъп до таблото

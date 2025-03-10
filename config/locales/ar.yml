@@ -515,7 +515,7 @@ ar:
       organization: المنظمة
       registrations: التسجيلات
       statuses:
-        approved: Approved
+        approved: معتمدة
         approved_subject_to_payment: تم الاعتماد في انتظار الدفع
         pending: معلق
         accepted: تم القبول
@@ -1270,7 +1270,7 @@ ar:
         registrations: التسجيلات
         statuses:
           approved: معتمدة
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: تم الاعتماد رهناً بالدفع
           pending: معلق
           accepted: تم القبول
           rejected: مرفوض
@@ -3221,7 +3221,7 @@ ar:
         status: الحالة
         data: البيانات
         organization: المنظمة
-        registrations: Inscriptions
+        registrations: عمليات التسجيل
         statuses:
           approved: معتمدة
           approved_subject_to_payment: تم الاعتماد في انتظار الدفع
@@ -3881,32 +3881,32 @@ ar:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "تم إرسال طلب التدريب الخاص بك بنجاح إلى فريقنا"
+        title: "تم إرسال طلب التدريب الخاص بك بنجاح إلى فريقنا"
         greeting: "مرحبا %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "لقد تم إنشاء طلبك للتدريب %{learning_items_titles}. سيتم إخطارك بالموافقة عليه أو رفضه"
       request_created_notify_admin:
         subject: "تم إنشاء طلب تسجيل جديد"
-        title: "A new registration request has been created"
+        title: "تم إنشاء طلب تسجيل جديد"
         greeting: "مرحبا %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "تم إنشاء طلب تسجيل جديد للتدريب %{learning_items_titles}. يمكنك مراجعته من خلال النقر على الزر أدناه"
+        button_text: "عرض طلب التسجيل"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "تمت الموافقة على طلبك رهناً بالدفع"
+        title: "تمت الموافقة على طلبك رهناً بالدفع"
         greeting: "مرحبا %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "تمت الموافقة على طلبك للتدريب %{learning_items_titles}. يمكنك الآن المتابعة للدفع للوصول إلى تدريبك"
+        button_text: "ادفع الآن"
       request_approved:
-        title: "Your request was approved"
+        title: "تمت الموافقة على طلبك"
         greeting: "مرحبا %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "تمت الموافقة على طلبك للتدريب %{learning_items_titles}. يمكنك الآن الوصول إلى تدريبك"
         button_text: "وصول التدريب"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "تم رفض طلبك"
+        title: "تم رفض طلبك"
         greeting: "مرحبا %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "تم رفض طلبك للتدريب %{learning_items_titles}. إذا كان لديك أي أسئلة، فيُرجى الاتصال بنا"
         button_text: "اتصل بنا"
     account_notifications_mailer:
       new_customer: "تسجيل عميل جديد :"
@@ -4513,11 +4513,11 @@ ar:
       title: شكراً لك
       subtitle: تمت عملية الدفع بنجاح وستتمكن من بدء دورتك التدريبية قريبًا!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: تم إرسال طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني عند تغيير حالته
+        approved: تمت الموافقة على طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني عند توفر التدريب
+        rejected: تم رفض طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني
+        approved_subject_to_payment: تمت الموافقة على طلب التسجيل الخاص بك رهناً بالدفع. ستتلقى رابط الدفع عبر البريد الإلكتروني لإنهاء التسجيل
+        payment_completed: تم استلام دفعتك. ستتلقى بريدًا إلكترونيًا يتضمن إمكانية الوصول إلى التدريبات الخاصة بك
       cta: وصول التدريب
       important_informations: مهم
       enterprise_space: لوحة عرض الوصول

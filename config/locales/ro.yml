@@ -515,7 +515,7 @@ ro:
       organization: Organizație
       registrations: Înregistrări
       statuses:
-        approved: Approved
+        approved: Aprobat
         approved_subject_to_payment: Aprobat sub rezerva plății
         pending: În așteptare
         accepted: Acceptat
@@ -1270,7 +1270,7 @@ ro:
         registrations: Înregistrări
         statuses:
           approved: Aprobat
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Aprobat sub rezerva plății
           pending: În așteptare
           accepted: Acceptat
           rejected: Refuzat
@@ -3053,7 +3053,7 @@ ro:
         status: Stare
         data: Date
         organization: Organizație
-        registrations: Inscriptions
+        registrations: Înscrieri
         statuses:
           approved: Aprobat
           approved_subject_to_payment: Aprobat sub rezerva plății
@@ -3713,33 +3713,33 @@ ro:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "Solicitarea dumneavoastră de instruire a fost trimisă cu succes echipei noastre"
+        title: "Solicitarea dumneavoastră de instruire a fost trimisă cu succes echipei noastre"
         greeting: "Bună %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Solicitarea dumneavoastră pentru instruirea %{learning_items_titles} a fost creată. Veți fi notificat cu privire la aprobarea sau respingerea acesteia"
       request_created_notify_admin:
         subject: "A fost creată o nouă cerere de înregistrare"
-        title: "A new registration request has been created"
-        greeting: "Hello %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        title: "O nouă solicitare de înregistrare a fost creată"
+        greeting: "Bună %{admin_email},"
+        message: "A fost creată o nouă solicitare de înregistrare pentru instruirea %{learning_items_titles}. O puteți revizui făcând clic pe butonul de mai jos"
+        button_text: "Vizualizați solicitarea de înregistrare"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
-        greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        subject: "Solicitarea dvs. a fost aprobată sub rezerva plății"
+        title: "Solicitarea dvs. a fost aprobată sub rezerva plății"
+        greeting: "Bună %{customer_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți efectua plata pentru a obține acces la instruire"
+        button_text: "Plătește acum"
       request_approved:
-        title: "Your request was approved"
-        greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
-        button_text: "Access training"
+        title: "Solicitarea ta a fost aprobată"
+        greeting: "Bună %{customer_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți accesa instruirea"
+        button_text: "Accesați instruirea"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
-        greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
-        button_text: "Contact us"
+        subject: "Solicitarea ta a fost respinsă"
+        title: "Solicitarea ta a fost respinsă"
+        greeting: "Bună %{customer_name},"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost respinsă. Dacă aveți întrebări, vă rugăm să ne contactați"
+        button_text: "Contactați-ne"
     account_notifications_mailer:
       new_customer: "Înregistrare client nou:"
       new_organization: "Înregistrare organizație nouă:"
@@ -4338,11 +4338,11 @@ ro:
       title: Mulțumesc
       subtitle: Plata dvs. a fost efectuată cu succes și veți putea începe cursul în curând!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Solicitarea dvs. de înregistrare a fost trimisă. Veți fi notificat prin e-mail când starea acesteia se schimbă
+        approved: Solicitarea dvs. de înregistrare a fost aprobată. Veți fi notificat prin e-mail când instruirea dvs. este disponibilă
+        rejected: Solicitarea dvs. de înregistrare a fost respinsă. Veți fi notificat prin e-mail
+        approved_subject_to_payment: Solicitarea dvs. de înregistrare a fost aprobată sub rezerva plății. Veți primi un link de plată prin e-mail pentru a vă finaliza înregistrarea
+        payment_completed: Plata ta a fost primita. Vei primi un e-mail cu acces la instruirile tale
       cta: Accesează cursul
       important_informations: Informații importante
       enterprise_space: Accesează Panoul de control

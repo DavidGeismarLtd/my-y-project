@@ -515,7 +515,7 @@ uk:
       organization: Організація
       registrations: Реєстрацій
       statuses:
-        approved: Approved
+        approved: Схвалено
         approved_subject_to_payment: Схвалено, очікується оплата
         pending: Очікування
         accepted: Схвалено
@@ -1270,7 +1270,7 @@ uk:
         registrations: Реєстрацій
         statuses:
           approved: Схвалено
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Схвалено, після оплати
           pending: Очікування
           accepted: Схвалено
           rejected: Відмовлено
@@ -3109,7 +3109,7 @@ uk:
         status: Стан
         data: Дані
         organization: Організація
-        registrations: Inscriptions
+        registrations: Реєстрацій
         statuses:
           approved: Схвалено
           approved_subject_to_payment: Схвалено, очікується оплата
@@ -3769,32 +3769,32 @@ uk:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "Ваш запит на тренінг успішно надіслано нашій команді"
+        title: "Ваш запит на тренінг успішно надіслано нашій команді"
         greeting: "Вітаємо, %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Ваш запит на тренінг %{learning_items_titles} створено. Ви будете повідомлені про його схвалення або відхилення"
       request_created_notify_admin:
         subject: "Створено новий запит на реєстрацію"
-        title: "A new registration request has been created"
+        title: "Новий запит на реєстрацію створено"
         greeting: "Вітаємо, %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "Новий запит на реєстрацію створено для тренінгу %{learning_items_titles}. Ви можете надіслати відгук, натиснувши кнопку нижче"
+        button_text: "Переглянути запит на реєстрацію"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "Ваш запит схвалено, після оплати"
+        title: "Ваш запит схвалено, після оплати"
         greeting: "Вітаємо, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "Ваш запит на тренінг %{learning_items_titles} схвалено. Тепер ви можете здійснити оплату, щоб отримати доступ до навчання"
+        button_text: "Оплатити зараз"
       request_approved:
-        title: "Your request was approved"
+        title: "Ваш запит схвалено"
         greeting: "Вітаємо, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "Ваш запит на тренінг %{learning_items_titles} схвалено. Тепер ви можете отримати доступ до навчання"
         button_text: "Доступ до тренінгу"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "Ваш запит відхилено"
+        title: "Ваш запит відхилено"
         greeting: "Вітаємо, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "Ваш запит на тренінг %{learning_items_titles} відхилено. Якщо у вас виникли питання, зв'яжіться з нами"
         button_text: "Зв'яжіться з нами"
     account_notifications_mailer:
       new_customer: "Нова реєстрація користувача :"
@@ -4397,11 +4397,11 @@ uk:
       title: Дякуємо
       subtitle: Ваш платіж успішно здійснено, і ви зможете розпочати свій курс найближчим часом!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Ваш запит на реєстрацію надіслано. Ви будете повідомлені ел. адресою, коли його статус зміниться
+        approved: Ваш запит на реєстрацію схвалено. Ви будете повідомлені ел. адресою, коли ваш тренінг буде доступний
+        rejected: Ваш запит на реєстрацію відхилено. Ви будете повідомлені ел. адресою
+        approved_subject_to_payment: Ваш запит на реєстрацію схвалено після оплати. Ви отримаєте посилання для оплати ел. адресою, щоб завершити реєстрацію
+        payment_completed: Ваш платіж отримано. Ви отримаєте ел. адресу з доступом до ваших тренінгів
       cta: Доступ до тренінгу
       important_informations: Важливо
       enterprise_space: Корпоративний профіль

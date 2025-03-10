@@ -515,7 +515,7 @@ ja:
       organization: 組織
       registrations: 件の登録
       statuses:
-        approved: Approved
+        approved: 承認済み
         approved_subject_to_payment: 支払い確定待ち
         pending: 保留中
         accepted: 承認済み
@@ -1270,7 +1270,7 @@ ja:
         registrations: 件の登録
         statuses:
           approved: 承認済み
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: 支払い後承認
           pending: 保留中
           accepted: 承認済み
           rejected: 却下されました
@@ -2941,7 +2941,7 @@ ja:
         status: 状態
         data: データ
         organization: 組織
-        registrations: Inscriptions
+        registrations: 件の登録
         statuses:
           approved: 承認済み
           approved_subject_to_payment: 支払い確定待ち
@@ -3601,32 +3601,32 @@ ja:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "トレーニングリクエストが正常に送信されました"
+        title: "トレーニングリクエストが正常に送信されました"
         greeting: "%{customer_full_name}さん、こんにちは！"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "%{learning_items_titles} trainingのリクエストが作成されました。承認または却下については、追って通知されます。"
       request_created_notify_admin:
         subject: "新規の件の登録リクエストが作成されました"
-        title: "A new registration request has been created"
-        greeting: "Hello %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        title: "新規の登録リクエストが作成されました"
+        greeting: "%{admin_email}さん、こんにちは"
+        message: "%{learning_items_titles} trainingに対する新規の登録リクエストが作成されました。下のボタンをクリックすると、レビューできます。"
+        button_text: "登録リクエストの表示"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
-        greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        subject: "リクエストは支払い後承認されました"
+        title: "リクエストは支払い後承認されました"
+        greeting: "%{customer_name}さん、こんにちは"
+        message: "%{learning_items_titles} trainingのリクエストが承認されました。支払い手続きに進むと、トレーニングにアクセスできるようになります。"
+        button_text: "今すぐ支払う"
       request_approved:
-        title: "Your request was approved"
-        greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        title: "リクエストは承認されました"
+        greeting: "%{customer_name}さん、こんにちは"
+        message: "%{learning_items_titles} trainingのリクエストは承認されました。トレーニングにアクセスできるようになりました。"
         button_text: "トレーニングへアクセス"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
-        greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        subject: "リクエストは承認されませんでした"
+        title: "リクエストは承認されませんでした"
+        greeting: "%{customer_name}さん、こんにちは"
+        message: "%{learning_items_titles} trainingのリクエストは却下されました。ご質問がある場合は、お問い合わせください。"
         button_text: "お問い合わせ先"
     account_notifications_mailer:
       new_customer: "新規顧客登録:"
@@ -4220,11 +4220,11 @@ ja:
       title: ありがとうございます。
       subtitle: お支払いが正常に完了しました。まもなくコースを開始できます。
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: 登録リクエストが送信されました。ステータスが変更されたら、メールで通知されます。
+        approved: 登録リクエストが承認されました。トレーニングを受講できるようになったら、メールで通知されます。
+        rejected: 登録リクエストは却下されました。メールで通知されます。
+        approved_subject_to_payment: 登録リクエストは支払い後承認されました。登録を完了するための支払いリンクがメールで送信されます。
+        payment_completed: 支払いが受領されました。トレーニングへのアクセス情報が記載されたメールが届きます。
       cta: トレーニングへアクセス
       important_informations: 重要
       enterprise_space: 企業スペースにアクセスする

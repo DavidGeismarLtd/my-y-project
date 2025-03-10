@@ -515,7 +515,7 @@ tr:
       organization: Organizasyon
       registrations: Kayıtlar
       statuses:
-        approved: Approved
+        approved: Onaylandı
         approved_subject_to_payment: Ödemeye tabi onaylandı
         pending: Bekleyen
         accepted: Kabul edildi
@@ -1270,7 +1270,7 @@ tr:
         registrations: Kayıtlar
         statuses:
           approved: Onayla
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: Ödemeye tabi onaylandı
           pending: Bekleyen
           accepted: Kabul edildi
           rejected: Reddedildi
@@ -2997,7 +2997,7 @@ tr:
         status: Aşama
         data: Veri
         organization: Organizasyon
-        registrations: Inscriptions
+        registrations: Kayıtlar
         statuses:
           approved: Onayla
           approved_subject_to_payment: Ödemeye tabi onaylandı
@@ -3657,32 +3657,32 @@ tr:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "Eğitim isteğiniz ekibimize başarıyla gönderildi"
+        title: "Eğitim isteğiniz ekibimize başarıyla gönderildi"
         greeting: "Merhaba %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "%{learning_items_titles} eğitimi için isteğiniz oluşturuldu. Onay veya ret bildirimi size iletilecektir"
       request_created_notify_admin:
         subject: "Yeni bir kayıt isteği oluşturuldu"
-        title: "A new registration request has been created"
+        title: "Yeni bir kayıt isteği oluşturuldu"
         greeting: "Merhaba %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "%{learning_items_titles} eğitimi için yeni bir kayıt isteği oluşturuldu. Aşağıdaki butona tıklayarak inceleyebilirsiniz"
+        button_text: "Kayıt İsteğini Görüntüle"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "Talebiniz ödemeye tabi olarak onaylandı"
+        title: "Talebiniz ödemeye tabi olarak onaylandı"
         greeting: "Merhaba %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "%{learning_items_titles} eğitimi için isteğiniz onaylandı. Eğitiminize erişim sağlamak için şimdi ödeme işlemine geçebilirsiniz"
+        button_text: "Şimdi öde"
       request_approved:
-        title: "Your request was approved"
+        title: "Talebiniz onaylandı"
         greeting: "Merhaba %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "%{learning_items_titles} eğitimi için isteğiniz onaylandı. Artık eğitiminize erişebilirsiniz"
         button_text: "Eğitime gir"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "Talebiniz reddedildi"
+        title: "Talebiniz reddedildi"
         greeting: "Merhaba %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "%{learning_items_titles} eğitimi için isteğiniz reddedildi. Herhangi bir sorunuz varsa, lütfen bizimle iletişime geçin"
         button_text: "Bize ulaşın"
     account_notifications_mailer:
       new_customer: "Yeni müşteri kaydı :"
@@ -4279,11 +4279,11 @@ tr:
       title: Teşekkür ederiz
       subtitle: Ödemeniz başarıyla gerçekleşti ve eğitiminize yakında başlayabileceksiniz!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Kayıt isteğiniz gönderildi. Durumu değiştiğinde e-posta ile bilgilendirileceksiniz
+        approved: Kayıt isteğiniz onaylandı. Eğitiminiz hazır olduğunda size e-posta ile bildirilecektir
+        rejected: Kayıt isteğiniz reddedildi. Size e-posta ile bildirilecektir
+        approved_subject_to_payment: Kayıt isteğiniz ödemeye tabi olarak onaylandı. Kaydınızı tamamlamak için e-posta ile bir ödeme bağlantısı alacaksınız
+        payment_completed: Ödemeniz alındı. Eğitimlerinize erişim bilgilerinizin yer aldığı bir e-posta alacaksınız
       cta: Eğitime gir
       important_informations: Önemli
       enterprise_space: Kurumsal Alana Git

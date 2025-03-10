@@ -515,7 +515,7 @@ th:
       organization: องค์กร
       registrations: การลงทะเบียน
       statuses:
-        approved: Approved
+        approved: อนุมัติแล้ว
         approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
         pending: รอดำเนินการ
         accepted: ยอมรับแล้ว
@@ -1270,7 +1270,7 @@ th:
         registrations: การลงทะเบียน
         statuses:
           approved: อนุมัติ
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: อนุมัติแล้ว ภายใต้เงื่อนไขการชำระเงิน
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
@@ -2941,7 +2941,7 @@ th:
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
-        registrations: Inscriptions
+        registrations: การลงทะเบียน
         statuses:
           approved: อนุมัติ
           approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
@@ -3601,32 +3601,32 @@ th:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "ส่งคำขอการฝึกอบรมของคุณไปยังทีมของเราเรียบร้อยแล้ว"
+        title: "ส่งคำขอการฝึกอบรมของคุณไปยังทีมของเราเรียบร้อยแล้ว"
         greeting: "สวัสดี %{customer_full_name}"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "สร้างคำขอสำหรับการฝึกอบรม %{learning_items_titles} ของคุณแล้ว คุณจะได้รับแจ้งเมื่อได้รับการอนุมัติหรือปฏิเสธ"
       request_created_notify_admin:
         subject: "มีการสร้างคำขอการลงทะเบียนใหม่"
-        title: "A new registration request has been created"
+        title: "มีการสร้างคำขอการลงทะเบียนใหม่"
         greeting: "สวัสดี %{admin_email}"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "มีการสร้างคำขอการลงทะเบียนใหม่สำหรับการฝึกอบรม %{learning_items_titles} คุณสามารถตรวจสอบได้โดยคลิกที่ปุ่มด้านล่าง"
+        button_text: "ดูคำขอการลงทะเบียน"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "คำขอของคุณได้รับการอนุมัติแล้ว โดยขึ้นอยู่กับการชำระเงิน"
+        title: "คำขอของคุณได้รับการอนุมัติแล้ว โดยขึ้นอยู่กับการชำระเงิน"
         greeting: "สวัสดี %{customer_name}"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "คำขอการฝึกอบรม %{learning_items_titles} ได้รับการอนุมัติแล้ว ตอนนี้คุณสามารถดำเนินการชำระเงินเพื่อเข้าถึงการฝึกอบรมของคุณได้แล้ว"
+        button_text: "ชำระเงินทันที"
       request_approved:
-        title: "Your request was approved"
+        title: "คำขอของคุณได้รับการอนุมัติแล้ว"
         greeting: "สวัสดี %{customer_name}"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "คำขอการฝึกอบรม %{learning_items_titles} ของคุณได้รับการอนุมัติแล้ว คุณสามารถเข้าถึงการฝึกอบรมได้แล้วในขณะนี้"
         button_text: "เข้าถึงการฝึกอบรม"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "คำขอของคุณถูกปฏิเสธ"
+        title: "คำขอของคุณถูกปฏิเสธ"
         greeting: "สวัสดี %{customer_name}"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "คำขอการฝึกอบรม %{learning_items_titles} ของคุณถูกปฏิเสธ หากคุณมีคำถามใดๆ โปรดติดต่อเรา"
         button_text: "ติดต่อเรา"
     account_notifications_mailer:
       new_customer: "การลงทะเบียนลูกค้าใหม่ :"
@@ -4220,11 +4220,11 @@ th:
       title: ขอขอบคุณ
       subtitle: การชำระเงินของคุณสำเร็จแล้ว คุณจะสามารถเริ่มต้นหลักสูตรได้ในเร็วๆนี้
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: ส่งคำขอการลงทะเบียนของคุณแล้ว คุณจะได้รับแจ้งทางอีเมลเมื่อสถานะเปลี่ยนแปลง
+        approved: คำขอการลงทะเบียนของคุณได้รับการอนุมัติแล้ว คุณจะได้รับแจ้งทางอีเมลเมื่อการฝึกอบรมของคุณพร้อมให้บริการ
+        rejected: คำขอการลงทะเบียนของคุณถูกปฏิเสธ คุณจะได้รับแจ้งทางอีเมล
+        approved_subject_to_payment: คำขอการลงทะเบียนของคุณได้รับการอนุมัติแล้ว โดยขึ้นอยู่กับการชำระเงิน คุณจะได้รับลิงก์การชำระเงินทางอีเมลเพื่อสิ้นสุดการลงทะเบียนของคุณ
+        payment_completed: ได้รับการชำระเงินของคุณแล้ว คุณจะได้รับอีเมลพร้อมสิทธิ์การเข้าถึงการฝึกอบรมของคุณ
       cta: เข้าถึงการฝึกอบรม
       important_informations: สิ่งสำคัญ
       enterprise_space: พื้นที่สำหรับบริษัท
