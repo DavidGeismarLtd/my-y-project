@@ -513,10 +513,14 @@ th:
       status: สถานะ
       data: ข้อมูล
       organization: องค์กร
+      registrations: Inscriptions
       statuses:
+        approved: Approved
+        approved_subject_to_payment: Approved subject to payment
         pending: รอดำเนินการ
         accepted: ยอมรับแล้ว
         rejected: ปฏิเสธแล้ว
+        payment_completed: Payment completed
     organization_form:
       password: รหัสผ่าน
       name: ชื่อขององค์กร
@@ -1256,10 +1260,14 @@ th:
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
+        registrations: Inscriptions
         statuses:
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
+          payment_completed: Payment completed
       organization_form:
         password: รหัสผ่าน
         name: ชื่อขององค์กร
@@ -2005,10 +2013,14 @@ th:
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
+        registrations: Inscriptions
         statuses:
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
+          payment_completed: Payment completed
       organization_form:
         password: รหัสผ่าน
         name: ชื่อขององค์กร
@@ -2908,10 +2920,14 @@ th:
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
+        registrations: Inscriptions
         statuses:
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: รอดำเนินการ
           accepted: ยอมรับแล้ว
           rejected: ปฏิเสธแล้ว
+          payment_completed: Payment completed
       organization_form:
         password: รหัสผ่าน
         name: ชื่อขององค์กร
@@ -3503,6 +3519,7 @@ th:
       remove_tier: ลบระดับราคา
       add_tier: เพิ่มระดับราคา
   menu:
+    syncs: Synchronizations
     authors: ผู้ให้บริการของเรา
     categories: หมวดหมู่
     admin:
@@ -3554,6 +3571,35 @@ th:
   path:
     programs: การฝึกอบรม
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Your training request has been sucessfully sent to our team"
+        title: "Your training request has been sucessfully sent to our team"
+        greeting: "สวัสดี %{customer_full_name}"
+        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+      request_created_notify_admin:
+        subject: "A new registration request has been created"
+        title: "A new registration request has been created"
+        greeting: "สวัสดี %{admin_email}"
+        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
+        button_text: "View Registration Request"
+      request_approved_subject_to_payment:
+        subject: "Your request was approved subject to payment"
+        title: "Your request was approved subject to payment"
+        greeting: "สวัสดี %{customer_name}"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
+        button_text: "Pay now"
+      request_approved:
+        title: "Your request was approved"
+        greeting: "สวัสดี %{customer_name}"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        button_text: "เข้าถึงการฝึกอบรม"
+      request_rejected:
+        subject: "Your request was rejected"
+        title: "Your request was rejected"
+        greeting: "สวัสดี %{customer_name}"
+        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        button_text: "ติดต่อเรา"
     account_notifications_mailer:
       new_customer: "การลงทะเบียนลูกค้าใหม่ :"
       new_organization: "การลงทะเบียนองค์กรใหม่ :"
@@ -4140,7 +4186,12 @@ th:
       about_enterprise_training: ตอนนี้คุณต้องไปที่พื้นที่ธุรกิจของคุณ เพื่อมอบหมายพนักงานของคุณไปยังหลักสูตรฝึกอบรมต่างๆ ที่คุณซื้อ
       title: ขอขอบคุณ
       subtitle: การชำระเงินของคุณสำเร็จแล้ว คุณจะสามารถเริ่มต้นหลักสูตรได้ในเร็วๆนี้
-      subtitle_registration_request: เราได้รับคำขอลงทะเบียนของคุณแล้ว เราจะติดต่อกลับไปหาคุณในเร็วๆ นี้
+      subtitle_registration_request:
+        pending: Your registration request has been sent. You will be notified by email when its status changes
+        approved: Your registration request has been approved. You will be notified by email when your training is available
+        rejected: Your registration request has been rejected. You will be notified by email
+        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
+        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
       cta: เข้าถึงการฝึกอบรม
       important_informations: สิ่งสำคัญ
       enterprise_space: พื้นที่สำหรับบริษัท
@@ -4467,6 +4518,16 @@ th:
       next: ถัดไป
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Please fill the Stripe price id
+      approve_modal:
+        title: Approve registration request
+        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        send_payment_link:
+          label: Send payment link
+        reject: Reject
+        approve: อนุมัติ
+        approve_subject_to_payment: Approve subject to payment
     organizations:
       buttons:
         add_organization_owner: เพิ่มเจ้าขององค์กร

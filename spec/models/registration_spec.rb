@@ -9,6 +9,7 @@
 #  last_revoked_at                :datetime
 #  learning_item_type             :string
 #  lms_data                       :jsonb            not null
+#  originator_type                :string
 #  stripe_subscription_status     :string
 #  created_at                     :datetime
 #  updated_at                     :datetime
@@ -18,8 +19,10 @@
 #  lms_id                         :string
 #  organization_credit_id         :bigint
 #  organization_id                :bigint
+#  originator_id                  :bigint
 #  payment_transaction_id         :bigint
 #  product_id                     :bigint
+#  registration_request_id        :bigint
 #  stripe_revocation_event_id     :bigint
 #  stripe_subscription_id         :string
 #  subscription_id                :bigint
@@ -34,8 +37,10 @@
 #  index_registrations_on_learning_item                   (learning_item_type,learning_item_id)
 #  index_registrations_on_organization_credit_id          (organization_credit_id)
 #  index_registrations_on_organization_id                 (organization_id)
+#  index_registrations_on_originator                      (originator_type,originator_id)
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
+#  index_registrations_on_registration_request_id         (registration_request_id)
 #  index_registrations_on_stripe_revocation_event_id      (stripe_revocation_event_id)
 #  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
@@ -48,6 +53,7 @@
 #  fk_rails_...  (invoice_id => invoices.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #  fk_rails_...  (product_id => products.id)
+#  fk_rails_...  (registration_request_id => registration_requests.id)
 #  fk_rails_...  (stripe_revocation_event_id => stripe_events.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)

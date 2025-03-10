@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
+ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -175,7 +175,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
     t.string "text_color_on_gradient", default: "#FFFFFF"
     t.string "tag_background_color", default: "#FFD029"
     t.string "tag_text_color", default: "#32325D"
-    t.string "btn_tertiary_background_color", default: "#FFFFFF"
+    t.string "btn_tertiary_background_color", default: "#E4F3EF"
     t.string "btn_tertiary_text_color", default: "#2E3463"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
@@ -530,6 +530,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
     t.string "admin_primary_color", default: "#2E3463"
     t.string "root_redirect_url"
     t.boolean "enable_contact_page", default: true, null: false
+    t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -599,7 +601,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
     t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
@@ -1168,6 +1170,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
     t.integer "billable_id"
     t.string "billable_type"
     t.string "billable_kind", default: "individual"
+    t.jsonb "stripe_payment_link_data", default: {}
     t.index ["account_id"], name: "index_registration_requests_on_account_id"
     t.index ["billable_id", "billable_type"], name: "index_registration_requests_on_billable_id_and_billable_type"
     t.index ["organization_id"], name: "index_registration_requests_on_organization_id"
@@ -1197,14 +1200,19 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
     t.string "stripe_subscription_status"
     t.bigint "subscription_id"
     t.bigint "invoice_id"
+    t.bigint "registration_request_id"
+    t.string "originator_type"
+    t.bigint "originator_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["invoice_id"], name: "index_registrations_on_invoice_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
+    t.index ["originator_type", "originator_id"], name: "index_registrations_on_originator"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
+    t.index ["registration_request_id"], name: "index_registrations_on_registration_request_id"
     t.index ["stripe_revocation_event_id"], name: "index_registrations_on_stripe_revocation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
@@ -1967,6 +1975,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
   add_foreign_key "registrations", "invoices"
   add_foreign_key "registrations", "payment_transactions"
   add_foreign_key "registrations", "products"
+  add_foreign_key "registrations", "registration_requests"
   add_foreign_key "registrations", "stripe_events", column: "stripe_revocation_event_id"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
@@ -2012,6 +2021,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -2021,6 +2031,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_03_111525) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

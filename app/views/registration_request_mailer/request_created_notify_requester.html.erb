@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= t('mailers.registration_request_mailer.request_created_notify_requester.title') %></title>
+  </head>
+  <body>
+    <p><%= t('mailers.registration_request_mailer.request_created_notify_requester.greeting', customer_full_name: @registration_request.user.full_name) %></p>
+    <p><%= t('mailers.registration_request_mailer.request_created_notify_requester.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
+    <%= render 'shared/mailers/account_signature', account: @account %>
+  </body>
+</html>

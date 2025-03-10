@@ -40,7 +40,8 @@ class OrderFulfillmentService < ApplicationService
       products_learning_items:,
       locale: user_locale,
       payment_transaction:,
-      subscription:
+      subscription:,
+      registration_request: registration_request_from_metadata
     )
   end
 
@@ -116,6 +117,12 @@ class OrderFulfillmentService < ApplicationService
 
   def products_from_metadata
     @products_from_metadata ||= JSON.parse(payment_metadata['products']).map(&:with_indifferent_access)
+  end
+
+  def registration_request_from_metadata
+    return nil unless payment_metadata['registration_request_id'].present?
+    registration_request_id = JSON.parse(payment_metadata['registration_request_id'])  
+    @registration_request_from_metadata ||= RegistrationRequest.find(registration_request_id)
   end
 
   def application_fee_amount

@@ -2,17 +2,18 @@
 #
 # Table name: registration_requests
 #
-#  id              :bigint           not null, primary key
-#  billable_kind   :string           default("individual")
-#  billable_type   :string
-#  data            :jsonb            not null
-#  status          :string           default("pending"), not null
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  account_id      :bigint           not null
-#  billable_id     :integer
-#  organization_id :bigint
-#  user_id         :bigint           not null
+#  id                       :bigint           not null, primary key
+#  billable_kind            :string           default("individual")
+#  billable_type            :string
+#  data                     :jsonb            not null
+#  status                   :string           default("pending"), not null
+#  stripe_payment_link_data :jsonb
+#  created_at               :datetime         not null
+#  updated_at               :datetime         not null
+#  account_id               :bigint           not null
+#  billable_id              :integer
+#  organization_id          :bigint
+#  user_id                  :bigint           not null
 #
 # Indexes
 #

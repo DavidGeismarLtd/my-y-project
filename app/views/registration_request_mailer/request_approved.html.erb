@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= t('mailers.registration_request_mailer.request_approved_subject_to_payment.title') %></title>
+</head>
+<body>
+  <p><%= t('mailers.registration_request_mailer.request_approved_subject_to_payment.greeting', customer_name: @registration_request.to_deliverable_full_name) %></p>
+  <p><%= t('mailers.registration_request_mailer.request_approved_subject_to_payment.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
+  <%= render 'shared/mailers/account_signature', account: @account %>
+
+</body>
+</html>

@@ -33,6 +33,14 @@ class StaticPagesController < ApplicationController
       @accessible_learning_item = @registration&.learning_item if @payment_transaction
     end
 
+    if params[:registration_request_id]
+      @registration_request = RegistrationRequest.find(params[:registration_request_id])
+      if @registration_request&.status_accesses_unlocked?
+        @registration = @registration_request.registrations.last
+        @accessible_learning_item = @registration.learning_item
+      end
+    end
+
     if (params[:trxref] || params[:reference]) && current_tenant.payment_processor_paystack?
       @payment_transaction = PaymentTransaction.where("paystack_data ->> 'reference' = '#{params[:reference]}'")&.first
       @registration = @payment_transaction&.registrations&.last

@@ -10,4 +10,16 @@ class RegistrationRequestPolicy < AdministrationPolicy
 
     true
   end
+
+  def reject?
+    user&.admin?
+  end
+
+  def approve_subject_to_payment?
+    user&.admin?
+  end
+
+  def approve?
+    user&.admin?
+  end
 end

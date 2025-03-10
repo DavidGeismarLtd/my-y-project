@@ -105,6 +105,7 @@ Rails.application.configure do
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+  config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "akakekaekeakaekee.lvh.me"
   config.hosts << "akakekaekeakaek.lvh.me"
   config.hosts << "patrickveri.lvh.me"
@@ -229,6 +230,7 @@ Rails.application.configure do
   config.hosts << "test_subdomain.lvh.me"
   config.hosts << "test_subdomain.lvh.me"
   config.hosts << "laforet.lvh.me:3000"
+  config.hosts << "institut-endobiogenie.lvh.me:3000"
 
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-eur-nomaglev-with-stripe-no-enterprise.lvh.me"

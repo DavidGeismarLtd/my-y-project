@@ -8,7 +8,7 @@ fr:
             tag_background_color: "Couleur de fond des étiquettes (à venir)"
             tag_text_color: "Couleur du texte des étiquettes (à venir)"
             callback_modal_divider: "Modale"
-            base_text_color: "Couleur de base texte"
+            base_text_color: "Couleur de base du texte"
             btn_primary_divider: "Bouton principal"
             btn_primary_hint: "Exemples de boutons principaux : Découvrir, Acheter maintenant"
             btn_primary_background_color: "Couleur d’arrière-plan"
@@ -37,8 +37,8 @@ fr:
             name: "Tous les produits"
             settings:
               title: "Titre"
-              subtitle: "Sous titre"
-              display_filters: "Afficher le filtre?"
+              subtitle: "Sous-titre"
+              display_filters: "Afficher le filtre ?"
               gradient_start: "Couleur de départ"
               gradient_end: "Couleur de fin"
             blocks:
@@ -66,7 +66,7 @@ fr:
               gradient_start:
               gradient_end: "Couleur de fin"
           contact_simple:
-            name: "Contactez-nous"
+            name: "Nous contacter"
             settings:
               title: "Titre de gauche"
               body: "Texte de gauche"

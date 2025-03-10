@@ -513,10 +513,14 @@ bg:
       status: Състояние
       data: Данни
       organization: Организация
+      registrations: Записвания
       statuses:
+        approved: Одобрен
+        approved_subject_to_payment: Одобрен при условие за плащане
         pending: Чкалаща
         accepted: Прието
         rejected: Отказано
+        payment_completed: Плащането е завършено
     organization_form:
       password: Парола
       name: Име на организацията
@@ -1256,10 +1260,14 @@ bg:
         status: Състояние
         data: Данни
         organization: Организация
+        registrations: Регистрации
         statuses:
+          approved: Одобрен
+          approved_subject_to_payment: Одобрен при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
+          payment_completed: Плащането е завършено
       organization_form:
         password: Парола
         name: Име на организацията
@@ -2005,10 +2013,14 @@ bg:
         status: Състояние
         data: Данни
         organization: Организация
+        registrations: Регистрации
         statuses:
+          approved: Одобрен
+          approved_subject_to_payment: Одобрен при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
+          payment_completed: Плащането е завършено
       organization_form:
         password: Парола
         name: Име на организацията
@@ -2964,10 +2976,14 @@ bg:
         status: Състояние
         data: Данни
         organization: Организация
+        registrations: Регистрации
         statuses:
+          approved: Одобрен
+          approved_subject_to_payment: Одобрен при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
+          payment_completed: Плащането е завършено
       organization_form:
         password: Парола
         name: Име на организацията
@@ -3559,6 +3575,7 @@ bg:
       remove_tier: Премахване на ниво
       add_tier: Добавяне на ниво
   menu:
+    syncs: Synchronizations
     authors: Нашите фасилитатори
     categories: Категории
     admin:
@@ -3610,6 +3627,35 @@ bg:
   path:
     programs: обучения
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Вашето искане за обучение беше успешно изпратено до нашия екип"
+        title: "Вашето искане за training беше изпратено успешно до нашия екип"
+        greeting: "Здравейте, %{customer_full_name},"
+        message: "Вашето искане за обучението %{learning_items_titles} е създадено. Ще бъдете уведомени за неговото одобрение или отхвърляне"
+      request_created_notify_admin:
+        subject: "Създадено е ново искане за регистрация"
+        title: "Създадено е ново искане за регистрация"
+        greeting: "Здравейте, %{admin_email},"
+        message: "Създадено е ново искане за регистрация за обучението %{learning_items_titles}. Можете да го прегледате, като кликнете върху бутона по-долу"
+        button_text: "Преглед на искането за регистрация"
+      request_approved_subject_to_payment:
+        subject: "Вашето искане беше одобрено при условие за плащане"
+        title: "Вашето искане беше одобрено при условие за плащане"
+        greeting: "Здравейте, %{customer_name},"
+        message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече можете да продължите към плащане, за да получите достъп до Вашето обучение"
+        button_text: "Платете сега"
+      request_approved:
+        title: "Вашето искане беше одобрено"
+        greeting: "Здравейте, %{customer_name},"
+        message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече имате достъп до обучението си"
+        button_text: "Достъп до обучение"
+      request_rejected:
+        subject: "Вашата заявка е отказана"
+        title: "Вашата заявка е отказана"
+        greeting: "Здравейте, %{customer_name},"
+        message: "Вашето искане за обучение %{learning_items_titles} беше отлято. Ако имате въпроси, моля свържете се с нас"
+        button_text: "Свържете се с нас"
     account_notifications_mailer:
       new_customer: "Нова регистрация за клиент :"
       new_organization: "Нова регистрация за организация :"
@@ -4199,7 +4245,12 @@ bg:
       about_enterprise_training: Сега трябва да отидете в бизнес пространството си, за да добавите вашите служители към различните обучения, които сте закупили.
       title: Благодарим ви
       subtitle: Плащането ви беше успешно и скоро ще можете да започнете обучението си!
-      subtitle_registration_request: Вашето искане за регистрация е взето под внимание. Ще се свържем с вас скоро.
+      subtitle_registration_request:
+        pending: Вашето искане за регистрация е изпратено. Ще бъдете уведомени по имейл, когато статусът му се промени
+        approved: Вашето искане за регистрация е одобрено. Ще бъдете уведомени по имейл, когато обучението Ви е достъпно
+        rejected: Вашето искане за регистрация е отхвърлено. Ще бъдете уведомени по имейл
+        approved_subject_to_payment: Вашето искане за регистрация е одобрено при условие за плащане. Ще получите линк за плащане по имейл, за да финализирате регистрацията си
+        payment_completed: Вашето плащане е получено. Ще получите имейл с достъп до Вашите обучения
       cta: Достъп до обучение
       important_informations: Важно
       enterprise_space: Достъп до таблото
@@ -4527,6 +4578,16 @@ bg:
       next: Следващо
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Please fill the Stripe price id
+      approve_modal:
+        title: Одобряване на искането за регистрация
+        description: Моля, изберете как искате да продължите с това искане за регистрация. Можете да го одобрите веднага, да го одобрите при условие за плащане или да го отхвърлите, ако е необходимо.
+        send_payment_link:
+          label: Изпращане на линк за плащане
+        reject: Отхвърляне
+        approve: Одобряване
+        approve_subject_to_payment: Одобряване при условие за плащане
     organizations:
       buttons:
         add_organization_owner: Добавяне на собственик на организация

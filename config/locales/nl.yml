@@ -513,10 +513,14 @@ nl:
       status: Status
       data: Gegevens
       organization: Organisatie
+      registrations: Registraties
       statuses:
+        approved: Goedgekeurd
+        approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
         pending: In behandeling
         accepted: Geaccepteerd
         rejected: Geweigerd
+        payment_completed: Betaling voltooid
     organization_form:
       password: Wachtwoord
       name: Naam van de organisatie
@@ -1256,10 +1260,14 @@ nl:
         status: Status
         data: Data
         organization: Organisatie
+        registrations: Registraties
         statuses:
+          approved: Goedgekeurd
+          approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
           pending: In behandeling
           accepted: Geaccepteerd
           rejected: Geweigerd
+          payment_completed: Betaling voltooid
       organization_form:
         password: Wachtwoord
         name: Naam van de organisatie
@@ -2005,10 +2013,14 @@ nl:
         status: Status
         data: Data
         organization: Organisatie
+        registrations: Registraties
         statuses:
+          approved: Goedgekeurd
+          approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
           pending: In behandeling
           accepted: Geaccepteerd
           rejected: Geweigerd
+          payment_completed: Betaling voltooid
       organization_form:
         password: Wachtwoord
         name: Naam van de organisatie
@@ -2964,10 +2976,14 @@ nl:
         status: Status
         data: Data
         organization: Organisatie
+        registrations: Registraties
         statuses:
+          approved: Goedgekeurd
+          approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
           pending: In behandeling
           accepted: Geaccepteerd
           rejected: Geweigerd
+          payment_completed: Betaling voltooid
       organization_form:
         password: Wachtwoord
         name: Naam van de organisatie
@@ -3559,6 +3575,7 @@ nl:
       remove_tier: Verwijder niveau
       add_tier: Een niveau toevoegen
   menu:
+    syncs: Synchronisaties
     authors: Onze begeleiders
     categories: Categorieën
     admin:
@@ -3610,6 +3627,35 @@ nl:
   path:
     programs: trainingen
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Uw trainingsverzoek is succesvol naar ons team verzonden"
+        title: "Uw trainingsverzoek is succesvol naar ons team gestuurd"
+        greeting: "Hallo %{customer_full_name},"
+        message: "Uw verzoek voor de training %{learning_items_titles} is aangemaakt. U wordt op de hoogte gebracht van de goedkeuring of afwijzing"
+      request_created_notify_admin:
+        subject: "Er is een nieuw registratiesverzoek aangemaakt"
+        title: "Er is een nieuw registratiesverzoek aangemaakt"
+        greeting: "Hallo %{admin_email},"
+        message: "Er is een nieuw registratiesverzoek aangemaakt voor de training %{learning_items_titles}. U kunt deze herhalingsles uitvoeren door op de knop hieronder te klikken"
+        button_text: "Weergeven Registratieverzoek"
+      request_approved_subject_to_payment:
+        subject: "Uw verzoek is goedgekeurd onder voorbehoud van betaling"
+        title: "Uw verzoek is goedgekeurd onder voorbehoud van betaling"
+        greeting: "Hallo %{customer_name},"
+        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu overgaan tot betaling om toegang tot uw training te krijgen"
+        button_text: "Betaal nu"
+      request_approved:
+        title: "Uw verzoek is goedgekeurd"
+        greeting: "Hallo %{customer_name},"
+        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu toegang krijgen tot uw training"
+        button_text: "Toegang tot training"
+      request_rejected:
+        subject: "Uw verzoek is afgewezen"
+        title: "Uw verzoek is afgewezen"
+        greeting: "Hallo %{customer_name},"
+        message: "Uw verzoek voor de training %{learning_items_titles} is afgewezen. Als u vragen heeft, neem dan contact met ons op"
+        button_text: "Neem contact met ons op"
     account_notifications_mailer:
       new_customer: "Nieuwe klantregistratie :"
       new_organization: "Nieuwe organisatieaanmelding :"
@@ -4199,7 +4245,12 @@ nl:
       about_enterprise_training: U moet nu naar uw bedrijfsruimte gaan om uw medewerkers toe te wijzen aan de verschillende trainingen die u hebt gekocht.
       title: Dank u
       subtitle: Uw betaling was succesvol en u kunt binnenkort met uw cursus beginnen!
-      subtitle_registration_request: Uw inschrijvingsaanvraag is goed ontvangen, wij nemen spoedig contact met u op.
+      subtitle_registration_request:
+        pending: Uw registratiesverzoek is verzonden. U ontvangt een e-mailadres wanneer de status verandert
+        approved: Uw registratiesverzoek is goedgekeurd. U ontvangt een e-mailadres wanneer uw training beschikbaar is
+        rejected: Uw registratiesverzoek is afgewezen. U wordt per e-mailadres geïnformeerd
+        approved_subject_to_payment: Uw registratiesverzoek is goedgekeurd onder voorbehoud van betaling. U ontvangt een betalingslink per e-mailadres om uw registratie te voltooien
+        payment_completed: Uw betaling is ontvangen. U ontvangt een e-mailadres met uw toegang tot uw trainingen
       cta: Toegang tot training
       important_informations: Belangrijk
       enterprise_space: Toegang Dashboard
@@ -4527,6 +4578,16 @@ nl:
       next: Volgende
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Vul de Stripe prijs-id in
+      approve_modal:
+        title: Registratieverzoek goedkeuren
+        description: Kies hoe u wilt doorgaan met dit registratiesverzoek. U kunt het direct goedkeuren, goedkeuren onder voorbehoud van betaling, of indien nodig afwijzen.
+        send_payment_link:
+          label: Stuur betalingslink
+        reject: Afwijzen
+        approve: Goedkeuren
+        approve_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
     organizations:
       buttons:
         add_organization_owner: Organisatie-eigenaar toevoegen

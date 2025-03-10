@@ -110,7 +110,6 @@ class Product < ApplicationRecord
   monetize :default_price_without_tax_cents, allow_nil: true
   validates :price_recurring_interval, presence: true, if: :subscription_pricing?
   validate :at_least_one_tier, if: :tiered_pricing?
-  validate :not_allow_online_payment_and_allow_registration_request
   # stripe doesnt support invoice generation for subscription type prices
   validate :no_invoice_request_and_subscription_pricing
   validates :product_access_period_in_days,   numericality: {
@@ -531,12 +530,6 @@ class Product < ApplicationRecord
     return unless invoice_request && subscription_pricing?
 
     errors.add(:invoice_request, :conflict_with_subscription_pricing)
-  end
-
-  def not_allow_online_payment_and_allow_registration_request
-    return unless allow_online_payment && allow_registration_request
-
-    errors.add(:allow_online_payment, :conflict_with_registration_request)
   end
 
   def reset_cache

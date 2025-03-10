@@ -1,6 +1,15 @@
 # frozen_string_literal: true
 
 class RegistrationPolicy < AdministrationOnlyUpdatablePolicy
+
+  def edit?
+    false
+  end
+
+  def update?
+    false
+  end
+  
   def statistics?
     return true if current_account_owner?
 

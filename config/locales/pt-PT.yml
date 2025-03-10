@@ -513,10 +513,14 @@ pt:
       status: Estado
       data: Dados
       organization: Organização
+      registrations: Inscriptions
       statuses:
+        approved: Approved
+        approved_subject_to_payment: Approved subject to payment
         pending: Pendente
         accepted: Aceite
         rejected: Recusado
+        payment_completed: Payment completed
     organization_form:
       password: Palavra-passe
       name: Nome da organização
@@ -1256,10 +1260,14 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
+        registrations: Inscriptions
         statuses:
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: Pendente
           accepted: Aceite
           rejected: Recusado
+          payment_completed: Payment completed
       organization_form:
         password: Palavra-passe
         name: Nome da Organização
@@ -2005,10 +2013,14 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
+        registrations: Inscriptions
         statuses:
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: Pendente
           accepted: Aceite
           rejected: Recusado
+          payment_completed: Payment completed
       organization_form:
         password: Palavra-passe
         name: Nome da organização
@@ -2964,10 +2976,14 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
+        registrations: Inscriptions
         statuses:
+          approved: Approved
+          approved_subject_to_payment: Approved subject to payment
           pending: Pendente
           accepted: Aceite
           rejected: Recusado
+          payment_completed: Payment completed
       organization_form:
         password: Palavra-passe
         name: Nome da organização
@@ -3559,6 +3575,7 @@ pt:
       remove_tier: Remover nível
       add_tier: Adicionar um nível
   menu:
+    syncs: Synchronizations
     authors: Os nossos formadores
     categories: Categorias
     admin:
@@ -3610,6 +3627,35 @@ pt:
   path:
     programs: formações
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Your training request has been sucessfully sent to our team"
+        title: "Your training request has been sucessfully sent to our team"
+        greeting: "Olá, %{customer_full_name},"
+        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+      request_created_notify_admin:
+        subject: "A new registration request has been created"
+        title: "A new registration request has been created"
+        greeting: "Olá, %{admin_email},"
+        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
+        button_text: "View Registration Request"
+      request_approved_subject_to_payment:
+        subject: "Your request was approved subject to payment"
+        title: "Your request was approved subject to payment"
+        greeting: "Olá, %{customer_name},"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
+        button_text: "Pay now"
+      request_approved:
+        title: "Your request was approved"
+        greeting: "Olá, %{customer_name},"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        button_text: "Aceder à formação"
+      request_rejected:
+        subject: "Your request was rejected"
+        title: "Your request was rejected"
+        greeting: "Olá, %{customer_name},"
+        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        button_text: "Contacte-nos"
     account_notifications_mailer:
       new_customer: "Nova inscrição na formação :"
       new_organization: "Nova inscrição de organização:"
@@ -4199,7 +4245,12 @@ pt:
       about_enterprise_training: Deve agora ir ao seu espaço empresarial para atribuir os seus colaboradores às diferentes formações que adquiriu.
       title: Obrigado
       subtitle: O seu pagamento foi efetuado com sucesso e poderá iniciar a sua formação em breve!
-      subtitle_registration_request: O seu pedido de inscrição foi bem-sucedido, entraremos em contacto consigo brevemente
+      subtitle_registration_request:
+        pending: Your registration request has been sent. You will be notified by email when its status changes
+        approved: Your registration request has been approved. You will be notified by email when your training is available
+        rejected: Your registration request has been rejected. You will be notified by email
+        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
+        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
       cta: Aceder à formação
       important_informations: Importante
       enterprise_space: Aceder ao Painel
@@ -4527,6 +4578,16 @@ pt:
       next: Seguinte
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Please fill the Stripe price id
+      approve_modal:
+        title: Approve registration request
+        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        send_payment_link:
+          label: Send payment link
+        reject: Reject
+        approve: Aprovar
+        approve_subject_to_payment: Approve subject to payment
     organizations:
       buttons:
         add_organization_owner: Adicionar responsável da organização

@@ -1,5 +1,6 @@
 module Admin
   class RegistrationRequestsController < Admin::ApplicationController
+    include StripeSupport
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
     #
@@ -16,31 +17,36 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
-    # The result of this lookup will be available as `requested_resource`
+    def approve
+      # 1 create payment link for the line_items of the registration_request
+      # 2 send email to the user with the payment link
+      # 3 update the registration_request status to waiting_for_payment
+      # 4 redirect to the registration_request index
+      requested_resource.update(status: 'approved')
+      requested_resource.create_registrations_and_unlock_access
 
-    # Override this if you have certain roles that require a subset
-    # this will be used to set the records shown on the `index` action.
-    #
-    # def scoped_resource
-    #   if current_user.super_admin?
-    #     resource_class
-    #   else
-    #     resource_class.with_less_stuff
-    #   end
-    # end
+      RegistrationRequestMailer.with(registration_request: requested_resource).request_approved.deliver_later
+      flash[:notice] = I18n.t('admin.registration_requests.registration_request_approved')
+      redirect_to admin_registration_requests_path(requested_resource)
+    end
 
-    # Override `resource_params` if you want to transform the submitted
-    # data before it's persisted. For example, the following would turn all
-    # empty values into nil values. It uses other APIs such as `resource_class`
-    # and `dashboard`:
-    #
-    # def resource_params
-    #   params.require(resource_class.model_name.param_key).
-    #     permit(dashboard.permitted_attributes).
-    #     transform_values { |value| value == "" ? nil : value }
-    # end
+    def approve_subject_to_payment
+      begin
+        ::RegistrationRequests::ApproveSubjectToPaymentService.call(requested_resource)
+        RegistrationRequestMailer.with(registration_request: requested_resource).request_approved_subject_to_payment.deliver_later
+        flash[:notice] = I18n.t('admin.registration_requests.payment_link_sent')
+      rescue MissingStripePriceId => e
+        flash[:error] = I18n.t('admin.registration_requests.missing_stripe_price_id')
+      ensure
+        redirect_to admin_registration_requests_path(requested_resource)
+      end
+    end
 
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
+    def reject
+      RegistrationRequestMailer.with(registration_request: requested_resource).request_rejected.deliver_later
+      requested_resource.update!(status: 'rejected')
+      flash[:notice] = I18n.t('admin.registration_requests.registration_request_rejected')
+      redirect_to admin_registration_requests_path
+    end
   end
 end

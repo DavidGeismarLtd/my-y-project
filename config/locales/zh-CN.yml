@@ -513,10 +513,14 @@ zh-CN:
       status: 状态
       data: 数据
       organization: 组织
+      registrations: 注册
       statuses:
+        approved: 批准
+        approved_subject_to_payment: 付款批准
         pending: 待定
         accepted: 已接受
         rejected: 已拒绝
+        payment_completed: 付款完成
     organization_form:
       password: 密码
       name: 组织名称
@@ -1256,10 +1260,14 @@ zh-CN:
         status: 状态
         data: 数据
         organization: 组织
+        registrations: 个注册
         statuses:
+          approved: 批准
+          approved_subject_to_payment: 付款批准
           pending: 待定
           accepted: 已接受
           rejected: 已拒绝
+          payment_completed: 付款完成
       organization_form:
         password: 密码
         name: 组织名称
@@ -2005,10 +2013,14 @@ zh-CN:
         status: 状态
         data: 数据
         organization: 组织
+        registrations: 个注册
         statuses:
+          approved: 批准
+          approved_subject_to_payment: 付款批准
           pending: 待定
           accepted: 已接受
           rejected: 已拒绝
+          payment_completed: 付款完成
       organization_form:
         password: 密码
         name: 组织名称
@@ -2908,10 +2920,14 @@ zh-CN:
         status: 状态
         data: 数据
         organization: 组织
+        registrations: 个注册
         statuses:
+          approved: 批准
+          approved_subject_to_payment: 经批准付款
           pending: 待定
           accepted: 已接受
           rejected: 已拒绝
+          payment_completed: 付款完成
       organization_form:
         password: 密码
         name: 组织名称
@@ -3503,6 +3519,7 @@ zh-CN:
       remove_tier: 移除层级
       add_tier: 添加层级
   menu:
+    syncs: 同步
     authors: 我们的协调人
     categories: 类别
     admin:
@@ -3554,6 +3571,35 @@ zh-CN:
   path:
     programs: 课程
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "您的培训请求已成功发送给我们团队"
+        title: "您的 training 请求已成功发送至我们的团队"
+        greeting: "您好 %{customer_full_name},"
+        message: "您申请的%{learning_items_titles}培训请求已创建。您将收到其批准或拒绝的通知"
+      request_created_notify_admin:
+        subject: "已创建新注册请求"
+        title: "已创建新注册请求"
+        greeting: "您好 %{admin_email},"
+        message: "已为%{learning_items_titles}培训创建了一个新注册请求。您可以点击下方按钮评价"
+        button_text: "查看注册请求"
+      request_approved_subject_to_payment:
+        subject: "您的请求已被批准，需付款"
+        title: "您的请求已被批准，需付款"
+        greeting: "您好 %{customer_name},"
+        message: "您申请的%{learning_items_titles}培训请求已批准。您可以继续付款以获取该培训的访问权限"
+        button_text: "立即支付"
+      request_approved:
+        title: "您的请求已被批准"
+        greeting: "您好 %{customer_name},"
+        message: "您申请的%{learning_items_titles}培训请求已批准。您现在可以访问您的培训"
+        button_text: "访问培训"
+      request_rejected:
+        subject: "您的请求已被拒绝"
+        title: "您的请求已被拒绝"
+        greeting: "您好 %{customer_name},"
+        message: "您对 %{learning_items_titles} training 的请求已被拒绝。如果您有任何问题，请联系我们"
+        button_text: "联系我们"
     account_notifications_mailer:
       new_customer: "新客户注册："
       new_organization: "新组织注册："
@@ -4138,7 +4184,12 @@ zh-CN:
       about_enterprise_training: 现在，您必须进入您的商业空间，将员工分配到您购买的不同培训课程中。
       title: 谢谢！
       subtitle: 您的付款成功了，您将很快就可以开始您的课程！
-      subtitle_registration_request: 您的注册请求已被妥善考虑，我们将很快与您联系
+      subtitle_registration_request:
+        pending: 您的个注册请求已发送。当状态发生更改时，您将通过电子邮件地址收到通知
+        approved: 您的个注册请求已获批准。当您的training可用时，您将通过电子邮件地址收到通知
+        rejected: 您的个注册请求已被拒绝。您将通过电子邮件地址收到通知
+        approved_subject_to_payment: 您的个注册请求已获批准，需付款。您将通过电子邮件地址收到付款链接以完成注册
+        payment_completed: 您的付款已收到。您将收到电子邮件地址，其中包含您对training的访问权限
       cta: 访问课程
       important_informations: 重要说明
       enterprise_space: 访问用户信息中心
@@ -4465,6 +4516,16 @@ zh-CN:
       next: 下一步
       truncate: '……'
   admin:
+    registration_requests:
+      missing_stripe_price_id: 请填写Stripe价格ID
+      approve_modal:
+        title: 批准注册请求
+        description: 请选择您希望如何处理此个注册请求。您可以立即批准它，或在付款后批准，或必要时拒绝它。
+        send_payment_link:
+          label: 发送付款链接
+        reject: 拒绝
+        approve: 批准
+        approve_subject_to_payment: 付款批准
     organizations:
       buttons:
         add_organization_owner: 添加组织所有者

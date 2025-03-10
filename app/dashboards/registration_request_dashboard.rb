@@ -23,7 +23,14 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     user: Field::BelongsTo,
     created_at: Field::DateTime.with_options(
       format: '%Y-%m-%d %H:%M'
-    )
+    ),
+    stripe_payment_link_id: Field::String.with_options(
+      display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
+    ),
+    stripe_payment_link_url: Field::String.with_options(
+      display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
+    ),
+    registrations: Field::HasMany,
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -32,6 +39,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    created_at
     status
     billable
     billable_kind
@@ -46,14 +54,16 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     user
     data
     line_items
+    stripe_payment_link_id
+    stripe_payment_link_url
     created_at
+    registrations
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    billable
     status
     user
   ].freeze

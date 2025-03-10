@@ -5,8 +5,8 @@ es:
         style:
           settings:
             primary_font: "Fuente principal"
-            tag_background_color: "Color de fondo de la etiqueta (próximamente)"
-            tag_text_color: "Color del texto de la etiqueta (próximamente)"
+            tag_background_color: "Color de fondo de las etiquetas (próximamente)"
+            tag_text_color: "Color del texto de las etiquetas (próximamente)"
             callback_modal_divider: "Modal"
             base_text_color: "Color de texto base"
             btn_primary_divider: "Botón principal"
@@ -23,15 +23,15 @@ es:
             btn_tertiary_text_color: "Color de la fuente"
             background_gradient_divider: "Degradado"
             background_gradient_hint: "Páginas de ejemplo: página de inicio, tarjeta de objetivos de formación"
-            background_gradient_start: "Color de inicio"
+            background_gradient_start: "Color inicial"
             background_gradient_end: "Color final"
             text_color_on_gradient: "Color del texto en degradado"
         sections:
           navbar_simple:
             name: "Encabezado"
             settings:
-              mobile_logo: "Logotipo móvil"
-              gradient_start: "Color de inicio"
+              mobile_logo: "Logotipo para móvil"
+              gradient_start: "Color inicial"
               gradient_end: "Color final"
           shop_all_products:
             name: "Todos los productos"
@@ -39,7 +39,7 @@ es:
               title: "Título"
               subtitle: "Subtítulo"
               display_filters: "¿Mostrar filtro?"
-              gradient_start: "Color de inicio"
+              gradient_start: "Color inicial"
               gradient_end: "Color final"
             blocks:
               label: "Productos"
@@ -68,15 +68,15 @@ es:
           contact_simple:
             name: "Contacte con nosotros"
             settings:
-              title: "Título de la izquierda"
-              body: "Texto de la izquierda"
+              title: "Título izquierdo"
+              body: "Texto izquierdo"
               form_title: "Título del formulario"
-              gradient_start: "Color de inicio"
+              gradient_start: "Color inicial"
               gradient_end: "Color final"
           footer_01:
             name: "Pie de página"
             settings:
               catch_phrase: "Eslogan"
-              logo: "Logo"
-              gradient_start: "Color de inicio"
+              logo: "Logotipo"
+              gradient_start: "Color inicial"
               gradient_end: "Color final"

@@ -81,7 +81,7 @@ class Account < ApplicationRecord
     single: 'single',
     multi: 'multi'
   }, _prefix: :catalog_mode
-
+  
   enum yunoo_subscription_model: {
     tokens: 'tokens',
     subscription: 'subscription'

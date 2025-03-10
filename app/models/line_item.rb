@@ -32,6 +32,10 @@ class LineItem < ApplicationRecord
 
   monetize :total_without_tax_cents, allow_nil: true
 
+  def purchasable?
+    product.purchasable?
+  end
+  
   def compute_total!
     self.total_without_tax_cents = product.default_price_without_tax_cents * quantity
   end

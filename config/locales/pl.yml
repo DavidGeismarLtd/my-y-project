@@ -513,10 +513,14 @@ pl:
       status: Stan
       data: Dane
       organization: Organizacja
+      registrations: Rejestracje
       statuses:
+        approved: Zatwierdzony
+        approved_subject_to_payment: Zatwierdzone z zastrzeżeniem płatności
         pending: Oczekiwanie
         accepted: Zaakceptowano
         rejected: Odrzucono
+        payment_completed: Płatność zakończona
     organization_form:
       password: Hasło
       name: Nazwa organizacji
@@ -1256,10 +1260,14 @@ pl:
         status: Stan
         data: Dane
         organization: Organizacja
+        registrations: Rejestracje
         statuses:
+          approved: Zatwierdzone
+          approved_subject_to_payment: Zatwierdzone z zastrzeżeniem płatności
           pending: Oczekiwanie
           accepted: Zaakceptowano
           rejected: Odrzucono
+          payment_completed: Płatność zakończona
       organization_form:
         password: Hasło
         name: Nazwa Organizacji
@@ -2005,10 +2013,14 @@ pl:
         status: Stan
         data: Dane
         organization: Organizacja
+        registrations: Rejestracje
         statuses:
+          approved: Zatwierdzone
+          approved_subject_to_payment: Zatwierdzone z zastrzeżeniem płatności
           pending: Oczekiwanie
           accepted: Zaakceptowano
           rejected: Odrzucono
+          payment_completed: Płatność zakończona
       organization_form:
         password: Hasło
         name: Nazwa organizacji
@@ -3076,10 +3088,14 @@ pl:
         status: Stan
         data: Dane
         organization: Organizacja
+        registrations: Rejestracje
         statuses:
+          approved: Zatwierdzone
+          approved_subject_to_payment: Zatwierdzony z zastrzeżeniem płatności
           pending: Oczekiwanie
           accepted: Zaakceptowano
           rejected: Odrzucono
+          payment_completed: Płatność zakończona
       organization_form:
         password: Hasło
         name: Nazwa Organizacji
@@ -3671,6 +3687,7 @@ pl:
       remove_tier: Usuń poziom
       add_tier: Dodaj poziom
   menu:
+    syncs: Synchronizacje
     authors: Nasi facylitatorzy
     categories: Kategorie
     admin:
@@ -3722,6 +3739,35 @@ pl:
   path:
     programs: szkolenia
   mailers:
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "Twoje Żądanie klasy zostało pomyślnie wysłane do naszego zespołu"
+        title: "Twoje Żądanie klasy zostało pomyślnie wysłane do naszego zespołu"
+        greeting: "Witaj %{customer_full_name},"
+        message: "Twoje Żądanie klasy %{learning_items_titles} zostało utworzone. Zostaniesz powiadomiony o jego zatwierdzeniu lub odrzuceniu"
+      request_created_notify_admin:
+        subject: "Utworzono nowe Żądanie rejestracji"
+        title: "Utworzono nowe Żądanie rejestracji"
+        greeting: "Witaj %{admin_email},"
+        message: "Utworzono nowe Żądanie rejestracji dla klasy %{learning_items_titles}. Możesz wyświetlić je, klikając przycisk poniżej"
+        button_text: "Wyświetl Żądanie rejestracji"
+      request_approved_subject_to_payment:
+        subject: "Twoje Żądanie zostało zatwierdzone z zastrzeżeniem płatności"
+        title: "Twoje Żądanie zostało zatwierdzone z zastrzeżeniem płatności"
+        greeting: "Witaj %{customer_name},"
+        message: "Twoje Żądanie klasy %{learning_items_titles} zostało zatwierdzone. Możesz teraz przejść do płatności, aby uzyskać dostęp do swojej klasy"
+        button_text: "Zapłać teraz"
+      request_approved:
+        title: "Twoje Żądanie zostało zatwierdzone"
+        greeting: "Witaj %{customer_name},"
+        message: "Twoje Żądanie klasy %{learning_items_titles} zostało zatwierdzone. Możesz teraz uzyskać dostęp do swojej klasy"
+        button_text: "Uzyskaj dostęp do szkolenia"
+      request_rejected:
+        subject: "Twoje Żądanie zostało odrzucone"
+        title: "Twoje Żądanie zostało odrzucone"
+        greeting: "Witaj %{customer_name},"
+        message: "Twoje Żądanie klasy %{learning_items_titles} zostało odrzucone. Jeśli masz jakiekolwiek pytania, skontaktuj się z nami"
+        button_text: "Skontaktuj się z nami"
     account_notifications_mailer:
       new_customer: "Nowy klient :"
       new_organization: "Nowa organizacja :"
@@ -4317,7 +4363,12 @@ pl:
       about_enterprise_training: Musisz teraz przejść do swojej przestrzeni biznesowej, aby przypisać swoich pracowników do różnych zakupionych kursów szkoleniowych.
       title: Dziękujemy
       subtitle: Twoja płatność się powiodła i wkrótce będziesz mógł rozpocząć kurs!
-      subtitle_registration_request: Votre demande d'inscription a bien été prise en compte, nous vous recontactons rapidement
+      subtitle_registration_request:
+        pending: Twoje Żądanie rejestracji zostało wysłane. Zostaniesz powiadomiony adresem e-mail, gdy jego status się zmieni
+        approved: Twoje Żądanie rejestracji zostało zatwierdzone. Zostaniesz powiadomiony adresem e-mail, gdy twoja klasa będzie dostępna
+        rejected: Twoje Żądanie rejestracji zostało odrzucone. Zostaniesz powiadomiony adresem e-mail
+        approved_subject_to_payment: Twoje Żądanie rejestracji zostało zatwierdzone z zastrzeżeniem płatności. Otrzymasz link do płatności adresem e-mail, aby sfinalizować swoją rejestrację
+        payment_completed: Twoja płatność została otrzymana. Otrzymasz adres e-mail z dostępem do swoich klas
       cta: Uzyskaj dostęp do szkolenia
       important_informations: Ważne
       enterprise_space: Tablica rozdzielcza zespołu
@@ -4647,6 +4698,16 @@ pl:
       next: Następny
       truncate: ...
   admin:
+    registration_requests:
+      missing_stripe_price_id: Wypełnij identyfikator ceny Stripe
+      approve_modal:
+        title: Zatwierdź Żądanie rejestracji
+        description: Proszę wybrać, jak chcesz postąpić z tym Żądaniem rejestracji. Możesz je zatwierdzić natychmiast, zatwierdzić z zastrzeżeniem płatności lub odrzucić, jeśli to konieczne.
+        send_payment_link:
+          label: Wyślij linka do płatności
+        reject: Odrzuć
+        approve: Zatwierdź
+        approve_subject_to_payment: Zatwierdź z zastrzeżeniem płatności
     organizations:
       buttons:
         add_organization_owner: Dodaj właściciela organizacji
