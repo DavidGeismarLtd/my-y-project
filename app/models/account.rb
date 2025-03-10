@@ -87,16 +87,6 @@ class Account < ApplicationRecord
     subscription: 'subscription'
   }, _prefix: :yunoo_subscription_model
 
-  enum stripe_account_kind: {
-    connected: 'connected',
-    standalone: 'standalone'
-  }, _prefix: :stripe_account_kind
-
-  enum stripe_account_mode: {
-    live: 'live',
-    test: 'test'
-  }, _prefix: :stripe_account_mode
-
   enum riseup_mode: {
     production: 'production',
     preprod: 'preprod'
