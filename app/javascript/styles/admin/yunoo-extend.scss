@@ -38,6 +38,10 @@
     --warning-bg-color: #fffdf7;
     --warning-text-color: #926f00;
     --warning-icon-color: #f4b900;
+    --btn-danger-background-color: #DC3545;
+    --btn-danger-background-color-darken: color-mix(in srgb, var(--btn-danger-background-color), black 20%);
+    --btn-validate-background-color: #007831;
+    --btn-validate-background-color-darken: color-mix(in srgb, var(--btn-validate-background-color), black 20%);
 }
 
 .flash {
@@ -275,7 +279,7 @@ body,
     }
 
     .button,
-    button:not(.link):not(.trix-button):not(:is([class*="jsoneditor"])),
+    button:not(.link):not(.trix-button):not(:is([class*="jsoneditor"])):not(.navigation__link),
     input[type="submit"] {
         font-family: Open Sans, sans-serif;
         border-radius: 50px;
@@ -295,6 +299,19 @@ body,
         &:hover,
         &:active {
             background-color: var(--primary-active-color);
+        }
+
+        &.danger {
+            background: var(--btn-danger-background-color)!important;
+            &:hover {
+                background: var(--btn-danger-background-color-darken)!important;
+            }
+        }
+        &.validate {
+            background: var(--btn-validate-background-color)!important;
+            &:hover {
+                background: var(--btn-validate-background-color-darken)!important;
+            }
         }
 
         &.ghost, &.secondary {
@@ -645,11 +662,19 @@ body,
                 i {
                     font-size: 14px;
                 }
-                a {
+                a, form, button {
+                    transition: 0.25s ease;
                     border-radius: var(--border-radius);
+                    width: 100%;
+                    span, span span {
+                        transition: 0.25s ease;
+                    }
                     &:hover {
                         border-radius: var(--border-radius);
-                        color: var(--text-default);
+                        color: white;
+                        span, span span {
+                            color: white;
+                        }
                     }
                 }
                 &.separator {

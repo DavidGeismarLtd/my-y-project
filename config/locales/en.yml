@@ -2376,6 +2376,9 @@ en:
         description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
         send_payment_link:
           label: Send payment link
+        reject: Reject
+        approve: Approve
+        approve_subject_to_payment: Approve subject to payment
     organizations:
       buttons:
         add_organization_owner: Add organization owner

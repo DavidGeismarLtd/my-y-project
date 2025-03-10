@@ -10,7 +10,7 @@
 #  btn_primary_text_color         :string           default("#FFFAFC")
 #  btn_secondary_background_color :string           default("#2E3463")
 #  btn_secondary_text_color       :string           default("#FFFAFC")
-#  btn_tertiary_background_color  :string           default("#FFFFFF")
+#  btn_tertiary_background_color  :string           default("#E4F3EF")
 #  btn_tertiary_text_color        :string           default("#2E3463")
 #  callback_modal_background      :string           default("#0575e6")
 #  font_css_rule                  :string           default("'Open Sans', sans-serif;")
