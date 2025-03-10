@@ -5,11 +5,13 @@
         <%= render 'learners/learner', learner: @user %>
     </div>
     <div class="flex items-center mb-2">
-      <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_learning_item.registrations') %></div>
-      <% if @registrations.present? %>
+      <% if @registrations.present? && @registrations.count > 0 %>
+        <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_user.registrations') %></div>
         <div class="ml-2 flex items-center border px-2 py-1 border-riseup-inputs-border-default text-sm font-normal rounded-md">
           <%= @registrations.count %>
         </div>
+      <% else %>
+        <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_user.no_registration') %></div>
       <% end %>
     </div>
     <div class="w-full">

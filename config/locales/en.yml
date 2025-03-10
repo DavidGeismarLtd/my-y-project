@@ -1810,9 +1810,11 @@ en:
         registrations_for_learning_item:
           title: Registrations for %{learning_item_title}
           collaborators: Registered collaborator(s)
+          no_collaborator: No collaborator registered
         registrations_for_user:
           title: Learner personal details
           registrations: Registration(s)
+          no_registration: No registration
       collaborators:
         action:
           update: Update
