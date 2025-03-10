@@ -240,8 +240,13 @@ module Stripe
     end
 
     def payment_params
+      payment_base_params = { submit_type: 'pay' }
+      payment_base_params.merge!(payment_intent_data) if account.stripe_account_kind_connected?
+      payment_base_params
+    end
+
+    def payment_intent_data
       {
-        submit_type: 'pay',
         payment_intent_data: {
           application_fee_amount:
         }
