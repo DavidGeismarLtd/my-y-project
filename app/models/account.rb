@@ -81,10 +81,21 @@ class Account < ApplicationRecord
     single: 'single',
     multi: 'multi'
   }, _prefix: :catalog_mode
+
   enum yunoo_subscription_model: {
     tokens: 'tokens',
     subscription: 'subscription'
-  }
+  }, _prefix: :yunoo_subscription_model
+
+  enum stripe_account_kind: {
+    connected: 'connected',
+    standalone: 'standalone'
+  }, _prefix: :stripe_account_kind
+
+  enum stripe_account_mode: {
+    live: 'live',
+    test: 'test'
+  }, _prefix: :stripe_account_mode
 
   enum riseup_mode: {
     production: 'production',
