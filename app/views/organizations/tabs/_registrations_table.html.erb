@@ -1,13 +1,13 @@
-<div class="min-w-0 mt-8">
-  <p class="text-sm mb-1"><%= I18n.t('views.collaborator_modal.registrations') %></p>
+<div class="min-w-0">
+  <p class="text-sm mb-1 hidden"><%= I18n.t('views.collaborator_modal.registrations') %></p>
   <div>
     <div class="inline-block min-w-full align-middle">
-      <div class="relative md:rounded-lg">
-        <table class="min-w-full divide-y divide-riseup-inputs-border-default border-t ">
-          <tbody class="divide-y divide-riseup-inputs-border-default bg-white">
+      <div class="relative md:rounded-lg divide-y divide-riseup-inputs-border-default">
+        <div class="min-w-full w-full max-h-[600px] overflow-x-scroll bg-white rounded-lg border border-riseup-inputs-border-default divide-y divide-riseup-inputs-border-default border-t ">
+          <div class="divide-y divide-riseup-inputs-border-default bg-white">
             <%= render partial: "registrations/registration", collection: registrations %>
-          </tbody>
-        </table>
+          </div>
+        </div>
       </div>
     </div>    
   </div>

@@ -1808,9 +1808,11 @@ en:
           cancel: Cancel
       registrations:
         registrations_for_learning_item:
-          title: Registrations for à %{learning_item_title}
+          title: Registrations for %{learning_item_title}
+          collaborators: Registered collaborator(s)
         registrations_for_user:
           title: Learner personal details
+          registrations: Registration(s)
       collaborators:
         action:
           update: Update
@@ -1940,6 +1942,7 @@ en:
     modal:
       cancel: Cancel
       submit: Submit
+      close: Close
       enroll_collaborators_wizard:
         title: Enroll a collaborator in courses
         subtitle: Please follow the different steps to send your invitations
