@@ -355,10 +355,14 @@ module StripeWebhooks
     end
 
     def current_event
+      account = Account.find_by(
+        domain: request.domain,
+        subdomain: request.subdomain
+      )
       # Ensures that this is the Stripe Webhook that emited this event
       @current_event = Stripe::ConstructEventService.call(
         request:,
-        account: current_tenant,
+        account:,
         stripe_account_mode: params[:stripe_account_mode] || 'live'
       )
     end
