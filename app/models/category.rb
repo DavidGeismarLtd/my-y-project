@@ -70,6 +70,15 @@ class Category < ApplicationRecord
 
   after_save :reset_cache
 
+
+  def self.maglev_fetch_categories(site:, keyword:, max_items:)
+    Mobility.with_locale(ActsAsTenant.current_tenant.default_language_code) do
+      ActsAsTenant.current_tenant.categories.i18n do
+        name.matches("%#{keyword}%")
+      end.limit(max_items)
+    end
+  end
+
   private
 
   def reset_cache

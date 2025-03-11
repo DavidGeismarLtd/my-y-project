@@ -74,6 +74,14 @@ Maglev.configure do |config|
         label: :maglev_label,
         image: :maglev_image
       }
+    },
+    categories: {
+      model: 'Category',
+      fetch_method_name: :maglev_fetch_categories,
+      fields: {
+        label: :maglev_label,
+        image: :maglev_image
+      }
     }
   }
 
