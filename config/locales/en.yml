@@ -2384,6 +2384,7 @@ en:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Payment link was successfully sent
       missing_stripe_price_id: Please fill the Stripe price id
       approve_modal:
         title: Approve registration request

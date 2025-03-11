@@ -35,7 +35,7 @@ class StaticPagesController < ApplicationController
 
     if params[:registration_request_id]
       @registration_request = RegistrationRequest.find(params[:registration_request_id])
-      if @registration_request&.status_accesses_unlocked?
+      if @registration_request&.status_accesses_unlocked? && @registration_request&.user.is_a(Customer)
         @registration = @registration_request.registrations.last
         @accessible_learning_item = @registration.learning_item
       end
