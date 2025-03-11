@@ -1,7 +1,7 @@
 module CatalogScoped
   extend ActiveSupport::Concern
   TENANT_WITHOUT_CATALOGS_SUBDOMAIN = %w[app api].freeze
-
+  EXCLUDED_CONTROLLERS= %w[assets].freeze
   included do
     before_action :set_catalog
   end
@@ -9,7 +9,8 @@ module CatalogScoped
   private
 
   def set_catalog
-    return if tenant_has_no_catalogs?
+
+    return if tenant_has_no_catalogs? || EXCLUDED_CONTROLLERS.include?(controller_name)
 
     @catalog = if params[:catalog_id]
                  Catalog.friendly.find(params[:catalog_id])
