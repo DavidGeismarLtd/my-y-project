@@ -355,11 +355,10 @@ module StripeWebhooks
     end
 
     def current_event
-      connected_account = !(payload_object[:metadata][:checkout_type] == 'yunoo_subscription')
       # Ensures that this is the Stripe Webhook that emited this event
       @current_event = Stripe::ConstructEventService.call(
         request:,
-        connected_account:,
+        account: current_tenant,
         stripe_account_mode: params[:stripe_account_mode] || 'live'
       )
     end
