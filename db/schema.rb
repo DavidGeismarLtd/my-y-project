@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_11_145934) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_11_175719) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -534,7 +534,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_11_145934) do
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.text "test_stripe_public_api_key_ciphertext"
     t.text "live_stripe_public_api_key_ciphertext"
-    t.text "stripe_webhook_signature_ciphertext"
+    t.text "test_stripe_webhook_signature_ciphertext"
+    t.text "live_stripe_webhook_signature_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

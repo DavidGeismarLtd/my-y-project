@@ -1,12 +1,13 @@
 # ensures that it is the stripe webhook that emitted the event
 module Stripe
   class ConstructEventService < ApplicationService
-    attr_accessor :request, :account, :stripe_account_mode
+    attr_accessor :request, :account, :stripe_event_mode
 
-    def initialize(request:, account:, stripe_account_mode: 'live')
+    # not really the account_mode here but the event_mode
+    def initialize(request:, account:, stripe_event_mode: 'live')
       self.request = request
       self.account = account
-      self.stripe_account_mode = stripe_account_mode
+      self.stripe_event_mode = stripe_event_mode
       super()
     end
 
@@ -38,12 +39,16 @@ module Stripe
 
     def webhook_signature_env_var
       if connected_account?
-        stripe_account_mode == 'live' ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_SIGNATURE_PRODUCTION_TEST_ACCOUNT_SECRET'
+        stripe_event_mode == 'live' ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_SIGNATURE_PRODUCTION_TEST_ACCOUNT_SECRET'
       end
     end
 
     def standalone_account_webhook_signature
-      account.stripe_webhook_signature
+      if stripe_event_mode == 'live'
+        account.live_stripe_webhook_signature
+      else
+        account.test_stripe_webhook_signature
+      end
     end
   end
 end

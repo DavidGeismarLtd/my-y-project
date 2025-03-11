@@ -87,7 +87,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
                               ActsAsTenant.current_tenant.payment_processor_stripe? && ActsAsTenant.current_tenant.stripe_account_mode_live?
                             }
     ),
-    stripe_webhook_signature: Field::Password.with_options(
+    test_stripe_webhook_signature: Field::Password.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? && ActsAsTenant.current_tenant.stripe_account_kind_standalone? }
+    ),
+    live_stripe_webhook_signature: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? && ActsAsTenant.current_tenant.stripe_account_kind_standalone? }
     ),
     test_paystack_private_key: Field::Password.with_options(
@@ -212,7 +215,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       live_paystack_public_key
       test_stripe_account_api_key
       live_stripe_account_api_key
-      stripe_webhook_signature
+      test_stripe_webhook_signature
+      live_stripe_webhook_signature
       stripe_tax
     ],
     subscription_config: %i[
@@ -297,7 +301,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       live_paystack_public_key
       test_stripe_account_api_key
       live_stripe_account_api_key
-      stripe_webhook_signature
+      test_stripe_webhook_signature
+      live_stripe_webhook_signature
       stripe_tax
     ],
     subscription_config: %i[

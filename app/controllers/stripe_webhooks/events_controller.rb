@@ -361,10 +361,11 @@ module StripeWebhooks
         subdomain: request.subdomain
       )
       # Ensures that this is the Stripe Webhook that emited this event
+      # badly named param shoudl be stripe_event_mode
       @current_event = Stripe::ConstructEventService.call(
         request:,
         account:,
-        stripe_account_mode: params[:stripe_account_mode] || 'live'
+        stripe_event_mode: params[:stripe_account_mode] || 'live'
       )
     end
 
