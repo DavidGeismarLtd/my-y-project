@@ -249,7 +249,8 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
-        stripe_webhook_signature: "Die Unterschrift des Webhooks, der von Stripe gesendet wird, um die Authentizität der Anfrage zu überprüfen."
+        live_stripe_webhook_signature: "Die <span class=\"translation-key\">unterschrift</span> des Webhooks, der von Stripe gesendet wird, um die Authentizität der <span class=\"translation-key\">Anfrage</span> im Live-Modus zu überprüfen."
+        test_stripe_webhook_signature: "Die <span class=\"translation-key\">unterschrift</span> des Webhooks, der von Stripe gesendet wird, um die Authentizität der <span class=\"translation-key\">Anfrage</span> im <span class=\"translation-key\">Prüfung</span>smodus zu überprüfen."
         timezone: "Zeitzone - Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."
         email_recipient: "E-Mail-Adresse des Benachrichtigungsempfängers (Kontoerstellung, Einkäufe usw.)."
         backoffice_language: "Backoffice-Sprache."
@@ -628,7 +629,8 @@ de:
       support: "Support"
       social_logins: "Soziale Medien"
       stripe_integration: "aktivierte Integrationen"
-      stripe_webhook_signature: "Stripe-Webhook-Unterschrift"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Zahlungsinformationen
       lms_integration: LMS Integrationen
       website_tracking: "Benutzertracking"
@@ -1386,7 +1388,8 @@ de:
         support: Support
         social_logins: Soziale Logins
         stripe_integration: Stripe-Integration
-        stripe_webhook_signature: Stripe-Webhook-Unterschrift
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Zahlungsintegration
         lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
@@ -2150,7 +2153,8 @@ de:
         support: Support
         social_logins: Soziale Logins
         stripe_integration: Stripe-Integration
-        stripe_webhook_signature: Stripe-Webhook-Unterschrift
+        live_stripe_webhook_signature: Live-Stripe-Webhook-<span class="translation-key">unterschrift</span>
+        test_stripe_webhook_signature: Test-Stripe-Webhook-<span class="translation-key">unterschrift</span>
         payment_integration: Zahlungsintegration
         lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
@@ -3124,7 +3128,8 @@ de:
         support: Support
         social_logins: Soziale Medien
         stripe_integration: Stripe-Integration
-        stripe_webhook_signature: Stripe-Webhook-Unterschrift
+        live_stripe_webhook_signature: Live-Stripe-Webhook-<span class="translation-key">unterschrift</span>
+        test_stripe_webhook_signature: Test-Stripe-Webhook-<span class="translation-key">unterschrift</span>
         payment_integration: Zahlungsinformationen
         lms_integration: LMS Integrationen
         website_tracking: Website-Tracking

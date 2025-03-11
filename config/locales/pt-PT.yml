@@ -249,7 +249,8 @@ pt:
         publication_status: "Os idiomas nos quais o produto será publicado."
         catalogs: "Os Catálogos nos quais este produto será exibido."
       global_config:
-        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
+        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
+        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
         timezone: "Fuso horário - seus formandos serão criados no LMS com este fuso horário."
         email_recipient: "E-mail do destinatário da notificação (criação de conta, compras etc.)."
         backoffice_language: "Idioma do backoffice."
@@ -628,9 +629,10 @@ pt:
       support: "Suporte"
       social_logins: "Conexões sociais"
       stripe_integration: "Integração Stripe"
-      stripe_webhook_signature: "Stripe webhook signature"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Integração de pagamento
-      lms_integration: LMS integration
+      lms_integration: Integração LMS
       website_tracking: "Acompanhamento de sites"
       bank_account_details: "Detalhes da conta bancária"
       design_settings: "Definições de design"
@@ -986,8 +988,8 @@ pt:
       last_name: Apelido
       access_control_list: Permissões
     product:
-      recommended_products: Recommended products
-      recommended_product_ids: Recommended products
+      recommended_products: Formação recomendada
+      recommended_product_ids: Formação recomendada
       general_informations: Informação geral
       seo_configuration: Configuração SEO
       marketing: Marketing
@@ -1386,9 +1388,10 @@ pt:
         support: Suporte
         social_logins: Logins sociais
         stripe_integration: Integração com o Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Integração de pagamento
-        lms_integration: LMS integration
+        lms_integration: Integração LMS
         website_tracking: Acompanhamento de utilizadores
         bank_account_details: Detalhes da conta bancária
         design_settings: Configurações de design
@@ -1744,8 +1747,8 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Formação recomendada
+        recommended_product_ids: Formação recomendada
         general_informations: Informações gerais
         seo_configuration: Configuração SEO
         marketing: Marketing
@@ -2150,9 +2153,10 @@ pt:
         support: Suporte
         social_logins: Logins sociais
         stripe_integration: Integração com o Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Integração de pagamento
-        lms_integration: LMS integration
+        lms_integration: Integração LMS
         website_tracking: Monitorização do site
         bank_account_details: Detalhes da conta bancária
         design_settings: Definições de design
@@ -2508,8 +2512,8 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Produtos recomendados
+        recommended_product_ids: Produtos recomendados
         general_informations: Informações gerais
         seo_configuration: Configuração SEO
         marketing: Marketing
@@ -3124,9 +3128,10 @@ pt:
         support: Suporte
         social_logins: Logins sociais
         stripe_integration: Integração com o Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Integração de pagamento
-        lms_integration: LMS integration
+        lms_integration: Integração LMS
         website_tracking: Monitorização do site
         bank_account_details: Detalhes da conta bancária
         design_settings: Definições de design
@@ -3482,8 +3487,8 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Produtos recomendados
+        recommended_product_ids: Produtos recomendados
         general_informations: Informação geral
         seo_configuration: Configuração SEO
         marketing: Marketing

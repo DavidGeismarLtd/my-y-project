@@ -249,7 +249,8 @@
         publication_status: "Språket der produktet skal publiseres"
         catalogs: "Katalogene som produktet vises i."
       global_config:
-        stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen."
+        live_stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen i live-modus."
+        test_stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen i testmodus."
         timezone: "Tidssone – Lærerne dine vil bli opprettet i LMS med denne tidssonen."
         email_recipient: "E-postvarsel til mottaker (kontooppretting, kjøp osv.)."
         backoffice_language: "Språk på administrasjonen."
@@ -628,7 +629,8 @@
       support: "Brukerstøtte"
       social_logins: "Sosiale innlogginger"
       stripe_integration: "Stripe integrasjon"
-      stripe_webhook_signature: "Stripe webhook signatur"
+      live_stripe_webhook_signature: "Live Stripe webhook signatur"
+      test_stripe_webhook_signature: "Test Stripe webhook signatur"
       payment_integration: Betaling av
       lms_integration: LMS integrasjon
       website_tracking: "Webside sporing"
@@ -1386,7 +1388,8 @@
         support: Brukerstøtte
         social_logins: Sosiale innlogginger
         stripe_integration: Stripe integrasjon
-        stripe_webhook_signature: Stripe webhook signatur
+        live_stripe_webhook_signature: Live Stripe webhook signatur
+        test_stripe_webhook_signature: Test Stripe webhook signatur
         payment_integration: Betaling av
         lms_integration: LMS integrasjon
         website_tracking: Webside sporing
@@ -2150,7 +2153,8 @@
         support: Brukerstøtte
         social_logins: Sosiale innlogginger
         stripe_integration: Stripe integrasjon
-        stripe_webhook_signature: Stripe webhook signatur
+        live_stripe_webhook_signature: Live Stripe webhook signatur
+        test_stripe_webhook_signature: Test Stripe webhook signatur
         payment_integration: Betaling av
         lms_integration: LMS integrasjon
         website_tracking: Webside sporing
@@ -3124,7 +3128,8 @@
         support: Brukerstøtte
         social_logins: Sosiale innlogginger
         stripe_integration: Stripe integrasjon
-        stripe_webhook_signature: Stripe webhook signatur
+        live_stripe_webhook_signature: Live Stripe webhook signatur
+        test_stripe_webhook_signature: Test Stripe webhook signatur
         payment_integration: Betaling av
         lms_integration: LMS integrasjon
         website_tracking: Webside sporing

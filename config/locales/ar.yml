@@ -249,7 +249,8 @@ ar:
         publication_status: "اللغات التي سيتم نشر المنتج بها."
         catalogs: "الكتالوجات التي سيتم عرض هذا المنتج فيها."
       global_config:
-        stripe_webhook_signature: "توقيع الويب هوك الذي أرسله Stripe للتحقق من صحة \"الطلب\"."
+        live_stripe_webhook_signature: "توقيع webhook الذي أرسله Stripe للتحقق من صحة الطلب في الوضع الفعلي."
+        test_stripe_webhook_signature: "توقيع webhook الذي أرسله Stripe للتحقق من صحة الطلب في وضع الاختبار."
         timezone: "التوقيت - سيتم إنشاء المتعلمين في LMS بهذا التوقيت."
         email_recipient: "بريد إلكتروني للمستلم للإشعارات (إنشاء الحساب، والمشتريات، وما إلى ذلك)."
         backoffice_language: "لغة المكتب الخلفي."
@@ -628,7 +629,8 @@ ar:
       support: "الدعم"
       social_logins: "تسجيلات الدخول الاجتماعية"
       stripe_integration: "دمج Stripe"
-      stripe_webhook_signature: "توقيع Stripe Webhook"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: دمج الدفع
       lms_integration: تكامل LMS
       website_tracking: "تتبع مواقع الويب"
@@ -1386,7 +1388,8 @@ ar:
         support: الدعم
         social_logins: تسجيل الدخول عبر الشبكات الاجتماعية
         stripe_integration: تكامل Stripe
-        stripe_webhook_signature: توقيع Stripe Webhook
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: تكامل الدفع
         lms_integration: تكامل LMS
         website_tracking: تتبع مواقع الويب
@@ -2150,9 +2153,10 @@ ar:
         support: الدعم
         social_logins: تسجيلات الدخول الاجتماعية
         stripe_integration: تكامل Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: توقيع Stripe webhook المباشر
+        test_stripe_webhook_signature: توقيع Stripe webhook للاختبار
         payment_integration: تكامل الدفع
-        lms_integration: LMS integration
+        lms_integration: تكامل LMS
         website_tracking: تتبع الموقع الإلكتروني
         bank_account_details: تفاصيل الحساب المصرفي
         design_settings: إعدادات التصميم
@@ -2508,8 +2512,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: المنتجات الموصى بها
+        recommended_product_ids: المنتجات الموصى بها
         general_informations: معلومات عامة
         seo_configuration: تهيئة تحسين محركات البحث
         marketing: التسويق
@@ -3348,9 +3352,10 @@ ar:
         support: الدعم
         social_logins: وسائل التواصل الإجتماعي
         stripe_integration: تكامل Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: توقيع Stripe webhook المباشر
+        test_stripe_webhook_signature: توقيع Stripe webhook للاختبار
         payment_integration: تكامل الدفع
-        lms_integration: LMS integration
+        lms_integration: تكامل LMS
         website_tracking: تتبع الموقع
         bank_account_details: تفاصيل الحساب المصرفي
         design_settings: إعدادات التصميم
@@ -3706,8 +3711,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: المنتجات الموصى بها
+        recommended_product_ids: المنتجات الموصى بها
         general_informations: معلومات عامة
         seo_configuration: تهيئة SEO
         marketing: التسويق

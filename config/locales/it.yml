@@ -249,7 +249,8 @@ it:
         publication_status: "Le lingue in cui verrà pubblicato il prodotto."
         catalogs: "I cataloghi in cui verrà visualizzato questo prodotto."
       global_config:
-        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
+        live_stripe_webhook_signature: "La firma del webhook inviato da Stripe per verificare l'autenticità della richiesta in modalità live."
+        test_stripe_webhook_signature: "La firma del webhook inviato da Stripe per verificare l'autenticità della richiesta in modalità test."
         timezone: "Fuso orario: i tuoi studenti verranno creati nell'LMS con questo fuso orario."
         email_recipient: "Indirizzo email del destinatario della notifica (creazione dell'account, acquisti, ecc.)."
         backoffice_language: "Lingua backoffice."
@@ -628,9 +629,10 @@ it:
       support: "Assistenza"
       social_logins: "Accessi social"
       stripe_integration: "Integrazione Stripe"
-      stripe_webhook_signature: "Stripe webhook signature"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Integrazione pagamento
-      lms_integration: LMS integration
+      lms_integration: Integrazione LMS
       website_tracking: "Monitoraggio sito web"
       bank_account_details: "Coordinate bancarie"
       design_settings: "Impostazioni di progettazione"
@@ -986,8 +988,8 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
-      recommended_products: Recommended products
-      recommended_product_ids: Recommended products
+      recommended_products: Prodotti consigliati
+      recommended_product_ids: Prodotti consigliati
       general_informations: Informazioni generali
       seo_configuration: Configurazione SEO
       marketing: Marketing
@@ -1386,9 +1388,10 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Integrazione pagamento
-        lms_integration: LMS integration
+        lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
@@ -1744,8 +1747,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Prodotti consigliati
+        recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
         seo_configuration: Configurazione SEO
         marketing: Marketing
@@ -2150,9 +2153,10 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Firma webhook Stripe live
+        test_stripe_webhook_signature: Firma webhook Stripe di test
         payment_integration: Integrazione pagamento
-        lms_integration: LMS integration
+        lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
@@ -2508,8 +2512,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Prodotti consigliati
+        recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
         seo_configuration: Configurazione SEO
         marketing: Marketing
@@ -3124,9 +3128,10 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Firma webhook Stripe live
+        test_stripe_webhook_signature: Firma webhook Stripe di test
         payment_integration: Integrazione pagamento
-        lms_integration: LMS integration
+        lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
@@ -3482,8 +3487,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Prodotti consigliati
+        recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
         seo_configuration: Configurazione SEO
         marketing: Marketing

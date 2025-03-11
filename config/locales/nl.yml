@@ -249,7 +249,8 @@ nl:
         publication_status: "De talen waarin het product zal worden gepubliceerd."
         catalogs: "De catalogi waarin dit product wordt weergegeven."
       global_config:
-        stripe_webhook_signature: "De handtekening van de webhook die door Stripe is verzonden om de authenticiteit van het verzoek te verifiëren."
+        live_stripe_webhook_signature: "De handtekening van de webhook verzonden door Stripe om de authenticiteit van het verzoek in live modus te verifiëren."
+        test_stripe_webhook_signature: "De handtekening van de webhook verzonden door Stripe om de authenticiteit van het verzoek in toetsmodus te verifiëren."
         timezone: "Tijdzone - Uw leerlingen worden in de LMS aangemaakt met deze tijdzone."
         email_recipient: "E-mailadres van ontvanger voor meldingen (accountcreatie, aankopen, enz.)."
         backoffice_language: "Backoffice-taal."
@@ -628,7 +629,8 @@ nl:
       support: "Ondersteuning"
       social_logins: "Sociale logins"
       stripe_integration: "Stripe-integratie"
-      stripe_webhook_signature: "Stripe webhook handtekening"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Betalingsintegratie
       lms_integration: LMS-integratie
       website_tracking: "Website-tracking"
@@ -1386,7 +1388,8 @@ nl:
         support: Ondersteuning
         social_logins: Sociale logins
         stripe_integration: Stripe-integratie
-        stripe_webhook_signature: Stripe webhook handtekening
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Betalingsintegratie
         lms_integration: LMS-integratie
         website_tracking: Volgen van gebruikers
@@ -2150,7 +2153,8 @@ nl:
         support: Ondersteuning
         social_logins: Sociale logins
         stripe_integration: Stripe-integratie
-        stripe_webhook_signature: Stripe webhook handtekening
+        live_stripe_webhook_signature: Live Stripe webhook handtekening
+        test_stripe_webhook_signature: Toets Stripe webhook handtekening
         payment_integration: Betaalintegratie
         lms_integration: LMS-integratie
         website_tracking: Volgen van website
@@ -3124,7 +3128,8 @@ nl:
         support: Ondersteuning
         social_logins: Sociale logins
         stripe_integration: Stripe-integratie
-        stripe_webhook_signature: Stripe webhook handtekening
+        live_stripe_webhook_signature: Live Stripe webhook handtekening
+        test_stripe_webhook_signature: Toets Stripe webhook handtekening
         payment_integration: Betaalintegratie
         lms_integration: LMS-integratie
         website_tracking: Website tracering

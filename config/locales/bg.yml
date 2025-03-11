@@ -249,7 +249,8 @@ bg:
         publication_status: "Езиците, на които ще бъде публикуван продуктът."
         catalogs: "Каталозите, в които ще се показва този продукт."
       global_config:
-        stripe_webhook_signature: "Подписът на уебхука, изпратен от Stripe, за да се потвърди автентичността на заявката."
+        live_stripe_webhook_signature: "Подписът на webhook, изпратен от Stripe, за да се потвърди автентичността на заявката в реален режим."
+        test_stripe_webhook_signature: "Подписът на webhook, изпратен от Stripe, за да се потвърди автентичността на заявката в тестов режим."
         timezone: "Часова зона - Вашите обучаеми ще бъдат създадени в LMS с тази часова зона."
         email_recipient: "Имейл адрес на получателя на известия (създаване на профил, покупки и др.)."
         backoffice_language: "Език на административния панел."
@@ -628,7 +629,8 @@ bg:
       support: "Поддръжка"
       social_logins: "Социални влизания"
       stripe_integration: "Интеграция с Stripe"
-      stripe_webhook_signature: "Подпис на уебхук на Stripe"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Интеграция за плащане
       lms_integration: LMS интеграция
       website_tracking: "Проследяване на уебсайтове"
@@ -1386,7 +1388,8 @@ bg:
         support: Поддръжка
         social_logins: Вход през социални медии
         stripe_integration: Интеграция със Stripe
-        stripe_webhook_signature: Подпис на уебхук на Stripe
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Интеграция за плащане
         lms_integration: LMS интеграция
         website_tracking: Проследяване на уебсайтове
@@ -2150,9 +2153,10 @@ bg:
         support: Поддръжка
         social_logins: Влизане през социалните мрежи
         stripe_integration: Интеграция с Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Подпис на webhook на Stripe в реален режим
+        test_stripe_webhook_signature: Подпис на webhook на Stripe в тестов режим
         payment_integration: Интеграция за плащане
-        lms_integration: LMS integration
+        lms_integration: LMS интеграция
         website_tracking: Проследяване на уебсайтове
         bank_account_details: Данни за банкова сметка
         design_settings: Настройки на дизайна
@@ -2508,8 +2512,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Препоръчани продукти
+        recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
         seo_configuration: SEO Конфигурация
         marketing: Маркетинг
@@ -3124,9 +3128,10 @@ bg:
         support: Поддръжка
         social_logins: Социални медии
         stripe_integration: Интеграция със Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Подпис на webhook на Stripe в реален режим
+        test_stripe_webhook_signature: Подпис на webhook на Stripe в тестов режим
         payment_integration: Интеграция за плащане
-        lms_integration: LMS integration
+        lms_integration: LMS интеграция
         website_tracking: Проследяване на уебсайтове
         bank_account_details: Данни за банкова сметка
         design_settings: Настройки на дизайна
@@ -3482,8 +3487,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Препоръчани продукти
+        recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
         seo_configuration: SEO конфигурация
         marketing: Маркетинг

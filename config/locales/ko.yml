@@ -249,7 +249,8 @@ ko:
         publication_status: "상품이 게시될 언어입니다."
         catalogs: "이 상품이 표시될 카탈로그입니다."
       global_config:
-        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
+        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
+        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
         timezone: "시간대 - 학습자는 이 시간대를 사용하여 LMS에서 생성됩니다."
         email_recipient: "알림 수신자 이메일(계정 생성, 구매 등)입니다."
         backoffice_language: "백오피스 언어입니다."
@@ -628,9 +629,10 @@ ko:
       support: "지원"
       social_logins: "소셜 로그인"
       stripe_integration: "Stripe 통합"
-      stripe_webhook_signature: "Stripe webhook signature"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: 결제 통합
-      lms_integration: LMS integration
+      lms_integration: LMS 통합
       website_tracking: "웹사이트 추적"
       bank_account_details: "은행 계좌 정보"
       design_settings: "디자인 설정"
@@ -986,8 +988,8 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
-      recommended_products: Recommended products
-      recommended_product_ids: Recommended products
+      recommended_products: 추천 상품
+      recommended_product_ids: 추천 상품
       general_informations: 일반 정보
       seo_configuration: SEO 구성
       marketing: 마케팅
@@ -1386,9 +1388,10 @@ ko:
         support: 지원
         social_logins: 소셜 로그인
         stripe_integration: Stripe 통합
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: 결제 통합
-        lms_integration: LMS integration
+        lms_integration: LMS 통합
         website_tracking: 웹사이트 추적
         bank_account_details: 은행 계좌 정보
         design_settings: 디자인 설정
@@ -1744,8 +1747,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: 추천 상품
+        recommended_product_ids: 추천 상품
         general_informations: 일반 정보
         seo_configuration: SEO 구성
         marketing: 마케팅
@@ -2150,7 +2153,8 @@ ko:
         support: 지원
         social_logins: 소셜 로그인
         stripe_integration: Stripe 통합
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: 결제 통합
         lms_integration: LMS integration
         website_tracking: 웹사이트 추적
@@ -3068,7 +3072,8 @@ ko:
         support: 지원
         social_logins: 소셜 로그인
         stripe_integration: Stripe 통합
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: 결제 통합
         lms_integration: LMS integration
         website_tracking: 웹사이트 추적

@@ -249,7 +249,8 @@ ru:
         publication_status: "Языки, на которых будет опубликован продукт."
         catalogs: "Каталоги, в которых будет отображаться этот продукт."
       global_config:
-        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
+        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
+        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
         timezone: "Часовой пояс - Ваши учащиеся будут созданы в СДО с этим часовым поясом."
         email_recipient: "Электронный адрес получателя уведомлений (создание учетной записи, покупки и т. д.)."
         backoffice_language: "Язык панели управления."
@@ -628,9 +629,10 @@ ru:
       support: "Поддержка"
       social_logins: "Социальные сети"
       stripe_integration: "Интеграция Stripe"
-      stripe_webhook_signature: "Stripe webhook signature"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Платежная информация
-      lms_integration: LMS integration
+      lms_integration: Интеграция с СДО
       website_tracking: "Отслеживание пользователей"
       bank_account_details: "Реквизиты банковского счета"
       design_settings: "Настройки дизайна"
@@ -986,8 +988,8 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      recommended_products: Recommended products
-      recommended_product_ids: Recommended products
+      recommended_products: Рекомендуемые продукты
+      recommended_product_ids: Рекомендуемые продукты
       general_informations: Общая информация
       seo_configuration: Конфигурация SEO
       marketing: Маркетинг
@@ -1386,9 +1388,10 @@ ru:
         support: Поддержка
         social_logins: Вход через соцсети
         stripe_integration: Интеграция Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Интеграция платежей
-        lms_integration: LMS integration
+        lms_integration: Интеграция с СДО
         website_tracking: Отслеживание сайтов
         bank_account_details: Банковские реквизиты
         design_settings: Настройки дизайна
@@ -1744,8 +1747,8 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Рекомендуемые продукты
+        recommended_product_ids: Рекомендуемые продукты
         general_informations: Общая информация
         seo_configuration: Конфигурация SEO
         marketing: Маркетинг
@@ -2150,9 +2153,10 @@ ru:
         support: Поддержка
         social_logins: Вход через соцсети
         stripe_integration: Интеграция Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Интеграция платежей
-        lms_integration: LMS integration
+        lms_integration: Интеграция LMS
         website_tracking: Отслеживание веб-сайтов
         bank_account_details: Банковские реквизиты
         design_settings: Настройки дизайна
@@ -2508,8 +2512,8 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Рекомендуемые продукты
+        recommended_product_ids: Рекомендуемые продукты
         general_informations: Общая информация
         seo_configuration: SEO-конфигурация
         marketing: Маркетинг
@@ -3236,9 +3240,10 @@ ru:
         support: Поддержка
         social_logins: Социальные сети
         stripe_integration: Интеграция Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Интеграция платежей
-        lms_integration: LMS integration
+        lms_integration: Интеграция LMS
         website_tracking: Отслеживание веб-сайтов
         bank_account_details: Банковские реквизиты
         design_settings: Настройки дизайна
@@ -3594,8 +3599,8 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Рекомендуемые продукты
+        recommended_product_ids: Рекомендуемые продукты
         general_informations: Общая информация
         seo_configuration: Конфигурация SEO
         marketing: Маркетинг

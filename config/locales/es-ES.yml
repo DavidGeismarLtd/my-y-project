@@ -249,7 +249,8 @@ es:
         publication_status: "Los idiomas en los que se publicará el producto."
         catalogs: "Los catálogos en los que se mostrará este producto."
       global_config:
-        stripe_webhook_signature: "La firma del webhook enviado por Stripe para verificar la autenticidad de la solicitud."
+        live_stripe_webhook_signature: "La firma del webhook enviado por Stripe para verificar la autenticidad de la solicitud en modo activo."
+        test_stripe_webhook_signature: "La firma del webhook enviado por Stripe para verificar la autenticidad de la solicitud en modo de prueba."
         timezone: "Zona horaria: tus alumnos se crearán en el LMS con esta zona horaria."
         email_recipient: "Correo electrónico del destinatario de la notificación (creación de la cuenta, compras, etc.)."
         backoffice_language: "Idioma del Backoffice."
@@ -628,7 +629,8 @@ es:
       support: "Asistencia"
       social_logins: "Inicio de sesión en redes sociales"
       stripe_integration: "Integración de Stripe"
-      stripe_webhook_signature: "Firma de webhook de Stripe"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Integración de pagos
       lms_integration: Integración con LMS
       website_tracking: "Seguimiento del sitio web"
@@ -1386,7 +1388,8 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
-        stripe_webhook_signature: Firma de webhook de Stripe
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Integración de pagos
         lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
@@ -2150,7 +2153,8 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
-        stripe_webhook_signature: Firma de webhook de Stripe
+        live_stripe_webhook_signature: Firma de webhook de Stripe activo
+        test_stripe_webhook_signature: Probar la firma del webhook de Stripe
         payment_integration: Integración de pagos
         lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
@@ -3124,7 +3128,8 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
-        stripe_webhook_signature: Firma de webhook de Stripe
+        live_stripe_webhook_signature: Firma de webhook de Stripe activo
+        test_stripe_webhook_signature: Probar la firma del webhook de Stripe
         payment_integration: Integración de pagos
         lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web

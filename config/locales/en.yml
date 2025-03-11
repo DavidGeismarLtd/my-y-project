@@ -249,7 +249,8 @@ en:
         publication_status: "The languages in which the product will be published."
         catalogs: "The catalogs in which this product will be displayed."
       global_config:
-        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
+        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
+        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
         timezone: "Timezone - Your learners will be created in the LMS with this timezone."
         email_recipient: "Notification recipient email (account creation, purchases, etc.)."
         backoffice_language: "Backoffice language."
@@ -632,7 +633,8 @@ en:
       support: "Support"
       social_logins: "Socials sign in"
       stripe_integration: "Stripe integration"
-      stripe_webhook_signature: "Stripe webhook signature"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Payment integration
       lms_integration: LMS integration
       website_tracking: "Website tracking"

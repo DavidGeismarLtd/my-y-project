@@ -249,7 +249,8 @@ pl:
         publication_status: "Języki, w których produkt będzie publikowany."
         catalogs: "Katalogi, w których ten produkt będzie wyświetlany."
       global_config:
-        stripe_webhook_signature: "Podpis webhooka wysłanego przez Stripe do zweryfikowania autentyczności żądania."
+        live_stripe_webhook_signature: "Podpis webhook wysyłany przez Stripe w celu zweryfikowania autentyczności żądania w trybie na żywo."
+        test_stripe_webhook_signature: "Podpis webhook wysyłany przez Stripe w celu zweryfikowania autentyczności żądania w trybie sprawdzianu."
         timezone: "Strefa czasowa - Twoi uczniowie będą tworzeni w LMS z tą strefą czasową."
         email_recipient: "Powiadomienia e-mail (tworzenie konta, zakupy, itp.)."
         backoffice_language: "Język zaplecza."
@@ -628,7 +629,8 @@ pl:
       support: "Pomoc techniczna"
       social_logins: "Loginy społecznościowe"
       stripe_integration: "Integracja Stripe"
-      stripe_webhook_signature: "Podpis webhooka Stripe"
+      live_stripe_webhook_signature: "Live Stripe webhook signature"
+      test_stripe_webhook_signature: "Test Stripe webhook signature"
       payment_integration: Integracja płatności
       lms_integration: Integracja LMS
       website_tracking: "Śledzenie stron internetowych"
@@ -1386,9 +1388,10 @@ pl:
         support: Pomoc techniczna
         social_logins: Logowania społecznościowe
         stripe_integration: Integracja Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Live Stripe webhook signature
+        test_stripe_webhook_signature: Test Stripe webhook signature
         payment_integration: Integracja płatności
-        lms_integration: LMS integration
+        lms_integration: Integracja LMS
         website_tracking: Śledzenie strony internetowej
         bank_account_details: Dane konta bankowego
         design_settings: Ustawienia projektu
@@ -1744,8 +1747,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Zalecane szkolenie
+        recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
         seo_configuration: Konfiguracja SEO
         marketing: Marketing
@@ -2150,9 +2153,10 @@ pl:
         support: Pomoc techniczna
         social_logins: Logowania społecznościowe
         stripe_integration: Integracja Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Podpis webhook Stripe w trybie na żywo
+        test_stripe_webhook_signature: Podpis webhook Stripe w trybie sprawdzianu
         payment_integration: Integracja systemu płatności
-        lms_integration: LMS integration
+        lms_integration: Integracja LMS
         website_tracking: Śledzenie strony internetowej
         bank_account_details: Dane konta bankowego
         design_settings: Ustawienia projektowe
@@ -2508,8 +2512,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Zalecane szkolenie
+        recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
         seo_configuration: Konfiguracja SEO
         marketing: Marketing
@@ -3236,9 +3240,10 @@ pl:
         support: Pomoc techniczna
         social_logins: Logowania społecznościowe
         stripe_integration: Integracja Stripe
-        stripe_webhook_signature: Stripe webhook signature
+        live_stripe_webhook_signature: Podpis webhook Stripe w trybie na żywo
+        test_stripe_webhook_signature: Podpis webhook Stripe w trybie sprawdzianu
         payment_integration: Integracja płatności
-        lms_integration: LMS integration
+        lms_integration: Integracja LMS
         website_tracking: Śledzenie strony internetowej
         bank_account_details: Dane konta bankowego
         design_settings: Ustawienia projektu
@@ -3594,8 +3599,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Zalecane szkolenie
+        recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
         seo_configuration: Konfiguracja SEO
         marketing: Marketing
