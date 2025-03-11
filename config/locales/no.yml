@@ -4612,6 +4612,7 @@
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Betalingslenken ble sendt
       missing_stripe_price_id: Vennligst fyll inn Stripe pris-id
       approve_modal:
         title: Godkjenn registreringsforespørsel

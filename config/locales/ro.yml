@@ -4672,6 +4672,7 @@ ro:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Linkul de plată a fost trimis cu succes
       missing_stripe_price_id: Vă rugăm să completați ID-ul prețului Stripe
       approve_modal:
         title: Aprobați solicitarea de înregistrare

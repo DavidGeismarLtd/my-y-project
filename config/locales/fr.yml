@@ -4603,6 +4603,7 @@ fr:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Le lien d'achat a été envoyé enregistré avec succès
       missing_stripe_price_id: Veuillez remplir le champ de l'identifiant de prix Stripe
       approve_modal:
         title: Valider la demande d'inscription LMS

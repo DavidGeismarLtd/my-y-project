@@ -4612,6 +4612,7 @@ bg:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Линкът за плащане беше успешно изпратен
       missing_stripe_price_id: Моля, попълнете полето за Stripe price id
       approve_modal:
         title: Одобряване на искането за регистрация

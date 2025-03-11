@@ -4612,6 +4612,7 @@ tr:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Ödeme bağlantısı başarıyla gönderildi
       missing_stripe_price_id: Lütfen Stripe fiyat kimliğini doldurun
       approve_modal:
         title: Kayıt isteğini onayla

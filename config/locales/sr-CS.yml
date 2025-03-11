@@ -4672,6 +4672,7 @@ sr-Latn:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Link za plaćanje je uspešno poslat
       missing_stripe_price_id: Popunite Stripe cenu id
       approve_modal:
         title: Odobri zahtev za registraciju

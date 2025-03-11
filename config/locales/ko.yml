@@ -4552,6 +4552,7 @@ ko:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: 결제 링크가 성공적으로 전송되었습니다.
       missing_stripe_price_id: Stripe 가격 ID를 입력하십시오.
       approve_modal:
         title: 등록 요청 승인

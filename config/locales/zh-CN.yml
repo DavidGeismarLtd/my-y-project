@@ -4550,6 +4550,7 @@ zh-CN:
       truncate: '……'
   admin:
     registration_requests:
+      payment_link_sent: 付款链接已成功地发送
       missing_stripe_price_id: 请填写Stripe价格ID
       approve_modal:
         title: 批准注册请求

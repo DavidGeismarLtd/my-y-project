@@ -4552,6 +4552,7 @@ th:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: ส่งลิงก์การชำระเงินเรียบร้อยแล้ว
       missing_stripe_price_id: Please fill the Stripe price id
       approve_modal:
         title: อนุมัติคำขอการลงทะเบียน

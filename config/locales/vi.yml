@@ -4550,6 +4550,7 @@ vi:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Liên kết thanh toán đã được gửi thành công
       missing_stripe_price_id: Hãy điền vào trường này
       approve_modal:
         title: Phê duyệt yêu cầu đăng ký

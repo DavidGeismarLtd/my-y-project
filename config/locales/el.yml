@@ -4612,6 +4612,7 @@ el:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Ο σύνδεσμος πληρωμής στάλθηκε επιτυχημένα
       missing_stripe_price_id: Παρακαλούμε συμπληρώστε το αναγνωριστικό τιμής Stripe
       approve_modal:
         title: Έγκριση αιτήματος εγγραφής

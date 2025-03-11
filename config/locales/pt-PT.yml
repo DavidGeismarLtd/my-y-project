@@ -4612,6 +4612,7 @@ pt:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: O link de pagamento foi enviado com sucesso
       missing_stripe_price_id: Por favor, preencha o ID de preço do Stripe
       approve_modal:
         title: Aprovar pedido de inscrição

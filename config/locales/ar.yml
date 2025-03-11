@@ -4850,6 +4850,7 @@ ar:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: تم إرسال رابط الدفع بنجاح
       missing_stripe_price_id: يرجى ملء حقل سعر Stripe
       approve_modal:
         title: الموافقة على طلب التسجيل

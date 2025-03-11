@@ -4612,6 +4612,7 @@ nl:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Betalingslink werd succesvol verzonden
       missing_stripe_price_id: Vul de Stripe prijs-id in
       approve_modal:
         title: Registratieverzoek goedkeuren

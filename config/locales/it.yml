@@ -251,7 +251,7 @@ it:
       global_config:
         timezone: "Fuso orario: i tuoi studenti verranno creati nell'LMS con questo fuso orario."
         email_recipient: "Indirizzo email del destinatario della notifica (creazione dell'account, acquisti, ecc.)."
-        backoffice_language: "Lingua del backoffice."
+        backoffice_language: "Lingua backoffice."
         activate_authors_module: "Nel catalogo verrà creata una pagina dedicata agli autori."
         active_languages_filter: "Consente di filtrare i corsi per lingua."
         active_skills_filter: "Consente di filtrare i corsi per competenze."
@@ -262,14 +262,14 @@ it:
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
         maintenance_mode: "Consente di impostare il sito in modalità manutenzione."
         revocation_notice_period_in_days: "Numero di giorni che precedono la revoca automatica delle licenze. Da questo momento in poi, le notifiche verranno inviate al responsabile dell'organizzazione per selezionare gli studenti da revocare in caso di riduzione del numero di licenze per un abbonamento B2B. Se non viene effettuata alcuna scelta, alcuni studenti verranno revocati automaticamente."
-        subscription_grace_period_in_days: "Periodo di tolleranza prima della revoca automatica delle licenze. Esempio: se l'abbonamento termina il 10/12 e il periodo di tolleranza è di 7 giorni, le licenze verranno revocate il 17/12."
+        subscription_grace_period_in_days: "Periodo di grazia prima della revoca automatica delle licenze. Esempio: se l'abbonamento termina il 10/12 e il periodo di grazia è di 7 giorni, le licenze verranno revocate il 17/12."
     fields:
       active_storage:
         upload_a_file: Carica un file
         actual_file: File attuale
     stats:
       customer_count: Account utente creati
-      total_turnover: Fatturato totale
+      total_turnover: Entrate totali
       ticket_todo_count: Numero di ticket da elaborare
       ticket_done_count: Numero di ticket elaborati
       payment_transaction_count: Numero di transazioni
@@ -416,24 +416,24 @@ it:
       to_last_name: "Cognome"
       to_email: "E-mail"
       to_phone: "Telefono"
-      to_contact_first_name: "Nome del contatto"
-      to_contact_last_name: "Cognome del contatto"
-      to_contact_email: "Email di contatto"
+      to_contact_first_name: "Nome contatto"
+      to_contact_last_name: "Cognome contatto"
+      to_contact_email: "E-mail contatto"
       to_contact_phone: "Telefono contatto"
-      to_company_name: "Azienda/Agenzia"
-      to_tax_number: "Numero di partita IVA"
+      to_company_name: "Nome azienda"
+      to_tax_number: "Partita IVA"
       to_line_1: "Riga indirizzo 1"
       to_line_2: "Riga indirizzo 2"
       to_city: "Città"
       to_country: "Paese"
       to_postal_code: "CAP"
     quote:
-      purchase_order_number: Numero dell'ordine d'acquisto
+      purchase_order_number: Numero ordine d'acquisto
       billable_kind: Tipo di Cliente
       billable_kinds:
         individual: Individuo
         company: Azienda
-      to_tax_number: Codice fiscale
+      to_tax_number: Partita IVA
       user: Cliente
       pdf_record: PDF
       number: Numero
@@ -443,15 +443,15 @@ it:
       to_line_2: Riga 2
       to_phone: Telefono
       to_postal_code: CAP
-      to_company_name: Nome dell'azienda
+      to_company_name: Nome azienda
       to_email: E-mail
       to_first_name: Nome
       to_last_name: Cognome
-      to_contact_first_name: Nome del contatto
-      to_contact_last_name: Cognome del contatto
-      to_contact_email: Email di contatto
+      to_contact_first_name: Nome contatto
+      to_contact_last_name: Cognome contatto
+      to_contact_email: E-mail contatto
       to_contact_phone: Telefono contatto
-      line_items: Elementi in linea
+      line_items: Prodotti
       pdf: PDF
       city: Città
       country: Paese
@@ -459,7 +459,7 @@ it:
       line_2: Riga 2
       phone: Telefono
       postal_code: CAP
-      company_name: Nome dell'azienda
+      company_name: Nome azienda
       email: E-mail
       first_name: Nome
       last_name: Cognome
@@ -478,7 +478,7 @@ it:
       billable_kinds:
         individual: Individuo
         company: Azienda
-      to_tax_number: Codice fiscale
+      to_tax_number: Partita IVA
       user: utente
       pdf_record: PDF
       number: Numero
@@ -488,13 +488,13 @@ it:
       to_line_2: Riga 2
       to_phone: Telefono
       to_postal_code: CAP
-      to_company_name: Nome dell'azienda
+      to_company_name: Nome azienda
       to_email: E-mail
       to_first_name: Nome
       to_last_name: Cognome
-      to_contact_first_name: Nome del contatto
-      to_contact_last_name: Cognome del contatto
-      to_contact_email: Email di contatto
+      to_contact_first_name: Nome contatto
+      to_contact_last_name: Cognome contatto
+      to_contact_email: E-mail contatto
       to_contact_phone: Telefono contatto
       line_items: Prodotti
       pdf: PDF
@@ -504,7 +504,7 @@ it:
       line_2: Riga 2
       phone: Telefono
       postal_code: CAP
-      company_name: Nome dell'azienda
+      company_name: Nome azienda
       email: E-mail
       first_name: Nome
       last_name: Cognome
@@ -523,18 +523,18 @@ it:
         payment_completed: Pagamento completato
     organization_form:
       password: Password
-      name: Nome dell'organizzazione
+      name: Nome organizzazione
       learners_count: Numero di studenti
-      organization_owner_last_name: Cognome del gestore
-      organization_owner_first_name: Nome del gestore
-      first_name: Nome del gestore
-      last_name: Cognome del gestore
-      organization_owner_email: Email del gestore
-      email: Email del gestore
+      organization_owner_last_name: Cognome proprietario
+      organization_owner_first_name: Nome proprietario
+      first_name: Nome proprietario
+      last_name: Cognome proprietario
+      organization_owner_email: E-mail proprietario
+      email: E-mail proprietario
       organization: Organizzazione
-      organization_owner: Titolare dell'account
+      organization_owner: Titolare account
     organization:
-      organization_title: Organisation
+      organization_title: Organizzazione
       general_informations: Informazioni generali
       Configuration: Configurazione
       lms_configuration: Configurazione LMS
@@ -559,9 +559,9 @@ it:
       create_collaborator_on_lms_from_import: Creazione del collaboratore su LMS durante l'importazione (o creazione)
       name: Nome dell'organizzazione
       learners_count: Numero di studenti
-      last_name: Cognome del gestore
-      first_name: Nome del gestore
-      email: Email del responsabile
+      last_name: Cognome proprietario
+      first_name: Nome proprietario
+      email: E-mail proprietario
       allow_buy_budget: Abilita la modalità budget
       enable_collaborator_upload: Abilita caricamento collaboratori
       organization_owner: Responsabile organizzazione
@@ -588,7 +588,7 @@ it:
     grouped_organization_credit:
       universal: Universale
       product: Prodotto
-      organization_credits_count: Numero di crediti
+      organization_credits_count: Numero di posti
     app_style:
       personalisation: Personalizzazione
       logos: Loghi
@@ -625,28 +625,28 @@ it:
       options: "Opzioni"
       billing_details: "Dettagli di fatturazione"
       support: "Assistenza"
-      social_logins: "Social media"
+      social_logins: "Accessi social"
       stripe_integration: "Integrazione Stripe"
-      payment_integration: Informazioni di pagamento
-      website_tracking: "Monitoraggio degli utenti"
-      bank_account_details: "Dettagli del contatto"
+      payment_integration: Integrazione pagamento
+      website_tracking: "Monitoraggio sito web"
+      bank_account_details: "Coordinate bancarie"
       design_settings: "Impostazioni di progettazione"
       subscription_config: "Configurazione abbonamento"
-      admin_primary_color: Colore primario del pulsante
-      google_map_api_key: Chiave API di Google Maps
+      admin_primary_color: Colore primario amministratore
+      google_map_api_key: Chiave API Google Maps
       bank_account_name: Nome conto bancario
-      billing_details_company_name: Nome dell'azienda
-      billing_details_company_number: Numero di azienda
+      billing_details_company_name: Nome azienda
+      billing_details_company_number: Numero azienda
       billing_details_line_1: Riga indirizzo 1
       billing_details_line_2: Riga indirizzo 2
       billing_details_city: Città
       billing_details_zip_code: CAP
       billing_details_country: Paese
       billing_details_email: E-mail
-      billing_details_tax_number: N° della carta
-      billing_details_invoice_prefix: Prefisso di fatturazione
+      billing_details_tax_number: Partita IVA
+      billing_details_invoice_prefix: Prefisso fattura
       billing_details_send_invoice_after_checkout: Invia fattura automaticamente
-      billing_details_current_increment: Incremento del punto di partenza
+      billing_details_current_increment: Numero iniziale fattura
       enable_sign_ups: Mostra banner aziendale
       default_currency_code: Valuta predefinita
       default_language_code: Lingua predefinita
@@ -655,27 +655,27 @@ it:
       activate_authors_module: Attiva modulo autori
       enable_search: Attiva ricerca
       enable_contact_page: Attiva pagina contatti
-      show_filters_on_homepage: Mostra filtri sulla homepage
-      support_email: Email di supporto
-      support_phone_number: Numero di telefono di supporto
-      email_recipient: Indirizzo email del destinatario per le notifiche
-      active_fundings_filter: Filtri di finanziamento visibili
-      active_checkout_types_filter: Filtri dei modelli di business visibili
+      show_filters_on_homepage: Mostra filtri su homepage
+      support_email: E-mail assistenza
+      support_phone_number: Numero di telefono assistenza
+      email_recipient: E-mail destinatario per notifiche
+      active_fundings_filter: Filtri finanziamenti visibili
+      active_checkout_types_filter: Filtri modelli di business visibili
       active_languages_filter: Filtri lingua visibili
-      active_skills_filter: Filtri delle competenze visibili
+      active_skills_filter: Filtri competenze visibili
       google_tag_manager_container_id: ID contenitore GTM
-      send_customer_confirmation_email: Invia email di conferma cliente
+      send_customer_confirmation_email: Invia e-mail di conferma cliente
       maintenance_message: Messaggio di manutenzione
       maintenance_mode: Modalità di manutenzione
-      backoffice_language: Lingua del backoffice
+      backoffice_language: Lingua backoffice
       default_locale: Lingua predefinita
       program_index_seo_title: Pagina catalogo titoli SEO (indice)
       program_index_meta_description: Pagina catalogo meta descrizione (indice)
       program_index_og_title: Pagina catalogo titoli OG (indice)
       program_index_og_description: Pagina catalogo descrizione OG (indice)
-      account_name: Nome utente
-      account_subdomain: Sottodominio dell'account
-      account_owner: Titolare dell'account
+      account_name: Nome account
+      account_subdomain: Sottodominio account
+      account_owner: Titolare account
       locale: Lingua
       moodle_lms_base_url: Moodle URL di base LMS
       three_sixty_learning_base_url: 360Learning URL di base LMS
@@ -683,10 +683,10 @@ it:
       three_sixty_learning_company_id: ID organizzazione 360Learning
       three_sixty_learning_sso_secret: SSO segreto
       revocation_notice_period_in_days: Periodo di preavviso di revoca in giorni
-      subscription_grace_period_in_days: Periodo di tolleranza dell'abbonamento in giorni
+      subscription_grace_period_in_days: Periodo di grazia abbonamento in giorni
       rise_up_partner_id: Partner RiseUp
     invoice:
-      purchase_order_number: Numero dell'ordine di acquisto
+      purchase_order_number: Numero ordine d'acquisto
       billable_kind:
         individual: Individuale
         company: Azienda
@@ -700,15 +700,15 @@ it:
       to_line_2: Riga 2
       to_phone: Telefono
       to_postal_code: CAP
-      to_company_name: Nome dell'azienda
+      to_company_name: Nome azienda
       to_email: E-mail
       to_first_name: Nome
       to_last_name: Cognome
-      to_contact_first_name: Nome del contatto
-      to_contact_last_name: Cognome del contatto
-      to_contact_email: Email del contatto
+      to_contact_first_name: Nome contatto
+      to_contact_last_name: Cognome contatto
+      to_contact_email: E-mail contatto
       to_contact_phone: Telefono contatto
-      line_items: Voci di riga
+      line_items: Prodotti
       pdf: PDF
       statuses:
         open: Apri
@@ -717,17 +717,17 @@ it:
         draft: Bozza
         paid: Pagato
     billing_detail:
-      next_invoice_number: Numero di fattura successiva
-      invoice_prefix: Prefisso di fatturazione
-      current_increment: Punto di partenza incremento
+      next_invoice_number: Numero fattura successiva
+      invoice_prefix: Prefisso nome fattura
+      current_increment: Numero iniziale fattura
       email: E-mail
       send_invoice_after_checkout: Invia fattura automaticamente
-      company_name: Azienda/Agenzia
+      company_name: Nome azienda
       line_1: Riga indirizzo 1
       line_2: Riga indirizzo 2
       city: Città
       country: Paese
-      postal_code: Cap
+      postal_code: CAP
     argument:
       description: Descrizione
       identifier: Identificatore
@@ -741,12 +741,12 @@ it:
       products: Prodotti
       is_default: Predefinito
       catalogs_products: Prodotti
-      allow_user_signup: Consenti all'utente di registrarsi
-      allow_user_signin: Consenti all'utente di registrarsi
+      allow_user_signup: Consenti all'utente di iscriversi
+      allow_user_signin: Consenti all'utente di accedere
       access_type: Tipo di accesso
       access_types:
         public: Pubblico
-        private: Privata
+        private: Privato
     catalogs_product:
       catalog: Catalogo
       product: Prodotto
@@ -771,7 +771,7 @@ it:
       first_name: Nome
       last_name: Cognome
       message: Messaggio
-      company_name: Nome dell'azienda
+      company_name: Nome azienda
       phone: Telefono
       phone_number: Telefono
       user: Cliente
@@ -797,15 +797,15 @@ it:
         bac_plus_five: BAC +5
         sup_bac_plus_five: '> BAC +5'
       contact_kinds:
-        current_employee: Salarié en poste
-        job_seeker: Demandeur d'emploi
+        current_employee: Attualmente impiegato
+        job_seeker: In cerca di lavoro
         company: Azienda
-        student: Étudiant
+        student: Studente
     session:
-      fully_booked: Completa
+      fully_booked: Al completo
       program: Programma
       hasUserLimit: Ha un limite di utenti
-      userLimit: Limite utente
+      userLimit: Limite utenti
       start_date: Data di inizio
       end_date: Data di fine
       argument_ids: Argomenti
@@ -852,8 +852,8 @@ it:
     three_sixty_learning/program:
       group_items: Gruppi associati
       best_seller_tag: Tag bestseller
-      short_description: Breve descrizione (max 120 caratteri)
-      recommended_programs: Percorsi consigliati
+      short_description: Descrizione breve (max 120 c)
+      recommended_programs: Programmi consigliati
       og_title: Titolo OG
       og_description: Descrizione OG
       meta_description: Meta descrizione
@@ -877,7 +877,7 @@ it:
       updated_at: Aggiornato alle
       author_id: Autore
       no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
-      open_for_registrations_session_presenter: I clienti saranno aggiunti alla seguente sessione
+      open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
       session_subscription_modes:
         unique: Unica
         selectable: Selezionabile
@@ -890,7 +890,7 @@ it:
     administrator:
       email: E-mail
       password: Password
-      email_recipient: Ricevitore notifiche e-mail
+      email_recipient: Destinatario notifiche e-mail
       password_confirmation: Conferma password
       accepted_legal_notice_at: Avviso legale
       first_name: Nome
@@ -900,7 +900,7 @@ it:
         collaborator: Collaboratore
         administrator: Amministratore
         manager: Manager
-        account_owner: Titolare dell'account
+        account_owner: Titolare account
       created_at: Creato il
       payment_transactions: Acquisti
       registrations: Iscrizioni
@@ -910,7 +910,7 @@ it:
       accepted_legal_notice_at: Avviso legale
       first_name: Nome
       last_name: Cognome
-      custom_field_values: Valori dei campi personalizzati
+      custom_field_values: Valori campi personalizzati
     payment_transaction:
       invoice: Fattura
       stripe_charge_ids: ID addebito Stripe
@@ -968,7 +968,7 @@ it:
     learning_items_skill:
       skill: Nome
     subscription:
-      canceled_at: Annullato il
+      canceled_at: Annullato alle
       current_period_end: Fine del periodo corrente
       current_period_start: Inizio del periodo corrente
       cancel_at: Annulla il
@@ -1159,7 +1159,7 @@ it:
         first_name: Nome
         last_name: Cognome
         organization: Organizzazione
-        user: utente
+        user: Utente
         full_name: Nome completo
         avatar: Immagine del profilo
       invoice_billing_detail_form:
@@ -1170,11 +1170,11 @@ it:
         to_last_name: Cognome
         to_email: E-mail
         to_phone: Telefono
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email di contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        to_company_name: Azienda/Agenzia
+        to_company_name: Nome azienda
         to_tax_number: Partita IVA
         to_line_1: Riga indirizzo 1
         to_line_2: Riga indirizzo 2
@@ -1182,7 +1182,7 @@ it:
         to_country: Paese
         to_postal_code: CAP
       quote:
-        purchase_order_number: Numero dell'ordine di acquisto
+        purchase_order_number: Numero ordine d'acquisto
         billable_kind: Tipo di fatturazione
         billable_kinds:
           individual: Individuale
@@ -1197,15 +1197,15 @@ it:
         to_line_2: Riga 2
         to_phone: Telefono
         to_postal_code: CAP
-        to_company_name: Nome dell'azienda
+        to_company_name: Nome azienda
         to_email: E-mail
         to_first_name: Nome
         to_last_name: Cognome
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email di contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        line_items: Voci di linea
+        line_items: Prodotti
         pdf: PDF
         city: Città
         country: Paese
@@ -1213,7 +1213,7 @@ it:
         line_2: Riga 2
         phone: Telefono
         postal_code: CAP
-        company_name: Nome dell'azienda
+        company_name: Nome azienda
         email: E-mail
         first_name: Nome
         last_name: Cognome
@@ -1232,33 +1232,33 @@ it:
         billable_kinds:
           individual: Individuo
           company: Azienda
-        to_tax_number: Numero di partita IVA
+        to_tax_number: Partita IVA
         user: utente
         pdf_record: PDF
         number: Numero
         to_city: Città
         to_country: Paese
-        to_line_1: Indirizzo riga 1
-        to_line_2: Indirizzo riga 2
+        to_line_1: Riga 1
+        to_line_2: Riga 2
         to_phone: Telefono
         to_postal_code: CAP
-        to_company_name: Nome dell'azienda
+        to_company_name: Nome azienda
         to_email: E-mail
         to_first_name: Nome
         to_last_name: Cognome
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email del contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        line_items: Elementi
+        line_items: Prodotti
         pdf: PDF
         city: Città
         country: Paese
-        line_1: Indirizzo riga 1
-        line_2: Indirizzo riga 2
+        line_1: Riga 1
+        line_2: Riga 2
         phone: Telefono
         postal_code: CAP
-        company_name: Nome dell'azienda
+        company_name: Nome azienda
         email: E-mail
         first_name: Nome
         last_name: Cognome
@@ -1279,16 +1279,16 @@ it:
         password: Password
         name: Nome dell'organizzazione
         learners_count: Numero di studenti
-        organization_owner_last_name: Cognome gestore
-        organization_owner_first_name: Nome del gestore
-        first_name: Nome del gestore
-        last_name: Cognome gestore
+        organization_owner_last_name: Cognome proprietario
+        organization_owner_first_name: Nome proprietario
+        first_name: Nome proprietario
+        last_name: Cognome proprietario
         organization_owner_email: Email del gestore
         email: Email del Manager
         organization: Organizzazione
-        organization_owner: Titolare dell'account
+        organization_owner: Titolare account
       organization:
-        organization_title: Organisation
+        organization_title: Organizzazione
         general_informations: Informazioni generali
         Configuration: Configurazione
         lms_configuration: Configurazione LMS
@@ -1313,8 +1313,8 @@ it:
         create_collaborator_on_lms_from_import: Creazione di collaboratore su LMS durante l'importazione (o creazione)
         name: Nome dell'organizzazione
         learners_count: Numero di studenti
-        last_name: Cognome gestore
-        first_name: Nome del gestore
+        last_name: Cognome proprietario
+        first_name: Nome proprietario
         email: Email del Manager
         allow_buy_budget: Abilita la modalità budget
         enable_collaborator_upload: Abilita caricamento collaboratori
@@ -1381,26 +1381,26 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        payment_integration: Integrazione di pagamento
-        website_tracking: Monitoraggio del sito web
+        payment_integration: Integrazione pagamento
+        website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
         subscription_config: Configurazione abbonamento
-        admin_primary_color: Colore primario dell'amministratore
-        google_map_api_key: Chiave API di Google Maps
+        admin_primary_color: Colore primario amministratore
+        google_map_api_key: Chiave API Google Maps
         bank_account_name: Nome conto bancario
-        billing_details_company_name: Nome dell'azienda
-        billing_details_company_number: Numero dell'azienda
+        billing_details_company_name: Nome azienda
+        billing_details_company_number: Numero azienda
         billing_details_line_1: Riga indirizzo 1
         billing_details_line_2: Riga indirizzo 2
         billing_details_city: Città
         billing_details_zip_code: CAP
         billing_details_country: Paese
         billing_details_email: E-mail
-        billing_details_tax_number: Numero di partita IVA
-        billing_details_invoice_prefix: Prefisso di fatturazione
+        billing_details_tax_number: Partita IVA
+        billing_details_invoice_prefix: Prefisso fattura
         billing_details_send_invoice_after_checkout: Invia fattura automaticamente
-        billing_details_current_increment: Incremento del punto di partenza
+        billing_details_current_increment: Numero iniziale fattura
         enable_sign_ups: Mostra banner aziendale
         default_currency_code: Valuta predefinita
         default_language_code: Lingua predefinita
@@ -1408,28 +1408,28 @@ it:
         present_alternate_languages_codes: Lingue alternative
         activate_authors_module: Attiva modulo autori
         enable_search: Attiva ricerca
-        enable_contact_page: Attiva pagina dei contatti
-        show_filters_on_homepage: Mostra filtri nella homepage
-        support_email: Email di supporto
-        support_phone_number: Numero di telefono di supporto
-        email_recipient: Email del destinatario per le notifiche
-        active_fundings_filter: Filtri di finanziamento visibili
-        active_checkout_types_filter: Filtri dei modelli di business visibili
+        enable_contact_page: Attiva pagina contatti
+        show_filters_on_homepage: Mostra filtri su homepage
+        support_email: E-mail assistenza
+        support_phone_number: Numero di telefono assistenza
+        email_recipient: E-mail destinatario per notifiche
+        active_fundings_filter: Filtri finanziamenti visibili
+        active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
         active_skills_filter: Filtri competenze visibili
         google_tag_manager_container_id: ID contenitore GTM
-        send_customer_confirmation_email: Invia email di conferma cliente
+        send_customer_confirmation_email: Invia e-mail di conferma cliente
         maintenance_message: Messaggio di manutenzione
         maintenance_mode: Modalità di manutenzione
-        backoffice_language: Lingua del backoffice
+        backoffice_language: Lingua backoffice
         default_locale: Lingua predefinita
         program_index_seo_title: Pagina catalogo titoli SEO (indice)
         program_index_meta_description: Pagina catalogo meta descrizione (indice)
         program_index_og_title: Pagina catalogo titoli OG (indice)
         program_index_og_description: Pagina catalogo descrizione OG (indice)
-        account_name: Nome utente
-        account_subdomain: Sottodominio dell'account
-        account_owner: Titolare dell'account
+        account_name: Nome account
+        account_subdomain: Sottodominio account
+        account_owner: Titolare account
         locale: Lingua
         moodle_lms_base_url: Moodle URL di base LMS
         three_sixty_learning_base_url: 360Learning URL di base LMS
@@ -1437,14 +1437,14 @@ it:
         three_sixty_learning_company_id: ID organizzazione 360Learning
         three_sixty_learning_sso_secret: SSO segreto
         revocation_notice_period_in_days: Periodo di preavviso di revoca in giorni
-        subscription_grace_period_in_days: Periodo di tolleranza dell'abbonamento in giorni
+        subscription_grace_period_in_days: Periodo di grazia abbonamento in giorni
         rise_up_partner_id: Partner RiseUp
       invoice:
-        purchase_order_number: Numero d'ordine d'acquisto
+        purchase_order_number: Numero ordine d'acquisto
         billable_kind:
           individual: Individuale
           company: Azienda
-        to_tax_number: Numero di partita IVA
+        to_tax_number: Partita IVA
         user: Cliente
         pdf_record: PDF
         number: Numero
@@ -1454,15 +1454,15 @@ it:
         to_line_2: Riga 2
         to_phone: Telefono
         to_postal_code: CAP
-        to_company_name: Nome dell'azienda
+        to_company_name: Nome azienda
         to_email: E-mail
         to_first_name: Nome
         to_last_name: Cognome
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email del contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        line_items: Elementi della riga
+        line_items: Prodotti
         pdf: PDF
         statuses:
           open: Apri
@@ -1471,17 +1471,17 @@ it:
           draft: Bozza
           paid: Pagato
       billing_detail:
-        next_invoice_number: Numero di fattura successiva
-        invoice_prefix: Prefisso di fatturazione
-        current_increment: Incremento del punto di partenza
+        next_invoice_number: Numero fattura successiva
+        invoice_prefix: Prefisso nome fattura
+        current_increment: Numero iniziale fattura
         email: E-mail
         send_invoice_after_checkout: Invia fattura automaticamente
-        company_name: Azienda/Agenzia
+        company_name: Nome azienda
         line_1: Riga indirizzo 1
         line_2: Riga indirizzo 2
         city: Città
         country: Paese
-        postal_code: Cap
+        postal_code: CAP
       argument:
         description: Descrizione
         identifier: Identificatore
@@ -1495,12 +1495,12 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
-        allow_user_signup: Consenti all'utente di registrarsi
-        allow_user_signin: Consenti all'utente di registrarsi
+        allow_user_signup: Consenti all'utente di iscriversi
+        allow_user_signin: Consenti all'utente di accedere
         access_type: Tipo di accesso
         access_types:
           public: Pubblico
-          private: Privata
+          private: Privato
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -1525,7 +1525,7 @@ it:
         first_name: Nome
         last_name: Cognome
         message: Messaggio
-        company_name: Nome dell'azienda
+        company_name: Nome azienda
         phone: Telefono
         phone_number: Telefono
         user: Cliente
@@ -1556,7 +1556,7 @@ it:
           company: Azienda
           student: Étudiant
       session:
-        fully_booked: Completamente prenotato
+        fully_booked: Al completo
         program: Programma
         hasUserLimit: Ha un limite di utenti
         userLimit: Limite utente
@@ -1606,8 +1606,8 @@ it:
       three_sixty_learning/program:
         group_items: Gruppi associati
         best_seller_tag: Tag Bestseller
-        short_description: Breve descrizione (Max 120 c)
-        recommended_programs: Addestramenti raccomandati
+        short_description: Descrizione breve (max 120 c)
+        recommended_programs: Programmi consigliati
         og_title: Titolo OG
         og_description: Descrizione OG
         meta_description: Meta descrizione
@@ -1625,13 +1625,13 @@ it:
         category: Categoria
         goals: Obiettivi
         yunoo_title: Titolo Yunoo
-        headline: Headline
+        headline: Titolo
         description: Descrizione
         created_at: Creato il
         updated_at: Aggiornato alle
         author_id: Autore
-        no_available_open_session: There are no session that match the mode you selected
-        open_for_registrations_session_presenter: I clienti saranno aggiunti alla seguente sessione
+        no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
+        open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
         session_subscription_modes:
           unique: Unico
           selectable: Selezionabile
@@ -1654,7 +1654,7 @@ it:
           collaborator: Collaboratore
           administrator: Amministratore
           manager: Manager
-          account_owner: Titolare dell'account
+          account_owner: Titolare account
         created_at: Creato il
         payment_transactions: Acquisti
         registrations: Iscrizioni
@@ -1664,7 +1664,7 @@ it:
         accepted_legal_notice_at: Avviso legale
         first_name: Nome
         last_name: Cognome
-        custom_field_values: Valori dei campi personalizzati
+        custom_field_values: Valori campi personalizzati
       payment_transaction:
         invoice: Fattura
         stripe_charge_ids: ID addebito Stripe
@@ -1722,7 +1722,7 @@ it:
       learning_items_skill:
         skill: Nome
       subscription:
-        canceled_at: Annullato il
+        canceled_at: Annullato alle
         current_period_end: Fine del periodo corrente
         current_period_start: Inizio del periodo corrente
         cancel_at: Annulla il
@@ -1919,7 +1919,7 @@ it:
         first_name: Nome
         last_name: Cognome
         organization: Organizzazione
-        user: utente
+        user: Utente
         full_name: Nome completo
         avatar: Immagine del profilo
       invoice_billing_detail_form:
@@ -1930,11 +1930,11 @@ it:
         to_last_name: Cognome
         to_email: E-mail
         to_phone: Telefono
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email di contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        to_company_name: Azienda/Agenzia
+        to_company_name: Nome azienda
         to_tax_number: Partita IVA
         to_line_1: Riga indirizzo 1
         to_line_2: Riga indirizzo 2
@@ -1942,7 +1942,7 @@ it:
         to_country: Paese
         to_postal_code: CAP
       quote:
-        purchase_order_number: Numero dell'ordine di acquisto
+        purchase_order_number: Numero ordine d'acquisto
         billable_kind: Tipo di fatturazione
         billable_kinds:
           individual: Individuale
@@ -1957,15 +1957,15 @@ it:
         to_line_2: Riga 2
         to_phone: Telefono
         to_postal_code: CAP
-        to_company_name: Nome dell'azienda
+        to_company_name: Nome azienda
         to_email: E-mail
         to_first_name: Nome
         to_last_name: Cognome
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email di contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        line_items: Elementi riga
+        line_items: Prodotti
         pdf: PDF
         city: Città
         country: Paese
@@ -1973,7 +1973,7 @@ it:
         line_2: Riga 2
         phone: Telefono
         postal_code: CAP
-        company_name: Nome dell'azienda
+        company_name: Nome azienda
         email: E-mail
         first_name: Nome
         last_name: Cognome
@@ -2002,15 +2002,15 @@ it:
         to_line_2: Riga 2
         to_phone: Telefono
         to_postal_code: CAP
-        to_company_name: Nome dell'azienda
+        to_company_name: Nome azienda
         to_email: E-mail
         to_first_name: Nome
         to_last_name: Cognome
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email di contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        line_items: Elementi riga
+        line_items: Prodotti
         pdf: PDF
         city: Città
         country: Paese
@@ -2018,7 +2018,7 @@ it:
         line_2: Riga 2
         phone: Telefono
         postal_code: CAP
-        company_name: Nome dell'azienda
+        company_name: Nome azienda
         email: E-mail
         first_name: Nome
         last_name: Cognome
@@ -2039,16 +2039,16 @@ it:
         password: Password
         name: Nome dell'organizzazione
         learners_count: Numero di studenti
-        organization_owner_last_name: Cognome del gestore
-        organization_owner_first_name: Nome del gestore
-        first_name: Nome del gestore
+        organization_owner_last_name: Cognome proprietario
+        organization_owner_first_name: Nome proprietario
+        first_name: Nome proprietario
         last_name: Cognome del gestore
         organization_owner_email: Email del gestore
         email: Email del gestore
         organization: Organizzazione
-        organization_owner: Titolare dell'account
+        organization_owner: Titolare account
       organization:
-        organization_title: Organisation
+        organization_title: Organizzazione
         general_informations: Informazioni generali
         Configuration: Configurazione
         lms_configuration: Configurazione LMS
@@ -2141,15 +2141,15 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        payment_integration: Integrazione di pagamento
-        website_tracking: Tracciamento sito web
+        payment_integration: Integrazione pagamento
+        website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
         subscription_config: Configurazione abbonamento
-        admin_primary_color: Colore primario Admin
-        google_map_api_key: Chiave API di Google Maps
+        admin_primary_color: Colore primario amministratore
+        google_map_api_key: Chiave API Google Maps
         bank_account_name: Nome conto bancario
-        billing_details_company_name: Nome dell'azienda
+        billing_details_company_name: Nome azienda
         billing_details_company_number: Numero azienda
         billing_details_line_1: Riga indirizzo 1
         billing_details_line_2: Riga indirizzo 2
@@ -2157,10 +2157,10 @@ it:
         billing_details_zip_code: CAP
         billing_details_country: Paese
         billing_details_email: E-mail
-        billing_details_tax_number: Numero di partita IVA
+        billing_details_tax_number: Partita IVA
         billing_details_invoice_prefix: Prefisso fattura
         billing_details_send_invoice_after_checkout: Invia fattura automaticamente
-        billing_details_current_increment: Incremento del punto di partenza
+        billing_details_current_increment: Numero iniziale fattura
         enable_sign_ups: Mostra banner aziendale
         default_currency_code: Valuta predefinita
         default_language_code: Lingua predefinita
@@ -2168,28 +2168,28 @@ it:
         present_alternate_languages_codes: Lingue alternative
         activate_authors_module: Attiva modulo autori
         enable_search: Attiva ricerca
-        enable_contact_page: Attiva pagina dei contatti
-        show_filters_on_homepage: Mostra filtri nella homepage
-        support_email: Email di supporto
-        support_phone_number: Numero di telefono di supporto
-        email_recipient: Indirizzo email del destinatario per le notifiche
-        active_fundings_filter: Filtri di finanziamento visibili
-        active_checkout_types_filter: Filtri dei modelli di business visibili
+        enable_contact_page: Attiva pagina contatti
+        show_filters_on_homepage: Mostra filtri su homepage
+        support_email: E-mail assistenza
+        support_phone_number: Numero di telefono assistenza
+        email_recipient: E-mail destinatario per notifiche
+        active_fundings_filter: Filtri finanziamenti visibili
+        active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
         active_skills_filter: Filtri competenze visibili
         google_tag_manager_container_id: ID contenitore GTM
-        send_customer_confirmation_email: Invia email di conferma cliente
+        send_customer_confirmation_email: Invia e-mail di conferma cliente
         maintenance_message: Messaggio di manutenzione
         maintenance_mode: Modalità di manutenzione
-        backoffice_language: Lingua del backoffice
+        backoffice_language: Lingua backoffice
         default_locale: Lingua predefinita
         program_index_seo_title: Pagina catalogo titoli SEO (indice)
         program_index_meta_description: Pagina catalogo meta descrizione (indice)
         program_index_og_title: Pagina catalogo titoli OG (indice)
         program_index_og_description: Pagina catalogo descrizione OG (indice)
-        account_name: Nome utente
-        account_subdomain: Sottodominio dell'account
-        account_owner: Titolare dell'account
+        account_name: Nome account
+        account_subdomain: Sottodominio account
+        account_owner: Titolare account
         locale: Lingua
         moodle_lms_base_url: Moodle URL di base LMS
         three_sixty_learning_base_url: 360Learning URL di base LMS
@@ -2197,14 +2197,14 @@ it:
         three_sixty_learning_company_id: ID organizzazione 360Learning
         three_sixty_learning_sso_secret: SSO segreto
         revocation_notice_period_in_days: Periodo di preavviso di revoca in giorni
-        subscription_grace_period_in_days: Periodo di tolleranza dell'abbonamento in giorni
+        subscription_grace_period_in_days: Periodo di grazia abbonamento in giorni
         rise_up_partner_id: Partner RiseUp
       invoice:
-        purchase_order_number: Numero dell'ordine d'acquisto
+        purchase_order_number: Numero ordine d'acquisto
         billable_kind:
           individual: Individuale
           company: Azienda
-        to_tax_number: Numero di partita IVA
+        to_tax_number: Partita IVA
         user: Cliente
         pdf_record: PDF
         number: Numero
@@ -2214,34 +2214,34 @@ it:
         to_line_2: Riga 2
         to_phone: Telefono
         to_postal_code: CAP
-        to_company_name: Nome dell'azienda
+        to_company_name: Nome azienda
         to_email: E-mail
         to_first_name: Nome
         to_last_name: Cognome
-        to_contact_first_name: Nome del contatto
-        to_contact_last_name: Cognome del contatto
-        to_contact_email: Email di contatto
+        to_contact_first_name: Nome contatto
+        to_contact_last_name: Cognome contatto
+        to_contact_email: E-mail contatto
         to_contact_phone: Telefono contatto
-        line_items: Elementi della riga
+        line_items: Prodotti
         pdf: PDF
         statuses:
-          open: Apri
+          open: Aperto
           accepted: Accettato
           canceled: Annullato
           draft: Bozza
           paid: Pagato
       billing_detail:
-        next_invoice_number: Numero di fattura successiva
-        invoice_prefix: Prefisso di fatturazione
+        next_invoice_number: Numero fattura successiva
+        invoice_prefix: Prefisso nome fattura
         current_increment: Incremento del punto di partenza
         email: E-mail
         send_invoice_after_checkout: Invia fattura automaticamente
-        company_name: Azienda/Agenzia
+        company_name: Nome azienda
         line_1: Riga indirizzo 1
         line_2: Riga indirizzo 2
         city: Città
         country: Paese
-        postal_code: Cap
+        postal_code: CAP
       argument:
         description: Descrizione
         identifier: Identificatore
@@ -2255,12 +2255,12 @@ it:
         products: Prodotti
         is_default: Predefinito
         catalogs_products: Prodotti
-        allow_user_signup: Consenti all'utente di registrarsi
-        allow_user_signin: Consenti all'utente di registrarsi
+        allow_user_signup: Consenti all'utente di iscriversi
+        allow_user_signin: Consenti all'utente di accedere
         access_type: Tipo di accesso
         access_types:
           public: Pubblico
-          private: Privata
+          private: Privato
       catalogs_product:
         catalog: Catalogo
         product: Prodotto
@@ -2279,13 +2279,13 @@ it:
           training_request: Richiesta di formazione
         contact_kind: Tipo di contatto
         contact_level: Livello di contatto
-        sent_at: Invialo
+        sent_at: Inviato alle
         status: Stato
         email: E-mail
         first_name: Nome
         last_name: Cognome
         message: Messaggio
-        company_name: Nome dell'azienda
+        company_name: Nome azienda
         phone: Telefono
         phone_number: Telefono
         user: Cliente
@@ -2295,8 +2295,8 @@ it:
         themes_of_interest: Argomenti di interesse
         statuses:
           to_do: Da fare
-          doing: Facendo
-          done: Fatto
+          doing: In corso
+          done: Completato
         learners_counts:
           one: 1
           two_to_ten: Tra 2 e 10
@@ -2311,15 +2311,15 @@ it:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Salarié en poste
-          job_seeker: Demandeur d'emploi
+          current_employee: Attualmente impiegato
+          job_seeker: In cerca di lavoro
           company: Azienda
-          student: Étudiant
+          student: Studente
       session:
-        fully_booked: Tutto esaurito
+        fully_booked: Al completo
         program: Programma
         hasUserLimit: Ha un limite di utenti
-        userLimit: Limite utente
+        userLimit: Limite utenti
         start_date: Data di inizio
         end_date: Data di fine
         argument_ids: Argomenti
@@ -2366,8 +2366,8 @@ it:
       three_sixty_learning/program:
         group_items: Gruppi associati
         best_seller_tag: Tag best seller
-        short_description: Breve descrizione (massimo 120 caratteri)
-        recommended_programs: Addestramenti raccomandati
+        short_description: Descrizione breve (max 120 c)
+        recommended_programs: Programmi consigliati
         og_title: Titolo OG
         og_description: Descrizione OG
         meta_description: Meta descrizione
@@ -2387,13 +2387,13 @@ it:
         yunoo_title: Titolo Yunoo
         headline: Titolo
         description: Descrizione
-        created_at: Creato il
+        created_at: Creato alle
         updated_at: Aggiornato alle
         author_id: Autore
-        no_available_open_session: Non ci sono sessioni che corrispondono alla modalità selezionata
-        open_for_registrations_session_presenter: I clienti saranno aggiunti alla seguente sessione
+        no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
+        open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
         session_subscription_modes:
-          unique: Unica
+          unique: Unico
           selectable: Selezionabile
       shop:
         currency: Valuta
@@ -2404,7 +2404,7 @@ it:
       administrator:
         email: E-mail
         password: Password
-        email_recipient: Ricevitore notifiche e-mail
+        email_recipient: Destinatario notifiche e-mail
         password_confirmation: Conferma password
         accepted_legal_notice_at: Avviso legale
         first_name: Nome
@@ -2413,9 +2413,9 @@ it:
         types:
           collaborator: Collaboratore
           administrator: Amministratore
-          manager: Manager
-          account_owner: Titolare dell'account
-        created_at: Creato il
+          manager: Proprietario
+          account_owner: Titolare account
+        created_at: Creato alle
         payment_transactions: Acquisti
         registrations: Iscrizioni
         email: e-mail
@@ -2424,7 +2424,7 @@ it:
         accepted_legal_notice_at: Avviso legale
         first_name: Nome
         last_name: Cognome
-        custom_field_values: Valeurs des champs personnalisés
+        custom_field_values: Valori campi personalizzati
       payment_transaction:
         invoice: Fattura
         stripe_charge_ids: ID addebito Stripe
@@ -3128,7 +3128,7 @@ it:
         billing_details_country: Paese
         billing_details_email: E-mail
         billing_details_tax_number: Partita IVA
-        billing_details_invoice_prefix: Prefisso di fatturazione
+        billing_details_invoice_prefix: Prefisso fattura
         billing_details_send_invoice_after_checkout: Invia fattura automaticamente
         billing_details_current_increment: Numero iniziale fattura
         enable_sign_ups: Mostra banner aziendale
@@ -3174,7 +3174,7 @@ it:
         billable_kind:
           individual: Individuale
           company: Azienda
-        to_tax_number: Numero d'imposta
+        to_tax_number: Partita IVA
         user: Cliente
         pdf_record: PDF
         number: Numero
@@ -3201,8 +3201,8 @@ it:
           draft: Bozza
           paid: Pagato
       billing_detail:
-        next_invoice_number: Numero di fattura successiva
-        invoice_prefix: Prefisso di fatturazione
+        next_invoice_number: Numero fattura successiva
+        invoice_prefix: Prefisso nome fattura
         current_increment: Numero iniziale fattura
         email: E-mail
         send_invoice_after_checkout: Invia fattura automaticamente
@@ -3336,7 +3336,7 @@ it:
       three_sixty_learning/program:
         group_items: Gruppi associati
         best_seller_tag: Tag bestseller
-        short_description: Breve descrizione (Max 120 c)
+        short_description: Descrizione breve (max 120 c)
         recommended_programs: Programmi consigliati
         og_title: Titolo OG
         og_description: Descrizione OG
@@ -3452,7 +3452,7 @@ it:
       learning_items_skill:
         skill: Nome
       subscription:
-        canceled_at: Annullato il
+        canceled_at: Annullato alle
         current_period_end: Fine del periodo corrente
         current_period_start: Inizio del periodo corrente
         cancel_at: Annulla il
@@ -4612,6 +4612,7 @@ it:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Payment link was successfully sent
       missing_stripe_price_id: Compila questo campo Stripe price id
       approve_modal:
         title: Approva la richiesta di registrazione

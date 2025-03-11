@@ -4732,6 +4732,7 @@ pl:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Link do płatności został pomyślnie wysłany
       missing_stripe_price_id: Wypełnij identyfikator ceny Stripe
       approve_modal:
         title: Zatwierdź Żądanie rejestracji

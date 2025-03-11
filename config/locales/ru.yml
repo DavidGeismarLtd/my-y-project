@@ -4732,6 +4732,7 @@ ru:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Ссылка для оплаты успешно отправлена
       missing_stripe_price_id: Заполните идентификатор цены Stripe
       approve_modal:
         title: Одобрить запрос на регистрацию

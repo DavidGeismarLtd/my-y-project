@@ -4732,6 +4732,7 @@ cs:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Platba byla úspěšně odeslána
       missing_stripe_price_id: Vyplňte Stripe price id
       approve_modal:
         title: Schválit žádost o registraci

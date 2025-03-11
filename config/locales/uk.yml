@@ -4732,6 +4732,7 @@ uk:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: Посилання на оплату було успішно надіслано
       missing_stripe_price_id: Please fill the Stripe price id
       approve_modal:
         title: Схвалити запит на реєстрацію

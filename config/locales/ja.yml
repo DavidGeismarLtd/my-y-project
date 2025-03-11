@@ -4552,6 +4552,7 @@ ja:
       truncate: ...
   admin:
     registration_requests:
+      payment_link_sent: 支払いリンクは正常に送信されました
       missing_stripe_price_id: '「Stripe価格ID」を入力してください'
       approve_modal:
         title: 登録リクエストを承認する
