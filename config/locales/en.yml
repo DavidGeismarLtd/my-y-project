@@ -249,6 +249,7 @@ en:
         publication_status: "The languages in which the product will be published."
         catalogs: "The catalogs in which this product will be displayed."
       global_config:
+        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
         timezone: "Timezone - Your learners will be created in the LMS with this timezone."
         email_recipient: "Notification recipient email (account creation, purchases, etc.)."
         backoffice_language: "Backoffice language."
@@ -631,7 +632,9 @@ en:
       support: "Support"
       social_logins: "Socials sign in"
       stripe_integration: "Stripe integration"
+      stripe_webhook_signature: "Stripe webhook signature"
       payment_integration: Payment integration
+      lms_integration: LMS integration
       website_tracking: "Website tracking"
       bank_account_details: "Bank account details"
       design_settings: "Design settings"
@@ -987,6 +990,8 @@ en:
       last_name: Last name
       access_control_list: Permissions
     product:
+      recommended_products: Recommended products
+      recommended_product_ids: Recommended products
       general_informations: General informations
       seo_configuration: SEO configuration
       marketing: Marketing

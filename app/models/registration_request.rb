@@ -72,8 +72,8 @@ class RegistrationRequest < ApplicationRecord
     URI::MailTo::EMAIL_REGEXP.match?(email)
   end
 
-  def create_registrations_and_unlock_access
-    ::IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
+  def deliver_access_or_seats
+    ::DeliverAccessOrSeatsService.call(
       learner: user,
       locale: account.default_language_code,
       products_learning_items: products_metadata,

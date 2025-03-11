@@ -249,6 +249,7 @@ sr-Latn:
         publication_status: "Jezici na kojima će proizvod biti objavljen."
         catalogs: "Katalozi u kojima će ovaj proizvod biti prikazan."
       global_config:
+        stripe_webhook_signature: "Potpis webhooka koji je poslat od strane Stripe-a da bi potvrдио autentičnost zatraži."
         timezone: "Vremenska zona - Vaši učenici će biti kreirani u LMS sa ovom vremenskom zonom."
         email_recipient: "E-mail adresa primaoca obaveštenja (kreiranje naloga, kupovine, itd)."
         backoffice_language: "Jezik backoffice-a."
@@ -627,7 +628,9 @@ sr-Latn:
       support: "Podrška"
       social_logins: "Društvene prijave"
       stripe_integration: "Integracija sa Stripe"
+      stripe_webhook_signature: "Potpis Stripe webhooka"
       payment_integration: Integracija plaćanja
+      lms_integration: LMS integracija
       website_tracking: "Praćenje internet stranice"
       bank_account_details: "Pojedinosti o bankovnom računu"
       design_settings: "Postavke dizajna"
@@ -983,6 +986,8 @@ sr-Latn:
       last_name: Prezime
       access_control_list: Dozvole
     product:
+      recommended_products: Preporučena obuka
+      recommended_product_ids: Preporučena obuka
       general_informations: Opšte informacije
       seo_configuration: SEO konfiguracija
       marketing: Marketing
@@ -1381,7 +1386,9 @@ sr-Latn:
         support: Podrška
         social_logins: Društvene prijave
         stripe_integration: Stripe integracija
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integracija plaćanja
+        lms_integration: LMS integration
         website_tracking: Praćenje vebsajta
         bank_account_details: Detalji o bankovnom računu
         design_settings: Podešavanja dizajna
@@ -1737,6 +1744,8 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Opšte informacije
         seo_configuration: SEO konfiguracija
         marketing: Marketing
@@ -2141,7 +2150,9 @@ sr-Latn:
         support: Podrška
         social_logins: Socijalne prijave
         stripe_integration: Stripe integracija
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integracija plaćanja
+        lms_integration: LMS integration
         website_tracking: Praćenje web stranice
         bank_account_details: Detalji bankovnog računa
         design_settings: Postavke dizajna
@@ -2497,6 +2508,8 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Opšte informacije
         seo_configuration: SEO konfiguracija
         marketing: Marketing
@@ -3167,7 +3180,9 @@ sr-Latn:
         support: Podrška
         social_logins: Društveni logini
         stripe_integration: Integracija sa Stripe-om
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integracija plaćanja
+        lms_integration: LMS integration
         website_tracking: Praćenje internet stranice
         bank_account_details: Pojedinosti o bankovnom računu
         design_settings: Postavke dizajna
@@ -3523,6 +3538,8 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Opšte informacije
         seo_configuration: SEO Konfiguracija
         marketing: Marketing

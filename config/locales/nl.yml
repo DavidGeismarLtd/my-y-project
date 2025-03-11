@@ -249,6 +249,7 @@ nl:
         publication_status: "De talen waarin het product zal worden gepubliceerd."
         catalogs: "De catalogi waarin dit product wordt weergegeven."
       global_config:
+        stripe_webhook_signature: "De handtekening van de webhook die door Stripe is verzonden om de authenticiteit van het verzoek te verifiëren."
         timezone: "Tijdzone - Uw leerlingen worden in de LMS aangemaakt met deze tijdzone."
         email_recipient: "E-mailadres van ontvanger voor meldingen (accountcreatie, aankopen, enz.)."
         backoffice_language: "Backoffice-taal."
@@ -627,7 +628,9 @@ nl:
       support: "Ondersteuning"
       social_logins: "Sociale logins"
       stripe_integration: "Stripe-integratie"
+      stripe_webhook_signature: "Stripe webhook handtekening"
       payment_integration: Betalingsintegratie
+      lms_integration: LMS-integratie
       website_tracking: "Website-tracking"
       bank_account_details: "Bankrekeninggegevens"
       design_settings: "Ontwerpinstellingen"
@@ -983,6 +986,8 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
+      recommended_products: Aanbevolen producten
+      recommended_product_ids: Aanbevolen producten
       general_informations: Algemene informatie
       seo_configuration: SEO Configuratie
       marketing: Marketing
@@ -1381,7 +1386,9 @@ nl:
         support: Ondersteuning
         social_logins: Sociale logins
         stripe_integration: Stripe-integratie
+        stripe_webhook_signature: Stripe webhook handtekening
         payment_integration: Betalingsintegratie
+        lms_integration: LMS-integratie
         website_tracking: Volgen van gebruikers
         bank_account_details: Bankrekeninggegevens
         design_settings: Ontwerpinstellingen
@@ -1737,6 +1744,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        recommended_products: Aanbevolen producten
+        recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
         seo_configuration: SEO-configuratie
         marketing: Marketing
@@ -2141,7 +2150,9 @@ nl:
         support: Ondersteuning
         social_logins: Sociale logins
         stripe_integration: Stripe-integratie
+        stripe_webhook_signature: Stripe webhook handtekening
         payment_integration: Betaalintegratie
+        lms_integration: LMS-integratie
         website_tracking: Volgen van website
         bank_account_details: Bankrekeninggegevens
         design_settings: Ontwerpsinstellingen
@@ -2497,6 +2508,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        recommended_products: Aanbevolen producten
+        recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
         seo_configuration: SEO-configuratie
         marketing: Marketing
@@ -3111,7 +3124,9 @@ nl:
         support: Ondersteuning
         social_logins: Sociale logins
         stripe_integration: Stripe-integratie
+        stripe_webhook_signature: Stripe webhook handtekening
         payment_integration: Betaalintegratie
+        lms_integration: LMS-integratie
         website_tracking: Website tracering
         bank_account_details: Bankrekeninggegevens
         design_settings: Ontwerpinstellingen
@@ -3467,6 +3482,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        recommended_products: Aanbevolen producten
+        recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
         seo_configuration: SEO-configuratie
         marketing: Marketing

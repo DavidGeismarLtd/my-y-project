@@ -249,6 +249,7 @@ el:
         publication_status: "Οι γλώσσες στις οποίες θα δημοσιευτεί το προϊόν."
         catalogs: "Οι κατάλογοι στους οποίους θα εμφανίζεται αυτό το προϊόν."
       global_config:
+        stripe_webhook_signature: "Η υπογραφή του webhook που αποστέλλεται από το Stripe για την επαλήθευση της αυθεντικότητας του αιτήματος."
         timezone: "Ζώνη ώρας - Οι μαθητές σας θα δημιουργηθούν στο LMS με αυτήν τη ζώνη ώρας."
         email_recipient: "Email ειδοποίησης παραλήπτη (δημιουργία λογαριασμού, αγορές κ.λπ.)."
         backoffice_language: "Γλώσσα backoffice."
@@ -627,7 +628,9 @@ el:
       support: "Υποστήριξη"
       social_logins: "Κοινωνικές συνδέσεις"
       stripe_integration: "Ενσωμάτωση Stripe"
+      stripe_webhook_signature: "Υπογραφή webhook Stripe"
       payment_integration: Ενσωμάτωση πληρωμών
+      lms_integration: Ενσωμάτωση LMS
       website_tracking: "Παρακολούθηση ιστοσελίδας"
       bank_account_details: "Στοιχεία τραπεζικού λογαριασμού"
       design_settings: "Ρυθμίσεις σχεδίασης"
@@ -983,6 +986,8 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
+      recommended_products: Προτεινόμενα προϊόντα
+      recommended_product_ids: Προτεινόμενα προϊόντα
       general_informations: Γενικές Πληροφορίες
       seo_configuration: Διαμόρφωση SEO
       marketing: Μάρκετινγκ
@@ -1381,7 +1386,9 @@ el:
         support: Υποστήριξη
         social_logins: Κοινωνικές συνδέσεις
         stripe_integration: Ενσωμάτωση Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Ενσωμάτωση πληρωμής
+        lms_integration: LMS integration
         website_tracking: Παρακολούθηση ιστοσελίδας
         bank_account_details: Λεπτομέρειες τραπεζικού λογαριασμού
         design_settings: Ρυθμίσεις σχεδιασμού
@@ -1737,6 +1744,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Γενικές πληροφορίες
         seo_configuration: Ρύθμιση SEO
         marketing: Μάρκετινγκ
@@ -2141,7 +2150,9 @@ el:
         support: Υποστήριξη
         social_logins: Κοινωνικές συνδέσεις
         stripe_integration: Ενοποίηση Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Ενοποίηση πληρωμών
+        lms_integration: LMS integration
         website_tracking: Παρακολούθηση ιστοσελίδας
         bank_account_details: Στοιχεία τραπεζικού λογαριασμού
         design_settings: Ρυθμίσεις σχεδιασμού
@@ -2497,6 +2508,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Γενικές πληροφορίες
         seo_configuration: Ρύθμιση SEO
         marketing: Μάρκετινγκ
@@ -3111,7 +3124,9 @@ el:
         support: Υποστήριξη
         social_logins: Κοινωνικές συνδέσεις
         stripe_integration: Ενσωμάτωση Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Ενσωμάτωση πληρωμής
+        lms_integration: LMS integration
         website_tracking: Παρακολούθηση ιστοσελίδας
         bank_account_details: Στοιχεία τραπεζικού λογαριασμού
         design_settings: Ρυθμίσεις σχεδίασης
@@ -3467,6 +3482,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Γενικές πληροφορίες
         seo_configuration: Ρυθμίσεις SEO
         marketing: Μάρκετινγκ

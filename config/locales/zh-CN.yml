@@ -249,6 +249,7 @@ zh-CN:
         publication_status: "产品将以这些语言发布。"
         catalogs: "此产品将显示在这些目录中。"
       global_config:
+        stripe_webhook_signature: "由 Stripe 发送的 webhook 的签名，用于验证请求的真实性。"
         timezone: "时区 - 学员将在 LMS 中根据此时区创建。"
         email_recipient: "通知接收人的电子邮件（帐户创建、购买等）。"
         backoffice_language: "后台语言。"
@@ -627,7 +628,9 @@ zh-CN:
       support: "支持"
       social_logins: "社交登录"
       stripe_integration: "Stripe 集成"
+      stripe_webhook_signature: "Stripe webhook 签名"
       payment_integration: 支付集成
+      lms_integration: LMS集成
       website_tracking: "网站跟踪"
       bank_account_details: "银行账户详情"
       design_settings: "设计设置"
@@ -983,6 +986,8 @@ zh-CN:
       last_name: 姓
       access_control_list: 权限
     product:
+      recommended_products: 推荐的产品
+      recommended_product_ids: 推荐的产品
       general_informations: 通用信息
       seo_configuration: SEO 配置
       marketing: 市场营销
@@ -1381,7 +1386,9 @@ zh-CN:
         support: 支持
         social_logins: 社交登录
         stripe_integration: Stripe 集成
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: 支付集成
+        lms_integration: LMS integration
         website_tracking: 网站跟踪
         bank_account_details: 银行账户详情
         design_settings: 设计设置
@@ -1737,6 +1744,8 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: 通用信息
         seo_configuration: SEO 配置
         marketing: 营销
@@ -2141,7 +2150,9 @@ zh-CN:
         support: 支持
         social_logins: 社交登录
         stripe_integration: Stripe 集成
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: 支付集成
+        lms_integration: LMS integration
         website_tracking: 网站跟踪
         bank_account_details: 银行账户详情
         design_settings: 设计设置
@@ -2497,6 +2508,8 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: 通用信息
         seo_configuration: SEO 配置
         marketing: 营销
@@ -3055,7 +3068,9 @@ zh-CN:
         support: 支持
         social_logins: 社交登录
         stripe_integration: Stripe集成
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: 付款集成
+        lms_integration: LMS integration
         website_tracking: 网站跟踪
         bank_account_details: 银行账户详情
         design_settings: 设计设置
@@ -3411,6 +3426,8 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: 通用信息
         seo_configuration: SEO 配置
         marketing: 营销

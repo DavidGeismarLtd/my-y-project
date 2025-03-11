@@ -249,6 +249,7 @@
         publication_status: "Språket der produktet skal publiseres"
         catalogs: "Katalogene som produktet vises i."
       global_config:
+        stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen."
         timezone: "Tidssone – Lærerne dine vil bli opprettet i LMS med denne tidssonen."
         email_recipient: "E-postvarsel til mottaker (kontooppretting, kjøp osv.)."
         backoffice_language: "Språk på administrasjonen."
@@ -627,7 +628,9 @@
       support: "Brukerstøtte"
       social_logins: "Sosiale innlogginger"
       stripe_integration: "Stripe integrasjon"
+      stripe_webhook_signature: "Stripe webhook signatur"
       payment_integration: Betaling av
+      lms_integration: LMS integrasjon
       website_tracking: "Webside sporing"
       bank_account_details: "Informasjon om bankkonto"
       design_settings: "Design innstillinger"
@@ -983,6 +986,8 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
+      recommended_products: Anbefalte produkter
+      recommended_product_ids: Anbefalte produkter
       general_informations: Generell informasjon
       seo_configuration: SEO konfigurasjon
       marketing: Markedsføring
@@ -1381,7 +1386,9 @@
         support: Brukerstøtte
         social_logins: Sosiale innlogginger
         stripe_integration: Stripe integrasjon
+        stripe_webhook_signature: Stripe webhook signatur
         payment_integration: Betaling av
+        lms_integration: LMS integrasjon
         website_tracking: Webside sporing
         bank_account_details: Informasjon om bankkonto
         design_settings: Design innstillinger
@@ -1737,6 +1744,8 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        recommended_products: Anbefalte produkter
+        recommended_product_ids: Anbefalte produkter
         general_informations: Generell informasjon
         seo_configuration: SEO konfigurasjon
         marketing: Markedsføring
@@ -2141,7 +2150,9 @@
         support: Brukerstøtte
         social_logins: Sosiale innlogginger
         stripe_integration: Stripe integrasjon
+        stripe_webhook_signature: Stripe webhook signatur
         payment_integration: Betaling av
+        lms_integration: LMS integrasjon
         website_tracking: Webside sporing
         bank_account_details: Informasjon om bankkonto
         design_settings: Design innstillinger
@@ -2497,6 +2508,8 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        recommended_products: Anbefalte produkter
+        recommended_product_ids: Anbefalte produkter
         general_informations: Generell informasjon
         seo_configuration: SEO konfigurasjon
         marketing: Markedsføring
@@ -3111,7 +3124,9 @@
         support: Brukerstøtte
         social_logins: Sosiale innlogginger
         stripe_integration: Stripe integrasjon
+        stripe_webhook_signature: Stripe webhook signatur
         payment_integration: Betaling av
+        lms_integration: LMS integrasjon
         website_tracking: Webside sporing
         bank_account_details: Informasjon om bankkonto
         design_settings: Design innstillinger
@@ -3467,6 +3482,8 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        recommended_products: Anbefalte produkter
+        recommended_product_ids: Anbefalte produkter
         general_informations: Generell informasjon
         seo_configuration: SEO konfigurasjon
         marketing: Markedsføring

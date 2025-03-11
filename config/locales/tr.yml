@@ -249,6 +249,7 @@ tr:
         publication_status: "Ürünün yayınlanacağı diller."
         catalogs: "Bu ürünün görüntüleneceği Kataloglar."
       global_config:
+        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
         timezone: "Zaman Dilimi - Öğrencileriniz bu zaman diliminde LMS'de oluşturulacaktır."
         email_recipient: "Bildirim alıcısının e-postası (hesap oluşturma, satın alımlar vb.)."
         backoffice_language: "Yönetim Paneli dili."
@@ -627,7 +628,9 @@ tr:
       support: "Destek"
       social_logins: "Sosyal medya"
       stripe_integration: "Stripe entegrasyonu"
+      stripe_webhook_signature: "Stripe webhook signature"
       payment_integration: Ödeme entegrasyonu
+      lms_integration: LMS integration
       website_tracking: "Kullanıcı takibi"
       bank_account_details: "Banka Hesap Bilgileri"
       design_settings: "Tasarım ayarları"
@@ -983,6 +986,8 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
+      recommended_products: Recommended products
+      recommended_product_ids: Recommended products
       general_informations: Genel Bilgiler
       seo_configuration: SEO Yapılandırması
       marketing: Pazarlama
@@ -1381,7 +1386,9 @@ tr:
         support: Destek
         social_logins: Sosyal girişler
         stripe_integration: Stripe entegrasyonu
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Ödeme entegrasyonu
+        lms_integration: LMS integration
         website_tracking: Web Sitesi Takibi
         bank_account_details: Banka hesap bilgileri
         design_settings: Tasarım ayarları
@@ -1737,6 +1744,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Genel Bilgiler
         seo_configuration: SEO Yapılandırması
         marketing: Pazarlama
@@ -2141,7 +2150,9 @@ tr:
         support: Destek
         social_logins: Sosyal girişler
         stripe_integration: Stripe entegrasyonu
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Ödeme entegrasyonu
+        lms_integration: LMS integration
         website_tracking: Web sitesi takibi
         bank_account_details: Banka hesap bilgileri
         design_settings: Tasarım ayarları
@@ -2497,6 +2508,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Genel Bilgiler
         seo_configuration: SEO Yapılandırması
         marketing: Pazarlama
@@ -3111,7 +3124,9 @@ tr:
         support: Destek
         social_logins: Sosyal medya girişleri
         stripe_integration: Stripe entegrasyonu
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Ödeme entegrasyonu
+        lms_integration: LMS integration
         website_tracking: Web sitesi takibi
         bank_account_details: Banka hesap bilgileri
         design_settings: Tasarım ayarları
@@ -3467,6 +3482,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Genel Bilgiler
         seo_configuration: SEO Yapılandırması
         marketing: Pazarlama

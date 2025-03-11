@@ -249,6 +249,7 @@ ja:
         publication_status: "商品が公開される言語。"
         catalogs: "この商品が表示されるカタログ。"
       global_config:
+        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
         timezone: "タイムゾーン - 学習者はこのタイムゾーンでLMSに作成されます。"
         email_recipient: "通知受信者のメールアドレス（アカウント作成、購入など）。"
         backoffice_language: "バックオフィス言語。"
@@ -627,7 +628,9 @@ ja:
       support: "サポート"
       social_logins: "ソーシャルログイン"
       stripe_integration: "Stripeインテグレーション"
+      stripe_webhook_signature: "Stripe webhook signature"
       payment_integration: 決済の統合
+      lms_integration: LMS integration
       website_tracking: "ウェブサイトのトラッキング"
       bank_account_details: "銀行口座の詳細"
       design_settings: "デザイン設定"
@@ -983,6 +986,8 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
+      recommended_products: Recommended products
+      recommended_product_ids: Recommended products
       general_informations: 一般情報
       seo_configuration: SEO構成
       marketing: マーケティング
@@ -1381,7 +1386,9 @@ ja:
         support: サポート
         social_logins: SNSログイン
         stripe_integration: Stripe連携
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: 決済連携
+        lms_integration: LMS integration
         website_tracking: ウェブサイトの追跡
         bank_account_details: 銀行口座の詳細
         design_settings: デザイン設定
@@ -1737,6 +1744,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: 一般情報
         seo_configuration: SEO構成
         marketing: マーケティング
@@ -2141,7 +2150,9 @@ ja:
         support: サポート
         social_logins: SNSログイン
         stripe_integration: Stripeインテグレーション
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: 決済統合
+        lms_integration: LMS integration
         website_tracking: ウェブサイトトラッキング
         bank_account_details: 銀行口座の詳細
         design_settings: デザイン設定
@@ -2497,6 +2508,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: 一般情報
         seo_configuration: SEO構成
         marketing: マーケティング
@@ -3055,7 +3068,9 @@ ja:
         support: サポート
         social_logins: SNSログイン
         stripe_integration: Stripeとの統合
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: お支払いとの統合
+        lms_integration: LMS integration
         website_tracking: ウェブサイトの追跡
         bank_account_details: 銀行口座の詳細
         design_settings: デザイン設定
@@ -3411,6 +3426,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: 一般情報
         seo_configuration: SEO構成
         marketing: マーケティング

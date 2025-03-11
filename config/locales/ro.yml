@@ -249,6 +249,7 @@ ro:
         publication_status: "Limbile în care va fi publicat produsul."
         catalogs: "Cataloagele în care va fi afișat acest produs."
       global_config:
+        stripe_webhook_signature: "Semnătura webhook trimisă de Stripe pentru a verifica autenticitatea solicitării."
         timezone: "Fus orar - Cursanții dvs. vor fi creați în LMS cu acest fus orar."
         email_recipient: "E-mail destinatar notificări (creare cont, achiziții etc.)."
         backoffice_language: "Limba backoffice."
@@ -627,7 +628,9 @@ ro:
       support: "Suport"
       social_logins: "Conectare prin rețele sociale"
       stripe_integration: "Integrare Stripe"
+      stripe_webhook_signature: "Semnătură webhook Stripe"
       payment_integration: Integrare plată
+      lms_integration: Integrare LMS
       website_tracking: "Urmărire site web"
       bank_account_details: "Detalii cont bancar"
       design_settings: "Setări de design"
@@ -983,6 +986,8 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
+      recommended_products: Produse recomandate
+      recommended_product_ids: Produse recomandate
       general_informations: Informații generale
       seo_configuration: Configurare SEO
       marketing: Marketing
@@ -1381,7 +1386,9 @@ ro:
         support: Suport
         social_logins: Conectare prin rețele sociale
         stripe_integration: Integrare Stripe
+        stripe_webhook_signature: Semnătură webhook Stripe
         payment_integration: Integrare plată
+        lms_integration: Integrare LMS
         website_tracking: Urmărire site web
         bank_account_details: Detalii cont bancar
         design_settings: Setări de design
@@ -1737,6 +1744,8 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        recommended_products: Produse recomandate
+        recommended_product_ids: Produse recomandate
         general_informations: Informații generale
         seo_configuration: Configurare SEO
         marketing: Marketing
@@ -2141,7 +2150,9 @@ ro:
         support: Suport
         social_logins: Conectare prin rețele sociale
         stripe_integration: Integrare Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrare plată
+        lms_integration: LMS integration
         website_tracking: Urmărire site web
         bank_account_details: Detalii cont bancar
         design_settings: Setări de design
@@ -2497,6 +2508,8 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Informații generale
         seo_configuration: Configurare SEO
         marketing: Marketing
@@ -3167,7 +3180,9 @@ ro:
         support: Suport
         social_logins: Conectare prin rețele sociale
         stripe_integration: Integrare Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrare plată
+        lms_integration: LMS integration
         website_tracking: Urmărire site web
         bank_account_details: Detalii cont bancar
         design_settings: Setări de design
@@ -3523,6 +3538,8 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Informații generale
         seo_configuration: Configurare SEO
         marketing: Marketing

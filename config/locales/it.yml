@@ -249,6 +249,7 @@ it:
         publication_status: "Le lingue in cui verrà pubblicato il prodotto."
         catalogs: "I cataloghi in cui verrà visualizzato questo prodotto."
       global_config:
+        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
         timezone: "Fuso orario: i tuoi studenti verranno creati nell'LMS con questo fuso orario."
         email_recipient: "Indirizzo email del destinatario della notifica (creazione dell'account, acquisti, ecc.)."
         backoffice_language: "Lingua backoffice."
@@ -627,7 +628,9 @@ it:
       support: "Assistenza"
       social_logins: "Accessi social"
       stripe_integration: "Integrazione Stripe"
+      stripe_webhook_signature: "Stripe webhook signature"
       payment_integration: Integrazione pagamento
+      lms_integration: LMS integration
       website_tracking: "Monitoraggio sito web"
       bank_account_details: "Coordinate bancarie"
       design_settings: "Impostazioni di progettazione"
@@ -983,6 +986,8 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
+      recommended_products: Recommended products
+      recommended_product_ids: Recommended products
       general_informations: Informazioni generali
       seo_configuration: Configurazione SEO
       marketing: Marketing
@@ -1381,7 +1386,9 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrazione pagamento
+        lms_integration: LMS integration
         website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
@@ -1737,6 +1744,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Informazioni generali
         seo_configuration: Configurazione SEO
         marketing: Marketing
@@ -2141,7 +2150,9 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrazione pagamento
+        lms_integration: LMS integration
         website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
@@ -2497,6 +2508,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Informazioni generali
         seo_configuration: Configurazione SEO
         marketing: Marketing
@@ -3111,7 +3124,9 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrazione pagamento
+        lms_integration: LMS integration
         website_tracking: Monitoraggio sito web
         bank_account_details: Coordinate bancarie
         design_settings: Impostazioni di progettazione
@@ -3467,6 +3482,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Informazioni generali
         seo_configuration: Configurazione SEO
         marketing: Marketing
@@ -4612,7 +4629,7 @@ it:
       truncate: ...
   admin:
     registration_requests:
-      payment_link_sent: Payment link was successfully sent
+      payment_link_sent: Il link per il pagamento è stato inviato correttamente
       missing_stripe_price_id: Compila questo campo Stripe price id
       approve_modal:
         title: Approva la richiesta di registrazione

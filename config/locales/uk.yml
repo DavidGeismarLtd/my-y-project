@@ -249,6 +249,7 @@ uk:
         publication_status: "Мови, якими буде опубліковано продукт."
         catalogs: "Каталоги, в яких відображатиметься цей продукт."
       global_config:
+        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
         timezone: "Часовий пояс — ваші учні будуть створені в СДО з урахуванням цього часового поясу."
         email_recipient: "Електронна адреса одержувача сповіщень (створення облікового запису, покупки тощо)."
         backoffice_language: "Мова бек-офісу."
@@ -627,7 +628,9 @@ uk:
       support: "Підтримка"
       social_logins: "Вхід через соцмережі"
       stripe_integration: "Інтеграція Stripe"
+      stripe_webhook_signature: "Stripe webhook signature"
       payment_integration: Інтеграція платежів
+      lms_integration: LMS integration
       website_tracking: "Відстеження користувачів"
       bank_account_details: "Реквізити банківського рахунку"
       design_settings: "Налаштування дизайну"
@@ -983,6 +986,8 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
+      recommended_products: Recommended products
+      recommended_product_ids: Recommended products
       general_informations: Загальна інформація
       seo_configuration: Конфігурація SEO
       marketing: Маркетинг
@@ -1381,7 +1386,9 @@ uk:
         support: Підтримка
         social_logins: Соціальні мережі
         stripe_integration: Інтеграція Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Інтеграція платежів
+        lms_integration: LMS integration
         website_tracking: Відстеження користувачів
         bank_account_details: Банківські реквізити
         design_settings: Відкрити налаштування
@@ -1737,6 +1744,8 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Загальна інформація
         seo_configuration: Конфігурація SEO
         marketing: Маркетинг
@@ -2141,7 +2150,9 @@ uk:
         support: Підтримка
         social_logins: Вхід через соцмережі
         stripe_integration: Інтеграція Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Інтеграція платежів
+        lms_integration: LMS integration
         website_tracking: Відстеження вебсайтів
         bank_account_details: Реквізити банківського рахунку
         design_settings: Налаштування дизайну
@@ -2497,6 +2508,8 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Загальна інформація
         seo_configuration: Конфігурація SEO
         marketing: Маркетинг
@@ -3223,7 +3236,9 @@ uk:
         support: Підтримка
         social_logins: Соціальні мережі
         stripe_integration: Інтеграція Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Інтеграція платежів
+        lms_integration: LMS integration
         website_tracking: Відстеження веб-сайту
         bank_account_details: Реквізити банківського рахунку
         design_settings: Налаштування дизайну
@@ -3579,6 +3594,8 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Загальна інформація
         seo_configuration: Конфігурація SEO
         marketing: Маркетинг

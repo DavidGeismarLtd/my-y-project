@@ -23,7 +23,7 @@ module Admin
       # 3 update the registration_request status to waiting_for_payment
       # 4 redirect to the registration_request index
       requested_resource.update(status: 'approved')
-      requested_resource.create_registrations_and_unlock_access
+      requested_resource.deliver_access_or_seats
 
       RegistrationRequestMailer.with(registration_request: requested_resource).request_approved.deliver_later
       flash[:notice] = I18n.t('admin.registration_requests.registration_request_approved')

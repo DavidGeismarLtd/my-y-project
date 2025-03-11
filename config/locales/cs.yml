@@ -249,6 +249,7 @@ cs:
         publication_status: "Jazyky, ve kterých bude produkt publikován."
         catalogs: "Katalogy, ve kterých bude tento produkt zobrazen."
       global_config:
+        stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request."
         timezone: "Časové pásmo - Vaši studenti budou v LMS vytvořeni s tímto časovým pásmem."
         email_recipient: "E-mail příjemce oznámení (vytvoření účtu, nákupy atd.)."
         backoffice_language: "Jazyk administrace."
@@ -627,7 +628,9 @@ cs:
       support: "Podpora"
       social_logins: "Sociální přihlášení"
       stripe_integration: "Integrace Stripe"
+      stripe_webhook_signature: "Stripe webhook signature"
       payment_integration: Integrace plateb
+      lms_integration: LMS integration
       website_tracking: "Sledování webových stránek"
       bank_account_details: "Údaje o bankovním účtu"
       design_settings: "Nastavení designu"
@@ -983,6 +986,8 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
+      recommended_products: Recommended products
+      recommended_product_ids: Recommended products
       general_informations: Obecné informace
       seo_configuration: SEO konfigurace
       marketing: Marketing
@@ -1381,7 +1386,9 @@ cs:
         support: Podpora
         social_logins: Přihlášení přes sociální sítě
         stripe_integration: Integrace Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrace plateb
+        lms_integration: LMS integration
         website_tracking: Sledování uživatelů
         bank_account_details: Bankovní údaje
         design_settings: Nastavení designu
@@ -1737,6 +1744,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Obecné informace
         seo_configuration: Konfigurace SEO
         marketing: Marketing
@@ -2141,7 +2150,9 @@ cs:
         support: Podpora
         social_logins: Sociální přihlášení
         stripe_integration: Integrace Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrace plateb
+        lms_integration: LMS integration
         website_tracking: Sledování webových stránek
         bank_account_details: Údaje o bankovním účtu
         design_settings: Nastavení designu
@@ -2497,6 +2508,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Obecné informace
         seo_configuration: Konfigurace SEO
         marketing: Marketing
@@ -3223,7 +3236,9 @@ cs:
         support: Podpora
         social_logins: Sociální přihlášení
         stripe_integration: Integrace Stripe
+        stripe_webhook_signature: Stripe webhook signature
         payment_integration: Integrace plateb
+        lms_integration: LMS integration
         website_tracking: Sledování webových stránek
         bank_account_details: Údaje o bankovním účtu
         design_settings: Nastavení designu
@@ -3579,6 +3594,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        recommended_products: Recommended products
+        recommended_product_ids: Recommended products
         general_informations: Obecné informace
         seo_configuration: Konfigurace SEO
         marketing: Marketing

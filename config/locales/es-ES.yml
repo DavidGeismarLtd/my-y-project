@@ -249,6 +249,7 @@ es:
         publication_status: "Los idiomas en los que se publicará el producto."
         catalogs: "Los catálogos en los que se mostrará este producto."
       global_config:
+        stripe_webhook_signature: "La firma del webhook enviado por Stripe para verificar la autenticidad de la solicitud."
         timezone: "Zona horaria: tus alumnos se crearán en el LMS con esta zona horaria."
         email_recipient: "Correo electrónico del destinatario de la notificación (creación de la cuenta, compras, etc.)."
         backoffice_language: "Idioma del Backoffice."
@@ -627,7 +628,9 @@ es:
       support: "Asistencia"
       social_logins: "Inicio de sesión en redes sociales"
       stripe_integration: "Integración de Stripe"
+      stripe_webhook_signature: "Firma de webhook de Stripe"
       payment_integration: Integración de pagos
+      lms_integration: Integración con LMS
       website_tracking: "Seguimiento del sitio web"
       bank_account_details: "Detalles de la cuenta bancaria"
       design_settings: "Ajustes de diseño"
@@ -983,6 +986,8 @@ es:
       last_name: Apellidos
       access_control_list: Permisos
     product:
+      recommended_products: Productos recomendados
+      recommended_product_ids: Productos recomendados
       general_informations: Información general
       seo_configuration: Configuración de SEO
       marketing: Marketing
@@ -1381,7 +1386,9 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
+        stripe_webhook_signature: Firma de webhook de Stripe
         payment_integration: Integración de pagos
+        lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
         bank_account_details: Detalles de la cuenta bancaria
         design_settings: Ajustes de diseño
@@ -1737,6 +1744,8 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        recommended_products: Productos recomendados
+        recommended_product_ids: Productos recomendados
         general_informations: Información general
         seo_configuration: Configuración de SEO
         marketing: Marketing
@@ -2141,7 +2150,9 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
+        stripe_webhook_signature: Firma de webhook de Stripe
         payment_integration: Integración de pagos
+        lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
         bank_account_details: Detalles de la cuenta bancaria
         design_settings: Ajustes de diseño
@@ -2497,6 +2508,8 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        recommended_products: Productos recomendados
+        recommended_product_ids: Productos recomendados
         general_informations: Información general
         seo_configuration: Configuración de SEO
         marketing: Marketing
@@ -3111,7 +3124,9 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
+        stripe_webhook_signature: Firma de webhook de Stripe
         payment_integration: Integración de pagos
+        lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
         bank_account_details: Datos de cuenta bancaria
         design_settings: Ajustes de diseño
@@ -3467,6 +3482,8 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        recommended_products: Productos recomendados
+        recommended_product_ids: Productos recomendados
         general_informations: Información general
         seo_configuration: Configuración de SEO
         marketing: Marketing

@@ -249,6 +249,7 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
+        stripe_webhook_signature: "Die Unterschrift des Webhooks, der von Stripe gesendet wird, um die Authentizität der Anfrage zu überprüfen."
         timezone: "Zeitzone - Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."
         email_recipient: "E-Mail-Adresse des Benachrichtigungsempfängers (Kontoerstellung, Einkäufe usw.)."
         backoffice_language: "Backoffice-Sprache."
@@ -627,7 +628,9 @@ de:
       support: "Support"
       social_logins: "Soziale Medien"
       stripe_integration: "aktivierte Integrationen"
+      stripe_webhook_signature: "Stripe-Webhook-Unterschrift"
       payment_integration: Zahlungsinformationen
+      lms_integration: LMS Integrationen
       website_tracking: "Benutzertracking"
       bank_account_details: "Bankverbindung"
       design_settings: "Designeinstellungen"
@@ -983,6 +986,8 @@ de:
       last_name: Nachname
       access_control_list: Berechtigungen
     product:
+      recommended_products: Empfohlene Produkte
+      recommended_product_ids: Empfohlene Produkte
       general_informations: Allgemeine Informationen
       seo_configuration: SEO-Konfiguration
       marketing: Vertrieb
@@ -1381,7 +1386,9 @@ de:
         support: Support
         social_logins: Soziale Logins
         stripe_integration: Stripe-Integration
+        stripe_webhook_signature: Stripe-Webhook-Unterschrift
         payment_integration: Zahlungsintegration
+        lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
         bank_account_details: Bankkontodetails
         design_settings: Designeinstellungen
@@ -1737,6 +1744,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        recommended_products: Empfohlene Produkte
+        recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
         seo_configuration: SEO-Konfiguration
         marketing: Marketing
@@ -2141,7 +2150,9 @@ de:
         support: Support
         social_logins: Soziale Logins
         stripe_integration: Stripe-Integration
+        stripe_webhook_signature: Stripe-Webhook-Unterschrift
         payment_integration: Zahlungsintegration
+        lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
         bank_account_details: Bankverbindung
         design_settings: Designeinstellungen
@@ -2497,6 +2508,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        recommended_products: Empfohlene Produkte
+        recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
         seo_configuration: SEO-Konfiguration
         marketing: Marketing
@@ -3111,7 +3124,9 @@ de:
         support: Support
         social_logins: Soziale Medien
         stripe_integration: Stripe-Integration
+        stripe_webhook_signature: Stripe-Webhook-Unterschrift
         payment_integration: Zahlungsinformationen
+        lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
         bank_account_details: Bankkontodaten
         design_settings: Designeinstellungen
@@ -3467,6 +3482,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        recommended_products: Empfohlene Produkte
+        recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
         seo_configuration: SEO-Konfiguration
         marketing: Marketing
@@ -4612,7 +4629,7 @@ de:
       truncate: ...
   admin:
     registration_requests:
-      payment_link_sent: Payment link was successfully sent
+      payment_link_sent: Der Zahlungslink wurde erfolgreich gesendet
       missing_stripe_price_id: Bitte füllen Sie die Stripe-Preis-ID aus
       approve_modal:
         title: Anmeldeanfrage genehmigen
