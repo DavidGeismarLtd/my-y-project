@@ -516,11 +516,11 @@ fr:
       registrations: Inscriptions
       statuses:
         approved: Valider
-        approved_subject_to_payment: Approuvée sous réserve d'achat
+        approved_subject_to_payment: Approuvé sous réserve d'achat
         pending: En attente
         accepted: Accepté
         rejected: Refusé
-        payment_completed: Achat complété
+        payment_completed: Achat effectué
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -1111,6 +1111,13 @@ fr:
       item: Item
     remove_tier: Supprimer le niveau
     add_tier: Ajouter un niveau
+    registration_requests:
+      statuses:
+        approved: Valider
+        pending: En attente
+        rejected: Refuser l'utilisateur
+        payment_completed: Achat terminé
+        approved_subject_to_payment: Approuvé sous réserve d'achat
   helpers:
     label:
       account_owner:
@@ -1263,11 +1270,11 @@ fr:
         registrations: Inscriptions
         statuses:
           approved: Approuvé
-          approved_subject_to_payment: Approuvée sous réserve d'achat
+          approved_subject_to_payment: Approuvé sous réserve d'achat
           pending: En attente
           accepted: Accepté
           rejected: Refusé
-          payment_completed: Achat terminé
+          payment_completed: Achat effectué
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -1858,6 +1865,13 @@ fr:
         item: Item
       remove_tier: Supprimer le niveau
       add_tier: Ajouter un niveau
+      registration_requests:
+        statuses:
+          approved: Valider
+          pending: En attente
+          rejected: Refuser l'utilisateur
+          payment_completed: Achat terminé
+          approved_subject_to_payment: Approuvé sous réserve d'achat
   activemodel:
     errors:
       models:
@@ -2016,11 +2030,11 @@ fr:
         registrations: Inscriptions
         statuses:
           approved: Approuvé
-          approved_subject_to_payment: Approuvée sous réserve d'achat
+          approved_subject_to_payment: Approuvé sous réserve d'achat
           pending: En attente
           accepted: Accepté
           rejected: Refusé
-          payment_completed: Achat terminé
+          payment_completed: Achat effectué
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -2611,6 +2625,13 @@ fr:
         item: Item
       remove_tier: Supprimer le niveau
       add_tier: Ajouter un niveau
+      registration_requests:
+        statuses:
+          approved: Valider
+          pending: En attente
+          rejected: Refuser l'utilisateur
+          payment_completed: Achat terminé
+          approved_subject_to_payment: Approuvée sous réserve de achat
   activerecord:
     errors:
       models:
@@ -2979,11 +3000,11 @@ fr:
         registrations: Inscriptions
         statuses:
           approved: Approuvé
-          approved_subject_to_payment: Validé sous réserve d'achat
+          approved_subject_to_payment: Approuvé sous réserve d'achat
           pending: En attente
           accepted: Accepté
           rejected: Refusé
-          payment_completed: Achat complété
+          payment_completed: Achat effectué
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -3574,6 +3595,13 @@ fr:
         item: Item
       remove_tier: Supprimer le niveau
       add_tier: Ajouter un niveau
+      registration_requests:
+        statuses:
+          approved: Valider
+          pending: En attente
+          rejected: Refusée
+          payment_completed: Achat terminé
+          approved_subject_to_payment: Approuvée sous réserve de achat
   menu:
     syncs: Synchronisations
     authors: Nos formateurs
@@ -3629,7 +3657,7 @@ fr:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Votre demande de formation a bien été envoyée à notre équipe"
+        subject: "Votre demande de formation a été envoyée avec succès à notre équipe"
         title: "Votre demande de formation a été envoyée avec succès à notre équipe"
         greeting: "Bonjour %{customer_full_name},"
         message: "Votre demande pour la formation %{learning_items_titles} a été créée. Vous serez informé de son approbation ou de son rejet"
@@ -3637,14 +3665,14 @@ fr:
         subject: "Une nouvelle demande d'inscription LMS a été créée"
         title: "Une nouvelle demande d'inscription LMS a été créée"
         greeting: "Bonjour %{admin_email},"
-        message: "Une nouvelle demande d'inscription LMS a été créée pour la formation %{learning_items_titles}. Vous pouvez la témoignage en cliquant sur le bouton ci-dessous"
-        button_text: "Voir la demande d'inscription LMS"
+        message: "Une nouvelle demande d'inscription LMS a été créée pour la formation %{learning_items_titles}. Vous pouvez en faire le témoignage en cliquant sur le bouton ci-dessous"
+        button_text: "Voir Demande d'inscription LMS"
       request_approved_subject_to_payment:
         subject: "Votre demande a été approuvée sous réserve d'achat"
         title: "Votre demande a été approuvée sous réserve d'achat"
         greeting: "Bonjour %{customer_name},"
         message: "Votre demande pour la formation %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder à l'achat pour accéder à votre formation"
-        button_text: "Acheter dès maintenant"
+        button_text: "Payer maintenant"
       request_approved:
         title: "Votre demande a été approuvée"
         greeting: "Bonjour %{customer_name},"
@@ -4000,8 +4028,12 @@ fr:
       registrations:
         registrations_for_learning_item:
           title: Inscriptions liées à %{learning_item_title}
+          collaborators: Collaborateur(s) inscrit(s)
+          no_collaborator: Aucun collaborateur inscrit
         registrations_for_user:
           title: Détails Apprenant
+          registrations: Inscriptions LMS
+          no_registration: Aucune inscription
       collaborators:
         action:
           update: Mettre à jour
@@ -4131,6 +4163,7 @@ fr:
     modal:
       cancel: Annuler
       submit: Valider
+      close: Fermer
       enroll_collaborators_wizard:
         title: Inscrire un collaborateur à des cours
         subtitle: Veuillez suivre les différentes étapes pour envoyer vos invitations
@@ -4237,11 +4270,11 @@ fr:
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
       subtitle_registration_request:
-        pending: Votre demande d'inscription LMS a été envoyée. Vous serez informé par e-mail lorsque son statut changera
-        approved: Votre demande d'inscription LMS a été approuvée. Vous serez informé par e-mail lorsque votre formation sera disponible
-        rejected: Votre demande d'inscription LMS a été refusée. Vous serez informé par e-mail
-        approved_subject_to_payment: Votre demande d'inscription LMS a été approuvée sous réserve d'achat. Vous recevrez un lien de paiement par e-mail pour finaliser votre inscription
-        payment_completed: Votre achat a été reçu. Vous recevrez un e-mail avec votre accès à vos formations
+        pending: Votre demande d'inscription LMS a été envoyée. Vous serez notifié par e-mail lorsque son statut changera
+        approved: Votre demande d'inscription LMS a été approuvée. Vous serez notifié par e-mail lorsque votre formation sera disponible
+        rejected: Votre demande d'inscription LMS a été refusée. Vous serez notifié par e-mail
+        approved_subject_to_payment: Votre demande d'inscription LMS a été approuvée sous réserve d'achat. Vous recevrez un lien d'achat par e-mail pour finaliser votre inscription
+        payment_completed: Votre achat a été reçu. Vous recevrez un E-mail avec votre accès à vos formations
       cta: Accéder au cours
       important_informations: Informations importantes
       enterprise_space: Espace Entreprise

@@ -513,10 +513,10 @@ ko:
       status: 상태
       data: 데이터
       organization: 조직
-      registrations: Inscriptions
+      registrations: 등록
       statuses:
-        approved: Approved
-        approved_subject_to_payment: 결제 조건부 승인됨
+        approved: 승인됨
+        approved_subject_to_payment: 결제 후 승인됨
         pending: 대기 중
         accepted: 수락됨
         rejected: 거절됨
@@ -1111,6 +1111,13 @@ ko:
       item: 항목(제품/조직...)
     remove_tier: 티어 삭제
     add_tier: 티어 추가
+    registration_requests:
+      statuses:
+        approved: 승인됨
+        pending: 대기 중
+        rejected: 거부됨
+        payment_completed: 결제 완료
+        approved_subject_to_payment: 결제 조건부 승인
   helpers:
     label:
       account_owner:
@@ -1263,11 +1270,11 @@ ko:
         registrations: 등록
         statuses:
           approved: 승인됨
-          approved_subject_to_payment: 결제 조건부 승인됨
+          approved_subject_to_payment: 결제 시 승인됨
           pending: 대기 중
           accepted: 수락됨
           rejected: 거절됨
-          payment_completed: Payment completed
+          payment_completed: 결제 완료
       organization_form:
         password: 비밀번호
         name: 조직 이름
@@ -1858,6 +1865,13 @@ ko:
         item: 항목(제품/조직...)
       remove_tier: Remove tier
       add_tier: Add a tier
+      registration_requests:
+        statuses:
+          approved: 승인됨
+          pending: 대기 중
+          rejected: 거부됨
+          payment_completed: 결제 완료
+          approved_subject_to_payment: 결제 시 승인
   activemodel:
     errors:
       models:
@@ -2016,11 +2030,11 @@ ko:
         registrations: 등록
         statuses:
           approved: 승인됨
-          approved_subject_to_payment: 결제 조건부 승인됨
+          approved_subject_to_payment: 결제 후 승인됨
           pending: 대기 중
           accepted: 수락됨
           rejected: 거절됨
-          payment_completed: Payment completed
+          payment_completed: 결제 완료
       organization_form:
         password: 비밀번호
         name: 조직명
@@ -2611,6 +2625,13 @@ ko:
         item: 항목(제품/조직...)
       remove_tier: Remove tier
       add_tier: Add a tier
+      registration_requests:
+        statuses:
+          approved: 승인됨
+          pending: 대기 중
+          rejected: 거부됨
+          payment_completed: 결제 완료
+          approved_subject_to_payment: 결제 시 승인
   activerecord:
     errors:
       models:
@@ -2923,7 +2944,7 @@ ko:
         registrations: 등록
         statuses:
           approved: 승인됨
-          approved_subject_to_payment: Approved subject to payment
+          approved_subject_to_payment: 결제 후 승인됨
           pending: 대기 중
           accepted: 수락됨
           rejected: 거절됨
@@ -3518,8 +3539,15 @@ ko:
         item: 항목(제품/조직...)
       remove_tier: Remove tier
       add_tier: Add a tier
+      registration_requests:
+        statuses:
+          approved: 승인됨
+          pending: 대기 중
+          rejected: 거부됨
+          payment_completed: 결제 완료
+          approved_subject_to_payment: 결제 시 승인
   menu:
-    syncs: Synchronizations
+    syncs: 동기화
     authors: 우리 진행자
     categories: 카테고리
     admin:
@@ -3573,10 +3601,10 @@ ko:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "교육 요청이 팀에 성공적으로 전달되었습니다"
-        title: "Your training request has been sucessfully sent to our team"
+        subject: "교육 팀에 교육 요청을 성공적으로 보냈습니다"
+        title: "교육 팀에 교육 요청을 성공적으로 보냈습니다"
         greeting: "%{customer_full_name}님, 안녕하세요!"
-        message: "%{learning_items_titles} 교육에 대한 요청이 생성되었습니다. 승인 또는 거부에 대한 알림을 받으시게 됩니다"
+        message: "%{learning_items_titles} 교육에 대한 요청이 생성되었습니다. 승인 또는 거부 여부를 알려드리겠습니다"
       request_created_notify_admin:
         subject: "새로운 등록 요청이 생성되었습니다"
         title: "새로운 등록 요청이 생성되었습니다"
@@ -3584,8 +3612,8 @@ ko:
         message: "%{learning_items_titles} 교육에 대한 새로운 등록 요청이 생성되었습니다. 아래 버튼을 클릭하여 리뷰할 수 있습니다"
         button_text: "등록 요청 보기"
       request_approved_subject_to_payment:
-        subject: "요청이 결제 조건부로 승인되었습니다"
-        title: "요청이 결제 조건부로 승인되었습니다"
+        subject: "결제 대기 중 요청이 승인되었습니다"
+        title: "결제 대기 중 요청이 승인되었습니다"
         greeting: "%{customer_name}님, 안녕하세요!"
         message: "%{learning_items_titles} 교육에 대한 요청이 승인되었습니다. 이제 결제를 진행하여 교육에 액세스할 수 있습니다"
         button_text: "지금 결제"
@@ -3598,7 +3626,7 @@ ko:
         subject: "요청이 거부되었습니다"
         title: "요청이 거부되었습니다"
         greeting: "%{customer_name}님, 안녕하세요!"
-        message: "%{learning_items_titles} 교육에 대한 요청이 거부되었습니다. 문의 사항이 있으시면 당사에 문의해 주십시오"
+        message: "%{learning_items_titles} 교육에 대한 요청이 거부되었습니다. 문의 사항이 있으시면 당사에 문의하십시오"
         button_text: "당사에 연락하기"
     account_notifications_mailer:
       new_customer: "새로운 고객 등록:"
@@ -3953,8 +3981,12 @@ ko:
       registrations:
         registrations_for_learning_item:
           title: '%{learning_item_title}에 대한 등록'
+          collaborators: 등록된 공동 작업자<b>(</b>
+          no_collaborator: 등록된 공동 작업자가 없습니다
         registrations_for_user:
           title: 학습자 개인 정보
+          registrations: 등록<b>(</b>
+          no_registration: 등록 없음
       collaborators:
         action:
           update: 업데이트
@@ -4081,6 +4113,7 @@ ko:
     modal:
       cancel: 취소
       submit: 제출
+      close: 닫기
       enroll_collaborators_wizard:
         title: 교육에 공동 작업자 등록
         subtitle: 초대장을 보내려면 여러 단계를 따르십시오.
@@ -4187,11 +4220,11 @@ ko:
       title: 감사합니다
       subtitle: 결제가 완료되었으며 곧 교육 과정을 시작할 수 있습니다!
       subtitle_registration_request:
-        pending: 등록 요청이 전송되었습니다. 상태가 변경되면 이메일로 알림을 받게 됩니다
-        approved: 등록 요청이 승인되었습니다. 교육을 이용할 수 있게 되면 이메일로 알림을 받게 됩니다
-        rejected: 등록 요청이 거부되었습니다. 이메일로 알림을 받게 됩니다
-        approved_subject_to_payment: 등록 요청이 결제 조건부로 승인되었습니다. 등록을 완료하기 위한 결제 링크가 이메일로 전송됩니다
-        payment_completed: 결제가 접수되었습니다. 교육에 대한 액세스 권한이 포함된 이메일을 받으시게 됩니다
+        pending: 등록 요청이 전송되었습니다. 상태가 변경되면 이메일로 알려드리겠습니다
+        approved: 등록 요청이 승인되었습니다. 교육을 이용할 수 있게 되면 이메일로 알려드리겠습니다
+        rejected: 등록 요청이 거부되었습니다. 이메일로 알려드리겠습니다
+        approved_subject_to_payment: 등록 요청이 결제 대기 중 승인되었습니다. 등록을 완료하기 위한 결제 링크가 이메일로 전송됩니다
+        payment_completed: 결제가 완료되었습니다. 교육에 대한 액세스 권한이 포함된 이메일을 받으시게 됩니다
       cta: 교육 액세스
       important_informations: 중요 사항
       enterprise_space: 대시보드 액세스
@@ -4519,7 +4552,7 @@ ko:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Stripe 가격 ID를 입력하십시오.
       approve_modal:
         title: 등록 요청 승인
         description: 이 등록 요청을 어떻게 처리할지 선택하세요. 즉시 승인하거나, 결제 조건부로 승인하거나, 필요한 경우 거부할 수 있습니다

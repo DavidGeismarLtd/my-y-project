@@ -1111,6 +1111,13 @@ ro:
       item: Element (Produs/Organizație...)
     remove_tier: Eliminați nivel
     add_tier: Adăugați un nivel
+    registration_requests:
+      statuses:
+        approved: Aprobat
+        pending: În așteptare
+        rejected: Respins
+        payment_completed: Plată finalizată
+        approved_subject_to_payment: Aprobat cu condiția plății
   helpers:
     label:
       account_owner:
@@ -1260,7 +1267,7 @@ ro:
         status: Stare
         data: Date
         organization: Organizație
-        registrations: Înscrieri
+        registrations: Înregistrări
         statuses:
           approved: Aprobat
           approved_subject_to_payment: Aprobat sub rezerva plății
@@ -1858,6 +1865,13 @@ ro:
         item: Element (Produs/Organizație...)
       remove_tier: Eliminați nivel
       add_tier: Adăugați un nivel
+      registration_requests:
+        statuses:
+          approved: Aprobat
+          pending: În așteptare
+          rejected: Respins
+          payment_completed: Plată finalizată
+          approved_subject_to_payment: Aprobat sub rezerva plății
   activemodel:
     errors:
       models:
@@ -2013,7 +2027,7 @@ ro:
         status: Stare
         data: Date
         organization: Organizație
-        registrations: Înscrieri
+        registrations: Înregistrări
         statuses:
           approved: Aprobat
           approved_subject_to_payment: Aprobat sub rezerva plății
@@ -2611,6 +2625,13 @@ ro:
         item: Element (Produs/Organizație...)
       remove_tier: Eliminați nivel
       add_tier: Adăugați un nivel
+      registration_requests:
+        statuses:
+          approved: Aprobat
+          pending: În așteptare
+          rejected: Respins
+          payment_completed: Plată finalizată
+          approved_subject_to_payment: Aprobat sub rezerva plății
   activerecord:
     errors:
       models:
@@ -3630,8 +3651,15 @@ ro:
         item: Element (Produs/Organizație...)
       remove_tier: Eliminați nivel
       add_tier: Adăugați un nivel
+      registration_requests:
+        statuses:
+          approved: Aprobat
+          pending: În așteptare
+          rejected: Respins
+          payment_completed: Plată finalizată
+          approved_subject_to_payment: Aprobat sub rezerva plății
   menu:
-    syncs: Synchronizations
+    syncs: Sincronizări
     authors: Formatorii noștri
     categories: Categorii
     admin:
@@ -3685,30 +3713,30 @@ ro:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Solicitarea dvs. de instruire a fost trimisă cu succes echipei noastre"
+        subject: "Solicitarea dumneavoastră de instruire a fost trimisă cu succes echipei noastre"
         title: "Solicitarea dumneavoastră de instruire a fost trimisă cu succes echipei noastre"
         greeting: "Bună %{customer_full_name},"
-        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost creată. Veți fi notificat cu privire la aprobarea sau respingerea acesteia"
+        message: "Solicitarea dumneavoastră pentru instruirea %{learning_items_titles} a fost creată. Veți fi notificat cu privire la aprobarea sau respingerea acesteia"
       request_created_notify_admin:
-        subject: "O nouă solicitare de înregistrare a fost creată"
+        subject: "A fost creată o nouă cerere de înregistrare"
         title: "O nouă solicitare de înregistrare a fost creată"
         greeting: "Bună %{admin_email},"
-        message: "O nouă solicitare de înregistrare a fost creată pentru instruirea %{learning_items_titles}. Puteți să o revizuiți făcând clic pe butonul de mai jos"
+        message: "A fost creată o nouă solicitare de înregistrare pentru instruirea %{learning_items_titles}. O puteți revizui făcând clic pe butonul de mai jos"
         button_text: "Vizualizați solicitarea de înregistrare"
       request_approved_subject_to_payment:
         subject: "Solicitarea dvs. a fost aprobată sub rezerva plății"
         title: "Solicitarea dvs. a fost aprobată sub rezerva plății"
         greeting: "Bună %{customer_name},"
-        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți trece la plată pentru a obține acces la instruire"
-        button_text: "Plătiți acum"
+        message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți efectua plata pentru a obține acces la instruire"
+        button_text: "Plătește acum"
       request_approved:
-        title: "Solicitarea dvs. a fost aprobată"
+        title: "Solicitarea ta a fost aprobată"
         greeting: "Bună %{customer_name},"
         message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți accesa instruirea"
         button_text: "Accesați instruirea"
       request_rejected:
-        subject: "Solicitarea dvs. a fost respinsă"
-        title: "Solicitarea dvs. a fost respinsă"
+        subject: "Solicitarea ta a fost respinsă"
+        title: "Solicitarea ta a fost respinsă"
         greeting: "Bună %{customer_name},"
         message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost respinsă. Dacă aveți întrebări, vă rugăm să ne contactați"
         button_text: "Contactați-ne"
@@ -4065,8 +4093,12 @@ ro:
       registrations:
         registrations_for_learning_item:
           title: Înregistrări pentru %{learning_item_title}
+          collaborators: Colaborator(i) înregistrat(i)
+          no_collaborator: Niciun colaborator înregistrat
         registrations_for_user:
           title: Detalii personale cursant
+          registrations: Înregistrare(i)
+          no_registration: Nicio înregistrare
       collaborators:
         action:
           update: Actualizați
@@ -4199,6 +4231,7 @@ ro:
     modal:
       cancel: Anulează
       submit: Trimite
+      close: Închide
       enroll_collaborators_wizard:
         title: Înscrieți un colaborator la cursuri
         subtitle: Vă rugăm să urmați diferiții pași pentru a vă trimite invitațiile
@@ -4309,7 +4342,7 @@ ro:
         approved: Solicitarea dvs. de înregistrare a fost aprobată. Veți fi notificat prin e-mail când instruirea dvs. este disponibilă
         rejected: Solicitarea dvs. de înregistrare a fost respinsă. Veți fi notificat prin e-mail
         approved_subject_to_payment: Solicitarea dvs. de înregistrare a fost aprobată sub rezerva plății. Veți primi un link de plată prin e-mail pentru a vă finaliza înregistrarea
-        payment_completed: Plata dvs. a fost primită. Veți primi un e-mail cu accesul la instruirile dvs.
+        payment_completed: Plata ta a fost primita. Vei primi un e-mail cu acces la instruirile tale
       cta: Accesează cursul
       important_informations: Informații importante
       enterprise_space: Accesează Panoul de control
@@ -4639,7 +4672,7 @@ ro:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Vă rugăm să completați ID-ul prețului Stripe
       approve_modal:
         title: Aprobați solicitarea de înregistrare
         description: Vă rugăm să alegeți cum doriți să procedați cu privire la această solicitare de înregistrare. O puteți aproba imediat, o puteți aproba sub rezerva plății sau o puteți respinge, dacă este necesar.

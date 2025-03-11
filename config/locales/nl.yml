@@ -513,7 +513,7 @@ nl:
       status: Status
       data: Gegevens
       organization: Organisatie
-      registrations: Registraties
+      registrations: Inschrijvingen
       statuses:
         approved: Goedgekeurd
         approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -1111,6 +1111,13 @@ nl:
       item: Item (Product/Organisatie...)
     remove_tier: Verwijder niveau
     add_tier: Niveau toevoegen
+    registration_requests:
+      statuses:
+        approved: Goedgekeurd
+        pending: In behandeling
+        rejected: Afgewezen
+        payment_completed: Betaling voltooid
+        approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
   helpers:
     label:
       account_owner:
@@ -1260,7 +1267,7 @@ nl:
         status: Status
         data: Data
         organization: Organisatie
-        registrations: Registraties
+        registrations: Inschrijvingen
         statuses:
           approved: Goedgekeurd
           approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -1858,6 +1865,13 @@ nl:
         item: Item (Product/Organisatie...)
       remove_tier: Verwijder niveau
       add_tier: Niveau toevoegen
+      registration_requests:
+        statuses:
+          approved: Goedgekeurd
+          pending: In behandeling
+          rejected: Afgewezen
+          payment_completed: Betaling voltooid
+          approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
   activemodel:
     errors:
       models:
@@ -2013,7 +2027,7 @@ nl:
         status: Status
         data: Data
         organization: Organisatie
-        registrations: Registraties
+        registrations: Inschrijvingen
         statuses:
           approved: Goedgekeurd
           approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -2611,6 +2625,13 @@ nl:
         item: Item (Product/Organisatie...)
       remove_tier: Verwijder niveau
       add_tier: Een niveau toevoegen
+      registration_requests:
+        statuses:
+          approved: Goedgekeurd
+          pending: In behandeling
+          rejected: Afgewezen
+          payment_completed: Betaling voltooid
+          approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
   activerecord:
     errors:
       models:
@@ -3574,6 +3595,13 @@ nl:
         item: Item (Product/Organisatie...)
       remove_tier: Verwijder niveau
       add_tier: Een niveau toevoegen
+      registration_requests:
+        statuses:
+          approved: Goedgekeurd
+          pending: In behandeling
+          rejected: Afgekeurd
+          payment_completed: Betaling voltooid
+          approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
   menu:
     syncs: Synchronisaties
     authors: Onze begeleiders
@@ -3630,25 +3658,25 @@ nl:
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Uw trainingsverzoek is succesvol naar ons team verzonden"
-        title: "Uw trainingsverzoek is succesvol naar ons team gestuurd"
+        title: "Uw trainingsverzoek is succesvol naar ons team verzonden"
         greeting: "Hallo %{customer_full_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is aangemaakt. U wordt op de hoogte gebracht van de goedkeuring of afwijzing"
+        message: "Uw verzoek voor de training %{learning_items_titles} is aangemaakt. U wordt op de hoogte gesteld van de goedkeuring of afwijzing ervan"
       request_created_notify_admin:
-        subject: "Er is een nieuw registratiesverzoek aangemaakt"
-        title: "Er is een nieuw registratiesverzoek aangemaakt"
+        subject: "Er is een nieuw registratieverzoek aangemaakt"
+        title: "Er is een nieuw registratieverzoek aangemaakt"
         greeting: "Hallo %{admin_email},"
-        message: "Er is een nieuw registratiesverzoek aangemaakt voor de training %{learning_items_titles}. U kunt deze herhalingsles uitvoeren door op de knop hieronder te klikken"
-        button_text: "Weergeven Registratieverzoek"
+        message: "Er is een nieuw registratieverzoek aangemaakt voor de training %{learning_items_titles}. U kunt het herhalingsles door op de onderstaande knop te klikken"
+        button_text: "Bekijk Registratieverzoek"
       request_approved_subject_to_payment:
         subject: "Uw verzoek is goedgekeurd onder voorbehoud van betaling"
         title: "Uw verzoek is goedgekeurd onder voorbehoud van betaling"
         greeting: "Hallo %{customer_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu overgaan tot betaling om toegang tot uw training te krijgen"
+        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu verder gaan met de betaling om toegang tot uw training te krijgen"
         button_text: "Betaal nu"
       request_approved:
         title: "Uw verzoek is goedgekeurd"
         greeting: "Hallo %{customer_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu toegang krijgen tot uw training"
+        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu toegang tot uw training krijgen"
         button_text: "Toegang tot training"
       request_rejected:
         subject: "Uw verzoek is afgewezen"
@@ -4009,8 +4037,12 @@ nl:
       registrations:
         registrations_for_learning_item:
           title: Registraties voor à %{learning_item_title}
+          collaborators: Geregistreerde collaborator(s)
+          no_collaborator: Geen collaborator geregistreerd
         registrations_for_user:
           title: Persoonlijke gegevens van de leerling
+          registrations: Registratie(s)
+          no_registration: Geen registratie
       collaborators:
         action:
           update: Update
@@ -4140,6 +4172,7 @@ nl:
     modal:
       cancel: Annuleren
       submit: Verzenden
+      close: Sluiten
       enroll_collaborators_wizard:
         title: Schrijf een medewerker in voor cursussen
         subtitle: Volg de verschillende stappen om uw uitnodigingen te verzenden
@@ -4246,11 +4279,11 @@ nl:
       title: Dank u
       subtitle: Uw betaling was succesvol en u kunt binnenkort met uw cursus beginnen!
       subtitle_registration_request:
-        pending: Uw registratiesverzoek is verzonden. U ontvangt een e-mailadres wanneer de status verandert
-        approved: Uw registratiesverzoek is goedgekeurd. U ontvangt een e-mailadres wanneer uw training beschikbaar is
-        rejected: Uw registratiesverzoek is afgewezen. U wordt per e-mailadres geïnformeerd
-        approved_subject_to_payment: Uw registratiesverzoek is goedgekeurd onder voorbehoud van betaling. U ontvangt een betalingslink per e-mailadres om uw registratie te voltooien
-        payment_completed: Uw betaling is ontvangen. U ontvangt een e-mailadres met uw toegang tot uw trainingen
+        pending: Uw registratieverzoek is verzonden. U wordt per e-mailadres op de hoogte gebracht wanneer de status verandert
+        approved: Uw registratieverzoek is goedgekeurd. U wordt per e-mailadres op de hoogte gebracht wanneer uw training beschikbaar is
+        rejected: Uw registratieverzoek is afgewezen. U wordt per e-mailadres op de hoogte gesteld
+        approved_subject_to_payment: Uw registratieverzoek is goedgekeurd onder voorbehoud van betaling. U ontvangt een betalingslink per e-mailadres om uw registratie te voltooien
+        payment_completed: Uw betaling is ontvangen. U ontvangt een e-mailadres met toegang tot uw trainingen
       cta: Toegang tot training
       important_informations: Belangrijk
       enterprise_space: Toegang Dashboard

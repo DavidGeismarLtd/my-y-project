@@ -1111,6 +1111,13 @@
       item: Element (Produkt/organisasjon...)
     remove_tier: Fjern nivå
     add_tier: Legg til et nivå
+    registration_requests:
+      statuses:
+        approved: Godkjent
+        pending: Ventende
+        rejected: Avvist
+        payment_completed: Betaling fullført
+        approved_subject_to_payment: Godkjent under betaling
   helpers:
     label:
       account_owner:
@@ -1858,6 +1865,13 @@
         item: Element (Produkt/organisasjon...)
       remove_tier: Fjern nivå
       add_tier: Legg til et nivå
+      registration_requests:
+        statuses:
+          approved: Godkjent
+          pending: Ventende
+          rejected: Avvist
+          payment_completed: Betaling fullført
+          approved_subject_to_payment: Godkjent under betaling
   activemodel:
     errors:
       models:
@@ -2611,6 +2625,13 @@
         item: Element (Produkt/organisasjon...)
       remove_tier: Fjern nivå
       add_tier: Legg til et nivå
+      registration_requests:
+        statuses:
+          approved: Godkjent
+          pending: Ventende
+          rejected: Avvist
+          payment_completed: Betaling fullført
+          approved_subject_to_payment: Godkjent under betaling
   activerecord:
     errors:
       models:
@@ -3574,6 +3595,13 @@
         item: Element (Produkt/organisasjon...)
       remove_tier: Fjern nivå
       add_tier: Legg til et nivå
+      registration_requests:
+        statuses:
+          approved: Godkjent
+          pending: Ventende
+          rejected: Avvist
+          payment_completed: Betaling fullført
+          approved_subject_to_payment: Godkjent under betaling
   menu:
     syncs: Synkroniseringer
     authors: Våre tilretteleggere
@@ -4009,8 +4037,12 @@
       registrations:
         registrations_for_learning_item:
           title: Registreringer for istand %{learning_item_title}
+          collaborators: Registrerte samarbeid(er)
+          no_collaborator: Ingen samarbeidspartner er registrert
         registrations_for_user:
           title: Personlige detaljer for lærer
+          registrations: Registrering(er)
+          no_registration: Ingen påmelding
       collaborators:
         action:
           update: Oppdater
@@ -4140,6 +4172,7 @@
     modal:
       cancel: Kansellere
       submit: Send
+      close: Lukk
       enroll_collaborators_wizard:
         title: Registrer en samarbeidspartner på kurs
         subtitle: Vennligst følg de forskjellige trinnene for å sende dine invitasjoner

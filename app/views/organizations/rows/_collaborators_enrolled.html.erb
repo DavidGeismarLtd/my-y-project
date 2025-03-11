@@ -1,4 +1,4 @@
-<div class="flex items-center text-sm h-full cursor-pointer">
+<div class="flex items-center text-sm h-full cursor-pointer <%= organization.collaborator_registrations_for(learning_item).count < 1 ? 'pointer-events-none' : '' %>">
   <%= link_to organization_registrations_for_learning_item_path(organization, locale: I18n.locale, learning_item_global_id: learning_item.to_global_id.to_s), remote: true, data: data_remote_modal, class: "flex items-center" do %>
     <i class="fa-fw fa-solid fa-users h-4 mr-1 w-4"></i>
     <%= content_tag(

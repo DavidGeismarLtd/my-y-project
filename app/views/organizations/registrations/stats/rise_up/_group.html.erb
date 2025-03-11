@@ -1,3 +1,8 @@
-<p>
-  <%= I18n.t("views.registration_details.no_data") %>
-</p>
+<div class="p-4 pt-0">
+  <div class="flash flash-alert !p-2 !shadow-none text-sm">
+    <i class="<%= flash_icon(:alert) %>"></i>
+    <div class="flash-message">
+        <%= I18n.t("views.registration_details.no_data") %>
+    </div>
+  </div>
+</div>

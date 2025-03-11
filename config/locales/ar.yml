@@ -516,11 +516,11 @@ ar:
       registrations: التسجيلات
       statuses:
         approved: معتمدة
-        approved_subject_to_payment: تم الاعتماد بشرط الدفع
+        approved_subject_to_payment: تم الاعتماد في انتظار الدفع
         pending: معلق
         accepted: تم القبول
         rejected: مرفوض
-        payment_completed: اكتمل الدفع
+        payment_completed: تم الدفع
     organization_form:
       password: كلمة المرور
       name: اسم المؤسسة
@@ -1111,6 +1111,13 @@ ar:
       item: عنصر (منتج / منظمة‬...)
     remove_tier: إزالة شريحة
     add_tier: إضافة شريحة
+    registration_requests:
+      statuses:
+        approved: تمت الموافقة
+        pending: معلق
+        rejected: مرفوض
+        payment_completed: الدفع مكتمل
+        approved_subject_to_payment: تمت الموافقة رهناً بـ الدفع
   helpers:
     label:
       account_owner:
@@ -1260,14 +1267,14 @@ ar:
         status: الحالة
         data: البيانات
         organization: المنظمة
-        registrations: عمليات التسجيل
+        registrations: التسجيلات
         statuses:
-          approved: معتمد
-          approved_subject_to_payment: تم الاعتماد بشرط الدفع
+          approved: معتمدة
+          approved_subject_to_payment: تم الاعتماد رهناً بالدفع
           pending: معلق
           accepted: تم القبول
           rejected: مرفوض
-          payment_completed: اكتمل الدفع
+          payment_completed: تم الدفع
       organization_form:
         password: كلمة المرور
         name: اسم المؤسسة
@@ -1858,6 +1865,13 @@ ar:
         item: عنصر (منتج / منظمة ...)
       remove_tier: إزالة الشريحة
       add_tier: إضافة شريحة
+      registration_requests:
+        statuses:
+          approved: معتمد
+          pending: معلق
+          rejected: مرفوض
+          payment_completed: تم الدفع
+          approved_subject_to_payment: معتمد بشرط الدفع
   activemodel:
     errors:
       models:
@@ -2013,14 +2027,14 @@ ar:
         status: الحالة
         data: البيانات
         organization: المنظمة
-        registrations: عمليات التسجيل
+        registrations: التسجيلات
         statuses:
-          approved: معتمد
-          approved_subject_to_payment: تم الاعتماد بشرط الدفع
+          approved: معتمدة
+          approved_subject_to_payment: تم الاعتماد في انتظار الدفع
           pending: معلق
           accepted: تم القبول
           rejected: مرفوض
-          payment_completed: اكتمل الدفع
+          payment_completed: تم الدفع
       organization_form:
         password: كلمة المرور
         name: اسم المؤسسة
@@ -2611,6 +2625,13 @@ ar:
         item: عنصر (منتج/منظمة...)
       remove_tier: إزالة الشريحة
       add_tier: إضافة شريحة
+      registration_requests:
+        statuses:
+          approved: معتمد
+          pending: معلق
+          rejected: مرفوض
+          payment_completed: تم الدفع
+          approved_subject_to_payment: معتمد بشرط الدفع
   activerecord:
     errors:
       models:
@@ -3202,12 +3223,12 @@ ar:
         organization: المنظمة
         registrations: عمليات التسجيل
         statuses:
-          approved: معتمد
-          approved_subject_to_payment: تمت الموافقة بشرط الدفع
+          approved: معتمدة
+          approved_subject_to_payment: تم الاعتماد في انتظار الدفع
           pending: معلق
           accepted: تم القبول
           rejected: مرفوض
-          payment_completed: اكتمل الدفع
+          payment_completed: تم الدفع
       organization_form:
         password: كلمة المرور
         name: اسم المؤسسة
@@ -3798,8 +3819,15 @@ ar:
         item: العنصر (المنتج / المؤسسة ...)
       remove_tier: إزالة الشريحة
       add_tier: إضافة شريحة
+      registration_requests:
+        statuses:
+          approved: معتمد
+          pending: معلق
+          rejected: مرفوض
+          payment_completed: تم الدفع
+          approved_subject_to_payment: معتمد بشرط الدفع
   menu:
-    syncs: Synchronizations
+    syncs: عمليات المزامنة
     authors: الميسرون لدينا
     categories: الفئات
     admin:
@@ -3854,9 +3882,9 @@ ar:
     registration_request_mailer:
       request_created_notify_requester:
         subject: "تم إرسال طلب التدريب الخاص بك بنجاح إلى فريقنا"
-        title: "لقد تم إرسال طلب التدريب الخاص بك بنجاح إلى فريقنا"
+        title: "تم إرسال طلب التدريب الخاص بك بنجاح إلى فريقنا"
         greeting: "مرحبا %{customer_full_name},"
-        message: "تم إنشاء طلبك للتدريب %{learning_items_titles}. سيتم إخطارك بالموافقة عليه أو رفضه"
+        message: "لقد تم إنشاء طلبك للتدريب %{learning_items_titles}. سيتم إخطارك بالموافقة عليه أو رفضه"
       request_created_notify_admin:
         subject: "تم إنشاء طلب تسجيل جديد"
         title: "تم إنشاء طلب تسجيل جديد"
@@ -3864,8 +3892,8 @@ ar:
         message: "تم إنشاء طلب تسجيل جديد للتدريب %{learning_items_titles}. يمكنك مراجعته من خلال النقر على الزر أدناه"
         button_text: "عرض طلب التسجيل"
       request_approved_subject_to_payment:
-        subject: "تمت الموافقة على طلبك مع مراعاة الدفع"
-        title: "تمت الموافقة على طلبك مع مراعاة الدفع"
+        subject: "تمت الموافقة على طلبك رهناً بالدفع"
+        title: "تمت الموافقة على طلبك رهناً بالدفع"
         greeting: "مرحبا %{customer_name},"
         message: "تمت الموافقة على طلبك للتدريب %{learning_items_titles}. يمكنك الآن المتابعة للدفع للوصول إلى تدريبك"
         button_text: "ادفع الآن"
@@ -3878,7 +3906,7 @@ ar:
         subject: "تم رفض طلبك"
         title: "تم رفض طلبك"
         greeting: "مرحبا %{customer_name},"
-        message: "تم رفض طلبك للتدريب %{learning_items_titles}. إذا كان لديك أي أسئلة، يرجى الاتصال بنا"
+        message: "تم رفض طلبك للتدريب %{learning_items_titles}. إذا كان لديك أي أسئلة، فيُرجى الاتصال بنا"
         button_text: "اتصل بنا"
     account_notifications_mailer:
       new_customer: "تسجيل عميل جديد :"
@@ -4231,8 +4259,12 @@ ar:
       registrations:
         registrations_for_learning_item:
           title: التسجيلات لـ %{learning_item_title}
+          collaborators: المتعاون(المتعاونون) المسجل(المسجلون)
+          no_collaborator: لا يوجد متعاون مسجل
         registrations_for_user:
           title: التفاصيل الشخصية للمتعلم
+          registrations: عملية تسجيل(عمليات تسجيل)
+          no_registration: لا يوجد تسجيل
       collaborators:
         action:
           update: تحديث
@@ -4374,6 +4406,7 @@ ar:
     modal:
       cancel: إلغاء
       submit: إرسال
+      close: إغلاق
       enroll_collaborators_wizard:
         title: تسجيل مساهم في الدورات التدريبية
         subtitle: يرجى اتباع الخطوات المختلفة لإرسال دعواتك
@@ -4481,10 +4514,10 @@ ar:
       subtitle: تمت عملية الدفع بنجاح وستتمكن من بدء دورتك التدريبية قريبًا!
       subtitle_registration_request:
         pending: تم إرسال طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني عند تغيير حالته
-        approved: تمت الموافقة على طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني عندما يكون تدريبك متاحًا
+        approved: تمت الموافقة على طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني عند توفر التدريب
         rejected: تم رفض طلب التسجيل الخاص بك. سيتم إخطارك عن طريق البريد الإلكتروني
-        approved_subject_to_payment: تمт الموافقة على طلب التسجيل الخاص بك مع مراعاة الدفع. ستتلقى رابط دفع عبر البريد الإلكتروني لإنهاء التسجيل
-        payment_completed: تم استلام دفعتك. ستتلقى بريدًا إلكترونيًا يتضمن إمكانية الوصول إلى تدريباتك
+        approved_subject_to_payment: تمت الموافقة على طلب التسجيل الخاص بك رهناً بالدفع. ستتلقى رابط الدفع عبر البريد الإلكتروني لإنهاء التسجيل
+        payment_completed: تم استلام دفعتك. ستتلقى بريدًا إلكترونيًا يتضمن إمكانية الوصول إلى التدريبات الخاصة بك
       cta: وصول التدريب
       important_informations: مهم
       enterprise_space: لوحة عرض الوصول
@@ -4817,7 +4850,7 @@ ar:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: يرجى ملء حقل سعر Stripe
       approve_modal:
         title: الموافقة على طلب التسجيل
         description: يرجى اختيار الطريقة التي تريد أن تتعامل بها مع طلب التسجيل هذا. يمكنك اعتماده على الفور، أو اعتماده مع مراعاة الدفع، أو رفضه إذا لزم الأمر.

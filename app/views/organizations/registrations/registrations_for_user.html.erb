@@ -1,9 +1,29 @@
 <%= component :modal, title: t('views.organizations.registrations.registrations_for_user.title'), wide: true do |c| %>
   <!-- Modal body -->
   <div>
-    <div class="w-full max-h-96 overflow-x-scroll">
-       <%= render 'organizations/tabs/collaborator_details', collaborator: @user %>
-       <%= render('organizations/tabs/registrations_table', registrations: @registrations, user: @user) if @registrations.present? %>
+    <div class="mb-6 mt-6">
+        <%= render 'learners/learner', learner: @user %>
     </div>
+    <div class="flex items-center mb-2">
+      <% if @registrations.present? && @registrations.count > 0 %>
+        <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_user.registrations') %></div>
+        <div class="ml-2 flex items-center border px-2 py-1 border-riseup-inputs-border-default text-sm font-normal rounded-md">
+          <%= @registrations.count %>
+        </div>
+      <% else %>
+        <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_user.no_registration') %></div>
+      <% end %>
+    </div>
+    <div class="w-full">
+      <%= render('organizations/tabs/registrations_table', registrations: @registrations, user: @user) if @registrations.present? %>
+    </div>
+  </div>
+  <!-- Modal footer -->
+  <div class="flex flex-row-reverse items-center pt-4 mt-4 relative">
+    <div class="top-0 left-[-24px] h-px w-[calc(100%+48px)] bg-riseup-inputs-border-default absolute"></div>
+    <button data-action="click->modal#close" type="button"
+        class="cursor-pointer btn btn-secondary ghost !inline-flex">
+        <%= I18n.t("views.modal.close") %>
+    </button>
   </div>
 <% end %>

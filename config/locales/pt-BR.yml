@@ -516,11 +516,11 @@ pt:
       registrations: Inscrições
       statuses:
         approved: Aprovado
-        approved_subject_to_payment: Approved subject to payment
+        approved_subject_to_payment: Aprovado sujeito a pagamento
         pending: Pendente
         accepted: Aceito
         rejected: Recusado
-        payment_completed: Payment completed
+        payment_completed: Pagamento efetuado
     organization_form:
       password: Senha
       name: Nome da organização
@@ -1111,6 +1111,13 @@ pt:
       item: Item (Produto/Organização...)
     remove_tier: Remover faixa de preço
     add_tier: Adicionar faixa de preço
+    registration_requests:
+      statuses:
+        approved: Aprovado
+        pending: Pendente
+        rejected: Rejeitado
+        payment_completed: Pagamento concluído
+        approved_subject_to_payment: Aprovado sujeito a pagamento
   helpers:
     label:
       account_owner:
@@ -1260,10 +1267,10 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
-        registrations: Inscriptions
+        registrations: Inscrições
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Aprovado
+          approved_subject_to_payment: Aprovado sujeito a pagamento
           pending: Pendente
           accepted: Aceito
           rejected: Recusado
@@ -1858,6 +1865,13 @@ pt:
         item: Item (Produto/Organização...)
       remove_tier: Remover camada
       add_tier: Adicionar uma camada
+      registration_requests:
+        statuses:
+          approved: Aprovado
+          pending: Pendente
+          rejected: Rejeitado
+          payment_completed: Pagamento concluído
+          approved_subject_to_payment: Aprovado sujeito a pagamento
   activemodel:
     errors:
       models:
@@ -2013,10 +2027,10 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
-        registrations: Inscriptions
+        registrations: Inscrições
         statuses:
-          approved: Approved
-          approved_subject_to_payment: Approved subject to payment
+          approved: Aprovado
+          approved_subject_to_payment: Aprovado sujeito a pagamento
           pending: Pendente
           accepted: Aceito
           rejected: Recusado
@@ -2611,6 +2625,13 @@ pt:
         item: Item (Produto/Organização...)
       remove_tier: Remover camada
       add_tier: Adicionar uma camada
+      registration_requests:
+        statuses:
+          approved: Aprovado
+          pending: Pendente
+          rejected: Rejeitado
+          payment_completed: Pagamento concluído
+          approved_subject_to_payment: Aprovado sujeito a pagamento
   activerecord:
     errors:
       models:
@@ -2976,14 +2997,14 @@ pt:
         status: Estado
         data: Dados
         organization: Organização
-        registrations: Inscriptions
+        registrations: Inscrições
         statuses:
-          approved: Approved
+          approved: Aprovado
           approved_subject_to_payment: Aprovado sujeito a pagamento
           pending: Pendente
           accepted: Aceito
           rejected: Recusado
-          payment_completed: Payment completed
+          payment_completed: Pagamento efetuado
       organization_form:
         password: Senha
         name: Nome da organização
@@ -3574,8 +3595,15 @@ pt:
         item: Item (Produto/Organização...)
       remove_tier: Remover camada
       add_tier: Adicionar uma camada
+      registration_requests:
+        statuses:
+          approved: Aprovado
+          pending: Pendente
+          rejected: Rejeitado
+          payment_completed: Pagamento concluído
+          approved_subject_to_payment: Aprovado sujeito a pagamento
   menu:
-    syncs: Synchronizations
+    syncs: Sincronizações
     authors: Nossos facilitadores
     categories: Categorias
     admin:
@@ -3629,32 +3657,32 @@ pt:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Your training request has been sucessfully sent to our team"
-        title: "Sua solicitação de treinamento foi enviada com sucesso para nossa equipe"
+        subject: "Sua solicitação de treinamento foi enviada com sucesso à nossa equipe"
+        title: "Sua solicitação de treinamento foi enviada com sucesso à nossa equipe"
         greeting: "Olá, %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi criada. Você será notificado sobre sua aprovação ou rejeição"
       request_created_notify_admin:
-        subject: "A new registration request has been created"
-        title: "A new registration request has been created"
+        subject: "Uma nova solicitação de inscrição foi criada"
+        title: "Uma nova solicitação de inscrição foi criada"
         greeting: "Olá, %{admin_email},"
-        message: "A new registration request has been created for the training %{learning_items_titles}. You can review it by clicking on the button below"
-        button_text: "View Registration Request"
+        message: "Uma nova solicitação de inscrição foi criada para o treinamento %{learning_items_titles}. Você pode analisá-la clicando no botão abaixo"
+        button_text: "Visualizar Solicitação de Inscrição"
       request_approved_subject_to_payment:
-        subject: "Your request was approved subject to payment"
-        title: "Your request was approved subject to payment"
+        subject: "Sua solicitação foi aprovada sujeita a pagamento"
+        title: "Sua solicitação foi aprovada sujeita a pagamento"
         greeting: "Olá, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
-        button_text: "Pay now"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi aprovada. Você já pode efetuar o pagamento para ter acesso ao seu treinamento"
+        button_text: "Pagar agora"
       request_approved:
-        title: "Your request was approved"
+        title: "Sua solicitação foi aprovada"
         greeting: "Olá, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi aprovada. Agora você pode acessar seu treinamento"
         button_text: "Acessar o treinamento"
       request_rejected:
-        subject: "Your request was rejected"
-        title: "Your request was rejected"
+        subject: "Sua solicitação foi rejeitada"
+        title: "Sua solicitação foi rejeitada"
         greeting: "Olá, %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "Sua solicitação para o treinamento %{learning_items_titles} foi rejeitada. Entre em contato conosco se tiver alguma dúvida"
         button_text: "Fale conosco"
     account_notifications_mailer:
       new_customer: "Nova inscrição de cliente:"
@@ -4009,8 +4037,12 @@ pt:
       registrations:
         registrations_for_learning_item:
           title: Inscrições para à %{learning_item_title}
+          collaborators: Colaborador(es) registrado(s)
+          no_collaborator: Nenhum colaborador registrado
         registrations_for_user:
           title: Dados pessoais do aluno
+          registrations: Inscrição(ões)
+          no_registration: Nenhuma inscrição
       collaborators:
         action:
           update: Atualizar
@@ -4140,6 +4172,7 @@ pt:
     modal:
       cancel: Cancelar
       submit: Enviar
+      close: Fechar
       enroll_collaborators_wizard:
         title: Inscrever um colaborador em formações
         subtitle: Siga as diferentes Etapas para enviar os seus convites
@@ -4246,11 +4279,11 @@ pt:
       title: Obrigado
       subtitle: Seu pagamento foi efetuado com sucesso e você poderá iniciar seu curso em breve!
       subtitle_registration_request:
-        pending: Your registration request has been sent. You will be notified by email when its status changes
-        approved: Your registration request has been approved. You will be notified by email when your training is available
-        rejected: Your registration request has been rejected. You will be notified by email
-        approved_subject_to_payment: Your registration request has been approved subject to payment. You will receive a payment link by email to finalize your registration
-        payment_completed: Your payment has been received. You will receive an email with your access to your trainings
+        pending: Sua solicitação de inscrição foi enviada. Você será notificado por e-mail quando o status for alterado
+        approved: Sua solicitação de inscrição foi aprovada. Você será notificado por e-mail quando seu treinamento estiver disponível
+        rejected: Sua solicitação de inscrição foi rejeitada. Você será notificado por e-mail
+        approved_subject_to_payment: Sua solicitação de inscrição foi aprovada sujeita a pagamento. Você receberá um link de pagamento por e-mail para finalizar sua inscrição
+        payment_completed: Seu pagamento foi recebido. Você receberá um e-mail com o acesso aos seus treinamentos
       cta: Acessar o treinamento
       important_informations: Importante
       enterprise_space: Acesse o Painel do usuário
@@ -4579,15 +4612,15 @@ pt:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Preencha a ID de preço do Stripe
       approve_modal:
-        title: Approve registration request
-        description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.
+        title: Aprovar solicitação de inscrição
+        description: Escolha como deseja prosseguir com esta solicitação de inscrição. Você pode aprová-la imediatamente, aprová-la sujeita a pagamento ou rejeitá-la se necessário.
         send_payment_link:
-          label: Send payment link
-        reject: Reject
+          label: Enviar link de pagamento
+        reject: Rejeitar
         approve: Aprovar
-        approve_subject_to_payment: Approve subject to payment
+        approve_subject_to_payment: Aprovar sujeito a pagamento
     organizations:
       buttons:
         add_organization_owner: Adicionar responsável da organização

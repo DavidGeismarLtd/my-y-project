@@ -4,7 +4,7 @@
 <% form = nil if local_assigns[:form].nil? %>
 
 <tr>
-  <table class="min-w-full divide-y">
+  <table class="min-w-[1000px] w-full">
     <%= content_tag(
         :tbody,
         class: "divide-y divide-riseup-inputs-border-default bg-white searchable",
@@ -17,19 +17,19 @@
           action: 'click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         }
       ) do %>
-      <tr class="<%= 'cursor-pointer' if with_stats %>">
+      <tr class="!border-0 <%= 'cursor-pointer' if with_stats %>">
         <% if form %>
           <td class="whitespace-nowrap px-5 py-4 text-sm font-medium">
             <%= form.check_box :registrations, { multiple: true, checked: false, value: registration.id }, registration.id, false %>
           </td>
         <% end %>
         <% if show_product %>
-          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium">
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium w-full">
             <%= render partial: 'registrations/product', locals: { registration: registration } %>
           </td>
         <% end %>
         <% if show_learner %>
-          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium">
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium w-full">
             <%= render 'learners/learner', learner: registration.user %>
           </td>
         <% end %>
@@ -48,7 +48,7 @@
         <% end %>
       </tr>
       <% if registration.learning_item && with_stats%>
-        <tr>
+        <tr class="!border-0">
           <td colspan="3">
             <%= content_tag(
               :div,

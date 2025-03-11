@@ -513,10 +513,10 @@ bg:
       status: Състояние
       data: Данни
       organization: Организация
-      registrations: Записвания
+      registrations: Регистрации
       statuses:
-        approved: Одобрен
-        approved_subject_to_payment: Одобрен при условие за плащане
+        approved: Одобрено
+        approved_subject_to_payment: Одобрено при условие за плащане
         pending: Чкалаща
         accepted: Прието
         rejected: Отказано
@@ -1111,6 +1111,13 @@ bg:
       item: Елемент (Продукт/Организация...)
     remove_tier: Премахване на ниво
     add_tier: Добавяне на ниво
+    registration_requests:
+      statuses:
+        approved: Одобрен
+        pending: Чкалаща
+        rejected: Отказан
+        payment_completed: Плащането е завършено
+        approved_subject_to_payment: Одобрен при условие за плащане
   helpers:
     label:
       account_owner:
@@ -1262,8 +1269,8 @@ bg:
         organization: Организация
         registrations: Регистрации
         statuses:
-          approved: Одобрен
-          approved_subject_to_payment: Одобрен при условие за плащане
+          approved: Одобрено
+          approved_subject_to_payment: Одобрено при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
@@ -1858,6 +1865,13 @@ bg:
         item: Елемент (Продукт/Организация...)
       remove_tier: Премахване на ниво
       add_tier: Добавяне на ниво
+      registration_requests:
+        statuses:
+          approved: Одобрен
+          pending: Чкалаща
+          rejected: Отхвърлен
+          payment_completed: Плащането е завършено
+          approved_subject_to_payment: Одобрено при условие за плащане
   activemodel:
     errors:
       models:
@@ -2015,8 +2029,8 @@ bg:
         organization: Организация
         registrations: Регистрации
         statuses:
-          approved: Одобрен
-          approved_subject_to_payment: Одобрен при условие за плащане
+          approved: Одобрено
+          approved_subject_to_payment: Одобрено при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
@@ -2611,6 +2625,13 @@ bg:
         item: Обучение (Продукт/Организация...)
       remove_tier: Премахване на ниво
       add_tier: Добавяне на ниво
+      registration_requests:
+        statuses:
+          approved: Одобрен
+          pending: Чкалаща
+          rejected: Отхвърлен
+          payment_completed: Плащането е завършено
+          approved_subject_to_payment: Одобрено при условие за плащане
   activerecord:
     errors:
       models:
@@ -2978,8 +2999,8 @@ bg:
         organization: Организация
         registrations: Регистрации
         statuses:
-          approved: Одобрен
-          approved_subject_to_payment: Одобрен при условие за плащане
+          approved: Одобрено
+          approved_subject_to_payment: Одобрено при условие за плащане
           pending: Чкалаща
           accepted: Прието
           rejected: Отказано
@@ -3574,8 +3595,15 @@ bg:
         item: Елемент (продукт/организация...)
       remove_tier: Премахване на ниво
       add_tier: Добавяне на ниво
+      registration_requests:
+        statuses:
+          approved: Одобрен
+          pending: Чкалаща
+          rejected: Отхвърлен
+          payment_completed: Плащането е завършено
+          approved_subject_to_payment: Одобрено при условие за плащане
   menu:
-    syncs: Synchronizations
+    syncs: Синхронизации
     authors: Нашите фасилитатори
     categories: Категории
     admin:
@@ -3629,32 +3657,32 @@ bg:
   mailers:
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Вашето искане за обучение беше успешно изпратено до нашия екип"
-        title: "Вашето искане за training беше изпратено успешно до нашия екип"
+        subject: "Вашето искане за обучение е изпратено успешно до нашия екип"
+        title: "Вашето искане за обучение е изпратено успешно до нашия екип"
         greeting: "Здравейте, %{customer_full_name},"
         message: "Вашето искане за обучението %{learning_items_titles} е създадено. Ще бъдете уведомени за неговото одобрение или отхвърляне"
       request_created_notify_admin:
-        subject: "Създадено е ново искане за регистрация"
+        subject: "Получена е нова заявка за регистрация"
         title: "Създадено е ново искане за регистрация"
         greeting: "Здравейте, %{admin_email},"
         message: "Създадено е ново искане за регистрация за обучението %{learning_items_titles}. Можете да го прегледате, като кликнете върху бутона по-долу"
-        button_text: "Преглед на искането за регистрация"
+        button_text: "Преглед на искане за регистрация"
       request_approved_subject_to_payment:
         subject: "Вашето искане беше одобрено при условие за плащане"
         title: "Вашето искане беше одобрено при условие за плащане"
         greeting: "Здравейте, %{customer_name},"
-        message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече можете да продължите към плащане, за да получите достъп до Вашето обучение"
+        message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече можете да продължите към плащане, за да получите достъп до вашето обучение"
         button_text: "Платете сега"
       request_approved:
-        title: "Вашето искане беше одобрено"
+        title: "Вашето искане е одобрено"
         greeting: "Здравейте, %{customer_name},"
         message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече имате достъп до обучението си"
         button_text: "Достъп до обучение"
       request_rejected:
-        subject: "Вашата заявка е отказана"
-        title: "Вашата заявка е отказана"
+        subject: "Вашето искане беше отхвърлено"
+        title: "Вашето искане беше отхвърлено"
         greeting: "Здравейте, %{customer_name},"
-        message: "Вашето искане за обучение %{learning_items_titles} беше отлято. Ако имате въпроси, моля свържете се с нас"
+        message: "Вашето искане за обучението %{learning_items_titles} е отхвърлено. Ако имате въпроси, моля, свържете се с нас"
         button_text: "Свържете се с нас"
     account_notifications_mailer:
       new_customer: "Нова регистрация за клиент :"
@@ -4009,8 +4037,12 @@ bg:
       registrations:
         registrations_for_learning_item:
           title: Регистрации за à %{learning_item_title}
+          collaborators: Регистриран(и) сътрудник(ци)
+          no_collaborator: Няма регистриран сътрудник
         registrations_for_user:
           title: Лични данни на обучаемия
+          registrations: Регистрация(и)
+          no_registration: Няма регистрация
       collaborators:
         action:
           update: Актуализация
@@ -4140,6 +4172,7 @@ bg:
     modal:
       cancel: Отмяна
       submit: Изпращане
+      close: Затваряне
       enroll_collaborators_wizard:
         title: Регистрирайте сътрудник за обучения
         subtitle: Моля, следвайте различните стъпки, за да изпратите вашите покани
@@ -4247,10 +4280,10 @@ bg:
       subtitle: Плащането ви беше успешно и скоро ще можете да започнете обучението си!
       subtitle_registration_request:
         pending: Вашето искане за регистрация е изпратено. Ще бъдете уведомени по имейл, когато статусът му се промени
-        approved: Вашето искане за регистрация е одобрено. Ще бъдете уведомени по имейл, когато обучението Ви е достъпно
+        approved: Вашето искане за регистрация е одобрено. Ще бъдете уведомени по имейл, когато обучението ви е налично
         rejected: Вашето искане за регистрация е отхвърлено. Ще бъдете уведомени по имейл
         approved_subject_to_payment: Вашето искане за регистрация е одобрено при условие за плащане. Ще получите линк за плащане по имейл, за да финализирате регистрацията си
-        payment_completed: Вашето плащане е получено. Ще получите имейл с достъп до Вашите обучения
+        payment_completed: Вашето плащане е получено. Ще получите имейл с достъп до вашите обучения
       cta: Достъп до обучение
       important_informations: Важно
       enterprise_space: Достъп до таблото
@@ -4579,7 +4612,7 @@ bg:
       truncate: ...
   admin:
     registration_requests:
-      missing_stripe_price_id: Please fill the Stripe price id
+      missing_stripe_price_id: Моля, попълнете полето за Stripe price id
       approve_modal:
         title: Одобряване на искането за регистрация
         description: Моля, изберете как искате да продължите с това искане за регистрация. Можете да го одобрите веднага, да го одобрите при условие за плащане или да го отхвърлите, ако е необходимо.
