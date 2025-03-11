@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_11_145934) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -175,7 +175,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
     t.string "text_color_on_gradient", default: "#FFFFFF"
     t.string "tag_background_color", default: "#FFD029"
     t.string "tag_text_color", default: "#32325D"
-    t.string "btn_tertiary_background_color", default: "#E4F3EF"
+    t.string "btn_tertiary_background_color", default: "#FFFFFF"
     t.string "btn_tertiary_text_color", default: "#2E3463"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
@@ -532,6 +532,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
     t.boolean "enable_contact_page", default: true, null: false
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.text "test_stripe_public_api_key_ciphertext"
+    t.text "live_stripe_public_api_key_ciphertext"
+    t.text "stripe_webhook_signature_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -601,7 +604,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
     t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
@@ -2021,7 +2024,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
-  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "three_sixty_learning_paths", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_products_path_sessions", "products"
@@ -2031,7 +2033,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_13_075504) do
   add_foreign_key "three_sixty_learning_programs", "accounts"
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
-  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_steps", "accounts"
   add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"

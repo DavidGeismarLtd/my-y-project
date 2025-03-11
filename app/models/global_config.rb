@@ -39,6 +39,7 @@
 #  live_paystack_private_key_ciphertext        :text
 #  live_paystack_public_key_ciphertext         :text
 #  live_stripe_account_api_key_ciphertext      :text
+#  live_stripe_public_api_key_ciphertext       :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
 #  moodle_lms_base_url                         :string
@@ -55,12 +56,14 @@
 #  stripe_account                              :jsonb            not null
 #  stripe_account_link                         :jsonb
 #  stripe_tax                                  :boolean          default(FALSE), not null
+#  stripe_webhook_signature_ciphertext         :text
 #  subscription_grace_period_in_days           :integer          default(0)
 #  support_email                               :string
 #  support_phone_number                        :string
 #  test_paystack_private_key_ciphertext        :text
 #  test_paystack_public_key_ciphertext         :text
 #  test_stripe_account_api_key_ciphertext      :text
+#  test_stripe_public_api_key_ciphertext       :text
 #  three_sixty_learning_api_key_ciphertext     :text
 #  three_sixty_learning_base_url               :string
 #  three_sixty_learning_company_id_ciphertext  :text
@@ -98,6 +101,7 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :rise_up_sso_secret
   has_encrypted :test_stripe_account_api_key
   has_encrypted :live_stripe_account_api_key
+  has_encrypted :stripe_webhook_signature
   has_encrypted :test_paystack_public_key
   has_encrypted :test_paystack_private_key
   has_encrypted :live_paystack_public_key
