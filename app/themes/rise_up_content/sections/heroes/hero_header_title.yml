@@ -1,0 +1,46 @@
+# Name of the section displayed in the editor UI
+name: "Header title"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: heroes
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+# one single instance per page?
+singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+- label: "image"
+  id: image
+  type: image
+  default: "https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
+
+- label: "Title"
+  id: title
+  type: text
+  html: true
+  default: "Create a <b>learning culture</b> continuously"
+
+- label: "Subtitle"
+  id: subtitle
+  type: text
+  default: "With the Rise Up Content subscription offering, enhance your learners’ learning experience through targeted and interactive online training."
+
+- label: "CTA"
+  id: cta
+  type: text
+  default: "More about us"
+
+# In order to get a section with "meaning" content for the editors, 
+# you can set the default content of a new instance of this section.
+# (it's also be useful when taking a screenshot of the section).

@@ -201,10 +201,10 @@ body {
     }
     &.btn-secondary {
         border-color: var(--btn-primary-background-color);
-        color: var(--btn-primary-background-color);
+        color: var(--btn-primary-background-color)!important;
         background: transparent!important;
         span {
-            color: var(--btn-primary-background-color);
+            color: var(--btn-primary-background-color)!important;
         }
         svg {
             vertical-align: middle;
@@ -215,8 +215,11 @@ body {
         }
         &:hover {
             background: transparent!important;
-            color: var(--btn-primary-background-color-darken);
+            color: var(--btn-primary-background-color-darken)!important;
             border-color: var(--btn-primary-background-color-darken);
+            span {
+                color: var(--btn-primary-background-color-darken)!important;
+            }
             svg {
                 path {
                     fill: var(--btn-primary-background-color-darken);
@@ -245,6 +248,28 @@ body {
                 svg {
                     path {
                         fill: var(--btn-validate-background-color-darken);
+                    }
+                }
+            }
+        }
+        &.dark {
+            color: var(--base-text-color)!important;
+            span {
+                color: var(--base-text-color)!important;
+            }
+            svg {
+                path {
+                    fill: var(--base-text-color)!important;
+                }
+            }
+            &:hover {
+                color: var(--base-text-color)!important;
+                span {
+                    color: var(--base-text-color)!important;
+                }
+                svg {
+                    path {
+                        fill: var(--base-text-color)!important;
                     }
                 }
             }
