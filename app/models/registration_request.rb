@@ -33,6 +33,9 @@ class RegistrationRequest < ApplicationRecord
   include Tenantable
   include LineItemableSupport
 
+  has_many_attached :documents
+
+
   belongs_to :billable, polymorphic: true
   belongs_to :user
   has_many :registrations
