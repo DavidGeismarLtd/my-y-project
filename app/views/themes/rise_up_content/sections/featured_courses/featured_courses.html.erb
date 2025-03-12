@@ -1,0 +1,62 @@
+<%= maglev_section.wrapper_tag.section class: 'py-12 maglev-featured-courses', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <!-- Title -->
+    <% if maglev_section.settings.with_title.true? %>
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-3xl font-semibold leading-8 text-gray-900 mb-6", style: "color: #{maglev_section.settings.title_color}"  %>
+    <% end %>
+    <!-- Grid Container for Cards -->
+    <div class="mx-auto mt-10 grid max-w-lg grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:gap-x-10 lg:mx-0 lg:max-w-none">
+      <% maglev_section.blocks.each do |block| %>
+        <!-- Individual Training Card -->
+        <%= block.wrapper_tag.div class: "bg-white shadow-lg rounded-xl flex flex-col h-full" do %>
+          <!-- Cover Image -->
+          <div class="w-full h-64 overflow-hidden rounded-t-lg">
+            <%= block.setting_tag :image, class: "w-full h-full object-cover" %>
+          </div>
+
+          <!-- Content Area -->
+          <div class="flex flex-col justify-between flex-grow p-4">
+            <!-- Title -->
+                          
+            <%= block.setting_tag :title, html_tag: "h3", class: "text-xl font-bold text-left mb-2" %>
+
+            <!-- Category -->
+            <span class="text-lg text-left mb-4 text-gray-600">
+              <%= block.setting_tag :category %>
+            </span>
+
+            <!-- Duration -->
+            <div class="flex items-center mb-4">
+              <i class="far fa-clock text-gray-500 mr-2"></i>
+              <span class="text-sm text-gray-600"><%= block.settings.duration %></span>
+            </div>
+            <% if maglev_section.settings.with_progress.true? %>
+              <!-- Progression -->
+              <div class="flex items-center mb-4">
+                <span class="text-sm text-gray-600 mr-2">75%</span>
+                <div class="w-full bg-gray-300 rounded-full h-2 overflow-hidden">
+                  <div class="bg-green-500 h-full rounded-full" style="width: 75%;"></div>
+                </div>
+              </div>
+            <% end %>
+            <style>
+              .cta-btn a {
+                background-color: <%= section.settings.button_color %>;
+                color: <%= section.settings.button_text_color %>;
+              }
+
+              .cta-btn span {
+                color: <%= section.settings.button_text_color %>;
+              }
+            </style>
+
+            <!-- Centered See More Button -->
+            <div class="mt-6 mb-4 text-center cta-btn">
+              <%= block.setting_tag :cta, html_tag: "a", class: "py-4 px-4 font-bold rounded-3xl"%>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

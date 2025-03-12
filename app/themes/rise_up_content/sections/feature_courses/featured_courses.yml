@@ -1,0 +1,109 @@
+# Name of the section displayed in the editor UI
+name: "Featured Courses"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: featured_courses
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top 
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+- label: "Gradient Start"
+  id: gradient_start
+  type: color
+  default: '#ffffff'
+  advanced: true
+
+- label: "Gradient End"
+  id: gradient_end
+  type: color
+  default: '#FFFFFF'
+  advanced: true
+  
+- label: "Title"
+  id: title
+  type: text
+  default: "Data to enrich your online business"
+
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Button background color"
+  id: button_color
+  type: color
+  default: "#F40304" # Default to red
+  advanced: true
+
+- label: "Button text color"
+  id: button_text_color
+  type: color
+  default: "#FFFFFF"
+  advanced: true
+
+- label: 'With title'
+  id: with_title
+  type: checkbox
+  default: true
+  advanced: true
+
+- label: 'With Progress'
+  id: with_progress
+  type: checkbox
+  default: true
+  advanced: true
+
+blocks:
+- name: "featured_course"
+  type: featured_course
+  settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Data to enrich your online business"
+  - label: "duration"
+    id: duration
+    type: text
+    default: "1h 30min"
+  - label: "Category"
+    id: category
+    type: text
+    default: "E-learning course"
+  - label: "Image"
+    id: image
+    type: image
+  - label: "Cta"
+    id: cta
+    type: link
+    with_text: true
+    default:
+      text: "Découvrir"
+      href: "#"
+
+blocks_label: "Featured Courses"
+
+
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+
+
+# In order to get a section with "meaning" content for the editors, 
+# you can set the default content of a new instance of this section.
+# (it's also be useful when taking a screenshot of the section).

@@ -1,0 +1,38 @@
+# Name of the section displayed in the editor UI
+name: "Text Right image left"
+# Category of the section in the editor UI
+category: text_and_images
+
+# Settings for the image, title, and description
+settings:
+- label: "Image"
+  id: image
+  type: image
+  default: "https://example.com/path/to/your/image.jpg"
+
+- label: "Title"
+  id: title
+  type: text
+  default: "Use Tech to Promote Knowledge and Data-driven Innovation"
+
+- label: "Description"
+  id: description
+  type: text
+  html: true
+  nb_rows: 10
+  default: |
+    Knowledge is power. We are convinced of it. Better knowledge of your skin gives you the power to act at your best to preserve your youthful capital. Thanks to technology, we make our expertise available to everyone.
+    
+    In 2018, we launched **SkinConsult AI**, an AI-powered skin diagnosis platform based on data gathered from 15 years of research in skin ageing. Its unique algorithm was developed with dermatologists and our Exposome medical board to analyze clinical signs of ageing and ageing acceleration factors. 
+    
+    In 2020, Vichy took Skin Exposome Science one step further by launching **Vichy Connect**, a series of livestream talks hosted by our multi-disciplinary medical experts...
+
+# Default content for the section
+default:
+  settings:
+    image: "https://example.com/path/to/your/image.jpg"
+    title: "Use Tech to Promote Knowledge and Data-driven Innovation"
+    description: |
+      Knowledge is power. We are convinced of it. Better knowledge of your skin gives you the power to act at your best to preserve your youthful capital. Thanks to technology, we make our expertise available to everyone.
+      
+      In 2018, we launched **SkinConsult AI**, an AI-powered skin diagnosis platform based on data gathered from 15 years of research in skin ageing...
