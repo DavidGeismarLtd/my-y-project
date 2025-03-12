@@ -44,7 +44,7 @@
         <div class="lg:mr-20">
             <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-4xl font-bold" %>
             <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mt-4 text-xl" %>
-            <button class="btn btn-secondary ghost dark !inline-flex icon-right !pl-0 mt-4">
+            <button class="scroll-to-next-section btn btn-secondary ghost dark !inline-flex icon-right !pl-0 mt-4">
                 <%= maglev_section.setting_tag :cta, html_tag: "span" %>
                 <i class="fa-fw fa fa-arrow-down"></i>
             </button>
@@ -54,14 +54,29 @@
         </div>
     </div>
   </div>
-  <style>
-    .header-title-section {
-        h1 {
-            b {
-                font-weight: 700;
-                color: var(--btn-primary-background-color);
+    <style>
+        .header-title-section {
+            h1 {
+                b {
+                    font-weight: 700;
+                    color: var(--btn-primary-background-color);
+                }
             }
         }
-    }
-  </style>
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.header-title-section').forEach(function(section) {
+                const scrollButton = section.querySelector('.scroll-to-next-section')
+                if (scrollButton) {
+                    scrollButton.addEventListener('click', function() {
+                        const nextSection = section.nextElementSibling
+                        if (nextSection && nextSection.tagName.toLowerCase() === 'section') {
+                            nextSection.scrollIntoView({ behavior: 'smooth' })
+                        }
+                    })
+                }
+            })
+        })
+    </script>
 <% end %>
