@@ -1,0 +1,19 @@
+<%= maglev_section.wrapper_tag.section class: "shop-categories-section py-[64px] md:py-[100px] px-4 md:px-10 overflow-hidden" do %>
+  <div class="max-w-[94.5rem] mx-auto relative">    
+    <div class="text-center mb-12 relative z-10">
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] bg-primary-as-text font-bold uppercase" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold mt-4" %>
+    </div>
+    
+    <div class="flex flex-wrap justify-center relative z-10 gap-6">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.a href: main_app.category_products_path(maglev_block.settings.category.item), class: "category-item py-9 px-6 flex items-center justify-center text-center border border-inputs-border-default rounded-[16px] bg-white w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]" do %>
+            <div class="text-[16px] leading-4 font-semibold"><%= maglev_block.settings.category.item.name %></div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  
+  <style>
+  </style>
+<% end %>

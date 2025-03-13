@@ -70,6 +70,13 @@ class Category < ApplicationRecord
 
   after_save :reset_cache
 
+  def maglev_label
+    name
+  end
+
+  def maglev_image
+    image.attached? ? Rails.application.routes.url_helpers.rails_blob_url(image, only_path: true) : nil
+  end
 
   def self.maglev_fetch_categories(site:, keyword:, max_items:)
     Mobility.with_locale(ActsAsTenant.current_tenant.default_language_code) do
