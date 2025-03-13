@@ -95,6 +95,7 @@ export default {
           'text-empty': '#8B8E94',
           'border-empty': '#8B8E94',
           'bg-empty': '#F3F3F3',
+          'bg-dark': "#020621",
           primary: {
             50: '#ffedeb',
             100: '#fce1de',

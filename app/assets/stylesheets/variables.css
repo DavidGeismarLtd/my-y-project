@@ -21,6 +21,8 @@
   --btn-danger-background-color-darken: color-mix(in srgb, var(--btn-danger-background-color), black 20%);
   --btn-validate-background-color: #007831;
   --btn-validate-background-color-darken: color-mix(in srgb, var(--btn-validate-background-color), black 20%);
+  --btn-light-background-color: #FFFFFF;
+  --btn-light-background-color-darken: color-mix(in srgb, var(--btn-light-background-color), black 20%);
   --rating-star-color: #FFD029;
   --border-radius: 0.5rem;
   --border-color: #e7edf7;

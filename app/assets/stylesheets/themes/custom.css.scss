@@ -199,6 +199,30 @@ body {
             }
         }
     }
+    &.light {
+        background-color: var(--btn-light-background-color)!important;
+        color: var(--base-text-color)!important;
+        span {
+            color: var(--base-text-color)!important;
+        }
+        svg {
+            path {
+                fill: var(--base-text-color)!important;
+            }
+        }
+        &:hover {
+            background-color: var(--btn-light-background-color-darken)!important;
+            color: var(--base-text-color)!important;
+            span {
+                color: var(--base-text-color)!important;
+            }
+            svg {
+                path {
+                    fill: var(--base-text-color)!important;
+                }
+            }
+        }
+    }
     &.btn-secondary {
         border-color: var(--btn-primary-background-color);
         color: var(--btn-primary-background-color)!important;
