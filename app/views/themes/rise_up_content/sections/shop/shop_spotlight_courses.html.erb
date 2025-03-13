@@ -60,7 +60,9 @@
     
     <div class="cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
         <% section.blocks.each do |block| %>
-            <%= render ProductComponent.new(product: block.settings.product.item) %>
+            <%= block.wrapper_tag.div do %>
+                <%= render ProductComponent.new(product: block.settings.product.item) %>
+            <% end %>
         <% end %>
     </div>
     <div class="flex items-center justify-center mt-16">
@@ -79,7 +81,7 @@
                 display: inline-block;
             }
             .cards {
-                > a {
+                > div > a {
                     border: none;
                 }
             }

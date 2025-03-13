@@ -55,18 +55,20 @@
     </div>
   </div>
     <style>
-        .header-title-section {
-            h1 {
-                b, strong {
-                    font-weight: 700;
-                    color: var(--btn-primary-background-color);
+        .maglev-riseup-content-theme {
+            .header-title-section {
+                h1 {
+                    b, strong {
+                        font-weight: 700;
+                        color: var(--btn-primary-background-color);
+                    }
                 }
             }
         }
     </style>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.header-title-section').forEach(function(section) {
+            document.querySelectorAll('.maglev-riseup-content-theme .header-title-section').forEach(function(section) {
                 const scrollButton = section.querySelector('.scroll-to-next-section')
                 if (scrollButton) {
                     scrollButton.addEventListener('click', function() {
