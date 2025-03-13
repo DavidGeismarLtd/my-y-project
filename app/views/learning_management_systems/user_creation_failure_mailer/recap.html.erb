@@ -1,4 +1,4 @@
-<p><%= I18n.t('mailers.hello', identifier: @account_owner.email) %></p>
+<p><%= I18n.t('mailers.hello', identifier: @account.email_delivery) %></p>
 <%= raw I18n.t(
   "mailers.user_creation_failure.recap.content_html",
   failure_reason: @failure_reason,
