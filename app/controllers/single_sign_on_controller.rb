@@ -18,7 +18,7 @@ class SingleSignOnController < ApplicationController
     begin
       # Decode the JWT
       decoded_token = JWT.decode(token, secret, true, { algorithm: 'HS256' })
-      user_info = decoded_token[0]
+      user_info = decoded_token[0].with_indifferent_access
 
       jti = user_info['jti']
 
