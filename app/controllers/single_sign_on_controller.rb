@@ -39,15 +39,17 @@ class SingleSignOnController < ApplicationController
 
         user = case yunoo_role
                when 'manager'
-                 Manager.new(email: user_info['email'], first_name: user_info['firstName'],
+                 Manager.new(password: SecureRandom.hex(8), email: user_info['email'], first_name: user_info['firstName'],
                              last_name: user_info['lastName'], account: current_tenant)
                when 'customer'
                 # log user data
                 Rails.logger.info("User data: #{user_info}")
-                 Customer.new(email: user_info['email'], first_name: user_info['firstName'],
+                Rais.logger.info("User email: #{user_info['email']}")
+                Rails.logger.info("User first name: #{user_info['firstName']}")
+                Rails.logger.info("User last name: #{user_info['lastName']}")
+                 Customer.new(password: SecureRandom.hex(8),email: user_info['email'], first_name: user_info['firstName'],
                               last_name: user_info['lastName'], account: current_tenant)
                end
-        user.skip_password_validation = true
         user.save(validate: false)
         # log user 
         Rails.logger.info("User: #{user.attributes}")
