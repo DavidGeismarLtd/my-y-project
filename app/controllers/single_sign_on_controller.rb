@@ -44,7 +44,7 @@ class SingleSignOnController < ApplicationController
                when 'customer'
                 # log user data
                 Rails.logger.info("User data: #{user_info}")
-                Rais.logger.info("User email: #{user_info['email']}")
+                Rails.logger.info("User email: #{user_info['email']}")
                 Rails.logger.info("User first name: #{user_info['firstName']}")
                 Rails.logger.info("User last name: #{user_info['lastName']}")
                  Customer.new(password: SecureRandom.hex(8),email: user_info['email'], first_name: user_info['firstName'],
