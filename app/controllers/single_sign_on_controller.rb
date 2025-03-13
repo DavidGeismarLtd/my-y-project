@@ -15,7 +15,6 @@ class SingleSignOnController < ApplicationController
       render plain: 'Missing SSO secret', status: :internal_server_error
       return
     end
-
     begin
       # Decode the JWT
       decoded_token = JWT.decode(token, secret, true, { algorithm: 'HS256' })
@@ -34,6 +33,8 @@ class SingleSignOnController < ApplicationController
       if user
         sign_in(user)
       elsif user_info['role'].present?
+        # log user role
+        Rails.logger.info("User role: #{user_info['role']}")
         yunoo_role = yunoo_role(user_info['role'])
 
         user = case yunoo_role
@@ -41,10 +42,15 @@ class SingleSignOnController < ApplicationController
                  Manager.new(email: user_info['email'], first_name: user_info['firstName'],
                              last_name: user_info['lastName'])
                when 'customer'
+                # log user data
+                Rails.logger.info("User data: #{user_info}")
                  Customer.new(email: user_info['email'], first_name: user_info['firstName'],
                               last_name: user_info['lastName'])
                end
         user.save(validate: false)
+        # log user 
+        Rails.logger.info("User: #{user}")
+        Rails.logger.info("logging in user")
         sign_in(user)
       else
         render plain: 'Missing role in token', status: :unauthorized
