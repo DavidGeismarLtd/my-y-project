@@ -1,0 +1,37 @@
+<%= maglev_section.wrapper_tag.section class: "testimonial-slider-section py-[64px] md:py-[100px] px-4 md:px-10 overflow-hidden" do %>
+  <div class="max-w-[94.5rem] mx-auto relative">    
+    <div class="text-center mb-12 relative z-10">
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] bg-primary-as-text font-bold uppercase" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold mt-4" %>
+    </div>
+    
+    <div class="testimonial-slider relative z-10"
+      data-controller="swiper"
+      data-action="resize@window->swiper#update"
+      data-swiper-responsive-slides-per-view="1/2/3/3/4"
+      data-swiper-space-between="24">
+      <div class="swiper" data-swiper-target="container">
+        <div class="swiper-wrapper">
+          <% maglev_section.blocks.each do |maglev_block| %>
+            <% if maglev_block.settings.testimonial&.item %>
+              <%= render partial: "testimonials/testimonial", locals: { testimonial: maglev_block.settings.testimonial.item } %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="relative flex justify-end mt-6 mb-6">
+        <div class="swiper-button swiper-button-prev-custom mr-4 relative" data-swiper-target="buttonPrev">
+          <i class="fa-solid fa-arrow-left"></i>
+        </div>
+        <div class="swiper-button swiper-button-next-custom relative" data-swiper-target="buttonNext">
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+      
+      <div class="hidden justify-center w-full mt-4">
+        <div class="swiper-pagination flex" style="gap: 8px;" data-swiper-target="pagination"></div>
+      </div>
+    </div>
+  </div>
+<% end %>
