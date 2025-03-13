@@ -40,16 +40,16 @@ class SingleSignOnController < ApplicationController
         user = case yunoo_role
                when 'manager'
                  Manager.new(email: user_info['email'], first_name: user_info['firstName'],
-                             last_name: user_info['lastName'])
+                             last_name: user_info['lastName'], account: current_tenant)
                when 'customer'
                 # log user data
                 Rails.logger.info("User data: #{user_info}")
                  Customer.new(email: user_info['email'], first_name: user_info['firstName'],
-                              last_name: user_info['lastName'])
+                              last_name: user_info['lastName'], account: current_tenant)
                end
         user.save(validate: false)
         # log user 
-        Rails.logger.info("User: #{user}")
+        Rails.logger.info("User: #{user.attributes}")
         Rails.logger.info("logging in user")
         sign_in(user)
       else
