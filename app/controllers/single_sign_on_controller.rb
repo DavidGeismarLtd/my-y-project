@@ -39,16 +39,16 @@ class SingleSignOnController < ApplicationController
 
         user = case yunoo_role
                when 'manager'
-                 Manager.new(password: SecureRandom.hex(8), email: user_info['email'], first_name: user_info['firstName'],
-                             last_name: user_info['lastName'], account: current_tenant)
+                 Manager.new(password: SecureRandom.hex(8), email: user_info['email'], first_name: user_info['firstname'],
+                             last_name: user_info['lastname'], account: current_tenant)
                when 'customer'
                 # log user data
                 Rails.logger.info("User data: #{user_info}")
                 Rails.logger.info("User email: #{user_info['email']}")
-                Rails.logger.info("User first name: #{user_info['firstName']}")
-                Rails.logger.info("User last name: #{user_info['lastName']}")
-                 Customer.new(password: SecureRandom.hex(8),email: user_info['email'], first_name: user_info['firstName'],
-                              last_name: user_info['lastName'], account: current_tenant)
+                Rails.logger.info("User first name: #{user_info['firstname']}")
+                Rails.logger.info("User last name: #{user_info['lastname']}")
+                 Customer.new(password: SecureRandom.hex(8),email: user_info['email'], first_name: user_info['firstname'],
+                              last_name: user_info['lastname'], account: current_tenant)
                end
         user.save(validate: false)
         # log user 
