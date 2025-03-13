@@ -47,6 +47,7 @@ class SingleSignOnController < ApplicationController
                  Customer.new(email: user_info['email'], first_name: user_info['firstName'],
                               last_name: user_info['lastName'], account: current_tenant)
                end
+        user.skip_password_validation = true
         user.save(validate: false)
         # log user 
         Rails.logger.info("User: #{user.attributes}")
