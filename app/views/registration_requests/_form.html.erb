@@ -3,6 +3,7 @@
     url: main_app.registration_requests_path, 
     method: :post, 
     local: true,
+    html: { multipart: true },
     data: {
       turbo: false
     }) do |form| %>

@@ -41,6 +41,7 @@ class RegistrationRequestsController < ApplicationController
       :account_id,
       :user_id,
       :billable_kind,
+      :documents,
       data: {},  # This allows any key within `data` if `data` is already a Parameters object
       line_items_attributes: %i[id _destroy product_id quantity],
       line_items: %i[id _destroy product_id quantity]

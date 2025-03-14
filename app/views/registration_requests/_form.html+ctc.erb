@@ -212,7 +212,7 @@
               <%= form.label "If yest upload your certificate" %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.file_field :documents, class: "w-full" %>
+              <%= form.file_field :documents, class: "w-full", accept: "application/pdf", required: true %>
             </div>
           </div>
         </div>

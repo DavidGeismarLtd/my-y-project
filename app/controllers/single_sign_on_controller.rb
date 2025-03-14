@@ -72,7 +72,7 @@ class SingleSignOnController < ApplicationController
       provider: 'rise_up',
       lms_id: user_info['iduser']
     }
-  
+    
     case role
     when 'manager'
       Manager.new(common_attrs)

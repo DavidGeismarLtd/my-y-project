@@ -30,6 +30,9 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     stripe_payment_link_url: Field::String.with_options(
       display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
     ),
+    documents: Field::ActiveStorage.with_options(
+      display_attribute_if: ->(resource) { resource.documents.attached? }
+    ),
     registrations: Field::HasMany,
   }.freeze
 
@@ -53,6 +56,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     billable_kind
     user
     data
+    documents
     line_items
     stripe_payment_link_id
     stripe_payment_link_url
