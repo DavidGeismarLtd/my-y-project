@@ -70,7 +70,7 @@ class SingleSignOnController < ApplicationController
       account: current_tenant,
       username: user_info['username'],
       provider: 'rise_up',
-      lms_id: user_info['id']
+      lms_id: user_info['iduser']
     }
   
     case role
