@@ -1,0 +1,128 @@
+# Name of the section displayed in the editor UI
+name: "Contact Content Image"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: contacts
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top 
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+- label: "Title"
+  id: title
+  type: text  
+  default: "Find the Right Course for You"
+  
+
+- label: "Body"
+  id: body
+  type: text
+  default: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+
+- label: "CTA Primary"
+  id: cta_primary
+  type: link
+  default:
+    text: "Try our content"
+    href: "#"
+
+- label: "CTA Secondary"
+  id: cta_secondary
+  type: link
+  default:
+    text: "Contact us"
+    href: "#"
+
+- label: "Contact name"
+  id: contact_name
+  type: text
+  default: "Lucie Moreau"
+
+- label: "Contact function"
+  id: contact_function
+  type: text
+  default: "Consultant en assurance"
+
+- label: "Contact picture"
+  id: contact_picture
+  type: image
+  default: "https://images.unsplash.com/photo-1737657683473-2c10e86c6bae?q=80&w=3368&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+
+- label: "Contact us title"
+  id: contact_us_title
+  type: text
+  default: "Contact us"
+
+- label: "Contact us content"
+  id: contact_us_content
+  type: text
+  default: "+33780000000"
+
+- label: "Contact us Icon"
+  id: contact_us_icon
+  type: icon
+  default: "fas fa-fw fa-solid fa-phone"
+
+- label: "Image"
+  id: image
+  type: image
+  default: "https://images.unsplash.com/photo-1734899889244-37963ab66ca4?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+blocks:
+- name: "Skill"
+  type: list_item
+  settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Soft skills"
+  - label: "Icon"
+    id: icon
+    type: icon
+    default: "fas fa-fw fa-solid fa-handshake-simple"
+
+blocks_label: Skills
+
+# By default, in the editor UI, blocks will be listed below the "Content" title.
+# The title can be changed with the following property:
+# blocks_label: "My list of items"
+
+# By default, blocks are presented as a list in the editor UI. 
+# If you like to use blocks to build a menu with sub menu items, 
+# consider using the tree presentation
+# blocks_presentation: "tree"
+
+# In order to get a section with "meaning" content for the editors, 
+# you can set the default content of a new instance of this section.
+# (it's also be useful when taking a screenshot of the section).
+sample:
+  settings: []
+  blocks: 
+  - type: list_item
+    settings:
+      title: "Soft skills"
+      icon: "fas fa-fw fa-solid fa-handshake-simple"
+  - type: list_item
+    settings:
+      title: "Hard skills"
+      icon: "fas fa-fw fa-solid fa-head-side-gear"
+  - type: list_item
+    settings:
+      title: "Regulatory Courses"
+      icon: "fas fa-fw fa-solid fa-scale-balanced"
+  

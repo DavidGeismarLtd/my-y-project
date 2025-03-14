@@ -158,6 +158,11 @@
   color: var(--btn-primary-text-color);
 }
 
+.btn-icon-primary path {
+  color: var(--btn-primary-text-color);
+  fill: var(--btn-primary-text-color);
+}
+
 
 .ring-bg-primary {
   --tw-ring-opacity: 1;
