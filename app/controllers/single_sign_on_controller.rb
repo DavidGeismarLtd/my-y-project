@@ -9,62 +9,26 @@ class SingleSignOnController < ApplicationController
   }.freeze
 
   def sign_in_yunoo
-    token = params[:jwttoken] || params[:token]
+    token  = params[:jwttoken] || params[:token]
     secret = ENV.fetch('YUNOO_SSO_SECRET', nil)
-    if secret.blank?
-      render plain: 'Missing SSO secret', status: :internal_server_error
-      return
-    end
+  
+    return render plain: 'Missing SSO secret', status: :internal_server_error if secret.blank?
+  
     begin
-      # Decode the JWT
-      decoded_token = JWT.decode(token, secret, true, { algorithm: 'HS256' })
-      user_info = decoded_token[0].with_indifferent_access
-
-      jti = user_info['jti']
-
-      # Check if the token has already been used (replay attack prevention)
-      # if JwtTracker.exists?(jti:)
-      #   render plain: 'Token has already been used', status: :unauthorized
-      #   return
-      # end
-      # Find or create the user
-      user = User.find_by(email: user_info['email'])
-
+      user_info = decode_token(token, secret)
+      user      = find_user(user_info)
+  
       if user
         sign_in(user)
       elsif user_info['role'].present?
-        # log user role
-        Rails.logger.info("User role: #{user_info['role']}")
-        yunoo_role = yunoo_role(user_info['role'])
-
-        user = case yunoo_role
-               when 'manager'
-                 Manager.new(password: SecureRandom.hex(8), email: user_info['email'], first_name: user_info['firstname'],
-                             last_name: user_info['lastname'], account: current_tenant)
-               when 'customer'
-                # log user data
-                Rails.logger.info("User data: #{user_info}")
-                Rails.logger.info("User email: #{user_info['email']}")
-                Rails.logger.info("User first name: #{user_info['firstname']}")
-                Rails.logger.info("User last name: #{user_info['lastname']}")
-                Rails.logger.info("Keys: #{user_info.keys.inspect}")
-                 Customer.new(password: SecureRandom.hex(8), email: user_info['email'], first_name: user_info['firstname'],
-                              last_name: user_info['lastname'], account: current_tenant)
-               end
+        user = build_user_from_token(user_info)
         user.save(validate: false)
-        # log user 
-        Rails.logger.info("User: #{user.attributes}")
-        Rails.logger.info("logging in user")
         sign_in(user)
       else
-        render plain: 'Missing role in token', status: :unauthorized
-        return
+        return render plain: 'Missing role in token', status: :unauthorized
       end
-      # Store token usage (Prevent Replay Attack)
-      # JwtTracker.create!(jti:, used_at: Time.current)
-      route = params[:route] || default_redirect_route_after_sso(yunoo_role)
-      # Redirect to the route provided, fallback if nil
-      redirect_to route, notice: 'Successfully logged in!'
+  
+      redirect_to determine_route(user_info), notice: 'Successfully logged in!'
     rescue JWT::DecodeError
       render plain: 'Invalid token', status: :unauthorized
     rescue JWT::ExpiredSignature
@@ -77,8 +41,51 @@ class SingleSignOnController < ApplicationController
 
     redirect_to(lms_learning_item_url, allow_other_host: true)
   end
-
+  
   private
+  
+  # Decodes the JWT token using the provided secret and returns the payload as a Hash.
+  def decode_token(token, secret)
+    decoded = JWT.decode(token, secret, true, algorithm: 'HS256')
+    decoded[0].with_indifferent_access
+  end
+  
+  # Tries to find a user based on email if present, otherwise by username.
+  def find_user(user_info)
+    if user_info['email'].present?
+      User.find_by(email: user_info['email'])
+    else
+      User.find_by(username: user_info['username'])
+    end
+  end
+  
+  # Builds a new user (Manager or Customer) from the token data.
+  def build_user_from_token(user_info)
+    role = yunoo_role(user_info['role'])
+    common_attrs = {
+      password: SecureRandom.hex(8),
+      email: user_info['email'],  # may be blank for JWT users
+      first_name: user_info['firstname'],
+      last_name: user_info['lastname'],
+      account: current_tenant,
+      username: user_info['username'],
+      provider: 'rise_up',
+      lms_id: user_info['id']
+    }
+  
+    case role
+    when 'manager'
+      Manager.new(common_attrs)
+    when 'customer'
+      Customer.new(common_attrs)
+    end
+  end
+  
+  # Determines the redirection route based on token info or a default route.
+  def determine_route(user_info)
+    route = params[:route] || default_redirect_route_after_sso(yunoo_role(user_info['role']))
+    route
+  end
 
   def default_redirect_route_after_sso(yunoo_role)
     case yunoo_role

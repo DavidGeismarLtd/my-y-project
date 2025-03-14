@@ -6,7 +6,7 @@
 #
 #  id                           :bigint           not null, primary key
 #  access_control_list          :jsonb
-#  email                        :string           default(""), not null
+#  email                        :string           default("")
 #  encrypted_password           :string           default(""), not null
 #  first_name                   :string
 #  invitation_accepted_at       :datetime
@@ -32,6 +32,7 @@
 #  title                        :string
 #  type                         :string           default("Customer")
 #  uid                          :string
+#  username                     :string           not null
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
 #  account_id                   :bigint           not null
@@ -53,12 +54,16 @@
 #  index_users_on_lms_id_and_account_id              (lms_id,account_id) UNIQUE
 #  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
+#  index_users_on_username_and_account_id            (username,account_id) UNIQUE
+#
 class User < ApplicationRecord
   include Tenantable
   has_many :registration_requests, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
   has_many :user_roles, dependent: :destroy
   has_many :roles, through: :user_roles
+
+  before_validation :set_username_from_email, if: -> { username.blank? && email.present? && provider.blank? }
   # devise
   devise(
     :invitable, :database_authenticatable, :registerable,
@@ -96,6 +101,7 @@ class User < ApplicationRecord
   validates :invitation_token, uniqueness: true, allow_nil: true
   validates :lms_id, uniqueness: { scope: :account_id }, allow_nil: true
   validates :reset_password_token, uniqueness: true, allow_nil: true
+  validates :username, presence: true, uniqueness: { scope: :account_id }
 
   # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|
@@ -253,5 +259,19 @@ class User < ApplicationRecord
     return false if skip_password_validation
 
     super
+  end
+
+  # This override makes email optional for users that have a provider set (i.e. JWT users)
+  def email_required?
+    provider.blank?
+  end
+
+  def email_changed?
+    email_required? && super
+  end
+
+
+  def set_username_from_email
+    self.username = email
   end
 end

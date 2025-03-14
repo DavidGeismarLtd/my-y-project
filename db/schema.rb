@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_11_175719) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_14_090809) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1776,7 +1776,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_11_175719) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "email", default: "", null: false
+    t.string "email", default: ""
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at", precision: nil
@@ -1813,6 +1813,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_11_175719) do
     t.string "paystack_live_customer_id"
     t.string "paystack_test_customer_id"
     t.datetime "lms_suspension_date"
+    t.string "username", null: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1821,6 +1822,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_11_175719) do
     t.index ["lms_id", "account_id"], name: "index_users_on_lms_id_and_account_id", unique: true
     t.index ["organization_id"], name: "index_users_on_organization_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["username", "account_id"], name: "index_users_on_username_and_account_id", unique: true
   end
 
   create_table "yunoo_courses", force: :cascade do |t|

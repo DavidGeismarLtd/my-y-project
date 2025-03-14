@@ -6,7 +6,7 @@
 #
 #  id                           :bigint           not null, primary key
 #  access_control_list          :jsonb
-#  email                        :string           default(""), not null
+#  email                        :string           default("")
 #  encrypted_password           :string           default(""), not null
 #  first_name                   :string
 #  invitation_accepted_at       :datetime
@@ -32,6 +32,7 @@
 #  title                        :string
 #  type                         :string           default("Customer")
 #  uid                          :string
+#  username                     :string           not null
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
 #  account_id                   :bigint           not null
@@ -53,6 +54,7 @@
 #  index_users_on_lms_id_and_account_id              (lms_id,account_id) UNIQUE
 #  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
+#  index_users_on_username_and_account_id            (username,account_id) UNIQUE
 #
 class Manager < User
   # validations
