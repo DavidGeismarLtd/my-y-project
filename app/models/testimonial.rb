@@ -34,7 +34,7 @@ class Testimonial < ApplicationRecord
   validates_length_of :learner_title, maximum: 50, allow_blank: false
 
   def maglev_label
-    content
+    identifier
   end
 
   def maglev_image

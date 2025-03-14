@@ -23,6 +23,7 @@
   --btn-validate-background-color-darken: color-mix(in srgb, var(--btn-validate-background-color), black 20%);
   --btn-light-background-color: #FFFFFF;
   --btn-light-background-color-darken: color-mix(in srgb, var(--btn-light-background-color), black 20%);
+  --btn-light-background-color-darken-subtle: #F8FCFD;
   --rating-star-color: #FFD029;
   --border-radius: 0.5rem;
   --border-color: #e7edf7;
@@ -249,6 +250,14 @@
   top: 50%;
   transform: translateY(-50%);
   left: 1rem;
+}
+
+.bg-white-darken-subtle {
+  background: var(--btn-light-background-color-darken-subtle);
+}
+
+.hover\:bg-white-darken-subtle:hover {
+  background: var(--btn-light-background-color-darken-subtle);
 }
 
 .box-shadow-border {
