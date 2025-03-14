@@ -88,11 +88,11 @@ blocks:
   type: list_item
   settings:
   - label: "Title"
-    id: title
+    id: skill_title
     type: text
     default: "Soft skills"
   - label: "Icon"
-    id: icon
+    id: skill_icon
     type: icon
     default: "fas fa-fw fa-solid fa-handshake-simple"
 
@@ -115,14 +115,14 @@ sample:
   blocks: 
   - type: list_item
     settings:
-      title: "Soft skills"
-      icon: "fas fa-fw fa-solid fa-handshake-simple"
+      skill_title: "Soft skills"
+      skill_icon: "fas fa-fw fa-solid fa-handshake-simple"
   - type: list_item
     settings:
-      title: "Hard skills"
-      icon: "fas fa-fw fa-solid fa-head-side-gear"
+      skill_title: "Hard skills"
+      skill_icon: "fas fa-fw fa-solid fa-head-side-gear"
   - type: list_item
     settings:
-      title: "Regulatory Courses"
-      icon: "fas fa-fw fa-solid fa-scale-balanced"
+      skill_title: "Regulatory Courses"
+      skill_icon: "fas fa-fw fa-solid fa-scale-balanced"
   

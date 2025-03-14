@@ -22,17 +22,17 @@
 
 
     <div class="flex flex-col items-center lg:flex-row gap-[60px] md:gap-[60px] relative z-10">
-      <div class="w-full max-w-[589px] xl:max-w-none xl:w-1/2 mx-auto py-[64px] md:py-[80px]">
+      <div class="w-full max-w-[589px] xl:max-w-none xl:w-1/2 mx-auto py-[64px] lg:py-[80px]">
         <div class="mb-8 text-center xl:text-left">
           <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[32px] leading-[38px] font-bold mb-4" %>
           <div class="flex flex-wrap gap-4 mb-4 w-full justify-center xl:justify-start">
             <% maglev_section.blocks.each do |maglev_block| %>
-              <div class="skill-item flex items-center">
+              <%= maglev_block.wrapper_tag.div class: "skill-item flex items-center" do %>
                 <div class="bg-riseup-inputs-background-blue w-8 h-8 border border-inputs-border-default rounded-full flex items-center justify-center mr-2">
-                  <%= maglev_block.setting_tag :icon, html_tag: "div", class: "text-[16px]" %>
+                  <%= maglev_block.setting_tag :skill_icon, html_tag: "div", class: "text-[16px]" %>
                 </div>
-                <%= maglev_block.setting_tag :title, html_tag: "p", class: "text-sm font-semibold" %>
-              </div>
+                <%= maglev_block.setting_tag :skill_title, html_tag: "p", class: "text-sm font-semibold" %>
+              <% end %>
             <% end %>
           </div>
           <%= maglev_section.setting_tag :body, html_tag: "p", class: "text-sm mb-6" %>
