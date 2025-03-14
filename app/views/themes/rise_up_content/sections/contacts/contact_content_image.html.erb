@@ -46,7 +46,7 @@
         <div class="flex items-center justify-center xl:justify-start">
           <div class="contact-person flex items-center mr-8">
             <div class="w-8 h-8 rounded-full overflow-hidden mr-2 flex-shrink-0">
-              <%= maglev_section.setting_tag :contact_picture, class: "w-full h-full object-cover" %>
+              <%= maglev_section.setting_tag :contact_picture, html_tag: "img", class: "w-full h-full object-cover" %>
             </div>
             <div>
               <%= maglev_section.setting_tag :contact_name, html_tag: "p", class: "text-sm mb-[2px] font-semibold" %>
@@ -66,8 +66,8 @@
       </div>
       
       <div class="hidden xl:block w-[700px] shrink-0">
-        <div class="rounded-lg overflow-hidden h-full w-full">
-          <%= maglev_section.setting_tag :image, class: "h-full w-full object-contain object-bottom" %>
+        <div class="overflow-hidden h-full w-full">
+          <%= maglev_section.setting_tag :image, html_tag: "img", class: "h-full w-full object-contain object-bottom" %>
         </div>
       </div>
     </div>
