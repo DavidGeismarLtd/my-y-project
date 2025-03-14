@@ -42,6 +42,10 @@ blocks:
     type: collection_item
     collection_id: categories
     default: 'any'
+  - label: "Icon"
+    id: icon
+    type: icon
+    default: "fas fa-fw fa-solid fa-trophy-star"
 
 # By default, in the editor UI, blocks will be listed below the "Content" title.
 # The title can be changed with the following property:
@@ -60,10 +64,13 @@ sample:
   blocks: 
   - type: list_item
     settings:
-      product: 'any'
+      category: 'any'
+      icon: "fas fa-fw fa-solid fa-trophy-star"
   - type: list_item
     settings:
-      product: 'any'
+      category: 'any'
+      icon: "fas fa-fw fa-solid fa-trophy-star"
   - type: list_item
     settings:
-      product: 'any'
+      category: 'any'
+      icon: "fas fa-fw fa-solid fa-trophy-star"

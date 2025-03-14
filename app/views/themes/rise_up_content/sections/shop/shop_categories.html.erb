@@ -24,7 +24,8 @@
     
     <div class="flex flex-wrap justify-center relative z-10 gap-6">
       <% maglev_section.blocks.each do |maglev_block| %>
-        <%= maglev_block.wrapper_tag.a href: main_app.category_products_path(maglev_block.settings.category.item), class: "category-item py-9 px-6 flex items-center justify-center text-center border border-inputs-border-default rounded-[16px] bg-white w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-white transition-all hover:scale-[1.05] hover:bg-white-darken-subtle" do %>
+        <%= maglev_block.wrapper_tag.a href: main_app.category_products_path(maglev_block.settings.category.item), class: "relative overflow-hidden category-item py-11 px-6 flex items-center justify-start text-left border border-inputs-border-default rounded-[16px] bg-white w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-white transition-all hover:scale-[1.05] hover:bg-white-darken-subtle" do %>
+            <%= maglev_block.setting_tag :icon, html_tag: "div", class: "text-[120px] mb-4 absolute right-[-10%] top-[50%] translate-y-[-50%]" %>
             <div class="text-[16px] leading-4 font-semibold"><%= maglev_block.settings.category.item.name %></div>
         <% end %>
       <% end %>
@@ -32,5 +33,26 @@
   </div>
   
   <style>
+    .maglev-riseup-content-theme {
+      .shop-categories-section {
+        .category-item {
+          svg {
+            transition: 0.25s ease;
+            opacity: 0.10;
+            path {
+              transition: 0.25s ease;
+            }
+          }
+          &:hover {
+            svg {
+              translate: -20px 0px;
+              path {
+                fill: #F26A5B;
+              }
+            }
+          }
+        }
+      }
+    }
   </style>
 <% end %>
