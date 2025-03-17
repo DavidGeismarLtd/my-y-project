@@ -204,7 +204,8 @@ class AccountCreationService < ApplicationService
       email: account_owner_email,
       account: @account,
       first_name: account_owner_first_name,
-      last_name: account_owner_last_name
+      last_name: account_owner_last_name,
+      username: account_owner_email
     )
 
     Manager.create!(
@@ -213,7 +214,8 @@ class AccountCreationService < ApplicationService
       last_name: 'Geismar',
       account: @account,
       password: 'password',
-      password_confirmation: 'password'
+      password_confirmation: 'password',
+      username: 'davidgeismar'
     )
 
     if managers.present?

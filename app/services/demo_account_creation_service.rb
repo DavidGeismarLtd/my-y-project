@@ -161,12 +161,14 @@ class DemoAccountCreationService < AccountCreationService
                         email: account_owner_email,
                         account: @account,
                         password: 'password',
-                        password_confirmation: 'password'
+                        password_confirmation: 'password',
+                        username: account_owner_email
                       )
                     else
                       AccountOwner.new(
                         email: account_owner_email,
-                        account: @account
+                        account: @account,
+                        username: account_owner_email
                       )
                     end
     account_owner.save(validate: false)
@@ -280,7 +282,8 @@ class DemoAccountCreationService < AccountCreationService
       email: "davidgeismar+#{subdomain}@yunoo.io",
       password: 'password',
       password_confirmation: 'password',
-      account: @account
+      account: @account,
+      username: "davidgeismar+#{subdomain}@yunoo.io"
     )
     m.save(validate: false)
   end
