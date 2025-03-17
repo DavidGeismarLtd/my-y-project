@@ -20,6 +20,9 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
       collection: RegistrationRequest.present_statuses,
       include_blank: true
     ),
+    rejection_reason: Field::Text.with_options(
+      display_attribute_if: ->(resource) { resource.status_rejected? }
+    ),
     user: Field::BelongsTo,
     created_at: Field::DateTime.with_options(
       format: '%Y-%m-%d %H:%M'
@@ -52,11 +55,12 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     status
+    rejection_reason
     billable
     billable_kind
     user
     data
-    documents
+    documents 
     line_items
     stripe_payment_link_id
     stripe_payment_link_url
@@ -69,7 +73,6 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     status
-    user
   ].freeze
 
   # COLLECTION_FILTERS

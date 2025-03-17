@@ -249,8 +249,8 @@ ja:
         publication_status: "商品が公開される言語。"
         catalogs: "この商品が表示されるカタログ。"
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "ライブモードでのリクエストの信頼性を検証するためにStripeから送信されたwebhookの署名。"
+        test_stripe_webhook_signature: "テストモードでのリクエストの信頼性を検証するためにStripeから送信されたwebhookの署名。"
         timezone: "タイムゾーン - 学習者はこのタイムゾーンでLMSに作成されます。"
         email_recipient: "通知受信者のメールアドレス（アカウント作成、購入など）。"
         backoffice_language: "バックオフィス言語。"
@@ -629,8 +629,8 @@ ja:
       support: "サポート"
       social_logins: "ソーシャルログイン"
       stripe_integration: "Stripeインテグレーション"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "本番環境のStripe webhookシグネチャ"
+      test_stripe_webhook_signature: "テスト環境のStripe webhookシグネチャ"
       payment_integration: 決済の統合
       lms_integration: LMS連携
       website_tracking: "ウェブサイトのトラッキング"
@@ -1388,8 +1388,8 @@ ja:
         support: サポート
         social_logins: SNSログイン
         stripe_integration: Stripe連携
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: 本番環境のStripe webhookシグネチャ
+        test_stripe_webhook_signature: テスト環境のStripe webhookシグネチャ
         payment_integration: 決済連携
         lms_integration: LMS連携
         website_tracking: ウェブサイトの追跡
@@ -2153,8 +2153,8 @@ ja:
         support: サポート
         social_logins: SNSログイン
         stripe_integration: Stripeインテグレーション
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: ライブモードのStripe Webhook署名
+        test_stripe_webhook_signature: テストモードのStripe Webhook署名
         payment_integration: 決済統合
         lms_integration: LMS integration
         website_tracking: ウェブサイトトラッキング
@@ -3072,8 +3072,8 @@ ja:
         support: サポート
         social_logins: SNSログイン
         stripe_integration: Stripeとの統合
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: ライブモードのStripe Webhook署名
+        test_stripe_webhook_signature: テストモードのStripe Webhook署名
         payment_integration: お支払いとの統合
         lms_integration: LMS integration
         website_tracking: ウェブサイトの追跡

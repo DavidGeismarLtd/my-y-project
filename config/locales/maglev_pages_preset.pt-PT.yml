@@ -8,9 +8,64 @@ pt:
       index:
         title: "Início"
         sections:
+          hero_header_title:
+            title: "Criar uma <b>cultura de learning</b> continuamente"
+            subtitle: "Com a oferta de assinatura Rise Up Content, melhore a experiência de learning dos seus formandos através de formação online direcionada e interativa."
+            cta: "Mais sobre nós"
+          feature_key_points:
+            title: "Os nossos valores fundamentais"
+            subtitle: "Explore todos os nossos serviços digitais de apresentação"
+            list_item_1:
+              title: "Universal e direcionado"
+              description: "Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores."
+            list_item_2:
+              title: "Pronto para usar"
+              description: "Beneficie-se de conteúdo integrado de forma rápida e fácil no seu Rise Up LMS/LXP."
+            list_item_3:
+              title: "Especialista"
+              description: "Beneficie da experiência dos nossos designers instrucionais e criadores de conteúdo."
+          feature_inline_details:
+            title: "Lista de reprodução"
+            subtitle: "Como funcionam as listas de reprodução?"
+            description: "Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de learning dos seus colaboradores."
+          shop_spotlight_courses:
+            title: "Formações em destaque"
+            subtitle: "Saiba mais sobre o conteúdo mais popular dos nossos utilizadores este mês."
+            cta:
+              text: "Ver as minhas formações"
+              href: "\"#\""
+          shop_categories:
+            title: "As nossas categorias"
+            subtitle: "Conheça todas as categorias"
+          content_video_and_description:
+            title: "Melhore a comunicação através da <b>escuta ativa</b>"
+            description: "Descubra e pratique técnicas de escuta para melhorar o seu comportamento verbal e não verbal. Uma competência ultratransversal, útil em qualquer situação de comunicação interpessoal."
+            cta:
+              text: "Ler mais"
+              href: "\"#\""
           all_products:
             title: "Cloud Academy"
             subtitle: "Temos treinado você em computação em nuvem há 30 anos!"
+          testimonial_slider:
+            title: "Testemunhos"
+            subtitle: "O que as pessoas dizem sobre nós"
+          contact_content_image:
+            title: "Encontre a formação Certa para Si"
+            body: "Encontre facilmente a formação perfeita para as suas necessidades ou deixe que as nossas recomendações inteligentes o guiem até à melhor experiência de aprendizagem."
+            cta_primary:
+              text: "Experimentar este conteúdo"
+              href: "\"#\""
+            cta_secondary:
+              text: "Contacte-nos"
+              href: "\"#\""
+            contact_function: "Consultor de seguros"
+            contact_us_title: "Contacte-nos"
+            skill_1:
+              title: "Competências transversais"
+            skill_2:
+              title: "Competências técnicas"
+            skill_3:
+              title: "Formações regulamentares"
           footer_01:
             catch_phrase: "Preparando funcionários para mudanças de carreira por meio da qualificação profissional"
       contact:

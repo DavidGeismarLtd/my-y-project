@@ -6,6 +6,7 @@
 #  billable_kind            :string           default("individual")
 #  billable_type            :string
 #  data                     :jsonb            not null
+#  rejection_reason         :text
 #  status                   :string           default("pending"), not null
 #  stripe_payment_link_data :jsonb
 #  created_at               :datetime         not null

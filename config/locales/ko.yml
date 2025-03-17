@@ -249,8 +249,8 @@ ko:
         publication_status: "상품이 게시될 언어입니다."
         catalogs: "이 상품이 표시될 카탈로그입니다."
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "라이브 모드에서 요청의 진위 여부를 확인하기 위해 Stripe에서 전송한 웹훅의 서명입니다."
+        test_stripe_webhook_signature: "테스트 모드에서 요청의 진위 여부를 확인하기 위해 Stripe에서 전송한 웹훅의 서명입니다."
         timezone: "시간대 - 학습자는 이 시간대를 사용하여 LMS에서 생성됩니다."
         email_recipient: "알림 수신자 이메일(계정 생성, 구매 등)입니다."
         backoffice_language: "백오피스 언어입니다."
@@ -629,8 +629,8 @@ ko:
       support: "지원"
       social_logins: "소셜 로그인"
       stripe_integration: "Stripe 통합"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "라이브 Stripe 웹후크 서명"
+      test_stripe_webhook_signature: "테스트 Stripe 웹후크 서명"
       payment_integration: 결제 통합
       lms_integration: LMS 통합
       website_tracking: "웹사이트 추적"
@@ -1388,8 +1388,8 @@ ko:
         support: 지원
         social_logins: 소셜 로그인
         stripe_integration: Stripe 통합
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: 라이브 Stripe 웹후크 서명
+        test_stripe_webhook_signature: 테스트 Stripe 웹후크 서명
         payment_integration: 결제 통합
         lms_integration: LMS 통합
         website_tracking: 웹사이트 추적
@@ -2153,8 +2153,8 @@ ko:
         support: 지원
         social_logins: 소셜 로그인
         stripe_integration: Stripe 통합
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: 실시간 Stripe 웹훅 서명
+        test_stripe_webhook_signature: 테스트 Stripe 웹훅 서명
         payment_integration: 결제 통합
         lms_integration: LMS integration
         website_tracking: 웹사이트 추적
@@ -3072,8 +3072,8 @@ ko:
         support: 지원
         social_logins: 소셜 로그인
         stripe_integration: Stripe 통합
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: 실시간 Stripe 웹훅 서명
+        test_stripe_webhook_signature: 테스트 Stripe 웹훅 서명
         payment_integration: 결제 통합
         lms_integration: LMS integration
         website_tracking: 웹사이트 추적

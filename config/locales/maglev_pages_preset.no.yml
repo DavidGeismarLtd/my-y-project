@@ -8,9 +8,64 @@
       index:
         title: "Hjem"
         sections:
+          hero_header_title:
+            title: "Opprett en <b>læringskultur</b> kontinuerlig"
+            subtitle: "Med tilbudet om oppfrisking av innholdsabonnementet, forbedre lærernes læringsopplevelse gjennom målrettet og interaktiv nettbasert opplæring."
+            cta: "Mer om oss"
+          feature_key_points:
+            title: "Våre kjerneverdier"
+            subtitle: "Utforsk alle våre presentasjonsdigitale tjenester"
+            list_item_1:
+              title: "Universell og målrettet"
+              description: "Tilby innhold tilpasset ditt ansattes språk, nivå og læringstakt ."
+            list_item_2:
+              title: "Program-og-spill"
+              description: "Dra nytte av innhold integrert raskt, og enkelt i opp-PCen LMS/LXP."
+            list_item_3:
+              title: "Ekspert"
+              description: "Dra nytte av ekspertisen hos våre instruksjonsutformere og innholdsskapere."
+          feature_inline_details:
+            title: "Spilleliste"
+            subtitle: "Hvordan fungerer spillelister?"
+            description: "Tilby innhold tilpasset språket, nivået og læringstempoet til dine ansatte. Tilby innhold tilpasset språket, nivået og læringstempoet til dine ansatte. ffer innhold tilpasset ditt ansattes språk, nivå og læringstempo. ffer innhold tilpasset deres ansattes språk, nivå og læringstempo. Tilbudsinnholdet tilpasset språket, nivået og læringstempoet til dine ansatte. ffer innhold tilpasset ditt ansattes språk, nivå og læringstempo."
+          shop_spotlight_courses:
+            title: "Kurs i søkelyset"
+            subtitle: "Finn ut mer om våre brukeres mest populære innhold i måneden."
+            cta:
+              text: "Se alle kurs"
+              href: "#"
+          shop_categories:
+            title: "Våre kategorier"
+            subtitle: "Bli kjent med alle kategorier"
+          content_video_and_description:
+            title: "Bedre kommunikasjon gjennom <b>aktiv lytter</b>"
+            description: "Oppdag og praksis som lytter teknikker for å forbedre din verbale og ikke-verbal atferd. En ultra-tverrfaglig dyktighet, nyttig i enhver interpersonlig kommunikasjonssituasjon."
+            cta:
+              text: "Les mer"
+              href: "#"
           all_products:
             title: "Cloud akademi"
             subtitle: "Vi har lært deg opp i skyer i 30 år!"
+          testimonial_slider:
+            title: "Anbefalinger"
+            subtitle: "Hva folk sier om oss"
+          contact_content_image:
+            title: "Finn Høyrekurset for deg"
+            body: "Finn enkelt det perfekte kurset etter dine behov, eller la våre smarte anbefalinger veilede deg til den beste læringsopplevelsen."
+            cta_primary:
+              text: "Prøv innholdet vårt"
+              href: "#"
+            cta_secondary:
+              text: "Kontakt oss"
+              href: "#"
+            contact_function: "Forsikring Konsulent"
+            contact_us_title: "Kontakt oss"
+            skill_1:
+              title: "Myke ferdigheter"
+            skill_2:
+              title: "Vanskelige ferdigheter"
+            skill_3:
+              title: "Lovgivende kurs"
           footer_01:
             catch_phrase: "Forberede ansatte på karriereendringer gjennom opptreden"
       contact:

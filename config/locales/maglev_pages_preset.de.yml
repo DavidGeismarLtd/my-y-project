@@ -8,9 +8,64 @@ de:
       index:
         title: "Heim"
         sections:
+          hero_header_title:
+            title: "Schaffen Sie kontinuierlich eine <b>lernen Kultur</b>"
+            subtitle: "Mit dem Rise Up Content Abonnementangebot verbessern Sie die Lernerfahrung Ihrer Lernenden durch gezielte und interaktive Online-Schulungen."
+            cta: "Mehr über uns"
+          feature_key_points:
+            title: "Unsere Grundwerte"
+            subtitle: "Entdecken Sie all unsere digitalen Präsentationsdienste"
+            list_item_1:
+              title: "Universell und zielgerichtet"
+              description: "Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
+            list_item_2:
+              title: "Plug & Play"
+              description: "Profitieren Sie von Inhalten, die schnell und einfach in Ihr Rise Up LMS/LXP integriert werden können."
+            list_item_3:
+              title: "Experte"
+              description: "Profitieren Sie von der Expertise unserer Instruktionsdesigner und Inhaltsersteller."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Wie funktionieren Playlists?"
+            description: "Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
+          shop_spotlight_courses:
+            title: "Kurse im Rampenlicht"
+            subtitle: "Erfahren Sie mehr über die beliebtesten Inhalte unserer Benutzer des Monats."
+            cta:
+              text: "Alle Trainings anzeigen"
+              href: "#"
+          shop_categories:
+            title: "Unsere Kategorien"
+            subtitle: "Lernen Sie alle Kategorien kennen"
+          content_video_and_description:
+            title: "Bessere Kommunikation durch <b>aktives Zuhören</b>"
+            description: "Entdecken und üben Sie Zuhörtechniken, um Ihr verbales und nonverbales Verhalten zu verbessern. Eine ultra-transversale Fähigkeit, die in jeder zwischenmenschlichen Kommunikationssituation nützlich ist."
+            cta:
+              text: "Weiterlesen"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "Wir schulen Sie seit 30 Jahren im Bereich Cloud-Computing!"
+          testimonial_slider:
+            title: "Erfahrungsberichte"
+            subtitle: "Das sagen die Leute über uns"
+          contact_content_image:
+            title: "Finden Sie den richtigen Kurs für sich"
+            body: "Finden Sie ganz einfach das perfekte Training für Ihre Bedürfnisse oder lassen Sie sich von unseren intelligenten Empfehlungen zum besten Lernerlebnis führen."
+            cta_primary:
+              text: "Testen Sie unsere Inhalte"
+              href: "#"
+            cta_secondary:
+              text: "Uns kontaktieren"
+              href: "#"
+            contact_function: "Versicherungsberater"
+            contact_us_title: "Uns kontaktieren"
+            skill_1:
+              title: "Soft Skills"
+            skill_2:
+              title: "Hard Skills"
+            skill_3:
+              title: "Regulierungskurse"
           footer_01:
             catch_phrase: "Mitarbeiter durch Upskilling auf Karriereveränderungen vorbereiten"
       contact:

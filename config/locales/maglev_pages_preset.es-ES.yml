@@ -8,9 +8,64 @@ es:
       index:
         title: "Inicio"
         sections:
+          hero_header_title:
+            title: "Crear una <b>cultura de aprendizaje</b> continua"
+            subtitle: "Con la oferta de suscripción a Rise Up Content, mejore la experiencia de aprendizaje de sus alumnos a través de una formación en línea específica e interactiva."
+            cta: "Más sobre nosotros"
+          feature_key_points:
+            title: "Nuestros valores fundamentales"
+            subtitle: "Explora todos nuestros servicios digitales de presentación"
+            list_item_1:
+              title: "Universal y específico"
+              description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
+            list_item_2:
+              title: "Conectar y usar"
+              description: "Benefíciese de contenido integrado rápida y fácilmente en su Rise Up LMS/LXP."
+            list_item_3:
+              title: "Experto"
+              description: "Benefíciese de la experiencia de nuestros diseñadores instructivos y creadores de contenido."
+          feature_inline_details:
+            title: "Lista de reproducción"
+            subtitle: "Cómo funcionan las listas de reproducción?"
+            description: "Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados."
+          shop_spotlight_courses:
+            title: "Cursos destacados"
+            subtitle: "Obtenga más información sobre el contenido más popular de nuestros usuarios del mes."
+            cta:
+              text: "Ver todos los cursos"
+              href: "#"
+          shop_categories:
+            title: "Nuestras categorías"
+            subtitle: "Conozca todas las categorías"
+          content_video_and_description:
+            title: "Mejorar la comunicación a través de la <b>escucha activa</b>"
+            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultra transversal, útil en cualquier situación de comunicación interpersonal."
+            cta:
+              text: "Leer más"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "¡Hace 30 años que impartimos formación de computación en la nube!"
+          testimonial_slider:
+            title: "Testimonios"
+            subtitle: "Lo que dicen de nosotros"
+          contact_content_image:
+            title: "Encuentra el curso adecuado para ti"
+            body: "Encuentre fácilmente el curso perfecto para sus necesidades o deje que nuestras recomendaciones inteligentes le guíen hacia la mejor experiencia de aprendizaje."
+            cta_primary:
+              text: "Pruebe este contenido"
+              href: "#"
+            cta_secondary:
+              text: "Contacte con nosotros"
+              href: "#"
+            contact_function: "Consultor de seguros"
+            contact_us_title: "Contacte con nosotros"
+            skill_1:
+              title: "Habilidades blandas"
+            skill_2:
+              title: "Habilidades duras"
+            skill_3:
+              title: "Cursos regulatorios"
           footer_01:
             catch_phrase: "Preparamos a los empleados para los cambios profesionales a través del desarrollo de habilidades"
       contact:

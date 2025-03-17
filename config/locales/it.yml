@@ -2,38 +2,38 @@ it:
   screen_reader:
     cart:
       heading: "Articoli nel tuo carrello"
-      remove_item: "Rimuovere"
+      remove_item: "Rimuovi"
     social:
       linkedin: "LinkedIn"
       twitter: "Twitter"
     menu:
-      main: "Apri il menu principale"
+      main: "Apri menu principale"
       close: "Chiudi menu"
     filters:
       title: "Filtri"
     pagination:
-      previous: "Precedente"
+      previous: "Indietro"
       next: "Avanti"
     contact:
       phone: "Numero di telefono"
       email: "E-mail"
       address: "Indirizzo"
     quantity:
-      label: "Quantità, T-shirt basic"
+      label: "Quantità, Basic"
     organizations:
       phone: "Numero di telefono"
       email: "E-mail"
     newsletter:
-      email: "Indirizzo email"
+      email: "Indirizzo e-mail"
   demos:
     catalog:
-      title: Il tuo nuovissimo catalogo è disponibile
-      subtitle: Scopri le cards per saperne di più su come usarle!
+      title: Il tuo catalogo nuovo di zecca è disponibile
+      subtitle: Controlla le carte per scoprire di più su come usarlo!
   account_registration:
     title: Avvia il tuo catalogo di formazione connesso in meno di un minuto
   build_account:
     navigation:
-      previous: Precedente
+      previous: Indietro
       next: Avanti
       submit: Invia
     steps:
@@ -41,21 +41,21 @@ it:
         title: "Iniziamo. Configureremo il tuo account in pochi passaggi. Pronto?"
         subtitle: "Ti aiuteremo a configurarlo in base alle tue esigenze aziendali."
       account_email:
-        title: "Email dell'account"
-        subtitle: "Fornisci il tuo indirizzo email."
+        title: "E-mail account"
+        subtitle: "Fornisci il tuo indirizzo e-mail."
       subdomain_configuration:
-        title: "Configurazione del sottodominio"
+        title: "Configurazione sottodominio"
         subtitle: "Questo è il sottodominio su cui verrà distribuito il tuo sito. Ad esempio: ilmiosito.yunoo.io. Potrai distribuire il tuo sito sul tuo nome di dominio in un secondo momento."
         site_url: "Il tuo catalogo sarà disponibile all'indirizzo:"
       language_selection:
-        title: "Selezione della lingua"
+        title: "Selezione lingua"
         subtitle: "Scegli la lingua principale del tuo account."
       currency_selection:
         title: "Selezione valuta"
         subtitle: "Seleziona la valuta predefinita per le transazioni."
       lms_type_selection:
-        title: "Selezione del tipo di LMS"
-        subtitle: "Questo è l'LMS a cui vuoi connettere Yunoo. Il tuo LMS non è nella lista? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contattaci per aggiungerlo!</a>"
+        title: "Selezione tipo LMS"
+        subtitle: "Questo è l'LMS a cui vuoi connettere Yunoo. Il tuo LMS non è in elenco? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>Contattaci per aggiungerlo!</a>"
       recaptcha:
         title: "Recaptcha"
         subtitle: "Conferma di non essere un robot."
@@ -66,16 +66,16 @@ it:
   paths:
     paths:
       index:
-        view_path: Inizia il corso
+        view_path: Inizia corso
         title: "Tutti i corsi a cui hai accesso:"
     show:
       start_course: Inizia
       table_of_content: Sommario
     show_step:
       table_of_content: Sommario
-      previous: "Precedente"
+      previous: "Indietro"
       next: "Avanti"
-      finish: "Termina 🎉"
+      finish: "Fine 🎉"
       no_video: "Nessun video disponibile"
     finish:
       title: Percorso completato
@@ -89,8 +89,8 @@ it:
         custom_fields:
           name:
             buyer_full_name: Nome completo acquirente
-            learner_full_name: Nome completo dello studente
-            training_details: Dettagli della formazione
+            learner_full_name: Nome completo studente
+            training_details: Dettagli formazione
     connected_accounts:
       registration_completed: Il tuo account Stripe è stato creato correttamente
   register:
@@ -99,24 +99,24 @@ it:
     navigation_buttons:
       submit: Invia
       next: Avanti
-      previous: Precedente
+      previous: Indietro
   flash:
     invoices:
       create:
         success: "La tua fattura è in fase di generazione"
     quotes:
       create:
-        success: La tua richiesta di preventivo è stata registrata con successo, ti contatteremo il prima possibile per farti un'offerta
+        success: La tua richiesta di preventivo è stata registrata correttamente, ti contatteremo il prima possibile per farti un'offerta
       accept:
-        success: Hai accettato il preventivo, riceverai una fattura da pagare per completare l'acquisto
+        success: Hai accettato il preventivo, riceverai una fattura da pagare per finalizzare l'acquisto
     registrations:
-      swap: "Hai cambiato con successo la tua iscrizione"
+      swap: "Hai scambiato correttamente la tua registrazione"
     forced_revocation_links:
       update:
         revocation_complete: Grazie, le tue revoche sono state elaborate correttamente, non devi fare nient'altro.
-        revocation_incomplete: Grazie, le tue revoche sono state elaborate correttamente, ma hai ancora %{count} revoca da effettuare.
-        alert_empty: Non hai selezionato alcuna iscrizione da revocare
-        alert_excess: Hai selezionato troppe iscrizioni da revocare
+        revocation_incomplete: Grazie, le tue revoche sono state elaborate correttamente, ma hai ancora %{count} revoche da effettuare.
+        alert_empty: Non hai selezionato alcuna registrazione da revocare
+        alert_excess: Hai selezionato troppe registrazioni da revocare
   languages:
     fr: 'Francese'
     en: 'Inglese'
@@ -134,16 +134,16 @@ it:
     available_in: Disponibile in
     self_translated:
       en: 'Inglese'
-      fr: 'Francese'
-      es: 'Spagnolo'
-      de: 'Tedesco'
+      fr: 'Français'
+      es: 'Español'
+      de: 'Deutsch'
       it: 'Italiano'
-      pl: 'Polacco'
-      ru: 'Русский'
-      ja: 'Giapponese'
-      zh: 'Cinese'
-      ar: 'Arabo'
-      pt: 'Portoghese'
+      pl: 'Polski'
+      ru: 'русский'
+      ja: '日本語'
+      zh: '中文'
+      ar: 'العربية'
+      pt: 'Português'
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
@@ -151,26 +151,26 @@ it:
     canvas_instructure: Canvas
   direct_checkouts:
     already_subscribed:
-      message: Sei già registrato a questo corso. Per accedervi, fai clic su "Accedi al corso".
+      message: Sei già registrato a questo corso. Per accedere, clicca su "Accedi al corso".
   collaborators:
     remove_collaborator_from_organization:
-      success: Collaboratore rimosso con successo dalla tua organizzazione
+      success: Collaboratore rimosso correttamente dalla tua organizzazione
       error: Si è verificato un errore, riprova più tardi o contatta l'amministratore di sistema
   collaborators_controller:
     create:
-      success: 'Collaboratore creato con successo'
+      success: 'Collaboratore creato correttamente'
       failure: 'Impossibile salvare il collaboratore'
   organizations_controller:
     upload_collaborators:
       success_message: "Stiamo elaborando il tuo file, ricarica la pagina tra qualche istante per visualizzare i collaboratori"
       error_message: "Si è verificato un errore durante l'importazione del file, riprova più tardi: %{errors}"
     create:
-      success_message: 'Grazie per aver creato un account aziendale. Ora puoi acquistare la formazione per i tuoi team.'
+      success_message: 'Grazie per aver creato un account business. Ora puoi acquistare la formazione per i tuoi team.'
       error_message: 'I seguenti errori hanno impedito la creazione del tuo account %{errors}'
     register_collaborators_to_learning_item:
-      notice_message: I tuoi incarichi sono stati inviati, controlla le tue e-mail per il riepilogo.
+      notice_message: Le tue assegnazioni sono state inviate, controlla le tue e-mail per il riepilogo.
     register_collaborator_to_learning_items:
-      notice_message: Le tue assegnazioni sono state inviate, controlla la tua posta elettronica per il riepilogo.
+      notice_message: Le tue assegnazioni sono state inviate, controlla le tue e-mail per il riepilogo.
   import_collaborators_mailer:
     errors:
       subject: Impossibile creare i collaboratori
@@ -178,26 +178,26 @@ it:
       not_registered_header:
         collaborator: Errori
   register_collaborators_mailer:
-    subject: Verifica del tuo incarico
+    subject: Verifica della tua assegnazione
     recap:
       successfully_created: I seguenti dipendenti sono stati registrati per la formazione
       registered_header:
         collaborator: Collaboratori
-        learning_item: Corsi di formazione
+        learning_item: Formazioni
       not_created: I seguenti dipendenti non hanno potuto essere registrati per la formazione
       not_registered_header:
         collaborator: Collaboratori
-        learning_item: Corsi di formazione
+        learning_item: Formazioni
         error: Messaggio di errore
   recap:
     not_created: I seguenti collaboratori non hanno potuto essere iscritti ai corsi di formazione
     not_registered_header:
       collaborator: Collaboratori
-      learning_item: Formazione
+      learning_item: Formazioni
       error: Messaggio di errore
   banner:
-    free_trial_ending: "La tua prova gratuita terminerà tra <strong style='color: white'> %{remaining_free_trial_days} giorni</strong>. Ti preghiamo di <a href='https://www.yunoo.io/en/request-a-demo'>contattarci</a> per continuare a utilizzare Yunoo."
-    contact_us: Questo è un account demo che verrà automaticamente eliminato dopo 24 ore. Puoi contattarci all'indirizzo contact@yunoo.io o al numero +33622247331
+    free_trial_ending: "La tua prova gratuita terminerà tra <strong style='color: white'> %{remaining_free_trial_days} giorni</strong>. <a href='https://www.yunoo.io/en/request-a-demo'>Contattaci</a> per continuare a utilizzare Yunoo."
+    contact_us: Questa è una versione demo, contattaci per ottenere la tua piattaforma a contact@yunoo.io o +33622247331
     training_teams: Vuoi formare i tuoi team? Segui questo percorso per creare un
     organization_account: Account aziendale
   checkout:
@@ -209,18 +209,18 @@ it:
       stripe:
         api_error: 'Si è verificato un errore, riprova tra qualche istante'
         invalid_request: 'Si è verificato un errore. Contatta l''amministratore del sito: %{error}'
-        live_key_for_test_user_mismatch: Stai utilizzando un utente di test ma questo account ora è attivo.
-        cart_total_max_amount_exceeded: I tuoi acquisti non possono superare € 10.000
+        live_key_for_test_user_mismatch: Stai utilizzando un utente di test ma questo account ora è live.
+        cart_total_max_amount_exceeded: I tuoi acquisti non possono superare €10.000
   errors:
-    invalid_sessions_selection_mode: "Seleziona \"Non applicabile\" per la Modalità di selezione della sessione"
-    missing_sessions_selection_mode: "Seleziona un valore per la Modalità di selezione della sessione"
+    invalid_sessions_selection_mode: "Seleziona \"Non applicabile\" per la Modalità selezione sessioni"
+    missing_sessions_selection_mode: "Seleziona un valore per la Modalità selezione sessioni"
     messages:
       blank_in_locale: "non può essere vuoto"
       conflict_with_subscription_pricing: "Non può essere attivato se è abilitato \"Consenti pagamento online\""
       conflict_with_registration_request: "Non può essere attivato se è abilitato \"Consenti richiesta di registrazione tramite modulo\""
       not_saved: Non siamo riusciti a registrare il tuo account
   stripe_account_created:
-    success: Il tuo account Stripe è stato collegato correttamente a Yunoo!
+    success: Il tuo account Stripe è stato connesso correttamente a Yunoo!
   embedded_videos:
     wrong_format: 'Formato non supportato. I fornitori supportati sono Youtube o Vimeo'
     youtube:
@@ -229,10 +229,10 @@ it:
       wrong_format: Formato errato, segui %{embed_pattern} o %{watch_pattern}
   user:
     delete:
-      cta: Elimina Account Zoom
-      success: Il tuo account è stato cancellato. Siamo spiacenti di vederti andar via
+      cta: Elimina il tuo account
+      success: Il tuo account è stato eliminato. Ci dispiace vederti andare via
   popup:
-    confirm: Sei sicuro ?
+    confirm: Sei sicuro?
   user_not_authorized: Non sei autorizzato ad accedere a questa risorsa
   administrate:
     greetings: "Buongiorno, %{name}!"
@@ -241,7 +241,7 @@ it:
     field_hints:
       product:
         main_video: "Un video YouTube o Vimeo che verrà visualizzato nella parte superiore della pagina del prodotto: recupera l'URL da YouTube -> Condividi -> Incorpora (solo URL)."
-        sessions_selection_mode: "La modalità di selezione della sessione determina se si desidera consentire al cliente di selezionare la sessione a cui desidera registrarsi."
+        sessions_selection_mode: "La modalità di selezione sessioni determina se desideri consentire al cliente di selezionare la sessione a cui desidera registrarsi."
         rise_up_groups: "I gruppi Riseup associati a questo corso: gli studenti verranno aggiunti automaticamente a questi gruppi."
         payment_mode: "Modalità di pagamento per il tuo prodotto. Nella modalità di test, se utilizzi Stripe, puoi utilizzare una carta di test per effettuare acquisti: 4242424242424242."
         stripe_payment_mode: "Modalità di pagamento per il tuo prodotto. Nella modalità di test, puoi utilizzare una carta di test per effettuare acquisti: 4242424242424242."
@@ -252,7 +252,7 @@ it:
         live_stripe_webhook_signature: "La firma del webhook inviato da Stripe per verificare l'autenticità della richiesta in modalità live."
         test_stripe_webhook_signature: "La firma del webhook inviato da Stripe per verificare l'autenticità della richiesta in modalità test."
         timezone: "Fuso orario: i tuoi studenti verranno creati nell'LMS con questo fuso orario."
-        email_recipient: "Indirizzo email del destinatario della notifica (creazione dell'account, acquisti, ecc.)."
+        email_recipient: "E-mail destinatario notifica (creazione account, acquisti, ecc.)."
         backoffice_language: "Lingua backoffice."
         activate_authors_module: "Nel catalogo verrà creata una pagina dedicata agli autori."
         active_languages_filter: "Consente di filtrare i corsi per lingua."
@@ -262,15 +262,15 @@ it:
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
         enable_search: "Abilita la ricerca nel catalogo."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
-        maintenance_mode: "Consente di impostare il sito in modalità manutenzione."
-        revocation_notice_period_in_days: "Numero di giorni che precedono la revoca automatica delle licenze. Da questo momento in poi, le notifiche verranno inviate al responsabile dell'organizzazione per selezionare gli studenti da revocare in caso di riduzione del numero di licenze per un abbonamento B2B. Se non viene effettuata alcuna scelta, alcuni studenti verranno revocati automaticamente."
+        maintenance_mode: "Consente di impostare il sito in modalità di manutenzione."
+        revocation_notice_period_in_days: "Numero di giorni che precedono la revoca automatica delle licenze. Da questo momento in poi, le notifiche verranno inviate al proprietario dell'organizzazione per selezionare gli studenti da revocare in caso di riduzione del numero di licenze per un abbonamento B2B. Se non viene effettuata alcuna scelta, alcuni studenti verranno revocati automaticamente."
         subscription_grace_period_in_days: "Periodo di grazia prima della revoca automatica delle licenze. Esempio: se l'abbonamento termina il 10/12 e il periodo di grazia è di 7 giorni, le licenze verranno revocate il 17/12."
     fields:
       active_storage:
         upload_a_file: Carica un file
         actual_file: File attuale
     stats:
-      customer_count: Account utente creati
+      customer_count: Numero di account creati
       total_turnover: Entrate totali
       ticket_todo_count: Numero di ticket da elaborare
       ticket_done_count: Numero di ticket elaborati
@@ -295,7 +295,7 @@ it:
         new_resource: Crea %{resource}
         edit_resource: Modifica %{resource}
         show_resource: Dettagli %{resource}
-        back_to_list: Ritorna all'elenco
+        back_to_list: Torna all'elenco
         create: Crea
     actions:
       create: Crea
@@ -313,58 +313,58 @@ it:
     collaborators_excluded: Gli account collaboratore non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di e-learning
     registration:
       terms_of_use: Condizioni d'uso
-      and: e i nostri
-      accept_terms: Registrandoti, accetti i
+      and: e le nostre
+      accept_terms: Registrandoti, accetti
     omniauth_callbacks:
       user:
         failure: "Impossibile autenticarti da %{kind} perché \"%{reason}\"."
         success: Hai effettuato l'accesso correttamente
     failure:
       administrator:
-        already_authenticated_as_user: Hai già effettuato l'accesso come utente, per favore esci prima
+        already_authenticated_as_user: Hai già effettuato l'accesso come utente, esci prima
         already_authenticated: Sei già autenticato
         not_found_in_database: Questo account non corrisponde ai nostri record
-      unauthenticated: Devi accedere o registrarti prima di continuare.
-      unconfirmed: Devi confermare il tuo indirizzo email prima di continuare.
-      locked: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
+      unauthenticated: Devi accedere o iscriverti prima di continuare.
+      unconfirmed: Devi confermare il tuo indirizzo e-mail prima di continuare.
+      locked: Ti sei iscritto correttamente. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
       invalid: '%{authentication_keys} o password non validi.'
       invalid_token: Token di autenticazione errato.
       timeout: La tua sessione è scaduta. Accedi di nuovo per continuare.
-      inactive: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora stato attivato.
+      inactive: Ti sei iscritto correttamente. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora attivato.
       user:
-        already_authenticated_as_user: Hai già effettuato l'accesso come utente, per favore esci prima
-        already_authenticated: Hai già effettuato l'accesso.
-        not_found_in_database: '%{authentication_keys} o password non validi.'
-        unauthenticated: Devi accedere o registrarti prima di continuare.
-        unconfirmed: Devi confermare il tuo indirizzo email prima di continuare.
-        locked: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
+        already_authenticated_as_user: Hai già effettuato l'accesso come utente, esci prima
+        already_authenticated: Sei già autenticato
+        not_found_in_database: Questo account non corrisponde ai nostri record
+        unauthenticated: Devi accedere o iscriverti prima di continuare.
+        unconfirmed: Devi confermare il tuo indirizzo e-mail prima di continuare.
+        locked: Ti sei iscritto correttamente. Tuttavia, non siamo riusciti ad accedere perché il tuo account è bloccato.
         invalid: '%{authentication_keys} o password non validi.'
         invalid_token: Token di autenticazione errato.
         timeout: La tua sessione è scaduta. Accedi di nuovo per continuare.
-        inactive: Ti sei registrato con successo. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora stato attivato.
+        inactive: Ti sei iscritto correttamente. Tuttavia, non siamo riusciti ad accedere perché il tuo account non è ancora attivato.
     sessions:
       signed_out: Disconnessione riuscita.
-      signed_in: Accesso effettuato con successo.
+      signed_in: Accesso riuscito.
       user:
-        signed_out: Disconnessione effettuata con successo.
-        signed_in: Accesso eseguito con successo.
+        signed_out: Disconnessione riuscita.
+        signed_in: Accesso riuscito.
       administrator:
-        signed_in: Accesso eseguito con successo.
-        signed_out: Disconnessione effettuata con successo.
+        signed_in: Accesso riuscito.
+        signed_out: Disconnessione riuscita.
     passwords:
       edit:
-        change_your_password: Si prega di cambiare la password
-        change_my_password: Si prega di cambiare la password
+        change_your_password: Cambia la tua password
+        change_my_password: Cambia la tua password
     mailer:
       confirmation_instructions:
         subject: "%{account_name} - Istruzioni di conferma"
       invitation_instructions:
         organization_owner:
-          subject: "Congratulazioni per aver creato il tuo account aziendale su %{account_name}!"
+          subject: "Congratulazioni per aver creato il tuo account business su %{account_name}!"
         account_owner:
-          subject: "Il tuo abbonamento a Yunoo è ora attivo! %{account_name} è distribuito e in esecuzione."
+          subject: "Il tuo abbonamento a Yunoo è ora attivo! %{account_name} è attivo e in esecuzione."
         user:
-          subject: "Sei stato invitato a entrare in %{account_name} per seguire un corso"
+          subject: "Sei stato invitato a unirti a %{account_name} per seguire un corso"
         administrator:
           subject: "Sei stato invitato a unirti a %{account_name} come amministratore"
   common:
@@ -380,7 +380,7 @@ it:
       og_title: Titolo OG
       seo_title: Titolo SEO
     rise_up/custom_header:
-      tab: Scheda
+      tab: Nome scheda
       embedded_url: URL incorporato
       kind: Tipo
       rise_up_groups: Gruppi associati
@@ -394,7 +394,7 @@ it:
       field_type: Tipo
       field_types:
         text: Testo
-        integer: Numero intero
+        integer: Intero
         date: Data
         boolean: Booleano
       required: Obbligatorio
@@ -407,12 +407,12 @@ it:
       first_name: Nome
       last_name: Cognome
       organization: Organizzazione
-      user: utente
+      user: Utente
       full_name: Nome completo
       avatar: Immagine del profilo
     invoice_billing_detail_form:
       billable_kind:
-        individual: 'Individuale'
+        individual: 'Individuo'
         company: 'Azienda'
       to_first_name: "Nome"
       to_last_name: "Cognome"
@@ -431,7 +431,7 @@ it:
       to_postal_code: "CAP"
     quote:
       purchase_order_number: Numero ordine d'acquisto
-      billable_kind: Tipo di Cliente
+      billable_kind: Tipo fatturabile
       billable_kinds:
         individual: Individuo
         company: Azienda
@@ -469,14 +469,14 @@ it:
       stripe_quote: Preventivo Stripe
       invoice: Fattura
       statuses:
-        open: Apri
+        open: Aperto
         accepted: Accettato
         canceled: Annullato
     line_item:
       product_id: Prodotto
       quantity: Quantità
     registration_request:
-      billable_kind: Tipo di Cliente
+      billable_kind: Tipo fatturabile
       billable_kinds:
         individual: Individuo
         company: Azienda
@@ -511,7 +511,7 @@ it:
       first_name: Nome
       last_name: Cognome
       phone_number: Numero di telefono
-      created_at: Creato il
+      created_at: Creato alle
       status: Stato
       data: Dati
       organization: Organizzazione
@@ -541,32 +541,32 @@ it:
       Configuration: Configurazione
       lms_configuration: Configurazione LMS
       consumption: Consumo
-      financials: Finanziamenti
+      financials: Dati finanziari
       stripe_configuration: Configurazione Stripe
       billing_details: Dettagli di fatturazione
-      catalog_and_collaborators: Catalogo e Collaboratori
+      catalog_and_collaborators: Catalogo e collaboratori
       three_sixty_learning_groups: Gruppi associati
       rise_up_groups: Gruppi associati
       three_sixty_learning_group_items: Gruppi associati
       rise_up_group_items: Gruppi associati
-      collaborators_count: Numero di Collaboratori
+      collaborators_count: Numero di collaboratori
       management_modes:
         budget: Budget
         buy: Vendita
-      management_mode: Modalità di gestione
-      valid_credits: Crediti disponibili
-      used_credits: Crediti consumati
-      valid_grouped_organization_credits: Crediti validi (totale)
-      used_grouped_organization_credits: Crediti utilizzati (totale)
-      create_collaborator_on_lms_from_import: Creazione del collaboratore su LMS durante l'importazione (o creazione)
-      name: Nome dell'organizzazione
+      management_mode: Modalità gestione
+      valid_credits: Posti validi
+      used_credits: Posti usati
+      valid_grouped_organization_credits: Posti validi (totale)
+      used_grouped_organization_credits: Posti usati (totale)
+      create_collaborator_on_lms_from_import: Creazione collaboratore su LMS durante importazione (o creazione)
+      name: Nome organizzazione
       learners_count: Numero di studenti
       last_name: Cognome proprietario
       first_name: Nome proprietario
       email: E-mail proprietario
-      allow_buy_budget: Abilita la modalità budget
+      allow_buy_budget: Abilita modalità budget
       enable_collaborator_upload: Abilita caricamento collaboratori
-      organization_owner: Responsabile organizzazione
+      organization_owner: Proprietario organizzazione
       tax_number: Partita IVA
       phone: Telefono/Cellulare
     organization_owner:
@@ -597,40 +597,40 @@ it:
       colors: Colori
       general: Generale
       buttons: Pulsanti
-      gradient_banner: Banner sfumato
-      tags: Etichette
+      gradient_banner: Banner a sfumatura
+      tags: Tag
       font: Font
       app_logo_footer: Logo desktop (piè di pagina)
       app_logo: Logo desktop (intestazione)
-      logo_1x1: Logo Su dispositivo mobile
-      tag_background_color: Colore sfondo tag (cartellino del prezzo)
-      tag_text_color: Colore testo tag (cartellino del prezzo)
-      base_text_color: Colore del testo di base
-      text_color_on_gradient: Colore del testo su sfondo sfumato (homepage, obiettivi sulla pagina di allenamento)
+      logo_1x1: Logo per dispositivi mobili
+      tag_background_color: Colore sfondo tag (tag prossimamente)
+      tag_text_color: Colore testo tag (tag prossimamente)
+      base_text_color: Colore testo base
+      text_color_on_gradient: Colore del testo su sfondo sfumato (homepage, obiettivi su pagina di formazione)
       btn_primary_background_color: Colore sfondo pulsanti primari (Scopri di più, Acquista ora)
       btn_primary_text_color: Colore testo pulsanti primari (Scopri di più, Acquista ora)
       btn_secondary_background_color: Pulsanti secondari colore di sfondo (Aggiungi al carrello)
       btn_secondary_text_color: Pulsanti secondari colore testo (Aggiungi al carrello)
       btn_tertiary_background_color: Pulsanti terziari colore di sfondo (Accedi al carrello)
       btn_tertiary_text_color: Pulsanti secondari colore testo (Accedi al carrello)
-      background_gradient_start: Colore sfumatura iniziale (homepage, obiettivi nella pagina di allenamento)
-      background_gradient_end: Colore sfumatura finale (home page, obiettivi nella pagina di allenamento)
-      font_css_rule: Regola CSS (famiglia di caratteri)
-      font_href: Collegamento di errore di battitura
+      background_gradient_start: Colore sfumatura iniziale (homepage, obiettivi su pagina di formazione)
+      background_gradient_end: Colore sfumatura finale (homepage, obiettivi su pagina di formazione)
+      font_css_rule: Regola CSS (font-family)
+      font_href: Link di errore di battitura
     global_config:
       global_config: Configurazione globale
       rise_up_base_url: URL base Rise Up
       iban: IBAN
       bic: BIC
       search: Ricerca
-      root_redirect_url: URL di reindirizzamento radice
+      root_redirect_url: URL radice di reindirizzamento
       options: "Opzioni"
       billing_details: "Dettagli di fatturazione"
       support: "Assistenza"
       social_logins: "Accessi social"
       stripe_integration: "Integrazione Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Firma webhook Stripe produzione"
+      test_stripe_webhook_signature: "Firma webhook Stripe test"
       payment_integration: Integrazione pagamento
       lms_integration: Integrazione LMS
       website_tracking: "Monitoraggio sito web"
@@ -682,18 +682,18 @@ it:
       account_subdomain: Sottodominio account
       account_owner: Titolare account
       locale: Lingua
-      moodle_lms_base_url: Moodle URL di base LMS
-      three_sixty_learning_base_url: 360Learning URL di base LMS
+      moodle_lms_base_url: URL base Moodle LMS
+      three_sixty_learning_base_url: URL base 360Learning LMS
       three_sixty_learning_api_key: Chiave API 360Learning
       three_sixty_learning_company_id: ID organizzazione 360Learning
       three_sixty_learning_sso_secret: SSO segreto
-      revocation_notice_period_in_days: Periodo di preavviso di revoca in giorni
+      revocation_notice_period_in_days: Periodo di preavviso revoca in giorni
       subscription_grace_period_in_days: Periodo di grazia abbonamento in giorni
       rise_up_partner_id: Partner RiseUp
     invoice:
       purchase_order_number: Numero ordine d'acquisto
       billable_kind:
-        individual: Individuale
+        individual: Individuo
         company: Azienda
       to_tax_number: Partita IVA
       user: Cliente
@@ -716,7 +716,7 @@ it:
       line_items: Prodotti
       pdf: PDF
       statuses:
-        open: Apri
+        open: Aperto
         accepted: Accettato
         canceled: Annullato
         draft: Bozza
@@ -770,7 +770,7 @@ it:
         training_request: Richiesta di formazione
       contact_kind: Tipo di contatto
       contact_level: Livello di contatto
-      sent_at: Invialo
+      sent_at: Inviato alle
       status: Stato
       email: E-mail
       first_name: Nome
@@ -786,8 +786,8 @@ it:
       themes_of_interest: Argomenti di interesse
       statuses:
         to_do: Da fare
-        doing: Facendo
-        done: Fatto
+        doing: In corso
+        done: Completato
       learners_counts:
         one: '1'
         two_to_ten: Tra 2 e 10
@@ -878,7 +878,7 @@ it:
       yunoo_title: Titolo Yunoo
       headline: Titolo
       description: Descrizione
-      created_at: Creato il
+      created_at: Creato alle
       updated_at: Aggiornato alle
       author_id: Autore
       no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
@@ -904,9 +904,9 @@ it:
       types:
         collaborator: Collaboratore
         administrator: Amministratore
-        manager: Manager
+        manager: Proprietario
         account_owner: Titolare account
-      created_at: Creato il
+      created_at: Creato alle
       payment_transactions: Acquisti
       registrations: Iscrizioni
       email: e-mail
@@ -935,7 +935,7 @@ it:
       total_tax: Totale tasse
       total_discount: Sconto totale
     registration:
-      learning_item: Corso
+      learning_item: Formazione
       user_id: Studente
       user: Studente
       session_id: Sessione
@@ -976,7 +976,7 @@ it:
       canceled_at: Annullato alle
       current_period_end: Fine del periodo corrente
       current_period_start: Inizio del periodo corrente
-      cancel_at: Annulla il
+      cancel_at: Annulla alle
       status: Stato
       user: Acquirente
       registrations: Registrazioni
@@ -1066,7 +1066,7 @@ it:
       content: Contenuto
       ranking_percentage: Tasso di soddisfazione (%)
       learning_item: Oggetto LMS correlato
-      display_price_kind: Visualizza prezzo
+      display_price_kind: Prezzo visualizzato
       display_price_kinds:
         price_with_tax: Prezzo con tasse
         price_without_tax: Prezzo senza tasse
@@ -1104,7 +1104,7 @@ it:
       publication_statuses:
         published: Pubblicato
         draft: Bozza
-        upcoming: Prossimamente
+        upcoming: In arrivo
     author:
       avatar: Avatar
       first_name: Nome
@@ -1139,7 +1139,7 @@ it:
         og_title: Titolo OG
         seo_title: Titolo SEO
       rise_up/custom_header:
-        tab: Nome della scheda
+        tab: Nome scheda
         embedded_url: URL incorporato
         kind: Tipo
         rise_up_groups: Gruppi associati
@@ -1153,7 +1153,7 @@ it:
         field_type: Tipo
         field_types:
           text: Testo
-          integer: Numero intero
+          integer: Intero
           date: Data
           boolean: Booleano
         required: Obbligatorio
@@ -1171,7 +1171,7 @@ it:
         avatar: Immagine del profilo
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_first_name: Nome
         to_last_name: Cognome
@@ -1190,9 +1190,9 @@ it:
         to_postal_code: CAP
       quote:
         purchase_order_number: Numero ordine d'acquisto
-        billable_kind: Tipo di fatturazione
+        billable_kind: Tipo fatturabile
         billable_kinds:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: Cliente
@@ -1228,14 +1228,14 @@ it:
         stripe_quote: Preventivo Stripe
         invoice: Fattura
         statuses:
-          open: Apri
+          open: Aperto
           accepted: Accettato
           canceled: Annullato
       line_item:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
-        billable_kind: Tipo di fatturazione
+        billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
           company: Azienda
@@ -1270,7 +1270,7 @@ it:
         first_name: Nome
         last_name: Cognome
         phone_number: Numero di telefono
-        created_at: Creato il
+        created_at: Creato alle
         status: Stato
         data: Dati
         organization: Organizzazione
@@ -1284,14 +1284,14 @@ it:
           payment_completed: Pagamento completato
       organization_form:
         password: Password
-        name: Nome dell'organizzazione
+        name: Nome organizzazione
         learners_count: Numero di studenti
         organization_owner_last_name: Cognome proprietario
         organization_owner_first_name: Nome proprietario
         first_name: Nome proprietario
         last_name: Cognome proprietario
-        organization_owner_email: Email del gestore
-        email: Email del Manager
+        organization_owner_email: E-mail proprietario
+        email: E-mail proprietario
         organization: Organizzazione
         organization_owner: Titolare account
       organization:
@@ -1303,7 +1303,7 @@ it:
         financials: Dati finanziari
         stripe_configuration: Configurazione Stripe
         billing_details: Dettagli di fatturazione
-        catalog_and_collaborators: Catalogo e Collaboratori
+        catalog_and_collaborators: Catalogo e collaboratori
         three_sixty_learning_groups: Gruppi associati
         rise_up_groups: Gruppi associati
         three_sixty_learning_group_items: Gruppi associati
@@ -1312,20 +1312,20 @@ it:
         management_modes:
           budget: Budget
           buy: Vendita
-        management_mode: Modalità di gestione
-        valid_credits: Crediti validi
-        used_credits: Crediti utilizzati
-        valid_grouped_organization_credits: Crediti validi (totale)
-        used_grouped_organization_credits: Crediti utilizzati (totale)
-        create_collaborator_on_lms_from_import: Creazione di collaboratore su LMS durante l'importazione (o creazione)
-        name: Nome dell'organizzazione
+        management_mode: Modalità gestione
+        valid_credits: Posti validi
+        used_credits: Posti usati
+        valid_grouped_organization_credits: Posti validi (totale)
+        used_grouped_organization_credits: Posti usati (totale)
+        create_collaborator_on_lms_from_import: Creazione collaboratore su LMS durante importazione (o creazione)
+        name: Nome organizzazione
         learners_count: Numero di studenti
         last_name: Cognome proprietario
         first_name: Nome proprietario
-        email: Email del Manager
-        allow_buy_budget: Abilita la modalità budget
+        email: E-mail proprietario
+        allow_buy_budget: Abilita modalità budget
         enable_collaborator_upload: Abilita caricamento collaboratori
-        organization_owner: Responsabile dell'organizzazione
+        organization_owner: Proprietario organizzazione
         tax_number: Partita IVA
         phone: Telefono/Cellulare
       organization_owner:
@@ -1343,13 +1343,13 @@ it:
           universal: Universale
           product: Prodotto
         statuses:
-          open: Apri
-          used: Utilizzato
+          open: Aperto
+          used: Usato
           canceled: Annullato
       grouped_organization_credit:
         universal: Universale
         product: Prodotto
-        organization_credits_count: Numero di crediti
+        organization_credits_count: Numero di posti
       app_style:
         personalisation: Personalizzazione
         logos: Loghi
@@ -1362,34 +1362,34 @@ it:
         app_logo_footer: Logo desktop (piè di pagina)
         app_logo: Logo desktop (intestazione)
         logo_1x1: Logo per dispositivi mobili
-        tag_background_color: Colore sfondo tag (cartellino del prezzo)
-        tag_text_color: Colore testo tag (cartellino del prezzo)
-        base_text_color: Colore del testo di base
-        text_color_on_gradient: Colore del testo su sfondo sfumato (home page, obiettivi sulla pagina di allenamento)
+        tag_background_color: Colore sfondo tag (tag prossimamente)
+        tag_text_color: Colore testo tag (tag prossimamente)
+        base_text_color: Colore testo base
+        text_color_on_gradient: Colore del testo su sfondo sfumato (homepage, obiettivi su pagina di formazione)
         btn_primary_background_color: Colore sfondo pulsanti primari (Scopri di più, Acquista ora)
         btn_primary_text_color: Colore testo pulsanti primari (Scopri di più, Acquista ora)
         btn_secondary_background_color: Pulsanti secondari colore di sfondo (Aggiungi al carrello)
         btn_secondary_text_color: Pulsanti secondari colore testo (Aggiungi al carrello)
         btn_tertiary_background_color: Pulsanti terziari colore di sfondo (Accedi al carrello)
         btn_tertiary_text_color: Pulsanti secondari colore testo (Accedi al carrello)
-        background_gradient_start: Colore sfumatura iniziale (homepage, obiettivi nella pagina di allenamento)
-        background_gradient_end: Colore sfumatura finale (homepage, obiettivi nella pagina di allenamento)
-        font_css_rule: Regola CSS (famiglia di caratteri)
-        font_href: Collegamento di errore di battitura
+        background_gradient_start: Colore sfumatura iniziale (homepage, obiettivi su pagina di formazione)
+        background_gradient_end: Colore sfumatura finale (homepage, obiettivi su pagina di formazione)
+        font_css_rule: Regola CSS (font-family)
+        font_href: Link di errore di battitura
       global_config:
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
-        root_redirect_url: URL di reindirizzamento radice
+        root_redirect_url: URL radice di reindirizzamento
         options: Opzioni
         billing_details: Dettagli di fatturazione
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Firma webhook Stripe produzione
+        test_stripe_webhook_signature: Firma webhook Stripe test
         payment_integration: Integrazione pagamento
         lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
@@ -1441,18 +1441,18 @@ it:
         account_subdomain: Sottodominio account
         account_owner: Titolare account
         locale: Lingua
-        moodle_lms_base_url: Moodle URL di base LMS
-        three_sixty_learning_base_url: 360Learning URL di base LMS
+        moodle_lms_base_url: URL base Moodle LMS
+        three_sixty_learning_base_url: URL base 360Learning LMS
         three_sixty_learning_api_key: Chiave API 360Learning
         three_sixty_learning_company_id: ID organizzazione 360Learning
         three_sixty_learning_sso_secret: SSO segreto
-        revocation_notice_period_in_days: Periodo di preavviso di revoca in giorni
+        revocation_notice_period_in_days: Periodo di preavviso revoca in giorni
         subscription_grace_period_in_days: Periodo di grazia abbonamento in giorni
         rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Numero ordine d'acquisto
         billable_kind:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: Cliente
@@ -1475,7 +1475,7 @@ it:
         line_items: Prodotti
         pdf: PDF
         statuses:
-          open: Apri
+          open: Aperto
           accepted: Accettato
           canceled: Annullato
           draft: Bozza
@@ -1546,7 +1546,7 @@ it:
         statuses:
           to_do: Da fare
           doing: Facendo
-          done: Fatto
+          done: Completato
         learners_counts:
           one: 1
           two_to_ten: Tra 2 e 10
@@ -1576,7 +1576,7 @@ it:
       skill:
         slug: Identificatore
         identifier: Identificatore
-        order: Ordina
+        order: Ordine
         yunoo_name: Nome Yunoo
       frequently_asked_question:
         identifier: Identificatore
@@ -1615,7 +1615,7 @@ it:
         lms_id: ID LMS
       three_sixty_learning/program:
         group_items: Gruppi associati
-        best_seller_tag: Tag Bestseller
+        best_seller_tag: Tag bestseller
         short_description: Descrizione breve (max 120 c)
         recommended_programs: Programmi consigliati
         og_title: Titolo OG
@@ -1637,13 +1637,13 @@ it:
         yunoo_title: Titolo Yunoo
         headline: Titolo
         description: Descrizione
-        created_at: Creato il
+        created_at: Creato alle
         updated_at: Aggiornato alle
         author_id: Autore
         no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
         open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
         session_subscription_modes:
-          unique: Unico
+          unique: Unica
           selectable: Selezionabile
       shop:
         currency: Valuta
@@ -1663,9 +1663,9 @@ it:
         types:
           collaborator: Collaboratore
           administrator: Amministratore
-          manager: Manager
+          manager: Proprietario
           account_owner: Titolare account
-        created_at: Creato il
+        created_at: Creato alle
         payment_transactions: Acquisti
         registrations: Iscrizioni
         email: e-mail
@@ -1694,7 +1694,7 @@ it:
         total_tax: Totale tasse
         total_discount: Sconto totale
       registration:
-        learning_item: Corso
+        learning_item: Formazione
         user_id: Studente
         user: Studente
         session_id: Sessione
@@ -1735,7 +1735,7 @@ it:
         canceled_at: Annullato alle
         current_period_end: Fine del periodo corrente
         current_period_start: Inizio del periodo corrente
-        cancel_at: Annulla il
+        cancel_at: Annulla alle
         status: Stato
         user: Acquirente
         registrations: Registrazioni
@@ -1863,7 +1863,7 @@ it:
         publication_statuses:
           published: Pubblicato
           draft: Bozza
-          upcoming: Prossimamente
+          upcoming: In arrivo
       author:
         avatar: Avatar
         first_name: Nome
@@ -1904,7 +1904,7 @@ it:
         og_title: Titolo OG
         seo_title: Titolo SEO
       rise_up/custom_header:
-        tab: Nome della scheda
+        tab: Nome scheda
         embedded_url: URL incorporato
         kind: Tipo
         rise_up_groups: Gruppi associati
@@ -1918,7 +1918,7 @@ it:
         field_type: Tipo
         field_types:
           text: Testo
-          integer: Numero intero
+          integer: Intero
           date: Data
           boolean: Booleano
         required: Obbligatorio
@@ -1936,7 +1936,7 @@ it:
         avatar: Immagine del profilo
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_first_name: Nome
         to_last_name: Cognome
@@ -1955,9 +1955,9 @@ it:
         to_postal_code: CAP
       quote:
         purchase_order_number: Numero ordine d'acquisto
-        billable_kind: Tipo di fatturazione
+        billable_kind: Tipo fatturabile
         billable_kinds:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: Cliente
@@ -1993,16 +1993,16 @@ it:
         stripe_quote: Preventivo Stripe
         invoice: Fattura
         statuses:
-          open: Apri
+          open: Aperto
           accepted: Accettato
           canceled: Annullato
       line_item:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
-        billable_kind: Tipo di fatturazione
+        billable_kind: Tipo fatturabile
         billable_kinds:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: utente
@@ -2035,7 +2035,7 @@ it:
         first_name: Nome
         last_name: Cognome
         phone_number: Numero di telefono
-        created_at: Creato il
+        created_at: Creato alle
         status: Stato
         data: Dati
         organization: Organizzazione
@@ -2049,14 +2049,14 @@ it:
           payment_completed: Pagamento completato
       organization_form:
         password: Password
-        name: Nome dell'organizzazione
+        name: Nome organizzazione
         learners_count: Numero di studenti
         organization_owner_last_name: Cognome proprietario
         organization_owner_first_name: Nome proprietario
         first_name: Nome proprietario
-        last_name: Cognome del gestore
-        organization_owner_email: Email del gestore
-        email: Email del gestore
+        last_name: Cognome proprietario
+        organization_owner_email: E-mail proprietario
+        email: E-mail proprietario
         organization: Organizzazione
         organization_owner: Titolare account
       organization:
@@ -2065,7 +2065,7 @@ it:
         Configuration: Configurazione
         lms_configuration: Configurazione LMS
         consumption: Consumo
-        financials: Finanziamenti
+        financials: Dati finanziari
         stripe_configuration: Configurazione Stripe
         billing_details: Dettagli di fatturazione
         catalog_and_collaborators: Catalogo e collaboratori
@@ -2077,20 +2077,20 @@ it:
         management_modes:
           budget: Budget
           buy: Vendita
-        management_mode: Metodo di Gestione
-        valid_credits: Crediti validi
-        used_credits: Crediti utilizzati
-        valid_grouped_organization_credits: Crediti validi (totale)
-        used_grouped_organization_credits: Crediti utilizzati (totale)
-        create_collaborator_on_lms_from_import: Creazione del collaboratore sull'LMS durante l'importazione (o creazione)
-        name: Nome dell'organizzazione
+        management_mode: Modalità gestione
+        valid_credits: Posti validi
+        used_credits: Posti usati
+        valid_grouped_organization_credits: Posti validi (totale)
+        used_grouped_organization_credits: Posti usati (totale)
+        create_collaborator_on_lms_from_import: Creazione collaboratore su LMS durante importazione (o creazione)
+        name: Nome organizzazione
         learners_count: Numero di studenti
-        last_name: Cognome del gestore
-        first_name: Nome del gestore
-        email: E-mail del responsabile
-        allow_buy_budget: Abilita la modalità budget
+        last_name: Cognome proprietario
+        first_name: Nome proprietario
+        email: E-mail proprietario
+        allow_buy_budget: Abilita modalità budget
         enable_collaborator_upload: Abilita caricamento collaboratori
-        organization_owner: Responsabile organizzazione
+        organization_owner: Proprietario organizzazione
         tax_number: Partita IVA
         phone: Telefono/Cellulare
       organization_owner:
@@ -2108,13 +2108,13 @@ it:
           universal: Universale
           product: Prodotto
         statuses:
-          open: Apri
-          used: Utilizzato
+          open: Aperto
+          used: Usato
           canceled: Annullato
       grouped_organization_credit:
         universal: Universale
         product: Prodotto
-        organization_credits_count: Numero di crediti
+        organization_credits_count: Numero di posti
       app_style:
         personalisation: Personalizzazione
         logos: Loghi
@@ -2126,28 +2126,28 @@ it:
         font: Font
         app_logo_footer: Logo desktop (piè di pagina)
         app_logo: Logo desktop (intestazione)
-        logo_1x1: Logo Su dispositivo mobile
-        tag_background_color: Colore sfondo tag (cartellino del prezzo)
-        tag_text_color: Colore testo tag (cartellino del prezzo)
-        base_text_color: Colore del testo di base
-        text_color_on_gradient: Colore del testo su sfondo sfumato (home page, obiettivi sulla pagina di allenamento)
+        logo_1x1: Logo per dispositivi mobili
+        tag_background_color: Colore sfondo tag (tag prossimamente)
+        tag_text_color: Colore testo tag (tag prossimamente)
+        base_text_color: Colore testo base
+        text_color_on_gradient: Colore del testo su sfondo sfumato (homepage, obiettivi su pagina di formazione)
         btn_primary_background_color: Colore sfondo pulsanti primari (Scopri di più, Acquista ora)
         btn_primary_text_color: Colore testo pulsanti primari (Scopri di più, Acquista ora)
         btn_secondary_background_color: Pulsanti secondari colore di sfondo (Aggiungi al carrello)
         btn_secondary_text_color: Pulsanti secondari colore testo (Aggiungi al carrello)
         btn_tertiary_background_color: Pulsanti terziari colore di sfondo (Accedi al carrello)
         btn_tertiary_text_color: Pulsanti secondari colore testo (Accedi al carrello)
-        background_gradient_start: Colore sfumatura iniziale (home page, obiettivi nella pagina di allenamento)
-        background_gradient_end: Colore sfumatura finale (home page, obiettivi nella pagina di allenamento)
-        font_css_rule: Regola CSS (famiglia di caratteri)
-        font_href: Collegamento di errore di battitura
+        background_gradient_start: Colore sfumatura iniziale (homepage, obiettivi su pagina di formazione)
+        background_gradient_end: Colore sfumatura finale (homepage, obiettivi su pagina di formazione)
+        font_css_rule: Regola CSS (font-family)
+        font_href: Link di errore di battitura
       global_config:
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
         iban: IBAN
         bic: BIC
         search: Ricerca
-        root_redirect_url: URL di reindirizzamento radice
+        root_redirect_url: URL radice di reindirizzamento
         options: Opzioni
         billing_details: Dettagli di fatturazione
         support: Assistenza
@@ -2206,18 +2206,18 @@ it:
         account_subdomain: Sottodominio account
         account_owner: Titolare account
         locale: Lingua
-        moodle_lms_base_url: Moodle URL di base LMS
-        three_sixty_learning_base_url: 360Learning URL di base LMS
+        moodle_lms_base_url: URL base Moodle LMS
+        three_sixty_learning_base_url: URL base 360Learning LMS
         three_sixty_learning_api_key: Chiave API 360Learning
         three_sixty_learning_company_id: ID organizzazione 360Learning
         three_sixty_learning_sso_secret: SSO segreto
-        revocation_notice_period_in_days: Periodo di preavviso di revoca in giorni
+        revocation_notice_period_in_days: Periodo di preavviso revoca in giorni
         subscription_grace_period_in_days: Periodo di grazia abbonamento in giorni
         rise_up_partner_id: Partner RiseUp
       invoice:
         purchase_order_number: Numero ordine d'acquisto
         billable_kind:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: Cliente
@@ -2380,7 +2380,7 @@ it:
         lms_id: ID LMS
       three_sixty_learning/program:
         group_items: Gruppi associati
-        best_seller_tag: Tag best seller
+        best_seller_tag: Tag bestseller
         short_description: Descrizione breve (max 120 c)
         recommended_programs: Programmi consigliati
         og_title: Titolo OG
@@ -2408,7 +2408,7 @@ it:
         no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
         open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
         session_subscription_modes:
-          unique: Unico
+          unique: Unica
           selectable: Selezionabile
       shop:
         currency: Valuta
@@ -2861,7 +2861,7 @@ it:
         one: Traduzione
         other: Traduzioni
       organization:
-        one: Organization
+        one: Organizzazione
         other: Organizzazioni
       quote:
         one: Preventivo
@@ -2911,7 +2911,7 @@ it:
         avatar: Immagine del profilo
       invoice_billing_detail_form:
         billable_kind:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_first_name: Nome
         to_last_name: Cognome
@@ -2932,7 +2932,7 @@ it:
         purchase_order_number: Numero ordine d'acquisto
         billable_kind: Tipo fatturabile
         billable_kinds:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: Cliente
@@ -2977,7 +2977,7 @@ it:
       registration_request:
         billable_kind: Tipo fatturabile
         billable_kinds:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: utente
@@ -3048,7 +3048,7 @@ it:
         rise_up_groups: Gruppi associati
         three_sixty_learning_group_items: Gruppi associati
         rise_up_group_items: Gruppi associati
-        collaborators_count: Conteggio collaboratori
+        collaborators_count: Numero di collaboratori
         management_modes:
           budget: Budget
           buy: Vendita
@@ -3073,7 +3073,7 @@ it:
         first_name: Nome
         last_name: Cognome
       organization_credit:
-        swappable: Sostituibile
+        swappable: Scambiabile
         organization: Organizzazione
         Product: Prodotto
         registration: Registrazione
@@ -3181,8 +3181,8 @@ it:
         account_subdomain: Sottodominio account
         account_owner: Titolare account
         locale: Lingua
-        moodle_lms_base_url: Moodle URL di base LMS
-        three_sixty_learning_base_url: 360Learning URL di base LMS
+        moodle_lms_base_url: URL base Moodle LMS
+        three_sixty_learning_base_url: URL base 360Learning LMS
         three_sixty_learning_api_key: Chiave API 360Learning
         three_sixty_learning_company_id: ID organizzazione 360Learning
         three_sixty_learning_sso_secret: SSO segreto
@@ -3192,7 +3192,7 @@ it:
       invoice:
         purchase_order_number: Numero ordine d'acquisto
         billable_kind:
-          individual: Individuale
+          individual: Individuo
           company: Azienda
         to_tax_number: Partita IVA
         user: Cliente
@@ -3286,7 +3286,7 @@ it:
         statuses:
           to_do: Da fare
           doing: In corso
-          done: Completati
+          done: Completato
         learners_counts:
           one: 1
           two_to_ten: Tra 2 e 10
@@ -3475,7 +3475,7 @@ it:
         canceled_at: Annullato alle
         current_period_end: Fine del periodo corrente
         current_period_start: Inizio del periodo corrente
-        cancel_at: Annulla il
+        cancel_at: Annulla alle
         status: Stato
         user: Acquirente
         registrations: Registrazioni
@@ -3744,7 +3744,7 @@ it:
         subject: Attenzione, sono presenti prodotti collegati a oggetti LMS archiviati nel tuo Yunoo store.
         content_html: 'Il prodotto <strong>%{product_slug}</strong> è collegato a un oggetto LMS archiviato. Gli elementi archiviati sono i seguenti: %{archived_items}. Le registrazioni sull''LMS non andranno a buon fine <a href="%{product_url}">Visualizza il prodotto</a>.'
       alert_products_published_in_test_mode:
-        subject: Attenzione, sono presenti prodotti pubblicati in modalità 'test' nel tuo Yunoo store.
+        subject: Attenzione, sono presenti prodotti pubblicati in modalità "test" nel tuo Yunoo store.
         content_html: Il prodotto <strong>%{product_slug}</strong> è pubblicato in modalità test e pertanto non può ancora essere acquistato. Se si tratta di un errore, impostalo in modalità 'live' per iniziare a venderlo. <a href='%{product_url}'>Visualizza il prodotto</a>
     link: link
     team_with_name: Team @%{account_name}.
@@ -3761,7 +3761,7 @@ it:
       subject: "Abbonamento di %{customer_email} per %{learning_item_title} non riuscito"
       recap:
         account_owner:
-          content_html: "<p>Non è stato possibile creare un abbonamento per il seguente motivo: %{failure_reason}</p> <p>Il cliente %{customer_email}, che ha acquistato il prodotto %{product_title} non ha potuto abbonarsi a %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>A scopo di registrazione, questo è l'Id della sessione di checkout Stripe: %{stripe_checkout_session_id}"
+          content_html: "<p>Non è stato possibile creare un abbonamento per il seguente motivo: %{failure_reason}</p> <p>Il cliente %{customer_email}, che ha acquistato il prodotto %{product_title}, non ha potuto abbonarsi a %{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>A scopo di registrazione, questo è l'ID della sessione di checkout Stripe: %{stripe_checkout_session_id}"
     order_fulfillment:
       new_order_fulfilled:
         subject: "Un nuovo ordine è stato creato sul tuo negozio di formazione Yunoo"
@@ -3782,7 +3782,7 @@ it:
       confirm: Questa e-mail conferma che la tua password è stata cambiata
     invitation_instructions:
       organization_owner:
-        content_html: "<p>Congratulazioni, hai ricevuto un invito come responsabile del team</p> <p>Tieni presente che accedendo come responsabile del team, hai la possibilità di:</p> <ul> <li>Assegnare formazioni ai membri del tuo team</li> </ul> <p>Per finalizzare la tua registrazione, clicca sul link seguente: %{accept_invitation_link}.</p>"
+        content_html: "<p>Congratulazioni, hai ricevuto un invito come proprietario del team</p> <p>Tieni presente che accedendo come proprietario del team, hai la possibilità di:</p> <ul> <li>Assegnare formazioni ai membri del tuo team</li> </ul> <p>Per finalizzare la tua registrazione, clicca sul link seguente: %{accept_invitation_link}.</p>"
       confirm_yunoo_account_html: "<p>Il tuo account Yunoo è stato creato correttamente, accetta questo invito %{accept_invitation_link} per iniziare a usare Yunoo.</p>"
       accept_invitation: Accetta invito
       accept_invitation_v2: accetta invito
@@ -3820,7 +3820,7 @@ it:
           <p>Il tuo sito di catalogo di formazione è già online e accessibile al seguente indirizzo: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Non vediamo l'ora di supportarti nell'implementazione del tuo catalogo di formazione online con Yunoo.</p>
       account_owner:
-        confirm_stripe: "Per iniziare a vendere corsi online, devi creare il tuo account stripe cliccando su questo link "
+        confirm_stripe: "Per iniziare a vendere corsi online, devi creare il tuo account Stripe cliccando su questo link "
         congrats_html: |
           <p>Siamo entusiasti di averti a bordo. Per iniziare, segui questi passaggi chiave:</p>
 
@@ -4078,7 +4078,7 @@ it:
             remove_collaborator_from_organization:
               confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
               remove: Rimuovi
-            register: Registrati
+            register: Registra
       courses:
         table:
           header:
@@ -4101,7 +4101,7 @@ it:
           select_collaborators: Seleziona i tuoi collaboratori
           select_courses: Seleziona i corsi
           validate_assignations: Controlla le tue registrazioni
-          success: "Terminato !"
+          success: "Terminato!"
         success:
           title: Congratulazioni i tuoi inviti sono stati inviati.
           subtitle: 'Tra pochi minuti riceverai un''email di riepilogo di questa transazione. Per vedere gli aggiornamenti sulla dashboard, ricarica la pagina.'
@@ -4450,10 +4450,10 @@ it:
           subscription: Abbonamenti
           free: Corsi gratuiti
       show:
-        registration_request: Registrati
+        registration_request: Registra
         invoice_request: Richiedi una fattura
         request_quote: Richiedi un preventivo
-        register: Registrati
+        register: Registra
         duration:
           content: di contenuti
         cpf_info:
@@ -4499,7 +4499,7 @@ it:
           buy_now_cta: Acquista ora
         buy_now_cta: Acquista ora
         subscribe_cta: Abbonati
-        free_subscribe_cta: registrati
+        free_subscribe_cta: registra
         price_free: Gratis
         recommendation: Un altro corso che potrebbe interessarti
         recommendations: Altri corsi che potrebbero interessarti
@@ -4691,7 +4691,7 @@ it:
     organizations_owners:
       errors:
         invalid_email: Indica un'e-mail valida
-        organization_owner_already_exists: Un proprietario dell'organizzazione esiste già, rimuoverlo prima di aggiungerne uno nuovo
+        organization_owner_already_exists: Un titolare dell'organizzazione esiste già, rimuovilo prima di aggiungerne uno nuovo
     mobility_translations:
       title_form: Traduzione per
       title_form_in: in

@@ -629,8 +629,8 @@ bg:
       support: "Поддръжка"
       social_logins: "Социални влизания"
       stripe_integration: "Интеграция с Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Подпис на уебхук на Stripe на живо"
+      test_stripe_webhook_signature: "Подпис на тестов уебхук на Stripe"
       payment_integration: Интеграция за плащане
       lms_integration: LMS интеграция
       website_tracking: "Проследяване на уебсайтове"
@@ -1388,8 +1388,8 @@ bg:
         support: Поддръжка
         social_logins: Вход през социални медии
         stripe_integration: Интеграция със Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Подпис на уебхук на Stripe на живо
+        test_stripe_webhook_signature: Подпис на тестов уебхук на Stripe
         payment_integration: Интеграция за плащане
         lms_integration: LMS интеграция
         website_tracking: Проследяване на уебсайтове

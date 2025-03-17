@@ -629,8 +629,8 @@ cs:
       support: "Podpora"
       social_logins: "Sociální přihlášení"
       stripe_integration: "Integrace Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Podpis webového hooku Stripe v ostrém režimu"
+      test_stripe_webhook_signature: "Podpis webového hooku Stripe v testovacím režimu"
       payment_integration: Integrace plateb
       lms_integration: LMS integration
       website_tracking: "Sledování webových stránek"
@@ -1388,8 +1388,8 @@ cs:
         support: Podpora
         social_logins: Přihlášení přes sociální sítě
         stripe_integration: Integrace Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Podpis webového hooku Stripe v ostrém režimu
+        test_stripe_webhook_signature: Podpis webového hooku Stripe v testovacím režimu
         payment_integration: Integrace plateb
         lms_integration: LMS integration
         website_tracking: Sledování uživatelů

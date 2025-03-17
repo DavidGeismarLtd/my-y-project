@@ -249,8 +249,8 @@ vi:
         publication_status: "Ngôn ngữ mà sản phẩm sẽ được xuất bản."
         catalogs: "Các danh mục mà sản phẩm này sẽ được hiển thị."
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "Chữ ký của webhook gửi từ Stripe để xác minh tính xác thực của yêu cầu trong chế độ trực tiếp."
+        test_stripe_webhook_signature: "Chữ ký của webhook gửi từ Stripe để xác minh tính xác thực của yêu cầu trong chế độ kiểm tra."
         timezone: "Múi giờ - Người học của bạn sẽ được tạo trong LMS với múi giờ này."
         email_recipient: "Email của người nhận thông báo (tạo tài khoản, mua hàng, v.v.)."
         backoffice_language: "Ngôn ngữ backoffice."
@@ -629,8 +629,8 @@ vi:
       support: "Hỗ trợ"
       social_logins: "Đăng nhập qua mạng xã hội"
       stripe_integration: "Tích hợp Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Chữ ký webhook Stripe trực tiếp"
+      test_stripe_webhook_signature: "Chữ ký webhook Stripe kiểm tra"
       payment_integration: Tích hợp thanh toán
       lms_integration: Tích hợp LMS
       website_tracking: "Theo dõi trang web"
@@ -1388,8 +1388,8 @@ vi:
         support: Hỗ trợ
         social_logins: Đăng nhập mạng xã hội
         stripe_integration: Tích hợp Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Chữ ký webhook Stripe trực tiếp
+        test_stripe_webhook_signature: Chữ ký webhook Stripe kiểm tra
         payment_integration: Tích hợp thanh toán
         lms_integration: Tích hợp LMS
         website_tracking: Theo dõi trang web
@@ -2153,8 +2153,8 @@ vi:
         support: Hỗ trợ
         social_logins: Đăng nhập mạng xã hội
         stripe_integration: Tích hợp Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Chữ ký webhook Stripe trực tiếp
+        test_stripe_webhook_signature: Chữ ký webhook Stripe kiểm tra
         payment_integration: Tích hợp thanh toán
         lms_integration: Tích hợp LMS
         website_tracking: Theo dõi website
@@ -3072,8 +3072,8 @@ vi:
         support: Hỗ trợ
         social_logins: Đăng nhập mạng xã hội
         stripe_integration: Tích hợp Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Chữ ký webhook Stripe trực tiếp
+        test_stripe_webhook_signature: Chữ ký webhook Stripe kiểm tra
         payment_integration: Tích hợp thanh toán
         lms_integration: Tích hợp LMS
         website_tracking: Theo dõi website

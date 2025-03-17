@@ -629,8 +629,8 @@ ar:
       support: "الدعم"
       social_logins: "تسجيلات الدخول الاجتماعية"
       stripe_integration: "دمج Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "توقيع Stripe webhook المباشر"
+      test_stripe_webhook_signature: "اختبار توقيع Stripe webhook"
       payment_integration: دمج الدفع
       lms_integration: تكامل LMS
       website_tracking: "تتبع مواقع الويب"
@@ -1388,8 +1388,8 @@ ar:
         support: الدعم
         social_logins: تسجيل الدخول عبر الشبكات الاجتماعية
         stripe_integration: تكامل Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: توقيع Stripe webhook المباشر
+        test_stripe_webhook_signature: اختبار توقيع Stripe webhook
         payment_integration: تكامل الدفع
         lms_integration: تكامل LMS
         website_tracking: تتبع مواقع الويب

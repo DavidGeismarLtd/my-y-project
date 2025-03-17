@@ -4,28 +4,28 @@ nl:
       classic:
         style:
           settings:
-            primary_font: "Primaire lettertype"
-            tag_background_color: "Tag achtergrondkleur (binnenkort beschikbaar)"
-            tag_text_color: "Tag tekstkleur (binnenkort beschikbaar)"
+            primary_font: "Primair lettertype"
+            tag_background_color: "Achtergrondkleur tag (binnenkort beschikbaar)"
+            tag_text_color: "Tekstkleur tag (binnenkort beschikbaar)"
             callback_modal_divider: "Modaal"
-            base_text_color: "Basiskleur van tekst"
-            btn_primary_divider: "Primaire Knop"
-            btn_primary_hint: "Voorbeelden van primaire knoppen: Ontdek, nu kopen"
+            base_text_color: "Basistekstkleur"
+            btn_primary_divider: "Primaire knop"
+            btn_primary_hint: "Voorbeelden van primaire knoppen: Ontdekken, Nu kopen"
             btn_primary_background_color: "Achtergrondkleur"
             btn_primary_text_color: "Tekstkleur"
-            btn_secondary_divider: "Secundaire Knop"
+            btn_secondary_divider: "Secundaire knop"
             btn_secondary_hint: "Voorbeeld van secundaire knop: Toevoegen aan winkelwagen"
             btn_secondary_background_color: "Achtergrondkleur"
             btn_secondary_text_color: "Tekstkleur"
-            btn_tertiary_divider: "Tertiaire Knop"
+            btn_tertiary_divider: "Tertiaire knop"
             btn_tertiary_hint: "Voorbeeld van tertiaire knop: Naar winkelwagen"
             btn_tertiary_background_color: "Achtergrondkleur"
             btn_tertiary_text_color: "Tekstkleur"
             background_gradient_divider: "Verloop"
-            background_gradient_hint: "Voorbeeldpagina's: startpagina, doelstellingen van de training kaart"
+            background_gradient_hint: "Voorbeeldpagina's: startpagina, kaart met trainingsdoelstellingen"
             background_gradient_start: "Startkleur"
             background_gradient_end: "Eindkleur"
-            text_color_on_gradient: "Tekstkleur op verloop"
+            text_color_on_gradient: "Tekstkleur voor verloop"
         sections:
           navbar_simple:
             name: "Koptekst"
@@ -50,7 +50,7 @@ nl:
             name: "Eenvoudige tekst"
             settings:
               title: "Titel"
-              body: "Tekstblok"
+              body: "Hoofdtekst"
               gradient_start:
               gradient_end: "Eindkleur"
           select_account:
@@ -66,9 +66,9 @@ nl:
               gradient_start:
               gradient_end: "Eindkleur"
           contact_simple:
-            name: "Neem contact met ons op"
+            name: "Contact opnemen"
             settings:
-              title: "Linkertitel"
+              title: "Linker titel"
               body: "Linker tekst"
               form_title: "Formuliertitel"
               gradient_start: "Startkleur"
@@ -76,7 +76,7 @@ nl:
           footer_01:
             name: "Voettekst"
             settings:
-              catch_phrase: "Kreet"
+              catch_phrase: "Pakkende uitdrukking"
               logo: "Logo"
               gradient_start: "Startkleur"
               gradient_end: "Eindkleur"

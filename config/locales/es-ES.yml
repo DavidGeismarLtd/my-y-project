@@ -629,8 +629,8 @@ es:
       support: "Asistencia"
       social_logins: "Inicio de sesión en redes sociales"
       stripe_integration: "Integración de Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Firma de webhook de Stripe en vivo"
+      test_stripe_webhook_signature: "Firma de webhook de prueba de Stripe"
       payment_integration: Integración de pagos
       lms_integration: Integración con LMS
       website_tracking: "Seguimiento del sitio web"
@@ -960,7 +960,7 @@ es:
       identifier: Identificador
       content: Contenidos
       image: Imagen
-      learner_title: Puesto del alumno
+      learner_title: Título del alumno
       name: Nombre
       learner_full_name: Nombre completo
     category:
@@ -1388,8 +1388,8 @@ es:
         support: Asistencia
         social_logins: Inicio de sesión en redes sociales
         stripe_integration: Integración de Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Firma de webhook de Stripe en vivo
+        test_stripe_webhook_signature: Firma de webhook de prueba de Stripe
         payment_integration: Integración de pagos
         lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
