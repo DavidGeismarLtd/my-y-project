@@ -60,19 +60,19 @@ sample:
   blocks: 
   - type: list_item
     settings:
-      product: 'any'
+      testimonial: 'any'
   - type: list_item
     settings:
-      product: 'any'
+      testimonial: 'any'
   - type: list_item
     settings:
-      product: 'any'
+      testimonial: 'any'
   - type: list_item
     settings:
-      product: 'any'
+      testimonial: 'any'
   - type: list_item
     settings:
-      product: 'any'
+      testimonial: 'any'
   - type: list_item
     settings:
-      product: 'any'
+      testimonial: 'any'

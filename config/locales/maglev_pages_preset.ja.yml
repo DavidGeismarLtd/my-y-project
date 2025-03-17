@@ -16,56 +16,56 @@ ja:
             title: "当社の理念"
             subtitle: "当社のプレゼンテーションデジタルサービスをご覧ください"
             list_item_1:
-              title: "汎用的かつ的を絞った"
-              description: "従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。"
+              title: "Universal and targeted"
+              description: "Offer content adapted to the language, level and learning pace of your employees."
             list_item_2:
-              title: "プラグアンドプレイ"
-              description: "Rise Up LMS/LXPに迅速かつ簡単に統合されたコンテンツのメリットを享受できます。"
+              title: "Plug-and-Play"
+              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
             list_item_3:
-              title: "エキスパート"
-              description: "インストラクショナルデザイナーとコンテンツ作成者の専門知識を活用できます。"
+              title: "Expert"
+              description: "Benefit from the expertise of our instructional designers and content creators."
           feature_inline_details:
-            title: "プレイリスト"
-            subtitle: "プレイリストの仕組み"
-            description: "従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。"
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
           shop_spotlight_courses:
-            title: "注目のトレーニング"
-            subtitle: "今月のユーザーに最も人気のあるコンテンツをご覧ください。"
+            title: "Courses in the spotlight"
+            subtitle: "Find out more about our users’ most popular content of the month."
             cta:
-              text: "すべてのトレーニングを確認する"
+              text: "See all courses"
               href: "#"
           shop_categories:
-            title: "カテゴリ"
-            subtitle: "すべてのカテゴリを知る"
+            title: "Our categories"
+            subtitle: "Get to know all the categories"
           content_video_and_description:
-            title: "<b>アクティブリスニング</b>によるコミュニケーションの向上"
-            description: "言語および非言語の行動を改善するためのリスニングテクニックを発見して実践します。あらゆる対人コミュニケーションの場面で役立つ、非常に汎用性の高いスキルです。"
+            title: "Better communication through <b>active listening</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
             cta:
               text: "続きを読む"
-              href: "続きを読む"
+              href: "#"
           all_products:
             title: "クラウドアカデミー"
             subtitle: "30 年間、クラウドコンピューティングのトレーニングを提供してきました。"
           testimonial_slider:
-            title: "お客様の声"
-            subtitle: "Rise Upに関するお客様の声"
+            title: "Testimonials"
+            subtitle: "What people say about us"
           contact_content_image:
-            title: "あなたにぴったりのコースを見つける"
-            body: "ニーズに最適なコースを簡単に見つけるか、スマートレコメンデーションを活用して最適な学習体験を実現できます。"
+            title: "Find the Right Course for You"
+            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
             cta_primary:
-              text: "このコンテンツを試す"
+              text: "Try our content"
               href: "#"
             cta_secondary:
               text: "お問い合わせ先"
               href: "#"
-            contact_function: "保険コンサルタント"
+            contact_function: "Insurance Consultant"
             contact_us_title: "お問い合わせ先"
             skill_1:
-              title: "ソフトスキル"
+              title: "Soft skills"
             skill_2:
-              title: "ハードスキル"
+              title: "Hard skills"
             skill_3:
-              title: "規制コース"
+              title: "Regulatory Courses"
           footer_01:
             catch_phrase: "スキルアップを通じて、従業員のキャリアチェンジを支援します"
       contact:

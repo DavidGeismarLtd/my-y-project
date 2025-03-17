@@ -35,6 +35,7 @@ settings:
 - label: "CTA Primary"
   id: cta_primary
   type: link
+  with_text: true
   default:
     text: "Try our content"
     href: "#"
@@ -42,6 +43,7 @@ settings:
 - label: "CTA Secondary"
   id: cta_secondary
   type: link
+  with_text: true
   default:
     text: "Contact us"
     href: "#"

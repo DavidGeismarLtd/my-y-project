@@ -16,30 +16,30 @@ uk:
             title: "Наші основні цінності"
             subtitle: "Ознайомтеся з усіма нашими цифровими послугами для презентацій"
             list_item_1:
-              title: "Універсальний та адресний"
-              description: "Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників."
+              title: "Universal and targeted"
+              description: "Offer content adapted to the language, level and learning pace of your employees."
             list_item_2:
-              title: "Готовий до використання"
-              description: "Скористайтеся перевагами вмісту, який швидко та легко інтегрується у вашу систему Rise Up LMS/LXP."
+              title: "Plug-and-Play"
+              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
             list_item_3:
-              title: "Експерт"
-              description: "Скористайтеся досвідом наших розробників інструкцій та творців контенту."
+              title: "Expert"
+              description: "Benefit from the expertise of our instructional designers and content creators."
           feature_inline_details:
-            title: "Список відтворення"
-            subtitle: "Як працюють списки відтворення?"
-            description: "Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників. Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників. Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників. Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників. Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників. Пропонуйте вміст, адаптований до мови, рівня та темпу навчання ваших співробітників."
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
           shop_spotlight_courses:
-            title: "Популярні тренінги"
-            subtitle: "Дізнайтеся більше про найпопулярніший контент цього місяця серед наших користувачів."
+            title: "Courses in the spotlight"
+            subtitle: "Find out more about our users’ most popular content of the month."
             cta:
-              text: "Переглянути всі тренінги"
+              text: "See all courses"
               href: "#"
           shop_categories:
-            title: "Наші категорії"
-            subtitle: "Ознайомтеся з усіма категоріями"
+            title: "Our categories"
+            subtitle: "Get to know all the categories"
           content_video_and_description:
-            title: "Краще спілкування завдяки <b>активному слуханню</b>"
-            description: "Відкрийте для себе та практикуйте техніки слухання, щоб покращити свою вербальну та невербальну поведінку. Надзвичайно універсальна навичка, корисна в будь-якій ситуації міжособистісного спілкування."
+            title: "Better communication through <b>active listening</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
             cta:
               text: "Читати далі"
               href: "#"
@@ -47,25 +47,25 @@ uk:
             title: "Cloud Academy"
             subtitle: "Ми навчаємо вас хмарним технологіям вже 30 років!"
           testimonial_slider:
-            title: "Відгуки"
-            subtitle: "Що люди говорять про нас"
+            title: "Testimonials"
+            subtitle: "What people say about us"
           contact_content_image:
-            title: "Знайдіть правильний тренінг для себе"
-            body: "Легко знайдіть ідеальний тренінг для ваших потреб або дозвольте нашим розумним рекомендаціям направити вас до найкращого досвіду навчання."
+            title: "Find the Right Course for You"
+            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
             cta_primary:
-              text: "Спробуйте наш вміст"
+              text: "Try our content"
               href: "#"
             cta_secondary:
               text: "Зв'яжіться з нами"
               href: "#"
-            contact_function: "Консультант зі страхування"
+            contact_function: "Insurance Consultant"
             contact_us_title: "Зв'яжіться з нами"
             skill_1:
-              title: "Гнучкі навички"
+              title: "Soft skills"
             skill_2:
-              title: "Жорсткі навички"
+              title: "Hard skills"
             skill_3:
-              title: "Нормативні тренінги"
+              title: "Regulatory Courses"
           footer_01:
             catch_phrase: "Готуємо співробітників до змін у кар’єрі шляхом підвищення кваліфікації"
       contact:

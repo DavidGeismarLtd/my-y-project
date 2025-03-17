@@ -16,56 +16,56 @@ th:
             title: "ค่านิยมหลักของเรา"
             subtitle: "สำรวจบริการดิจิทัลสำหรับงานนำเสนอทั้งหมดของเรา"
             list_item_1:
-              title: "แบบสากลและตรงกลุ่มเป้าหมาย"
-              description: "นำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณ"
+              title: "Universal and targeted"
+              description: "Offer content adapted to the language, level and learning pace of your employees."
             list_item_2:
-              title: "เสียบปลั๊กแล้วใช้งานได้เลย"
-              description: "รับประโยชน์จากเนื้อหาที่ผสานรวมเข้ากับ Rise Up LMS/LXP ของคุณได้อย่างรวดเร็วและง่ายดาย"
+              title: "Plug-and-Play"
+              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
             list_item_3:
-              title: "ผู้เชี่ยวชาญ"
-              description: "รับประโยชน์จากความเชี่ยวชาญของนักออกแบบการสอนและผู้สร้างเนื้อหาของเรา"
+              title: "Expert"
+              description: "Benefit from the expertise of our instructional designers and content creators."
           feature_inline_details:
-            title: "เพลย์ลิสต์"
-            subtitle: "เพลย์ลิสต์ทำงานอย่างไร"
-            description: "นำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความเร็วในการเรียนรู้ของพนักงานของคุณ"
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
           shop_spotlight_courses:
-            title: "หลักสูตรที่น่าสนใจ"
-            subtitle: "ค้นหาข้อมูลเพิ่มเติมเกี่ยวกับเนื้อหาที่ได้รับความนิยมสูงสุดของเดือนจากผู้ใช้ของเรา"
+            title: "Courses in the spotlight"
+            subtitle: "Find out more about our users’ most popular content of the month."
             cta:
-              text: "ดูการฝึกอบรมของฉัน"
-              href: "See my courses"
+              text: "See all courses"
+              href: "#"
           shop_categories:
-            title: "หมวดหมู่ทั้งหมด"
-            subtitle: "ทำความรู้จักกับทุกหมวดหมู่"
+            title: "Our categories"
+            subtitle: "Get to know all the categories"
           content_video_and_description:
-            title: "การสื่อสารที่ดีขึ้นผ่าน<b>การฟังอย่างตั้งใจ</b>"
-            description: "ค้นพบและฝึกฝนเทคนิคการฟังเพื่อพัฒนาพฤติกรรมทางวาจาและอวัจนภาษาของคุณ ทักษะที่หลากหลายเป็นพิเศษ มีประโยชน์ในทุกสถานการณ์การสื่อสารระหว่างบุคคล"
+            title: "Better communication through <b>active listening</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
             cta:
               text: "อ่านเพิ่มเติม"
-              href: "ลองเนื้อหานี้"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "เรานำการฝึกอบรมด้านการประมวลผลแบบคลาวด์มาให้คุณเป็นเวลา 30 ปี!"
           testimonial_slider:
-            title: "ข้อความรับรอง"
-            subtitle: "สิ่งที่ผู้คนพูดถึงเรา"
+            title: "Testimonials"
+            subtitle: "What people say about us"
           contact_content_image:
-            title: "ค้นหาหลักสูตรที่เหมาะสมสำหรับคุณ"
-            body: "ค้นหาหลักสูตรที่สมบูรณ์แบบสำหรับความต้องการของคุณได้อย่างง่ายดาย หรือให้คำแนะนำอัจฉริยะของเรานำทางคุณไปสู่ประสบการณ์การเรียนรู้ที่ดีที่สุด"
+            title: "Find the Right Course for You"
+            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
             cta_primary:
-              text: "ลองเนื้อหาของเรา"
-              href: "Try our content"
+              text: "Try our content"
+              href: "#"
             cta_secondary:
               text: "ติดต่อเรา"
-              href: "Contact us"
-            contact_function: "ที่ปรึกษาประกันภัย"
+              href: "#"
+            contact_function: "Insurance Consultant"
             contact_us_title: "ติดต่อเรา"
             skill_1:
-              title: "ทักษะด้านมนุษยสัมพันธ์"
+              title: "Soft skills"
             skill_2:
-              title: "ทักษะวิชาชีพ"
+              title: "Hard skills"
             skill_3:
-              title: "หลักสูตรด้านกฎระเบียบ"
+              title: "Regulatory Courses"
           footer_01:
             catch_phrase: "เตรียมความพร้อมพนักงานสำหรับการเปลี่ยนแปลงอาชีพผ่านการยกระดับทักษะ"
       contact:
