@@ -9,6 +9,7 @@
         title: "Hjem"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Opprett en <b>læringskultur</b> kontinuerlig"
             subtitle: "Med tilbudet om oppfrisking av innholdsabonnementet, forbedre lærernes læringsopplevelse gjennom målrettet og interaktiv nettbasert opplæring."
             cta: "Mer om oss"

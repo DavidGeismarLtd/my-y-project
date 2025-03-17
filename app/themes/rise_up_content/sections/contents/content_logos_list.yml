@@ -49,10 +49,10 @@ sample:
       logo_link:
         text: "Logo #1"
         href: "#"
-      logo_image: "https://app.yunoo.io/maglev/assets/524-7373_company_logos_ba1b565de1a793147bf9456cbf02f51047caca6f659ea2b914add23075361870.png"
+      logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
       logo_link:
         text: "Logo #2"
         href: "#"
-      logo_image: "https://app.yunoo.io/maglev/assets/524-7373_company_logos_ba1b565de1a793147bf9456cbf02f51047caca6f659ea2b914add23075361870.png"
+      logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"

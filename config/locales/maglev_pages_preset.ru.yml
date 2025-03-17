@@ -9,63 +9,64 @@ ru:
         title: "Главная"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Создавайте <b>культуру обучения</b> непрерывно"
-            subtitle: "Благодаря подписке на Rise Up Content вы сможете улучшить процесс обучения ваших учащихся с помощью целенаправленного и интерактивного онлайн-training."
+            subtitle: "Благодаря предложению подписки Rise Up Content вы можете улучшить обучение ваших учащихся с помощью целенаправленного и интерактивного онлайн-training."
             cta: "Подробнее о нас"
           feature_key_points:
             title: "Наши основные ценности"
             subtitle: "Ознакомьтесь со всеми нашими цифровыми услугами для презентаций"
             list_item_1:
-              title: "Universal and targeted"
-              description: "Offer content adapted to the language, level and learning pace of your employees."
+              title: "Универсальный и целенаправленный"
+              description: "Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников."
             list_item_2:
-              title: "Plug-and-Play"
-              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
+              title: "Готовое решение"
+              description: "Воспользуйтесь преимуществами контента, который быстро и легко интегрируется в вашу СДО/LXP Rise Up."
             list_item_3:
-              title: "Expert"
-              description: "Benefit from the expertise of our instructional designers and content creators."
+              title: "Эксперт"
+              description: "Воспользуйтесь опытом наших instructional designers и создателей контента."
           feature_inline_details:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
+            title: "Плейлист"
+            subtitle: "Как работают плейлисты?"
+            description: "Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников. Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников. Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников. Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников. Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников. Предлагайте контент, адаптированный к языку, уровню и темпу обучения ваших сотрудников."
           shop_spotlight_courses:
-            title: "Courses in the spotlight"
-            subtitle: "Find out more about our users’ most popular content of the month."
+            title: "Тренинги в центре внимания"
+            subtitle: "Узнайте больше о самом популярном контенте наших пользователей в этом месяце."
             cta:
-              text: "See all courses"
-              href: "#"
+              text: "Посмотреть все тренинги"
+              href: " #"
           shop_categories:
-            title: "Our categories"
-            subtitle: "Get to know all the categories"
+            title: "Наши категории"
+            subtitle: "Познакомьтесь со всеми категориями"
           content_video_and_description:
-            title: "Better communication through <b>active listening</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Улучшение коммуникации за счет <b>активного слушания</b>"
+            description: "Откройте для себя и попрактикуйте методы слушания, чтобы улучшить свое вербальное и невербальное поведение. Универсальный навык, полезный в любой ситуации межличностного общения."
             cta:
               text: "Читать больше"
-              href: "#"
+              href: "＃"
           all_products:
             title: "Cloud Academy"
             subtitle: "Мы обучаем вас облачным технологиям уже 30 лет!"
           testimonial_slider:
-            title: "Testimonials"
-            subtitle: "What people say about us"
+            title: "Отзывы"
+            subtitle: "Что о нас говорят"
           contact_content_image:
-            title: "Find the Right Course for You"
-            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+            title: "Найдите подходящий тренинг"
+            body: "Легко найдите идеальный тренинг для ваших нужд или позвольте нашим интеллектуальным рекомендациям провести вас к лучшему опыту обучения."
             cta_primary:
-              text: "Try our content"
-              href: "#"
+              text: "Попробуйте"
+              href: "＃"
             cta_secondary:
               text: "Свяжитесь с нами"
-              href: "#"
-            contact_function: "Insurance Consultant"
+              href: "＃"
+            contact_function: "Консультант по страхованию"
             contact_us_title: "Свяжитесь с нами"
             skill_1:
-              title: "Soft skills"
+              title: "Гибкие навыки"
             skill_2:
-              title: "Hard skills"
+              title: "Технические навыки"
             skill_3:
-              title: "Regulatory Courses"
+              title: "Нормативные тренинги"
           footer_01:
             catch_phrase: "Подготовка сотрудников к смене профессии путем повышения квалификации"
       contact:

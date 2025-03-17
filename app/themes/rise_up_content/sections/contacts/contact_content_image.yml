@@ -61,7 +61,7 @@ settings:
 - label: "Contact picture"
   id: contact_picture
   type: image
-  default: "https://images.unsplash.com/photo-1737657683473-2c10e86c6bae?q=80&w=3368&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  default: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209279/samples/maglev/rise%20up%20content/lm_profil_exemple_xckpft.png"
 
 - label: "Contact us title"
   id: contact_us_title
@@ -81,7 +81,7 @@ settings:
 - label: "Image"
   id: image
   type: image
-  default: "https://images.unsplash.com/photo-1734899889244-37963ab66ca4?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  default: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209279/samples/maglev/rise%20up%20content/woman-holding-notebook-smiling_rjxik0.png"
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.

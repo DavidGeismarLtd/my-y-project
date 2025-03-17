@@ -9,36 +9,37 @@ th:
         title: "หน้าหลัก"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "สร้าง<b>วัฒนธรรมการเรียนรู้</b>อย่างต่อเนื่อง"
-            subtitle: "ด้วยข้อเสนอการสมัคร Rise Up Content ยกระดับประสบการณ์การเรียนรู้ของผู้เรียนของคุณผ่านการฝึกอบรมออนไลน์แบบโต้ตอบและตรงเป้าหมาย"
+            subtitle: "ด้วยข้อเสนอการสมัครสมาชิก Rise Up Content ยกระดับประสบการณ์การเรียนรู้ของผู้เรียนของคุณผ่านการฝึกอบรมออนไลน์แบบโต้ตอบและตรงเป้าหมาย"
             cta: "เกี่ยวกับเรามากขึ้น"
           feature_key_points:
             title: "ค่านิยมหลักของเรา"
-            subtitle: "สำรวจบริการดิจิทัลสำหรับงานนำเสนอทั้งหมดของเรา"
+            subtitle: "สำรวจบริการด้านการนำเสนอดิจิทัลทั้งหมดของเรา"
             list_item_1:
               title: "Universal and targeted"
               description: "Offer content adapted to the language, level and learning pace of your employees."
             list_item_2:
               title: "Plug-and-Play"
-              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
+              description: "รับประโยชน์จากเนื้อหาที่ผสานรวมเข้ากับ Rise Up LMS/LXP ของคุณได้อย่างรวดเร็วและง่ายดาย"
             list_item_3:
-              title: "Expert"
-              description: "Benefit from the expertise of our instructional designers and content creators."
+              title: "ผู้เชี่ยวชาญ"
+              description: "รับประโยชน์จากความเชี่ยวชาญของนักออกแบบการสอนและผู้สร้างเนื้อหาของเรา"
           feature_inline_details:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
+            title: "เพลย์ลิสต์"
+            subtitle: "เพลย์ลิสต์ทำงานอย่างไร"
+            description: "นำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความก้าวหน้าในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความก้าวหน้าในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความก้าวหน้าในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความก้าวหน้าในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความก้าวหน้าในการเรียนรู้ของพนักงานของคุณนำเสนอเนื้อหาที่ปรับให้เข้ากับภาษา ระดับ และความก้าวหน้าในการเรียนรู้ของพนักงานของคุณ"
           shop_spotlight_courses:
-            title: "Courses in the spotlight"
-            subtitle: "Find out more about our users’ most popular content of the month."
+            title: "หลักสูตรที่น่าสนใจ"
+            subtitle: "ค้นหาข้อมูลเพิ่มเติมเกี่ยวกับเนื้อหาที่ได้รับความนิยมสูงสุดของเดือนของผู้ใช้ของเรา"
             cta:
-              text: "See all courses"
+              text: "ดูหลักสูตรทั้งหมด"
               href: "#"
           shop_categories:
             title: "Our categories"
-            subtitle: "Get to know all the categories"
+            subtitle: "ทำความรู้จักกับทุกหมวดหมู่"
           content_video_and_description:
-            title: "Better communication through <b>active listening</b>"
+            title: "การสื่อสารที่ดีขึ้นผ่าน<b>การฟังอย่างตั้งใจ</b>"
             description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
             cta:
               text: "อ่านเพิ่มเติม"

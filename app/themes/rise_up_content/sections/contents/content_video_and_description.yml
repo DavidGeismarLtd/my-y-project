@@ -41,7 +41,7 @@ settings:
 - label: "Logo"
   id: logo
   type: image
-  default: "https://app.yunoo.io/assets/favicon-69326065dc3631519c3b45422a8acd481f5313927cbde76d2805075cdbcad6c4.svg"
+  default: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
 
 - label: "Company name"
   id: company_name

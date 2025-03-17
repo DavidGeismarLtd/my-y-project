@@ -2089,7 +2089,7 @@ de:
         first_name: Vorname des Managers
         email: Administrator-E-Mail
         allow_buy_budget: Budgetmodus aktivieren
-        enable_collaborator_upload: Mitarbeiter-Upload aktivieren
+        enable_collaborator_upload: Hochladen durch Mitarbeiter aktivieren
         organization_owner: Organisationsmanager
         tax_number: Steuernummer
         phone: Telefon
@@ -2329,9 +2329,9 @@ de:
           current_employee: Aktueller Angestellter
           job_seeker: Arbeitssuchender
           company: Unternehmen
-          student: Student
+          student: Schüler/Student
       session:
-        fully_booked: Fully booked
+        fully_booked: Ausgebucht
         program: Programm
         hasUserLimit: Hat Benutzerlimit
         userLimit: Benutzerlimit

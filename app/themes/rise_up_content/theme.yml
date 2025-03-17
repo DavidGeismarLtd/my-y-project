@@ -1087,7 +1087,7 @@ presets:
         blocks: []
       - type: 'hero_header_title'
         settings:
-          image: null
+          image: "{{ 'maglev_preset.pages.index.sections.hero_header_title.image' | t }}"
           title: "{{ 'maglev_preset.pages.index.sections.hero_header_title.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.hero_header_title.subtitle' | t }}"
           cta: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta' | t }}"
@@ -1100,13 +1100,37 @@ presets:
             logo_link:
               text: "Logo #1"
               href: "#"
-            logo_image: "https://app.yunoo.io/maglev/assets/524-7373_company_logos_ba1b565de1a793147bf9456cbf02f51047caca6f659ea2b914add23075361870.png"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
             logo_link:
               text: "Logo #2"
               href: "#"
-            logo_image: "https://app.yunoo.io/maglev/assets/524-7373_company_logos_ba1b565de1a793147bf9456cbf02f51047caca6f659ea2b914add23075361870.png"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #3"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #4"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #5"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'feature_key_points'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
@@ -1180,7 +1204,7 @@ presets:
           video_url: "https://www.youtube.com/watch?v=_ckCmUfZ9vM"
           title: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.title' | t }}"
           description: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.description' | t }}"
-          logo: "https://app.yunoo.io/assets/favicon-69326065dc3631519c3b45422a8acd481f5313927cbde76d2805075cdbcad6c4.svg"
+          logo: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
           company_name: "Rise Up"
           cta:
             text: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.cta.text' | t }}"
@@ -1220,11 +1244,11 @@ presets:
             href: "#"
           contact_name: "Lucie Moreau"
           contact_function: "{{ 'maglev_preset.pages.index.sections.contact_content_image.contact_function' | t }}"
-          contact_picture: "https://images.unsplash.com/photo-1737657683473-2c10e86c6bae?q=80&w=3368&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          contact_picture: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209279/samples/maglev/rise%20up%20content/lm_profil_exemple_xckpft.png"
           contact_us_title: "{{ 'maglev_preset.pages.index.sections.contact_content_image.contact_us_title' | t }}"
           contact_us_content: "+33780000000"
           contact_us_icon: "fas fa-fw fa-solid fa-phone"
-          image: "https://images.unsplash.com/photo-1734899889244-37963ab66ca4?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209279/samples/maglev/rise%20up%20content/woman-holding-notebook-smiling_rjxik0.png"
         blocks:
         - type: list_item
           settings:
@@ -1409,7 +1433,7 @@ presets:
         #       link_id: null
       - type: 'hero_header_title'
         settings:
-          image: null
+          image: "{{ 'maglev_preset.pages.index.sections.hero_header_title.image' | t }}"
           title: "{{ 'maglev_preset.pages.index.sections.hero_header_title.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.hero_header_title.subtitle' | t }}"
           cta: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta' | t }}"
@@ -1422,13 +1446,37 @@ presets:
             logo_link:
               text: "Logo #1"
               href: "#"
-            logo_image: "https://app.yunoo.io/maglev/assets/524-7373_company_logos_ba1b565de1a793147bf9456cbf02f51047caca6f659ea2b914add23075361870.png"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
             logo_link:
               text: "Logo #2"
               href: "#"
-            logo_image: "https://app.yunoo.io/maglev/assets/524-7373_company_logos_ba1b565de1a793147bf9456cbf02f51047caca6f659ea2b914add23075361870.png"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #3"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #4"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #5"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'feature_key_points'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
@@ -1502,7 +1550,7 @@ presets:
           video_url: "https://www.youtube.com/watch?v=_ckCmUfZ9vM"
           title: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.title' | t }}"
           description: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.description' | t }}"
-          logo: "https://app.yunoo.io/assets/favicon-69326065dc3631519c3b45422a8acd481f5313927cbde76d2805075cdbcad6c4.svg"
+          logo: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
           company_name: "Rise Up"
           cta:
             text: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.cta.text' | t }}"
@@ -1542,11 +1590,11 @@ presets:
             href: "#"
           contact_name: "Lucie Moreau"
           contact_function: "{{ 'maglev_preset.pages.index.sections.contact_content_image.contact_function' | t }}"
-          contact_picture: "https://images.unsplash.com/photo-1737657683473-2c10e86c6bae?q=80&w=3368&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          contact_picture: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209279/samples/maglev/rise%20up%20content/lm_profil_exemple_xckpft.png"
           contact_us_title: "{{ 'maglev_preset.pages.index.sections.contact_content_image.contact_us_title' | t }}"
           contact_us_content: "+33780000000"
           contact_us_icon: "fas fa-fw fa-solid fa-phone"
-          image: "https://images.unsplash.com/photo-1734899889244-37963ab66ca4?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209279/samples/maglev/rise%20up%20content/woman-holding-notebook-smiling_rjxik0.png"
         blocks:
         - type: list_item
           settings:

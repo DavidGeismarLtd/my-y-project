@@ -9,63 +9,64 @@ cs:
         title: "Hlavní stránka"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Vytvořte <b>kulturu e-learningu</b>, která se neustále rozvíjí"
-            subtitle: "Vylepšete vzdělávací prostředí vašich studentů díky cílenému a interaktivnímu online školení s nabídkou předplatného Rise Up Content."
+            subtitle: "Se sadou předplatného obsahu Rise Up můžete zlepšit vzdělávací prostředí vašich studentů prostřednictvím cíleného a interaktivního online školení."
             cta: "Více o nás"
           feature_key_points:
             title: "Naše hlavní hodnoty"
-            subtitle: "Prozkoumejte všechny naše digitální služby pro prezentace"
+            subtitle: "Prozkoumejte všechny naše digitální prezentační služby"
             list_item_1:
-              title: "Universal and targeted"
-              description: "Offer content adapted to the language, level and learning pace of your employees."
+              title: "Univerzální a cílené"
+              description: "Nabídněte obsah uzpůsobený jazyku, úrovni a tempu e-learningu vašich zaměstnanců."
             list_item_2:
-              title: "Plug-and-Play"
-              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
+              title: "Připoj a hraj"
+              description: "Využijte výhod obsahu, který lze rychle a snadno integrovat do vašeho systému Rise Up LMS/LXP."
             list_item_3:
-              title: "Expert"
-              description: "Benefit from the expertise of our instructional designers and content creators."
+              title: "Odborník"
+              description: "Využijte odborných znalostí našich instruktorů a tvůrců obsahu."
           feature_inline_details:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
+            title: "Seznam přehrávání"
+            subtitle: "Jak fungují playlisty?"
+            description: "Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců."
           shop_spotlight_courses:
-            title: "Courses in the spotlight"
-            subtitle: "Find out more about our users’ most popular content of the month."
+            title: "Školení v centru pozornosti"
+            subtitle: "Zjistěte více o obsahu, který byl tento měsíc u našich uživatelů nejoblíbenější."
             cta:
-              text: "See all courses"
+              text: "Zobrazit moje školení"
               href: "#"
           shop_categories:
-            title: "Our categories"
-            subtitle: "Get to know all the categories"
+            title: "Naše kategorie"
+            subtitle: "Seznamte se se všemi kategoriemi"
           content_video_and_description:
-            title: "Better communication through <b>active listening</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Lepší komunikace díky <b>aktivnímu naslouchání</b>"
+            description: "Objevte a procvičujte techniky naslouchání pro zlepšení svého verbálního a neverbálního chování. Univerzální dovednost, užitečná v každé situaci mezilidské komunikace."
             cta:
               text: "Více informací"
-              href: "#"
+              href: "##"
           all_products:
             title: "Cloud Academy"
             subtitle: "Vzděláváme vás v oblasti cloudových technologií již 30 let!"
           testimonial_slider:
-            title: "Testimonials"
-            subtitle: "What people say about us"
+            title: "Reference"
+            subtitle: "Co o nás říkají lidé"
           contact_content_image:
-            title: "Find the Right Course for You"
-            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+            title: "Najděte si ten správný kurz pro vás"
+            body: "Snadno si najděte kurz, který perfektně odpovídá vašim potřebám, nebo se nechte vést našimi inteligentními doporučeními k nejlepšímu zážitku z učení."
             cta_primary:
-              text: "Try our content"
-              href: "#"
+              text: "Vyzkoušejte tento obsah"
+              href: "##"
             cta_secondary:
               text: "Kontaktujte nás"
-              href: "#"
-            contact_function: "Insurance Consultant"
+              href: "##"
+            contact_function: "Pojistný poradce"
             contact_us_title: "Kontaktujte nás"
             skill_1:
-              title: "Soft skills"
+              title: "Měkké dovednosti"
             skill_2:
-              title: "Hard skills"
+              title: "Tvrde dovednosti"
             skill_3:
-              title: "Regulatory Courses"
+              title: "Regulační školení"
           footer_01:
             catch_phrase: "Příprava zaměstnanců na změnu kariéry prostřednictvím zdokonalování"
       contact:
