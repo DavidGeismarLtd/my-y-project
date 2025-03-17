@@ -35,6 +35,9 @@ vi:
             cta:
               text: "Xem tất cả các khoá học"
               href: "#"
+            list_title: "Tuân Thủ"
+            list_title_2: "Quản Lý & Lãnh Đạo"
+            list_title_3: "Kỹ thuật"
           shop_categories:
             title: "Các chuyên mục của chúng tôi"
             subtitle: "Tìm hiểu tất cả các chuyên mục"

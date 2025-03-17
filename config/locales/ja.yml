@@ -19,7 +19,7 @@ ja:
       email: "メール"
       address: "住所"
     quantity:
-      label: "数量、ベーシックTシャツ"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "電話番号"
       email: "メール"

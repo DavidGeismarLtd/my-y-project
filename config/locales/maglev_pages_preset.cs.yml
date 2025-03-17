@@ -35,6 +35,9 @@ cs:
             cta:
               text: "Zobrazit moje školení"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Naše kategorie"
             subtitle: "Seznamte se se všemi kategoriemi"

@@ -35,6 +35,9 @@ fr:
             cta:
               text: "Voir toutes les formations"
               href: "#"
+            list_title: "Conformité"
+            list_title_2: "Gestion et leadership"
+            list_title_3: "Technique"
           shop_categories:
             title: "Nos catégories"
             subtitle: "Découvrez toutes les catégories"

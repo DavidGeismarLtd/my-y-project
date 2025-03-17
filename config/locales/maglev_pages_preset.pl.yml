@@ -35,6 +35,9 @@ pl:
             cta:
               text: "Zobacz wszystkie szkolenia"
               href: "#"
+            list_title: "Zgodność"
+            list_title_2: "Zarządzanie i Przywództwo"
+            list_title_3: "Techniczny"
           shop_categories:
             title: "Nasze kategorie"
             subtitle: "Poznaj wszystkie kategorie"

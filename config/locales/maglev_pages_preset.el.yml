@@ -35,6 +35,9 @@ el:
             cta:
               text: "Δείτε όλα τα μαθήματα"
               href: "#"
+            list_title: "Συμμόρφωση"
+            list_title_2: "Διαχείριση και Ηγεσία"
+            list_title_3: "Τεχνικό"
           shop_categories:
             title: "Οι κατηγορίες μας"
             subtitle: "Γνωρίστε όλες τις κατηγορίες"

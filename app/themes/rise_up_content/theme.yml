@@ -1160,13 +1160,53 @@ presets:
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.subtitle' | t }}"
-          cta:
-            text: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.cta.text' | t }}"
-            href: "#"
+          list_title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.list_title' | t }}"
+          hide_cta: true
         blocks: 
         - type: list_item
           settings:
             product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+      - type: 'shop_spotlight_courses'
+        settings:
+          hide_title: true
+          hide_cta: true
+          list_title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.list_title_2' | t }}"
+        blocks: 
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+      - type: 'shop_spotlight_courses'
+        settings:
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.cta.text' | t }}"
+            href: "#"
+          list_title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.list_title_3' | t }}"
+          hide_title: true
+        blocks: 
         - type: list_item
           settings:
             product: 'any'
@@ -1506,13 +1546,53 @@ presets:
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.subtitle' | t }}"
-          cta:
-            text: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.cta.text' | t }}"
-            href: "#"
+          list_title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.list_title' | t }}"
+          hide_cta: true
         blocks: 
         - type: list_item
           settings:
             product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+      - type: 'shop_spotlight_courses'
+        settings:
+          hide_title: true
+          hide_cta: true
+          list_title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.list_title_2' | t }}"
+        blocks: 
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+      - type: 'shop_spotlight_courses'
+        settings:
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.cta.text' | t }}"
+            href: "#"
+          list_title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.list_title_3' | t }}"
+          hide_title: true
+        blocks: 
         - type: list_item
           settings:
             product: 'any'

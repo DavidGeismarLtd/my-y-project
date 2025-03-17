@@ -35,6 +35,9 @@ sr-Latn:
             cta:
               text: "Pogledaj sve kurseve"
               href: "#"
+            list_title: "Usaglašavanje"
+            list_title_2: "Menadžment i Liderstvo"
+            list_title_3: "Tehnička"
           shop_categories:
             title: "Naše kategorije"
             subtitle: "Upoznajte sve kategorije"

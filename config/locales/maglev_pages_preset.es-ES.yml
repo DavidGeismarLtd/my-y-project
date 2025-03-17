@@ -35,6 +35,9 @@ es:
             cta:
               text: "Ver todos los cursos"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Todas las categorías"
             subtitle: "Conozca todas las categorías"

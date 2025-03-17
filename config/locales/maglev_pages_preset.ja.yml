@@ -35,6 +35,9 @@ ja:
             cta:
               text: "トレーニングを確認する"
               href: "＃"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "私たちのカテゴリ"
             subtitle: "すべてのカテゴリを知る"

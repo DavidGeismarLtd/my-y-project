@@ -19,7 +19,7 @@ ar:
       email: "البريد الإلكتروني"
       address: "العنوان"
     quantity:
-      label: "الكمية، تي شيرت أساسي"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "رقم الهاتف"
       email: "البريد الإلكتروني"

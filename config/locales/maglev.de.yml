@@ -38,7 +38,7 @@ de:
             settings:
               title: "Titel"
               subtitle: "Untertitel"
-              display_filters: "Daten anzeigen nach Filter?"
+              display_filters: "Filter anzeigen?"
               gradient_start: "Anfangfarbe"
               gradient_end: "Endfarbe"
             blocks:
@@ -50,7 +50,7 @@ de:
             name: "Einfacher Text"
             settings:
               title: "Titel"
-              body: "Textkörper"
+              body: "Inhalt"
               gradient_start:
               gradient_end: "Endfarbe"
           select_account:
@@ -66,10 +66,10 @@ de:
               gradient_start:
               gradient_end: "Endfarbe"
           contact_simple:
-            name: "Uns kontaktieren"
+            name: "Kontakt"
             settings:
-              title: "Titel links"
-              body: "Text links"
+              title: "Linker Titel"
+              body: "Linker Text"
               form_title: "Formulartitel"
               gradient_start: "Anfangfarbe"
               gradient_end: "Endfarbe"

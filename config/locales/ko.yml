@@ -19,7 +19,7 @@ ko:
       email: "이메일"
       address: "주소"
     quantity:
-      label: "수량, 기본 티셔츠"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "전화번호"
       email: "이메일"

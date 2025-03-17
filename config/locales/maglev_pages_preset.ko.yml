@@ -35,6 +35,9 @@ ko:
             cta:
               text: "모든 교육 보기"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "당사 카테고리"
             subtitle: "모든 카테고리 살펴보기"

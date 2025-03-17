@@ -35,6 +35,9 @@ tr:
             cta:
               text: "Tüm eğitimleri gör"
               href: "Tümü"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Kategorilerimiz"
             subtitle: "Tüm kategorileri tanıyın"

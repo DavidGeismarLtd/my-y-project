@@ -35,6 +35,9 @@ ru:
             cta:
               text: "Посмотреть все тренинги"
               href: " #"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Наши категории"
             subtitle: "Познакомьтесь со всеми категориями"

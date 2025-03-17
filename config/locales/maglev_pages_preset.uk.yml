@@ -35,6 +35,9 @@ uk:
             cta:
               text: "Переглянути всі тренінги"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Наші категорії"
             subtitle: "Ознайомтеся з усіма категоріями"

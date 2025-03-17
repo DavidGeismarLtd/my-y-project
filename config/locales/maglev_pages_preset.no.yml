@@ -35,6 +35,9 @@
             cta:
               text: "Se alle kurs"
               href: "#"
+            list_title: "Samsvar"
+            list_title_2: "Lederskap og ledelse"
+            list_title_3: "Teknisk"
           shop_categories:
             title: "Våre kategorier"
             subtitle: "Bli kjent med alle kategorier"

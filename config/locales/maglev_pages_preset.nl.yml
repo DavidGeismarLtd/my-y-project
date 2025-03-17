@@ -35,6 +35,9 @@ nl:
             cta:
               text: "Zie alle trainingen"
               href: "#"
+            list_title: "Naleving"
+            list_title_2: "Management & Leiderschap"
+            list_title_3: "Technisch"
           shop_categories:
             title: "Onze categorieën"
             subtitle: "Leer alle categorieën kennen"

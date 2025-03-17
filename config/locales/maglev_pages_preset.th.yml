@@ -35,6 +35,9 @@ th:
             cta:
               text: "ดูหลักสูตรทั้งหมด"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Our categories"
             subtitle: "ทำความรู้จักกับทุกหมวดหมู่"

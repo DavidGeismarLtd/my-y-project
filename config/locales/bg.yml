@@ -19,7 +19,7 @@ bg:
       email: "Имейл"
       address: "Адрес"
     quantity:
-      label: "Количество, Basic Tee"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "Телефонен номер"
       email: "Имейл"

@@ -35,6 +35,9 @@ zh-CN:
             cta:
               text: "查看所有课程"
               href: "#"
+            list_title: "合规性"
+            list_title_2: "管理与领导力"
+            list_title_3: "技术"
           shop_categories:
             title: "我们的类别"
             subtitle: "了解所有类别"
