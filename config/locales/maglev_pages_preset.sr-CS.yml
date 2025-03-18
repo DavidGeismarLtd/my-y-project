@@ -8,9 +8,64 @@ sr-Latn:
       index:
         title: "Početna stranica"
         sections:
+          hero_header_title:
+            title: "Stvorite <b>kulturu učenja</b> kontinuirano"
+            subtitle: "Uz Rise Up pretplatu na sadržaj, unapredite iskustvo svojih učenika kroz ciljani i interaktivni online trening."
+            cta: "Više o nama"
+          feature_key_points:
+            title: "Naše osnovne vrednosti"
+            subtitle: "Istražite sve naše digitalne usluge prezentacije"
+            list_item_1:
+              title: "Univerzalno i ciljano"
+              description: "Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Iskoristite sadržaj integrisan brzo i jednostavno u vaš Rise Up LMS/LXP."
+            list_item_3:
+              title: "Stručnjak"
+              description: "Iskoristite stručnost naših instruktivnih dizajnera i autora sadržaja."
+          feature_inline_details:
+            title: "Plejlista"
+            subtitle: "Kako funkcionišu plejliste?"
+            description: "Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
+          shop_spotlight_courses:
+            title: "Kursevi u centru pažnje"
+            subtitle: "Saznajte više o najpopularnijem sadržaju meseca među našim korisnicima."
+            cta:
+              text: "Prikaži sve kurseve"
+              href: "#"
+          shop_categories:
+            title: "Naše kategorije"
+            subtitle: "Upoznajte sve kategorije"
+          content_video_and_description:
+            title: "Bolja komunikacija kroz <b>aktivno slušanje</b>"
+            description: "Otkrijte i vežbajte tehnike slušanja kako biste poboljšali svoje verbalno i neverbalno ponašanje. Ultra-transverzalna veština koja je korisna u bilo kojoj situaciji interpersonalne komunikacije."
+            cta:
+              text: "Pročitajte više"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "Već 30 godina vas obučavamo u oblasti oblak računarstva!"
+          testimonial_slider:
+            title: "Svedočanstva"
+            subtitle: "Šta ljudi kažu o nama"
+          contact_content_image:
+            title: "Pronađite pravi kurs za vas"
+            body: "Lako pronađite savršeni kurs za svoje potrebe ili prepustite našim pametnim preporukama da vas usmere ka najboljem iskustvu učenja."
+            cta_primary:
+              text: "Isprobajte naš sadržaj"
+              href: "#"
+            cta_secondary:
+              text: "Kontaktirajte nas"
+              href: "#"
+            contact_function: "Konsultant za osiguranje"
+            contact_us_title: "Kontaktirajte nas"
+            skill_1:
+              title: "Meke veštine"
+            skill_2:
+              title: "Tvrde veštine"
+            skill_3:
+              title: "Regulatorni kursevi"
           footer_01:
             catch_phrase: "Pripremanje zaposlenih za promene u karijeri kroz unapređivanje veština"
       contact:

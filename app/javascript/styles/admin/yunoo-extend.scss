@@ -288,7 +288,7 @@ body,
     }
 
     .button,
-    button:not(.link):not(.trix-button):not(:is([class*="jsoneditor"])):not(.navigation__link),
+    button:not(.link):not(.close):not(.trix-button):not(:is([class*="jsoneditor"])):not(.navigation__link),
     input[type="submit"] {
         font-family: Open Sans, sans-serif;
         border-radius: 50px;
@@ -1082,7 +1082,7 @@ body,
             align-items: center;
             align-content: center;
             margin-bottom: 6px;
-            label {
+            label, label span {
                 font-size: 14px;
                 text-transform: uppercase;
                 color: var(--text-light-grey);

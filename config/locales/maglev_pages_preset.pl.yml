@@ -8,9 +8,64 @@ pl:
       index:
         title: "Dom"
         sections:
+          hero_header_title:
+            title: "Twórz <b>kulturę uczenia się</b> nieustannie"
+            subtitle: "Dzięki ofercie abonamentowej Rise Up Content popraw doświadczenie swoich klientów w uczeniu się poprzez ukierunkowane i interaktywne klasy online."
+            cta: "Więcej o nas"
+          feature_key_points:
+            title: "Nasze podstawowe wartości"
+            subtitle: "Poznaj wszystkie nasze usługi prezentacyjne"
+            list_item_1:
+              title: "Uniwersalne i ukierunkowane"
+              description: "Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Korzystaj z treści zintegrowanych szybko i łatwo z Twoim Rise Up LMS/LXP."
+            list_item_3:
+              title: "Ekspert"
+              description: "Korzystaj z wiedzy naszych projektantów dydaktycznych i twórców treści."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Jak działają playlisty?"
+            description: "Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników."
+          shop_spotlight_courses:
+            title: "Szkolenia w centrum uwagi"
+            subtitle: "Dowiedz się więcej o najbardziej popularnych treściach naszych użytkowników w tym miesiącu."
+            cta:
+              text: "Zobacz wszystkie szkolenia"
+              href: "#"
+          shop_categories:
+            title: "Nasze kategorie"
+            subtitle: "Poznaj wszystkie kategorie"
+          content_video_and_description:
+            title: "Lepsza komunikacja dzięki <b>aktywnemu słuchaniu</b>"
+            description: "Odkrywaj i trenuj techniki słuchania, aby poprawić swoje zachowania werbalne i niewerbalne. Wszechstronna umiejętność, przydatna w każdej sytuacji komunikacji międzyludzkiej."
+            cta:
+              text: "Czytaj więcej"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "Szkolimy Cię w zakresie cloud computing od 30 lat!"
+          testimonial_slider:
+            title: "Referencje"
+            subtitle: "Co o nas mówią"
+          contact_content_image:
+            title: "Znajdź odpowiednie szkolenie dla siebie"
+            body: "Łatwo znajdź idealne szkolenie dla swoich potrzeb lub pozwól, by nasze inteligentne rekomendacje poprowadziły cię do najlepszego doświadczenia uczenia się."
+            cta_primary:
+              text: "Wypróbuj naszą treść"
+              href: "#"
+            cta_secondary:
+              text: "Skontaktuj się z nami"
+              href: "#"
+            contact_function: "Konsultant ubezpieczeniowy"
+            contact_us_title: "Skontaktuj się z nami"
+            skill_1:
+              title: "Umiejętności miękkie"
+            skill_2:
+              title: "Umiejętności twarde"
+            skill_3:
+              title: "Regulacyjne szkolenia"
           footer_01:
             catch_phrase: "Przygotowanie pracowników do zmian kariery poprzez podnoszenie umiejętności"
       contact:

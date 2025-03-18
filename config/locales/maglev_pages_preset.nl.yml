@@ -2,26 +2,81 @@ nl:
   maglev_preset:
     pages:
       new_organization:
-        title: "Nieuwe Organisatie"
+        title: "Nieuwe organisatie"
       authors:
         title: "Auteurs"
       index:
         title: "Start"
         sections:
+          hero_header_title:
+            title: "Creëer continu een <b>leercultuur</b>"
+            subtitle: "Met het Rise Up Content-abonnement, verbeter de leerervaring van je cursisten met gerichte en interactieve online training."
+            cta: "Meer over ons"
+          feature_key_points:
+            title: "Onze kernwaarden"
+            subtitle: "Ontdek al onze digitale presentatiediensten"
+            list_item_1:
+              title: "Universeel en doelgericht"
+              description: "Biedt inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers."
+            list_item_2:
+              title: "Plug & Play"
+              description: "Profiteer van content die snel en eenvoudig in je Rise Up LMS/LXP geïntegreerd is."
+            list_item_3:
+              title: "Expert"
+              description: "Profiteer van de expertise van onze instructie ontwerpers en inhoudscreators."
+          feature_inline_details:
+            title: "Afspeellijst"
+            subtitle: "Hoe werken afspeellijsten?"
+            description: "Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers. Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers. Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers. Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers. Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers. Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw medewerkers."
+          shop_spotlight_courses:
+            title: "Trainingen in de schijnwerpers"
+            subtitle: "Lees meer over de populairste inhoud van onze gebruikers van de maand."
+            cta:
+              text: "Alle trainingen weergeven"
+              href: "#"
+          shop_categories:
+            title: "Onze categorieën"
+            subtitle: "Ontdek alle categorieën"
+          content_video_and_description:
+            title: "Betere communicatie door <b>actief luisteren</b>"
+            description: "Ontdek en oefen luistertechnieken om uw verbale en non-verbale gedrag te verbeteren. Een ultra-transversale vaardigheid, nuttig in elke interpersoonlijke communicatiesituatie."
+            cta:
+              text: "Meer lezen"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "Wij trainen u al 30 jaar in cloud computing!"
+          testimonial_slider:
+            title: "Getuigenissen"
+            subtitle: "Wat mensen over ons zeggen"
+          contact_content_image:
+            title: "Vind de juiste training voor u"
+            body: "Vind eenvoudig de perfecte training voor uw behoeften of laat onze slimme aanbevelingen u begeleiden naar de beste leerervaring."
+            cta_primary:
+              text: "Probeer deze inhoud"
+              href: "#"
+            cta_secondary:
+              text: "Contact opnemen"
+              href: "#"
+            contact_function: "Verzekeringsadviseur"
+            contact_us_title: "Contact opnemen"
+            skill_1:
+              title: "Zachte vaardigheden"
+            skill_2:
+              title: "Harde vaardigheden"
+            skill_3:
+              title: "Regulerende trainingen"
           footer_01:
-            catch_phrase: "Werknemers voorbereiden op carrièreveranderingen door upskilling"
+            catch_phrase: "Werknemers voorbereiden op veranderingen in hun loopbaan door bijscholing"
       contact:
-        title: "Neem contact met ons op"
+        title: "Contact opnemen"
         sections:
           contact_simple:
-            title: "Neem contact met ons op"
+            title: "Contact opnemen"
             body: "Lorem ipsum..."
             form_title: "Bericht sturen"
       select_account:
-        title: "Selecteer een account"
+        title: "Account selecteren"
         sections:
           select_account:
             individual_account_title: "Account aanmaken voor individueel gebruik"
@@ -34,7 +89,7 @@ nl:
             title: "Selecteer het type account dat u wilt aanmaken"
             individual_account_title: "Individueel account aanmaken"
             individual_account_body: ""
-            team_account_title: "Zakelijk account aanmaken"
+            team_account_title: "Bedrijfsaccount aanmaken"
             team_account_body: ""
             existing_account_title: "Heeft u al een account? Log in"
             existing_account_body: ""

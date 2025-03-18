@@ -249,8 +249,8 @@ tr:
         publication_status: "Ürünün yayınlanacağı diller."
         catalogs: "Bu ürünün görüntüleneceği Kataloglar."
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "Canlı modda isteğin gerçekliğini doğrulamak için Stripe tarafından gönderilen web kancasının i̇mzası."
+        test_stripe_webhook_signature: "Test modunda isteğin gerçekliğini doğrulamak için Stripe tarafından gönderilen web kancasının i̇mzası."
         timezone: "Zaman Dilimi - Öğrencileriniz bu zaman diliminde LMS'de oluşturulacaktır."
         email_recipient: "Bildirim alıcısının e-postası (hesap oluşturma, satın alımlar vb.)."
         backoffice_language: "Yönetim Paneli dili."
@@ -629,8 +629,8 @@ tr:
       support: "Destek"
       social_logins: "Sosyal medya"
       stripe_integration: "Stripe entegrasyonu"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Canlı Stripe webhook i̇mzası"
+      test_stripe_webhook_signature: "Test Stripe webhook i̇mzası"
       payment_integration: Ödeme entegrasyonu
       lms_integration: LMS entegrasyonu
       website_tracking: "Kullanıcı takibi"
@@ -1388,8 +1388,8 @@ tr:
         support: Destek
         social_logins: Sosyal girişler
         stripe_integration: Stripe entegrasyonu
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Canlı Stripe webhook i̇mzası
+        test_stripe_webhook_signature: Test Stripe webhook i̇mzası
         payment_integration: Ödeme entegrasyonu
         lms_integration: LMS entegrasyonu
         website_tracking: Web Sitesi Takibi
@@ -2153,8 +2153,8 @@ tr:
         support: Destek
         social_logins: Sosyal girişler
         stripe_integration: Stripe entegrasyonu
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Canlı Stripe web kancası i̇mzası
+        test_stripe_webhook_signature: Test Stripe web kancası i̇mzası
         payment_integration: Ödeme entegrasyonu
         lms_integration: LMS entegrasyonu
         website_tracking: Web sitesi takibi
@@ -3128,8 +3128,8 @@ tr:
         support: Destek
         social_logins: Sosyal medya girişleri
         stripe_integration: Stripe entegrasyonu
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Canlı Stripe web kancası i̇mzası
+        test_stripe_webhook_signature: Test Stripe web kancası i̇mzası
         payment_integration: Ödeme entegrasyonu
         lms_integration: LMS entegrasyonu
         website_tracking: Web sitesi takibi

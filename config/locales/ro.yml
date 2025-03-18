@@ -629,8 +629,8 @@ ro:
       support: "Suport"
       social_logins: "Conectare prin rețele sociale"
       stripe_integration: "Integrare Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Semnătura webhook Stripe live"
+      test_stripe_webhook_signature: "Semnătura webhook Stripe test"
       payment_integration: Integrare plată
       lms_integration: Integrare LMS
       website_tracking: "Urmărire site web"
@@ -1388,8 +1388,8 @@ ro:
         support: Suport
         social_logins: Conectare prin rețele sociale
         stripe_integration: Integrare Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Semnătura webhook Stripe live
+        test_stripe_webhook_signature: Semnătura webhook Stripe test
         payment_integration: Integrare plată
         lms_integration: Integrare LMS
         website_tracking: Urmărire site web

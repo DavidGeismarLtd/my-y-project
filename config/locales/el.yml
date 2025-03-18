@@ -629,8 +629,8 @@ el:
       support: "Υποστήριξη"
       social_logins: "Κοινωνικές συνδέσεις"
       stripe_integration: "Ενσωμάτωση Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Ζωντανή υπογραφή webhook Stripe"
+      test_stripe_webhook_signature: "Δοκιμαστική υπογραφή webhook Stripe"
       payment_integration: Ενσωμάτωση πληρωμών
       lms_integration: Ενσωμάτωση LMS
       website_tracking: "Παρακολούθηση ιστοσελίδας"
@@ -1388,8 +1388,8 @@ el:
         support: Υποστήριξη
         social_logins: Κοινωνικές συνδέσεις
         stripe_integration: Ενσωμάτωση Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Ζωντανή υπογραφή webhook Stripe
+        test_stripe_webhook_signature: Δοκιμαστική υπογραφή webhook Stripe
         payment_integration: Ενσωμάτωση πληρωμής
         lms_integration: Ενσωμάτωση LMS
         website_tracking: Παρακολούθηση ιστοσελίδας

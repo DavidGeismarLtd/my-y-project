@@ -249,8 +249,8 @@ ru:
         publication_status: "Языки, на которых будет опубликован продукт."
         catalogs: "Каталоги, в которых будет отображаться этот продукт."
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в реальном режиме."
+        test_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в режиме теста."
         timezone: "Часовой пояс - Ваши учащиеся будут созданы в СДО с этим часовым поясом."
         email_recipient: "Электронный адрес получателя уведомлений (создание учетной записи, покупки и т. д.)."
         backoffice_language: "Язык панели управления."
@@ -629,8 +629,8 @@ ru:
       support: "Поддержка"
       social_logins: "Социальные сети"
       stripe_integration: "Интеграция Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Подпись вебхука Stripe (рабочий режим)"
+      test_stripe_webhook_signature: "Подпись вебхука Stripe (тестовый режим)"
       payment_integration: Платежная информация
       lms_integration: Интеграция с СДО
       website_tracking: "Отслеживание пользователей"
@@ -1388,8 +1388,8 @@ ru:
         support: Поддержка
         social_logins: Вход через соцсети
         stripe_integration: Интеграция Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Подпись вебхука Stripe (рабочий режим)
+        test_stripe_webhook_signature: Подпись вебхука Stripe (тестовый режим)
         payment_integration: Интеграция платежей
         lms_integration: Интеграция с СДО
         website_tracking: Отслеживание сайтов
@@ -2153,8 +2153,8 @@ ru:
         support: Поддержка
         social_logins: Вход через соцсети
         stripe_integration: Интеграция Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Подпись веб-хука Stripe в реальном режиме
+        test_stripe_webhook_signature: Тестовая подпись веб-хука Stripe
         payment_integration: Интеграция платежей
         lms_integration: Интеграция LMS
         website_tracking: Отслеживание веб-сайтов
@@ -3240,8 +3240,8 @@ ru:
         support: Поддержка
         social_logins: Социальные сети
         stripe_integration: Интеграция Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Подпись веб-хука Stripe в реальном режиме
+        test_stripe_webhook_signature: Тестовая подпись веб-хука Stripe
         payment_integration: Интеграция платежей
         lms_integration: Интеграция LMS
         website_tracking: Отслеживание веб-сайтов

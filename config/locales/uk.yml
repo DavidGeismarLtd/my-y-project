@@ -249,8 +249,8 @@ uk:
         publication_status: "Мови, якими буде опубліковано продукт."
         catalogs: "Каталоги, в яких відображатиметься цей продукт."
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "Підпис вебхука, надісланого Stripe, для перевірки автентичності запиту в живому режимі."
+        test_stripe_webhook_signature: "Підпис вебхука, надісланого Stripe, для перевірки автентичності запиту в тестовому режимі."
         timezone: "Часовий пояс — ваші учні будуть створені в СДО з урахуванням цього часового поясу."
         email_recipient: "Електронна адреса одержувача сповіщень (створення облікового запису, покупки тощо)."
         backoffice_language: "Мова бек-офісу."
@@ -629,8 +629,8 @@ uk:
       support: "Підтримка"
       social_logins: "Вхід через соцмережі"
       stripe_integration: "Інтеграція Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Підпис вебхука Stripe у робочому режимі"
+      test_stripe_webhook_signature: "Тестовий підпис вебхука Stripe"
       payment_integration: Інтеграція платежів
       lms_integration: Інтеграція LMS
       website_tracking: "Відстеження користувачів"
@@ -1388,8 +1388,8 @@ uk:
         support: Підтримка
         social_logins: Соціальні мережі
         stripe_integration: Інтеграція Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Підпис вебхука Stripe у робочому режимі
+        test_stripe_webhook_signature: Тестовий підпис вебхука Stripe
         payment_integration: Інтеграція платежів
         lms_integration: Інтеграція LMS
         website_tracking: Відстеження користувачів
@@ -2153,8 +2153,8 @@ uk:
         support: Підтримка
         social_logins: Вхід через соцмережі
         stripe_integration: Інтеграція Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Підпис вебхука Stripe у живому режимі
+        test_stripe_webhook_signature: Тестовий підпис вебхука Stripe
         payment_integration: Інтеграція платежів
         lms_integration: Інтеграція LMS
         website_tracking: Відстеження вебсайтів
@@ -3240,8 +3240,8 @@ uk:
         support: Підтримка
         social_logins: Соціальні мережі
         stripe_integration: Інтеграція Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Підпис вебхука Stripe у живому режимі
+        test_stripe_webhook_signature: Тестовий підпис вебхука Stripe
         payment_integration: Інтеграція платежів
         lms_integration: Інтеграція LMS
         website_tracking: Відстеження веб-сайту

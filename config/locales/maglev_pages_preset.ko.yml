@@ -8,9 +8,64 @@ ko:
       index:
         title: "홈"
         sections:
+          hero_header_title:
+            title: "<b>학습 문화</b>를 지속적으로 조성하세요"
+            subtitle: "Rise Up 콘텐츠 구독 상품을 통해 학습자에게 타겟팅되고 인터랙티브한 온라인 교육을 제공하여 학습 경험을 향상시키세요."
+            cta: "Rise Up에 대해 자세히 알아보기"
+          feature_key_points:
+            title: "Rise Up의 핵심 가치"
+            subtitle: "Rise Up의 모든 프레젠테이션 디지털 서비스를 살펴보세요"
+            list_item_1:
+              title: "Universal and targeted"
+              description: "Offer content adapted to the language, level and learning pace of your employees."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
+            list_item_3:
+              title: "Expert"
+              description: "Benefit from the expertise of our instructional designers and content creators."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
+          shop_spotlight_courses:
+            title: "Courses in the spotlight"
+            subtitle: "Find out more about our users’ most popular content of the month."
+            cta:
+              text: "See all courses"
+              href: "#"
+          shop_categories:
+            title: "Our categories"
+            subtitle: "Get to know all the categories"
+          content_video_and_description:
+            title: "Better communication through <b>active listening</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            cta:
+              text: "더 보기"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "저희는 30년 동안 클라우드 컴퓨팅 분야에서 여러분을 교육해 왔습니다!"
+          testimonial_slider:
+            title: "Testimonials"
+            subtitle: "What people say about us"
+          contact_content_image:
+            title: "Find the Right Course for You"
+            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+            cta_primary:
+              text: "Try our content"
+              href: "#"
+            cta_secondary:
+              text: "당사에 연락하기"
+              href: "#"
+            contact_function: "Insurance Consultant"
+            contact_us_title: "당사에 연락하기"
+            skill_1:
+              title: "Soft skills"
+            skill_2:
+              title: "Hard skills"
+            skill_3:
+              title: "Regulatory Courses"
           footer_01:
             catch_phrase: "업스킬링을 통해 직원들의 커리어 변화 준비"
       contact:

@@ -249,8 +249,8 @@ zh-CN:
         publication_status: "产品将以这些语言发布。"
         catalogs: "此产品将显示在这些目录中。"
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "由Stripe发送的webhook签名，以验证实模式下请求的真实性。"
+        test_stripe_webhook_signature: "由Stripe发送的webhook签名，以验证测试模式下请求的真实性。"
         timezone: "时区 - 学员将在 LMS 中根据此时区创建。"
         email_recipient: "通知接收人的电子邮件（帐户创建、购买等）。"
         backoffice_language: "后台语言。"
@@ -629,8 +629,8 @@ zh-CN:
       support: "支持"
       social_logins: "社交登录"
       stripe_integration: "Stripe 集成"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Stripe实时Webhook签名"
+      test_stripe_webhook_signature: "Stripe测试Webhook签名"
       payment_integration: 支付集成
       lms_integration: LMS集成
       website_tracking: "网站跟踪"
@@ -1388,8 +1388,8 @@ zh-CN:
         support: 支持
         social_logins: 社交登录
         stripe_integration: Stripe 集成
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Stripe实时Webhook签名
+        test_stripe_webhook_signature: Stripe测试Webhook签名
         payment_integration: 支付集成
         lms_integration: LMS 集成
         website_tracking: 网站跟踪
@@ -2153,8 +2153,8 @@ zh-CN:
         support: 支持
         social_logins: 社交登录
         stripe_integration: Stripe 集成
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: 实模式下的Stripe webhook签名
+        test_stripe_webhook_signature: 测试模式下的Stripe webhook签名
         payment_integration: 支付集成
         lms_integration: LMS 集成
         website_tracking: 网站跟踪
@@ -3072,8 +3072,8 @@ zh-CN:
         support: 支持
         social_logins: 社交登录
         stripe_integration: Stripe集成
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: 实模式下的Stripe webhook签名
+        test_stripe_webhook_signature: 测试模式下的Stripe webhook签名
         payment_integration: 付款集成
         lms_integration: LMS 集成
         website_tracking: 网站跟踪

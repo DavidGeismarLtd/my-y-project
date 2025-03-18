@@ -23,10 +23,17 @@ as well as a link to its edit page.
 
     <div>
       <% if page.resource.status_pending? %>
-        <%= button_to t("admin.registration_requests.approve_modal.reject"), 
-        reject_admin_registration_request_path(page.resource),
-        method: :patch,
-        class: "danger" %>
+          <%= component :modal, wide: false, title: t("admin.registration_requests.approve_modal.reject") do |c| %>
+            <% c.with_button do %>
+              <%= link_to t("admin.registration_requests.approve_modal.reject"), '#', class: "button danger", data: { action: 'click->modal#open' } %>
+            <% end %>
+            <%= render(
+              'admin/registration_requests/reject_modal',
+              rejection_reason: :rejection_reason,
+              page: page,
+            ) %>
+          <% end %>
+
 
         <div class="user-settings" data-controller="floating-menu" data-floating-menu-target="trigger"  data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
           <%= link_to t("admin.registration_requests.actions"), '#', class: "button validate" %>

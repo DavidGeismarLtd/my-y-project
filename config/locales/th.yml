@@ -249,8 +249,8 @@ th:
         publication_status: "ภาษาที่จะเผยแพร่ผลิตภัณฑ์"
         catalogs: "แค็ตตาล็อกที่จะแสดงผลิตภัณฑ์นี้"
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "ลายเซ็นของ webhook ที่ส่งโดย Stripe เพื่อยืนยันความถูกต้องของคำขอในโหมดใช้งานจริง"
+        test_stripe_webhook_signature: "ลายเซ็นของ webhook ที่ส่งโดย Stripe เพื่อยืนยันความถูกต้องของคำขอในโหมดการทดสอบ"
         timezone: "เขตเวลา - ผู้เรียนของคุณจะถูกสร้างใน LMS ด้วยเขตเวลานี้"
         email_recipient: "อีเมลผู้รับการแจ้งเตือน (การสร้างบัญชี การซื้อ ฯลฯ)"
         backoffice_language: "ภาษาของส่วนหลังบ้าน"
@@ -629,8 +629,8 @@ th:
       support: "ฝ่ายสนับสนุน"
       social_logins: "โซเชียลมีเดีย"
       stripe_integration: "การผสานรวม Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "ลายเซ็น webhook ของ Stripe จริง"
+      test_stripe_webhook_signature: "ลายเซ็น webhook ของ Stripe ทดสอบ"
       payment_integration: ข้อมูลการชำระเงิน
       lms_integration: การผสานรวม LMS
       website_tracking: "การติดตามผู้ใช้"
@@ -1388,8 +1388,8 @@ th:
         support: ฝ่ายสนับสนุน
         social_logins: การเข้าสู่ระบบโซเชียล
         stripe_integration: การผสานรวม Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: ลายเซ็น webhook ของ Stripe จริง
+        test_stripe_webhook_signature: ลายเซ็น webhook ของ Stripe ทดสอบ
         payment_integration: การผสานรวมการชำระเงิน
         lms_integration: การผสานรวม LMS
         website_tracking: การติดตามเว็บไซต์
@@ -2153,8 +2153,8 @@ th:
         support: ฝ่ายสนับสนุน
         social_logins: เข้าสู่ระบบโซเชียลมีเดีย
         stripe_integration: การผสานรวม Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: ลายเซ็น Webhook ของ Stripe โหมดใช้งานจริง
+        test_stripe_webhook_signature: ลายเซ็น Webhook ของ Stripe โหมดทดสอบ
         payment_integration: การผสานรวมการชำระเงิน
         lms_integration: การผสานรวม LMS
         website_tracking: การติดตามเว็บไซต์
@@ -3072,8 +3072,8 @@ th:
         support: ฝ่ายสนับสนุน
         social_logins: โซเชียลมีเดีย
         stripe_integration: การผสานรวม Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: ลายเซ็น Webhook ของ Stripe โหมดใช้งานจริง
+        test_stripe_webhook_signature: ลายเซ็น Webhook ของ Stripe โหมดทดสอบ
         payment_integration: การผสานรวมการชำระเงิน
         lms_integration: การผสานรวม LMS
         website_tracking: การติดตามเว็บไซต์

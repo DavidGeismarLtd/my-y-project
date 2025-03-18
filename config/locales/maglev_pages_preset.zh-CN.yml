@@ -8,9 +8,64 @@ zh-CN:
       index:
         title: "首页"
         sections:
+          hero_header_title:
+            title: "持续创建<b>学习文化</b>"
+            subtitle: "通过Rise Up内容订阅服务，增强位学员的学习体验，通过有针对性和互动性的在线training。"
+            cta: "了解更多关于我们的信息"
+          feature_key_points:
+            title: "我们的核心价值观"
+            subtitle: "探索我们所有的数码演示服务"
+            list_item_1:
+              title: "通用与定向"
+              description: "提供适合您员工语言、等级和学习节奏的内容。"
+            list_item_2:
+              title: "即插即用"
+              description: "快速轻松地将内容集成到您的 Rise Up LMS/LXP 中。"
+            list_item_3:
+              title: "专家"
+              description: "利用我们教学设计者和内容创作者的专业知识。"
+          feature_inline_details:
+            title: "播放列表"
+            subtitle: "播放列表如何工作？"
+            description: "提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。"
+          shop_spotlight_courses:
+            title: "焦点课程"
+            subtitle: "了解我们用户本月最受欢迎的内容。"
+            cta:
+              text: "查看所有课程"
+              href: "#"
+          shop_categories:
+            title: "我们的类别"
+            subtitle: "了解所有类别"
+          content_video_and_description:
+            title: "通过<b>积极倾听</b>实现更好的沟通"
+            description: "发现并练习倾听技巧，改善您的语言和非语言行为。在任何人际沟通场合中都是很有用的超横向个技能。"
+            cta:
+              text: "了解更多"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "我们在云计算方面已经培训您 30 年了！"
+          testimonial_slider:
+            title: "推荐"
+            subtitle: "人们对我们的评价"
+          contact_content_image:
+            title: "寻找适合您的课程"
+            body: "轻松找到符合您需求的完美课程，或让我们的智能推荐引导您获得最佳学习体验。"
+            cta_primary:
+              text: "尝试我们的内容"
+              href: "#"
+            cta_secondary:
+              text: "联系我们"
+              href: "#"
+            contact_function: "保险顾问"
+            contact_us_title: "联系我们"
+            skill_1:
+              title: "软个技能"
+            skill_2:
+              title: "硬个技能"
+            skill_3:
+              title: "法规课程"
           footer_01:
             catch_phrase: "通过提升技能为员工的职业变化做好准备"
       contact:

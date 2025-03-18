@@ -478,6 +478,8 @@ en:
       product_id: Product
       quantity: Quantity
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: Billable kind
       billable_kinds:
         individual: Individual
@@ -1448,7 +1450,7 @@ en:
         subject: "Your request was rejected"
         title: "Your request was rejected"
         greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been rejected. If you have any questions, please contact us"
+        message: "Your request for the training %{learning_items_titles} has been rejected for the following reason: %{reason}. If you have any questions, please contact us"
         button_text: "Contact us"
     account_notifications_mailer:
       new_customer: "New customer registration :"
@@ -2393,6 +2395,8 @@ en:
     registration_requests:
       payment_link_sent: Payment link was successfully sent
       missing_stripe_price_id: Please fill the Stripe price id
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: Approve registration request
         description: Please choose how you want to proceed with this registration request. You can approve it immediately, approve it subject to payment, or reject it if necessary.

@@ -21,11 +21,11 @@ it:
             btn_tertiary_hint: "Esempio di pulsante terziario: Vai al carrello"
             btn_tertiary_background_color: "Colore sfondo"
             btn_tertiary_text_color: "Colore testo"
-            background_gradient_divider: "Gradiente"
+            background_gradient_divider: "Sfumatura"
             background_gradient_hint: "Pagine di esempio: homepage, scheda obiettivi di formazione"
             background_gradient_start: "Colore iniziale"
             background_gradient_end: "Colore finale"
-            text_color_on_gradient: "Colore testo su gradiente"
+            text_color_on_gradient: "Colore testo su sfumatura"
         sections:
           navbar_simple:
             name: "Intestazione"

@@ -249,8 +249,8 @@ pt:
         publication_status: "Os idiomas nos quais o produto será publicado."
         catalogs: "Os catálogos nos quais este produto será exibido."
       global_config:
-        live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
-        test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
+        live_stripe_webhook_signature: "A assinatura do webhook enviada pelo Stripe para verificar a autenticidade da solicitação no modo live."
+        test_stripe_webhook_signature: "A assinatura do webhook enviada pelo Stripe para verificar a autenticidade da solicitação no modo de teste."
         timezone: "Fuso horário - Seus alunos serão criados no LMS com este fuso horário."
         email_recipient: "E-mail do destinatário da notificação (criação de conta, compras, etc.)."
         backoffice_language: "Idioma do backoffice."
@@ -629,8 +629,8 @@ pt:
       support: "Suporte"
       social_logins: "Logins sociais"
       stripe_integration: "Integração com o Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Assinatura do webhook Stripe ativo"
+      test_stripe_webhook_signature: "Assinatura do webhook Stripe de teste"
       payment_integration: Integração de pagamento
       lms_integration: Integração com LMS
       website_tracking: "Rastreamento do site"
@@ -1388,8 +1388,8 @@ pt:
         support: Suporte
         social_logins: Logins sociais
         stripe_integration: Integração com o Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Assinatura do webhook Stripe ativo
+        test_stripe_webhook_signature: Assinatura do webhook Stripe de teste
         payment_integration: Integração de pagamento
         lms_integration: Integração com LMS
         website_tracking: Acompanhamento de usuários
@@ -2153,8 +2153,8 @@ pt:
         support: Suporte
         social_logins: Logins sociais
         stripe_integration: Integração com o Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Assinatura do webhook do Stripe em Live
+        test_stripe_webhook_signature: Assinatura do webhook do Stripe em Teste
         payment_integration: Integração de pagamento
         lms_integration: Integração com LMS
         website_tracking: Monitorização do site
@@ -3128,8 +3128,8 @@ pt:
         support: Suporte
         social_logins: Logins sociais
         stripe_integration: Integração com o Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Assinatura do webhook do Stripe em Live
+        test_stripe_webhook_signature: Assinatura do webhook do Stripe em Teste
         payment_integration: Integração de pagamento
         lms_integration: Integração com LMS
         website_tracking: Monitorização do site

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_14_090809) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_17_101434) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1175,6 +1175,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_14_090809) do
     t.string "billable_type"
     t.string "billable_kind", default: "individual"
     t.jsonb "stripe_payment_link_data", default: {}
+    t.text "rejection_reason"
     t.index ["account_id"], name: "index_registration_requests_on_account_id"
     t.index ["billable_id", "billable_type"], name: "index_registration_requests_on_billable_id_and_billable_type"
     t.index ["organization_id"], name: "index_registration_requests_on_organization_id"

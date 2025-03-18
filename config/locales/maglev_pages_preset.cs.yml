@@ -8,9 +8,64 @@ cs:
       index:
         title: "Hlavní stránka"
         sections:
+          hero_header_title:
+            title: "Vytvořte <b>kulturu e-learningu</b>, která se neustále rozvíjí"
+            subtitle: "Vylepšete vzdělávací prostředí vašich studentů díky cílenému a interaktivnímu online školení s nabídkou předplatného Rise Up Content."
+            cta: "Více o nás"
+          feature_key_points:
+            title: "Naše hlavní hodnoty"
+            subtitle: "Prozkoumejte všechny naše digitální služby pro prezentace"
+            list_item_1:
+              title: "Univerzální a cílené"
+              description: "Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Využijte výhod obsahu integrovaného rychle a snadno do vašeho Rise Up LMS/LXP."
+            list_item_3:
+              title: "Odborník"
+              description: "Využijte odborných znalostí našich instruktážních tvůrců a tvůrců obsahu."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Jak fungují playlisty?"
+            description: "Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců. Nabídněte obsah uzpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců."
+          shop_spotlight_courses:
+            title: "Školení v centru pozornosti"
+            subtitle: "Zjistěte více o nejoblíbenějším obsahu našich uživatelů za tento měsíc."
+            cta:
+              text: "Zobrazit moje školení"
+              href: "##"
+          shop_categories:
+            title: "Naše kategorie"
+            subtitle: "Seznamte se se všemi kategoriemi"
+          content_video_and_description:
+            title: "Lepší komunikace prostřednictvím <b>aktivního naslouchání</b>"
+            description: "Objevte a procvičte si techniky naslouchání pro zlepšení svého verbálního a neverbálního chování. Univerzální dovednost, užitečná v každé situaci mezilidské komunikace."
+            cta:
+              text: "Více informací"
+              href: "##"
           all_products:
             title: "Cloud Academy"
             subtitle: "Vzděláváme vás v oblasti cloudových technologií již 30 let!"
+          testimonial_slider:
+            title: "Doporučení"
+            subtitle: "Co o nás říkají lidé"
+          contact_content_image:
+            title: "Najděte si to správné školení pro vás"
+            body: "Snadno si najděte perfektní kurz pro vaše potřeby nebo se nechte vést našimi chytrými doporučeními k nejlepšímu vzdělávacímu zážitku."
+            cta_primary:
+              text: "Vyzkoušejte tento obsah"
+              href: "##"
+            cta_secondary:
+              text: "Kontaktujte nás"
+              href: "##"
+            contact_function: "Pojistný poradce"
+            contact_us_title: "Kontaktujte nás"
+            skill_1:
+              title: "Měkké dovednosti"
+            skill_2:
+              title: "Tvrdé dovednosti"
+            skill_3:
+              title: "Regulační školení"
           footer_01:
             catch_phrase: "Příprava zaměstnanců na změnu kariéry prostřednictvím zdokonalování"
       contact:

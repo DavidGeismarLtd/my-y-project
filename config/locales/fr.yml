@@ -629,8 +629,8 @@ fr:
       support: "Assistance"
       social_logins: "Connexion via les réseaux sociaux"
       stripe_integration: "Intégration Stripe"
-      live_stripe_webhook_signature: "Live Stripe webhook signature"
-      test_stripe_webhook_signature: "Test Stripe webhook signature"
+      live_stripe_webhook_signature: "Signature de webhook Stripe en direct"
+      test_stripe_webhook_signature: "Signature de webhook Stripe en test"
       payment_integration: Intégration de paiement
       lms_integration: Intégration LMS
       website_tracking: "Tracking site web"
@@ -1388,8 +1388,8 @@ fr:
         support: Support
         social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
-        live_stripe_webhook_signature: Live Stripe webhook signature
-        test_stripe_webhook_signature: Test Stripe webhook signature
+        live_stripe_webhook_signature: Signature de webhook Stripe en direct
+        test_stripe_webhook_signature: Signature de webhook Stripe en test
         payment_integration: Intégration de paiement
         lms_integration: Intégration LMS
         website_tracking: Tracking site web
