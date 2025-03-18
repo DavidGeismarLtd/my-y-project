@@ -2701,6 +2701,9 @@ nl:
             email:
               not_found: E-mailadres niet gevonden
     models:
+      entity:
+        one: Partner
+        other: Partners
       organization_credit:
         one: Plaats
         other: Plaatsen
@@ -3885,6 +3888,12 @@ nl:
   callback_form_submission:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
+    entities:
+      index:
+        title: "Onze partners"
+        subtitle: "Ontdek onze partners"
+      show:
+        title: "Ontdek hun trainingen"
     footer:
       account: Account
       ressources: Bronnen
@@ -4644,7 +4653,6 @@ nl:
     registration_requests:
       payment_link_sent: Betalingslink werd succesvol verzonden
       missing_stripe_price_id: Vul de Stripe prijs-id in
-      inconsistent_stripe_payment_mode: Betaalmodi van Stripe in producten die bij dit registratieverzoek horen zijn inconsistent, we kunnen geen betalingslink genereren. Zorg ervoor dat al uw producten dezelfde betalingsmodus hebben.
       registration_request_rejected: Registratieverzoek werd afgewezen
       registration_request_approved: Registratieverzoek werd goedgekeurd
       approve_modal:

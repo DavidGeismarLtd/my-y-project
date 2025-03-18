@@ -2701,6 +2701,10 @@ sr-Latn:
             email:
               not_found: E-pošta nije pronađena
     models:
+      entity:
+        one: Partner
+        few: Partneri
+        other: Partneri
       organization_credit:
         one: Kredit
         few: Krediti
@@ -3941,6 +3945,12 @@ sr-Latn:
   callback_form_submission:
     success: Vaša poruka je uspešno poslata, uskoro ćemo vam se javiti
   views:
+    entities:
+      index:
+        title: "Naši partneri"
+        subtitle: "Upoznajte naše partnere"
+      show:
+        title: "Otkrijte njihove kurseve"
     footer:
       account: Nalog
       ressources: Resursi
@@ -4704,7 +4714,6 @@ sr-Latn:
     registration_requests:
       payment_link_sent: Link za plaćanje je uspešno poslat
       missing_stripe_price_id: Popunite Stripe cenu id
-      inconsistent_stripe_payment_mode: Načini plaćanja putem Stripe-a u proizvodima povezanim sa ovim zahtevom za registraciju su nesaglasni, ne možemo generisati link za plaćanje. Molimo vas, osigurajte da svi vaši proizvodi imaju isti način plaćanja.
       registration_request_rejected: Registracija je odbijena
       registration_request_approved: Registracija je odobrena
       approve_modal:

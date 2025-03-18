@@ -2701,6 +2701,9 @@ pt:
             email:
               not_found: E-mail não encontrado
     models:
+      entity:
+        one: Parceiro
+        other: Parceiros
       organization_credit:
         one: Crédito
         other: Créditos
@@ -3885,6 +3888,12 @@ pt:
   callback_form_submission:
     success: A sua mensagem foi enviada com sucesso. Entraremos em contato em breve.
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Conheça os nossos parceiros"
+      show:
+        title: "Discover their courses"
     footer:
       account: Conta
       ressources: Recursos
@@ -4644,7 +4653,6 @@ pt:
     registration_requests:
       payment_link_sent: O link de pagamento foi enviado com sucesso
       missing_stripe_price_id: Por favor, preencha o ID de preço do Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

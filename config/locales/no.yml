@@ -2701,6 +2701,9 @@
             email:
               not_found: Epost ikke funnet
     models:
+      entity:
+        one: Partner
+        other: Partnere
       organization_credit:
         one: KreHOLD
         other: Krematisme dits
@@ -3885,6 +3888,12 @@
   callback_form_submission:
     success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
   views:
+    entities:
+      index:
+        title: "Våre partnere"
+        subtitle: "Oppdag våre partnere"
+      show:
+        title: "Oppdag fagene deres"
     footer:
       account: Konto
       ressources: Regnskap
@@ -4644,7 +4653,6 @@
     registration_requests:
       payment_link_sent: Betalingslenken ble sendt
       missing_stripe_price_id: Vennligst fyll inn Stripe pris-id
-      inconsistent_stripe_payment_mode: Stripe betalingsmodus i produkter som er knyttet til denne registreringsforespørselen er ukonsekventet, vi kan ikke generere en betalingslenke. Vennligst forsikre deg om at alle produktene har samme betalingsmodus.
       registration_request_rejected: Registreringsforespørselen ble avvist
       registration_request_approved: Registreringsforespørselen ble godkjent
       approve_modal:

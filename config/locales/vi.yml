@@ -2701,6 +2701,8 @@ vi:
             email:
               not_found: Không tìm thấy email
     models:
+      entity:
+        other: Đối tác
       organization_credit:
         other: Tín dụng
       category:
@@ -3827,6 +3829,12 @@ vi:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    entities:
+      index:
+        title: "Đối tác của chúng tôi"
+        subtitle: "Khám phá các đối tác của chúng tôi"
+      show:
+        title: "Khám phá các khoá học của họ"
     footer:
       account: Tài khoản
       ressources: Tài nguyên
@@ -4582,7 +4590,6 @@ vi:
     registration_requests:
       payment_link_sent: Liên kết thanh toán đã được gửi thành công
       missing_stripe_price_id: Hãy điền vào trường này
-      inconsistent_stripe_payment_mode: Các chế độ thanh toán Stripe trong các sản phẩm liên quan đến yêu cầu đăng ký này không đồng nhất, chúng tôi không thể tạo liên kết thanh toán. Vui lòng đảm bảo tất cả sản phẩm của bạn có cùng chế độ thanh toán.
       registration_request_rejected: Yêu cầu đăng ký đã bị từ chối
       registration_request_approved: Yêu cầu đăng ký đã được chấp nhận
       approve_modal:

@@ -2701,6 +2701,8 @@ zh-CN:
             email:
               not_found: 找不到电子邮件
     models:
+      entity:
+        other: 合作伙伴
       organization_credit:
         other: 积分
       category:
@@ -3827,6 +3829,12 @@ zh-CN:
   callback_form_submission:
     success: 您的消息已成功发送，我们将很快回复您
   views:
+    entities:
+      index:
+        title: "我们的合作伙伴"
+        subtitle: "发现我们的合作伙伴"
+      show:
+        title: "发现他们的课程"
     footer:
       account: 帐户
       ressources: 资源
@@ -4582,7 +4590,6 @@ zh-CN:
     registration_requests:
       payment_link_sent: 付款链接已成功地发送
       missing_stripe_price_id: 请填写Stripe价格ID
-      inconsistent_stripe_payment_mode: 与此个注册请求相关的产品中的Stripe付款模式不一致，因此我们无法生成付款链接。请确保您所有的产品都有相同的付款模式。
       registration_request_rejected: 个注册请求被拒绝
       registration_request_approved: 个注册请求已批准
       approve_modal:

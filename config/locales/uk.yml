@@ -2701,6 +2701,11 @@ uk:
             email:
               not_found: Електронну адресу не знайдено
     models:
+      entity:
+        one: Партнер
+        few: Партнери
+        many: Партнери
+        other: Партнери
       organization_credit:
         one: Кредит
         few: Кредити
@@ -3997,6 +4002,12 @@ uk:
   callback_form_submission:
     success: Ваш запит прийнято, ми зв'яжемося з вами найближчим часом
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Ознайомтеся з нашими партнерами"
+      show:
+        title: "Discover their courses"
     footer:
       account: Обліковий запис
       ressources: Ресурси
@@ -4764,7 +4775,6 @@ uk:
     registration_requests:
       payment_link_sent: Посилання на оплату було успішно надіслано
       missing_stripe_price_id: Please fill the Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

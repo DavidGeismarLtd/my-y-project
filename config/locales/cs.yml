@@ -2701,6 +2701,11 @@ cs:
             email:
               not_found: E-mail nenalezen
     models:
+      entity:
+        one: Partner
+        few: Partneři
+        many: Partneři
+        other: Partneři
       organization_credit:
         one: Kredit
         few: Kredity
@@ -3997,6 +4002,12 @@ cs:
   callback_form_submission:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Prozkoumejte naše partnery"
+      show:
+        title: "Discover their courses"
     footer:
       account: Účet
       ressources: Zdroje
@@ -4764,7 +4775,6 @@ cs:
     registration_requests:
       payment_link_sent: Platba byla úspěšně odeslána
       missing_stripe_price_id: Vyplňte Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

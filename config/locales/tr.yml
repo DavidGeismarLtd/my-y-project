@@ -2701,6 +2701,9 @@ tr:
             email:
               not_found: E-posta bulunamadı
     models:
+      entity:
+        one: Ortak
+        other: Ortaklar
       organization_credit:
         one: Kredi
         other: Krediler
@@ -3885,6 +3888,12 @@ tr:
   callback_form_submission:
     success: Mesajınız başarıyla gönderildi, en kısa sürede size geri döneceğiz.
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "İş ortaklarımızı keşfedin"
+      show:
+        title: "Discover their courses"
     footer:
       account: Hesap
       ressources: Kaynaklar
@@ -4644,7 +4653,6 @@ tr:
     registration_requests:
       payment_link_sent: Ödeme bağlantısı başarıyla gönderildi
       missing_stripe_price_id: Lütfen Stripe fiyat kimliğini doldurun
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

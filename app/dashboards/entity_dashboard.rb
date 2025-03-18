@@ -76,4 +76,7 @@ class EntityDashboard < Administrate::BaseDashboard
   # def display_resource(entity)
   #   "Entity ##{entity.id}"
   # end
+  def display_resource(_resource)
+    I18n.t('activerecord.models.entity.other')
+  end
 end

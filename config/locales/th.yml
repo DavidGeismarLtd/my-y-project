@@ -2701,6 +2701,8 @@ th:
             email:
               not_found: ไม่พบอีเมล
     models:
+      entity:
+        other: พันธมิตร
       organization_credit:
         other: เครดิต
       category:
@@ -3829,6 +3831,12 @@ th:
   callback_form_submission:
     success: ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับหาคุณในเร็วๆ นี้
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "ค้นพบพันธมิตรของเรา"
+      show:
+        title: "Discover their courses"
     footer:
       account: บัญชี
       ressources: แหล่งข้อมูล
@@ -4584,7 +4592,6 @@ th:
     registration_requests:
       payment_link_sent: ส่งลิงก์การชำระเงินเรียบร้อยแล้ว
       missing_stripe_price_id: Please fill the Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

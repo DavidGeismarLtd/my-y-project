@@ -2701,6 +2701,9 @@ es:
             email:
               not_found: Correo electrónico no encontrado
     models:
+      entity:
+        one: Socio
+        other: Socios
       organization_credit:
         one: Plaza
         other: Plazas
@@ -3885,6 +3888,12 @@ es:
   callback_form_submission:
     success: Su mensaje se ha enviado correctamente. Contactaremos con usted en breve
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Conozca a nuestros socios"
+      show:
+        title: "Discover their courses"
     footer:
       account: Cuenta
       ressources: Recursos
@@ -4644,7 +4653,6 @@ es:
     registration_requests:
       payment_link_sent: El enlace de pago se envió correctamente
       missing_stripe_price_id: Por favor, rellene el ID de precio de Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:
