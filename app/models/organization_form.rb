@@ -134,7 +134,8 @@ class OrganizationForm
       first_name:,
       last_name:,
       email:,
-      password:
+      password:,
+      username: email
     }
   end
 
