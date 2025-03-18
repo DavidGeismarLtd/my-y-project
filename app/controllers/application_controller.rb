@@ -30,7 +30,6 @@ class ApplicationController < ActionController::Base
     return products_path if session['user_return_to']&.include?('/robots')
 
     redirection_path = stored_location_for(resource)
-    binding.pry
     if resource.manager? || resource.account_owner?
       redirection_path || '/admin'
     elsif resource.organization_owner?
