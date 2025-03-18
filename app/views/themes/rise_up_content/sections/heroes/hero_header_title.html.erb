@@ -1,4 +1,4 @@
-<%= maglev_section.wrapper_tag.section class: "header-title-section py-32 lg:py-44 lg:py-9 px-4 md:px-10 overflow-hidden" do %>
+<%= maglev_section.wrapper_tag.section class: "header-title-section py-32 lg:py-44 lg:py-9 px-4 md:px-10 overflow-hidden", data: { controller: "scroll-next-section" } do %>
   <div class="max-w-[94.5rem] mx-auto relative z-0">
     <svg class="image-circle-bottom-right absolute hidden lg:block pointer-events-none right-0 bottom-0 translate-x-[150px] translate-y-[150px]" width="300" height="300" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g filter="url(#filter0_f_4371_49841)">
@@ -44,7 +44,7 @@
         <div class="lg:mr-20">
             <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-4xl font-bold" %>
             <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mt-4 text-xl" %>
-            <button class="scroll-to-next-section btn btn-secondary ghost dark !inline-flex icon-right !pl-0 mt-4">
+            <button class="scroll-to-next-section btn btn-secondary ghost dark !inline-flex icon-right !pl-0 mt-4" data-action="click->scroll-next-section#scrollToNext">
                 <%= maglev_section.setting_tag :cta, html_tag: "span" %>
                 <i class="fa-fw fa fa-arrow-down"></i>
             </button>
@@ -65,19 +65,4 @@
             }
         }
     </style>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.maglev-riseup-content-theme .header-title-section').forEach(function(section) {
-                const scrollButton = section.querySelector('.scroll-to-next-section')
-                if (scrollButton) {
-                    scrollButton.addEventListener('click', function() {
-                        const nextSection = section.nextElementSibling
-                        if (nextSection && nextSection.tagName.toLowerCase() === 'section') {
-                            nextSection.scrollIntoView({ behavior: 'smooth' })
-                        }
-                    })
-                }
-            })
-        })
-    </script>
 <% end %>
