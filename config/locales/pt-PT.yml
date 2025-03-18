@@ -19,7 +19,7 @@ pt:
       email: "E-mail"
       address: "Morada"
     quantity:
-      label: "Quantidade, Camiseta básica"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "Número de telefone"
       email: "E-mail"

@@ -8,9 +8,68 @@ en:
       index:
         title: "Home"
         sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Create a <b>learning culture</b> continuously"
+            subtitle: "With the Rise Up Content subscription offering, enhance your learners’ learning experience through targeted and interactive online training."
+            cta: "More about us"
+          feature_key_points:
+            title: "Our core values"
+            subtitle: "Explore all our presentation digital services"
+            list_item_1:
+              title: "Universal and targeted"
+              description: "Offer content adapted to the language, level and learning pace of your employees."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
+            list_item_3:
+              title: "Expert"
+              description: "Benefit from the expertise of our instructional designers and content creators."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
+          shop_spotlight_courses:
+            title: "Courses in the spotlight"
+            subtitle: "Find out more about our users’ most popular content of the month."
+            cta:
+              text: "See all courses"
+              href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
+          shop_categories:
+            title: "Our categories"
+            subtitle: "Get to know all the categories"
+          content_video_and_description:
+            title: "Better communication through <b>active listening</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            cta:
+              text: "Read more"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "We have been training you in cloud computing for 30 years!"
+          testimonial_slider:
+            title: "Testimonials"
+            subtitle: "What people say about us"
+          contact_content_image:
+            title: "Find the Right Course for You"
+            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+            cta_primary:
+              text: "Try our content"
+              href: "#"
+            cta_secondary:
+              text: "Contact us"
+              href: "#"
+            contact_function: "Insurance Consultant"
+            contact_us_title: "Contact us"
+            skill_1:
+              title: "Soft skills"
+            skill_2:
+              title: "Hard skills"
+            skill_3:
+              title: "Regulatory Courses"
           footer_01:
             catch_phrase: "Preparing employees for career changes through upskilling"
       contact:

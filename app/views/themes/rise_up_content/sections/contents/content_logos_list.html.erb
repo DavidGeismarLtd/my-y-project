@@ -1,0 +1,20 @@
+<%= maglev_section.wrapper_tag.section class: "logos-list-section py-8 px-4 md:px-10 border-t border-b border-riseup-inputs-border-default" do %>
+  <div class="max-w-[94.5rem] mx-auto">
+    <div class="flex flex-wrap items-center justify-center gap-16 md:gap-12">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.div class: "logo-item h-[40px] w-[128px] grayscale transition-all hover:grayscale-0" do %>
+          <% if maglev_block.settings.logo_link.present? && maglev_block.settings.logo_image.present? %>
+            <%= link_to maglev_block.settings.logo_link.href, 
+                      class: "w-full h-full",
+                      target: "_blank",
+                      rel: "noopener" do %>
+              <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
+            <% end %>
+          <% elsif maglev_block.settings.logo_image.present? %>
+            <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

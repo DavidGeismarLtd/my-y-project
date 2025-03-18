@@ -9,36 +9,40 @@ fr:
         title: "Accueil"
         sections:
           hero_header_title:
-            title: "Créer une <b>culture d'apprentissage</b> en continu"
-            subtitle: "Avec l'abonnement Rise Up Content, améliorez l'expérience d'apprentissage de vos apprenants grâce à une formation en ligne ciblée et interactive."
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_FR_vcbnmu.png"
+            title: "Créez une <b>culture d'apprentissage</b> en continu"
+            subtitle: "Avec l'offre d'abonnement Rise Up Content, améliorez l'expérience d'apprentissage de vos apprenants grâce à des formations en ligne ciblées et interactives."
             cta: "En savoir plus sur nous"
           feature_key_points:
             title: "Nos valeurs fondamentales"
-            subtitle: "Explorez tous nos services de présentation numérique"
+            subtitle: "Explorez tous nos services numériques de présentation"
             list_item_1:
               title: "Universel et ciblé"
-              description: "Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
+              description: "Proposer du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
             list_item_2:
               title: "Plug & Play"
               description: "Profitez d'un contenu intégré rapidement et facilement dans votre LMS/LXP Rise Up."
             list_item_3:
               title: "Expert"
-              description: "Profitez de l'expertise de nos concepteurs pédagogiques et créateurs de contenu."
+              description: "Bénéficiez de l'expertise de nos concepteurs pédagogiques et créateurs de contenu."
           feature_inline_details:
-            title: "Liste de lecture"
-            subtitle: "Comment les listes de lecture fonctionnent-elles ?"
-            description: "Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Offrez un contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
+            title: "Playlist"
+            subtitle: "Comment fonctionnent les playlists ?"
+            description: "Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
           shop_spotlight_courses:
-            title: "Formations à la une"
-            subtitle: "Découvrez les contenus préférés de nos utilisateurs ce mois-ci."
+            title: "Formations en vedette"
+            subtitle: "Découvrez notre contenu le plus populaire du mois selon les préférences de nos utilisateurs."
             cta:
               text: "Voir toutes les formations"
               href: "#"
+            list_title: "Conformité"
+            list_title_2: "Gestion et leadership"
+            list_title_3: "Technique"
           shop_categories:
             title: "Nos catégories"
             subtitle: "Découvrez toutes les catégories"
           content_video_and_description:
-            title: "Une meilleure communication par <b>l'écoute active</b>"
+            title: "Mieux communiquer grâce à l'<b>écoute active</b>"
             description: "Découvrez et pratiquez des techniques d'écoute pour améliorer votre comportement verbal et non-verbal. Une compétence ultra-transversale, utile dans toute situation de communication interpersonnelle."
             cta:
               text: "Voir plus"
@@ -48,24 +52,24 @@ fr:
             subtitle: "Nous vous formons à l'informatique en nuage depuis 30 ans !"
           testimonial_slider:
             title: "Témoignages"
-            subtitle: "Ce que les gens disent de nous"
+            subtitle: "Ce que l'on dit de nous"
           contact_content_image:
-            title: "Trouvez la formation correcte pour vous"
+            title: "Trouvez la formation faite pour vous"
             body: "Trouvez facilement la formation parfaite pour vos besoins ou laissez nos recommandations intelligentes vous guider vers la meilleure expérience d'apprentissage."
             cta_primary:
-              text: "Essayer ce contenu"
+              text: "Essayez notre contenu"
               href: "#"
             cta_secondary:
               text: "Nous contacter"
               href: "#"
-            contact_function: "Consultant Assurance"
+            contact_function: "Consultant en assurance"
             contact_us_title: "Nous contacter"
             skill_1:
               title: "Compétences douces"
             skill_2:
               title: "Compétences dures"
             skill_3:
-              title: "Formations réglementaires"
+              title: "Formations règlementaires"
           footer_01:
             catch_phrase: "Préparer les employés aux changements de carrière grâce à la montée en compétences"
       contact:

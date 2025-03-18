@@ -1,0 +1,58 @@
+# Name of the section displayed in the editor UI
+name: "Logos List"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: contents
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top 
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings: []
+
+# You can define as many types of blocks as you want.
+blocks:
+- name: "Logo"
+  type: list_item
+  settings:
+  - label: "Logo Link"
+    id: logo_link
+    type: link
+    with_text: false
+    default:
+      text: ""
+      href: ""
+  - label: "Logo Image"
+    id: logo_image
+    type: image
+    default: ""
+
+blocks_label: Logos
+
+sample:
+  settings: []
+  blocks: 
+  - type: list_item
+    settings:
+      logo_link:
+        text: "Logo #1"
+        href: "#"
+      logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+  - type: list_item
+    settings:
+      logo_link:
+        text: "Logo #2"
+        href: "#"
+      logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"

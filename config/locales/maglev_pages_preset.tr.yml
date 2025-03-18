@@ -9,37 +9,41 @@ tr:
         title: "Anasayfa"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Sürekli bir <b>eğitim kültürü</b> oluşturun"
-            subtitle: "Rise Up Content abonelik teklifiyle, öğrencilerinizin eğitim deneyimini hedef odaklı ve etkileşimli çevrimiçi eğitimle geliştirin."
+            subtitle: "Rise Up İçerik abonelik teklifiyle, öğrencilerinizin eğitim deneyimini hedefli ve etkileşimli çevrimiçi eğitimle geliştirin."
             cta: "Hakkımızda daha fazla bilgi"
           feature_key_points:
             title: "Temel değerlerimiz"
-            subtitle: "Tüm sunum dijital hizmetlerimizi keşfedin"
+            subtitle: "Tüm dijital sunum hizmetlerimizi keşfedin"
             list_item_1:
-              title: "Evrensel ve Hedef Odaklı"
-              description: "Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun."
+              title: "Üniversal ve hedefe yönelik"
+              description: "Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun."
             list_item_2:
               title: "Tak Çalıştır"
-              description: "Rise Up LMS/LXP'nize hızlı ve kolay bir şekilde entegre edilen içeriklerden yararlanın."
+              description: "Rise Up LMS/LXP'nize hızlı ve kolay bir şekilde entegre edilen içerikten yararlanın."
             list_item_3:
               title: "Uzman"
               description: "Öğretim tasarımcılarımızın ve içerik oluşturucularımızın uzmanlığından yararlanın."
           feature_inline_details:
-            title: "Oynatma Listesi"
-            subtitle: "Oynatma listeleri nasıl çalışır?"
-            description: "Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerikler sunun."
+            title: "Çalma listesi"
+            subtitle: "Çalma listeleri nasıl çalışır?"
+            description: "Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun.Çalışanlarınızın diline, seviyesine ve eğitim hızına uyarlanmış içerik sunun."
           shop_spotlight_courses:
-            title: "Öne Çıkan Eğitimler"
-            subtitle: "Kullanıcılarımızın ayın en popüler içerikleri hakkında daha fazla bilgi edinin."
+            title: "Öne çıkan Eğitimler"
+            subtitle: "Kullanıcılarımızın ayın en popüler içeriği hakkında daha fazla bilgi edinin."
             cta:
-              text: "Tüm eğitimleri göster"
-              href: "#"
+              text: "Tüm eğitimleri gör"
+              href: "Tümü"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Kategorilerimiz"
             subtitle: "Tüm kategorileri tanıyın"
           content_video_and_description:
-            title: "<b>Aktif Dinleme</b> ile Daha İyi İletişim"
-            description: "Sözlü ve sözsüz davranışlarınızı geliştirmek için dinleme tekniklerini keşfedin ve uygulayın. Herhangi bir kişilerarası iletişim durumunda yararlı olan ultra-geçişli bir beceri."
+            title: "<b>Aktif dinleme</b> ile daha iyi iletişim"
+            description: "Sözlü ve sözsüz davranışınızı geliştirmek için dinleme tekniklerini keşfedin ve uygulayın. Herhangi bir kişilerarası iletişim durumunda faydalı, ultra-geçişli bir beceri."
             cta:
               text: "Daha fazla oku"
               href: "#"
@@ -48,10 +52,10 @@ tr:
             subtitle: "30 yıldır sizi bulut bilişim alanında eğitiyoruz!"
           testimonial_slider:
             title: "Referanslar"
-            subtitle: "İnsanlar Hakkımızda Neler Söylüyor"
+            subtitle: "Hakkımızda söylenenler"
           contact_content_image:
             title: "Kendiniz İçin Doğru Eğitimi Bulun"
-            body: "İhtiyaçlarınıza uygun eğitimi kolayca bulun veya akıllı önerilerimizin sizi en iyi öğrenme deneyimine yönlendirmesine izin verin."
+            body: "İhtiyaçlarınıza en uygun eğitimi kolayca bulun veya akıllı önerilerimizin sizi en iyi öğrenme deneyimine yönlendirmesine izin verin."
             cta_primary:
               text: "İçeriğimizi deneyin"
               href: "#"
@@ -65,7 +69,7 @@ tr:
             skill_2:
               title: "Teknik beceriler"
             skill_3:
-              title: "Yasal Düzenlemelere İlişkin Eğitimler"
+              title: "Düzenleyici Eğitimler"
           footer_01:
             catch_phrase: "Çalışanları beceri geliştirme yoluyla kariyer değişikliklerine hazırlama"
       contact:

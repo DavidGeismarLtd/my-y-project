@@ -19,7 +19,7 @@ uk:
       email: "Ел. адреса"
       address: "Адреса"
     quantity:
-      label: "Кількість, Basic Tee"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "Номер телефону"
       email: "Ел. адреса"

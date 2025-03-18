@@ -9,37 +9,41 @@ zh-CN:
         title: "首页"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "持续创建<b>学习文化</b>"
-            subtitle: "通过Rise Up内容订阅服务，增强位学员的学习体验，通过有针对性和互动性的在线training。"
+            subtitle: "通过 Rise Up Content 的订阅服务，通过有针对性和互动的在线培训提升您的位学员的学习体验。"
             cta: "了解更多关于我们的信息"
           feature_key_points:
             title: "我们的核心价值观"
-            subtitle: "探索我们所有的数码演示服务"
+            subtitle: "探索我们的所有演示数字服务"
             list_item_1:
-              title: "通用与定向"
-              description: "提供适合您员工语言、等级和学习节奏的内容。"
+              title: "通用且有针对性"
+              description: "提供符合员工语言、等级和学习节奏的内容。"
             list_item_2:
               title: "即插即用"
-              description: "快速轻松地将内容集成到您的 Rise Up LMS/LXP 中。"
+              description: "从快速轻松集成到您的 Rise Up LMS/LXP 的内容中获益。"
             list_item_3:
               title: "专家"
-              description: "利用我们教学设计者和内容创作者的专业知识。"
+              description: "利用我们教学设计师和内容创作者的专业知识收益。"
           feature_inline_details:
             title: "播放列表"
             subtitle: "播放列表如何工作？"
-            description: "提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。提供适合您员工语言、等级和学习节奏的内容。"
+            description: "提供适合员工语言、等级和学习节奏的内容。提供适合员工语言、等级和学习节奏的内容。提供适合员工语言、等级和学习节奏的内容。提供适合员工语言、等级和学习节奏的内容。提供适合员工语言、等级和学习节奏的内容。提供适合员工语言、等级和学习节奏的内容。"
           shop_spotlight_courses:
-            title: "焦点课程"
-            subtitle: "了解我们用户本月最受欢迎的内容。"
+            title: "聚焦课程"
+            subtitle: "了解本月用户最受欢迎的内容。"
             cta:
               text: "查看所有课程"
               href: "#"
+            list_title: "合规性"
+            list_title_2: "管理与领导力"
+            list_title_3: "技术"
           shop_categories:
             title: "我们的类别"
             subtitle: "了解所有类别"
           content_video_and_description:
-            title: "通过<b>积极倾听</b>实现更好的沟通"
-            description: "发现并练习倾听技巧，改善您的语言和非语言行为。在任何人际沟通场合中都是很有用的超横向个技能。"
+            title: "通过<b>积极倾听</b>提高沟通能力"
+            description: "发现并练习听力技巧，以改善您的口头和非口头行为。这是一种超横向的个技能，可在任何人际沟通情况下使用。"
             cta:
               text: "了解更多"
               href: "#"
@@ -47,13 +51,13 @@ zh-CN:
             title: "Cloud Academy"
             subtitle: "我们在云计算方面已经培训您 30 年了！"
           testimonial_slider:
-            title: "推荐"
-            subtitle: "人们对我们的评价"
+            title: "用户感言"
+            subtitle: "用户如何评价我们"
           contact_content_image:
-            title: "寻找适合您的课程"
-            body: "轻松找到符合您需求的完美课程，或让我们的智能推荐引导您获得最佳学习体验。"
+            title: "找到合适的课程"
+            body: "轻松找到满足您需求的完美课程，或让我们的智能推荐引导您获得最佳学习体验。"
             cta_primary:
-              text: "尝试我们的内容"
+              text: "尝试此内容"
               href: "#"
             cta_secondary:
               text: "联系我们"

@@ -1,0 +1,59 @@
+<%= maglev_section.wrapper_tag.section class: "content-video-description-section py-[64px] lg:py-[100px] px-4 md:px-10 overflow-hidden" do %>
+  <div class="max-w-[94.5rem] mx-auto relative">
+    <div class="flex flex-col lg:flex-row items-center relative z-10">
+      <div class="w-full lg:w-1/2  mb-10 md:mb-16  lg:mb-0 lg:mr-16 video-container">
+        <% video_url = maglev_section.settings.video_url %>
+        <% if video_url.present? %>
+          <% video_url_string = video_url.to_s %>
+          <% video_id = video_url_string.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/) %>
+          <% if video_id && video_id[1] %>
+            <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
+              <iframe src="https://www.youtube-nocookie.com/embed/<%= video_id[1] %>" 
+                      class="w-full h-full"
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+            <% else %>
+            <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
+                <iframe src="<%= video_url %>" 
+                        class="w-full h-full"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <% end %>
+        <% end %>
+      </div>
+
+      <div class="w-full lg:w-1/2 content-container text-center lg:text-left">
+        <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[32px] leading-[38px] font-bold mb-2" %>
+        <%= maglev_section.setting_tag :description, html_tag: "p", class: "text-sm" %>
+        
+        <div class="flex items-center mt-4 justify-center lg:justify-start">
+            <div class="w-[32px] h-[32px] mr-2 flex-shrink-0">
+              <%= maglev_section.setting_tag :logo, class: "w-full h-full object-contain" %>
+            </div>
+          <%= maglev_section.setting_tag :company_name, html_tag: "p", class: "text-sm font-semibold" %>
+        </div>
+
+          <div class="mt-6 flex justify-center lg:justify-start">
+            <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-primary !inline-flex" %>
+          </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .maglev-riseup-content-theme {
+        .content-video-description-section {
+            h2 {
+                b, strong {
+                    color: #F26A5B;
+                }
+            }
+        }
+    }
+  </style>
+<% end %>

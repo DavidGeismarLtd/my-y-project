@@ -9,55 +9,59 @@ ja:
         title: "ホーム"
         sections:
           hero_header_title:
-            title: "<b>eラーニング文化</b>を継続的に構築する"
-            subtitle: "Rise Up Content定期購入オファーをご利用になると、的を絞ったインタラクティブなオンライントレーニングを通じて、学習者のeラーニング体験を向上させることができます。"
-            cta: "詳細はこちら"
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "<b>eラーニング文化</b>を継続的に創造する"
+            subtitle: "Rise Up Content定期購入オファーにより、対象を絞ったインタラクティブなオンライントレーニングを通じて、学習者のeラーニングエクスペリエンスを向上させます。"
+            cta: "私たちについてもっと知る"
           feature_key_points:
-            title: "当社の理念"
-            subtitle: "当社のプレゼンテーションデジタルサービスをご覧ください"
+            title: "私たちのコアバリュー"
+            subtitle: "当社のすべてのプレゼンテーションデジタルサービスをご覧ください"
             list_item_1:
-              title: "汎用的かつ的を絞った"
-              description: "従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。"
+              title: "普遍的で的を絞った"
+              description: "従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。"
             list_item_2:
               title: "プラグアンドプレイ"
               description: "Rise Up LMS/LXPに迅速かつ簡単に統合されたコンテンツのメリットを享受できます。"
             list_item_3:
               title: "エキスパート"
-              description: "インストラクショナルデザイナーとコンテンツ作成者の専門知識を活用できます。"
+              description: "インストラクショナル設計者とコンテンツクリエイターの専門知識を活用できます。"
           feature_inline_details:
             title: "プレイリスト"
-            subtitle: "プレイリストの仕組み"
-            description: "従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。従業員の言語、レベル、学習ペースに合わせたコンテンツを提供します。"
+            subtitle: "プレイリストのしくみ？"
+            description: "従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。従業員の言語、レベル、eラーニングペースに合わせたコンテンツを提供します。"
           shop_spotlight_courses:
             title: "注目のトレーニング"
-            subtitle: "今月のユーザーに最も人気のあるコンテンツをご覧ください。"
+            subtitle: "今月のユーザーに最も人気のあるコンテンツについて詳しく知ることができます。"
             cta:
-              text: "すべてのトレーニングを確認する"
-              href: "#"
+              text: "トレーニングを確認する"
+              href: "＃"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
-            title: "カテゴリ"
+            title: "私たちのカテゴリ"
             subtitle: "すべてのカテゴリを知る"
           content_video_and_description:
-            title: "<b>アクティブリスニング</b>によるコミュニケーションの向上"
-            description: "言語および非言語の行動を改善するためのリスニングテクニックを発見して実践します。あらゆる対人コミュニケーションの場面で役立つ、非常に汎用性の高いスキルです。"
+            title: "<b>積極的な傾聴</b>によるコミュニケーションの改善"
+            description: "積極的なリスニングを通じて、言葉遣いと非言語行動を改善するリスニングスキルを発見し、練習しましょう。あらゆる対人コミュニケーションの場面で役立つ、非常に汎用性の高いスキルです。"
             cta:
               text: "続きを読む"
-              href: "続きを読む"
+              href: "\\#"
           all_products:
             title: "クラウドアカデミー"
             subtitle: "30 年間、クラウドコンピューティングのトレーニングを提供してきました。"
           testimonial_slider:
             title: "お客様の声"
-            subtitle: "Rise Upに関するお客様の声"
+            subtitle: "お客様の声"
           contact_content_image:
-            title: "あなたにぴったりのコースを見つける"
-            body: "ニーズに最適なコースを簡単に見つけるか、スマートレコメンデーションを活用して最適な学習体験を実現できます。"
+            title: "あなたにぴったりのトレーニングを見つける"
+            body: "あなたのニーズにぴったりのトレーニングを簡単に見つけるか、私たちのスマートレコメンデーションで最高のeラーニング体験へと導きましょう。"
             cta_primary:
               text: "このコンテンツを試す"
-              href: "#"
+              href: "\\#"
             cta_secondary:
               text: "お問い合わせ先"
-              href: "#"
+              href: "\\#"
             contact_function: "保険コンサルタント"
             contact_us_title: "お問い合わせ先"
             skill_1:
@@ -65,7 +69,7 @@ ja:
             skill_2:
               title: "ハードスキル"
             skill_3:
-              title: "規制コース"
+              title: "規制トレーニング"
           footer_01:
             catch_phrase: "スキルアップを通じて、従業員のキャリアチェンジを支援します"
       contact:

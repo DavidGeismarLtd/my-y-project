@@ -19,7 +19,7 @@ el:
       email: "Email"
       address: "Διεύθυνση"
     quantity:
-      label: "Ποσότητα, Βασικό μπλουζάκι"
+      label: "Ποσότητα, Βασικό Μπλουζάκι"
     organizations:
       phone: "Αριθμός τηλεφώνου"
       email: "Email"

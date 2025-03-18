@@ -32,4 +32,20 @@ class Testimonial < ApplicationRecord
   # validations
   validates_length_of :content, maximum: 220, allow_blank: false
   validates_length_of :learner_title, maximum: 50, allow_blank: false
+
+  def maglev_label
+    identifier
+  end
+
+  def maglev_image
+    image.attached? ? Rails.application.routes.url_helpers.rails_blob_url(image, only_path: true) : nil
+  end
+
+  def self.maglev_fetch_testimonials(site:, keyword:, max_items:)
+    Mobility.with_locale(ActsAsTenant.current_tenant.default_language_code) do
+      ActsAsTenant.current_tenant.testimonials.i18n do
+        content.matches("%#{keyword}%")
+      end.limit(max_items)
+    end
+  end
 end

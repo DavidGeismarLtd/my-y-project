@@ -82,6 +82,14 @@ Maglev.configure do |config|
         label: :maglev_label,
         image: :maglev_image
       }
+    },
+    testimonials: {
+      model: 'Testimonial',
+      fetch_method_name: :maglev_fetch_testimonials,
+      fields: {
+        label: :maglev_label,
+        image: :maglev_image
+      }
     }
   }
 

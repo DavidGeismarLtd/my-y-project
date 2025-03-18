@@ -79,6 +79,7 @@ export default {
         current: 'currentColor',
         error: '#FF0034',
         riseup:  {
+          'emphasis-color': '#F26A5B',
           'inputs-background-blue': '#F2F7FC',
           'inputs-border-default': '#E7EDF7',
           'inputs-border-darker': '#B2BBCB',
@@ -95,6 +96,7 @@ export default {
           'text-empty': '#8B8E94',
           'border-empty': '#8B8E94',
           'bg-empty': '#F3F3F3',
+          'bg-dark': "#020621",
           primary: {
             50: '#ffedeb',
             100: '#fce1de',

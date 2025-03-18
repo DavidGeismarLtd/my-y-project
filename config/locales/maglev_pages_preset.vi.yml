@@ -9,37 +9,41 @@ vi:
         title: "Trang chủ"
         sections:
           hero_header_title:
-            title: "Tạo <b>văn hóa học tập</b> liên tục"
-            subtitle: "Với dịch vụ đặt mua nội dung của Rise Up, cải thiện trải nghiệm học tập của người học thông qua đào tạo trực tuyến có mục tiêu và tương tác."
-            cta: "Thêm về chúng tôi"
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Tạo một <b>văn hoá học tập</b> liên tục"
+            subtitle: "Với dịch vụ <b>Đặt mua nội dung Rise Up</b>, nâng cao trải nghiệm học của người học thông qua đào tạo trực tuyến tương tác và nhắm đúng mục tiêu."
+            cta: "Tìm hiểu thêm về chúng tôi"
           feature_key_points:
             title: "Giá trị cốt lõi của chúng tôi"
-            subtitle: "Khám phá tất cả dịch vụ kỹ thuật số trình bày của chúng tôi"
+            subtitle: "Khám phá tất cả dịch vụ kỹ thuật số thuyết trình của chúng tôi"
             list_item_1:
-              title: "Tổng quát và nhắm mục tiêu"
+              title: "Phổ thông và nhắm mục tiêu"
               description: "Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn."
             list_item_2:
-              title: "Cắm và Chạy"
-              description: "Hưởng lợi từ nội dung được tích hợp nhanh chóng và dễ dàng vào Rise Up LMS/LXP của bạn."
+              title: "Kết nối và Sử dụng ngay"
+              description: "Tận dụng nội dung được tích hợp nhanh chóng và dễ dàng vào Rise Up LMS/LXP của bạn."
             list_item_3:
               title: "Chuyên gia"
-              description: "Hưởng lợi từ chuyên môn của người thiết kế học liệu và người tạo nội dung của chúng tôi."
+              description: "Hưởng lợi từ chuyên môn của các nhà thiết kế giảng dạy và người tạo nội dung của chúng tôi."
           feature_inline_details:
             title: "Danh sách phát"
-            subtitle: "Cách danh sách phát hoạt động?"
-            description: "Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn.Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn.Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn.Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn.Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn.Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên bạn."
+            subtitle: "Danh sách phát hoạt động như thế nào?"
+            description: "Cung cấp nội dung được điều chỉnh theo ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn.Cung cấp nội dung được điều chỉnh theo ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn.Cung cấp nội dung được điều chỉnh theo ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn.Cung cấp nội dung được điều chỉnh theo ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn.Cung cấp nội dung được điều chỉnh theo ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn.Cung cấp nội dung được điều chỉnh theo ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn."
           shop_spotlight_courses:
-            title: "Các khoá học đang nổi bật"
-            subtitle: "Tìm hiểu thêm về nội dung phổ biến nhất của chúng tôi trong tháng."
+            title: "Khóa học nổi bật"
+            subtitle: "Tìm hiểu thêm về nội dung được người dùng yêu thích nhất trong tháng của chúng tôi."
             cta:
               text: "Xem tất cả các khoá học"
               href: "#"
+            list_title: "Tuân Thủ"
+            list_title_2: "Quản Lý & Lãnh Đạo"
+            list_title_3: "Kỹ thuật"
           shop_categories:
             title: "Các chuyên mục của chúng tôi"
             subtitle: "Tìm hiểu tất cả các chuyên mục"
           content_video_and_description:
-            title: "Giao tiếp tốt hơn thông qua <b>lắng nghe tích cực</b>"
-            description: "Khám phá và thực hành các kỹ thuật lắng nghe để cải thiện hành vi lời nói và không lời của bạn. Một kỹ năng siêu đa ngành, hữu ích trong bất kỳ tình huống giao tiếp liên cá nhân nào."
+            title: "Cải thiện giao tiếp qua <b>kỹ thuật lắng nghe tích cực</b>"
+            description: "Khám phá và thực hành các kỹ thuật lắng nghe để cải thiện hành vi ngôn từ và phi ngôn từ của bạn. Một kỹ năng cực kỳ giao thoa, hữu ích trong mọi tình huống giao tiếp giữa các cá nhân."
             cta:
               text: "Đọc thêm"
               href: "#"
@@ -47,13 +51,13 @@ vi:
             title: "Học viện Cloud"
             subtitle: "Chúng tôi đã đào tạo bạn về điện toán đám mây trong 30 năm!"
           testimonial_slider:
-            title: "Lời chứng thực"
+            title: "Nhận xét"
             subtitle: "Mọi người nói gì về chúng tôi"
           contact_content_image:
-            title: "Tìm Khoá Học Phù Hợp Cho Bạn"
-            body: "Dễ dàng tìm kiếm khoá học hoàn hảo cho nhu cầu của bạn hoặc để đề xuất thông minh của chúng tôi hướng dẫn bạn đến trải nghiệm học tập tốt nhất."
+            title: "Tìm khóa học phù hợp với bạn"
+            body: "Dễ dàng tìm khoá học phù hợp với nhu cầu của bạn hoặc để đề xuất thông minh của chúng tôi hướng dẫn bạn đến trải nghiệm học tập tốt nhất."
             cta_primary:
-              text: "Thử nội dung này"
+              text: "Thử nội dung của chúng tôi"
               href: "#"
             cta_secondary:
               text: "Liên hệ với chúng tôi"
@@ -65,7 +69,7 @@ vi:
             skill_2:
               title: "Kỹ năng cứng"
             skill_3:
-              title: "Khoá học Thông tư"
+              title: "Khóa học Quy định"
           footer_01:
             catch_phrase: "Chuẩn bị nhân viên cho thay đổi công việc thông qua nâng cao kỹ năng"
       contact:

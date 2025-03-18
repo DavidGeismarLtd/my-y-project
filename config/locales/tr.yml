@@ -19,7 +19,7 @@ tr:
       email: "E-posta"
       address: "Adres"
     quantity:
-      label: "Miktar, Basic Tee"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "Telefon numarası"
       email: "E-posta"

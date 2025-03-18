@@ -9,7 +9,6 @@ module CatalogScoped
   private
 
   def set_catalog
-
     return if tenant_has_no_catalogs? || EXCLUDED_CONTROLLERS.include?(controller_name)
 
     @catalog = if params[:catalog_id]

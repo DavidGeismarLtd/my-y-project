@@ -9,9 +9,10 @@ pt:
         title: "Início"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Crie uma <b>cultura de aprendizagem</b> continuamente"
             subtitle: "Com a oferta de Assinatura de Conteúdo Rise Up, aprimore a experiência de aprendizagem dos seus formandos por meio de treinamento online direcionado e interativo."
-            cta: "Mais sobre nós"
+            cta: "Saiba mais sobre nós"
           feature_key_points:
             title: "Nossos valores fundamentais"
             subtitle: "Explore todos os nossos serviços digitais de apresentação"
@@ -20,26 +21,29 @@ pt:
               description: "Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores."
             list_item_2:
               title: "Pronto para usar"
-              description: "Beneficie-se de conteúdo integrado de forma rápida e fácil em seu Rise Up LMS/LXP."
+              description: "Beneficie-se de conteúdo integrado de forma rápida e fácil ao seu Rise Up LMS/LXP."
             list_item_3:
               title: "Especialista"
-              description: "Beneficie-se da experiência de nossos designers instrucionais e criadores de conteúdo."
+              description: "Beneficie-se da experiência dos nossos desenvolvedores instrucionais e criadores de conteúdo."
           feature_inline_details:
             title: "Playlist"
             subtitle: "Como funcionam as playlists?"
-            description: "Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem de seus colaboradores."
+            description: "Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores."
           shop_spotlight_courses:
             title: "Formações em destaque"
-            subtitle: "Saiba mais sobre o conteúdo mais popular entre nossos usuários do mês."
+            subtitle: "Saiba mais sobre o conteúdo mais popular do mês entre nossos usuários."
             cta:
-              text: "Ver todas as Formações"
+              text: "Ver meus treinamentos"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Nossas categorias"
             subtitle: "Conheça todas as categorias"
           content_video_and_description:
-            title: "Melhor comunicação através da <b>escuta ativa</b>"
-            description: "Descubra e pratique técnicas de escuta para melhorar seu comportamento verbal e não verbal. Uma habilidade ultra-transversal, útil em qualquer situação de comunicação interpessoal."
+            title: "Melhor comunicação por meio da <b>escuta ativa</b>"
+            description: "Descubra e pratique técnicas de escuta para melhorar seu comportamento verbal e não verbal. Uma habilidade ultra transversal, útil em qualquer situação de comunicação interpessoal."
             cta:
               text: "Ler mais"
               href: "#"
@@ -51,7 +55,7 @@ pt:
             subtitle: "O que as pessoas dizem sobre nós"
           contact_content_image:
             title: "Encontre o Curso Certo para Você"
-            body: "Encontre facilmente o curso perfeito para suas necessidades ou deixe que nossas recomendações inteligentes o guiem para a melhor experiência de aprendizagem."
+            body: "Encontre facilmente o curso perfeito para suas necessidades ou deixe que nossas recomendações inteligentes o guiem até a melhor experiência de aprendizagem."
             cta_primary:
               text: "Experimente nosso conteúdo"
               href: "#"

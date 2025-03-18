@@ -9,37 +9,41 @@ es:
         title: "Inicio"
         sections:
           hero_header_title:
-            title: "Crear una <b>cultura de aprendizaje</b> continua"
-            subtitle: "Con la oferta de suscripción a Rise Up Content, mejore la experiencia de aprendizaje de sus alumnos a través de una formación en línea específica e interactiva."
-            cta: "Más sobre nosotros"
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Crea una <b>cultura de aprendizaje</b> continua"
+            subtitle: "Con la oferta de suscripción de Rise Up Content, mejore la experiencia de aprendizaje de sus alumnos a través de una formación en línea específica e interactiva."
+            cta: "Más información"
           feature_key_points:
             title: "Nuestros valores fundamentales"
-            subtitle: "Explora todos nuestros servicios digitales de presentación"
+            subtitle: "Explore todos nuestros servicios digitales de presentación"
             list_item_1:
               title: "Universal y específico"
               description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
             list_item_2:
               title: "Conectar y usar"
-              description: "Benefíciese de contenido integrado rápida y fácilmente en su Rise Up LMS/LXP."
+              description: "Benefíciese de un contenido integrado rápida y fácilmente en su Rise Up LMS/LXP."
             list_item_3:
               title: "Experto"
-              description: "Benefíciese de la experiencia de nuestros diseñadores instructivos y creadores de contenido."
+              description: "Benefíciese de la experiencia de nuestros diseñadores pedagógicos y creadores de contenido."
           feature_inline_details:
             title: "Lista de reproducción"
             subtitle: "Cómo funcionan las listas de reproducción?"
-            description: "Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, el nivel y el ritmo de aprendizaje de sus empleados."
+            description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
           shop_spotlight_courses:
             title: "Cursos destacados"
-            subtitle: "Obtenga más información sobre el contenido más popular de nuestros usuarios del mes."
+            subtitle: "Descubra el contenido más popular del mes entre nuestros usuarios."
             cta:
               text: "Ver todos los cursos"
               href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
-            title: "Nuestras categorías"
+            title: "Todas las categorías"
             subtitle: "Conozca todas las categorías"
           content_video_and_description:
-            title: "Mejorar la comunicación a través de la <b>escucha activa</b>"
-            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultra transversal, útil en cualquier situación de comunicación interpersonal."
+            title: "Mejorar la comunicación mediante la <b>escucha activa</b>"
+            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultratransversal, útil en cualquier situación de comunicación interpersonal."
             cta:
               text: "Leer más"
               href: "#"
@@ -51,14 +55,14 @@ es:
             subtitle: "Lo que dicen de nosotros"
           contact_content_image:
             title: "Encuentra el curso adecuado para ti"
-            body: "Encuentre fácilmente el curso perfecto para sus necesidades o deje que nuestras recomendaciones inteligentes le guíen hacia la mejor experiencia de aprendizaje."
+            body: "Encuentra fácilmente el curso perfecto para tus necesidades o deja que nuestras recomendaciones inteligentes te guíen hacia la mejor experiencia de aprendizaje."
             cta_primary:
               text: "Pruebe este contenido"
-              href: "#"
+              href: "Pruebe este contenido"
             cta_secondary:
               text: "Contacte con nosotros"
-              href: "#"
-            contact_function: "Consultor de seguros"
+              href: "Pruebe este contenido"
+            contact_function: "Asesor de seguros"
             contact_us_title: "Contacte con nosotros"
             skill_1:
               title: "Habilidades blandas"

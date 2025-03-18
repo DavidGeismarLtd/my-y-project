@@ -19,7 +19,7 @@ cs:
       email: "E-mail"
       address: "Adresa"
     quantity:
-      label: "Množství, Basic Tee"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "Telefonní číslo"
       email: "E-mail"

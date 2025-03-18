@@ -1,0 +1,76 @@
+<%= maglev_section.wrapper_tag.section class: "contact-content-image-section px-4 md:px-10 overflow-hidden" do %>
+  <div class="max-w-[94.5rem] mx-auto relative z-0">
+  <svg class="image-circle-bottom-right absolute right-0 bottom-0 translate-x-[190px] translate-y-[190px] xl:hidden" width="349" height="349" viewBox="0 0 349 349" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#filter0_f_4651_696)">
+    <path d="M298.657 174.329C298.657 242.993 242.993 298.657 174.329 298.657C105.664 298.657 50 242.993 50 174.329C50 105.664 105.664 50 174.329 50C242.993 50 298.657 105.664 298.657 174.329Z" fill="url(#paint0_linear_4651_696)" fill-opacity="0.5"/>
+    </g>
+    <defs>
+    <filter id="filter0_f_4651_696" x="0" y="0" width="348.657" height="348.657" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+    <feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_4651_696"/>
+    </filter>
+    <linearGradient id="paint0_linear_4651_696" x1="174.329" y1="50" x2="174.329" y2="298.657" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#F26A5B"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    </defs>
+  </svg>
+  <svg class="image-circle-top-left xl:hidden absolute left-0 top-[18px] translate-x-[-86px]" width="97" height="97" viewBox="0 0 97 97" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="48.1834" cy="48.1834" r="47.6834" stroke="#F26A5B" stroke-dasharray="10 10"/>
+  </svg>
+
+
+    <div class="flex flex-col items-center lg:flex-row gap-[60px] md:gap-[60px] relative z-10">
+      <div class="w-full max-w-[589px] xl:max-w-none xl:w-1/2 mx-auto py-[64px] lg:py-[80px]">
+        <div class="mb-8 text-center xl:text-left">
+          <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[32px] leading-[38px] font-bold mb-4" %>
+          <div class="flex flex-wrap gap-4 mb-4 w-full justify-center xl:justify-start">
+            <% maglev_section.blocks.each do |maglev_block| %>
+              <%= maglev_block.wrapper_tag.div class: "skill-item flex items-center" do %>
+                <div class="bg-riseup-inputs-background-blue w-8 h-8 border border-inputs-border-default rounded-full flex items-center justify-center mr-2">
+                  <%= maglev_block.setting_tag :skill_icon, html_tag: "div", class: "text-[16px]" %>
+                </div>
+                <%= maglev_block.setting_tag :skill_title, html_tag: "p", class: "text-sm font-semibold" %>
+              <% end %>
+            <% end %>
+          </div>
+          <%= maglev_section.setting_tag :body, html_tag: "p", class: "text-sm mb-6" %>
+          
+          <div class="w-full flex flex-wrap gap-4 pb-6 border-b border-inputs-border-default justify-center xl:justify-start">
+            <%= maglev_section.setting_tag :cta_primary, class: "btn btn-primary" %>
+            <%= maglev_section.setting_tag :cta_secondary, class: "btn btn-secondary" %>
+          </div>
+        </div>
+        
+        <div class="flex items-center justify-center xl:justify-start">
+          <div class="contact-person flex items-center mr-8">
+            <div class="w-8 h-8 rounded-full overflow-hidden mr-2 flex-shrink-0">
+              <%= maglev_section.setting_tag :contact_picture, html_tag: "img", class: "w-full h-full object-cover" %>
+            </div>
+            <div>
+              <%= maglev_section.setting_tag :contact_name, html_tag: "p", class: "text-sm mb-[2px] font-semibold" %>
+              <%= maglev_section.setting_tag :contact_function, html_tag: "p", class: "text-xs" %>
+            </div>
+          </div>
+          <div class="contact-us flex items-center">
+            <div class="w-8 h-8 text-[12px] bg-primary rounded-full text-riseup-emphasis-color mr-2 flex-shrink-0 flex items-center justify-center btn-icon-primary">
+              <%= maglev_section.setting_tag :contact_us_icon, html_tag: "div" %>
+            </div>
+            <div>
+              <%= maglev_section.setting_tag :contact_us_title, html_tag: "p", class: "text-sm mb-[2px] font-semibold" %>
+              <%= maglev_section.setting_tag :contact_us_content, html_tag: "p", class: "text-xs" %>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hidden xl:block w-[700px] shrink-0">
+        <div class="overflow-hidden h-full w-full">
+          <%= maglev_section.setting_tag :image, html_tag: "img", class: "h-full w-full object-contain object-bottom" %>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+<% end %>

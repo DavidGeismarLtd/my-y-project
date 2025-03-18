@@ -19,7 +19,7 @@ pl:
       email: "Adres e-mail"
       address: "Adres"
     quantity:
-      label: "Ilość, Basic Tee"
+      label: "Ilość, Podstawowy T-Shirt"
     organizations:
       phone: "Numer telefonu"
       email: "Adres e-mail"

@@ -19,7 +19,7 @@ zh-CN:
       email: "电子邮件地址"
       address: "地址"
     quantity:
-      label: "数量，基础T恤"
+      label: "数量，基本 T 恤"
     organizations:
       phone: "电话号码"
       email: "电子邮件地址"

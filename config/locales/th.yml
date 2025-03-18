@@ -19,7 +19,7 @@ th:
       email: "อีเมล"
       address: "ที่อยู่"
     quantity:
-      label: "จำนวน, เสื้อยืดเบสิค"
+      label: "Quantity, Basic Tee"
     organizations:
       phone: "หมายเลขโทรศัพท์"
       email: "อีเมล"

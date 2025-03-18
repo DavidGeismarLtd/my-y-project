@@ -9,37 +9,41 @@ sr-Latn:
         title: "Početna stranica"
         sections:
           hero_header_title:
-            title: "Stvorite <b>kulturu učenja</b> kontinuirano"
-            subtitle: "Uz Rise Up pretplatu na sadržaj, unapredite iskustvo svojih učenika kroz ciljani i interaktivni online trening."
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Stvarajte <b>kulturu učenja</b> kontinuirano"
+            subtitle: "Uz pretplatu na Rise Up sadržaj, unapredite iskustvo učenja vaših učenika kroz interaktivne online treninge."
             cta: "Više o nama"
           feature_key_points:
             title: "Naše osnovne vrednosti"
             subtitle: "Istražite sve naše digitalne usluge prezentacije"
             list_item_1:
               title: "Univerzalno i ciljano"
-              description: "Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
+              description: "Pružite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
             list_item_2:
               title: "Plug-and-Play"
-              description: "Iskoristite sadržaj integrisan brzo i jednostavno u vaš Rise Up LMS/LXP."
+              description: "Iskoristite sadržaj koji se brzo i lako integriše u vaš Rise Up LMS/LXP."
             list_item_3:
-              title: "Stručnjak"
-              description: "Iskoristite stručnost naših instruktivnih dizajnera i autora sadržaja."
+              title: "Ekspert"
+              description: "Iskoristite stručnost naših instruktorskih dizajnera i kreatora sadržaja."
           feature_inline_details:
-            title: "Plejlista"
-            subtitle: "Kako funkcionišu plejliste?"
-            description: "Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih.Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
+            title: "Plejliste"
+            subtitle: "Kako plejliste funkcionišu?"
+            description: "Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih. Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih. Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih. Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih. Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih. Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
           shop_spotlight_courses:
-            title: "Kursevi u centru pažnje"
-            subtitle: "Saznajte više o najpopularnijem sadržaju meseca među našim korisnicima."
+            title: "Kursevi u fokusu"
+            subtitle: "Saznajte više o najpopularnijem sadržaju naših korisnika ovog meseca."
             cta:
-              text: "Prikaži sve kurseve"
+              text: "Pogledaj sve kurseve"
               href: "#"
+            list_title: "Usaglašavanje"
+            list_title_2: "Menadžment i Liderstvo"
+            list_title_3: "Tehnička"
           shop_categories:
             title: "Naše kategorije"
             subtitle: "Upoznajte sve kategorije"
           content_video_and_description:
             title: "Bolja komunikacija kroz <b>aktivno slušanje</b>"
-            description: "Otkrijte i vežbajte tehnike slušanja kako biste poboljšali svoje verbalno i neverbalno ponašanje. Ultra-transverzalna veština koja je korisna u bilo kojoj situaciji interpersonalne komunikacije."
+            description: "Otkrijte i vežbajte tehnike slušanja kako biste poboljšali vaše verbalno i neverbalno ponašanje. Ultra-transverzalna veština, korisna u svakoj situaciji međuljudske komunikacije."
             cta:
               text: "Pročitajte više"
               href: "#"
@@ -51,7 +55,7 @@ sr-Latn:
             subtitle: "Šta ljudi kažu o nama"
           contact_content_image:
             title: "Pronađite pravi kurs za vas"
-            body: "Lako pronađite savršeni kurs za svoje potrebe ili prepustite našim pametnim preporukama da vas usmere ka najboljem iskustvu učenja."
+            body: "Jednostavno pronađite savršen kurs za vaše potrebe ili dozvolite da vas naše pametne preporuke vode do najboljeg iskustva učenja."
             cta_primary:
               text: "Isprobajte naš sadržaj"
               href: "#"
@@ -65,7 +69,7 @@ sr-Latn:
             skill_2:
               title: "Tvrde veštine"
             skill_3:
-              title: "Regulatorni kursevi"
+              title: "Regulativni kursevi"
           footer_01:
             catch_phrase: "Pripremanje zaposlenih za promene u karijeri kroz unapređivanje veština"
       contact:

@@ -102,28 +102,30 @@ body {
 
 [data-controller="swiper"] {
     .swiper {
-        .swiper-wrapper {
-            .swiper-slide {
-                opacity: 1;
-                transform: translatey(0px);
-                transition: 0.65s ease!important;
-                transition-property: opacity, transform!important;
-            }
-            @media (max-width: 639px) {
+        &[data-swiper-responsive-slides-per-view="1/2/2/2/2"] {
+            .swiper-wrapper {
                 .swiper-slide {
-                    &:not(.swiper-slide-active) {
-                        opacity: 0;
-                        pointer-events: none;
-                        transform: translatey(6px);
+                    opacity: 1;
+                    transform: translatey(0px);
+                    transition: 0.65s ease!important;
+                    transition-property: opacity, transform!important;
+                }
+                @media (max-width: 639px) {
+                    .swiper-slide {
+                        &:not(.swiper-slide-active) {
+                            opacity: 0;
+                            pointer-events: none;
+                            transform: translatey(6px);
+                        }
                     }
                 }
-            }
-            @media (min-width: 640px) {
-                .swiper-slide {
-                    &:not(.swiper-slide-active):not(.swiper-slide-next) {
-                        opacity: 0;
-                        pointer-events: none;
-                        transform: translatey(6px);
+                @media (min-width: 640px) {
+                    .swiper-slide {
+                        &:not(.swiper-slide-active):not(.swiper-slide-next) {
+                            opacity: 0;
+                            pointer-events: none;
+                            transform: translatey(6px);
+                        }
                     }
                 }
             }
@@ -199,12 +201,36 @@ body {
             }
         }
     }
+    &.light {
+        background-color: var(--btn-light-background-color)!important;
+        color: var(--base-text-color)!important;
+        span {
+            color: var(--base-text-color)!important;
+        }
+        svg {
+            path {
+                fill: var(--base-text-color)!important;
+            }
+        }
+        &:hover {
+            background-color: var(--btn-light-background-color-darken)!important;
+            color: var(--base-text-color)!important;
+            span {
+                color: var(--base-text-color)!important;
+            }
+            svg {
+                path {
+                    fill: var(--base-text-color)!important;
+                }
+            }
+        }
+    }
     &.btn-secondary {
         border-color: var(--btn-primary-background-color);
-        color: var(--btn-primary-background-color);
+        color: var(--btn-primary-background-color)!important;
         background: transparent!important;
         span {
-            color: var(--btn-primary-background-color);
+            color: var(--btn-primary-background-color)!important;
         }
         svg {
             vertical-align: middle;
@@ -215,8 +241,11 @@ body {
         }
         &:hover {
             background: transparent!important;
-            color: var(--btn-primary-background-color-darken);
+            color: var(--btn-primary-background-color-darken)!important;
             border-color: var(--btn-primary-background-color-darken);
+            span {
+                color: var(--btn-primary-background-color-darken)!important;
+            }
             svg {
                 path {
                     fill: var(--btn-primary-background-color-darken);
@@ -245,6 +274,28 @@ body {
                 svg {
                     path {
                         fill: var(--btn-validate-background-color-darken);
+                    }
+                }
+            }
+        }
+        &.dark {
+            color: var(--base-text-color)!important;
+            span {
+                color: var(--base-text-color)!important;
+            }
+            svg {
+                path {
+                    fill: var(--base-text-color)!important;
+                }
+            }
+            &:hover {
+                color: var(--base-text-color)!important;
+                span {
+                    color: var(--base-text-color)!important;
+                }
+                svg {
+                    path {
+                        fill: var(--base-text-color)!important;
                     }
                 }
             }

@@ -9,37 +9,41 @@ pl:
         title: "Dom"
         sections:
           hero_header_title:
-            title: "Twórz <b>kulturę uczenia się</b> nieustannie"
-            subtitle: "Dzięki ofercie abonamentowej Rise Up Content popraw doświadczenie swoich klientów w uczeniu się poprzez ukierunkowane i interaktywne klasy online."
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Stwórz <b>kulturę uczenia się</b> ciągle"
+            subtitle: "Dzięki ofercie abonenckiej Rise Up Content, wzbogacisz doświadczenie uczenia się swoich klientów poprzez ukierunkowane i interaktywne klasy online."
             cta: "Więcej o nas"
           feature_key_points:
             title: "Nasze podstawowe wartości"
-            subtitle: "Poznaj wszystkie nasze usługi prezentacyjne"
+            subtitle: "Poznaj wszystkie nasze cyfrowe usługi prezentacji"
             list_item_1:
               title: "Uniwersalne i ukierunkowane"
               description: "Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników."
             list_item_2:
               title: "Plug-and-Play"
-              description: "Korzystaj z treści zintegrowanych szybko i łatwo z Twoim Rise Up LMS/LXP."
+              description: "Skorzystaj z treści zintegrowanych szybko i łatwo z twoim Rise Up LMS/LXP."
             list_item_3:
               title: "Ekspert"
-              description: "Korzystaj z wiedzy naszych projektantów dydaktycznych i twórców treści."
+              description: "Skorzystaj z ekspertyzy naszych projektantów i twórców treści."
           feature_inline_details:
-            title: "Playlist"
-            subtitle: "Jak działają playlisty?"
-            description: "Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników.Oferuj treści dostosowane do języka, poziomu i tempa uczenia się Twoich pracowników."
+            title: "Lista odtwarzania"
+            subtitle: "Jak działają listy odtwarzania?"
+            description: "Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się pracowników.Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się pracowników.Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się pracowników.Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się pracowników.Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się pracowników.Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się pracowników."
           shop_spotlight_courses:
             title: "Szkolenia w centrum uwagi"
-            subtitle: "Dowiedz się więcej o najbardziej popularnych treściach naszych użytkowników w tym miesiącu."
+            subtitle: "Dowiedz się więcej o najpopularniejszych treściach naszych użytkowników w tym miesiącu."
             cta:
               text: "Zobacz wszystkie szkolenia"
               href: "#"
+            list_title: "Zgodność"
+            list_title_2: "Zarządzanie i Przywództwo"
+            list_title_3: "Techniczny"
           shop_categories:
             title: "Nasze kategorie"
             subtitle: "Poznaj wszystkie kategorie"
           content_video_and_description:
-            title: "Lepsza komunikacja dzięki <b>aktywnemu słuchaniu</b>"
-            description: "Odkrywaj i trenuj techniki słuchania, aby poprawić swoje zachowania werbalne i niewerbalne. Wszechstronna umiejętność, przydatna w każdej sytuacji komunikacji międzyludzkiej."
+            title: "Lepsza komunikacja poprzez <b>aktywne słuchanie</b>"
+            description: "Odkryj i ćwicz techniki słuchania, aby poprawić swoje zachowanie werbalne i niewerbalne. Ultra-przekrojowa umiejętność, przydatna w każdej sytuacji międzyludzkiej komunikacji."
             cta:
               text: "Czytaj więcej"
               href: "#"
@@ -47,25 +51,25 @@ pl:
             title: "Cloud Academy"
             subtitle: "Szkolimy Cię w zakresie cloud computing od 30 lat!"
           testimonial_slider:
-            title: "Referencje"
+            title: "Opinie"
             subtitle: "Co o nas mówią"
           contact_content_image:
             title: "Znajdź odpowiednie szkolenie dla siebie"
-            body: "Łatwo znajdź idealne szkolenie dla swoich potrzeb lub pozwól, by nasze inteligentne rekomendacje poprowadziły cię do najlepszego doświadczenia uczenia się."
+            body: "Łatwo znajdź idealne szkolenie dla swoich potrzeb lub pozwól naszym inteligentnym rekomendacjom wskazać najlepsze rozwiązanie dla uczenia się."
             cta_primary:
-              text: "Wypróbuj naszą treść"
+              text: "Wypróbuj naszą zawartość"
               href: "#"
             cta_secondary:
               text: "Skontaktuj się z nami"
               href: "#"
-            contact_function: "Konsultant ubezpieczeniowy"
+            contact_function: "Konsultant do spraw ubezpieczeń"
             contact_us_title: "Skontaktuj się z nami"
             skill_1:
               title: "Umiejętności miękkie"
             skill_2:
               title: "Umiejętności twarde"
             skill_3:
-              title: "Regulacyjne szkolenia"
+              title: "Szkolenia regulacyjne"
           footer_01:
             catch_phrase: "Przygotowanie pracowników do zmian kariery poprzez podnoszenie umiejętności"
       contact:

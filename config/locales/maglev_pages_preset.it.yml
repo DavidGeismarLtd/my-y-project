@@ -9,40 +9,44 @@ it:
         title: "Home"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Creare una <b>cultura dell'apprendimento</b> continua"
-            subtitle: "Con l'offerta di sottoscrizione Rise Up Content, puoi migliorare l'apprendimento dei tuoi clienti grazie a una formazione online mirata e interattiva."
+            subtitle: "Con l'offerta di sottoscrizione Rise Up Content, puoi migliorare l'esperienza di apprendimento dei tuoi clienti attraverso una formazione online mirata e interattiva."
             cta: "Scopri di più su di noi"
           feature_key_points:
             title: "I nostri valori fondamentali"
             subtitle: "Esplora tutti i nostri servizi digitali di presentazione"
             list_item_1:
               title: "Universale e mirato"
-              description: "Offri contenuti adatti alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti."
+              description: "Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti."
             list_item_2:
               title: "Connetti e usa"
-              description: "Approfitta di contenuti integrati rapidamente e facilmente nel tuo Rise Up LMS/LXP."
+              description: "Approfitta di contenuti integrati rapidamente e facilmente nel tuo LMS/LXP Rise Up."
             list_item_3:
-              title: "Esperto"
-              description: "Beneficia dell'esperienza dei nostri progettisti didattici e creatori di contenuti."
+              title: "Esperti"
+              description: "Approfitta dell'esperienza dei nostri progettisti didattici e creatori di contenuti."
           feature_inline_details:
-            title: "Scaletta"
+            title: "Playlist"
             subtitle: "Come funzionano le playlist?"
             description: "Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti.Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti.Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti.Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti.Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti.Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti."
           shop_spotlight_courses:
-            title: "Corsi in primo piano"
-            subtitle: "Scopri i contenuti più popolari del mese tra i nostri utenti."
+            title: "Corsi in evidenza"
+            subtitle: "Scopri i contenuti più apprezzati dai nostri utenti questo mese."
             cta:
-              text: "Vedi tutti i corsi"
-              href: "##"
+              text: "Vedi i miei corsi"
+              href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
-            title: "Le nostre categorie"
+            title: "Tutte le categorie"
             subtitle: "Scopri tutte le categorie"
           content_video_and_description:
-            title: "Migliora la comunicazione con l'<b>ascolto attivo</b>"
+            title: "Migliorare la comunicazione attraverso l'<b>ascolto attivo</b>"
             description: "Scopri e metti in pratica le tecniche di ascolto per migliorare il tuo comportamento verbale e non verbale. Una competenza ultra-trasversale, utile in qualsiasi situazione di comunicazione interpersonale."
             cta:
               text: "Leggi di più"
-              href: "##"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "Ti formiamo nel cloud computing da 30 anni!"
@@ -51,13 +55,13 @@ it:
             subtitle: "Cosa dicono di noi"
           contact_content_image:
             title: "Trova il corso giusto per te"
-            body: "Trova facilmente il corso perfetto per le tue esigenze o lasciati guidare dai nostri consigli intelligenti per la migliore esperienza di apprendimento."
+            body: "Trova facilmente il corso perfetto per le tue esigenze o lasciati guidare dai nostri suggerimenti intelligenti per la migliore esperienza di apprendimento."
             cta_primary:
-              text: "Prova i nostri contenuti"
-              href: "##"
+              text: "Prova questo contenuto"
+              href: "#"
             cta_secondary:
               text: "Contattaci"
-              href: "##"
+              href: "#"
             contact_function: "Consulente assicurativo"
             contact_us_title: "Contattaci"
             skill_1:

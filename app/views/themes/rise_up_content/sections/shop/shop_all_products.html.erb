@@ -1,0 +1,36 @@
+<%= maglev_section.wrapper_tag.div class: 'lg:grid lg:grid-cols-12 min-h-screen' do %>
+  <div class="lg:col-span-12 relative bg-riseup-light-hero-background">
+    <% if section.settings.with_text.true? %>
+      <section class="px-4 py-5 md:px-10 lg:py-20 overflow-hidden relative">
+        <div class="container max-w-[94.5rem] m-auto sm:px-2 z-30 relative">
+          <div class="mx-auto w-full md:mx-0 lg:w-3/4">
+            <%= maglev_section.setting_tag :title, html_tag: 'h1', id: 'hero-title', class: "text-4xl lg:text-5xl font-bold leading-none", style: "color: #{section.settings.title_color};" %>
+            <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: "font-light text-md md:text-xl mt-4", style: "color: #{section.settings.subtitle_color};" %>
+          </div>
+        </div>
+        <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20"></div>
+        <div class="absolute top-0 left-0 right-0 bottom-0 z-0" style="background-image: linear-gradient(to right, <%= section.settings.header_gradient_start %>, <%= section.settings.header_gradient_end %>);"></div>
+      </section>
+    <% end %>
+
+    <div class="px-4 md:px-10">
+      <div class="max-w-[94.5rem] m-auto">
+        <div class="lg:flex gap-6 px-8 py-6 items-start">
+          <% if maglev_section.settings.display_filters.true? %>
+            <aside class='min-w-[290px] hidden lg:block'>
+              <div class="border border-inputs-border-default bg-white rounded-lg overflow-hidden">
+                <div class="sr-only"><%= t('screen_reader.filters.title') %></div>
+                <h2 class="sr-only"><%= t('screen_reader.filters.title') %></h2>
+                <%= render 'products/filters', url: main_app.products_path %>
+              </div>
+            </aside>
+          <% end %>
+
+          <div class="gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 xl:max-w-7xl xl:mx-auto" data-controller='lazyload'>
+            <%= render ProductComponent.with_collection(all_products) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

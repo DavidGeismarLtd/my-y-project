@@ -9,59 +9,63 @@ ro:
         title: "Acasă"
         sections:
           hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Creați o <b>cultură a învățării</b> continuu"
-            subtitle: "Cu oferta de Abonament Rise Up Content, îmbunătățiți experiența de învățare a cursanților prin instruire online interactivă și personalizată."
+            subtitle: "Cu oferta de abonament Rise Up Content, îmbunătățiți experiența de învățare a cursanților dumneavoastră prin instruire online specifică și interactivă."
             cta: "Mai multe despre noi"
           feature_key_points:
-            title: "Valorile noastre fundamentale"
+            title: "Valorile noastre principale"
             subtitle: "Explorați toate serviciile noastre digitale de prezentare"
             list_item_1:
-              title: "Universal și personalizat"
+              title: "Universal și țintit"
               description: "Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi."
             list_item_2:
-              title: "Conectare și utilizare"
-              description: "Beneficiați de conținut integrat rapid și ușor în platforma dvs. Rise Up LMS/LXP."
+              title: "Plug-and-Play"
+              description: "Beneficiați de conținut integrat rapid și ușor în platforma dumneavoastră Rise Up LMS/LXP."
             list_item_3:
-              title: "Expert"
-              description: "Beneficiați de experiența designerilor noștri instrucționali și a creatorilor de conținut."
+              title: "Experți"
+              description: "Beneficiați de expertiza designerilor noștri instrucționali și a creatorilor de conținut."
           feature_inline_details:
             title: "Listă de redare"
             subtitle: "Cum funcționează listele de redare?"
-            description: "Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi. Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi. Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi. Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi. Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi. Oferă conținut adaptat la limba, nivelul și ritmul de învățare al angajaților tăi."
+            description: "Oferiți conținut adaptat la limba, nivelul și ritmul de învățare al angajaților dumneavoastră. Oferiți conținut adaptat la limba, nivelul și ritmul de învățare al angajaților dumneavoastră. Oferiți conținut adaptat la limba, nivelul și ritmul de învățare al angajaților dumneavoastră. Oferiți conținut adaptat la limba, nivelul și ritmul de învățare al angajaților dumneavoastră. Oferiți conținut adaptat la limba, nivelul și ritmul de învățare al angajaților dumneavoastră. Oferiți conținut adaptat la limba, nivelul și ritmul de învățare al angajaților dumneavoastră."
           shop_spotlight_courses:
-            title: "Cursuri în centrul atenției"
-            subtitle: "Aflați mai multe despre cel mai popular conținut al lunii, apreciat de utilizatorii noștri."
+            title: "Cursuri în atenție"
+            subtitle: "Aflați mai multe despre cel mai popular conținut al lunii al utilizatorilor noștri."
             cta:
-              text: "Vezi toate cursurile"
+              text: "Vedeți toate cursurile"
               href: " #"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
           shop_categories:
             title: "Categoriile noastre"
-            subtitle: "Descoperă toate categoriile"
+            subtitle: "Cunoașteți toate categoriile"
           content_video_and_description:
             title: "O comunicare mai bună prin <b>ascultare activă</b>"
-            description: "Descoperă și exersează tehnici de ascultare pentru a-ți îmbunătăți comportamentul verbal și nonverbal. O competență ultra-transversală, utilă în orice situație de comunicare interpersonală."
+            description: "Descoperă și practică tehnici de ascultare pentru a-ți îmbunătăți comportamentul verbal și nonverbal. O competență ultra-transversală, utilă în orice situație de comunicare interpersonală."
             cta:
               text: "Citește mai mult"
-              href: " #"
+              href: "&#35;"
           all_products:
             title: "Cloud Academy"
             subtitle: "Vă oferim cursuri de cloud computing de 30 de ani!"
           testimonial_slider:
-            title: "Testimoniale"
+            title: "Mărturii"
             subtitle: "Ce spun oamenii despre noi"
           contact_content_image:
             title: "Găsește cursul potrivit pentru tine"
-            body: "Găsește cu ușurință cursul perfect pentru nevoile tale sau lasă-te ghidat de recomandările noastre inteligente pentru cea mai bună experiență de învățare."
+            body: "Găsește cu ușurință cursul perfect pentru nevoile tale sau lasă recomandările noastre inteligente să te ghideze către cea mai bună experiență de învățare."
             cta_primary:
               text: "Încearcă conținutul nostru"
-              href: " #"
+              href: "&#35;"
             cta_secondary:
               text: "Contactează-ne"
-              href: " #"
+              href: "&#35;"
             contact_function: "Consultant în asigurări"
             contact_us_title: "Contactează-ne"
             skill_1:
-              title: "Competențe transversale"
+              title: "Competențe non-tehnice"
             skill_2:
               title: "Competențe tehnice"
             skill_3:
