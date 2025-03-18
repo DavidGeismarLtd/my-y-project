@@ -4653,6 +4653,7 @@ nl:
     registration_requests:
       payment_link_sent: Betalingslink werd succesvol verzonden
       missing_stripe_price_id: Vul de Stripe prijs-id in
+      inconsistent_stripe_payment_mode: Betaalmodi van Stripe in producten die bij dit registratieverzoek horen zijn inconsistent, we kunnen geen betalingslink genereren. Zorg ervoor dat al uw producten dezelfde betalingsmodus hebben.
       registration_request_rejected: Registratieverzoek werd afgewezen
       registration_request_approved: Registratieverzoek werd goedgekeurd
       approve_modal:

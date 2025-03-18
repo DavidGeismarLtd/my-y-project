@@ -4590,6 +4590,7 @@ zh-CN:
     registration_requests:
       payment_link_sent: 付款链接已成功地发送
       missing_stripe_price_id: 请填写Stripe价格ID
+      inconsistent_stripe_payment_mode: 与此个注册请求相关的产品中的Stripe付款模式不一致，因此我们无法生成付款链接。请确保您所有的产品都有相同的付款模式。
       registration_request_rejected: 个注册请求被拒绝
       registration_request_approved: 个注册请求已批准
       approve_modal:

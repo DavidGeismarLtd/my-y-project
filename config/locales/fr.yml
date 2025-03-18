@@ -4644,6 +4644,7 @@ fr:
     registration_requests:
       payment_link_sent: Le lien d'achat a été envoyé enregistré avec succès
       missing_stripe_price_id: Veuillez remplir le champ de l'identifiant de prix Stripe
+      inconsistent_stripe_payment_mode: Les modes de paiement Stripe dans les produits associés à cette demande d'inscription LMS sont incohérents, nous ne pouvons pas générer un lien de paiement. Veuillez vous assurer que tous vos produits ont le même mode de paiement.
       registration_request_rejected: La demande d'inscription LMS a été rejetée
       registration_request_approved: La demande d'inscription LMS a été approuvée
       approve_modal:

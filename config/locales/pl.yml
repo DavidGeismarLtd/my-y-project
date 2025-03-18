@@ -4007,7 +4007,7 @@ pl:
         title: "Nasi partnerzy"
         subtitle: "Odkryj naszych partnerów"
       show:
-        title: "Poznaj ich szkolenia"
+        title: "Poznaj jego szkolenia"
     footer:
       account: Konto
       ressources: Zasoby
@@ -4775,6 +4775,7 @@ pl:
     registration_requests:
       payment_link_sent: Link do płatności został pomyślnie wysłany
       missing_stripe_price_id: Wypełnij identyfikator ceny Stripe
+      inconsistent_stripe_payment_mode: Tryby płatności Stripe w produktach powiązanych z tym żądaniem rejestracji są niezgodne, nie możemy wygenerować linku do płatności. Upewnij się, że wszystkie Twoje produkty mają taki sam tryb płatności.
       registration_request_rejected: Żądanie rejestracji zostało odrzucone
       registration_request_approved: Żądanie rejestracji zostało zatwierdzone
       approve_modal:

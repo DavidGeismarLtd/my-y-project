@@ -4714,6 +4714,7 @@ ro:
     registration_requests:
       payment_link_sent: Linkul de plată a fost trimis cu succes
       missing_stripe_price_id: Vă rugăm să completați ID-ul prețului Stripe
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

@@ -4653,6 +4653,7 @@ de:
     registration_requests:
       payment_link_sent: Der Zahlungslink wurde erfolgreich gesendet
       missing_stripe_price_id: Bitte füllen Sie die Stripe-Preis-ID aus
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:

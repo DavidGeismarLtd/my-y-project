@@ -4653,6 +4653,7 @@
     registration_requests:
       payment_link_sent: Betalingslenken ble sendt
       missing_stripe_price_id: Vennligst fyll inn Stripe pris-id
+      inconsistent_stripe_payment_mode: Stripe betalingsmodus i produkter som er knyttet til denne registreringsforespørselen er ukonsekventet, vi kan ikke generere en betalingslenke. Vennligst forsikre deg om at alle produktene har samme betalingsmodus.
       registration_request_rejected: Registreringsforespørselen ble avvist
       registration_request_approved: Registreringsforespørselen ble godkjent
       approve_modal:

@@ -4592,6 +4592,7 @@ ko:
     registration_requests:
       payment_link_sent: 결제 링크가 성공적으로 전송되었습니다.
       missing_stripe_price_id: Stripe 가격 ID를 입력하십시오.
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
       approve_modal:
