@@ -63,7 +63,7 @@ class User < ApplicationRecord
   has_many :user_roles, dependent: :destroy
   has_many :roles, through: :user_roles
 
-  before_validation :set_username_from_email, if: -> { username.blank? && email.present? && provider.blank? }
+  before_validation :set_username_from_email, if: -> { new_record? && username.blank? && email.present? && provider.blank? }
   # devise
   devise(
     :invitable, :database_authenticatable, :registerable,
