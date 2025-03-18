@@ -476,6 +476,8 @@ vi:
       product_id: Sản phẩm
       quantity: Số lượng
     registration_request:
+      rejection_reason: Lý do từ chối
+      billable: Đơn vị chịu trách nhiệm thanh toán
       billable_kind: Loại có thể tính phí
       billable_kinds:
         individual: Cá nhân
@@ -1235,6 +1237,8 @@ vi:
         product_id: Sản phẩm
         quantity: Số lượng
       registration_request:
+        rejection_reason: Lý do từ chối
+        billable: Đơn vị chịu trách nhiệm thanh toán
         billable_kind: Loại có thể lập hóa đơn
         billable_kinds:
           individual: Cá nhân
@@ -2000,6 +2004,8 @@ vi:
         product_id: Sản phẩm
         quantity: Số lượng
       registration_request:
+        rejection_reason: Lý do từ chối
+        billable: Thực thể có thể thanh toán
         billable_kind: Dạng hóa đơn
         billable_kinds:
           individual: Cá nhân
@@ -2919,6 +2925,8 @@ vi:
         product_id: Sản phẩm
         quantity: Số lượng
       registration_request:
+        rejection_reason: Lý do từ chối
+        billable: Thực thể có thể thanh toán
         billable_kind: Loại có thể lập hóa đơn
         billable_kinds:
           individual: Cá nhân
@@ -4574,6 +4582,9 @@ vi:
     registration_requests:
       payment_link_sent: Liên kết thanh toán đã được gửi thành công
       missing_stripe_price_id: Hãy điền vào trường này
+      inconsistent_stripe_payment_mode: Các chế độ thanh toán Stripe trong các sản phẩm liên quan đến yêu cầu đăng ký này không đồng nhất, chúng tôi không thể tạo liên kết thanh toán. Vui lòng đảm bảo tất cả sản phẩm của bạn có cùng chế độ thanh toán.
+      registration_request_rejected: Yêu cầu đăng ký đã bị từ chối
+      registration_request_approved: Yêu cầu đăng ký đã được chấp nhận
       approve_modal:
         title: Phê duyệt yêu cầu đăng ký
         description: Vui lòng chọn cách bạn muốn tiến hành với yêu cầu đăng ký này. Bạn có thể phê duyệt ngay lập tức, phê duyệt tùy thuộc vào thanh toán, hoặc từ chối nếu cần thiết.

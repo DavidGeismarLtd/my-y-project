@@ -476,6 +476,8 @@ ar:
       product_id: المُنتج
       quantity: الكمية
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: نوع قابل للفوترة
       billable_kinds:
         individual: فردي
@@ -1235,6 +1237,8 @@ ar:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
@@ -2000,6 +2004,8 @@ ar:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
@@ -3199,6 +3205,8 @@ ar:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
@@ -4874,6 +4882,9 @@ ar:
     registration_requests:
       payment_link_sent: تم إرسال رابط الدفع بنجاح
       missing_stripe_price_id: يرجى ملء حقل سعر Stripe
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: الموافقة على طلب التسجيل
         description: يرجى اختيار الطريقة التي تريد أن تتعامل بها مع طلب التسجيل هذا. يمكنك اعتماده على الفور، أو اعتماده مع مراعاة الدفع، أو رفضه إذا لزم الأمر.

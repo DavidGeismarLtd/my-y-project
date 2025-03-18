@@ -476,6 +476,8 @@ ru:
       product_id: Товар
       quantity: Количество
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: Тип плательщика
       billable_kinds:
         individual: Физическое лицо
@@ -1235,6 +1237,8 @@ ru:
         product_id: Товар
         quantity: Количество
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Тип плательщика
         billable_kinds:
           individual: Физическое лицо
@@ -2000,6 +2004,8 @@ ru:
         product_id: Товар
         quantity: Количество
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Тип плательщика
         billable_kinds:
           individual: Физическое лицо
@@ -3087,6 +3093,8 @@ ru:
         product_id: Товар
         quantity: Количество
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Тип плательщика
         billable_kinds:
           individual: Физическое лицо
@@ -4756,6 +4764,9 @@ ru:
     registration_requests:
       payment_link_sent: Ссылка для оплаты успешно отправлена
       missing_stripe_price_id: Заполните идентификатор цены Stripe
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: Одобрить запрос на регистрацию
         description: Пожалуйста, выберите, как вы хотите поступить с этим запросом на регистрацию. Вы можете одобрить его немедленно, одобрить его при условии оплаты или отклонить, если необходимо.

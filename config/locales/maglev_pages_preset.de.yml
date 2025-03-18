@@ -71,7 +71,7 @@ de:
             skill_3:
               title: "Schulungskurse"
           footer_01:
-            catch_phrase: "Mitarbeiter durch Upskilling auf Karriereveränderungen vorbereiten"
+            catch_phrase: "Mitarbeiter durch Upskilling auf Berufswechsel vorbereiten"
       contact:
         title: "Kontakt"
         sections:
@@ -93,7 +93,7 @@ de:
             title: "Bitte wählen Sie den Kontotyp aus, den Sie erstellen möchten"
             individual_account_title: "Ein Konto für eine Einzelperson erstellen"
             individual_account_body: ""
-            team_account_title: "Erstellen Sie ein Geschäftskonto"
+            team_account_title: "Ein Geschäftskonto erstellen"
             team_account_body: ""
             existing_account_title: "Sie haben bereits ein Konto? Anmelden"
             existing_account_body: ""

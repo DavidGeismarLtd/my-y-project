@@ -476,6 +476,8 @@ th:
       product_id: ผลิตภัณฑ์
       quantity: ปริมาณ
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: ประเภทที่เรียกเก็บเงินได้
       billable_kinds:
         individual: บุคคลทั่วไป
@@ -1235,6 +1237,8 @@ th:
         product_id: ผลิตภัณฑ์
         quantity: ปริมาณ
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: ประเภทผู้ชำระเงิน
         billable_kinds:
           individual: บุคคลทั่วไป
@@ -2000,6 +2004,8 @@ th:
         product_id: ผลิตภัณฑ์
         quantity: ปริมาณ
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: ประเภทที่เรียกเก็บเงินได้
         billable_kinds:
           individual: บุคคลทั่วไป
@@ -2919,6 +2925,8 @@ th:
         product_id: ผลิตภัณฑ์
         quantity: ปริมาณ
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: ประเภทที่เรียกเก็บเงินได้
         billable_kinds:
           individual: บุคคลทั่วไป
@@ -4576,6 +4584,9 @@ th:
     registration_requests:
       payment_link_sent: ส่งลิงก์การชำระเงินเรียบร้อยแล้ว
       missing_stripe_price_id: Please fill the Stripe price id
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: อนุมัติคำขอการลงทะเบียน
         description: โปรดเลือกว่าคุณต้องการดำเนินการอย่างไรกับคำขอการลงทะเบียนนี้ คุณสามารถอนุมัติได้ทันที อนุมัติเมื่อชำระเงินแล้ว หรือปฏิเสธได้หากจำเป็น

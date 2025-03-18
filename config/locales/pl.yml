@@ -476,6 +476,8 @@ pl:
       product_id: Produkt
       quantity: Ilość
     registration_request:
+      rejection_reason: Powód odrzucenia
+      billable: Podmiot do rozliczeń
       billable_kind: Rodzaj rozliczenia
       billable_kinds:
         individual: Osoba fizyczna
@@ -1235,6 +1237,8 @@ pl:
         product_id: Produkt
         quantity: Ilość
       registration_request:
+        rejection_reason: Powód odrzucenia
+        billable: Podmiot do rozliczeń
         billable_kind: Rodzaj podlegający opłacie
         billable_kinds:
           individual: Indywidualny
@@ -2000,6 +2004,8 @@ pl:
         product_id: Produkt
         quantity: Ilość
       registration_request:
+        rejection_reason: Powód odrzucenia
+        billable: Podmiot rozliczający
         billable_kind: Rodzaj rozliczeniowy
         billable_kinds:
           individual: Indywidualny
@@ -3087,6 +3093,8 @@ pl:
         product_id: Produkt
         quantity: Ilość
       registration_request:
+        rejection_reason: Powód odrzucenia
+        billable: Podmiot rozliczający
         billable_kind: Rodzaj obciążenia
         billable_kinds:
           individual: Osobisty
@@ -4756,6 +4764,9 @@ pl:
     registration_requests:
       payment_link_sent: Link do płatności został pomyślnie wysłany
       missing_stripe_price_id: Wypełnij identyfikator ceny Stripe
+      inconsistent_stripe_payment_mode: Tryby płatności Stripe w produktach powiązanych z tym żądaniem rejestracji są niezgodne, nie możemy wygenerować linku do płatności. Upewnij się, że wszystkie Twoje produkty mają taki sam tryb płatności.
+      registration_request_rejected: Żądanie rejestracji zostało odrzucone
+      registration_request_approved: Żądanie rejestracji zostało zatwierdzone
       approve_modal:
         title: Zatwierdź Żądanie rejestracji
         description: Proszę wybrać, jak chcesz postąpić z tym Żądaniem rejestracji. Możesz je zatwierdzić natychmiast, zatwierdzić z zastrzeżeniem płatności lub odrzucić, jeśli to konieczne.

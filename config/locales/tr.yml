@@ -476,6 +476,8 @@ tr:
       product_id: Ürün
       quantity: Miktar
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: Fatura Edilebilir Tür
       billable_kinds:
         individual: Bireysel
@@ -1235,6 +1237,8 @@ tr:
         product_id: Ürün
         quantity: Miktar
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Faturalandırılabilir tür
         billable_kinds:
           individual: Bireysel
@@ -2000,6 +2004,8 @@ tr:
         product_id: Ürün
         quantity: Miktar
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Faturalandırılabilir tür
         billable_kinds:
           individual: Bireysel
@@ -2975,6 +2981,8 @@ tr:
         product_id: Ürün
         quantity: Miktar
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Fatura Edilebilir Tür
         billable_kinds:
           individual: Bireysel
@@ -4636,6 +4644,9 @@ tr:
     registration_requests:
       payment_link_sent: Ödeme bağlantısı başarıyla gönderildi
       missing_stripe_price_id: Lütfen Stripe fiyat kimliğini doldurun
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: Kayıt isteğini onayla
         description: Lütfen bu kayıt isteğiyle nasıl devam etmek istediğinizi seçin. İsteği hemen onaylayabilir, ödemeye tabi olarak onaylayabilir veya gerekirse reddedebilirsiniz.

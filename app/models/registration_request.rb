@@ -29,6 +29,7 @@
 #  fk_rails_...  (organization_id => organizations.id)
 #  fk_rails_...  (user_id => users.id)
 #
+class InconsistentStripePaymentModeError < StandardError; end
 class MissingStripePriceId < StandardError; end
 class RegistrationRequest < ApplicationRecord
   include Tenantable
@@ -84,6 +85,15 @@ class RegistrationRequest < ApplicationRecord
       registration_request: self,
       rationale: 'registration_request_approved'
     )
+  end
+
+  def stripe_payment_link_mode
+    payment_modes = line_items.map { |line_item| line_item.product.payment_mode }.uniq
+    if payment_modes.size > 1
+      raise InconsistentStripePaymentModeError, "Different stripe payment modes for products in registration request #{id}"
+    end
+  
+    payment_modes.first
   end
 
   def products_metadata

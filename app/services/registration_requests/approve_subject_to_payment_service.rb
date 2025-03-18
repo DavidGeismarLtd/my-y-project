@@ -18,7 +18,10 @@ module RegistrationRequests
     def payment_link
       @payment_link ||= Stripe::PaymentLink.create(
         payment_link_params,
-        stripe_headers(account: account)
+        stripe_headers(
+          account: account, 
+          requested_mode: registration_request.stripe_payment_link_mode
+        )
       )
     end
 

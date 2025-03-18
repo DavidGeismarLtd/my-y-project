@@ -476,6 +476,8 @@ cs:
       product_id: Produkt
       quantity: Množství
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: Typ plátce
       billable_kinds:
         individual: Fyzická osoba
@@ -1235,6 +1237,8 @@ cs:
         product_id: Produkt
         quantity: Množství
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Typ plátce
         billable_kinds:
           individual: Jednotlivec
@@ -2000,6 +2004,8 @@ cs:
         product_id: Produkt
         quantity: Množství
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Typ plátce
         billable_kinds:
           individual: Fyzická osoba
@@ -3087,6 +3093,8 @@ cs:
         product_id: Produkt
         quantity: Množství
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Typ fakturace
         billable_kinds:
           individual: Jednotlivec
@@ -4756,6 +4764,9 @@ cs:
     registration_requests:
       payment_link_sent: Platba byla úspěšně odeslána
       missing_stripe_price_id: Vyplňte Stripe price id
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: Schválit žádost o registraci
         description: Vyberte, jak chcete s touto žádostí o registraci pokračovat. Můžete ji schválit okamžitě, schválit ji s podmínkou platby nebo ji v případě potřeby zamítnout.

@@ -476,6 +476,8 @@ it:
       product_id: Prodotto
       quantity: Quantità
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: Tipo fatturabile
       billable_kinds:
         individual: Individuo
@@ -1235,6 +1237,8 @@ it:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
@@ -2000,6 +2004,8 @@ it:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
@@ -2975,6 +2981,8 @@ it:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
@@ -4636,6 +4644,9 @@ it:
     registration_requests:
       payment_link_sent: Il link per il pagamento è stato inviato correttamente
       missing_stripe_price_id: Compila questo campo Stripe price id
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: Approva la richiesta di registrazione
         description: Scegli come desideri procedere con questa richiesta di registrazione. Puoi approvarla immediatamente, approvarla previo pagamento o rifiutarla se necessario.

@@ -476,6 +476,8 @@ sr-Latn:
       product_id: Proizvod
       quantity: Količina
     registration_request:
+      rejection_reason: Razlog odbijanja
+      billable: Obračunska jedinica
       billable_kind: Vrsta korisnika
       billable_kinds:
         individual: Pojedinac
@@ -1235,6 +1237,8 @@ sr-Latn:
         product_id: Proizvod
         quantity: Količina
       registration_request:
+        rejection_reason: Razlog odbijanja
+        billable: Obračunska jedinica
         billable_kind: Tip za naplatu
         billable_kinds:
           individual: Individualno
@@ -2000,6 +2004,8 @@ sr-Latn:
         product_id: Proizvod
         quantity: Količina
       registration_request:
+        rejection_reason: Razlog odbijanja
+        billable: Entitet koji se može naplatiti
         billable_kind: Vrsta za naplatu
         billable_kinds:
           individual: Individualno
@@ -3031,6 +3037,8 @@ sr-Latn:
         product_id: Proizvod
         quantity: Količina
       registration_request:
+        rejection_reason: Razlog odbijanja
+        billable: Entitet koji se može naplatiti
         billable_kind: Vrsta naplate
         billable_kinds:
           individual: Pojedinac
@@ -4696,6 +4704,9 @@ sr-Latn:
     registration_requests:
       payment_link_sent: Link za plaćanje je uspešno poslat
       missing_stripe_price_id: Popunite Stripe cenu id
+      inconsistent_stripe_payment_mode: Načini plaćanja putem Stripe-a u proizvodima povezanim sa ovim zahtevom za registraciju su nesaglasni, ne možemo generisati link za plaćanje. Molimo vas, osigurajte da svi vaši proizvodi imaju isti način plaćanja.
+      registration_request_rejected: Registracija je odbijena
+      registration_request_approved: Registracija je odobrena
       approve_modal:
         title: Odobri zahtev za registraciju
         description: Molimo vas da odaberete kako želite da nastavite sa ovim zahtevom za registraciju. Možete ga odmah odobriti, odobriti ga uz uslov da se izvrši plaćanje ili ga odbaciti ako je potrebno.

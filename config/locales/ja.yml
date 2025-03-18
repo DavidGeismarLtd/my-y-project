@@ -476,6 +476,8 @@ ja:
       product_id: 製品
       quantity: 数量
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: 請求先の種類
       billable_kinds:
         individual: 個人
@@ -1235,6 +1237,8 @@ ja:
         product_id: 製品
         quantity: 数量
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: 請求対象の種類
         billable_kinds:
           individual: 個人
@@ -2000,6 +2004,8 @@ ja:
         product_id: 製品
         quantity: 数量
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: 請求対象の種類
         billable_kinds:
           individual: 個人
@@ -2919,6 +2925,8 @@ ja:
         product_id: 製品
         quantity: 数量
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Billable kind
         billable_kinds:
           individual: 個人
@@ -4576,6 +4584,9 @@ ja:
     registration_requests:
       payment_link_sent: 支払いリンクは正常に送信されました
       missing_stripe_price_id: '「Stripe価格ID」を入力してください'
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: 登録リクエストを承認する
         description: この登録リクエストにどのように対応するかを選択してください。すぐに承認するか、支払いを条件として承認するか、または必要に応じて却下することができます

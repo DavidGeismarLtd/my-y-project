@@ -476,6 +476,8 @@ ro:
       product_id: Produs
       quantity: Cantitate
     registration_request:
+      rejection_reason: Rejection reason
+      billable: Billable Entity
       billable_kind: Tip facturabil
       billable_kinds:
         individual: Persoană fizică
@@ -1235,6 +1237,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Tip facturabil
         billable_kinds:
           individual: Persoană fizică
@@ -2000,6 +2004,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Tip facturabil
         billable_kinds:
           individual: Persoană fizică
@@ -3031,6 +3037,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
+        rejection_reason: Rejection reason
+        billable: Billable Entity
         billable_kind: Tip facturabil
         billable_kinds:
           individual: Persoană fizică
@@ -4696,6 +4704,9 @@ ro:
     registration_requests:
       payment_link_sent: Linkul de plată a fost trimis cu succes
       missing_stripe_price_id: Vă rugăm să completați ID-ul prețului Stripe
+      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
+      registration_request_rejected: Registration request was rejected
+      registration_request_approved: Registration request was approved
       approve_modal:
         title: Aprobați solicitarea de înregistrare
         description: Vă rugăm să alegeți cum doriți să procedați cu privire la această solicitare de înregistrare. O puteți aproba imediat, o puteți aproba sub rezerva plății sau o puteți respinge, dacă este necesar.

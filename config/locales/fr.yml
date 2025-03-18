@@ -476,6 +476,8 @@ fr:
       product_id: Produit
       quantity: Quantité
     registration_request:
+      rejection_reason: Raison du rejet
+      billable: Entité facturable
       billable_kind: Type
       billable_kinds:
         individual: Particulier
@@ -1235,6 +1237,8 @@ fr:
         product_id: Produit
         quantity: Quantité
       registration_request:
+        rejection_reason: Raison du rejet
+        billable: Type d'entité facturable
         billable_kind: Type
         billable_kinds:
           individual: Particulier
@@ -2000,6 +2004,8 @@ fr:
         product_id: Produit
         quantity: Quantité
       registration_request:
+        rejection_reason: Raison du rejet
+        billable: Entité facturable
         billable_kind: Type
         billable_kinds:
           individual: Particulier
@@ -2975,6 +2981,8 @@ fr:
         product_id: Produit
         quantity: Quantité
       registration_request:
+        rejection_reason: Raison du rejet
+        billable: Type d'entité facturable
         billable_kind: Type
         billable_kinds:
           individual: Particulier
@@ -4627,6 +4635,9 @@ fr:
     registration_requests:
       payment_link_sent: Le lien d'achat a été envoyé enregistré avec succès
       missing_stripe_price_id: Veuillez remplir le champ de l'identifiant de prix Stripe
+      inconsistent_stripe_payment_mode: Les modes de paiement Stripe dans les produits associés à cette demande d'inscription LMS sont incohérents, nous ne pouvons pas générer un lien de paiement. Veuillez vous assurer que tous vos produits ont le même mode de paiement.
+      registration_request_rejected: La demande d'inscription LMS a été rejetée
+      registration_request_approved: La demande d'inscription LMS a été approuvée
       approve_modal:
         title: Valider la demande d'inscription LMS
         description: Veuillez choisir comment vous souhaitez procéder avec cette demande d'inscription LMS. Vous pouvez l'approuver immédiatement, l'approuver sous réserve d'achat, ou la refuser si nécessaire.

@@ -476,6 +476,8 @@ el:
       product_id: Προϊόν
       quantity: Ποσότητα
     registration_request:
+      rejection_reason: Λόγος Απόρριψης
+      billable: Οντότητα Χρέωσης
       billable_kind: Τύπος χρέωσης
       billable_kinds:
         individual: Ατομικός
@@ -1235,6 +1237,8 @@ el:
         product_id: Προϊόν
         quantity: Ποσότητα
       registration_request:
+        rejection_reason: Λόγος Απόρριψης
+        billable: Οντότητα Χρέωσης
         billable_kind: Τιμολογήσιμο είδος
         billable_kinds:
           individual: Ατομικό
@@ -2000,6 +2004,8 @@ el:
         product_id: Προϊόν
         quantity: Ποσότητα
       registration_request:
+        rejection_reason: Λόγος Απόρριψης
+        billable: Χρεώσιμη οντότητα
         billable_kind: Τύπος χρέωσης
         billable_kinds:
           individual: Ατομικό
@@ -2975,6 +2981,8 @@ el:
         product_id: Προϊόν
         quantity: Ποσότητα
       registration_request:
+        rejection_reason: Αιτιολογία απόρριψης
+        billable: Χρεώσιμη οντότητα
         billable_kind: Τύπος χρέωσης
         billable_kinds:
           individual: Άτομο
@@ -4636,6 +4644,9 @@ el:
     registration_requests:
       payment_link_sent: Ο σύνδεσμος πληρωμής στάλθηκε επιτυχημένα
       missing_stripe_price_id: Παρακαλούμε συμπληρώστε το αναγνωριστικό τιμής Stripe
+      inconsistent_stripe_payment_mode: Οι τρόποι πληρωμής της Stripe στα προϊόντα που συνδέονται με αυτό το αίτημα εγγραφής είναι ασυνεπείς, δεν μπορούμε να δημιουργήσουμε σύνδεσμο πληρωμής. Παρακαλώ βεβαιωθείτε ότι όλα τα προϊόντα σας έχουν τον ίδιο τρόπο πληρωμής.
+      registration_request_rejected: Το αίτημα εγγραφής απορρίφθηκε
+      registration_request_approved: Το αίτημα εγγραφής εγκρίθηκε
       approve_modal:
         title: Έγκριση αιτήματος εγγραφής
         description: Παρακαλώ επιλέξτε πώς θέλετε να προχωρήσετε με αυτό το αίτημα εγγραφής. Μπορείτε να το εγκρίνετε άμεσα, να το εγκρίνετε υπό την προϋπόθεση της πληρωμής ή να το απορρίψετε εάν χρειάζεται.
