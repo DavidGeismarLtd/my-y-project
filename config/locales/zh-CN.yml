@@ -2701,6 +2701,8 @@ zh-CN:
             email:
               not_found: 找不到电子邮件
     models:
+      entity:
+        other: 合作伙伴
       organization_credit:
         other: 积分
       category:
@@ -3827,6 +3829,12 @@ zh-CN:
   callback_form_submission:
     success: 您的消息已成功发送，我们将很快回复您
   views:
+    entities:
+      index:
+        title: "我们的合作伙伴"
+        subtitle: "发现我们的合作伙伴"
+      show:
+        title: "发现他们的课程"
     footer:
       account: 帐户
       ressources: 资源

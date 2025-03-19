@@ -2701,6 +2701,11 @@ pl:
             email:
               not_found: Email nie znaleziony
     models:
+      entity:
+        one: Partner
+        few: Partnerzy
+        many: Partnerzy
+        other: Partnerzy
       organization_credit:
         one: Kredyt
         few: Kredyty
@@ -3997,6 +4002,12 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    entities:
+      index:
+        title: "Nasi partnerzy"
+        subtitle: "Odkryj naszych partnerów"
+      show:
+        title: "Poznaj jego szkolenia"
     footer:
       account: Konto
       ressources: Zasoby

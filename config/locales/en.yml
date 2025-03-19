@@ -1191,6 +1191,9 @@ en:
             email:
               not_found: Email not found
     models:
+      entity:
+        one: Partner
+        other: Partners
       organization_credit:
         one: Seat
         other: Seats
@@ -1634,6 +1637,12 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Discover our partners"
+      show:
+        title: "Discover their courses"
     footer:
       account: Account
       ressources: Ressources

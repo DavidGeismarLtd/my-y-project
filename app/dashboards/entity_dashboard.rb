@@ -15,6 +15,7 @@ class EntityDashboard < Administrate::BaseDashboard
     color: Field::String,
     entities_products: Field::HasMany,
     name: Field::String,
+    description: Field::Text,
     products: Field::HasMany,
     slug: Field::String,
     created_at: Field::DateTime,
@@ -39,6 +40,7 @@ class EntityDashboard < Administrate::BaseDashboard
     logo
     color
     name
+    description
     products
     slug
     created_at
@@ -52,6 +54,7 @@ class EntityDashboard < Administrate::BaseDashboard
     logo
     color
     name
+    description
     products
   ].freeze
 
@@ -73,4 +76,7 @@ class EntityDashboard < Administrate::BaseDashboard
   # def display_resource(entity)
   #   "Entity ##{entity.id}"
   # end
+  def display_resource(_resource)
+    I18n.t('activerecord.models.entity.other')
+  end
 end

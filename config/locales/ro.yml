@@ -2701,6 +2701,10 @@ ro:
             email:
               not_found: Adresa de email nu a fost găsită
     models:
+      entity:
+        one: Partner
+        few: Partners
+        other: Partners
       organization_credit:
         one: Loc
         few: Locuri
@@ -3941,6 +3945,12 @@ ro:
   callback_form_submission:
     success: Mesajul dumneavoastră a fost trimis cu succes, vă vom răspunde în cel mai scurt timp
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Discover our partners"
+      show:
+        title: "Discover their courses"
     footer:
       account: Cont
       ressources: Resurse

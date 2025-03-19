@@ -2701,6 +2701,9 @@ it:
             email:
               not_found: E-mail non trovata
     models:
+      entity:
+        one: Partner
+        other: Partner
       organization_credit:
         one: Posto
         other: Posti
@@ -3885,6 +3888,12 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Scopri i nostri partner"
+      show:
+        title: "Discover their courses"
     footer:
       account: Account
       ressources: Ressources

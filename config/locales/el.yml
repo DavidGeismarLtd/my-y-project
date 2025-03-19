@@ -2701,6 +2701,9 @@ el:
             email:
               not_found: Το email δεν βρέθηκε
     models:
+      entity:
+        one: Συνεργάτης
+        other: Συνεργάτες
       organization_credit:
         one: Πίστωση
         other: Πιστώσεις
@@ -3885,6 +3888,12 @@ el:
   callback_form_submission:
     success: Το μήνυμά σας στάλθηκε επιτυχώς, θα επικοινωνήσουμε μαζί σας σύντομα
   views:
+    entities:
+      index:
+        title: "Οι συνεργάτες μας"
+        subtitle: "Ανακαλύψτε τους συνεργάτες μας"
+      show:
+        title: "Ανακαλύψτε τις καταρτίσεις τους"
     footer:
       account: Λογαριασμός
       ressources: Πόροι

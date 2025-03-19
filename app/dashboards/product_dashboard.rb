@@ -109,6 +109,12 @@ class ProductDashboard < Administrate::BaseDashboard
     image_cover: Field::ActiveStorage.with_options(
       export: false
     ),
+    banner: Field::ActiveStorage.with_options(
+      export: false,
+      destroy_url: proc do |_namespace, resource, attachment|
+        [:banner_admin, resource, { attachment_id: attachment.id }]
+      end
+    ),
     image_cover_3x1: Field::ActiveStorage.with_options(
       export: false,
       destroy_url: proc do |_namespace, resource, attachment|
@@ -398,6 +404,7 @@ class ProductDashboard < Administrate::BaseDashboard
       testimonials
       frequently_asked_questions
       image_cover
+      banner
       course_program_pdf
       recommended_products
       ranking_percentage

@@ -2701,6 +2701,11 @@ uk:
             email:
               not_found: Електронну адресу не знайдено
     models:
+      entity:
+        one: Партнер
+        few: Партнери
+        many: Партнери
+        other: Партнери
       organization_credit:
         one: Кредит
         few: Кредити
@@ -3997,6 +4002,12 @@ uk:
   callback_form_submission:
     success: Ваш запит прийнято, ми зв'яжемося з вами найближчим часом
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Ознайомтеся з нашими партнерами"
+      show:
+        title: "Discover their courses"
     footer:
       account: Обліковий запис
       ressources: Ресурси

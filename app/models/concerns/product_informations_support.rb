@@ -11,6 +11,7 @@ module ProductInformationsSupport
     has_one_attached :image_cover_2x1, dependent: :detach
     has_one_attached :image_cover_5x2, dependent: :detach
     has_one_attached :og_image, dependent: :detach
+    has_one_attached :banner, dependent: :detach
     validates_with EmbeddedVideoValidator
     validates :ranking_percentage, numericality: {
       only_integer: true,

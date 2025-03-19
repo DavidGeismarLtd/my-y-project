@@ -2701,6 +2701,10 @@ sr-Latn:
             email:
               not_found: E-pošta nije pronađena
     models:
+      entity:
+        one: Partner
+        few: Partneri
+        other: Partneri
       organization_credit:
         one: Kredit
         few: Krediti
@@ -3941,6 +3945,12 @@ sr-Latn:
   callback_form_submission:
     success: Vaša poruka je uspešno poslata, uskoro ćemo vam se javiti
   views:
+    entities:
+      index:
+        title: "Naši partneri"
+        subtitle: "Upoznajte naše partnere"
+      show:
+        title: "Otkrivanje njihovih kurseva"
     footer:
       account: Nalog
       ressources: Resursi

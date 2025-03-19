@@ -2701,6 +2701,9 @@ bg:
             email:
               not_found: Имейлът не е намерен
     models:
+      entity:
+        one: Партньор
+        other: Партньори
       organization_credit:
         one: Кредит
         other: Кредит
@@ -3885,6 +3888,12 @@ bg:
   callback_form_submission:
     success: Вашето съобщение беше изпратено успешно. Ще се свържем с вас скоро.
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Открийте нашите партньори"
+      show:
+        title: "Discover their courses"
     footer:
       account: Профил
       ressources: Ресурси

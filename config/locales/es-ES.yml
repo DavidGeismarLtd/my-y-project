@@ -2701,6 +2701,9 @@ es:
             email:
               not_found: Correo electrónico no encontrado
     models:
+      entity:
+        one: Socio
+        other: Socios
       organization_credit:
         one: Plaza
         other: Plazas
@@ -3885,6 +3888,12 @@ es:
   callback_form_submission:
     success: Su mensaje se ha enviado correctamente. Contactaremos con usted en breve
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Conozca a nuestros socios"
+      show:
+        title: "Discover their courses"
     footer:
       account: Cuenta
       ressources: Recursos

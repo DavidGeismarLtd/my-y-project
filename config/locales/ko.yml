@@ -2701,6 +2701,8 @@ ko:
             email:
               not_found: 이메일을 찾을 수 없습니다.
     models:
+      entity:
+        other: 파트너
       organization_credit:
         other: 크레딧
       category:
@@ -3829,6 +3831,12 @@ ko:
   callback_form_submission:
     success: 메시지가 성공적으로 전송되었습니다. 곧 연락드리겠습니다
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "파트너 살펴보기"
+      show:
+        title: "Discover their courses"
     footer:
       account: 계정
       ressources: 리소스

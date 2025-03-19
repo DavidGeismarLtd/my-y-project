@@ -23,4 +23,16 @@ module ProductImageSupport
 
     Product::DEFAULT_IMG_COVER
   end
+
+  def banner_url_with_fallback(options = {})
+    if banner.attached?
+      return ActionController::Base.helpers.cl_image_path(banner.key, options.merge!(secure: true))
+    elsif learning_item.respond_to?(:banner)
+      return learning_item.banner
+    elsif learning_item.respond_to?(:img)
+      return learning_item.img
+    end
+
+    Product::DEFAULT_IMG_BANNER
+  end
 end

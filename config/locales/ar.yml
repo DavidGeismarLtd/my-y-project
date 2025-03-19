@@ -2701,6 +2701,13 @@ ar:
             email:
               not_found: لم يتم العثور على البريد الإلكتروني
     models:
+      entity:
+        zero: الشركاء
+        one: الشريك
+        two: الشركاء
+        few: الشركاء
+        many: الشركاء
+        other: الشركاء
       organization_credit:
         zero: نقاط
         one: رصيد
@@ -4107,6 +4114,12 @@ ar:
   callback_form_submission:
     success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "اكتشف شركاءنا"
+      show:
+        title: "Discover their courses"
     footer:
       account: الحساب
       ressources: Ressources

@@ -2701,6 +2701,11 @@ ru:
             email:
               not_found: Электронная почта не найдена
     models:
+      entity:
+        one: Партнер
+        few: Партнеры
+        many: Партнеры
+        other: Партнеры
       organization_credit:
         one: Кредит
         few: Кредита
@@ -3997,6 +4002,12 @@ ru:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Наши партнеры"
+      show:
+        title: "Discover their courses"
     footer:
       account: Аккаунт
       ressources: Ресурсы

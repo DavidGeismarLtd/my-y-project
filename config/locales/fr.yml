@@ -2701,6 +2701,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      entity:
+        one: Partenaire
+        other: Partenaires
       organization_credit:
         one: Place
         other: Places
@@ -3876,6 +3879,12 @@ fr:
   callback_form_submission:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
+    entities:
+      index:
+        title: "Nos partenaires"
+        subtitle: "Découvrez nos partenaires"
+      show:
+        title: "Découvrir ses formations"
     footer:
       account: Compte
       ressources: Ressources

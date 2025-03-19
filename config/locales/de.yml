@@ -2701,6 +2701,9 @@ de:
             email:
               not_found: E-Mail nicht gefunden
     models:
+      entity:
+        one: Partner
+        other: Partner
       organization_credit:
         one: Platz
         other: Plätze
@@ -3885,6 +3888,12 @@ de:
   callback_form_submission:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Entdecken Sie unsere Partner"
+      show:
+        title: "Discover their courses"
     footer:
       account: Konto
       ressources: Ressourcen

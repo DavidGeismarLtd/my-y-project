@@ -2701,6 +2701,9 @@
             email:
               not_found: Epost ikke funnet
     models:
+      entity:
+        one: Partner
+        other: Partnere
       organization_credit:
         one: KreHOLD
         other: Krematisme dits
@@ -3885,6 +3888,12 @@
   callback_form_submission:
     success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
   views:
+    entities:
+      index:
+        title: "Våre partnere"
+        subtitle: "Oppdag våre partnere"
+      show:
+        title: "Oppdag fagene deres"
     footer:
       account: Konto
       ressources: Regnskap

@@ -47,6 +47,7 @@ module Admin
         products: 'fa-fw fa fa-shopping-cart',
         app_styles: 'fa-fw fa fa-paint-brush',
         catalogs: 'fa-fw fa fa-book',
+        entities: 'fa-fw fa-solid fa-handshake',
         'yunoo/paths': 'fa-fw fa fa-road',
         'yunoo/courses': 'fa-fw fa fa-book',
         'three_sixty_learning/programs': 'fa-fw fa fa-graduation-cap',

@@ -2701,6 +2701,11 @@ cs:
             email:
               not_found: E-mail nenalezen
     models:
+      entity:
+        one: Partner
+        few: Partneři
+        many: Partneři
+        other: Partneři
       organization_credit:
         one: Kredit
         few: Kredity
@@ -3997,6 +4002,12 @@ cs:
   callback_form_submission:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
+    entities:
+      index:
+        title: "Our partners"
+        subtitle: "Prozkoumejte naše partnery"
+      show:
+        title: "Discover their courses"
     footer:
       account: Účet
       ressources: Zdroje

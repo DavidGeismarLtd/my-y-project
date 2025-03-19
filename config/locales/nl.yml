@@ -2701,6 +2701,9 @@ nl:
             email:
               not_found: E-mailadres niet gevonden
     models:
+      entity:
+        one: Partner
+        other: Partners
       organization_credit:
         one: Plaats
         other: Plaatsen
@@ -3885,6 +3888,12 @@ nl:
   callback_form_submission:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
+    entities:
+      index:
+        title: "Onze partners"
+        subtitle: "Ontdek onze partners"
+      show:
+        title: "Ontdek hun trainingen"
     footer:
       account: Account
       ressources: Bronnen

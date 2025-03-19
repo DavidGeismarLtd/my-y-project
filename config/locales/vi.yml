@@ -2701,6 +2701,8 @@ vi:
             email:
               not_found: Không tìm thấy email
     models:
+      entity:
+        other: Đối tác
       organization_credit:
         other: Tín dụng
       category:
@@ -3827,6 +3829,12 @@ vi:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    entities:
+      index:
+        title: "Đối tác của chúng tôi"
+        subtitle: "Khám phá các đối tác của chúng tôi"
+      show:
+        title: "Khám phá các khoá học của họ"
     footer:
       account: Tài khoản
       ressources: Tài nguyên
