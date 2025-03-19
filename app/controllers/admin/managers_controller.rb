@@ -7,10 +7,11 @@ module Admin
     # For example, you may want to send an email after a foo is updated.
 
     def create
-      resource = resource_class.new(resource_params)
-      authorize_resource(resource)
+      manager = resource_class.new(resource_params)
+      manager.username = manager.email
+      authorize_resource(manager)
       # TODO: add error if email is wrong
-      invite(resource)
+      invite(manager)
     rescue ActiveRecord::RecordNotUnique => e
       # redirect back
       flash[:error] = I18n.t('activerecord.errors.models.manager.attributes.email.taken')
