@@ -221,3 +221,11 @@ rise_up/custom_header:
   show: true
   destroy: true
   edit: true
+entity:
+  index: true
+  new: true
+  create: true
+  update: true
+  show: true
+  destroy: true
+  edit: true

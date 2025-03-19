@@ -15,6 +15,7 @@
 #  from_line_2                          :string
 #  from_postal_code                     :string
 #  from_tax_number                      :string
+#  learners_to_register                 :jsonb
 #  number                               :string
 #  originator_type                      :string
 #  paystack_data                        :jsonb
