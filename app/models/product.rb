@@ -85,6 +85,7 @@ class Product < ApplicationRecord
   include PaystackProductSupport
   include ProductGtmSupport
   include Tenantable
+  DEFAULT_IMG_BANNER= 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
   PAYSTACK_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription].freeze
   STRIPE_SUPPORTED_ACQUISITION_MODES = %w[no_payment free payment subscription tiered_with_subscription tiered].freeze
