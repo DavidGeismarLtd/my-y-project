@@ -1,0 +1,76 @@
+# Name of the section displayed in the editor UI
+name: "Process List"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: features
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top 
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+- label: "Title"
+  id: title
+  type: text
+  default: "Process"
+
+- label: "Subtitle"
+  id: subtitle
+  type: text
+  default: "How does it works"
+
+# You can define as many types of blocks as you want.
+blocks:
+- name: "Process Item"
+  type: list_item
+  settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Select Your Content"
+  - label: "Description"
+    id: description
+    type: text
+    default: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+  - label: "Icon"
+    id: icon
+    type: icon
+    default: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
+
+blocks_label: Key Points
+
+sample:
+  settings: []
+  blocks: 
+  - type: list_item
+    settings:
+      title: "Select Your Content"
+      description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+      icon: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
+  - type: list_item
+    settings:
+      title: "Test Your Selections"
+      description: "Experience the selected content without any commitment and see how it fits your need."
+      icon: "fas fa-fw fa-solid fa-laptop-file"
+  - type: list_item
+    settings:
+      title: "Validate your playlist"
+      description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+      icon: "fas fa-fw fa-solid fa-box-circle-check"
+  - type: list_item
+    settings:
+      title: "Integration"
+      description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+      icon: "fas fa-fw fa-solid fa-bullseye-pointer"

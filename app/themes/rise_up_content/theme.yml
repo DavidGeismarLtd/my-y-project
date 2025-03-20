@@ -1095,6 +1095,31 @@ presets:
             text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
             href: "#"
         blocks: []
+      - type: 'feature_process_list'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_process_list.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-laptop-file"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-box-circle-check"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-bullseye-pointer"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.description' | t }}"
       - type: 'feature_key_points'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
@@ -1486,6 +1511,31 @@ presets:
             text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
             href: "#"
         blocks: []
+      - type: 'feature_process_list'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_process_list.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-laptop-file"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-box-circle-check"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-bullseye-pointer"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.description' | t }}"
       - type: 'feature_key_points'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
