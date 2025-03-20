@@ -1252,23 +1252,16 @@ presets:
         - type: list_item
           settings:
             product: 'any'
-      - type: 'shop_categories'
+      - type: 'feature_featured_course'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.shop_categories.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_categories.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
+          product: 'any'
+          title: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.title' | t }}"
+          description: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.description' | t }}"
+          logo: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
+          company_name: "Rise Up"
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.cta.text' | t }}"
+            href: "#"
       - type: 'content_video_and_description'
         settings:
           video_url: "https://www.youtube.com/watch?v=_ckCmUfZ9vM"
@@ -1668,23 +1661,16 @@ presets:
         - type: list_item
           settings:
             product: 'any'
-      - type: 'shop_categories'
+      - type: 'feature_featured_course'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.shop_categories.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_categories.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
+          product: 'any'
+          title: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.title' | t }}"
+          description: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.description' | t }}"
+          logo: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
+          company_name: "Rise Up"
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.cta.text' | t }}"
+            href: "#"
       - type: 'content_video_and_description'
         settings:
           video_url: "https://www.youtube.com/watch?v=_ckCmUfZ9vM"

@@ -49,7 +49,7 @@ blocks:
     type: icon
     default: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
 
-blocks_label: Key Points
+blocks_label: Process Items
 
 sample:
   settings: []
