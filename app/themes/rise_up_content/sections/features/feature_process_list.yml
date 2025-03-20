@@ -47,7 +47,7 @@ blocks:
   - label: "Icon"
     id: icon
     type: icon
-    default: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
+    default: "fas fa-fw fa-regular fa-object-group"
 
 blocks_label: Process Items
 
@@ -58,7 +58,7 @@ sample:
     settings:
       title: "Select Your Content"
       description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
-      icon: "fas fa-fw fa-solid fa-rectangle-history-circle-plus"
+      icon: "fas fa-fw fa-regular fa-object-group"
   - type: list_item
     settings:
       title: "Test Your Selections"

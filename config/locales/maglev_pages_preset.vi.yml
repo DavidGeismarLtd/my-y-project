@@ -13,6 +13,36 @@ vi:
             title: "Tạo một <b>văn hoá học tập</b> liên tục"
             subtitle: "Với dịch vụ <b>Đặt mua nội dung Rise Up</b>, nâng cao trải nghiệm học của người học thông qua đào tạo trực tuyến tương tác và nhắm đúng mục tiêu."
             cta: "Tìm hiểu thêm về chúng tôi"
+            cta_primary: "Xem khoá học của chúng tôi"
+          content_image_description_list:
+            list_item_1:
+              title: "Nó là gì?"
+              description: "Một ưu đãi độc quyền từ Rise Up cho phép bạn tạo danh sách nhạc lý tưởng bằng cách chọn nội dung tốt nhất từ nhiều nhà cung cấp—<b>tất cả trong một ưu đãi duy nhất!</b>"
+            list_item_2:
+              title: "Dành cho ai?"
+              description: "Dành cho khách hàng của Rise Up đang đào tạo nhân viên nội bộ và tìm kiếm giải pháp e-learning linh hoạt, hấp dẫn và tối ưu."
+          feature_process_list:
+            title: "Danh sách nhạc"
+            subtitle: "Danh sách phát hoạt động như thế nào?"
+            description: "Cung cấp nội dung phù hợp với ngôn ngữ, cấp độ và tốc độ học của nhân viên của bạn."
+            list_item_1:
+              title: "Chọn Nội Dung Của Bạn"
+              description: "Duyệt và chọn tối thiểu 5 nội dung phù hợp nhất với nhu cầu của bạn."
+            list_item_2:
+              title: "Kiểm tra sự lựa chọn của bạn"
+              description: "Trải nghiệm nội dung đã chọn mà không cần cam kết và xem nó có phù hợp với nhu cầu của bạn không."
+            list_item_3:
+              title: "Xác thực danh sách nhạc của bạn"
+              description: "Xác nhận lựa chọn của bạn và nhận báo giá cá nhân hóa. Nếu cần, hãy tham khảo ý kiến của chuyên gia của chúng tôi để tinh chỉnh danh sách phát của bạn."
+            list_item_4:
+              title: "Tích hợp"
+              description: "Sau khi xác nhận, Rise Up tích hợp danh sách phát của bạn trực tiếp vào nền tảng của bạn để sử dụng ngay lập tức."
+          content_logos_list:
+            title: "Đối tác của chúng tôi"
+            subtitle: "Nhà cung cấp nội dung tốt nhất của chúng tôi"
+          content_logos_list_2:
+            title: "Khách hàng của chúng tôi"
+            subtitle: "Được tin cậy bởi"
           feature_key_points:
             title: "Giá trị cốt lõi của chúng tôi"
             subtitle: "Khám phá tất cả dịch vụ kỹ thuật số thuyết trình của chúng tôi"
@@ -41,6 +71,12 @@ vi:
           shop_categories:
             title: "Các chuyên mục của chúng tôi"
             subtitle: "Tìm hiểu tất cả các chuyên mục"
+          feature_featured_course:
+            title: "Tâm điểm vào một <b>Khoá học Hàng đầu</b>"
+            description: "Khám phá và thực hành các kỹ thuật lắng nghe để cải thiện hành vi ngôn ngữ và phi ngôn ngữ. Một kỹ năng xuyên suốt, hữu ích trong mọi tình huống giao tiếp cá nhân."
+            cta:
+              text: "Đọc thêm"
+              href: "#"
           content_video_and_description:
             title: "Cải thiện giao tiếp qua <b>kỹ thuật lắng nghe tích cực</b>"
             description: "Khám phá và thực hành các kỹ thuật lắng nghe để cải thiện hành vi ngôn từ và phi ngôn từ của bạn. Một kỹ năng cực kỳ giao thoa, hữu ích trong mọi tình huống giao tiếp giữa các cá nhân."

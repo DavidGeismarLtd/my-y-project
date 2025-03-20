@@ -13,6 +13,36 @@
             title: "Opprett en <b>læringskultur</b> kontinuerlig"
             subtitle: "Med tilbudet om oppfrisking av innholdsabonnementet, forbedre lærernes læringsopplevelse gjennom målrettet og interaktiv nettbasert opplæring."
             cta: "Mer om oss"
+            cta_primary: "Sjekk våre kurs"
+          content_image_description_list:
+            list_item_1:
+              title: "Hva er det?"
+              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+            list_item_2:
+              title: "For hvem er det for?"
+              description: "For Rise Ope-klienter som lærer sine ansatte internt og leter etter en fleksibel, engasjerende og optimalisert e-læringsløsning."
+          feature_process_list:
+            title: "Spilleliste"
+            subtitle: "Hvordan fungerer spillelister?"
+            description: "Tilby innhold tilpasset ditt ansattes språk, nivå og læringstakt ."
+            list_item_1:
+              title: "Velg ditt innhold"
+              description: "Bla gjennom og velg minst 5 deler av innholdet som passer dine behov."
+            list_item_2:
+              title: "Test valgene dine"
+              description: "Opplev det valgte innholdet uten forpliktelser og se hvordan det passer ditt behov."
+            list_item_3:
+              title: "Valider spillelisten din"
+              description: "Bekreft valgene dine og motta et personlig tilbud. Om nødvendig bør du kontakte vår ekspert for å finjustere spillelisten din."
+            list_item_4:
+              title: "Integrasjon"
+              description: "Når det er bekreftet, Reis opp integrerer spillelisten din direkte inn i plattformen for umiddelbar bruk."
+          content_logos_list:
+            title: "Våre partnere"
+            subtitle: "Våre beste innholdsleverandører"
+          content_logos_list_2:
+            title: "Våre kunder"
+            subtitle: "Betrodd av"
           feature_key_points:
             title: "Våre kjerneverdier"
             subtitle: "Utforsk alle våre presentasjonsdigitale tjenester"
@@ -41,6 +71,12 @@
           shop_categories:
             title: "Våre kategorier"
             subtitle: "Bli kjent med alle kategorier"
+          feature_featured_course:
+            title: "Søkelys på et <b>toppkurs</b>"
+            description: "Oppdag og praksis som lytter teknikker for å forbedre din verbale og ikke-verbal atferd. En ultra-tverrfaglig dyktighet, nyttig i enhver interpersonlig kommunikasjonssituasjon."
+            cta:
+              text: "Les mer"
+              href: "#"
           content_video_and_description:
             title: "Bedre kommunikasjon gjennom <b>aktiv lytter</b>"
             description: "Oppdag og praksis som lytter teknikker for å forbedre din verbale og ikke-verbal atferd. En ultra-tverrfaglig dyktighet, nyttig i enhver interpersonlig kommunikasjonssituasjon."

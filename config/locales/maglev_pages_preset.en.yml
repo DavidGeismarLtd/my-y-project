@@ -14,6 +14,13 @@ en:
             subtitle: "With the Rise Up Content subscription offering, enhance your learners’ learning experience through targeted and interactive online training."
             cta: "More about us"
             cta_primary: "Check our courses"
+          content_image_description_list:
+            list_item_1:
+              title: "What is it?"
+              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+            list_item_2:
+              title: "For who is it for?"
+              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
           feature_process_list:
             title: "Playlist"
             subtitle: "How playlists works ?"
