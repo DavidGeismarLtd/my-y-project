@@ -1645,6 +1645,12 @@ presets:
           cta:
             text: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.cta.text' | t }}"
             href: "#"
+      - type: 'content_logos_list'
+        settings:
+          title_top: true
+          hide_svgs: true
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
       - type: 'testimonial_slider'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.testimonial_slider.title' | t }}"

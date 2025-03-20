@@ -17,6 +17,9 @@ en:
           content_logos_list:
             title: "Our partners"
             subtitle: "Our best content providers"
+          content_logos_list_2:
+            title: "Our customers"
+            subtitle: "Trusted by"
           feature_key_points:
             title: "Our core values"
             subtitle: "Explore all our presentation digital services"
