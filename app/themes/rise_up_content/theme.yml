@@ -1089,8 +1089,11 @@ presets:
         settings:
           image: "{{ 'maglev_preset.pages.index.sections.hero_header_title.image' | t }}"
           title: "{{ 'maglev_preset.pages.index.sections.hero_header_title.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.hero_header_title.subtitle' | t }}"
+          subtitle: ""
           cta: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta' | t }}"
+          cta_primary: 
+            text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
+            href: "#"
         blocks: []
       - type: 'content_logos_list'
         settings: []
@@ -1475,8 +1478,11 @@ presets:
         settings:
           image: "{{ 'maglev_preset.pages.index.sections.hero_header_title.image' | t }}"
           title: "{{ 'maglev_preset.pages.index.sections.hero_header_title.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.hero_header_title.subtitle' | t }}"
+          subtitle: ""
           cta: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta' | t }}"
+          cta_primary: 
+            text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
+            href: "#"
         blocks: []
       - type: 'content_logos_list'
         settings: []
