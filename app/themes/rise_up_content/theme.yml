@@ -1095,8 +1095,30 @@ presets:
             text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
             href: "#"
         blocks: []
+      - type: 'feature_key_points'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-plug'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-arrow-progress'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
       - type: 'content_logos_list'
-        settings: []
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
         blocks: 
         - type: list_item
           settings:
@@ -1134,26 +1156,6 @@ presets:
               text: "Logo #6"
               href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-      - type: 'feature_key_points'
-        settings:
-          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-plug'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-arrow-progress'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
       - type: 'feature_inline_details'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.title' | t }}"
@@ -1484,8 +1486,30 @@ presets:
             text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
             href: "#"
         blocks: []
+      - type: 'feature_key_points'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-plug'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-arrow-progress'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
       - type: 'content_logos_list'
-        settings: []
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
         blocks: 
         - type: list_item
           settings:
@@ -1523,26 +1547,6 @@ presets:
               text: "Logo #6"
               href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-      - type: 'feature_key_points'
-        settings:
-          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-plug'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-arrow-progress'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
       - type: 'feature_inline_details'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.title' | t }}"
