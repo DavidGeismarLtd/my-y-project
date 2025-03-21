@@ -22,6 +22,26 @@ export default class extends Controller {
       slide.removeAttribute('style')
     })
     this.instance.update()
+    this.updateSlideClasses()
+  }
+
+  updateSlideClasses() {
+    if (this.instance) {
+      this.slideTargets.forEach((slide, index) => {
+        // Remove all custom classes first
+        slide.classList.remove('slide-visible', 'slide-invisible')
+        
+        // Check if slide is visible
+        if (
+          index >= this.instance.activeIndex && 
+          index < this.instance.activeIndex + this.instance.params.slidesPerView
+        ) {
+          slide.classList.add('slide-visible')
+        } else {
+          slide.classList.add('slide-invisible')
+        }
+      })
+    }
   }
 
   breakpointsFor(input) {
@@ -59,6 +79,12 @@ export default class extends Controller {
       preloadImages: false,
       lazy: {
         loadPrevNext: true,
+      },
+      on: {
+        init: () => this.updateSlideClasses(),
+        slideChange: () => this.updateSlideClasses(),
+        resize: () => this.updateSlideClasses(),
+        breakpoint: () => this.updateSlideClasses()
       }
     }
 

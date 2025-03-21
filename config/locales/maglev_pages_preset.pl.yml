@@ -13,6 +13,36 @@ pl:
             title: "Stwórz <b>kulturę uczenia się</b> ciągle"
             subtitle: "Dzięki ofercie abonenckiej Rise Up Content, wzbogacisz doświadczenie uczenia się swoich klientów poprzez ukierunkowane i interaktywne klasy online."
             cta: "Więcej o nas"
+            cta_primary: "Sprawdź nasze szkolenia"
+          content_image_description_list:
+            list_item_1:
+              title: "Czym jest?"
+              description: "Ekskluzywna oferta Rise Up, która pozwala stworzyć idealną playlistę, wybierając najlepsze treści od wielu dostawców—<b>wszystko w jednej ofercie!</b>"
+            list_item_2:
+              title: "Dla kogo jest?"
+              description: "Dla klientów Rise Up, którzy szkolą swoich pracowników wewnętrznie i szukają elastycznego, angażującego i zoptymalizowanego rozwiązania e-learning."
+          feature_process_list:
+            title: "Playlista"
+            subtitle: "Jak działają listy odtwarzania?"
+            description: "Oferuj treści dostosowane do języka, Poziomu i tempa uczenia się Twoich pracowników."
+            list_item_1:
+              title: "Wybierz swoje treści"
+              description: "Przeglądaj i wybierz minimum 5 treści, które najlepiej odpowiadają Twoim potrzebom."
+            list_item_2:
+              title: "Sprawdzian Twoich wyborów"
+              description: "Doświadcz wybranych treści bez zobowiązań i sprawdź, jak pasują do Twoich potrzeb."
+            list_item_3:
+              title: "Zatwierdź swoją playlistę"
+              description: "Potwierdź swoje wybory i otrzymaj spersonalizowaną ofertę. Jeśli potrzeba, skonsultuj się z naszym ekspertem, aby dopracować listę odtwarzania."
+            list_item_4:
+              title: "Integracja"
+              description: "Po potwierdzeniu, Rise Up integruje Twoją listę odtwarzania bezpośrednio na Twojej platformie do natychmiastowego użytkowania."
+          content_logos_list:
+            title: "Nasi partnerzy"
+            subtitle: "Nasi najlepsi dostawcy treści"
+          content_logos_list_2:
+            title: "Nasi klienci"
+            subtitle: "Zaufali nam"
           feature_key_points:
             title: "Nasze podstawowe wartości"
             subtitle: "Poznaj wszystkie nasze cyfrowe usługi prezentacji"
@@ -41,6 +71,12 @@ pl:
           shop_categories:
             title: "Nasze kategorie"
             subtitle: "Poznaj wszystkie kategorie"
+          feature_featured_course:
+            title: "Prezentujemy <b>Wiodące Szkolenie</b>"
+            description: "Odkryj i ćwicz techniki słuchania, aby poprawić swoje zachowania werbalne i niewerbalne. Umiejętność ultraprzekrojowa, przydatna w każdej sytuacji komunikacji interpersonalnej."
+            cta:
+              text: "Czytaj więcej"
+              href: "#"
           content_video_and_description:
             title: "Lepsza komunikacja poprzez <b>aktywne słuchanie</b>"
             description: "Odkryj i ćwicz techniki słuchania, aby poprawić swoje zachowanie werbalne i niewerbalne. Ultra-przekrojowa umiejętność, przydatna w każdej sytuacji międzyludzkiej komunikacji."

@@ -13,6 +13,36 @@ fr:
             title: "Créez une <b>culture d'apprentissage</b> en continu"
             subtitle: "Avec l'offre d'abonnement Rise Up Content, améliorez l'expérience d'apprentissage de vos apprenants grâce à des formations en ligne ciblées et interactives."
             cta: "En savoir plus sur nous"
+            cta_primary: "Consulter nos formations"
+          content_image_description_list:
+            list_item_1:
+              title: "Qu'est-ce que c'est ?"
+              description: "Une offre exclusive de Rise Up qui vous permet de créer votre playlist idéale en sélectionnant le meilleur contenu de plusieurs fournisseurs—<b>le tout dans une seule offre !</b>"
+            list_item_2:
+              title: "Pour qui est-ce destiné ?"
+              description: "Pour les clients de Rise Up qui forment leurs employés en interne et recherchent une solution de e-learning flexible, engageante et optimisée."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "Comment fonctionnent les playlists ?"
+            description: "Offrez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
+            list_item_1:
+              title: "Sélectionner votre contenu"
+              description: "Parcourez et choisissez au moins 5 éléments de contenu qui répondent le mieux à vos besoins."
+            list_item_2:
+              title: "Testez vos sélections"
+              description: "Découvrez le contenu sélectionné sans aucun engagement et voyez comment il répond à vos besoins."
+            list_item_3:
+              title: "Validez votre playlist"
+              description: "Confirmez vos sélections et recevez un devis personnalisé. Si nécessaire, consultez notre expert pour affiner votre playlist."
+            list_item_4:
+              title: "Intégration"
+              description: "Une fois confirmée, Rise Up intègre votre playlist directement dans votre plateforme pour une utilisation immédiate."
+          content_logos_list:
+            title: "Nos partenaires"
+            subtitle: "Nos meilleurs fournisseurs de contenu"
+          content_logos_list_2:
+            title: "Nos clients"
+            subtitle: "De confiance pour"
           feature_key_points:
             title: "Nos valeurs fondamentales"
             subtitle: "Explorez tous nos services numériques de présentation"
@@ -41,6 +71,12 @@ fr:
           shop_categories:
             title: "Nos catégories"
             subtitle: "Découvrez toutes les catégories"
+          feature_featured_course:
+            title: "En avant-plan sur une <b>top Formation</b>"
+            description: "Découvrez et pratiquez des techniques d'écoute pour améliorer votre comportement verbal et non verbal. Une compétence ultra-transversale, utile dans toute situation de communication interpersonnelle."
+            cta:
+              text: "Voir plus"
+              href: "#"
           content_video_and_description:
             title: "Mieux communiquer grâce à l'<b>écoute active</b>"
             description: "Découvrez et pratiquez des techniques d'écoute pour améliorer votre comportement verbal et non-verbal. Une compétence ultra-transversale, utile dans toute situation de communication interpersonnelle."

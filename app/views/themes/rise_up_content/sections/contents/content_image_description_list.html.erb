@@ -1,0 +1,32 @@
+<%= maglev_section.wrapper_tag.section class: "image-description-list-section pt-8 pb-16 px-4 md:px-10x overflow-hidden relative" do %>
+      <div class="absolute width-[100vw] top-0 left-[50%] translate-x-[-50%] w-full h-24 bg-gradient-to-b from-white to-transparent z-[1]"></div>
+  <div class="max-w-[94.5rem] mx-auto relative">
+    <div class="flex flex-col lg:flex-row gap-12 items-center">
+      <div class="image-container max-w-[580px] w-full relative">
+        <svg class="absolute top-[50%] translate-y-[-50%] right-[-300px] z-0" width="736" height="772" viewBox="0 0 736 772" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g filter="url(#filter0_f_4786_900)">
+          <path d="M435.367 385.683C435.367 433.005 397.005 471.367 349.683 471.367C302.362 471.367 264 433.005 264 385.683C264 338.362 302.362 300 349.683 300C397.005 300 435.367 338.362 435.367 385.683Z" fill="#F26A5B" fill-opacity="0.6"/>
+          </g>
+          <defs>
+          <filter id="filter0_f_4786_900" x="-36" y="0" width="771.367" height="771.367" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+          <feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_4786_900"/>
+          </filter>
+          </defs>
+        </svg>
+        <%= maglev_section.setting_tag :image, class: "w-full h-auto rounded-lg object-contain relative z-20" %>
+      </div>
+      <div class="descriptions-container max-w-[314px] sm:max-w-[500px] max-auto lg:max-w-none relative z-10">
+        <div class="flex flex-col gap-16">
+          <% maglev_section.blocks.each do |maglev_block| %>
+            <%= maglev_block.wrapper_tag.div class: "description-item" do %>
+              <%= maglev_block.setting_tag :title, html_tag: "h3", class: "text-[32px] leading-[38px] font-bold mb-2" %>
+              <%= maglev_block.setting_tag :description, html_tag: "p", class: "text-[16px] leading-[24px]" %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

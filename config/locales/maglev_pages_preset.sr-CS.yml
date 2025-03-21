@@ -13,6 +13,36 @@ sr-Latn:
             title: "Stvarajte <b>kulturu učenja</b> kontinuirano"
             subtitle: "Uz pretplatu na Rise Up sadržaj, unapredite iskustvo učenja vaših učenika kroz interaktivne online treninge."
             cta: "Više o nama"
+            cta_primary: "Proverite naše kurseve"
+          content_image_description_list:
+            list_item_1:
+              title: "Šta je to?"
+              description: "Ekskluzivna ponuda Rise Up koja vam omogućava stvaranje idealne liste pesama izborom najboljeg sadržaja od više dobavljača—<b>sve unutar jedne ponude!</b>"
+            list_item_2:
+              title: "Za koga je namenjeno?"
+              description: "Za klijente Rise Up-a koji obučavaju svoje zaposlene interno i traže fleksibilno, privlačno i optimizovano rešenje za e-obuku."
+          feature_process_list:
+            title: "Plejlista"
+            subtitle: "Kako funkcionišu plej liste?"
+            description: "Ponudite sadržaj prilagođen jeziku, nivou i tempu učenja vaših zaposlenih."
+            list_item_1:
+              title: "Izaberite svoj sadržaj"
+              description: "Pretražujte i izaberite najmanje 5 sadržaja koji najbolje odgovaraju vašim potrebama."
+            list_item_2:
+              title: "Testirajte svoje odabire"
+              description: "Iskusite odabrani sadržaj bez obiaveza i proverite kako odgovara vašim potrebama."
+            list_item_3:
+              title: "Potvrdite svoju plejlistu"
+              description: "Potvrdite svoje odabire i primite personalizovanu ponudu. Ako je potrebno, konsultujte se sa našim stručnjakom kako biste usavršili svoju plej listu."
+            list_item_4:
+              title: "Integracija"
+              description: "Kada je potvrđeno, Rise Up integriše vašu plej listu direktno na vašu platformu za momentalnu upotrebu."
+          content_logos_list:
+            title: "Naši partneri"
+            subtitle: "Naši najbolji dobavljači sadržaja"
+          content_logos_list_2:
+            title: "Naši kupci"
+            subtitle: "Poverenje su nam ukazali"
           feature_key_points:
             title: "Naše osnovne vrednosti"
             subtitle: "Istražite sve naše digitalne usluge prezentacije"
@@ -41,6 +71,12 @@ sr-Latn:
           shop_categories:
             title: "Naše kategorije"
             subtitle: "Upoznajte sve kategorije"
+          feature_featured_course:
+            title: "Spotlight na <b>Top Kurs</b>"
+            description: "Otkrijte i praktikujte tehnike slušanja kako biste poboljšali svoje verbalno i neverbalno ponašanje. Ultra-transverzalna veština, korisna u svakoj situaciji međuljudske komunikacije."
+            cta:
+              text: "Pročitajte više"
+              href: "#"
           content_video_and_description:
             title: "Bolja komunikacija kroz <b>aktivno slušanje</b>"
             description: "Otkrijte i vežbajte tehnike slušanja kako biste poboljšali vaše verbalno i neverbalno ponašanje. Ultra-transverzalna veština, korisna u svakoj situaciji međuljudske komunikacije."

@@ -13,6 +13,36 @@ nl:
             title: "Creëer een <b>leercultuur</b> doorlopend"
             subtitle: "Met de Rise Up Content abonnement aanbieding, verbeter de leerervaring van uw cursisten door middel van gerichte en interactieve online trainingen."
             cta: "Meer over ons"
+            cta_primary: "Bekijk onze trainingen"
+          content_image_description_list:
+            list_item_1:
+              title: "Wat is het?"
+              description: "Een exclusief Rise Up-aanbod waarmee u uw ideale afspeellijst kunt maken door de beste inhoud van meerdere aanbieders te selecteren—<b>alles binnen één enkel aanbod!</b>"
+            list_item_2:
+              title: "Voor wie is het?"
+              description: "Voor Rise Up-klanten die hun werknemers intern opleiden en op zoek zijn naar een flexibele, boeiende en geoptimaliseerde e-learning oplossing."
+          feature_process_list:
+            title: "Afspeellijst"
+            subtitle: "Hoe werken afspeellijsten?"
+            description: "Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw werknemers."
+            list_item_1:
+              title: "Selecteer uw inhoud"
+              description: "Blader en kies minimaal 5 inhoudsstukken die het beste bij uw behoeften passen."
+            list_item_2:
+              title: "Toets uw selecties"
+              description: "Ervaar de geselecteerde inhoud zonder enige verplichting en kijk hoe het aan uw behoefte voldoet."
+            list_item_3:
+              title: "Valideer uw afspeellijst"
+              description: "Bevestig uw selecties en ontvang een gepersonaliseerde offerte. Raadpleeg indien nodig onze expert om uw afspeellijst aan te passen."
+            list_item_4:
+              title: "Integratie"
+              description: "Nadat het is bevestigd, integreert Rise Up uw afspeellijst direct in uw platform voor onmiddellijk gebruik."
+          content_logos_list:
+            title: "Onze partners"
+            subtitle: "Onze beste inhoudsaanbieders"
+          content_logos_list_2:
+            title: "Onze klanten"
+            subtitle: "Vertrouwd door"
           feature_key_points:
             title: "Onze kernwaarden"
             subtitle: "Ontdek al onze presentatie digitale diensten"
@@ -41,6 +71,12 @@ nl:
           shop_categories:
             title: "Onze categorieën"
             subtitle: "Leer alle categorieën kennen"
+          feature_featured_course:
+            title: "Spotlight op een <b>Top Training</b>"
+            description: "Ontdek en oefen luistertechnieken om uw verbale en non-verbale gedrag te verbeteren. Een ultra-transversale vaardigheid, nuttig in elke interpersoonlijke communicatiesituatie."
+            cta:
+              text: "Meer lezen"
+              href: "#"
           content_video_and_description:
             title: "Betere communicatie door <b>actief luisteren</b>"
             description: "Ontdek en oefen luistertechnieken om uw verbale en non-verbale gedrag te verbeteren. Een ultratransversale vaardigheid, nuttig in elk interpersoonlijk communicatieproces."

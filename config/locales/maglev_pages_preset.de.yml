@@ -13,6 +13,36 @@ de:
             title: "Schaffen Sie kontinuierlich eine <b>lernen Kultur</b>"
             subtitle: "Mit dem Rise Up Content-abonnementangebot verbessern Sie das Lernerlebnis Ihrer Lernenden durch gezielte und interaktive Online-klassen."
             cta: "Mehr über uns"
+            cta_primary: "Check our courses"
+          content_image_description_list:
+            list_item_1:
+              title: "What is it?"
+              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+            list_item_2:
+              title: "For who is it for?"
+              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees."
+            list_item_1:
+              title: "Select Your Content"
+              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+            list_item_2:
+              title: "Test Your Selections"
+              description: "Experience the selected content without any commitment and see how it fits your need."
+            list_item_3:
+              title: "Validate your playlist"
+              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+            list_item_4:
+              title: "Integration"
+              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+          content_logos_list:
+            title: "Our partners"
+            subtitle: "Our best content providers"
+          content_logos_list_2:
+            title: "Our customers"
+            subtitle: "Trusted by"
           feature_key_points:
             title: "Unsere Grundwerte"
             subtitle: "Entdecken Sie alle unsere digitalen Präsentationsdienste"
@@ -41,6 +71,12 @@ de:
           shop_categories:
             title: "Unsere Kategorien"
             subtitle: "Lernen Sie alle Kategorien kennen"
+          feature_featured_course:
+            title: "Spotlight on a <b>Top Course</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            cta:
+              text: "Weiterlesen"
+              href: "#"
           content_video_and_description:
             title: "Bessere Kommunikation durch <b>aktives Zuhören</b>"
             description: "Entdecken und üben Sie Zuhörtechniken, um Ihr verbales und nonverbales Verhalten zu verbessern. Eine übergreifende Fähigkeit, die in jeder zwischenmenschlichen Kommunikationssituation nützlich ist."

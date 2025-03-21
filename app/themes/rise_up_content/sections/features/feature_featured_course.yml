@@ -1,0 +1,73 @@
+# Name of the section displayed in the editor UI
+name: "Featured course"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: features
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top 
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+- label: "Title"
+  id: title
+  html: true
+  type: text
+  default: "Spotlight on a <b>Top Course</b>"
+
+- label: "Description"
+  id: description
+  type: text
+  default: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+
+- label: "Logo"
+  id: logo
+  type: image
+  default: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
+
+- label: "Company name"
+  id: company_name
+  type: text
+  default: "Rise Up"
+
+- label: "CTA"
+  id: cta
+  type: link
+  with_text: true
+  default:
+    text: "Read more"
+    href: "#"
+
+- label: "Product"
+  id: product
+  type: collection_item
+  collection_id: products
+  default: 'any'
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+blocks: []
+
+# By default, in the editor UI, blocks will be listed below the "Content" title.
+# The title can be changed with the following property:
+# blocks_label: "My list of items"
+
+# By default, blocks are presented as a list in the editor UI. 
+# If you like to use blocks to build a menu with sub menu items, 
+# consider using the tree presentation
+# blocks_presentation: "tree"
+
+# In order to get a section with "meaning" content for the editors, 
+# you can set the default content of a new instance of this section.
+# (it's also be useful when taking a screenshot of the section).

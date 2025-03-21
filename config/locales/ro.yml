@@ -19,7 +19,7 @@ ro:
       email: "E-mail"
       address: "Adresă"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Cantitate, tricou simplu"
     organizations:
       phone: "Număr de telefon"
       email: "E-mail"
@@ -476,8 +476,8 @@ ro:
       product_id: Produs
       quantity: Cantitate
     registration_request:
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Motivul respingerii
+      billable: Entitate facturabilă
       billable_kind: Tip facturabil
       billable_kinds:
         individual: Persoană fizică
@@ -1237,8 +1237,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivul respingerii
+        billable: Entitate facturabilă
         billable_kind: Tip facturabil
         billable_kinds:
           individual: Persoană fizică
@@ -2004,8 +2004,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivul respingerii
+        billable: Entitate facturabilă
         billable_kind: Tip facturabil
         billable_kinds:
           individual: Persoană fizică
@@ -2702,9 +2702,9 @@ ro:
               not_found: Adresa de email nu a fost găsită
     models:
       entity:
-        one: Partner
-        few: Partners
-        other: Partners
+        one: Partener
+        few: Parteneri
+        other: Parteneri
       organization_credit:
         one: Loc
         few: Locuri
@@ -3041,8 +3041,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivul respingerii
+        billable: Entitate facturabilă
         billable_kind: Tip facturabil
         billable_kinds:
           individual: Persoană fizică
@@ -3947,10 +3947,10 @@ ro:
   views:
     entities:
       index:
-        title: "Our partners"
-        subtitle: "Discover our partners"
+        title: "Partenerii noștri"
+        subtitle: "Descoperiți partenerii noștri"
       show:
-        title: "Discover their courses"
+        title: "Descoperiți cursurile lor"
     footer:
       account: Cont
       ressources: Resurse
@@ -4714,9 +4714,9 @@ ro:
     registration_requests:
       payment_link_sent: Linkul de plată a fost trimis cu succes
       missing_stripe_price_id: Vă rugăm să completați ID-ul prețului Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Metodele de plată Stripe din produsele asociate acestei solicitări de înregistrare sunt inconsistente, nu putem genera o legătură de plată. Asigurați-vă că toate produsele dvs. au aceeași metodă de plată.
+      registration_request_rejected: Solicitarea de înregistrare a fost respinsă
+      registration_request_approved: Solicitarea de înregistrare a fost aprobată
       approve_modal:
         title: Aprobați solicitarea de înregistrare
         description: Vă rugăm să alegeți cum doriți să procedați cu privire la această solicitare de înregistrare. O puteți aproba imediat, o puteți aproba sub rezerva plății sau o puteți respinge, dacă este necesar.

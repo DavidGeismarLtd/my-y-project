@@ -1089,11 +1089,73 @@ presets:
         settings:
           image: "{{ 'maglev_preset.pages.index.sections.hero_header_title.image' | t }}"
           title: "{{ 'maglev_preset.pages.index.sections.hero_header_title.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.hero_header_title.subtitle' | t }}"
+          subtitle: ""
           cta: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta' | t }}"
+          cta_primary: 
+            text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
+            href: "#"
         blocks: []
+      - type: 'content_image_description_list'
+        settings:
+          image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742488053/samples/maglev/rise%20up%20content/What_Is_It_Section_Image_1_sbaiyo.png"
+        blocks:
+        - type: list_item
+          settings:
+            title: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            title: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_2.description' | t }}"
+      - type: 'feature_process_list'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_process_list.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-regular fa-object-group"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-laptop-file"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-box-circle-check"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-bullseye-pointer"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.description' | t }}"
+      - type: 'feature_key_points'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-plug'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-arrow-progress'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
       - type: 'content_logos_list'
-        settings: []
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
         blocks: 
         - type: list_item
           settings:
@@ -1131,31 +1193,6 @@ presets:
               text: "Logo #6"
               href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-      - type: 'feature_key_points'
-        settings:
-          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-plug'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-arrow-progress'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
-      - type: 'feature_inline_details'
-        settings:
-          title: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.subtitle' | t }}"
-          description: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.description' | t }}"
       - type: 'shop_spotlight_courses'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.title' | t }}"
@@ -1222,33 +1259,59 @@ presets:
         - type: list_item
           settings:
             product: 'any'
-      - type: 'shop_categories'
+      - type: 'feature_featured_course'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.shop_categories.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_categories.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-      - type: 'content_video_and_description'
-        settings:
-          video_url: "https://www.youtube.com/watch?v=_ckCmUfZ9vM"
-          title: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.title' | t }}"
-          description: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.description' | t }}"
+          product: 'any'
+          title: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.title' | t }}"
+          description: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.description' | t }}"
           logo: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
           company_name: "Rise Up"
           cta:
-            text: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.cta.text' | t }}"
+            text: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.cta.text' | t }}"
             href: "#"
+      - type: 'content_logos_list'
+        settings:
+          title_top: true
+          hide_svgs: true
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
+        blocks: 
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #1"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #2"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #3"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #4"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #5"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'testimonial_slider'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.testimonial_slider.title' | t }}"
@@ -1475,11 +1538,73 @@ presets:
         settings:
           image: "{{ 'maglev_preset.pages.index.sections.hero_header_title.image' | t }}"
           title: "{{ 'maglev_preset.pages.index.sections.hero_header_title.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.hero_header_title.subtitle' | t }}"
+          subtitle: ""
           cta: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta' | t }}"
+          cta_primary: 
+            text: "{{ 'maglev_preset.pages.index.sections.hero_header_title.cta_primary' | t }}"
+            href: "#"
         blocks: []
+      - type: 'content_image_description_list'
+        settings:
+          image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742488053/samples/maglev/rise%20up%20content/What_Is_It_Section_Image_1_sbaiyo.png"
+        blocks:
+        - type: list_item
+          settings:
+            title: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            title: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.content_image_description_list.list_item_2.description' | t }}"
+      - type: 'feature_process_list'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_process_list.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-regular fa-object-group"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-laptop-file"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-box-circle-check"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_3.description' | t }}"
+        - type: list_item
+          settings:
+            icon: "fas fa-fw fa-solid fa-bullseye-pointer"
+            title: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_process_list.list_item_4.description' | t }}"
+      - type: 'feature_key_points'
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
+        blocks:
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-plug'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
+        - type: list_item
+          settings:
+            icon: 'fas fa-fw fa-solid fa-arrow-progress'
+            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
+            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
       - type: 'content_logos_list'
-        settings: []
+        settings:
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
         blocks: 
         - type: list_item
           settings:
@@ -1517,31 +1642,12 @@ presets:
               text: "Logo #6"
               href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-      - type: 'feature_key_points'
-        settings:
-          title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_key_points.subtitle' | t }}"
-        blocks:
         - type: list_item
           settings:
-            icon: 'fas fa-fw fa-solid fa-bullseye-pointer'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_1.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-plug'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_2.description' | t }}"
-        - type: list_item
-          settings:
-            icon: 'fas fa-fw fa-solid fa-arrow-progress'
-            title: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.title' | t }}"
-            description: "{{ 'maglev_preset.pages.index.sections.feature_key_points.list_item_3.description' | t }}"
-      - type: 'feature_inline_details'
-        settings:
-          title: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.subtitle' | t }}"
-          description: "{{ 'maglev_preset.pages.index.sections.feature_inline_details.description' | t }}"
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'shop_spotlight_courses'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.shop_spotlight_courses.title' | t }}"
@@ -1608,33 +1714,77 @@ presets:
         - type: list_item
           settings:
             product: 'any'
-      - type: 'shop_categories'
+      - type: 'feature_featured_course'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.shop_categories.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_categories.subtitle' | t }}"
-        blocks:
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-        - type: list_item
-          settings:
-            category: 'any'
-            icon: "fas fa-fw fa-solid fa-trophy-star"
-      - type: 'content_video_and_description'
-        settings:
-          video_url: "https://www.youtube.com/watch?v=_ckCmUfZ9vM"
-          title: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.title' | t }}"
-          description: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.description' | t }}"
+          product: 'any'
+          title: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.title' | t }}"
+          description: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.description' | t }}"
           logo: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_icon_oc4d38.svg"
           company_name: "Rise Up"
           cta:
-            text: "{{ 'maglev_preset.pages.index.sections.content_video_and_description.cta.text' | t }}"
+            text: "{{ 'maglev_preset.pages.index.sections.feature_featured_course.cta.text' | t }}"
             href: "#"
+      - type: 'content_logos_list'
+        settings:
+          title_top: true
+          hide_svgs: true
+          title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
+          subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
+        blocks: 
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #1"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #2"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #3"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #4"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #5"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
+        - type: list_item
+          settings:
+            logo_link:
+              text: "Logo #6"
+              href: "#"
+            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'testimonial_slider'
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.testimonial_slider.title' | t }}"

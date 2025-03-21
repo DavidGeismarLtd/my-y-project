@@ -1,7 +1,7 @@
 
 <% paddingTop = section.settings.hide_title.true? ? "pt-4" : "pt-16 lg:pt-[100px]" %>
 <% paddingBottom = section.settings.hide_cta.true? ? "pb-4" : "pb-16 lg:pb-[100px]" %>
-<%= maglev_section.wrapper_tag.section class: "shop-spotlight-courses-section #{paddingTop} #{paddingBottom} px-4 md:px-10 overflow-hidden bg-riseup-bg-dark" do %>
+<%= maglev_section.wrapper_tag.section class: "shop-spotlight-courses-section #{paddingTop} #{paddingBottom} px-4 md:px-10 overflow-hidden bg-riseup-bg-dark relative" do %>
   <div class="max-w-[94.5rem] mx-auto relative">
     <% unless section.settings.hide_title.true? %>
         <svg class="image-line-circle-top-left absolute top-0 left-[-400px] z-0" width="465" height="465" viewBox="0 0 465 465" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -69,11 +69,11 @@
       data-action="resize@window->swiper#update"
       data-swiper-responsive-slides-per-view="1/2/2/3/3"
       data-swiper-space-between="24">
-      <div class="swiper" data-swiper-target="container">
+      <div class="swiper outside-transparent" data-swiper-target="container">
         <div class="swiper-wrapper">
           <% maglev_section.blocks.each do |maglev_block| %>
             <% if maglev_block.settings.product&.item %>
-                <div class="swiper-slide ">
+                <div class="swiper-slide" data-swiper-target="slide">
                     <%= maglev_block.wrapper_tag.div do %>
                         <%= render ProductComponent.new(product: maglev_block.settings.product.item) %>
                     <% end %>
@@ -126,6 +126,20 @@
                 + .shop-spotlight-courses-section.pt-4 {
                     padding-top: 0px;
                 }
+            }
+            &:not(.pt-4) {
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: linear-gradient(to top, #020621 5%, rgba(2, 6, 33, 0.7) 30%, rgba(2, 6, 33, 0) 80%);
+                    z-index: 1;
+                    pointer-events: none;
+                }
+
             }
         }
         [data-controller="swiper"] .swiper-button.swiper-button-disabled {

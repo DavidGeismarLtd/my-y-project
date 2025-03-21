@@ -29,12 +29,20 @@ settings:
   id: title
   type: text
   html: true
-  default: "Create a <b>learning culture</b> continuously"
+  default: "Rise Up Content <b>Playlist</b> Your Best-of e-Learning in One Offer!"
 
 - label: "Subtitle"
   id: subtitle
   type: text
-  default: "With the Rise Up Content subscription offering, enhance your learners’ learning experience through targeted and interactive online training."
+  default: ""
+
+- label: "CTA Primary"
+  id: cta_primary
+  type: link
+  with_text: true
+  default:
+    text: "Check our courses"
+    href: "#"
 
 - label: "CTA"
   id: cta

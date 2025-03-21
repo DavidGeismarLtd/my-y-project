@@ -130,6 +130,19 @@ body {
                 }
             }
         }
+        &.outside-transparent {
+            .swiper-wrapper {
+                .swiper-slide {
+                    opacity: 1;
+                    transition: 0.5s ease!important;
+                    transition-property: opacity, transform!important;
+                    &.slide-invisible {
+                        pointer-events: none;
+                        opacity: 0.30;
+                    }
+                }
+            }
+        }
     }
     .swiper-button {
         width: 32px;
