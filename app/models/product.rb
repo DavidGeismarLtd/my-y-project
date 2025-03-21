@@ -508,8 +508,6 @@ class Product < ApplicationRecord
 
 
   def should_display_sessions?
-    return true if account.lms_type == 'three_sixty_learning'
-    
     DISPLAYABLE_SESSION_TYPES.include?(sessions_selection_mode) && learning_item&.sessionable?
   end
   private
