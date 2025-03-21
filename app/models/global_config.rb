@@ -52,7 +52,6 @@
 #  rise_up_sso_secret_ciphertext               :text
 #  root_redirect_url                           :string
 #  send_customer_confirmation_email            :boolean          default(FALSE), not null
-#  show_enterprise_banner                      :boolean          default(FALSE), not null
 #  show_filters_on_homepage                    :boolean          default(FALSE), not null
 #  stripe_account                              :jsonb            not null
 #  stripe_account_link                         :jsonb

@@ -75,10 +75,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     canvas_api_access_token: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_canvas_instructure? }
     ),
-    # INSERT_NEW_LMS_CREDENTIALS
-    show_enterprise_banner: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
-    ),
     test_stripe_account_api_key: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
     ),

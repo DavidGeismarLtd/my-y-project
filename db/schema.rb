@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_19_132455) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -496,7 +496,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_19_132455) do
     t.boolean "activate_authors_module", default: false, null: false
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
-    t.boolean "show_enterprise_banner", default: false, null: false
     t.text "test_stripe_account_api_key_ciphertext"
     t.text "live_stripe_account_api_key_ciphertext"
     t.string "billing_details_company_name"
