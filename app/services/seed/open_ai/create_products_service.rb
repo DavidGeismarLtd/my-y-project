@@ -69,7 +69,7 @@ module Seed
       def fetch_titles_for_products(_retry_count = 0)
         openai_client.chat(
           parameters: {
-            model: 'gpt-4',
+            model: 'gpt-4o-mini',
             function_call: { name: 'create_products' },
             messages: [
               {

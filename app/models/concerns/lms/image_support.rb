@@ -18,7 +18,6 @@ module Lms
       when 'three_sixty_learning'
         return scaled_image_url(options) if default_lms_image_valid?
       when 'rise_up'
-        return banner if banner
         return img if img
       end
     end

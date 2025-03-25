@@ -61,7 +61,7 @@ module Seed
       def fetch_modules_data_with_openai(_retry_count = 0)
         openai_client.chat(
           parameters: {
-            model: 'gpt-4', # Update the model name to the latest available
+            model: 'gpt-4o-mini', # Update the model name to the latest available
             messages: [
               {
                 role: 'system',

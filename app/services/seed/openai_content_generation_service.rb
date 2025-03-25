@@ -42,7 +42,7 @@ module Seed
       begin
         chat = client.chat(
           parameters: {
-            model: 'gpt-4',
+            model: 'gpt-4o-mini',
             messages: [{ role: 'user', content: prompt_with_constraints }],
             temperature: 0.9
           }
