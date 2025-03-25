@@ -15,17 +15,8 @@
         </div>
         <div class="flex flex-wrap items-center justify-center gap-6 mx-auto <%= logosContentClasses %>">
           <% maglev_section.blocks.each do |maglev_block| %>
-            <%= maglev_block.wrapper_tag.div class: "logo-item p-[14px] h-[85px] w-[209px] bg-white hover:bg-white-darken-subtle rounded-lg border border-riseup-inputs-default grayscale transition-all hover:grayscale-0" do %>
-              <% if maglev_block.settings.logo_link.present? && maglev_block.settings.logo_image.present? %>
-                <%= link_to maglev_block.settings.logo_link.href, 
-                          class: "w-full h-full",
-                          target: "_blank",
-                          rel: "noopener" do %>
-                  <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
-                <% end %>
-              <% elsif maglev_block.settings.logo_image.present? %>
-                <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
-              <% end %>
+            <%= maglev_block.wrapper_tag.div class: "logo-item p-[14px] h-[85px] w-[209px] bg-white rounded-lg border border-riseup-inputs-default" do %>
+              <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
             <% end %>
           <% end %>
         </div>

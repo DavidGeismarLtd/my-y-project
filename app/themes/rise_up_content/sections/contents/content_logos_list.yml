@@ -46,13 +46,6 @@ blocks:
 - name: "Logo"
   type: list_item
   settings:
-  - label: "Logo Link"
-    id: logo_link
-    type: link
-    with_text: false
-    default:
-      text: ""
-      href: ""
   - label: "Logo Image"
     id: logo_image
     type: image
@@ -65,43 +58,22 @@ sample:
   blocks: 
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #1"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #2"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #1"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #2"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #1"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #2"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
   - type: list_item
     settings:
-      logo_link:
-        text: "Logo #1"
-        href: "#"
       logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
