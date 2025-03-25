@@ -9,8 +9,6 @@
     <%= maglev_block.setting_tag :link, class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition' %>
   <% end %>
   
-  <%= link_to I18n.t('menu.contact_us').capitalize, main_app.contact_path, class: 'p-4 text-sm inline-flex items-center border-b border-riseup-inputs-border-default hover:bg-primary-as-text transition' %>
-  
   <% if current_user.present? %>
     <div class="self-baseline p-4 relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
       <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
