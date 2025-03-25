@@ -65,7 +65,9 @@ settings:
 - label: "Body"
   id: body
   type: text
-
+  html: true
+  line_break: true
+  
 - label: "body color"
   id: body_color
   type: color
