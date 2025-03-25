@@ -3581,6 +3581,7 @@ vi:
   menu:
     syncs: Đồng bộ hóa
     authors: Người hướng dẫn của chúng tôi
+    entities: Đối tác của chúng tôi
     categories: Chuyên mục
     admin:
       organizations: Tổ chức
@@ -4341,6 +4342,14 @@ vi:
           remember_me: Nhớ tôi
           email: Email
           password: Mật khẩu
+          title_ruc: Chào mừng bạn đến với nội dung Rise Up! Bạn muốn đăng nhập bằng cách nào?
+          login_as_client:
+            title: Đăng nhập với tư cách khách hàng
+            description: Để truy cập nội dung của bạn, vui lòng đăng nhập qua nền tảng của bạn. Hãy nhập URL của nền tảng bên dưới, và chúng tôi sẽ đưa bạn đến trang đăng nhập của bạn.
+            platform_url: URL nền tảng của bạn
+          not_a_client:
+            title: Chưa phải khách hàng?
+            description: Liên hệ với chúng tôi ngay hôm nay để nói chuyện với một trong các chuyên gia của chúng tôi và khám phá cách chúng tôi có thể thiết lập tài khoản của bạn.
       shared:
         links:
           already_client: Đã là khách hàng?

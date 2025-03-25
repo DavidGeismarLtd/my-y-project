@@ -3638,6 +3638,7 @@ fr:
   menu:
     syncs: Synchronisations
     authors: Nos formateurs
+    entities: Nos partenaires
     categories: Catégories
     admin:
       organizations: Organisations
@@ -4394,6 +4395,14 @@ fr:
           remember_me: Se souvenir de moi
           email: E-mail
           password: Mot de passe
+          title_ruc: Bienvenue sur Rise Up Content ! Comment souhaitez-vous vous connecter ?
+          login_as_client:
+            title: Se connecter en tant que client
+            description: Pour accéder à votre contenu, veuillez vous connecter via votre plateforme. Entrez l'URL de votre plateforme ci-dessous et nous vous dirigerons vers votre page de connexion.
+            platform_url: URL de la plateforme
+          not_a_client:
+            title: Pas encore client ?
+            description: Contactez-nous aujourd'hui pour parler à l'un de nos experts et découvrir comment nous pouvons configurer votre compte.
       shared:
         links:
           already_client: Déjà client ?
@@ -4439,7 +4448,7 @@ fr:
         submit: Envoyer
     products:
       search_bar:
-        placeholder: Rechercher...
+        placeholder: Rechercher
       search:
         without_query:
           result: "%{results_count} résultat"

@@ -31,8 +31,20 @@ settings:
   type: text
   default: "Our best content providers"
 
+- label: "CTA"
+  id: cta
+  type: link
+  default:
+    text: "See all partners"
+    href: "#"
+
 - label: "Title on top"
   id: title_top
+  type: checkbox
+  default: false
+
+- label: "Hide CTA"
+  id: hide_cta
   type: checkbox
   default: false
 

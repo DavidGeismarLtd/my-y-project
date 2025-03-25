@@ -3581,6 +3581,7 @@ zh-CN:
   menu:
     syncs: 同步
     authors: 我们的协调人
+    entities: 我们的合作伙伴
     categories: 类别
     admin:
       organizations: 组织
@@ -4341,6 +4342,14 @@ zh-CN:
           remember_me: 记住我
           email: 电子邮件地址
           password: 密码
+          title_ruc: 欢迎来到 Rise Up 内容！您希望如何登录？
+          login_as_client:
+            title: 以客户端身份登录
+            description: 要访问您的内容，请通过您的平台登录。在下方输入您的平台网址，我们将带您到登录页面。
+            platform_url: 您的平台 URL
+          not_a_client:
+            title: 还不是客户？
+            description: 立即联系我们，与我们的专家交流，了解如何设置您的帐户。
       shared:
         links:
           already_client: 已经是客户了吗？

@@ -3638,6 +3638,7 @@ nl:
   menu:
     syncs: Synchronisaties
     authors: Onze begeleiders
+    entities: Onze partners
     categories: Categorieën
     admin:
       organizations: Organisaties
@@ -4403,6 +4404,14 @@ nl:
           remember_me: Onthoud mij
           email: E-mailadres
           password: Wachtwoord
+          title_ruc: Welkom bij Rise Up Content! Hoe wilt u inloggen?
+          login_as_client:
+            title: Inloggen als klant
+            description: Om toegang te krijgen tot uw content, log in via uw platform. Voer hieronder de URL van uw platform in, en we brengen u naar uw inlogpagina.
+            platform_url: Uw Platform-URL
+          not_a_client:
+            title: Nog geen klant?
+            description: Neem vandaag nog contact met ons op om met een van onze experts te spreken en ontdek hoe we uw account kunnen instellen.
       shared:
         links:
           already_client: Al klant?

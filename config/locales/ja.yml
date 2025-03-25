@@ -3581,6 +3581,7 @@ ja:
   menu:
     syncs: 同期
     authors: 講師陣
+    entities: パートナー
     categories: カテゴリ
     admin:
       organizations: 組織
@@ -4343,6 +4344,14 @@ ja:
           remember_me: ログイン情報を記憶する
           email: メール
           password: パスワード
+          title_ruc: Rise Up (propn)コンテンツへようこそ！ログイン方法を選択してください？
+          login_as_client:
+            title: クライアントとしてログイン
+            description: To access your content, please log in through your platform. Enter your platform’s URL below, and we’ll take you to your login page.
+            platform_url: プラットフォームのURL
+          not_a_client:
+            title: Not a client yet?
+            description: 今すぐお問い合わせいただき、専門家にご相談ください。アカウントの設定方法についてご案内いたします。
       shared:
         links:
           already_client: すでにクライアントですか？

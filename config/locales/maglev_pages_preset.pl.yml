@@ -40,6 +40,7 @@ pl:
           content_logos_list:
             title: "Nasi partnerzy"
             subtitle: "Nasi najlepsi dostawcy treści"
+            cta: "Zobacz wszystkich partnerów"
           content_logos_list_2:
             title: "Nasi klienci"
             subtitle: "Zaufali nam"

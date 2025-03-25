@@ -3752,6 +3752,7 @@ cs:
   menu:
     syncs: Synchronizace
     authors: Naši asistenti
+    entities: Our partners
     categories: Kategorie
     admin:
       organizations: Organizace
@@ -4523,6 +4524,14 @@ cs:
           remember_me: Zapamatovat si mě
           email: E-mail
           password: Heslo
+          title_ruc: Vítejte na Rise Up Content! Jak se chcete přihlásit?
+          login_as_client:
+            title: Přihlášení jako klient
+            description: Pro přístup k obsahu se prosím přihlaste prostřednictvím vaší platformy. Níže zadejte URL adresu vaší platformy a my vás přesměrujeme na přihlašovací stránku.
+            platform_url: URL adresa vaší platformy
+          not_a_client:
+            title: Ještě nejste klientem?
+            description: Kontaktujte nás ještě dnes a promluvte si s jedním z našich odborníků a zjistěte, jak vám můžeme nastavit váš účet.
       shared:
         links:
           already_client: Už aktivní ?

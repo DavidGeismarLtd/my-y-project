@@ -1376,6 +1376,7 @@ en:
   menu:
     syncs: Synchronizations
     authors: Our facilitators
+    entities: Our partners
     categories: Categories
     admin:
       organizations: Organizations
@@ -2154,6 +2155,14 @@ en:
           remember_me: Remember me
           email: Email
           password: Password
+          title_ruc: Welcome to Rise Up Content! How would you like to log in?
+          login_as_client:
+            title: Login as a client
+            description: To access your content, please log in through your platform. Enter your platform’s URL below, and we’ll take you to your login page.
+            platform_url: Your platform URL
+          not_a_client:
+            title: Not a client yet?
+            description: Contact us today to speak with one of our experts and discover how we can set up your account.
       shared:
         links:
           already_client: Already a client ?
@@ -2199,7 +2208,7 @@ en:
         submit: Confirm
     products:
       search_bar:
-        placeholder: Search a training
+        placeholder: Search...
       search:
         without_query:
           result: "%{results_count} result"

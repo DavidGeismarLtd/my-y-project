@@ -1156,6 +1156,9 @@ presets:
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.content_logos_list.cta' | t }}"
+            href: "#"
         blocks: 
         - type: list_item
           settings:
@@ -1255,6 +1258,7 @@ presets:
         settings:
           title_top: true
           hide_svgs: true
+          hide_cta: true
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
         blocks: 
@@ -1569,6 +1573,9 @@ presets:
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.content_logos_list.cta' | t }}"
+            href: "#"
         blocks: 
         - type: list_item
           settings:
@@ -1671,6 +1678,7 @@ presets:
         settings:
           title_top: true
           hide_svgs: true
+          hide_cta: true
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
         blocks: 

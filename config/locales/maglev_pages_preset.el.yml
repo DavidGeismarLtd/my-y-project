@@ -40,6 +40,7 @@ el:
           content_logos_list:
             title: "Οι συνεργάτες μας"
             subtitle: "Οι καλύτεροι πάροχοι περιεχομένου μας"
+            cta: "Δείτε όλους τους συνεργάτες"
           content_logos_list_2:
             title: "Οι πελάτες μας"
             subtitle: "Εμπιστοσύνη"

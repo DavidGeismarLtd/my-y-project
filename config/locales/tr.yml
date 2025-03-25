@@ -3638,6 +3638,7 @@ tr:
   menu:
     syncs: Senkronizasyonlar
     authors: Eğitmenlerimiz
+    entities: Ortaklarımız
     categories: Kategoriler
     admin:
       organizations: Organizasyonlar
@@ -4403,6 +4404,14 @@ tr:
           remember_me: Beni hatırla
           email: E-posta
           password: Şifre
+          title_ruc: Rise Up İçeriğine Hoş Geldiniz! Nasıl giriş yapmak istersiniz?
+          login_as_client:
+            title: İstemci olarak giriş yapın
+            description: İçeriğinize erişmek için lütfen platformunuzdan giriş yapın. Platformunuzun URL'sini aşağıya girin, biz sizi giriş sayfanıza yönlendirelim.
+            platform_url: Platform URL’niz
+          not_a_client:
+            title: Henüz bir müşteri değil misiniz?
+            description: Uzmanlarımızdan biriyle görüşmek ve hesabınızı nasıl kurabileceğimizi öğrenmek için bugün bize ulaşın.
       shared:
         links:
           already_client: Zaten bir müşteri misiniz?
