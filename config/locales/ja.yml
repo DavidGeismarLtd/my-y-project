@@ -476,6 +476,8 @@ ja:
       product_id: 製品
       quantity: 数量
     registration_request:
+      created_at: 作成日時：
+      registrations: 件の登録
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: 請求先の種類
@@ -513,11 +515,9 @@ ja:
       first_name: 名
       last_name: 姓
       phone_number: 電話番号
-      created_at: 作成日時：
       status: 状態
       data: データ
       organization: 組織
-      registrations: 件の登録
       statuses:
         approved: 承認済み
         approved_subject_to_payment: 支払い確定待ち
@@ -1237,6 +1237,8 @@ ja:
         product_id: 製品
         quantity: 数量
       registration_request:
+        created_at: 作成日時：
+        registrations: 件の登録
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: 請求対象の種類
@@ -1274,11 +1276,9 @@ ja:
         first_name: 名
         last_name: 姓
         phone_number: 電話番号
-        created_at: 作成日時：
         status: 状態
         data: データ
         organization: 組織
-        registrations: 件の登録
         statuses:
           approved: 承認済み
           approved_subject_to_payment: 支払い後承認
@@ -2004,6 +2004,8 @@ ja:
         product_id: 製品
         quantity: 数量
       registration_request:
+        created_at: 作成日時：
+        registrations: 件の登録
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: 請求対象の種類
@@ -2041,11 +2043,9 @@ ja:
         first_name: 名
         last_name: 姓
         phone_number: 電話番号
-        created_at: 作成日時：
         status: 状態
         data: データ
         organization: 組織
-        registrations: 件の登録
         statuses:
           approved: 承認済み
           approved_subject_to_payment: 支払い確定待ち
@@ -2927,6 +2927,8 @@ ja:
         product_id: 製品
         quantity: 数量
       registration_request:
+        created_at: 作成日時：
+        registrations: 件の登録
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Billable kind
@@ -2964,11 +2966,9 @@ ja:
         first_name: 名
         last_name: 姓
         phone_number: 電話番号
-        created_at: 作成日時：
         status: 状態
         data: データ
         organization: 組織
-        registrations: 件の登録
         statuses:
           approved: 承認済み
           approved_subject_to_payment: 支払い確定待ち

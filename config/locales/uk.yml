@@ -476,6 +476,8 @@ uk:
       product_id: Продукт
       quantity: Кількість
     registration_request:
+      created_at: Створено о
+      registrations: Реєстрацій
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Тип платника
@@ -513,11 +515,9 @@ uk:
       first_name: Ім'я
       last_name: Прізвище
       phone_number: Номер телефону
-      created_at: Створено о
       status: Стан
       data: Дані
       organization: Організація
-      registrations: Реєстрацій
       statuses:
         approved: Схвалено
         approved_subject_to_payment: Схвалено, очікується оплата
@@ -1237,6 +1237,8 @@ uk:
         product_id: Продукт
         quantity: Кількість
       registration_request:
+        created_at: Створено о
+        registrations: Реєстрацій
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип платника
@@ -1274,11 +1276,9 @@ uk:
         first_name: Ім'я
         last_name: Прізвище
         phone_number: Номер телефону
-        created_at: Створено о
         status: Стан
         data: Дані
         organization: Організація
-        registrations: Реєстрацій
         statuses:
           approved: Схвалено
           approved_subject_to_payment: Схвалено, після оплати
@@ -2004,6 +2004,8 @@ uk:
         product_id: Продукт
         quantity: Кількість
       registration_request:
+        created_at: Створено о
+        registrations: Реєстрацій
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип платника
@@ -2041,11 +2043,9 @@ uk:
         first_name: Ім'я
         last_name: Прізвище
         phone_number: Номер телефону
-        created_at: Створено о
         status: Стан
         data: Дані
         organization: Організація
-        registrations: Реєстрацій
         statuses:
           approved: Схвалено
           approved_subject_to_payment: Схвалено, очікується оплата
@@ -3098,6 +3098,8 @@ uk:
         product_id: Продукт
         quantity: Кількість
       registration_request:
+        created_at: Створено о
+        registrations: Реєстрацій
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип платника
@@ -3135,11 +3137,9 @@ uk:
         first_name: Ім'я
         last_name: Прізвище
         phone_number: Номер телефону
-        created_at: Створено о
         status: Стан
         data: Дані
         organization: Організація
-        registrations: Реєстрацій
         statuses:
           approved: Схвалено
           approved_subject_to_payment: Схвалено, очікується оплата

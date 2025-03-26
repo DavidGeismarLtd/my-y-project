@@ -476,6 +476,8 @@ it:
       product_id: Prodotto
       quantity: Quantità
     registration_request:
+      created_at: Creato alle
+      registrations: Iscrizioni
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Tipo fatturabile
@@ -513,11 +515,9 @@ it:
       first_name: Nome
       last_name: Cognome
       phone_number: Numero di telefono
-      created_at: Creato alle
       status: Stato
       data: Dati
       organization: Organizzazione
-      registrations: Iscrizioni
       statuses:
         approved: Approvato
         approved_subject_to_payment: Approvato salvo pagamento
@@ -1237,6 +1237,8 @@ it:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
+        created_at: Creato alle
+        registrations: Iscrizioni
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Tipo fatturabile
@@ -1274,11 +1276,9 @@ it:
         first_name: Nome
         last_name: Cognome
         phone_number: Numero di telefono
-        created_at: Creato alle
         status: Stato
         data: Dati
         organization: Organizzazione
-        registrations: Iscrizioni
         statuses:
           approved: Approvato
           approved_subject_to_payment: Approvato con riserva di pagamento
@@ -2004,6 +2004,8 @@ it:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
+        created_at: Creato alle
+        registrations: Iscrizioni
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Tipo fatturabile
@@ -2041,11 +2043,9 @@ it:
         first_name: Nome
         last_name: Cognome
         phone_number: Numero di telefono
-        created_at: Creato alle
         status: Stato
         data: Dati
         organization: Organizzazione
-        registrations: Iscrizioni
         statuses:
           approved: Approvato
           approved_subject_to_payment: Approvato salvo pagamento
@@ -2984,6 +2984,8 @@ it:
         product_id: Prodotto
         quantity: Quantità
       registration_request:
+        created_at: Creato alle
+        registrations: Iscrizioni
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Tipo fatturabile
@@ -3021,11 +3023,9 @@ it:
         first_name: Nome
         last_name: Cognome
         phone_number: Numero di telefono
-        created_at: Creato alle
         status: Stato
         data: Dati
         organization: Organizzazione
-        registrations: Iscrizioni
         statuses:
           approved: Approvato
           approved_subject_to_payment: Approvato con riserva di pagamento

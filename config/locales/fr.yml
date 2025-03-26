@@ -476,6 +476,8 @@ fr:
       product_id: Produit
       quantity: Quantité
     registration_request:
+      created_at: Date de création
+      registrations: Inscriptions
       rejection_reason: Raison du rejet
       billable: Entité facturable
       billable_kind: Type
@@ -513,11 +515,9 @@ fr:
       first_name: Prénom
       last_name: Nom
       phone_number: Téléphone
-      created_at: Date de création
       status: État
       data: Données
       organization: Organisation
-      registrations: Inscriptions
       statuses:
         approved: Valider
         approved_subject_to_payment: Approuvé sous réserve d'achat
@@ -1237,6 +1237,8 @@ fr:
         product_id: Produit
         quantity: Quantité
       registration_request:
+        created_at: Date de création
+        registrations: Inscriptions
         rejection_reason: Raison du rejet
         billable: Type d'entité facturable
         billable_kind: Type
@@ -1274,11 +1276,9 @@ fr:
         first_name: Prénom
         last_name: Nom
         phone_number: Téléphone
-        created_at: Date de création
         status: État
         data: Données
         organization: Organisation
-        registrations: Inscriptions
         statuses:
           approved: Approuvé
           approved_subject_to_payment: Approuvé sous réserve d'achat
@@ -2004,6 +2004,8 @@ fr:
         product_id: Produit
         quantity: Quantité
       registration_request:
+        created_at: Date de création
+        registrations: Inscriptions
         rejection_reason: Raison du rejet
         billable: Entité facturable
         billable_kind: Type
@@ -2041,11 +2043,9 @@ fr:
         first_name: Prénom
         last_name: Nom
         phone_number: Téléphone
-        created_at: Date de création
         status: État
         data: Données
         organization: Organisation
-        registrations: Inscriptions
         statuses:
           approved: Approuvé
           approved_subject_to_payment: Approuvé sous réserve d'achat
@@ -2984,6 +2984,8 @@ fr:
         product_id: Produit
         quantity: Quantité
       registration_request:
+        created_at: Date de création
+        registrations: Inscriptions
         rejection_reason: Raison du rejet
         billable: Type d'entité facturable
         billable_kind: Type
@@ -3021,11 +3023,9 @@ fr:
         first_name: Prénom
         last_name: Nom
         phone_number: Téléphone
-        created_at: Date de création
         status: État
         data: Données
         organization: Organisation
-        registrations: Inscriptions
         statuses:
           approved: Approuvé
           approved_subject_to_payment: Approuvé sous réserve d'achat

@@ -476,6 +476,8 @@ vi:
       product_id: Sản phẩm
       quantity: Số lượng
     registration_request:
+      created_at: Được tạo vào
+      registrations: Đăng ký
       rejection_reason: Lý do từ chối
       billable: Đơn vị chịu trách nhiệm thanh toán
       billable_kind: Loại có thể tính phí
@@ -513,11 +515,9 @@ vi:
       first_name: Tên
       last_name: Họ
       phone_number: Số điện thoại
-      created_at: Được tạo vào
       status: Trạng thái
       data: Dữ liệu
       organization: Tổ chức
-      registrations: Đăng ký
       statuses:
         approved: Phê duyệt
         approved_subject_to_payment: Phê duyệt chờ thanh toán
@@ -1237,6 +1237,8 @@ vi:
         product_id: Sản phẩm
         quantity: Số lượng
       registration_request:
+        created_at: Được tạo vào
+        registrations: Đăng ký
         rejection_reason: Lý do từ chối
         billable: Đơn vị chịu trách nhiệm thanh toán
         billable_kind: Loại có thể lập hóa đơn
@@ -1274,11 +1276,9 @@ vi:
         first_name: Tên
         last_name: Họ
         phone_number: Số điện thoại
-        created_at: Được tạo vào
         status: Trạng thái
         data: Dữ liệu
         organization: Tổ chức
-        registrations: Đăng ký
         statuses:
           approved: Phê duyệt
           approved_subject_to_payment: Phê duyệt kèm theo điều kiện thanh toán
@@ -2004,6 +2004,8 @@ vi:
         product_id: Sản phẩm
         quantity: Số lượng
       registration_request:
+        created_at: Được tạo vào
+        registrations: Đăng ký
         rejection_reason: Lý do từ chối
         billable: Thực thể có thể thanh toán
         billable_kind: Dạng hóa đơn
@@ -2041,11 +2043,9 @@ vi:
         first_name: Tên
         last_name: Họ
         phone_number: Số điện thoại
-        created_at: Được tạo vào
         status: Trạng thái
         data: Dữ liệu
         organization: Tổ chức
-        registrations: Đăng ký
         statuses:
           approved: Phê duyệt
           approved_subject_to_payment: Phê duyệt chờ thanh toán
@@ -2927,6 +2927,8 @@ vi:
         product_id: Sản phẩm
         quantity: Số lượng
       registration_request:
+        created_at: Được tạo vào
+        registrations: Đăng ký
         rejection_reason: Lý do từ chối
         billable: Thực thể có thể thanh toán
         billable_kind: Loại có thể lập hóa đơn
@@ -2964,11 +2966,9 @@ vi:
         first_name: Tên
         last_name: Họ
         phone_number: Số điện thoại
-        created_at: Được tạo vào
         status: Trạng thái
         data: Dữ liệu
         organization: Tổ chức
-        registrations: Đăng ký
         statuses:
           approved: Phê duyệt
           approved_subject_to_payment: Phê duyệt kèm theo điều kiện thanh toán

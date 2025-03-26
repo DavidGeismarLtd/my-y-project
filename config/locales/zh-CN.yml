@@ -476,6 +476,8 @@ zh-CN:
       product_id: 产品
       quantity: 数量
     registration_request:
+      created_at: 创建时间
+      registrations: 注册
       rejection_reason: 拒绝原因
       billable: 计费实体
       billable_kind: 计费类型
@@ -513,11 +515,9 @@ zh-CN:
       first_name: 名
       last_name: 姓
       phone_number: 电话号码
-      created_at: 创建时间
       status: 状态
       data: 数据
       organization: 组织
-      registrations: 注册
       statuses:
         approved: 批准
         approved_subject_to_payment: 待付款批准
@@ -1237,6 +1237,8 @@ zh-CN:
         product_id: 产品
         quantity: 数量
       registration_request:
+        created_at: 创建时间
+        registrations: 注册
         rejection_reason: 拒绝原因
         billable: 计费实体
         billable_kind: 计费种类
@@ -1274,11 +1276,9 @@ zh-CN:
         first_name: 名
         last_name: 姓
         phone_number: 电话号码
-        created_at: 创建时间
         status: 状态
         data: 数据
         organization: 组织
-        registrations: 注册
         statuses:
           approved: 批准
           approved_subject_to_payment: 付款后批准
@@ -2004,6 +2004,8 @@ zh-CN:
         product_id: 产品
         quantity: 数量
       registration_request:
+        created_at: 创建时间
+        registrations: 注册
         rejection_reason: 拒绝原因
         billable: 可计费实体
         billable_kind: 计费类型
@@ -2041,11 +2043,9 @@ zh-CN:
         first_name: 名
         last_name: 姓
         phone_number: 电话号码
-        created_at: 创建时间
         status: 状态
         data: 数据
         organization: 组织
-        registrations: 注册
         statuses:
           approved: 批准
           approved_subject_to_payment: 待付款批准
@@ -2927,6 +2927,8 @@ zh-CN:
         product_id: 产品
         quantity: 数量
       registration_request:
+        created_at: 创建时间
+        registrations: 个注册
         rejection_reason: 拒绝原因
         billable: 可计费实体
         billable_kind: 可计费类型
@@ -2964,11 +2966,9 @@ zh-CN:
         first_name: 名
         last_name: 姓
         phone_number: 电话号码
-        created_at: 创建时间
         status: 状态
         data: 数据
         organization: 组织
-        registrations: 个注册
         statuses:
           approved: 批准
           approved_subject_to_payment: 付款后批准

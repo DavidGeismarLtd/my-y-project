@@ -476,6 +476,8 @@ nl:
       product_id: Product
       quantity: Hoeveelheid
     registration_request:
+      created_at: Gemaakt op
+      registrations: Inschrijvingen
       rejection_reason: Reden voor afwijzing
       billable: Factureerbare entiteit
       billable_kind: Factureerbare soort
@@ -513,11 +515,9 @@ nl:
       first_name: Voornaam
       last_name: Achternaam
       phone_number: Telefoonnummer
-      created_at: Gemaakt op
       status: Status
       data: Gegevens
       organization: Organisatie
-      registrations: Inschrijvingen
       statuses:
         approved: Goedgekeurd
         approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -1237,6 +1237,8 @@ nl:
         product_id: Product
         quantity: Hoeveelheid
       registration_request:
+        created_at: Gemaakt op
+        registrations: Inschrijvingen
         rejection_reason: Reden voor afwijzing
         billable: Factureerbare entiteit
         billable_kind: Factureerbare soort
@@ -1274,11 +1276,9 @@ nl:
         first_name: Voornaam
         last_name: Achternaam
         phone_number: Telefoonnummer
-        created_at: Gemaakt op
         status: Status
         data: Gegevens
         organization: Organisatie
-        registrations: Inschrijvingen
         statuses:
           approved: Goedgekeurd
           approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -2004,6 +2004,8 @@ nl:
         product_id: Product
         quantity: Hoeveelheid
       registration_request:
+        created_at: Gemaakt op
+        registrations: Inschrijvingen
         rejection_reason: Reden voor afwijzing
         billable: Factureerbare entiteit
         billable_kind: Factureerbare soort
@@ -2041,11 +2043,9 @@ nl:
         first_name: Voornaam
         last_name: Achternaam
         phone_number: Telefoonnummer
-        created_at: Gemaakt op
         status: Status
         data: Gegevens
         organization: Organisatie
-        registrations: Inschrijvingen
         statuses:
           approved: Goedgekeurd
           approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -2984,6 +2984,8 @@ nl:
         product_id: Product
         quantity: Hoeveelheid
       registration_request:
+        created_at: Gemaakt op
+        registrations: Registraties
         rejection_reason: Reden voor afwijzing
         billable: Factureerbare entiteit
         billable_kind: Factureerbare soort
@@ -3021,11 +3023,9 @@ nl:
         first_name: Voornaam
         last_name: Achternaam
         phone_number: Telefoonnummer
-        created_at: Gemaakt op
         status: Status
         data: Gegevens
         organization: Organisatie
-        registrations: Registraties
         statuses:
           approved: Goedgekeurd
           approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling

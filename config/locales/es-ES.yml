@@ -476,6 +476,8 @@ es:
       product_id: Producto
       quantity: Cantidad
     registration_request:
+      created_at: Creado a las
+      registrations: Inscripciones
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Tipo facturable
@@ -513,11 +515,9 @@ es:
       first_name: Nombre
       last_name: Apellidos
       phone_number: Número de teléfono
-      created_at: Creado a las
       status: Estado
       data: Datos
       organization: Organización
-      registrations: Inscripciones
       statuses:
         approved: Aprobado
         approved_subject_to_payment: Aprobado sujeto a pago
@@ -1237,6 +1237,8 @@ es:
         product_id: Producto
         quantity: Cantidad
       registration_request:
+        created_at: Creado a las
+        registrations: Inscripciones
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Tipo facturable
@@ -1274,11 +1276,9 @@ es:
         first_name: Nombre
         last_name: Apellidos
         phone_number: Número de teléfono
-        created_at: Creado a las
         status: Estado
         data: Datos
         organization: Organización
-        registrations: Inscripciones
         statuses:
           approved: Aprobado
           approved_subject_to_payment: Aprobado sujeto a pago
@@ -2004,6 +2004,8 @@ es:
         product_id: Producto
         quantity: Cantidad
       registration_request:
+        created_at: Creado a las
+        registrations: Inscripciones
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Tipo facturable
@@ -2041,11 +2043,9 @@ es:
         first_name: Nombre
         last_name: Apellidos
         phone_number: Número de teléfono
-        created_at: Creado a las
         status: Estado
         data: Datos
         organization: Organización
-        registrations: Inscripciones
         statuses:
           approved: Aprobado
           approved_subject_to_payment: Aprobado sujeto a pago
@@ -2984,6 +2984,8 @@ es:
         product_id: Producto
         quantity: Cantidad
       registration_request:
+        created_at: Creado a las
+        registrations: Inscripciones
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Tipo facturable
@@ -3021,11 +3023,9 @@ es:
         first_name: Nombre
         last_name: Apellidos
         phone_number: Número de teléfono
-        created_at: Creado a las
         status: Estado
         data: Datos
         organization: Organización
-        registrations: Inscripciones
         statuses:
           approved: Aprobado
           approved_subject_to_payment: Aprobado sujeto a pago

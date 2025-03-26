@@ -476,6 +476,8 @@ ru:
       product_id: Товар
       quantity: Количество
     registration_request:
+      created_at: Создано в
+      registrations: Заявки на регистрацию
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Тип плательщика
@@ -513,11 +515,9 @@ ru:
       first_name: Имя
       last_name: Фамилия
       phone_number: Номер телефона
-      created_at: Создано в
       status: Состояние
       data: Данные
       organization: Организация
-      registrations: Заявки на регистрацию
       statuses:
         approved: Одобрено
         approved_subject_to_payment: Одобрено при условии оплаты
@@ -1237,6 +1237,8 @@ ru:
         product_id: Товар
         quantity: Количество
       registration_request:
+        created_at: Создано в
+        registrations: Заявки на регистрацию
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип плательщика
@@ -1274,11 +1276,9 @@ ru:
         first_name: Имя
         last_name: Фамилия
         phone_number: Номер телефона
-        created_at: Создано в
         status: Состояние
         data: Данные
         organization: Организация
-        registrations: Заявки на регистрацию
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условии оплаты
@@ -2004,6 +2004,8 @@ ru:
         product_id: Товар
         quantity: Количество
       registration_request:
+        created_at: Создано в
+        registrations: Заявки на регистрацию
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип плательщика
@@ -2041,11 +2043,9 @@ ru:
         first_name: Имя
         last_name: Фамилия
         phone_number: Номер телефона
-        created_at: Создано в
         status: Состояние
         data: Данные
         organization: Организация
-        registrations: Заявки на регистрацию
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условии оплаты
@@ -3098,6 +3098,8 @@ ru:
         product_id: Товар
         quantity: Количество
       registration_request:
+        created_at: Создано в
+        registrations: Регистрации
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип плательщика
@@ -3135,11 +3137,9 @@ ru:
         first_name: Имя
         last_name: Фамилия
         phone_number: Номер телефона
-        created_at: Создано в
         status: Состояние
         data: Данные
         organization: Организация
-        registrations: Регистрации
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условии оплаты

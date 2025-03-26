@@ -476,6 +476,8 @@ cs:
       product_id: Produkt
       quantity: Množství
     registration_request:
+      created_at: Vytvořeno v
+      registrations: Registrace
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Typ plátce
@@ -513,11 +515,9 @@ cs:
       first_name: Jméno
       last_name: Příjmení
       phone_number: Telefonní číslo
-      created_at: Vytvořeno v
       status: Stav
       data: Data
       organization: Organizace
-      registrations: Registrace
       statuses:
         approved: Schváleno
         approved_subject_to_payment: Schváleno po zaplacení
@@ -1237,6 +1237,8 @@ cs:
         product_id: Produkt
         quantity: Množství
       registration_request:
+        created_at: Vytvořeno v
+        registrations: Registrace
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Typ plátce
@@ -1274,11 +1276,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         phone_number: Telefonní číslo
-        created_at: Vytvořeno v
         status: Stav
         data: Data
         organization: Organizace
-        registrations: Registrace
         statuses:
           approved: Schváleno
           approved_subject_to_payment: Schváleno s podmínkou platby
@@ -2004,6 +2004,8 @@ cs:
         product_id: Produkt
         quantity: Množství
       registration_request:
+        created_at: Vytvořeno v
+        registrations: Registrace
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Typ plátce
@@ -2041,11 +2043,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         phone_number: Telefonní číslo
-        created_at: Vytvořeno v
         status: Stav
         data: Data
         organization: Organizace
-        registrations: Registrace
         statuses:
           approved: Schváleno
           approved_subject_to_payment: Schváleno po zaplacení
@@ -3098,6 +3098,8 @@ cs:
         product_id: Produkt
         quantity: Množství
       registration_request:
+        created_at: Vytvořeno v
+        registrations: Registrace
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Typ fakturace
@@ -3135,11 +3137,9 @@ cs:
         first_name: Jméno
         last_name: Příjmení
         phone_number: Telefonní číslo
-        created_at: Vytvořeno v
         status: Stav
         data: Data
         organization: Organizace
-        registrations: Registrace
         statuses:
           approved: Schváleno
           approved_subject_to_payment: Schváleno po zaplacení

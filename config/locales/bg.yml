@@ -476,6 +476,8 @@ bg:
       product_id: Продукт
       quantity: Количество
     registration_request:
+      created_at: Създадено в
+      registrations: Регистрации
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Тип на клиента
@@ -513,11 +515,9 @@ bg:
       first_name: Собствено име
       last_name: Фамилия
       phone_number: Телефонен номер
-      created_at: Създадено в
       status: Състояние
       data: Данни
       organization: Организация
-      registrations: Регистрации
       statuses:
         approved: Одобрено
         approved_subject_to_payment: Одобрено при условие за плащане
@@ -1237,6 +1237,8 @@ bg:
         product_id: Продукт
         quantity: Количество
       registration_request:
+        created_at: Създадено в
+        registrations: Регистрации
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип плащане
@@ -1274,11 +1276,9 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         phone_number: Телефонен номер
-        created_at: Създадено в
         status: Състояние
         data: Данни
         organization: Организация
-        registrations: Регистрации
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условие за плащане
@@ -2004,6 +2004,8 @@ bg:
         product_id: Продукт
         quantity: Количество
       registration_request:
+        created_at: Създадено в
+        registrations: Регистрации
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Вид на фактурата
@@ -2041,11 +2043,9 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         phone_number: Телефонен номер
-        created_at: Създадено в
         status: Състояние
         data: Данни
         organization: Организация
-        registrations: Регистрации
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условие за плащане
@@ -2984,6 +2984,8 @@ bg:
         product_id: Продукт
         quantity: Количество
       registration_request:
+        created_at: Създадено в
+        registrations: Регистрации
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Тип на клиента
@@ -3021,11 +3023,9 @@ bg:
         first_name: Собствено име
         last_name: Фамилия
         phone_number: Телефонен номер
-        created_at: Създадено в
         status: Състояние
         data: Данни
         organization: Организация
-        registrations: Регистрации
         statuses:
           approved: Одобрено
           approved_subject_to_payment: Одобрено при условие за плащане

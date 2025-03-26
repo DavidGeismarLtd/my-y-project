@@ -476,6 +476,8 @@ ro:
       product_id: Produs
       quantity: Cantitate
     registration_request:
+      created_at: Creat la
+      registrations: Înregistrări
       rejection_reason: Motivul respingerii
       billable: Entitate facturabilă
       billable_kind: Tip facturabil
@@ -513,11 +515,9 @@ ro:
       first_name: Prenume
       last_name: Nume
       phone_number: Număr de telefon
-      created_at: Creat la
       status: Stare
       data: Date
       organization: Organizație
-      registrations: Înregistrări
       statuses:
         approved: Aprobat
         approved_subject_to_payment: Aprobat sub rezerva plății
@@ -1237,6 +1237,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
+        created_at: Creat la
+        registrations: Înregistrări
         rejection_reason: Motivul respingerii
         billable: Entitate facturabilă
         billable_kind: Tip facturabil
@@ -1274,11 +1276,9 @@ ro:
         first_name: Prenume
         last_name: Nume
         phone_number: Număr de telefon
-        created_at: Creat la
         status: Stare
         data: Date
         organization: Organizație
-        registrations: Înregistrări
         statuses:
           approved: Aprobat
           approved_subject_to_payment: Aprobat sub rezerva plății
@@ -2004,6 +2004,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
+        created_at: Creat la
+        registrations: Înregistrări
         rejection_reason: Motivul respingerii
         billable: Entitate facturabilă
         billable_kind: Tip facturabil
@@ -2041,11 +2043,9 @@ ro:
         first_name: Prenume
         last_name: Nume
         phone_number: Număr de telefon
-        created_at: Creat la
         status: Stare
         data: Date
         organization: Organizație
-        registrations: Înregistrări
         statuses:
           approved: Aprobat
           approved_subject_to_payment: Aprobat sub rezerva plății
@@ -3041,6 +3041,8 @@ ro:
         product_id: Produs
         quantity: Cantitate
       registration_request:
+        created_at: Creat la
+        registrations: Înscrieri
         rejection_reason: Motivul respingerii
         billable: Entitate facturabilă
         billable_kind: Tip facturabil
@@ -3078,11 +3080,9 @@ ro:
         first_name: Prenume
         last_name: Nume de familie
         phone_number: Număr de telefon
-        created_at: Creat la
         status: Stare
         data: Date
         organization: Organizație
-        registrations: Înscrieri
         statuses:
           approved: Aprobat
           approved_subject_to_payment: Aprobat sub rezerva plății

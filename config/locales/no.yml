@@ -476,6 +476,8 @@
       product_id: Produkt
       quantity: Mengde
     registration_request:
+      created_at: Opprettet på
+      registrations: Innskrifter
       rejection_reason: Grunn for avslag
       billable: Forbudbar enhet
       billable_kind: Skillbar type
@@ -513,11 +515,9 @@
       first_name: Fornavn
       last_name: Etternavn
       phone_number: Telefonnummer
-      created_at: Opprettet på
       status: 'Status:'
       data: Data
       organization: Organisasjon
-      registrations: Innskrifter
       statuses:
         approved: Godkjent
         approved_subject_to_payment: Godkjent under betaling
@@ -1237,6 +1237,8 @@
         product_id: Produkt
         quantity: Mengde
       registration_request:
+        created_at: Opprettet på
+        registrations: Innskrifter
         rejection_reason: Grunn for avslag
         billable: Forbudbar enhet
         billable_kind: Skillbar type
@@ -1274,11 +1276,9 @@
         first_name: Fornavn
         last_name: Etternavn
         phone_number: Telefonnummer
-        created_at: Opprettet på
         status: 'Status:'
         data: Data
         organization: Organisasjon
-        registrations: Innskrifter
         statuses:
           approved: Godkjent
           approved_subject_to_payment: Godkjent under betaling
@@ -2004,6 +2004,8 @@
         product_id: Produkt
         quantity: Mengde
       registration_request:
+        created_at: Opprettet på
+        registrations: Innskrifter
         rejection_reason: Grunn for avslag
         billable: Forbudbar enhet
         billable_kind: Skillbar type
@@ -2041,11 +2043,9 @@
         first_name: Fornavn
         last_name: Etternavn
         phone_number: Telefonnummer
-        created_at: Opprettet på
         status: 'Status:'
         data: Data
         organization: Organisasjon
-        registrations: Innskrifter
         statuses:
           approved: Godkjent
           approved_subject_to_payment: Godkjent under betaling
@@ -2984,6 +2984,8 @@
         product_id: Produkt
         quantity: Mengde
       registration_request:
+        created_at: Opprettet på
+        registrations: Innskrifter
         rejection_reason: Grunn for avslag
         billable: Forbudbar enhet
         billable_kind: Skillbar type
@@ -3021,11 +3023,9 @@
         first_name: Fornavn
         last_name: Etternavn
         phone_number: Telefonnummer
-        created_at: Opprettet på
         status: 'Status:'
         data: Data
         organization: Organisasjon
-        registrations: Innskrifter
         statuses:
           approved: Godkjent
           approved_subject_to_payment: Godkjent under betaling

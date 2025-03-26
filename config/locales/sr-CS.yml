@@ -476,6 +476,8 @@ sr-Latn:
       product_id: Proizvod
       quantity: Količina
     registration_request:
+      created_at: Kreirano
+      registrations: Registracije
       rejection_reason: Razlog odbijanja
       billable: Obračunska jedinica
       billable_kind: Vrsta korisnika
@@ -513,11 +515,9 @@ sr-Latn:
       first_name: Ime
       last_name: Prezime
       phone_number: Broj telefona
-      created_at: Kreirano
       status: Status
       data: Podaci
       organization: Organizacija
-      registrations: Registracije
       statuses:
         approved: Odobri
         approved_subject_to_payment: Odobreno uz plaćanje
@@ -1237,6 +1237,8 @@ sr-Latn:
         product_id: Proizvod
         quantity: Količina
       registration_request:
+        created_at: Kreirano
+        registrations: Registracije
         rejection_reason: Razlog odbijanja
         billable: Obračunska jedinica
         billable_kind: Tip za naplatu
@@ -1274,11 +1276,9 @@ sr-Latn:
         first_name: Ime
         last_name: Prezime
         phone_number: Broj telefona
-        created_at: Kreirano
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Registracije
         statuses:
           approved: Odobreno
           approved_subject_to_payment: Odobreno pod uslovom plaćanja
@@ -2004,6 +2004,8 @@ sr-Latn:
         product_id: Proizvod
         quantity: Količina
       registration_request:
+        created_at: Kreirano
+        registrations: Registracije
         rejection_reason: Razlog odbijanja
         billable: Entitet koji se može naplatiti
         billable_kind: Vrsta za naplatu
@@ -2041,11 +2043,9 @@ sr-Latn:
         first_name: Ime
         last_name: Prezime
         phone_number: Broj telefona
-        created_at: Kreirano
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Registracije
         statuses:
           approved: Odobreno
           approved_subject_to_payment: Odobreno uz plaćanje
@@ -3041,6 +3041,8 @@ sr-Latn:
         product_id: Proizvod
         quantity: Količina
       registration_request:
+        created_at: Kreirano
+        registrations: Registracije
         rejection_reason: Razlog odbijanja
         billable: Entitet koji se može naplatiti
         billable_kind: Vrsta naplate
@@ -3078,11 +3080,9 @@ sr-Latn:
         first_name: Ime
         last_name: Prezime
         phone_number: Broj telefona
-        created_at: Kreirano
         status: Status
         data: Podaci
         organization: Organizacija
-        registrations: Registracije
         statuses:
           approved: Odobri
           approved_subject_to_payment: Odobreno pod uslovom plaćanja

@@ -476,6 +476,8 @@ tr:
       product_id: Ürün
       quantity: Miktar
     registration_request:
+      created_at: 'Oluşturulma:'
+      registrations: Kayıtlar
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Fatura Edilebilir Tür
@@ -513,11 +515,9 @@ tr:
       first_name: Adı
       last_name: Soyadı
       phone_number: Telefon numarası
-      created_at: 'Oluşturulma:'
       status: Aşama
       data: Veri
       organization: Organizasyon
-      registrations: Kayıtlar
       statuses:
         approved: Onaylandı
         approved_subject_to_payment: Ödemeye tabi onaylandı
@@ -1237,6 +1237,8 @@ tr:
         product_id: Ürün
         quantity: Miktar
       registration_request:
+        created_at: 'Oluşturulma:'
+        registrations: Kayıtlar
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Faturalandırılabilir tür
@@ -1274,11 +1276,9 @@ tr:
         first_name: Adı
         last_name: Soyadı
         phone_number: Telefon numarası
-        created_at: 'Oluşturulma:'
         status: Aşama
         data: Veri
         organization: Organizasyon
-        registrations: Kayıtlar
         statuses:
           approved: Onayla
           approved_subject_to_payment: Ödemeye tabi onaylandı
@@ -2004,6 +2004,8 @@ tr:
         product_id: Ürün
         quantity: Miktar
       registration_request:
+        created_at: 'Oluşturulma:'
+        registrations: Kayıtlar
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Faturalandırılabilir tür
@@ -2041,11 +2043,9 @@ tr:
         first_name: Adı
         last_name: Soyadı
         phone_number: Telefon numarası
-        created_at: 'Oluşturulma:'
         status: Aşama
         data: Veri
         organization: Organizasyon
-        registrations: Kayıtlar
         statuses:
           approved: Onayla
           approved_subject_to_payment: Ödemeye tabi onaylandı
@@ -2984,6 +2984,8 @@ tr:
         product_id: Ürün
         quantity: Miktar
       registration_request:
+        created_at: 'Oluşturulma:'
+        registrations: Kayıtlar
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Fatura Edilebilir Tür
@@ -3021,11 +3023,9 @@ tr:
         first_name: Adı
         last_name: Soyadı
         phone_number: Telefon numarası
-        created_at: 'Oluşturulma:'
         status: Aşama
         data: Veri
         organization: Organizasyon
-        registrations: Kayıtlar
         statuses:
           approved: Onayla
           approved_subject_to_payment: Ödemeye tabi onaylandı

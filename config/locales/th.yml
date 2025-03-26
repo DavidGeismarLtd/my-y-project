@@ -476,6 +476,8 @@ th:
       product_id: ผลิตภัณฑ์
       quantity: ปริมาณ
     registration_request:
+      created_at: สร้างขึ้นเมื่อ
+      registrations: การลงทะเบียน
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: ประเภทที่เรียกเก็บเงินได้
@@ -513,11 +515,9 @@ th:
       first_name: ชื่อ
       last_name: นามสกุล
       phone_number: หมายเลขโทรศัพท์
-      created_at: สร้างขึ้นเมื่อ
       status: สถานะ
       data: ข้อมูล
       organization: องค์กร
-      registrations: การลงทะเบียน
       statuses:
         approved: อนุมัติแล้ว
         approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
@@ -1237,6 +1237,8 @@ th:
         product_id: ผลิตภัณฑ์
         quantity: ปริมาณ
       registration_request:
+        created_at: สร้างขึ้นเมื่อ
+        registrations: การลงทะเบียน
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: ประเภทผู้ชำระเงิน
@@ -1274,11 +1276,9 @@ th:
         first_name: ชื่อ
         last_name: นามสกุล
         phone_number: หมายเลขโทรศัพท์
-        created_at: สร้างขึ้นเมื่อ
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
-        registrations: การลงทะเบียน
         statuses:
           approved: อนุมัติ
           approved_subject_to_payment: อนุมัติแล้ว ภายใต้เงื่อนไขการชำระเงิน
@@ -2004,6 +2004,8 @@ th:
         product_id: ผลิตภัณฑ์
         quantity: ปริมาณ
       registration_request:
+        created_at: สร้างขึ้นเมื่อ
+        registrations: การลงทะเบียน
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: ประเภทที่เรียกเก็บเงินได้
@@ -2041,11 +2043,9 @@ th:
         first_name: ชื่อ
         last_name: นามสกุล
         phone_number: หมายเลขโทรศัพท์
-        created_at: สร้างขึ้นเมื่อ
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
-        registrations: การลงทะเบียน
         statuses:
           approved: อนุมัติ
           approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน
@@ -2927,6 +2927,8 @@ th:
         product_id: ผลิตภัณฑ์
         quantity: ปริมาณ
       registration_request:
+        created_at: สร้างขึ้นเมื่อ
+        registrations: การลงทะเบียน
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: ประเภทที่เรียกเก็บเงินได้
@@ -2964,11 +2966,9 @@ th:
         first_name: ชื่อ
         last_name: นามสกุล
         phone_number: หมายเลขโทรศัพท์
-        created_at: สร้างขึ้นเมื่อ
         status: สถานะ
         data: ข้อมูล
         organization: องค์กร
-        registrations: การลงทะเบียน
         statuses:
           approved: อนุมัติ
           approved_subject_to_payment: อนุมัติแล้ว รอการชำระเงิน

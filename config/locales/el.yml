@@ -476,6 +476,8 @@ el:
       product_id: Προϊόν
       quantity: Ποσότητα
     registration_request:
+      created_at: Δημιουργήθηκε στις
+      registrations: Εγγραφές
       rejection_reason: Λόγος Απόρριψης
       billable: Οντότητα Χρέωσης
       billable_kind: Τύπος χρέωσης
@@ -513,11 +515,9 @@ el:
       first_name: Όνομα
       last_name: Επώνυμο
       phone_number: Αριθμός τηλεφώνου
-      created_at: Δημιουργήθηκε στις
       status: Κατάσταση
       data: Δεδομένα
       organization: Οργανισμός
-      registrations: Εγγραφές
       statuses:
         approved: Έγκριση
         approved_subject_to_payment: Έγκριση υπό την προϋπόθεση πληρωμής
@@ -1237,6 +1237,8 @@ el:
         product_id: Προϊόν
         quantity: Ποσότητα
       registration_request:
+        created_at: Δημιουργήθηκε στις
+        registrations: Εγγραφές
         rejection_reason: Λόγος Απόρριψης
         billable: Οντότητα Χρέωσης
         billable_kind: Τιμολογήσιμο είδος
@@ -1274,11 +1276,9 @@ el:
         first_name: Όνομα
         last_name: Επώνυμο
         phone_number: Αριθμός τηλεφώνου
-        created_at: Δημιουργήθηκε στις
         status: Κατάσταση
         data: Δεδομένα
         organization: Οργανισμός
-        registrations: Εγγραφές
         statuses:
           approved: Έγκριση
           approved_subject_to_payment: Έγκριση υπό την προϋπόθεση της πληρωμής
@@ -2004,6 +2004,8 @@ el:
         product_id: Προϊόν
         quantity: Ποσότητα
       registration_request:
+        created_at: Δημιουργήθηκε στις
+        registrations: Εγγραφές
         rejection_reason: Λόγος Απόρριψης
         billable: Χρεώσιμη οντότητα
         billable_kind: Τύπος χρέωσης
@@ -2041,11 +2043,9 @@ el:
         first_name: Όνομα
         last_name: Επώνυμο
         phone_number: Αριθμός τηλεφώνου
-        created_at: Δημιουργήθηκε στις
         status: Κατάσταση
         data: Δεδομένα
         organization: Οργανισμός
-        registrations: Εγγραφές
         statuses:
           approved: Έγκριση
           approved_subject_to_payment: Έγκριση υπό την προϋπόθεση πληρωμής
@@ -2984,6 +2984,8 @@ el:
         product_id: Προϊόν
         quantity: Ποσότητα
       registration_request:
+        created_at: Δημιουργήθηκε στις
+        registrations: Εγγραφές
         rejection_reason: Αιτιολογία απόρριψης
         billable: Χρεώσιμη οντότητα
         billable_kind: Τύπος χρέωσης
@@ -3021,11 +3023,9 @@ el:
         first_name: Όνομα
         last_name: Επώνυμο
         phone_number: Αριθμός τηλεφώνου
-        created_at: Δημιουργήθηκε στις
         status: Κατάσταση
         data: Δεδομένα
         organization: Οργανισμός
-        registrations: Εγγραφές
         statuses:
           approved: Έγκριση
           approved_subject_to_payment: Έγκριση υπό την προϋπόθεση της πληρωμής

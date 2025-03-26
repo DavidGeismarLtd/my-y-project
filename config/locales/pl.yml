@@ -476,6 +476,8 @@ pl:
       product_id: Produkt
       quantity: Ilość
     registration_request:
+      created_at: Data utworzenia
+      registrations: Rejestracje
       rejection_reason: Powód odrzucenia
       billable: Podmiot do rozliczeń
       billable_kind: Rodzaj rozliczenia
@@ -513,11 +515,9 @@ pl:
       first_name: Imię
       last_name: Nazwisko
       phone_number: Numer telefonu
-      created_at: Data utworzenia
       status: Stan
       data: Dane
       organization: Organizacja
-      registrations: Rejestracje
       statuses:
         approved: Zatwierdzone
         approved_subject_to_payment: Zatwierdzono pod warunkiem płatności
@@ -1237,6 +1237,8 @@ pl:
         product_id: Produkt
         quantity: Ilość
       registration_request:
+        created_at: Data utworzenia
+        registrations: Rejestracje
         rejection_reason: Powód odrzucenia
         billable: Podmiot do rozliczeń
         billable_kind: Rodzaj podlegający opłacie
@@ -1274,11 +1276,9 @@ pl:
         first_name: Imię
         last_name: Nazwisko
         phone_number: Numer telefonu
-        created_at: Data utworzenia
         status: Stan
         data: Dane
         organization: Organizacja
-        registrations: Rejestracje
         statuses:
           approved: Zatwierdzono
           approved_subject_to_payment: Zatwierdzone pod warunkiem płatności
@@ -2004,6 +2004,8 @@ pl:
         product_id: Produkt
         quantity: Ilość
       registration_request:
+        created_at: Data utworzenia
+        registrations: Rejestracje
         rejection_reason: Powód odrzucenia
         billable: Podmiot rozliczający
         billable_kind: Rodzaj rozliczeniowy
@@ -2041,11 +2043,9 @@ pl:
         first_name: Imię
         last_name: Nazwisko
         phone_number: Numer telefonu
-        created_at: Data utworzenia
         status: Stan
         data: Dane
         organization: Organizacja
-        registrations: Rejestracje
         statuses:
           approved: Zatwierdzono
           approved_subject_to_payment: Zatwierdzono pod warunkiem płatności
@@ -3098,6 +3098,8 @@ pl:
         product_id: Produkt
         quantity: Ilość
       registration_request:
+        created_at: Data utworzenia
+        registrations: Rejestracje
         rejection_reason: Powód odrzucenia
         billable: Podmiot rozliczający
         billable_kind: Rodzaj obciążenia
@@ -3135,11 +3137,9 @@ pl:
         first_name: Imię
         last_name: Nazwisko
         phone_number: Numer telefonu
-        created_at: Data utworzenia
         status: Stan
         data: Dane
         organization: Organizacja
-        registrations: Rejestracje
         statuses:
           approved: Zatwierdzone
           approved_subject_to_payment: Zatwierdzone pod warunkiem płatności

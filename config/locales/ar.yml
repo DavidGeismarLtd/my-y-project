@@ -476,6 +476,8 @@ ar:
       product_id: المُنتج
       quantity: الكمية
     registration_request:
+      created_at: 'تاريخ الإنشاء:'
+      registrations: التسجيلات
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: نوع قابل للفوترة
@@ -513,11 +515,9 @@ ar:
       first_name: الاسم الأول
       last_name: الاسم الأخير
       phone_number: رقم الهاتف
-      created_at: 'تاريخ الإنشاء:'
       status: الحالة
       data: البيانات
       organization: المنظمة
-      registrations: التسجيلات
       statuses:
         approved: معتمدة
         approved_subject_to_payment: تم الاعتماد في انتظار الدفع
@@ -1237,6 +1237,8 @@ ar:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
+        created_at: 'تاريخ الإنشاء:'
+        registrations: التسجيلات
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: نوع قابل للفوترة
@@ -1274,11 +1276,9 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         phone_number: رقم الهاتف
-        created_at: 'تاريخ الإنشاء:'
         status: الحالة
         data: البيانات
         organization: المنظمة
-        registrations: التسجيلات
         statuses:
           approved: معتمدة
           approved_subject_to_payment: تم الاعتماد رهناً بالدفع
@@ -2004,6 +2004,8 @@ ar:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
+        created_at: 'تاريخ الإنشاء:'
+        registrations: التسجيلات
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: نوع قابل للفوترة
@@ -2041,11 +2043,9 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         phone_number: رقم الهاتف
-        created_at: 'تاريخ الإنشاء:'
         status: الحالة
         data: البيانات
         organization: المنظمة
-        registrations: التسجيلات
         statuses:
           approved: معتمدة
           approved_subject_to_payment: تم الاعتماد في انتظار الدفع
@@ -3212,6 +3212,8 @@ ar:
         product_id: المُنتج
         quantity: الكمية
       registration_request:
+        created_at: 'تاريخ الإنشاء:'
+        registrations: عمليات التسجيل
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: نوع قابل للفوترة
@@ -3249,11 +3251,9 @@ ar:
         first_name: الاسم الأول
         last_name: الاسم الأخير
         phone_number: رقم الهاتف
-        created_at: 'تاريخ الإنشاء:'
         status: الحالة
         data: البيانات
         organization: المنظمة
-        registrations: عمليات التسجيل
         statuses:
           approved: معتمدة
           approved_subject_to_payment: تم الاعتماد في انتظار الدفع

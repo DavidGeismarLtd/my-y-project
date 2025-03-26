@@ -476,6 +476,8 @@ de:
       product_id: Produkt
       quantity: Menge
     registration_request:
+      created_at: Erstellt am
+      registrations: Einschreibungen
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Rechnungsempfänger
@@ -513,11 +515,9 @@ de:
       first_name: Vorname
       last_name: Nachname
       phone_number: Telefonnummer
-      created_at: Erstellt am
       status: Status
       data: Daten
       organization: Organisation
-      registrations: Einschreibungen
       statuses:
         approved: Bestätigt
         approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
@@ -1237,6 +1237,8 @@ de:
         product_id: Produkt
         quantity: Menge
       registration_request:
+        created_at: Erstellt am
+        registrations: Einschreibungen
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Rechnungstyp
@@ -1274,11 +1276,9 @@ de:
         first_name: Vorname
         last_name: Nachname
         phone_number: Telefonnummer
-        created_at: Erstellt am
         status: Status
         data: Daten
         organization: Organisation
-        registrations: Einschreibungen
         statuses:
           approved: Genehmigt
           approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
@@ -2004,6 +2004,8 @@ de:
         product_id: Produkt
         quantity: Menge
       registration_request:
+        created_at: Erstellt am
+        registrations: Einschreibungen
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Rechnungstyp
@@ -2041,11 +2043,9 @@ de:
         first_name: Vorname
         last_name: Nachname
         phone_number: Telefonnummer
-        created_at: Erstellt am
         status: Status
         data: Daten
         organization: Organisation
-        registrations: Einschreibungen
         statuses:
           approved: Genehmigt
           approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
@@ -2984,6 +2984,8 @@ de:
         product_id: Produkt
         quantity: Menge
       registration_request:
+        created_at: Erstellt am
+        registrations: Anmeldungen
         rejection_reason: Rejection reason
         billable: Billable Entity
         billable_kind: Rechnungstyp
@@ -3021,11 +3023,9 @@ de:
         first_name: Vorname
         last_name: Nachname
         phone_number: Telefonnummer
-        created_at: Erstellt am
         status: Status
         data: Daten
         organization: Organisation
-        registrations: Anmeldungen
         statuses:
           approved: Genehmigt
           approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
