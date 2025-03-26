@@ -1,5 +1,5 @@
  <div>
-    <p><%= I18n.t('mailers.team_with_name', account_name: account.human_name) %></p>
+    <p><%= account.human_name %></p>
     <p><%= I18n.t('mailers.thank_you') %></p>
     <% if account.app_style&.app_logo&.attached? %>
       <%= image_tag(
