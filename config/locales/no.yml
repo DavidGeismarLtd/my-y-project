@@ -3638,6 +3638,7 @@
   menu:
     syncs: Synkroniseringer
     authors: Våre tilretteleggere
+    entities: Våre partnere
     categories: Kategorier
     admin:
       organizations: Organisasjoner
@@ -4403,6 +4404,14 @@
           remember_me: Husk meg
           email: E-post
           password: Passord
+          title_ruc: Velkommen til Sti Opp Innhold! Hvordan vil du logge inn?
+          login_as_client:
+            title: Logg inn som kunde
+            description: For tilgang til innholdet, logg inn gjennom plattformen. Skriv inn URL-adressen til din plattform, så tar vi deg til påloggingssiden din.
+            platform_url: Plattformens nettadresse
+          not_a_client:
+            title: Ikke en klient enda?
+            description: Kontakt oss i dag for å snakke med en av våre eksperter og finne ut hvordan vi kan sette opp kontoen din.
       shared:
         links:
           already_client: Allerede en kunde ?
@@ -4643,6 +4652,7 @@
           handle_subscriptions: og abonnementer
     contact:
       submit: Send
+      cancel: Kansellere
       optional: Valgfritt
       max_chars: Maks %{max} tegn
     pagination:

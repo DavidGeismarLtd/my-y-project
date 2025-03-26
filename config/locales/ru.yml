@@ -3752,6 +3752,7 @@ ru:
   menu:
     syncs: Синхронизации
     authors: Наши инструкторы
+    entities: Наши партнеры
     categories: Категории
     admin:
       organizations: Организации
@@ -4523,6 +4524,14 @@ ru:
           remember_me: Запомнить меня
           email: Эл. почта
           password: Пароль
+          title_ruc: Добро пожаловать в Rise Up Content! Как бы вы хотели войти?
+          login_as_client:
+            title: Войти как клиент
+            description: Чтобы получить доступ к своему контенту, войдите через свою платформу. Введите URL-адрес вашей платформы ниже, и мы перенаправим вас на страницу входа.
+            platform_url: URL вашей платформы
+          not_a_client:
+            title: Еще не являетесь клиентом?
+            description: Свяжитесь с нами сегодня, чтобы поговорить с одним из наших экспертов и узнать, как мы можем настроить вашу учетную запись.
       shared:
         links:
           already_client: Уже являетесь клиентом?
@@ -4765,6 +4774,7 @@ ru:
           handle_subscriptions: и подписками
     contact:
       submit: Отправить
+      cancel: Отмена
       optional: Необязательно
       max_chars: Макс. %{max} символов
     pagination:

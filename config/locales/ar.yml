@@ -3866,6 +3866,7 @@ ar:
   menu:
     syncs: عمليات المزامنة
     authors: الميسرون لدينا
+    entities: شركاؤنا
     categories: الفئات
     admin:
       organizations: المنظمات
@@ -4641,6 +4642,14 @@ ar:
           remember_me: تذكرني
           email: البريد الإلكتروني
           password: كلمة المرور
+          title_ruc: مرحبًا بك في Rise Up Content! كيف تريد تسجيل الدخول؟
+          login_as_client:
+            title: تسجيل الدخول كعميل
+            description: للوصول إلى المحتوى الخاص بك، يرجى تسجيل الدخول من خلال المنصة. أدخل عنوان URL الخاص بمنصتك أدناه، وسنقوم بتوجيهك إلى صفحة تسجيل الدخول.
+            platform_url: عنوان URL الخاص بمنصتك
+          not_a_client:
+            title: ليس لديك حساب بعد؟
+            description: اتصل بنا اليوم للتحدث مع أحد خبرائنا واكتشف كيف يمكننا إعداد حسابك.
       shared:
         links:
           already_client: هل أنت عميل بالفعل؟
@@ -4885,6 +4894,7 @@ ar:
           handle_subscriptions: و الاشتراكات
     contact:
       submit: إرسال
+      cancel: إلغاء
       optional: اختياري
       max_chars: الحد الأقصى %{max} حرفًا
     pagination:

@@ -40,6 +40,7 @@ es:
           content_logos_list:
             title: "Our partners"
             subtitle: "Our best content providers"
+            cta: "Ver todos los socios"
           content_logos_list_2:
             title: "Our customers"
             subtitle: "Trusted by"

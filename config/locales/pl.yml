@@ -3752,6 +3752,7 @@ pl:
   menu:
     syncs: Synchronizacje
     authors: Nasi facylitatorzy
+    entities: Nasi partnerzy
     categories: Kategorie
     admin:
       organizations: Vos Organisations
@@ -4523,6 +4524,14 @@ pl:
           remember_me: Zapamiętaj mnie
           email: Adres e-mail
           password: Hasło
+          title_ruc: Witamy w treściach Rise Up! Jak chciałbyś się zalogować?
+          login_as_client:
+            title: Zaloguj się jako klient
+            description: Aby uzyskać dostęp do treści, zaloguj się przez swoją platformę. Wpisz poniżej URL swojej platformy, a my przekierujemy cię na stronę logowania.
+            platform_url: Jaki jest adres URL Twojej platformy
+          not_a_client:
+            title: Nie jesteś jeszcze klientem?
+            description: Skontaktuj się z nami już dziś, aby porozmawiać z jednym z naszych ekspertów i dowiedzieć się, jak możemy założyć Twoje konto.
       shared:
         links:
           already_client: Jesteś już klientem ?
@@ -4765,6 +4774,7 @@ pl:
           handle_subscriptions: i subskrypcjami
     contact:
       submit: Prześlij
+      cancel: Anulować
       optional: Opcjonalne
       max_chars: Maks. %{max} znaków
     pagination:

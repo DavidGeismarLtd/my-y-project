@@ -3581,6 +3581,7 @@ ko:
   menu:
     syncs: 동기화
     authors: 우리 진행자
+    entities: Our partners
     categories: 카테고리
     admin:
       organizations: 조직
@@ -4343,6 +4344,14 @@ ko:
           remember_me: 기억하기
           email: 이메일
           password: 비밀번호
+          title_ruc: Rise Up 콘텐츠에 오신 것을 환영합니다! 로그인 방법을 선택하세요.
+          login_as_client:
+            title: 고객으로 로그인
+            description: 콘텐츠에 액세스하려면 플랫폼을 통해 로그인하세요. 아래에 플랫폼의 URL을 입력하면 로그인 페이지로 이동합니다.
+            platform_url: 플랫폼 URL
+          not_a_client:
+            title: 아직 클라이언트가 아니세요?
+            description: 지금 바로 저희 전문가에게 연락하여 계정 설정 방법을 알아보세요.
       shared:
         links:
           already_client: 이미 고객이십니까?
@@ -4582,6 +4591,7 @@ ko:
           handle_subscriptions: 및 구독
     contact:
       submit: 제출
+      cancel: 취소
       optional: 선택 사항
       max_chars: 최대 %{max} 문자
     pagination:

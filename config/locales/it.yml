@@ -3638,6 +3638,7 @@ it:
   menu:
     syncs: Sincronizzazioni
     authors: I nostri mediatori
+    entities: Our partners
     categories: Categorie
     admin:
       organizations: Organizzazioni
@@ -4403,6 +4404,14 @@ it:
           remember_me: Ricordami
           email: E-mail
           password: Password
+          title_ruc: Benvenuto in Rise Up Content! Come desideri accedere?
+          login_as_client:
+            title: Accedi come cliente
+            description: Per accedere ai tuoi contenuti, effettua l'accesso tramite la tua piattaforma. Inserisci l'URL della tua piattaforma qui sotto e ti reindirizzeremo alla pagina di accesso.
+            platform_url: URL della tua piattaforma
+          not_a_client:
+            title: Non sei ancora cliente?
+            description: Contattaci oggi stesso per parlare con uno dei nostri esperti e scoprire come possiamo configurare il tuo account.
       shared:
         links:
           already_client: Sei già un cliente?
@@ -4643,6 +4652,7 @@ it:
           handle_subscriptions: e abbonamenti
     contact:
       submit: Invia
+      cancel: Annulla
       optional: Opzionale
       max_chars: Max. %{max} caratteri
     pagination:

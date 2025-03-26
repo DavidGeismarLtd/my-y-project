@@ -1156,42 +1156,27 @@ presets:
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.content_logos_list.cta' | t }}"
+            href: "#"
         blocks: 
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #1"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #2"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #3"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #4"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #5"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'shop_spotlight_courses'
         settings:
@@ -1273,44 +1258,27 @@ presets:
         settings:
           title_top: true
           hide_svgs: true
+          hide_cta: true
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
         blocks: 
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #1"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #2"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #3"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #4"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #5"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'testimonial_slider'
         settings:
@@ -1605,48 +1573,30 @@ presets:
         settings:
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list.subtitle' | t }}"
+          cta:
+            text: "{{ 'maglev_preset.pages.index.sections.content_logos_list.cta' | t }}"
+            href: "#"
         blocks: 
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #1"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #2"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #3"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #4"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #5"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'shop_spotlight_courses'
         settings:
@@ -1728,62 +1678,27 @@ presets:
         settings:
           title_top: true
           hide_svgs: true
+          hide_cta: true
           title: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.content_logos_list_2.subtitle' | t }}"
         blocks: 
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #1"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #2"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #3"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #4"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #5"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
         - type: list_item
           settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
-            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-        - type: list_item
-          settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
-            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-        - type: list_item
-          settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
-            logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
-        - type: list_item
-          settings:
-            logo_link:
-              text: "Logo #6"
-              href: "#"
             logo_image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209948/samples/maglev/rise%20up%20content/ruc_logo_euy2yw.png"
       - type: 'testimonial_slider'
         settings:

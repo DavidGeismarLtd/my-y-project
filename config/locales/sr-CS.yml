@@ -3695,6 +3695,7 @@ sr-Latn:
   menu:
     syncs: Sinhronizacije
     authors: Naši facilitatori
+    entities: Naši partneri
     categories: Kategorije
     admin:
       organizations: Organizacije
@@ -4463,6 +4464,14 @@ sr-Latn:
           remember_me: Zapamti me
           email: E-pošta
           password: Lozinka
+          title_ruc: Dobrodošli u Rise Up Content! Kako želite da se prijavite?
+          login_as_client:
+            title: Prijavite se kao klijent
+            description: Da biste pristupili vašem sadržaju, prijavite se putem vaše platforme. Unesite URL vaše platforme ispod, i odvešćemo vas na vašu stranicu za prijavu.
+            platform_url: URL adresa vaše platforme
+          not_a_client:
+            title: Još uvek niste klijent?
+            description: Kontaktirajte nas danas da razgovarate sa jednim od naših stručnjaka i otkrijete kako možemo da postavimo vaš nalog.
       shared:
         links:
           already_client: Već ste klijent?
@@ -4704,6 +4713,7 @@ sr-Latn:
           handle_subscriptions: i pretplatama
     contact:
       submit: Pošalji
+      cancel: Otkaži
       optional: Opciono
       max_chars: Maks. %{max} znakova
     pagination:

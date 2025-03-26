@@ -40,6 +40,7 @@ fr:
           content_logos_list:
             title: "Nos partenaires"
             subtitle: "Nos meilleurs fournisseurs de contenu"
+            cta: "Voir tous les partenaires"
           content_logos_list_2:
             title: "Nos clients"
             subtitle: "De confiance pour"

@@ -1,31 +1,25 @@
-<% titleMargin = section.settings.title_top.true? ? "mb-12" : "w-full md:mr-[90px] md:max-w-[288px] text-center md:text-left mb-6 md:mb-0" %>
-<% flexContentClasses = section.settings.title_top.true? ? "flex-col" : "flex-col md:flex-row items-center" %>
+<% title_margin = section.settings.title_top.true? ? "mb-12" : "w-full lg:mr-[90px] lg:max-w-[288px] text-center lg:text-left mb-6 lg:mb-0" %>
+<% flex_content_classes = section.settings.title_top.true? ? "flex-col" : "flex-col lg:flex-row items-center" %>
 <% logosContentClasses = section.settings.title_top.true? ? "max-w-[1148px]" : "" %>
-<%= maglev_section.wrapper_tag.section class: "logos-list-section py-8 px-4 md:px-10x" do %>
+<%= maglev_section.wrapper_tag.section class: "logos-list-section py-8 px-4 md:px-10" do %>
   <div class="max-w-[94.5rem] mx-auto relative">
     <% unless section.settings.hide_svgs.true? %>
       <svg class="circle-left absolute left-[-130px] md:left-[-100px] xl:left-[-180px] top-[-60px] md:top-[50%] md:translate-y-[-50%] pointer-events-none z-0" width="142" height="142" viewBox="0 0 142 142" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="70.6516" cy="70.6516" r="70.1516" stroke="#F26A5B" stroke-dasharray="10 10"/>
       </svg>
     <% end %>
-    <div class="flex <%= flexContentClasses %>">
-        <div class="text-center relative z-10 <%= titleMargin %>">
-          <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase" %>
-          <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold mt-4" %>
+    <div class="flex <%= flex_content_classes %>">
+        <div class="text-center relative z-10 <%= title_margin %>">
+          <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase mb-4" %>
+          <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold" %>
+          <% unless section.settings.hide_cta.true? %>
+            <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-secondary !inline-flex mt-4" %>
+          <% end %>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-6 mx-auto <%= logosContentClasses %>">
           <% maglev_section.blocks.each do |maglev_block| %>
-            <%= maglev_block.wrapper_tag.div class: "logo-item p-[14px] h-[85px] w-[209px] rounded-lg border border-riseup-inputs-default grayscale transition-all hover:grayscale-0" do %>
-              <% if maglev_block.settings.logo_link.present? && maglev_block.settings.logo_image.present? %>
-                <%= link_to maglev_block.settings.logo_link.href, 
-                          class: "w-full h-full",
-                          target: "_blank",
-                          rel: "noopener" do %>
-                  <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
-                <% end %>
-              <% elsif maglev_block.settings.logo_image.present? %>
-                <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
-              <% end %>
+            <%= maglev_block.wrapper_tag.div class: "logo-item p-[14px] h-[85px] w-[209px] bg-white rounded-lg border border-riseup-inputs-default" do %>
+              <%= maglev_block.setting_tag :logo_image, class: "w-full h-full object-contain" %>
             <% end %>
           <% end %>
         </div>

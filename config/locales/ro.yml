@@ -3695,6 +3695,7 @@ ro:
   menu:
     syncs: Sincronizări
     authors: Formatorii noștri
+    entities: Partenerii nostri
     categories: Categorii
     admin:
       organizations: Organizații
@@ -4463,6 +4464,14 @@ ro:
           remember_me: Ține-mă minte
           email: E-mail
           password: Parolă
+          title_ruc: Bun venit la Rise Up Content! Cum doriți să vă conectați?
+          login_as_client:
+            title: Conectează-te ca un client
+            description: Pentru a vă accesa conținutul, vă rugăm să vă conectați prin intermediul platformei dvs. Introduceți adresa URL a platformei dvs. mai jos și vă vom direcționa către pagina dvs. de conectare.
+            platform_url: Adresa URL a platformei tale
+          not_a_client:
+            title: Încă nu sunteți client?
+            description: Contactați-ne astăzi pentru a discuta cu unul dintre experții noștri și pentru a descoperi cum vă putem configura contul.
       shared:
         links:
           already_client: Ești deja client?
@@ -4704,6 +4713,7 @@ ro:
           handle_subscriptions: și abonamente
     contact:
       submit: Trimite
+      cancel: Anulează
       optional: Opțional
       max_chars: Max. %{max} caractere
     pagination:
