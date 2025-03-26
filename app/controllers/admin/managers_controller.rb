@@ -11,20 +11,16 @@ module Admin
       manager.username = manager.email
       authorize_resource(manager)
       # TODO: add error if email is wrong
-      invite(manager)
+      manager.invite!
+      redirect_to(
+        [namespace, resource],
+        notice: translate_with_resource('create.success')
+      )
     rescue ActiveRecord::RecordNotUnique => e
       # redirect back
       flash[:error] = I18n.t('activerecord.errors.models.manager.attributes.email.taken')
       redirect_to(
         new_admin_manager_path
-      )
-    end
-
-    def invite(resource)
-      Manager.invite!(resource_params)
-      redirect_to(
-        [namespace, resource],
-        notice: translate_with_resource('create.success')
       )
     end
   end
