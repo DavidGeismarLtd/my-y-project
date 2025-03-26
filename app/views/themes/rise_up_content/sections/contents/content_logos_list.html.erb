@@ -1,5 +1,5 @@
-<% titleMargin = section.settings.title_top.true? ? "mb-12" : "w-full lg:mr-[90px] lg:max-w-[288px] text-center lg:text-left mb-6 lg:mb-0" %>
-<% flexContentClasses = section.settings.title_top.true? ? "flex-col" : "flex-col lg:flex-row items-center" %>
+<% TitleMargin = section.settings.title_top.true? ? "mb-12" : "w-full lg:mr-[90px] lg:max-w-[288px] text-center lg:text-left mb-6 lg:mb-0" %>
+<% FlexContentClasses = section.settings.title_top.true? ? "flex-col" : "flex-col lg:flex-row items-center" %>
 <% logosContentClasses = section.settings.title_top.true? ? "max-w-[1148px]" : "" %>
 <%= maglev_section.wrapper_tag.section class: "logos-list-section py-8 px-4 md:px-10" do %>
   <div class="max-w-[94.5rem] mx-auto relative">
@@ -8,8 +8,8 @@
         <circle cx="70.6516" cy="70.6516" r="70.1516" stroke="#F26A5B" stroke-dasharray="10 10"/>
       </svg>
     <% end %>
-    <div class="flex <%= flexContentClasses %>">
-        <div class="text-center relative z-10 <%= titleMargin %>">
+    <div class="flex <%= FlexContentClasses %>">
+        <div class="text-center relative z-10 <%= TitleMargin %>">
           <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase mb-4" %>
           <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold" %>
           <% unless section.settings.hide_cta.true? %>
