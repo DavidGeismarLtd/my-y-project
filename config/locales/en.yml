@@ -478,6 +478,8 @@ en:
       product_id: Product
       quantity: Quantity
     registration_request:
+      created_at: Created at
+      registrations: Registrations
       rejection_reason: Rejection reason
       billable: Billable Entity
       billable_kind: Billable kind
