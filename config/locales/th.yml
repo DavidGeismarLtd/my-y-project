@@ -4591,6 +4591,7 @@ th:
           handle_subscriptions: และการสมัคร
     contact:
       submit: ส่ง
+      cancel: ยกเลิก
       optional: เผื่อเลือก
       max_chars: จำนวนอักขระสูงสุด %{max} ตัว
     pagination:

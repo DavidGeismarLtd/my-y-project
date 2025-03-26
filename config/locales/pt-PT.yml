@@ -4652,6 +4652,7 @@ pt:
           handle_subscriptions: and subscriptions
     contact:
       submit: Submeter
+      cancel: Cancelar
       optional: Opcional
       max_chars: Máximo de %{max} caracteres
     pagination:

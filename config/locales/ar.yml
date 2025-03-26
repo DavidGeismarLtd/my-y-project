@@ -4894,6 +4894,7 @@ ar:
           handle_subscriptions: و الاشتراكات
     contact:
       submit: إرسال
+      cancel: إلغاء
       optional: اختياري
       max_chars: الحد الأقصى %{max} حرفًا
     pagination:

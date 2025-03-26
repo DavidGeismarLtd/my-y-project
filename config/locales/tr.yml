@@ -4652,6 +4652,7 @@ tr:
           handle_subscriptions: ve abonelikler
     contact:
       submit: Gönder
+      cancel: İptal
       optional: İsteğe bağlı
       max_chars: En fazla %{max} karakter
     pagination:

@@ -4713,6 +4713,7 @@ sr-Latn:
           handle_subscriptions: i pretplatama
     contact:
       submit: Pošalji
+      cancel: Otkaži
       optional: Opciono
       max_chars: Maks. %{max} znakova
     pagination:

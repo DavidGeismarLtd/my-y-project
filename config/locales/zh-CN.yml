@@ -4589,6 +4589,7 @@ zh-CN:
           handle_subscriptions: 和订阅
     contact:
       submit: 提交
+      cancel: 取消
       optional: 可选
       max_chars: 最大%{max}字符
     pagination:

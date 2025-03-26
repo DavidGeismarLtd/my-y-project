@@ -4652,6 +4652,7 @@
           handle_subscriptions: og abonnementer
     contact:
       submit: Send
+      cancel: Kansellere
       optional: Valgfritt
       max_chars: Maks %{max} tegn
     pagination:

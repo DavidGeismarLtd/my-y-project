@@ -4652,6 +4652,7 @@ it:
           handle_subscriptions: e abbonamenti
     contact:
       submit: Invia
+      cancel: Annulla
       optional: Opzionale
       max_chars: Max. %{max} caratteri
     pagination:

@@ -4774,6 +4774,7 @@ uk:
           handle_subscriptions: та підписками
     contact:
       submit: Надіслати
+      cancel: Скасувати
       optional: Необов'язкове поле
       max_chars: Максимум %{max} символів
     pagination:

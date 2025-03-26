@@ -4591,6 +4591,7 @@ ja:
           handle_subscriptions: とサブスクリプション
     contact:
       submit: 送信
+      cancel: キャンセル
       optional: 任意
       max_chars: 最大 %{max} 文字
     pagination:

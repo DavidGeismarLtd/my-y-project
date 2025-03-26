@@ -4643,6 +4643,7 @@ fr:
           handle_subscriptions: et les abonnements
     contact:
       submit: Envoyer
+      cancel: Annuler
       optional: Optionnel
       max_chars: Max. %{max} caractères
     pagination:

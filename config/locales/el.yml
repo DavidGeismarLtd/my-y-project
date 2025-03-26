@@ -4652,6 +4652,7 @@ el:
           handle_subscriptions: και συνδρομές
     contact:
       submit: Υποβολή
+      cancel: Ακύρωση
       optional: Προαιρετικό
       max_chars: Χαρακτήρες το πολύ %{max}
     pagination:

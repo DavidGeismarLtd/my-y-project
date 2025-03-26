@@ -4774,6 +4774,7 @@ ru:
           handle_subscriptions: и подписками
     contact:
       submit: Отправить
+      cancel: Отмена
       optional: Необязательно
       max_chars: Макс. %{max} символов
     pagination:

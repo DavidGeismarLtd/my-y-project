@@ -4591,6 +4591,7 @@ ko:
           handle_subscriptions: 및 구독
     contact:
       submit: 제출
+      cancel: 취소
       optional: 선택 사항
       max_chars: 최대 %{max} 문자
     pagination:

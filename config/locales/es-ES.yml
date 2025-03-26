@@ -4652,6 +4652,7 @@ es:
           handle_subscriptions: y suscripciones
     contact:
       submit: Enviar
+      cancel: Cancelar
       optional: Opcional
       max_chars: Máx. %{max} caracteres
     pagination:

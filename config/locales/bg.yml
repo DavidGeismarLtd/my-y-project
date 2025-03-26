@@ -4652,6 +4652,7 @@ bg:
           handle_subscriptions: и абонаменти
     contact:
       submit: Изпращане
+      cancel: Отмяна
       optional: По избор
       max_chars: Макс. %{max} знаци
     pagination:

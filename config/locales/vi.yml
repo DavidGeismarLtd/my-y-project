@@ -4589,6 +4589,7 @@ vi:
           handle_subscriptions: và đăng ký dịch vụ
     contact:
       submit: Nộp
+      cancel: Hủy bỏ
       optional: Tùy chọn
       max_chars: Số kí tự tối đa. %{max} ký tự
     pagination:

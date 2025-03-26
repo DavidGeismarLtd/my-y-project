@@ -4652,6 +4652,7 @@ de:
           handle_subscriptions: und Abonnements
     contact:
       submit: Absenden
+      cancel: Abbrechen
       optional: Optional
       max_chars: Max. %{max} Zeichen
     pagination:

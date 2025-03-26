@@ -4774,6 +4774,7 @@ cs:
           handle_subscriptions: a odběry
     contact:
       submit: Odeslat
+      cancel: Zrušit
       optional: Volitelné
       max_chars: Znaků maximálně %{max}
     pagination:

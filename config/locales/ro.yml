@@ -4713,6 +4713,7 @@ ro:
           handle_subscriptions: și abonamente
     contact:
       submit: Trimite
+      cancel: Anulează
       optional: Opțional
       max_chars: Max. %{max} caractere
     pagination:
