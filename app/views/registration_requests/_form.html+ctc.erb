@@ -28,6 +28,15 @@
         <h2 class="text-base font-semibold leading-7">Course Details</h2>
       </div>
 
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <% registration_request.line_items.each do |line_item| %>
+          <%= form.fields_for :line_items, line_item do |line_item_form| %>
+            <%= render partial: 'registration_requests/line_item_fields', locals: { form: line_item_form } %>
+          <% end %>
+        <% end %>
+      </div>
+
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <div class="col-span-6">
           <div class="field-unit">
