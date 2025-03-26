@@ -1,0 +1,20 @@
+<div>
+  <div class="mb-2">
+    <% if cart_has_product %>
+      <%= component(:button_primary, t('riseupcontent.ctas.playlist.access'), cart_path) %>
+    <% else %>
+      <%= link_to(
+        add_to_cart_path(
+          checkout: {
+            product_id: product.id,
+            learning_item_global_id: product.learning_item_global_id
+          }
+        ),
+        class: "btn btn-primary icon-left mt-2"
+      ) do %>
+        <i class="fa-solid fa-play-pause"></i>
+        <%= t('riseupcontent.ctas.playlist.add') %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

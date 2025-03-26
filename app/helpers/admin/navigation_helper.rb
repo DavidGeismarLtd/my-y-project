@@ -162,7 +162,7 @@ module Admin
         },
         {
           section: t('common.product.sales_and_billing'),
-          items: %w[payment_transactions subscriptions invoices arguments quotes]
+          items: %w[opportunities payment_transactions subscriptions invoices arguments quotes]
         },
         {
           section: t('common.product.settings'),

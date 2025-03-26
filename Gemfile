@@ -74,6 +74,8 @@ gem 'country_select'
 gem 'yt', '~> 0.32.0'
 gem 'recaptcha', require: 'recaptcha/rails'
 gem 'acts_as_list'
+gem 'hubspot-api-client'
+
 
 
 

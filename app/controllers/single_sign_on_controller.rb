@@ -28,7 +28,7 @@ class SingleSignOnController < ApplicationController
         return render plain: 'Missing role in token', status: :unauthorized
       end
   
-      redirect_to determine_route(user_info), notice: 'Successfully logged in!'
+      redirect_to determine_route(user_info)
     rescue JWT::DecodeError
       render plain: 'Invalid token', status: :unauthorized
     rescue JWT::ExpiredSignature

@@ -1,4 +1,14 @@
 en:
+  riseupcontent:
+    playlist:
+      show:
+        title: "Your playlist"
+        ask_for_quote: "Request your personalized quote"
+        register_interest: "Register your interest"
+    ctas:
+      playlist:
+        access: Access the playlist
+        add: Add to playlist
   screen_reader:
     cart:
       heading: "Items in your shopping cart"
