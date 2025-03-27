@@ -368,7 +368,8 @@ class Registration < ApplicationRecord
       user.lms_id,
       learning_item.lms_id,
       {
-        sendemail: true
+        sendemail: true,
+        iduserregister: user.lms_id
       }
     )
 
