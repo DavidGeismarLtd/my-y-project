@@ -229,3 +229,11 @@ entity:
   show: true
   destroy: true
   edit: true
+opportunity:
+  index: true
+  new: true
+  create: true
+  update: true
+  show: true
+  destroy: true
+  edit: true
