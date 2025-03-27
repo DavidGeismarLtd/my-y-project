@@ -1,4 +1,14 @@
 nl:
+  playlist:
+    show:
+      title: "Uw afspeellijst"
+      ask_for_quote: "Vraag uw persoonlijke offerte aan"
+      register_interest: "Registreer uw interesse"
+  ctas:
+    cart:
+      add: Toevoegen aan winkelwagen
+      remove: Verwijderen uit winkelwagen
+      access: Naar winkelwagen
   screen_reader:
     cart:
       heading: "Artikelen in uw winkelwagen"
@@ -240,8 +250,8 @@ nl:
       last_lms_sync_date: Laatste LMS-synchronisatie
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Het aantal dagen gedurende welke de gebruiker toegang zal hebben tot het product.
+        activation_date: "De datum waarop de gebruiker geactiveerd zal worden op Riseup. Een gebruiker die niet geactiveerd is, neemt geen licentie in gebruik. Dit werkt alleen voor gebruikers die nog niet geactiveerd zijn."
         main_video: "Een YouTube- of Vimeo-video die bovenaan de productpagina wordt weergegeven - haal de URL op van YouTube -> Delen -> Insluiten (alleen URL)."
         sessions_selection_mode: "Met de modus Sessie selecteren bepaalt u of u de klant wilt laten kiezen voor welke sessie deze zich wil registreren."
         rise_up_groups: "De Riseup-groepen die aan deze cursus zijn gekoppeld; cursisten worden automatisch aan deze groepen toegevoegd."
@@ -431,6 +441,15 @@ nl:
       to_city: "Plaats"
       to_country: "Land"
       to_postal_code: "Postcode"
+    opportunity:
+      user: Gebruiker
+      status: Status
+      line_items: Regelitems
+      created_at: Gemaakt op
+      statuses:
+        open: Openstaand
+        accepted: Geaccepteerd
+        canceled: Geannuleerd
     quote:
       purchase_order_number: Inkoopordernummer
       billable_kind: Factureerbare soort
@@ -992,8 +1011,8 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Toegangsperiode in dagen
+      activation_date: Aanmaakdatum gebruiker
       recommended_products: Aanbevolen producten
       recommended_product_ids: Aanbevolen producten
       general_informations: Algemene informatie
@@ -1194,6 +1213,15 @@ nl:
         to_city: Plaats
         to_country: Land
         to_postal_code: Postcode
+      opportunity:
+        user: Gebruiker
+        status: Status
+        line_items: Regelitems
+        created_at: Gemaakt op
+        statuses:
+          open: Open
+          accepted: Geaccepteerd
+          canceled: Geannuleerd
       quote:
         purchase_order_number: Inkoopordernummer
         billable_kind: Factureerbare soort
@@ -1755,8 +1783,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Toegangsperiode in dagen
+        activation_date: Aanmaakdatum gebruiker
         recommended_products: Aanbevolen producten
         recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
@@ -1963,6 +1991,15 @@ nl:
         to_city: Plaats
         to_country: Land
         to_postal_code: Postcode
+      opportunity:
+        user: Gebruiker
+        status: Status
+        line_items: Regelitems
+        created_at: Gemaakt op
+        statuses:
+          open: Openstaand
+          accepted: Geaccepteerd
+          canceled: Geannuleerd
       quote:
         purchase_order_number: Inkoopordernummer
         billable_kind: Factureerbare soort
@@ -2524,8 +2561,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Toegangsperiode in dagen
+        activation_date: Aanmaakdatum gebruiker
         recommended_products: Aanbevolen producten
         recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
@@ -2709,6 +2746,9 @@ nl:
             email:
               not_found: E-mailadres niet gevonden
     models:
+      opportunity:
+        one: Mogelijkheid
+        other: Mogelijkheden
       entity:
         one: Partner
         other: Partners
@@ -2945,6 +2985,15 @@ nl:
         to_city: Plaats
         to_country: Land
         to_postal_code: Postcode
+      opportunity:
+        user: Gebruiker
+        status: Status
+        line_items: Regelitems
+        created_at: Gemaakt op
+        statuses:
+          open: Openstaand
+          accepted: Geaccepteerd
+          canceled: Geannuleerd
       quote:
         purchase_order_number: Inkoopordernummer
         billable_kind: Factureerbare soort
@@ -3506,8 +3555,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Toegangsperiode in dagen
+        activation_date: Activatiedatum gebruiker
         recommended_products: Aanbevolen producten
         recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
@@ -3699,6 +3748,11 @@ nl:
   path:
     programs: cursussen
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Nieuwe kans"
+        message: "Een nieuwe kans is gecreëerd door %{opportunity_owner_email}. U kunt het herhalingsles door op de knop hieronder te klikken"
+        button_text: "Weergeven kans"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Uw trainingsverzoek is succesvol naar ons team verzonden"
@@ -3899,6 +3953,23 @@ nl:
   callback_form_submission:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Overzicht van de afspeellijst
+          total: Totaal
+          title: Uw afspeellijst
+          by_author: Door
+          remove: Verwijderen
+          empty_playlist: Uw afspeellijst is leeg.
+          continue_composing: Blijf bladeren om een training te vinden
+          continue_compose: Blijf bladeren
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} succesvol verwijderd uit de afspeellijst'
+      users:
+        show:
+          subtitle: Persoonlijke gegevens, verzoeken...
     entities:
       index:
         title: "Onze partners"
@@ -4323,6 +4394,7 @@ nl:
           total_with_tax_and_discount: Totaal (inclusief belasting)
     privacy_policy: Privacybeleid
     thank_you:
+      subtitle_opportunity: Uw verzoek is verzonden. We zullen zo snel mogelijk bij u terugkomen.
       no_sso: Controleer uw e-mail om toegang te krijgen tot uw training op ons trainingsplatform.
       no_lms: Binnenkort neemt een lid van ons team contact met u op om u toegang tot uw training te geven
       about_enterprise_training: U moet nu naar uw bedrijfsruimte gaan om uw werknemers toe te wijzen aan de verschillende trainingen die u heeft gekocht.
@@ -4756,11 +4828,6 @@ nl:
       font_css_rule: Voeg de CSS-regel voor de lettertypegroep toe (bijv. 'Raleway', sans-serif) voor uw typografie
       font_href: Voer de link naar uw lettertype in (bijv. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
-  ctas:
-    cart:
-      add: Toevoegen aan winkelwagen
-      remove: Verwijderen uit winkelwagen
-      access: Naar winkelwagen
   cookie_banner:
     cookies: Cookies
     authorizations: Autorisaties

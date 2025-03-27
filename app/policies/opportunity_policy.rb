@@ -1,0 +1,3 @@
+class OpportunityPolicy < AdministrationPolicy
+  
+end

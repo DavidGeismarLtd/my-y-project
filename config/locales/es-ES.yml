@@ -1,4 +1,14 @@
 es:
+  playlist:
+    show:
+      title: "Su lista de reproducción"
+      ask_for_quote: "Solicite su presupuesto personalizado"
+      register_interest: "Registrar su interés"
+  ctas:
+    cart:
+      add: Añadir al carrito
+      remove: Quitar del carrito
+      access: Ir al carrito
   screen_reader:
     cart:
       heading: "Artículos en su carrito de la compra"
@@ -431,6 +441,15 @@ es:
       to_city: "Ciudad"
       to_country: "País"
       to_postal_code: "Código postal"
+    opportunity:
+      user: usuario
+      status: Estado
+      line_items: Partidas
+      created_at: Creado a las
+      statuses:
+        open: Abierto
+        accepted: Aceptado
+        canceled: Cancelado
     quote:
       purchase_order_number: Número de orden de compra
       billable_kind: Tipo facturable
@@ -1194,6 +1213,15 @@ es:
         to_city: Ciudad
         to_country: País
         to_postal_code: Código postal
+      opportunity:
+        user: usuario
+        status: Estado
+        line_items: Partidas
+        created_at: Creado a las
+        statuses:
+          open: Abierto
+          accepted: Aceptado
+          canceled: Cancelado
       quote:
         purchase_order_number: Número de orden de compra
         billable_kind: Tipo facturable
@@ -1963,6 +1991,15 @@ es:
         to_city: Ciudad
         to_country: País
         to_postal_code: Código postal
+      opportunity:
+        user: usuario
+        status: Estado
+        line_items: Partidas
+        created_at: Creado a las
+        statuses:
+          open: Abierto
+          accepted: Aceptado
+          canceled: Cancelado
       quote:
         purchase_order_number: Número de orden de compra
         billable_kind: Tipo facturable
@@ -2709,6 +2746,9 @@ es:
             email:
               not_found: Correo electrónico no encontrado
     models:
+      opportunity:
+        one: Oportunidad
+        other: Oportunidades
       entity:
         one: Socio
         other: Socios
@@ -2945,6 +2985,15 @@ es:
         to_city: Ciudad
         to_country: País
         to_postal_code: Código postal
+      opportunity:
+        user: usuario
+        status: Estado
+        line_items: Partidas
+        created_at: Creado a las
+        statuses:
+          open: Abierto
+          accepted: Aceptado
+          canceled: Cancelado
       quote:
         purchase_order_number: Número de orden de compra
         billable_kind: Tipo facturable
@@ -3506,8 +3555,8 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Periodo de acceso en días
+        activation_date: Fecha de activación del usuario
         recommended_products: Productos recomendados
         recommended_product_ids: Productos recomendados
         general_informations: Información general
@@ -3699,6 +3748,11 @@ es:
   path:
     programs: cursos
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Nueva oportunidad"
+        message: "Se ha creado una nueva oportunidad por %{opportunity_owner_email}. Puede repasarla haciendo clic en el botón de abajo."
+        button_text: "Ver oportunidad"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
@@ -3899,6 +3953,23 @@ es:
   callback_form_submission:
     success: Su mensaje se ha enviado correctamente. Contactaremos con usted en breve
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Resumen de la lista de reproducción
+          total: Total
+          title: Tu lista de reproducción
+          by_author: Por
+          remove: Quitar
+          empty_playlist: Tu lista de reproducción está vacía.
+          continue_composing: Sigue navegando para encontrar un curso
+          continue_compose: Sigue navegando
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '"%{item_name}" se ha eliminado correctamente de la lista de reproducción'
+      users:
+        show:
+          subtitle: Detalles personales, solicitudes...
     entities:
       index:
         title: "Our partners"
@@ -4323,6 +4394,7 @@ es:
           total_with_tax_and_discount: Total (impuestos incluidos)
     privacy_policy: Política de privacidad
     thank_you:
+      subtitle_opportunity: Su solicitud ha sido enviada. Nos pondremos en contacto con usted lo antes posible.
       no_sso: Consulte su correo electrónico para acceder a su formación en nuestra plataforma de formación.
       no_lms: En breve se pondrá en contacto con usted un miembro de nuestro equipo que le dará acceso a su formación
       about_enterprise_training: Ahora debe ir a su espacio de empresa para asignar sus empleados a los diferentes cursos de formación que ha adquirido.
@@ -4756,11 +4828,6 @@ es:
       font_css_rule: Añada la regla de familia de fuentes CSS (por ejemplo, «Raleway», sans-serif;) para su tipografía
       font_href: Introduzca el enlace a su fuente (por ejemplo, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autores
-  ctas:
-    cart:
-      add: Añadir al carrito
-      remove: Quitar del carrito
-      access: Ir al carrito
   cookie_banner:
     cookies: Cookies
     authorizations: Autorizaciones

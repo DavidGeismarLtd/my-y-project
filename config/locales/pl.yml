@@ -1,4 +1,14 @@
 pl:
+  playlist:
+    show:
+      title: "Twoja lista odtwarzania"
+      ask_for_quote: "Zażądaj swojej indywidualnej oferty"
+      register_interest: "Zarejestruj swoje zainteresowanie"
+  ctas:
+    cart:
+      add: Dodaj do koszyka
+      remove: Usuń z koszyka
+      access: Idź do wózka
   screen_reader:
     cart:
       heading: "Elementy w twoim koszyku"
@@ -431,6 +441,15 @@ pl:
       to_city: "Miasto"
       to_country: "Kraj"
       to_postal_code: "Kod pocztowy"
+    opportunity:
+      user: Użytkownik
+      status: Stan
+      line_items: Pozycje zamówienia
+      created_at: Data utworzenia
+      statuses:
+        open: Otwarte
+        accepted: Zaakceptowano
+        canceled: Anulowano
     quote:
       purchase_order_number: Numer zamówienia zakupu
       billable_kind: Rodzaj do faktury
@@ -1194,6 +1213,15 @@ pl:
         to_city: Miasto
         to_country: Kraj
         to_postal_code: Kod pocztowy
+      opportunity:
+        user: Użytkownik
+        status: Stan
+        line_items: Pozycje zamówienia
+        created_at: Data utworzenia
+        statuses:
+          open: Otwarte
+          accepted: Zaakceptowano
+          canceled: Anulowano
       quote:
         purchase_order_number: Numer zamówienia zakupu
         billable_kind: Rodzaj do rozliczenia
@@ -1963,6 +1991,15 @@ pl:
         to_city: Miasto
         to_country: Kraj
         to_postal_code: Kod pocztowy
+      opportunity:
+        user: Użytkownik
+        status: Stan
+        line_items: Pozycje zamówienia
+        created_at: Data utworzenia
+        statuses:
+          open: Otwarte
+          accepted: Zaakceptowano
+          canceled: Anulowano
       quote:
         purchase_order_number: Numer zamówienia zakupu
         billable_kind: Rodzaj rozliczeniowy
@@ -2524,8 +2561,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Okres dostępu w dniach
+        activation_date: Data aktywacji użytkownika
         recommended_products: Zalecane szkolenie
         recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
@@ -2709,6 +2746,11 @@ pl:
             email:
               not_found: Email nie znaleziony
     models:
+      opportunity:
+        one: Możliwość
+        few: Możliwości
+        many: Możliwości
+        other: Możliwości
       entity:
         one: Partner
         few: Partnerzy
@@ -3059,6 +3101,15 @@ pl:
         to_city: Miasto
         to_country: Kraj
         to_postal_code: Kod pocztowy
+      opportunity:
+        user: Użytkownik
+        status: Stan
+        line_items: Pozycje liniowe
+        created_at: Data utworzenia
+        statuses:
+          open: Otwarte
+          accepted: Zaakceptowano
+          canceled: Anulowano
       quote:
         purchase_order_number: Numer zamówienia
         billable_kind: Rodzaj obciążenia
@@ -3620,8 +3671,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Okres dostępu w dniach
+        activation_date: Data aktywacji użytkownika
         recommended_products: Zalecane szkolenie
         recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
@@ -3813,6 +3864,11 @@ pl:
   path:
     programs: szkolenia
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Nowa możliwość"
+        message: "Nowa możliwość została stworzona przez %{opportunity_owner_email}. Możesz ją przejrzeć, klikając przycisk poniżej"
+        button_text: "Wyświetl możliwość"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Twoje Żądanie o klasy zostało pomyślnie wysłane do naszego zespołu"
@@ -4013,6 +4069,23 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Podsumowanie listy odtwarzania
+          total: Całkowity
+          title: Twoja lista odtwarzania
+          by_author: Za pomocą
+          remove: Usunąć
+          empty_playlist: Twoja lista odtwarzania jest pusta.
+          continue_composing: Kontynuuj przeglądanie, aby znaleźć szkolenie
+          continue_compose: Kontynuuj przeglądanie
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Dane osobowe, Żądania...
     entities:
       index:
         title: "Nasi partnerzy"
@@ -4443,6 +4516,7 @@ pl:
           total_with_tax_and_discount: Łącznie (w tym podatek)
     privacy_policy: Polityka prywatności
     thank_you:
+      subtitle_opportunity: Twoje żądanie zostało wysłane. Wrócimy do Ciebie tak szybko, jak to możliwe.
       no_sso: Proszę sprawdzić swój email, aby uzyskać dostęp do szkoleń na naszej platformie szkoleniowej.
       no_lms: You will be contacted shortly by a member of our team who will give you access to your training
       about_enterprise_training: Musisz teraz przejść do swojej przestrzeni biznesowej, aby przypisać swoich pracowników do różnych zakupionych kursów szkoleniowych.
@@ -4878,11 +4952,6 @@ pl:
       font_css_rule: Dodaj regułę font-family CSS (np. 'Raleway', sans-serif;) dla swojej typografii
       font_href: Wprowadź link do swojego fontu (np. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autorzy
-  ctas:
-    cart:
-      add: Dodaj do koszyka
-      remove: Usuń z koszyka
-      access: Idź do wózka
   cookie_banner:
     cookies: Pliki cookie
     authorizations: Autoryzacje

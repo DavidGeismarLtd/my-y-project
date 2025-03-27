@@ -17,6 +17,8 @@
       <h2 class="text-xl text-center">
         <% if @registration_request %>
           <%= I18n.t("views.thank_you.subtitle_registration_request.#{@registration_request.status}") %>
+        <% elsif @opportunity %>
+          <%= I18n.t('views.thank_you.subtitle_opportunity') %>
         <% else %>
           <%= I18n.t('views.thank_you.subtitle') %>
         <% end %>
@@ -24,7 +26,7 @@
     <% end %>
   </section>
 
-<% unless  @registration_request%>
+<% unless  @registration_request || @opportunity %>
   <div class="p-6 bg-white border border-riseup-inputs-border-default rounded-lg mb-4">
     <div class="flex flex-col sm:flex-row items-baseline sm:items-center">
       <div class="flex flex-col mr-4">

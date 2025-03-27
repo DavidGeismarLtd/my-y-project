@@ -1,29 +1,13 @@
-<% title I18n.t('views.cart.show.title') %>
-<% og_title I18n.t('views.cart.show.title') %>
+<% title I18n.t('riseupcontent.playlist .show.title') %>
+<% og_title I18n.t('views.riseupcontent.playlist.show.title') %>
 
-<!--
-  This example requires Tailwind CSS v2.0+
-
-  This example requires some changes to your config:
-
-  ```
-  // tailwind.config.js
-  module.exports = {
-    // ...
-    plugins: [
-      // ...
-      require('@tailwindcss/forms'),
-    ],
-  }
-  ```
--->
 <section id='hero-programs' class="px-4 py-5 md:px-12 md:py-12 overflow-hidden relative bg-white border-b border-riseup-inputs-border-default">
   <div class="max-w-[94.5rem] m-auto z-30 relative flex flex-col">
       <%= link_to :back, class: "btn btn-secondary ghost icon-left tiny self-baseline" do %>
         <i class="fa-solid fa-arrow-left"></i>
         <%= I18n.t('views.quotes.new.get_back') %>
       <% end %>
-      <h1 class="text-4xl font-bold my-12 mb-0 mt-8 "><%= I18n.t('views.cart.show.title') %></h1>
+      <h1 class="text-4xl font-bold my-12 mb-0 mt-8 "><%= I18n.t('views.riseupcontent.playlist.show.title') %></h1>
   </div>
 </section>
 <div class="px-4 md:px-10 w-full <%= 'm-auto' if @cart.cart_items.blank? %>">

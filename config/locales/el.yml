@@ -1,4 +1,14 @@
 el:
+  playlist:
+    show:
+      title: "Η λίστα αναπαραγωγής σας"
+      ask_for_quote: "Αίτημα της εξατομικευμένης προσφοράς σας"
+      register_interest: "Εγγραφή του ενδιαφέροντός σας"
+  ctas:
+    cart:
+      add: Προσθήκη στο καλάθι
+      remove: Αφαίρεση από το καλάθι
+      access: Μετάβαση στο καλάθι
   screen_reader:
     cart:
       heading: "Αντικείμενα στο καλάθι αγορών σας"
@@ -431,6 +441,15 @@ el:
       to_city: "Πόλη"
       to_country: "Χώρα"
       to_postal_code: "Ταχυδρομικός κωδικός"
+    opportunity:
+      user: Χρήστης
+      status: Κατάσταση
+      line_items: Στοιχεία γραμμής
+      created_at: Δημιουργήθηκε στις
+      statuses:
+        open: Ανοικτό
+        accepted: Έγινε αποδεκτό
+        canceled: Ακυρώθηκε
     quote:
       purchase_order_number: Αριθμός παραγγελίας αγοράς
       billable_kind: Είδος που μπορεί να χρεωθεί
@@ -1194,6 +1213,15 @@ el:
         to_city: Πόλη
         to_country: Χώρα
         to_postal_code: Ταχυδρομικός κωδικός
+      opportunity:
+        user: Χρήστης
+        status: Κατάσταση
+        line_items: Στοιχεία γραμμής
+        created_at: Δημιουργήθηκε στις
+        statuses:
+          open: Ανοικτό
+          accepted: Έγινε αποδεκτό
+          canceled: Ακυρώθηκε
       quote:
         purchase_order_number: Αριθμός παραγγελίας αγοράς
         billable_kind: Τιμολογήσιμο είδος
@@ -1963,6 +1991,15 @@ el:
         to_city: Πόλη
         to_country: Χώρα
         to_postal_code: Ταχυδρομικός κωδικός
+      opportunity:
+        user: Χρήστης
+        status: Κατάσταση
+        line_items: Στοιχεία γραμμής
+        created_at: Δημιουργήθηκε στις
+        statuses:
+          open: Άνοιξε
+          accepted: Έγινε αποδεκτό
+          canceled: Ακυρώθηκε
       quote:
         purchase_order_number: Αριθμός παραγγελίας αγοράς
         billable_kind: Είδος τιμολόγησης
@@ -2524,8 +2561,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
+        activation_date: Ημερομηνία ενεργοποίησης χρήστη
         recommended_products: Προτεινόμενη κατάρτιση
         recommended_product_ids: Προτεινόμενη κατάρτιση
         general_informations: Γενικές πληροφορίες
@@ -2709,6 +2746,9 @@ el:
             email:
               not_found: Το email δεν βρέθηκε
     models:
+      opportunity:
+        one: Ευκαιρία
+        other: Ευκαιρίες
       entity:
         one: Συνεργάτης
         other: Συνεργάτες
@@ -2945,6 +2985,15 @@ el:
         to_city: Πόλη
         to_country: Χώρα
         to_postal_code: Ταχυδρομικός κωδικός
+      opportunity:
+        user: Χρήστης
+        status: Κατάσταση
+        line_items: Στοιχεία γραμμής
+        created_at: Δημιουργήθηκε στις
+        statuses:
+          open: Άνοιξε
+          accepted: Έγινε αποδεκτό
+          canceled: Ακυρώθηκε
       quote:
         purchase_order_number: Αριθμός εντολής αγοράς
         billable_kind: Τύπος χρέωσης
@@ -3506,8 +3555,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
+        activation_date: Ημερομηνία ενεργοποίησης χρήστη
         recommended_products: Προτεινόμενη κατάρτιση
         recommended_product_ids: Προτεινόμενη κατάρτιση
         general_informations: Γενικές πληροφορίες
@@ -3699,6 +3748,11 @@ el:
   path:
     programs: καταρτίσεις
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Νέα ευκαιρία"
+        message: "Μια νέα ευκαιρία δημιουργήθηκε από %{opportunity_owner_email}. Μπορείτε να την κριτική κάνοντας κλικ στο κουμπί παρακάτω"
+        button_text: "Προβολή ευκαιρίας"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Το αίτημα training σας εστάλη επιτυχώς στην ομάδα μας"
@@ -3899,6 +3953,23 @@ el:
   callback_form_submission:
     success: Το μήνυμά σας στάλθηκε επιτυχώς, θα επικοινωνήσουμε μαζί σας σύντομα
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Περίληψη λίστας αναπαραγωγής
+          total: Σύνολο
+          title: Η λίστα αναπαραγωγής σας
+          by_author: By
+          remove: Κατάργηση
+          empty_playlist: Η λίστα αναπαραγωγής σας είναι κενή.
+          continue_composing: Συνεχίστε την πλοήγηση για να βρείτε κατάρτιση
+          continue_compose: Συνεχίστε την περιήγηση
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Προσωπικές λεπτομέρειες, αιτήματα...
     entities:
       index:
         title: "Οι συνεργάτες μας"
@@ -4323,6 +4394,7 @@ el:
           total_with_tax_and_discount: Σύνολο (συμπεριλαμβανομένων των φόρων)
     privacy_policy: Πολιτική απορρήτου
     thank_you:
+      subtitle_opportunity: Το αίτημά σας έχει σταλεί. Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό.
       no_sso: Παρακαλώ ελέγξτε το email σας για να προσπελάσετε την κατάρτισή σας στην εκπαιδευτική μας πλατφόρμα.
       no_lms: Σύντομα θα επικοινωνήσει μαζί σας ένα μέλος της ομάδας μας που θα σας δώσει πρόσβαση στην κατάρτισή σας
       about_enterprise_training: Πρέπει τώρα να μεταβείτε στο επιχειρηματικό σας χώρο για να αναθέσετε στους υπαλλήλους σας τα διάφορα εκπαιδευτικά προγράμματα που έχετε αγοράσει.
@@ -4756,11 +4828,6 @@ el:
       font_css_rule: Προσθέστε τον κανόνα CSS font-family (π.χ., 'Raleway', sans-serif;) για την τυπογραφία σας
       font_href: Εισάγετε τον σύνδεσμο στη γραμματοσειρά σας (π.χ., https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Συγγραφείς
-  ctas:
-    cart:
-      add: Προσθήκη στο καλάθι
-      remove: Αφαίρεση από το καλάθι
-      access: Μετάβαση στο καλάθι
   cookie_banner:
     cookies: Cookies
     authorizations: Εξουσιοδοτήσεις

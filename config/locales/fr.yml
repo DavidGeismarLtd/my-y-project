@@ -1,4 +1,14 @@
 fr:
+  playlist:
+    show:
+      title: "Votre playlist"
+      ask_for_quote: "Demande de devis personnalisé"
+      register_interest: "Exprimez votre intérêt"
+  ctas:
+    cart:
+      add: Ajouter au panier
+      remove: Enlever du panier
+      access: Accéder au panier
   screen_reader:
     cart:
       heading: "Articles dans votre panier"
@@ -431,6 +441,15 @@ fr:
       to_city: "Ville"
       to_country: "Pays"
       to_postal_code: "Code Postal"
+    opportunity:
+      user: Utilisateur
+      status: État
+      line_items: Produits
+      created_at: Date de création
+      statuses:
+        open: Ouvrir
+        accepted: Accepté
+        canceled: Annulé
     quote:
       purchase_order_number: Numéro de bon de commande
       billable_kind: Type
@@ -1194,6 +1213,15 @@ fr:
         to_city: Ville
         to_country: Pays
         to_postal_code: Code Postal
+      opportunity:
+        user: Utilisateur
+        status: État
+        line_items: Produits
+        created_at: Date de création
+        statuses:
+          open: Ouvrir
+          accepted: Accepté
+          canceled: Annulé
       quote:
         purchase_order_number: Numéro de bon de commande
         billable_kind: Type
@@ -1963,6 +1991,15 @@ fr:
         to_city: Ville
         to_country: Pays
         to_postal_code: Code Postal
+      opportunity:
+        user: Utilisateur
+        status: État
+        line_items: Produits
+        created_at: Date de création
+        statuses:
+          open: Ouvrir
+          accepted: Accepté
+          canceled: Annulé
       quote:
         purchase_order_number: Numéro de bon de commande
         billable_kind: Type
@@ -2709,6 +2746,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      opportunity:
+        one: Occasion
+        other: Occasions
       entity:
         one: Partenaire
         other: Partenaires
@@ -2945,6 +2985,15 @@ fr:
         to_city: Ville
         to_country: Pays
         to_postal_code: Code Postal
+      opportunity:
+        user: Utilisateur
+        status: État
+        line_items: Produits
+        created_at: Date de création
+        statuses:
+          open: Ouvrir
+          accepted: Accepté
+          canceled: Annulé
       quote:
         purchase_order_number: Numéro de bon de commande
         billable_kind: Type
@@ -3507,7 +3556,7 @@ fr:
         access_control_list: Permissions
       product:
         product_access_period_in_days: Période d'accès en jours
-        activation_date: User activation date
+        activation_date: Date d'activation de l'utilisateur
         recommended_products: Produits recommandés
         recommended_product_ids: Produits recommandés
         general_informations: Informations générales
@@ -3699,6 +3748,11 @@ fr:
   path:
     programs: formations
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Nouvelle opportunité"
+        message: "Une nouvelle opportunité a été créée par %{opportunity_owner_email}. Vous pouvez la réviser en cliquant sur le bouton ci-dessous"
+        button_text: "Voir l'opportunité"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Votre demande de formation a été envoyée avec succès à notre équipe"
@@ -3890,6 +3944,23 @@ fr:
   callback_form_submission:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Résumé de la playlist
+          total: Total
+          title: Votre playlist
+          by_author: Par
+          remove: Enlever
+          empty_playlist: Votre playlist est vide.
+          continue_composing: Continuez à naviguer pour trouver une formation
+          continue_compose: Continuez à naviguer
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} a été enregistré avec succès de la playlist'
+      users:
+        show:
+          subtitle: Détails personnels, demandes...
     entities:
       index:
         title: "Nos partenaires"
@@ -4314,6 +4385,7 @@ fr:
           total_with_tax_and_discount: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
+      subtitle_opportunity: Votre demande a été envoyée. Nous vous recontacterons au plus vite.
       no_sso: Le suivi de votre cours se déroule sur notre espace e-learning. Veuillez vérifier vos emails pour accéder à votre contenu.
       no_lms: Vous allez être recontacté rapidement par un membre de notre équipe qui vous donnera accès à votre formation
       about_enterprise_training: Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
@@ -4747,11 +4819,6 @@ fr:
       font_css_rule: Ajouter la règle CSS de police (par exemple, « Raleway », sans-serif;) pour votre typographie
       font_href: Entrez le lien vers votre police (par exemple, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
-  ctas:
-    cart:
-      add: Ajouter au panier
-      remove: Enlever du panier
-      access: Accéder au panier
   cookie_banner:
     cookies: Cookies
     authorizations: Autorisations

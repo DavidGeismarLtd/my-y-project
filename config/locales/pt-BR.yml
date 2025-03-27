@@ -1,4 +1,14 @@
 pt:
+  playlist:
+    show:
+      title: "Sua playlist"
+      ask_for_quote: "Solicite seu orçamento personalizado"
+      register_interest: "Cadastre seu interesse"
+  ctas:
+    cart:
+      add: Adicionar ao carrinho
+      remove: Remover do carrinho
+      access: Ir para o carrinho
   screen_reader:
     cart:
       heading: "Itens no seu carrinho de compras"
@@ -240,8 +250,8 @@ pt:
       last_lms_sync_date: Última sincronização do LMS
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: O número de dias durante os quais o usuário terá acesso ao produto.
+        activation_date: "A data em que o usuário será ativado no Riseup. Um usuário que não está ativado não consome uma licença. Só funciona para usuários que ainda não foram ativados."
         main_video: "Um vídeo do YouTube ou Vimeo que será exibido na parte superior da página do produto - recupere a URL do YouTube -> Compartilhar -> Incorporar (apenas URL)."
         sessions_selection_mode: "O modo de seleção da sessão determina se você deseja permitir que o cliente selecione a sessão na qual deseja se registrar."
         rise_up_groups: "Os grupos Riseup associados a este curso - os alunos serão adicionados automaticamente a esses grupos."
@@ -431,6 +441,15 @@ pt:
       to_city: "Cidade"
       to_country: "País"
       to_postal_code: "Código postal"
+    opportunity:
+      user: Utilizador
+      status: Estado
+      line_items: Itens de linha
+      created_at: Criação
+      statuses:
+        open: Aberto
+        accepted: Aceito
+        canceled: Cancelado
     quote:
       purchase_order_number: Número do pedido de compra
       billable_kind: Tipo de cobrança
@@ -992,8 +1011,8 @@ pt:
       last_name: Sobrenome
       access_control_list: Permissões
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Período de acesso em dias
+      activation_date: Data de ativação do usuário
       recommended_products: Treinamento recomendado
       recommended_product_ids: Treinamento recomendado
       general_informations: Informação geral
@@ -1194,6 +1213,15 @@ pt:
         to_city: Cidade
         to_country: País
         to_postal_code: Código postal
+      opportunity:
+        user: Utilizador
+        status: Estado
+        line_items: Itens de linha
+        created_at: Criação
+        statuses:
+          open: Aberto
+          accepted: Aceito
+          canceled: Cancelado
       quote:
         purchase_order_number: Número da ordem de compra
         billable_kind: Tipo de conta
@@ -1755,8 +1783,8 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Período de acesso em dias
+        activation_date: Data de ativação do usuário
         recommended_products: Treinamento recomendado
         recommended_product_ids: Treinamento recomendado
         general_informations: Informações gerais
@@ -1963,6 +1991,15 @@ pt:
         to_city: Cidade
         to_country: País
         to_postal_code: Código postal
+      opportunity:
+        user: Utilizador
+        status: Estado
+        line_items: Itens de linha
+        created_at: Criação
+        statuses:
+          open: Aberto
+          accepted: Aceito
+          canceled: Cancelado
       quote:
         purchase_order_number: Número da ordem de compra
         billable_kind: Tipo de facturação
@@ -2524,8 +2561,8 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Período de acesso em dias
+        activation_date: Data de ativação do usuário
         recommended_products: Produtos recomendados
         recommended_product_ids: Produtos recomendados
         general_informations: Informações gerais
@@ -2709,6 +2746,9 @@ pt:
             email:
               not_found: E-mail não encontrado
     models:
+      opportunity:
+        one: Oportunidade
+        other: Oportunidades
       entity:
         one: Parceiro
         other: Parceiros
@@ -2945,6 +2985,15 @@ pt:
         to_city: Cidade
         to_country: País
         to_postal_code: Código postal
+      opportunity:
+        user: Utilizador
+        status: Estado
+        line_items: Itens de linha
+        created_at: Criação
+        statuses:
+          open: Aberto
+          accepted: Aceito
+          canceled: Cancelado
       quote:
         purchase_order_number: Número da ordem de compra
         billable_kind: Tipo de faturação
@@ -3506,8 +3555,8 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Período de acesso em dias
+        activation_date: Data de ativação do usuário
         recommended_products: Produtos recomendados
         recommended_product_ids: Produtos recomendados
         general_informations: Informação geral
@@ -3699,6 +3748,11 @@ pt:
   path:
     programs: treinamentos
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Nova oportunidade"
+        message: "Uma nova oportunidade foi criada por %{opportunity_owner_email}. Você pode analisá-la clicando no botão abaixo"
+        button_text: "Visualizar oportunidade"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Sua solicitação de treinamento foi enviada com sucesso à nossa equipe"
@@ -3899,6 +3953,23 @@ pt:
   callback_form_submission:
     success: Sua mensagem foi enviada com sucesso, entraremos em contato em breve
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Total
+          title: Your Playlist
+          by_author: Por
+          remove: Remover
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Dados pessoais, solicitações...
     entities:
       index:
         title: "Our partners"
@@ -4323,6 +4394,7 @@ pt:
           total_with_tax_and_discount: Total (<b>com impostos incluídos</b>)
     privacy_policy: Política de privacidade
     thank_you:
+      subtitle_opportunity: Sua solicitação foi enviada. Entraremos em contato com você o mais breve possível.
       no_sso: Verifique seu e-mail para acessar seu treinamento em nossa plataforma.
       no_lms: Em breve, um membro da nossa equipe entrará em contato com você para fornecer acesso ao seu treinamento
       about_enterprise_training: Agora você deve ir para seu espaço empresarial para atribuir seus funcionários aos diferentes treinamentos que você adquiriu.
@@ -4756,11 +4828,6 @@ pt:
       font_css_rule: Adicione a regra CSS font-family (por exemplo, 'Raleway', sans-serif;) para sua tipografia
       font_href: Insira o link para sua fonte (por exemplo, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autores
-  ctas:
-    cart:
-      add: Adicionar ao carrinho
-      remove: Remover do carrinho
-      access: Ir para o carrinho
   cookie_banner:
     cookies: Cookies
     authorizations: Autorizações

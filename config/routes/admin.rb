@@ -4,9 +4,11 @@ namespace :admin do
     resources :courses
     # resources :paths_steps
   end
+  resources :opportunities, except: [:create, :new, :destroy, :edit, :update]
   resources :syncs, only: [:index]
   resources :stats, only: [:index]
   # design and configs
+  resources :organizations, except: [:index, :show]
   resources :global_configs, except: [:create, :new, :destroy]
   resources :app_styles, except: [:create, :new, :destroy]
 

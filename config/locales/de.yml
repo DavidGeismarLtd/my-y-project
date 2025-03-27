@@ -1,4 +1,14 @@
 de:
+  playlist:
+    show:
+      title: "Ihre Wiedergabeliste"
+      ask_for_quote: "Fordern Sie Ihr persönliches Angebot an"
+      register_interest: "Registrieren Sie Ihr Interesse"
+  ctas:
+    cart:
+      add: In den Warenkorb legen
+      remove: Aus dem Warenkorb entfernen
+      access: Zum Warenkorb gehen
   screen_reader:
     cart:
       heading: "Artikel in Ihrem Warenkorb"
@@ -240,8 +250,8 @@ de:
       last_lms_sync_date: Letzte LMS-Synchronisierung
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Die Anzahl der Tage, an denen der Benutzer Zugriff auf das Produkt hat.
+        activation_date: "Das Datum, an dem der Benutzer auf Riseup aktiviert wird. Ein Benutzer, der nicht aktiviert ist, verbraucht keine Lizenz. Funktioniert nur für Benutzer, die noch nicht aktiviert sind."
         main_video: "Ein YouTube- oder Vimeo-Video, das oben auf der Produktseite angezeigt wird – rufen Sie die URL ab über YouTube -> Teilen -> Einbetten (nur URL)."
         sessions_selection_mode: "Der Sitzungsauswahlmodus bestimmt, ob Sie dem Kunden erlauben möchten, die Sitzung auszuwählen, für die er sich anmelden möchte."
         rise_up_groups: "Die Rise Up Gruppen, die diesem Training zugeordnet sind – Lernende werden diesen Gruppen automatisch hinzugefügt."
@@ -431,6 +441,15 @@ de:
       to_city: "Stadt"
       to_country: "Land"
       to_postal_code: "Postleitzahl"
+    opportunity:
+      user: Benutzer
+      status: Status
+      line_items: Einzelposten
+      created_at: Erstellt am
+      statuses:
+        open: Frei
+        accepted: Akzeptiert
+        canceled: Storniert
     quote:
       purchase_order_number: Bestellnummer
       billable_kind: Rechnungstyp
@@ -992,8 +1011,8 @@ de:
       last_name: Nachname
       access_control_list: Berechtigungen
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Zugriffszeitraum in Tagen
+      activation_date: Benutzer-Aktivierungsdatum
       recommended_products: Empfohlene Produkte
       recommended_product_ids: Empfohlene Produkte
       general_informations: Allgemeine Informationen
@@ -1194,6 +1213,15 @@ de:
         to_city: Stadt
         to_country: Land
         to_postal_code: Postleitzahl
+      opportunity:
+        user: Benutzer
+        status: Status
+        line_items: Einzelposten
+        created_at: Erstellt am
+        statuses:
+          open: Frei
+          accepted: Akzeptiert
+          canceled: Storniert
       quote:
         purchase_order_number: Bestellnummer
         billable_kind: Rechnungstyp
@@ -1755,8 +1783,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Zugriffszeitraum in Tagen
+        activation_date: Benutzer-Aktivierungsdatum
         recommended_products: Empfohlene Produkte
         recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
@@ -1963,6 +1991,15 @@ de:
         to_city: Stadt
         to_country: Land
         to_postal_code: Postleitzahl
+      opportunity:
+        user: Benutzer
+        status: Status
+        line_items: Einzelposten
+        created_at: Erstellt am
+        statuses:
+          open: Frei
+          accepted: Akzeptiert
+          canceled: Storniert
       quote:
         purchase_order_number: Bestellnummer
         billable_kind: Rechnungstyp
@@ -2524,8 +2561,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Zugriffszeitraum in Tagen
+        activation_date: Benutzer-Aktivierungsdatum
         recommended_products: Empfohlene Produkte
         recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
@@ -2709,6 +2746,9 @@ de:
             email:
               not_found: E-Mail nicht gefunden
     models:
+      opportunity:
+        one: Potentielle Verkaufschance
+        other: Potentielle Verkaufschancen
       entity:
         one: Partner
         other: Partner
@@ -2945,6 +2985,15 @@ de:
         to_city: Stadt
         to_country: Land
         to_postal_code: Postleitzahl
+      opportunity:
+        user: Benutzer
+        status: Status
+        line_items: Einzelposten
+        created_at: Erstellt am
+        statuses:
+          open: Frei
+          accepted: Akzeptiert
+          canceled: Storniert
       quote:
         purchase_order_number: Bestellnummer
         billable_kind: Rechnungstyp
@@ -3506,8 +3555,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Zugriffszeitraum in Tagen
+        activation_date: Benutzer-Aktivierungsdatum
         recommended_products: Empfohlene Produkte
         recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
@@ -3699,6 +3748,11 @@ de:
   path:
     programs: Trainings
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Neue Möglichkeit"
+        message: "Eine neue Möglichkeit wurde von %{opportunity_owner_email} erstellt. Sie können sie durch Klicken auf die Schaltfläche unten wiederholen."
+        button_text: "Möglichkeit anzeigen"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Ihre Klassenanfrage wurde erfolgreich an unser Team gesendet"
@@ -3899,6 +3953,23 @@ de:
   callback_form_submission:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Trainingszusammenfassung
+          total: Summe
+          title: Ihre Playlist
+          by_author: Von
+          remove: Entfernen
+          empty_playlist: Ihre Playlist ist leer.
+          continue_composing: Suchen Sie weiter, um ein Training zu finden
+          continue_compose: Weiter suchen
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '"%{item_name} " erfolgreich aus der Playlist entfernt'
+      users:
+        show:
+          subtitle: Persönliche Daten, Anfragen...
     entities:
       index:
         title: "Our partners"
@@ -4323,6 +4394,7 @@ de:
           total_with_tax_and_discount: Summe (inklusive Steuern)
     privacy_policy: Datenschutzrichtlinie
     thank_you:
+      subtitle_opportunity: Ihre Anfrage wurde gesendet. Wir werden uns so schnell wie möglich bei Ihnen melden.
       no_sso: Bitte überprüfen Sie Ihre E-Mails, um auf Ihr Training auf unserer Trainingsplattform zuzugreifen.
       no_lms: Sie werden in Kürze von einem Mitglied unseres Teams kontaktiert, das Ihnen Zugang zu Ihrem Training geben wird
       about_enterprise_training: Sie müssen nun zu Ihrem Geschäftsbereich gehen, um Ihren Angestellten die verschiedenen Kurse zuzuweisen, die Sie erworben haben.
@@ -4756,11 +4828,6 @@ de:
       font_css_rule: Fügen Sie die CSS-Schriftfamilie-Regel (z. B. 'Raleway', sans-serif;) für Ihre Typografie hinzu
       font_href: Geben Sie den Link zu Ihrer Schriftart ein (z. B. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoren
-  ctas:
-    cart:
-      add: In den Warenkorb legen
-      remove: Aus dem Warenkorb entfernen
-      access: Zum Warenkorb gehen
   cookie_banner:
     cookies: Cookies
     authorizations: Autorisierungen

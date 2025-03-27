@@ -81,6 +81,7 @@ Rails.application.routes.draw do
 
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :tickets, only: :create
+  resources :opportunities, only: :create
   post '/sessionable-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details
 
   resources :stripe_sessions, only: [:create]

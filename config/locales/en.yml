@@ -1,4 +1,13 @@
 en:
+  playlist:
+    show:
+      title: "Your playlist"
+      ask_for_quote: "Request your personalized quote"
+      register_interest: "Register your interest"
+  ctas:
+    playlist:
+      access: Access the playlist
+      add: Add to playlist
   screen_reader:
     cart:
       heading: "Items in your shopping cart"
@@ -431,6 +440,15 @@ en:
       to_city: "City"
       to_country: "Country"
       to_postal_code: "Postal Code"
+    opportunity:
+      user: User
+      status: Status
+      line_items: Line items
+      created_at: Created at
+      statuses:
+        open: Open
+        accepted: Accepted
+        canceled: Canceled
     quote:
       purchase_order_number: Purchase order number
       billable_kind: Billable kind
@@ -1197,6 +1215,9 @@ en:
             email:
               not_found: Email not found
     models:
+      opportunity:
+        one: Opportunity
+        other: Opportunities
       entity:
         one: Partner
         other: Partners
@@ -1433,6 +1454,11 @@ en:
   path:
     programs: courses
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "New opportunity"
+        message: "A new opportunity has been created by %{opportunity_owner_email}. You can review it by clicking on the button below"
+        button_text: "View opportunity"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Your training request has been sucessfully sent to our team"
@@ -1644,6 +1670,23 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Total
+          title: Your Playlist
+          by_author: By
+          remove: Remove
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Personal Details, requests...
     entities:
       index:
         title: "Our partners"
@@ -2070,6 +2113,7 @@ en:
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Privacy policy
     thank_you:
+      subtitle_opportunity: Your request has been sent. We will come back to you as soon as possible.
       no_sso: Please check your email to access your training on our training platform.
       no_lms: You will be contacted shortly by a member of our team who will give you access to your training
       about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
