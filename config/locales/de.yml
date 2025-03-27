@@ -240,6 +240,8 @@ de:
       last_lms_sync_date: Letzte LMS-Synchronisierung
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Ein YouTube- oder Vimeo-Video, das oben auf der Produktseite angezeigt wird – rufen Sie die URL ab über YouTube -> Teilen -> Einbetten (nur URL)."
         sessions_selection_mode: "Der Sitzungsauswahlmodus bestimmt, ob Sie dem Kunden erlauben möchten, die Sitzung auszuwählen, für die er sich anmelden möchte."
         rise_up_groups: "Die Rise Up Gruppen, die diesem Training zugeordnet sind – Lernende werden diesen Gruppen automatisch hinzugefügt."
@@ -990,6 +992,8 @@ de:
       last_name: Nachname
       access_control_list: Berechtigungen
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Empfohlene Produkte
       recommended_product_ids: Empfohlene Produkte
       general_informations: Allgemeine Informationen
@@ -1751,6 +1755,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Empfohlene Produkte
         recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
@@ -2518,6 +2524,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Empfohlene Produkte
         recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen
@@ -3498,6 +3506,8 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Empfohlene Produkte
         recommended_product_ids: Empfohlene Produkte
         general_informations: Allgemeine Informationen

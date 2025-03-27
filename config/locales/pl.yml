@@ -240,6 +240,8 @@ pl:
       last_lms_sync_date: Ostatnia synchronizacja LMS
     field_hints:
       product:
+        product_access_period_in_days: Liczba dni, przez które użytkownik będzie miał dostęp do produktu.
+        activation_date: "Data, na którą użytkownik zostanie aktywny w Riseup. Użytkownik, który nie jest aktywny, nie zużywa licencji. Dotyczy tylko użytkowników, którzy jeszcze nie są aktywni."
         main_video: "Film z YouTube lub Vimeo, który będzie wyświetlany na górze strony produktu – pobierz URL z YouTube -> Udostępnij -> Osadź (tylko URL)."
         sessions_selection_mode: "Tryb wyboru sesji określa, czy chcesz pozwolić klientowi na wybór sesji, na którą chce się zarejestrować."
         rise_up_groups: "Grupy Riseup powiązane z tym kursem — uczniowie zostaną automatycznie dodani do tych grup."
@@ -990,6 +992,8 @@ pl:
       last_name: Nazwisko
       access_control_list: Uprawnienia
     product:
+      product_access_period_in_days: Okres dostępu w dniach
+      activation_date: Data aktywacji użytkownika
       recommended_products: Zalecane szkolenie
       recommended_product_ids: Zalecane szkolenie
       general_informations: Informacje ogólne
@@ -1751,6 +1755,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        product_access_period_in_days: Okres dostępu w dniach
+        activation_date: Data aktywacji użytkownika
         recommended_products: Zalecane szkolenie
         recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
@@ -2518,6 +2524,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Zalecane szkolenie
         recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne
@@ -3612,6 +3620,8 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Zalecane szkolenie
         recommended_product_ids: Zalecane szkolenie
         general_informations: Informacje ogólne

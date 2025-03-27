@@ -240,6 +240,8 @@ en:
       last_lms_sync_date: Last LMS synchronization
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
         sessions_selection_mode: "The session selection mode determines whether you want to allow the customer to select the session they wish to register for."
         rise_up_groups: "The Riseup groups associated with this course - learners will be automatically added to these groups."
@@ -996,6 +998,8 @@ en:
       last_name: Last name
       access_control_list: Permissions
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Recommended products
       recommended_product_ids: Recommended products
       general_informations: General informations

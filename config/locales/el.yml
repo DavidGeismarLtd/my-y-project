@@ -240,6 +240,8 @@ el:
       last_lms_sync_date: Τελευταίος συγχρονισμός LMS
     field_hints:
       product:
+        product_access_period_in_days: Ο αριθμός ημερών κατά τις οποίες ο χρήστης θα έχει πρόσβαση στο προϊόν.
+        activation_date: "Η ημερομηνία κατά την οποία ο χρήστης θα ενεργοποιηθεί στο Riseup. Ένας μη ενεργοποιημένος χρήστης δεν καταναλώνει άδεια χρήσης. Ισχύει μόνο για χρήστες που δεν είναι ήδη ενεργοποιημένοι."
         main_video: "Ένα βίντεο YouTube ή Vimeo που θα εμφανίζεται στην κορυφή της σελίδας προϊόντος - ανακτήστε το URL από το YouTube -> Κοινή χρήση -> Ενσωμάτωση (μόνο URL)."
         sessions_selection_mode: "Η λειτουργία επιλογής συνεδριών καθορίζει αν θέλετε να επιτρέψετε στον πελάτη να επιλέξει τη συνεδρία στην οποία επιθυμεί να εγγραφεί."
         rise_up_groups: "Οι ομάδες Riseup που σχετίζονται με αυτό το μάθημα - οι μαθητές θα προστεθούν αυτόματα σε αυτές τις ομάδες."
@@ -990,6 +992,8 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
+      product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
+      activation_date: Ημερομηνία ενεργοποίησης χρήστη
       recommended_products: Προτεινόμενα προϊόντα
       recommended_product_ids: Προτεινόμενα προϊόντα
       general_informations: Γενικές Πληροφορίες
@@ -1751,6 +1755,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
+        activation_date: Ημερομηνία ενεργοποίησης χρήστη
         recommended_products: Προτεινόμενη κατάρτιση
         recommended_product_ids: Προτεινόμενη κατάρτιση
         general_informations: Γενικές πληροφορίες
@@ -2518,6 +2524,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Προτεινόμενη κατάρτιση
         recommended_product_ids: Προτεινόμενη κατάρτιση
         general_informations: Γενικές πληροφορίες
@@ -3498,6 +3506,8 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Προτεινόμενη κατάρτιση
         recommended_product_ids: Προτεινόμενη κατάρτιση
         general_informations: Γενικές πληροφορίες

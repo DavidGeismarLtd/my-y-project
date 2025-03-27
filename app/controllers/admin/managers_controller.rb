@@ -13,7 +13,7 @@ module Admin
       # TODO: add error if email is wrong
       manager.invite!
       redirect_to(
-        [namespace, resource],
+        [namespace, manager],
         notice: translate_with_resource('create.success')
       )
     rescue ActiveRecord::RecordNotUnique => e

@@ -240,6 +240,8 @@ uk:
       last_lms_sync_date: Остання синхронізація LMS
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Відео YouTube або Vimeo, яке відображатиметься у верхній частині сторінки продукту - отримайте URL-адресу з YouTube -> Поділитися -> Вбудувати (лише URL-адресу)."
         sessions_selection_mode: "Режим вибору сесії визначає, чи ви хочете дозволити клієнту вибирати сесію, на яку він хоче зареєструватися."
         rise_up_groups: "Групи Riseup, пов’язані з цим курсом. Слухачі буде автоматично додано до цих груп."
@@ -990,6 +992,8 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Рекомендовані продукти
       recommended_product_ids: Рекомендовані продукти
       general_informations: Загальна інформація
@@ -1751,6 +1755,8 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Рекомендовані продукти
         recommended_product_ids: Рекомендовані продукти
         general_informations: Загальна інформація
@@ -2518,6 +2524,8 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Рекомендовані товари
         recommended_product_ids: Рекомендовані товари
         general_informations: Загальна інформація
@@ -3612,6 +3620,8 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Рекомендовані товари
         recommended_product_ids: Рекомендовані товари
         general_informations: Загальна інформація

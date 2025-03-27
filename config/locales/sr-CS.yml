@@ -240,6 +240,8 @@ sr-Latn:
       last_lms_sync_date: Poslednja LMS sinhronizacija
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "YouTube ili Vimeo video koji će biti prikazan na vrhu stranice proizvoda - preuzmite URL sa YouTube -> Deljenje -> Ugrađivanje (samo URL)."
         sessions_selection_mode: "Režim odabira sesija određuje da li želite da dozvolite korisniku da odabere sesiju za koju želi da se registruje."
         rise_up_groups: "Riseup grupe povezane sa ovom obukom - polaznici će biti automatski dodati ovim grupama."
@@ -990,6 +992,8 @@ sr-Latn:
       last_name: Prezime
       access_control_list: Dozvole
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Preporučena obuka
       recommended_product_ids: Preporučena obuka
       general_informations: Opšte informacije
@@ -1751,6 +1755,8 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Preporučeni proizvodi
         recommended_product_ids: Preporučeni proizvodi
         general_informations: Opšte informacije
@@ -2518,6 +2524,8 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Preporučeni proizvodi
         recommended_product_ids: Preporučeni proizvodi
         general_informations: Opšte informacije
@@ -3555,6 +3563,8 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Preporučeni proizvodi
         recommended_product_ids: Preporučeni proizvodi
         general_informations: Opšte informacije

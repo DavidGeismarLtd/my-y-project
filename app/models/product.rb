@@ -4,6 +4,7 @@
 #
 #  id                                        :bigint           not null, primary key
 #  acquisition_mode                          :string           default("payment")
+#  activation_date                           :datetime
 #  allow_online_payment                      :boolean          default(FALSE), not null
 #  allow_registration_request                :boolean          default(FALSE), not null
 #  cpf_training_url                          :string
@@ -118,6 +119,7 @@ class Product < ApplicationRecord
     greater_than_or_equal_to: 1,
     allow_nil: true
   }
+  validate :activation_date_in_future, if: -> { activation_date.present? } 
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
@@ -529,6 +531,12 @@ class Product < ApplicationRecord
     return unless invoice_request && subscription_pricing?
 
     errors.add(:invoice_request, :conflict_with_subscription_pricing)
+  end
+
+  def activation_date_in_future
+    return unless activation_date < Time.zone.today
+
+    errors.add(:activation_date, :must_be_in_future)
   end
 
   def reset_cache

@@ -240,6 +240,8 @@ ar:
       last_lms_sync_date: آخر مزامنة لـ LMS
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "فيديو على YouTube أو Vimeo سيتم عرضه أعلى صفحة المنتج - استرجع عنوان URL من YouTube -> مشاركة -> تضمين (عنوان URL فقط)."
         sessions_selection_mode: "يحدد وضع اختيار الجلسة ما إذا كنت تريد السماح للعميل بتحديد الجلسة التي يرغب في التسجيل فيها."
         rise_up_groups: "مجموعات Riseup المقترنة بهذه الدورة التدريبية - ستتم إضافة المتعلمين تلقائيًا إلى هذه المجموعات."
@@ -990,6 +992,8 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: المنتجات المומلقة
       recommended_product_ids: المنتجات المומلقة
       general_informations: معلومات عامة
@@ -1751,6 +1755,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: المنتجات المומلقة
         recommended_product_ids: المنتجات المומلقة
         general_informations: معلومات عامة
@@ -2518,6 +2524,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: المنتجات الموصى بها
         recommended_product_ids: المنتجات الموصى بها
         general_informations: معلومات عامة
@@ -3726,6 +3734,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: المنتجات الموصى بها
         recommended_product_ids: المنتجات الموصى بها
         general_informations: معلومات عامة

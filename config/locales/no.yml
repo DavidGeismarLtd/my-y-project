@@ -240,6 +240,8 @@
       last_lms_sync_date: Siste LMS synkronisering
     field_hints:
       product:
+        product_access_period_in_days: Antall dager brukeren skal ha tilgang til produktet for.
+        activation_date: "Datoen da brukeren blir aktivert på Riseup. En bruker som ikke er aktivert spiser ikke en lisens. Fungerer bare for brukeren som ikke er aktivert fra før."
         main_video: "En YouTube eller Vimeo-video som vil bli vist på toppen av produktet - hent URL fra YouTube -> Del -> Embed (kun URL)."
         sessions_selection_mode: "Sesjonsmodus avgjør om du vil tillate at kunden velger den økten de ønsker å registrere seg for."
         rise_up_groups: "Riseup-gruppene forbundet med dette kurset - lærer vil automatisk bli lagt til i disse gruppene."
@@ -990,6 +992,8 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
+      product_access_period_in_days: Tilgangsperiode i dager
+      activation_date: Brukerens aktiveringsdato
       recommended_products: Anbefalte produkter
       recommended_product_ids: Anbefalte produkter
       general_informations: Generell informasjon
@@ -1751,6 +1755,8 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        product_access_period_in_days: Tilgangsperiode i dager
+        activation_date: Brukerens aktiveringsdato
         recommended_products: Anbefalte produkter
         recommended_product_ids: Anbefalte produkter
         general_informations: Generell informasjon
@@ -2518,6 +2524,8 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        product_access_period_in_days: Tilgangsperiode i dager
+        activation_date: Brukerens aktiveringsdato
         recommended_products: Anbefalte produkter
         recommended_product_ids: Anbefalte produkter
         general_informations: Generell informasjon
@@ -3498,6 +3506,8 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        product_access_period_in_days: Tilgangsperiode i dager
+        activation_date: Brukerens aktiveringsdato
         recommended_products: Anbefalte produkter
         recommended_product_ids: Anbefalte produkter
         general_informations: Generell informasjon

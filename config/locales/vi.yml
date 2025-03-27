@@ -240,6 +240,8 @@ vi:
       last_lms_sync_date: Đồng bộ hóa lần cuối của LMS
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Một video YouTube hoặc Vimeo sẽ được hiển thị ở đầu trang sản phẩm - lấy URL từ YouTube -> Chia sẻ -> Nhúng (chỉ URL)."
         sessions_selection_mode: "Chế độ chọn phiên quyết định xem bạn có muốn cho phép khách hàng chọn phiên họ muốn đăng ký hay không."
         rise_up_groups: "Các nhóm Riseup liên quan đến khóa học này - người học sẽ được tự động thêm vào các nhóm này."
@@ -990,6 +992,8 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Khóa học được đề xuất
       recommended_product_ids: Khóa học được đề xuất
       general_informations: Thông tin Tổng quát
@@ -1751,6 +1755,8 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Khóa học được đề xuất
         recommended_product_ids: Khóa học được đề xuất
         general_informations: Thông tin Tổng quát
@@ -2518,6 +2524,8 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Khóa học được đề xuất
         recommended_product_ids: Khóa học được đề xuất
         general_informations: Thông tin Tổng quát
@@ -3441,6 +3449,8 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Khóa học được đề xuất
         recommended_product_ids: Khóa học được đề xuất
         general_informations: Thông tin Tổng quát
