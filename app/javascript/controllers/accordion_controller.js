@@ -1,5 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
+let accordionHasScrolledToError = false
+
 export default class extends Controller {
   static targets = ["expandable", "subitem", "icon"]
   static values = {
@@ -15,6 +17,22 @@ export default class extends Controller {
       this.subitemTargets.forEach((subitem, index) => {
         subitem.style.transitionDelay = `${(index + 1) * 50}ms`
       })
+    }
+    this.checkForErrorsAndExpand()
+  }
+
+  checkForErrorsAndExpand() {
+    const errorElements = this.expandableElement.querySelectorAll('.error-messages')
+    if (errorElements.length > 0) {
+      const expandableHeight = this.totalHeight(this.expandableElement)
+      this.expand(expandableHeight)
+      this.element.setAttribute('aria-expanded', 'true')
+      if (!accordionHasScrolledToError) {
+        accordionHasScrolledToError = true
+        setTimeout(() => {
+          errorElements[0].scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }, 600)
+      }
     }
   }
 
