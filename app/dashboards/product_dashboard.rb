@@ -301,9 +301,6 @@ class ProductDashboard < Administrate::BaseDashboard
       ranking_percentage
       display_image
       image_cover
-      image_cover_3x1
-      image_cover_2x1
-      image_cover_5x2
     ],
     learning_configuration: %i[
       learning_item
