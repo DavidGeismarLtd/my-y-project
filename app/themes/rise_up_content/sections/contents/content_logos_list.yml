@@ -34,6 +34,7 @@ settings:
 - label: "CTA"
   id: cta
   type: link
+  with_text: true
   default:
     text: "See all partners"
     href: "#"
