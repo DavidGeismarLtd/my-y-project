@@ -240,6 +240,8 @@ pt:
       last_lms_sync_date: Última sincronização com o LMS
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Um vídeo do YouTube ou Vimeo que será exibido no topo da página do produto - recupere o URL em YouTube -> Compartilhar -> Incorporar (somente URL)."
         sessions_selection_mode: "O modo de seleção de sessão determina se pretende permitir que o cliente selecione a sessão na qual se pretende inscrever."
         rise_up_groups: "Os grupos Riseup associados a esta formação - os formandos serão adicionados automaticamente a estes grupos."
@@ -990,6 +992,8 @@ pt:
       last_name: Apelido
       access_control_list: Permissões
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Formação recomendada
       recommended_product_ids: Formação recomendada
       general_informations: Informação geral
@@ -1751,6 +1755,8 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Formação recomendada
         recommended_product_ids: Formação recomendada
         general_informations: Informações gerais
@@ -2518,6 +2524,8 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Produtos recomendados
         recommended_product_ids: Produtos recomendados
         general_informations: Informações gerais
@@ -3498,6 +3506,8 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Produtos recomendados
         recommended_product_ids: Produtos recomendados
         general_informations: Informação geral

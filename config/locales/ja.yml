@@ -240,6 +240,8 @@ ja:
       last_lms_sync_date: 最後のLMS同期
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "製品ページの上部に表示されるYouTubeまたはVimeoビデオ-URLはYouTube-&gt;共有-&gt;埋め込み（URLのみ）から取得します。"
         sessions_selection_mode: "セッション選択モードでは、顧客が登録するセッションを選択できるようにするかどうかを決定します。"
         rise_up_groups: "このコースに関連付けられているRiseupグループ-学習者はこれらのグループに自動的に追加されます。"
@@ -990,6 +992,8 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: おすすめの製品
       recommended_product_ids: おすすめの製品
       general_informations: 一般情報
@@ -1751,6 +1755,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: おすすめの製品
         recommended_product_ids: おすすめの製品
         general_informations: 一般情報
@@ -2518,6 +2524,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 一般情報
@@ -3441,6 +3449,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 一般情報

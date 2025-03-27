@@ -40,7 +40,8 @@ module LearningManagementSystems
       if product.product_access_period_in_days&.positive? && account.lms_type_rise_up?
         ::LearningManagementSystems::RiseUp::UpdateUserSuspendDateService.call(
           user: learner,
-          product_access_period_in_days: product.product_access_period_in_days
+          product_access_period_in_days: product.product_access_period_in_days,
+          activation_date: product.activation_date
         )
       end
       broadcast_registration_for_payment_transaction if registration.payment_transaction

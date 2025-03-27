@@ -240,6 +240,8 @@ ro:
       last_lms_sync_date: Ultima sincronizare LMS
     field_hints:
       product:
+        product_access_period_in_days: Numărul de zile în care utilizatorul va avea acces la produs.
+        activation_date: "Data la care utilizatorul va fi activat pe Riseup. Un utilizator care nu este activat nu consumă o licență. Funcționează doar pentru utilizatorii care nu sunt deja activați."
         main_video: "Un videoclip YouTube sau Vimeo care va fi afișat în partea de sus a paginii produsului - preluați adresa URL din YouTube -> Distribuiți -> Încorporați (numai adresa URL)."
         sessions_selection_mode: "Modul de selecție a sesiunii determină dacă doriți să permiteți clientului să selecteze sesiunea la care dorește să se înregistreze."
         rise_up_groups: "Grupurile Riseup asociate acestui curs - cursanții vor fi adăugați automat la aceste grupuri."
@@ -990,6 +992,8 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
+      product_access_period_in_days: Perioada de acces în zile
+      activation_date: Data activării utilizatorului
       recommended_products: Produse recomandate
       recommended_product_ids: Produse recomandate
       general_informations: Informații generale
@@ -1751,6 +1755,8 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        product_access_period_in_days: Perioada de acces în zile
+        activation_date: Data activării utilizatorului
         recommended_products: Produse recomandate
         recommended_product_ids: Produse recomandate
         general_informations: Informații generale
@@ -2518,6 +2524,8 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        product_access_period_in_days: Perioada de acces în zile
+        activation_date: Data activării utilizatorului
         recommended_products: Produse recomandate
         recommended_product_ids: Produse recomandate
         general_informations: Informații generale
@@ -3555,6 +3563,8 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        product_access_period_in_days: Perioada de acces în zile
+        activation_date: Data activării utilizatorului
         recommended_products: Produse recomandate
         recommended_product_ids: Produse recomandate
         general_informations: Informații generale

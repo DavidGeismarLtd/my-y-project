@@ -4,7 +4,7 @@
 <%= render @payment_transaction %>
 <ul>
   <% @payment_transaction.line_items.each do |line_item| %>
-    <li><%=  "#{line_item['quantity']} x #{line_item['price']['unit_amount_decimal'].to_f / 100}€ - #{line_item['description']}" %></li>
+    <li><%=  "#{line_item['quantity']} x #{line_item['price']['unit_amount_decimal'].to_f / 100}#{line_item['price']['currency']} - #{line_item['description']}" %></li>
   <% end %>
 </ul>
 

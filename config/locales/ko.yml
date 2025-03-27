@@ -240,6 +240,8 @@ ko:
       last_lms_sync_date: 마지막 LMS 동기화
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "제품 페이지 상단에 표시될 YouTube 또는 Vimeo 비디오 - YouTube -> 공유 -> 퍼가기(URL만)에서 URL을 검색합니다."
         sessions_selection_mode: "세션 선택 모드는 고객이 등록하려는 세션을 선택할 수 있도록 허용할지 여부를 결정합니다."
         rise_up_groups: "이 과정과 관련된 Riseup 그룹 - 학습자는 이러한 그룹에 자동으로 추가됩니다."
@@ -990,6 +992,8 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: 추천 상품
       recommended_product_ids: 추천 상품
       general_informations: 일반 정보
@@ -1751,6 +1755,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: 추천 상품
         recommended_product_ids: 추천 상품
         general_informations: 일반 정보
@@ -2518,6 +2524,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 일반 정보
@@ -3441,6 +3449,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 일반 정보

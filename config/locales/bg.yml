@@ -240,6 +240,8 @@ bg:
       last_lms_sync_date: Последна LMS синхронизация
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Видеоклип в YouTube или Vimeo, който ще се показва в горната част на продуктовата страница - вземете URL адреса от YouTube -> Споделяне -> Вграждане (само URL адрес)."
         sessions_selection_mode: "Режимът за избор на сесия определя дали искате да позволите на клиента да избере сесията, за която желае да се регистрира."
         rise_up_groups: "Групите Riseup, свързани с този курс - обучаемите ще бъдат добавени автоматично към тези групи."
@@ -990,6 +992,8 @@ bg:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Препоръчани продукти
       recommended_product_ids: Препоръчани продукти
       general_informations: Обща информация
@@ -1751,6 +1755,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Препоръчани продукти
         recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
@@ -2518,6 +2524,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Препоръчани продукти
         recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
@@ -3498,6 +3506,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Препоръчани продукти
         recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация

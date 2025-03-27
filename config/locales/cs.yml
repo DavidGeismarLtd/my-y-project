@@ -240,6 +240,8 @@ cs:
       last_lms_sync_date: Poslední synchronizace LMS
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Video YouTube nebo Vimeo, které se zobrazí v horní části stránky produktu - URL adresu získáte na YouTube -> Sdílet -> Vložit (pouze URL adresu)."
         sessions_selection_mode: "Režim výběru lekce určuje, zda chcete zákazníkovi povolit, aby si vybral lekci, na kterou se chce zaregistrovat."
         rise_up_groups: "Skupiny Riseup přidružené k tomuto kurzu - studenti budou do těchto skupin automaticky přidáni."
@@ -990,6 +992,8 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Recommended products
       recommended_product_ids: Recommended products
       general_informations: Obecné informace
@@ -1751,6 +1755,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: Obecné informace
@@ -2518,6 +2524,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Doporučené produkty
         recommended_product_ids: Doporučené produkty
         general_informations: Obecné informace
@@ -3612,6 +3620,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Doporučené produkty
         recommended_product_ids: Doporučené produkty
         general_informations: Obecné informace

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_26_202402) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -677,32 +677,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
     t.index ["product_id"], name: "index_line_items_on_product_id"
   end
 
-  create_table "magic_forms_form_results", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "form_id"
-    t.jsonb "data", default: {}, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "session_id", null: false
-    t.string "current_step"
-    t.string "form_resultable_type"
-    t.bigint "form_resultable_id"
-    t.index ["account_id"], name: "index_magic_forms_form_results_on_account_id"
-    t.index ["form_id"], name: "index_magic_forms_form_results_on_form_id"
-    t.index ["form_resultable_type", "form_resultable_id"], name: "index_form_results_on_form_resultable"
-    t.index ["session_id"], name: "index_magic_forms_form_results_on_session_id"
-  end
-
-  create_table "magic_forms_forms", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "name", null: false
-    t.jsonb "config"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_magic_forms_forms_on_account_id"
-    t.index ["name", "account_id"], name: "index_forms_on_name_and_account_id", unique: true
-  end
-
   create_table "maglev_assets", force: :cascade do |t|
     t.string "filename"
     t.string "content_type"
@@ -863,6 +837,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
     t.index ["account_id"], name: "index_moodle_tenants_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_moodle_tenants_on_lms_id_and_account_id", unique: true
     t.index ["slug", "account_id"], name: "index_moodle_tenants_on_slug_and_account_id", unique: true
+  end
+
+  create_table "opportunities", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_opportunities_on_account_id"
+    t.index ["user_id"], name: "index_opportunities_on_user_id"
   end
 
   create_table "organization_credits", force: :cascade do |t|
@@ -1060,6 +1044,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
     t.string "paystack_test_plan_id"
     t.string "paystack_live_plan_id"
     t.integer "product_access_period_in_days"
+    t.datetime "activation_date"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1932,9 +1917,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "line_items", "products"
-  add_foreign_key "magic_forms_form_results", "accounts"
-  add_foreign_key "magic_forms_form_results", "magic_forms_forms", column: "form_id"
-  add_foreign_key "magic_forms_forms", "accounts"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "moodle_groups", "accounts"
   add_foreign_key "moodle_modules", "accounts"
@@ -1942,6 +1924,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_21_103154) do
   add_foreign_key "moodle_sections", "accounts"
   add_foreign_key "moodle_sections", "moodle_courses", column: "course_id"
   add_foreign_key "moodle_tenants", "accounts"
+  add_foreign_key "opportunities", "accounts"
+  add_foreign_key "opportunities", "users"
   add_foreign_key "organization_credits", "invoices"
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"

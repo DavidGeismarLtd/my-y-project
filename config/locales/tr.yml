@@ -240,6 +240,8 @@ tr:
       last_lms_sync_date: Son LMS senkronizasyonu
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Ürün sayfasının en üstünde görüntülenecek bir YouTube veya Vimeo videosu - URL'yi YouTube'dan al -> Paylaş -> Yerleştir (yalnızca URL)."
         sessions_selection_mode: "Oturum seçim modu, müşterinin kaydolmak istediği oturumu seçmesine izin vermek isteyip istemediğinizi belirler."
         rise_up_groups: "Bu eğitimle ilişkili Riseup grupları - öğrenciler otomatik olarak bu gruplara eklenecektir."
@@ -990,6 +992,8 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Önerilen ürünler
       recommended_product_ids: Önerilen ürünler
       general_informations: Genel Bilgiler
@@ -1751,6 +1755,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Önerilen ürünler
         recommended_product_ids: Önerilen ürünler
         general_informations: Genel Bilgiler
@@ -2518,6 +2524,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Önerilen ürünler
         recommended_product_ids: Önerilen ürünler
         general_informations: Genel Bilgiler
@@ -3498,6 +3506,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Önerilen ürünler
         recommended_product_ids: Önerilen ürünler
         general_informations: Genel Bilgiler

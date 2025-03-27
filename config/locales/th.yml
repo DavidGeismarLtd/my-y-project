@@ -240,6 +240,8 @@ th:
       last_lms_sync_date: การประสานข้อมูล LMS ครั้งล่าสุด
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "วิดีโอ YouTube หรือ Vimeo ที่จะแสดงที่ด้านบนของหน้าผลิตภัณฑ์ - ดึง URL จาก YouTube -> แชร์ -> ฝัง (URL เท่านั้น)"
         sessions_selection_mode: "โหมดการเลือกเซสชันกำหนดว่าคุณต้องการอนุญาตให้ลูกค้าเลือกเซสชันที่ต้องการลงทะเบียนหรือไม่"
         rise_up_groups: "กลุ่ม Riseup ที่เชื่อมโยงกับหลักสูตรนี้ - ผู้เรียนจะถูกเพิ่มในกลุ่มเหล่านี้โดยอัตโนมัติ"
@@ -990,6 +992,8 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: ผลิตภัณฑ์แนะนำ
       recommended_product_ids: ผลิตภัณฑ์แนะนำ
       general_informations: ข้อมูลทั่วไป
@@ -1751,6 +1755,8 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
         recommended_product_ids: ผลิตภัณฑ์แนะนำ
         general_informations: ข้อมูลทั่วไป
@@ -2518,6 +2524,8 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
         recommended_product_ids: ผลิตภัณฑ์แนะนำ
         general_informations: ข้อมูลทั่วไป
@@ -3441,6 +3449,8 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
         recommended_product_ids: ผลิตภัณฑ์แนะนำ
         general_informations: ข้อมูลทั่วไป

@@ -240,6 +240,8 @@ nl:
       last_lms_sync_date: Laatste LMS-synchronisatie
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Een YouTube- of Vimeo-video die bovenaan de productpagina wordt weergegeven - haal de URL op van YouTube -> Delen -> Insluiten (alleen URL)."
         sessions_selection_mode: "Met de modus Sessie selecteren bepaalt u of u de klant wilt laten kiezen voor welke sessie deze zich wil registreren."
         rise_up_groups: "De Riseup-groepen die aan deze cursus zijn gekoppeld; cursisten worden automatisch aan deze groepen toegevoegd."
@@ -990,6 +992,8 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Aanbevolen producten
       recommended_product_ids: Aanbevolen producten
       general_informations: Algemene informatie
@@ -1751,6 +1755,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Aanbevolen producten
         recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
@@ -2518,6 +2524,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Aanbevolen producten
         recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie
@@ -3498,6 +3506,8 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Aanbevolen producten
         recommended_product_ids: Aanbevolen producten
         general_informations: Algemene informatie

@@ -1,12 +1,13 @@
 module LearningManagementSystems
   module RiseUp
     class UpdateUserSuspendDateService < ApplicationService
-      attr_accessor :user, :account, :product_access_period_in_days
+      attr_accessor :user, :account, :product_access_period_in_days, :activation_date
 
-      def initialize(user:, product_access_period_in_days:)
+      def initialize(user:, product_access_period_in_days:, activation_date: nil)
         self.user = user
         self.account = user.account
         self.product_access_period_in_days = product_access_period_in_days
+        self.activation_date = activation_date
       end
 
       def call
@@ -38,9 +39,13 @@ module LearningManagementSystems
         new_suspension_date.strftime('%Y-%m-%d %H:%M:%S')
       end
 
+      def starting_date
+        activation_date || Time.current
+      end
+
       # Computes the new suspension date as a DateTime
       def new_suspension_date
-        Time.current + product_access_period_in_days.days
+        starting_date + product_access_period_in_days.days
       end
     end
   end

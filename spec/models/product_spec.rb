@@ -4,6 +4,7 @@
 #
 #  id                                        :bigint           not null, primary key
 #  acquisition_mode                          :string           default("payment")
+#  activation_date                           :datetime
 #  allow_online_payment                      :boolean          default(FALSE), not null
 #  allow_registration_request                :boolean          default(FALSE), not null
 #  cpf_training_url                          :string

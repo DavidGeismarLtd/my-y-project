@@ -240,6 +240,8 @@ it:
       last_lms_sync_date: Ultima sincronizzazione LMS
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "Un video YouTube o Vimeo che verrà visualizzato nella parte superiore della pagina del prodotto: recupera l'URL da YouTube -> Condividi -> Incorpora (solo URL)."
         sessions_selection_mode: "La modalità di selezione sessioni determina se desideri consentire al cliente di selezionare la sessione a cui desidera registrarsi."
         rise_up_groups: "I gruppi Riseup associati a questo corso: gli studenti verranno aggiunti automaticamente a questi gruppi."
@@ -990,6 +992,8 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: Prodotti consigliati
       recommended_product_ids: Prodotti consigliati
       general_informations: Informazioni generali
@@ -1751,6 +1755,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Prodotti consigliati
         recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
@@ -2518,6 +2524,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Prodotti consigliati
         recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
@@ -3498,6 +3506,8 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: Prodotti consigliati
         recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali

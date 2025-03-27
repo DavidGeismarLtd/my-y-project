@@ -240,6 +240,8 @@ zh-CN:
       last_lms_sync_date: 最后一次 LMS 同步
     field_hints:
       product:
+        product_access_period_in_days: The number of days during which the user will have access to the product.
+        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "YouTube 或 Vimeo 的视频将在产品页面顶部显示 - 从 YouTube -> 分享 -> 嵌入中检索 URL（仅限 URL）。"
         sessions_selection_mode: "会话选择模式决定您是否希望允许客户选择他们希望注册的会话。"
         rise_up_groups: "与此课程相关的 Riseup 群组 - 学员将自动添加到这些群组中。"
@@ -990,6 +992,8 @@ zh-CN:
       last_name: 姓
       access_control_list: 权限
     product:
+      product_access_period_in_days: Access period in days
+      activation_date: User activation date
       recommended_products: 推荐的产品
       recommended_product_ids: 推荐的产品
       general_informations: 通用信息
@@ -1751,6 +1755,8 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: 推荐的产品
         recommended_product_ids: 推荐的产品
         general_informations: 通用信息
@@ -2518,6 +2524,8 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: 推荐的产品
         recommended_product_ids: 推荐的产品
         general_informations: 通用信息
@@ -3441,6 +3449,8 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        product_access_period_in_days: Access period in days
+        activation_date: User activation date
         recommended_products: 推荐的产品
         recommended_product_ids: 推荐的产品
         general_informations: 通用信息
