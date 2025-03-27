@@ -115,24 +115,6 @@ class ProductDashboard < Administrate::BaseDashboard
         [:banner_admin, resource, { attachment_id: attachment.id }]
       end
     ),
-    image_cover_3x1: Field::ActiveStorage.with_options(
-      export: false,
-      destroy_url: proc do |_namespace, resource, attachment|
-        [:image_cover_3x1_admin, resource, { attachment_id: attachment.id }]
-      end
-    ),
-    image_cover_2x1: Field::ActiveStorage.with_options(
-      export: false,
-      destroy_url: proc do |_namespace, resource, attachment|
-        [:image_cover_2x1_admin, resource, { attachment_id: attachment.id }]
-      end
-    ),
-    image_cover_5x2: Field::ActiveStorage.with_options(
-      export: false,
-      destroy_url: proc do |_namespace, resource, attachment|
-        [:image_cover_5x2_admin, resource, { attachment_id: attachment.id }]
-      end
-    ),
     course_program_pdf: TranslatableActiveStorageField.with_options(
       export: false,
       destroy_url: proc do |_namespace, resource, attachment, locale|

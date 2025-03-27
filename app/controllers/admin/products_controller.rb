@@ -102,6 +102,16 @@ module Admin
       redirect_back(fallback_location: requested_resource)
     end
 
+    def detach_banner
+      banner = requested_resource.banner
+      banner.purge
+      requested_resource.save(validate: false)
+      flash[:success] = I18n.t(
+        'admin.programs.banner_purge.success'
+      )
+      redirect_back(fallback_location: requested_resource)
+    end
+
     def setup_redirection
       params[:after_action_redirect] =
         admin_product_path(id: params[:id], translation_locale: params[:translation_locale])
