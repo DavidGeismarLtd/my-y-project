@@ -1,4 +1,14 @@
 ja:
+  playlist:
+    show:
+      title: "あなたのプレイリスト"
+      ask_for_quote: "パーソナライズされた見積もりをリクエストする"
+      register_interest: "関心を登録する"
+  ctas:
+    cart:
+      add: カートに追加する
+      remove: カートから削除
+      access: カートに移動
   screen_reader:
     cart:
       heading: "ショッピングカート内のアイテム"
@@ -240,8 +250,8 @@ ja:
       last_lms_sync_date: 最後のLMS同期
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: ユーザーが製品にアクセスできる日数。
+        activation_date: "Riseup でユーザーが有効化済みになる日付。有効化済みでないユーザーは、ライセンスを消費しません。まだ有効化済みでないユーザーに対してのみ機能します。"
         main_video: "製品ページの上部に表示されるYouTubeまたはVimeoビデオ-URLはYouTube-&gt;共有-&gt;埋め込み（URLのみ）から取得します。"
         sessions_selection_mode: "セッション選択モードでは、顧客が登録するセッションを選択できるようにするかどうかを決定します。"
         rise_up_groups: "このコースに関連付けられているRiseupグループ-学習者はこれらのグループに自動的に追加されます。"
@@ -431,6 +441,15 @@ ja:
       to_city: "都市"
       to_country: "国"
       to_postal_code: "郵便番号"
+    opportunity:
+      user: ユーザー
+      status: 状態
+      line_items: ラインアイテム
+      created_at: 作成日時：
+      statuses:
+        open: オープン
+        accepted: 承認済み
+        canceled: キャンセルされました
     quote:
       purchase_order_number: 発注書番号
       billable_kind: 請求対象の種類
@@ -992,8 +1011,8 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: アクセス期間（日数）
+      activation_date: ユーザー有効化日
       recommended_products: おすすめの製品
       recommended_product_ids: おすすめの製品
       general_informations: 一般情報
@@ -1194,6 +1213,15 @@ ja:
         to_city: 都市
         to_country: 国
         to_postal_code: 郵便番号
+      opportunity:
+        user: ユーザー
+        status: 状態
+        line_items: ラインアイテム
+        created_at: 作成日時：
+        statuses:
+          open: オープン
+          accepted: 承認済み
+          canceled: キャンセルされました
       quote:
         purchase_order_number: 見積り番号
         billable_kind: 請求先区分
@@ -1755,8 +1783,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: アクセス期間（日数）
+        activation_date: ユーザー有効化日
         recommended_products: おすすめの製品
         recommended_product_ids: おすすめの製品
         general_informations: 一般情報
@@ -1963,6 +1991,15 @@ ja:
         to_city: 都市
         to_country: 国
         to_postal_code: 郵便番号
+      opportunity:
+        user: ユーザー
+        status: 状態
+        line_items: ラインアイテム
+        created_at: 作成日時：
+        statuses:
+          open: オープン
+          accepted: 承認済み
+          canceled: キャンセルされました
       quote:
         purchase_order_number: 発注書番号
         billable_kind: 請求対象の種類
@@ -2524,8 +2561,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: アクセス期間（日数）
+        activation_date: ユーザー有効化日
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 一般情報
@@ -2709,6 +2746,8 @@ ja:
             email:
               not_found: メールアドレスが見つかりません
     models:
+      opportunity:
+        other: 営業案件
       entity:
         other: パートナー
       organization_credit:
@@ -2888,6 +2927,15 @@ ja:
         to_city: 都市
         to_country: 国
         to_postal_code: 郵便番号
+      opportunity:
+        user: ユーザー
+        status: 状態
+        line_items: ラインアイテム
+        created_at: 作成日時：
+        statuses:
+          open: オープン
+          accepted: 承認済み
+          canceled: キャンセルされました
       quote:
         purchase_order_number: 注文書番号
         billable_kind: 請求対象の種類
@@ -3449,8 +3497,8 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: アクセス期間（日数）
+        activation_date: ユーザー有効化日
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 一般情報
@@ -3642,6 +3690,11 @@ ja:
   path:
     programs: トレーニング
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "新規営業案件"
+        message: "\"%{opportunity_owner_email}\"によって新しい営業案件が作成されました。以下のボタンをクリックしてレビューできます。"
+        button_text: "営業案件を表示する"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "トレーニングリクエストが正常に送信されました"
@@ -3842,6 +3895,23 @@ ja:
   callback_form_submission:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: 合計
+          title: Your Playlist
+          by_author: By
+          remove: 削除する
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: 個人情報、リクエスト…
     entities:
       index:
         title: "Our partners"
@@ -4263,6 +4333,7 @@ ja:
           total_with_tax_and_discount: 税込合計<b>)</b>
     privacy_policy: プライバシーポリシー
     thank_you:
+      subtitle_opportunity: リクエストは送信されました。できるだけ早くご連絡いたします。
       no_sso: トレーニングプラットフォームでトレーニングにアクセスするには、メールをご確認ください。
       no_lms: トレーニングへのアクセスをご案内する担当者からまもなくご連絡いたします。
       about_enterprise_training: 購入したさまざまなトレーニングコースに従業員を割り当てるには、ビジネススペースに移動する必要があります。
@@ -4695,11 +4766,6 @@ ja:
       font_css_rule: タイポグラフィのCSS font-familyルール（例：<'Raleway', sans-serif;>）を追加します
       font_href: フォントへのリンクを入力してください（例：<https://fonts.googleapis.com/css2?family=Raleway>）
       product_author_id: 作成者
-  ctas:
-    cart:
-      add: カートに追加する
-      remove: カートから削除
-      access: カートに移動
   cookie_banner:
     cookies: Cookie
     authorizations: 認証

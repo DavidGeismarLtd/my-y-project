@@ -1,4 +1,14 @@
 ko:
+  playlist:
+    show:
+      title: "내 재생 목록"
+      ask_for_quote: "개인 맞춤 견적 요청"
+      register_interest: "관심 등록"
+  ctas:
+    cart:
+      add: 장바구니에 추가
+      remove: 장바구니에서 제거
+      access: 장바구니로 이동
   screen_reader:
     cart:
       heading: "장바구니의 상품"
@@ -240,8 +250,8 @@ ko:
       last_lms_sync_date: 마지막 LMS 동기화
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: 사용자가 제품에 액세스할 수 있는 일 수입니다.
+        activation_date: "Riseup에서 사용자가 활성화됨으로 전환되는 날짜입니다. 활성화됨으로 전환되지 않은 사용자는 라이선스를 사용하지 않습니다. 이미 활성화됨으로 전환된 사용자에게는 작동하지 않습니다."
         main_video: "제품 페이지 상단에 표시될 YouTube 또는 Vimeo 비디오 - YouTube -> 공유 -> 퍼가기(URL만)에서 URL을 검색합니다."
         sessions_selection_mode: "세션 선택 모드는 고객이 등록하려는 세션을 선택할 수 있도록 허용할지 여부를 결정합니다."
         rise_up_groups: "이 과정과 관련된 Riseup 그룹 - 학습자는 이러한 그룹에 자동으로 추가됩니다."
@@ -431,6 +441,15 @@ ko:
       to_city: "도시"
       to_country: "국가"
       to_postal_code: "우편번호"
+    opportunity:
+      user: 사용자
+      status: 상태
+      line_items: 라인 품목
+      created_at: '생성 날짜:'
+      statuses:
+        open: 열려 있는
+        accepted: 수락됨
+        canceled: 취소됨
     quote:
       purchase_order_number: 구매 주문 번호
       billable_kind: 청구 가능 종류
@@ -992,8 +1011,8 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: 일 단위 액세스 기간
+      activation_date: 사용자 활성화 날짜
       recommended_products: 추천 상품
       recommended_product_ids: 추천 상품
       general_informations: 일반 정보
@@ -1194,6 +1213,15 @@ ko:
         to_city: 도시
         to_country: 국가
         to_postal_code: 우편번호
+      opportunity:
+        user: 사용자
+        status: 상태
+        line_items: 라인 품목
+        created_at: '생성 날짜:'
+        statuses:
+          open: 열려 있는
+          accepted: 수락됨
+          canceled: 취소됨
       quote:
         purchase_order_number: 견적 주문 번호
         billable_kind: 청구 가능 유형
@@ -1755,8 +1783,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: 일 단위 액세스 기간
+        activation_date: 사용자 활성화 날짜
         recommended_products: 추천 상품
         recommended_product_ids: 추천 상품
         general_informations: 일반 정보
@@ -1963,6 +1991,15 @@ ko:
         to_city: 도시
         to_country: 국가
         to_postal_code: 우편번호
+      opportunity:
+        user: 사용자
+        status: 상태
+        line_items: 품목
+        created_at: '생성 날짜:'
+        statuses:
+          open: 열림
+          accepted: 수락됨
+          canceled: 취소됨
       quote:
         purchase_order_number: 구매 주문 번호
         billable_kind: 청구 가능 유형
@@ -2524,8 +2561,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: 일 단위 액세스 기간
+        activation_date: 사용자 활성화 날짜
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 일반 정보
@@ -2709,6 +2746,8 @@ ko:
             email:
               not_found: 이메일을 찾을 수 없습니다.
     models:
+      opportunity:
+        other: 영업 기회
       entity:
         other: 파트너
       organization_credit:
@@ -2888,6 +2927,15 @@ ko:
         to_city: 도시
         to_country: 국가
         to_postal_code: 우편번호
+      opportunity:
+        user: 사용자
+        status: 상태
+        line_items: 품목
+        created_at: '생성 날짜:'
+        statuses:
+          open: 열림
+          accepted: 수락됨
+          canceled: 취소됨
       quote:
         purchase_order_number: 구매 주문 번호
         billable_kind: 청구 가능 종류
@@ -3449,8 +3497,8 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: 일 단위 액세스 기간
+        activation_date: 사용자 활성화 날짜
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: 일반 정보
@@ -3642,6 +3690,11 @@ ko:
   path:
     programs: 교육
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "새로운 영업 기회"
+        message: "\"%{opportunity_owner_email}\"님이 새로운 영업 기회를 생성했습니다. 아래 버튼을 클릭하여 리뷰할 수 있습니다."
+        button_text: "영업 기회 보기"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "교육 팀에 교육 요청을 성공적으로 보냈습니다"
@@ -3842,6 +3895,23 @@ ko:
   callback_form_submission:
     success: 메시지가 성공적으로 전송되었습니다. 곧 연락드리겠습니다
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: 합계
+          title: Your Playlist
+          by_author: By
+          remove: 제거
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: 개인 정보, 요청...
     entities:
       index:
         title: "Our partners"
@@ -4263,6 +4333,7 @@ ko:
           total_with_tax_and_discount: 세금 포함 합계<b>)</b>
     privacy_policy: 개인정보 취급방침
     thank_you:
+      subtitle_opportunity: 요청이 전송되었습니다. 최대한 빨리 연락드리겠습니다.
       no_sso: 교육 플랫폼에서 교육에 액세스하려면 이메일을 확인하십시오.
       no_lms: 교육 담당자가 곧 연락하여 교육에 대한 액세스 권한을 제공해 드립니다.
       about_enterprise_training: 구매하신 여러 교육 과정에 직원을 배정하려면 이제 비즈니스 공간으로 이동해야 합니다.
@@ -4695,11 +4766,6 @@ ko:
       font_css_rule: '타이포그래피에 대한 CSS font-family 규칙(예: ''Raleway'', sans-serif;)을 추가합니다.'
       font_href: '글꼴 링크를 입력합니다(예: https://fonts.googleapis.com/css2?family=Raleway).'
       product_author_id: 작성자
-  ctas:
-    cart:
-      add: 장바구니에 추가
-      remove: 장바구니에서 제거
-      access: 장바구니로 이동
   cookie_banner:
     cookies: 쿠키
     authorizations: 승인

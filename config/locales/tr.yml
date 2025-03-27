@@ -1,4 +1,14 @@
 tr:
+  playlist:
+    show:
+      title: "Çalma listeniz"
+      ask_for_quote: "Kişiselleştirilmiş teklifinizi isteyin"
+      register_interest: "İlgilendiğinizi kaydedin"
+  ctas:
+    cart:
+      add: Sepete ekle
+      remove: Sepetten çıkar
+      access: Sepete git
   screen_reader:
     cart:
       heading: "Alışveriş sepetinizdeki öğeler"
@@ -240,8 +250,8 @@ tr:
       last_lms_sync_date: Son LMS senkronizasyonu
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Kullanıcının ürüne erişebileceği gün sayısı.
+        activation_date: "Kullanıcının Riseup'ta etkinleştirileceği tarih. Etkinleştirilmemiş bir kullanıcı lisans tüketmez. Yalnızca henüz etkinleştirilmemiş kullanıcılar için geçerlidir."
         main_video: "Ürün sayfasının en üstünde görüntülenecek bir YouTube veya Vimeo videosu - URL'yi YouTube'dan al -> Paylaş -> Yerleştir (yalnızca URL)."
         sessions_selection_mode: "Oturum seçim modu, müşterinin kaydolmak istediği oturumu seçmesine izin vermek isteyip istemediğinizi belirler."
         rise_up_groups: "Bu eğitimle ilişkili Riseup grupları - öğrenciler otomatik olarak bu gruplara eklenecektir."
@@ -431,6 +441,15 @@ tr:
       to_city: "Şehir"
       to_country: "Ülke"
       to_postal_code: "Posta kodu"
+    opportunity:
+      user: Kullanıcı
+      status: Aşama
+      line_items: Kalem öğeleri
+      created_at: 'Oluşturulma:'
+      statuses:
+        open: Açık
+        accepted: Kabul edildi
+        canceled: İptal edildi
     quote:
       purchase_order_number: Satınalma sipariş numarası
       billable_kind: Faturalandırılabilir tür
@@ -992,8 +1011,8 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Gün cinsinden erişim süresi
+      activation_date: Kullanıcı etkinleştirme tarihi
       recommended_products: Önerilen ürünler
       recommended_product_ids: Önerilen ürünler
       general_informations: Genel Bilgiler
@@ -1194,6 +1213,15 @@ tr:
         to_city: Şehir
         to_country: Ülke
         to_postal_code: Posta Kodu
+      opportunity:
+        user: Kullanıcı
+        status: Aşama
+        line_items: Kalem öğeleri
+        created_at: 'Oluşturulma:'
+        statuses:
+          open: Açık
+          accepted: Kabul edildi
+          canceled: İptal edildi
       quote:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind: Faturalandırılabilir tür
@@ -1755,8 +1783,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Gün cinsinden erişim süresi
+        activation_date: Kullanıcı etkinleştirme tarihi
         recommended_products: Önerilen ürünler
         recommended_product_ids: Önerilen ürünler
         general_informations: Genel Bilgiler
@@ -1963,6 +1991,15 @@ tr:
         to_city: Şehir
         to_country: Ülke
         to_postal_code: Posta kodu
+      opportunity:
+        user: Kullanıcı
+        status: Aşama
+        line_items: Kalem öğeleri
+        created_at: 'Oluşturulma:'
+        statuses:
+          open: Açık
+          accepted: Kabul edildi
+          canceled: İptal edildi
       quote:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind: Faturalandırılabilir tür
@@ -2524,8 +2561,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Gün cinsinden erişim süresi
+        activation_date: Kullanıcı etkinleştirme tarihi
         recommended_products: Önerilen ürünler
         recommended_product_ids: Önerilen ürünler
         general_informations: Genel Bilgiler
@@ -2709,6 +2746,9 @@ tr:
             email:
               not_found: E-posta bulunamadı
     models:
+      opportunity:
+        one: Fırsat
+        other: Fırsatlar
       entity:
         one: Ortak
         other: Ortaklar
@@ -2945,6 +2985,15 @@ tr:
         to_city: Şehir
         to_country: Ülke
         to_postal_code: Posta kodu
+      opportunity:
+        user: Kullanıcı
+        status: Aşama
+        line_items: Kalem öğeleri
+        created_at: 'Oluşturulma:'
+        statuses:
+          open: Açık
+          accepted: Kabul edildi
+          canceled: İptal edildi
       quote:
         purchase_order_number: Satın alma siparişi numarası
         billable_kind: Fatura edilebilir tür
@@ -3506,8 +3555,8 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Gün cinsinden erişim süresi
+        activation_date: Kullanıcı etkinleştirme tarihi
         recommended_products: Önerilen ürünler
         recommended_product_ids: Önerilen ürünler
         general_informations: Genel Bilgiler
@@ -3699,6 +3748,11 @@ tr:
   path:
     programs: eğitim
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Yeni fırsat"
+        message: "Yeni bir fırsat %{opportunity_owner_email} tarafından oluşturuldu. Aşağıdaki butona tıklayarak inceleyebilirsiniz"
+        button_text: "Fırsatı görüntüle"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Eğitim isteğiniz ekibimize başarıyla gönderildi"
@@ -3899,6 +3953,23 @@ tr:
   callback_form_submission:
     success: Mesajınız başarıyla gönderildi, en kısa sürede size geri döneceğiz.
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Toplam
+          title: Your Playlist
+          by_author: Tarafından
+          remove: Kaldırın
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Kişisel Bilgiler, istekler...
     entities:
       index:
         title: "Our partners"
@@ -4323,6 +4394,7 @@ tr:
           total_with_tax_and_discount: Vergiler dahil toplam
     privacy_policy: Gizlilik politikası
     thank_you:
+      subtitle_opportunity: İsteğiniz gönderildi. En kısa sürede size geri döneceğiz.
       no_sso: Lütfen eğitim platformumuzdaki eğitiminize erişmek için e-postanızı kontrol edin.
       no_lms: Eğitiminize erişim sağlamanız için ekibimizden biriyle kısa süre içinde sizinle iletişime geçilecektir.
       about_enterprise_training: Şimdi, satın aldığınız farklı eğitimlere çalışanlarınızı atamak için işletme alanınıza gitmeniz gerekiyor.
@@ -4756,11 +4828,6 @@ tr:
       font_css_rule: Tipografiniz için CSS font-family kuralını ekleyin (örneğin, 'Raleway', sans-serif;)
       font_href: Yazı tipinizin bağlantısını girin (ör. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Yazarlar
-  ctas:
-    cart:
-      add: Sepete ekle
-      remove: Sepetten çıkar
-      access: Sepete git
   cookie_banner:
     cookies: Çerezler
     authorizations: İzinler

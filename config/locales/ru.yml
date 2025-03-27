@@ -1,4 +1,14 @@
 ru:
+  playlist:
+    show:
+      title: "Ваш плейлист"
+      ask_for_quote: "Запросите персональное предложение"
+      register_interest: "Зарегистрируйте свой интерес"
+  ctas:
+    cart:
+      add: Добавить в корзину
+      remove: Убрать из корзины
+      access: Перейти в корзину
   screen_reader:
     cart:
       heading: "Items in your shopping cart"
@@ -240,8 +250,8 @@ ru:
       last_lms_sync_date: Последняя синхронизация LMS
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Количество дней, в течение которых у пользователя будет доступ к продукту.
+        activation_date: "Дата, когда пользователь будет активирован в Riseup. Пользователь, который не активирован, не потребляет лицензию. Работает только для пользователей, которые еще не активированы."
         main_video: "Видео на YouTube или Vimeo, которое будет отображаться в верхней части страницы продукта. Скопируйте URL-адрес из YouTube -> Поделиться -> Встроить (только URL-адрес)."
         sessions_selection_mode: "Режим выбора сеанса определяет, хотите ли вы разрешить клиенту выбирать сеанс, на который он хочет зарегистрироваться."
         rise_up_groups: "Группы Riseup, связанные с этим курсом. Учащиеся будут автоматически добавлены в эти группы."
@@ -431,6 +441,15 @@ ru:
       to_city: "Город"
       to_country: "Страна"
       to_postal_code: "Почтовый индекс"
+    opportunity:
+      user: Пользователь
+      status: Состояние
+      line_items: Элементы строки
+      created_at: Создано в
+      statuses:
+        open: Открыто
+        accepted: Принято
+        canceled: Отменено
     quote:
       purchase_order_number: Номер заказа на покупку
       billable_kind: Тип плательщика
@@ -992,8 +1011,8 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Срок доступа в днях
+      activation_date: Дата активации пользователя
       recommended_products: Рекомендуемые продукты
       recommended_product_ids: Рекомендуемые продукты
       general_informations: Общая информация
@@ -1194,6 +1213,15 @@ ru:
         to_city: Город
         to_country: Страна
         to_postal_code: Почтовый индекс
+      opportunity:
+        user: Пользователь
+        status: Состояние
+        line_items: Элементы строки
+        created_at: Создано в
+        statuses:
+          open: Открыто
+          accepted: Принято
+          canceled: Отменено
       quote:
         purchase_order_number: Номер заказа на закупку
         billable_kind: Тип плательщика
@@ -1755,8 +1783,8 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Срок доступа в днях
+        activation_date: Дата активации пользователя
         recommended_products: Рекомендуемые продукты
         recommended_product_ids: Рекомендуемые продукты
         general_informations: Общая информация
@@ -1963,6 +1991,15 @@ ru:
         to_city: Город
         to_country: Страна
         to_postal_code: Почтовый индекс
+      opportunity:
+        user: Пользователь
+        status: Состояние
+        line_items: Товары
+        created_at: Создано в
+        statuses:
+          open: Открыто
+          accepted: Принято
+          canceled: Отменено
       quote:
         purchase_order_number: Номер заказа на покупку
         billable_kind: Тип плательщика
@@ -2524,8 +2561,8 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Срок доступа в днях
+        activation_date: Дата активации пользователя
         recommended_products: Рекомендуемые продукты
         recommended_product_ids: Рекомендуемые продукты
         general_informations: Общая информация
@@ -2709,6 +2746,11 @@ ru:
             email:
               not_found: Электронная почта не найдена
     models:
+      opportunity:
+        one: Возможность
+        few: Возможности
+        many: Возможностей
+        other: Возможности
       entity:
         one: Партнер
         few: Партнеры
@@ -3059,6 +3101,15 @@ ru:
         to_city: Город
         to_country: Страна
         to_postal_code: Почтовый индекс
+      opportunity:
+        user: Пользователь
+        status: Состояние
+        line_items: Товары
+        created_at: Создано в
+        statuses:
+          open: Открыто
+          accepted: Принято
+          canceled: Отменено
       quote:
         purchase_order_number: Номер заказа на поставку
         billable_kind: Тип оплаты
@@ -3620,8 +3671,8 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Срок доступа в днях
+        activation_date: Дата активации пользователя
         recommended_products: Рекомендуемые продукты
         recommended_product_ids: Рекомендуемые продукты
         general_informations: Общая информация
@@ -3813,6 +3864,11 @@ ru:
   path:
     programs: тренин.
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Новая возможность"
+        message: "Новая возможность создана пользователем %{opportunity_owner_email}. Вы можете оставить отзыв, нажав кнопку ниже"
+        button_text: "Просмотреть возможность"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Ваш запрос на training был успешно отправлен нашей команде"
@@ -4013,6 +4069,23 @@ ru:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Всего
+          title: Your Playlist
+          by_author: ' '
+          remove: Удалить
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Личные данные, запросы...
     entities:
       index:
         title: "Our partners"
@@ -4443,6 +4516,7 @@ ru:
           total_with_tax_and_discount: Всего (с учетом налогов)
     privacy_policy: Политика конфиденциальности
     thank_you:
+      subtitle_opportunity: Ваш запрос отправлен. Мы свяжемся с вами в ближайшее время.
       no_sso: Проверьте свою электронную почту, чтобы получить доступ к тренингу на нашей платформе.
       no_lms: В ближайшее время с вами свяжется сотрудник нашей команды, который предоставит вам доступ к тренингу
       about_enterprise_training: Теперь вам нужно перейти в свой бизнес-профиль, чтобы назначить сотрудников на различные приобретенные вами учебные курсы.
@@ -4878,11 +4952,6 @@ ru:
       font_css_rule: Добавьте правило CSS font-family (например, 'Raleway', sans-serif;) для вашей типографии
       font_href: Введите ссылку на ваш шрифт (например, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Авторы
-  ctas:
-    cart:
-      add: Добавить в корзину
-      remove: Убрать из корзины
-      access: Перейти в корзину
   cookie_banner:
     cookies: Файлы cookie
     authorizations: Авторизации

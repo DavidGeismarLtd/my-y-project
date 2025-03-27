@@ -1,4 +1,14 @@
 ar:
+  playlist:
+    show:
+      title: "قائمة التشغيل الخاصة بك"
+      ask_for_quote: "اطلب عرض أسعار مخصّص"
+      register_interest: "سجّل اهتمامك"
+  ctas:
+    cart:
+      add: إضافة إلى الكتالوج
+      remove: إزالة من سلة التسوق
+      access: انتقل إلى التدريب
   screen_reader:
     cart:
       heading: "العناصر الموجودة في سلة التسوق"
@@ -240,8 +250,8 @@ ar:
       last_lms_sync_date: آخر مزامنة لـ LMS
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: عدد الأيام التي سيتمكن فيها المستخدم من الوصول إلى المنتج.
+        activation_date: "التاريخ الذي سيتم فيه تنشيط المستخدم على Riseup. لا يستهلك المستخدم غير النشط ترخيصًا. يعمل فقط مع المستخدمين غير النشطين بالفعل."
         main_video: "فيديو على YouTube أو Vimeo سيتم عرضه أعلى صفحة المنتج - استرجع عنوان URL من YouTube -> مشاركة -> تضمين (عنوان URL فقط)."
         sessions_selection_mode: "يحدد وضع اختيار الجلسة ما إذا كنت تريد السماح للعميل بتحديد الجلسة التي يرغب في التسجيل فيها."
         rise_up_groups: "مجموعات Riseup المقترنة بهذه الدورة التدريبية - ستتم إضافة المتعلمين تلقائيًا إلى هذه المجموعات."
@@ -431,6 +441,15 @@ ar:
       to_city: "المدينة"
       to_country: "البلد"
       to_postal_code: "الرمز البريدي"
+    opportunity:
+      user: المستخدم
+      status: الحالة
+      line_items: بنود الطلب
+      created_at: 'تاريخ الإنشاء:'
+      statuses:
+        open: مفتوح
+        accepted: تم القبول
+        canceled: ملغى
     quote:
       purchase_order_number: رقم طلب الشراء
       billable_kind: نوع قابل للفوترة
@@ -992,8 +1011,8 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: فترة الوصول بالأيام
+      activation_date: تاريخ تنشيط المستخدم
       recommended_products: المنتجات المומلقة
       recommended_product_ids: المنتجات المומلقة
       general_informations: معلومات عامة
@@ -1194,6 +1213,15 @@ ar:
         to_city: المدينة
         to_country: البلد
         to_postal_code: الرمز البريدي
+      opportunity:
+        user: المستخدم
+        status: الحالة
+        line_items: بنود الطلب
+        created_at: 'تاريخ الإنشاء:'
+        statuses:
+          open: مفتوح
+          accepted: تم القبول
+          canceled: ملغى
       quote:
         purchase_order_number: رقم طلب الشراء
         billable_kind: نوع قابل للفوترة
@@ -1755,8 +1783,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: فترة الوصول بالأيام
+        activation_date: تاريخ تنشيط المستخدم
         recommended_products: المنتجات المומلقة
         recommended_product_ids: المنتجات المומلقة
         general_informations: معلومات عامة
@@ -1963,6 +1991,15 @@ ar:
         to_city: المدينة
         to_country: البلد
         to_postal_code: الرمز البريدي
+      opportunity:
+        user: المستخدم
+        status: الحالة
+        line_items: عناصر الشريط الجانبي
+        created_at: 'تاريخ الإنشاء:'
+        statuses:
+          open: مفتوح
+          accepted: تم القبول
+          canceled: ملغى
       quote:
         purchase_order_number: رقم أمر الشراء
         billable_kind: نوع قابل للفوترة
@@ -2524,8 +2561,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: فترة الوصول بالأيام
+        activation_date: تاريخ تنشيط المستخدم
         recommended_products: المنتجات الموصى بها
         recommended_product_ids: المنتجات الموصى بها
         general_informations: معلومات عامة
@@ -2709,6 +2746,13 @@ ar:
             email:
               not_found: لم يتم العثور على البريد الإلكتروني
     models:
+      opportunity:
+        zero: الفرص
+        one: فرصة واحدة
+        two: فرصتان
+        few: فرص قليلة
+        many: العديد من الفرص
+        other: الفرص
       entity:
         zero: الشركاء
         one: الشريك
@@ -3173,6 +3217,15 @@ ar:
         to_city: المدينة
         to_country: البلد
         to_postal_code: الرمز البريدي
+      opportunity:
+        user: المستخدم
+        status: الحالة
+        line_items: عناصر الشريط الجانبي
+        created_at: 'تاريخ الإنشاء:'
+        statuses:
+          open: مفتوح
+          accepted: تم القبول
+          canceled: ملغى
       quote:
         purchase_order_number: رقم أمر الشراء
         billable_kind: نوع قابل للفوترة
@@ -3734,8 +3787,8 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: فترة الوصول بالأيام
+        activation_date: تاريخ تنشيط المستخدم
         recommended_products: المنتجات الموصى بها
         recommended_product_ids: المنتجات الموصى بها
         general_informations: معلومات عامة
@@ -3927,6 +3980,11 @@ ar:
   path:
     programs: التدريب
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "فرصة جديدة"
+        message: "تم إنشاء فرصة جديدة بواسطة %{opportunity_owner_email}. يمكنك مراجعتها بالنقر فوق الزر أدناه"
+        button_text: "عرض الفرصة"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "تم إرسال طلب التدريب الخاص بك بنجاح إلى فريقنا"
@@ -4125,6 +4183,23 @@ ar:
   callback_form_submission:
     success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: الإجمالي
+          title: Your Playlist
+          by_author: بواسطة
+          remove: إزالة
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: التفاصيل الشخصية, الطلبات ...
     entities:
       index:
         title: "Our partners"
@@ -4561,6 +4636,7 @@ ar:
           total_with_tax_and_discount: الإجمالي شامل الضرائب)
     privacy_policy: سياسة الخصوصية
     thank_you:
+      subtitle_opportunity: تم إرسال طلبك. سنعود إليك في أقرب وقت ممكن.
       no_sso: يرجى التحقق من بريدك الإلكتروني للوصول إلى تدريبك على منصة التدريب الخاصة بنا.
       no_lms: سيتصل بك قريبًا أحد أعضاء فريقنا لمنحك إمكانية الوصول إلى تدريبك
       about_enterprise_training: يجب عليك الآن الذهاب إلى مساحتك التجارية لتعيين موظفيك في الدورات التدريبية المختلفة التي اشتريتها.
@@ -4998,11 +5074,6 @@ ar:
       font_css_rule: أضف قاعدة عائلة خطوط CSS (على سبيل المثال، "Raleway"، بدون خطوط زخرفية) لطباعتك
       font_href: أدخل الرابط إلى خطك (على سبيل المثال، https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: المؤلفون
-  ctas:
-    cart:
-      add: إضافة إلى الكتالوج
-      remove: إزالة من سلة التسوق
-      access: انتقل إلى التدريب
   cookie_banner:
     cookies: ملفات تعريف الارتباط
     authorizations: التخويلات

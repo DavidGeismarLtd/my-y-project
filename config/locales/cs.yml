@@ -1,4 +1,14 @@
 cs:
+  playlist:
+    show:
+      title: "Váš seznam skladeb"
+      ask_for_quote: "Vyžádejte si vlastní cenovou nabídku"
+      register_interest: "Zaregistrujte si svůj zájem"
+  ctas:
+    cart:
+      add: Přidat do košíku
+      remove: Odebrat z košíku
+      access: Přejít do košíku
   screen_reader:
     cart:
       heading: "Položky ve vašem nákupním košíku"
@@ -240,8 +250,8 @@ cs:
       last_lms_sync_date: Poslední synchronizace LMS
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Počet dnů, během kterých bude mít uživatel přístup k produktu.
+        activation_date: "Datum, kdy bude uživatel aktivován v Riseup. Uživatel, který není aktivován, nespotřebovává licenci. Funguje pouze pro uživatele, kteří ještě nejsou aktivováni."
         main_video: "Video YouTube nebo Vimeo, které se zobrazí v horní části stránky produktu - URL adresu získáte na YouTube -> Sdílet -> Vložit (pouze URL adresu)."
         sessions_selection_mode: "Režim výběru lekce určuje, zda chcete zákazníkovi povolit, aby si vybral lekci, na kterou se chce zaregistrovat."
         rise_up_groups: "Skupiny Riseup přidružené k tomuto kurzu - studenti budou do těchto skupin automaticky přidáni."
@@ -431,6 +441,15 @@ cs:
       to_city: "Město"
       to_country: "Země"
       to_postal_code: "PSČ"
+    opportunity:
+      user: Uživatel
+      status: Stav
+      line_items: Položky řádku
+      created_at: Vytvořeno v
+      statuses:
+        open: Otevřeno
+        accepted: Přijato
+        canceled: Zrušeno
     quote:
       purchase_order_number: Číslo objednávky
       billable_kind: Typ plátce
@@ -992,8 +1011,8 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Doba přístupu ve dnech
+      activation_date: Datum aktivace uživatele
       recommended_products: Recommended products
       recommended_product_ids: Recommended products
       general_informations: Obecné informace
@@ -1194,6 +1213,15 @@ cs:
         to_city: Město
         to_country: Země
         to_postal_code: PSČ
+      opportunity:
+        user: Uživatel
+        status: Stav
+        line_items: Položky řádku
+        created_at: Vytvořeno v
+        statuses:
+          open: Otevřeno
+          accepted: Přijato
+          canceled: Zrušeno
       quote:
         purchase_order_number: Číslo objednávky
         billable_kind: Typ plátce
@@ -1755,8 +1783,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Doba přístupu ve dnech
+        activation_date: Datum aktivace uživatele
         recommended_products: Recommended products
         recommended_product_ids: Recommended products
         general_informations: Obecné informace
@@ -1963,6 +1991,15 @@ cs:
         to_city: Město
         to_country: Země
         to_postal_code: PSČ
+      opportunity:
+        user: Uživatel
+        status: Stav
+        line_items: Položky řádku
+        created_at: Vytvořeno v
+        statuses:
+          open: Otevřít
+          accepted: Přijato
+          canceled: Zrušeno
       quote:
         purchase_order_number: Číslo objednávky
         billable_kind: Typ plátce
@@ -2524,8 +2561,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Doba přístupu ve dnech
+        activation_date: Datum aktivace uživatele
         recommended_products: Doporučené produkty
         recommended_product_ids: Doporučené produkty
         general_informations: Obecné informace
@@ -2709,6 +2746,11 @@ cs:
             email:
               not_found: E-mail nenalezen
     models:
+      opportunity:
+        one: Příležitost
+        few: Příležitosti
+        many: Příležitosti
+        other: Příležitosti
       entity:
         one: Partner
         few: Partneři
@@ -3059,6 +3101,15 @@ cs:
         to_city: Město
         to_country: Země
         to_postal_code: PSČ
+      opportunity:
+        user: Uživatel
+        status: Stav
+        line_items: Položky řádku
+        created_at: Vytvořeno v
+        statuses:
+          open: Otevřít
+          accepted: Přijato
+          canceled: Zrušeno
       quote:
         purchase_order_number: Číslo objednávky
         billable_kind: Typ fakturace
@@ -3620,8 +3671,8 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Doba přístupu ve dnech
+        activation_date: Datum aktivace uživatele
         recommended_products: Doporučené produkty
         recommended_product_ids: Doporučené produkty
         general_informations: Obecné informace
@@ -3813,6 +3864,11 @@ cs:
   path:
     programs: školení
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Nová příležitost"
+        message: "Uživatel %{opportunity_owner_email} vytvořil novou příležitost. Můžete si ji prohlédnout kliknutím na tlačítko níže"
+        button_text: "Zobrazit příležitost"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Váš požadavek na školení byl úspěšně odeslán našemu týmu"
@@ -4013,6 +4069,23 @@ cs:
   callback_form_submission:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Celkem
+          title: Your Playlist
+          by_author: '-'
+          remove: Odebrat
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Osobní údaje, požadavky...
     entities:
       index:
         title: "Our partners"
@@ -4443,6 +4516,7 @@ cs:
           total_with_tax_and_discount: <b>Celkem (včetně DPH)</b>
     privacy_policy: Zásady ochrany osobních údajů
     thank_you:
+      subtitle_opportunity: Váš požadavek byl odeslán. Ozveme se vám co nejdříve.
       no_sso: Pro přístup ke školení na naší platformě pro školení se podívejte do e-mailu.
       no_lms: V nejbližší době vás bude kontaktovat člen našeho týmu, který vám poskytne přístup k vašemu školení
       about_enterprise_training: Nyní přejděte do svého firemního prostoru a přiřaďte své zaměstnance k různým zakoupeným školením.
@@ -4878,11 +4952,6 @@ cs:
       font_css_rule: Přidejte pravidlo CSS font-family (např. 'Raleway', sans-serif;) pro vaši typografii
       font_href: Zadejte odkaz na vaše písmo (např. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoři
-  ctas:
-    cart:
-      add: Přidat do košíku
-      remove: Odebrat z košíku
-      access: Přejít do košíku
   cookie_banner:
     cookies: Soubory cookie
     authorizations: Autorizace

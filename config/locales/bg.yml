@@ -1,4 +1,14 @@
 bg:
+  playlist:
+    show:
+      title: "Вашият плейлист"
+      ask_for_quote: "Изискайте вашата персонализирана оферта"
+      register_interest: "Регистрирайте вашия интерес"
+  ctas:
+    cart:
+      add: Добавяне в кошницата
+      remove: Премахване от кошницата
+      access: Към кошницата
   screen_reader:
     cart:
       heading: "Артикули във вашата кошница"
@@ -240,8 +250,8 @@ bg:
       last_lms_sync_date: Последна LMS синхронизация
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Броят дни, през които потребителят ще има достъп до продукта.
+        activation_date: "Датата, на която потребителят ще бъде активиран в Riseup. Потребител, който не е активиран, не използва лиценз. Работи само за потребители, които все още не са активирани."
         main_video: "Видеоклип в YouTube или Vimeo, който ще се показва в горната част на продуктовата страница - вземете URL адреса от YouTube -> Споделяне -> Вграждане (само URL адрес)."
         sessions_selection_mode: "Режимът за избор на сесия определя дали искате да позволите на клиента да избере сесията, за която желае да се регистрира."
         rise_up_groups: "Групите Riseup, свързани с този курс - обучаемите ще бъдат добавени автоматично към тези групи."
@@ -431,6 +441,15 @@ bg:
       to_city: "Град"
       to_country: "Държава"
       to_postal_code: "Пощенски код"
+    opportunity:
+      user: Потребител
+      status: Състояние
+      line_items: Елементи от ред
+      created_at: Създадено в
+      statuses:
+        open: Отворено
+        accepted: Прието
+        canceled: Отменено
     quote:
       purchase_order_number: Номер на поръчка за покупка
       billable_kind: Вид, подлежащ на фактуриране
@@ -992,8 +1011,8 @@ bg:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Период на достъп в дни
+      activation_date: Дата на активиране на потребителя
       recommended_products: Препоръчани продукти
       recommended_product_ids: Препоръчани продукти
       general_informations: Обща информация
@@ -1194,6 +1213,15 @@ bg:
         to_city: Град
         to_country: Държава
         to_postal_code: Пощенски код
+      opportunity:
+        user: Потребител
+        status: Състояние
+        line_items: Елементи от ред
+        created_at: Създадено в
+        statuses:
+          open: Отворено
+          accepted: Прието
+          canceled: Отменено
       quote:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind: Тип плащане
@@ -1755,8 +1783,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Период на достъп в дни
+        activation_date: Дата на активиране на потребителя
         recommended_products: Препоръчани продукти
         recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
@@ -1963,6 +1991,15 @@ bg:
         to_city: Град
         to_country: Държава
         to_postal_code: Пощенски код
+      opportunity:
+        user: Потребител
+        status: Състояние
+        line_items: Елементи по ред
+        created_at: Създадено в
+        statuses:
+          open: Отворен
+          accepted: Прието
+          canceled: Отменено
       quote:
         purchase_order_number: Номер на поръчка за покупка
         billable_kind: Вид, подлежащ на фактуриране
@@ -2524,8 +2561,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Период на достъп в дни
+        activation_date: Дата на активиране на потребителя
         recommended_products: Препоръчани продукти
         recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
@@ -2709,6 +2746,9 @@ bg:
             email:
               not_found: Имейлът не е намерен
     models:
+      opportunity:
+        one: Възможност
+        other: Възможности
       entity:
         one: Партньор
         other: Партньори
@@ -2945,6 +2985,15 @@ bg:
         to_city: Град
         to_country: Държава
         to_postal_code: Пощенски код
+      opportunity:
+        user: Потребител
+        status: Състояние
+        line_items: Елементи по ред
+        created_at: Създадено в
+        statuses:
+          open: Отворен
+          accepted: Прието
+          canceled: Отменено
       quote:
         purchase_order_number: Номер на поръчката
         billable_kind: Тип на клиента
@@ -3506,8 +3555,8 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Период на достъп в дни
+        activation_date: Дата на активиране на потребителя
         recommended_products: Препоръчани продукти
         recommended_product_ids: Препоръчани продукти
         general_informations: Обща информация
@@ -3699,6 +3748,11 @@ bg:
   path:
     programs: обучения
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Нова възможност"
+        message: "Създадена е нова възможност от %{opportunity_owner_email}. Можете да я прегледате като кликнете върху бутона по-долу"
+        button_text: "Преглед на възможност"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Вашето искане за обучение е изпратено успешно до нашия екип"
@@ -3899,6 +3953,23 @@ bg:
   callback_form_submission:
     success: Вашето съобщение беше изпратено успешно. Ще се свържем с вас скоро.
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Общо
+          title: Your Playlist
+          by_author: От
+          remove: Премахване
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Лични данни, искания...
     entities:
       index:
         title: "Our partners"
@@ -4323,6 +4394,7 @@ bg:
           total_with_tax_and_discount: Общо (включително данъци)
     privacy_policy: Политика за поверителност
     thank_you:
+      subtitle_opportunity: Вашето искане е изпратено. Ще се свържем с вас възможно най-скоро.
       no_sso: Моля, проверете имейла си, за да получите достъп до обучението си на нашата платформа за обучения.
       no_lms: Скоро ще се свържем с Вас от наш екип, който ще ви даде достъп до Вашето обучение
       about_enterprise_training: Сега трябва да отидете в бизнес пространството си, за да добавите вашите служители към различните обучения, които сте закупили.
@@ -4756,11 +4828,6 @@ bg:
       font_css_rule: Добавете CSS правилото font-family (напр. 'Raleway', sans-serif;) за вашата типография
       font_href: Въведете връзката към вашия шрифт (напр. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Автори
-  ctas:
-    cart:
-      add: Добавяне в кошницата
-      remove: Премахване от кошницата
-      access: Към кошницата
   cookie_banner:
     cookies: Бисквитки
     authorizations: Упълномощаване

@@ -1,4 +1,14 @@
 vi:
+  playlist:
+    show:
+      title: "Danh sách phát của bạn"
+      ask_for_quote: "Yêu cầu báo giá cá nhân hóa của bạn"
+      register_interest: "Đăng ký quan tâm của bạn"
+  ctas:
+    cart:
+      add: Thêm vào giỏ hàng
+      remove: Xóa khỏi giỏ hàng
+      access: Đi tới giỏ hàng
   screen_reader:
     cart:
       heading: "Các mặt hàng trong giỏ hàng của bạn"
@@ -240,8 +250,8 @@ vi:
       last_lms_sync_date: Đồng bộ hóa lần cuối của LMS
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: Số ngày mà người dùng sẽ có quyền truy cập vào sản phẩm.
+        activation_date: "Ngày mà người dùng sẽ được kích hoạt trên Riseup. Người dùng chưa được kích hoạt không tiêu tốn giấy phép. Chỉ áp dụng cho người dùng chưa được kích hoạt."
         main_video: "Một video YouTube hoặc Vimeo sẽ được hiển thị ở đầu trang sản phẩm - lấy URL từ YouTube -> Chia sẻ -> Nhúng (chỉ URL)."
         sessions_selection_mode: "Chế độ chọn phiên quyết định xem bạn có muốn cho phép khách hàng chọn phiên họ muốn đăng ký hay không."
         rise_up_groups: "Các nhóm Riseup liên quan đến khóa học này - người học sẽ được tự động thêm vào các nhóm này."
@@ -431,6 +441,15 @@ vi:
       to_city: "Thành phố"
       to_country: "Quốc gia"
       to_postal_code: "Mã bưu chính"
+    opportunity:
+      user: Người dùng
+      status: Trạng thái
+      line_items: Mục danh sách
+      created_at: Được tạo vào
+      statuses:
+        open: Mở
+        accepted: Đã chấp nhận
+        canceled: Bị hủy bỏ
     quote:
       purchase_order_number: Số đơn đặt hàng
       billable_kind: Loại tính phí
@@ -992,8 +1011,8 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: Thời gian truy cập tính bằng ngày
+      activation_date: Ngày kích hoạt người dùng
       recommended_products: Khóa học được đề xuất
       recommended_product_ids: Khóa học được đề xuất
       general_informations: Thông tin Tổng quát
@@ -1194,6 +1213,15 @@ vi:
         to_city: Thành phố
         to_country: Quốc gia
         to_postal_code: Mã bưu chính
+      opportunity:
+        user: Người dùng
+        status: Trạng thái
+        line_items: Mục danh sách
+        created_at: Được tạo vào
+        statuses:
+          open: Mở
+          accepted: Đã chấp nhận
+          canceled: Bị hủy bỏ
       quote:
         purchase_order_number: Số đơn hàng mua
         billable_kind: Loại có thể lập hóa đơn
@@ -1755,8 +1783,8 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Thời gian truy cập tính bằng ngày
+        activation_date: Ngày kích hoạt người dùng
         recommended_products: Khóa học được đề xuất
         recommended_product_ids: Khóa học được đề xuất
         general_informations: Thông tin Tổng quát
@@ -1963,6 +1991,15 @@ vi:
         to_city: Thành phố
         to_country: Quốc gia
         to_postal_code: Mã bưu chính
+      opportunity:
+        user: Người dùng
+        status: Trạng thái
+        line_items: Mục danh sách
+        created_at: Được tạo vào
+        statuses:
+          open: Mở
+          accepted: Đã chấp nhận
+          canceled: Bị hủy bỏ
       quote:
         purchase_order_number: Số đơn hàng mua
         billable_kind: Dạng hóa đơn
@@ -2524,8 +2561,8 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
+        activation_date: Ngày kích hoạt người dùng
         recommended_products: Khóa học được đề xuất
         recommended_product_ids: Khóa học được đề xuất
         general_informations: Thông tin Tổng quát
@@ -2709,6 +2746,8 @@ vi:
             email:
               not_found: Không tìm thấy email
     models:
+      opportunity:
+        other: Cơ hội
       entity:
         other: Đối tác
       organization_credit:
@@ -2888,6 +2927,15 @@ vi:
         to_city: Thành phố
         to_country: Quốc gia
         to_postal_code: Mã bưu chính
+      opportunity:
+        user: Người dùng
+        status: Trạng thái
+        line_items: Các mục dòng
+        created_at: Được tạo vào
+        statuses:
+          open: Mở
+          accepted: Đã chấp nhận
+          canceled: Bị hủy bỏ
       quote:
         purchase_order_number: Số đơn đặt hàng
         billable_kind: Loại có thể lập hóa đơn
@@ -3449,8 +3497,8 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
+        activation_date: Ngày kích hoạt người dùng
         recommended_products: Khóa học được đề xuất
         recommended_product_ids: Khóa học được đề xuất
         general_informations: Thông tin Tổng quát
@@ -3642,6 +3690,11 @@ vi:
   path:
     programs: khóa học
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Cơ hội mới"
+        message: "Một cơ hội mới đã được tạo bởi %{opportunity_owner_email}. Bạn có thể đánh giá bằng cách nhấp vào nút bên dưới"
+        button_text: "Xem cơ hội"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Yêu cầu training của bạn đã được gửi thành công đến đội ngũ của chúng tôi"
@@ -3840,6 +3893,23 @@ vi:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Tóm tắt danh sách phát
+          total: Tổng
+          title: Danh sách phát của bạn
+          by_author: Bởi
+          remove: Gỡ bỏ
+          empty_playlist: Danh sách phát của bạn bị trống.
+          continue_composing: Tiếp tục truy cập để tìm một khoá học
+          continue_compose: Tiếp tục truy cập
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
+      users:
+        show:
+          subtitle: Chi tiết cá nhân, yêu cầu...
     entities:
       index:
         title: "Đối tác của chúng tôi"
@@ -4261,6 +4331,7 @@ vi:
           total_with_tax_and_discount: Tổng (bao gồm thuế)
     privacy_policy: Chính sách bảo mật
     thank_you:
+      subtitle_opportunity: Yêu cầu của bạn đã được gửi đi. Chúng tôi sẽ liên hệ lại với bạn sớm nhất có thể.
       no_sso: Vui lòng kiểm tra email của bạn để truy cập khóa đào tạo trên nền tảng đào tạo của chúng tôi.
       no_lms: Bạn sẽ sớm được liên lạc bởi một thành viên trong nhóm của chúng tôi, người sẽ cung cấp quyền truy cập cho bạn vào khóa đào tạo của bạn
       about_enterprise_training: Bây giờ bạn phải vào không gian doanh nghiệp của mình để gán nhân viên của bạn cho các khóa đào tạo khác nhau mà bạn đã mua.
@@ -4693,11 +4764,6 @@ vi:
       font_css_rule: Thêm quy tắc font-family CSS (ví dụ, 'Raleway', sans-serif;) cho kiểu chữ của bạn
       font_href: Nhập liên kết đến font của bạn (ví dụ, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Tác giả
-  ctas:
-    cart:
-      add: Thêm vào giỏ hàng
-      remove: Xóa khỏi giỏ hàng
-      access: Đi tới giỏ hàng
   cookie_banner:
     cookies: Cookie
     authorizations: Ủy quyền

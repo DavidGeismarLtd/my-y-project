@@ -1,4 +1,14 @@
 "no":
+  playlist:
+    show:
+      title: "Din spilleliste"
+      ask_for_quote: "Be om ditt tilpassede tilbud"
+      register_interest: "Registrer din rente"
+  ctas:
+    cart:
+      add: Legg i handlevogn
+      remove: Fjern fra handlevogn
+      access: Gå til handlekurv
   screen_reader:
     cart:
       heading: "Varer i handlekurven"
@@ -431,6 +441,15 @@
       to_city: "By"
       to_country: "Land"
       to_postal_code: "Postnummer"
+    opportunity:
+      user: Bruker
+      status: 'Status:'
+      line_items: Linje elementer
+      created_at: Opprettet på
+      statuses:
+        open: Åpne
+        accepted: Godtatt
+        canceled: Avbrutt
     quote:
       purchase_order_number: Innkjøpsordrenummer
       billable_kind: Skillbar type
@@ -1194,6 +1213,15 @@
         to_city: By
         to_country: Land
         to_postal_code: Postnummer
+      opportunity:
+        user: Bruker
+        status: 'Status:'
+        line_items: Linje elementer
+        created_at: Opprettet på
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
       quote:
         purchase_order_number: Innkjøpsordrenummer
         billable_kind: Skillbar type
@@ -1963,6 +1991,15 @@
         to_city: By
         to_country: Land
         to_postal_code: Postnummer
+      opportunity:
+        user: Bruker
+        status: 'Status:'
+        line_items: Linje elementer
+        created_at: Opprettet på
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
       quote:
         purchase_order_number: Innkjøpsordrenummer
         billable_kind: Skillbar type
@@ -2709,6 +2746,9 @@
             email:
               not_found: Epost ikke funnet
     models:
+      opportunity:
+        one: Mulighet
+        other: Muligheter
       entity:
         one: Partner
         other: Partnere
@@ -2945,6 +2985,15 @@
         to_city: By
         to_country: Land
         to_postal_code: Postnummer
+      opportunity:
+        user: Bruker
+        status: 'Status:'
+        line_items: Linje elementer
+        created_at: Opprettet på
+        statuses:
+          open: Åpne
+          accepted: Godtatt
+          canceled: Avbrutt
       quote:
         purchase_order_number: Innkjøpsordrenummer
         billable_kind: Skillbar type
@@ -3699,6 +3748,11 @@
   path:
     programs: kurs
   mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "Ny salgsmulighet"
+        message: "En ny mulighet er opprettet av %{opportunity_owner_email}. Du kan gjennomgå den ved å klikke på knappen nedenfor"
+        button_text: "Vis tilbud"
     registration_request_mailer:
       request_created_notify_requester:
         subject: "Din opplæringsforespørsel har blitt sendt til teamet vårt"
@@ -3899,6 +3953,23 @@
   callback_form_submission:
     success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
   views:
+    riseupcontent:
+      playlist:
+        show:
+          order_summary: Sammendrag av spilleliste
+          total: Totalt
+          title: Din spilleliste
+          by_author: Av
+          remove: Fjern
+          empty_playlist: Spillelisten din er tom.
+          continue_composing: Fortsett surfing for å finne et kurs
+          continue_compose: Fortsett surfing
+          alert:
+            added_successfully: '%{item_name} ble lagt til i spillelisten'
+            removed_successfully: '%{item_name} fjernet fra spillelisten'
+      users:
+        show:
+          subtitle: Persondetaljer, forespørsler...
     entities:
       index:
         title: "Våre partnere"
@@ -4323,6 +4394,7 @@
           total_with_tax_and_discount: Totalt (inkludert mva)
     privacy_policy: Retningslinjer for personvern
     thank_you:
+      subtitle_opportunity: Din forespørsel har blitt sendt. Vi vil komme tilbake til deg så snart som mulig.
       no_sso: Sjekk e-posten din for å få tilgang til trening på vår opplæringsplattform.
       no_lms: Du vil bli kontaktet kort tid av et medlem av vårt team som vil gi deg tilgang til din trening
       about_enterprise_training: Nå må du gå til forretningsplassen din for å tilordne ansatte til de forskjellige opplæringskursene du har kjøpt.
@@ -4756,11 +4828,6 @@
       font_css_rule: Legg til CSS font-familie-regelen (f.eks 'Raleway', sans-serif;) for din typografi
       font_href: 'Angi lenken til skriften (f.eks.: https://fonts.googleapis.com/csss2?family=Raleway)'
       product_author_id: Forfattere
-  ctas:
-    cart:
-      add: Legg i handlevogn
-      remove: Fjern fra handlevogn
-      access: Gå til handlekurv
   cookie_banner:
     cookies: Informasjonskapsler
     authorizations: Tillatelser

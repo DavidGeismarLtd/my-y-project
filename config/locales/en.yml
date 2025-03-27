@@ -1671,6 +1671,19 @@ en:
     success: Your message was successfully sent, we will come back to you shortly
   views:
     riseupcontent:
+      playlist:
+        show:
+          order_summary: Playlist summary
+          total: Total
+          title: Your Playlist
+          by_author: By
+          remove: Remove
+          empty_playlist: Your playlist is empty.
+          continue_composing: Keep browsing to find a course
+          continue_compose: Keep browsing
+          alert:
+            added_successfully: '%{item_name} successfully added to playlist'
+            removed_successfully: '%{item_name} successfully removed from playlist'
       users:
         show:
           subtitle: Personal Details, requests...
@@ -2122,19 +2135,6 @@ en:
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
       contect_page: Contact page
       training_available: Your training is available!
-    playlist:
-      show:
-        order_summary: Playlist summary
-        total: Total
-        title: Your Playlist
-        by_author: By
-        remove: Remove
-        empty_playlist: Your playlist is empty.
-        continue_composing: Keep browsing to find a course
-        continue_compose: Keep browsing
-        alert:
-          added_successfully: '%{item_name} successfully added to playlist'
-          removed_successfully: '%{item_name} successfully removed from playlist'
     cart:
       show:
         tax_info: Taxes, if applicable, will be calculated at checkout.
