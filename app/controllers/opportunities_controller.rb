@@ -8,25 +8,26 @@ class OpportunitiesController < ApplicationController
     @opportunity.user = current_user
     # authorize @opportunity
     if @opportunity.save
-      client = Hubspot::Client.new(access_token: ENV['HUBSPOT_ACCESS_TOKEN'])
-      deal_properties = {
-        "dealname" => "RU CONTENT OPPORTUNITY #{@opportunity.id}",
-        "number of items"   => "#{opportunity.line_items.count}"
-        # Add any additional properties here
-      }
+      OpportunityMailer.with(opportunity: @opportunity).new_opportunity_created.deliver_later
+      # client = Hubspot::Client.new(access_token: ENV['HUBSPOT_ACCESS_TOKEN'])
+      # deal_properties = {
+      #   "dealname" => "RU CONTENT OPPORTUNITY #{@opportunity.id}",
+      #   "number of items"   => "#{opportunity.line_items.count}"
+      #   # Add any additional properties here
+      # }
 
-      deal_input = Hubspot::Crm::Deals::SimplePublicObjectInput.new(properties: deal_properties)
+      # deal_input = Hubspot::Crm::Deals::SimplePublicObjectInput.new(properties: deal_properties)
 
-      created_deal = client.crm.deals.basic_api.create(simple_public_object_input: deal_input)
+      # created_deal = client.crm.deals.basic_api.create(simple_public_object_input: deal_input)
 
-      if @opportunity.user.hubspot_contact_id.present?
-        client.crm.deals.associations_api.create(
-          created_deal.id,
-          "contacts",
-          @opportunity.hubspot_contact_id,
-          "deal_to_contact"  # association type; adjust if needed
-        )
-      end
+      # if @opportunity.user.hubspot_contact_id.present?
+      #   client.crm.deals.associations_api.create(
+      #     created_deal.id,
+      #     "contacts",
+      #     @opportunity.hubspot_contact_id,
+      #     "deal_to_contact"  # association type; adjust if needed
+      #   )
+      # end
 
       redirect_to thank_you_path(opportunity_id: @opportunity.id)
     else

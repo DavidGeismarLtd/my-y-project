@@ -97,6 +97,7 @@ class User < ApplicationRecord
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
   has_many :quotes, dependent: :destroy
+  has_many :opportunities, dependent: :destroy
 
   validates :invitation_token, uniqueness: true, allow_nil: true
   validates :lms_id, uniqueness: { scope: :account_id }, allow_nil: true

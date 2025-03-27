@@ -3,7 +3,7 @@
 # Table name: opportunities
 #
 #  id         :bigint           not null, primary key
-#  status     :string
+#  status     :string           default(NULL)
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null

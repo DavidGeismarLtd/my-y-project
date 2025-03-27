@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_26_103353) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_27_130101) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -842,7 +842,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_26_103353) do
   create_table "opportunities", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "user_id", null: false
-    t.string "status"
+    t.string "status", default: "open"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_opportunities_on_account_id"

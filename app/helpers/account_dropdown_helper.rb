@@ -12,7 +12,7 @@ module AccountDropdownHelper
       if current_user&.organization_manager?
         items << { name: I18n.t('menu.organization_space'), path: organization_path(current_user.organization), icon: 'fa-fw fa-solid fa-building' }
       end
-      if current_user&.customer? || current_user&.collaborator?
+      if current_user&.customer? && current_user&.registrations.present?
         items << { name: I18n.t('menu.pedagogical_space'), path: pedagogical_space_path, icon: 'fa-fw fa-solid fa-graduation-cap' }
       end
       items << { name: I18n.t('menu.logout'), path: main_app.destroy_user_session_path, method: :delete, icon: 'fa-fw fa fa-sign-out', separator: true }

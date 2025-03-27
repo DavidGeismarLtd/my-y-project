@@ -18,7 +18,9 @@ class OpportunityDashboard < Administrate::BaseDashboard
       format: '%Y-%m-%d %H:%M'  
     ),
     user: Field::BelongsTo,
-    status: Field::String,
+    status:  ImprovedSelectField.with_options(
+      collection: Opportunity.present_statuses,
+    ),
     line_items: Field::HasMany
   }.freeze
 

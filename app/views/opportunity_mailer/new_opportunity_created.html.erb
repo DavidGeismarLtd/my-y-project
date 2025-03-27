@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <p><%= t('mailers.opportunity_mailer.new_opportunity_created.message', opportunity_owner_email: @opportunity.user.email) %></p>
+
+  <%= link_to(
+        t('mailers.opportunity_mailer.new_opportunity_created.button_text'), 
+        admin_opportunity_url(
+          I18n.locale,
+          @opportunity,
+          host: @account.domain,
+          subdomain: @account.subdomain,
+          port: Rails.env.development? ? 3000 : nil
+        )
+      )
+  %>
+  <%= render 'shared/mailers/account_signature', account: @account %>
+</body>
+</html>

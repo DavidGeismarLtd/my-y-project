@@ -3,7 +3,7 @@
 # Table name: opportunities
 #
 #  id         :bigint           not null, primary key
-#  status     :string
+#  status     :string           default(NULL)
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
@@ -23,4 +23,12 @@ class Opportunity < ApplicationRecord
   include Tenantable
   include LineItemableSupport
   belongs_to :user
+
+  enum status: {
+    pending: 'pending',
+    accepted: 'accepted',
+    canceled: 'canceled'
+  }, _prefix: true
+
+  present_select_options(:status)
 end
