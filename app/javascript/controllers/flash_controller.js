@@ -3,7 +3,7 @@ export default class extends Controller {
   connect(){
     let flash = this.element
     let removeFlash = () => {
-      flash.classList.add('hidden');
+      flash.classList.add('!hidden');
     }
     if (flash) {
       setTimeout(removeFlash, 5000);
