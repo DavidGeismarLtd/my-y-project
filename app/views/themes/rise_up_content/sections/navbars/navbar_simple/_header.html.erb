@@ -29,7 +29,7 @@
     </div>
     <div class="flex gap-8 flex-grow ml-[30px] h-full">
       <% maglev_section.blocks.each do |maglev_block| %>
-        <%= maglev_block.setting_tag :link, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' %>
+        <%= maglev_block.setting_tag :link, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition', data: { turbo: false } %>
       <% end %>
     </div>
     <div class="flex items-center">

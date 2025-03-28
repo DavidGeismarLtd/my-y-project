@@ -99,7 +99,7 @@
     </div>
     <% unless section.settings.hide_cta.true? %>
     <div class="flex items-center justify-center mt-16">
-        <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-primary light" %>
+        <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-primary light", data: { turbo: false } %>
     </div>
     <% end %>
   </div>
