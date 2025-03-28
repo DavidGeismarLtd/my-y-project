@@ -7,7 +7,8 @@
       product_lms_type_value: current_tenant.lms_type.camelize,
       product_payment_processor_value: current_tenant.payment_processor,
       product_invoicing_service_value: current_tenant.invoicing_service, 
-      product_translations_value: translations_as_json('products') 
+      product_translations_value: translations_as_json('products'),
+      product_available_locales_value: current_tenant.available_languages_codes.to_json
     }
   }) do |f| %>
     <% if page.resource.errors.any? %>

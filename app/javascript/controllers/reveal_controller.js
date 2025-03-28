@@ -14,7 +14,6 @@ export default class extends Reveal {
     if (this.triggerTarget.value === this.matchValue) {
       this.show()  // Inherited: removes the hidden class from the target item(s)
     } else {
-      debugger;
       this.hide()  // Inherited: adds the hidden class to the target item(s)
     }
   }

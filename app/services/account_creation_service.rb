@@ -4,6 +4,7 @@ class AccountCreationService < ApplicationService
   attr_accessor(
     :self_register,
     :stripe_payment_data,
+    :name,
     :subdomain,
     :account_owner_email,
     :account_owner_first_name,
@@ -49,6 +50,7 @@ class AccountCreationService < ApplicationService
 
   # should only specify if account has enterprise features or not
   def initialize(
+    name: nil,
     subdomain:,
     account_owner_email:,
     default_language_code:, default_currency_code:, lms_type:, enterprise_features:, account_owner_first_name: nil,
@@ -94,6 +96,7 @@ class AccountCreationService < ApplicationService
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
     self.invoicing_service = invoicing_service
+    self.name = name
     self.subdomain = subdomain.parameterize
     self.stripe_payment_data = stripe_payment_data
     self.self_register = self_register
@@ -163,7 +166,7 @@ class AccountCreationService < ApplicationService
       invoicing_service:,
       domain: ENV.fetch('APP_DOMAIN', nil),
       email: account_owner_email,
-      name: subdomain,
+      name: name || subdomain,
       human_name: subdomain,
       lms_type:,
       end_free_trial_date:,

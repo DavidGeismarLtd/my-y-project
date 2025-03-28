@@ -266,6 +266,11 @@ class Account < ApplicationRecord
     Date.today < end_free_trial_date
   end
 
+  def has_language?(language_code)
+    codes_to_check = [language_code, language_code.split('-').first]
+    codes_to_check.any? { |code| available_languages_codes.include?(code) }
+  end
+
   def has_lms?
     lms_type != 'no_lms'
   end

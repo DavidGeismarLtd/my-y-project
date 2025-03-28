@@ -23,6 +23,7 @@ module Lms
 
             # Associate the partner based on the "idpartner" attribute.
             associate_partner(training_path, account)
+            training_path.reload
           end
         end
 

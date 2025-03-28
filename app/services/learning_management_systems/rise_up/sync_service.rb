@@ -48,10 +48,14 @@ module LearningManagementSystems
 
         false
       end
+      
+      def ru_synchronizer
+        account.name == "riseupcontent" ? RiseUpContentSynchronizer : RiseUpSynchronizer
+      end
 
       # Wraps the resource sync logic, handling any errors specific to the resource.
       def synchronize_resource(resource)
-        synchronizer = RiseUpSynchronizer.new(account, resource)
+        synchronizer = ru_synchronizer.new(account, resource)
         begin
           synchronizer.synchronize!
         rescue ::RiseUp::ApiResponseError => e
@@ -68,6 +72,8 @@ module LearningManagementSystems
       end
 
       def broadcast_successful_sync
+        return if ENV['SEEDING'] == 'true'
+
         Turbo::StreamsChannel.broadcast_replace_to(
           "account_#{account.id}",
           target: "lms_sync_status_#{account.id}",
@@ -183,6 +189,52 @@ module LearningManagementSystems
 
         def archive_absent_resources
           account.send(plural_resource_name).where.not(lms_id: remote_data_ids).update_all(lifecycle: 'archived')
+        end
+      end
+
+      class RiseUpContentSynchronizer < RiseUpSynchronizer
+        include TranslationHelper
+       
+        def upsert_resource(lms_resource)
+          # Extract the syncWithMarketplace attribute.
+          # This handles both hash-like objects and objects that might respond to a method.
+          # 
+          sync_value = if lms_resource.respond_to?(:[])
+                         lms_resource["syncWithMarketplace"]
+                       elsif lms_resource.respond_to?(:syncWithMarketplace)
+                         lms_resource.syncWithMarketplace
+                       end
+        
+          # If syncWithMarketplace is explicitly set to "false", skip this resource.
+          if sync_value == "false"
+            Rails.logger.info "Skipping resource #{lms_resource.respond_to?(:id) ? lms_resource.id : 'unknown'} because syncWithMarketplace is false"
+            return
+          end
+          # Otherwise, sync the resource.
+          ru_object = resource_name.classify.constantize.upsert_from_rise_up(lms_resource, account)
+          create_product_from_ru_object(ru_object) if resource_name == "rise_up/training"
+
+        end
+
+        def create_product_from_ru_object(ru_object)
+          base_attributes = {
+            account: account,
+            learning_item: ru_object,
+            publication_status: PublicationStatusBuilder.new(ru_object, account).build,
+            acquisition_mode: "no_payment",
+          }
+
+          existing_product = ::Product.find_by(
+            learning_item_id: ru_object.id, 
+            learning_item_type: ru_object.class.to_s, 
+            account_id: account.id
+          )
+          unless existing_product
+            product_attrs = ProductAttributesBuilder.new(ru_object, account).build
+              Product.create(
+              base_attributes.merge(base_attributes.merge(product_attrs))
+            )
+          end
         end
       end
     end

@@ -13,6 +13,7 @@ class DemoAccountCreationService < AccountCreationService
 
   include Rails.application.routes.url_helpers
   def initialize(
+    name: nil,
     subdomain:,
     default_currency_code:, enterprise_features: true, lms_type: 'rise_up', account_owner_email: 'davidgeismar@yunoo.io',
     account_owner_first_name: 'David', account_owner_last_name: 'Geismar', managers: [],
@@ -57,6 +58,7 @@ class DemoAccountCreationService < AccountCreationService
     riseup_cloud: 'aws'
   )
     super(
+      name:,
       subdomain:,
       account_owner_email:,
       account_owner_first_name:,

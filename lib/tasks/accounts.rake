@@ -65,6 +65,12 @@ namespace :accounts do
     end
   end
 
+  desc 'make languages iso with riseup'
+  task create_riseup_languages: [:environment] do
+    Language::RISE_UP_LOCALE_CODES.each do |locale|
+      Language.create!(code: locale, name: locale, slug: locale.parameterize)
+    end
+  end
   
   desc 'Add Languags'
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|

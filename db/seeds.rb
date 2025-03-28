@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 unless Rails.env.production?
+  ENV['SEEDING'] = 'true'
   include Rails.application.routes.url_helpers
   Rails.cache.clear
   Shop.destroy_all
@@ -181,7 +182,7 @@ unless Rails.env.production?
     # },
     {
       subdomain: 'riseup-fr-en-eur-gbp-with-stripe-enterprise',
-      name: 'riseup-fr-en-eur-gbp-with-stripe-enterprise',
+      name: 'riseupcontent',
       human_name: 'riseup-fr-en-eur-gbp-with-stripe-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
       rise_up_session_mode: 'session_group',
@@ -247,6 +248,7 @@ unless Rails.env.production?
     # }
   ].each do |account_config|
     DemoAccountCreationService.call(
+      name: account_config[:name],
       subdomain: account_config[:subdomain],
       account_owner_email: account_config[:account_owner_email] || 'davidgeismar@yunoo.io',
       default_language_code: account_config[:default_language_code] || 'fr',

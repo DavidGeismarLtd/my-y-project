@@ -18,6 +18,8 @@ module Lms
           training.save! # Ensures callbacks and validations are triggered
 
           associate_partners(training, lms_training, account)
+          training.reload
+          training
         end
 
         def associate_partners(training, lms_training, account)

@@ -112,7 +112,6 @@ export default class extends Controller {
 
       // If no sync errors, perform async validation which may involve server-side checks.
       const asyncErrors = await this.performAsyncValidation(stepElement);
-      debugger
       // If asynchronous validation results in errors, return the step index.
       if (Object.keys(asyncErrors).length > 0) {
         return i;
@@ -389,7 +388,6 @@ export default class extends Controller {
       // Find the index of the previous valid step
       let previousIndex = this.findPreviousValidStepIndex(currentIndex - 1);
 
-      debugger
       // Skip prefilled steps if configured
       while (this.formConfigValue.skipStepWithPrefilledParams && this.isStepPrefilled(previousIndex) && previousIndex > 0) {
         previousIndex = this.findPreviousValidStepIndex(previousIndex - 1);

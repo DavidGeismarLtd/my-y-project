@@ -18,23 +18,49 @@
 
 class Language < ApplicationRecord
   # constants
-  SUPPORTED = %w[fr en de es it pl]
+  SUPPORTED = %w[fr fr-FR en en-GB en-US de de-DE es es-ES it it-IT pl pl-PL]
+
+  RISE_UP_LOCALE_CODES = [
+    'en-US',
+    'en-GB',
+    'fr-FR',
+    'fr-BE',
+    'es-ES',
+    'de-DE',
+    'he-IL',
+    'it-IT',
+    'ja-JP',
+    'ko-KR',
+    'zh-CN',
+    'hi-IN',
+    'pt-BR',
+    'nl-NL',
+    'uk-UA',
+    'ru-RU'
+  ].freeze
+
   ASSOCIATED_COUNTRIES = {
     'fr' => 'fr',
+    'en-GB' => 'gb',
+    'en-US' => 'us',
     'en' => 'gb',
     'de' => 'de',
+    'de-DE' => 'de',
     'es' => 'es',
+    'es-ES' => 'es',
     'it' => 'it',
+    'it-IT' => 'it',
     'ru' => 'ru',
     'pt' => 'pt',
     'nl' => 'nl',
     'pl' => 'pl',
+    'pl-PL' => 'pl',
     'ja' => 'jp',
     'ko' => 'kr',
     'tr' => 'tr',
     'zh-CN' => 'cn'
-
   }
+
   extend FriendlyId
   include LanguageRepository
   # associations
@@ -50,6 +76,13 @@ class Language < ApplicationRecord
   friendly_id :code, use: :slugged
 
   after_save :reset_cache
+
+  def self.rise_up_has_transllations_for_language?(translations, language_code)
+    translations.any? do |translation|
+      lang = translation["language"]
+      lang == language_code || lang.start_with?("#{language_code}-")
+    end
+  end
 
   def associated_country_code
     ASSOCIATED_COUNTRIES[code]
