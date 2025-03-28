@@ -36,7 +36,8 @@ export default class extends Controller {
     paymentProcessor: String,
     invoicingService: String,
     translations: Object,
-    defaultLocale: String
+    defaultLocale: String,
+    availableLocales: Array 
   }
   
   connect() {
@@ -157,28 +158,51 @@ export default class extends Controller {
 
 
   prefillInputs(data){
-    if (data['yunoo_title']) {
-      document.getElementById(`product_yunoo_title_${this.defaultLocaleValue}`).value = data['yunoo_title']
-      if (document.getElementById(`product_stripe_product_name`)) {
-        document.getElementById(`product_stripe_product_name`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
-      }
-      document.getElementById(`product_seo_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
-      document.getElementById(`product_og_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
-    } else {
-      document.getElementById('product_yunoo_title').value = ""
-    }
-    if (data['description']) {
-      document.getElementById(`product_description_${this.defaultLocaleValue}`).value = data['description']
-      if (document.getElementById(`product_stripe_product_description`)) {
-        document.getElementById(`product_stripe_product_description`).value = data['description'].substring(0, 249);
-      }
-      document.getElementById(`product_short_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
-      document.getElementById(`product_meta_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
-      document.getElementById(`product_og_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
+   // Loop over each locale from the availableLocalesValue.
+    this.availableLocalesValue.forEach(locale => {
+      const titleKey = `yunoo_title_${locale}`;
+      const descriptionKey = `description_${locale}`;
+      const goalsKey = `goals_${locale}`;
 
-    } else {
-      document.getElementById(`product_description_${this.defaultLocaleValue}`).value = ""
-    }
+      // Prefill title if available.
+      if (data[titleKey]) {
+        const titleInput = document.getElementById(`product_yunoo_title_${locale}`);
+        if (titleInput) {
+          titleInput.value = data[titleKey];
+          const stripeName = document.getElementById(`product_stripe_product_name_${locale}`);
+          if (stripeName) {
+            stripeName.value = data[titleKey].substring(0, this.yunooTitleMaxLength());
+          }
+          const seoTitle = document.getElementById(`product_seo_title_${locale}`);
+          if (seoTitle) { seoTitle.value = data[titleKey].substring(0, this.yunooTitleMaxLength()); }
+          const ogTitle = document.getElementById(`product_og_title_${locale}`);
+          if (ogTitle) { ogTitle.value = data[titleKey].substring(0, this.yunooTitleMaxLength()); }
+        }
+      }
+      
+      // Prefill description if available.
+      if (data[descriptionKey]) {
+        const descriptionInput = document.getElementById(`product_description_${locale}`);
+        if (descriptionInput) {
+          descriptionInput.value = data[descriptionKey];
+          const stripeDesc = document.getElementById(`product_stripe_product_description_${locale}`);
+          if (stripeDesc) { stripeDesc.value = data[descriptionKey].substring(0, 249); }
+          const shortDesc = document.getElementById(`product_short_description_${locale}`);
+          if (shortDesc) { shortDesc.value = data[descriptionKey].substring(0, 249); }
+          const metaDesc = document.getElementById(`product_meta_description_${locale}`);
+          if (metaDesc) { metaDesc.value = data[descriptionKey].substring(0, 249); }
+          const ogDesc = document.getElementById(`product_og_description_${locale}`);
+          if (ogDesc) { ogDesc.value = data[descriptionKey].substring(0, 249); }
+        }
+      }
+      
+      // Prefill goals if available.
+      if (data[goalsKey]) {
+        const goalsInput = document.getElementById(`product_goals_${locale}`);
+        if (goalsInput) { goalsInput.value = data[goalsKey]; }
+      }
+    });
+
     if (data['author_id']) {
       // selectize the author automatically
       document.getElementById('product_author_id').selectize.setValue(data['author_id'])
@@ -186,6 +210,8 @@ export default class extends Controller {
       // reset the author
       document.getElementById('product_author_id').selectize.setValue([])
     }
+
+
     if (data['skill_ids']){
       // selectize the skills automatically
       document.getElementById('product_skill_ids').selectize.setValue(data['skill_ids'])
@@ -193,15 +219,15 @@ export default class extends Controller {
       // reset the skills
       document.getElementById('product_skill_ids').selectize.setValue([])
     }
+
+
     if (data['available_language_ids']) {
       document.getElementById('product_language_ids').selectize.setValue(data['available_language_ids'])
     } else {
       // reset the language ids
       document.getElementById('product_language_ids').selectize.setValue([])
     }
-    if (data['language']){
-      // should switch language if necessary
-    }
+
     if (data['duration_in_minutes']){
         document.getElementById('product_duration_in_minutes').value = data['duration_in_minutes']
       // should set the duration in minutes
@@ -213,6 +239,7 @@ export default class extends Controller {
       document.getElementById('product_category_ids').selectize.setValue([])
     }
   }
+
   handleFundingUI(){
     this.productFundingInput = document.getElementById('product_funding')
     this.productFundingInput.selectize.on('change', () => this.handleDisplayFieldsProductFunding())
