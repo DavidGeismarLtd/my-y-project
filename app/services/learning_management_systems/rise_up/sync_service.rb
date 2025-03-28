@@ -199,17 +199,17 @@ module LearningManagementSystems
           # Extract the syncWithMarketplace attribute.
           # This handles both hash-like objects and objects that might respond to a method.
           # 
-          # sync_value = if lms_resource.respond_to?(:[])
-          #                lms_resource["syncWithMarketplace"]
-          #              elsif lms_resource.respond_to?(:syncWithMarketplace)
-          #                lms_resource.syncWithMarketplace
-          #              end
+          sync_value = if lms_resource.respond_to?(:[])
+                         lms_resource["syncWithMarketplace"]
+                       elsif lms_resource.respond_to?(:syncWithMarketplace)
+                         lms_resource.syncWithMarketplace
+                       end
         
-          # # If syncWithMarketplace is explicitly set to "false", skip this resource.
-          # if sync_value == "false"
-          #   Rails.logger.info "Skipping resource #{lms_resource.respond_to?(:id) ? lms_resource.id : 'unknown'} because syncWithMarketplace is false"
-          #   return
-          # end
+          # If syncWithMarketplace is explicitly set to "false", skip this resource.
+          if sync_value == "false"
+            Rails.logger.info "Skipping resource #{lms_resource.respond_to?(:id) ? lms_resource.id : 'unknown'} because syncWithMarketplace is false"
+            return
+          end
           # Otherwise, sync the resource.
           ru_object = resource_name.classify.constantize.upsert_from_rise_up(lms_resource, account)
           create_product_from_ru_object(ru_object) if resource_name == "rise_up/training"
