@@ -193,33 +193,34 @@ module LearningManagementSystems
       end
 
       class RiseUpContentSynchronizer < RiseUpSynchronizer
+        include TranslationHelper
        
         def upsert_resource(lms_resource)
           # Extract the syncWithMarketplace attribute.
           # This handles both hash-like objects and objects that might respond to a method.
           # 
-          sync_value = if lms_resource.respond_to?(:[])
-                         lms_resource["syncWithMarketplace"]
-                       elsif lms_resource.respond_to?(:syncWithMarketplace)
-                         lms_resource.syncWithMarketplace
-                       end
+          # sync_value = if lms_resource.respond_to?(:[])
+          #                lms_resource["syncWithMarketplace"]
+          #              elsif lms_resource.respond_to?(:syncWithMarketplace)
+          #                lms_resource.syncWithMarketplace
+          #              end
         
-          # If syncWithMarketplace is explicitly set to "false", skip this resource.
-          if sync_value == "false"
-            Rails.logger.info "Skipping resource #{lms_resource.respond_to?(:id) ? lms_resource.id : 'unknown'} because syncWithMarketplace is false"
-            return
-          end
-        
+          # # If syncWithMarketplace is explicitly set to "false", skip this resource.
+          # if sync_value == "false"
+          #   Rails.logger.info "Skipping resource #{lms_resource.respond_to?(:id) ? lms_resource.id : 'unknown'} because syncWithMarketplace is false"
+          #   return
+          # end
           # Otherwise, sync the resource.
           ru_object = resource_name.classify.constantize.upsert_from_rise_up(lms_resource, account)
-          create_product_from_ru_object(ru_object) if ["rise_up/training"].include?(resource_name)
+          create_product_from_ru_object(ru_object) if resource_name == "rise_up/training"
+
         end
 
         def create_product_from_ru_object(ru_object)
           base_attributes = {
             account: account,
             learning_item: ru_object,
-            publication_status: build_publication_status(ru_object),
+            publication_status: PublicationStatusBuilder.new(ru_object, account).build,
             acquisition_mode: "no_payment",
           }
 
@@ -229,87 +230,11 @@ module LearningManagementSystems
             account_id: account.id
           )
           unless existing_product
-            Product.create(
-              base_attributes.merge(product_translatable_attributes(ru_object)))
+            product_attrs = ProductAttributesBuilder.new(ru_object, account).build
+              Product.create(
+              base_attributes.merge(base_attributes.merge(product_attrs))
+            )
           end
-        end
-
-        def build_publication_status(ru_object)
-           # Get the translated product attributes (assumed to be built already)
-          product_attrs = product_translatable_attributes(ru_object)
-
-          # The list of locales available on the account
-          available_locales = ru_object.account.available_languages_codes
-
-          available_locales.each_with_object({}) do |locale, status|
-            # Try to fetch each required attribute.
-            # We use fallbacks:
-            #   - For headline, fall back to the yunoo_title if a specific headline isn’t available.
-            #   - For short_description, fall back to goals.
-            headline        = product_attrs["headline_#{locale}"]
-            yunoo_title     = product_attrs["yunoo_title_#{locale}"]
-            short_desc      = product_attrs["short_description_#{locale}"]
-            description     = product_attrs["description_#{locale}"]
-            
-            # All required fields must be present (non-nil and not blank)
-            published = [headline, yunoo_title, short_desc, description].all? { |v| v.present? }
-            status[locale] = published
-          end
-        end
-
-        # Returns a hash of translatable attributes (title, description, etc.)
-      # for all available languages on the account, including the main language.
-        def product_translatable_attributes(ru_object)
-          lms_data = ru_object.lms_data
-          lms_translations = lms_data["translations"]
-          rise_up_main_language = lms_data["language"]
-
-
-           # Start by building translations for the main Rise Up language
-          # only if it's supported by the account's available languages
-          main_language_translations = if account.has_language?(rise_up_main_language)
-            account_main_language = account.default_language_code
-            description_text = Nokogiri::HTML(lms_data["description"])&.text
-            prerequisites_text = Nokogiri::HTML(lms_data["prerequisites"])&.text
-            goals_text = Nokogiri::HTML(lms_data["objective"])&.text
-            {
-              "yunoo_title_#{account_main_language}" => lms_data["title"],
-              "headline_#{account_main_language}" => description_text&.truncate(100),
-              "short_description_#{account_main_language}" => description_text&.truncate(200),
-              "description_#{account_main_language}" => description_text,
-              "prerequisites_#{account_main_language}" => prerequisites_text,
-              "goals_#{account_main_language}" => goals_text
-            }
-          else
-            {}
-          end
-          
-          # For all other available languages, check if a translation exists
-          # in the LMS data (exact match or via fallback like "fr" => "fr-FR")
-          other_translations = account.available_languages_codes.each_with_object({}) do |language_code, hash|
-            translation = find_translation_by_language(lms_translations, language_code)
-
-            next unless translation
-
-            description_text = Nokogiri::HTML(translation["description"])&.text
-            prerequisites_text = Nokogiri::HTML(translation["prerequisite"])&.text
-            goals_text = Nokogiri::HTML(translation["objective"])&.text
-
-            hash["yunoo_title_#{language_code}"] = translation["title"]
-            hash["description_#{language_code}"] = description_text
-            hash["headline_#{language_code}"] = description_text&.truncate(100)
-            hash["short_description_#{language_code}"] = description_text&.truncate(200)
-            hash["prerequisites_#{language_code}"] = prerequisites_text
-            hash["goals_#{language_code}"] = goals_text
-          end
-          # Merge main language translations with the rest and return
-          main_language_translations.merge(other_translations)
-        end
-
-        # Finds the translation for a language code, either exact or fallback
-        def find_translation_by_language(translations, language_code)
-          translations.find { |t| t["language"] == language_code } ||
-            translations.find { |t| t["language"].start_with?("#{language_code}-") }
         end
       end
     end
