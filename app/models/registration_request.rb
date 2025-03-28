@@ -40,7 +40,7 @@ class RegistrationRequest < ApplicationRecord
 
   belongs_to :billable, polymorphic: true
   belongs_to :user
-  has_many :registrations
+  has_many :registrations, dependent: :destroy
 
   enum billable_kind: { individual: 'individual', company: 'company' }, _prefix: true
 

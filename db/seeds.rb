@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 unless Rails.env.production?
+  ENV['SEEDING'] = 'true'
   include Rails.application.routes.url_helpers
   Rails.cache.clear
   Shop.destroy_all

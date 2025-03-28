@@ -3,7 +3,8 @@ module ProductInformationsSupport
   RICH_TEXT_FIELDS = %i[description goals prerequisites]
   included do
     ::Language::SUPPORTED.each do |supported_language_code|
-      has_one_attached "course_program_pdf_#{supported_language_code}", dependent: :detach
+      language = supported_language_code.to_s.split('-').first
+      has_one_attached "course_program_pdf_#{language}", dependent: :detach
     end
     has_one_attached :course_program_pdf, dependent: :detach
     has_one_attached :image_cover, dependent: :detach
@@ -53,7 +54,8 @@ module ProductInformationsSupport
   end
 
   def course_program_pdf(locale = I18n.locale)
-    send("course_program_pdf_#{locale}")
+    language = locale.to_s.split('-').first
+    send("course_program_pdf_#{language}")
   end
 
   def youtube_main_video
