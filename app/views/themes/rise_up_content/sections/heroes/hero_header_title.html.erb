@@ -48,7 +48,7 @@
             <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-[40px] leading-[54px] font-bold mb-4 max-w-[564px]" %>
             <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-xl" %>
             <div class="flex gap-4 mt-4 items-center lg:items-start justify-center lg:justify-start">
-                <%= maglev_section.setting_tag :cta_primary, html_tag: "a", class: "btn btn-primary" %>
+                <%= maglev_section.setting_tag :cta_primary, html_tag: "a", class: "btn btn-primary", data: { turbo: false } %>
                 <button class="scroll-to-next-section btn btn-secondary icon-right" data-action="click->scroll-next-section#scrollToNext">
                     <%= maglev_section.setting_tag :cta, html_tag: "span" %>
                     <i class="fa-fw fa fa-arrow-down"></i>

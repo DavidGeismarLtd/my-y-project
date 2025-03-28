@@ -1325,6 +1325,71 @@ div:has(> input[type="radio"]) {
     }
 }
 
+.flash-app {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    i, svg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        margin-right: 0.5rem;
+    }
+    &.flash-notice {
+        border-bottom: 1px solid var(--notice-border-color);
+        background-color: var(--notice-bg-color);
+        .flash-message {
+            color: var(--notice-text-color);
+        }
+        i, svg path {
+            color: var(--notice-icon-color);
+            path {
+                fill: var(--notice-icon-color);
+            }
+        }
+    }
+    &.flash-error {
+        border-bottom: 1px solid var(--alert-border-color);
+        background-color: var(--alert-bg-color);
+        .flash-message {
+            color: var(--alert-text-color);
+        }
+        i, svg path {
+            color: var(--alert-icon-color);
+            path {
+                fill: var(--alert-icon-color);
+            }
+        }
+    }
+    &.flash-success {
+        border-bottom: 1px solid var(--success-border-color);
+        background-color: var(--success-bg-color);
+        .flash-message {
+            color: var(--success-text-color);
+        }
+        i, svg path {
+            color: var(--success-icon-color);
+            path {
+                fill: var(--success-icon-color);
+            }
+        }
+    }
+    &.flash-alert {
+        border-bottom: 1px solid var(--warning-border-color);
+        background-color: var(--warning-bg-color);
+        .flash-message {
+            color: var(--warning-text-color);
+        }
+        i, svg path {
+            color: var(--warning-icon-color);
+            path {
+                fill: var(--warning-icon-color);
+            }
+        }
+    }
+}
+
 [data-controller="cookie-banner"] {
     &.opacity-0 {
         pointer-events: none;

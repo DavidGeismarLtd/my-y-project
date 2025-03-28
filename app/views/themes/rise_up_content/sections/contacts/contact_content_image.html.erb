@@ -38,8 +38,8 @@
           <%= maglev_section.setting_tag :body, html_tag: "p", class: "text-sm mb-6" %>
           
           <div class="w-full flex flex-wrap gap-4 pb-6 border-b border-inputs-border-default justify-center xl:justify-start">
-            <%= maglev_section.setting_tag :cta_primary, class: "btn btn-primary" %>
-            <%= maglev_section.setting_tag :cta_secondary, class: "btn btn-secondary" %>
+            <%= maglev_section.setting_tag :cta_primary, class: "btn btn-primary", data: { turbo: false } %>
+            <%= maglev_section.setting_tag :cta_secondary, class: "btn btn-secondary", data: { turbo: false } %>
           </div>
         </div>
         

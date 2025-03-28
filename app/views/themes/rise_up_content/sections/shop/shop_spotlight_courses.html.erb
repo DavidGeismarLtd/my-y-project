@@ -63,7 +63,7 @@
         <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[42px] font-bold mt-4 text-white" %>
         </div>
     <% end %>
-    <div class="mb-4"><%= maglev_section.setting_tag :list_title, html_tag: "p", class: "text-[28px] leading-9 font-semibold text-white" %></div>
+    <div class="mb-4"><%= maglev_section.setting_tag :list_title, html_tag: "p", class: "text-[28px] leading-9 font-semibold text-white relative z-[1]" %></div>
     <div class="cards-slider relative z-10"
       data-controller="swiper"
       data-action="resize@window->swiper#update"
@@ -99,7 +99,7 @@
     </div>
     <% unless section.settings.hide_cta.true? %>
     <div class="flex items-center justify-center mt-16">
-        <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-primary light" %>
+        <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-primary light", data: { turbo: false } %>
     </div>
     <% end %>
   </div>
