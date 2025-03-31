@@ -2,21 +2,24 @@
 #
 # Table name: entities
 #
-#  id         :bigint           not null, primary key
-#  color      :string
-#  name       :string
-#  slug       :string
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
+#  id                 :bigint           not null, primary key
+#  color              :string
+#  name               :string
+#  slug               :string
+#  created_at         :datetime         not null
+#  updated_at         :datetime         not null
+#  account_id         :bigint           not null
+#  rise_up_partner_id :bigint
 #
 # Indexes
 #
-#  index_entities_on_account_id  (account_id)
+#  index_entities_on_account_id          (account_id)
+#  index_entities_on_rise_up_partner_id  (rise_up_partner_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (rise_up_partner_id => rise_up_partners.id)
 #
 class Entity < ApplicationRecord
   HEX_COLOR_REGEX = /\A#(?:[0-9a-fA-F]{3}){1,2}\z/
@@ -28,6 +31,7 @@ class Entity < ApplicationRecord
   validates :name, presence: true
   has_many :entities_products, dependent: :destroy
   has_many :products, through: :entities_products
+  belongs_to :rise_up_partner, class_name: '::RiseUp::Partner', optional: true
 
   has_one_attached :logo
   has_one_attached :banner

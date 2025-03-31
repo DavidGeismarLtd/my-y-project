@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_31_111703) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_31_132652) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -416,7 +416,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_31_111703) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "rise_up_partner_id"
     t.index ["account_id"], name: "index_entities_on_account_id"
+    t.index ["rise_up_partner_id"], name: "index_entities_on_rise_up_partner_id"
   end
 
   create_table "entities_products", force: :cascade do |t|
@@ -1896,6 +1898,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_31_111703) do
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "entities", "accounts"
+  add_foreign_key "entities", "rise_up_partners"
   add_foreign_key "entities_products", "accounts"
   add_foreign_key "forced_revocation_links", "accounts"
   add_foreign_key "forced_revocation_links", "organizations"

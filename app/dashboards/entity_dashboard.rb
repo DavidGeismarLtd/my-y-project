@@ -14,6 +14,9 @@ class EntityDashboard < Administrate::BaseDashboard
     ),
     color: Field::String,
     entities_products: Field::HasMany,
+    rise_up_partner: Field::BelongsTo.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
     name: Field::String,
     description: Field::Text,
     products: Field::HasMany,
@@ -37,12 +40,13 @@ class EntityDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     slug
+    rise_up_partner
     logo
     color
     name
     description
     products
-    slug
+    slug  
     created_at
     updated_at
   ].freeze
@@ -51,6 +55,7 @@ class EntityDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    rise_up_partner
     logo
     color
     name

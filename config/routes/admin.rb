@@ -41,6 +41,7 @@ namespace :admin do
   #   resources :trainings, except: [:create, :new, :destroy]
   # end
   namespace :rise_up do
+    resources :parters, only: [:index, :show]
     resources :custom_headers
     resources :group_items, except: :index
     resources :groups, except: [:create, :new, :destroy]

@@ -271,6 +271,12 @@ class Product < ApplicationRecord
     )
   end
 
+  def registration_form_url
+    Rails.application.routes.url_helpers.registration_requests_path(
+      product_id: id
+    )
+  end
+
   def payment_url
     Rails.application.routes.url_helpers.direct_checkouts_url(
       checkout: { product_id: id, learning_item_global_id: },

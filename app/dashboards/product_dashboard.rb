@@ -214,6 +214,7 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     meta_description: Field::Mobility::Text,
     headline: Field::Mobility::String,
+    registration_form_url: Field::String,
     payment_url: Field::String,
     description: TrixTranslatableField.with_options(searchable: false),
     prerequisites: TrixTranslatableField.with_options(searchable: false),
@@ -325,6 +326,7 @@ class ProductDashboard < Administrate::BaseDashboard
       acquisition_mode
       allow_online_payment
       allow_registration_request
+      registration_form_url
     ],
     pricing_configuration: %i[
       acquisition_mode
