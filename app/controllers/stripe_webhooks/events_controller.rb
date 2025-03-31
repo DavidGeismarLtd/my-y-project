@@ -2,6 +2,7 @@
 
 module Stripe
   class UnexpectedEventTypeError < StandardError; end
+  class MissingAccountIdError < StandardError; end
 end
 
 module StripeWebhooks
@@ -311,7 +312,10 @@ module StripeWebhooks
     end
 
     def account
-      return unless account_id
+      unless account_id
+        error_message = "Missing account id. Payload: #{payload_object.inspect}"
+        raise Stripe::MissingAccountIdError, error_message
+      end
 
       @account ||= Account.find(account_id)
     end
