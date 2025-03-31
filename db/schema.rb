@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_31_095557) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_31_111703) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1455,7 +1455,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_31_095557) do
     t.bigint "account_id", null: false
     t.integer "current_month_revenue", default: 0
     t.integer "total_revenue", default: 0
-    t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0, "low_monthly_revenue_limit"=>100000, "high_monthly_revenue_limit"=>1000000}, null: false
+    t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>0.0, "third_tier_percentage"=>0.0, "second_tier_percentage"=>0.0, "low_monthly_revenue_limit"=>100000, "high_monthly_revenue_limit"=>1000000}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "total_application_fee_amount", default: 0
