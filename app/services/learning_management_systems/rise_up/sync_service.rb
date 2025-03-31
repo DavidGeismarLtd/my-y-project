@@ -234,7 +234,7 @@ module LearningManagementSystems
             product = Product.create(
               base_attributes.merge(product_attrs)
             )
-            associate_product_to_entity(product, ru_object) if ru_object.lms_data['type'] == "partner"
+            associate_product_to_entity(product, ru_object) if linked_entities(ru_object)
           end
 
           product
@@ -262,7 +262,12 @@ module LearningManagementSystems
         end
 
         def linked_entities(ru_object)
-          Entity.joins(:rise_up_partner).where(rise_up_partners: { lms_id: ru_object.lms_data['scopes'] })
+          scopes = ru_object.lms_data['scopes']
+  
+          # Filter out only scopes with a 'partner' key and extract the partner id values.
+          partner_ids = scopes.select { |scope| scope.key?('partner') }
+                              .map { |scope| scope['partner'] }
+          Entity.joins(:rise_up_partner).where(rise_up_partners: { lms_id: partner_ids })
         end
       end
     end
