@@ -8,6 +8,7 @@ module LearningManagementSystems
       REMOTE_RESOURCES = %w[
         category
         skill
+        rise_up/partner
         rise_up/training
         rise_up/training_path
         rise_up/module
@@ -234,9 +235,9 @@ module LearningManagementSystems
             product = Product.create(
               base_attributes.merge(product_attrs)
             )
-            associate_product_to_entity(product, ru_object) if linked_entities(ru_object)
           end
 
+          associate_product_to_entity(product, ru_object) if linked_entities(ru_object)
           product
         end
 
