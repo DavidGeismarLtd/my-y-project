@@ -251,7 +251,7 @@ class Registration < ApplicationRecord
   end
 
   def remove_user_from_rise_up_training
-    lms_client.delete_training_subscription(lms_id)
+    lms_client.delete_course_registration(lms_id)
   end
 
   def remove_user_from_rise_up_training_path
@@ -364,7 +364,7 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_training
-    response = lms_client.create_training_subscription(
+    response = lms_client.create_course_registration(
       user.lms_id,
       learning_item.lms_id,
       {

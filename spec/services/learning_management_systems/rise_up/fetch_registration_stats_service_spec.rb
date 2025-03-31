@@ -16,14 +16,14 @@ RSpec.describe LearningManagementSystems::RiseUp::FetchRegistrationStatsService 
 
   describe '.call' do
     before do
-      allow_any_instance_of(RiseUp::Client).to receive(:retrieve_training_subscription).and_return(
+      allow_any_instance_of(RiseUp::Client).to receive(:retrieve_course_registration).and_return(
         RiseUp::ApiResource::TrainingSubscription.new(
           score: 100,
           totaltime: 2500,
           progress: 200
         )
       )
-      allow_any_instance_of(RiseUp::Client).to receive(:retrieve_training_subscriptions).and_return([
+      allow_any_instance_of(RiseUp::Client).to receive(:retrieve_course_registrations).and_return([
                                                                                                       RiseUp::ApiResource::TrainingSubscription.new(
                                                                                                         score: 100,
                                                                                                         totaltime: 2500,

@@ -11,14 +11,14 @@ module LearningManagementSystems
       end
 
       def call
-        fetch_training_subscription
+        fetch_course_registration
         case registration.learning_item_type
         when 'RiseUp::Training', 'RiseUp::SessionGroup'
-          if @training_subscription
+          if @course_registration
             {
-              progress: @training_subscription.progress,
-              score: @training_subscription.score,
-              total_time: @training_subscription.totaltime
+              progress: @course_registration.progress,
+              score: @course_registration.score,
+              total_time: @course_registration.totaltime
             }
           else
             {}
@@ -30,14 +30,14 @@ module LearningManagementSystems
 
       private
 
-      def fetch_training_subscription
-        @training_subscription ||= case registration.learning_item_type
+      def fetch_course_registration
+        @course_registration ||= case registration.learning_item_type
                                    when 'RiseUp::Training'
-                                     account.lms_client.retrieve_training_subscription(
+                                     account.lms_client.retrieve_course_registration(
                                        registration.lms_id
                                      )
                                    when 'RiseUp::SessionGroup'
-                                     account.lms_client.retrieve_training_subscriptions({
+                                     account.lms_client.retrieve_course_registrations({
                                                                                           iduser: registration.user.lms_id,
                                                                                           idtraining: registration.rise_up_session_group.training.lms_id
                                                                                         })&.first

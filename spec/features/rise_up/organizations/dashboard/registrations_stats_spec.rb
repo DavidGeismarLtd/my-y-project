@@ -14,7 +14,7 @@ RSpec.describe(
   context 'with registrations' do
     before do
       create(:registration, product:, learning_item: product.learning_item, account:, organization:, user:)
-      allow_any_instance_of(RiseUp::Client).to receive(:retrieve_training_subscription).and_return(
+      allow_any_instance_of(RiseUp::Client).to receive(:retrieve_course_registration).and_return(
         RiseUp::ApiResource::TrainingSubscription.new(
           score: 0,
           progress: 100,
