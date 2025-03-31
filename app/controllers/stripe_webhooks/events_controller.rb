@@ -366,6 +366,8 @@ module StripeWebhooks
       )
       # Ensures that this is the Stripe Webhook that emited this event
       # badly named param shoudl be stripe_event_mode
+      # log Stripe account mode
+      Rails.logger.info "Stripe account mode: #{params[:stripe_account_mode]}"
       @current_event = Stripe::ConstructEventService.call(
         request:,
         account:,

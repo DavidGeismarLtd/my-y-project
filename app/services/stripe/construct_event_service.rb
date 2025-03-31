@@ -8,6 +8,9 @@ module Stripe
       self.request = request
       self.account = account
       self.stripe_event_mode = stripe_event_mode
+
+      # log stripe event mode
+      Rails.logger.info "Stripe event mode: #{stripe_event_mode}"
       super()
     end
 
@@ -45,8 +48,10 @@ module Stripe
 
     def standalone_account_webhook_signature
       if stripe_event_mode == 'live'
+        Rails.logger.info "in standalone_account_webhook_signature mode: live"
         account.live_stripe_webhook_signature
       else
+        Rails.logger.info "in standalone_account_webhook_signature mode: test"
         account.test_stripe_webhook_signature
       end
     end
