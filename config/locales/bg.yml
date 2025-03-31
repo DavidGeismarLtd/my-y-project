@@ -375,6 +375,13 @@ bg:
         administrator:
           subject: "Бяхте поканени да се присъедините към %{account_name} като администратор"
   common:
+    entity:
+      color: Цвят
+      name: Име
+      slug: Псевдоним
+      created_at: Създадено в
+      updated_at: Актуализирано на
+      rise_up_partner: RiseUp партньор
     account_owner:
       first_name: Собствено име
       last_name: Фамилия
@@ -1006,6 +1013,7 @@ bg:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      registration_form_url: URL адрес на формата за регистрация
       product_access_period_in_days: Период на достъп в дни
       activation_date: Дата на активиране на потребителя
       recommended_products: Препоръчани продукти
@@ -1147,6 +1155,13 @@ bg:
         approved_subject_to_payment: Одобрен при условие за плащане
   helpers:
     label:
+      entity:
+        color: Цвят
+        name: Име
+        slug: Псевдоним
+        created_at: Създадено в
+        updated_at: Актуализирано на
+        rise_up_partner: Партньор на RiseUp
       account_owner:
         first_name: Собствено име
         last_name: Фамилия
@@ -1778,6 +1793,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
         activation_date: Дата на активиране на потребителя
         recommended_products: Препоръчани продукти
@@ -1925,6 +1941,13 @@ bg:
             currency:
               invalid_currency_code: Кодът на валутата е невалиден
     attributes:
+      entity:
+        color: Цвят
+        name: Име
+        slug: Псевдоним
+        created_at: Създадено в
+        updated_at: Актуализирано на
+        rise_up_partner: Партньор на RiseUp
       account_owner:
         first_name: Собствено име
         last_name: Фамилия
@@ -2556,6 +2579,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
         activation_date: Дата на активиране на потребителя
         recommended_products: Препоръчани продукти
@@ -2919,6 +2943,13 @@ bg:
         one: Оферта
         other: Оферти
     attributes:
+      entity:
+        color: Цвят
+        name: Име
+        slug: Псевдоним
+        created_at: Създадено в
+        updated_at: Актуализирано на
+        rise_up_partner: Партньор на RiseUp
       account_owner:
         first_name: Собствено име
         last_name: Фамилия
@@ -3550,6 +3581,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
         activation_date: Дата на активиране на потребителя
         recommended_products: Препоръчани продукти

@@ -375,6 +375,13 @@ sr-Latn:
         administrator:
           subject: "Pozvani ste da se pridružite %{account_name} kao administrator"
   common:
+    entity:
+      color: Boja
+      name: Ime
+      slug: Slug
+      created_at: Kreirano
+      updated_at: Datum ažuriranja
+      rise_up_partner: RiseUp partner
     account_owner:
       first_name: Ime
       last_name: Prezime
@@ -1006,6 +1013,7 @@ sr-Latn:
       last_name: Prezime
       access_control_list: Dozvole
     product:
+      registration_form_url: URL obrasca za registraciju
       product_access_period_in_days: Period pristupa u danima
       activation_date: Datum aktiviranja korisnika
       recommended_products: Preporučena obuka
@@ -1147,6 +1155,13 @@ sr-Latn:
         approved_subject_to_payment: Odobreno uz plaćanje
   helpers:
     label:
+      entity:
+        color: Boja
+        name: Ime
+        slug: Slug
+        created_at: Kreirano
+        updated_at: Datum ažuriranja
+        rise_up_partner: RiseUp partner
       account_owner:
         first_name: Ime
         last_name: Prezime
@@ -1778,6 +1793,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
         activation_date: Datum aktiviranja korisnika
         recommended_products: Preporučeni proizvodi
@@ -1925,6 +1941,13 @@ sr-Latn:
             currency:
               invalid_currency_code: Šifra valute nije važeća
     attributes:
+      entity:
+        color: Boja
+        name: Ime
+        slug: Slug
+        created_at: Kreirano
+        updated_at: Datum ažuriranja
+        rise_up_partner: RiseUp partner
       account_owner:
         first_name: Ime
         last_name: Prezime
@@ -2556,6 +2579,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
         activation_date: Datum aktivacije korisnika
         recommended_products: Preporučeni proizvodi
@@ -2977,6 +3001,13 @@ sr-Latn:
         few: Ponude
         other: Ponude
     attributes:
+      entity:
+        color: Boja
+        name: Ime
+        slug: Slug
+        created_at: Kreirano
+        updated_at: Datum ažuriranja
+        rise_up_partner: RiseUp partner
       account_owner:
         first_name: Ime
         last_name: Prezime
@@ -3608,6 +3639,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
         activation_date: Datum aktivacije korisnika
         recommended_products: Preporučeni proizvodi

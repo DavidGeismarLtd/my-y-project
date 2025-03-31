@@ -375,6 +375,13 @@ nl:
         administrator:
           subject: "U bent uitgenodigd voor %{account_name} als beheerder"
   common:
+    entity:
+      color: Kleur
+      name: Naam
+      slug: Slug
+      created_at: Gemaakt op
+      updated_at: Bijgewerkt op
+      rise_up_partner: RiseUp-partner
     account_owner:
       first_name: Voornaam
       last_name: Achternaam
@@ -1006,6 +1013,7 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
+      registration_form_url: Registratieformulier URL
       product_access_period_in_days: Toegangsperiode in dagen
       activation_date: Aanmaakdatum gebruiker
       recommended_products: Aanbevolen producten
@@ -1147,6 +1155,13 @@ nl:
         approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
   helpers:
     label:
+      entity:
+        color: Kleur
+        name: Naam
+        slug: Slug
+        created_at: Gemaakt op
+        updated_at: Bijgewerkt op
+        rise_up_partner: RiseUp-partner
       account_owner:
         first_name: Voornaam
         last_name: Achternaam
@@ -1778,6 +1793,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        registration_form_url: Registratieformulier URL
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Aanmaakdatum gebruiker
         recommended_products: Aanbevolen producten
@@ -1925,6 +1941,13 @@ nl:
             currency:
               invalid_currency_code: Valutacode is ongeldig
     attributes:
+      entity:
+        color: Kleur
+        name: Naam
+        slug: Slug
+        created_at: Gemaakt op
+        updated_at: Bijgewerkt op
+        rise_up_partner: RiseUp-partner
       account_owner:
         first_name: Voornaam
         last_name: Achternaam
@@ -2556,6 +2579,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        registration_form_url: Registratieformulier URL
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Aanmaakdatum gebruiker
         recommended_products: Aanbevolen producten
@@ -2919,6 +2943,13 @@ nl:
         one: Offerte
         other: Offerte
     attributes:
+      entity:
+        color: Kleur
+        name: Naam
+        slug: Slug
+        created_at: Gemaakt op
+        updated_at: Bijgewerkt op
+        rise_up_partner: RiseUp-partner
       account_owner:
         first_name: Voornaam
         last_name: Achternaam
@@ -3550,6 +3581,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        registration_form_url: Registratieformulier URL
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Activatiedatum gebruiker
         recommended_products: Aanbevolen producten

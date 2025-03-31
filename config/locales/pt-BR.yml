@@ -375,6 +375,13 @@ pt:
         administrator:
           subject: "Você foi convidado a se juntar à %{account_name} como administrador"
   common:
+    entity:
+      color: Cor
+      name: Nome
+      slug: Slug
+      created_at: Criação
+      updated_at: Atualizado em
+      rise_up_partner: Parceiro RiseUp
     account_owner:
       first_name: Nome
       last_name: Sobrenome
@@ -1006,6 +1013,7 @@ pt:
       last_name: Sobrenome
       access_control_list: Permissões
     product:
+      registration_form_url: Registration form url
       product_access_period_in_days: Período de acesso em dias
       activation_date: Data de ativação do usuário
       recommended_products: Treinamento recomendado
@@ -1147,6 +1155,13 @@ pt:
         approved_subject_to_payment: Aprovado sujeito a pagamento
   helpers:
     label:
+      entity:
+        color: Cor
+        name: Nome
+        slug: Slug
+        created_at: Criação
+        updated_at: Atualizado em
+        rise_up_partner: Parceiro RiseUp
       account_owner:
         first_name: Nome
         last_name: Sobrenome
@@ -1778,6 +1793,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
         recommended_products: Treinamento recomendado
@@ -1925,6 +1941,13 @@ pt:
             currency:
               invalid_currency_code: Código de Moeda inválido
     attributes:
+      entity:
+        color: Cor
+        name: Nome
+        slug: Slug
+        created_at: Criação
+        updated_at: Atualizado em
+        rise_up_partner: Parceiro RiseUp
       account_owner:
         first_name: Nome
         last_name: Sobrenome
@@ -2556,6 +2579,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
         recommended_products: Produtos recomendados
@@ -2919,6 +2943,13 @@ pt:
         one: Orçamento
         other: Orçamentos
     attributes:
+      entity:
+        color: Cor
+        name: Nome
+        slug: Slug
+        created_at: Criação
+        updated_at: Atualizado em
+        rise_up_partner: Parceiro RiseUp
       account_owner:
         first_name: Nome
         last_name: Sobrenome
@@ -3550,6 +3581,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
         recommended_products: Produtos recomendados

@@ -375,6 +375,13 @@ uk:
         administrator:
           subject: "Вас запросили приєднатися до %{account_name} як адміністратор"
   common:
+    entity:
+      color: Color
+      name: Назва
+      slug: Slug
+      created_at: Створено о
+      updated_at: Updated at
+      rise_up_partner: RiseUp partner
     account_owner:
       first_name: Ім'я
       last_name: Прізвище
@@ -1006,6 +1013,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
+      registration_form_url: Registration form url
       product_access_period_in_days: Термін доступу в днях
       activation_date: Дата активації користувача
       recommended_products: Рекомендовані продукти
@@ -1147,6 +1155,13 @@ uk:
         approved_subject_to_payment: Схвалено, очікується оплата
   helpers:
     label:
+      entity:
+        color: Color
+        name: Nom
+        slug: Слаг
+        created_at: Створено о
+        updated_at: Оновлено
+        rise_up_partner: Партнер RiseUp
       account_owner:
         first_name: Ім'я
         last_name: Прізвище
@@ -1778,6 +1793,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
         recommended_products: Рекомендовані продукти
@@ -1925,6 +1941,13 @@ uk:
             currency:
               invalid_currency_code: Недійсний код валюти
     attributes:
+      entity:
+        color: Колір
+        name: Назва
+        slug: Slug
+        created_at: Створено о
+        updated_at: Оновлено
+        rise_up_partner: Партнер RiseUp
       account_owner:
         first_name: Ім'я
         last_name: Прізвище
@@ -2556,6 +2579,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
         recommended_products: Рекомендовані товари
@@ -3035,6 +3059,13 @@ uk:
         many: Комерційних пропозицій
         other: Комерційні пропозиції
     attributes:
+      entity:
+        color: Колір
+        name: Назва
+        slug: Слаг
+        created_at: Створено о
+        updated_at: Оновлено
+        rise_up_partner: Партнер RiseUp
       account_owner:
         first_name: Ім'я
         last_name: Прізвище
@@ -3666,6 +3697,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
         recommended_products: Рекомендовані товари

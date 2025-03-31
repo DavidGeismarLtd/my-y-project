@@ -375,6 +375,13 @@ ko:
         administrator:
           subject: "%{account_name}에 관리자로 가입하도록 초대되었습니다."
   common:
+    entity:
+      color: Color
+      name: 이름
+      slug: Slug
+      created_at: '생성 날짜:'
+      updated_at: Updated at
+      rise_up_partner: RiseUp partner
     account_owner:
       first_name: 이름
       last_name: 성
@@ -1006,6 +1013,7 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
+      registration_form_url: 등록 양식 URL
       product_access_period_in_days: 일 단위 액세스 기간
       activation_date: 사용자 활성화 날짜
       recommended_products: 추천 상품
@@ -1147,6 +1155,13 @@ ko:
         approved_subject_to_payment: 결제 조건부 승인
   helpers:
     label:
+      entity:
+        color: Color
+        name: Nom
+        slug: 슬러그
+        created_at: '생성 날짜:'
+        updated_at: '업데이트 날짜:'
+        rise_up_partner: RiseUp 파트너
       account_owner:
         first_name: 이름
         last_name: 성
@@ -1778,6 +1793,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
         recommended_products: 추천 상품
@@ -1925,6 +1941,13 @@ ko:
             currency:
               invalid_currency_code: 통화 코드가 올바르지 않습니다
     attributes:
+      entity:
+        color: 색상
+        name: 이름
+        slug: Slug
+        created_at: '생성 날짜:'
+        updated_at: '업데이트 날짜:'
+        rise_up_partner: RiseUp 파트너
       account_owner:
         first_name: 이름
         last_name: 성
@@ -2556,6 +2579,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
         recommended_products: Recommended products
@@ -2861,6 +2885,13 @@ ko:
       quote:
         other: 견적
     attributes:
+      entity:
+        color: 색상
+        name: 이름
+        slug: 슬러그
+        created_at: '생성 날짜:'
+        updated_at: '업데이트 날짜:'
+        rise_up_partner: RiseUp 파트너
       account_owner:
         first_name: 이름
         last_name: 성
@@ -3492,6 +3523,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
         recommended_products: Recommended products

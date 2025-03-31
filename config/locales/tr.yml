@@ -375,6 +375,13 @@ tr:
         administrator:
           subject: "Yönetici olarak %{account_name} adresine katılmaya davet edildiniz"
   common:
+    entity:
+      color: Renk
+      name: Ad
+      slug: Slug
+      created_at: 'Oluşturulma:'
+      updated_at: ' tarihinde güncellendi'
+      rise_up_partner: RiseUp ortağı
     account_owner:
       first_name: Adı
       last_name: Soyadı
@@ -1006,6 +1013,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
+      registration_form_url: Kayıt formu url'si
       product_access_period_in_days: Gün cinsinden erişim süresi
       activation_date: Kullanıcı etkinleştirme tarihi
       recommended_products: Önerilen ürünler
@@ -1147,6 +1155,13 @@ tr:
         approved_subject_to_payment: Ödeme şartına bağlı olarak onaylandı
   helpers:
     label:
+      entity:
+        color: Renk
+        name: Nom
+        slug: Kısa Ad
+        created_at: 'Oluşturulma:'
+        updated_at: Güncellenme tarihi
+        rise_up_partner: RiseUp ortağı
       account_owner:
         first_name: Adı
         last_name: Soyadı
@@ -1778,6 +1793,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
         recommended_products: Önerilen ürünler
@@ -1925,6 +1941,13 @@ tr:
             currency:
               invalid_currency_code: Para Birimi Kodu geçersiz
     attributes:
+      entity:
+        color: Renk
+        name: Ad
+        slug: Slug
+        created_at: 'Oluşturulma:'
+        updated_at: Güncellenme tarihi
+        rise_up_partner: RiseUp ortağı
       account_owner:
         first_name: Adı
         last_name: Soyadı
@@ -2556,6 +2579,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
         recommended_products: Önerilen ürünler
@@ -2919,6 +2943,13 @@ tr:
         one: Teklif
         other: Teklifler
     attributes:
+      entity:
+        color: Renk
+        name: Ad
+        slug: Kısa Ad
+        created_at: 'Oluşturulma:'
+        updated_at: Güncellenme tarihi
+        rise_up_partner: RiseUp ortağı
       account_owner:
         first_name: Adı
         last_name: Soyadı
@@ -3550,6 +3581,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
         recommended_products: Önerilen ürünler

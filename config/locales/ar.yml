@@ -375,6 +375,13 @@ ar:
         administrator:
           subject: "لقد تمت دعوتك للانضمام إلى %{account_name} كمسؤول"
   common:
+    entity:
+      color: اللون
+      name: الاسم
+      slug: الاسم المستعار
+      created_at: 'تاريخ الإنشاء:'
+      updated_at: تم التحديث في
+      rise_up_partner: شريك RiseUp
     account_owner:
       first_name: الاسم الأول
       last_name: الاسم الأخير
@@ -1006,6 +1013,7 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
+      registration_form_url: رابط استمارة التسجيل
       product_access_period_in_days: فترة الوصول بالأيام
       activation_date: تاريخ تنشيط المستخدم
       recommended_products: المنتجات المומلقة
@@ -1147,6 +1155,13 @@ ar:
         approved_subject_to_payment: تمت الموافقة رهناً بـ الدفع
   helpers:
     label:
+      entity:
+        color: اللون
+        name: الاسم
+        slug: الاسم البديل
+        created_at: 'تاريخ الإنشاء:'
+        updated_at: تم التحديث في
+        rise_up_partner: شريك RiseUp
       account_owner:
         first_name: الاسم الأول
         last_name: الاسم الأخير
@@ -1778,6 +1793,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
         activation_date: تاريخ تنشيط المستخدم
         recommended_products: المنتجات المומلقة
@@ -1925,6 +1941,13 @@ ar:
             currency:
               invalid_currency_code: رمز العملة غير صالح
     attributes:
+      entity:
+        color: اللون
+        name: الاسم
+        slug: الاسم المستعار
+        created_at: 'تاريخ الإنشاء:'
+        updated_at: تم التحديث في
+        rise_up_partner: شريك RiseUp
       account_owner:
         first_name: الاسم الأول
         last_name: الاسم الأخير
@@ -2556,6 +2579,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
         activation_date: تاريخ تنشيط المستخدم
         recommended_products: المنتجات الموصى بها
@@ -3151,6 +3175,13 @@ ar:
         many: عروض أسعار
         other: عروض أسعار
     attributes:
+      entity:
+        color: اللون
+        name: الاسم
+        slug: الاسم البديل
+        created_at: 'تاريخ الإنشاء:'
+        updated_at: تم التحديث في
+        rise_up_partner: شريك RiseUp
       account_owner:
         first_name: الاسم الأول
         last_name: الاسم الأخير
@@ -3782,6 +3813,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
         activation_date: تاريخ تنشيط المستخدم
         recommended_products: المنتجات الموصى بها

@@ -375,6 +375,13 @@ es:
         administrator:
           subject: "Le han invitado a unirse a %{account_name} como administrador"
   common:
+    entity:
+      color: Color
+      name: Nombre
+      slug: Slug
+      created_at: Creado a las
+      updated_at: Actualizado a las
+      rise_up_partner: Socio de RiseUp
     account_owner:
       first_name: Nombre
       last_name: Apellidos
@@ -1006,6 +1013,7 @@ es:
       last_name: Apellidos
       access_control_list: Permisos
     product:
+      registration_form_url: URL del formulario de registro
       product_access_period_in_days: Período de acceso en días
       activation_date: Fecha de activación del usuario
       recommended_products: Productos recomendados
@@ -1147,6 +1155,13 @@ es:
         approved_subject_to_payment: Aprobado sujeto a pago
   helpers:
     label:
+      entity:
+        color: Color
+        name: Nombre
+        slug: Enlace permanente
+        created_at: Creado a las
+        updated_at: Actualizado a las
+        rise_up_partner: Socio de RiseUp
       account_owner:
         first_name: Nombre
         last_name: Apellidos
@@ -1778,6 +1793,7 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        registration_form_url: URL del formulario de registro
         product_access_period_in_days: Período de acceso en días
         activation_date: Fecha de activación del usuario
         recommended_products: Productos recomendados
@@ -1925,6 +1941,13 @@ es:
             currency:
               invalid_currency_code: El código de moneda no es válido
     attributes:
+      entity:
+        color: Color
+        name: Nombre
+        slug: Slug
+        created_at: Creado a las
+        updated_at: Actualizado a las
+        rise_up_partner: Socio de RiseUp
       account_owner:
         first_name: Nombre
         last_name: Apellidos
@@ -2556,6 +2579,7 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        registration_form_url: URL del formulario de registro
         product_access_period_in_days: Período de acceso en días
         activation_date: Fecha de activación del usuario
         recommended_products: Productos recomendados
@@ -2919,6 +2943,13 @@ es:
         one: Presupuesto
         other: Presupuestos
     attributes:
+      entity:
+        color: Color
+        name: Nombre
+        slug: Enlace permanente
+        created_at: Creado a las
+        updated_at: Actualizado a las
+        rise_up_partner: Socio de RiseUp
       account_owner:
         first_name: Nombre
         last_name: Apellidos
@@ -3550,6 +3581,7 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        registration_form_url: URL del formulario de registro
         product_access_period_in_days: Periodo de acceso en días
         activation_date: Fecha de activación del usuario
         recommended_products: Productos recomendados

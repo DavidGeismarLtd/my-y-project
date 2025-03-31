@@ -375,6 +375,13 @@ zh-CN:
         administrator:
           subject: "您被邀请以管理员身份加入%{account_name}"
   common:
+    entity:
+      color: 颜色
+      name: 名称
+      slug: ''''''
+      created_at: 创建时间
+      updated_at: 更新
+      rise_up_partner: RiseUp 合作伙伴
     account_owner:
       first_name: 名
       last_name: 姓
@@ -1006,6 +1013,7 @@ zh-CN:
       last_name: 姓
       access_control_list: 权限
     product:
+      registration_form_url: 个注册表单URL
       product_access_period_in_days: 访问期天数
       activation_date: 用户激活日期
       recommended_products: 推荐的产品
@@ -1147,6 +1155,13 @@ zh-CN:
         approved_subject_to_payment: 批准但需付款
   helpers:
     label:
+      entity:
+        color: 颜色
+        name: ''''''
+        slug: 编码
+        created_at: 创建时间
+        updated_at: 更新
+        rise_up_partner: RiseUp 合作伙伴
       account_owner:
         first_name: 名
         last_name: 姓
@@ -1778,6 +1793,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期天数
         activation_date: 用户激活日期
         recommended_products: 推荐的产品
@@ -1925,6 +1941,13 @@ zh-CN:
             currency:
               invalid_currency_code: 货币代码无效
     attributes:
+      entity:
+        color: 颜色
+        name: 名称
+        slug: ''''''
+        created_at: 创建时间
+        updated_at: 更新
+        rise_up_partner: RiseUp 合作伙伴
       account_owner:
         first_name: 名
         last_name: 姓
@@ -2556,6 +2579,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期（天）
         activation_date: 用户激活日期
         recommended_products: 推荐的产品
@@ -2861,6 +2885,13 @@ zh-CN:
       quote:
         other: 报价
     attributes:
+      entity:
+        color: 颜色
+        name: 名称
+        slug: 编码
+        created_at: 创建时间
+        updated_at: 更新
+        rise_up_partner: RiseUp 合作伙伴
       account_owner:
         first_name: 名
         last_name: 姓
@@ -3492,6 +3523,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期（天）
         activation_date: 用户激活日期
         recommended_products: 推荐的产品

@@ -375,6 +375,13 @@ ru:
         administrator:
           subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
+    entity:
+      color: Color
+      name: Название
+      slug: Slug
+      created_at: Создано в
+      updated_at: Updated at
+      rise_up_partner: RiseUp partner
     account_owner:
       first_name: Имя
       last_name: Фамилия
@@ -1006,6 +1013,7 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      registration_form_url: URL-адрес формы регистрации
       product_access_period_in_days: Срок доступа в днях
       activation_date: Дата активации пользователя
       recommended_products: Рекомендуемые продукты
@@ -1147,6 +1155,13 @@ ru:
         approved_subject_to_payment: Одобрено при условии оплаты
   helpers:
     label:
+      entity:
+        color: Color
+        name: Nom
+        slug: URL-адрес
+        created_at: Создано в
+        updated_at: 'Обновлено:'
+        rise_up_partner: Партнер RiseUp
       account_owner:
         first_name: Имя
         last_name: Фамилия
@@ -1778,6 +1793,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
         recommended_products: Рекомендуемые продукты
@@ -1925,6 +1941,13 @@ ru:
             currency:
               invalid_currency_code: Неверный код валюты
     attributes:
+      entity:
+        color: Цвет
+        name: Название
+        slug: Slug
+        created_at: Создано в
+        updated_at: 'Обновлено:'
+        rise_up_partner: Партнер RiseUp
       account_owner:
         first_name: Имя
         last_name: Фамилия
@@ -2556,6 +2579,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
         recommended_products: Рекомендуемые продукты
@@ -3035,6 +3059,13 @@ ru:
         many: Коммерческих предложений
         other: Коммерческие предложения
     attributes:
+      entity:
+        color: Цвет
+        name: Название
+        slug: URL-адрес
+        created_at: Создано в
+        updated_at: 'Обновлено:'
+        rise_up_partner: Партнер RiseUp
       account_owner:
         first_name: Имя
         last_name: Фамилия
@@ -3666,6 +3697,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
         recommended_products: Рекомендуемые продукты

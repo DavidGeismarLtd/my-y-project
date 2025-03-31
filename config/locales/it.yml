@@ -375,6 +375,13 @@ it:
         administrator:
           subject: "Sei stato invitato a unirti a %{account_name} come amministratore"
   common:
+    entity:
+      color: Colore
+      name: Nome
+      slug: Slug
+      created_at: Creato alle
+      updated_at: Aggiornato alle
+      rise_up_partner: Partner RiseUp
     account_owner:
       first_name: Nome
       last_name: Cognome
@@ -1006,6 +1013,7 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
+      registration_form_url: URL del modulo di registrazione
       product_access_period_in_days: Periodo di accesso in giorni
       activation_date: Data di attivazione dell'utente
       recommended_products: Prodotti consigliati
@@ -1147,6 +1155,13 @@ it:
         approved_subject_to_payment: Approvato salvo pagamento
   helpers:
     label:
+      entity:
+        color: Colore
+        name: Nome
+        slug: Slug
+        created_at: Creato alle
+        updated_at: Aggiornato alle
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Nome
         last_name: Cognome
@@ -1778,6 +1793,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        registration_form_url: URL del modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data di attivazione dell'utente
         recommended_products: Prodotti consigliati
@@ -1925,6 +1941,13 @@ it:
             currency:
               invalid_currency_code: Codice valuta non valido
     attributes:
+      entity:
+        color: Color
+        name: Nome
+        slug: Slug
+        created_at: Creato alle
+        updated_at: Aggiornato alle
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Nome
         last_name: Cognome
@@ -2556,6 +2579,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        registration_form_url: URL del modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data di attivazione dell'utente
         recommended_products: Prodotti consigliati
@@ -2919,6 +2943,13 @@ it:
         one: Preventivo
         other: Preventivi
     attributes:
+      entity:
+        color: Color
+        name: Nome
+        slug: Slug
+        created_at: Creato alle
+        updated_at: Aggiornato alle
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Nome
         last_name: Cognome
@@ -3550,6 +3581,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        registration_form_url: URL del modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data attivazione utente
         recommended_products: Prodotti consigliati

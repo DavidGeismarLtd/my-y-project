@@ -375,6 +375,13 @@ ro:
         administrator:
           subject: "Ai fost invitat să te alături %{account_name} ca administrator"
   common:
+    entity:
+      color: Culoare
+      name: Nume
+      slug: Abreviere
+      created_at: Creat la
+      updated_at: Actualizat la
+      rise_up_partner: Partener RiseUp
     account_owner:
       first_name: Prenume
       last_name: Nume
@@ -1006,6 +1013,7 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
+      registration_form_url: URL formular de înregistrare
       product_access_period_in_days: Perioada de acces în zile
       activation_date: Data activării utilizatorului
       recommended_products: Produse recomandate
@@ -1147,6 +1155,13 @@ ro:
         approved_subject_to_payment: Aprobat cu condiția plății
   helpers:
     label:
+      entity:
+        color: Culoare
+        name: Nume
+        slug: Identificator
+        created_at: Creat la
+        updated_at: Actualizat la
+        rise_up_partner: Partener RiseUp
       account_owner:
         first_name: Prenume
         last_name: Nume
@@ -1778,6 +1793,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
         activation_date: Data activării utilizatorului
         recommended_products: Produse recomandate
@@ -1925,6 +1941,13 @@ ro:
             currency:
               invalid_currency_code: Codul valutar este invalid
     attributes:
+      entity:
+        color: Culoare
+        name: Nume
+        slug: Abreviere
+        created_at: Creat la
+        updated_at: Actualizat la
+        rise_up_partner: Partener RiseUp
       account_owner:
         first_name: Prenume
         last_name: Nume
@@ -2556,6 +2579,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
         activation_date: Data activării utilizatorului
         recommended_products: Produse recomandate
@@ -2977,6 +3001,13 @@ ro:
         few: Oferte de preț
         other: Oferte de preț
     attributes:
+      entity:
+        color: Culoare
+        name: Nume
+        slug: Identificator
+        created_at: Creat la
+        updated_at: Actualizat la
+        rise_up_partner: Partener RiseUp
       account_owner:
         first_name: Prenume
         last_name: Nume
@@ -3608,6 +3639,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
         activation_date: Data activării utilizatorului
         recommended_products: Produse recomandate

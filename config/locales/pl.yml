@@ -375,6 +375,13 @@ pl:
         administrator:
           subject: "Zostałeś(-aś) zaproszony(-a) do dołączenia do %{account_name} jako administrator"
   common:
+    entity:
+      color: Kolor
+      name: Nazwisko
+      slug: Ślimak
+      created_at: Data utworzenia
+      updated_at: Zaktualizowano
+      rise_up_partner: Partner RiseUp
     account_owner:
       first_name: Imię
       last_name: Nazwisko
@@ -1006,6 +1013,7 @@ pl:
       last_name: Nazwisko
       access_control_list: Uprawnienia
     product:
+      registration_form_url: Adres URL formularza rejestracji
       product_access_period_in_days: Okres dostępu w dniach
       activation_date: Data aktywacji użytkownika
       recommended_products: Zalecane szkolenie
@@ -1147,6 +1155,13 @@ pl:
         approved_subject_to_payment: Zatwierdzony pod warunkiem płatności
   helpers:
     label:
+      entity:
+        color: Kolor
+        name: Nazwa
+        slug: Slug
+        created_at: Data utworzenia
+        updated_at: Zaktualizowano
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Imię
         last_name: Nazwisko
@@ -1778,6 +1793,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        registration_form_url: Adres URL formularza rejestracji
         product_access_period_in_days: Okres dostępu w dniach
         activation_date: Data aktywacji użytkownika
         recommended_products: Zalecane szkolenie
@@ -1925,6 +1941,13 @@ pl:
             currency:
               invalid_currency_code: Kod waluty jest nieprawidłowy
     attributes:
+      entity:
+        color: Kolor
+        name: Nazwisko
+        slug: Ślimak
+        created_at: Data utworzenia
+        updated_at: Zaktualizowano
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Imię
         last_name: Nazwisko
@@ -2556,6 +2579,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        registration_form_url: Adres URL formularza rejestracji
         product_access_period_in_days: Okres dostępu w dniach
         activation_date: Data aktywacji użytkownika
         recommended_products: Zalecane szkolenie
@@ -3035,6 +3059,13 @@ pl:
         many: Wyceny
         other: Wyceny
     attributes:
+      entity:
+        color: Kolor
+        name: Nazwisko
+        slug: Slug
+        created_at: Data utworzenia
+        updated_at: Zaktualizowano
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Imię
         last_name: Nazwisko
@@ -3666,6 +3697,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        registration_form_url: Adres URL formularza rejestracji
         product_access_period_in_days: Okres dostępu w dniach
         activation_date: Data aktywacji użytkownika
         recommended_products: Zalecane szkolenie

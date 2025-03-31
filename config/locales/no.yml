@@ -375,6 +375,13 @@
         administrator:
           subject: "Du ble invitert til å bli med i %{account_name} som en admin"
   common:
+    entity:
+      color: Farge
+      name: Nom
+      slug: KG
+      created_at: Opprettet på
+      updated_at: Oppdatert den
+      rise_up_partner: RiseUp partner
     account_owner:
       first_name: Fornavn
       last_name: Etternavn
@@ -1006,6 +1013,7 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
+      registration_form_url: Registreringsskjema url
       product_access_period_in_days: Tilgangsperiode i dager
       activation_date: Brukerens aktiveringsdato
       recommended_products: Anbefalte produkter
@@ -1147,6 +1155,13 @@
         approved_subject_to_payment: Godkjent under betaling
   helpers:
     label:
+      entity:
+        color: Farge
+        name: Nom
+        slug: KG
+        created_at: Opprettet på
+        updated_at: Oppdatert den
+        rise_up_partner: RiseUp partner
       account_owner:
         first_name: Fornavn
         last_name: Etternavn
@@ -1778,6 +1793,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
         activation_date: Brukerens aktiveringsdato
         recommended_products: Anbefalte produkter
@@ -1925,6 +1941,13 @@
             currency:
               invalid_currency_code: Valutakoden er ugyldig
     attributes:
+      entity:
+        color: Farge
+        name: Nom
+        slug: KG
+        created_at: Opprettet på
+        updated_at: Oppdatert den
+        rise_up_partner: RiseUp partner
       account_owner:
         first_name: Fornavn
         last_name: Etternavn
@@ -2556,6 +2579,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
         activation_date: Brukerens aktiveringsdato
         recommended_products: Anbefalte produkter
@@ -2919,6 +2943,13 @@
         one: Sitat
         other: Tilbud
     attributes:
+      entity:
+        color: Farge
+        name: Nom
+        slug: KG
+        created_at: Opprettet på
+        updated_at: Oppdatert den
+        rise_up_partner: RiseUp partner
       account_owner:
         first_name: Fornavn
         last_name: Etternavn
@@ -3550,6 +3581,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
         activation_date: Brukerens aktiveringsdato
         recommended_products: Anbefalte produkter

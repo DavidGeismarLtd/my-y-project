@@ -375,6 +375,13 @@ ja:
         administrator:
           subject: "%{account_name}の管理者として招待されました"
   common:
+    entity:
+      color: Color
+      name: 名前
+      slug: Slug
+      created_at: 作成日時：
+      updated_at: Updated at
+      rise_up_partner: RiseUp partner
     account_owner:
       first_name: 名
       last_name: 姓
@@ -1006,6 +1013,7 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
+      registration_form_url: 登録フォームのURL
       product_access_period_in_days: アクセス期間（日数）
       activation_date: ユーザー有効化日
       recommended_products: おすすめの製品
@@ -1147,6 +1155,13 @@ ja:
         approved_subject_to_payment: 支払い後に承認
   helpers:
     label:
+      entity:
+        color: Color
+        name: Nom
+        slug: スラッグ
+        created_at: 作成日時：
+        updated_at: に更新済み
+        rise_up_partner: RiseUpパートナー
       account_owner:
         first_name: 名
         last_name: 姓
@@ -1778,6 +1793,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
         recommended_products: おすすめの製品
@@ -1925,6 +1941,13 @@ ja:
             currency:
               invalid_currency_code: 通貨コードが無効です
     attributes:
+      entity:
+        color: 色
+        name: 名前
+        slug: Slug
+        created_at: 作成日時：
+        updated_at: に更新済み
+        rise_up_partner: RiseUpパートナー
       account_owner:
         first_name: 名
         last_name: 姓
@@ -2556,6 +2579,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
         recommended_products: Recommended products
@@ -2861,6 +2885,13 @@ ja:
       quote:
         other: 見積もり
     attributes:
+      entity:
+        color: 色
+        name: 名前
+        slug: スラッグ
+        created_at: 作成日時：
+        updated_at: に更新済み
+        rise_up_partner: RiseUpパートナー
       account_owner:
         first_name: 名
         last_name: 姓
@@ -3492,6 +3523,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
         recommended_products: Recommended products

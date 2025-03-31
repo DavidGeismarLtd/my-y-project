@@ -375,6 +375,13 @@ vi:
         administrator:
           subject: "Bạn được mời tham gia %{account_name} với tư cách là quản trị viên"
   common:
+    entity:
+      color: Màu sắc
+      name: Tên
+      slug: Slug
+      created_at: Được tạo vào
+      updated_at: Đã cập nhật vào
+      rise_up_partner: Đối tác RiseUp
     account_owner:
       first_name: Tên
       last_name: Họ
@@ -1006,6 +1013,7 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
+      registration_form_url: URL biểu mẫu đăng ký
       product_access_period_in_days: Thời gian truy cập tính bằng ngày
       activation_date: Ngày kích hoạt người dùng
       recommended_products: Khóa học được đề xuất
@@ -1147,6 +1155,13 @@ vi:
         approved_subject_to_payment: Được phê duyệt tùy thuộc vào thanh toán
   helpers:
     label:
+      entity:
+        color: Màu sắc
+        name: Tên
+        slug: Slug
+        created_at: Được tạo vào
+        updated_at: Đã cập nhật vào
+        rise_up_partner: Đối tác của RiseUp
       account_owner:
         first_name: Tên
         last_name: Họ
@@ -1778,6 +1793,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Thời gian truy cập tính bằng ngày
         activation_date: Ngày kích hoạt người dùng
         recommended_products: Khóa học được đề xuất
@@ -1925,6 +1941,13 @@ vi:
             currency:
               invalid_currency_code: Mã tiền tệ không hợp lệ
     attributes:
+      entity:
+        color: Màu sắc
+        name: Tên
+        slug: Slug
+        created_at: Được tạo vào
+        updated_at: Đã cập nhật vào
+        rise_up_partner: Đối tác của RiseUp
       account_owner:
         first_name: Tên
         last_name: Họ
@@ -2556,6 +2579,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
         activation_date: Ngày kích hoạt người dùng
         recommended_products: Khóa học được đề xuất
@@ -2861,6 +2885,13 @@ vi:
       quote:
         other: Báo giá
     attributes:
+      entity:
+        color: Màu sắc
+        name: Tên
+        slug: Slug
+        created_at: Được tạo vào
+        updated_at: Đã cập nhật vào
+        rise_up_partner: Đối tác của RiseUp
       account_owner:
         first_name: Tên
         last_name: Họ
@@ -3492,6 +3523,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
         activation_date: Ngày kích hoạt người dùng
         recommended_products: Khóa học được đề xuất

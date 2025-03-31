@@ -375,6 +375,13 @@ el:
         administrator:
           subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
   common:
+    entity:
+      color: Χρώμα
+      name: Όνομα
+      slug: Σύνδεσμος
+      created_at: Δημιουργήθηκε στις
+      updated_at: Ενημερώθηκε στις
+      rise_up_partner: Συνεργάτης RiseUp
     account_owner:
       first_name: Όνομα
       last_name: Επώνυμο
@@ -1006,6 +1013,7 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
+      registration_form_url: Διεύθυνση URL φόρμας εγγραφής
       product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
       activation_date: Ημερομηνία ενεργοποίησης χρήστη
       recommended_products: Προτεινόμενα προϊόντα
@@ -1147,6 +1155,13 @@ el:
         approved_subject_to_payment: Εγκρίθηκε με την προϋπόθεση πληρωμής
   helpers:
     label:
+      entity:
+        color: Χρώμα
+        name: Όνομα
+        slug: ''''''
+        created_at: Δημιουργήθηκε στις
+        updated_at: Ενημερώθηκε στις
+        rise_up_partner: Συνεργάτης RiseUp
       account_owner:
         first_name: Όνομα
         last_name: Επώνυμο
@@ -1778,6 +1793,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
         activation_date: Ημερομηνία ενεργοποίησης χρήστη
         recommended_products: Προτεινόμενη κατάρτιση
@@ -1925,6 +1941,13 @@ el:
             currency:
               invalid_currency_code: Ο κωδικός νομίσματος δεν είναι έγκυρος
     attributes:
+      entity:
+        color: Χρώμα
+        name: Όνομα
+        slug: Σύνδεσμος
+        created_at: Δημιουργήθηκε στις
+        updated_at: Ενημερώθηκε στις
+        rise_up_partner: Συνεργάτης RiseUp
       account_owner:
         first_name: Όνομα
         last_name: Επώνυμο
@@ -2556,6 +2579,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
         activation_date: Ημερομηνία ενεργοποίησης χρήστη
         recommended_products: Προτεινόμενη κατάρτιση
@@ -2919,6 +2943,13 @@ el:
         one: Προσφορά
         other: Προσφορές
     attributes:
+      entity:
+        color: Χρώμα
+        name: Όνομα
+        slug: ''''''
+        created_at: Δημιουργήθηκε στις
+        updated_at: Ενημερώθηκε στις
+        rise_up_partner: Συνεργάτης RiseUp
       account_owner:
         first_name: Όνομα
         last_name: Επώνυμο
@@ -3550,6 +3581,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
         activation_date: Ημερομηνία ενεργοποίησης χρήστη
         recommended_products: Προτεινόμενη κατάρτιση

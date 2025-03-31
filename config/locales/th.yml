@@ -375,6 +375,13 @@ th:
         administrator:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
+    entity:
+      color: สี
+      name: ชื่อ
+      slug: Slug
+      created_at: สร้างขึ้นเมื่อ
+      updated_at: อัปเดตเมื่อ
+      rise_up_partner: พันธมิตร RiseUp
     account_owner:
       first_name: ชื่อ
       last_name: นามสกุล
@@ -1006,6 +1013,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
+      registration_form_url: Registration form url
       product_access_period_in_days: Access period in days
       activation_date: User activation date
       recommended_products: ผลิตภัณฑ์แนะนำ
@@ -1147,6 +1155,13 @@ th:
         approved_subject_to_payment: อนุมัติแล้วขึ้นอยู่กับการชำระเงิน
   helpers:
     label:
+      entity:
+        color: สี
+        name: ชื่อ
+        slug: Slug
+        created_at: สร้างขึ้นเมื่อ
+        updated_at: อัปเดตเมื่อ
+        rise_up_partner: พันธมิตร RiseUp
       account_owner:
         first_name: ชื่อ
         last_name: นามสกุล
@@ -1778,6 +1793,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Access period in days
         activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
@@ -1925,6 +1941,13 @@ th:
             currency:
               invalid_currency_code: รหัสสกุลเงินไม่ถูกต้อง
     attributes:
+      entity:
+        color: สี
+        name: ชื่อ
+        slug: Slug
+        created_at: สร้างขึ้นเมื่อ
+        updated_at: อัปเดตเมื่อ
+        rise_up_partner: พันธมิตร RiseUp
       account_owner:
         first_name: ชื่อ
         last_name: นามสกุล
@@ -2556,6 +2579,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Access period in days
         activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
@@ -2861,6 +2885,13 @@ th:
       quote:
         other: ใบเสนอราคา
     attributes:
+      entity:
+        color: สี
+        name: ชื่อ
+        slug: Slug
+        created_at: สร้างขึ้นเมื่อ
+        updated_at: อัปเดตเมื่อ
+        rise_up_partner: พันธมิตร RiseUp
       account_owner:
         first_name: ชื่อ
         last_name: นามสกุล
@@ -3492,6 +3523,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        registration_form_url: Registration form url
         product_access_period_in_days: Access period in days
         activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ

@@ -375,6 +375,13 @@ cs:
         administrator:
           subject: "Byl(a) jste pozván(a), abyste se připojil(a) k %{account_name} jako správce."
   common:
+    entity:
+      color: Barva
+      name: Název
+      slug: Klíčové slovo
+      created_at: Vytvořeno v
+      updated_at: Aktualizováno
+      rise_up_partner: Partner RiseUp
     account_owner:
       first_name: Jméno
       last_name: Příjmení
@@ -1006,6 +1013,7 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
+      registration_form_url: URL adresa registračního formuláře
       product_access_period_in_days: Doba přístupu ve dnech
       activation_date: Datum aktivace uživatele
       recommended_products: Recommended products
@@ -1147,6 +1155,13 @@ cs:
         approved_subject_to_payment: Schváleno podmíněně zaplacením
   helpers:
     label:
+      entity:
+        color: Barva
+        name: Název
+        slug: Krátký název
+        created_at: Vytvořeno v
+        updated_at: Aktualizováno
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Jméno
         last_name: Příjmení
@@ -1778,6 +1793,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
         recommended_products: Recommended products
@@ -1925,6 +1941,13 @@ cs:
             currency:
               invalid_currency_code: Kód měny je neplatný
     attributes:
+      entity:
+        color: Barva
+        name: Název
+        slug: Klíčové slovo
+        created_at: Vytvořeno v
+        updated_at: Aktualizováno
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Jméno
         last_name: Příjmení
@@ -2556,6 +2579,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
         recommended_products: Doporučené produkty
@@ -3035,6 +3059,13 @@ cs:
         many: Poptávky
         other: Poptávky
     attributes:
+      entity:
+        color: Barva
+        name: Název
+        slug: Krátký název
+        created_at: Vytvořeno v
+        updated_at: Aktualizováno
+        rise_up_partner: Partner RiseUp
       account_owner:
         first_name: Jméno
         last_name: Příjmení
@@ -3666,6 +3697,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
         recommended_products: Doporučené produkty

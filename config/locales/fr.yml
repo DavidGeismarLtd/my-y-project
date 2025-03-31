@@ -375,6 +375,13 @@ fr:
         administrator:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
   common:
+    entity:
+      color: Couleur
+      name: Nom
+      slug: Slug
+      created_at: Date de création
+      updated_at: Date d'édition
+      rise_up_partner: Partenaire RiseUp
     account_owner:
       first_name: Prénom
       last_name: Nom
@@ -1006,6 +1013,7 @@ fr:
       last_name: Nom
       access_control_list: Permissions
     product:
+      registration_form_url: URL du formulaire d'inscription LMS
       product_access_period_in_days: Période d'accès en jours
       activation_date: Date d'activation de l'utilisateur
       recommended_products: Parcours Suggérés
@@ -1147,6 +1155,13 @@ fr:
         approved_subject_to_payment: Approuvé sous réserve d'achat
   helpers:
     label:
+      entity:
+        color: Couleur
+        name: Nom
+        slug: Slug
+        created_at: Date de création
+        updated_at: Date d'édition
+        rise_up_partner: Partenaire RiseUp
       account_owner:
         first_name: Prénom
         last_name: Nom
@@ -1778,6 +1793,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        registration_form_url: URL du formulaire d'inscription LMS
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
         recommended_products: Parcours Suggérés
@@ -1925,6 +1941,13 @@ fr:
             currency:
               invalid_currency_code: Le code de devise est invalide
     attributes:
+      entity:
+        color: Couleur
+        name: Nom
+        slug: Slug
+        created_at: Date de création
+        updated_at: Date d'édition
+        rise_up_partner: Partenaire RiseUp
       account_owner:
         first_name: Prénom
         last_name: Nom
@@ -2556,6 +2579,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        registration_form_url: URL du formulaire d'inscription LMS
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
         recommended_products: Parcours Suggérés
@@ -2919,6 +2943,13 @@ fr:
         one: Devis
         other: Devis
     attributes:
+      entity:
+        color: Couleur
+        name: Nom
+        slug: Slug
+        created_at: Date de création
+        updated_at: Date d'édition
+        rise_up_partner: Partenaire RiseUp
       account_owner:
         first_name: Prénom
         last_name: Nom
@@ -3550,6 +3581,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        registration_form_url: URL du formulaire d'inscription LMS
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
         recommended_products: Produits recommandés
