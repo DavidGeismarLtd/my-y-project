@@ -224,40 +224,44 @@ module LearningManagementSystems
             acquisition_mode: "no_payment",
           }
 
-          existing_product = ::Product.find_by(
+          product = ::Product.find_by(
             learning_item_id: ru_object.id, 
             learning_item_type: ru_object.class.to_s, 
             account_id: account.id
           )
-          unless existing_product
+          unless product
             product_attrs = ProductAttributesBuilder.new(ru_object, account).build
             product = Product.create(
-              base_attributes.merge(base_attributes.merge(product_attrs))
+              base_attributes.merge(product_attrs)
             )
-            associate_product_to_entity(product, ru_object) if entity_linked_to_ru_partner
+            associate_product_to_entity(product, ru_object) if linked_entities(ru_object).exists?
           end
+
+          product
         end
 
-        def associate_product_to_entity(product)
+        def associate_product_to_entity(product, ru_object)
+          return unless ru_object.lms_data['scopes'].present?
           # Associate the product with the entity linked to the Rise Up partner.
-          ru_object.lms_data['scopes'].each do |partner_id|
-            entities = Entity.joins(:rise_up_partners).where(rise_up_partners: { lms_id: partner_id })
-            next if entities.empty?
-            entities.each do |entity|
+          linked_entities(ru_object)
+            .find_each do |entity|
               # Check if the product is already associated with the entity
               # to avoid duplicates
-              next if EntitiesProduct.exists?(product: product, entity: entity.first)
+              next if EntitiesProduct.exists?(product: product, entity: entity)
               # Create the association
-              EntitiesProduct.create(
+              assoc = EntitiesProduct.new(
                 product: product,
                 entity: entity,
                 account: account
               ) 
-            end
+
+              unless assoc.save
+                Rails.logger.warn("EntitiesProduct failed to save: #{assoc.errors.full_messages}")
+              end
           end
         end
 
-        def entity_linked_to_ru_partner
+        def linked_entities(ru_object)
           Entity.joins(:rise_up_partners).where(
             rise_up_partners: { lms_id: ru_object.lms_data['scopes'] },
           )
