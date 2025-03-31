@@ -82,7 +82,7 @@ class Account < ApplicationRecord
   validates :stripe_account_mode, presence: true, inclusion: { in: %w[test live] }, if: :stripe_active?
   validates :stripe_account_kind, presence: true, inclusion: { in: %w[connected express standard] }, if: :stripe_active?
   validates :payment_processor, presence: true, inclusion: { in: %w[stripe paystack] }
-  validates :payment_mode, presence: true, inclusion: { in: %w[test live] }
+  # validates :payment_mode, presence: true, inclusion: { in: %w[test live] }
   validates :lms_type, presence: true, inclusion: { in: %w[yunoo no_lms three_sixty_learning moodle rise_up canvas_instructure] }, allow_nil: true
   validates :catalog_mode, presence: true, inclusion: { in: %w[single multi] }
   validates :default_catalog_entity, presence: true, inclusion: { in: %w[product moodle_course] }
