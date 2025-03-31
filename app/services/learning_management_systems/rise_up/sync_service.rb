@@ -234,7 +234,7 @@ module LearningManagementSystems
             product = Product.create(
               base_attributes.merge(product_attrs)
             )
-            associate_product_to_entity(product, ru_object) if linked_entities(ru_object).exists?
+            associate_product_to_entity(product, ru_object) if ru_object.lms_data['type'] == "partner"
           end
 
           product
