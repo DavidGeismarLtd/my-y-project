@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_27_135357) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_31_095557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -38,7 +38,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_27_135357) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "payment_mode", default: "test"
+    t.string "payment_mode", default: "test", null: false
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -61,20 +61,20 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_27_135357) do
     t.boolean "rise_up_session_groups_enabled", default: false
     t.string "yunoo_subscription_model", default: "tokens"
     t.string "riseup_mode", default: "production"
-    t.string "payment_processor", default: "stripe"
+    t.string "payment_processor", default: "stripe", null: false
     t.string "rise_up_session_mode", default: "session", null: false
     t.string "invoicing_service", default: "stripe"
     t.string "riseup_custom_headers_status", default: "no_custom_header"
     t.string "stripe_checkout_ui_mode", default: "hosted_page"
     t.string "lms_sync_status", default: "never_synced"
-    t.string "catalog_mode", default: "single"
+    t.string "catalog_mode", default: "single", null: false
     t.string "stripe_account_kind", default: "connected"
     t.jsonb "stripe_checkout_custom_fields_indidividual_configuration", default: {}
     t.jsonb "stripe_checkout_custom_fields_company_configuration", default: {}
     t.boolean "stripe_checkout_phone_number_collection", default: false
     t.string "riseup_cloud", default: "aws"
     t.jsonb "stripe_invoice_data", default: {}
-    t.boolean "entity_enabled", default: false
+    t.boolean "entity_enabled", default: false, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true

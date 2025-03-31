@@ -5,13 +5,13 @@
 #  id                                                       :bigint           not null, primary key
 #  auto_sync                                                :boolean          default(FALSE), not null
 #  blocked                                                  :boolean          default(FALSE), not null
-#  catalog_mode                                             :string           default("single")
+#  catalog_mode                                             :string           default("single"), not null
 #  default_catalog_entity                                   :string           default("product"), not null
 #  demo_status                                              :boolean          default(FALSE), not null
 #  domain                                                   :string           default("lvh.me")
 #  email                                                    :string
 #  end_free_trial_date                                      :date
-#  entity_enabled                                           :boolean          default(FALSE)
+#  entity_enabled                                           :boolean          default(FALSE), not null
 #  human_name                                               :string
 #  invoicing_service                                        :string           default("stripe")
 #  last_lms_sync_date                                       :datetime
@@ -19,8 +19,8 @@
 #  lms_type                                                 :string
 #  moodle_competencies_activated                            :boolean          default(TRUE)
 #  name                                                     :string
-#  payment_mode                                             :string           default("test")
-#  payment_processor                                        :string           default("stripe")
+#  payment_mode                                             :string           default("test"), not null
+#  payment_processor                                        :string           default("stripe"), not null
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)
 #  rise_up_session_mode                                     :string           default("session"), not null
 #  riseup_cloud                                             :string           default("aws")

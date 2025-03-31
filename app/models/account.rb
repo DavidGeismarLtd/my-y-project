@@ -7,13 +7,13 @@
 #  id                                                       :bigint           not null, primary key
 #  auto_sync                                                :boolean          default(FALSE), not null
 #  blocked                                                  :boolean          default(FALSE), not null
-#  catalog_mode                                             :string           default("single")
+#  catalog_mode                                             :string           default("single"), not null
 #  default_catalog_entity                                   :string           default("product"), not null
 #  demo_status                                              :boolean          default(FALSE), not null
 #  domain                                                   :string           default("lvh.me")
 #  email                                                    :string
 #  end_free_trial_date                                      :date
-#  entity_enabled                                           :boolean          default(FALSE)
+#  entity_enabled                                           :boolean          default(FALSE), not null
 #  human_name                                               :string
 #  invoicing_service                                        :string           default("stripe")
 #  last_lms_sync_date                                       :datetime
@@ -21,8 +21,8 @@
 #  lms_type                                                 :string
 #  moodle_competencies_activated                            :boolean          default(TRUE)
 #  name                                                     :string
-#  payment_mode                                             :string           default("test")
-#  payment_processor                                        :string           default("stripe")
+#  payment_mode                                             :string           default("test"), not null
+#  payment_processor                                        :string           default("stripe"), not null
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)
 #  rise_up_session_mode                                     :string           default("session"), not null
 #  riseup_cloud                                             :string           default("aws")
@@ -76,7 +76,18 @@ class Account < ApplicationRecord
                         uniqueness: { scope: :domain }, if: :active_or_subdomain?
   validates :name, presence: true, uniqueness: true, if: :active_or_name?
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
-
+  validates :riseup_mode, presence: true, inclusion: { in: %w[production preprod] }, if: :lms_type_rise_up?
+  validates :riseup_cloud, presence: true, inclusion: { in: %w[aws azure] }, if: :lms_type_rise_up?
+  validates :riseup_custom_headers_status, presence: true, inclusion: { in: %w[no_custom_header custom_header_only with_custom_header] }, if: :lms_type_rise_up?
+  validates :stripe_account_mode, presence: true, inclusion: { in: %w[test live] }, if: :stripe_active?
+  validates :stripe_account_kind, presence: true, inclusion: { in: %w[connected express standard] }, if: :stripe_active?
+  validates :payment_processor, presence: true, inclusion: { in: %w[stripe paystack] }
+  validates :payment_mode, presence: true, inclusion: { in: %w[test live] }
+  validates :lms_type, presence: true, inclusion: { in: %w[yunoo no_lms three_sixty_learning moodle rise_up canvas_instructure] }, allow_nil: true
+  validates :catalog_mode, presence: true, inclusion: { in: %w[single multi] }
+  validates :default_catalog_entity, presence: true, inclusion: { in: %w[product moodle_course] }
+  validates :demo_status, inclusion: { in: [true, false] }
+  validates :entity_enabled, inclusion: { in: [true, false] }
   enum catalog_mode: {
     single: 'single',
     multi: 'multi'
@@ -132,8 +143,6 @@ class Account < ApplicationRecord
     stripe: 'stripe',
     paystack: 'paystack'
   }, _prefix: :payment_processor
-
-  validates :lms_type, presence: true, inclusion: { in: lms_types.keys }, if: :active_or_lms_type?
 
   enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed', account_email: 'account_email', subdomain_configuration: 'subdomain_configuration', language_selection: 'language_selection', currency_selection: 'currency_selection', lms_type_selection: 'lms_type_selection' },
        _prefix: :status
@@ -232,10 +241,6 @@ class Account < ApplicationRecord
 
   def active?
     status_created? || status_deployed? || status_paid?
-  end
-
-  def active_or_lms_type?
-    status.include?('lms_type') || active?
   end
 
   def active_or_domain?

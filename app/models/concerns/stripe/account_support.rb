@@ -12,6 +12,7 @@ module Stripe
         connected: 'connected',
         standalone: 'standalone'
       }, _prefix: :stripe_account_kind
+      
       enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
     end
   end
