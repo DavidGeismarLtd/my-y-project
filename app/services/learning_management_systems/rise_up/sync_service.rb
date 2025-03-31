@@ -262,9 +262,7 @@ module LearningManagementSystems
         end
 
         def linked_entities(ru_object)
-          Entity.joins(:rise_up_partners).where(
-            rise_up_partners: { lms_id: ru_object.lms_data['scopes'] },
-          )
+          Entity.joins(:rise_up_partner).where(rise_up_partners: { lms_id: ru_object.lms_data['scopes'] })
         end
       end
     end
