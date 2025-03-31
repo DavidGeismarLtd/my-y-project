@@ -29,26 +29,22 @@ module Stripe
     end
 
     def webhook_signature
-      if connected_account?
+      if account.stripe_account_kind_connected?
         ENV.fetch(webhook_signature_env_var)
       else
         standalone_account_webhook_signature
       end
     end
 
-    def connected_account?
-      account.base_account?
-    end
-
     def webhook_signature_env_var
-      if connected_account?
+      if account.stripe_account_kind_connected?
         stripe_event_mode == 'live' ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_SIGNATURE_PRODUCTION_TEST_ACCOUNT_SECRET'
       end
     end
 
     def standalone_account_webhook_signature
       if stripe_event_mode == 'live'
-        Rails.logger.info "in standalone_account_webhook_signature mode: live"
+        Rails.logger.info "Stripe account mode: ture mode: live"
         account.live_stripe_webhook_signature
       else
         Rails.logger.info "in standalone_account_webhook_signature mode: test"
