@@ -273,7 +273,11 @@ class Product < ApplicationRecord
 
   def registration_form_url
     Rails.application.routes.url_helpers.registration_requests_path(
-      product_id: id
+      product_id: id,
+      subdomain: account.subdomain,
+      host: account.domain,
+      protocol: Rails.env.production? ? 'https' : 'http',
+      port: Rails.env.production? ? nil : 3000
     )
   end
 
