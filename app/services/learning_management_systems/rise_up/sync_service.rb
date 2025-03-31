@@ -231,10 +231,36 @@ module LearningManagementSystems
           )
           unless existing_product
             product_attrs = ProductAttributesBuilder.new(ru_object, account).build
-              Product.create(
+            product = Product.create(
               base_attributes.merge(base_attributes.merge(product_attrs))
             )
+            associate_product_to_entity(product, ru_object) if entity_linked_to_ru_partner
           end
+        end
+
+        def associate_product_to_entity(product)
+          # Associate the product with the entity linked to the Rise Up partner.
+          ru_object.lms_data['scopes'].each do |partner_id|
+            entities = Entity.joins(:rise_up_partners).where(rise_up_partners: { lms_id: partner_id })
+            next if entities.empty?
+            entities.each do |entity|
+              # Check if the product is already associated with the entity
+              # to avoid duplicates
+              next if EntitiesProduct.exists?(product: product, entity: entity.first)
+              # Create the association
+              EntitiesProduct.create(
+                product: product,
+                entity: entity,
+                account: account
+              ) 
+            end
+          end
+        end
+
+        def entity_linked_to_ru_partner
+          Entity.joins(:rise_up_partners).where(
+            rise_up_partners: { lms_id: ru_object.lms_data['scopes'] },
+          )
         end
       end
     end
