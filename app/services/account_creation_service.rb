@@ -389,7 +389,7 @@ class AccountCreationService < ApplicationService
   end
 
   def create_maglev_site
-    @account.create_maglev_site(theme: @theme)
+    @account.create_maglev_site(theme:)
   end
 
   def insert_host(subdomain)

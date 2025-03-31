@@ -4,11 +4,6 @@ es:
       title: "Su lista de reproducción"
       ask_for_quote: "Solicite su presupuesto personalizado"
       register_interest: "Registrar su interés"
-  ctas:
-    cart:
-      add: Añadir al carrito
-      remove: Quitar del carrito
-      access: Ir al carrito
   screen_reader:
     cart:
       heading: "Artículos en su carrito de la compra"
@@ -3954,6 +3949,10 @@ es:
     success: Su mensaje se ha enviado correctamente. Contactaremos con usted en breve
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Acceder a la lista de reproducción
+          add: Añadir a la lista de reproducción
       playlist:
         show:
           order_summary: Resumen de la lista de reproducción
@@ -3965,7 +3964,7 @@ es:
           continue_composing: Sigue navegando para encontrar un curso
           continue_compose: Sigue navegando
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
+            added_successfully: '"%{item_name} se ha añadido correctamente a la lista de reproducción"'
             removed_successfully: '"%{item_name}" se ha eliminado correctamente de la lista de reproducción'
       users:
         show:
@@ -4828,6 +4827,11 @@ es:
       font_css_rule: Añada la regla de familia de fuentes CSS (por ejemplo, «Raleway», sans-serif;) para su tipografía
       font_href: Introduzca el enlace a su fuente (por ejemplo, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autores
+  ctas:
+    cart:
+      add: Añadir al carrito
+      remove: Quitar del carrito
+      access: Ir al carrito
   cookie_banner:
     cookies: Cookies
     authorizations: Autorizaciones

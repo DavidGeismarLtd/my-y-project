@@ -4,11 +4,6 @@ vi:
       title: "Danh sách phát của bạn"
       ask_for_quote: "Yêu cầu báo giá cá nhân hóa của bạn"
       register_interest: "Đăng ký quan tâm của bạn"
-  ctas:
-    cart:
-      add: Thêm vào giỏ hàng
-      remove: Xóa khỏi giỏ hàng
-      access: Đi tới giỏ hàng
   screen_reader:
     cart:
       heading: "Các mặt hàng trong giỏ hàng của bạn"
@@ -3894,6 +3889,10 @@ vi:
     success: Your message was successfully sent, we will come back to you shortly
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Truy cập danh sách phát
+          add: Thêm vào danh sách phát
       playlist:
         show:
           order_summary: Tóm tắt danh sách phát
@@ -3905,8 +3904,8 @@ vi:
           continue_composing: Tiếp tục truy cập để tìm một khoá học
           continue_compose: Tiếp tục truy cập
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '%{item_name} được thêm vào danh sách phát thành công'
+            removed_successfully: '%{item_name} được xoá khỏi danh sách phát thành công'
       users:
         show:
           subtitle: Chi tiết cá nhân, yêu cầu...
@@ -4764,6 +4763,11 @@ vi:
       font_css_rule: Thêm quy tắc font-family CSS (ví dụ, 'Raleway', sans-serif;) cho kiểu chữ của bạn
       font_href: Nhập liên kết đến font của bạn (ví dụ, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Tác giả
+  ctas:
+    cart:
+      add: Thêm vào giỏ hàng
+      remove: Xóa khỏi giỏ hàng
+      access: Đi tới giỏ hàng
   cookie_banner:
     cookies: Cookie
     authorizations: Ủy quyền

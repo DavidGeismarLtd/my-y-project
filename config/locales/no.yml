@@ -4,11 +4,6 @@
       title: "Din spilleliste"
       ask_for_quote: "Be om ditt tilpassede tilbud"
       register_interest: "Registrer din rente"
-  ctas:
-    cart:
-      add: Legg i handlevogn
-      remove: Fjern fra handlevogn
-      access: Gå til handlekurv
   screen_reader:
     cart:
       heading: "Varer i handlekurven"
@@ -3954,6 +3949,10 @@
     success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Få tilgang til spillelisten
+          add: Legg til i spilleliste
       playlist:
         show:
           order_summary: Sammendrag av spilleliste
@@ -4828,6 +4827,11 @@
       font_css_rule: Legg til CSS font-familie-regelen (f.eks 'Raleway', sans-serif;) for din typografi
       font_href: 'Angi lenken til skriften (f.eks.: https://fonts.googleapis.com/csss2?family=Raleway)'
       product_author_id: Forfattere
+  ctas:
+    cart:
+      add: Legg i handlevogn
+      remove: Fjern fra handlevogn
+      access: Gå til handlekurv
   cookie_banner:
     cookies: Informasjonskapsler
     authorizations: Tillatelser

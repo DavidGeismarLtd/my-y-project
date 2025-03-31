@@ -4,11 +4,6 @@ cs:
       title: "Váš seznam skladeb"
       ask_for_quote: "Vyžádejte si vlastní cenovou nabídku"
       register_interest: "Zaregistrujte si svůj zájem"
-  ctas:
-    cart:
-      add: Přidat do košíku
-      remove: Odebrat z košíku
-      access: Přejít do košíku
   screen_reader:
     cart:
       heading: "Položky ve vašem nákupním košíku"
@@ -4070,19 +4065,23 @@ cs:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: "P\nř\nistoupit do playlistu"
+          add: "P\nřidat do playlistu"
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: Shrnutí playlistu
           total: Celkem
-          title: Your Playlist
+          title: Váš playlist
           by_author: '-'
           remove: Odebrat
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: Váš playlist je prázdný.
+          continue_composing: Procházet a najít školení
+          continue_compose: Pokračovat v prohlížení
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '"%{item_name}" byl úspěšně přidán do playlistu'
+            removed_successfully: 'Z playlistu byl úspěšně odebrán objekt %{item_name}'
       users:
         show:
           subtitle: Osobní údaje, požadavky...
@@ -4952,6 +4951,11 @@ cs:
       font_css_rule: Přidejte pravidlo CSS font-family (např. 'Raleway', sans-serif;) pro vaši typografii
       font_href: Zadejte odkaz na vaše písmo (např. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoři
+  ctas:
+    cart:
+      add: Přidat do košíku
+      remove: Odebrat z košíku
+      access: Přejít do košíku
   cookie_banner:
     cookies: Soubory cookie
     authorizations: Autorizace

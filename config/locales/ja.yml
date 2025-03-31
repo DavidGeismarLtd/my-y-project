@@ -4,11 +4,6 @@ ja:
       title: "あなたのプレイリスト"
       ask_for_quote: "パーソナライズされた見積もりをリクエストする"
       register_interest: "関心を登録する"
-  ctas:
-    cart:
-      add: カートに追加する
-      remove: カートから削除
-      access: カートに移動
   screen_reader:
     cart:
       heading: "ショッピングカート内のアイテム"
@@ -3896,19 +3891,23 @@ ja:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: プレイリストにアクセスする
+          add: プレイリストに追加する
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: プレイリストの概要
           total: 合計
-          title: Your Playlist
+          title: あなたのプレイリスト
           by_author: By
           remove: 削除する
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: あなたのプレイリストは空です。
+          continue_composing: トレーニングを見つけるためにブラウジングを続けましょう
+          continue_compose: ブラウジングを続ける
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '"%{item_name}"は正常にプレイリストに追加されました'
+            removed_successfully: '"%{item_name}"はプレイリストから正常に削除されました'
       users:
         show:
           subtitle: 個人情報、リクエスト…
@@ -4766,6 +4765,11 @@ ja:
       font_css_rule: タイポグラフィのCSS font-familyルール（例：<'Raleway', sans-serif;>）を追加します
       font_href: フォントへのリンクを入力してください（例：<https://fonts.googleapis.com/css2?family=Raleway>）
       product_author_id: 作成者
+  ctas:
+    cart:
+      add: カートに追加する
+      remove: カートから削除
+      access: カートに移動
   cookie_banner:
     cookies: Cookie
     authorizations: 認証

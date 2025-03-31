@@ -4,11 +4,6 @@ ru:
       title: "Ваш плейлист"
       ask_for_quote: "Запросите персональное предложение"
       register_interest: "Зарегистрируйте свой интерес"
-  ctas:
-    cart:
-      add: Добавить в корзину
-      remove: Убрать из корзины
-      access: Перейти в корзину
   screen_reader:
     cart:
       heading: "Items in your shopping cart"
@@ -4070,19 +4065,23 @@ ru:
     success: Your message was successfully sent, we will come back to you shortly
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Доступ к плейлисту
+          add: Добавить в плейлист
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: Сводка по плейлисту
           total: Всего
-          title: Your Playlist
+          title: Ваш плейлист
           by_author: ' '
           remove: Удалить
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: Ваш плейлист пуст.
+          continue_composing: Продолжайте просмотр, чтобы найти тренинг
+          continue_compose: Продолжайте просмотр
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '"%{item_name}" успешно добавлен в плейлист'
+            removed_successfully: '"%{item_name}" успешно удален из плейлиста'
       users:
         show:
           subtitle: Личные данные, запросы...
@@ -4952,6 +4951,11 @@ ru:
       font_css_rule: Добавьте правило CSS font-family (например, 'Raleway', sans-serif;) для вашей типографии
       font_href: Введите ссылку на ваш шрифт (например, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Авторы
+  ctas:
+    cart:
+      add: Добавить в корзину
+      remove: Убрать из корзины
+      access: Перейти в корзину
   cookie_banner:
     cookies: Файлы cookie
     authorizations: Авторизации

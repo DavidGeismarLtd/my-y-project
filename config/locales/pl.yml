@@ -4,11 +4,6 @@ pl:
       title: "Twoja lista odtwarzania"
       ask_for_quote: "Zażądaj swojej indywidualnej oferty"
       register_interest: "Zarejestruj swoje zainteresowanie"
-  ctas:
-    cart:
-      add: Dodaj do koszyka
-      remove: Usuń z koszyka
-      access: Idź do wózka
   screen_reader:
     cart:
       heading: "Elementy w twoim koszyku"
@@ -4070,6 +4065,10 @@ pl:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Otwórz playlistę
+          add: Dodaj do playlisty
       playlist:
         show:
           order_summary: Podsumowanie listy odtwarzania
@@ -4081,8 +4080,8 @@ pl:
           continue_composing: Kontynuuj przeglądanie, aby znaleźć szkolenie
           continue_compose: Kontynuuj przeglądanie
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '%{item_name} pomyślnie dodano do playlisty'
+            removed_successfully: '%{item_name} pomyślnie usunięto z playlisty'
       users:
         show:
           subtitle: Dane osobowe, Żądania...
@@ -4952,6 +4951,11 @@ pl:
       font_css_rule: Dodaj regułę font-family CSS (np. 'Raleway', sans-serif;) dla swojej typografii
       font_href: Wprowadź link do swojego fontu (np. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autorzy
+  ctas:
+    cart:
+      add: Dodaj do koszyka
+      remove: Usuń z koszyka
+      access: Idź do wózka
   cookie_banner:
     cookies: Pliki cookie
     authorizations: Autoryzacje

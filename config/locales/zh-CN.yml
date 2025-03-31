@@ -4,11 +4,6 @@ zh-CN:
       title: "您的播放列表"
       ask_for_quote: "请求您的个性化报价"
       register_interest: "注册您的兴趣"
-  ctas:
-    cart:
-      add: 加入购物车
-      remove: 从购物车中移除
-      access: 前往购物车
   screen_reader:
     cart:
       heading: "购物车中的商品"
@@ -3894,6 +3889,10 @@ zh-CN:
     success: 您的消息已成功发送，我们将很快回复您
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: 访问播放列表
+          add: 添加到播放列表
       playlist:
         show:
           order_summary: 播放列表摘要
@@ -3905,8 +3904,8 @@ zh-CN:
           continue_composing: 继续浏览以找到一个课程
           continue_compose: 继续浏览
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '%{item_name} 成功地添加到播放列表'
+            removed_successfully: '%{item_name} 成功地从播放列表中移除'
       users:
         show:
           subtitle: 个人详情，请求……
@@ -4764,6 +4763,11 @@ zh-CN:
       font_css_rule: 为您的排版添加CSS字体系列规则（例如，'Raleway', sans-serif;）
       font_href: 输入您的字体链接（例如，https://fonts.googleapis.com/css2?family=Raleway）
       product_author_id: 作者
+  ctas:
+    cart:
+      add: 加入购物车
+      remove: 从购物车中移除
+      access: 前往购物车
   cookie_banner:
     cookies: Cookies
     authorizations: 授权

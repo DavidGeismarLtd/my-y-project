@@ -4,11 +4,6 @@ nl:
       title: "Uw afspeellijst"
       ask_for_quote: "Vraag uw persoonlijke offerte aan"
       register_interest: "Registreer uw interesse"
-  ctas:
-    cart:
-      add: Toevoegen aan winkelwagen
-      remove: Verwijderen uit winkelwagen
-      access: Naar winkelwagen
   screen_reader:
     cart:
       heading: "Artikelen in uw winkelwagen"
@@ -3954,6 +3949,10 @@ nl:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Toegang tot de afspeellijst
+          add: Toevoegen aan afspeellijst
       playlist:
         show:
           order_summary: Overzicht van de afspeellijst
@@ -3965,7 +3964,7 @@ nl:
           continue_composing: Blijf bladeren om een training te vinden
           continue_compose: Blijf bladeren
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
+            added_successfully: '%{item_name} is succesvol toegevoegd aan de afspeellijst'
             removed_successfully: '%{item_name} succesvol verwijderd uit de afspeellijst'
       users:
         show:
@@ -4828,6 +4827,11 @@ nl:
       font_css_rule: Voeg de CSS-regel voor de lettertypegroep toe (bijv. 'Raleway', sans-serif) voor uw typografie
       font_href: Voer de link naar uw lettertype in (bijv. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
+  ctas:
+    cart:
+      add: Toevoegen aan winkelwagen
+      remove: Verwijderen uit winkelwagen
+      access: Naar winkelwagen
   cookie_banner:
     cookies: Cookies
     authorizations: Autorisaties

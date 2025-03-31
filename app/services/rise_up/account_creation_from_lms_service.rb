@@ -45,7 +45,7 @@ module RiseUp
       logo_url: nil,
       with_stripe_account: true,
       with_lms_sync: true,
-      with_maglev: false,
+      theme: nil,
       rise_up_session_mode: nil,
       rise_up_partner_id: nil,
       background_gradient_end: nil,
@@ -78,7 +78,7 @@ module RiseUp
         enterprise_features: enterprise_features,
         with_stripe_account: with_stripe_account,
         rise_up_session_mode: rise_up_session_mode,
-        theme: with_maglev ? 'classic' : nil
+        theme: theme
       )
     
       self.with_lms_sync = with_lms_sync

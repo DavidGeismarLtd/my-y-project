@@ -4,11 +4,6 @@ ar:
       title: "قائمة التشغيل الخاصة بك"
       ask_for_quote: "اطلب عرض أسعار مخصّص"
       register_interest: "سجّل اهتمامك"
-  ctas:
-    cart:
-      add: إضافة إلى الكتالوج
-      remove: إزالة من سلة التسوق
-      access: انتقل إلى التدريب
   screen_reader:
     cart:
       heading: "العناصر الموجودة في سلة التسوق"
@@ -4184,19 +4179,23 @@ ar:
     success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: الوصول إلى قائمة التشغيل
+          add: إضافة إلى قائمة التشغيل
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: ملخص قائمة التشغيل
           total: الإجمالي
-          title: Your Playlist
+          title: قائمة التشغيل الخاصة بك
           by_author: بواسطة
           remove: إزالة
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: قائمة التشغيل الخاصة بك فارغة.
+          continue_composing: استمر في التصفح للعثور على دورة تدريبية
+          continue_compose: استمر في التصفح
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: 'تمت إضافة %{item_name} بنجاح. إلى قائمة التشغيل'
+            removed_successfully: 'تمت إزالة %{item_name} بنجاح. من قائمة التشغيل'
       users:
         show:
           subtitle: التفاصيل الشخصية, الطلبات ...
@@ -5074,6 +5073,11 @@ ar:
       font_css_rule: أضف قاعدة عائلة خطوط CSS (على سبيل المثال، "Raleway"، بدون خطوط زخرفية) لطباعتك
       font_href: أدخل الرابط إلى خطك (على سبيل المثال، https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: المؤلفون
+  ctas:
+    cart:
+      add: إضافة إلى الكتالوج
+      remove: إزالة من سلة التسوق
+      access: انتقل إلى التدريب
   cookie_banner:
     cookies: ملفات تعريف الارتباط
     authorizations: التخويلات

@@ -4,11 +4,6 @@ sr-Latn:
       title: "Vaša plejlista"
       ask_for_quote: "Zatraži svoju personalizovanu ponudu"
       register_interest: "Registruj svoj interes"
-  ctas:
-    cart:
-      add: Dodaj u korpu
-      remove: Ukloni iz korpe
-      access: Idi na korpu
   screen_reader:
     cart:
       heading: "Stavke u vašoj korpi za kupovinu"
@@ -4012,6 +4007,10 @@ sr-Latn:
     success: Vaša poruka je uspešno poslata, uskoro ćemo vam se javiti
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Pristup plejlisti
+          add: Dodaj u plejlistu
       playlist:
         show:
           order_summary: Rezime liste za reprodukciju
@@ -4023,8 +4022,8 @@ sr-Latn:
           continue_composing: Nastavite sa pretraživanjem da pronađete kurs
           continue_compose: Nastavite sa pretraživanjem
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '%{item_name} uspešno dodato na plejliste'
+            removed_successfully: '%{item_name} uspešno uklonjeno sa plejliste'
       users:
         show:
           subtitle: Lični detalji, zahtevi...
@@ -4890,6 +4889,11 @@ sr-Latn:
       font_css_rule: Dodajte CSS pravilo za porodicu fontova (npr. 'Raleway', sans-serif;) za vašu tipografiju
       font_href: Unesite link do vašeg fonta (npr. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autori
+  ctas:
+    cart:
+      add: Dodaj u korpu
+      remove: Ukloni iz korpe
+      access: Idi na korpu
   cookie_banner:
     cookies: Kolačići
     authorizations: Autorizacije

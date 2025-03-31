@@ -4,11 +4,6 @@ ko:
       title: "내 재생 목록"
       ask_for_quote: "개인 맞춤 견적 요청"
       register_interest: "관심 등록"
-  ctas:
-    cart:
-      add: 장바구니에 추가
-      remove: 장바구니에서 제거
-      access: 장바구니로 이동
   screen_reader:
     cart:
       heading: "장바구니의 상품"
@@ -3896,19 +3891,23 @@ ko:
     success: 메시지가 성공적으로 전송되었습니다. 곧 연락드리겠습니다
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: 재생 목록에 액세스
+          add: 재생 목록에 추가
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: 재생 목록 요약
           total: 합계
-          title: Your Playlist
+          title: 내 재생 목록
           by_author: By
           remove: 제거
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: 재생 목록이 비어 있습니다.
+          continue_composing: 찾아보기를 계속하여 교육을 찾으세요
+          continue_compose: 찾아보기 계속
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '"%{item_name}"이(가) 재생목록에 성공적으로 추가되었습니다.'
+            removed_successfully: '"%{item_name}"(이)가 재생 목록에서 성공적으로 제거되었습니다'
       users:
         show:
           subtitle: 개인 정보, 요청...
@@ -4766,6 +4765,11 @@ ko:
       font_css_rule: '타이포그래피에 대한 CSS font-family 규칙(예: ''Raleway'', sans-serif;)을 추가합니다.'
       font_href: '글꼴 링크를 입력합니다(예: https://fonts.googleapis.com/css2?family=Raleway).'
       product_author_id: 작성자
+  ctas:
+    cart:
+      add: 장바구니에 추가
+      remove: 장바구니에서 제거
+      access: 장바구니로 이동
   cookie_banner:
     cookies: 쿠키
     authorizations: 승인

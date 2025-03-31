@@ -4,11 +4,6 @@ ro:
       title: "Lista de redare"
       ask_for_quote: "Solicită o ofertă personalizată"
       register_interest: "Înregistrează-ți interesul"
-  ctas:
-    cart:
-      add: Adaugă în coș
-      remove: Șterge din coș
-      access: Mergi la coș
   screen_reader:
     cart:
       heading: "Articole în coșul de cumpărături"
@@ -4012,6 +4007,10 @@ ro:
     success: Mesajul dumneavoastră a fost trimis cu succes, vă vom răspunde în cel mai scurt timp
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Accesează lista de redare
+          add: Adaugă la lista de redare
       playlist:
         show:
           order_summary: Sumarul listei de redare
@@ -4023,7 +4022,7 @@ ro:
           continue_composing: Continuă să navighezi pentru a găsi un curs
           continue_compose: Continuă să navighezi
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
+            added_successfully: 'Elementul %{item_name} a fost adăugat cu succes în lista de redare'
             removed_successfully: '"%{item_name}" a fost eliminat cu succes din lista de redare'
       users:
         show:
@@ -4890,6 +4889,11 @@ ro:
       font_css_rule: Adăugați regula CSS font-family (de exemplu, 'Raleway', sans-serif;) pentru tipografia dvs
       font_href: Introduceți linkul către fontul dvs. (de exemplu, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autori
+  ctas:
+    cart:
+      add: Adaugă în coș
+      remove: Șterge din coș
+      access: Mergi la coș
   cookie_banner:
     cookies: Cookie-uri
     authorizations: Autorizații

@@ -107,7 +107,7 @@ module RiseUp
         default_currency_code: determine_default_currency,
         with_lms_sync: true,
         lms_type: 'rise_up',
-        with_maglev: false,
+        theme: @decrypted_params[:theme],
         enterprise_features: false,
         logo_url: @decrypted_params[:logo_url],
         rise_up_base_url: @decrypted_params[:rise_up_base_url],

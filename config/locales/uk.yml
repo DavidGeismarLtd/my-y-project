@@ -4,11 +4,6 @@ uk:
       title: "Ваш список відтворення"
       ask_for_quote: "Запитайте персональну цінову пропозицію"
       register_interest: "Зареєструйте свою зацікавленість"
-  ctas:
-    cart:
-      add: Додати до каталогу
-      remove: Видалити з кошика
-      access: Перейти до кошика
   screen_reader:
     cart:
       heading: "Елементи у вашому кошику"
@@ -4070,19 +4065,23 @@ uk:
     success: Ваш запит прийнято, ми зв'яжемося з вами найближчим часом
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Доступ до плейлиста
+          add: Додати до плейлиста
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: Зведення про список відтворення
           total: Всього
-          title: Your Playlist
+          title: Ваш список відтворення
           by_author: 'Автор:'
           remove: Видалити
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: Ваш список відтворення порожній.
+          continue_composing: Продовжуйте перегляд, щоб знайти тренінг
+          continue_compose: Продовжити перегляд
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '"%{item_name}" успішно додано до плейлиста'
+            removed_successfully: 'Елемент %{item_name} успішно видалено зі списку відтворення'
       users:
         show:
           subtitle: Персональні дані, запити...
@@ -4952,6 +4951,11 @@ uk:
       font_css_rule: Додайте правило CSS font-family (наприклад, 'Raleway', sans-serif;) для вашої типографії
       font_href: Введіть посилання на ваш шрифт (наприклад, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Автори
+  ctas:
+    cart:
+      add: Додати до каталогу
+      remove: Видалити з кошика
+      access: Перейти до кошика
   cookie_banner:
     cookies: Файли cookie
     authorizations: Авторизації

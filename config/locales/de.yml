@@ -4,11 +4,6 @@ de:
       title: "Ihre Wiedergabeliste"
       ask_for_quote: "Fordern Sie Ihr persönliches Angebot an"
       register_interest: "Registrieren Sie Ihr Interesse"
-  ctas:
-    cart:
-      add: In den Warenkorb legen
-      remove: Aus dem Warenkorb entfernen
-      access: Zum Warenkorb gehen
   screen_reader:
     cart:
       heading: "Artikel in Ihrem Warenkorb"
@@ -3954,6 +3949,10 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Playlist abrufen
+          add: Zur Playlist hinzufügen
       playlist:
         show:
           order_summary: Trainingszusammenfassung
@@ -3965,7 +3964,7 @@ de:
           continue_composing: Suchen Sie weiter, um ein Training zu finden
           continue_compose: Weiter suchen
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
+            added_successfully: '"%{item_name} erfolgreich zur Wiedergabeliste hinzugefügt"'
             removed_successfully: '"%{item_name} " erfolgreich aus der Playlist entfernt'
       users:
         show:
@@ -4828,6 +4827,11 @@ de:
       font_css_rule: Fügen Sie die CSS-Schriftfamilie-Regel (z. B. 'Raleway', sans-serif;) für Ihre Typografie hinzu
       font_href: Geben Sie den Link zu Ihrer Schriftart ein (z. B. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoren
+  ctas:
+    cart:
+      add: In den Warenkorb legen
+      remove: Aus dem Warenkorb entfernen
+      access: Zum Warenkorb gehen
   cookie_banner:
     cookies: Cookies
     authorizations: Autorisierungen

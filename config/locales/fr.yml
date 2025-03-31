@@ -4,11 +4,6 @@ fr:
       title: "Votre playlist"
       ask_for_quote: "Demande de devis personnalisé"
       register_interest: "Exprimez votre intérêt"
-  ctas:
-    cart:
-      add: Ajouter au panier
-      remove: Enlever du panier
-      access: Accéder au panier
   screen_reader:
     cart:
       heading: "Articles dans votre panier"
@@ -3945,6 +3940,10 @@ fr:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Accéder à la liste de lecture
+          add: Ajouter à la liste de lecture
       playlist:
         show:
           order_summary: Résumé de la playlist
@@ -3956,7 +3955,7 @@ fr:
           continue_composing: Continuez à naviguer pour trouver une formation
           continue_compose: Continuez à naviguer
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
+            added_successfully: '%{item_name} enregistré avec succès à la playlist'
             removed_successfully: '%{item_name} a été enregistré avec succès de la playlist'
       users:
         show:
@@ -4819,6 +4818,11 @@ fr:
       font_css_rule: Ajouter la règle CSS de police (par exemple, « Raleway », sans-serif;) pour votre typographie
       font_href: Entrez le lien vers votre police (par exemple, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
+  ctas:
+    cart:
+      add: Ajouter au panier
+      remove: Enlever du panier
+      access: Accéder au panier
   cookie_banner:
     cookies: Cookies
     authorizations: Autorisations

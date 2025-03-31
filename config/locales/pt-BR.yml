@@ -4,11 +4,6 @@ pt:
       title: "Sua playlist"
       ask_for_quote: "Solicite seu orçamento personalizado"
       register_interest: "Cadastre seu interesse"
-  ctas:
-    cart:
-      add: Adicionar ao carrinho
-      remove: Remover do carrinho
-      access: Ir para o carrinho
   screen_reader:
     cart:
       heading: "Itens no seu carrinho de compras"
@@ -3954,19 +3949,23 @@ pt:
     success: Sua mensagem foi enviada com sucesso, entraremos em contato em breve
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Acessar a playlist
+          add: Adicionar à playlist
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: Resumo da playlist
           total: Total
-          title: Your Playlist
+          title: Sua playlist
           by_author: Por
           remove: Remover
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: Sua playlist está vazia.
+          continue_composing: Continue navegando para encontrar uma Formação
+          continue_compose: Continue navegando
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '"%{item_name}" adicionado com sucesso à playlist'
+            removed_successfully: '"%{item_name} " removido com sucesso da playlist'
       users:
         show:
           subtitle: Dados pessoais, solicitações...
@@ -4828,6 +4827,11 @@ pt:
       font_css_rule: Adicione a regra CSS font-family (por exemplo, 'Raleway', sans-serif;) para sua tipografia
       font_href: Insira o link para sua fonte (por exemplo, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autores
+  ctas:
+    cart:
+      add: Adicionar ao carrinho
+      remove: Remover do carrinho
+      access: Ir para o carrinho
   cookie_banner:
     cookies: Cookies
     authorizations: Autorizações

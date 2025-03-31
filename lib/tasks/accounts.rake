@@ -228,7 +228,7 @@ namespace :accounts do
   # heroku run bundle exec rake accounts:create_demo_account\["stephanie-disant","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","stephanie-disant.fr","nil","true","nil","nil","nil","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
   
   task :create_demo_account,
-       %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code
+       %i[subdomain account_owner_email theme default_language_code extra_language_codes default_currency_code
           extra_currency_codes lms_type enterprise_features payment_processor with_payment_processor_sync company_domain logo_url openai context industry rise_up_public_api_key rise_up_private_api_key rise_up_base_url rise_up_sso_secret riseup_mode riseup_cloud] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                              []
@@ -248,7 +248,7 @@ namespace :accounts do
       default_currency_code: args[:default_currency_code],
       extra_currency_codes:,
       lms_type: args[:lms_type],
-      with_maglev: args[:with_maglev] == 'true',
+      theme: args[:theme] == 'nil' ? nil : args[:theme],
       enterprise_features: args[:enterprise_features] == 'true',
       logo_url: args[:logo_url] == 'nil' ? nil : args[:logo_url],
       company_domain: args[:company_domain] == 'nil' ? nil : args[:company_domain],

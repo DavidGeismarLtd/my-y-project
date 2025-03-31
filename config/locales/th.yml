@@ -4,11 +4,6 @@ th:
       title: "เพลย์ลิสต์ของคุณ"
       ask_for_quote: "ขอใบเสนอราคาส่วนตัวของคุณ"
       register_interest: "ลงทะเบียนความสนใจของคุณ"
-  ctas:
-    cart:
-      add: เพิ่มเข้าแค็ตตาล็อก
-      remove: ลบออกจากรายการโปรด
-      access: ไปที่การฝึกอบรม
   screen_reader:
     cart:
       heading: "รายการในรถเข็นของคุณ"
@@ -3896,19 +3891,23 @@ th:
     success: ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับหาคุณในเร็วๆ นี้
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: เข้าถึงเพลย์ลิสต์
+          add: เพิ่มในเพลย์ลิสต์
       playlist:
         show:
-          order_summary: Playlist summary
+          order_summary: สรุปรายการเล่น
           total: รวม
-          title: Your Playlist
+          title: รายการเล่นของคุณ
           by_author: โดย
           remove: ลบ
-          empty_playlist: Your playlist is empty.
-          continue_composing: Keep browsing to find a course
-          continue_compose: Keep browsing
+          empty_playlist: รายการเล่นของคุณว่างเปล่า
+          continue_composing: เรียกดูต่อไปเพื่อค้นหาหลักสูตร
+          continue_compose: เรียกดูต่อไป
           alert:
             added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            removed_successfully: '"%{item_name}" ถูกลบออกจากรายการเล่นเรียบร้อยแล้ว'
       users:
         show:
           subtitle: รายละเอียดส่วนบุคคล คำขอ...
@@ -4766,6 +4765,11 @@ th:
       font_css_rule: เพิ่มกฎ font-family ของ CSS (เช่น 'Raleway', sans-serif;) สำหรับการพิมพ์ของคุณ
       font_href: ป้อนลิงก์ไปยังแบบอักษรของคุณ (เช่น https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: ผู้สร้าง
+  ctas:
+    cart:
+      add: เพิ่มเข้าแค็ตตาล็อก
+      remove: ลบออกจากรายการโปรด
+      access: ไปที่การฝึกอบรม
   cookie_banner:
     cookies: คุกกี้
     authorizations: Authorizations

@@ -4,11 +4,6 @@ el:
       title: "Η λίστα αναπαραγωγής σας"
       ask_for_quote: "Αίτημα της εξατομικευμένης προσφοράς σας"
       register_interest: "Εγγραφή του ενδιαφέροντός σας"
-  ctas:
-    cart:
-      add: Προσθήκη στο καλάθι
-      remove: Αφαίρεση από το καλάθι
-      access: Μετάβαση στο καλάθι
   screen_reader:
     cart:
       heading: "Αντικείμενα στο καλάθι αγορών σας"
@@ -3954,6 +3949,10 @@ el:
     success: Το μήνυμά σας στάλθηκε επιτυχώς, θα επικοινωνήσουμε μαζί σας σύντομα
   views:
     riseupcontent:
+      ctas:
+        playlist:
+          access: Πρόσβαση στη λίστα αναπαραγωγής
+          add: Προσθήκη στη λίστα αναπαραγωγής
       playlist:
         show:
           order_summary: Περίληψη λίστας αναπαραγωγής
@@ -3965,8 +3964,8 @@ el:
           continue_composing: Συνεχίστε την πλοήγηση για να βρείτε κατάρτιση
           continue_compose: Συνεχίστε την περιήγηση
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
-            removed_successfully: '%{item_name} successfully removed from playlist'
+            added_successfully: '%{item_name} επιτυχημένα προστέθηκε στη λίστα αναπαραγωγής'
+            removed_successfully: '%{item_name} επιτυχημένα αφαιρέθηκε από τη λίστα αναπαραγωγής'
       users:
         show:
           subtitle: Προσωπικές λεπτομέρειες, αιτήματα...
@@ -4828,6 +4827,11 @@ el:
       font_css_rule: Προσθέστε τον κανόνα CSS font-family (π.χ., 'Raleway', sans-serif;) για την τυπογραφία σας
       font_href: Εισάγετε τον σύνδεσμο στη γραμματοσειρά σας (π.χ., https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Συγγραφείς
+  ctas:
+    cart:
+      add: Προσθήκη στο καλάθι
+      remove: Αφαίρεση από το καλάθι
+      access: Μετάβαση στο καλάθι
   cookie_banner:
     cookies: Cookies
     authorizations: Εξουσιοδοτήσεις

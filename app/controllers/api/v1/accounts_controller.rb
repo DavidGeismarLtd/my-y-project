@@ -58,7 +58,7 @@ module Api
           default_currency_code: params['default_currency_code'],
           with_lms_sync: params['with_lms_sync'] || true,
           lms_type: params['lms_type'] || 'three_sixty_learning',
-          with_maglev: params['with_maglev'] || false,
+          theme: params['theme'] || false,
           enterprise_features: params['enterprise_features'] || false,
           with_payment_processor_sync: params['with_payment_processor_sync'] || true,
           company_domain:,

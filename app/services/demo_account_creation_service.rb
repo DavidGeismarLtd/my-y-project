@@ -28,7 +28,7 @@ class DemoAccountCreationService < AccountCreationService
     context: nil,
     openai: false,
     industry: nil,
-    with_maglev: false,
+    theme: nil,
     rise_up_session_mode: 'session',
     three_sixty_learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
     three_sixty_learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
@@ -97,7 +97,7 @@ class DemoAccountCreationService < AccountCreationService
       iban:,
       bic:,
       bank_account_name:,
-      theme: with_maglev ? 'classic' : nil,
+      theme:,
       riseup_mode:,
       riseup_cloud:,
     ) # this will pass param1 and param2 to the superclass's initializer
@@ -129,6 +129,7 @@ class DemoAccountCreationService < AccountCreationService
       @account.update(rise_up_session_mode: determine_rise_up_session_mode,
                       rise_up_session_groups_enabled: determine_rise_up_session_groups_enabled)
       create_account_dependencies
+      create_maglev_site if theme
       add_enterprise_features if enterprise_features
     end
     ActiveRecord::Base.transaction do
@@ -400,8 +401,6 @@ class DemoAccountCreationService < AccountCreationService
   def sync_with_lms
     SyncLmsService.call(@account.id)
   end
-
-  def create_maglev_site; end
 
   def insert_host(subdomain)
     file_path = Rails.root.join('config', 'environments', 'development.rb')

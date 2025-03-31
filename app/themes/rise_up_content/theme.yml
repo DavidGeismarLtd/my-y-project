@@ -1449,8 +1449,8 @@ presets:
         blocks: []
       - type: 'quote_form_01'
         settings:
-          title: "{{ 'maglev_preset.pages.new_quote.sections.quote_form_01.title' | t }}"
-          body: "{{ 'maglev_preset.pages.new_quote.sections.quote_form_01.body' | t }}"
+          gradient_start: "#FFFFFF"
+          gradient_end: "#FFFFFF"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
