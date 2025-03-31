@@ -15,6 +15,8 @@ module Stripe
     end
 
     def call
+      Rails.logger.info "in ConstructEventService call account: #{account.name}"
+      Rails.logger.info "in ConstructEventService call account stripe kind #{account.stripe_account_kind}"
       Stripe::Webhook.construct_event(
         request.body.read,
         sig_header,
@@ -29,9 +31,12 @@ module Stripe
     end
 
     def webhook_signature
+      Rails.logger.info "in webhook_signature"
       if account.stripe_account_kind_connected?
+        Rails.logger.info "in webhook_signature connected"
         ENV.fetch(webhook_signature_env_var)
       else
+        Rails.logger.info "in standalone_account_webhook_signature"
         standalone_account_webhook_signature
       end
     end
@@ -44,7 +49,7 @@ module Stripe
 
     def standalone_account_webhook_signature
       if stripe_event_mode == 'live'
-        Rails.logger.info "Stripe account mode: ture mode: live"
+        Rails.logger.info "standalone_account_webhook_signature Stripe account mode: ture mode: live"
         account.live_stripe_webhook_signature
       else
         Rails.logger.info "in standalone_account_webhook_signature mode: test"
