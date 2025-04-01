@@ -6,7 +6,7 @@ module FilterHelper
       skill: skills.present? && current_tenant.active_skills_filter,
       language: languages.present? && current_tenant.active_languages_filter,
       category: categories.present?,
-      entity: current_tenant.entities.present?,
+      entity: current_tenant.entities.present? && current_tenant.active_entities_filter,
     }
   end
 

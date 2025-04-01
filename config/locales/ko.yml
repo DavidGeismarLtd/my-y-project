@@ -693,6 +693,7 @@ ko:
       active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
       active_languages_filter: 표시 가능한 언어 필터
       active_skills_filter: 표시 가능한 기술 필터
+      active_entities_filter: Visible entities filters
       google_tag_manager_container_id: GTM 컨테이너 ID
       send_customer_confirmation_email: 고객 확인 이메일 보내기
       maintenance_message: 유지 관리 메시지
@@ -1473,6 +1474,7 @@ ko:
         active_checkout_types_filter: 보이는 비즈니스 모델 필터
         active_languages_filter: 보이는 언어 필터
         active_skills_filter: 보이는 기술 필터
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: GTM 컨테이너 ID
         send_customer_confirmation_email: 고객 확인 이메일 보내기
         maintenance_message: 유지 관리 메시지
@@ -2259,6 +2261,7 @@ ko:
         active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
         active_languages_filter: 표시 가능한 언어 필터
         active_skills_filter: 표시 가능한 기술 필터
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: GTM 컨테이너 ID
         send_customer_confirmation_email: 고객 확인 이메일 보내기
         maintenance_message: 유지 관리 메시지
@@ -3203,6 +3206,7 @@ ko:
         active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
         active_languages_filter: 표시 가능한 언어 필터
         active_skills_filter: 표시 가능한 기술 필터
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: GTM 컨테이너 ID
         send_customer_confirmation_email: 고객 확인 이메일 보내기
         maintenance_message: 유지보수 메시지

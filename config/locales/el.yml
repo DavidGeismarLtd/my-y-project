@@ -693,6 +693,7 @@ el:
       active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
       active_languages_filter: Ορατά φίλτρα γλώσσας
       active_skills_filter: Ορατά φίλτρα δεξιοτήτων
+      active_entities_filter: Ορατά φίλτρα οντοτήτων
       google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Αποστολή email επιβεβαίωσης πελάτη
       maintenance_message: Μήνυμα συντήρησης
@@ -1473,6 +1474,7 @@ el:
         active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
         active_languages_filter: Ορατά φίλτρα γλώσσας
         active_skills_filter: Ορατά φίλτρα δεξιοτήτων
+        active_entities_filter: Ορατά φίλτρα οντοτήτων
         google_tag_manager_container_id: ID περιέκτη GTM
         send_customer_confirmation_email: Αποστολή e-mail επιβεβαίωσης πελάτη
         maintenance_message: Μήνυμα συντήρησης
@@ -2259,6 +2261,7 @@ el:
         active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
         active_languages_filter: Ορατά φίλτρα γλώσσας
         active_skills_filter: Ορατά φίλτρα δεξιοτήτων
+        active_entities_filter: Ορατά φίλτρα οντοτήτων
         google_tag_manager_container_id: ID κοντέινερ GTM
         send_customer_confirmation_email: Αποστολή email επιβεβαίωσης πελάτη
         maintenance_message: Μήνυμα συντήρησης
@@ -3261,6 +3264,7 @@ el:
         active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
         active_languages_filter: Ορατά γλωσσικά φίλτρα
         active_skills_filter: Ορατά φίλτρα δεξιοτήτων
+        active_entities_filter: Ορατά φίλτρα οντοτήτων
         google_tag_manager_container_id: Αναγνωριστικό κοντέινερ GTM
         send_customer_confirmation_email: Αποστολή email επιβεβαίωσης πελάτη
         maintenance_message: Μήνυμα συντήρησης

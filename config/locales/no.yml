@@ -693,6 +693,7 @@
       active_checkout_types_filter: Synlige forretningsmodeller filtre
       active_languages_filter: Synlige språkfiltre
       active_skills_filter: Synlige ferdigheter filtre
+      active_entities_filter: Synlige enheter filtre
       google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Send e-post med kundebekreftelse
       maintenance_message: Vedlikehold melding
@@ -1473,6 +1474,7 @@
         active_checkout_types_filter: Synlige forretningsmodeller filtre
         active_languages_filter: Synlige språkfiltre
         active_skills_filter: Synlige ferdigheter filtre
+        active_entities_filter: Synlige enheter filtre
         google_tag_manager_container_id: GTM container id
         send_customer_confirmation_email: Send e-post med kundebekreftelse
         maintenance_message: Vedlikehold melding
@@ -2259,6 +2261,7 @@
         active_checkout_types_filter: Synlige forretningsmodeller filtre
         active_languages_filter: Synlige språkfiltre
         active_skills_filter: Synlige ferdigheter filtre
+        active_entities_filter: Synlige enheter filtre
         google_tag_manager_container_id: GTM container id
         send_customer_confirmation_email: Send e-post med kundebekreftelse
         maintenance_message: Vedlikehold melding
@@ -3261,6 +3264,7 @@
         active_checkout_types_filter: Synlige forretningsmodeller filtre
         active_languages_filter: Synlige språkfiltre
         active_skills_filter: Synlige ferdigheter filtre
+        active_entities_filter: Synlige enheter filtre
         google_tag_manager_container_id: GTM container id
         send_customer_confirmation_email: Send e-post med kundebekreftelse
         maintenance_message: Vedlikehold melding

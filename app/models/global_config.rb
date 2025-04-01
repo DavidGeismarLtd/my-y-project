@@ -7,6 +7,7 @@
 #  id                                          :bigint           not null, primary key
 #  activate_authors_module                     :boolean          default(FALSE), not null
 #  active_checkout_types_filter                :boolean          default(FALSE), not null
+#  active_entities_filter                      :boolean          default(FALSE), not null
 #  active_facebook_login                       :boolean          default(FALSE), not null
 #  active_fundings_filter                      :boolean          default(FALSE), not null
 #  active_google_login                         :boolean          default(FALSE), not null

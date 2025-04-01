@@ -693,6 +693,7 @@ zh-CN:
       active_checkout_types_filter: 可见商业模型过滤器
       active_languages_filter: 可见语言过滤器
       active_skills_filter: 可见技能过滤器
+      active_entities_filter: 可见实体筛选
       google_tag_manager_container_id: GTM容器ID
       send_customer_confirmation_email: 发送客户确认电子邮件
       maintenance_message: 维护消息
@@ -1473,6 +1474,7 @@ zh-CN:
         active_checkout_types_filter: 可见的商业模式过滤器
         active_languages_filter: 可见的语言过滤器
         active_skills_filter: 可见技能过滤器
+        active_entities_filter: 可见实体筛选
         google_tag_manager_container_id: GTM容器ID
         send_customer_confirmation_email: 发送客户确认邮件
         maintenance_message: 维护消息
@@ -2259,6 +2261,7 @@ zh-CN:
         active_checkout_types_filter: 可见的商业模型过滤器
         active_languages_filter: 可见的语言过滤器
         active_skills_filter: 可见的技能过滤器
+        active_entities_filter: 可见实体筛选
         google_tag_manager_container_id: GTM容器ID
         send_customer_confirmation_email: 发送客户确认邮件
         maintenance_message: 维护消息
@@ -3203,6 +3206,7 @@ zh-CN:
         active_checkout_types_filter: 可见商业模式过滤器
         active_languages_filter: 可见语言过滤器
         active_skills_filter: 可见技能过滤器
+        active_entities_filter: 可见实体筛选
         google_tag_manager_container_id: GTM 容器 ID
         send_customer_confirmation_email: 发送客户确认电子邮件
         maintenance_message: 维护消息

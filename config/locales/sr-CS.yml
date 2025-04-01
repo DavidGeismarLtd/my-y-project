@@ -693,6 +693,7 @@ sr-Latn:
       active_checkout_types_filter: Vidljivi filteri poslovnih modela
       active_languages_filter: Vidljivi jezički filteri
       active_skills_filter: Vidljivi filteri veština
+      active_entities_filter: Filteri vidljivih entiteta
       google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Pošalji potvrdu kupcu putem email-a
       maintenance_message: Poruka o održavanju
@@ -1473,6 +1474,7 @@ sr-Latn:
         active_checkout_types_filter: Vidljivi filteri poslovnih modela
         active_languages_filter: Vidljivi filteri jezika
         active_skills_filter: Vidljivi filteri veština
+        active_entities_filter: Filteri vidljivih entiteta
         google_tag_manager_container_id: ID GTM kontejnera
         send_customer_confirmation_email: Pošalji email klientu za potvrdu
         maintenance_message: Poruka održavanja
@@ -2259,6 +2261,7 @@ sr-Latn:
         active_checkout_types_filter: Prikazivi filteri poslovnih modela
         active_languages_filter: Prikazivi filteri jezika
         active_skills_filter: Prikazivi filteri veština
+        active_entities_filter: Filteri vidljivih entiteta
         google_tag_manager_container_id: ID GTM kontejnera
         send_customer_confirmation_email: Pošalji email potvrde kupcu
         maintenance_message: Poruka o održavanju
@@ -3319,6 +3322,7 @@ sr-Latn:
         active_checkout_types_filter: Vidljivi filteri poslovnih modela
         active_languages_filter: Vidljivi jezički filteri
         active_skills_filter: Vidljivi filteri veština
+        active_entities_filter: Filteri vidljivih entiteta
         google_tag_manager_container_id: GTM kontejner ID
         send_customer_confirmation_email: Pošalji potvrdu email primaocu
         maintenance_message: Poruka o održavanju

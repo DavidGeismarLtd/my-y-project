@@ -693,6 +693,7 @@ bg:
       active_checkout_types_filter: Видими филтри за бизнес модели
       active_languages_filter: Видими езикови филтри
       active_skills_filter: Видими филтри за умения
+      active_entities_filter: Visible entities filters
       google_tag_manager_container_id: Идентификационен номер на контейнер на GTM
       send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
       maintenance_message: Съобщение за поддръжка
@@ -1473,6 +1474,7 @@ bg:
         active_checkout_types_filter: Видими филтри за бизнес модели
         active_languages_filter: Видими езикови филтри
         active_skills_filter: Филтри за видими умения
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: Идентификатор на контейнер на GTM
         send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
         maintenance_message: Съобщение за поддръжка
@@ -2259,6 +2261,7 @@ bg:
         active_checkout_types_filter: Видими филтри за бизнес модели
         active_languages_filter: Видими езикови филтри
         active_skills_filter: Видими филтри за умения
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: Идент. номер на контейнер на GTM
         send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
         maintenance_message: Съобщение за поддръжка
@@ -3261,6 +3264,7 @@ bg:
         active_checkout_types_filter: Видими филтри на бизнес модели
         active_languages_filter: Видими езикови филтри
         active_skills_filter: Видими филтри за умения
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: Идентификационен номер на контейнер на GTM
         send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
         maintenance_message: Съобщение за поддръжка

@@ -693,6 +693,7 @@ pl:
       active_checkout_types_filter: Widoczne filtry modeli biznesowych
       active_languages_filter: Widoczne filtry językowe
       active_skills_filter: Widoczne filtry umiejętności
+      active_entities_filter: Widoczne filtry jednostek
       google_tag_manager_container_id: Identyfikator kontenera GTM
       send_customer_confirmation_email: Wyślij e-mail z potwierdzeniem do klienta
       maintenance_message: Komunikat konserwacyjny
@@ -1473,6 +1474,7 @@ pl:
         active_checkout_types_filter: Widoczne filtry modeli biznesowych
         active_languages_filter: Widoczne filtry językowe
         active_skills_filter: Widoczne filtry umiejętności
+        active_entities_filter: Widoczne filtry jednostek
         google_tag_manager_container_id: Identyfikator kontenera GTM
         send_customer_confirmation_email: Wyślij e-mail z potwierdzeniem do klienta
         maintenance_message: Komunikat konserwacyjny
@@ -2259,6 +2261,7 @@ pl:
         active_checkout_types_filter: Widoczne filtry modeli biznesowych
         active_languages_filter: Widoczne filtry językowe
         active_skills_filter: Widoczne filtry umiejętności
+        active_entities_filter: Widoczne filtry jednostek
         google_tag_manager_container_id: Identyfikator kontenera GTM
         send_customer_confirmation_email: Wyślij e-mail z potwierdzeniem do klienta
         maintenance_message: Komunikat konserwacyjny
@@ -3377,6 +3380,7 @@ pl:
         active_checkout_types_filter: Widoczne filtry modeli biznesowych
         active_languages_filter: Widoczne filtry językowe
         active_skills_filter: Widoczne filtry umiejętności
+        active_entities_filter: Widoczne filtry jednostek
         google_tag_manager_container_id: ID pojemnika GTM
         send_customer_confirmation_email: Wyślij e-mail z potwierdzeniem do klienta
         maintenance_message: Komunikat konserwacyjny

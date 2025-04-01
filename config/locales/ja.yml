@@ -693,6 +693,7 @@ ja:
       active_checkout_types_filter: 表示ビ즈ネスモデルフィルター
       active_languages_filter: 表示言語フィルター
       active_skills_filter: 表示スキルフィルター
+      active_entities_filter: Visible entities filters
       google_tag_manager_container_id: GTM コンテナ ID
       send_customer_confirmation_email: 顧客確認メールを送信する
       maintenance_message: メンテナンスメッセージ
@@ -1473,6 +1474,7 @@ ja:
         active_checkout_types_filter: 表示ビジネスモデルフィルター
         active_languages_filter: 表示言語フィルター
         active_skills_filter: 表示可能なスキルフィルター
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: GTM コンテナ ID
         send_customer_confirmation_email: 顧客確認メールを送信する
         maintenance_message: メンテナンスメッセージ
@@ -2259,6 +2261,7 @@ ja:
         active_checkout_types_filter: 表示ビジネスモデルフィルター
         active_languages_filter: 表示言語フィルター
         active_skills_filter: 表示スキルフィルター
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: GTM コンテナ ID
         send_customer_confirmation_email: 顧客確認メールを送信する
         maintenance_message: メンテナンスメッセージ
@@ -3203,6 +3206,7 @@ ja:
         active_checkout_types_filter: 表示可能なビジネスモデルフィルター
         active_languages_filter: 表示可能な言語フィルター
         active_skills_filter: 表示可能なスキルフィルター
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: GTM コンテナ ID
         send_customer_confirmation_email: 顧客確認メールを送信する
         maintenance_message: メンテナンスメッセージ

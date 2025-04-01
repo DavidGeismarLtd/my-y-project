@@ -699,6 +699,7 @@ en:
       active_checkout_types_filter: Visible business models filters
       active_languages_filter: Visible language filters
       active_skills_filter: Visible skills filters
+      active_entities_filter: Visible entities filters
       google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Send customer confirmation email
       maintenance_message: Maintenance message

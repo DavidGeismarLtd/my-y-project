@@ -693,6 +693,7 @@ nl:
       active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
       active_languages_filter: Zichtbare filters voor talen
       active_skills_filter: Zichtbare filters voor vaardigheden
+      active_entities_filter: Zichtbare entiteitenfilters
       google_tag_manager_container_id: GTM-container-ID
       send_customer_confirmation_email: Klant bevestigingsmail sturen
       maintenance_message: Onderhoudsbericht
@@ -1473,6 +1474,7 @@ nl:
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor financieringen
         active_skills_filter: Zichtbare filters voor vaardigheden
+        active_entities_filter: Zichtbare entiteitenfilters
         google_tag_manager_container_id: GTM-container-ID
         send_customer_confirmation_email: Klant bevestigingsmail sturen
         maintenance_message: Onderhoudsbericht
@@ -2259,6 +2261,7 @@ nl:
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
         active_skills_filter: Zichtbare filters voor vaardigheden
+        active_entities_filter: Zichtbare entiteitenfilters
         google_tag_manager_container_id: GTM-container-ID
         send_customer_confirmation_email: Klant bevestigingsmail sturen
         maintenance_message: Onderhoudsbericht
@@ -3261,6 +3264,7 @@ nl:
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
         active_skills_filter: Zichtbare filters voor vaardigheden
+        active_entities_filter: Zichtbare entiteitenfilters
         google_tag_manager_container_id: GTM-container-id
         send_customer_confirmation_email: Klant bevestigingsmail sturen
         maintenance_message: Onderhoudsmelding

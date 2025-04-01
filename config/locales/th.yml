@@ -693,6 +693,7 @@ th:
       active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
       active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
       active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
+      active_entities_filter: Visible entities filters
       google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
       send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
       maintenance_message: ข้อความการบำรุงรักษา
@@ -1013,7 +1014,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
-      registration_form_url: Registration form url
+      registration_form_url: URL แบบฟอร์มการลงทะเบียน
       product_access_period_in_days: Access period in days
       activation_date: User activation date
       recommended_products: ผลิตภัณฑ์แนะนำ
@@ -1473,6 +1474,7 @@ th:
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
         active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
         send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
         maintenance_message: ข้อความการบำรุงรักษา
@@ -1793,7 +1795,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        registration_form_url: Registration form url
+        registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: Access period in days
         activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
@@ -2259,6 +2261,7 @@ th:
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
         active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
         send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
         maintenance_message: ข้อความการบำรุงรักษา
@@ -2579,7 +2582,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        registration_form_url: Registration form url
+        registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: Access period in days
         activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ
@@ -3203,6 +3206,7 @@ th:
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
         active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
         send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
         maintenance_message: ข้อความการบำรุงรักษา
@@ -3523,7 +3527,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        registration_form_url: Registration form url
+        registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: Access period in days
         activation_date: User activation date
         recommended_products: ผลิตภัณฑ์แนะนำ

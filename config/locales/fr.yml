@@ -693,6 +693,7 @@ fr:
       active_checkout_types_filter: Fitres de modèle économique visibles
       active_languages_filter: Filtres de langues visibles
       active_skills_filter: Filtres de compétences visibles
+      active_entities_filter: Filtres d'entités visibles
       google_tag_manager_container_id: ID de conteneur GTM
       send_customer_confirmation_email: Email de confirmation du compte client
       maintenance_message: Message de maintenance
@@ -1473,6 +1474,7 @@ fr:
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
         active_skills_filter: Filtres de compétences visibles
+        active_entities_filter: Filtres d'entités visibles
         google_tag_manager_container_id: ID de conteneur GTM
         send_customer_confirmation_email: Email de confirmation du compte client
         maintenance_message: Message de maintenance
@@ -2259,6 +2261,7 @@ fr:
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
         active_skills_filter: Filtres de compétences visibles
+        active_entities_filter: Filtres d'entités visibles
         google_tag_manager_container_id: ID de conteneur GTM
         send_customer_confirmation_email: Email de confirmation du compte client
         maintenance_message: Message de maintenance
@@ -3261,6 +3264,7 @@ fr:
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
         active_skills_filter: Filtres de compétences visibles
+        active_entities_filter: Filtres d'entités visibles
         google_tag_manager_container_id: ID de conteneur GTM
         send_customer_confirmation_email: Email de confirmation du compte client
         maintenance_message: Message de maintenance

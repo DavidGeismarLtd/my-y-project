@@ -693,6 +693,7 @@ ro:
       active_checkout_types_filter: Filtre de modele economice vizibile
       active_languages_filter: Filtre de limbi vizibile
       active_skills_filter: Filtre de competențe vizibile
+      active_entities_filter: Visible entities filters
       google_tag_manager_container_id: ID container GTM
       send_customer_confirmation_email: Trimiteți email de confirmare clientului
       maintenance_message: Mesaj de întreținere
@@ -1473,6 +1474,7 @@ ro:
         active_checkout_types_filter: Filtre de modele de afaceri vizibile
         active_languages_filter: Filtre de limbă vizibile
         active_skills_filter: Filtre de competențe vizibile
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: ID container GTM
         send_customer_confirmation_email: Trimiteți e-mail de confirmare clientului
         maintenance_message: Mesaj de întreținere
@@ -2259,6 +2261,7 @@ ro:
         active_checkout_types_filter: Filtre pentru modele de afaceri vizibile
         active_languages_filter: Filtre de limbă vizibile
         active_skills_filter: Filtre de competențe vizibile
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: ID container GTM
         send_customer_confirmation_email: Trimiteți un e-mail de confirmare clientului
         maintenance_message: Mesaj de întreținere
@@ -3319,6 +3322,7 @@ ro:
         active_checkout_types_filter: Filtre de modele economice vizibile
         active_languages_filter: Filtre de limbă vizibile
         active_skills_filter: Filtre de competențe vizibile
+        active_entities_filter: Visible entities filters
         google_tag_manager_container_id: ID container GTM
         send_customer_confirmation_email: Trimiteți email de confirmare clientului
         maintenance_message: Mesaj de întreținere

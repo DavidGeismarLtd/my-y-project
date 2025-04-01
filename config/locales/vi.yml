@@ -693,6 +693,7 @@ vi:
       active_checkout_types_filter: Bộ lọc mô hình kinh doanh hiển thị
       active_languages_filter: Bộ lọc ngôn ngữ hiển thị
       active_skills_filter: Bộ lọc kỹ năng hiển thị
+      active_entities_filter: Các bộ lọc thực thể hiển thị
       google_tag_manager_container_id: ID container GTM
       send_customer_confirmation_email: Gửi email xác nhận khách hàng
       maintenance_message: Thông báo bảo trì
@@ -1473,6 +1474,7 @@ vi:
         active_checkout_types_filter: Bộ lọc mô hình kinh doanh có thể thấy
         active_languages_filter: Bộ lọc ngôn ngữ có thể thấy
         active_skills_filter: Bộ lọc kỹ năng có thể nhìn thấy
+        active_entities_filter: Các bộ lọc thực thể hiển thị
         google_tag_manager_container_id: GTM container id
         send_customer_confirmation_email: Gửi email xác nhận khách hàng
         maintenance_message: Thông báo bảo trì
@@ -2259,6 +2261,7 @@ vi:
         active_checkout_types_filter: Bộ lọc mô hình kinh doanh có thể nhìn thấy được
         active_languages_filter: Bộ lọc ngôn ngữ có thể nhìn thấy được
         active_skills_filter: Bộ lọc kỹ năng có thể nhìn thấy được
+        active_entities_filter: Các bộ lọc thực thể hiển thị
         google_tag_manager_container_id: ID container GTM
         send_customer_confirmation_email: Gửi email xác nhận khách hàng
         maintenance_message: Tin nhắn bảo trì
@@ -3203,6 +3206,7 @@ vi:
         active_checkout_types_filter: Bộ lọc mô hình kinh doanh hữu hình
         active_languages_filter: Bộ lọc ngôn ngữ hữu hình
         active_skills_filter: Bộ lọc kỹ năng hữu hình
+        active_entities_filter: Các bộ lọc thực thể hiển thị
         google_tag_manager_container_id: ID container GTM
         send_customer_confirmation_email: Gửi email xác nhận khách hàng
         maintenance_message: Tin nhắn bảo trì
