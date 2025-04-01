@@ -251,6 +251,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       active_skills_filter
       active_checkout_types_filter
       active_fundings_filter
+      active_entities_filter
       google_map_api_key
       timezone
       maintenance_mode
