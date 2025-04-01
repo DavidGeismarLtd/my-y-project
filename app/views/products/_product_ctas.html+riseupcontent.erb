@@ -3,9 +3,11 @@
     <% if cart_has_product %>
       <%= component(:button_primary,  t('ctas.cart.access'), cart_path) %>
     <% else %>
-      <%= component(:button_primary, t('ctas.watch_demo')) do %>
-         <i class="fa-solid fa-cart-shopping"></i>
+      <%= link_to preview_rise_up_training_path(product), remote: true, class: "btn btn-primary icon-left", data: data_remote_modal do %>
+        <i class="fa-solid fa-play"></i>
+        <%= t('ctas.watch_demo') %>
       <% end %>
+
       <%= link_to(
         add_to_cart_path(
           checkout: {

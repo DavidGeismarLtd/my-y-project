@@ -42,9 +42,7 @@ class Entity < ApplicationRecord
     .where(catalogs_products: { catalog_id: catalog.id })
     .distinct
   }
-
-  translates :description, type: :string, ransack: false
-  validates :description, presence: true, length: { minimum: 2, maximum: 40 }
+  
   validates :color, presence: true, format: { with: HEX_COLOR_REGEX, message: "must be a valid hex color code" }
 
 

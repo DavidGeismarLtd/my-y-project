@@ -1675,6 +1675,8 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    riseup:
+      training_preview: Preview this training
     riseupcontent:
       ctas:
         playlist:

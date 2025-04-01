@@ -97,6 +97,13 @@ Rails.application.routes.draw do
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+    namespace :rise_up do
+      resources :trainings, only: [] do
+        member do
+          get :preview
+        end
+      end
+    end
     namespace :stripe do
       get '/embedded-stripe-checkout', to: 'checkouts#embedded_checkout', as: :embedded_checkout
       post '/create-checkout-session', to: 'checkouts#create_checkout_session', as: :create_checkout_session

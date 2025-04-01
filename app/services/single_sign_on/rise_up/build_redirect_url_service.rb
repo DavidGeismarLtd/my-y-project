@@ -42,27 +42,12 @@ module SingleSignOn
         global_config.rise_up_base_url
       end
 
-      def sso_secret
-        global_config.rise_up_sso_secret
-      end
-
       def global_config
         @global_config ||= user.account.global_config
       end
 
       def token
-        exp = Time.now.to_i + (4 * 3600)
-        payload = {
-          # compusory fields
-          iat: DateTime.now.to_i,
-          jti: user.id,
-          email: user.lms_email,
-          firstname: user.first_name,
-          lastname: user.last_name,
-          username: user.lms_email,
-          expiresIn: exp
-        }
-        JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }
+        ::RiseUp::JwtService.new(user).token
       end
     end
   end
