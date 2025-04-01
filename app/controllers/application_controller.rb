@@ -23,7 +23,7 @@ class ApplicationController < ActionController::Base
   before_action :set_global_editables, unless: :maglev_site_enabled?
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!, except: %i[switch_locale switch_currency], unless: :within_maglev_engine?
-  helper_method :skills, :languages, :categories
+  helper_method :skills, :languages, :categories, :entities
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
@@ -136,6 +136,13 @@ class ApplicationController < ActionController::Base
 
   def enterprise_features_available
     @enterprise_features_available ||= current_tenant.has_enterprise_features
+  end
+
+  def entities
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['entities'])
+    @entities ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
+      Entity.with_published_products_in_catalog(@catalog)
+    end
   end
 
   def skills

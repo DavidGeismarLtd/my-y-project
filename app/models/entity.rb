@@ -36,13 +36,13 @@ class Entity < ApplicationRecord
   has_one_attached :logo
   has_one_attached :banner
 
-  scope :published_products_in_catalog, lambda { |catalog, locale = I18n.locale|
-  joins(products: :catalogs_products)
-    .where('products.publication_status ->> ? = ?', locale, 'true')
-    .where(catalogs_products: { catalog_id: catalog.id })
-    .distinct
+  scope :with_published_products_in_catalog, lambda { |catalog, locale = I18n.locale|
+    joins(products: :catalogs_products)
+      .where('products.publication_status ->> ? = ?', locale, 'true')
+      .where(catalogs_products: { catalog_id: catalog.id })
+      .distinct
   }
-  
+
   validates :color, presence: true, format: { with: HEX_COLOR_REGEX, message: "must be a valid hex color code" }
 
 

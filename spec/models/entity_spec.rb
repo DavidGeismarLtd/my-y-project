@@ -55,7 +55,7 @@ RSpec.describe Entity, type: :model do
     end
 
     it 'returns published products in a given catalog' do
-      expect(Entity.published_products_in_catalog(catalog)).to include(entity)
+      expect(Entity.with_published_products_in_catalog(catalog)).to include(entity)
     end
   end
 

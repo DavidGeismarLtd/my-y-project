@@ -10,7 +10,7 @@ class EntitiesController < ApplicationController
     # }
     # check authorization
     authorize Entity
-    @entities = Entity.published_products_in_catalog(@catalog, I18n.locale)
+    @entities = Entity.with_published_products_in_catalog(@catalog, I18n.locale)
   end
 
   def show
