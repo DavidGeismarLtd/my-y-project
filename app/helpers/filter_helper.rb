@@ -5,7 +5,8 @@ module FilterHelper
       acquisition_mode: current_tenant.active_checkout_types_filter,
       skill: skills.present? && current_tenant.active_skills_filter,
       language: languages.present? && current_tenant.active_languages_filter,
-      category: categories.present?
+      category: categories.present?,
+      entity: current_tenant.entities.present?,
     }
   end
 

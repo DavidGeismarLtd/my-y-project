@@ -13,7 +13,8 @@ class FilterProductsService < ApplicationService
     skill_id: :filter_by_skill_slug,
     language_ids: :filter_by_language_slugs,
     funding_ids: :filter_by_fundings,
-    funding: :filter_by_funding
+    funding: :filter_by_funding,
+    entity_ids: :filter_by_entity_slugs,
   }.freeze
 
   def initialize(params, scope = Product.published_in_current_locale)

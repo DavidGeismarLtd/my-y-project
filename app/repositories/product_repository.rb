@@ -106,6 +106,13 @@ module ProductRepository
         .where('categories.slug IN (?)', slugs)
     }
 
+    scope :filter_by_entity_slugs, lambda { |entity_slugs|
+      # limiting the number of filtering items
+      entity_slugs = entity_slugs.first(10)
+      joins(entities_products: :entity)
+        .where('entities.slug IN (?)', entity_slugs)
+    }
+
     scope :filter_by_language_slugs, lambda { |language_slugs|
       # limiting the number of filtering items
       language_slugs = language_slugs.first(10)
