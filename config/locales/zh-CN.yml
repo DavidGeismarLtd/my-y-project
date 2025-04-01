@@ -3924,6 +3924,8 @@ zh-CN:
   callback_form_submission:
     success: 您的消息已成功发送，我们将很快回复您
   views:
+    riseup:
+      training_preview: 预览此training
     riseupcontent:
       ctas:
         playlist:

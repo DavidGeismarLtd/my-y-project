@@ -693,7 +693,7 @@ ar:
       active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
       active_languages_filter: مرشحات اللغات المرئية
       active_skills_filter: مرشحات المهارات المرئية
-      active_entities_filter: Visible entities filters
+      active_entities_filter: مرشحات الكيانات المرئية
       google_tag_manager_container_id: معرّف حاوية GTM
       send_customer_confirmation_email: إرسال بريد إلكتروني لتأكيد العميل
       maintenance_message: رسالة الصيانة
@@ -1474,7 +1474,7 @@ ar:
         active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
         active_languages_filter: مرشحات اللغة المرئية
         active_skills_filter: مرشحات المهارات المرئية
-        active_entities_filter: Visible entities filters
+        active_entities_filter: مرشحات الكيانات المرئية
         google_tag_manager_container_id: معرّف حاوية GTM
         send_customer_confirmation_email: إرسال بريد إلكتروني لتأكيد العميل
         maintenance_message: رسالة الصيانة
@@ -2261,7 +2261,7 @@ ar:
         active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
         active_languages_filter: مرشحات اللغة المرئية
         active_skills_filter: مرشحات المهارات المرئية
-        active_entities_filter: Visible entities filters
+        active_entities_filter: مرشحات الكيانات المرئية
         google_tag_manager_container_id: معرف حاوية GTM
         send_customer_confirmation_email: إرسال بريد إلكتروني لتأكيد العميل
         maintenance_message: رسالة صيانة
@@ -3496,7 +3496,7 @@ ar:
         active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
         active_languages_filter: مرشحات اللغة المرئية
         active_skills_filter: مرشحات المهارات المرئية
-        active_entities_filter: Visible entities filters
+        active_entities_filter: مرشحات الكيانات المرئية
         google_tag_manager_container_id: معرف حاوية GTM
         send_customer_confirmation_email: إرسال بريد إلكتروني لتأكيد العميل
         maintenance_message: رسالة الصيانة
@@ -4214,6 +4214,8 @@ ar:
   callback_form_submission:
     success: تم إرسال رسالتك بنجاح، وسنعاود الاتصال بك قريبًا
   views:
+    riseup:
+      training_preview: استعراض هذا التدريب
     riseupcontent:
       ctas:
         playlist:

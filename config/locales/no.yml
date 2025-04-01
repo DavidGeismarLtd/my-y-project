@@ -3984,6 +3984,8 @@
   callback_form_submission:
     success: Din melding ble sendt, vi vil komme tilbake til deg kort tid
   views:
+    riseup:
+      training_preview: Forhåndsvis denne treningen
     riseupcontent:
       ctas:
         playlist:

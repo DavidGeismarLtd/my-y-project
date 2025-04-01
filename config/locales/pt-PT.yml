@@ -693,7 +693,7 @@ pt:
       active_checkout_types_filter: Filtros de modelos de negócios visíveis
       active_languages_filter: Filtros de idioma visíveis
       active_skills_filter: Filtros de competências visíveis
-      active_entities_filter: Visible entities filters
+      active_entities_filter: Filtros de entidades visíveis
       google_tag_manager_container_id: ID do contentor GTM
       send_customer_confirmation_email: Enviar e-mail de confirmação ao cliente
       maintenance_message: Mensagem de manutenção
@@ -1474,7 +1474,7 @@ pt:
         active_checkout_types_filter: Filtros de modelos de negócios visíveis
         active_languages_filter: Filtros de idioma visíveis
         active_skills_filter: Filtros de habilidades visíveis
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Filtros de entidades visíveis
         google_tag_manager_container_id: ID do contêiner do GTM
         send_customer_confirmation_email: Enviar e-mail de confirmação ao cliente
         maintenance_message: Mensagem de manutenção
@@ -2261,7 +2261,7 @@ pt:
         active_checkout_types_filter: Filtros de modelos de negócio visíveis
         active_languages_filter: Filtros de idiomas visíveis
         active_skills_filter: Filtros de competências visíveis
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Filtros de entidades visíveis
         google_tag_manager_container_id: ID do container do GTM
         send_customer_confirmation_email: Enviar e-mail de confirmação do cliente
         maintenance_message: Mensagem de manutenção
@@ -3264,7 +3264,7 @@ pt:
         active_checkout_types_filter: Filtros de modelos de negócios visíveis
         active_languages_filter: Filtros de idioma visíveis
         active_skills_filter: Filtros de Competências visíveis
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Filtros de entidades visíveis
         google_tag_manager_container_id: ID do contentor GTM
         send_customer_confirmation_email: Enviar email de confirmação ao cliente
         maintenance_message: Mensagem de manutenção
@@ -3984,6 +3984,8 @@ pt:
   callback_form_submission:
     success: A sua mensagem foi enviada com sucesso. Entraremos em contato em breve.
   views:
+    riseup:
+      training_preview: Pré-visualizar esta formação
     riseupcontent:
       ctas:
         playlist:

@@ -693,7 +693,7 @@ ru:
       active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
       active_languages_filter: Видимые языковые фильтры
       active_skills_filter: Видимые фильтры навыков
-      active_entities_filter: Visible entities filters
+      active_entities_filter: Фильтры видимых сущностей
       google_tag_manager_container_id: ID контейнера GTM
       send_customer_confirmation_email: Отправлять электронное письмо с подтверждением клиенту
       maintenance_message: Сообщение об обслуживании
@@ -1474,7 +1474,7 @@ ru:
         active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
         active_languages_filter: Отображаемые языковые фильтры
         active_skills_filter: Фильтры видимых навыков
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Фильтры видимых сущностей
         google_tag_manager_container_id: ID контейнера GTM
         send_customer_confirmation_email: Отправить клиенту электронное письмо с подтверждением
         maintenance_message: Сообщение о техническом обслуживании
@@ -2261,7 +2261,7 @@ ru:
         active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
         active_languages_filter: Отображаемые языковые фильтры
         active_skills_filter: Отображаемые фильтры навыков
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Фильтры видимых сущностей
         google_tag_manager_container_id: Идентификатор контейнера GTM
         send_customer_confirmation_email: Отправить клиенту электронное письмо с подтверждением
         maintenance_message: Сообщение о техническом обслуживании
@@ -3380,7 +3380,7 @@ ru:
         active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
         active_languages_filter: Отображаемые языковые фильтры
         active_skills_filter: Отображаемые фильтры навыков
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Фильтры видимых сущностей
         google_tag_manager_container_id: Идентификатор контейнера GTM
         send_customer_confirmation_email: Отправить клиенту электронное письмо с подтверждением
         maintenance_message: Сообщение о техническом обслуживании
@@ -4100,6 +4100,8 @@ ru:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    riseup:
+      training_preview: Предварительный просмотр этого training
     riseupcontent:
       ctas:
         playlist:

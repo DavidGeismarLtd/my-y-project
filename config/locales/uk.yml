@@ -693,7 +693,7 @@ uk:
       active_checkout_types_filter: Видимі фільтри бізнес-моделей
       active_languages_filter: Видимі мовні фільтри
       active_skills_filter: Фільтри видимих навичок
-      active_entities_filter: Visible entities filters
+      active_entities_filter: Фільтри видимих об'єктів
       google_tag_manager_container_id: Ідентифікатор контейнера GTM
       send_customer_confirmation_email: Надіслати електронний лист із підтвердженням клієнта
       maintenance_message: Повідомлення про технічне обслуговування
@@ -1474,7 +1474,7 @@ uk:
         active_checkout_types_filter: Видимі фільтри бізнес-моделей
         active_languages_filter: Видимі мовні фільтри
         active_skills_filter: Фільтри доступних навичок
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Фільтри видимих об'єктів
         google_tag_manager_container_id: ID контейнера GTM
         send_customer_confirmation_email: Надіслати електронного листа з підтвердженням для клієнта
         maintenance_message: Повідомлення про технічне обслуговування
@@ -2261,7 +2261,7 @@ uk:
         active_checkout_types_filter: Видимі фільтри бізнес-моделей
         active_languages_filter: Видимі мовні фільтри
         active_skills_filter: Фільтри видимих навичок
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Фільтри видимих об'єктів
         google_tag_manager_container_id: Ідентифікатор контейнера GTM
         send_customer_confirmation_email: Надіслати електронного листа з підтвердженням клієнту
         maintenance_message: Повідомлення про технічне обслуговування
@@ -3380,7 +3380,7 @@ uk:
         active_checkout_types_filter: Видимі фільтри бізнес-моделей
         active_languages_filter: Видимі мовні фільтри
         active_skills_filter: Видимі фільтри навичок
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Фільтри видимих об'єктів
         google_tag_manager_container_id: Ідентифікатор контейнера GTM
         send_customer_confirmation_email: Надіслати електронного листа з підтвердженням для користувача
         maintenance_message: Повідомлення про технічне обслуговування
@@ -4100,6 +4100,8 @@ uk:
   callback_form_submission:
     success: Ваш запит прийнято, ми зв'яжемося з вами найближчим часом
   views:
+    riseup:
+      training_preview: Переглянути цей тренінг
     riseupcontent:
       ctas:
         playlist:

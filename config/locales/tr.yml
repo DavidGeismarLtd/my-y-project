@@ -693,7 +693,7 @@ tr:
       active_checkout_types_filter: Görünür iş modelleri filtreleri
       active_languages_filter: Görünür dil filtreleri
       active_skills_filter: Görünür yetenek filtreleri
-      active_entities_filter: Visible entities filters
+      active_entities_filter: Görünür varlık filtreleri
       google_tag_manager_container_id: GTM kapsayıcı kimliği
       send_customer_confirmation_email: Müşteri onay e-postasını gönder
       maintenance_message: Bakım mesajı
@@ -1474,7 +1474,7 @@ tr:
         active_checkout_types_filter: Görünür iş modeli filtreleri
         active_languages_filter: Görünür dil filtreleri
         active_skills_filter: Görünür beceri filtreleri
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Görünür varlık filtreleri
         google_tag_manager_container_id: GTM kapsayıcı kimliği
         send_customer_confirmation_email: Müşteri onay e-postasını gönder
         maintenance_message: Bakım mesajı
@@ -2261,7 +2261,7 @@ tr:
         active_checkout_types_filter: Görünür iş modelleri filtreleri
         active_languages_filter: Görünür dil filtreleri
         active_skills_filter: Görünür beceri filtreleri
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Görünür varlık filtreleri
         google_tag_manager_container_id: GTM kapsayıcı kimliği
         send_customer_confirmation_email: Müşteri onay e-postası gönder
         maintenance_message: Bakım mesajı
@@ -3264,7 +3264,7 @@ tr:
         active_checkout_types_filter: Görünür iş modelleri filtreleri
         active_languages_filter: Görünür dil filtreleri
         active_skills_filter: Görünür yetenek filtreleri
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Görünür varlık filtreleri
         google_tag_manager_container_id: GTM kapsayıcı kimliği
         send_customer_confirmation_email: Müşteri onay e-postası gönder
         maintenance_message: Bakım mesajı
@@ -3984,6 +3984,8 @@ tr:
   callback_form_submission:
     success: Mesajınız başarıyla gönderildi, en kısa sürede size geri döneceğiz.
   views:
+    riseup:
+      training_preview: Bu eğitimi önizleme
     riseupcontent:
       ctas:
         playlist:

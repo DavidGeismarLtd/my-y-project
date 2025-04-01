@@ -693,7 +693,7 @@ cs:
       active_checkout_types_filter: Viditelné filtry obchodních modelů
       active_languages_filter: Viditelné jazykové filtry
       active_skills_filter: Viditelné filtry dovedností
-      active_entities_filter: Visible entities filters
+      active_entities_filter: Filtry viditelných entit
       google_tag_manager_container_id: ID kontejneru GTM
       send_customer_confirmation_email: Posílat potvrzovací e-mail zákazníkovi
       maintenance_message: Zpráva o údržbě
@@ -1474,7 +1474,7 @@ cs:
         active_checkout_types_filter: Viditelné filtry obchodních modelů
         active_languages_filter: Viditelné jazykové filtry
         active_skills_filter: Filtry viditelných dovedností
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Filtry viditelných entit
         google_tag_manager_container_id: ID kontejneru GTM
         send_customer_confirmation_email: Odeslat e-mail s potvrzením zákazníka
         maintenance_message: Zpráva o údržbě
@@ -2261,7 +2261,7 @@ cs:
         active_checkout_types_filter: Viditelné filtry obchodních modelů
         active_languages_filter: Viditelné jazykové filtry
         active_skills_filter: Viditelné filtry dovedností
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Filtry viditelných entit
         google_tag_manager_container_id: ID kontejneru GTM
         send_customer_confirmation_email: Odeslat potvrzovací e-mail zákazníkovi
         maintenance_message: Zpráva o údržbě
@@ -3380,7 +3380,7 @@ cs:
         active_checkout_types_filter: Viditelné filtry obchodních modelů
         active_languages_filter: Viditelné jazykové filtry
         active_skills_filter: Viditelné filtry dovedností
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Filtry viditelných entit
         google_tag_manager_container_id: ID kontejneru GTM
         send_customer_confirmation_email: Odeslat e-mail s potvrzením pro zákazníka
         maintenance_message: Zpráva o údržbě
@@ -4100,6 +4100,8 @@ cs:
   callback_form_submission:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
+    riseup:
+      training_preview: Náhled tohoto školení
     riseupcontent:
       ctas:
         playlist:

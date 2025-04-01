@@ -693,7 +693,7 @@ bg:
       active_checkout_types_filter: Видими филтри за бизнес модели
       active_languages_filter: Видими езикови филтри
       active_skills_filter: Видими филтри за умения
-      active_entities_filter: Visible entities filters
+      active_entities_filter: Филтри за видими обекти
       google_tag_manager_container_id: Идентификационен номер на контейнер на GTM
       send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
       maintenance_message: Съобщение за поддръжка
@@ -1474,7 +1474,7 @@ bg:
         active_checkout_types_filter: Видими филтри за бизнес модели
         active_languages_filter: Видими езикови филтри
         active_skills_filter: Филтри за видими умения
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Филтри за видими обекти
         google_tag_manager_container_id: Идентификатор на контейнер на GTM
         send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
         maintenance_message: Съобщение за поддръжка
@@ -2261,7 +2261,7 @@ bg:
         active_checkout_types_filter: Видими филтри за бизнес модели
         active_languages_filter: Видими езикови филтри
         active_skills_filter: Видими филтри за умения
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Филтри за видими обекти
         google_tag_manager_container_id: Идент. номер на контейнер на GTM
         send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
         maintenance_message: Съобщение за поддръжка
@@ -3264,7 +3264,7 @@ bg:
         active_checkout_types_filter: Видими филтри на бизнес модели
         active_languages_filter: Видими езикови филтри
         active_skills_filter: Видими филтри за умения
-        active_entities_filter: Visible entities filters
+        active_entities_filter: Филтри за видими обекти
         google_tag_manager_container_id: Идентификационен номер на контейнер на GTM
         send_customer_confirmation_email: Изпращане на имейл за потвърждение до клиента
         maintenance_message: Съобщение за поддръжка
@@ -3984,6 +3984,8 @@ bg:
   callback_form_submission:
     success: Вашето съобщение беше изпратено успешно. Ще се свържем с вас скоро.
   views:
+    riseup:
+      training_preview: Преглед на този training
     riseupcontent:
       ctas:
         playlist:

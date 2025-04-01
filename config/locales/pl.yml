@@ -4100,6 +4100,8 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    riseup:
+      training_preview: Podgląd tej klasy
     riseupcontent:
       ctas:
         playlist:

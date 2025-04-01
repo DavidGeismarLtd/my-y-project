@@ -3924,6 +3924,8 @@ vi:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    riseup:
+      training_preview: Xem trước training này
     riseupcontent:
       ctas:
         playlist:

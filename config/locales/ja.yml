@@ -3926,6 +3926,8 @@ ja:
   callback_form_submission:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
+    riseup:
+      training_preview: このtrainingをプレビューする
     riseupcontent:
       ctas:
         playlist:

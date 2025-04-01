@@ -4042,6 +4042,8 @@ sr-Latn:
   callback_form_submission:
     success: Vaša poruka je uspešno poslata, uskoro ćemo vam se javiti
   views:
+    riseup:
+      training_preview: Pregled ovog traininga
     riseupcontent:
       ctas:
         playlist:

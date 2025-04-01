@@ -3984,6 +3984,8 @@ el:
   callback_form_submission:
     success: Το μήνυμά σας στάλθηκε επιτυχώς, θα επικοινωνήσουμε μαζί σας σύντομα
   views:
+    riseup:
+      training_preview: Προεπισκόπηση αυτού του training
     riseupcontent:
       ctas:
         playlist:

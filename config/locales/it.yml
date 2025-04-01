@@ -3984,6 +3984,8 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    riseup:
+      training_preview: Visualizza l'anteprima di questa formazione
     riseupcontent:
       ctas:
         playlist:

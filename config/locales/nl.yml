@@ -3984,6 +3984,8 @@ nl:
   callback_form_submission:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
+    riseup:
+      training_preview: Voorbeeld van deze training
     riseupcontent:
       ctas:
         playlist:

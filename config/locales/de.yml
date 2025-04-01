@@ -3984,6 +3984,8 @@ de:
   callback_form_submission:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
+    riseup:
+      training_preview: Vorschau dieser Klassen
     riseupcontent:
       ctas:
         playlist:

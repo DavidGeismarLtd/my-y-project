@@ -693,7 +693,7 @@ th:
       active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
       active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
       active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
-      active_entities_filter: Visible entities filters
+      active_entities_filter: ตัวกรองเอนทิตีที่มองเห็นได้
       google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
       send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
       maintenance_message: ข้อความการบำรุงรักษา
@@ -1474,7 +1474,7 @@ th:
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
         active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
-        active_entities_filter: Visible entities filters
+        active_entities_filter: ตัวกรองเอนทิตีที่มองเห็นได้
         google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
         send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
         maintenance_message: ข้อความการบำรุงรักษา
@@ -2261,7 +2261,7 @@ th:
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
         active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
-        active_entities_filter: Visible entities filters
+        active_entities_filter: ตัวกรองเอนทิตีที่มองเห็นได้
         google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
         send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
         maintenance_message: ข้อความการบำรุงรักษา
@@ -3206,7 +3206,7 @@ th:
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
         active_skills_filter: ตัวกรองทักษะที่มองเห็นได้
-        active_entities_filter: Visible entities filters
+        active_entities_filter: ตัวกรองเอนทิตีที่มองเห็นได้
         google_tag_manager_container_id: รหัสคอนเทนเนอร์ GTM
         send_customer_confirmation_email: ส่งอีเมลยืนยันลูกค้า
         maintenance_message: ข้อความการบำรุงรักษา
@@ -3926,6 +3926,8 @@ th:
   callback_form_submission:
     success: ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับหาคุณในเร็วๆ นี้
   views:
+    riseup:
+      training_preview: ดูตัวอย่าง training นี้
     riseupcontent:
       ctas:
         playlist:
