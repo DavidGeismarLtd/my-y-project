@@ -1,8 +1,11 @@
 <div>
   <div class="mb-2">
     <% if cart_has_product %>
-      <%= component(:button_primary, t('riseupcontent.ctas.playlist.access'), cart_path) %>
+      <%= component(:button_primary,  t('ctas.cart.access'), cart_path) %>
     <% else %>
+      <%= component(:button_primary, t('ctas.watch_demo')) do %>
+         <i class="fa-solid fa-cart-shopping"></i>
+      <% end %>
       <%= link_to(
         add_to_cart_path(
           checkout: {
