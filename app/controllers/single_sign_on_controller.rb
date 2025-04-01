@@ -64,7 +64,7 @@ class SingleSignOnController < ApplicationController
     role = yunoo_role(user_info['role'])
     common_attrs = {
       password: SecureRandom.hex(8),
-      email: user_info['email'],  # may be blank for JWT users
+      email: user_info['email'].presence,  # may be blank for JWT users
       first_name: user_info['firstname'],
       last_name: user_info['lastname'],
       account: current_tenant,
