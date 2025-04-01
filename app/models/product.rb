@@ -178,6 +178,8 @@ class Product < ApplicationRecord
   has_many :registrations, dependent: :nullify
   has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products
+  has_many :entities_products, dependent: :destroy
+  has_many :entities, through: :entities_products
   has_many :products_testimonials, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials

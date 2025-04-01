@@ -4673,6 +4673,7 @@ el:
         filter_by_language: Φιλτράρισμα κατά γλώσσα
         filter_by_skill: Φιλτράρισμα κατά δεξιότητα
         filter_by_category: Φιλτράρισμα κατά κατηγορία
+        filter_by_entity: Φίλτρο ανά συνεργάτη
         featured_category: '%{category} εκπαιδευτικά προγράμματα'
         featured_language: 'Εκπαιδευτικά προγράμματα σε'
         admin:

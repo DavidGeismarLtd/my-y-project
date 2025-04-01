@@ -4673,6 +4673,7 @@ bg:
         filter_by_language: Филтриране по език
         filter_by_skill: Филтриране по умение
         filter_by_category: Филтриране по категория
+        filter_by_entity: Филтриране по партньор
         featured_category: '%{category} обучения'
         featured_language: 'Обучения на'
         admin:

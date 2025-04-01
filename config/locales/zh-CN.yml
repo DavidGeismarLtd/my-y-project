@@ -4609,6 +4609,7 @@ zh-CN:
         filter_by_language: 按语言筛选
         filter_by_skill: 按技能筛选
         filter_by_category: 按类别筛选
+        filter_by_entity: 按合作伙伴筛选
         featured_category: '%{category}课程'
         featured_language: '以...的形式进行的课程'
         admin:

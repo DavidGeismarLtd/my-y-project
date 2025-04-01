@@ -4611,6 +4611,7 @@ th:
         filter_by_language: ภาษาของผู้ใช้
         filter_by_skill: กรองตามทักษะ
         filter_by_category: กรองตามกลุ่ม
+        filter_by_entity: กรองตามพันธมิตร
         featured_category: 'การฝึกอบรม %{category} รายการ'
         featured_language: 'หลักสูตรที่สอนเป็นภาษา'
         admin:

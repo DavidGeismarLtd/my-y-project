@@ -4611,6 +4611,7 @@ ja:
         filter_by_language: ユーザーの言語
         filter_by_skill: スキル別で絞り込む
         filter_by_category: カテゴリー別にフィルター
+        filter_by_entity: パートナーでフィルター
         featured_category: '%{category} 件のトレーニング'
         featured_language: '言語のコース：'
         admin:

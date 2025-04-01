@@ -4673,6 +4673,7 @@
         filter_by_language: Filtrer etter språk
         filter_by_skill: Filtrer etter ferdighet
         filter_by_category: Filtrer etter kategori
+        filter_by_entity: Filtrer etter partner
         featured_category: '%{category} kurs'
         featured_language: 'Kurs i'
         admin:

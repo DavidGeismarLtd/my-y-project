@@ -4673,6 +4673,7 @@ nl:
         filter_by_language: Filteren op taal
         filter_by_skill: Filteren op vaardigheid
         filter_by_category: Filteren op categorie
+        filter_by_entity: Filteren op partners
         featured_category: '%{category} cursussen'
         featured_language: 'Cursussen in'
         admin:

@@ -2366,6 +2366,7 @@ en:
         filter_by_language: Filter by language
         filter_by_skill: Filter by skill
         filter_by_category: Filter by category
+        filter_by_entity: Filter by partner
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:

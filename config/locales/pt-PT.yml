@@ -4673,6 +4673,7 @@ pt:
         filter_by_language: Filtrar por idioma
         filter_by_skill: Filtrar por competências
         filter_by_category: Filtrar por categoria
+        filter_by_entity: Filtrar por parceiro
         featured_category: 'Formações %{category}'
         featured_language: 'Formações em'
         admin:

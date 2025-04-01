@@ -4797,6 +4797,7 @@ uk:
         filter_by_language: Мова користувача
         filter_by_skill: Фільтрувати за навичкою
         filter_by_category: Фільтрувати за категорією
+        filter_by_entity: Фільтрувати за партнером
         featured_category: 'Тренінги: %{category}'
         featured_language: 'Курси на'
         admin:

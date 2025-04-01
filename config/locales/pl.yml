@@ -4797,6 +4797,7 @@ pl:
         filter_by_language: Filtruj według języka
         filter_by_skill: Filtruj według umiejętności
         filter_by_category: Filtruj według kategorii
+        filter_by_entity: Filtruj według partnera
         featured_category: 'szkolenia: %{category}'
         featured_language: 'Kursy w'
         admin:

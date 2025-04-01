@@ -4797,6 +4797,7 @@ cs:
         filter_by_language: Jazyk uživatele
         filter_by_skill: Filtrovat podle dovednosti
         filter_by_category: Filtrovat podle kategorie
+        filter_by_entity: Filtrovat podle partnera
         featured_category: '%{category} školení'
         featured_language: 'Školení v'
         admin:

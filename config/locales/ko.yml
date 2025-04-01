@@ -4611,6 +4611,7 @@ ko:
         filter_by_language: 언어별 필터링
         filter_by_skill: 기술별 필터링
         filter_by_category: 카테고리별 필터링
+        filter_by_entity: 파트너별 필터
         featured_category: '%{category} 교육'
         featured_language: '교육언어'
         admin:

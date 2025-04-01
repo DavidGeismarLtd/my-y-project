@@ -4735,6 +4735,7 @@ sr-Latn:
         filter_by_language: Filtrirajte po jeziku
         filter_by_skill: Filtrirajte po veštini
         filter_by_category: Filtrirajte po kategoriji
+        filter_by_entity: Filtrirajte po partneru
         featured_category: 'Kursevi %{category}'
         featured_language: 'Kursevi na jeziku'
         admin:

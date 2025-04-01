@@ -4797,6 +4797,7 @@ ru:
         filter_by_language: Язык пользователя
         filter_by_skill: Фильтровать по навыку
         filter_by_category: Фильтровать по категории
+        filter_by_entity: Фильтровать по партнеру
         featured_category: 'Тренингов %{category}'
         featured_language: 'Тренинги на'
         admin:

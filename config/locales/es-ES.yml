@@ -4673,6 +4673,7 @@ es:
         filter_by_language: Filtrar por idioma
         filter_by_skill: Filtrar por habilidad
         filter_by_category: Filtrar por categoría
+        filter_by_entity: Filtrar por socio
         featured_category: 'Cursos de %{category}'
         featured_language: 'Cursos en'
         admin:

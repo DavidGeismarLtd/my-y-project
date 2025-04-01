@@ -4735,6 +4735,7 @@ ro:
         filter_by_language: Filtrați după limbă
         filter_by_skill: Filtrați după competențe
         filter_by_category: Filtrați după categorie
+        filter_by_entity: Filtrați după partener
         featured_category: 'Cursuri %{category}'
         featured_language: 'Cursuri în'
         admin:

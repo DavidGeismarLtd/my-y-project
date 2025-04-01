@@ -4673,6 +4673,7 @@ tr:
         filter_by_language: Kullanıcı dili
         filter_by_skill: Yeteneğe göre filtrele
         filter_by_category: Kategoriye göre filtrele
+        filter_by_entity: Ortağa göre filtrele
         featured_category: '%{category} Kurslar'
         featured_language: 'Kurslar -'
         admin:

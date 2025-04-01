@@ -4919,6 +4919,7 @@ ar:
         filter_by_language: لغة المستخدم
         filter_by_skill: تصفية حسب المهارة
         filter_by_category: Filter by category
+        filter_by_entity: تصفية حسب الشريك
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:
