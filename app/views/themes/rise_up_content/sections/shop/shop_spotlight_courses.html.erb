@@ -1,14 +1,9 @@
 
-<% paddingTop = section.settings.hide_title.true? ? "pt-4" : "pt-16 lg:pt-[100px]" %>
-<% paddingBottom = section.settings.hide_cta.true? ? "pb-4" : "pb-16 lg:pb-[100px]" %>
-<%= maglev_section.wrapper_tag.section class: "shop-spotlight-courses-section #{paddingTop} #{paddingBottom} px-4 md:px-10 overflow-hidden bg-riseup-bg-dark relative" do %>
+<% padding_top = section.settings.hide_title.true? ? "pt-4" : "pt-16 lg:pt-[100px]" %>
+<% padding_bottom = section.settings.hide_cta.true? ? "pb-4" : "pb-16 lg:pb-[100px]" %>
+<%= maglev_section.wrapper_tag.section class: "shop-spotlight-courses-section #{padding_top} #{padding_bottom} px-4 md:px-10 overflow-hidden bg-riseup-bg-dark relative" do %>
   <div class="max-w-[94.5rem] mx-auto relative">
     <% unless section.settings.hide_title.true? %>
-        <svg class="image-line-circle-top-left absolute top-0 left-[-400px] z-0" width="465" height="465" viewBox="0 0 465 465" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="232.098" cy="232.098" r="231.598" stroke="white" stroke-opacity="0.4" stroke-dasharray="10 10"/>
-        </svg>
-        
-
         <svg class="image-spot-circle-text-right absolute top-0 translate-x-[200px] translate-y-[-200px] z-0" width="523" height="523" viewBox="0 0 523 523" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g filter="url(#filter0_f_4607_670)">
             <circle cx="261.196" cy="261.196" r="101.196" fill="#D7D6FE" fill-opacity="0.4"/>
