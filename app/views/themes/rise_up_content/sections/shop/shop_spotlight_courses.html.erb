@@ -1,7 +1,7 @@
 
-<% paddingTop = section.settings.hide_title.true? ? "pt-4" : "pt-16 lg:pt-[100px]" %>
-<% paddingBottom = section.settings.hide_cta.true? ? "pb-4" : "pb-16 lg:pb-[100px]" %>
-<%= maglev_section.wrapper_tag.section class: "shop-spotlight-courses-section #{paddingTop} #{paddingBottom} px-4 md:px-10 overflow-hidden bg-riseup-bg-dark relative" do %>
+<% padding_top = section.settings.hide_title.true? ? "pt-4" : "pt-16 lg:pt-[100px]" %>
+<% padding_bottom = section.settings.hide_cta.true? ? "pb-4" : "pb-16 lg:pb-[100px]" %>
+<%= maglev_section.wrapper_tag.section class: "shop-spotlight-courses-section #{padding_top} #{padding_bottom} px-4 md:px-10 overflow-hidden bg-riseup-bg-dark relative" do %>
   <div class="max-w-[94.5rem] mx-auto relative">
     <% unless section.settings.hide_title.true? %>
         <svg class="image-spot-circle-text-right absolute top-0 translate-x-[200px] translate-y-[-200px] z-0" width="523" height="523" viewBox="0 0 523 523" fill="none" xmlns="http://www.w3.org/2000/svg">
