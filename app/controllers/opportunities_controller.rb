@@ -61,6 +61,7 @@ class OpportunitiesController < ApplicationController
       :to_contact_email,
       :to_contact_phone,
       :purchase_opportunity_number,
+      data: {},  # This allows any key within `data` if `data` is already a Parameters object
       line_items_attributes: %i[id _destroy product_id quantity],
       line_items: %i[id _destroy product_id quantity]
     )
