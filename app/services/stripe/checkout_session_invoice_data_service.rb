@@ -20,7 +20,10 @@ module Stripe
 
     def generic_invoice_data
       {
-        description: training_details
+        description: training_details,
+        metadata: {
+          billing_reason: 'yunoo_checkout_session'
+        }
       }
     end
 

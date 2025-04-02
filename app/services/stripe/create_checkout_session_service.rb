@@ -341,8 +341,7 @@ module Stripe
         shop_id: shop.id,
         user_id: user.id,
         products: cart_with_stripe_prices.to_json,
-        account_id: account.id,
-        billing_reason: 'yunoo_checkout_session'
+        account_id: account.id
       }
     end
 
