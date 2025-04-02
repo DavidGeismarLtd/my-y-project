@@ -175,7 +175,13 @@ module StripeWebhooks
     def handle_paid_invoice
       # the invoice should be created if it does not exist
       # accesses or organizations_credits should be created
+      Rails.logger.info "Invoice paid: #{payload_object['id']}"
+      #log payload object
+      Rails.logger.info "Invoice payload: #{payload_object.inspect}"
+      # log metadata
+      Rails.logger.info "Invoice metadata: #{payload_object[:metadata].inspect}"
       if payload_object[:metadata][:billing_reason] == 'yunoo_checkout_session'
+        Rails.logger.info "Post payment invoice with billing reason Invoice paid from checkout session: #{payload_object['id']}"
         # just creates the invoice and links it to the right payment transaction
         # no need to deliver access
         handle_post_checkout_invoice
