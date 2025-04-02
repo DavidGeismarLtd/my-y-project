@@ -112,14 +112,13 @@
         </div>
 
         <div class="w-full flex flex-col gap-2 min-w-[1px]">
-
           <% if current_tenant.invoicing_service_stripe? %>
-          <div class="rounded-lg bg-white p-6 border border-riseup-inputs-border-default">
-            <div class="text-2xl font-bold mb-4">
-              <%= I18n.t('views.users.show.invoices') %>
+            <div class="rounded-lg bg-white p-6 border border-riseup-inputs-border-default">
+              <div class="text-2xl font-bold mb-4">
+                <%= I18n.t('views.users.show.invoices') %>
+              </div>
+              <%= render 'invoices', invoices: current_user.invoices %>
             </div>
-            <%= render 'invoices', invoices: current_user.invoices %>
-          </div>
           <% end %>
 
           <% if current_user.quotes.present? %>
