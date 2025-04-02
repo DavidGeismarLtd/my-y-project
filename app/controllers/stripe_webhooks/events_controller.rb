@@ -182,6 +182,7 @@ module StripeWebhooks
       Rails.logger.info "Invoice metadata: #{payload_object[:metadata].inspect}"
       if payload_object[:metadata][:billing_reason] == 'yunoo_checkout_session'
         Rails.logger.info "Post payment invoice with billing reason Invoice paid from checkout session: #{payload_object['id']}"
+        Rails.logger.info "Invoice payload: #{payload_object.inspect}"
         # just creates the invoice and links it to the right payment transaction
         # no need to deliver access
         handle_post_checkout_invoice
@@ -195,6 +196,7 @@ module StripeWebhooks
     end
 
     def handle_post_checkout_invoice
+      
       Invoices::CreateFromStripePaymentIntentJob.perform_later(
         payload_object['id'],
         payload_object['payment_intent'],
