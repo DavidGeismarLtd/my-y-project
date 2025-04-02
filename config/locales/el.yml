@@ -1,9 +1,4 @@
 el:
-  playlist:
-    show:
-      title: "Η λίστα αναπαραγωγής σας"
-      ask_for_quote: "Αίτημα της εξατομικευμένης προσφοράς σας"
-      register_interest: "Εγγραφή του ενδιαφέροντός σας"
   screen_reader:
     cart:
       heading: "Αντικείμενα στο καλάθι αγορών σας"
@@ -444,6 +439,15 @@ el:
       to_country: "Χώρα"
       to_postal_code: "Ταχυδρομικός κωδικός"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email του υπογράφοντα της προσφοράς
+        collaborators_count: Αριθμός συνεργατών
+        phone_number: Αριθμός τηλεφώνου
+        collaborators_count_options:
+          between_0_and_1000: Μεταξύ 0 και 1000
+          between_1001_and_5000: Μεταξύ 1000 και 5000
+          between_5001_and_10000: Μεταξύ 5000 και 10000
+          more_than_10000: Περισσότερο από 10000 προβολή
       user: Χρήστης
       status: Κατάσταση
       line_items: Στοιχεία γραμμής
@@ -1225,6 +1229,15 @@ el:
         to_country: Χώρα
         to_postal_code: Ταχυδρομικός κωδικός
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email του υπογράφοντα της προσφοράς
+          collaborators_count: Αριθμός συνεργατών
+          phone_number: Αριθμός τηλεφώνου
+          collaborators_count_options:
+            between_0_and_1000: Μεταξύ 0 και 1000
+            between_1001_and_5000: Μεταξύ 1000 και 5000
+            between_5001_and_10000: Μεταξύ 5000 και 10000
+            more_than_10000: Περισσότερο από 10000
         user: Χρήστης
         status: Κατάσταση
         line_items: Στοιχεία γραμμής
@@ -2012,6 +2025,15 @@ el:
         to_country: Χώρα
         to_postal_code: Ταχυδρομικός κωδικός
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email του υπογράφοντος της προσφοράς
+          collaborators_count: Αριθμός συνεργατών
+          phone_number: Αριθμός τηλεφώνου
+          collaborators_count_options:
+            between_0_and_1000: Μεταξύ 0 και 1000
+            between_1001_and_5000: Μεταξύ 1000 και 5000
+            between_5001_and_10000: Μεταξύ 5000 και 10000
+            more_than_10000: Περισσότερο από 10000
         user: Χρήστης
         status: Κατάσταση
         line_items: Στοιχεία γραμμής
@@ -3015,6 +3037,15 @@ el:
         to_country: Χώρα
         to_postal_code: Ταχυδρομικός κωδικός
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email του υπογράφοντος της προσφοράς
+          collaborators_count: Αριθμός συνεργατών
+          phone_number: Αριθμός τηλεφώνου
+          collaborators_count_options:
+            between_0_and_1000: Μεταξύ 0 και 1000
+            between_1001_and_5000: Μεταξύ 1000 και 5000
+            between_5001_and_10000: Μεταξύ 5000 και 10000
+            more_than_10000: Περισσότερο από 10000
         user: Χρήστης
         status: Κατάσταση
         line_items: Στοιχεία γραμμής
@@ -3987,12 +4018,18 @@ el:
     riseup:
       training_preview: Προεπισκόπηση αυτού του training
     riseupcontent:
+      cart:
+        modal:
+          title: "Αίτημα για την εξατομικευμένη προσφορά σας"
+          subtitle: "Θα λάβετε την εξατομικευμένη προσφορά σας, επιτρέποντάς σας να παραγγείλετε την Playlist του περιεχομένου σας. Η προσφορά μας βασίζεται στο περιεχόμενο που έχετε επιλέξει στο Καλάθι σας. Μόλις υπογραφεί, η παραγγελία αυτή γίνεται συνδρομή που σας παρέχει απεριόριστη πρόσβαση σε αυτό το περιεχόμενο για ένα έτος (με βάση τον αριθμό των υπαλλήλων σας). Μπορείτε να επικοινωνήσετε με τον ειδικό μας για οποιαδήποτε ερώτηση."
       ctas:
         playlist:
           access: Πρόσβαση στη λίστα αναπαραγωγής
           add: Προσθήκη στη λίστα αναπαραγωγής
       playlist:
         show:
+          ask_for_quote: "Αίτημα για την εξατομικευμένη προσφορά σας"
+          register_interest: "Εγγραφή του ενδιαφέροντός σας"
           order_summary: Περίληψη λίστας αναπαραγωγής
           total: Σύνολο
           title: Η λίστα αναπαραγωγής σας

@@ -1,9 +1,4 @@
 nl:
-  playlist:
-    show:
-      title: "Uw afspeellijst"
-      ask_for_quote: "Vraag uw persoonlijke offerte aan"
-      register_interest: "Registreer uw interesse"
   screen_reader:
     cart:
       heading: "Artikelen in uw winkelwagen"
@@ -444,6 +439,15 @@ nl:
       to_country: "Land"
       to_postal_code: "Postcode"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
+        collaborators_count: Aantal collaborators
+        phone_number: Telefoonnummer
+        collaborators_count_options:
+          between_0_and_1000: Tussen 0 en 1000
+          between_1001_and_5000: Tussen 1000 en 5000
+          between_5001_and_10000: Tussen 5000 en 10000
+          more_than_10000: Meer dan 10000
       user: Gebruiker
       status: Status
       line_items: Regelitems
@@ -1225,6 +1229,15 @@ nl:
         to_country: Land
         to_postal_code: Postcode
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
+          collaborators_count: Aantal collaborators
+          phone_number: Telefoonnummer
+          collaborators_count_options:
+            between_0_and_1000: Tussen 0 en 1000
+            between_1001_and_5000: Tussen 1000 en 5000
+            between_5001_and_10000: Tussen 5000 en 10000
+            more_than_10000: Meer dan 10000
         user: Gebruiker
         status: Status
         line_items: Regelitems
@@ -2012,6 +2025,15 @@ nl:
         to_country: Land
         to_postal_code: Postcode
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
+          collaborators_count: Aantal collaborators
+          phone_number: Telefoonnummer
+          collaborators_count_options:
+            between_0_and_1000: Tussen 0 en 1000
+            between_1001_and_5000: Tussen 1000 en 5000
+            between_5001_and_10000: Tussen 5000 en 10000
+            more_than_10000: Meer dan 10000
         user: Gebruiker
         status: Status
         line_items: Regelitems
@@ -3015,6 +3037,15 @@ nl:
         to_country: Land
         to_postal_code: Postcode
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
+          collaborators_count: Aantal collaborators
+          phone_number: Telefoonnummer
+          collaborators_count_options:
+            between_0_and_1000: Tussen 0 en 1000
+            between_1001_and_5000: Tussen 1000 en 5000
+            between_5001_and_10000: Tussen 5000 en 10000
+            more_than_10000: Meer dan 10000
         user: Gebruiker
         status: Status
         line_items: Regelitems
@@ -3987,12 +4018,18 @@ nl:
     riseup:
       training_preview: Voorbeeld van deze training
     riseupcontent:
+      cart:
+        modal:
+          title: "Verzoek uw gepersonaliseerde offerte"
+          subtitle: "U ontvangt uw gepersonaliseerde offerte, waarmee u uw content afspeellijst kunt bestellen. Ons aanbod is gebaseerd op de content die u in uw winkelwagen heeft geselecteerd. Zodra ondertekend, wordt deze bestelling een abonnement dat u een jaar lang onbeperkt toegang geeft tot deze content (gebaseerd op het aantal medewerkers). U kunt contact opnemen met onze expert voor eventuele vragen."
       ctas:
         playlist:
           access: Toegang tot de afspeellijst
           add: Toevoegen aan afspeellijst
       playlist:
         show:
+          ask_for_quote: "Verzoek uw persoonlijke offerte"
+          register_interest: "Registreer uw interesse"
           order_summary: Overzicht van de afspeellijst
           total: Totaal
           title: Uw afspeellijst

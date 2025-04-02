@@ -1,9 +1,4 @@
 it:
-  playlist:
-    show:
-      title: "La tua playlist"
-      ask_for_quote: "Richiedi la tua offerta personalizzata"
-      register_interest: "Registra il tuo interesse"
   screen_reader:
     cart:
       heading: "Articoli nel tuo carrello"
@@ -444,6 +439,15 @@ it:
       to_country: "Paese"
       to_postal_code: "CAP"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: E-mail del firmatario del preventivo
+        collaborators_count: Numero di collaboratori
+        phone_number: Numero di telefono
+        collaborators_count_options:
+          between_0_and_1000: Tra 0 e 1000
+          between_1001_and_5000: Tra 1000 e 5000
+          between_5001_and_10000: Tra 5000 e 10000
+          more_than_10000: Più di 10000
       user: utente
       status: Stato
       line_items: Prodotti
@@ -1225,6 +1229,15 @@ it:
         to_country: Paese
         to_postal_code: CAP
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail del firmatario del preventivo
+          collaborators_count: Numero di collaboratori
+          phone_number: Numero di telefono
+          collaborators_count_options:
+            between_0_and_1000: Tra 0 e 1000
+            between_1001_and_5000: Tra 1000 e 5000
+            between_5001_and_10000: Tra 5000 e 10000
+            more_than_10000: Più di 10000
         user: utente
         status: Stato
         line_items: Prodotti
@@ -2012,6 +2025,15 @@ it:
         to_country: Paese
         to_postal_code: CAP
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail del firmatario del preventivo
+          collaborators_count: Numero di collaboratori
+          phone_number: Numero di telefono
+          collaborators_count_options:
+            between_0_and_1000: Tra 0 e 1000
+            between_1001_and_5000: Tra 1000 e 5000
+            between_5001_and_10000: Tra 5000 e 10000
+            more_than_10000: Più di 10000
         user: utente
         status: Stato
         line_items: Prodotti
@@ -3015,6 +3037,15 @@ it:
         to_country: Paese
         to_postal_code: CAP
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail del firmatario del preventivo
+          collaborators_count: Numero di collaboratori
+          phone_number: Numero di telefono
+          collaborators_count_options:
+            between_0_and_1000: Tra 0 e 1000
+            between_1001_and_5000: Tra 1000 e 5000
+            between_5001_and_10000: Tra 5000 e 10000
+            more_than_10000: Più di 10000
         user: utente
         status: Stato
         line_items: Prodotti
@@ -3987,12 +4018,18 @@ it:
     riseup:
       training_preview: Visualizza l'anteprima di questa formazione
     riseupcontent:
+      cart:
+        modal:
+          title: "Richiedi il tuo preventivo personalizzato"
+          subtitle: "Riceverai il tuo preventivo personalizzato, che ti permetterà di ordinare la tua Playlist di contenuti. La nostra offerta si basa sui contenuti selezionati nel tuo Carrello. Una volta firmato, questo ordine diventa una sottoscrizione che ti dà accesso illimitato a questi contenuti per un anno (in base al numero di dipendenti). Puoi contattare il nostro esperto per qualsiasi domanda."
       ctas:
         playlist:
           access: Accedi alla playlist
           add: Aggiungi alla playlist
       playlist:
         show:
+          ask_for_quote: "Richiedi il tuo preventivo personalizzato"
+          register_interest: "Registra il tuo interesse"
           order_summary: Riepilogo playlist
           total: Totale
           title: La tua playlist

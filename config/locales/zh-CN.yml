@@ -1,9 +1,4 @@
 zh-CN:
-  playlist:
-    show:
-      title: "您的播放列表"
-      ask_for_quote: "请求您的个性化报价"
-      register_interest: "注册您的兴趣"
   screen_reader:
     cart:
       heading: "购物车中的商品"
@@ -444,6 +439,15 @@ zh-CN:
       to_country: "国家/地区"
       to_postal_code: "邮政编码"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: 报价签名者的电子邮件地址
+        collaborators_count: 合作者人数
+        phone_number: 电话号码
+        collaborators_count_options:
+          between_0_and_1000: 0 至 1000 之间
+          between_1001_and_5000: 1000 至 5000 之间
+          between_5001_and_10000: 5000 至 10000 之间
+          more_than_10000: 超过 10000
       user: 用户
       status: 状态
       line_items: 项目明细
@@ -1225,6 +1229,15 @@ zh-CN:
         to_country: 国家/地区
         to_postal_code: 邮政编码
       opportunity:
+        riseupcontent:
+          email_quote_signatory: 报价签名者的电子邮件地址
+          collaborators_count: 合作者人数
+          phone_number: 电话号码
+          collaborators_count_options:
+            between_0_and_1000: 0 至 1000 之间
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: 用户
         status: 状态
         line_items: 项目明细
@@ -2012,6 +2025,15 @@ zh-CN:
         to_country: 国家/地区
         to_postal_code: 邮政编码
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: 电话号码
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: 用户
         status: 状态
         line_items: 项目明细
@@ -2957,6 +2979,15 @@ zh-CN:
         to_country: 国家/地区
         to_postal_code: 邮政编码
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: 电话号码
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: 用户
         status: 状态
         line_items: 项目明细
@@ -3927,12 +3958,18 @@ zh-CN:
     riseup:
       training_preview: 预览此training
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: 访问播放列表
           add: 添加到播放列表
       playlist:
         show:
+          ask_for_quote: "请求您的个性化报价"
+          register_interest: "注册您的兴趣"
           order_summary: 播放列表摘要
           total: 总计
           title: 您的播放列表

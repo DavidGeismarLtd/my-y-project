@@ -1,9 +1,4 @@
 ru:
-  playlist:
-    show:
-      title: "Ваш плейлист"
-      ask_for_quote: "Запросите персональное предложение"
-      register_interest: "Зарегистрируйте свой интерес"
   screen_reader:
     cart:
       heading: "Items in your shopping cart"
@@ -444,6 +439,15 @@ ru:
       to_country: "Страна"
       to_postal_code: "Почтовый индекс"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: Номер телефона
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: Пользователь
       status: Состояние
       line_items: Элементы строки
@@ -1225,6 +1229,15 @@ ru:
         to_country: Страна
         to_postal_code: Почтовый индекс
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Номер телефона
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Пользователь
         status: Состояние
         line_items: Элементы строки
@@ -2012,6 +2025,15 @@ ru:
         to_country: Страна
         to_postal_code: Почтовый индекс
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Номер телефона
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Пользователь
         status: Состояние
         line_items: Товары
@@ -3131,6 +3153,15 @@ ru:
         to_country: Страна
         to_postal_code: Почтовый индекс
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Номер телефона
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Пользователь
         status: Состояние
         line_items: Товары
@@ -4103,12 +4134,18 @@ ru:
     riseup:
       training_preview: Предварительный просмотр этого training
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: Доступ к плейлисту
           add: Добавить в плейлист
       playlist:
         show:
+          ask_for_quote: "Запросите персональное предложение"
+          register_interest: "Зарегистрируйте ваш интерес"
           order_summary: Сводка по плейлисту
           total: Всего
           title: Ваш плейлист

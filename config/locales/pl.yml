@@ -1,9 +1,4 @@
 pl:
-  playlist:
-    show:
-      title: "Twoja lista odtwarzania"
-      ask_for_quote: "Zażądaj swojej indywidualnej oferty"
-      register_interest: "Zarejestruj swoje zainteresowanie"
   screen_reader:
     cart:
       heading: "Elementy w twoim koszyku"
@@ -444,6 +439,15 @@ pl:
       to_country: "Kraj"
       to_postal_code: "Kod pocztowy"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Adres e-mail sygnatariusza oferty
+        collaborators_count: Liczba współpracowników
+        phone_number: Numer telefonu
+        collaborators_count_options:
+          between_0_and_1000: Między 0 a 1000
+          between_1001_and_5000: Między 1000 a 5000
+          between_5001_and_10000: Między 5000 a 10000
+          more_than_10000: Więcej niż 10000
       user: Użytkownik
       status: Stan
       line_items: Pozycje zamówienia
@@ -1225,6 +1229,15 @@ pl:
         to_country: Kraj
         to_postal_code: Kod pocztowy
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Adres e-mail sygnatariusza oferty
+          collaborators_count: Liczba współpracowników
+          phone_number: Numer telefonu
+          collaborators_count_options:
+            between_0_and_1000: Między 0 a 1000
+            between_1001_and_5000: Między 1000 a 5000
+            between_5001_and_10000: Między 5000 a 10000
+            more_than_10000: Więcej niż 10000
         user: Użytkownik
         status: Stan
         line_items: Pozycje zamówienia
@@ -2012,6 +2025,15 @@ pl:
         to_country: Kraj
         to_postal_code: Kod pocztowy
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Adres e-mail sygnatariusza oferty
+          collaborators_count: Liczba współpracowników
+          phone_number: Numer telefonu
+          collaborators_count_options:
+            between_0_and_1000: Między 0 a 1000
+            between_1001_and_5000: Między 1000 a 5000
+            between_5001_and_10000: Między 5000 a 10000
+            more_than_10000: Więcej niż 10000
         user: Użytkownik
         status: Stan
         line_items: Pozycje zamówienia
@@ -3131,6 +3153,15 @@ pl:
         to_country: Kraj
         to_postal_code: Kod pocztowy
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Adres e-mail sygnatariusza oferty
+          collaborators_count: Liczba współpracowników
+          phone_number: Numer telefonu
+          collaborators_count_options:
+            between_0_and_1000: Między 0 a 1000
+            between_1001_and_5000: Między 1000 a 5000
+            between_5001_and_10000: Między 5000 a 10000
+            more_than_10000: Więcej niż 10000
         user: Użytkownik
         status: Stan
         line_items: Pozycje liniowe
@@ -4103,12 +4134,18 @@ pl:
     riseup:
       training_preview: Podgląd tej klasy
     riseupcontent:
+      cart:
+        modal:
+          title: "Żądanie swojej spersonalizowanej oferty"
+          subtitle: "Otrzymasz swoją spersonalizowaną ofertę, umożliwiającą zamówienie swojej Playlisty treści. Nasza oferta opiera się na treści wybranej w Twoim koszyku. Po podpisaniu, to zamówienie staje się abonnement, które daje Ci nieograniczony dostęp do tej treści na jeden rok (w oparciu o liczbę Twoich pracowników). Możesz skontaktować się z naszym ekspertem w przypadku pytań."
       ctas:
         playlist:
           access: Otwórz playlistę
           add: Dodaj do playlisty
       playlist:
         show:
+          ask_for_quote: "Żądanie spersonalizowanej oferty"
+          register_interest: "Zarejestruj swoje zainteresowanie"
           order_summary: Podsumowanie listy odtwarzania
           total: Całkowity
           title: Twoja lista odtwarzania

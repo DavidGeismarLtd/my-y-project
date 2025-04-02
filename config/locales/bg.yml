@@ -1,9 +1,4 @@
 bg:
-  playlist:
-    show:
-      title: "Вашият плейлист"
-      ask_for_quote: "Изискайте вашата персонализирана оферта"
-      register_interest: "Регистрирайте вашия интерес"
   screen_reader:
     cart:
       heading: "Артикули във вашата кошница"
@@ -444,6 +439,15 @@ bg:
       to_country: "Държава"
       to_postal_code: "Пощенски код"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: Телефонен номер
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: Потребител
       status: Състояние
       line_items: Елементи от ред
@@ -1225,6 +1229,15 @@ bg:
         to_country: Държава
         to_postal_code: Пощенски код
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Телефонен номер
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Потребител
         status: Състояние
         line_items: Елементи от ред
@@ -2012,6 +2025,15 @@ bg:
         to_country: Държава
         to_postal_code: Пощенски код
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Телефонен номер
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Потребител
         status: Състояние
         line_items: Елементи по ред
@@ -3015,6 +3037,15 @@ bg:
         to_country: Държава
         to_postal_code: Пощенски код
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Телефонен номер
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Потребител
         status: Състояние
         line_items: Елементи по ред
@@ -3987,12 +4018,18 @@ bg:
     riseup:
       training_preview: Преглед на този training
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: Достъп до плейлиста
           add: Добавяне към плейлиста
       playlist:
         show:
+          ask_for_quote: "Заявете своята персонализирана оферта"
+          register_interest: "Регистрирайте интереса си"
           order_summary: Обобщение на плейлиста
           total: Общо
           title: Вашият плейлист

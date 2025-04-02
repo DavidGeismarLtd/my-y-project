@@ -1,9 +1,4 @@
 ar:
-  playlist:
-    show:
-      title: "قائمة التشغيل الخاصة بك"
-      ask_for_quote: "اطلب عرض أسعار مخصّص"
-      register_interest: "سجّل اهتمامك"
   screen_reader:
     cart:
       heading: "العناصر الموجودة في سلة التسوق"
@@ -444,6 +439,15 @@ ar:
       to_country: "البلد"
       to_postal_code: "الرمز البريدي"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
+        collaborators_count: عدد المتعاونين
+        phone_number: رقم الهاتف
+        collaborators_count_options:
+          between_0_and_1000: بين 0 و1000
+          between_1001_and_5000: بين 1000 و5000
+          between_5001_and_10000: بين 5000 و10000
+          more_than_10000: أكثر من 10000
       user: المستخدم
       status: الحالة
       line_items: بنود الطلب
@@ -1225,6 +1229,15 @@ ar:
         to_country: البلد
         to_postal_code: الرمز البريدي
       opportunity:
+        riseupcontent:
+          email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
+          collaborators_count: عدد المتعاونين
+          phone_number: رقم الهاتف
+          collaborators_count_options:
+            between_0_and_1000: بين 0 و1000
+            between_1001_and_5000: بين 1000 و5000
+            between_5001_and_10000: بين 5000 و10000
+            more_than_10000: أكثر من 10000
         user: المستخدم
         status: الحالة
         line_items: بنود الطلب
@@ -2012,6 +2025,15 @@ ar:
         to_country: البلد
         to_postal_code: الرمز البريدي
       opportunity:
+        riseupcontent:
+          email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
+          collaborators_count: عدد المتعاونين
+          phone_number: رقم الهاتف
+          collaborators_count_options:
+            between_0_and_1000: بين 0 و1000
+            between_1001_and_5000: بين 1000 و5000
+            between_5001_and_10000: بين 5000 و10000
+            more_than_10000: أكثر من 10000
         user: المستخدم
         status: الحالة
         line_items: عناصر الشريط الجانبي
@@ -3247,6 +3269,15 @@ ar:
         to_country: البلد
         to_postal_code: الرمز البريدي
       opportunity:
+        riseupcontent:
+          email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
+          collaborators_count: عدد المتعاونين
+          phone_number: رقم الهاتف
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: المستخدم
         status: الحالة
         line_items: عناصر الشريط الجانبي
@@ -4217,12 +4248,18 @@ ar:
     riseup:
       training_preview: استعراض هذا التدريب
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: الوصول إلى قائمة التشغيل
           add: إضافة إلى قائمة التشغيل
       playlist:
         show:
+          ask_for_quote: "Request your personalized quote"
+          register_interest: "سجل اهتمامك"
           order_summary: ملخص قائمة التشغيل
           total: الإجمالي
           title: قائمة التشغيل الخاصة بك

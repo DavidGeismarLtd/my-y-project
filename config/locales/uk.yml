@@ -1,9 +1,4 @@
 uk:
-  playlist:
-    show:
-      title: "Ваш список відтворення"
-      ask_for_quote: "Запитайте персональну цінову пропозицію"
-      register_interest: "Зареєструйте свою зацікавленість"
   screen_reader:
     cart:
       heading: "Елементи у вашому кошику"
@@ -444,6 +439,15 @@ uk:
       to_country: "Країна"
       to_postal_code: "Поштовий індекс"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: Номер телефону
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: Користувач
       status: Стан
       line_items: Елементи рядка
@@ -1225,6 +1229,15 @@ uk:
         to_country: Країна
         to_postal_code: Поштовий індекс
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Номер телефону
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Користувач
         status: Стан
         line_items: Елементи рядка
@@ -2012,6 +2025,15 @@ uk:
         to_country: Країна
         to_postal_code: Поштовий індекс
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Номер телефону
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Користувач
         status: Стан
         line_items: Елементи рядка
@@ -3131,6 +3153,15 @@ uk:
         to_country: Країна
         to_postal_code: Поштовий індекс
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Номер телефону
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Користувач
         status: Стан
         line_items: Елементи рядка
@@ -4103,12 +4134,18 @@ uk:
     riseup:
       training_preview: Переглянути цей тренінг
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: Доступ до плейлиста
           add: Додати до плейлиста
       playlist:
         show:
+          ask_for_quote: "Запит на персоналізовану цінову пропозицію"
+          register_interest: "Зареєструйте свою зацікавленість"
           order_summary: Зведення про список відтворення
           total: Всього
           title: Ваш список відтворення

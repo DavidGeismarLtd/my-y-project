@@ -1,9 +1,4 @@
 "no":
-  playlist:
-    show:
-      title: "Din spilleliste"
-      ask_for_quote: "Be om ditt tilpassede tilbud"
-      register_interest: "Registrer din rente"
   screen_reader:
     cart:
       heading: "Varer i handlekurven"
@@ -444,6 +439,15 @@
       to_country: "Land"
       to_postal_code: "Postnummer"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: E-post til tilbudets signasjon
+        collaborators_count: Antall samarbeidspartnere
+        phone_number: Telefonnummer
+        collaborators_count_options:
+          between_0_and_1000: Mellom 0 og 1000
+          between_1001_and_5000: Mellom 1000 og 5000
+          between_5001_and_10000: Mellom 5000 og 10000
+          more_than_10000: Mer enn 10000
       user: Bruker
       status: 'Status:'
       line_items: Linje elementer
@@ -1225,6 +1229,15 @@
         to_country: Land
         to_postal_code: Postnummer
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-post til tilbudets signasjon
+          collaborators_count: Antall samarbeidspartnere
+          phone_number: Telefonnummer
+          collaborators_count_options:
+            between_0_and_1000: Mellom 0 og 1000
+            between_1001_and_5000: Mellom 1000 og 5000
+            between_5001_and_10000: Mellom 5000 og 10000
+            more_than_10000: Mer enn 10000
         user: Bruker
         status: 'Status:'
         line_items: Linje elementer
@@ -2012,6 +2025,15 @@
         to_country: Land
         to_postal_code: Postnummer
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-post til tilbudets signasjon
+          collaborators_count: Antall samarbeidspartnere
+          phone_number: Telefonnummer
+          collaborators_count_options:
+            between_0_and_1000: Mellom 0 og 1000
+            between_1001_and_5000: Mellom 1000 og 5000
+            between_5001_and_10000: Mellom 5000 og 10000
+            more_than_10000: Mer enn 10000
         user: Bruker
         status: 'Status:'
         line_items: Linje elementer
@@ -3015,6 +3037,15 @@
         to_country: Land
         to_postal_code: Postnummer
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-post til tilbudets signasjon
+          collaborators_count: Antall samarbeidspartnere
+          phone_number: Telefonnummer
+          collaborators_count_options:
+            between_0_and_1000: Mellom 0 og 1000
+            between_1001_and_5000: Mellom 1000 og 5000
+            between_5001_and_10000: Mellom 5000 og 10000
+            more_than_10000: Mer enn 10000
         user: Bruker
         status: 'Status:'
         line_items: Linje elementer
@@ -3987,12 +4018,18 @@
     riseup:
       training_preview: Forhåndsvis denne treningen
     riseupcontent:
+      cart:
+        modal:
+          title: "Be om ditt tilpassede tilbud"
+          subtitle: "Du vil motta ditt personlige tilbud, slik at du kan ordne ditt innhold Spilleliste. Vårt tilbud er basert på det valgte innholdet i handlekurven. Når denne ordren er undertegnet, blir det et abonnement som gir deg ubegrenset tilgang til dette innholdet i ett år (basert på ditt antall ansatte). Du kan ta kontakt med vår ekspert for eventuelle spørsmål."
       ctas:
         playlist:
           access: Få tilgang til spillelisten
           add: Legg til i spilleliste
       playlist:
         show:
+          ask_for_quote: "Be om ditt tilpassede tilbud"
+          register_interest: "Registrer din rente"
           order_summary: Sammendrag av spilleliste
           total: Totalt
           title: Din spilleliste

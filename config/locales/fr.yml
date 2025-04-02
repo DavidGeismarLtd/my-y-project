@@ -1,9 +1,4 @@
 fr:
-  playlist:
-    show:
-      title: "Votre playlist"
-      ask_for_quote: "Demande de devis personnalisé"
-      register_interest: "Exprimez votre intérêt"
   screen_reader:
     cart:
       heading: "Articles dans votre panier"
@@ -444,6 +439,15 @@ fr:
       to_country: "Pays"
       to_postal_code: "Code Postal"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: E-mail du signataire du devis
+        collaborators_count: Nombre de collaborateurs
+        phone_number: Téléphone
+        collaborators_count_options:
+          between_0_and_1000: De 0 à 1000
+          between_1001_and_5000: De 1000 à 5000
+          between_5001_and_10000: De 5000 à 10000
+          more_than_10000: Plus de 10000
       user: Utilisateur
       status: État
       line_items: Produits
@@ -1225,6 +1229,15 @@ fr:
         to_country: Pays
         to_postal_code: Code Postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail du signataire du devis
+          collaborators_count: Nombre de collaborateurs
+          phone_number: Téléphone
+          collaborators_count_options:
+            between_0_and_1000: De 0 à 1000
+            between_1001_and_5000: De 1000 à 5000
+            between_5001_and_10000: De 5000 à 10000
+            more_than_10000: Plus de 10000
         user: Utilisateur
         status: État
         line_items: Produits
@@ -2012,6 +2025,15 @@ fr:
         to_country: Pays
         to_postal_code: Code Postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail du signataire du devis
+          collaborators_count: Nombre de collaborateurs
+          phone_number: Téléphone
+          collaborators_count_options:
+            between_0_and_1000: De 0 à 1000
+            between_1001_and_5000: De 1000 à 5000
+            between_5001_and_10000: De 5000 à 10000
+            more_than_10000: Plus de 10000
         user: Utilisateur
         status: État
         line_items: Produits
@@ -3015,6 +3037,15 @@ fr:
         to_country: Pays
         to_postal_code: Code Postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail du signataire du devis
+          collaborators_count: Nombre de collaborateurs
+          phone_number: Téléphone
+          collaborators_count_options:
+            between_0_and_1000: De 0 à 1000
+            between_1001_and_5000: De 1000 à 5000
+            between_5001_and_10000: De 5000 à 10000
+            more_than_10000: Plus de 10000
         user: Utilisateur
         status: État
         line_items: Produits
@@ -3978,12 +4009,18 @@ fr:
     riseup:
       training_preview: Aperçu de cette formation
     riseupcontent:
+      cart:
+        modal:
+          title: "Demande de votre devis personnalisé"
+          subtitle: "Vous recevrez votre devis personnalisé, vous permettant de commander votre playlist de contenu. Notre offre est basée sur le contenu sélectionné dans votre panier. Une fois signé, cette commande devient un abonnement qui vous donne un accès illimité à ce contenu pendant un an (en fonction de votre nombre d'employés). Vous pouvez contacter notre expert pour toute question."
       ctas:
         playlist:
           access: Accéder à la liste de lecture
           add: Ajouter à la liste de lecture
       playlist:
         show:
+          ask_for_quote: "Demande de devis personnalisé"
+          register_interest: "Inscrivez votre intérêt"
           order_summary: Résumé de la playlist
           total: Total
           title: Votre playlist

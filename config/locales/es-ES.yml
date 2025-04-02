@@ -1,9 +1,4 @@
 es:
-  playlist:
-    show:
-      title: "Su lista de reproducción"
-      ask_for_quote: "Solicite su presupuesto personalizado"
-      register_interest: "Registrar su interés"
   screen_reader:
     cart:
       heading: "Artículos en su carrito de la compra"
@@ -444,6 +439,15 @@ es:
       to_country: "País"
       to_postal_code: "Código postal"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Correo electrónico del firmante del presupuesto
+        collaborators_count: Número de colaboradores
+        phone_number: Número de teléfono
+        collaborators_count_options:
+          between_0_and_1000: Entre 0 y 1000
+          between_1001_and_5000: Entre 1000 y 5000
+          between_5001_and_10000: Entre 5000 y 10000
+          more_than_10000: Más de 10000
       user: usuario
       status: Estado
       line_items: Partidas
@@ -1225,6 +1229,15 @@ es:
         to_country: País
         to_postal_code: Código postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Correo electrónico del firmante del presupuesto
+          collaborators_count: Número de colaboradores
+          phone_number: Número de teléfono
+          collaborators_count_options:
+            between_0_and_1000: Entre 0 y 1000
+            between_1001_and_5000: Entre 1000 y 5000
+            between_5001_and_10000: Entre 5000 y 10000
+            more_than_10000: Más de 10000
         user: usuario
         status: Estado
         line_items: Partidas
@@ -2012,6 +2025,15 @@ es:
         to_country: País
         to_postal_code: Código postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Correo electrónico del firmante del presupuesto
+          collaborators_count: Número de colaboradores
+          phone_number: Número de teléfono
+          collaborators_count_options:
+            between_0_and_1000: Entre 0 y 1000
+            between_1001_and_5000: Entre 1000 y 5000
+            between_5001_and_10000: Entre 5000 y 10000
+            more_than_10000: Más de 10000
         user: usuario
         status: Estado
         line_items: Partidas
@@ -3015,6 +3037,15 @@ es:
         to_country: País
         to_postal_code: Código postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Correo electrónico del firmante del presupuesto
+          collaborators_count: Número de colaboradores
+          phone_number: Número de teléfono
+          collaborators_count_options:
+            between_0_and_1000: Entre 0 y 1000
+            between_1001_and_5000: Entre 1000 y 5000
+            between_5001_and_10000: Entre 5000 y 10000
+            more_than_10000: Más de 10000
         user: usuario
         status: Estado
         line_items: Partidas
@@ -3987,12 +4018,18 @@ es:
     riseup:
       training_preview: Previsualizar esta formación
     riseupcontent:
+      cart:
+        modal:
+          title: "Solicita tu presupuesto personalizado"
+          subtitle: "Recibirás tu presupuesto personalizado, que te permitirá solicitar tu lista de reproducción de contenido. Nuestra oferta se basa en el contenido seleccionado en tu carrito. Una vez firmada, esta orden se convierte en una suscripción que te da acceso ilimitado a este contenido durante un año (según tu número de empleados). Puedes contactar a nuestro experto si tienes alguna pregunta."
       ctas:
         playlist:
           access: Acceder a la lista de reproducción
           add: Añadir a la lista de reproducción
       playlist:
         show:
+          ask_for_quote: "Solicite su presupuesto personalizado"
+          register_interest: "Registrar interés"
           order_summary: Resumen de la lista de reproducción
           total: Total
           title: Tu lista de reproducción

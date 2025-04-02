@@ -1,9 +1,4 @@
 cs:
-  playlist:
-    show:
-      title: "Váš seznam skladeb"
-      ask_for_quote: "Vyžádejte si vlastní cenovou nabídku"
-      register_interest: "Zaregistrujte si svůj zájem"
   screen_reader:
     cart:
       heading: "Položky ve vašem nákupním košíku"
@@ -444,6 +439,15 @@ cs:
       to_country: "Země"
       to_postal_code: "PSČ"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: Telefonní číslo
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: Uživatel
       status: Stav
       line_items: Položky řádku
@@ -1225,6 +1229,15 @@ cs:
         to_country: Země
         to_postal_code: PSČ
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Telefonní číslo
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Uživatel
         status: Stav
         line_items: Položky řádku
@@ -2012,6 +2025,15 @@ cs:
         to_country: Země
         to_postal_code: PSČ
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Telefonní číslo
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Uživatel
         status: Stav
         line_items: Položky řádku
@@ -3131,6 +3153,15 @@ cs:
         to_country: Země
         to_postal_code: PSČ
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Telefonní číslo
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Uživatel
         status: Stav
         line_items: Položky řádku
@@ -4103,12 +4134,18 @@ cs:
     riseup:
       training_preview: Náhled tohoto školení
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: "P\nř\nistoupit do playlistu"
           add: "P\nřidat do playlistu"
       playlist:
         show:
+          ask_for_quote: "Vyžádejte si vlastní cenovou nabídku"
+          register_interest: "Zaregistrujte si svůj zájem"
           order_summary: Shrnutí playlistu
           total: Celkem
           title: Váš playlist

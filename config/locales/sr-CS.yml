@@ -1,9 +1,4 @@
 sr-Latn:
-  playlist:
-    show:
-      title: "Vaša plejlista"
-      ask_for_quote: "Zatraži svoju personalizovanu ponudu"
-      register_interest: "Registruj svoj interes"
   screen_reader:
     cart:
       heading: "Stavke u vašoj korpi za kupovinu"
@@ -444,6 +439,15 @@ sr-Latn:
       to_country: "Zemlja"
       to_postal_code: "Poštanski broj"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: E-pošta potpisnika ponude
+        collaborators_count: Broj saradnika
+        phone_number: Broj telefona
+        collaborators_count_options:
+          between_0_and_1000: Između 0 i 1000
+          between_1001_and_5000: Između 1000 i 5000
+          between_5001_and_10000: Između 5000 i 10000
+          more_than_10000: Više od 10000
       user: Korisnik
       status: Status
       line_items: Stavke
@@ -1225,6 +1229,15 @@ sr-Latn:
         to_country: Zemlja
         to_postal_code: Poštanski broj
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-pošta potpisnika ponude
+          collaborators_count: Broj saradnika
+          phone_number: Broj telefona
+          collaborators_count_options:
+            between_0_and_1000: Između 0 i 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Korisnik
         status: Status
         line_items: Stavke
@@ -2012,6 +2025,15 @@ sr-Latn:
         to_country: Zemlja
         to_postal_code: Poštanski broj
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Broj telefona
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Korisnik
         status: Status
         line_items: Stavke
@@ -3073,6 +3095,15 @@ sr-Latn:
         to_country: Zemlja
         to_postal_code: Poštanski broj
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Broj telefona
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Korisnik
         status: Status
         line_items: Stavke na liniji
@@ -4045,12 +4076,18 @@ sr-Latn:
     riseup:
       training_preview: Pregled ovog traininga
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: Pristup plejlisti
           add: Dodaj u plejlistu
       playlist:
         show:
+          ask_for_quote: "Zatraži svoju personalizovanu ponudu"
+          register_interest: "Registruj svoj interes"
           order_summary: Rezime liste za reprodukciju
           total: Ukupno
           title: Vaša lista za reprodukciju

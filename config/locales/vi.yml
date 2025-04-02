@@ -1,9 +1,4 @@
 vi:
-  playlist:
-    show:
-      title: "Danh sách phát của bạn"
-      ask_for_quote: "Yêu cầu báo giá cá nhân hóa của bạn"
-      register_interest: "Đăng ký quan tâm của bạn"
   screen_reader:
     cart:
       heading: "Các mặt hàng trong giỏ hàng của bạn"
@@ -444,6 +439,15 @@ vi:
       to_country: "Quốc gia"
       to_postal_code: "Mã bưu chính"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email của người ký kết báo giá
+        collaborators_count: Số lượng cộng tác viên
+        phone_number: Số điện thoại
+        collaborators_count_options:
+          between_0_and_1000: Từ 0 đến 1000
+          between_1001_and_5000: Từ 1000 đến 5000
+          between_5001_and_10000: Từ 5000 đến 10000
+          more_than_10000: Hơn 10000
       user: Người dùng
       status: Trạng thái
       line_items: Mục danh sách
@@ -1225,6 +1229,15 @@ vi:
         to_country: Quốc gia
         to_postal_code: Mã bưu chính
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email của người ký kết báo giá
+          collaborators_count: Số lượng cộng tác viên
+          phone_number: Số điện thoại
+          collaborators_count_options:
+            between_0_and_1000: Từ 0 đến 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Người dùng
         status: Trạng thái
         line_items: Mục danh sách
@@ -2012,6 +2025,15 @@ vi:
         to_country: Quốc gia
         to_postal_code: Mã bưu chính
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Số điện thoại
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Người dùng
         status: Trạng thái
         line_items: Mục danh sách
@@ -2957,6 +2979,15 @@ vi:
         to_country: Quốc gia
         to_postal_code: Mã bưu chính
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Số điện thoại
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Người dùng
         status: Trạng thái
         line_items: Các mục dòng
@@ -3927,12 +3958,18 @@ vi:
     riseup:
       training_preview: Xem trước training này
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: Truy cập danh sách phát
           add: Thêm vào danh sách phát
       playlist:
         show:
+          ask_for_quote: "Yêu cầu bảng giá cá nhân hóa của bạn"
+          register_interest: "Đăng ký sự quan tâm của bạn"
           order_summary: Tóm tắt danh sách phát
           total: Tổng
           title: Danh sách phát của bạn

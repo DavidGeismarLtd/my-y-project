@@ -1,9 +1,4 @@
 ja:
-  playlist:
-    show:
-      title: "あなたのプレイリスト"
-      ask_for_quote: "パーソナライズされた見積もりをリクエストする"
-      register_interest: "関心を登録する"
   screen_reader:
     cart:
       heading: "ショッピングカート内のアイテム"
@@ -444,6 +439,15 @@ ja:
       to_country: "国"
       to_postal_code: "郵便番号"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: 電話番号
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: ユーザー
       status: 状態
       line_items: ラインアイテム
@@ -1225,6 +1229,15 @@ ja:
         to_country: 国
         to_postal_code: 郵便番号
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: 電話番号
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: ユーザー
         status: 状態
         line_items: ラインアイテム
@@ -2012,6 +2025,15 @@ ja:
         to_country: 国
         to_postal_code: 郵便番号
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: 電話番号
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: ユーザー
         status: 状態
         line_items: ラインアイテム
@@ -2957,6 +2979,15 @@ ja:
         to_country: 国
         to_postal_code: 郵便番号
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: 電話番号
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: ユーザー
         status: 状態
         line_items: ラインアイテム
@@ -3929,12 +3960,18 @@ ja:
     riseup:
       training_preview: このtrainingをプレビューする
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: プレイリストにアクセスする
           add: プレイリストに追加する
       playlist:
         show:
+          ask_for_quote: "Request your personalized quote"
+          register_interest: "関心を登録する"
           order_summary: プレイリストの概要
           total: 合計
           title: あなたのプレイリスト

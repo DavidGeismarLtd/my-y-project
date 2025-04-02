@@ -1,9 +1,4 @@
 ro:
-  playlist:
-    show:
-      title: "Lista de redare"
-      ask_for_quote: "Solicită o ofertă personalizată"
-      register_interest: "Înregistrează-ți interesul"
   screen_reader:
     cart:
       heading: "Articole în coșul de cumpărături"
@@ -444,6 +439,15 @@ ro:
       to_country: "Țară"
       to_postal_code: "Cod poștal"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: E-mail-ul semnatarului ofertei
+        collaborators_count: Număr de colaboratori
+        phone_number: Număr de telefon
+        collaborators_count_options:
+          between_0_and_1000: Între 0 și 1000
+          between_1001_and_5000: Între 1000 și 5000
+          between_5001_and_10000: Între 5000 și 10000
+          more_than_10000: Peste 10000
       user: Utilizator
       status: Stare
       line_items: Articole din linie
@@ -1225,6 +1229,15 @@ ro:
         to_country: Țară
         to_postal_code: Cod poștal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail-ul semnatarului ofertei
+          collaborators_count: Număr de colaboratori
+          phone_number: Număr de telefon
+          collaborators_count_options:
+            between_0_and_1000: Între 0 și 1000
+            between_1001_and_5000: Între 1000 și 5000
+            between_5001_and_10000: Între 5000 și 10000
+            more_than_10000: Peste 10000
         user: Utilizator
         status: Stare
         line_items: Articole din linie
@@ -2012,6 +2025,15 @@ ro:
         to_country: Țară
         to_postal_code: Cod poștal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail-ul semnatarului ofertei
+          collaborators_count: Număr de colaboratori
+          phone_number: Număr de telefon
+          collaborators_count_options:
+            between_0_and_1000: Între 0 și 1000
+            between_1001_and_5000: Între 1000 și 5000
+            between_5001_and_10000: Între 5000 și 10000
+            more_than_10000: Peste 10000
         user: Utilizator
         status: Stare
         line_items: Articole
@@ -3073,6 +3095,15 @@ ro:
         to_country: Țară
         to_postal_code: Cod poștal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: E-mail-ul semnatarului ofertei
+          collaborators_count: Număr de colaboratori
+          phone_number: Număr de telefon
+          collaborators_count_options:
+            between_0_and_1000: Între 0 și 1000
+            between_1001_and_5000: Între 1000 și 5000
+            between_5001_and_10000: Între 5000 și 10000
+            more_than_10000: Peste 10000
         user: Utilizator
         status: Stare
         line_items: Articole
@@ -4045,12 +4076,18 @@ ro:
     riseup:
       training_preview: Previzualizează această instruire
     riseupcontent:
+      cart:
+        modal:
+          title: "Solicitați oferta personalizată"
+          subtitle: "Veți primi o ofertă personalizată, care vă va permite să comandați lista de redare cu conținut. Oferta noastră se bazează pe conținutul selectat în Coșul dvs. După semnare, această comandă devine un abonament care vă oferă acces nelimitat la acest conținut timp de un an (în funcție de numărul de angajați). Puteți contacta expertul nostru pentru orice întrebări."
       ctas:
         playlist:
           access: Accesează lista de redare
           add: Adaugă la lista de redare
       playlist:
         show:
+          ask_for_quote: "Solicitați o ofertă personalizată"
+          register_interest: "Înregistrați-vă interesul"
           order_summary: Sumarul listei de redare
           total: Total
           title: Lista ta de redare

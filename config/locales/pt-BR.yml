@@ -1,9 +1,4 @@
 pt:
-  playlist:
-    show:
-      title: "Sua playlist"
-      ask_for_quote: "Solicite seu orçamento personalizado"
-      register_interest: "Cadastre seu interesse"
   screen_reader:
     cart:
       heading: "Itens no seu carrinho de compras"
@@ -444,6 +439,15 @@ pt:
       to_country: "País"
       to_postal_code: "Código postal"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: Número de telefone
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: Utilizador
       status: Estado
       line_items: Itens de linha
@@ -1225,6 +1229,15 @@ pt:
         to_country: País
         to_postal_code: Código postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Número de telefone
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Utilizador
         status: Estado
         line_items: Itens de linha
@@ -2012,6 +2025,15 @@ pt:
         to_country: País
         to_postal_code: Código postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Número de telefone
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Utilizador
         status: Estado
         line_items: Itens de linha
@@ -3015,6 +3037,15 @@ pt:
         to_country: País
         to_postal_code: Código postal
       opportunity:
+        riseupcontent:
+          email_quote_signatory: Email of the quote signatory
+          collaborators_count: Number of collaborators
+          phone_number: Número de telefone
+          collaborators_count_options:
+            between_0_and_1000: Between 0 and 1000
+            between_1001_and_5000: Between 1000 and 5000
+            between_5001_and_10000: Between 5000 and 10000
+            more_than_10000: More than 10000
         user: Utilizador
         status: Estado
         line_items: Itens de linha
@@ -3987,12 +4018,18 @@ pt:
     riseup:
       training_preview: Visualizar este treinamento
     riseupcontent:
+      cart:
+        modal:
+          title: "Request your personalized quote"
+          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
         playlist:
           access: Acessar a playlist
           add: Adicionar à playlist
       playlist:
         show:
+          ask_for_quote: "Solicite seu orçamento personalizado"
+          register_interest: "Register your interest"
           order_summary: Resumo da playlist
           total: Total
           title: Sua playlist
