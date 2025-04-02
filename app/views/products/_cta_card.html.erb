@@ -1,14 +1,14 @@
 <%= render 'cpf_info' if product.funding_cpf? %>
 <div class="relative bg-white p-4 border border-riseup-inputs-border-default rounded-md">
- <% if product.ranking_percentage? %>
-   <div class="flex items-center text-color-gradient-bg mb-3">
-      <%= render(
-        RankingStarsComponent.new(
-          percentage: product.ranking_percentage
-        )
-      ) %>
-    </div>
- <% end %>
+  <% if product.ranking_percentage? %>
+    <div class="flex items-center text-color-gradient-bg mb-3">
+        <%= render(
+          RankingStarsComponent.new(
+            percentage: product.ranking_percentage
+          )
+        ) %>
+      </div>
+  <% end %>
 
   <% unless product.acquisition_mode_no_payment? %>
     <div class="text-[28px] leading-[28px] font-semibold mb-4 flex flex-col">
@@ -33,8 +33,9 @@
     </div>
   </div>
 
+  <% border_klass = product.course_program_pdf || product.arguments.present? || product.duration? || product.languages.present? || product.ranking_percentage? || product.acquisition_mode_no_payment? ? "bg-riseup-inputs-border-default" : nil %>
   <div class="pt-3 mt-4 relative">
-    <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] bg-riseup-inputs-border-default absolute"></div>
+    <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] <%= border_klass %> absolute"></div>
     <%= render 'products/product_ctas', product: product, cart_has_product: cart_has_product, mobile: false %> 
      <% if product.quote_request %>
       <%= link_to new_quote_path(I18n.locale, product_id: product.id), class: "btn btn-secondary icon-left mt-2" do %>

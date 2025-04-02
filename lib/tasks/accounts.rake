@@ -225,7 +225,7 @@ namespace :accounts do
   # heroku run bundle exec rake accounts:create_demo_account\["lecr","davidgeismar@yunoo.io","false","en","","EUR","","rise_up","true","nil","true","signo.no","nil","true","nil","nil","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["randstadenterprise","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","nil","https://www.randstadenterprise.com/s3fs-media/ent/public/styles/medium/public/2024-02/risesmart-logo_mainpoint_150x100.png","true","Randstad RiseSmart is a global talent solutions leader, driving talent development and transition strategies for the worlds most successful employers.","HR services","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
 
-  # heroku run bundle exec rake accounts:create_demo_account\["stephanie-disant","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","stephanie-disant.fr","nil","true","nil","nil","nil","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
+  # heroku run bundle exec rake accounts:create_demo_account\["vsointernational","davidgeismar@yunoo.io","classic","en","","GBP","","rise_up","true","nil","true","https://www.vsointernational.org/","nil","true","nil","nil","nil","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
   
   task :create_demo_account,
        %i[subdomain account_owner_email theme default_language_code extra_language_codes default_currency_code
