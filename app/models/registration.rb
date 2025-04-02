@@ -364,13 +364,13 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_training
+    base_params = { sendemail: true }
+    base_params[:iduserregister] = user.lms_id if user.is_a?(Customer)
+
     response = lms_client.create_course_registration(
       user.lms_id,
       learning_item.lms_id,
-      {
-        sendemail: true,
-        iduserregister: user.lms_id
-      }
+      base_params
     )
 
     update!(lms_data: response, lms_id: response.id)
