@@ -123,7 +123,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_checkout_types_filter: Field::Boolean,
     active_fundings_filter: Field::Boolean,
     active_entities_filter: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.entitys_enabled? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.entity_enabled }
     ),
     show_filters_on_homepage: Field::Boolean,
     enable_search: Field::Boolean,
