@@ -3,7 +3,8 @@
 # Table name: opportunities
 #
 #  id         :bigint           not null, primary key
-#  status     :string           default(NULL)
+#  data       :jsonb
+#  status     :string           default("pending"), not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null

@@ -32,11 +32,10 @@ class Shop < ApplicationRecord
       payment_config['third_tier_percentage'].positive?
   end
 
-  def update_revenue(amount_received, application_fee_amount)
+  def update_revenue(amount_received)
     update(
       total_revenue: total_revenue + amount_received,
       current_month_revenue: current_month_summed_transactions,
-      total_application_fee_amount: total_application_fee_amount + application_fee_amount
     )
   end
 

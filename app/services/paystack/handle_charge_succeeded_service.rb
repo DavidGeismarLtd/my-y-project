@@ -55,10 +55,7 @@ module Paystack
     end
 
     def update_shop_revenue
-      current_shop.update_revenue(
-        transaction_data['amount'].to_i,
-        0
-      )
+      current_shop.update_revenue(transaction_data['amount'].to_i)
     end
 
     def transaction_data

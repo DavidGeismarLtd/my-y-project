@@ -26,7 +26,7 @@ RSpec.describe Paystack::HandleChargeSucceededService do
   end
   it 'updates shop revenue' do
     allow(OrderFulfillmentService).to receive(:call).and_return(nil)
-    expect(account.shop).to receive(:update_revenue).with(1000, 0)
+    expect(account.shop).to receive(:update_revenue).with(1000)
     service.call
   end
 

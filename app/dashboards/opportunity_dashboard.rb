@@ -14,6 +14,9 @@ class OpportunityDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime.with_options(
       format: '%Y-%m-%d %H:%M'
     ),
+    data: Field::JSONB.with_options(
+      transform: [:parse_json]
+    ),
     updated_at: Field::DateTime.with_options(
       format: '%Y-%m-%d %H:%M'  
     ),
@@ -41,6 +44,7 @@ class OpportunityDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     user
     status
+    data
     created_at
     line_items
   ].freeze

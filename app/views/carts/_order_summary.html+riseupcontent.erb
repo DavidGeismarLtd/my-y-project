@@ -2,11 +2,44 @@
   <section aria-labelledby="summary-heading" class="mt-[27px] bg-white border border-riseup-inputs-border-default rounded-lg p-[24px]">
     <div class="mt-[24px] pt-[24px] text-right relative">
       <div class="top-0 left-[-24px] h-px w-[calc(100%+48px)] bg-riseup-inputs-border-default absolute"></div>
-      
-      <%= form.submit(
-          I18n.t('riseupcontent.playlist.show.ask_for_quote'),
+      <%= component :modal, title: I18n.t('views.riseupcontent.cart.modal.title'), subtitle:  I18n.t('views.riseupcontent.cart.modal.subtitle') do |c| %>
+        <% c.with_button do %>
+          <%= component :button_primary, 18n.t('views.riseupcontent.playlist.show.ask_for_quote'), '#', data: { action: 'click->modal#open' } %>
+        <% end %>
+
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= form.label :email_quote_signatory %>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= form.email_field "data[email_quote_signatory]", value: @opportunity.data["email_quote_signatory"], class: "w-full" %>
+          </div>
+        </div>
+
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= form.label :collaborators_count %>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= form.select "data[collaborators_count]", ["entre 0 et 1000", "entre 1001 et 5000", "entre 5001 et 10 000", "plus de 10 000"], value: @opportunity.data["collaborators_count"], class: "w-full", required: true  %>
+          </div>
+        </div>
+
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= form.label :phone_number %>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= form.text_field "data[phone_number]", value: @opportunity.data["phone_number"], class: "w-full" %>
+          </div>
+        </div>
+
+        <%= form.submit(
+          I18n.t('views.riseupcontent.playlist.show.ask_for_quote'),
           class: 'btn btn-primary w-full',
           )  %>
+      <% end %>
+  
 
     </div>
   </section>

@@ -71,10 +71,7 @@ module Stripe
     end
 
     def update_shop_revenue
-      current_shop.update_revenue(
-        expanded_checkout_session.amount_total,
-        expanded_checkout_session.payment_intent.application_fee_amount
-      )
+      current_shop.update_revenue(expanded_checkout_session.amount_total)
     end
 
     def current_shop
