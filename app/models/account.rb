@@ -80,7 +80,7 @@ class Account < ApplicationRecord
   validates :riseup_cloud, presence: true, inclusion: { in: %w[aws azure] }, if: :lms_type_rise_up?
   validates :riseup_custom_headers_status, presence: true, inclusion: { in: %w[no_custom_header custom_header_only with_custom_header] }, if: :lms_type_rise_up?
   validates :stripe_account_mode, presence: true, inclusion: { in: %w[test live] }, if: :stripe_active?
-  validates :stripe_account_kind, presence: true, inclusion: { in: %w[connected express standard] }, if: :stripe_active?
+  validates :stripe_account_kind, presence: true, inclusion: { in: %w[connected express standard standalone] }, if: :stripe_active?
   validates :payment_processor, presence: true, inclusion: { in: %w[stripe paystack] }
   # validates :payment_mode, presence: true, inclusion: { in: %w[test live] }
   validates :lms_type, presence: true, inclusion: { in: %w[yunoo no_lms three_sixty_learning moodle rise_up canvas_instructure] }, allow_nil: true
