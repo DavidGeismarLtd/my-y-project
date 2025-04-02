@@ -59,6 +59,10 @@ class CartsController < ApplicationController
   end
 
   def show
+    if current_tenant.name == "riseupcontent"
+      @opportunity = Opportunity.new
+    end
+    
     @cart = Cart.new(session_cart_params)
   end
 

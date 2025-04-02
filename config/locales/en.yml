@@ -439,6 +439,15 @@ en:
       to_country: "Country"
       to_postal_code: "Postal Code"
     opportunity:
+      riseupcontent:
+        email_quote_signatory: Email of the quote signatory
+        collaborators_count: Number of collaborators
+        phone_number: Phone number
+        collaborators_count_options:
+          between_0_and_1000: Between 0 and 1000
+          between_1001_and_5000: Between 1000 and 5000
+          between_5001_and_10000: Between 5000 and 10000
+          more_than_10000: More than 10000
       user: User
       status: Status
       line_items: Line items
