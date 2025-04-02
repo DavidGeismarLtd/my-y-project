@@ -238,6 +238,9 @@ module LearningManagementSystems
           end
 
           associate_product_to_entity(product, ru_object) if linked_entities(ru_object)
+          associate_product_to_skills(product, ru_object)
+          associate_product_to_categories(product, ru_object)
+          
           product
         end
 
@@ -259,6 +262,36 @@ module LearningManagementSystems
               unless assoc.save
                 Rails.logger.warn("EntitiesProduct failed to save: #{assoc.errors.full_messages}")
               end
+          end
+        end
+
+        def associate_product_to_skills(product, ru_object)
+          skills_ids = ru_object.lms_data['skills']
+          return unless skills_ids.present? && skills_ids.any?
+        
+          skills_ids.each do |skill_id|
+            skill = Skill.find_by(lms_id: skill_id)
+            unless skill
+              Rails.logger.warn("No Skill found with lms_id: #{skill_id}")
+              next
+            end
+            next if product.skills.exists?(id: skill.id)
+            ProductsSkill.create(product: product, skill: skill)
+          end
+        end
+
+        def associate_product_to_categories(product, ru_object)
+          categories_ids = ru_object.lms_data['categories']
+          return unless categories_ids.present? && categories_ids.any?
+        
+          categories_ids.each do |cat_id|
+            category = Category.find_by(lms_id: cat_id)
+            unless category
+              Rails.logger.warn("No Category found with lms_id: #{cat_id}")
+              next
+            end
+            next if product.categories.exists?(id: category.id)
+            CategoriesProduct.create(product: product, category: category, account: account)
           end
         end
 
