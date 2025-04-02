@@ -12,10 +12,10 @@ module RiseUp
         # compulsory fields
         iat: Time.now.to_i,
         jti: user.id,
-        email: user.lms_email,
+        email: user.lms_email || user.email,
         firstname: user.first_name,
         lastname: user.last_name,
-        username: user.lms_email,
+        username: user.username || user.lms_email || user.email,
         expiresIn: exp
       }
       JWT.encode(payload, sso_secret, 'HS256', { typ: 'JWT' })
