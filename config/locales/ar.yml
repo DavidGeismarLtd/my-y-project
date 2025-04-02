@@ -3274,10 +3274,10 @@ ar:
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: بين 0 و1000
+            between_1001_and_5000: بين 1000 و5000
+            between_5001_and_10000: بين 5000 و10000
+            more_than_10000: أكثر من 10000
         user: المستخدم
         status: الحالة
         line_items: عناصر الشريط الجانبي
@@ -4250,9 +4250,10 @@ ar:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "اطلب عرض أسعار مخصصًا لك"
+          subtitle: "ستتلقى عرض أسعار مخصصًا، مما يسمح لك بطلب قائمة تشغيل المحتوى الخاصة بك. ويستند عرضنا إلى المحتوى المحدد في سلة التسوق الخاصة بك. بمجرد التوقيع، يصبح هذا الطلب اشتراكًا يمنحك وصولاً غير محدود إلى هذا المحتوى لمدة عام واحد (بناءً على عدد موظفيك). يمكنك الاتصال بخبيرنا لأية أسئلة."
       ctas:
+        test_training: "اختبار هذه الدورة التدريبية"
         playlist:
           access: الوصول إلى قائمة التشغيل
           add: إضافة إلى قائمة التشغيل

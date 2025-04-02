@@ -4014,6 +4014,7 @@ fr:
           title: "Demande de votre devis personnalisé"
           subtitle: "Vous recevrez votre devis personnalisé, vous permettant de commander votre playlist de contenu. Notre offre est basée sur le contenu sélectionné dans votre panier. Une fois signé, cette commande devient un abonnement qui vous donne un accès illimité à ce contenu pendant un an (en fonction de votre nombre d'employés). Vous pouvez contacter notre expert pour toute question."
       ctas:
+        test_training: "Test cette formation"
         playlist:
           access: Accéder à la liste de lecture
           add: Ajouter à la liste de lecture

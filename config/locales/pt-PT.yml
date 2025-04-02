@@ -440,14 +440,14 @@ pt:
       to_postal_code: "Código postal"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: E-mail do signatário da proposta
+        collaborators_count: Número de colaboradores
         phone_number: Número de telefone
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: Entre 0 e 1000
+          between_1001_and_5000: Entre 1000 e 5000
+          between_5001_and_10000: Entre 5000 e 10000
+          more_than_10000: Mais de 10000
       user: Utilizador
       status: Estado
       line_items: Itens de linha
@@ -1230,14 +1230,14 @@ pt:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-mail do signatário da proposta
+          collaborators_count: Número de colaboradores
           phone_number: Número de telefone
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Entre 0 e 1000
+            between_1001_and_5000: Entre 1000 e 5000
+            between_5001_and_10000: Entre 5000 e 10000
+            more_than_10000: Mais de 10000
         user: Utilizador
         status: Estado
         line_items: Itens de linha
@@ -2026,14 +2026,14 @@ pt:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-mail do signatário da proposta
+          collaborators_count: Número de colaboradores
           phone_number: Número de telefone
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Entre 0 e 1000
+            between_1001_and_5000: Entre 1000 e 5000
+            between_5001_and_10000: Entre 5000 e 10000
+            more_than_10000: Mais de 10000
         user: Utilizador
         status: Estado
         line_items: Artigos de linha
@@ -3038,14 +3038,14 @@ pt:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-mail do signatário da proposta
+          collaborators_count: Número de colaboradores
           phone_number: Número de telefone
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Entre 0 e 1000
+            between_1001_and_5000: Entre 1000 e 5000
+            between_5001_and_10000: Entre 5000 e 10000
+            more_than_10000: Mais de 10000
         user: Utilizador
         status: Estado
         line_items: Artigos de linha
@@ -4020,9 +4020,10 @@ pt:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "Solicite a sua proposta personalizada"
+          subtitle: "Irá receber a sua proposta personalizada, o que lhe permite encomendar a sua Playlist de conteúdo. A nossa oferta baseia-se no conteúdo selecionado no seu Carrinho. Uma vez assinado, esta encomenda torna-se numa assinatura que lhe dá acesso ilimitado a este conteúdo durante um ano (com base no seu número de colaboradores). Pode entrar em contacto com o nosso especialista para qualquer dúvida."
       ctas:
+        test_training: "Teste esta Formação"
         playlist:
           access: Aceder à playlist
           add: Adicionar à playlist

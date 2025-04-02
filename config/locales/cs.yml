@@ -440,14 +440,14 @@ cs:
       to_postal_code: "PSČ"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: E-mail osoby podepisující cenovou nabídku
+        collaborators_count: Počet spolupracovníků
         phone_number: Telefonní číslo
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: Mezi 0 a 1000
+          between_1001_and_5000: Mezi 1000 a 5000
+          between_5001_and_10000: Mezi 5000 a 10000
+          more_than_10000: Více než 10000
       user: Uživatel
       status: Stav
       line_items: Položky řádku
@@ -1230,14 +1230,14 @@ cs:
         to_postal_code: PSČ
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-mail osoby podepisující cenovou nabídku
+          collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Mezi 0 a 1000
+            between_1001_and_5000: Mezi 1000 a 5000
+            between_5001_and_10000: Mezi 5000 a 10000
+            more_than_10000: Více než 10000
         user: Uživatel
         status: Stav
         line_items: Položky řádku
@@ -2026,14 +2026,14 @@ cs:
         to_postal_code: PSČ
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-mail osoby podepisující cenovou nabídku
+          collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Mezi 0 a 1000
+            between_1001_and_5000: Mezi 1000 a 5000
+            between_5001_and_10000: Mezi 5000 a 10000
+            more_than_10000: Více než 10000
         user: Uživatel
         status: Stav
         line_items: Položky řádku
@@ -3154,14 +3154,14 @@ cs:
         to_postal_code: PSČ
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-mail osoby podepisující cenovou nabídku
+          collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Mezi 0 a 1000
+            between_1001_and_5000: Mezi 1000 a 5000
+            between_5001_and_10000: Mezi 5000 a 10000
+            more_than_10000: Více než 10000
         user: Uživatel
         status: Stav
         line_items: Položky řádku
@@ -4136,9 +4136,10 @@ cs:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "Vyžádejte si personalizovanou cenovou nabídku"
+          subtitle: "Obdržíte svou personalizovanou cenovou nabídku, která vám umožní objednat si váš seznam skladeb s obsahem. Naše nabídka je založena na obsahu vybraném ve vašem košíku. Po podpisu se tato objednávka stává předplatným, které vám poskytuje neomezený přístup k tomuto obsahu po dobu jednoho roku (na základě počtu vašich zaměstnanců). V případě jakýchkoli dotazů se můžete obrátit na našeho odborníka."
       ctas:
+        test_training: "Otestovat toto školení"
         playlist:
           access: "P\nř\nistoupit do playlistu"
           add: "P\nřidat do playlistu"

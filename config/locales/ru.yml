@@ -440,14 +440,14 @@ ru:
       to_postal_code: "Почтовый индекс"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: Эл. почта лица, подписавшего предложение
+        collaborators_count: Количество сотрудников
         phone_number: Номер телефона
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: От 0 до 1000
+          between_1001_and_5000: От 1000 до 5000
+          between_5001_and_10000: От 5000 до 10000
+          more_than_10000: Более 10000
       user: Пользователь
       status: Состояние
       line_items: Элементы строки
@@ -1230,14 +1230,14 @@ ru:
         to_postal_code: Почтовый индекс
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Эл. почта лица, подписавшего предложение
+          collaborators_count: Количество сотрудников
           phone_number: Номер телефона
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: От 0 до 1000
+            between_1001_and_5000: От 1000 до 5000
+            between_5001_and_10000: От 5000 до 10000
+            more_than_10000: Более 10000
         user: Пользователь
         status: Состояние
         line_items: Элементы строки
@@ -2026,14 +2026,14 @@ ru:
         to_postal_code: Почтовый индекс
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Эл. почта лица, подписавшего предложение
+          collaborators_count: Количество сотрудников
           phone_number: Номер телефона
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: От 0 до 1000
+            between_1001_and_5000: От 1000 до 5000
+            between_5001_and_10000: От 5000 до 10000
+            more_than_10000: Более 10000
         user: Пользователь
         status: Состояние
         line_items: Товары
@@ -3154,14 +3154,14 @@ ru:
         to_postal_code: Почтовый индекс
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Эл. почта лица, подписавшего предложение
+          collaborators_count: Количество сотрудников
           phone_number: Номер телефона
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: От 0 до 1000
+            between_1001_and_5000: От 1000 до 5000
+            between_5001_and_10000: От 5000 до 10000
+            more_than_10000: Более 10000
         user: Пользователь
         status: Состояние
         line_items: Товары
@@ -4136,9 +4136,10 @@ ru:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "Запросить индивидуальное предложение"
+          subtitle: "Вы получите индивидуальное предложение, которое позволит вам заказать плейлист с контентом. Наше предложение основано на контенте, выбранном в вашей корзине. После подписания этот заказ становится подпиской, которая дает вам неограниченный доступ к этому контенту в течение одного года (в зависимости от количества ваших сотрудников). Вы можете связаться с нашим экспертом, если у вас есть какие-либо вопросы."
       ctas:
+        test_training: "Протестировать этот тренинг"
         playlist:
           access: Доступ к плейлисту
           add: Добавить в плейлист

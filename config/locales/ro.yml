@@ -4081,6 +4081,7 @@ ro:
           title: "Solicitați oferta personalizată"
           subtitle: "Veți primi o ofertă personalizată, care vă va permite să comandați lista de redare cu conținut. Oferta noastră se bazează pe conținutul selectat în Coșul dvs. După semnare, această comandă devine un abonament care vă oferă acces nelimitat la acest conținut timp de un an (în funcție de numărul de angajați). Puteți contacta expertul nostru pentru orice întrebări."
       ctas:
+        test_training: "Testează acest curs"
         playlist:
           access: Accesează lista de redare
           add: Adaugă la lista de redare

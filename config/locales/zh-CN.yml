@@ -1235,9 +1235,9 @@ zh-CN:
           phone_number: 电话号码
           collaborators_count_options:
             between_0_and_1000: 0 至 1000 之间
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_1001_and_5000: 介于 1000 和 5000 之间
+            between_5001_and_10000: 介于 5000 和 10000 之间
+            more_than_10000: 超过 10000
         user: 用户
         status: 状态
         line_items: 项目明细
@@ -2026,14 +2026,14 @@ zh-CN:
         to_postal_code: 邮政编码
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 报价签署人的电子邮件地址
+          collaborators_count: 合作者人数
           phone_number: 电话号码
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 介于 0 和 1000 之间
+            between_1001_and_5000: 介于 1000 和 5000 之间
+            between_5001_and_10000: 介于 5000 和 10000 之间
+            more_than_10000: 超过 10000
         user: 用户
         status: 状态
         line_items: 项目明细
@@ -2980,14 +2980,14 @@ zh-CN:
         to_postal_code: 邮政编码
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 报价签署人的电子邮件地址
+          collaborators_count: 合作者人数
           phone_number: 电话号码
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 介于 0 和 1000 之间
+            between_1001_and_5000: 介于 1000 和 5000 之间
+            between_5001_and_10000: 介于 5000 和 10000 之间
+            more_than_10000: 超过 10000
         user: 用户
         status: 状态
         line_items: 项目明细
@@ -3960,9 +3960,10 @@ zh-CN:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "请求您的个性化报价"
+          subtitle: "您将收到个性化报价，以便订购内容播放列表。我们的报价是根据您购物车中选择的内容而计算的。一旦签署，该订单将成为您的订阅，为您在一年内提供此内容的无限制访问（根据您的员工人数）。如有任何疑问，您可联系专家。"
       ctas:
+        test_training: "测试此课程"
         playlist:
           access: 访问播放列表
           add: 添加到播放列表

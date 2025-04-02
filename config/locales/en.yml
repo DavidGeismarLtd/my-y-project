@@ -1687,6 +1687,7 @@ en:
           title: "Request your personalized quote"
           subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
       ctas:
+        test_training: "Test this course"
         playlist:
           access: Access the playlist
           add: Add to playlist

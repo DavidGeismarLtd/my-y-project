@@ -4139,6 +4139,7 @@ pl:
           title: "Żądanie swojej spersonalizowanej oferty"
           subtitle: "Otrzymasz swoją spersonalizowaną ofertę, umożliwiającą zamówienie swojej Playlisty treści. Nasza oferta opiera się na treści wybranej w Twoim koszyku. Po podpisaniu, to zamówienie staje się abonnement, które daje Ci nieograniczony dostęp do tej treści na jeden rok (w oparciu o liczbę Twoich pracowników). Możesz skontaktować się z naszym ekspertem w przypadku pytań."
       ctas:
+        test_training: "Sprawdzian tego szkolenia"
         playlist:
           access: Otwórz playlistę
           add: Dodaj do playlisty

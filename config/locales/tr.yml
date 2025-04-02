@@ -440,14 +440,14 @@ tr:
       to_postal_code: "Posta kodu"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: Teklif imzalayanının e-postası
+        collaborators_count: İş birlikçi sayısı
         phone_number: Telefon numarası
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: 0 ile 1000 arasında
+          between_1001_and_5000: 1000 ile 5000 arasında
+          between_5001_and_10000: 5000 ile 10000 arasında
+          more_than_10000: 10000'den fazla
       user: Kullanıcı
       status: Aşama
       line_items: Kalem öğeleri
@@ -1230,14 +1230,14 @@ tr:
         to_postal_code: Posta Kodu
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Teklif imzalayanının e-postası
+          collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0 ile 1000 arasında
+            between_1001_and_5000: 1000 ile 5000 arasında
+            between_5001_and_10000: 5000 ile 10000 arasında
+            more_than_10000: 10000'den fazla
         user: Kullanıcı
         status: Aşama
         line_items: Kalem öğeleri
@@ -2026,14 +2026,14 @@ tr:
         to_postal_code: Posta kodu
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Teklif imzalayanının e-postası
+          collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0 ile 1000 arasında
+            between_1001_and_5000: 1000 ile 5000 arasında
+            between_5001_and_10000: 5000 ile 10000 arasında
+            more_than_10000: 10000'den fazla
         user: Kullanıcı
         status: Aşama
         line_items: Kalem öğeleri
@@ -3038,14 +3038,14 @@ tr:
         to_postal_code: Posta kodu
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Teklif imzalayanının e-postası
+          collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0 ile 1000 arasında
+            between_1001_and_5000: 1000 ile 5000 arasında
+            between_5001_and_10000: 5000 ile 10000 arasında
+            more_than_10000: 10000'den fazla
         user: Kullanıcı
         status: Aşama
         line_items: Kalem öğeleri
@@ -4020,9 +4020,10 @@ tr:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "Kişiselleştirilmiş teklifinizi isteyin"
+          subtitle: "İçerik Listenizi sipariş etmenizi sağlayan kişiselleştirilmiş teklifinizi alacaksınız. Teklifimiz, Sepetinizde seçilen içeriğe göre düzenlenmiştir. İmzalandıktan sonra, bu sipariş bir yıllığına (çalışan sayınıza bağlı olarak) bu içeriğe sınırsız erişim sağlayan bir aboneliğe dönüşür. Herhangi bir sorunuz için uzmanımızla iletişime geçebilirsiniz."
       ctas:
+        test_training: "Bu eğitimi test et"
         playlist:
           access: Çalma listesine git
           add: Çalma listesine ekle

@@ -4023,6 +4023,7 @@ de:
           title: "Fordern Sie Ihr persönliches Angebot an"
           subtitle: "Sie erhalten Ihr persönliches Angebot, mit dem Sie Ihre Content-Playlist bestellen können. Unser Angebot basiert auf den in Ihrem Warenkorb ausgewählten Inhalten. Nach der Unterzeichnung wird aus dieser Bestellung ein Abonnement, das Ihnen ein Jahr lang uneingeschränkten Zugriff auf diese Inhalte ermöglicht (basierend auf Ihrer Mitarbeiterzahl). Bei Fragen können Sie sich gerne an unsere Experten wenden."
       ctas:
+        test_training: "Diese Prüfung für das Training ablegen"
         playlist:
           access: Playlist abrufen
           add: Zur Playlist hinzufügen

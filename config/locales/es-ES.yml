@@ -4023,6 +4023,7 @@ es:
           title: "Solicita tu presupuesto personalizado"
           subtitle: "Recibirás tu presupuesto personalizado, que te permitirá solicitar tu lista de reproducción de contenido. Nuestra oferta se basa en el contenido seleccionado en tu carrito. Una vez firmada, esta orden se convierte en una suscripción que te da acceso ilimitado a este contenido durante un año (según tu número de empleados). Puedes contactar a nuestro experto si tienes alguna pregunta."
       ctas:
+        test_training: "Prueba este curso"
         playlist:
           access: Acceder a la lista de reproducción
           add: Añadir a la lista de reproducción

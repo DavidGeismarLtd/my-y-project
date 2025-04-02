@@ -4023,6 +4023,7 @@
           title: "Be om ditt tilpassede tilbud"
           subtitle: "Du vil motta ditt personlige tilbud, slik at du kan ordne ditt innhold Spilleliste. Vårt tilbud er basert på det valgte innholdet i handlekurven. Når denne ordren er undertegnet, blir det et abonnement som gir deg ubegrenset tilgang til dette innholdet i ett år (basert på ditt antall ansatte). Du kan ta kontakt med vår ekspert for eventuelle spørsmål."
       ctas:
+        test_training: "Test dette kurset"
         playlist:
           access: Få tilgang til spillelisten
           add: Legg til i spilleliste

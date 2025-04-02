@@ -440,14 +440,14 @@ ko:
       to_postal_code: "우편번호"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: 견적 서명인의 이메일
+        collaborators_count: 공동 작업자 수
         phone_number: 전화번호
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: 0~1,000명
+          between_1001_and_5000: 1,001~5,000명
+          between_5001_and_10000: 5,001~10,000명
+          more_than_10000: 10,000명 초과
       user: 사용자
       status: 상태
       line_items: 라인 품목
@@ -1230,14 +1230,14 @@ ko:
         to_postal_code: 우편번호
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 견적 서명인의 이메일
+          collaborators_count: 공동 작업자 수
           phone_number: 전화번호
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0~1,000명
+            between_1001_and_5000: 1,001~5,000명
+            between_5001_and_10000: 5,001~10,000명
+            more_than_10000: 10,000명 초과
         user: 사용자
         status: 상태
         line_items: 라인 품목
@@ -2026,14 +2026,14 @@ ko:
         to_postal_code: 우편번호
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 견적 서명인의 이메일
+          collaborators_count: 공동 작업자 수
           phone_number: 전화번호
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0~1,000명
+            between_1001_and_5000: 1,001~5,000명
+            between_5001_and_10000: 5,001~10,000명
+            more_than_10000: 10,000명 초과
         user: 사용자
         status: 상태
         line_items: 품목
@@ -2980,14 +2980,14 @@ ko:
         to_postal_code: 우편번호
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 견적 서명인의 이메일
+          collaborators_count: 공동 작업자 수
           phone_number: 전화번호
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0~1,000명
+            between_1001_and_5000: 1,001~5,000명
+            between_5001_and_10000: 5,001~10,000명
+            more_than_10000: 10,000명 초과
         user: 사용자
         status: 상태
         line_items: 품목
@@ -3962,9 +3962,10 @@ ko:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "맞춤 견적을 요청하세요"
+          subtitle: "콘텐츠 플레이리스트를 주문할 수 있는 맞춤 견적을 받으시게 됩니다. 저희 제안은 장바구니에서 선택하신 콘텐츠를 기반으로 합니다. 서명 후 주문하시면 해당 주문은 1년 동안 해당 콘텐츠에 대한 무제한 액세스 권한을 제공하는 구독이 됩니다(직원 수 기준). 궁금한 사항은 전문가에게 문의하세요."
       ctas:
+        test_training: "이 교육 테스트"
         playlist:
           access: 재생 목록에 액세스
           add: 재생 목록에 추가

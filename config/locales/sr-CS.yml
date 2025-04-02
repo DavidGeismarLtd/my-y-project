@@ -1235,9 +1235,9 @@ sr-Latn:
           phone_number: Broj telefona
           collaborators_count_options:
             between_0_and_1000: Između 0 i 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_1001_and_5000: Između 1000 i 5000
+            between_5001_and_10000: Između 5000 i 10000
+            more_than_10000: Više od 10000
         user: Korisnik
         status: Status
         line_items: Stavke
@@ -2026,14 +2026,14 @@ sr-Latn:
         to_postal_code: Poštanski broj
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-pošta potpisnika ponude
+          collaborators_count: Broj saradnika
           phone_number: Broj telefona
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Između 0 i 1000
+            between_1001_and_5000: Između 1000 i 5000
+            between_5001_and_10000: Između 5000 i 10000
+            more_than_10000: Više od 10000
         user: Korisnik
         status: Status
         line_items: Stavke
@@ -3096,14 +3096,14 @@ sr-Latn:
         to_postal_code: Poštanski broj
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: E-pošta potpisnika ponude
+          collaborators_count: Broj saradnika
           phone_number: Broj telefona
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Između 0 i 1000
+            between_1001_and_5000: Između 1000 i 5000
+            between_5001_and_10000: Između 5000 i 10000
+            more_than_10000: Više od 10000
         user: Korisnik
         status: Status
         line_items: Stavke na liniji
@@ -4078,9 +4078,10 @@ sr-Latn:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "Zatraži svoj personalizovani predračun"
+          subtitle: "Dozvolićemo ti da dobiješ personalizovani predračun, omogućavajući ti naručivanje svog sadržaja Liste pesama. Naša ponuda se zasniva na sadržaju odabranom u tvojoj Korpi. Kada se potpiše, ova narudžbina postaje pretplata koja ti omogućava neograničen pristup ovom sadržaju na godinu dana (zasnovano na broju zaposlenih). Možeš kontaktirati našeg stručnjaka za bilo kakva pitanja."
       ctas:
+        test_training: "Testiraj ovaj kurs"
         playlist:
           access: Pristup plejlisti
           add: Dodaj u plejlistu

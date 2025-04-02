@@ -4023,6 +4023,7 @@ it:
           title: "Richiedi il tuo preventivo personalizzato"
           subtitle: "Riceverai il tuo preventivo personalizzato, che ti permetterà di ordinare la tua Playlist di contenuti. La nostra offerta si basa sui contenuti selezionati nel tuo Carrello. Una volta firmato, questo ordine diventa una sottoscrizione che ti dà accesso illimitato a questi contenuti per un anno (in base al numero di dipendenti). Puoi contattare il nostro esperto per qualsiasi domanda."
       ctas:
+        test_training: "Testa questo corso"
         playlist:
           access: Accedi alla playlist
           add: Aggiungi alla playlist

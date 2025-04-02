@@ -440,14 +440,14 @@ th:
       to_postal_code: "รหัสไปรษณีย์"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
+        collaborators_count: จำนวนผู้ทำงานร่วมกัน
         phone_number: หมายเลขโทรศัพท์
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: ระหว่าง 0 ถึง 1000
+          between_1001_and_5000: ระหว่าง 1000 ถึง 5000
+          between_5001_and_10000: ระหว่าง 5000 ถึง 10000
+          more_than_10000: มากกว่า 10000
       user: ผู้ใช้
       status: สถานะ
       line_items: รายการสินค้า
@@ -1230,14 +1230,14 @@ th:
         to_postal_code: รหัสไปรษณีย์
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
+          collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: ระหว่าง 0 ถึง 1000
+            between_1001_and_5000: ระหว่าง 1000 ถึง 5000
+            between_5001_and_10000: ระหว่าง 5000 ถึง 10000
+            more_than_10000: มากกว่า 10000
         user: ผู้ใช้
         status: สถานะ
         line_items: รายการสินค้า
@@ -2026,14 +2026,14 @@ th:
         to_postal_code: รหัสไปรษณีย์
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
+          collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: ระหว่าง 0 ถึง 1000
+            between_1001_and_5000: ระหว่าง 1000 ถึง 5000
+            between_5001_and_10000: ระหว่าง 5000 ถึง 10000
+            more_than_10000: มากกว่า 10000
         user: ผู้ใช้
         status: สถานะ
         line_items: รายการสินค้า
@@ -2980,14 +2980,14 @@ th:
         to_postal_code: รหัสไปรษณีย์
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
+          collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: ระหว่าง 0 ถึง 1000
+            between_1001_and_5000: ระหว่าง 1000 ถึง 5000
+            between_5001_and_10000: ระหว่าง 5000 ถึง 10000
+            more_than_10000: มากกว่า 10000
         user: ผู้ใช้
         status: สถานะ
         line_items: รายการสินค้า
@@ -3962,9 +3962,10 @@ th:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "ขอใบเสนอราคาส่วนตัวของคุณ"
+          subtitle: "คุณจะได้รับใบเสนอราคาส่วนตัวของคุณ ซึ่งช่วยให้คุณสามารถสั่งซื้อเพลย์ลิสต์เนื้อหาของคุณได้ ข้อเสนอของเรานั้นอิงตามเนื้อหาที่เลือกในตะกร้าของคุณ เมื่อลงนามแล้ว คำสั่งซื้อนี้จะกลายเป็นการสมัครสมาชิกที่ให้คุณเข้าถึงเนื้อหานี้ได้ไม่จำกัดเป็นเวลาหนึ่งปี (ตามจำนวนพนักงานของคุณ) คุณสามารถติดต่อผู้เชี่ยวชาญของเราได้หากมีคำถามใดๆ"
       ctas:
+        test_training: "Test this course"
         playlist:
           access: เข้าถึงเพลย์ลิสต์
           add: เพิ่มในเพลย์ลิสต์

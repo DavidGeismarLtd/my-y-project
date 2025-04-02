@@ -1235,9 +1235,9 @@ vi:
           phone_number: Số điện thoại
           collaborators_count_options:
             between_0_and_1000: Từ 0 đến 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_1001_and_5000: Giữa 1000 và 5000
+            between_5001_and_10000: Giữa 5000 và 10000
+            more_than_10000: Hơn 10000
         user: Người dùng
         status: Trạng thái
         line_items: Mục danh sách
@@ -2026,14 +2026,14 @@ vi:
         to_postal_code: Mã bưu chính
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Địa chỉ email của người ký trích dẫn
+          collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Giữa 0 và 1000
+            between_1001_and_5000: Giữa 1000 và 5000
+            between_5001_and_10000: Giữa 5000 và 10000
+            more_than_10000: Hơn 10000
         user: Người dùng
         status: Trạng thái
         line_items: Mục danh sách
@@ -2980,14 +2980,14 @@ vi:
         to_postal_code: Mã bưu chính
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: Địa chỉ email của người ký trích dẫn
+          collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: Giữa 0 và 1000
+            between_1001_and_5000: Giữa 1000 và 5000
+            between_5001_and_10000: Giữa 5000 và 10000
+            more_than_10000: Hơn 10000
         user: Người dùng
         status: Trạng thái
         line_items: Các mục dòng
@@ -3960,9 +3960,10 @@ vi:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "Yêu cầu nhận báo giá cá nhân hóa của bạn"
+          subtitle: "Bạn sẽ nhận được báo giá cá nhân hóa, cho phép bạn đặt hàng Playlist nội dung của mình. Ưu đãi của chúng tôi dựa trên nội dung được chọn trong Giỏ hàng của bạn. Sau khi ký, đặt hàng này trở thành một gói đặt mua cho phép bạn truy cập không giới hạn nội dung này trong một năm (dựa trên số lượng nhân viên của bạn). Bạn có thể liên hệ với chuyên gia của chúng tôi nếu có bất kỳ câu hỏi nào."
       ctas:
+        test_training: "Kiểm tra khoá học này"
         playlist:
           access: Truy cập danh sách phát
           add: Thêm vào danh sách phát

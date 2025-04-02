@@ -440,14 +440,14 @@ ja:
       to_postal_code: "郵便番号"
     opportunity:
       riseupcontent:
-        email_quote_signatory: Email of the quote signatory
-        collaborators_count: Number of collaborators
+        email_quote_signatory: 見積書の署名者のメール
+        collaborators_count: コラボレーター数
         phone_number: 電話番号
         collaborators_count_options:
-          between_0_and_1000: Between 0 and 1000
-          between_1001_and_5000: Between 1000 and 5000
-          between_5001_and_10000: Between 5000 and 10000
-          more_than_10000: More than 10000
+          between_0_and_1000: 0 から 1000
+          between_1001_and_5000: 1000 から 5000
+          between_5001_and_10000: 5000 から 10000
+          more_than_10000: 10000 以上
       user: ユーザー
       status: 状態
       line_items: ラインアイテム
@@ -1230,14 +1230,14 @@ ja:
         to_postal_code: 郵便番号
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 見積書の署名者のメール
+          collaborators_count: コラボレーター数
           phone_number: 電話番号
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0 から 1000
+            between_1001_and_5000: 1000 から 5000
+            between_5001_and_10000: 5000 から 10000
+            more_than_10000: 10000 以上
         user: ユーザー
         status: 状態
         line_items: ラインアイテム
@@ -2026,14 +2026,14 @@ ja:
         to_postal_code: 郵便番号
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 見積書の署名者のメール
+          collaborators_count: コラボレーター数
           phone_number: 電話番号
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0 から 1000
+            between_1001_and_5000: 1000 から 5000
+            between_5001_and_10000: 5000 から 10000
+            more_than_10000: 10000 以上
         user: ユーザー
         status: 状態
         line_items: ラインアイテム
@@ -2980,14 +2980,14 @@ ja:
         to_postal_code: 郵便番号
       opportunity:
         riseupcontent:
-          email_quote_signatory: Email of the quote signatory
-          collaborators_count: Number of collaborators
+          email_quote_signatory: 見積書の署名者のメール
+          collaborators_count: コラボレーター数
           phone_number: 電話番号
           collaborators_count_options:
-            between_0_and_1000: Between 0 and 1000
-            between_1001_and_5000: Between 1000 and 5000
-            between_5001_and_10000: Between 5000 and 10000
-            more_than_10000: More than 10000
+            between_0_and_1000: 0 から 1000
+            between_1001_and_5000: 1000 から 5000
+            between_5001_and_10000: 5000 から 10000
+            more_than_10000: 10000 以上
         user: ユーザー
         status: 状態
         line_items: ラインアイテム
@@ -3962,9 +3962,10 @@ ja:
     riseupcontent:
       cart:
         modal:
-          title: "Request your personalized quote"
-          subtitle: "You will receive your personalized quote, allowing you to order your content Playlist. Our offer is based on the content selected in your Cart. Once signed, this order becomes a subscription that gives you unlimited access to this content for one year (based on your number of employees). You can contact our expert for any questions."
+          title: "パーソナライズされた見積もりのリクエスト"
+          subtitle: "コンテンツプレイリストをご注文いただける、お客様専用の御見積書をお送りします。オファーは、カートに入れたコンテンツに基づいています。署名後、この注文は定期購入となり、1年間、このコンテンツに無制限にアクセスできます（従業員数に基づく）。ご質問は、当社の専門家にお問い合わせください。"
       ctas:
+        test_training: "このトレーニングをテスト"
         playlist:
           access: プレイリストにアクセスする
           add: プレイリストに追加する
