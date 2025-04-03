@@ -363,15 +363,18 @@ class Registration < ApplicationRecord
     )
   end
 
-  def add_user_to_rise_up_training
+  def rise_up_course_registration_params
     base_params = { sendemail: true }
     base_params[:iduserregister] = user.lms_id if user.is_a?(Customer)
+    Rails.logger.info("rise_up_course_registration_params  user #{user.lms_id} base_params = #{base_params}")
+    base_params
+  end
 
-    Rails.logger.info("Adding user #{user.lms_id} to training #{learning_item.lms_id} on Riseup - base_params = #{base_params}")
+  def add_user_to_rise_up_training
     response = lms_client.create_course_registration(
       user.lms_id,
       learning_item.lms_id,
-      base_params
+      rise_up_course_registration_params
     )
 
     update!(lms_data: response, lms_id: response.id)
@@ -396,6 +399,11 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_session_group
+    response = lms_client.create_course_registration(
+      user.lms_id,
+      learning_item.training.lms_id,
+      rise_up_course_registration_params
+    )
     response = lms_client.create_session_group_subscription(
       user.lms_id,
       learning_item.lms_id
