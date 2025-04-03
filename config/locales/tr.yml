@@ -440,6 +440,11 @@ tr:
       to_postal_code: "Posta kodu"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: " +33 6 22 24 73 31"
+          message: Mesajınız
+        message: Mesaj
         email_quote_signatory: Teklif imzalayanının e-postası
         collaborators_count: İş birlikçi sayısı
         phone_number: Telefon numarası
@@ -1231,6 +1236,11 @@ tr:
         to_postal_code: Posta Kodu
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33 6 22 24 73 31'
+            message: Mesajınız
+          message: Mesaj
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -2028,6 +2038,11 @@ tr:
         to_postal_code: Posta kodu
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Mesaj
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -3041,6 +3056,11 @@ tr:
         to_postal_code: Posta kodu
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Mesaj
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası

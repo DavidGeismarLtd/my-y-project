@@ -78,3 +78,11 @@ module ThreeSixtyLearning
     end
   end
 end
+
+
+riseupcontent = Account.find_by_name("riseupcontent")
+riseupcontent.products.each do |product|
+  product.update(
+    duration_in_minutes: product.learning_item.lms_data["eduduration"],
+  )
+end

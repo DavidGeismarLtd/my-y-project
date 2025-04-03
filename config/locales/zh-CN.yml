@@ -440,6 +440,11 @@ zh-CN:
       to_postal_code: "邮政编码"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: 您的消息
+        message: 消息
         email_quote_signatory: 报价签名者的电子邮件地址
         collaborators_count: 合作者人数
         phone_number: 电话号码
@@ -1231,6 +1236,11 @@ zh-CN:
         to_postal_code: 邮政编码
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: 您的消息
+          message: 消息
           email_quote_signatory: 报价签名者的电子邮件地址
           collaborators_count: 合作者人数
           phone_number: 电话号码
@@ -2028,6 +2038,11 @@ zh-CN:
         to_postal_code: 邮政编码
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: 您的消息
+          message: 消息
           email_quote_signatory: 报价签署人的电子邮件地址
           collaborators_count: 合作者人数
           phone_number: 电话号码
@@ -2983,6 +2998,11 @@ zh-CN:
         to_postal_code: 邮政编码
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: 您的消息
+          message: 消息
           email_quote_signatory: 报价签署人的电子邮件地址
           collaborators_count: 合作者人数
           phone_number: 电话号码

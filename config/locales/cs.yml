@@ -440,6 +440,11 @@ cs:
       to_postal_code: "PSČ"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: " +33622247331"
+          message: Vaše zpráva
+        message: Zpráva
         email_quote_signatory: E-mail osoby podepisující cenovou nabídku
         collaborators_count: Počet spolupracovníků
         phone_number: Telefonní číslo
@@ -1231,6 +1236,11 @@ cs:
         to_postal_code: PSČ
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Vaše zpráva
+          message: Zpráva
           email_quote_signatory: E-mail osoby podepisující cenovou nabídku
           collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
@@ -2028,6 +2038,11 @@ cs:
         to_postal_code: PSČ
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Zpráva
           email_quote_signatory: E-mail osoby podepisující cenovou nabídku
           collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
@@ -3157,6 +3172,11 @@ cs:
         to_postal_code: PSČ
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Zpráva
           email_quote_signatory: E-mail osoby podepisující cenovou nabídku
           collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo

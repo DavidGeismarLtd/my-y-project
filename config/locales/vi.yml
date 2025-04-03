@@ -440,6 +440,11 @@ vi:
       to_postal_code: "Mã bưu chính"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Tin nhắn của bạn
+        message: Tin nhắn
         email_quote_signatory: Email của người ký kết báo giá
         collaborators_count: Số lượng cộng tác viên
         phone_number: Số điện thoại
@@ -1231,6 +1236,11 @@ vi:
         to_postal_code: Mã bưu chính
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Tin nhắn của bạn
+          message: Tin nhắn
           email_quote_signatory: Email của người ký kết báo giá
           collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại
@@ -2028,6 +2038,11 @@ vi:
         to_postal_code: Mã bưu chính
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Tin nhắn của bạn
+          message: Tin nhắn
           email_quote_signatory: Địa chỉ email của người ký trích dẫn
           collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại
@@ -2983,6 +2998,11 @@ vi:
         to_postal_code: Mã bưu chính
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Tin nhắn của bạn
+          message: Tin nhắn
           email_quote_signatory: Địa chỉ email của người ký trích dẫn
           collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại

@@ -440,6 +440,11 @@ it:
       to_postal_code: "CAP"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: " +33622247331"
+          message: Il tuo messaggio
+        message: Messaggio
         email_quote_signatory: E-mail del firmatario del preventivo
         collaborators_count: Numero di collaboratori
         phone_number: Numero di telefono
@@ -1231,6 +1236,11 @@ it:
         to_postal_code: CAP
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Il tuo messaggio
+          message: Messaggio
           email_quote_signatory: E-mail del firmatario del preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
@@ -2028,6 +2038,11 @@ it:
         to_postal_code: CAP
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Il tuo messaggio
+          message: Messaggio
           email_quote_signatory: E-mail del firmatario del preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
@@ -3041,6 +3056,11 @@ it:
         to_postal_code: CAP
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Il tuo messaggio
+          message: Messaggio
           email_quote_signatory: E-mail del firmatario del preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono

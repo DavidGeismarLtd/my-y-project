@@ -440,6 +440,11 @@ nl:
       to_postal_code: "Postcode"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Uw bericht
+        message: Bericht
         email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
         collaborators_count: Aantal collaborators
         phone_number: Telefoonnummer
@@ -1231,6 +1236,11 @@ nl:
         to_postal_code: Postcode
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Uw bericht
+          message: Bericht
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
           collaborators_count: Aantal collaborators
           phone_number: Telefoonnummer
@@ -2028,6 +2038,11 @@ nl:
         to_postal_code: Postcode
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Uw bericht
+          message: Bericht
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
           collaborators_count: Aantal collaborators
           phone_number: Telefoonnummer
@@ -3041,6 +3056,11 @@ nl:
         to_postal_code: Postcode
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Uw bericht
+          message: Bericht
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
           collaborators_count: Aantal collaborators
           phone_number: Telefoonnummer

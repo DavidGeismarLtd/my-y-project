@@ -440,6 +440,11 @@ ru:
       to_postal_code: "Почтовый индекс"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: " +33622247331"
+          message: Ваше сообщение
+        message: Сообщение
         email_quote_signatory: Эл. почта лица, подписавшего предложение
         collaborators_count: Количество сотрудников
         phone_number: Номер телефона
@@ -1231,6 +1236,11 @@ ru:
         to_postal_code: Почтовый индекс
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Ваше сообщение
+          message: Сообщение
           email_quote_signatory: Эл. почта лица, подписавшего предложение
           collaborators_count: Количество сотрудников
           phone_number: Номер телефона
@@ -2028,6 +2038,11 @@ ru:
         to_postal_code: Почтовый индекс
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Сообщение
           email_quote_signatory: Эл. почта лица, подписавшего предложение
           collaborators_count: Количество сотрудников
           phone_number: Номер телефона
@@ -3157,6 +3172,11 @@ ru:
         to_postal_code: Почтовый индекс
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Сообщение
           email_quote_signatory: Эл. почта лица, подписавшего предложение
           collaborators_count: Количество сотрудников
           phone_number: Номер телефона

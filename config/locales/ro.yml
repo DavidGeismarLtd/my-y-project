@@ -440,6 +440,11 @@ ro:
       to_postal_code: "Cod poștal"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Mesajul tău
+        message: Mesaj
         email_quote_signatory: E-mail-ul semnatarului ofertei
         collaborators_count: Număr de colaboratori
         phone_number: Număr de telefon
@@ -1231,6 +1236,11 @@ ro:
         to_postal_code: Cod poștal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Mesajul tău
+          message: Mesaj
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon
@@ -2028,6 +2038,11 @@ ro:
         to_postal_code: Cod poștal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Mesaj
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon
@@ -3099,6 +3114,11 @@ ro:
         to_postal_code: Cod poștal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Message
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon

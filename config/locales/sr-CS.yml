@@ -440,6 +440,11 @@ sr-Latn:
       to_postal_code: "Poštanski broj"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Vaša poruka
+        message: Poruka
         email_quote_signatory: E-pošta potpisnika ponude
         collaborators_count: Broj saradnika
         phone_number: Broj telefona
@@ -1231,6 +1236,11 @@ sr-Latn:
         to_postal_code: Poštanski broj
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Vaša poruka
+          message: Poruka
           email_quote_signatory: E-pošta potpisnika ponude
           collaborators_count: Broj saradnika
           phone_number: Broj telefona
@@ -2028,6 +2038,11 @@ sr-Latn:
         to_postal_code: Poštanski broj
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Vaša poruka
+          message: Poruka
           email_quote_signatory: E-pošta potpisnika ponude
           collaborators_count: Broj saradnika
           phone_number: Broj telefona
@@ -3099,6 +3114,11 @@ sr-Latn:
         to_postal_code: Poštanski broj
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Vaša poruka
+          message: Poruka
           email_quote_signatory: E-pošta potpisnika ponude
           collaborators_count: Broj saradnika
           phone_number: Broj telefona

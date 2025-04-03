@@ -440,6 +440,11 @@
       to_postal_code: "Postnummer"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Din melding
+        message: Melding
         email_quote_signatory: E-post til tilbudets signasjon
         collaborators_count: Antall samarbeidspartnere
         phone_number: Telefonnummer
@@ -1231,6 +1236,11 @@
         to_postal_code: Postnummer
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Din melding
+          message: Melding
           email_quote_signatory: E-post til tilbudets signasjon
           collaborators_count: Antall samarbeidspartnere
           phone_number: Telefonnummer
@@ -2028,6 +2038,11 @@
         to_postal_code: Postnummer
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Din melding
+          message: Melding
           email_quote_signatory: E-post til tilbudets signasjon
           collaborators_count: Antall samarbeidspartnere
           phone_number: Telefonnummer
@@ -3041,6 +3056,11 @@
         to_postal_code: Postnummer
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Din melding
+          message: Melding
           email_quote_signatory: E-post til tilbudets signasjon
           collaborators_count: Antall samarbeidspartnere
           phone_number: Telefonnummer

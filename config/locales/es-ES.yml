@@ -440,6 +440,11 @@ es:
       to_postal_code: "Código postal"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: " +33622247331"
+          message: Su mensaje
+        message: Mensaje
         email_quote_signatory: Correo electrónico del firmante del presupuesto
         collaborators_count: Número de colaboradores
         phone_number: Número de teléfono
@@ -1231,6 +1236,11 @@ es:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Su mensaje
+          message: Mensaje
           email_quote_signatory: Correo electrónico del firmante del presupuesto
           collaborators_count: Número de colaboradores
           phone_number: Número de teléfono
@@ -2028,6 +2038,11 @@ es:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Su mensaje
+          message: Mensaje
           email_quote_signatory: Correo electrónico del firmante del presupuesto
           collaborators_count: Número de colaboradores
           phone_number: Número de teléfono
@@ -3041,6 +3056,11 @@ es:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Su mensaje
+          message: Mensaje
           email_quote_signatory: Correo electrónico del firmante del presupuesto
           collaborators_count: Número de colaboradores
           phone_number: Número de teléfono

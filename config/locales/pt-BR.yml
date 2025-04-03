@@ -440,6 +440,11 @@ pt:
       to_postal_code: "Código postal"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Your Message
+        message: Mensagem
         email_quote_signatory: E-mail do signatário da cotação
         collaborators_count: Número de colaboradores
         phone_number: Número de telefone
@@ -1231,6 +1236,11 @@ pt:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Mensagem
           email_quote_signatory: E-mail do signatário da cotação
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -2028,6 +2038,11 @@ pt:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Mensagem
           email_quote_signatory: E-mail do signatário da cotação
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -3041,6 +3056,11 @@ pt:
         to_postal_code: Código postal
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: Mensagem
           email_quote_signatory: E-mail do signatário da cotação
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone

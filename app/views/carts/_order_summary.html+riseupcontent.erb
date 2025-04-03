@@ -12,7 +12,7 @@
             <label for=""><%= t('activemodel.attributes.opportunity.riseupcontent.email_quote_signatory') %></label>
           </div>
           <div class="mt-1 field-unit__field">
-            <%= form.email_field "data[email_quote_signatory]", value: @opportunity.data["email_quote_signatory"], class: "w-full", required: true %>
+            <%= form.email_field "data[email_quote_signatory]", placeholder: t('activemodel.attributes.opportunity.riseupcontent.placeholder.email_quote_signatory'), value: @opportunity.data["email_quote_signatory"], class: "w-full", required: true %>
           </div>
         </div>
 
@@ -34,7 +34,16 @@
             <label for=""><%= t('activemodel.attributes.opportunity.riseupcontent.phone_number') %></label>
           </div>
           <div class="mt-1 field-unit__field">
-            <%= form.text_field "data[phone_number]", value: @opportunity.data["phone_number"], class: "w-full", required: true %>
+            <%= form.text_field "data[phone_number]", value: @opportunity.data["phone_number"], placeholder: t('activemodel.attributes.opportunity.riseupcontent.placeholder.phone_number'), class: "w-full", required: true %>
+          </div>
+        </div>
+
+         <div class="field-unit  mt-2">
+          <div class="field-unit__label">
+            <label for=""><%= t('activemodel.attributes.opportunity.riseupcontent.message') %></label>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= form.text_area_field "data[message]", value: @opportunity.data["message"], placeholder: t('activemodel.attributes.opportunity.riseupcontent.placeholder.message'), class: "w-full", required: true %>
           </div>
         </div>
 

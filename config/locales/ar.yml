@@ -440,6 +440,11 @@ ar:
       to_postal_code: "الرمز البريدي"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "\"+33622247331\""
+          message: رسالتك
+        message: رسالة
         email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
         collaborators_count: عدد المتعاونين
         phone_number: رقم الهاتف
@@ -1231,6 +1236,11 @@ ar:
         to_postal_code: الرمز البريدي
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: '"+33622247331"'
+            message: رسالتك
+          message: رسالة
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف
@@ -2028,6 +2038,11 @@ ar:
         to_postal_code: الرمز البريدي
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: رسالة
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف
@@ -3273,6 +3288,11 @@ ar:
         to_postal_code: الرمز البريدي
       opportunity:
         riseupcontent:
+          placeholder:
+            email_quote_signaory: johndoe@gmail.com
+            phone_number: +33622247331
+            message: Your Message
+          message: رسالة
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف

@@ -440,6 +440,11 @@ en:
       to_postal_code: "Postal Code"
     opportunity:
       riseupcontent:
+        placeholder:
+          email_quote_signaory: johndoe@gmail.com
+          phone_number: "+33622247331"
+          message: Your Message
+        message: Message
         email_quote_signatory: Email of the quote signatory
         collaborators_count: Number of collaborators
         phone_number: Phone number
@@ -2230,8 +2235,8 @@ en:
           password: Password
           title_ruc: Welcome to Rise Up Content! How would you like to sign in?
           login_as_client:
-            title: Login as a client
-            description: To access your content, please sign in through your platform. Enter your platform’s URL below, and we’ll take you to your login page.
+            title: Sign in as a client
+            description: To access your content, please sign in through your platform. Enter your platform’s URL below, and we’ll take you to your sign in page.
             platform_url: Your platform URL
           not_a_client:
             title: Not a client yet?
