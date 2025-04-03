@@ -1215,11 +1215,11 @@ en:
         organization_owner:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: Your email has already been confirmed, you can sign in.
         customer:
           attributes:
             email:
-              already_confirmed: Your email has already been confirmed, you can log in.
+              already_confirmed: Your email has already been confirmed, you can sign in.
         user:
           attributes:
             email:
@@ -1681,7 +1681,7 @@ en:
     success: Your message was successfully sent, we will come back to you shortly
   views:
     riseup:
-      training_preview: Preview this training
+      training_preview: Test this course
     riseupcontent:
       cart:
         modal:
@@ -2228,10 +2228,10 @@ en:
           remember_me: Remember me
           email: Email
           password: Password
-          title_ruc: Welcome to Rise Up Content! How would you like to log in?
+          title_ruc: Welcome to Rise Up Content! How would you like to sign in?
           login_as_client:
             title: Login as a client
-            description: To access your content, please log in through your platform. Enter your platform’s URL below, and we’ll take you to your login page.
+            description: To access your content, please sign in through your platform. Enter your platform’s URL below, and we’ll take you to your login page.
             platform_url: Your platform URL
           not_a_client:
             title: Not a client yet?
@@ -2316,7 +2316,7 @@ en:
             subtitle: To finalize this registration, you must go to the government site and follow the following steps
             finalize_subscription_step_1:
               title: Create a training account on the government site (1 minute)
-              subtitle: Create your training account or log in
+              subtitle: Create your training account or sign in
             finalize_subscription_step_2:
               title: Go to the training sheet
               subtitle: Click on "Create My registration file" and fill in the requested information

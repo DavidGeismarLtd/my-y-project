@@ -4504,7 +4504,7 @@ th:
           remember_me: จดจำฉันไว้
           email: อีเมล
           password: รหัสผ่าน
-          title_ruc: Welcome to Rise Up Content! How would you like to log in?
+          title_ruc: Welcome to Rise Up Content! How would you like to sign in?
           login_as_client:
             title: Login as a client
             description: ในการเข้าถึงเนื้อหาของคุณ โปรดเข้าสู่ระบบผ่านแพลตฟอร์มของคุณ ป้อน URL ของแพลตฟอร์มของคุณด้านล่าง แล้วเราจะนำคุณไปยังหน้าเข้าสู่ระบบ
