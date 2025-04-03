@@ -4808,7 +4808,10 @@ fr:
         see_invoice: "Voir la facture"
         are_you_sure: "Êtes-vous sûr?"
         subscriptions: Vos abonnements
-        opportunities: Vos Devis
+        opportunities:
+          created_at: Date de création
+          status: État
+          line_items: Produits
         edit: Modifier
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'

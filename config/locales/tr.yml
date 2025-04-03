@@ -4817,7 +4817,10 @@ tr:
         see_invoice: "Faturaya bakın"
         are_you_sure: "Emin misiniz?"
         subscriptions: Abonelikleriniz
-        opportunities: Teklifleriniz
+        opportunities:
+          created_at: Oluşturulma tarihi
+          status: Aşama
+          line_items: Ürünler
         edit: Düzenleyin
         no_registrations: Henüz herhangi bir eğitime kaydolmadınız.
         cta_text: 'Erişim'

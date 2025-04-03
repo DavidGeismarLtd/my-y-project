@@ -4817,7 +4817,10 @@ nl:
         see_invoice: "Factuur bekijken"
         are_you_sure: "Weet u het zeker?"
         subscriptions: Uw abonnementen
-        opportunities: Uw offertes
+        opportunities:
+          created_at: Aanmaakdatum
+          status: Status
+          line_items: Producten
         edit: Bewerken
         no_registrations: U heeft nog geen cursussen gekocht.
         cta_text: 'Toegang'

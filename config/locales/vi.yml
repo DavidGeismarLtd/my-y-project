@@ -4753,7 +4753,10 @@ vi:
         see_invoice: "Xem hóa đơn"
         are_you_sure: "Bạn có chắc không?"
         subscriptions: Các đặt mua của bạn
-        opportunities: ''''''
+        opportunities:
+          created_at: Ngày khởi tạo
+          status: Trạng thái
+          line_items: Sản phẩm
         edit: Chỉnh sửa
         no_registrations: Bạn chưa mua bất kỳ khóa học nào.
         cta_text: 'Truy cập'

@@ -6,6 +6,15 @@ module LineItemableSupport
     accepts_nested_attributes_for :line_items, allow_destroy: true
   end
 
+  def display_line_items
+    # display all product yunoo_titles
+    line_items.map do |line_item|
+      product = line_item.product
+      product_title = product.yunoo_title
+      product_title = product.yunoo_title if product.yunoo_title.present?
+    end.join(', ')
+  end
+  
   def compute_totals!
     line_items.each(&:compute_total!)
     total = line_items.sum(&:total_without_tax_cents)

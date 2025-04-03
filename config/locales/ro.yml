@@ -4879,7 +4879,10 @@ ro:
         see_invoice: "Vezi factura"
         are_you_sure: "Sunteți sigur?"
         subscriptions: Abonamentele tale
-        opportunities: Ofertele tale
+        opportunities:
+          created_at: Data creării
+          status: Stare
+          line_items: Produse
         edit: Editați | ×
         no_registrations: Nu ați achiziționat nicio training.
         cta_text: 'Acces'

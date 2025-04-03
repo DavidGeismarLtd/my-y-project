@@ -4941,7 +4941,10 @@ ru:
         see_invoice: "См. счет"
         are_you_sure: "Are you sure?"
         subscriptions: Ваши подписки
-        opportunities: Ваши предложения
+        opportunities:
+          created_at: Дата создания
+          status: Состояние
+          line_items: Товары
         edit: Редактировать
         no_registrations: Вы еще не приобрели никаких тренингов.
         cta_text: 'Доступ'

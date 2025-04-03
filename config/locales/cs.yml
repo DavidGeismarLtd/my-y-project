@@ -4941,7 +4941,10 @@ cs:
         see_invoice: "Zobrazit fakturu"
         are_you_sure: "Opravdu?"
         subscriptions: Vaše předplatné
-        opportunities: Vaše nabídky
+        opportunities:
+          created_at: Datum vytvoření
+          status: Stav
+          line_items: Produkty
         edit: Upravit
         no_registrations: Ještě jste si nekoupili žádné školení.
         cta_text: 'Přístup'

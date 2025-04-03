@@ -4817,7 +4817,10 @@ es:
         see_invoice: "Ver factura"
         are_you_sure: "¿Seguro?"
         subscriptions: Sus suscripciones
-        opportunities: Your Quotes
+        opportunities:
+          created_at: Fecha de creación
+          status: Estado
+          line_items: Productos
         edit: Editar
         no_registrations: Aún no ha comprado ningún curso.
         cta_text: 'Acceder'

@@ -4817,7 +4817,10 @@ de:
         see_invoice: "Rechnung ansehen"
         are_you_sure: "Sind Sie sicher?"
         subscriptions: Ihre Abonnements
-        opportunities: Ihre Angebote
+        opportunities:
+          created_at: Erstellungsdatum
+          status: Status
+          line_items: Produkte
         edit: Bearbeiten
         no_registrations: Sie haben keine Trainings gekauft.
         cta_text: 'Zugreifen'

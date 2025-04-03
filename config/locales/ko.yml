@@ -4755,7 +4755,10 @@ ko:
         see_invoice: "인보이스 보기"
         are_you_sure: "정말 진행하시겠습니까?"
         subscriptions: 귀하의 구독
-        opportunities: 내 견적
+        opportunities:
+          created_at: 생성 날짜
+          status: 상태
+          line_items: 제품
         edit: 편집
         no_registrations: 사용자가 교육을 구매하지 않았습니다.
         cta_text: '액세스'

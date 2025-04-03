@@ -5063,7 +5063,10 @@ ar:
         see_invoice: "عرض الفاتورة"
         are_you_sure: "هل أنت متأكد؟"
         subscriptions: اشتراكاتك
-        opportunities: عروض أسعارك
+        opportunities:
+          created_at: تاريخ الإنشاء
+          status: الحالة
+          line_items: المنتجات
         edit: تحرير
         no_registrations: لم تشترِ أي تدريبات بعد.
         cta_text: 'الوصول إلى'

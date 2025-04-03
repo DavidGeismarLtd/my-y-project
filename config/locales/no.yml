@@ -4817,7 +4817,10 @@
         see_invoice: "Se faktura"
         are_you_sure: "Er du sikker?"
         subscriptions: Dine abonnementer
-        opportunities: Dine tilbud
+        opportunities:
+          created_at: Opprettelsesdato
+          status: 'Status:'
+          line_items: Produkter
         edit: Rediger
         no_registrations: Du har ikke kjøpt noen kurs.
         cta_text: 'Tilgang'

@@ -4941,7 +4941,10 @@ pl:
         see_invoice: "Zobacz fakturę"
         are_you_sure: "Czy jesteś pewny?"
         subscriptions: Twoje subskrypcje
-        opportunities: Twój trening
+        opportunities:
+          created_at: Data utworzenia
+          status: Stan
+          line_items: Produkty
         edit: Edytuj
         no_registrations: Nie masz jeszcze dostępu do szkoleń.
         cta_text: 'Dostęp'

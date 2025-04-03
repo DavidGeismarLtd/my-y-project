@@ -4879,7 +4879,10 @@ sr-Latn:
         see_invoice: "Pogledajte fakturu"
         are_you_sure: "Da li ste sigurni?"
         subscriptions: Vaše pretplate
-        opportunities: Vaši citati
+        opportunities:
+          created_at: Datum kreiranja
+          status: Status
+          line_items: Proizvodi
         edit: Urеdite
         no_registrations: Niste kupili nijedan kurs.
         cta_text: 'Pristup'

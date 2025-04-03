@@ -4941,7 +4941,10 @@ uk:
         see_invoice: "Переглянути рахунок"
         are_you_sure: "Ви впевнені?"
         subscriptions: Ваші передплати
-        opportunities: Ваші котирування
+        opportunities:
+          created_at: Дата створення
+          status: Стан
+          line_items: Products
         edit: Редагувати
         no_registrations: Ви ще не придбали жодних тренінгів.
         cta_text: 'Доступ'

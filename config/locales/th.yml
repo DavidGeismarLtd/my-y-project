@@ -4755,7 +4755,10 @@ th:
         see_invoice: "ดูใบแจ้งหนี้"
         are_you_sure: "คุณแน่ใจหรือไม่?"
         subscriptions: การสมัครของคุณ
-        opportunities: ใบเสนอราคาของคุณ
+        opportunities:
+          created_at: วันที่สร้าง
+          status: สถานะ
+          line_items: ผลิตภัณฑ์
         edit: แก้ไข
         no_registrations: คุณยังไม่ได้ซื้อหลักสูตรใดๆ
         cta_text: 'เข้าถึง'

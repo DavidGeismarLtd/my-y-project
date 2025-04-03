@@ -4817,7 +4817,10 @@ el:
         see_invoice: "Δείτε το τιμολόγιο"
         are_you_sure: "Είστε σίγουροι;"
         subscriptions: Οι συνδρομές σας
-        opportunities: Τα εισαγωγικά σας
+        opportunities:
+          created_at: Ημερομηνία δημιουργίας
+          status: Κατάσταση
+          line_items: Προϊόντα
         edit: Επεξεργασία
         no_registrations: Δεν έχετε αγοράσει καταρτίσεις.
         cta_text: 'Πρόσβαση'

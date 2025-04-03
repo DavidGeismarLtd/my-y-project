@@ -4817,7 +4817,10 @@ pt:
         see_invoice: "Ver fatura"
         are_you_sure: "Você tem a certeza?"
         subscriptions: As suas subscrições
-        opportunities: Suas Cotações
+        opportunities:
+          created_at: Data de criação
+          status: Estado
+          line_items: Produtos
         edit: Editar
         no_registrations: Ainda não comprou nenhuma formação.
         cta_text: 'Aceder'

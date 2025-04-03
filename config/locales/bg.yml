@@ -4817,7 +4817,10 @@ bg:
         see_invoice: "Вижте фактурата"
         are_you_sure: "Сигурни ли сте?"
         subscriptions: Вашите абонаменти
-        opportunities: Вашите оферти
+        opportunities:
+          created_at: Дата на създаване
+          status: Състояние
+          line_items: Продукти
         edit: Редактиране
         no_registrations: Все още не сте закупили обучения.
         cta_text: 'Достъп'

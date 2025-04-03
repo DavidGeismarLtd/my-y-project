@@ -4753,7 +4753,10 @@ zh-CN:
         see_invoice: "查看账单"
         are_you_sure: "确定吗？"
         subscriptions: 您的订阅
-        opportunities: 您的报价
+        opportunities:
+          created_at: 创建日期
+          status: 状态
+          line_items: 产品
         edit: 编辑
         no_registrations: 您尚未购买任何课程。
         cta_text: '访问'

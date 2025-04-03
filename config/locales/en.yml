@@ -2479,6 +2479,10 @@ en:
         download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
         access_catalog: Access the course catalog
         no_invoices: You don't have any invoices.
+        opportunities:
+          created_at: Creation date
+          status: Status
+          line_items: Products
         stripe_customer_portal:
           access: Manage payments
           handle_subscriptions: and subscriptions
