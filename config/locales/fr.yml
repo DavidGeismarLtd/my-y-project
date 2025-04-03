@@ -4031,14 +4031,14 @@ fr:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
     riseup:
-      training_preview: Aperçu de cette formation
+      training_preview: Tester cette formation
     riseupcontent:
       cart:
         modal:
           title: "Demande de votre devis personnalisé"
           subtitle: "Vous recevrez votre devis personnalisé, vous permettant de commander votre playlist de contenu. Notre offre est basée sur le contenu sélectionné dans votre panier. Une fois signé, cette commande devient un abonnement qui vous donne un accès illimité à ce contenu pendant un an (en fonction de votre nombre d'employés). Vous pouvez contacter notre expert pour toute question."
       ctas:
-        test_training: "Test cette formation"
+        test_training: "Tester cette formation"
         playlist:
           access: Accéder à la liste de lecture
           add: Ajouter à la liste de lecture
