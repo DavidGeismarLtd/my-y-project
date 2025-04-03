@@ -86,7 +86,8 @@ module Admin
         payment_transactions: 'fa-fw fas fa-money-check-alt',
         forced_revocation_links: 'fa-fw fa fa-ticket',
         managers: 'fa-fw fas fa-user-cog',
-        pages: 'fa-fw fa fa-file-text-o'
+        pages: 'fa-fw fa fa-file-text-o',
+        opportunities: 'fa-solid fa-solid fa-business-time',
       }
       resources[resource.to_sym]
     end
