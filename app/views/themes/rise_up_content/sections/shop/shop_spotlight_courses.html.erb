@@ -69,7 +69,7 @@
           <% maglev_section.blocks.each do |maglev_block| %>
             <% if maglev_block.settings.product&.item %>
                 <div class="swiper-slide" data-swiper-target="slide">
-                    <%= maglev_block.wrapper_tag.div do %>
+                    <%= maglev_block.wrapper_tag.div class: "h-full" do %>
                         <%= render ProductComponent.new(product: maglev_block.settings.product.item) %>
                     <% end %>
                 </div>
