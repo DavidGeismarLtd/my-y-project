@@ -453,6 +453,7 @@ it:
       line_items: Prodotti
       created_at: Creato alle
       statuses:
+        pending: In sospeso
         open: Aperto
         accepted: Accettato
         canceled: Annullato
@@ -1243,6 +1244,7 @@ it:
         line_items: Prodotti
         created_at: Creato alle
         statuses:
+          pending: In sospeso
           open: Aperto
           accepted: Accettato
           canceled: Annullato
@@ -2039,6 +2041,7 @@ it:
         line_items: Prodotti
         created_at: Creato alle
         statuses:
+          pending: In sospeso
           open: Aperto
           accepted: Accettato
           canceled: Annullato
@@ -3051,6 +3054,7 @@ it:
         line_items: Prodotti
         created_at: Creato alle
         statuses:
+          pending: In sospeso
           open: Aperto
           accepted: Accettato
           canceled: Annullato
@@ -4792,6 +4796,7 @@ it:
         see_invoice: "Vedi fattura"
         are_you_sure: "Sei sicuro?"
         subscriptions: I tuoi abbonamenti
+        opportunities: Your Quotes
         edit: Modifica
         no_registrations: Non hai acquistato alcun corso.
         cta_text: 'Accedi'

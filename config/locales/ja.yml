@@ -453,6 +453,7 @@ ja:
       line_items: ラインアイテム
       created_at: 作成日時：
       statuses:
+        pending: 保留中
         open: オープン
         accepted: 承認済み
         canceled: キャンセルされました
@@ -1243,6 +1244,7 @@ ja:
         line_items: ラインアイテム
         created_at: 作成日時：
         statuses:
+          pending: 保留中
           open: オープン
           accepted: 承認済み
           canceled: キャンセルされました
@@ -2039,6 +2041,7 @@ ja:
         line_items: ラインアイテム
         created_at: 作成日時：
         statuses:
+          pending: 保留中
           open: オープン
           accepted: 承認済み
           canceled: キャンセルされました
@@ -2993,6 +2996,7 @@ ja:
         line_items: ラインアイテム
         created_at: 作成日時：
         statuses:
+          pending: 保留中
           open: オープン
           accepted: 承認済み
           canceled: キャンセルされました
@@ -4730,6 +4734,7 @@ ja:
         see_invoice: "請求書を見る"
         are_you_sure: "よろしいですか？"
         subscriptions: サブスクリプション
+        opportunities: 見積
         edit: 編集する
         no_registrations: トレーニングはまだ購入されていません。
         cta_text: 'アクセス'

@@ -453,6 +453,7 @@ uk:
       line_items: Елементи рядка
       created_at: Створено о
       statuses:
+        pending: Очікування
         open: Відкрито
         accepted: Схвалено
         canceled: Скасовано
@@ -1243,6 +1244,7 @@ uk:
         line_items: Елементи рядка
         created_at: Створено о
         statuses:
+          pending: Очікування
           open: Відкрито
           accepted: Схвалено
           canceled: Скасовано
@@ -2039,6 +2041,7 @@ uk:
         line_items: Елементи рядка
         created_at: Створено о
         statuses:
+          pending: Очікування
           open: Відкрито
           accepted: Схвалено
           canceled: Скасовано
@@ -3167,6 +3170,7 @@ uk:
         line_items: Елементи рядка
         created_at: Створено о
         statuses:
+          pending: Очікування
           open: Відкрито
           accepted: Схвалено
           canceled: Скасовано
@@ -4916,6 +4920,7 @@ uk:
         see_invoice: "Переглянути рахунок"
         are_you_sure: "Ви впевнені?"
         subscriptions: Ваші передплати
+        opportunities: Ваші котирування
         edit: Редагувати
         no_registrations: Ви ще не придбали жодних тренінгів.
         cta_text: 'Доступ'

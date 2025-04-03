@@ -453,6 +453,7 @@ es:
       line_items: Partidas
       created_at: Creado a las
       statuses:
+        pending: Pendiente
         open: Abierto
         accepted: Aceptado
         canceled: Cancelado
@@ -1243,6 +1244,7 @@ es:
         line_items: Partidas
         created_at: Creado a las
         statuses:
+          pending: Pendiente
           open: Abierto
           accepted: Aceptado
           canceled: Cancelado
@@ -2039,6 +2041,7 @@ es:
         line_items: Partidas
         created_at: Creado a las
         statuses:
+          pending: Pendiente
           open: Abierto
           accepted: Aceptado
           canceled: Cancelado
@@ -3051,6 +3054,7 @@ es:
         line_items: Partidas
         created_at: Creado a las
         statuses:
+          pending: Pendiente
           open: Abierto
           accepted: Aceptado
           canceled: Cancelado
@@ -4792,6 +4796,7 @@ es:
         see_invoice: "Ver factura"
         are_you_sure: "¿Seguro?"
         subscriptions: Sus suscripciones
+        opportunities: Your Quotes
         edit: Editar
         no_registrations: Aún no ha comprado ningún curso.
         cta_text: 'Acceder'

@@ -453,6 +453,7 @@ de:
       line_items: Einzelposten
       created_at: Erstellt am
       statuses:
+        pending: Ausstehend
         open: Frei
         accepted: Akzeptiert
         canceled: Storniert
@@ -1243,6 +1244,7 @@ de:
         line_items: Einzelposten
         created_at: Erstellt am
         statuses:
+          pending: Ausstehend
           open: Frei
           accepted: Akzeptiert
           canceled: Storniert
@@ -2039,6 +2041,7 @@ de:
         line_items: Einzelposten
         created_at: Erstellt am
         statuses:
+          pending: Ausstehend
           open: Frei
           accepted: Akzeptiert
           canceled: Storniert
@@ -3051,6 +3054,7 @@ de:
         line_items: Einzelposten
         created_at: Erstellt am
         statuses:
+          pending: Ausstehend
           open: Frei
           accepted: Akzeptiert
           canceled: Storniert
@@ -4792,6 +4796,7 @@ de:
         see_invoice: "Rechnung ansehen"
         are_you_sure: "Sind Sie sicher?"
         subscriptions: Ihre Abonnements
+        opportunities: Ihre Angebote
         edit: Bearbeiten
         no_registrations: Sie haben keine Trainings gekauft.
         cta_text: 'Zugreifen'

@@ -453,6 +453,7 @@ el:
       line_items: Στοιχεία γραμμής
       created_at: Δημιουργήθηκε στις
       statuses:
+        pending: Εκκρεμεί
         open: Ανοικτό
         accepted: Έγινε αποδεκτό
         canceled: Ακυρώθηκε
@@ -1243,6 +1244,7 @@ el:
         line_items: Στοιχεία γραμμής
         created_at: Δημιουργήθηκε στις
         statuses:
+          pending: Εκκρεμεί
           open: Ανοικτό
           accepted: Έγινε αποδεκτό
           canceled: Ακυρώθηκε
@@ -2039,6 +2041,7 @@ el:
         line_items: Στοιχεία γραμμής
         created_at: Δημιουργήθηκε στις
         statuses:
+          pending: Εκκρεμεί
           open: Άνοιξε
           accepted: Έγινε αποδεκτό
           canceled: Ακυρώθηκε
@@ -3051,6 +3054,7 @@ el:
         line_items: Στοιχεία γραμμής
         created_at: Δημιουργήθηκε στις
         statuses:
+          pending: Εκκρεμεί
           open: Άνοιξε
           accepted: Έγινε αποδεκτό
           canceled: Ακυρώθηκε
@@ -4792,6 +4796,7 @@ el:
         see_invoice: "Δείτε το τιμολόγιο"
         are_you_sure: "Είστε σίγουροι;"
         subscriptions: Οι συνδρομές σας
+        opportunities: Τα εισαγωγικά σας
         edit: Επεξεργασία
         no_registrations: Δεν έχετε αγοράσει καταρτίσεις.
         cta_text: 'Πρόσβαση'

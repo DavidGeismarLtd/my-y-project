@@ -453,6 +453,7 @@ zh-CN:
       line_items: 项目明细
       created_at: 创建时间
       statuses:
+        pending: 待定
         open: 开放
         accepted: 已接受
         canceled: 已取消
@@ -1243,6 +1244,7 @@ zh-CN:
         line_items: 项目明细
         created_at: 创建时间
         statuses:
+          pending: 待定
           open: 开放
           accepted: 已接受
           canceled: 已取消
@@ -2039,6 +2041,7 @@ zh-CN:
         line_items: 项目明细
         created_at: 创建时间
         statuses:
+          pending: 待定
           open: 开启
           accepted: 已接受
           canceled: 已取消
@@ -2993,6 +2996,7 @@ zh-CN:
         line_items: 项目明细
         created_at: 创建时间
         statuses:
+          pending: 待定
           open: 开启
           accepted: 已接受
           canceled: 已取消
@@ -4728,6 +4732,7 @@ zh-CN:
         see_invoice: "查看账单"
         are_you_sure: "确定吗？"
         subscriptions: 您的订阅
+        opportunities: 您的报价
         edit: 编辑
         no_registrations: 您尚未购买任何课程。
         cta_text: '访问'

@@ -453,6 +453,7 @@ th:
       line_items: รายการสินค้า
       created_at: สร้างขึ้นเมื่อ
       statuses:
+        pending: รอดำเนินการ
         open: เปิด
         accepted: ยอมรับแล้ว
         canceled: ยกเลิกแล้ว
@@ -1243,6 +1244,7 @@ th:
         line_items: รายการสินค้า
         created_at: สร้างขึ้นเมื่อ
         statuses:
+          pending: รอดำเนินการ
           open: เปิด
           accepted: ยอมรับแล้ว
           canceled: ยกเลิกแล้ว
@@ -2039,6 +2041,7 @@ th:
         line_items: รายการสินค้า
         created_at: สร้างขึ้นเมื่อ
         statuses:
+          pending: รอดำเนินการ
           open: เปิด
           accepted: ยอมรับแล้ว
           canceled: ยกเลิกแล้ว
@@ -2993,6 +2996,7 @@ th:
         line_items: รายการสินค้า
         created_at: สร้างขึ้นเมื่อ
         statuses:
+          pending: รอดำเนินการ
           open: เปิด
           accepted: ยอมรับแล้ว
           canceled: ยกเลิกแล้ว
@@ -4730,6 +4734,7 @@ th:
         see_invoice: "ดูใบแจ้งหนี้"
         are_you_sure: "คุณแน่ใจหรือไม่?"
         subscriptions: การสมัครของคุณ
+        opportunities: ใบเสนอราคาของคุณ
         edit: แก้ไข
         no_registrations: คุณยังไม่ได้ซื้อหลักสูตรใดๆ
         cta_text: 'เข้าถึง'

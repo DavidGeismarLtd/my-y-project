@@ -453,6 +453,7 @@ vi:
       line_items: Mục danh sách
       created_at: Được tạo vào
       statuses:
+        pending: Chờ xử lý
         open: Mở
         accepted: Đã chấp nhận
         canceled: Bị hủy bỏ
@@ -1243,6 +1244,7 @@ vi:
         line_items: Mục danh sách
         created_at: Được tạo vào
         statuses:
+          pending: Chờ xử lý
           open: Mở
           accepted: Đã chấp nhận
           canceled: Bị hủy bỏ
@@ -2039,6 +2041,7 @@ vi:
         line_items: Mục danh sách
         created_at: Được tạo vào
         statuses:
+          pending: Chờ xử lý
           open: Mở
           accepted: Đã chấp nhận
           canceled: Bị hủy bỏ
@@ -2993,6 +2996,7 @@ vi:
         line_items: Các mục dòng
         created_at: Được tạo vào
         statuses:
+          pending: Chờ xử lý
           open: Mở
           accepted: Đã chấp nhận
           canceled: Bị hủy bỏ
@@ -4728,6 +4732,7 @@ vi:
         see_invoice: "Xem hóa đơn"
         are_you_sure: "Bạn có chắc không?"
         subscriptions: Các đặt mua của bạn
+        opportunities: ''''''
         edit: Chỉnh sửa
         no_registrations: Bạn chưa mua bất kỳ khóa học nào.
         cta_text: 'Truy cập'

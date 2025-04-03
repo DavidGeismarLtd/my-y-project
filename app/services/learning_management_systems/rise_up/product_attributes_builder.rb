@@ -28,7 +28,8 @@ module LearningManagementSystems
           "short_description_#{account_main_language}" => parse_and_truncate(lms_data["description"], 200),
           "description_#{account_main_language}" => parse_text(lms_data["description"]),
           "prerequisites_#{account_main_language}" => parse_text(lms_data["prerequisites"]),
-          "goals_#{account_main_language}" => parse_text(lms_data["objective"])
+          "goals_#{account_main_language}" => parse_text(lms_data["objective"]),
+          "duration" => lms_data["eduduration"],
         }
       end
 

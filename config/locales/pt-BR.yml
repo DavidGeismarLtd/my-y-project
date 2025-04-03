@@ -453,6 +453,7 @@ pt:
       line_items: Itens de linha
       created_at: Criação
       statuses:
+        pending: Pendente
         open: Aberto
         accepted: Aceito
         canceled: Cancelado
@@ -1243,6 +1244,7 @@ pt:
         line_items: Itens de linha
         created_at: Criação
         statuses:
+          pending: Pendente
           open: Aberto
           accepted: Aceito
           canceled: Cancelado
@@ -2039,6 +2041,7 @@ pt:
         line_items: Itens de linha
         created_at: Criação
         statuses:
+          pending: Pendente
           open: Aberto
           accepted: Aceito
           canceled: Cancelado
@@ -3051,6 +3054,7 @@ pt:
         line_items: Itens de linha
         created_at: Criação
         statuses:
+          pending: Pendente
           open: Aberto
           accepted: Aceito
           canceled: Cancelado
@@ -4792,6 +4796,7 @@ pt:
         see_invoice: "Consultar fatura"
         are_you_sure: "Tem certeza?"
         subscriptions: Suas inscrições
+        opportunities: Suas Cotações
         edit: Editar
         no_registrations: Você ainda não comprou nenhum treinamento.
         cta_text: 'Acessar'

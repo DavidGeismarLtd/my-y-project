@@ -453,6 +453,7 @@ sr-Latn:
       line_items: Stavke
       created_at: Kreirano
       statuses:
+        pending: Na čekanju
         open: Otvoreno
         accepted: Prihvaćeno
         canceled: Otkazano
@@ -1243,6 +1244,7 @@ sr-Latn:
         line_items: Stavke
         created_at: Kreirano
         statuses:
+          pending: Na čekanju
           open: Otvoreno
           accepted: Prihvaćeno
           canceled: Otkazano
@@ -2039,6 +2041,7 @@ sr-Latn:
         line_items: Stavke
         created_at: Kreirano
         statuses:
+          pending: Na čekanju
           open: Otvoreno
           accepted: Prihvaćeno
           canceled: Otkazano
@@ -3109,6 +3112,7 @@ sr-Latn:
         line_items: Stavke na liniji
         created_at: Kreirano
         statuses:
+          pending: Na čekanju
           open: Otvoreno
           accepted: Prihvaćeno
           canceled: Otkazano
@@ -4854,6 +4858,7 @@ sr-Latn:
         see_invoice: "Pogledajte fakturu"
         are_you_sure: "Da li ste sigurni?"
         subscriptions: Vaše pretplate
+        opportunities: Vaši citati
         edit: Urеdite
         no_registrations: Niste kupili nijedan kurs.
         cta_text: 'Pristup'

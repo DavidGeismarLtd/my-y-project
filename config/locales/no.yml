@@ -453,6 +453,7 @@
       line_items: Linje elementer
       created_at: Opprettet på
       statuses:
+        pending: Ventende
         open: Åpne
         accepted: Godtatt
         canceled: Avbrutt
@@ -1243,6 +1244,7 @@
         line_items: Linje elementer
         created_at: Opprettet på
         statuses:
+          pending: Ventende
           open: Åpne
           accepted: Godtatt
           canceled: Avbrutt
@@ -2039,6 +2041,7 @@
         line_items: Linje elementer
         created_at: Opprettet på
         statuses:
+          pending: Ventende
           open: Åpne
           accepted: Godtatt
           canceled: Avbrutt
@@ -3051,6 +3054,7 @@
         line_items: Linje elementer
         created_at: Opprettet på
         statuses:
+          pending: Ventende
           open: Åpne
           accepted: Godtatt
           canceled: Avbrutt
@@ -4792,6 +4796,7 @@
         see_invoice: "Se faktura"
         are_you_sure: "Er du sikker?"
         subscriptions: Dine abonnementer
+        opportunities: Dine tilbud
         edit: Rediger
         no_registrations: Du har ikke kjøpt noen kurs.
         cta_text: 'Tilgang'

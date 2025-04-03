@@ -453,6 +453,7 @@ cs:
       line_items: Položky řádku
       created_at: Vytvořeno v
       statuses:
+        pending: Čeká
         open: Otevřeno
         accepted: Přijato
         canceled: Zrušeno
@@ -1243,6 +1244,7 @@ cs:
         line_items: Položky řádku
         created_at: Vytvořeno v
         statuses:
+          pending: Čeká
           open: Otevřeno
           accepted: Přijato
           canceled: Zrušeno
@@ -2039,6 +2041,7 @@ cs:
         line_items: Položky řádku
         created_at: Vytvořeno v
         statuses:
+          pending: Čeká
           open: Otevřít
           accepted: Přijato
           canceled: Zrušeno
@@ -3167,6 +3170,7 @@ cs:
         line_items: Položky řádku
         created_at: Vytvořeno v
         statuses:
+          pending: Čeká
           open: Otevřít
           accepted: Přijato
           canceled: Zrušeno
@@ -4916,6 +4920,7 @@ cs:
         see_invoice: "Zobrazit fakturu"
         are_you_sure: "Opravdu?"
         subscriptions: Vaše předplatné
+        opportunities: Vaše nabídky
         edit: Upravit
         no_registrations: Ještě jste si nekoupili žádné školení.
         cta_text: 'Přístup'

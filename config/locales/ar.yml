@@ -453,6 +453,7 @@ ar:
       line_items: بنود الطلب
       created_at: 'تاريخ الإنشاء:'
       statuses:
+        pending: معلق
         open: مفتوح
         accepted: تم القبول
         canceled: ملغى
@@ -1243,6 +1244,7 @@ ar:
         line_items: بنود الطلب
         created_at: 'تاريخ الإنشاء:'
         statuses:
+          pending: معلق
           open: مفتوح
           accepted: تم القبول
           canceled: ملغى
@@ -2039,6 +2041,7 @@ ar:
         line_items: عناصر الشريط الجانبي
         created_at: 'تاريخ الإنشاء:'
         statuses:
+          pending: معلق
           open: مفتوح
           accepted: تم القبول
           canceled: ملغى
@@ -3283,6 +3286,7 @@ ar:
         line_items: عناصر الشريط الجانبي
         created_at: 'تاريخ الإنشاء:'
         statuses:
+          pending: معلق
           open: مفتوح
           accepted: تم القبول
           canceled: ملغى
@@ -5038,6 +5042,7 @@ ar:
         see_invoice: "عرض الفاتورة"
         are_you_sure: "هل أنت متأكد؟"
         subscriptions: اشتراكاتك
+        opportunities: عروض أسعارك
         edit: تحرير
         no_registrations: لم تشترِ أي تدريبات بعد.
         cta_text: 'الوصول إلى'

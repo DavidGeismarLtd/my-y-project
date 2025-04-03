@@ -453,6 +453,7 @@ ko:
       line_items: 라인 품목
       created_at: '생성 날짜:'
       statuses:
+        pending: 대기 중
         open: 열려 있는
         accepted: 수락됨
         canceled: 취소됨
@@ -1243,6 +1244,7 @@ ko:
         line_items: 라인 품목
         created_at: '생성 날짜:'
         statuses:
+          pending: 대기 중
           open: 열려 있는
           accepted: 수락됨
           canceled: 취소됨
@@ -2039,6 +2041,7 @@ ko:
         line_items: 품목
         created_at: '생성 날짜:'
         statuses:
+          pending: 대기 중
           open: 열림
           accepted: 수락됨
           canceled: 취소됨
@@ -2993,6 +2996,7 @@ ko:
         line_items: 품목
         created_at: '생성 날짜:'
         statuses:
+          pending: 대기 중
           open: 열림
           accepted: 수락됨
           canceled: 취소됨
@@ -4730,6 +4734,7 @@ ko:
         see_invoice: "인보이스 보기"
         are_you_sure: "정말 진행하시겠습니까?"
         subscriptions: 귀하의 구독
+        opportunities: 내 견적
         edit: 편집
         no_registrations: 사용자가 교육을 구매하지 않았습니다.
         cta_text: '액세스'

@@ -453,6 +453,7 @@ ro:
       line_items: Articole din linie
       created_at: Creat la
       statuses:
+        pending: În așteptare
         open: Deschis
         accepted: Acceptat
         canceled: Anulat
@@ -1243,6 +1244,7 @@ ro:
         line_items: Articole din linie
         created_at: Creat la
         statuses:
+          pending: În așteptare
           open: Deschis
           accepted: Acceptat
           canceled: Anulat
@@ -2039,6 +2041,7 @@ ro:
         line_items: Articole
         created_at: Creat la
         statuses:
+          pending: În așteptare
           open: Deschis
           accepted: Acceptat
           canceled: Anulat
@@ -3109,6 +3112,7 @@ ro:
         line_items: Articole
         created_at: Creat la
         statuses:
+          pending: În așteptare
           open: Deschis
           accepted: Acceptat
           canceled: Anulat
@@ -4854,6 +4858,7 @@ ro:
         see_invoice: "Vezi factura"
         are_you_sure: "Sunteți sigur?"
         subscriptions: Abonamentele tale
+        opportunities: Ofertele tale
         edit: Editați | ×
         no_registrations: Nu ați achiziționat nicio training.
         cta_text: 'Acces'

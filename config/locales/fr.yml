@@ -453,6 +453,7 @@ fr:
       line_items: Produits
       created_at: Date de création
       statuses:
+        pending: En attente
         open: Ouvrir
         accepted: Accepté
         canceled: Annulé
@@ -1243,6 +1244,7 @@ fr:
         line_items: Produits
         created_at: Date de création
         statuses:
+          pending: En attente
           open: Ouvrir
           accepted: Accepté
           canceled: Annulé
@@ -2039,6 +2041,7 @@ fr:
         line_items: Produits
         created_at: Date de création
         statuses:
+          pending: En attente
           open: Ouvrir
           accepted: Accepté
           canceled: Annulé
@@ -3051,6 +3054,7 @@ fr:
         line_items: Produits
         created_at: Date de création
         statuses:
+          pending: En attente
           open: Ouvrir
           accepted: Accepté
           canceled: Annulé
@@ -4783,6 +4787,7 @@ fr:
         see_invoice: "Voir la facture"
         are_you_sure: "Êtes-vous sûr?"
         subscriptions: Vos abonnements
+        opportunities: Votre Devis
         edit: Modifier
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'

@@ -453,6 +453,7 @@ tr:
       line_items: Kalem öğeleri
       created_at: 'Oluşturulma:'
       statuses:
+        pending: Bekleyen
         open: Açık
         accepted: Kabul edildi
         canceled: İptal edildi
@@ -1243,6 +1244,7 @@ tr:
         line_items: Kalem öğeleri
         created_at: 'Oluşturulma:'
         statuses:
+          pending: Bekleyen
           open: Açık
           accepted: Kabul edildi
           canceled: İptal edildi
@@ -2039,6 +2041,7 @@ tr:
         line_items: Kalem öğeleri
         created_at: 'Oluşturulma:'
         statuses:
+          pending: Bekleyen
           open: Açık
           accepted: Kabul edildi
           canceled: İptal edildi
@@ -3051,6 +3054,7 @@ tr:
         line_items: Kalem öğeleri
         created_at: 'Oluşturulma:'
         statuses:
+          pending: Bekleyen
           open: Açık
           accepted: Kabul edildi
           canceled: İptal edildi
@@ -4792,6 +4796,7 @@ tr:
         see_invoice: "Faturaya bakın"
         are_you_sure: "Emin misiniz?"
         subscriptions: Abonelikleriniz
+        opportunities: Teklifleriniz
         edit: Düzenleyin
         no_registrations: Henüz herhangi bir eğitime kaydolmadınız.
         cta_text: 'Erişim'

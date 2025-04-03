@@ -453,6 +453,7 @@ nl:
       line_items: Regelitems
       created_at: Gemaakt op
       statuses:
+        pending: In behandeling
         open: Openstaand
         accepted: Geaccepteerd
         canceled: Geannuleerd
@@ -1243,6 +1244,7 @@ nl:
         line_items: Regelitems
         created_at: Gemaakt op
         statuses:
+          pending: In behandeling
           open: Open
           accepted: Geaccepteerd
           canceled: Geannuleerd
@@ -2039,6 +2041,7 @@ nl:
         line_items: Regelitems
         created_at: Gemaakt op
         statuses:
+          pending: In behandeling
           open: Openstaand
           accepted: Geaccepteerd
           canceled: Geannuleerd
@@ -3051,6 +3054,7 @@ nl:
         line_items: Regelitems
         created_at: Gemaakt op
         statuses:
+          pending: In behandeling
           open: Openstaand
           accepted: Geaccepteerd
           canceled: Geannuleerd
@@ -4792,6 +4796,7 @@ nl:
         see_invoice: "Factuur bekijken"
         are_you_sure: "Weet u het zeker?"
         subscriptions: Uw abonnementen
+        opportunities: Uw offertes
         edit: Bewerken
         no_registrations: U heeft nog geen cursussen gekocht.
         cta_text: 'Toegang'

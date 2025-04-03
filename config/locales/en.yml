@@ -453,6 +453,7 @@ en:
       line_items: Line items
       created_at: Created at
       statuses:
+        pending: Pending
         open: Open
         accepted: Accepted
         canceled: Canceled
@@ -2458,6 +2459,7 @@ en:
         see_invoice: "See invoice"
         are_you_sure: "Are you sure?"
         subscriptions: Your subscriptions
+        opportunities: Your Quotes
         edit: Edit
         no_registrations: You haven't purchased any courses.
         cta_text: 'Access'

@@ -453,6 +453,7 @@ pl:
       line_items: Pozycje zamówienia
       created_at: Data utworzenia
       statuses:
+        pending: Oczekiwanie
         open: Otwarte
         accepted: Zaakceptowano
         canceled: Anulowano
@@ -1243,6 +1244,7 @@ pl:
         line_items: Pozycje zamówienia
         created_at: Data utworzenia
         statuses:
+          pending: Oczekiwanie
           open: Otwarte
           accepted: Zaakceptowano
           canceled: Anulowano
@@ -2039,6 +2041,7 @@ pl:
         line_items: Pozycje zamówienia
         created_at: Data utworzenia
         statuses:
+          pending: Oczekiwanie
           open: Otwarte
           accepted: Zaakceptowano
           canceled: Anulowano
@@ -3167,6 +3170,7 @@ pl:
         line_items: Pozycje liniowe
         created_at: Data utworzenia
         statuses:
+          pending: Oczekiwanie
           open: Otwarte
           accepted: Zaakceptowano
           canceled: Anulowano
@@ -4916,6 +4920,7 @@ pl:
         see_invoice: "Zobacz fakturę"
         are_you_sure: "Czy jesteś pewny?"
         subscriptions: Twoje subskrypcje
+        opportunities: Twój trening
         edit: Edytuj
         no_registrations: Nie masz jeszcze dostępu do szkoleń.
         cta_text: 'Dostęp'

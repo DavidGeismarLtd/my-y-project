@@ -453,6 +453,7 @@ bg:
       line_items: Елементи от ред
       created_at: Създадено в
       statuses:
+        pending: Чкалаща
         open: Отворено
         accepted: Прието
         canceled: Отменено
@@ -1243,6 +1244,7 @@ bg:
         line_items: Елементи от ред
         created_at: Създадено в
         statuses:
+          pending: Чкалаща
           open: Отворено
           accepted: Прието
           canceled: Отменено
@@ -2039,6 +2041,7 @@ bg:
         line_items: Елементи по ред
         created_at: Създадено в
         statuses:
+          pending: Чкалаща
           open: Отворен
           accepted: Прието
           canceled: Отменено
@@ -3051,6 +3054,7 @@ bg:
         line_items: Елементи по ред
         created_at: Създадено в
         statuses:
+          pending: Чкалаща
           open: Отворен
           accepted: Прието
           canceled: Отменено
@@ -4792,6 +4796,7 @@ bg:
         see_invoice: "Вижте фактурата"
         are_you_sure: "Сигурни ли сте?"
         subscriptions: Вашите абонаменти
+        opportunities: Вашите оферти
         edit: Редактиране
         no_registrations: Все още не сте закупили обучения.
         cta_text: 'Достъп'
