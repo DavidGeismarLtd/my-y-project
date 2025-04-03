@@ -367,6 +367,7 @@ class Registration < ApplicationRecord
     base_params = { sendemail: true }
     base_params[:iduserregister] = user.lms_id if user.is_a?(Customer)
 
+    Rails.logger.info("Adding user #{user.lms_id} to training #{learning_item.lms_id} on Riseup - base_params = #{base_params}")
     response = lms_client.create_course_registration(
       user.lms_id,
       learning_item.lms_id,
