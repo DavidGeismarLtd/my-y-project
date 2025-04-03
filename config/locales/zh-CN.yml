@@ -441,8 +441,8 @@ zh-CN:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
-          phone_number: "+33622247331"
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "0622247331"
           message: 您的消息
         message: 消息
         email_quote_signatory: 报价签名者的电子邮件地址
@@ -1237,8 +1237,8 @@ zh-CN:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
             message: 您的消息
           message: 消息
           email_quote_signatory: 报价签名者的电子邮件地址
@@ -2039,8 +2039,8 @@ zh-CN:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
             message: 您的消息
           message: 消息
           email_quote_signatory: 报价签署人的电子邮件地址
@@ -2999,8 +2999,8 @@ zh-CN:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
             message: 您的消息
           message: 消息
           email_quote_signatory: 报价签署人的电子邮件地址

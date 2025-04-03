@@ -441,7 +441,7 @@ sr-Latn:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: "+33622247331"
           message: Vaša poruka
         message: Poruka
@@ -1237,7 +1237,7 @@ sr-Latn:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
             message: Vaša poruka
           message: Poruka
@@ -2039,7 +2039,7 @@ sr-Latn:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
             message: Vaša poruka
           message: Poruka
@@ -3115,7 +3115,7 @@ sr-Latn:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
             message: Vaša poruka
           message: Poruka

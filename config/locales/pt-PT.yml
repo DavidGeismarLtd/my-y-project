@@ -441,7 +441,7 @@ pt:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: " +33622247331"
           message: A sua mensagem
         message: Mensagem
@@ -1237,7 +1237,7 @@ pt:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: ' +33622247331'
             message: A sua mensagem
           message: Mensagem
@@ -2039,9 +2039,9 @@ pt:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: A sua mensagem
           message: Mensagem
           email_quote_signatory: E-mail do signatário da proposta
           collaborators_count: Número de colaboradores
@@ -3057,9 +3057,9 @@ pt:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: A sua mensagem
           message: Mensagem
           email_quote_signatory: E-mail do signatário da proposta
           collaborators_count: Número de colaboradores

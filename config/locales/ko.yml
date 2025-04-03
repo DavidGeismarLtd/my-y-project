@@ -441,7 +441,7 @@ ko:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: " +33622247331"
           message: 귀하의 메시지
         message: 메시지
@@ -1237,7 +1237,7 @@ ko:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: ' +33622247331'
             message: 귀하의 메시지
           message: 메시지
@@ -2039,9 +2039,9 @@ ko:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
-            message: Your Message
+            message: 귀하의 메시지
           message: 메시지
           email_quote_signatory: 견적 서명인의 이메일
           collaborators_count: 공동 작업자 수
@@ -2999,9 +2999,9 @@ ko:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
-            message: Your Message
+            message: 귀하의 메시지
           message: 메시지
           email_quote_signatory: 견적 서명인의 이메일
           collaborators_count: 공동 작업자 수

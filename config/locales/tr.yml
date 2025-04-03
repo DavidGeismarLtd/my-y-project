@@ -441,7 +441,7 @@ tr:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: " +33 6 22 24 73 31"
           message: Mesajınız
         message: Mesaj
@@ -1237,7 +1237,7 @@ tr:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: ' +33 6 22 24 73 31'
             message: Mesajınız
           message: Mesaj
@@ -2039,9 +2039,9 @@ tr:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: +"33622247331
+            message: Mesajınız
           message: Mesaj
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
@@ -3057,9 +3057,9 @@ tr:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: +"33622247331
+            message: Mesajınız
           message: Mesaj
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı

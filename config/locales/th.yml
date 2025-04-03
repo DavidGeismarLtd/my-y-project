@@ -441,9 +441,9 @@ th:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
-          phone_number: "+33622247331"
-          message: Your Message
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "\\+33622247331"
+          message: ข้อความของคุณ
         message: ข้อความ
         email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
@@ -1237,9 +1237,9 @@ th:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: \+33622247331
+            message: ข้อความของคุณ
           message: ข้อความ
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
@@ -2039,9 +2039,9 @@ th:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: ข้อความของคุณ
           message: ข้อความ
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
@@ -2999,9 +2999,9 @@ th:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: ข้อความของคุณ
           message: ข้อความ
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน

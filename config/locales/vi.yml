@@ -441,8 +441,8 @@ vi:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
-          phone_number: "+33622247331"
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "0622247331"
           message: Tin nhắn của bạn
         message: Tin nhắn
         email_quote_signatory: Email của người ký kết báo giá
@@ -1237,8 +1237,8 @@ vi:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
             message: Tin nhắn của bạn
           message: Tin nhắn
           email_quote_signatory: Email của người ký kết báo giá
@@ -2039,7 +2039,7 @@ vi:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
             message: Tin nhắn của bạn
           message: Tin nhắn
@@ -2999,7 +2999,7 @@ vi:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
             message: Tin nhắn của bạn
           message: Tin nhắn

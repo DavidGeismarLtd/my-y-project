@@ -441,7 +441,7 @@ ja:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: "＋33622247331"
           message: あなたのメッセージ
         message: メッセージ
@@ -1237,7 +1237,7 @@ ja:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: '＋33622247331'
             message: あなたのメッセージ
           message: メッセージ
@@ -2039,9 +2039,9 @@ ja:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
-            message: Your Message
+            message: あなたのメッセージ
           message: メッセージ
           email_quote_signatory: 見積書の署名者のメール
           collaborators_count: コラボレーター数
@@ -2999,9 +2999,9 @@ ja:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: +33622247331
-            message: Your Message
+            message: あなたのメッセージ
           message: メッセージ
           email_quote_signatory: 見積書の署名者のメール
           collaborators_count: コラボレーター数

@@ -441,7 +441,7 @@ bg:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: " +33622247331"
           message: Вашето съобщение
         message: Съобщение
@@ -1237,7 +1237,7 @@ bg:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: ' +33622247331'
             message: Вашето съобщение
           message: Съобщение
@@ -2039,9 +2039,9 @@ bg:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Вашето съобщение
           message: Съобщение
           email_quote_signatory: Имейл на лицето, подписало офертата
           collaborators_count: Брой сътрудници
@@ -3057,9 +3057,9 @@ bg:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Вашето съобщение
           message: Съобщение
           email_quote_signatory: Имейл на лицето, подписало офертата
           collaborators_count: Брой сътрудници

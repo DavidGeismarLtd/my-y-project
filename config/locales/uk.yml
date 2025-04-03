@@ -441,7 +441,7 @@ uk:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: "33622247331"
           message: Ваше повідомлення
         message: Повідомлення
@@ -1237,7 +1237,7 @@ uk:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: 33622247331
             message: Ваше повідомлення
           message: Повідомлення
@@ -2039,9 +2039,9 @@ uk:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Ваше повідомлення
           message: Повідомлення
           email_quote_signatory: Ел. адреса підписанта комерційної пропозиції
           collaborators_count: Кількість співробітників
@@ -3173,9 +3173,9 @@ uk:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Ваше повідомлення
           message: Повідомлення
           email_quote_signatory: Ел. адреса підписанта комерційної пропозиції
           collaborators_count: Кількість співробітників

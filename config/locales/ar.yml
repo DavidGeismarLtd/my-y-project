@@ -441,7 +441,7 @@ ar:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
+          email_quote_signatory: johndoe@gmail.com
           phone_number: "\"+33622247331\""
           message: رسالتك
         message: رسالة
@@ -1237,7 +1237,7 @@ ar:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
+            email_quote_signatory: johndoe@gmail.com
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
@@ -2039,9 +2039,9 @@ ar:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: '"+33622247331"'
+            message: رسالتك
           message: رسالة
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
@@ -3289,9 +3289,9 @@ ar:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: '"+33622247331"'
+            message: رسالتك
           message: رسالة
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين

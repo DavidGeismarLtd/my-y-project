@@ -441,8 +441,8 @@ ro:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signaory: johndoe@gmail.com
-          phone_number: "+33622247331"
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "0622247331"
           message: Mesajul tău
         message: Mesaj
         email_quote_signatory: E-mail-ul semnatarului ofertei
@@ -1237,8 +1237,8 @@ ro:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
             message: Mesajul tău
           message: Mesaj
           email_quote_signatory: E-mail-ul semnatarului ofertei
@@ -2039,9 +2039,9 @@ ro:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Mesajul dvs
           message: Mesaj
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
@@ -3115,10 +3115,10 @@ ro:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signaory: johndoe@gmail.com
-            phone_number: +33622247331
-            message: Your Message
-          message: Message
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: ' +33622247331'
+            message: Mesajul dvs
+          message: Mesaj
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon
