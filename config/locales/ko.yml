@@ -4739,6 +4739,7 @@ ko:
           message: 메시지
           submit: 저장
       show:
+        page_title: 프로필
         registration_request: 등록 요청
         organization: 조직
         quotes: "견적"

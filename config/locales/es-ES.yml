@@ -4801,6 +4801,7 @@ es:
           message: Mensaje
           submit: Guardar
       show:
+        page_title: Perfil
         registration_request: Solicitudes de registro
         organization: Organización
         quotes: "Presupuestos"

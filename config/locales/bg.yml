@@ -4801,6 +4801,7 @@ bg:
           message: Съобщение
           submit: Запази
       show:
+        page_title: Профил
         registration_request: Заявки за регистрация
         organization: Организация
         quotes: "Оферти"

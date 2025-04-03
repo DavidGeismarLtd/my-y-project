@@ -4801,6 +4801,7 @@ pt:
           message: Mensagem
           submit: Guardar
       show:
+        page_title: Perfil
         registration_request: Pedidos de inscrição
         organization: Organização
         quotes: "Orçamentos"

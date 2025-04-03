@@ -4801,6 +4801,7 @@ it:
           message: Messaggio
           submit: Salva
       show:
+        page_title: Profilo
         registration_request: Richieste di registrazione
         organization: Organizzazione
         quotes: "Preventivi"

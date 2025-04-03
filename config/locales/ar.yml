@@ -441,7 +441,7 @@ ar:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signatory: johndoe@gmail.com
+          email_quote_signatory: '"johndoe@gmail.com"'
           phone_number: "\"+33622247331\""
           message: رسالتك
         message: رسالة
@@ -1237,7 +1237,7 @@ ar:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signatory: johndoe@gmail.com
+            email_quote_signatory: '"johndoe@gmail.com"'
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
@@ -2039,7 +2039,7 @@ ar:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signatory: johndoe@gmail.com
+            email_quote_signatory: '"johndoe@gmail.com"'
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
@@ -3289,7 +3289,7 @@ ar:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signatory: johndoe@gmail.com
+            email_quote_signatory: '"johndoe@gmail.com"'
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
@@ -5047,6 +5047,7 @@ ar:
           message: رسالة
           submit: حفظ
       show:
+        page_title: الملف الشخصي
         registration_request: طلبات التسجيل
         organization: المنظمة
         quotes: "عروض الأسعار"

@@ -4863,6 +4863,7 @@ ro:
           message: Mesaj
           submit: Salvați
       show:
+        page_title: Profil
         registration_request: Solicitări de înregistrare
         organization: Organizație
         quotes: "Citate"

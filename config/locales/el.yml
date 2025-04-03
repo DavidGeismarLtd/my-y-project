@@ -4801,6 +4801,7 @@ el:
           message: Μήνυμα
           submit: Αποθήκευση
       show:
+        page_title: Προφίλ
         registration_request: Αιτήσεις εγγραφής
         organization: Οργανισμός
         quotes: "Προσφορές"

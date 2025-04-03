@@ -4792,6 +4792,7 @@ fr:
           message: Message
           submit: Sauvegarder
       show:
+        page_title: Mon profil
         registration_request: Demandes d'inscription
         organization: Organisation
         quotes: "Vos Devis"

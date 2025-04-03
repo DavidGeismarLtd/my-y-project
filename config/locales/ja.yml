@@ -4739,6 +4739,7 @@ ja:
           message: メッセージ
           submit: 保存する
       show:
+        page_title: プロフィール
         registration_request: 登録リクエスト
         organization: 組織
         quotes: "見積もり"

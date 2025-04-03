@@ -4739,6 +4739,7 @@ th:
           message: ข้อความ
           submit: บันทึก
       show:
+        page_title: โปรไฟล์
         registration_request: คำขอลงทะเบียน
         organization: องค์กร
         quotes: "ใบเสนอราคา"

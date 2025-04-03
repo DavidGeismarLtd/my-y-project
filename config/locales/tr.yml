@@ -4801,6 +4801,7 @@ tr:
           message: Mesaj
           submit: Kaydedin
       show:
+        page_title: Profili
         registration_request: Kayıt İstekleri
         organization: Organizasyon
         quotes: "Teklifler"

@@ -4737,6 +4737,7 @@ vi:
           message: Tin nhắn
           submit: Lưu
       show:
+        page_title: Hồ sơ
         registration_request: Yêu cầu đăng ký
         organization: Tổ chức
         quotes: "Báo giá"

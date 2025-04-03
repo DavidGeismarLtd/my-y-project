@@ -4863,6 +4863,7 @@ sr-Latn:
           message: Poruka
           submit: Sačuvajte
       show:
+        page_title: Profil
         registration_request: Zahtevi za registraciju
         organization: Organizacija
         quotes: "Ponude"

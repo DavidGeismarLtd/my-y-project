@@ -4801,6 +4801,7 @@ nl:
           message: Bericht
           submit: Opslaan
       show:
+        page_title: Profiel
         registration_request: Registratieverzoeken
         organization: Organisatie
         quotes: "Offertes"

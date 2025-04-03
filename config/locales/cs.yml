@@ -4925,6 +4925,7 @@ cs:
           message: Zpráva
           submit: Uložit
       show:
+        page_title: Profil
         registration_request: Žádosti o registraci
         organization: Organizace
         quotes: "Cenové nabídky"

@@ -4737,6 +4737,7 @@ zh-CN:
           message: 消息
           submit: 保存
       show:
+        page_title: Profil
         registration_request: 注册请求
         organization: 组织
         quotes: "报价"

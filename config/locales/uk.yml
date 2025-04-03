@@ -4925,6 +4925,7 @@ uk:
           message: Повідомлення
           submit: Зберегти
       show:
+        page_title: Профіль
         registration_request: Запити на реєстрацію
         organization: Організація
         quotes: "Комерційні пропозиції"

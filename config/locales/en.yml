@@ -2449,6 +2449,7 @@ en:
           message: Message
           submit: Save
       show:
+        page_title: Profile
         registration_request: Registration Requests
         organization: Organization
         quotes: "Quotes"

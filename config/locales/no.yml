@@ -4801,6 +4801,7 @@
           message: Melding
           submit: Lagre
       show:
+        page_title: Profil
         registration_request: Registreringsforespørsler
         organization: Organisasjon
         quotes: "Tilbud"

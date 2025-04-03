@@ -4925,6 +4925,7 @@ ru:
           message: Сообщение
           submit: Сохранить
       show:
+        page_title: Профиль
         registration_request: Запросы на регистрацию
         organization: Организация
         quotes: "Коммерческие предложения"

@@ -4925,6 +4925,7 @@ pl:
           message: Wiadomość
           submit: Zapisz
       show:
+        page_title: Profil
         registration_request: Prośby o rejestrację
         organization: Organizacja
         quotes: "Wyceny"

@@ -4801,6 +4801,7 @@ de:
           message: Nachricht
           submit: Speichern
       show:
+        page_title: Profil
         registration_request: Anmeldungsanfragen
         organization: Organisation
         quotes: "Angebote"
