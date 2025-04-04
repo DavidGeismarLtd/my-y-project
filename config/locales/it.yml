@@ -445,6 +445,7 @@ it:
           phone_number: " +33622247331"
           message: Il tuo messaggio
         message: Messaggio
+        wished_start_date: Data di inizio desiderata
         email_quote_signatory: E-mail del firmatario del preventivo
         collaborators_count: Numero di collaboratori
         phone_number: Numero di telefono
@@ -1241,6 +1242,7 @@ it:
             phone_number: ' +33622247331'
             message: Il tuo messaggio
           message: Messaggio
+          wished_start_date: Data di inizio desiderata
           email_quote_signatory: E-mail del firmatario del preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
@@ -2043,6 +2045,7 @@ it:
             phone_number: ' +33622247331'
             message: Il tuo messaggio
           message: Messaggio
+          wished_start_date: Data di inizio desiderata
           email_quote_signatory: E-mail del firmatario del preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
@@ -3061,6 +3064,7 @@ it:
             phone_number: ' +33622247331'
             message: Il tuo messaggio
           message: Messaggio
+          wished_start_date: Data di inizio desiderata
           email_quote_signatory: E-mail del firmatario del preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
@@ -4831,7 +4835,7 @@ it:
         access_catalog: Accedi al catalogo dei corsi
         no_invoices: Non hai fatture.
         opportunities:
-          title: Your Quotes
+          title: I tuoi preventivi
           created_at: Data di creazione
           status: Stato
           line_items: Prodotti

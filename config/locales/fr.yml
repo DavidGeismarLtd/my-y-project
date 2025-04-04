@@ -445,6 +445,7 @@ fr:
           phone_number: "+33622247331"
           message: Votre message
         message: Message
+        wished_start_date: Date de début souhaitée
         email_quote_signatory: E-mail du signataire du devis
         collaborators_count: Nombre de collaborateurs
         phone_number: Téléphone
@@ -1241,6 +1242,7 @@ fr:
             phone_number: +33622247331
             message: Votre message
           message: Message
+          wished_start_date: Date de début souhaitée
           email_quote_signatory: E-mail du signataire du devis
           collaborators_count: Nombre de collaborateurs
           phone_number: Téléphone
@@ -2043,6 +2045,7 @@ fr:
             phone_number: +33622247331
             message: Votre message
           message: Message
+          wished_start_date: Date de début souhaitée
           email_quote_signatory: E-mail du signataire du devis
           collaborators_count: Nombre de collaborateurs
           phone_number: Téléphone
@@ -3061,6 +3064,7 @@ fr:
             phone_number: +33622247331
             message: Votre message
           message: Message
+          wished_start_date: Date de début souhaitée
           email_quote_signatory: E-mail du signataire du devis
           collaborators_count: Nombre de collaborateurs
           phone_number: Téléphone

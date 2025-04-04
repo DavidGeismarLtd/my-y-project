@@ -445,6 +445,7 @@ zh-CN:
           phone_number: "0622247331"
           message: 您的消息
         message: 消息
+        wished_start_date: 期望开始日期
         email_quote_signatory: 报价签名者的电子邮件地址
         collaborators_count: 合作者人数
         phone_number: 电话号码
@@ -1241,6 +1242,7 @@ zh-CN:
             phone_number: 0622247331
             message: 您的消息
           message: 消息
+          wished_start_date: 期望开始日期
           email_quote_signatory: 报价签名者的电子邮件地址
           collaborators_count: 合作者人数
           phone_number: 电话号码
@@ -2043,6 +2045,7 @@ zh-CN:
             phone_number: 0622247331
             message: 您的消息
           message: 消息
+          wished_start_date: 期望开始日期
           email_quote_signatory: 报价签署人的电子邮件地址
           collaborators_count: 合作者人数
           phone_number: 电话号码
@@ -3003,6 +3006,7 @@ zh-CN:
             phone_number: 0622247331
             message: 您的消息
           message: 消息
+          wished_start_date: 期望开始日期
           email_quote_signatory: 报价签署人的电子邮件地址
           collaborators_count: 合作者人数
           phone_number: 电话号码
@@ -4767,7 +4771,7 @@ zh-CN:
         access_catalog: 访问课程目录
         no_invoices: 您没有任何发票。
         opportunities:
-          title: Your Quotes
+          title: 您的报价
           created_at: 创建日期
           status: 状态
           line_items: 产品

@@ -38,6 +38,16 @@
           </div>
         </div>
 
+        <div class="field-unit  mt-2">
+          <div class="field-unit__label">
+            <label for=""><%= t('activemodel.attributes.opportunity.riseupcontent.wished_start_date') %></label>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= form.date_field "data[wished_start_date]", value: @opportunity.data["wished_start_date"], class: "w-full" %>
+          </div>
+        </div>
+
+
          <div class="field-unit  mt-2">
           <div class="field-unit__label">
             <label for=""><%= t('activemodel.attributes.opportunity.riseupcontent.message') %></label>

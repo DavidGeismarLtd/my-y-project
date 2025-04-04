@@ -445,6 +445,7 @@ ro:
           phone_number: "0622247331"
           message: Mesajul tău
         message: Mesaj
+        wished_start_date: Data de începere dorită
         email_quote_signatory: E-mail-ul semnatarului ofertei
         collaborators_count: Număr de colaboratori
         phone_number: Număr de telefon
@@ -1241,6 +1242,7 @@ ro:
             phone_number: 0622247331
             message: Mesajul tău
           message: Mesaj
+          wished_start_date: Data de începere dorită
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon
@@ -2043,6 +2045,7 @@ ro:
             phone_number: ' +33622247331'
             message: Mesajul dvs
           message: Mesaj
+          wished_start_date: Data de începere dorită
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon
@@ -3119,6 +3122,7 @@ ro:
             phone_number: ' +33622247331'
             message: Mesajul dvs
           message: Mesaj
+          wished_start_date: Data de începere dorită
           email_quote_signatory: E-mail-ul semnatarului ofertei
           collaborators_count: Număr de colaboratori
           phone_number: Număr de telefon

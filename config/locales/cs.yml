@@ -445,6 +445,7 @@ cs:
           phone_number: " +33622247331"
           message: Vaše zpráva
         message: Zpráva
+        wished_start_date: Požadované datum zahájení
         email_quote_signatory: E-mail osoby podepisující cenovou nabídku
         collaborators_count: Počet spolupracovníků
         phone_number: Telefonní číslo
@@ -1241,6 +1242,7 @@ cs:
             phone_number: ' +33622247331'
             message: Vaše zpráva
           message: Zpráva
+          wished_start_date: Požadované datum zahájení
           email_quote_signatory: E-mail osoby podepisující cenovou nabídku
           collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
@@ -2043,6 +2045,7 @@ cs:
             phone_number: ' +33622247331'
             message: Vaše zpráva
           message: Zpráva
+          wished_start_date: Požadované datum zahájení
           email_quote_signatory: E-mail osoby podepisující cenovou nabídku
           collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
@@ -3177,6 +3180,7 @@ cs:
             phone_number: ' +33622247331'
             message: Vaše zpráva
           message: Zpráva
+          wished_start_date: Požadované datum zahájení
           email_quote_signatory: E-mail osoby podepisující cenovou nabídku
           collaborators_count: Počet spolupracovníků
           phone_number: Telefonní číslo
@@ -4955,7 +4959,7 @@ cs:
         access_catalog: Přístup do katalogu školení
         no_invoices: Nemáte žádné faktury.
         opportunities:
-          title: Your Quotes
+          title: Vaše nabídky
           created_at: Datum vytvoření
           status: Stav
           line_items: Produkty

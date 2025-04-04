@@ -445,6 +445,7 @@ ja:
           phone_number: "＋33622247331"
           message: あなたのメッセージ
         message: メッセージ
+        wished_start_date: 希望開始日
         email_quote_signatory: 見積書の署名者のメール
         collaborators_count: コラボレーター数
         phone_number: 電話番号
@@ -1241,6 +1242,7 @@ ja:
             phone_number: '＋33622247331'
             message: あなたのメッセージ
           message: メッセージ
+          wished_start_date: 希望開始日
           email_quote_signatory: 見積書の署名者のメール
           collaborators_count: コラボレーター数
           phone_number: 電話番号
@@ -2043,6 +2045,7 @@ ja:
             phone_number: +33622247331
             message: あなたのメッセージ
           message: メッセージ
+          wished_start_date: 希望開始日
           email_quote_signatory: 見積書の署名者のメール
           collaborators_count: コラボレーター数
           phone_number: 電話番号
@@ -3003,6 +3006,7 @@ ja:
             phone_number: +33622247331
             message: あなたのメッセージ
           message: メッセージ
+          wished_start_date: 希望開始日
           email_quote_signatory: 見積書の署名者のメール
           collaborators_count: コラボレーター数
           phone_number: 電話番号
@@ -4769,7 +4773,7 @@ ja:
         access_catalog: トレーニングカタログにアクセスする
         no_invoices: 請求書はありません。
         opportunities:
-          title: Your Quotes
+          title: 見積もり
           created_at: 作成日
           status: 状態
           line_items: 製品

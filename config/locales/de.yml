@@ -445,6 +445,7 @@ de:
           phone_number: "'+33622247331'"
           message: Ihre Nachricht
         message: Nachricht
+        wished_start_date: Gewünschtes Startdatum
         email_quote_signatory: E-Mail des Angebotsantragstellers
         collaborators_count: Anzahl der Mitarbeiter
         phone_number: Telefonnummer
@@ -1241,6 +1242,7 @@ de:
             phone_number: '''+33622247331'''
             message: Ihre Nachricht
           message: Nachricht
+          wished_start_date: Gewünschtes Startdatum
           email_quote_signatory: E-Mail des Angebotsantragstellers
           collaborators_count: Anzahl der Mitarbeiter
           phone_number: Telefonnummer
@@ -2043,6 +2045,7 @@ de:
             phone_number: '''+33622247331'''
             message: Ihre Nachricht
           message: Nachricht
+          wished_start_date: Gewünschtes Startdatum
           email_quote_signatory: E-Mail des Angebotsantragstellers
           collaborators_count: Anzahl der Mitarbeiter
           phone_number: Telefonnummer
@@ -3061,6 +3064,7 @@ de:
             phone_number: '''+33622247331'''
             message: Ihre Nachricht
           message: Nachricht
+          wished_start_date: Gewünschtes Startdatum
           email_quote_signatory: E-Mail des Angebotsantragstellers
           collaborators_count: Anzahl der Mitarbeiter
           phone_number: Telefonnummer
@@ -4831,7 +4835,7 @@ de:
         access_catalog: Auf den Trainingskatalog zugreifen
         no_invoices: Sie haben keine Rechnungen.
         opportunities:
-          title: Your Quotes
+          title: Ihre Angebote
           created_at: Erstellungsdatum
           status: Status
           line_items: Produkte

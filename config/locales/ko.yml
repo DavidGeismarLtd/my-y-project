@@ -445,6 +445,7 @@ ko:
           phone_number: " +33622247331"
           message: 귀하의 메시지
         message: 메시지
+        wished_start_date: 희망 시작 날짜
         email_quote_signatory: 견적 서명인의 이메일
         collaborators_count: 공동 작업자 수
         phone_number: 전화번호
@@ -1241,6 +1242,7 @@ ko:
             phone_number: ' +33622247331'
             message: 귀하의 메시지
           message: 메시지
+          wished_start_date: 희망 시작 날짜
           email_quote_signatory: 견적 서명인의 이메일
           collaborators_count: 공동 작업자 수
           phone_number: 전화번호
@@ -2043,6 +2045,7 @@ ko:
             phone_number: +33622247331
             message: 귀하의 메시지
           message: 메시지
+          wished_start_date: 희망 시작 날짜
           email_quote_signatory: 견적 서명인의 이메일
           collaborators_count: 공동 작업자 수
           phone_number: 전화번호
@@ -3003,6 +3006,7 @@ ko:
             phone_number: +33622247331
             message: 귀하의 메시지
           message: 메시지
+          wished_start_date: 희망 시작 날짜
           email_quote_signatory: 견적 서명인의 이메일
           collaborators_count: 공동 작업자 수
           phone_number: 전화번호

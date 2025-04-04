@@ -445,6 +445,7 @@
           phone_number: "+33622247331"
           message: Din melding
         message: Melding
+        wished_start_date: Ønsket startdato
         email_quote_signatory: E-post til tilbudets signasjon
         collaborators_count: Antall samarbeidspartnere
         phone_number: Telefonnummer
@@ -1241,6 +1242,7 @@
             phone_number: +33622247331
             message: Din melding
           message: Melding
+          wished_start_date: Ønsket startdato
           email_quote_signatory: E-post til tilbudets signasjon
           collaborators_count: Antall samarbeidspartnere
           phone_number: Telefonnummer
@@ -2043,6 +2045,7 @@
             phone_number: +33622247331
             message: Din melding
           message: Melding
+          wished_start_date: Ønsket startdato
           email_quote_signatory: E-post til tilbudets signasjon
           collaborators_count: Antall samarbeidspartnere
           phone_number: Telefonnummer
@@ -3061,6 +3064,7 @@
             phone_number: +33622247331
             message: Din melding
           message: Melding
+          wished_start_date: Ønsket startdato
           email_quote_signatory: E-post til tilbudets signasjon
           collaborators_count: Antall samarbeidspartnere
           phone_number: Telefonnummer

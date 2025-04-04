@@ -445,6 +445,7 @@ nl:
           phone_number: "+33622247331"
           message: Uw bericht
         message: Bericht
+        wished_start_date: Gewenste startdatum
         email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
         collaborators_count: Aantal collaborators
         phone_number: Telefoonnummer
@@ -1241,6 +1242,7 @@ nl:
             phone_number: +33622247331
             message: Uw bericht
           message: Bericht
+          wished_start_date: Gewenste startdatum
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
           collaborators_count: Aantal collaborators
           phone_number: Telefoonnummer
@@ -2043,6 +2045,7 @@ nl:
             phone_number: +33622247331
             message: Uw bericht
           message: Bericht
+          wished_start_date: Gewenste startdatum
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
           collaborators_count: Aantal collaborators
           phone_number: Telefoonnummer
@@ -3061,6 +3064,7 @@ nl:
             phone_number: +33622247331
             message: Uw bericht
           message: Bericht
+          wished_start_date: Gewenste startdatum
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
           collaborators_count: Aantal collaborators
           phone_number: Telefoonnummer
@@ -4831,7 +4835,7 @@ nl:
         access_catalog: Toegang tot de cursuscatalogus
         no_invoices: U heeft geen facturen.
         opportunities:
-          title: Your Quotes
+          title: Uw offertes
           created_at: Aanmaakdatum
           status: Status
           line_items: Producten

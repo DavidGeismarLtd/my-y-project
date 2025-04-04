@@ -445,6 +445,7 @@ th:
           phone_number: "\\+33622247331"
           message: ข้อความของคุณ
         message: ข้อความ
+        wished_start_date: Wished start date
         email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
         phone_number: หมายเลขโทรศัพท์
@@ -1241,6 +1242,7 @@ th:
             phone_number: \+33622247331
             message: ข้อความของคุณ
           message: ข้อความ
+          wished_start_date: Wished start date
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
@@ -2043,6 +2045,7 @@ th:
             phone_number: ' +33622247331'
             message: ข้อความของคุณ
           message: ข้อความ
+          wished_start_date: Wished start date
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
@@ -3003,6 +3006,7 @@ th:
             phone_number: ' +33622247331'
             message: ข้อความของคุณ
           message: ข้อความ
+          wished_start_date: Wished start date
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
@@ -4769,7 +4773,7 @@ th:
         access_catalog: เข้าถึงแคตาล็อกการฝึกอบรม
         no_invoices: คุณยังไม่มีใบแจ้งหนี้
         opportunities:
-          title: Your Quotes
+          title: ใบเสนอราคาของคุณ
           created_at: วันที่สร้าง
           status: สถานะ
           line_items: ผลิตภัณฑ์

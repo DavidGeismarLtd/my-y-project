@@ -445,6 +445,7 @@ el:
           phone_number: "+33622247331"
           message: Το μήνυμά σας
         message: Μήνυμα
+        wished_start_date: Επιθυμητή ημερομηνία έναρξης
         email_quote_signatory: Email του υπογράφοντα της προσφοράς
         collaborators_count: Αριθμός συνεργατών
         phone_number: Αριθμός τηλεφώνου
@@ -1241,6 +1242,7 @@ el:
             phone_number: +33622247331
             message: Το μήνυμά σας
           message: Μήνυμα
+          wished_start_date: Επιθυμητή ημερομηνία έναρξης
           email_quote_signatory: Email του υπογράφοντα της προσφοράς
           collaborators_count: Αριθμός συνεργατών
           phone_number: Αριθμός τηλεφώνου
@@ -2043,6 +2045,7 @@ el:
             phone_number: +33622247331
             message: Το μήνυμά σας
           message: Μήνυμα
+          wished_start_date: Επιθυμητή ημερομηνία έναρξης
           email_quote_signatory: Email του υπογράφοντος της προσφοράς
           collaborators_count: Αριθμός συνεργατών
           phone_number: Αριθμός τηλεφώνου
@@ -3061,6 +3064,7 @@ el:
             phone_number: +33622247331
             message: Το μήνυμά σας
           message: Μήνυμα
+          wished_start_date: Επιθυμητή ημερομηνία έναρξης
           email_quote_signatory: Email του υπογράφοντος της προσφοράς
           collaborators_count: Αριθμός συνεργατών
           phone_number: Αριθμός τηλεφώνου

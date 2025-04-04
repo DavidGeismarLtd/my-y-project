@@ -445,6 +445,7 @@ ru:
           phone_number: " +33622247331"
           message: Ваше сообщение
         message: Сообщение
+        wished_start_date: Желаемая дата начала
         email_quote_signatory: Эл. почта лица, подписавшего предложение
         collaborators_count: Количество сотрудников
         phone_number: Номер телефона
@@ -1241,6 +1242,7 @@ ru:
             phone_number: ' +33622247331'
             message: Ваше сообщение
           message: Сообщение
+          wished_start_date: Желаемая дата начала
           email_quote_signatory: Эл. почта лица, подписавшего предложение
           collaborators_count: Количество сотрудников
           phone_number: Номер телефона
@@ -2043,6 +2045,7 @@ ru:
             phone_number: 33622247331
             message: Ваше сообщение
           message: Сообщение
+          wished_start_date: Желаемая дата начала
           email_quote_signatory: Эл. почта лица, подписавшего предложение
           collaborators_count: Количество сотрудников
           phone_number: Номер телефона
@@ -3177,6 +3180,7 @@ ru:
             phone_number: 33622247331
             message: Ваше сообщение
           message: Сообщение
+          wished_start_date: Желаемая дата начала
           email_quote_signatory: Эл. почта лица, подписавшего предложение
           collaborators_count: Количество сотрудников
           phone_number: Номер телефона
@@ -4955,7 +4959,7 @@ ru:
         access_catalog: Доступ к каталогу тренинга
         no_invoices: У вас нет счетов.
         opportunities:
-          title: Your Quotes
+          title: Ваши предложения
           created_at: Дата создания
           status: Состояние
           line_items: Товары

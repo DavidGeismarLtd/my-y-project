@@ -445,6 +445,7 @@ pt:
           phone_number: " +33622247331"
           message: A sua mensagem
         message: Mensagem
+        wished_start_date: Data de início desejada
         email_quote_signatory: E-mail do signatário da proposta
         collaborators_count: Número de colaboradores
         phone_number: Número de telefone
@@ -1241,6 +1242,7 @@ pt:
             phone_number: ' +33622247331'
             message: A sua mensagem
           message: Mensagem
+          wished_start_date: Data de início desejada
           email_quote_signatory: E-mail do signatário da proposta
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -2043,6 +2045,7 @@ pt:
             phone_number: ' +33622247331'
             message: A sua mensagem
           message: Mensagem
+          wished_start_date: Data de início desejada
           email_quote_signatory: E-mail do signatário da proposta
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -3061,6 +3064,7 @@ pt:
             phone_number: ' +33622247331'
             message: A sua mensagem
           message: Mensagem
+          wished_start_date: Data de início desejada
           email_quote_signatory: E-mail do signatário da proposta
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -4831,7 +4835,7 @@ pt:
         access_catalog: Aceder ao catálogo de formação
         no_invoices: Não tem nenhuma fatura.
         opportunities:
-          title: Your Quotes
+          title: Os seus Orçamentos
           created_at: Data de criação
           status: Estado
           line_items: Produtos

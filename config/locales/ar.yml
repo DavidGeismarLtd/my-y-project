@@ -445,6 +445,7 @@ ar:
           phone_number: "\"+33622247331\""
           message: رسالتك
         message: رسالة
+        wished_start_date: تاريخ البدء المطلوب
         email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
         collaborators_count: عدد المتعاونين
         phone_number: رقم الهاتف
@@ -1241,6 +1242,7 @@ ar:
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
+          wished_start_date: تاريخ البدء المطلوب
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف
@@ -2043,6 +2045,7 @@ ar:
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
+          wished_start_date: تاريخ البدء المطلوب
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف
@@ -3293,6 +3296,7 @@ ar:
             phone_number: '"+33622247331"'
             message: رسالتك
           message: رسالة
+          wished_start_date: تاريخ البدء المطلوب
           email_quote_signatory: البريد الإلكتروني للموقع على عرض الأسعار
           collaborators_count: عدد المتعاونين
           phone_number: رقم الهاتف
@@ -5077,7 +5081,7 @@ ar:
         access_catalog: الوصول إلى كتالوج التدريب
         no_invoices: ليست لديك أي فواتير.
         opportunities:
-          title: Your Quotes
+          title: عروض أسعارك
           created_at: تاريخ الإنشاء
           status: الحالة
           line_items: المنتجات

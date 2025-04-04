@@ -445,6 +445,7 @@ pl:
           phone_number: "+33622247331"
           message: Twoja wiadomość
         message: Wiadomość
+        wished_start_date: Żądana data rozpoczęcia
         email_quote_signatory: Adres e-mail sygnatariusza oferty
         collaborators_count: Liczba współpracowników
         phone_number: Numer telefonu
@@ -1241,6 +1242,7 @@ pl:
             phone_number: +33622247331
             message: Twoja wiadomość
           message: Wiadomość
+          wished_start_date: Żądana data rozpoczęcia
           email_quote_signatory: Adres e-mail sygnatariusza oferty
           collaborators_count: Liczba współpracowników
           phone_number: Numer telefonu
@@ -2043,6 +2045,7 @@ pl:
             phone_number: +33622247331
             message: Twoja wiadomość
           message: Wiadomość
+          wished_start_date: Żądana data rozpoczęcia
           email_quote_signatory: Adres e-mail sygnatariusza oferty
           collaborators_count: Liczba współpracowników
           phone_number: Numer telefonu
@@ -3177,6 +3180,7 @@ pl:
             phone_number: +33622247331
             message: Twoja wiadomość
           message: Wiadomość
+          wished_start_date: Żądana data rozpoczęcia
           email_quote_signatory: Adres e-mail sygnatariusza oferty
           collaborators_count: Liczba współpracowników
           phone_number: Numer telefonu

@@ -445,6 +445,7 @@ tr:
           phone_number: " +33 6 22 24 73 31"
           message: Mesajınız
         message: Mesaj
+        wished_start_date: Wished start date
         email_quote_signatory: Teklif imzalayanının e-postası
         collaborators_count: İş birlikçi sayısı
         phone_number: Telefon numarası
@@ -1241,6 +1242,7 @@ tr:
             phone_number: ' +33 6 22 24 73 31'
             message: Mesajınız
           message: Mesaj
+          wished_start_date: Wished start date
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -2043,6 +2045,7 @@ tr:
             phone_number: +"33622247331
             message: Mesajınız
           message: Mesaj
+          wished_start_date: Wished start date
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -3061,6 +3064,7 @@ tr:
             phone_number: +"33622247331
             message: Mesajınız
           message: Mesaj
+          wished_start_date: Wished start date
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -4831,7 +4835,7 @@ tr:
         access_catalog: Eğitim kataloğuna git
         no_invoices: Herhangi bir faturanız yok.
         opportunities:
-          title: Your Quotes
+          title: Teklifleriniz
           created_at: Oluşturulma tarihi
           status: Aşama
           line_items: Ürünler

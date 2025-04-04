@@ -445,6 +445,7 @@ en:
           phone_number: "0622247331"
           message: Your Message
         message: Message
+        wished_start_date: Wished start date
         email_quote_signatory: Email of the quote signatory
         collaborators_count: Number of collaborators
         phone_number: Phone number

@@ -445,6 +445,7 @@ vi:
           phone_number: "0622247331"
           message: Tin nhắn của bạn
         message: Tin nhắn
+        wished_start_date: Ngày bắt đầu lớp học mong muốn
         email_quote_signatory: Email của người ký kết báo giá
         collaborators_count: Số lượng cộng tác viên
         phone_number: Số điện thoại
@@ -1241,6 +1242,7 @@ vi:
             phone_number: 0622247331
             message: Tin nhắn của bạn
           message: Tin nhắn
+          wished_start_date: Ngày bắt đầu lớp học mong muốn
           email_quote_signatory: Email của người ký kết báo giá
           collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại
@@ -2043,6 +2045,7 @@ vi:
             phone_number: +33622247331
             message: Tin nhắn của bạn
           message: Tin nhắn
+          wished_start_date: Ngày bắt đầu lớp học mong muốn
           email_quote_signatory: Địa chỉ email của người ký trích dẫn
           collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại
@@ -3003,6 +3006,7 @@ vi:
             phone_number: +33622247331
             message: Tin nhắn của bạn
           message: Tin nhắn
+          wished_start_date: Ngày bắt đầu lớp học mong muốn
           email_quote_signatory: Địa chỉ email của người ký trích dẫn
           collaborators_count: Số lượng cộng tác viên
           phone_number: Số điện thoại

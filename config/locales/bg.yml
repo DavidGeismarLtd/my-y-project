@@ -445,6 +445,7 @@ bg:
           phone_number: " +33622247331"
           message: Вашето съобщение
         message: Съобщение
+        wished_start_date: Желана дата за начало
         email_quote_signatory: Имейл на лицето, подписало офертата
         collaborators_count: Брой сътрудници
         phone_number: Телефонен номер
@@ -1241,6 +1242,7 @@ bg:
             phone_number: ' +33622247331'
             message: Вашето съобщение
           message: Съобщение
+          wished_start_date: Желана дата за начало
           email_quote_signatory: Имейл на лицето, подписало офертата
           collaborators_count: Брой сътрудници
           phone_number: Телефонен номер
@@ -2043,6 +2045,7 @@ bg:
             phone_number: ' +33622247331'
             message: Вашето съобщение
           message: Съобщение
+          wished_start_date: Желана дата за начало
           email_quote_signatory: Имейл на лицето, подписало офертата
           collaborators_count: Брой сътрудници
           phone_number: Телефонен номер
@@ -3061,6 +3064,7 @@ bg:
             phone_number: ' +33622247331'
             message: Вашето съобщение
           message: Съобщение
+          wished_start_date: Желана дата за начало
           email_quote_signatory: Имейл на лицето, подписало офертата
           collaborators_count: Брой сътрудници
           phone_number: Телефонен номер
@@ -4831,7 +4835,7 @@ bg:
         access_catalog: Достъп до каталога на обучение
         no_invoices: Нямате фактури.
         opportunities:
-          title: Your Quotes
+          title: Вашите оферти
           created_at: Дата на създаване
           status: Състояние
           line_items: Продукти

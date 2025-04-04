@@ -445,6 +445,7 @@ sr-Latn:
           phone_number: "+33622247331"
           message: Vaša poruka
         message: Poruka
+        wished_start_date: Željeni datum početka
         email_quote_signatory: E-pošta potpisnika ponude
         collaborators_count: Broj saradnika
         phone_number: Broj telefona
@@ -1241,6 +1242,7 @@ sr-Latn:
             phone_number: +33622247331
             message: Vaša poruka
           message: Poruka
+          wished_start_date: Željeni datum početka
           email_quote_signatory: E-pošta potpisnika ponude
           collaborators_count: Broj saradnika
           phone_number: Broj telefona
@@ -2043,6 +2045,7 @@ sr-Latn:
             phone_number: +33622247331
             message: Vaša poruka
           message: Poruka
+          wished_start_date: Željeni datum početka
           email_quote_signatory: E-pošta potpisnika ponude
           collaborators_count: Broj saradnika
           phone_number: Broj telefona
@@ -3119,6 +3122,7 @@ sr-Latn:
             phone_number: +33622247331
             message: Vaša poruka
           message: Poruka
+          wished_start_date: Željeni datum početka
           email_quote_signatory: E-pošta potpisnika ponude
           collaborators_count: Broj saradnika
           phone_number: Broj telefona
@@ -4893,7 +4897,7 @@ sr-Latn:
         access_catalog: Pristup katalogu kurseva
         no_invoices: Nemate fakture.
         opportunities:
-          title: Your Quotes
+          title: Vaši citati
           created_at: Datum kreiranja
           status: Status
           line_items: Proizvodi
