@@ -19,6 +19,11 @@ class SingleSignOnController < ApplicationController
       user      = find_user(user_info)
   
       if user
+        # Update any missing fields from the token if they're available
+        user.lms_id   = user_info['id']       if user.lms_id.blank? && user_info['id'].present?
+        user.email    = user_info['email']    if user.email.blank? && user_info['email'].present?
+        user.username = user_info['username'] if user.username.blank? && user_info['username'].present?
+        user.save(validate: false) if user.changed?
         sign_in(user)
       elsif user_info['role'].present?
         user = build_user_from_token(user_info)
@@ -52,13 +57,9 @@ class SingleSignOnController < ApplicationController
   
   # Tries to find a user based on email if present, otherwise by username.
   def find_user(user_info)
-    if user_info['id'].present?
-      User.find_by(lms_id: user_info['id'])
-    elsif user_info['email'].present?
-      User.find_by(email: user_info['email'])
-    else
+    User.find_by(lms_id: user_info['id']) ||
+      User.find_by(email: user_info['email']) ||
       User.find_by(username: user_info['username'])
-    end
   end
   
   # Builds a new user (Manager or Customer) from the token data.
