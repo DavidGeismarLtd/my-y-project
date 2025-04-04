@@ -4817,10 +4817,6 @@ de:
         see_invoice: "Rechnung ansehen"
         are_you_sure: "Sind Sie sicher?"
         subscriptions: Ihre Abonnements
-        opportunities:
-          created_at: Erstellungsdatum
-          status: Status
-          line_items: Produkte
         edit: Bearbeiten
         no_registrations: Sie haben keine Trainings gekauft.
         cta_text: 'Zugreifen'
@@ -4834,6 +4830,11 @@ de:
         download_invoice: Rechnung Nr. %{invoice_number} ausgestellt am %{invoice_date}
         access_catalog: Auf den Trainingskatalog zugreifen
         no_invoices: Sie haben keine Rechnungen.
+        opportunities:
+          title: Your Quotes
+          created_at: Erstellungsdatum
+          status: Status
+          line_items: Produkte
         stripe_customer_portal:
           access: Zahlungen verwalten
           handle_subscriptions: und Abonnements

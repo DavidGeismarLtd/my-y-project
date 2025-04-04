@@ -4817,10 +4817,6 @@ nl:
         see_invoice: "Factuur bekijken"
         are_you_sure: "Weet u het zeker?"
         subscriptions: Uw abonnementen
-        opportunities:
-          created_at: Aanmaakdatum
-          status: Status
-          line_items: Producten
         edit: Bewerken
         no_registrations: U heeft nog geen cursussen gekocht.
         cta_text: 'Toegang'
@@ -4834,6 +4830,11 @@ nl:
         download_invoice: Factuurnr. %{invoice_number} uitgegeven op %{invoice_date}
         access_catalog: Toegang tot de cursuscatalogus
         no_invoices: U heeft geen facturen.
+        opportunities:
+          title: Your Quotes
+          created_at: Aanmaakdatum
+          status: Status
+          line_items: Producten
         stripe_customer_portal:
           access: Beheer betalingen
           handle_subscriptions: en abonnementen

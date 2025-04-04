@@ -4817,10 +4817,6 @@
         see_invoice: "Se faktura"
         are_you_sure: "Er du sikker?"
         subscriptions: Dine abonnementer
-        opportunities:
-          created_at: Opprettelsesdato
-          status: 'Status:'
-          line_items: Produkter
         edit: Rediger
         no_registrations: Du har ikke kjøpt noen kurs.
         cta_text: 'Tilgang'
@@ -4834,6 +4830,11 @@
         download_invoice: Faktura N* %{invoice_number} sendt ut på %{invoice_date}
         access_catalog: Tilgang til kurskatalogen
         no_invoices: Du har ingen fakturaer.
+        opportunities:
+          title: Dine tilbud
+          created_at: Opprettelsesdato
+          status: 'Status:'
+          line_items: Produkter
         stripe_customer_portal:
           access: Behandle betalinger
           handle_subscriptions: og abonnementer

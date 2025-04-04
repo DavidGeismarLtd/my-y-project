@@ -4817,10 +4817,6 @@ pt:
         see_invoice: "Consultar fatura"
         are_you_sure: "Tem certeza?"
         subscriptions: Suas inscrições
-        opportunities:
-          created_at: Data de criação
-          status: Estado
-          line_items: Produtos
         edit: Editar
         no_registrations: Você ainda não comprou nenhum treinamento.
         cta_text: 'Acessar'
@@ -4834,6 +4830,11 @@ pt:
         download_invoice: Fatura N* %{invoice_number} emitida em %{invoice_date}
         access_catalog: Acesse o catálogo de treinamento
         no_invoices: Você não tem nenhuma fatura.
+        opportunities:
+          title: Your Quotes
+          created_at: Data de criação
+          status: Estado
+          line_items: Produtos
         stripe_customer_portal:
           access: Gerenciar pagamentos
           handle_subscriptions: e assinaturas

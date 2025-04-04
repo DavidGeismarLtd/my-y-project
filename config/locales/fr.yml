@@ -15,7 +15,7 @@ fr:
       previous: "Précédent"
       next: "Suivant"
     contact:
-      phone: "Téléphone"
+      phone: "Numéro de téléphone"
       email: "E-mail"
       address: "Adresse de facturation"
     quantity:
@@ -328,7 +328,7 @@ fr:
         not_found_in_database: Ce compte n'existe pas
       unauthenticated: Vous devez vous connecter ou vous inscrire avant de continuer.
       unconfirmed: Vous devez confirmer votre adresse e-mail avant de continuer.
-      locked: Votre inscription a réussi. Cependant, nous ne pouvons pas vous connecter car votre compte est verrouillé.
+      locked: Vous vous êtes bien inscrit. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé.
       invalid: '%{authentication_keys} ou mot de passe invalide.'
       invalid_token: Jeton d'authentification incorrect.
       timeout: Votre session a expiré. Veuillez vous reconnecter pour continuer.
@@ -636,7 +636,7 @@ fr:
       tags: Étiquettes
       font: Typographie
       app_logo_footer: Logo de pied de page pour ordinateur
-      app_logo: Logo
+      app_logo: Logo d'en-tête pour ordinateur
       logo_1x1: Logo mobile
       tag_background_color: Couleur de fond des tags (à venir)
       tag_text_color: Couleur du texte des tags (à venir)
@@ -1457,7 +1457,7 @@ fr:
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
-        support: Support
+        support: Assistance
         social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
         live_stripe_webhook_signature: Signature de webhook Stripe en direct
@@ -2230,7 +2230,7 @@ fr:
         colors: Couleurs
         general: Général
         buttons: Boutons
-        gradient_banner: Bannière dégradée
+        gradient_banner: Bannière en dégradé
         tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo de pied de page pour ordinateur
@@ -2259,7 +2259,7 @@ fr:
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
-        support: Support
+        support: Assistance
         social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
         live_stripe_webhook_signature: Signature du webhook Stripe en direct
@@ -2966,7 +2966,7 @@ fr:
         other: Formateurs
       faq_item:
         one: FAQ
-        other: FAQs
+        other: FAQ
       registration:
         one: Inscription LMS
         other: Inscriptions LMS
@@ -3248,11 +3248,11 @@ fr:
         colors: Couleurs
         general: Général
         buttons: Boutons
-        gradient_banner: Bannière dégradée
+        gradient_banner: Bannière en dégradé
         tags: Étiquettes
         font: Typographie
         app_logo_footer: Logo de pied de page pour ordinateur
-        app_logo: Logo
+        app_logo: Logo d'en-tête pour ordinateur
         logo_1x1: Logo mobile
         tag_background_color: Couleur de fond des tags (à venir)
         tag_text_color: Couleur du texte des tags (à venir)
@@ -3277,7 +3277,7 @@ fr:
         root_redirect_url: URL racine de redirection
         options: Options
         billing_details: Détails de facturation
-        support: Support
+        support: Assistance
         social_logins: Connexion via les réseaux sociaux
         stripe_integration: Intégration Stripe
         live_stripe_webhook_signature: Signature du webhook Stripe en direct
@@ -3811,7 +3811,7 @@ fr:
     trainings: formations
     profile: Mon profil
     logout: Déconnexion
-    login: Se connecter
+    login: Connexion
     sign_up_business: Inscrivez votre équipe
     sign_up: Inscrivez-vous
     mission: notre mission
@@ -4502,7 +4502,7 @@ fr:
       about_training:
         access_training_button: Votre formation est disponible dans votre espace de formation. Vous pouvez y accéder directement en cliquant sur le bouton à côté de ce message. Vous recevrez également un e-mail avec vos identifiants d'accès.
         no_access_training_button: Le suivi de votre cours se déroule sur notre espace e-learning. Vous pouvez vous connectez à cet espace en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email.
-      support: Support
+      support: Assistance
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
       contect_page: Page de contact
       training_available: Votre formation est disponible !
@@ -4808,10 +4808,6 @@ fr:
         see_invoice: "Voir la facture"
         are_you_sure: "Êtes-vous sûr?"
         subscriptions: Vos abonnements
-        opportunities:
-          created_at: Date de création
-          status: État
-          line_items: Produits
         edit: Modifier
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'
@@ -4825,6 +4821,11 @@ fr:
         download_invoice: Facture N° %{invoice_number} du %{invoice_date}
         access_catalog: Accéder au catalogue de formations
         no_invoices: Vous n'avez pas de factures pour le moment.
+        opportunities:
+          title: Vos Devis
+          created_at: Date de création
+          status: État
+          line_items: Produits
         stripe_customer_portal:
           access: Gérer les paiements
           handle_subscriptions: et les abonnements

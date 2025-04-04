@@ -4753,10 +4753,6 @@ vi:
         see_invoice: "Xem hóa đơn"
         are_you_sure: "Bạn có chắc không?"
         subscriptions: Các đặt mua của bạn
-        opportunities:
-          created_at: Ngày khởi tạo
-          status: Trạng thái
-          line_items: Sản phẩm
         edit: Chỉnh sửa
         no_registrations: Bạn chưa mua bất kỳ khóa học nào.
         cta_text: 'Truy cập'
@@ -4770,6 +4766,11 @@ vi:
         download_invoice: Hóa đơn số %{invoice_number} được phát hành vào %{invoice_date}
         access_catalog: Truy cập vào danh mục khóa học
         no_invoices: Bạn không có hóa đơn nào.
+        opportunities:
+          title: Trích dẫn của bạn
+          created_at: Ngày khởi tạo
+          status: Trạng thái
+          line_items: Sản phẩm
         stripe_customer_portal:
           access: Quản lý thanh toán
           handle_subscriptions: và đăng ký dịch vụ

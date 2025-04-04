@@ -619,7 +619,7 @@ it:
         universal: Universale
         product: Prodotto
       statuses:
-        open: Apri
+        open: Aperto
         used: Usato
         canceled: Annullato
     grouped_organization_credit:
@@ -1991,7 +1991,7 @@ it:
         embedded_url: URL incorporato
         kind: Tipo
         rise_up_groups: Gruppi associati
-        rise_up_id: RiseUp ID
+        rise_up_id: ID RiseUp
         full_width: Larghezza piena
         hide_breadcrumb: Nascondi breadcrumb
         open_in_new_window: Apri in una nuova finestra
@@ -2358,7 +2358,7 @@ it:
       billing_detail:
         next_invoice_number: Numero fattura successiva
         invoice_prefix: Prefisso nome fattura
-        current_increment: Incremento del punto di partenza
+        current_increment: Numero iniziale fattura
         email: E-mail
         send_invoice_after_checkout: Invia fattura automaticamente
         company_name: Nome azienda
@@ -3530,13 +3530,13 @@ it:
         yunoo_title: Titolo Yunoo
         headline: Titolo
         description: Descrizione
-        created_at: Creato il
+        created_at: Creato alle
         updated_at: Aggiornato alle
         author_id: Autore
         no_available_open_session: Non ci sono sessioni corrispondenti alla modalità selezionata
         open_for_registrations_session_presenter: I clienti saranno aggiunti alla sessione successiva
         session_subscription_modes:
-          unique: Unico
+          unique: Unica
           selectable: Selezionabile
       shop:
         currency: Valuta
@@ -3558,7 +3558,7 @@ it:
           administrator: Amministratore
           manager: Proprietario
           account_owner: Titolare account
-        created_at: Creato il
+        created_at: Creato alle
         payment_transactions: Acquisti
         registrations: Iscrizioni
         email: e-mail
@@ -4817,10 +4817,6 @@ it:
         see_invoice: "Vedi fattura"
         are_you_sure: "Sei sicuro?"
         subscriptions: I tuoi abbonamenti
-        opportunities:
-          created_at: Data di creazione
-          status: Stato
-          line_items: Prodotti
         edit: Modifica
         no_registrations: Non hai acquistato alcun corso.
         cta_text: 'Accedi'
@@ -4834,6 +4830,11 @@ it:
         download_invoice: Fattura n. %{invoice_number} emessa il %{invoice_date}
         access_catalog: Accedi al catalogo dei corsi
         no_invoices: Non hai fatture.
+        opportunities:
+          title: Your Quotes
+          created_at: Data di creazione
+          status: Stato
+          line_items: Prodotti
         stripe_customer_portal:
           access: Gestisci i pagamenti
           handle_subscriptions: e abbonamenti

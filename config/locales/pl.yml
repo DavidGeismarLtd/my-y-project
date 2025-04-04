@@ -4941,10 +4941,6 @@ pl:
         see_invoice: "Zobacz fakturę"
         are_you_sure: "Czy jesteś pewny?"
         subscriptions: Twoje subskrypcje
-        opportunities:
-          created_at: Data utworzenia
-          status: Stan
-          line_items: Produkty
         edit: Edytuj
         no_registrations: Nie masz jeszcze dostępu do szkoleń.
         cta_text: 'Dostęp'
@@ -4958,6 +4954,11 @@ pl:
         download_invoice: Pobierz fakturę N* %{invoice_number} wyemitowaną dnia %{invoice_date}
         access_catalog: Uzyskaj dostęp do katalogu szkoleń
         no_invoices: W tej chwili nie masz faktur.
+        opportunities:
+          title: Twój trening
+          created_at: Data utworzenia
+          status: Stan
+          line_items: Produkty
         stripe_customer_portal:
           access: Zarządzaj płatnościami
           handle_subscriptions: i subskrypcjami

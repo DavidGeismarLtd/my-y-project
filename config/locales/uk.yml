@@ -4941,10 +4941,6 @@ uk:
         see_invoice: "Переглянути рахунок"
         are_you_sure: "Ви впевнені?"
         subscriptions: Ваші передплати
-        opportunities:
-          created_at: Дата створення
-          status: Стан
-          line_items: Products
         edit: Редагувати
         no_registrations: Ви ще не придбали жодних тренінгів.
         cta_text: 'Доступ'
@@ -4958,6 +4954,11 @@ uk:
         download_invoice: Рахунок № %{invoice_number} від %{invoice_date}
         access_catalog: Доступ до каталогу тренінгів
         no_invoices: У вас немає рахунків.
+        opportunities:
+          title: Your Quotes
+          created_at: Дата створення
+          status: Стан
+          line_items: Products
         stripe_customer_portal:
           access: Керування платежами
           handle_subscriptions: та підписками

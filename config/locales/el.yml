@@ -4817,10 +4817,6 @@ el:
         see_invoice: "Δείτε το τιμολόγιο"
         are_you_sure: "Είστε σίγουροι;"
         subscriptions: Οι συνδρομές σας
-        opportunities:
-          created_at: Ημερομηνία δημιουργίας
-          status: Κατάσταση
-          line_items: Προϊόντα
         edit: Επεξεργασία
         no_registrations: Δεν έχετε αγοράσει καταρτίσεις.
         cta_text: 'Πρόσβαση'
@@ -4834,6 +4830,11 @@ el:
         download_invoice: Τιμολόγιο N* %{invoice_number} εκδόθηκε στις %{invoice_date}
         access_catalog: Πρόσβαση στον κατάλογο καταρτίσεων
         no_invoices: Δεν έχετε τιμολόγια.
+        opportunities:
+          title: Τα αγαπημένα σας
+          created_at: Ημερομηνία δημιουργίας
+          status: Κατάσταση
+          line_items: Προϊόντα
         stripe_customer_portal:
           access: Διαχείριση πληρωμών
           handle_subscriptions: και συνδρομές

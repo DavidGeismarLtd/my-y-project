@@ -4941,10 +4941,6 @@ cs:
         see_invoice: "Zobrazit fakturu"
         are_you_sure: "Opravdu?"
         subscriptions: Vaše předplatné
-        opportunities:
-          created_at: Datum vytvoření
-          status: Stav
-          line_items: Produkty
         edit: Upravit
         no_registrations: Ještě jste si nekoupili žádné školení.
         cta_text: 'Přístup'
@@ -4958,6 +4954,11 @@ cs:
         download_invoice: Faktura č. %{invoice_number} vystavena dne %{invoice_date}
         access_catalog: Přístup do katalogu školení
         no_invoices: Nemáte žádné faktury.
+        opportunities:
+          title: Your Quotes
+          created_at: Datum vytvoření
+          status: Stav
+          line_items: Produkty
         stripe_customer_portal:
           access: Spravovat platby
           handle_subscriptions: a odběry

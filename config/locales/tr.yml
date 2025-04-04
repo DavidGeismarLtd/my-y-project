@@ -4817,10 +4817,6 @@ tr:
         see_invoice: "Faturaya bakın"
         are_you_sure: "Emin misiniz?"
         subscriptions: Abonelikleriniz
-        opportunities:
-          created_at: Oluşturulma tarihi
-          status: Aşama
-          line_items: Ürünler
         edit: Düzenleyin
         no_registrations: Henüz herhangi bir eğitime kaydolmadınız.
         cta_text: 'Erişim'
@@ -4834,6 +4830,11 @@ tr:
         download_invoice: '%{invoice_date} tarihinde düzenlenen %{invoice_number} Numaralı Fatura'
         access_catalog: Eğitim kataloğuna git
         no_invoices: Herhangi bir faturanız yok.
+        opportunities:
+          title: Your Quotes
+          created_at: Oluşturulma tarihi
+          status: Aşama
+          line_items: Ürünler
         stripe_customer_portal:
           access: Ödemeleri yönet
           handle_subscriptions: ve abonelikler

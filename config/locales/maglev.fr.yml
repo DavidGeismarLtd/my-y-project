@@ -20,12 +20,12 @@ fr:
             btn_tertiary_divider: "Bouton tertiaire"
             btn_tertiary_hint: "Exemple de bouton tertiaire : Aller au panier"
             btn_tertiary_background_color: "Couleur d’arrière-plan"
-            btn_tertiary_text_color: "Couleur de la police"
+            btn_tertiary_text_color: "Couleur du texte"
             background_gradient_divider: "Dégradé"
             background_gradient_hint: "Pages exemples : page d'accueil, carte des objectifs de formation"
             background_gradient_start: "Couleur de départ"
             background_gradient_end: "Couleur de fin"
-            text_color_on_gradient: "Couleur de la police sur dégradé"
+            text_color_on_gradient: "Couleur de la police du dégradé"
         sections:
           navbar_simple:
             name: "En-tête"

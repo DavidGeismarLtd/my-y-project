@@ -20,7 +20,7 @@ es:
             btn_tertiary_divider: "Botón terciario"
             btn_tertiary_hint: "Ejemplo de botón terciario: Ir al carrito"
             btn_tertiary_background_color: "Color de fondo"
-            btn_tertiary_text_color: "Color de la fuente"
+            btn_tertiary_text_color: "Color del texto"
             background_gradient_divider: "Degradado"
             background_gradient_hint: "Páginas de ejemplo: página de inicio, tarjeta de objetivos de formación"
             background_gradient_start: "Color inicial"

@@ -4879,10 +4879,6 @@ sr-Latn:
         see_invoice: "Pogledajte fakturu"
         are_you_sure: "Da li ste sigurni?"
         subscriptions: Vaše pretplate
-        opportunities:
-          created_at: Datum kreiranja
-          status: Status
-          line_items: Proizvodi
         edit: Urеdite
         no_registrations: Niste kupili nijedan kurs.
         cta_text: 'Pristup'
@@ -4896,6 +4892,11 @@ sr-Latn:
         download_invoice: Faktura br. %{invoice_number} izdata dana %{invoice_date}
         access_catalog: Pristup katalogu kurseva
         no_invoices: Nemate fakture.
+        opportunities:
+          title: Your Quotes
+          created_at: Datum kreiranja
+          status: Status
+          line_items: Proizvodi
         stripe_customer_portal:
           access: Upravljanje plaćanjima
           handle_subscriptions: i pretplatama

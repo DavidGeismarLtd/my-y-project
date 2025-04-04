@@ -4879,10 +4879,6 @@ ro:
         see_invoice: "Vezi factura"
         are_you_sure: "Sunteți sigur?"
         subscriptions: Abonamentele tale
-        opportunities:
-          created_at: Data creării
-          status: Stare
-          line_items: Produse
         edit: Editați | ×
         no_registrations: Nu ați achiziționat nicio training.
         cta_text: 'Acces'
@@ -4896,6 +4892,11 @@ ro:
         download_invoice: Factura nr. %{invoice_number} emisă la %{invoice_date}
         access_catalog: Accesați catalogul de traininguri
         no_invoices: Nu aveți nicio factură.
+        opportunities:
+          title: Ofertele tale
+          created_at: Data creării
+          status: Stare
+          line_items: Produse
         stripe_customer_portal:
           access: Gestionați plățile
           handle_subscriptions: și abonamente

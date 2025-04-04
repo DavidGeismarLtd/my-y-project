@@ -4753,10 +4753,6 @@ zh-CN:
         see_invoice: "查看账单"
         are_you_sure: "确定吗？"
         subscriptions: 您的订阅
-        opportunities:
-          created_at: 创建日期
-          status: 状态
-          line_items: 产品
         edit: 编辑
         no_registrations: 您尚未购买任何课程。
         cta_text: '访问'
@@ -4770,6 +4766,11 @@ zh-CN:
         download_invoice: 发票编号%{invoice_number}于%{invoice_date}开具
         access_catalog: 访问课程目录
         no_invoices: 您没有任何发票。
+        opportunities:
+          title: Your Quotes
+          created_at: 创建日期
+          status: 状态
+          line_items: 产品
         stripe_customer_portal:
           access: 管理付款
           handle_subscriptions: 和订阅

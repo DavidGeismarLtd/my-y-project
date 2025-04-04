@@ -30,7 +30,7 @@ es:
       title: Su nuevo catálogo ya está disponible
       subtitle: '¡Consulte las tarjetas para obtener más información sobre cómo usarlas!'
   account_registration:
-    title: Lance su catálogo de formación conectada en menos de un minuto
+    title: Lance su catálogo de formación conectado en menos de un minuto
   build_account:
     navigation:
       previous: Anterior
@@ -94,7 +94,7 @@ es:
     connected_accounts:
       registration_completed: Su cuenta de Stripe se ha creado correctamente
   register:
-    title: Lance su catálogo de formación conectada en menos de un minuto
+    title: Lance su catálogo de formación conectado en menos de un minuto
   multi_step_form:
     navigation_buttons:
       submit: Enviar
@@ -323,10 +323,10 @@ es:
         success: Ha iniciado sesión correctamente
     failure:
       administrator:
-        already_authenticated_as_user: Ya ha iniciado sesión como usuario, cierre la sesión primero
+        already_authenticated_as_user: Ya ha iniciado sesión como usuario, cierre primero la sesión
         already_authenticated: Ya está autenticado
         not_found_in_database: Esta cuenta no coincide con nuestros registros
-      unauthenticated: Tiene que iniciar sesión o registrarse antes de continuar.
+      unauthenticated: Debe iniciar sesión o registrarse para continuar.
       unconfirmed: Tiene que confirmar su dirección de correo electrónico antes de continuar.
       locked: Se ha registrado correctamente. Sin embargo, no podemos dejarle iniciar sesión porque su cuenta está bloqueada.
       invalid: '%{authentication_keys} o contraseña no válidas.'
@@ -532,7 +532,7 @@ es:
       to_first_name: Nombre
       to_last_name: Apellidos
       to_contact_first_name: Nombre del contacto
-      to_contact_last_name: Apellido del contacto
+      to_contact_last_name: Apellidos del contacto
       to_contact_email: Correo electrónico del contacto
       to_contact_phone: Teléfono del contacto
       line_items: Partidas
@@ -574,7 +574,7 @@ es:
       organization_title: Organización
       general_informations: Información general
       Configuration: Configuración
-      lms_configuration: Configuración LMS
+      lms_configuration: Configuración de LMS
       consumption: Consumo
       financials: Finanzas
       stripe_configuration: Configuración de Stripe
@@ -599,7 +599,7 @@ es:
       last_name: Apellidos del gestor
       first_name: Nombre del gestor
       email: Correo electrónico del gestor
-      allow_buy_budget: Activar modo presupuesto
+      allow_buy_budget: Habilitar modo de presupuesto
       enable_collaborator_upload: Activar la carga de colaboradores
       organization_owner: Gestor de la organización
       tax_number: Número Fiscal
@@ -620,7 +620,7 @@ es:
         product: Producto
       statuses:
         open: Abierto
-        used: Usado
+        used: Utilizado
         canceled: Cancelado
     grouped_organization_credit:
       universal: Universal
@@ -632,7 +632,7 @@ es:
       colors: Colores
       general: General
       buttons: Botones
-      gradient_banner: Banner degradado
+      gradient_banner: Banner de gradiente
       tags: Etiquetas
       font: Fuente
       app_logo_footer: Logotipo de escritorio (pie de página)
@@ -647,7 +647,7 @@ es:
       btn_secondary_background_color: Color de fondo de los botones secundarios (Añadir al carrito)
       btn_secondary_text_color: Color del texto de los botones secundarios (Añadir al carrito)
       btn_tertiary_background_color: Color de fondo de los botones terciarios (Acceder al carrito)
-      btn_tertiary_text_color: Color del texto de los botones terciarios (Acceder al carrito)
+      btn_tertiary_text_color: Color del texto de los botones secundarios (Acceder al carrito)
       background_gradient_start: Color de inicio del degradado (página de inicio, objetivos en la página de formación)
       background_gradient_end: Color de fin del degradado (página de inicio, objetivos en la página de formación)
       font_css_rule: Regla CSS (familia de fuentes)
@@ -671,9 +671,9 @@ es:
       website_tracking: "Seguimiento del sitio web"
       bank_account_details: "Detalles de la cuenta bancaria"
       design_settings: "Ajustes de diseño"
-      subscription_config: "Configuración de la suscripción"
+      subscription_config: "Configuración de suscripciones"
       admin_primary_color: Color principal del administrador
-      google_map_api_key: Clave de API de Google Maps
+      google_map_api_key: Clave API de Google Maps
       bank_account_name: Nombre de la cuenta bancaria
       billing_details_company_name: Nombre de la empresa
       billing_details_company_number: Número de empresa
@@ -684,7 +684,7 @@ es:
       billing_details_country: País
       billing_details_email: Correo electrónico
       billing_details_tax_number: Número de identificación fiscal
-      billing_details_invoice_prefix: Prefijo de factura
+      billing_details_invoice_prefix: Prefijo de la factura
       billing_details_send_invoice_after_checkout: Enviar factura automáticamente
       billing_details_current_increment: Número inicial de factura
       enable_sign_ups: Mostrar banner de empresa
@@ -692,13 +692,13 @@ es:
       default_language_code: Idioma predeterminado
       present_alternate_currencies_codes: Monedas alternativas
       present_alternate_languages_codes: Idiomas alternativos
-      activate_authors_module: Activar el módulo de autores
-      enable_search: Activar la búsqueda
-      enable_contact_page: Activar la página de contacto
+      activate_authors_module: Activar módulo de autores
+      enable_search: Activar búsqueda
+      enable_contact_page: Activar página de contacto
       show_filters_on_homepage: Mostrar filtros en la página de inicio
       support_email: Correo electrónico de asistencia
       support_phone_number: Número de teléfono de asistencia
-      email_recipient: Correo electrónico del destinatario para las notificaciones
+      email_recipient: Correo electrónico del destinatario para notificaciones
       active_fundings_filter: Filtros de financiación visibles
       active_checkout_types_filter: Filtros de modelos de negocio visibles
       active_languages_filter: Filtros de idioma visibles
@@ -818,7 +818,7 @@ es:
       user: Cliente
       user_id: Cliente
       program: Programa
-      learners_count: '¿A cuántas personas desea formar?'
+      learners_count: '¿Cuántas personas desea formar?'
       themes_of_interest: Temas de interés
       statuses:
         to_do: Por hacer
@@ -869,7 +869,7 @@ es:
       identifier: Identificador
       yunoo_title: Título
       description: Descripción
-      embeddable_url: URL del recurso incrustado
+      embeddable_url: URL de recursos incrustada
     three_sixty_learning/course:
       duration_in_minutes: Duración en minutos
       preview_video_url: Vídeo de previsualización
@@ -905,7 +905,7 @@ es:
       lms_name: Título de LMS
       courses_programs: Cursos
       image_cover: Portada de la imagen
-      upcoming_date: Fecha próxima
+      upcoming_date: Próxima fecha
       argument_ids: Argumentos
       publication_status: Estado
       author: Autor
@@ -917,10 +917,10 @@ es:
       created_at: Creado a las
       updated_at: Actualizado a las
       author_id: Autor
-      no_available_open_session: No hay ninguna sesión que coincida con el modo que ha seleccionado
+      no_available_open_session: No hay ninguna sesión que coincida con el modo seleccionado
       open_for_registrations_session_presenter: Los clientes se añadirán a la siguiente sesión
       session_subscription_modes:
-        unique: Única
+        unique: Único
         selectable: Seleccionable
     shop:
       currency: Moneda
@@ -994,7 +994,7 @@ es:
     testimonial:
       ranking_percentage: Índice de satisfacción (%)
       identifier: Identificador
-      content: Contenidos
+      content: Contenido
       image: Imagen
       learner_title: Título del alumno
       name: Nombre
@@ -1033,17 +1033,17 @@ es:
       seo_configuration: Configuración de SEO
       marketing: Marketing
       learning_configuration: Configuración de aprendizaje
-      funding_configuration: Financiaciones disponibles
+      funding_configuration: Financiación disponible
       registration_configuration: Configuración del registro
       pricing_configuration: Configuración de precios
-      publication_configuration: Configuración de publicación
+      publication_configuration: Configuración de la publicación
       stripe_integration: Integración de Stripe
-      invoice_request: Permitir solicitud de factura
+      invoice_request: Permitir la solicitud de factura
       show_price_details: Mostrar detalles del precio
-      allow_online_payment: Permitir pago en línea
+      allow_online_payment: Permitir el pago en línea
       allow_registration_request: Permitir solicitud de registro a través de formulario
       quote_request: Permitir solicitud de presupuesto
-      redirect_to_contact_form_for_registration: Redirigir al formulario de contacto para la inscripción
+      redirect_to_contact_form_for_registration: Redireccionar al formulario de contacto para registrarse
       price_cents_currencies: Precio en monedas alternativas
       price_tiers: Niveles de precios
       price_tiers_attributes:
@@ -1060,8 +1060,8 @@ es:
       meta_description: Metadescripción
       og_description: Descripción de OG
       frequently_asked_questions: Preguntas frecuentes
-      rise_up_groups: Grupos LMS asociados
-      three_sixty_learning_groups: Grupos LMS asociados
+      rise_up_groups: Grupos de LMS asociados
+      three_sixty_learning_groups: Grupos de LMS asociados
       three_sixty_learning_sessions: Sesiones seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
       three_sixty_learning_path_sessions: Sesiones de ruta seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
       group_items: Grupos asociados
@@ -1087,13 +1087,13 @@ es:
         automatic_next_earliest_future_start_date: Selección automática (fecha de inicio futura más temprana)
         display_sessions_with_future_end_date: Mostrar sesiones con una fecha de finalización futura
         display_sessions_with_future_start_date: Mostrar sesiones con una fecha de inicio futura
-        custom: Mostrar sesión personalizada (seleccionar en el selector de sesiones)
+        custom: Mostrar sesión personalizada (elegir en el selector de sesiones)
       sessions: Sesiones disponibles para su selección (de forma predeterminada, si se deja en blanco, se seleccionan todas las sesiones futuras del programa)
       sessions_selection_mode: Modo de visualización de sesiones
       funding: Tipo de financiación
       cpf_training_url: URL de formación de CPF
-      stripe_product_name: Nombre del producto Stripe
-      stripe_product_description: Descripción del producto Stripe
+      stripe_product_name: Nombre de producto de Stripe
+      stripe_product_description: Descripción del producto de Stripe
       short_description: Descripción breve
       goals: Objetivos de aprendizaje
       languages: Idiomas disponibles
@@ -1328,7 +1328,7 @@ es:
         to_first_name: Nombre
         to_last_name: Apellidos
         to_contact_first_name: Nombre del contacto
-        to_contact_last_name: Apellido del contacto
+        to_contact_last_name: Apellidos del contacto
         to_contact_email: Correo electrónico del contacto
         to_contact_phone: Teléfono del contacto
         line_items: Partidas
@@ -1416,7 +1416,7 @@ es:
           product: Producto
         statuses:
           open: Abierto
-          used: Usado
+          used: Utilizado
           canceled: Cancelado
       grouped_organization_credit:
         universal: Universal
@@ -1436,7 +1436,7 @@ es:
         logo_1x1: Logotipo para móvil
         tag_background_color: Color de fondo de las etiquetas (próximamente)
         tag_text_color: Color del texto de las etiquetas (próximamente)
-        base_text_color: Color del texto base
+        base_text_color: Color de texto base
         text_color_on_gradient: Color del texto sobre fondo degradado (página de inicio, objetivos en la página de formación)
         btn_primary_background_color: Color de fondo de los botones principales (Saber más, Comprar ahora)
         btn_primary_text_color: Color de texto de los botones principales (Saber más, Comprar ahora)
@@ -1467,7 +1467,7 @@ es:
         website_tracking: Seguimiento del sitio web
         bank_account_details: Detalles de la cuenta bancaria
         design_settings: Ajustes de diseño
-        subscription_config: Configuración de la suscripción
+        subscription_config: Configuración de suscripciones
         admin_primary_color: Color principal del administrador
         google_map_api_key: Clave API de Google Maps
         bank_account_name: Nombre de la cuenta bancaria
@@ -1480,21 +1480,21 @@ es:
         billing_details_country: País
         billing_details_email: Correo electrónico
         billing_details_tax_number: Número de identificación fiscal
-        billing_details_invoice_prefix: Prefijo de factura
-        billing_details_send_invoice_after_checkout: Enviar automáticamente la factura
+        billing_details_invoice_prefix: Prefijo de la factura
+        billing_details_send_invoice_after_checkout: Enviar factura automáticamente
         billing_details_current_increment: Número inicial de factura
         enable_sign_ups: Mostrar banner de empresa
         default_currency_code: Moneda predeterminada
         default_language_code: Idioma predeterminado
         present_alternate_currencies_codes: Monedas alternativas
         present_alternate_languages_codes: Idiomas alternativos
-        activate_authors_module: Activar el módulo de autores
-        enable_search: Activar la búsqueda
-        enable_contact_page: Activar la página de contacto
+        activate_authors_module: Activar módulo de autores
+        enable_search: Activar búsqueda
+        enable_contact_page: Activar página de contacto
         show_filters_on_homepage: Mostrar filtros en la página de inicio
         support_email: Correo electrónico de asistencia
         support_phone_number: Número de teléfono de asistencia
-        email_recipient: Correo electrónico del destinatario para las notificaciones
+        email_recipient: Correo electrónico del destinatario para notificaciones
         active_fundings_filter: Filtros de financiación visibles
         active_checkout_types_filter: Filtros de modelos de negocio visibles
         active_languages_filter: Filtros de idioma visibles
@@ -1509,7 +1509,7 @@ es:
         program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Metadescripción de página de catálogo (índice)
         program_index_og_title: Título de OG de página de catálogo (índice)
-        program_index_og_description: Descripción de OG de página de catálogo (índice)
+        program_index_og_description: Descripción OG de página de catálogo (índice)
         account_name: Nombre de la cuenta
         account_subdomain: Subdominio de la cuenta
         account_owner: Titular de la cuenta
@@ -1554,7 +1554,7 @@ es:
           draft: Borrador
           paid: Pagado
       billing_detail:
-        next_invoice_number: Número de la siguiente factura
+        next_invoice_number: Próximo número de factura
         invoice_prefix: Prefijo del nombre de la factura
         current_increment: Número inicial de factura
         email: Correo electrónico
@@ -1665,7 +1665,7 @@ es:
         identifier: Identificador
         yunoo_title: Título
         description: Descripción
-        embeddable_url: URL del recurso incrustado
+        embeddable_url: URL de recursos incrustada
       three_sixty_learning/course:
         duration_in_minutes: Duración en minutos
         preview_video_url: Vídeo de previsualización
@@ -1701,7 +1701,7 @@ es:
         lms_name: Título de LMS
         courses_programs: Cursos
         image_cover: Portada de la imagen
-        upcoming_date: Fecha próxima
+        upcoming_date: Próxima fecha
         argument_ids: Argumentos
         publication_status: Estado
         author: Autor
@@ -1713,10 +1713,10 @@ es:
         created_at: Creado a las
         updated_at: Actualizado a las
         author_id: Autor
-        no_available_open_session: No hay ninguna sesión que coincida con el modo que ha seleccionado
+        no_available_open_session: No hay ninguna sesión que coincida con el modo seleccionado
         open_for_registrations_session_presenter: Los clientes se añadirán a la siguiente sesión
         session_subscription_modes:
-          unique: Única
+          unique: Único
           selectable: Seleccionable
       shop:
         currency: Moneda
@@ -1743,7 +1743,7 @@ es:
         registrations: Inscripciones
         email: correo electrónico
         password: contraseña
-        password_confirmation: Confirmación de la contraseña
+        password_confirmation: Confirmación de contraseña
         accepted_legal_notice_at: Aviso legal
         first_name: Nombre
         last_name: Apellidos
@@ -1834,7 +1834,7 @@ es:
         pricing_configuration: Configuración de precios
         publication_configuration: Configuración de la publicación
         stripe_integration: Integración de Stripe
-        invoice_request: Permitir solicitud de factura
+        invoice_request: Permitir la solicitud de factura
         show_price_details: Mostrar detalles del precio
         allow_online_payment: Permitir el pago en línea
         allow_registration_request: Permitir solicitud de registro a través de formulario
@@ -1888,8 +1888,8 @@ es:
         sessions_selection_mode: Modo de visualización de sesiones
         funding: Tipo de financiación
         cpf_training_url: URL de formación de CPF
-        stripe_product_name: Nombre del producto Stripe
-        stripe_product_description: Descripción del producto Stripe
+        stripe_product_name: Nombre de producto de Stripe
+        stripe_product_description: Descripción del producto de Stripe
         short_description: Descripción breve
         goals: Objetivos de aprendizaje
         languages: Idiomas disponibles
@@ -2130,7 +2130,7 @@ es:
         to_first_name: Nombre
         to_last_name: Apellidos
         to_contact_first_name: Nombre del contacto
-        to_contact_last_name: Apellido del contacto
+        to_contact_last_name: Apellidos del contacto
         to_contact_email: Correo electrónico del contacto
         to_contact_phone: Teléfono del contacto
         line_items: Partidas
@@ -2282,7 +2282,7 @@ es:
         billing_details_country: País
         billing_details_email: Correo electrónico
         billing_details_tax_number: Número de identificación fiscal
-        billing_details_invoice_prefix: Prefijo de factura
+        billing_details_invoice_prefix: Prefijo de la factura
         billing_details_send_invoice_after_checkout: Enviar factura automáticamente
         billing_details_current_increment: Número inicial de factura
         enable_sign_ups: Mostrar banner de empresa
@@ -2311,7 +2311,7 @@ es:
         program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Metadescripción de página de catálogo (índice)
         program_index_og_title: Título de OG de página de catálogo (índice)
-        program_index_og_description: Descripción de OG de página de catálogo (índice)
+        program_index_og_description: Descripción OG de página de catálogo (índice)
         account_name: Nombre de la cuenta
         account_subdomain: Subdominio de la cuenta
         account_owner: Titular de la cuenta
@@ -2545,7 +2545,7 @@ es:
         registrations: Inscripciones
         email: correo electrónico
         password: contraseña
-        password_confirmation: Confirmación de la contraseña
+        password_confirmation: Confirmación de contraseña
         accepted_legal_notice_at: Aviso legal
         first_name: Nombre
         last_name: Apellidos
@@ -2608,8 +2608,8 @@ es:
         skill: Nombre
       subscription:
         canceled_at: Cancelado a las
-        current_period_end: Fin del período actual
-        current_period_start: Inicio del período actual
+        current_period_end: Fin del periodo actual
+        current_period_start: Inicio del periodo actual
         cancel_at: Cancelar a las
         status: Estado
         user: Comprador
@@ -2634,10 +2634,10 @@ es:
         funding_configuration: Financiación disponible
         registration_configuration: Configuración del registro
         pricing_configuration: Configuración de precios
-        publication_configuration: Configuración de publicación
+        publication_configuration: Configuración de la publicación
         stripe_integration: Integración de Stripe
         invoice_request: Permitir la solicitud de factura
-        show_price_details: Mostrar los detalles del precio
+        show_price_details: Mostrar detalles del precio
         allow_online_payment: Permitir el pago en línea
         allow_registration_request: Permitir solicitud de registro a través de formulario
         quote_request: Permitir solicitud de presupuesto
@@ -2658,8 +2658,8 @@ es:
         meta_description: Metadescripción
         og_description: Descripción de OG
         frequently_asked_questions: Preguntas frecuentes
-        rise_up_groups: Grupos LMS asociados
-        three_sixty_learning_groups: Grupos LMS asociados
+        rise_up_groups: Grupos de LMS asociados
+        three_sixty_learning_groups: Grupos de LMS asociados
         three_sixty_learning_sessions: Sesiones seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
         three_sixty_learning_path_sessions: Sesiones de ruta seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
         group_items: Grupos asociados
@@ -2828,12 +2828,12 @@ es:
         other: Valores de campo personalizado
       custom_field_definition:
         one: Definición de campo personalizado
-        other: Definiciones de campo personalizado
+        other: Definición de campo personalizado
       yunoo/custom_field_values:
         one: Valor de campo personalizado
-        other: Valores de campo personalizado
+        other: Valores de campos personalizados
       yunoo/custom_field_definitions:
-        one: Definición del campo personalizado
+        one: Definición de campo personalizado
         other: Definiciones de campo personalizado
       catalogs_product:
         one: Producto
@@ -2893,8 +2893,8 @@ es:
         one: Grupo de Rise Up
         other: Grupos de Rise Up
       rise_up/training:
-        one: Formación Rise Up
-        other: Formaciones de Rise Up
+        one: Formación de Rise Up
+        other: Formación de Rise Up
       rise_up/training_path:
         one: Ruta de Rise Up
         other: Rutas de Rise Up
@@ -2920,7 +2920,7 @@ es:
         one: Pregunta frecuente
         other: Preguntas frecuentes
       billing_detail:
-        one: Detalle de facturación
+        one: Detalles de facturación
         other: Detalles de facturación
       shop:
         one: Tienda
@@ -2939,13 +2939,13 @@ es:
         other: Clientes
       app_style:
         one: Diseño
-        other: Diseños
+        other: Diseño
       argument:
         one: Argumento de venta
         other: Argumentos de venta
       training_budget_transaction:
         one: Presupuesto de formación
-        other: Presupuestos de formación
+        other: Presupuesto de formación
       testimonial:
         one: Reseña
         other: Reseñas
@@ -2965,7 +2965,7 @@ es:
         one: Facilitador
         other: Facilitadores
       faq_item:
-        one: Pregunta frecuente
+        one: Preguntas frecuentes
         other: Preguntas frecuentes
       registration:
         one: Registro
@@ -3044,7 +3044,7 @@ es:
         to_email: Correo electrónico
         to_phone: Teléfono
         to_contact_first_name: Nombre del contacto
-        to_contact_last_name: Apellido del contacto
+        to_contact_last_name: Apellidos del contacto
         to_contact_email: Correo electrónico del contacto
         to_contact_phone: Teléfono del contacto
         to_company_name: Nombre de la empresa
@@ -3285,7 +3285,7 @@ es:
         payment_integration: Integración de pagos
         lms_integration: Integración con LMS
         website_tracking: Seguimiento del sitio web
-        bank_account_details: Datos de cuenta bancaria
+        bank_account_details: Detalles de la cuenta bancaria
         design_settings: Ajustes de diseño
         subscription_config: Configuración de suscripciones
         admin_primary_color: Color principal del administrador
@@ -3329,7 +3329,7 @@ es:
         program_index_seo_title: Título de SEO de página de catálogo (índice)
         program_index_meta_description: Metadescripción de página de catálogo (índice)
         program_index_og_title: Título de OG de página de catálogo (índice)
-        program_index_og_description: Descripción de OG página del catálogo (índice)
+        program_index_og_description: Descripción OG de página de catálogo (índice)
         account_name: Nombre de la cuenta
         account_subdomain: Subdominio de la cuenta
         account_owner: Titular de la cuenta
@@ -3364,7 +3364,7 @@ es:
         to_contact_first_name: Nombre del contacto
         to_contact_last_name: Apellidos del contacto
         to_contact_email: Correo electrónico del contacto
-        to_contact_phone: Teléfono de contacto
+        to_contact_phone: Teléfono del contacto
         line_items: Partidas
         pdf: PDF
         statuses:
@@ -3379,7 +3379,7 @@ es:
         current_increment: Número inicial de factura
         email: Correo electrónico
         send_invoice_after_checkout: Enviar factura automáticamente
-        company_name: Nombre de empresa
+        company_name: Nombre de la empresa
         line_1: Línea de dirección 1
         line_2: Línea de dirección 2
         city: Ciudad
@@ -3421,7 +3421,7 @@ es:
           generic_request: Solicitud genérica
           training_request: Solicitud de formación
         contact_kind: Tipo de contacto
-        contact_level: Nivel actual
+        contact_level: Nivel de contacto
         sent_at: Enviado a las
         status: Estado
         email: Correo electrónico
@@ -3543,7 +3543,7 @@ es:
         locale: Idioma
         current_month_revenue: Ingresos del mes actual
         total_revenue: Ingresos totales
-        total_application_fee_amount: Tarifas de aplicación
+        total_application_fee_amount: Tarifa de la aplicación
       administrator:
         email: Correo electrónico
         password: Contraseña
@@ -3563,7 +3563,7 @@ es:
         registrations: Inscripciones
         email: correo electrónico
         password: contraseña
-        password_confirmation: Confirmación de la contraseña
+        password_confirmation: Confirmación de contraseña
         accepted_legal_notice_at: Aviso legal
         first_name: Nombre
         last_name: Apellidos
@@ -3626,8 +3626,8 @@ es:
         skill: Nombre
       subscription:
         canceled_at: Cancelado a las
-        current_period_end: Fin del período actual
-        current_period_start: Inicio del período actual
+        current_period_end: Fin del periodo actual
+        current_period_start: Inicio del periodo actual
         cancel_at: Cancelar a las
         status: Estado
         user: Comprador
@@ -3658,7 +3658,7 @@ es:
         show_price_details: Mostrar detalles del precio
         allow_online_payment: Permitir el pago en línea
         allow_registration_request: Permitir solicitud de registro a través de formulario
-        quote_request: Permitir la solicitud de presupuesto
+        quote_request: Permitir solicitud de presupuesto
         redirect_to_contact_form_for_registration: Redireccionar al formulario de contacto para registrarse
         price_cents_currencies: Precio en monedas alternativas
         price_tiers: Niveles de precios
@@ -3676,8 +3676,8 @@ es:
         meta_description: Metadescripción
         og_description: Descripción de OG
         frequently_asked_questions: Preguntas frecuentes
-        rise_up_groups: Grupos LMS asociados
-        three_sixty_learning_groups: Grupos LMS asociados
+        rise_up_groups: Grupos de LMS asociados
+        three_sixty_learning_groups: Grupos de LMS asociados
         three_sixty_learning_sessions: Sesiones seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
         three_sixty_learning_path_sessions: Sesiones de ruta seleccionables (si se seleccionó el modo personalizado en la etapa anterior)
         group_items: Grupos asociados
@@ -3693,7 +3693,7 @@ es:
         image_cover_2x1: 'Portada de imagen (2x1) (dimensiones recomendadas: 1920 x 960)'
         image_cover_3x1: 'Portada de imagen (3x1) (dimensiones recomendadas: 3057 x 1019)'
         image_cover_5x2: 'Portada de imagen (5x2) (dimensiones recomendadas: 1821 x 728)'
-        duration_in_minutes: Duración (en minutos)
+        duration_in_minutes: Duración (minutos)
         groups: Grupos asociados
         products_sessions: Sesiones seleccionables (si se seleccionó el modo personalizado)
         path_sessions: Sesiones de ruta disponibles (si se seleccionó el modo personalizado)
@@ -3708,8 +3708,8 @@ es:
         sessions_selection_mode: Modo de visualización de sesiones
         funding: Tipo de financiación
         cpf_training_url: URL de formación de CPF
-        stripe_product_name: Nombre del producto Stripe
-        stripe_product_description: Descripción del producto Stripe
+        stripe_product_name: Nombre de producto de Stripe
+        stripe_product_description: Descripción del producto de Stripe
         short_description: Descripción breve
         goals: Objetivos de aprendizaje
         languages: Idiomas disponibles
@@ -3798,7 +3798,7 @@ es:
       checkout_mode:
         payment: Cursos a la carta
         subscription: Ofertas de suscripción
-        free: Cursos gratis
+        free: Cursos gratuitos
       courses_in: Cursos en
       browse_languages: Idiomas
       browse_skills: Habilidades
@@ -3982,7 +3982,7 @@ es:
           <p>Su sitio de catálogo de formación ya está en línea y es accesible en la siguiente dirección: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Estamos deseando ayudarle a desplegar su catálogo de formación en línea con Yunoo.</p>
       account_owner:
-        confirm_stripe: "Para empezar a vender cursos en línea, debe crear su cuenta de Stripe haciendo clic en este enlace"
+        confirm_stripe: "Para empezar a vender cursos en línea, debe crear su cuenta de Stripe haciendo clic en este enlace "
         congrats_html: |
           <p>Estamos encantados de tenerte a bordo. Para empezar, siga estos pasos clave:</p>
 
@@ -4275,7 +4275,7 @@ es:
             edit: Editar
             remove_collaborator_from_organization:
               confirm: Esta es una acción destructiva, se perderán todos los datos del colaborador. ¿Seguro que quiere hacerla?
-              remove: Quitar
+              remove: Eliminar
             register: Registro
       courses:
         table:
@@ -4512,7 +4512,7 @@ es:
         access_training_button: Su formación está disponible en su espacio de formación. Puede acceder a ella directamente haciendo clic en el botón de abajo. También recibirá un correo electrónico con sus credenciales de acceso.
         no_access_training_button: Su formación está disponible en su espacio de formación. Recibirá un correo electrónico con sus credenciales de acceso.
       support: Asistencia
-      support_details: Si tiene algún problema con su formación, puede contactarnos a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
+      support_details: Si tiene algún problema con su formación, puede ponerse en contacto con nosotros a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
       contect_page: Página de contacto
       training_available: '¡Su formación está disponible!'
     cart:
@@ -4654,7 +4654,7 @@ es:
           cpf: CPF
         checkout_types:
           payment: Cursos
-          subscription: Subscripciones
+          subscription: Suscripciones
           free: Cursos gratuitos
       show:
         registration_request: Registro
@@ -4774,7 +4774,7 @@ es:
         select_session:
           label: Elija una sesión
           price: Precio
-          advantages: Ventajas
+          advantages: Especiales
           add_to_cart: Añadir al carrito
           buy_now_cta: Comprar ahora
         buy_now_cta: Comprar ahora
@@ -4817,10 +4817,6 @@ es:
         see_invoice: "Ver factura"
         are_you_sure: "¿Seguro?"
         subscriptions: Sus suscripciones
-        opportunities:
-          created_at: Fecha de creación
-          status: Estado
-          line_items: Productos
         edit: Editar
         no_registrations: Aún no ha comprado ningún curso.
         cta_text: 'Acceder'
@@ -4834,6 +4830,11 @@ es:
         download_invoice: Factura n.º* %{invoice_number} emitida el %{invoice_date}
         access_catalog: Acceder al catálogo de cursos
         no_invoices: No tiene ninguna factura.
+        opportunities:
+          title: Your Quotes
+          created_at: Fecha de creación
+          status: Estado
+          line_items: Productos
         stripe_customer_portal:
           access: Gestionar pagos
           handle_subscriptions: y suscripciones

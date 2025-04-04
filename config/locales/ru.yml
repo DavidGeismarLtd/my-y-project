@@ -4941,10 +4941,6 @@ ru:
         see_invoice: "См. счет"
         are_you_sure: "Are you sure?"
         subscriptions: Ваши подписки
-        opportunities:
-          created_at: Дата создания
-          status: Состояние
-          line_items: Товары
         edit: Редактировать
         no_registrations: Вы еще не приобрели никаких тренингов.
         cta_text: 'Доступ'
@@ -4958,6 +4954,11 @@ ru:
         download_invoice: Счет № %{invoice_number} от %{invoice_date}
         access_catalog: Доступ к каталогу тренинга
         no_invoices: У вас нет счетов.
+        opportunities:
+          title: Your Quotes
+          created_at: Дата создания
+          status: Состояние
+          line_items: Товары
         stripe_customer_portal:
           access: Управление платежами
           handle_subscriptions: и подписками

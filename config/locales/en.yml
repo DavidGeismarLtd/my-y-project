@@ -2465,7 +2465,6 @@ en:
         see_invoice: "See invoice"
         are_you_sure: "Are you sure?"
         subscriptions: Your subscriptions
-        opportunities: Your Quotes
         edit: Edit
         no_registrations: You haven't purchased any courses.
         cta_text: 'Access'
@@ -2480,6 +2479,7 @@ en:
         access_catalog: Access the course catalog
         no_invoices: You don't have any invoices.
         opportunities:
+          title: Your Quotes
           created_at: Creation date
           status: Status
           line_items: Products
