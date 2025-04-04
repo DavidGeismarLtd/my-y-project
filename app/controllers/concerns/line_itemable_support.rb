@@ -10,11 +10,15 @@ module LineItemableSupport
     # display all product yunoo_titles
     line_items.map do |line_item|
       product = line_item.product
-      product_title = product.yunoo_title
-      product_title = product.yunoo_title if product.yunoo_title.present?
+      if product
+        product_title = product.yunoo_title
+        product_title = product.yunoo_title if product.yunoo_title.present?
+      else
+        ''
+      end
     end.join(', ')
   end
-  
+
   def compute_totals!
     line_items.each(&:compute_total!)
     total = line_items.sum(&:total_without_tax_cents)
