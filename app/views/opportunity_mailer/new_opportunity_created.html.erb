@@ -6,7 +6,6 @@
   <%= link_to(
         t('mailers.opportunity_mailer.new_opportunity_created.button_text'), 
         admin_opportunity_url(
-          I18n.locale,
           @opportunity,
           host: @account.domain,
           subdomain: @account.subdomain,
