@@ -75,12 +75,12 @@ class SingleSignOnController < ApplicationController
     common_attrs = {
       password: SecureRandom.hex(8),
       email: user_info['email'].presence,  # may be blank for JWT users
-      first_name: user_info['firstname'],
-      last_name: user_info['lastname'],
+      first_name: user_info['firstName'],
+      last_name: user_info['lastName'],
       account: current_tenant,
       username: user_info['username'],
       provider: 'rise_up',
-      lms_id: user_info['iduser']
+      lms_id: user_info['id']
     }
     
     case role
