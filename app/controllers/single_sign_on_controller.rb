@@ -19,6 +19,7 @@ class SingleSignOnController < ApplicationController
       user      = find_user(user_info)
   
       if user
+        Rails.logger.info("User found Riseup SSO: #{user.email} (#{user.id})")
         # Update any missing fields from the token if they're available
         user.lms_id   = user_info['id']       if user.lms_id.blank? && user_info['id'].present?
         user.email    = user_info['email']    if user.email.blank? && user_info['email'].present?
@@ -26,8 +27,14 @@ class SingleSignOnController < ApplicationController
         user.save(validate: false) if user.changed?
         sign_in(user)
       elsif user_info['role'].present?
+        Rails.logger.info("User not found in Riseup SSO: #{user_info['email'] || user_info['username']}")
+        # print user_info
+        Rails.logger.info("User not found in Riseup SSO: #{user_info}")
         user = build_user_from_token(user_info)
         user.save(validate: false)
+        # check if user was saved by logging
+        Rails.logger.info("User persisted ? #{user.persisted?}")
+        Rails.logger.info("User errors ? #{user.errors.full_messages}")
         sign_in(user)
       else
         return render plain: 'Missing role in token', status: :unauthorized
