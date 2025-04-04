@@ -1,7 +1,7 @@
 class DeliverAccessOrSeatsService < ApplicationService
-  attr_accessor :user, :account, :locale, :payment_transaction, :subscription, :registration_request, :products_learning_items
+  attr_accessor :user, :account, :locale, :payment_transaction, :subscription, :registration_request, :products_learning_items, :rationale
 
-  def initialize(user:, account:, locale:, products_learning_items:, payment_transaction: nil, subscription: nil, registration_request: nil)
+  def initialize(user:, account:, locale:, products_learning_items:, payment_transaction: nil, subscription: nil, registration_request: nil, rationale: nil)
     self.user = user
     self.account = account
     self.locale = locale
@@ -39,7 +39,8 @@ class DeliverAccessOrSeatsService < ApplicationService
       locale:,
       payment_transaction:,
       subscription:,
-      registration_request:
+      registration_request:,
+      rationale:
     )
   end
 end

@@ -79,7 +79,8 @@ class RegistrationRequest < ApplicationRecord
 
   def deliver_access_or_seats
     ::DeliverAccessOrSeatsService.call(
-      learner: user,
+      user:,
+      account:,
       locale: account.default_language_code,
       products_learning_items: products_metadata,
       registration_request: self,
