@@ -52,7 +52,9 @@ class SingleSignOnController < ApplicationController
   
   # Tries to find a user based on email if present, otherwise by username.
   def find_user(user_info)
-    if user_info['email'].present?
+    if user_info['id'].present?
+      User.find_by(lms_id: user_info['id'])
+    elsif user_info['email'].present?
       User.find_by(email: user_info['email'])
     else
       User.find_by(username: user_info['username'])
