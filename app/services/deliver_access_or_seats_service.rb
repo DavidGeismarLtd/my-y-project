@@ -33,6 +33,7 @@ class DeliverAccessOrSeatsService < ApplicationService
   end
 
   def register_customer_to_learning_items!
+    Rails.logger.info "Access History rationale: #{rationale}"
     IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
       learner: user,
       products_learning_items:,

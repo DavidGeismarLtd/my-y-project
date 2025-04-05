@@ -18,6 +18,8 @@ class DeliverConsiderationForPaymentService < ApplicationService
       registration_request.update(status: "payment_completed")
     end
 
+    Rails.logger.info "Registration rationale: #{rationale}"
+
     ::DeliverAccessOrSeatsService.call(
       user:,
       account:,

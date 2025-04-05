@@ -174,7 +174,8 @@ class Registration < ApplicationRecord
     organization_credit&.swappable?
   end
 
-  def grant_access!(rationale:, stripe_event: nil)
+  def grant_access!(rationale: 'item_purchased', stripe_event: nil)
+    Rails.logger.info "Access History rationale: #{rationale}"
     ActiveRecord::Base.transaction do
       access_histories.create!(
         account:,
