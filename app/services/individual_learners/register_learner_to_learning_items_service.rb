@@ -50,7 +50,7 @@ module IndividualLearners
     private
 
     def register_user_to_learning_item!(product, learning_item)
-      Rails.logger("In RegisterLearnerToLearningItemsService#register_user_to_learning_item!")
+      Rails.logger.info("In RegisterLearnerToLearningItemsService#register_user_to_learning_item!")
       Rails.logger.info "Registration rationale: #{rationale}"
       LearningManagementSystems::RegisterLearnerToLearningItemService.call(
         learner:,
