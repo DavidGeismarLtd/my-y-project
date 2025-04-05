@@ -41,7 +41,8 @@ class OrderFulfillmentService < ApplicationService
       locale: user_locale,
       payment_transaction:,
       subscription:,
-      registration_request: registration_request_from_metadata
+      registration_request: registration_request_from_metadata,
+      rationale: 'item_purchased'
     )
   end
 
