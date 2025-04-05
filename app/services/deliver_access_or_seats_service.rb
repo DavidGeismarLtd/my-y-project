@@ -9,6 +9,7 @@ class DeliverAccessOrSeatsService < ApplicationService
     self.payment_transaction = payment_transaction
     self.subscription = subscription
     self.registration_request = registration_request
+    self.rationale = rationale
   end
 
   def call
@@ -33,6 +34,7 @@ class DeliverAccessOrSeatsService < ApplicationService
   end
 
   def register_customer_to_learning_items!
+    Rails.logger.info("In DeliverAccessOrSeatsService#register_customer_to_learning_items")
     Rails.logger.info "Access History rationale: #{rationale}"
     IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
       learner: user,
