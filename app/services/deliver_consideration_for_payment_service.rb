@@ -17,7 +17,7 @@ class DeliverConsiderationForPaymentService < ApplicationService
     if registration_request
       registration_request.update(status: "payment_completed")
     end
-
+    Rails.logger("In DeliverConsiderationForPaymentService")
     Rails.logger.info "Registration rationale: #{rationale}"
 
     ::DeliverAccessOrSeatsService.call(

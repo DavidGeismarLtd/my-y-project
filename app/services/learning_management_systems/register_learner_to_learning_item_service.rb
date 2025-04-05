@@ -71,6 +71,8 @@ module LearningManagementSystems
         )
       end
       update_organization_credit if valid_organization_credit
+      Rails.logger.info "In RegisterLearnerToLearningItemService#create_registration!"
+      Rails.Logger("Registration -> #{registration.inspect}")
       Rails.logger.info "Registration rationale: #{rationale}"
       registration.grant_access!(stripe_event: payment_transaction&.stripe_event, rationale:)
     end
