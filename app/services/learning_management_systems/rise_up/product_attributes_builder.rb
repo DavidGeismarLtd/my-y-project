@@ -29,7 +29,7 @@ module LearningManagementSystems
           "description_#{account_main_language}" => parse_text(lms_data["description"]),
           "prerequisites_#{account_main_language}" => parse_text(lms_data["prerequisites"]),
           "goals_#{account_main_language}" => parse_text(lms_data["objective"]),
-          "duration" => lms_data["eduduration"],
+          "duration_in_minutes" => lms_data["eduduration"],
         }
       end
 
