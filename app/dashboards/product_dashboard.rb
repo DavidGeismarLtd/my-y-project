@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+# frozn_string_literal: true
 
 require 'administrate/base_dashboard'
 
@@ -65,6 +65,10 @@ class ProductDashboard < Administrate::BaseDashboard
       export: false,
       scope: -> { RiseUp::Group.where(lifecycle: 'live').order(lms_name: :asc) },
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    entities: Field::HasMany.with_options(
+      export: false,
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.entity_enabled }
     ),
     rise_up_products_session_groups: Field::HasMany.with_options(
       export: false,
@@ -302,6 +306,7 @@ class ProductDashboard < Administrate::BaseDashboard
       ranking_percentage
       display_image
       image_cover
+      entities
     ],
     learning_configuration: %i[
       learning_item
