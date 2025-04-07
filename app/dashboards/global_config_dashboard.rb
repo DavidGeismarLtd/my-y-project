@@ -18,6 +18,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     stripe_tax: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
     ),
+    stripe_checkout_allow_promo_code: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
+    ),
     billing_details_city: Field::String,
     billing_details_company_name: Field::String,
     billing_details_company_number: Field::String,
@@ -218,6 +221,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       test_stripe_webhook_signature
       live_stripe_webhook_signature
       stripe_tax
+      stripe_checkout_allow_promo_code
     ],
     subscription_config: %i[
       revocation_notice_period_in_days

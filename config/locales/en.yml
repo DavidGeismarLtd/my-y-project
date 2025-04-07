@@ -660,6 +660,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: Global configuration
       rise_up_base_url: Rise Up base url
       iban: IBAN

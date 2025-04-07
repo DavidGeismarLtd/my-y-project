@@ -654,6 +654,7 @@ ja:
       font_css_rule: Cssルール（font-family）
       font_href: タイポリンク
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: グローバル構成
       rise_up_base_url: Rise Up ベースURL
       iban: IBAN
@@ -1451,6 +1452,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
@@ -2254,6 +2256,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
@@ -3215,6 +3218,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: グローバル設定
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN

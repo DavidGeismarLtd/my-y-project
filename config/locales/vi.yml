@@ -654,6 +654,7 @@ vi:
       font_css_rule: Quy tắc Css (font-family)
       font_href: Liên kết giữa lỗi đánh máy
     global_config:
+      stripe_checkout_allow_promo_code: Cho phép mã giảm giá
       global_config: Cấu hình toàn cầu
       rise_up_base_url: Rise Up URL cơ bản
       iban: IBAN
@@ -1451,6 +1452,7 @@ vi:
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết typo
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
@@ -2254,6 +2256,7 @@ vi:
         font_css_rule: Quy tắc Css (font-family)
         font_href: Liên kết Typo
       global_config:
+        stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
@@ -3215,6 +3218,7 @@ vi:
         font_css_rule: Quy tắc CSS (font-family)
         font_href: Liên kết kiểu
       global_config:
+        stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN

@@ -445,7 +445,7 @@ th:
           phone_number: "\\+33622247331"
           message: ข้อความของคุณ
         message: ข้อความ
-        wished_start_date: Wished start date
+        wished_start_date: วันที่เริ่มต้นที่ต้องการ
         email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
         phone_number: หมายเลขโทรศัพท์
@@ -654,6 +654,7 @@ th:
       font_css_rule: กฎ Css (font-family)
       font_href: ลิงก์ Typo
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: การกำหนดค่าส่วนกลาง
       rise_up_base_url: Rise Up URL พื้นฐาน
       iban: เลขที่บัญชี IBAN
@@ -1242,7 +1243,7 @@ th:
             phone_number: \+33622247331
             message: ข้อความของคุณ
           message: ข้อความ
-          wished_start_date: Wished start date
+          wished_start_date: วันที่เริ่มต้นที่ต้องการ
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
@@ -1451,6 +1452,7 @@ th:
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -2045,7 +2047,7 @@ th:
             phone_number: ' +33622247331'
             message: ข้อความของคุณ
           message: ข้อความ
-          wished_start_date: Wished start date
+          wished_start_date: วันที่เริ่มต้นที่ต้องการ
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
@@ -2254,6 +2256,7 @@ th:
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -3006,7 +3009,7 @@ th:
             phone_number: ' +33622247331'
             message: ข้อความของคุณ
           message: ข้อความ
-          wished_start_date: Wished start date
+          wished_start_date: วันที่เริ่มต้นที่ต้องการ
           email_quote_signatory: อีเมลของผู้ลงนามใบเสนอราคา
           collaborators_count: จำนวนผู้ทำงานร่วมกัน
           phone_number: หมายเลขโทรศัพท์
@@ -3215,6 +3218,7 @@ th:
         font_css_rule: กฎ CSS (font-family)
         font_href: ลิงก์ Typo
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
         iban: IBAN

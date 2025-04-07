@@ -654,6 +654,7 @@ zh-CN:
       font_css_rule: Css 规则（字体系列）
       font_href: 排版链接
     global_config:
+      stripe_checkout_allow_promo_code: 允许折扣优惠券
       global_config: 全局配置
       rise_up_base_url: Rise Up 基本网址
       iban: IBAN
@@ -1451,6 +1452,7 @@ zh-CN:
         font_css_rule: CSS 规则 （字体家族）
         font_href: 排版链接
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
         iban: IBAN
@@ -2254,6 +2256,7 @@ zh-CN:
         font_css_rule: CSS规则<b>(</b>font-family)
         font_href: 排版链接
       global_config:
+        stripe_checkout_allow_promo_code: 允许折扣优惠券
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
         iban: IBAN
@@ -3215,6 +3218,7 @@ zh-CN:
         font_css_rule: CSS规则（字体族）
         font_href: 链接排版
       global_config:
+        stripe_checkout_allow_promo_code: 允许折扣优惠券
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
         iban: IBAN

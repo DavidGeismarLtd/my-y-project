@@ -445,7 +445,7 @@ tr:
           phone_number: " +33 6 22 24 73 31"
           message: Mesajınız
         message: Mesaj
-        wished_start_date: Wished start date
+        wished_start_date: İstenen başlangıç tarihi
         email_quote_signatory: Teklif imzalayanının e-postası
         collaborators_count: İş birlikçi sayısı
         phone_number: Telefon numarası
@@ -654,6 +654,7 @@ tr:
       font_css_rule: Css kuralı (font-family)
       font_href: Yazı tipi bağlantısı
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: Genel yapılandırma
       rise_up_base_url: Rise Up Temel URL'si
       iban: IBAN
@@ -1242,7 +1243,7 @@ tr:
             phone_number: ' +33 6 22 24 73 31'
             message: Mesajınız
           message: Mesaj
-          wished_start_date: Wished start date
+          wished_start_date: İstenen başlangıç tarihi
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -1451,6 +1452,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up Temel URL'si
         iban: IBAN
@@ -2045,7 +2047,7 @@ tr:
             phone_number: +"33622247331
             message: Mesajınız
           message: Mesaj
-          wished_start_date: Wished start date
+          wished_start_date: İstenen başlangıç tarihi
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -2254,6 +2256,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazım hatası bağlantısı
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
@@ -3064,7 +3067,7 @@ tr:
             phone_number: +"33622247331
             message: Mesajınız
           message: Mesaj
-          wished_start_date: Wished start date
+          wished_start_date: İstenen başlangıç tarihi
           email_quote_signatory: Teklif imzalayanının e-postası
           collaborators_count: İş birlikçi sayısı
           phone_number: Telefon numarası
@@ -3273,6 +3276,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN

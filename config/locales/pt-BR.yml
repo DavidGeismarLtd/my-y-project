@@ -445,7 +445,7 @@ pt:
           phone_number: " +33622247331"
           message: Sua mensagem
         message: Mensagem
-        wished_start_date: Wished start date
+        wished_start_date: Data de início desejada
         email_quote_signatory: E-mail do signatário da cotação
         collaborators_count: Número de colaboradores
         phone_number: Número de telefone
@@ -654,6 +654,7 @@ pt:
       font_css_rule: Regra Css (font-family)
       font_href: Ligação tipográfica
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: Configuração global
       rise_up_base_url: URL base do Rise Up
       iban: IBAN
@@ -1242,7 +1243,7 @@ pt:
             phone_number: ' +33622247331'
             message: Sua mensagem
           message: Mensagem
-          wished_start_date: Wished start date
+          wished_start_date: Data de início desejada
           email_quote_signatory: E-mail do signatário da cotação
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -1451,6 +1452,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
@@ -2045,7 +2047,7 @@ pt:
             phone_number: +33622247331
             message: Sua mensagem
           message: Mensagem
-          wished_start_date: Wished start date
+          wished_start_date: Data de início desejada
           email_quote_signatory: E-mail do signatário da cotação
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -2254,6 +2256,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
@@ -3064,7 +3067,7 @@ pt:
             phone_number: +33622247331
             message: Sua mensagem
           message: Mensagem
-          wished_start_date: Wished start date
+          wished_start_date: Data de início desejada
           email_quote_signatory: E-mail do signatário da cotação
           collaborators_count: Número de colaboradores
           phone_number: Número de telefone
@@ -3273,6 +3276,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Configuração global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN

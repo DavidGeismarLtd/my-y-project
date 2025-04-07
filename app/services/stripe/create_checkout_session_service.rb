@@ -132,7 +132,7 @@ module Stripe
         mode: acquisition_mode,
         locale: I18n.locale.to_s,
         metadata: stripe_metadata,
-        allow_promotion_codes: true,
+        allow_promotion_codes: account.stripe_checkout_allow_promo_code,
         tax_id_collection: {
           enabled: true
         },

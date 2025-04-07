@@ -654,6 +654,7 @@ ro:
       font_css_rule: Regulă CSS (font-family)
       font_href: Legătură font
     global_config:
+      stripe_checkout_allow_promo_code: Permite cupon de reducere
       global_config: Configurație globală
       rise_up_base_url: URL de bază Rise Up
       iban: IBAN
@@ -1451,6 +1452,7 @@ ro:
         font_css_rule: Regulă CSS (font-family)
         font_href: Legătură tipografică
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Configurație globală
         rise_up_base_url: URL de bază Rise Up
         iban: IBAN
@@ -2254,6 +2256,7 @@ ro:
         font_css_rule: Regula CSS (font-family)
         font_href: Legătură font
       global_config:
+        stripe_checkout_allow_promo_code: Permite cupon de reducere
         global_config: Configurație globală
         rise_up_base_url: URL de bază Rise Up
         iban: IBAN
@@ -3331,6 +3334,7 @@ ro:
         font_css_rule: Regula CSS (font-family)
         font_href: Legătură font
       global_config:
+        stripe_checkout_allow_promo_code: Permite cupon de reducere
         global_config: Configurație globală
         rise_up_base_url: URL de bază Rise Up
         iban: IBAN

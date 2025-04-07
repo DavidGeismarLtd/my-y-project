@@ -445,7 +445,7 @@ uk:
           phone_number: "33622247331"
           message: Ваше повідомлення
         message: Повідомлення
-        wished_start_date: Wished start date
+        wished_start_date: Бажана дата початку
         email_quote_signatory: Ел. адреса підписанта комерційної пропозиції
         collaborators_count: Кількість співробітників
         phone_number: Номер телефону
@@ -654,6 +654,7 @@ uk:
       font_css_rule: Правило CSS (font-family)
       font_href: Посилання на шрифт
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: Глобальна конфігурація
       rise_up_base_url: Базова URL-адреса Rise Up
       iban: IBAN
@@ -1242,7 +1243,7 @@ uk:
             phone_number: 33622247331
             message: Ваше повідомлення
           message: Повідомлення
-          wished_start_date: Wished start date
+          wished_start_date: Бажана дата початку
           email_quote_signatory: Ел. адреса підписанта комерційної пропозиції
           collaborators_count: Кількість співробітників
           phone_number: Номер телефону
@@ -1451,6 +1452,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Глобальна конфігурація
         rise_up_base_url: Базова URL-адреса Rise Up
         iban: IBAN
@@ -2045,7 +2047,7 @@ uk:
             phone_number: ' +33622247331'
             message: Ваше повідомлення
           message: Повідомлення
-          wished_start_date: Wished start date
+          wished_start_date: Бажана дата початку
           email_quote_signatory: Ел. адреса підписанта комерційної пропозиції
           collaborators_count: Кількість співробітників
           phone_number: Номер телефону
@@ -2254,6 +2256,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Глобальна конфігурація
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -3180,7 +3183,7 @@ uk:
             phone_number: ' +33622247331'
             message: Ваше повідомлення
           message: Повідомлення
-          wished_start_date: Wished start date
+          wished_start_date: Бажана дата початку
           email_quote_signatory: Ел. адреса підписанта комерційної пропозиції
           collaborators_count: Кількість співробітників
           phone_number: Номер телефону
@@ -3389,6 +3392,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Глобальна конфігурація
         rise_up_base_url: Rise Up base url
         iban: IBAN

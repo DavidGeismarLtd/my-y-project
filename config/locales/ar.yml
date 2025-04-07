@@ -654,6 +654,7 @@ ar:
       font_css_rule: قاعدة Css (عائلة الخطوط)
       font_href: رابط خطأ مطبعي
     global_config:
+      stripe_checkout_allow_promo_code: السماح بقسائم الخصم
       global_config: التكوين العام
       rise_up_base_url: عنوان URL أساسي لـ Rise Up
       iban: IBAN
@@ -1451,6 +1452,7 @@ ar:
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط الطباعة
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
@@ -2254,6 +2256,7 @@ ar:
         font_css_rule: قاعدة Css (عائلة الخطوط)
         font_href: رابط الطباعة
       global_config:
+        stripe_checkout_allow_promo_code: السماح بقسائم الخصم
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
@@ -3505,6 +3508,7 @@ ar:
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط Typo
       global_config:
+        stripe_checkout_allow_promo_code: السماح بقسائم الخصم
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN

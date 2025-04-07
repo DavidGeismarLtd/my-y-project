@@ -654,6 +654,7 @@ cs:
       font_css_rule: Css rule (font-family)
       font_href: Typo odkaz
     global_config:
+      stripe_checkout_allow_promo_code: Povolit slevový kupón
       global_config: Globální konfigurace
       rise_up_base_url: Základní adresa URL Rise Up
       iban: IBAN
@@ -1451,6 +1452,7 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
@@ -2254,6 +2256,7 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typo odkaz
       global_config:
+        stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
@@ -3389,6 +3392,7 @@ cs:
         font_css_rule: Pravidlo CSS (font-family)
         font_href: Typografický odkaz
       global_config:
+        stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN

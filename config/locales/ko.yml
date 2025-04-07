@@ -654,6 +654,7 @@ ko:
       font_css_rule: CSS 규칙(font-family)
       font_href: 타이포 링크
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: 전역 구성
       rise_up_base_url: Rise Up 기본 URL
       iban: IBAN
@@ -1451,6 +1452,7 @@ ko:
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
@@ -2254,6 +2256,7 @@ ko:
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
@@ -3215,6 +3218,7 @@ ko:
         font_css_rule: CSS 규칙 (font-family)
         font_href: 오타 링크
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: 전역 구성
         rise_up_base_url: Rise Up 기본 URL
         iban: IBAN

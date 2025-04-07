@@ -654,6 +654,7 @@ sr-Latn:
       font_css_rule: Css pravilo (porodica fontova)
       font_href: Tipografska veza
     global_config:
+      stripe_checkout_allow_promo_code: Dozvoli promotivni kupon
       global_config: Globalna konfiguracija
       rise_up_base_url: Rise Up osnovni URL
       iban: IBAN
@@ -1451,6 +1452,7 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Typo link
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
@@ -2254,6 +2256,7 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Link za tipografiju
       global_config:
+        stripe_checkout_allow_promo_code: Dozvoli promotivni kupon
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
@@ -3331,6 +3334,7 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Tipografski link
       global_config:
+        stripe_checkout_allow_promo_code: Dozvoli promotivni kupon
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN

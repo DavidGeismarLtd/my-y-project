@@ -654,6 +654,7 @@ ru:
       font_css_rule: Правило Css (font-family)
       font_href: Ссылка на шрифт
     global_config:
+      stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: Глобальная конфигурация
       rise_up_base_url: Базовый URL Rise Up
       iban: IBAN
@@ -1451,6 +1452,7 @@ ru:
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка шрифта
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL Rise Up
         iban: IBAN
@@ -2254,6 +2256,7 @@ ru:
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка на шрифт
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
@@ -3389,6 +3392,7 @@ ru:
         font_css_rule: Css правило (font-family)
         font_href: Типографическая ссылка
       global_config:
+        stripe_checkout_allow_promo_code: Allow discount coupon
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN

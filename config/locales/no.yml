@@ -654,6 +654,7 @@
       font_css_rule: Css regel (skriftfamilie)
       font_href: Typo link
     global_config:
+      stripe_checkout_allow_promo_code: Tillat rabattkupong
       global_config: Global konfigurasjon
       rise_up_base_url: Gjør opp grunn-url
       iban: IBAN
@@ -1451,6 +1452,7 @@
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
       global_config:
+        stripe_checkout_allow_promo_code: Tillat rabattkupong
         global_config: Global konfigurasjon
         rise_up_base_url: Gjør opp grunn-url
         iban: IBAN
@@ -2254,6 +2256,7 @@
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
       global_config:
+        stripe_checkout_allow_promo_code: Tillat rabattkupong
         global_config: Global konfigurasjon
         rise_up_base_url: Gjør opp grunn-url
         iban: IBAN
@@ -3273,6 +3276,7 @@
         font_css_rule: Css regel (skriftfamilie)
         font_href: Typo link
       global_config:
+        stripe_checkout_allow_promo_code: Tillat rabattkupong
         global_config: Global konfigurasjon
         rise_up_base_url: Gjør opp grunn-url
         iban: IBAN
