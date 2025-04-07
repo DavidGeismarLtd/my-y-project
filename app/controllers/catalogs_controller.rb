@@ -19,7 +19,7 @@ class CatalogsController < ApplicationController
     cache_key = FilterProductsService.build_cache_keys @current_account.id, params, @catalog.id
     @products ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 6.hours) do
       FilterProductsService
-        .call(params, @catalog.products.published_in_current_locale)
+        .call(params, @catalog.products.published_in_current_locale.ordered.recent_first)
         .includes(Product.index_page_associations)
         .uniq.to_a
     end

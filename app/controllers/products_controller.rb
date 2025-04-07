@@ -104,7 +104,7 @@ class ProductsController < ApplicationController
   end
 
   def product_scope
-    @catalog.products.published_in_current_locale
+    @catalog.products.published_in_current_locale.ordered.recent_first
   end
 
   def product_ids_in_cart
