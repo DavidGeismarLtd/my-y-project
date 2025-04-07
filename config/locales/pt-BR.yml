@@ -654,7 +654,7 @@ pt:
       font_css_rule: Regra Css (font-family)
       font_href: Ligação tipográfica
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: Permitir cupom de desconto
       global_config: Configuração global
       rise_up_base_url: URL base do Rise Up
       iban: IBAN
@@ -1026,6 +1026,7 @@ pt:
       last_name: Sobrenome
       access_control_list: Permissões
     product:
+      position: Position
       registration_form_url: URL do Formulário de Inscrição
       product_access_period_in_days: Período de acesso em dias
       activation_date: Data de ativação do usuário
@@ -1452,7 +1453,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Permitir cupom de desconto
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
@@ -1824,6 +1825,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
+        position: Position
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
@@ -2256,7 +2258,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Link da tipografia
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Permitir cupom de desconto
         global_config: Configuração Global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
@@ -2628,6 +2630,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
+        position: Position
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
@@ -3276,7 +3279,7 @@ pt:
         font_css_rule: Regra CSS (font-family)
         font_href: Ligação tipográfica
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Permitir cupom de desconto
         global_config: Configuração global
         rise_up_base_url: URL base do Rise Up
         iban: IBAN
@@ -3648,6 +3651,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
+        position: Position
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário

@@ -1026,6 +1026,7 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
+      position: Position
       registration_form_url: Διεύθυνση URL φόρμας εγγραφής
       product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
       activation_date: Ημερομηνία ενεργοποίησης χρήστη
@@ -1452,7 +1453,7 @@ el:
         font_css_rule: Κανόνας CSS (font-family)
         font_href: Σύνδεσμος ορθογραφικού λάθους
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Επιτρέψτε το κουπόνι έκπτωσης
         global_config: Διαμόρφωση παγκοσμίως
         rise_up_base_url: Rise Up βάση url
         iban: IBAN
@@ -1824,6 +1825,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
         activation_date: Ημερομηνία ενεργοποίησης χρήστη
@@ -2628,6 +2630,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
         activation_date: Ημερομηνία ενεργοποίησης χρήστη
@@ -3648,6 +3651,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
         activation_date: Ημερομηνία ενεργοποίησης χρήστη

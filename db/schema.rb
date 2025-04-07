@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_07_132648) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_07_165213) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1017,7 +1017,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_07_132648) do
     t.string "price_recurring_interval"
     t.string "stripe_live_product_id"
     t.string "stripe_live_price_id"
-    t.integer "order", default: 0
+    t.integer "position"
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
@@ -1051,6 +1051,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_07_132648) do
     t.string "paystack_live_plan_id"
     t.integer "product_access_period_in_days"
     t.datetime "activation_date"
+    t.boolean "display_price_without_tax", default: false
+    t.boolean "display_price_with_tax", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true

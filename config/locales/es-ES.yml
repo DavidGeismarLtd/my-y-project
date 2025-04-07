@@ -1026,6 +1026,7 @@ es:
       last_name: Apellidos
       access_control_list: Permisos
     product:
+      position: Posición
       registration_form_url: URL del formulario de registro
       product_access_period_in_days: Período de acceso en días
       activation_date: Fecha de activación del usuario
@@ -1824,6 +1825,7 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        position: Posición
         registration_form_url: URL del formulario de registro
         product_access_period_in_days: Período de acceso en días
         activation_date: Fecha de activación del usuario
@@ -2628,6 +2630,7 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        position: Posición
         registration_form_url: URL del formulario de registro
         product_access_period_in_days: Período de acceso en días
         activation_date: Fecha de activación del usuario
@@ -3648,6 +3651,7 @@ es:
         last_name: Apellidos
         access_control_list: Permisos
       product:
+        position: Posición
         registration_form_url: URL del formulario de registro
         product_access_period_in_days: Periodo de acceso en días
         activation_date: Fecha de activación del usuario

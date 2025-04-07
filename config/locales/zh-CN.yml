@@ -1026,6 +1026,7 @@ zh-CN:
       last_name: 姓
       access_control_list: 权限
     product:
+      position: Position
       registration_form_url: 个注册表单URL
       product_access_period_in_days: 访问期天数
       activation_date: 用户激活日期
@@ -1452,7 +1453,7 @@ zh-CN:
         font_css_rule: CSS 规则 （字体家族）
         font_href: 排版链接
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 允许折扣券
         global_config: 全局配置
         rise_up_base_url: Rise Up 基本网址
         iban: IBAN
@@ -1824,6 +1825,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        position: 位置
         registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期天数
         activation_date: 用户激活日期
@@ -2628,6 +2630,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        position: 位置
         registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期（天）
         activation_date: 用户激活日期
@@ -3590,6 +3593,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        position: 位置
         registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期（天）
         activation_date: 用户激活日期

@@ -17,7 +17,7 @@ class FilterProductsService < ApplicationService
     entity_ids: :filter_by_entity_slugs,
   }.freeze
 
-  def initialize(params, scope = Product.published_in_current_locale)
+  def initialize(params, scope = Product.published_in_current_locale.ordered.recent_first)
     self.params = params
     self.scope = scope
     super()

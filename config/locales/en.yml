@@ -1032,6 +1032,7 @@ en:
       last_name: Last name
       access_control_list: Permissions
     product:
+      position: Position
       registration_form_url: Registration form url
       product_access_period_in_days: Access period in days
       activation_date: User activation date

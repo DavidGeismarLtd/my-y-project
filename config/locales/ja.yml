@@ -654,7 +654,7 @@ ja:
       font_css_rule: Cssルール（font-family）
       font_href: タイポリンク
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: 割引クーポンを許可する
       global_config: グローバル構成
       rise_up_base_url: Rise Up ベースURL
       iban: IBAN
@@ -1026,6 +1026,7 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
+      position: Position
       registration_form_url: 登録フォームのURL
       product_access_period_in_days: アクセス期間（日数）
       activation_date: ユーザー有効化日
@@ -1452,7 +1453,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 割引クーポンの使用を許可する
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
@@ -1824,6 +1825,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        position: Position
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
@@ -2256,7 +2258,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 割引クーポンを許可する
         global_config: グローバル構成
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
@@ -2628,6 +2630,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        position: Position
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
@@ -3218,7 +3221,7 @@ ja:
         font_css_rule: CSSルール（font-family）
         font_href: タイプミスリンク
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 割引クーポンを許可する
         global_config: グローバル設定
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
@@ -3590,6 +3593,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        position: Position
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日

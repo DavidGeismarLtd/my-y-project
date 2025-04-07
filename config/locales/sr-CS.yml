@@ -1026,6 +1026,7 @@ sr-Latn:
       last_name: Prezime
       access_control_list: Dozvole
     product:
+      position: Position
       registration_form_url: URL obrasca za registraciju
       product_access_period_in_days: Period pristupa u danima
       activation_date: Datum aktiviranja korisnika
@@ -1452,7 +1453,7 @@ sr-Latn:
         font_css_rule: Css pravilo (font-family)
         font_href: Typo link
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Dozvoli kupon za popust
         global_config: Globalna konfiguracija
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
@@ -1824,6 +1825,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
         activation_date: Datum aktiviranja korisnika
@@ -2628,6 +2630,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
         activation_date: Datum aktivacije korisnika
@@ -3706,6 +3709,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
         activation_date: Datum aktivacije korisnika

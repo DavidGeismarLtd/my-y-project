@@ -125,6 +125,7 @@ class ProductDashboard < Administrate::BaseDashboard
         [:course_program_pdf_admin, resource, { attachment_id: attachment.id, locale: }]
       end
     ),
+    position: Field::Number.with_options(html_options: { min: 1, step: 1 }),
     allow_registration_request: Field::Boolean,
     show_price_details: Field::Boolean,
     stripe_live_product_id: Field::String.with_options(
@@ -360,8 +361,10 @@ class ProductDashboard < Administrate::BaseDashboard
       paystack_product_description
     ],
     publication_configuration: %i[
+      position
       catalogs
       categories_products
+      position
       publication_status
     ]
   }.freeze
@@ -440,6 +443,7 @@ class ProductDashboard < Administrate::BaseDashboard
       paystack_product_description
     ],
     publication_configuration: %i[
+      position
       publication_status
       catalogs
     ]

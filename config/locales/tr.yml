@@ -654,7 +654,7 @@ tr:
       font_css_rule: Css kuralı (font-family)
       font_href: Yazı tipi bağlantısı
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
       global_config: Genel yapılandırma
       rise_up_base_url: Rise Up Temel URL'si
       iban: IBAN
@@ -1026,6 +1026,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
+      position: Position
       registration_form_url: Kayıt formu url'si
       product_access_period_in_days: Gün cinsinden erişim süresi
       activation_date: Kullanıcı etkinleştirme tarihi
@@ -1452,7 +1453,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up Temel URL'si
         iban: IBAN
@@ -1824,6 +1825,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        position: Position
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
@@ -2256,7 +2258,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazım hatası bağlantısı
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
@@ -2628,6 +2630,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        position: Position
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
@@ -3276,7 +3279,7 @@ tr:
         font_css_rule: Css kuralı (font-family)
         font_href: Yazı tipi bağlantısı
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
@@ -3648,6 +3651,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        position: Position
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi

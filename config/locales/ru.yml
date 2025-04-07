@@ -654,7 +654,7 @@ ru:
       font_css_rule: Правило Css (font-family)
       font_href: Ссылка на шрифт
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: Разрешить купон на скидку
       global_config: Глобальная конфигурация
       rise_up_base_url: Базовый URL Rise Up
       iban: IBAN
@@ -1026,6 +1026,7 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      position: Position
       registration_form_url: URL-адрес формы регистрации
       product_access_period_in_days: Срок доступа в днях
       activation_date: Дата активации пользователя
@@ -1452,7 +1453,7 @@ ru:
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка шрифта
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Разрешить купон на скидку
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL Rise Up
         iban: IBAN
@@ -1824,6 +1825,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        position: Position
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
@@ -2256,7 +2258,7 @@ ru:
         font_css_rule: Правило CSS (font-family)
         font_href: Ссылка на шрифт
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Разрешить купон на скидку
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
@@ -2628,6 +2630,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        position: Position
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
@@ -3392,7 +3395,7 @@ ru:
         font_css_rule: Css правило (font-family)
         font_href: Типографическая ссылка
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Разрешить купон на скидку
         global_config: Глобальная конфигурация
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
@@ -3764,6 +3767,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        position: Position
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя

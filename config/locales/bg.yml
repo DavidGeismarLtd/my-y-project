@@ -1026,6 +1026,7 @@ bg:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      position: Position
       registration_form_url: URL адрес на формата за регистрация
       product_access_period_in_days: Период на достъп в дни
       activation_date: Дата на активиране на потребителя
@@ -1452,7 +1453,7 @@ bg:
         font_css_rule: Правило за Css (font-family)
         font_href: Връзка към Typo
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Разрешаване на купон за отстъпка
         global_config: Глобална конфигурация
         rise_up_base_url: Базов URL адрес на Rise Up
         iban: IBAN
@@ -1824,6 +1825,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        position: Позиция
         registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
         activation_date: Дата на активиране на потребителя
@@ -2628,6 +2630,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        position: Позиция
         registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
         activation_date: Дата на активиране на потребителя
@@ -3648,6 +3651,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        position: Позиция
         registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
         activation_date: Дата на активиране на потребителя

@@ -1026,6 +1026,7 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
+      position: Posizione
       registration_form_url: URL del modulo di registrazione
       product_access_period_in_days: Periodo di accesso in giorni
       activation_date: Data di attivazione dell'utente
@@ -1824,6 +1825,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        position: Posizione
         registration_form_url: URL del modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data di attivazione dell'utente
@@ -2628,6 +2630,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        position: Posizione
         registration_form_url: URL del modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data di attivazione dell'utente
@@ -3648,6 +3651,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        position: Posizione
         registration_form_url: URL del modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data attivazione utente

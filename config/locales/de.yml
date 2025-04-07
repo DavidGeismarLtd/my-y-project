@@ -1026,6 +1026,7 @@ de:
       last_name: Nachname
       access_control_list: Berechtigungen
     product:
+      position: Position
       registration_form_url: URL des Anmeldeformulars
       product_access_period_in_days: Zugriffszeitraum in Tagen
       activation_date: Benutzer-Aktivierungsdatum
@@ -1824,6 +1825,7 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        position: Position
         registration_form_url: URL des Anmeldeformulars
         product_access_period_in_days: Zugriffszeitraum in Tagen
         activation_date: Benutzer-Aktivierungsdatum
@@ -2628,6 +2630,7 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        position: Position
         registration_form_url: URL des Anmeldeformulars
         product_access_period_in_days: Zugriffszeitraum in Tagen
         activation_date: Benutzer-Aktivierungsdatum
@@ -3648,6 +3651,7 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        position: Position
         registration_form_url: URL des Anmeldeformulars
         product_access_period_in_days: Zugriffszeitraum in Tagen
         activation_date: Benutzer-Aktivierungsdatum

@@ -1026,6 +1026,7 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
+      position: Positie
       registration_form_url: Registratieformulier URL
       product_access_period_in_days: Toegangsperiode in dagen
       activation_date: Aanmaakdatum gebruiker
@@ -1824,6 +1825,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        position: Positie
         registration_form_url: Registratieformulier URL
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Aanmaakdatum gebruiker
@@ -2628,6 +2630,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        position: Positie
         registration_form_url: Registratieformulier URL
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Aanmaakdatum gebruiker
@@ -3648,6 +3651,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        position: Positie
         registration_form_url: Registratieformulier URL
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Activatiedatum gebruiker

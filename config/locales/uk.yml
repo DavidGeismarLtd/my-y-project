@@ -654,7 +654,7 @@ uk:
       font_css_rule: Правило CSS (font-family)
       font_href: Посилання на шрифт
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: Дозволити купон на знижку
       global_config: Глобальна конфігурація
       rise_up_base_url: Базова URL-адреса Rise Up
       iban: IBAN
@@ -1026,6 +1026,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
+      position: Position
       registration_form_url: URL-адреса форми реєстрації
       product_access_period_in_days: Термін доступу в днях
       activation_date: Дата активації користувача
@@ -1452,7 +1453,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Дозволити дисконтний купон
         global_config: Глобальна конфігурація
         rise_up_base_url: Базова URL-адреса Rise Up
         iban: IBAN
@@ -1824,6 +1825,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        position: Position
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
@@ -2256,7 +2258,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Дозволити купон на знижку
         global_config: Глобальна конфігурація
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -2628,6 +2630,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        position: Position
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
@@ -3392,7 +3395,7 @@ uk:
         font_css_rule: Правило CSS (font-family)
         font_href: Посилання на шрифт
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Дозволити купон на знижку
         global_config: Глобальна конфігурація
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -3764,6 +3767,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        position: Position
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача

@@ -1026,6 +1026,7 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
+      position: Position
       registration_form_url: URL formular de înregistrare
       product_access_period_in_days: Perioada de acces în zile
       activation_date: Data activării utilizatorului
@@ -1452,7 +1453,7 @@ ro:
         font_css_rule: Regulă CSS (font-family)
         font_href: Legătură tipografică
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: Permite cupon de reducere
         global_config: Configurație globală
         rise_up_base_url: URL de bază Rise Up
         iban: IBAN
@@ -1824,6 +1825,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
         activation_date: Data activării utilizatorului
@@ -2628,6 +2630,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
         activation_date: Data activării utilizatorului
@@ -3706,6 +3709,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
         activation_date: Data activării utilizatorului

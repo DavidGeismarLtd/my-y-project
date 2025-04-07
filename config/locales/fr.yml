@@ -1026,6 +1026,7 @@ fr:
       last_name: Nom
       access_control_list: Permissions
     product:
+      position: Position
       registration_form_url: URL du formulaire d'inscription LMS
       product_access_period_in_days: Période d'accès en jours
       activation_date: Date d'activation de l'utilisateur
@@ -1824,6 +1825,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        position: Position
         registration_form_url: URL du formulaire d'inscription LMS
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
@@ -2628,6 +2630,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        position: Position
         registration_form_url: URL du formulaire d'inscription LMS
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
@@ -3648,6 +3651,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        position: Position
         registration_form_url: URL du formulaire d'inscription LMS
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur

@@ -12,15 +12,17 @@
 #  default_price_without_tax_cents           :integer          default(0)
 #  display_image                             :boolean          default(TRUE), not null
 #  display_price_kind                        :string           default("price_without_tax")
+#  display_price_with_tax                    :boolean          default(FALSE)
+#  display_price_without_tax                 :boolean          default(FALSE)
 #  duration_in_minutes                       :integer          default(0)
 #  funding                                   :string
 #  invoice_request                           :boolean          default(FALSE)
 #  is_published                              :boolean          default(FALSE), not null
 #  learning_item_type                        :string
-#  order                                     :integer          default(0)
 #  payment_mode                              :string           default("test")
 #  paystack_product_description              :string
 #  paystack_product_name                     :string
+#  position                                  :integer
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb

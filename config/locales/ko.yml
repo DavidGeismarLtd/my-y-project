@@ -654,7 +654,7 @@ ko:
       font_css_rule: CSS 규칙(font-family)
       font_href: 타이포 링크
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: 할인 쿠폰 허용
       global_config: 전역 구성
       rise_up_base_url: Rise Up 기본 URL
       iban: IBAN
@@ -1026,6 +1026,7 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
+      position: Position
       registration_form_url: 등록 양식 URL
       product_access_period_in_days: 일 단위 액세스 기간
       activation_date: 사용자 활성화 날짜
@@ -1452,7 +1453,7 @@ ko:
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 할인 쿠폰 허용
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
@@ -1824,6 +1825,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        position: Position
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
@@ -2256,7 +2258,7 @@ ko:
         font_css_rule: CSS 규칙(font-family)
         font_href: 오타 링크
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 할인 쿠폰 허용
         global_config: 글로벌 구성
         rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
@@ -2628,6 +2630,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        position: Position
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
@@ -3218,7 +3221,7 @@ ko:
         font_css_rule: CSS 규칙 (font-family)
         font_href: 오타 링크
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: 할인 쿠폰 허용
         global_config: 전역 구성
         rise_up_base_url: Rise Up 기본 URL
         iban: IBAN
@@ -3590,6 +3593,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        position: Position
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜

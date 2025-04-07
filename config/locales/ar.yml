@@ -1026,6 +1026,7 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
+      position: Position
       registration_form_url: رابط استمارة التسجيل
       product_access_period_in_days: فترة الوصول بالأيام
       activation_date: تاريخ تنشيط المستخدم
@@ -1452,7 +1453,7 @@ ar:
         font_css_rule: قاعدة Css (font-family)
         font_href: رابط الطباعة
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: السماح بكوبون الخصم
         global_config: التكوين العام
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
@@ -1824,6 +1825,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
         activation_date: تاريخ تنشيط المستخدم
@@ -2628,6 +2630,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
         activation_date: تاريخ تنشيط المستخدم
@@ -3880,6 +3883,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
         activation_date: تاريخ تنشيط المستخدم

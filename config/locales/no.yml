@@ -1026,6 +1026,7 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
+      position: Posisjon
       registration_form_url: Registreringsskjema url
       product_access_period_in_days: Tilgangsperiode i dager
       activation_date: Brukerens aktiveringsdato
@@ -1824,6 +1825,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
         activation_date: Brukerens aktiveringsdato
@@ -2628,6 +2630,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
         activation_date: Brukerens aktiveringsdato
@@ -3648,6 +3651,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
         activation_date: Brukerens aktiveringsdato

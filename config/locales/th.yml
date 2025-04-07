@@ -654,7 +654,7 @@ th:
       font_css_rule: กฎ Css (font-family)
       font_href: ลิงก์ Typo
     global_config:
-      stripe_checkout_allow_promo_code: Allow discount coupon
+      stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
       global_config: การกำหนดค่าส่วนกลาง
       rise_up_base_url: Rise Up URL พื้นฐาน
       iban: เลขที่บัญชี IBAN
@@ -1026,6 +1026,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
+      position: Position
       registration_form_url: URL แบบฟอร์มการลงทะเบียน
       product_access_period_in_days: Access period in days
       activation_date: User activation date
@@ -1452,7 +1453,7 @@ th:
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -1824,6 +1825,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        position: Position
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: Access period in days
         activation_date: User activation date
@@ -2256,7 +2258,7 @@ th:
         font_css_rule: กฎ Css (font-family)
         font_href: ลิงก์ Typo
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -2628,6 +2630,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        position: Position
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: Access period in days
         activation_date: User activation date
@@ -3218,7 +3221,7 @@ th:
         font_css_rule: กฎ CSS (font-family)
         font_href: ลิงก์ Typo
       global_config:
-        stripe_checkout_allow_promo_code: Allow discount coupon
+        stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
         global_config: การกำหนดค่าส่วนกลาง
         rise_up_base_url: Rise Up base url
         iban: IBAN
@@ -3590,6 +3593,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        position: Position
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: Access period in days
         activation_date: User activation date
