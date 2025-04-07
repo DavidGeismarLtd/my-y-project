@@ -18,7 +18,6 @@ class EntityDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     name: Field::String,
-    description: Field::Text,
     products: Field::HasMany,
     slug: Field::String,
     created_at: Field::DateTime,
@@ -44,7 +43,6 @@ class EntityDashboard < Administrate::BaseDashboard
     logo
     color
     name
-    description
     products
     slug  
     created_at
@@ -59,7 +57,6 @@ class EntityDashboard < Administrate::BaseDashboard
     logo
     color
     name
-    description
     products
   ].freeze
 
