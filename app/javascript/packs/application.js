@@ -14,6 +14,7 @@ require("@rails/activestorage").start()
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
 import { Turbo } from "@hotwired/turbo-rails"
+import "nouislider/dist/nouislider.css";
 import 'controllers';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
@@ -22,6 +23,7 @@ import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
+
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

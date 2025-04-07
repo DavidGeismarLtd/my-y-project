@@ -21,6 +21,7 @@
     "flatpickr": "^4.6.13",
     "medium-editor": "^5.23.3",
     "medium-editor-autolist": "^1.0.1",
+    "nouislider": "^15.8.1",
     "paystack": "^2.0.1",
     "postcss": "^7.0.39",
     "querystring": "^0.2.1",

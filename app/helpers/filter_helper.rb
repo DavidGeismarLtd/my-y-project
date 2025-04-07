@@ -7,6 +7,7 @@ module FilterHelper
       language: languages.present? && current_tenant.active_languages_filter,
       category: categories.present?,
       entity: current_tenant.entities.present? && current_tenant.active_entities_filter,
+      duration: current_tenant.active_duration_filter,
     }
   end
 

@@ -81,6 +81,12 @@ module ProductRepository
       where(funding:)
     }
 
+    scope :filter_by_duration_range, lambda { |duration_range|
+      # Convert the array elements from strings to integers
+      min, max = duration_range.map(&:to_i)
+      where(duration_in_minutes: min..max)
+    }
+
     scope :filter_by_skill_ids, lambda { |skill_ids|
       # limiting the number of filtering items
       skill_ids = skill_ids.first(10)

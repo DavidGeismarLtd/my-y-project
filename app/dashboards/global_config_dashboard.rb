@@ -128,6 +128,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_entities_filter: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.entity_enabled }
     ),
+    active_duration_filter: Field::Boolean,
     show_filters_on_homepage: Field::Boolean,
     enable_search: Field::Boolean,
     enable_contact_page: Field::Boolean,
@@ -168,6 +169,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       active_checkout_types_filter
       active_fundings_filter
       active_entities_filter
+      active_duration_filter
       google_map_api_key
       timezone
       maintenance_mode
@@ -256,6 +258,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       active_checkout_types_filter
       active_fundings_filter
       active_entities_filter
+      active_duration_filter
       google_map_api_key
       timezone
       maintenance_mode
