@@ -4081,6 +4081,8 @@ fr:
         title: "Nos partenaires"
         subtitle: "Découvrez nos partenaires"
       show:
+        riseupcontent:
+          cta: "Je souhaite en savoir plus sur ce fournisseur"
         title: "Découvrir ses formations"
     footer:
       account: Compte

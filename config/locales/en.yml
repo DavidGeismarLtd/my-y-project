@@ -1724,6 +1724,8 @@ en:
         title: "Our partners"
         subtitle: "Discover our partners"
       show:
+        riseupcontent:
+          cta: "Je souhaite en savoir plus sur ce fournisseur"
         title: "Discover their courses"
     footer:
       account: Account

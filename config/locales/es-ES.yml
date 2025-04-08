@@ -4090,6 +4090,8 @@ es:
         title: "Our partners"
         subtitle: "Conozca a nuestros socios"
       show:
+        riseupcontent:
+          cta: "Deseo obtener más información sobre este proveedor"
         title: "Discover their courses"
     footer:
       account: Cuenta

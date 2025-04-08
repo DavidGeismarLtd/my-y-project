@@ -4030,6 +4030,8 @@ vi:
         title: "Đối tác của chúng tôi"
         subtitle: "Khám phá các đối tác của chúng tôi"
       show:
+        riseupcontent:
+          cta: "Tôi muốn tìm hiểu thêm về nhà cung cấp này"
         title: "Khám phá các khoá học của họ"
     footer:
       account: Tài khoản

@@ -4206,6 +4206,8 @@ pl:
         title: "Nasi partnerzy"
         subtitle: "Odkryj naszych partnerów"
       show:
+        riseupcontent:
+          cta: "Chcę dowiedzieć się więcej na temat tego dostawcy"
         title: "Poznaj jego szkolenia"
     footer:
       account: Konto

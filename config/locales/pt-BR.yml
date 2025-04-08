@@ -371,7 +371,7 @@ pt:
           subject: "Você foi convidado a se juntar à %{account_name} como administrador"
   common:
     entity:
-      position: Position
+      position: Posição
       color: Cor
       name: Nome
       slug: Slug
@@ -1171,7 +1171,7 @@ pt:
   helpers:
     label:
       entity:
-        position: Position
+        position: Posição
         color: Cor
         name: Nome
         slug: Slug
@@ -1977,7 +1977,7 @@ pt:
               invalid_currency_code: Código de Moeda inválido
     attributes:
       entity:
-        position: Position
+        position: Posição
         color: Cor
         name: Nome
         slug: Slug
@@ -2999,7 +2999,7 @@ pt:
         other: Orçamentos
     attributes:
       entity:
-        position: Position
+        position: Posição
         color: Cor
         name: Nome
         slug: Slug
@@ -4090,6 +4090,8 @@ pt:
         title: "Our partners"
         subtitle: "Conheça nossos parceiros"
       show:
+        riseupcontent:
+          cta: "Je souhaite en savoir plus sur ce fournisseur"
         title: "Discover their courses"
     footer:
       account: Conta

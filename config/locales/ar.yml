@@ -4320,6 +4320,8 @@ ar:
         title: "Our partners"
         subtitle: "اكتشف شركاءنا"
       show:
+        riseupcontent:
+          cta: "أود معرفة المزيد عن هذا المزود"
         title: "Discover their courses"
     footer:
       account: الحساب

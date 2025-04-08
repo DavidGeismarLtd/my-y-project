@@ -4206,6 +4206,8 @@ cs:
         title: "Our partners"
         subtitle: "Prozkoumejte naše partnery"
       show:
+        riseupcontent:
+          cta: "Chci se dozvědět více o tomto poskytovateli"
         title: "Discover their courses"
     footer:
       account: Účet

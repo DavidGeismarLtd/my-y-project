@@ -4090,6 +4090,8 @@ bg:
         title: "Our partners"
         subtitle: "Открийте нашите партньори"
       show:
+        riseupcontent:
+          cta: "Искам да науча повече за този доставчик"
         title: "Discover their courses"
     footer:
       account: Профил

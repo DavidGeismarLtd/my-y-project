@@ -193,7 +193,6 @@ class ApplicationController < ActionController::Base
   def set_variant_based_on_account
     account = current_tenant
     return unless account
-
     variant_name = account.variant
 
     request.variant = variant_name.to_sym

@@ -371,7 +371,7 @@ th:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
     entity:
-      position: Position
+      position: ตำแหน่ง
       color: สี
       name: ชื่อ
       slug: Slug
@@ -1171,7 +1171,7 @@ th:
   helpers:
     label:
       entity:
-        position: Position
+        position: ตำแหน่ง
         color: สี
         name: ชื่อ
         slug: Slug
@@ -1977,7 +1977,7 @@ th:
               invalid_currency_code: รหัสสกุลเงินไม่ถูกต้อง
     attributes:
       entity:
-        position: Position
+        position: ตำแหน่ง
         color: สี
         name: ชื่อ
         slug: Slug
@@ -2941,7 +2941,7 @@ th:
         other: ใบเสนอราคา
     attributes:
       entity:
-        position: Position
+        position: ตำแหน่ง
         color: สี
         name: ชื่อ
         slug: Slug
@@ -4032,6 +4032,8 @@ th:
         title: "Our partners"
         subtitle: "ค้นพบพันธมิตรของเรา"
       show:
+        riseupcontent:
+          cta: "Je souhaite en savoir plus sur ce fournisseur"
         title: "Discover their courses"
     footer:
       account: บัญชี

@@ -4148,6 +4148,8 @@ sr-Latn:
         title: "Naši partneri"
         subtitle: "Upoznajte naše partnere"
       show:
+        riseupcontent:
+          cta: "Želim saznati više o ovom provajderu"
         title: "Otkrivanje njihovih kurseva"
     footer:
       account: Nalog

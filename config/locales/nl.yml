@@ -4090,6 +4090,8 @@ nl:
         title: "Onze partners"
         subtitle: "Ontdek onze partners"
       show:
+        riseupcontent:
+          cta: "Ik wil meer weten over deze leverancier"
         title: "Ontdek hun trainingen"
     footer:
       account: Account

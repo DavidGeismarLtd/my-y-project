@@ -371,7 +371,7 @@ uk:
           subject: "Вас запросили приєднатися до %{account_name} як адміністратор"
   common:
     entity:
-      position: Position
+      position: Посада
       color: Color
       name: Назва
       slug: Slug
@@ -1171,7 +1171,7 @@ uk:
   helpers:
     label:
       entity:
-        position: Position
+        position: Посада
         color: Color
         name: Nom
         slug: Слаг
@@ -1977,7 +1977,7 @@ uk:
               invalid_currency_code: Недійсний код валюти
     attributes:
       entity:
-        position: Position
+        position: Посада
         color: Колір
         name: Назва
         slug: Slug
@@ -3115,7 +3115,7 @@ uk:
         other: Комерційні пропозиції
     attributes:
       entity:
-        position: Position
+        position: Посада
         color: Колір
         name: Назва
         slug: Слаг
@@ -4206,6 +4206,8 @@ uk:
         title: "Our partners"
         subtitle: "Ознайомтеся з нашими партнерами"
       show:
+        riseupcontent:
+          cta: "Я хочу дізнатися більше про цього постачальника"
         title: "Discover their courses"
     footer:
       account: Обліковий запис

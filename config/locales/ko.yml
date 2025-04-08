@@ -4032,6 +4032,8 @@ ko:
         title: "Our partners"
         subtitle: "파트너 살펴보기"
       show:
+        riseupcontent:
+          cta: "이 공급자에 대해 자세히 알아보세요."
         title: "Discover their courses"
     footer:
       account: 계정
