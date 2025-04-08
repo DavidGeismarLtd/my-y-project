@@ -371,6 +371,7 @@ vi:
           subject: "Bạn được mời tham gia %{account_name} với tư cách là quản trị viên"
   common:
     entity:
+      position: Vị trí
       color: Màu sắc
       name: Tên
       slug: Slug
@@ -1170,6 +1171,7 @@ vi:
   helpers:
     label:
       entity:
+        position: Vị trí
         color: Màu sắc
         name: Tên
         slug: Slug
@@ -1975,6 +1977,7 @@ vi:
               invalid_currency_code: Mã tiền tệ không hợp lệ
     attributes:
       entity:
+        position: Vị trí
         color: Màu sắc
         name: Tên
         slug: Slug
@@ -2938,6 +2941,7 @@ vi:
         other: Báo giá
     attributes:
       entity:
+        position: Vị trí
         color: Màu sắc
         name: Tên
         slug: Slug

@@ -371,6 +371,7 @@ it:
           subject: "Sei stato invitato a unirti a %{account_name} come amministratore"
   common:
     entity:
+      position: Posizione
       color: Colore
       name: Nome
       slug: Slug
@@ -1170,6 +1171,7 @@ it:
   helpers:
     label:
       entity:
+        position: Posizione
         color: Colore
         name: Nome
         slug: Slug
@@ -1975,6 +1977,7 @@ it:
               invalid_currency_code: Codice valuta non valido
     attributes:
       entity:
+        position: Posizione
         color: Color
         name: Nome
         slug: Slug
@@ -2996,6 +2999,7 @@ it:
         other: Preventivi
     attributes:
       entity:
+        position: Posizione
         color: Color
         name: Nome
         slug: Slug

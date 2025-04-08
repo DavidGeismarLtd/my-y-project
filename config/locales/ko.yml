@@ -371,6 +371,7 @@ ko:
           subject: "%{account_name}에 관리자로 가입하도록 초대되었습니다."
   common:
     entity:
+      position: Position
       color: Color
       name: 이름
       slug: Slug
@@ -1170,6 +1171,7 @@ ko:
   helpers:
     label:
       entity:
+        position: Position
         color: Color
         name: Nom
         slug: 슬러그
@@ -1975,6 +1977,7 @@ ko:
               invalid_currency_code: 통화 코드가 올바르지 않습니다
     attributes:
       entity:
+        position: Position
         color: 색상
         name: 이름
         slug: Slug
@@ -2938,6 +2941,7 @@ ko:
         other: 견적
     attributes:
       entity:
+        position: Position
         color: 색상
         name: 이름
         slug: 슬러그

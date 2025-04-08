@@ -5,6 +5,7 @@
 #  id                 :bigint           not null, primary key
 #  color              :string
 #  name               :string
+#  position           :integer
 #  slug               :string
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
@@ -35,6 +36,11 @@ class Entity < ApplicationRecord
 
   has_one_attached :logo
   has_one_attached :banner
+
+  scope :ordered, -> {
+    order(Arel.sql('CASE WHEN position IS NULL THEN 1 ELSE 0 END, position ASC'))
+  }
+
 
   scope :with_published_products_in_catalog, lambda { |catalog, locale = I18n.locale|
     joins(products: :catalogs_products)

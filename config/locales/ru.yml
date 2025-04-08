@@ -371,6 +371,7 @@ ru:
           subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
     entity:
+      position: Должность
       color: Color
       name: Название
       slug: Slug
@@ -1170,6 +1171,7 @@ ru:
   helpers:
     label:
       entity:
+        position: Должность
         color: Color
         name: Nom
         slug: URL-адрес
@@ -1975,6 +1977,7 @@ ru:
               invalid_currency_code: Неверный код валюты
     attributes:
       entity:
+        position: Должность
         color: Цвет
         name: Название
         slug: Slug
@@ -3112,6 +3115,7 @@ ru:
         other: Коммерческие предложения
     attributes:
       entity:
+        position: Должность
         color: Цвет
         name: Название
         slug: URL-адрес

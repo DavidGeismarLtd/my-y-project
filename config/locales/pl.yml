@@ -371,6 +371,7 @@ pl:
           subject: "Zostałeś(-aś) zaproszony(-a) do dołączenia do %{account_name} jako administrator"
   common:
     entity:
+      position: Pozycja
       color: Kolor
       name: Nazwisko
       slug: Ślimak
@@ -1170,6 +1171,7 @@ pl:
   helpers:
     label:
       entity:
+        position: Pozycja
         color: Kolor
         name: Nazwa
         slug: Slug
@@ -1975,6 +1977,7 @@ pl:
               invalid_currency_code: Kod waluty jest nieprawidłowy
     attributes:
       entity:
+        position: Pozycja
         color: Kolor
         name: Nazwisko
         slug: Ślimak
@@ -3112,6 +3115,7 @@ pl:
         other: Wyceny
     attributes:
       entity:
+        position: Pozycja
         color: Kolor
         name: Nazwisko
         slug: Slug

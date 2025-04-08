@@ -371,6 +371,7 @@ el:
           subject: "Έχετε προσκληθεί να συμμετάσχετε στο %{account_name} ως διαχειριστής"
   common:
     entity:
+      position: Θέση
       color: Χρώμα
       name: Όνομα
       slug: Σύνδεσμος
@@ -1170,6 +1171,7 @@ el:
   helpers:
     label:
       entity:
+        position: Θέση
         color: Χρώμα
         name: Όνομα
         slug: ''''''
@@ -1975,6 +1977,7 @@ el:
               invalid_currency_code: Ο κωδικός νομίσματος δεν είναι έγκυρος
     attributes:
       entity:
+        position: Θέση
         color: Χρώμα
         name: Όνομα
         slug: Σύνδεσμος
@@ -2996,6 +2999,7 @@ el:
         other: Προσφορές
     attributes:
       entity:
+        position: Θέση
         color: Χρώμα
         name: Όνομα
         slug: ''''''

@@ -371,6 +371,7 @@ ro:
           subject: "Ai fost invitat să te alături %{account_name} ca administrator"
   common:
     entity:
+      position: Poziție
       color: Culoare
       name: Nume
       slug: Abreviere
@@ -1170,6 +1171,7 @@ ro:
   helpers:
     label:
       entity:
+        position: Poziție
         color: Culoare
         name: Nume
         slug: Identificator
@@ -1975,6 +1977,7 @@ ro:
               invalid_currency_code: Codul valutar este invalid
     attributes:
       entity:
+        position: Poziție
         color: Culoare
         name: Nume
         slug: Abreviere
@@ -3054,6 +3057,7 @@ ro:
         other: Oferte de preț
     attributes:
       entity:
+        position: Poziție
         color: Culoare
         name: Nume
         slug: Identificator

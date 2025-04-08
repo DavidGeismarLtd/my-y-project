@@ -371,6 +371,7 @@ ar:
           subject: "لقد تمت دعوتك للانضمام إلى %{account_name} كمسؤول"
   common:
     entity:
+      position: الموقع
       color: اللون
       name: الاسم
       slug: الاسم المستعار
@@ -1170,6 +1171,7 @@ ar:
   helpers:
     label:
       entity:
+        position: الموقع
         color: اللون
         name: الاسم
         slug: الاسم البديل
@@ -1975,6 +1977,7 @@ ar:
               invalid_currency_code: رمز العملة غير صالح
     attributes:
       entity:
+        position: الموقع
         color: اللون
         name: الاسم
         slug: الاسم المستعار
@@ -3228,6 +3231,7 @@ ar:
         other: عروض أسعار
     attributes:
       entity:
+        position: الموقع
         color: اللون
         name: الاسم
         slug: الاسم البديل

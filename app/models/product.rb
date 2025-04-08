@@ -143,6 +143,7 @@ class Product < ApplicationRecord
   scope :recent_first, -> {
     order(created_at: :desc)
   }
+  
   has_many :tickets, dependent: :nullify
   # TODO: this should be better named to make a distinction
   # between custom product display sessions or path sessions

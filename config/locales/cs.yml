@@ -371,6 +371,7 @@ cs:
           subject: "Byl(a) jste pozván(a), abyste se připojil(a) k %{account_name} jako správce."
   common:
     entity:
+      position: Pozice
       color: Barva
       name: Název
       slug: Klíčové slovo
@@ -1170,6 +1171,7 @@ cs:
   helpers:
     label:
       entity:
+        position: Pozice
         color: Barva
         name: Název
         slug: Krátký název
@@ -1975,6 +1977,7 @@ cs:
               invalid_currency_code: Kód měny je neplatný
     attributes:
       entity:
+        position: Pozice
         color: Barva
         name: Název
         slug: Klíčové slovo
@@ -3112,6 +3115,7 @@ cs:
         other: Poptávky
     attributes:
       entity:
+        position: Pozice
         color: Barva
         name: Název
         slug: Krátký název

@@ -371,6 +371,7 @@ de:
           subject: "Sie wurden eingeladen, %{account_name} als Administrator beizutreten"
   common:
     entity:
+      position: Position
       color: Farbe
       name: Name
       slug: Slug
@@ -1170,6 +1171,7 @@ de:
   helpers:
     label:
       entity:
+        position: Position
         color: Farbe
         name: Name
         slug: Slug
@@ -1975,6 +1977,7 @@ de:
               invalid_currency_code: Währungscode ist ungültig
     attributes:
       entity:
+        position: Position
         color: Farbe
         name: Name
         slug: Slug
@@ -2996,6 +2999,7 @@ de:
         other: Angebote
     attributes:
       entity:
+        position: Position
         color: Farbe
         name: Name
         slug: Slug

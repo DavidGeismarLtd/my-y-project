@@ -371,6 +371,7 @@ sr-Latn:
           subject: "Pozvani ste da se pridružite %{account_name} kao administrator"
   common:
     entity:
+      position: Pozicija
       color: Boja
       name: Ime
       slug: Slug
@@ -1170,6 +1171,7 @@ sr-Latn:
   helpers:
     label:
       entity:
+        position: Pozicija
         color: Boja
         name: Ime
         slug: Slug
@@ -1975,6 +1977,7 @@ sr-Latn:
               invalid_currency_code: Šifra valute nije važeća
     attributes:
       entity:
+        position: Pozicija
         color: Boja
         name: Ime
         slug: Slug
@@ -3054,6 +3057,7 @@ sr-Latn:
         other: Ponude
     attributes:
       entity:
+        position: Pozicija
         color: Boja
         name: Ime
         slug: Slug

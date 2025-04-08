@@ -371,6 +371,7 @@ es:
           subject: "Le han invitado a unirse a %{account_name} como administrador"
   common:
     entity:
+      position: Posición
       color: Color
       name: Nombre
       slug: Slug
@@ -1170,6 +1171,7 @@ es:
   helpers:
     label:
       entity:
+        position: Posición
         color: Color
         name: Nombre
         slug: Enlace permanente
@@ -1975,6 +1977,7 @@ es:
               invalid_currency_code: El código de moneda no es válido
     attributes:
       entity:
+        position: Posición
         color: Color
         name: Nombre
         slug: Slug
@@ -2996,6 +2999,7 @@ es:
         other: Presupuestos
     attributes:
       entity:
+        position: Posición
         color: Color
         name: Nombre
         slug: Enlace permanente
