@@ -66,21 +66,34 @@ class SingleSignOnController < ApplicationController
   
   # Tries to find a user based on email if present, otherwise by username.
   def find_user(user_info)
-    user =    User.find_by(lms_id: user_info['iduser']) 
-    if user
-      Rails.logger.info("User found in Riseup SSO by lms_id: #{user_info['iduser']}")
-      return user
+    # Only query by lms_id if the provided iduser is present (not nil/empty)
+    if user_info['iduser'].present?
+      user = User.find_by(lms_id: user_info['iduser'])
+      if user
+        Rails.logger.info("User found in Riseup SSO by lms_id: #{user_info['iduser']}")
+        return user
+      end
     end
-    user =    User.find_by(email: user_info['email'])
-    if user
-      Rails.logger.info("User found in Riseup SSO by email: #{user_info['email']}")
-      return user
+  
+    # Continue to search by email if no user was found by lms_id
+    if user_info['email'].present?
+      user = User.find_by(email: user_info['email'])
+      if user
+        Rails.logger.info("User found in Riseup SSO by email: #{user_info['email']}")
+        return user
+      end
     end
-    user =    User.find_by(username: user_info['username'])
-    if user
-      Rails.logger.info("User found in Riseup SSO by username: #{user_info['username']}")
-      return user
+  
+    # Finally, search by username if no user was found by email
+    if user_info['username'].present?
+      user = User.find_by(username: user_info['username'])
+      if user
+        Rails.logger.info("User found in Riseup SSO by username: #{user_info['username']}")
+        return user
+      end
     end
+    # Return nil if no user is found
+    nil
   end
   
   # Builds a new user (Manager or Customer) from the token data.
