@@ -38,7 +38,7 @@ class Entity < ApplicationRecord
   has_one_attached :banner
 
   scope :ordered, -> {
-    order(Arel.sql('CASE WHEN position IS NULL THEN 1 ELSE 0 END, position ASC'))
+    order(Arel.sql('CASE WHEN entities.position IS NULL THEN 1 ELSE 0 END, entities.position ASC'))
   }
 
 
