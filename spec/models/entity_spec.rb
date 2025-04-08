@@ -5,6 +5,7 @@
 #  id                 :bigint           not null, primary key
 #  color              :string
 #  name               :string
+#  position           :integer
 #  slug               :string
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null

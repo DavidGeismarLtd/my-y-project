@@ -371,6 +371,7 @@ uk:
           subject: "Вас запросили приєднатися до %{account_name} як адміністратор"
   common:
     entity:
+      position: Position
       color: Color
       name: Назва
       slug: Slug
@@ -1170,6 +1171,7 @@ uk:
   helpers:
     label:
       entity:
+        position: Position
         color: Color
         name: Nom
         slug: Слаг
@@ -1975,6 +1977,7 @@ uk:
               invalid_currency_code: Недійсний код валюти
     attributes:
       entity:
+        position: Position
         color: Колір
         name: Назва
         slug: Slug
@@ -3112,6 +3115,7 @@ uk:
         other: Комерційні пропозиції
     attributes:
       entity:
+        position: Position
         color: Колір
         name: Назва
         slug: Слаг

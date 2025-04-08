@@ -371,6 +371,7 @@ en:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
     entity:
+      position: Position
       color: Color
       name: Nom
       slug: Slug

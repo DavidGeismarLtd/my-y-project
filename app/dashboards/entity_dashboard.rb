@@ -20,6 +20,7 @@ class EntityDashboard < Administrate::BaseDashboard
     name: Field::String,
     products: Field::HasMany,
     slug: Field::String,
+    position: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
   }.freeze
@@ -33,12 +34,14 @@ class EntityDashboard < Administrate::BaseDashboard
     slug
     logo
     color
+    position
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     slug
+    position
     rise_up_partner
     logo
     color
@@ -54,6 +57,7 @@ class EntityDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     rise_up_partner
+    position
     logo
     color
     name

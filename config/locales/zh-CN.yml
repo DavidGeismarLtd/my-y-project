@@ -371,6 +371,7 @@ zh-CN:
           subject: "您被邀请以管理员身份加入%{account_name}"
   common:
     entity:
+      position: 位置
       color: 颜色
       name: 名称
       slug: ''''''
@@ -1170,6 +1171,7 @@ zh-CN:
   helpers:
     label:
       entity:
+        position: 位置
         color: 颜色
         name: ''''''
         slug: 编码
@@ -1975,6 +1977,7 @@ zh-CN:
               invalid_currency_code: 货币代码无效
     attributes:
       entity:
+        position: 位置
         color: 颜色
         name: 名称
         slug: ''''''
@@ -2938,6 +2941,7 @@ zh-CN:
         other: 报价
     attributes:
       entity:
+        position: 位置
         color: 颜色
         name: 名称
         slug: 编码

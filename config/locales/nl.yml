@@ -371,6 +371,7 @@ nl:
           subject: "U bent uitgenodigd voor %{account_name} als beheerder"
   common:
     entity:
+      position: Positie
       color: Kleur
       name: Naam
       slug: Slug
@@ -1170,6 +1171,7 @@ nl:
   helpers:
     label:
       entity:
+        position: Positie
         color: Kleur
         name: Naam
         slug: Slug
@@ -1975,6 +1977,7 @@ nl:
               invalid_currency_code: Valutacode is ongeldig
     attributes:
       entity:
+        position: Positie
         color: Kleur
         name: Naam
         slug: Slug
@@ -2996,6 +2999,7 @@ nl:
         other: Offerte
     attributes:
       entity:
+        position: Positie
         color: Kleur
         name: Naam
         slug: Slug

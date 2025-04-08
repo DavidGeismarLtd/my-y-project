@@ -371,6 +371,7 @@ fr:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
   common:
     entity:
+      position: Position
       color: Couleur
       name: Nom
       slug: Slug
@@ -1170,6 +1171,7 @@ fr:
   helpers:
     label:
       entity:
+        position: Position
         color: Couleur
         name: Nom
         slug: Slug
@@ -1975,6 +1977,7 @@ fr:
               invalid_currency_code: Le code de devise est invalide
     attributes:
       entity:
+        position: Position
         color: Couleur
         name: Nom
         slug: Slug
@@ -2996,6 +2999,7 @@ fr:
         other: Devis
     attributes:
       entity:
+        position: Position
         color: Couleur
         name: Nom
         slug: Slug

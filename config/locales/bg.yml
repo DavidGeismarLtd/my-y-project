@@ -371,6 +371,7 @@ bg:
           subject: "Бяхте поканени да се присъедините към %{account_name} като администратор"
   common:
     entity:
+      position: Позиция
       color: Цвят
       name: Име
       slug: Псевдоним
@@ -1170,6 +1171,7 @@ bg:
   helpers:
     label:
       entity:
+        position: Позиция
         color: Цвят
         name: Име
         slug: Псевдоним
@@ -1975,6 +1977,7 @@ bg:
               invalid_currency_code: Кодът на валутата е невалиден
     attributes:
       entity:
+        position: Позиция
         color: Цвят
         name: Име
         slug: Псевдоним
@@ -2996,6 +2999,7 @@ bg:
         other: Оферти
     attributes:
       entity:
+        position: Позиция
         color: Цвят
         name: Име
         slug: Псевдоним

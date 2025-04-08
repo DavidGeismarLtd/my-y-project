@@ -371,6 +371,7 @@
           subject: "Du ble invitert til å bli med i %{account_name} som en admin"
   common:
     entity:
+      position: Posisjon
       color: Farge
       name: Nom
       slug: KG
@@ -1170,6 +1171,7 @@
   helpers:
     label:
       entity:
+        position: Posisjon
         color: Farge
         name: Nom
         slug: KG
@@ -1975,6 +1977,7 @@
               invalid_currency_code: Valutakoden er ugyldig
     attributes:
       entity:
+        position: Posisjon
         color: Farge
         name: Nom
         slug: KG
@@ -2996,6 +2999,7 @@
         other: Tilbud
     attributes:
       entity:
+        position: Posisjon
         color: Farge
         name: Nom
         slug: KG

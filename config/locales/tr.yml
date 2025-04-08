@@ -371,6 +371,7 @@ tr:
           subject: "Yönetici olarak %{account_name} adresine katılmaya davet edildiniz"
   common:
     entity:
+      position: Position
       color: Renk
       name: Ad
       slug: Slug
@@ -1170,6 +1171,7 @@ tr:
   helpers:
     label:
       entity:
+        position: Position
         color: Renk
         name: Nom
         slug: Kısa Ad
@@ -1975,6 +1977,7 @@ tr:
               invalid_currency_code: Para Birimi Kodu geçersiz
     attributes:
       entity:
+        position: Position
         color: Renk
         name: Ad
         slug: Slug
@@ -2996,6 +2999,7 @@ tr:
         other: Teklifler
     attributes:
       entity:
+        position: Position
         color: Renk
         name: Ad
         slug: Kısa Ad

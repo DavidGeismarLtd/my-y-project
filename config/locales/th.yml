@@ -371,6 +371,7 @@ th:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
     entity:
+      position: Position
       color: สี
       name: ชื่อ
       slug: Slug
@@ -1170,6 +1171,7 @@ th:
   helpers:
     label:
       entity:
+        position: Position
         color: สี
         name: ชื่อ
         slug: Slug
@@ -1975,6 +1977,7 @@ th:
               invalid_currency_code: รหัสสกุลเงินไม่ถูกต้อง
     attributes:
       entity:
+        position: Position
         color: สี
         name: ชื่อ
         slug: Slug
@@ -2938,6 +2941,7 @@ th:
         other: ใบเสนอราคา
     attributes:
       entity:
+        position: Position
         color: สี
         name: ชื่อ
         slug: Slug

@@ -371,6 +371,7 @@ ja:
           subject: "%{account_name}の管理者として招待されました"
   common:
     entity:
+      position: 役職
       color: Color
       name: 名前
       slug: Slug
@@ -1170,6 +1171,7 @@ ja:
   helpers:
     label:
       entity:
+        position: 役職
         color: Color
         name: Nom
         slug: スラッグ
@@ -1975,6 +1977,7 @@ ja:
               invalid_currency_code: 通貨コードが無効です
     attributes:
       entity:
+        position: 役職
         color: 色
         name: 名前
         slug: Slug
@@ -2938,6 +2941,7 @@ ja:
         other: 見積もり
     attributes:
       entity:
+        position: 役職
         color: 色
         name: 名前
         slug: スラッグ
