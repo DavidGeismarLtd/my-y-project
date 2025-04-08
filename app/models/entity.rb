@@ -46,7 +46,7 @@ class Entity < ApplicationRecord
     joins(products: :catalogs_products)
       .where('products.publication_status ->> ? = ?', locale, 'true')
       .where(catalogs_products: { catalog_id: catalog.id })
-      .distinct
+      .group('entities.id')
   }
 
   validates :color, presence: true, format: { with: HEX_COLOR_REGEX, message: "must be a valid hex color code" }
