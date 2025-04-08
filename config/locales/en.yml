@@ -2387,6 +2387,7 @@ en:
         filter_by_skill: Filter by skill
         filter_by_category: Filter by category
         filter_by_entity: Filter by partner
+        filter_by_duration: Filter by duration (in minutes)
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:

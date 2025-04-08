@@ -1026,7 +1026,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
-      position: Position
+      position: ตำแหน่ง
       registration_form_url: URL แบบฟอร์มการลงทะเบียน
       product_access_period_in_days: Access period in days
       activation_date: User activation date
@@ -4686,6 +4686,7 @@ th:
         filter_by_skill: กรองตามทักษะ
         filter_by_category: กรองตามกลุ่ม
         filter_by_entity: กรองตามพันธมิตร
+        filter_by_duration: กรองตามระยะเวลา
         featured_category: 'การฝึกอบรม %{category} รายการ'
         featured_language: 'หลักสูตรที่สอนเป็นภาษา'
         admin:

@@ -1026,7 +1026,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
-      position: Position
+      position: Pozisyon
       registration_form_url: Kayıt formu url'si
       product_access_period_in_days: Gün cinsinden erişim süresi
       activation_date: Kullanıcı etkinleştirme tarihi
@@ -1825,7 +1825,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        position: Position
+        position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
@@ -2630,7 +2630,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        position: Position
+        position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
@@ -3651,7 +3651,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        position: Position
+        position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
         activation_date: Kullanıcı etkinleştirme tarihi
@@ -4748,6 +4748,7 @@ tr:
         filter_by_skill: Yeteneğe göre filtrele
         filter_by_category: Kategoriye göre filtrele
         filter_by_entity: Ortağa göre filtrele
+        filter_by_duration: Süreye göre filtre
         featured_category: '%{category} Kurslar'
         featured_language: 'Kurslar -'
         admin:

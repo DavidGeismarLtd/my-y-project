@@ -1026,7 +1026,7 @@ bg:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      position: Position
+      position: Позиция
       registration_form_url: URL адрес на формата за регистрация
       product_access_period_in_days: Период на достъп в дни
       activation_date: Дата на активиране на потребителя
@@ -4748,6 +4748,7 @@ bg:
         filter_by_skill: Филтриране по умение
         filter_by_category: Филтриране по категория
         filter_by_entity: Филтриране по партньор
+        filter_by_duration: Филтриране по продължителност
         featured_category: '%{category} обучения'
         featured_language: 'Обучения на'
         admin:

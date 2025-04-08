@@ -7,8 +7,11 @@ module FilterHelper
       language: languages.present? && current_tenant.active_languages_filter,
       category: categories.present?,
       entity: current_tenant.entities.present? && current_tenant.active_entities_filter,
+      duration: current_tenant.active_duration_filter,
     }
   end
+
+
 
   def should_display_filters?
     params[:acquisition_mode_ids] ||
@@ -18,7 +21,24 @@ module FilterHelper
   end
 
   def should_display_filter_submenu?(filter_param)
-    params["#{filter_param}_ids"].present?
+    case filter_param.to_s
+    when "duration"
+      params[:duration_range].present?
+    when "category"
+      params[:category_ids].present?
+    when "skill"
+      params[:skill_ids].present?
+    when "language"
+      params[:language_ids].present?
+    when "entity"
+      params[:entity_ids].present?
+    when "funding"
+      params[:funding_ids].present?
+    when "acquisition_mode"
+      params[:acquisition_mode_ids].present?
+    else
+      false
+    end
   end
 
   def filter_checked?(filter, filter_ids)

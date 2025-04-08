@@ -1026,7 +1026,7 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
-      position: Position
+      position: Vị trí
       registration_form_url: URL biểu mẫu đăng ký
       product_access_period_in_days: Thời gian truy cập tính bằng ngày
       activation_date: Ngày kích hoạt người dùng
@@ -4684,6 +4684,7 @@ vi:
         filter_by_skill: Lọc theo kỹ năng
         filter_by_category: Lọc theo danh mục
         filter_by_entity: Bộ lọc theo đối tác
+        filter_by_duration: Bộ lọc theo thời lượng
         featured_category: '%{category} khóa học'
         featured_language: 'Khóa học bằng'
         admin:

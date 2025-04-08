@@ -17,6 +17,7 @@
 @import './product_component.css';
 @import './blockquote.css';
 @import './tours.css';
+@import './nouislider_overrides.css';
 
 ol > li {
   list-style-type: decimal;

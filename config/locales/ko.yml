@@ -1026,7 +1026,7 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
-      position: Position
+      position: 위치
       registration_form_url: 등록 양식 URL
       product_access_period_in_days: 일 단위 액세스 기간
       activation_date: 사용자 활성화 날짜
@@ -1825,7 +1825,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        position: Position
+        position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
@@ -2630,7 +2630,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        position: Position
+        position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
@@ -3593,7 +3593,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        position: Position
+        position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
@@ -4686,6 +4686,7 @@ ko:
         filter_by_skill: 기술별 필터링
         filter_by_category: 카테고리별 필터링
         filter_by_entity: 파트너별 필터
+        filter_by_duration: 기간별 필터
         featured_category: '%{category} 교육'
         featured_language: '교육언어'
         admin:

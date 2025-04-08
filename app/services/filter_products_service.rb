@@ -15,6 +15,7 @@ class FilterProductsService < ApplicationService
     funding_ids: :filter_by_fundings,
     funding: :filter_by_funding,
     entity_ids: :filter_by_entity_slugs,
+    duration_range: :filter_by_duration_range,
   }.freeze
 
   def initialize(params, scope = Product.published_in_current_locale.ordered.recent_first)

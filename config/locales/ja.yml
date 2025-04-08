@@ -1026,7 +1026,7 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
-      position: Position
+      position: ポジション
       registration_form_url: 登録フォームのURL
       product_access_period_in_days: アクセス期間（日数）
       activation_date: ユーザー有効化日
@@ -1825,7 +1825,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        position: Position
+        position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
@@ -2630,7 +2630,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        position: Position
+        position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
@@ -3593,7 +3593,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        position: Position
+        position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
         activation_date: ユーザー有効化日
@@ -4686,6 +4686,7 @@ ja:
         filter_by_skill: スキル別で絞り込む
         filter_by_category: カテゴリー別にフィルター
         filter_by_entity: パートナーでフィルター
+        filter_by_duration: 期間でフィルター
         featured_category: '%{category} 件のトレーニング'
         featured_language: '言語のコース：'
         admin:

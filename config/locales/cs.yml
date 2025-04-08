@@ -1026,7 +1026,7 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
-      position: Position
+      position: Pozice
       registration_form_url: URL adresa registračního formuláře
       product_access_period_in_days: Doba přístupu ve dnech
       activation_date: Datum aktivace uživatele
@@ -1825,7 +1825,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        position: Position
+        position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
@@ -2630,7 +2630,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        position: Position
+        position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
@@ -3767,7 +3767,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        position: Position
+        position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
@@ -4872,6 +4872,7 @@ cs:
         filter_by_skill: Filtrovat podle dovednosti
         filter_by_category: Filtrovat podle kategorie
         filter_by_entity: Filtrovat podle partnera
+        filter_by_duration: Filtrovat podle délky
         featured_category: '%{category} školení'
         featured_language: 'Školení v'
         admin:

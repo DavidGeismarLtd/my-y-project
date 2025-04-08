@@ -1026,7 +1026,7 @@ pt:
       last_name: Sobrenome
       access_control_list: Permissões
     product:
-      position: Position
+      position: Posição
       registration_form_url: URL do Formulário de Inscrição
       product_access_period_in_days: Período de acesso em dias
       activation_date: Data de ativação do usuário
@@ -1825,7 +1825,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
-        position: Position
+        position: Posição
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
@@ -2630,7 +2630,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
-        position: Position
+        position: Posição
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
@@ -3651,7 +3651,7 @@ pt:
         last_name: Sobrenome
         access_control_list: Permissões
       product:
-        position: Position
+        position: Posição
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
         activation_date: Data de ativação do usuário
@@ -4748,6 +4748,7 @@ pt:
         filter_by_skill: Filtrar por habilidade
         filter_by_category: Filtrar por categoria
         filter_by_entity: Filtrar por parceiro
+        filter_by_duration: Filtrar por duração
         featured_category: '%{category} treinamentos'
         featured_language: 'Treinamentos em'
         admin:

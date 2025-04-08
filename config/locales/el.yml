@@ -1026,7 +1026,7 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
-      position: Position
+      position: Θέση
       registration_form_url: Διεύθυνση URL φόρμας εγγραφής
       product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
       activation_date: Ημερομηνία ενεργοποίησης χρήστη
@@ -4748,6 +4748,7 @@ el:
         filter_by_skill: Φιλτράρισμα κατά δεξιότητα
         filter_by_category: Φιλτράρισμα κατά κατηγορία
         filter_by_entity: Φίλτρο ανά συνεργάτη
+        filter_by_duration: Φίλτρο κατά διάρκεια
         featured_category: '%{category} εκπαιδευτικά προγράμματα'
         featured_language: 'Εκπαιδευτικά προγράμματα σε'
         admin:

@@ -1026,7 +1026,7 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      position: Position
+      position: Должность
       registration_form_url: URL-адрес формы регистрации
       product_access_period_in_days: Срок доступа в днях
       activation_date: Дата активации пользователя
@@ -1825,7 +1825,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        position: Position
+        position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
@@ -2630,7 +2630,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        position: Position
+        position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
@@ -3767,7 +3767,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        position: Position
+        position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
         activation_date: Дата активации пользователя
@@ -4872,6 +4872,7 @@ ru:
         filter_by_skill: Фильтровать по навыку
         filter_by_category: Фильтровать по категории
         filter_by_entity: Фильтровать по партнеру
+        filter_by_duration: Фильтровать по длительности
         featured_category: 'Тренингов %{category}'
         featured_language: 'Тренинги на'
         admin:
