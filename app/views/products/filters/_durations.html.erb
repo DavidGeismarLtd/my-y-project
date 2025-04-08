@@ -1,13 +1,16 @@
-<div class="duration-filter" data-controller="duration-slider">
-  <h4><%= t('views.products.index.filter_by_duration') %></h4>
+<% max_duration = Product.published_in_current_locale.maximum(:duration_in_minutes).to_i %>
+<% start_max = params["duration_range"]&.last&.to_i || max_duration %>
+<% start_min = params["duration_range"]&.first&.to_i || 0 %>
+
+<div class="duration-filter" data-controller="duration-slider" data-duration-slider-primary-color="<%= current_tenant.app_style.btn_primary_background_color %>">
   <!-- Slider container with data attributes for configuration -->
   <div id="duration-slider"
        data-duration-slider-min-value="0"
-       data-duration-slider-max-value="240"
-       data-duration-slider-start-min="<%= params.dig(:duration_range, 'min') || 0  %>"
-       data-duration-slider-start-max="<%= params.dig(:duration_range, 'max') || 240 %>">
+       data-duration-slider-max-value="<%= max_duration %>"
+       data-duration-slider-start-min="<%= start_min %>"
+       data-duration-slider-start-max="<%= start_max %>">
   </div>
   <!-- Hidden fields to store min and max values that will be submitted with the form -->
-  <input type="hidden" name="duration_range[]" id="duration_min" value="<%= params.dig(:duration_range, 'min') || 0 %>">
-  <input type="hidden" name="duration_range[]" id="duration_max" value="<%= params.dig(:duration_range, 'max') || 240 %>">
+  <input type="hidden" name="duration_range[]" id="duration_min" value="<%= start_min %>">
+  <input type="hidden" name="duration_range[]" id="duration_max" value="<%= start_max %>">
 </div>

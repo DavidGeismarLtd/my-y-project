@@ -4739,6 +4739,7 @@ fr:
         filter_by_skill: Filtrer par compétences
         filter_by_category: Filter par catégories
         filter_by_entity: Filtre par partenaire
+        filter_by_duration: Filtrer par durée
         featured_category: 'Formations %{category}'
         featured_language: 'Formations en'
         admin:

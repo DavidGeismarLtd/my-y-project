@@ -1026,7 +1026,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
-      position: Position
+      position: Позиція
       registration_form_url: URL-адреса форми реєстрації
       product_access_period_in_days: Термін доступу в днях
       activation_date: Дата активації користувача
@@ -1825,7 +1825,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        position: Position
+        position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
@@ -2630,7 +2630,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        position: Position
+        position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
@@ -3767,7 +3767,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        position: Position
+        position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
         activation_date: Дата активації користувача
@@ -4872,6 +4872,7 @@ uk:
         filter_by_skill: Фільтрувати за навичкою
         filter_by_category: Фільтрувати за категорією
         filter_by_entity: Фільтрувати за партнером
+        filter_by_duration: Фільтрувати за тривалістю
         featured_category: 'Тренінги: %{category}'
         featured_language: 'Курси на'
         admin:

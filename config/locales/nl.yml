@@ -92,7 +92,7 @@ nl:
             learner_full_name: Volledige naam van cursist
             training_details: Trainingsdetails
     connected_accounts:
-      registration_completed: Uw Stripe-account is aangemaakt
+      registration_completed: Uw Stripe-account is gemaakt
   register:
     title: Start uw verbonden trainingscatalogus in minder dan een minuut
   multi_step_form:
@@ -166,7 +166,7 @@ nl:
       error_message: "Er is een fout opgetreden bij het importeren van uw bestand. Probeer het later opnieuw: %{errors}"
     create:
       success_message: 'Bedankt voor het aanmaken van een bedrijfsaccount. U kunt nu trainingen kopen voor uw teams.'
-      error_message: 'Vanwege de volgende fouten kan uw account niet worden aangemaakt %{errors}'
+      error_message: 'Vanwege de volgende fouten kan uw account niet worden gemaakt %{errors}'
     register_collaborators_to_learning_item:
       notice_message: Uw toewijzingen zijn verzonden. Controleer uw e-mails voor de samenvatting.
     register_collaborator_to_learning_items:
@@ -272,7 +272,7 @@ nl:
         upload_a_file: Een bestand uploaden
         actual_file: Eigenlijke bestand
     stats:
-      customer_count: Aantal aangemaakte accounts
+      customer_count: Aantal gemaakte accounts
       total_turnover: Totale inkomsten
       ticket_todo_count: Aantal tickets dat moet worden verwerkt
       ticket_done_count: Aantal verwerkte tickets
@@ -326,10 +326,10 @@ nl:
         already_authenticated_as_user: U bent al ingelogd als gebruiker. Log eerst uit
         already_authenticated: U bent al geauthenticeerd
         not_found_in_database: Dit account komt niet overeen met onze gegevens
-      unauthenticated: U moet zich eerst aanmelden of registreren voordat u verder kunt gaan.
+      unauthenticated: U moet zich aanmelden of registreren voordat u verder kunt gaan.
       unconfirmed: U moet uw e-mailadres bevestigen voordat u verder kunt gaan.
-      locked: U heeft zich geregistreerd. We konden u echter niet inloggen omdat uw account is vergrendeld.
-      invalid: Ongeldig %{authentication_keys} of wachtwoord.
+      locked: U heeft zich geregistreerd. We konden u echter niet aanmelden omdat uw account is vergrendeld.
+      invalid: '%{authentication_keys} of wachtwoord ongeldig.'
       invalid_token: Onjuist authenticatietoken.
       timeout: Uw sessie is verlopen. Meld u opnieuw aan om door te gaan.
       inactive: U heeft zich geregistreerd. We konden u echter niet aanmelden omdat uw account nog niet is geactiveerd.
@@ -340,7 +340,7 @@ nl:
         unauthenticated: U moet zich aanmelden of registreren voordat u verder kunt gaan.
         unconfirmed: U moet uw e-mailadres bevestigen voordat u verder kunt gaan.
         locked: U heeft zich geregistreerd. We konden u echter niet aanmelden omdat uw account is vergrendeld.
-        invalid: Ongeldige %{authentication_keys} of wachtwoord.
+        invalid: '%{authentication_keys} of wachtwoord ongeldig.'
         invalid_token: Onjuist authenticatietoken.
         timeout: Uw sessie is verlopen. Meld u opnieuw aan om door te gaan.
         inactive: U heeft zich geregistreerd. We konden u echter niet aanmelden omdat uw account nog niet is geactiveerd.
@@ -491,7 +491,7 @@ nl:
       pdf: PDF
       city: Plaats
       country: Land
-      line_1: Lijn 1
+      line_1: Regel 1
       line_2: Regel 2
       phone: Telefoonnummer
       postal_code: Postcode
@@ -534,7 +534,7 @@ nl:
       to_last_name: Achternaam
       to_contact_first_name: Voornaam contactpersoon
       to_contact_last_name: Achternaam contactpersoon
-      to_contact_email: E-mailadres
+      to_contact_email: E-mailadres contactpersoon
       to_contact_phone: Telefoonnummer contactpersoon
       line_items: Regelitems
       pdf: PDF
@@ -594,14 +594,14 @@ nl:
       used_credits: Gebruikte plaatsen
       valid_grouped_organization_credits: Geldige plaatsen (totaal)
       used_grouped_organization_credits: Gebruikte plaatsen (totaal)
-      create_collaborator_on_lms_from_import: Aanmaak van medewerker op LMS tijdens import (of aanmaken)
+      create_collaborator_on_lms_from_import: Aanmaak van medewerker in LMS tijdens import (of aanmaken)
       name: Naam van de organisatie
       learners_count: Aantal cursisten
       last_name: Achternaam manager
       first_name: Voornaam manager
       email: E-mailadres manager
       allow_buy_budget: Budgetmodus inschakelen
-      enable_collaborator_upload: Medewerkers uploaden inschakelen
+      enable_collaborator_upload: Uploaden van medewerkers inschakelen
       organization_owner: Organisatiemanager
       tax_number: BTW-nummer
       phone: Telefoon
@@ -637,7 +637,7 @@ nl:
       tags: Tags
       font: Lettertype
       app_logo_footer: Logo desktop (voettekst)
-      app_logo: Logo desktop (header)
+      app_logo: Logo desktop (koptekst)
       logo_1x1: Logo mobiel
       tag_background_color: Achtergrondkleur tags (tag voor Binnenkort beschikbaar)
       tag_text_color: Tekstkleur tags (tag voor Binnenkort beschikbaar)
@@ -695,7 +695,7 @@ nl:
       present_alternate_currencies_codes: Andere valuta's
       present_alternate_languages_codes: Andere talen
       activate_authors_module: Auteursmodule activeren
-      enable_search: Zoeken activeren
+      enable_search: Zoekfunctie activeren
       enable_contact_page: Contactpagina activeren
       show_filters_on_homepage: Filters tonen op startpagina
       support_email: E-mailadres ondersteuning
@@ -713,11 +713,11 @@ nl:
       backoffice_language: Backoffice-taal
       default_locale: Standaardtaal
       program_index_seo_title: SEO-titel cataloguspagina (index)
-      program_index_meta_description: Metabeschrijving cataloguspagina (index)
+      program_index_meta_description: Metaomschrijving cataloguspagina (index)
       program_index_og_title: OG-titel cataloguspagina (index)
       program_index_og_description: OG-omschrijving cataloguspagina (index)
       account_name: Accountnaam
-      account_subdomain: Accountsubdomein
+      account_subdomain: Subdomein account
       account_owner: Accounteigenaar
       locale: Taal
       moodle_lms_base_url: Basis-URL Moodle LMS
@@ -736,12 +736,12 @@ nl:
       to_tax_number: Belastingnummer
       user: Klant
       pdf_record: PDF
-      number: Factuurnummer
+      number: Nummer
       to_city: Plaats
       to_country: Land
       to_line_1: Regel 1
       to_line_2: Regel 2
-      to_phone: Telefoon
+      to_phone: Telefoonnummer
       to_postal_code: Postcode
       to_company_name: Bedrijfsnaam
       to_email: E-mailadres
@@ -760,7 +760,7 @@ nl:
         draft: Concept
         paid: Betaald
     billing_detail:
-      next_invoice_number: Volgend factuurnummer
+      next_invoice_number: Volgende factuurnummer
       invoice_prefix: Voorvoegsel factuurnaam
       current_increment: Startnummer factuur
       email: E-mailadres
@@ -784,9 +784,9 @@ nl:
       products: Producten
       is_default: Standaard
       catalogs_products: Producten
-      allow_user_signup: Registratie van gebruikers toestaan
+      allow_user_signup: Registratie van gebruiker toestaan
       allow_user_signin: Aanmelden van gebruiker toestaan
-      access_type: Toegangstype
+      access_type: Soort toegang
       access_types:
         public: Openbaar
         private: Privé
@@ -799,7 +799,7 @@ nl:
       organization: Organisatie
     ticket:
       customer: Klant
-      kind: Type verzoek
+      kind: Soort verzoek
       product: Product
       product_id: Product
       kinds:
@@ -894,8 +894,8 @@ nl:
       lms_id: LMS-ID
     three_sixty_learning/program:
       group_items: Geassocieerde groepen
-      best_seller_tag: Tag voor Best verkocht
-      short_description: Korte omschrijving (maximaal 120 tekens)
+      best_seller_tag: Tag voor Meest verkocht
+      short_description: Korte omschrijving (max. 120 tekens)
       recommended_programs: Aanbevolen programma's
       og_title: OG-titel
       og_description: OG-omschrijving
@@ -907,14 +907,14 @@ nl:
       lms_name: LMS-titel
       courses_programs: Cursussen
       image_cover: Omslagafbeelding
-      upcoming_date: Komende datum
+      upcoming_date: Aankomende datum
       argument_ids: Argumenten
       publication_status: Status
       author: Auteur
       category: Categorie
       goals: Doelen
       yunoo_title: Yunoo-titel
-      headline: Kopregel
+      headline: Kop
       description: Omschrijving
       created_at: Gemaakt op
       updated_at: Bijgewerkt op
@@ -934,7 +934,7 @@ nl:
       email: E-mailadres
       password: Wachtwoord
       email_recipient: E-mailadres voor ontvangen van meldingen
-      password_confirmation: Wachtwoord bevestiging
+      password_confirmation: Wachtwoordbevestiging
       accepted_legal_notice_at: Juridische kennisgeving
       first_name: Voornaam
       last_name: Achternaam
@@ -953,7 +953,7 @@ nl:
       accepted_legal_notice_at: Juridische kennisgeving
       first_name: Voornaam
       last_name: Achternaam
-      custom_field_values: Waarden aangepaste velden
+      custom_field_values: Waarden van aangepaste velden
     payment_transaction:
       invoice: Factuur
       stripe_charge_ids: Kosten-ID's van Stripe
@@ -990,7 +990,7 @@ nl:
     courses_program:
       visible: Weergeven
       program_id: Programma
-      course_id: Training
+      course_id: Cursus
       yunoo_title: Yunoo-titel
       preview_video_url: Voorvertoning van video (ingesloten YouTube-URL)
     testimonial:
@@ -1042,12 +1042,12 @@ nl:
       publication_configuration: Configuratie van publicaties
       stripe_integration: Stripe-integratie
       invoice_request: Verzoeken om factuur toestaan
-      show_price_details: Prijsspecificaties tonen
+      show_price_details: Prijsdetails weergeven
       allow_online_payment: Online betaling toestaan
-      allow_registration_request: Registratieverzoeken via formulier toestaan
-      quote_request: Offerteaanvragen toestaan
+      allow_registration_request: Registratieverzoek via formulier toestaan
+      quote_request: Verzoeken om offertes toestaan
       redirect_to_contact_form_for_registration: Omleiden naar contactformulier voor registratie
-      price_cents_currencies: Prijs in alternatieve valuta's
+      price_cents_currencies: Prijs in andere valuta's
       price_tiers: Prijsniveaus
       price_tiers_attributes:
         currency: Valuta
@@ -1062,9 +1062,9 @@ nl:
       arguments: Verkoopargumenten
       meta_description: Metaomschrijving
       og_description: OG-omschrijving
-      frequently_asked_questions: Veel gestelde vragen
-      rise_up_groups: Geassocieerde LMS groepen
-      three_sixty_learning_groups: Geassocieerde LMS groepen
+      frequently_asked_questions: Veelgestelde vragen
+      rise_up_groups: Geassocieerde LMS-groepen
+      three_sixty_learning_groups: Geassocieerde LMS-groepen
       three_sixty_learning_sessions: Selecteerbare sessies (als de aangepaste modus is gekozen bij de vorige stap)
       three_sixty_learning_path_sessions: Selecteerbare routesessies (als de aangepaste modus is gekozen bij de vorige stap)
       group_items: Geassocieerde groepen
@@ -1080,10 +1080,10 @@ nl:
       image_cover_2x1: "Omslagafbeelding (2x1)  (aanbevolen afmetingen: 1920 x 960)"
       image_cover_3x1: "Omslagafbeelding (3x1)  (aanbevolen afmetingen: 3057 x 1019)"
       image_cover_5x2: "Omslagafbeelding (5x2)  (aanbevolen afmetingen: 1821 x 728)"
-      duration_in_minutes: Duur (minuten)
+      duration_in_minutes: Duur (in minuten)
       groups: Geassocieerde groepen
       products_sessions: Selecteerbare sessies (als de aangepaste modus is geselecteerd)
-      path_sessions: Beschikbare pad sessies (als de aangepaste modus is gekozen)
+      path_sessions: Beschikbare routesessies (als de aangepaste modus is gekozen)
       sessions_selection_modes:
         not_applicable: 'Niet van toepassing'
         automatic_earliest_start_date_with_future_end_date: Automatische selectie (vroegste verstreken of toekomstige begindatum en toekomstige begindatum)
@@ -1092,8 +1092,8 @@ nl:
         display_sessions_with_future_start_date: Sessies met toekomstige begindatum weergeven
         custom: Aangepaste sessie weergeven (kies uit sessieselector)
       sessions: 'Beschikbare sessies voor selectie (indien leeg: standaard alle toekomstige sessies uit het geselecteerde programma)'
-      sessions_selection_mode: Weergavemodus voor sessie
-      funding: Type financiering
+      sessions_selection_mode: Weergavemodus voor sessies
+      funding: Soort financiering
       cpf_training_url: URL CPF-training
       stripe_product_name: Naam van Stripe-product
       stripe_product_description: Omschrijving van Stripe-product
@@ -1122,7 +1122,7 @@ nl:
       default_price_without_tax: Prijs exclusief belasting - in standaardvaluta
       price_currency: Valuta
       price_in_euros: Prijs
-      headline: Kopregel
+      headline: Kop
       order: Volgorde
       price_recurring_interval: Factureringsinterval
       price_recurring_intervals:
@@ -1131,7 +1131,7 @@ nl:
         month: Maandelijks
         year: Jaarlijks
       acquisition_mode: Afrekenmodus
-      payment_mode: Betalingsmodus
+      payment_mode: Betaalwijze
       payment_modes:
         live: Live
         test: Test
@@ -1146,12 +1146,12 @@ nl:
       publication_statuses:
         published: Gepubliceerd
         draft: Concept
-        upcoming: Aankomend
+        upcoming: Aankomende
     author:
       avatar: Avatar
       first_name: Voornaam
       last_name: Achternaam
-      headline: Kopregel
+      headline: Kop
       email: E-mailadres
       twitter_url: Twitter-URL
       linkedin_url: Linkedin-URL
@@ -1276,7 +1276,7 @@ nl:
         to_country: Land
         to_line_1: Regel 1
         to_line_2: Regel 2
-        to_phone: Telefoon
+        to_phone: Telefoonnummer
         to_postal_code: Postcode
         to_company_name: Bedrijfsnaam
         to_email: E-mailadres
@@ -1400,7 +1400,7 @@ nl:
         first_name: Voornaam manager
         email: E-mailadres manager
         allow_buy_budget: Budgetmodus inschakelen
-        enable_collaborator_upload: Medewerkers uploaden inschakelen
+        enable_collaborator_upload: Uploaden van medewerkers inschakelen
         organization_owner: Organisatiemanager
         tax_number: BTW-nummer
         phone: Telefoon
@@ -1436,8 +1436,8 @@ nl:
         tags: Tags
         font: Lettertype
         app_logo_footer: Logo desktop (voettekst)
-        app_logo: Logo desktop (header)
-        logo_1x1: Logo voor mobiel
+        app_logo: Logo desktop (koptekst)
+        logo_1x1: Logo mobiel
         tag_background_color: Achtergrondkleur tags (tag voor Binnenkort beschikbaar)
         tag_text_color: Tekstkleur tags (tag voor Binnenkort beschikbaar)
         base_text_color: Basistekstkleur
@@ -1459,7 +1459,7 @@ nl:
         iban: IBAN
         bic: BIC
         search: Zoeken
-        root_redirect_url: Hoofd-URL voor omleiding
+        root_redirect_url: Basis-URL voor omleiding
         options: Opties
         billing_details: Factureringsgegevens
         support: Ondersteuning
@@ -1473,7 +1473,7 @@ nl:
         bank_account_details: Bankrekeninggegevens
         design_settings: Ontwerpinstellingen
         subscription_config: Configuratie van abonnementen
-        admin_primary_color: Primaire kleur beheer
+        admin_primary_color: Primaire kleur voor beheer
         google_map_api_key: API-sleutel Google Maps
         bank_account_name: Bankrekeningnaam
         billing_details_company_name: Bedrijfsnaam
@@ -1496,13 +1496,13 @@ nl:
         activate_authors_module: Auteursmodule activeren
         enable_search: Zoekfunctie activeren
         enable_contact_page: Contactpagina activeren
-        show_filters_on_homepage: Toon filters op de homepage
+        show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
         email_recipient: E-mailadres voor ontvangen van meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
-        active_languages_filter: Zichtbare filters voor financieringen
+        active_languages_filter: Zichtbare filters voor talen
         active_skills_filter: Zichtbare filters voor vaardigheden
         active_entities_filter: Zichtbare entiteitenfilters
         google_tag_manager_container_id: GTM-container-ID
@@ -1516,21 +1516,21 @@ nl:
         program_index_og_title: OG-titel cataloguspagina (index)
         program_index_og_description: OG-omschrijving cataloguspagina (index)
         account_name: Accountnaam
-        account_subdomain: Account subdomein
-        account_owner: Account eigenaar
+        account_subdomain: Subdomein account
+        account_owner: Accounteigenaar
         locale: Taal
-        moodle_lms_base_url: Moodle LMS basis URL
-        three_sixty_learning_base_url: 360Learning LMS basis URL
-        three_sixty_learning_api_key: API sleutel 360Learning
+        moodle_lms_base_url: Basis-URL Moodle LMS
+        three_sixty_learning_base_url: Basis-URL 360Learning LMS
+        three_sixty_learning_api_key: API-sleutel 360Learning
         three_sixty_learning_company_id: Organisatie-ID 360Learning
-        three_sixty_learning_sso_secret: Geheime SSO
+        three_sixty_learning_sso_secret: SSO-geheim
         revocation_notice_period_in_days: Termijn voor kennisgeving van opzegging in dagen
-        subscription_grace_period_in_days: Coulanceperiode voor abonnement in dagen
+        subscription_grace_period_in_days: Respijttermijn voor abonnement in dagen
         rise_up_partner_id: RiseUp-partner
       invoice:
         purchase_order_number: Inkoopordernummer
         billable_kind:
-          individual: Individu
+          individual: Individueel
           company: Bedrijf
         to_tax_number: Belastingnummer
         user: Klant
@@ -1540,10 +1540,10 @@ nl:
         to_country: Land
         to_line_1: Regel 1
         to_line_2: Regel 2
-        to_phone: Telefoon
+        to_phone: Telefoonnummer
         to_postal_code: Postcode
         to_company_name: Bedrijfsnaam
-        to_email: E-mail
+        to_email: E-mailadres
         to_first_name: Voornaam
         to_last_name: Achternaam
         to_contact_first_name: Voornaam contactpersoon
@@ -1559,7 +1559,7 @@ nl:
           draft: Concept
           paid: Betaald
       billing_detail:
-        next_invoice_number: Volgend factuurnummer
+        next_invoice_number: Volgende factuurnummer
         invoice_prefix: Voorvoegsel factuurnaam
         current_increment: Startnummer factuur
         email: E-mailadres
@@ -1672,14 +1672,14 @@ nl:
         description: Omschrijving
         embeddable_url: Ingesloten bron-URL
       three_sixty_learning/course:
-        duration_in_minutes: Duur (in minuten)
+        duration_in_minutes: Duur in minuten
         preview_video_url: Voorvertoning van video
         description: Omschrijving
         yunoo_title: Titel
       three_sixty_learning/path_session:
         lms_name: LMS-titel
         end_date: Einddatum
-        details: Détails
+        details: Details
         lms_id: LMS-ID
       three_sixty_learning/group:
         name: LMS-titel
@@ -1713,7 +1713,7 @@ nl:
         category: Categorie
         goals: Doelen
         yunoo_title: Yunoo-titel
-        headline: Kopregel
+        headline: Kop
         description: Omschrijving
         created_at: Gemaakt op
         updated_at: Bijgewerkt op
@@ -1743,7 +1743,7 @@ nl:
           administrator: Beheerder
           manager: Manager
           account_owner: Accounteigenaar
-        created_at: Aangemaakt op
+        created_at: Gemaakt op
         payment_transactions: Aankopen
         registrations: Inschrijvingen
         email: e-mailadres
@@ -1764,7 +1764,7 @@ nl:
         unit_price: Stukprijs
         price: Prijs
         total_amount_without_tax: Totaal exclusief belasting
-        total_amount_tax: BTW-bedrag
+        total_amount_tax: Belastingbedrag
         total_amount_discount: Totale korting
         created_at: Datum
         total_with_tax: Totaal inclusief belasting
@@ -1782,8 +1782,8 @@ nl:
         question: Vraag
         position: Positie
       course:
-        duration_in_minutes: Duur (in minuten)
-        preview_video_url: Voorbeeld video
+        duration_in_minutes: Duur in minuten
+        preview_video_url: Voorvertoning van video
         description: Omschrijving
         yunoo_title: Titel
       courses_program:
@@ -1797,7 +1797,7 @@ nl:
         identifier: Identificatiecode
         content: Inhoud
         image: Afbeelding
-        learner_title: Titel van de cursist
+        learner_title: Titel van cursist
         name: Naam
         learner_full_name: Volledige naam
       category:
@@ -1835,7 +1835,7 @@ nl:
         seo_configuration: SEO-configuratie
         marketing: Marketing
         learning_configuration: Configuratie van leerroutes
-        funding_configuration: Beschikbare financiering
+        funding_configuration: Beschikbare financieringen
         registration_configuration: Configuratie van registraties
         pricing_configuration: Configuratie van prijzen
         publication_configuration: Configuratie van publicaties
@@ -1879,7 +1879,7 @@ nl:
         image_cover_2x1: 'Omslagafbeelding (2x1)  (aanbevolen afmetingen: 1920 x 960)'
         image_cover_3x1: 'Omslagafbeelding (3x1)  (aanbevolen afmetingen: 3057 x 1019)'
         image_cover_5x2: 'Omslagafbeelding (5x2)  (aanbevolen afmetingen: 1821 x 728)'
-        duration_in_minutes: Duur (minuten)
+        duration_in_minutes: Duur (in minuten)
         groups: Geassocieerde groepen
         products_sessions: Selecteerbare sessies (als de aangepaste modus is geselecteerd)
         path_sessions: Beschikbare routesessies (als de aangepaste modus is gekozen)
@@ -1887,7 +1887,7 @@ nl:
           not_applicable: Niet van toepassing
           automatic_earliest_start_date_with_future_end_date: Automatische selectie (vroegste verstreken of toekomstige begindatum en toekomstige begindatum)
           automatic_next_earliest_future_start_date: Automatische selectie (vroegste toekomstige begindatum)
-          display_sessions_with_future_end_date: Sessies met een toekomstige einddatum weergeven
+          display_sessions_with_future_end_date: Sessies met toekomstige einddatum weergeven
           display_sessions_with_future_start_date: Sessies met toekomstige begindatum weergeven
           custom: Aangepaste sessie weergeven (kies uit sessieselector)
         sessions: 'Beschikbare sessies voor selectie (indien leeg: standaard alle toekomstige sessies uit het geselecteerde programma)'
@@ -1905,7 +1905,7 @@ nl:
         sales_and_billing: Verkoop en facturering
         settings: Instellingen
         content: Inhoud
-        ranking_percentage: Tevredenheidsgraad (%)
+        ranking_percentage: Tevredenheidspercentage (%)
         learning_item: Gerelateerd LMS-object
         display_price_kind: Prijs weergeven
         display_price_kinds:
@@ -1921,15 +1921,15 @@ nl:
         default_price_without_tax: Prijs exclusief belasting - in standaardvaluta
         price_currency: Valuta
         price_in_euros: Prijs
-        headline: Kopregel
-        order: Bestelling
+        headline: Kop
+        order: Volgorde
         price_recurring_interval: Factureringsinterval
         price_recurring_intervals:
           day: Dagelijks
           week: Wekelijks
           month: Maandelijks
           year: Jaarlijks
-        acquisition_mode: Checkoutmodus
+        acquisition_mode: Afrekenmodus
         payment_mode: Betaalwijze
         payment_modes:
           live: Live
@@ -1939,7 +1939,7 @@ nl:
           free: Gratis
           payment: Eenmalige betaling
           subscription: Abonnement
-          training_request: Trainingverzoek
+          training_request: Trainingsverzoek
           tiered: Gestaffeld
           tiered_with_subscription: Gestaffeld met abonnement
         publication_statuses:
@@ -1950,7 +1950,7 @@ nl:
         avatar: Avatar
         first_name: Voornaam
         last_name: Achternaam
-        headline: Kopregel
+        headline: Kop
         email: E-mailadres
         twitter_url: Twitter-URL
         linkedin_url: Linkedin-URL
@@ -2247,11 +2247,11 @@ nl:
         tag_text_color: Tekstkleur tags (tag voor Binnenkort beschikbaar)
         base_text_color: Basistekstkleur
         text_color_on_gradient: Tekstkleur op achtergrond met verloop (startpagina, doelen op trainingspagina)
-        btn_primary_background_color: Primaire knoppen achtergrondkleur (Meer weten, Nu kopen)
-        btn_primary_text_color: Tekstkleur primaire knoppen (Meer informatie, Nu kopen)
+        btn_primary_background_color: Achtergrondkleur primaire knoppen (Meer weten, Nu kopen)
+        btn_primary_text_color: Tekstkleur primaire knoppen (Meer weten, Nu kopen)
         btn_secondary_background_color: Achtergrondkleur secundaire knoppen (Toevoegen aan winkelwagen)
         btn_secondary_text_color: Tekstkleur secundaire knoppen (Toevoegen aan winkelwagen)
-        btn_tertiary_background_color: Achtergrondkleur tertiaire knoppen (Winkelwagen openen)
+        btn_tertiary_background_color: Achtergrondkleur tertiaire knoppen (Naar winkelwagen)
         btn_tertiary_text_color: Tekstkleur secundaire knoppen (Naar winkelwagen)
         background_gradient_start: Startkleur van verloop (startpagina, doelen op trainingspagina)
         background_gradient_end: Eindkleur van verloop (startpagina, doelen op trainingspagina)
@@ -2264,7 +2264,7 @@ nl:
         iban: IBAN
         bic: BIC
         search: Zoeken
-        root_redirect_url: Hoofd-URL voor omleiding
+        root_redirect_url: Basis-URL voor omleiding
         options: Opties
         billing_details: Factureringsgegevens
         support: Ondersteuning
@@ -2272,13 +2272,13 @@ nl:
         stripe_integration: Stripe-integratie
         live_stripe_webhook_signature: Live Stripe webhook handtekening
         test_stripe_webhook_signature: Toets Stripe webhook handtekening
-        payment_integration: Betaalintegratie
+        payment_integration: Betalingsintegratie
         lms_integration: LMS-integratie
         website_tracking: Websitetracking
         bank_account_details: Bankrekeninggegevens
         design_settings: Ontwerpinstellingen
         subscription_config: Configuratie van abonnementen
-        admin_primary_color: Primaire kleur beheer
+        admin_primary_color: Primaire kleur voor beheer
         google_map_api_key: API-sleutel Google Maps
         bank_account_name: Bankrekeningnaam
         billing_details_company_name: Bedrijfsnaam
@@ -2345,7 +2345,7 @@ nl:
         to_country: Land
         to_line_1: Regel 1
         to_line_2: Regel 2
-        to_phone: Telefoon
+        to_phone: Telefoonnummer
         to_postal_code: Postcode
         to_company_name: Bedrijfsnaam
         to_email: E-mailadres
@@ -2364,7 +2364,7 @@ nl:
           draft: Concept
           paid: Betaald
       billing_detail:
-        next_invoice_number: Volgend factuurnummer
+        next_invoice_number: Volgende factuurnummer
         invoice_prefix: Voorvoegsel factuurnaam
         current_increment: Startnummer factuur
         email: E-mailadres
@@ -2424,7 +2424,7 @@ nl:
         user: Klant
         user_id: Klant
         program: Programma
-        learners_count: Hoeveel mensen wilt u opleiden?
+        learners_count: Hoeveel mensen wilt u trainen?
         themes_of_interest: Onderwerpen van interesse
         statuses:
           to_do: Te doen
@@ -2444,7 +2444,7 @@ nl:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Huidige medewerker
+          current_employee: Huidige werknemer
           job_seeker: Werkzoekende
           company: Bedrijf
           student: Student
@@ -2507,23 +2507,23 @@ nl:
         languages: Talen
         programs_skills: Vaardigheden
         future_sessions: Toekomstige sessies
-        default_lms_image: Standaardafbeelding van LMS
+        default_lms_image: Standaardafbeelding uit LMS
         lms_name: LMS-titel
         courses_programs: Cursussen
         image_cover: Omslagafbeelding
-        upcoming_date: Komende datum
+        upcoming_date: Aankomende datum
         argument_ids: Argumenten
         publication_status: Status
         author: Auteur
         category: Categorie
         goals: Doelen
         yunoo_title: Yunoo-titel
-        headline: Kopregel
+        headline: Kop
         description: Omschrijving
         created_at: Gemaakt op
         updated_at: Bijgewerkt op
         author_id: Auteur
-        no_available_open_session: Er zijn geen sessies die overeenkomen met de door u gekozen modus
+        no_available_open_session: Er zijn geen sessies die overeenkomen met de door u geselecteerde modus
         open_for_registrations_session_presenter: Klanten worden toegevoegd aan de volgende sessie
         session_subscription_modes:
           unique: Uniek
@@ -2617,7 +2617,7 @@ nl:
       subscription:
         canceled_at: Geannuleerd op
         current_period_end: Einde huidige periode
-        current_period_start: Start huidige periode
+        current_period_start: Begin huidige periode
         cancel_at: Annuleren op
         status: Status
         user: Koper
@@ -2645,7 +2645,7 @@ nl:
         pricing_configuration: Configuratie van prijzen
         publication_configuration: Configuratie van publicaties
         stripe_integration: Stripe-integratie
-        invoice_request: Verzoeken om facturen toestaan
+        invoice_request: Verzoeken om factuur toestaan
         show_price_details: Prijsdetails weergeven
         allow_online_payment: Online betaling toestaan
         allow_registration_request: Registratieverzoek via formulier toestaan
@@ -2675,14 +2675,14 @@ nl:
         yunoo_title: Yunoo-titel
         display_image: Afbeelding weergeven
         argument_ids: Verkoopargumenten
-        author: Trainer
+        author: Begeleider
         publication_status: Gepubliceerd in
         categories: Categorieën
         author_id: Auteur
         skills: Vaardigheden
-        image_cover: Standaard afbeelding omslag
+        image_cover: Standaard omslagafbeelding
         image_cover_2x1: 'Omslagafbeelding (2x1)  (aanbevolen afmetingen: 1920 x 960)'
-        image_cover_3x1: 'Omslagafbeelding (2x1)  (aanbevolen afmetingen: 3057 x 1019)'
+        image_cover_3x1: 'Omslagafbeelding (3x1)  (aanbevolen afmetingen: 3057 x 1019)'
         image_cover_5x2: 'Omslagafbeelding (5x2)  (aanbevolen afmetingen: 1821 x 728)'
         duration_in_minutes: Duur (in minuten)
         groups: Geassocieerde groepen
@@ -2694,10 +2694,10 @@ nl:
           automatic_next_earliest_future_start_date: Automatische selectie (vroegste toekomstige begindatum)
           display_sessions_with_future_end_date: Sessies met toekomstige einddatum weergeven
           display_sessions_with_future_start_date: Sessies met toekomstige begindatum weergeven
-          custom: Toon aangepaste sessie (kies uit sessiesselectie)
+          custom: Aangepaste sessie weergeven (kies uit sessieselector)
         sessions: 'Beschikbare sessies voor selectie (indien leeg: standaard alle toekomstige sessies uit het geselecteerde programma)'
         sessions_selection_mode: Weergavemodus voor sessies
-        funding: Type financiering
+        funding: Soort financiering
         cpf_training_url: URL CPF-training
         stripe_product_name: Naam van Stripe-product
         stripe_product_description: Omschrijving van Stripe-product
@@ -2710,9 +2710,9 @@ nl:
         sales_and_billing: Verkoop & facturering
         settings: Instellingen
         content: Inhoud
-        ranking_percentage: Tevredenheidsgraad (%)
+        ranking_percentage: Tevredenheidspercentage (%)
         learning_item: Gerelateerd LMS-object
-        display_price_kind: Prijsweergave
+        display_price_kind: Prijs weergeven
         display_price_kinds:
           price_with_tax: Prijs inclusief belasting
           price_without_tax: Prijs exclusief belasting
@@ -2723,11 +2723,11 @@ nl:
         default_price_without_tax_cents: Prijs exclusief belasting - in standaardvaluta
         default_price_with_tax_cents: Prijs inclusief belasting - in standaardvaluta
         default_price_with_tax: Prijs inclusief belasting - in standaardvaluta
-        default_price_without_tax: Prijs exclusief belasting - in standaard valuta
+        default_price_without_tax: Prijs exclusief belasting - in standaardvaluta
         price_currency: Valuta
         price_in_euros: Prijs
         headline: Kop
-        order: Bestelling
+        order: Volgorde
         price_recurring_interval: Factureringsinterval
         price_recurring_intervals:
           day: Dagelijks
@@ -2735,7 +2735,7 @@ nl:
           month: Maandelijks
           year: Jaarlijks
         acquisition_mode: Afrekenmodus
-        payment_mode: Betalingsmodus
+        payment_mode: Betaalwijze
         payment_modes:
           live: Live
           test: Test
@@ -2755,7 +2755,7 @@ nl:
         avatar: Avatar
         first_name: Voornaam
         last_name: Achternaam
-        headline: Kopregel
+        headline: Kop
         email: E-mailadres
         twitter_url: Twitter-URL
         linkedin_url: Linkedin-URL
@@ -2843,7 +2843,7 @@ nl:
         other: Waarden van aangepaste velden
       yunoo/custom_field_definitions:
         one: Definitie van aangepast veld
-        other: Definitie van aangepaste velden
+        other: Definities van aangepaste velden
       catalogs_product:
         one: Product
         other: Producten
@@ -3269,7 +3269,7 @@ nl:
         base_text_color: Basistekstkleur
         text_color_on_gradient: Tekstkleur op achtergrond met verloop (startpagina, doelen op trainingspagina)
         btn_primary_background_color: Achtergrondkleur primaire knoppen (Meer weten, Nu kopen)
-        btn_primary_text_color: Tekstkleur primaire knoppen (Meer informatie, Nu kopen)
+        btn_primary_text_color: Tekstkleur primaire knoppen (Meer weten, Nu kopen)
         btn_secondary_background_color: Achtergrondkleur secundaire knoppen (Toevoegen aan winkelwagen)
         btn_secondary_text_color: Tekstkleur secundaire knoppen (Toevoegen aan winkelwagen)
         btn_tertiary_background_color: Achtergrondkleur tertiaire knoppen (Naar winkelwagen)
@@ -3285,7 +3285,7 @@ nl:
         iban: IBAN
         bic: BIC
         search: Zoeken
-        root_redirect_url: Hoofd-URL voor omleiding
+        root_redirect_url: Basis-URL voor omleiding
         options: Opties
         billing_details: Factureringsgegevens
         support: Ondersteuning
@@ -3293,13 +3293,13 @@ nl:
         stripe_integration: Stripe-integratie
         live_stripe_webhook_signature: Live Stripe webhook handtekening
         test_stripe_webhook_signature: Toets Stripe webhook handtekening
-        payment_integration: Betaalintegratie
+        payment_integration: Betalingsintegratie
         lms_integration: LMS-integratie
         website_tracking: Websitetracking
         bank_account_details: Bankrekeninggegevens
         design_settings: Ontwerpinstellingen
         subscription_config: Configuratie van abonnementen
-        admin_primary_color: Primaire kleur beheer
+        admin_primary_color: Primaire kleur voor beheer
         google_map_api_key: API-sleutel Google Maps
         bank_account_name: Bankrekeningnaam
         billing_details_company_name: Bedrijfsnaam
@@ -3315,7 +3315,7 @@ nl:
         billing_details_send_invoice_after_checkout: Factuur automatisch verzenden
         billing_details_current_increment: Startnummer factuur
         enable_sign_ups: Enterprise-banner tonen
-        default_currency_code: Standaard valuta
+        default_currency_code: Standaardvaluta
         default_language_code: Standaardtaal
         present_alternate_currencies_codes: Andere valuta's
         present_alternate_languages_codes: Andere talen
@@ -3333,7 +3333,7 @@ nl:
         active_entities_filter: Zichtbare entiteitenfilters
         google_tag_manager_container_id: GTM-container-id
         send_customer_confirmation_email: Klant bevestigingsmail sturen
-        maintenance_message: Onderhoudsmelding
+        maintenance_message: Onderhoudsbericht
         maintenance_mode: Onderhoudsmodus
         backoffice_language: Backoffice-taal
         default_locale: Standaardtaal
@@ -3379,7 +3379,7 @@ nl:
         line_items: Regelitems
         pdf: PDF
         statuses:
-          open: Open
+          open: Openstaand
           accepted: Geaccepteerd
           canceled: Geannuleerd
           draft: Concept
@@ -3411,7 +3411,7 @@ nl:
         catalogs_products: Producten
         allow_user_signup: Registratie van gebruiker toestaan
         allow_user_signin: Aanmelden van gebruiker toestaan
-        access_type: Toegangstype
+        access_type: Soort toegang
         access_types:
           public: Openbaar
           private: Privé
@@ -3539,7 +3539,7 @@ nl:
         category: Categorie
         goals: Doelen
         yunoo_title: Yunoo-titel
-        headline: Kopregel
+        headline: Kop
         description: Omschrijving
         created_at: Gemaakt op
         updated_at: Bijgewerkt op
@@ -3569,7 +3569,7 @@ nl:
           administrator: Beheerder
           manager: Manager
           account_owner: Accounteigenaar
-        created_at: Aangemaakt op
+        created_at: Gemaakt op
         payment_transactions: Aankopen
         registrations: Inschrijvingen
         email: e-mailadres
@@ -3578,7 +3578,7 @@ nl:
         accepted_legal_notice_at: Juridische kennisgeving
         first_name: Voornaam
         last_name: Achternaam
-        custom_field_values: Waarden van aangepaste velden
+        custom_field_values: Waarden van aangepast veld
       payment_transaction:
         invoice: Factuur
         stripe_charge_ids: Kosten-ID's van Stripe
@@ -3623,7 +3623,7 @@ nl:
         identifier: Identificatiecode
         content: Inhoud
         image: Afbeelding
-        learner_title: Titel van de cursist
+        learner_title: Titel van cursist
         name: Naam
         learner_full_name: Volledige naam
       category:
@@ -3637,13 +3637,13 @@ nl:
         skill: Naam
       subscription:
         canceled_at: Geannuleerd op
-        current_period_end: Einde lopende periode
+        current_period_end: Begin huidige periode
         current_period_start: Begin huidige periode
         cancel_at: Annuleren op
         status: Status
         user: Koper
         registrations: Registraties
-        access_histories: Toegangsgeschiedenissen
+        access_histories: Toegangsgeschiedenis
         start_date: Begindatum
       manager:
         email: E-mailadres
@@ -3667,7 +3667,7 @@ nl:
         publication_configuration: Configuratie van publicaties
         stripe_integration: Stripe-integratie
         invoice_request: Verzoeken om factuur toestaan
-        show_price_details: Prijsspecificaties tonen
+        show_price_details: Prijsdetails weergeven
         allow_online_payment: Online betaling toestaan
         allow_registration_request: Registratieverzoek via formulier toestaan
         quote_request: Verzoeken om offertes toestaan
@@ -3682,7 +3682,7 @@ nl:
           price_with_tax_cents: Prijs inclusief belasting
         fundings:
           cpf: CPF
-        seo_title: SEO titel
+        seo_title: SEO-titel
         og_title: OG-titel
         arguments: Verkoopargumenten
         meta_description: Metaomschrijving
@@ -3702,10 +3702,10 @@ nl:
         author_id: Auteur
         skills: Vaardigheden
         image_cover: Standaard omslagafbeelding
-        image_cover_2x1: 'Afbeelding omslag (2x1) (Aanbevolen afmetingen: 1920 x 960)'
-        image_cover_3x1: 'Omslagafbeelding (2x1)  (aanbevolen afmetingen: 3057 x 1019)'
+        image_cover_2x1: 'Omslagafbeelding (2x1)  (aanbevolen afmetingen: 1920 x 960)'
+        image_cover_3x1: 'Omslagafbeelding (3x1)  (aanbevolen afmetingen: 3057 x 1019)'
         image_cover_5x2: 'Omslagafbeelding (5x2)  (aanbevolen afmetingen: 1821 x 728)'
-        duration_in_minutes: Duur (minuten)
+        duration_in_minutes: Duur (in minuten)
         groups: Geassocieerde groepen
         products_sessions: Selecteerbare sessies (als de aangepaste modus is geselecteerd)
         path_sessions: Beschikbare routesessies (als de aangepaste modus is gekozen)
@@ -3718,7 +3718,7 @@ nl:
           custom: Aangepaste sessie weergeven (kies uit sessieselector)
         sessions: 'Beschikbare sessies voor selectie (indien leeg: standaard alle toekomstige sessies uit het geselecteerde programma)'
         sessions_selection_mode: Weergavemodus voor sessies
-        funding: Type financiering
+        funding: Soort financiering
         cpf_training_url: URL CPF-training
         stripe_product_name: Naam van Stripe-product
         stripe_product_description: Omschrijving van Stripe-product
@@ -3733,7 +3733,7 @@ nl:
         content: Inhoud
         ranking_percentage: Tevredenheidspercentage (%)
         learning_item: Gerelateerd LMS-object
-        display_price_kind: Prijsweergave
+        display_price_kind: Prijs weergeven
         display_price_kinds:
           price_with_tax: Prijs inclusief belasting
           price_without_tax: Prijs exclusief belasting
@@ -3747,7 +3747,7 @@ nl:
         default_price_without_tax: Prijs exclusief belasting - in standaardvaluta
         price_currency: Valuta
         price_in_euros: Prijs
-        headline: Kopregel
+        headline: Kop
         order: Volgorde
         price_recurring_interval: Factureringsinterval
         price_recurring_intervals:
@@ -3755,8 +3755,8 @@ nl:
           week: Wekelijks
           month: Maandelijks
           year: Jaarlijks
-        acquisition_mode: Checkoutmodus
-        payment_mode: Betaalmodus
+        acquisition_mode: Afrekenmodus
+        payment_mode: Betaalwijze
         payment_modes:
           live: Live
           test: Test
@@ -3776,7 +3776,7 @@ nl:
         avatar: Avatar
         first_name: Voornaam
         last_name: Achternaam
-        headline: Kopregel
+        headline: Kop
         email: E-mailadres
         twitter_url: Twitter-URL
         linkedin_url: Linkedin-URL
@@ -4204,7 +4204,7 @@ nl:
     collaborator_modal:
       registrations: Inschrijvingen
     collaborator_details:
-      registered_on: Aangemaakt op
+      registered_on: Gemaakt op
       email: E-mailadres
     select_account:
       select_account_type:
@@ -4219,7 +4219,7 @@ nl:
           invoice: Selecteer welk type account u wilt aanmaken om uw verzoek om facturen af te ronden
           quote: Selecteer welk type account u wilt aanmaken om uw verzoek om een offerte af te ronden
       individual_account:
-        title: Maak een persoonlijk account aan
+        title: Persoonlijk account aanmaken
         description: Met een persoonlijk account kunt u de catalogus raadplegen en trainingen kopen om uzelf te trainen.
       already_have_account:
         title: Heeft u al een account? Meld u aan
@@ -4433,8 +4433,8 @@ nl:
             remove: Product verwijderen
       new:
         line_items:
-          add_item: Voeg een product toe
-        title: Verzoek om factuur
+          add_item: Product toevoegen
+        title: Verzoeken om een factuur
         description: Vul het onderstaande formulier in om een factuur aan te maken. U kunt deze later online of via een bankoverschrijving betalen
         finalize_invoice_billing_detail_form:
           title: "Aanmaken van factuur voltooien"
@@ -4462,7 +4462,7 @@ nl:
         actions:
           create_invoice: "Factuur aanmaken"
       show:
-        bic: SWIFT/BIC
+        bic: BIC
         iban: IBAN
         bank_name: Bank
         access_trainings: Toegang tot uw trainingen
@@ -4472,7 +4472,7 @@ nl:
         pay_by_wire_transfer: "u kunt betalen via overschrijving naar de volgende bankrekening:"
         table:
           iban: IBAN
-          bic: SWIFT/BIC
+          bic: BIC
           bank_name: Bank
         support_details: Als u problemen ondervindt bij de training, kunt u contact met ons opnemen via onze <a href=%{contact_page_path}>contactpagina<a/>.
         subtotal: Totaal (HT)
@@ -4487,7 +4487,7 @@ nl:
           generated: "U kunt uw factuur downloaden door op de onderstaande knop te klikken. U ontvangt deze ook per e-mail."
       yunoo_invoice:
         title: Uw factuur
-        created_at: Aangemaakt op
+        created_at: Gemaakt op
         tax_number: Btw-nummer
         payment_method:
           label: Betaalmethode
@@ -4517,7 +4517,7 @@ nl:
         rejected: Uw registratieverzoek is afgewezen. U wordt per e-mailadres op de hoogte gesteld
         approved_subject_to_payment: Uw registratieverzoek is goedgekeurd onder voorbehoud van betaling. U ontvangt een betalingslink per e-mailadres om uw registratie te voltooien
         payment_completed: Uw betaling is ontvangen. U ontvangt een e-mailadres met toegang tot uw trainingen
-      cta: Toegang tot training
+      cta: Toegang tot cursus
       important_informations: Belangrijk
       enterprise_space: Toegang tot dashboard
       about_training:
@@ -4566,12 +4566,12 @@ nl:
           first_name: Voornaam
           last_name: Achternaam
           password: Wachtwoord
-          password_confirmation: Wachtwoord bevestigen
+          password_confirmation: Wachtwoordbevestiging
       registrations:
         new:
           account_type:
             label: Welk type account wilt u aanmaken?
-            individual_learner: Individueel account (om uzelf te trainen)
+            individual_learner: Persoonlijk account (om uzelf te trainen)
             team: Collectief account (om uw team te trainen)
           title_checkout_started_html:
             registration_request: <strong>Maak een account aan</strong> om uw registratieverzoek af te ronden
@@ -4588,7 +4588,7 @@ nl:
           last_name: Achternaam
           email: E-mailadres
           password: Wachtwoord
-          password_confirmation: Wachtwoord bevestigen
+          password_confirmation: Wachtwoordbevestiging
           create_account: Account aanmaken
       sessions:
         new:
@@ -4650,7 +4650,7 @@ nl:
         submit: Bevestigen
     products:
       search_bar:
-        placeholder: Een training zoeken
+        placeholder: Zoek...
       search:
         without_query:
           result: "%{results_count} resultaat"
@@ -4670,7 +4670,7 @@ nl:
           free: Gratis cursussen
       show:
         registration_request: Registreren
-        invoice_request: Verzoeken om factuur
+        invoice_request: Verzoeken om een factuur
         request_quote: Offerte aanvragen
         register: Registreren
         duration:
@@ -4723,11 +4723,11 @@ nl:
         recommendation: Een andere cursus die u misschien interessant vindt
         recommendations: Andere cursussen die u misschien interessant vindt
         access_course:
-          cta_text: Toegang tot training
+          cta_text: Toegang tot cursus
           confirm_redirection: U staat op het punt om te worden doorgestuurd naar ons e-learning platform.
           wait: Even geduld alstublieft... uw registratie wordt verwerkt. Als de toegangsknop niet verschijnt, controleer dan uw mailbox om toegang te krijgen tot uw trainingsruimte.
         session_selectable_cta: KIES EEN SESSIE
-        callback_cta: Verzoekdetails
+        callback_cta: Details opvragen
         description: In samenvatting
         prerequisites: Randvoorwaarden
         goals: Doelen
@@ -4748,6 +4748,7 @@ nl:
         filter_by_skill: Filteren op vaardigheid
         filter_by_category: Filteren op categorie
         filter_by_entity: Filteren op partners
+        filter_by_duration: Filteren op duur
         featured_category: '%{category} cursussen'
         featured_language: 'Cursussen in'
         admin:

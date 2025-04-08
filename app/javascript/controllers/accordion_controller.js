@@ -13,6 +13,11 @@ export default class extends Controller {
     this.expandableTarget : 
     document.querySelector(`[data-accordion-id="${this.idValue}"]`)
     this.animating = false
+    // Auto-expand if already marked as expanded in HTML
+    if (this.element.getAttribute("aria-expanded") === "true") {
+      const expandableHeight = this.totalHeight(this.expandableElement);
+      this.expand(expandableHeight);
+    }
     if (this.hasSubitemTarget) {
       this.subitemTargets.forEach((subitem, index) => {
         subitem.style.transitionDelay = `${(index + 1) * 50}ms`

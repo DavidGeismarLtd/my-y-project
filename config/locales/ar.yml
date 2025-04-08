@@ -1026,7 +1026,7 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
-      position: Position
+      position: الموقع
       registration_form_url: رابط استمارة التسجيل
       product_access_period_in_days: فترة الوصول بالأيام
       activation_date: تاريخ تنشيط المستخدم
@@ -4994,6 +4994,7 @@ ar:
         filter_by_skill: تصفية حسب المهارة
         filter_by_category: Filter by category
         filter_by_entity: تصفية حسب الشريك
+        filter_by_duration: تصفية حسب المدة
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:

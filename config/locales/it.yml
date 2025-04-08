@@ -4748,6 +4748,7 @@ it:
         filter_by_skill: Filtra per competenza
         filter_by_category: Filtra per categoria
         filter_by_entity: Filtra per partner
+        filter_by_duration: Filtra per durata
         featured_category: 'Corsi %{category}'
         featured_language: 'Corsi in'
         admin:

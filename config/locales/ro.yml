@@ -1026,7 +1026,7 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
-      position: Position
+      position: Poziție
       registration_form_url: URL formular de înregistrare
       product_access_period_in_days: Perioada de acces în zile
       activation_date: Data activării utilizatorului
@@ -4810,6 +4810,7 @@ ro:
         filter_by_skill: Filtrați după competențe
         filter_by_category: Filtrați după categorie
         filter_by_entity: Filtrați după partener
+        filter_by_duration: Filtrați după durată
         featured_category: 'Cursuri %{category}'
         featured_language: 'Cursuri în'
         admin:

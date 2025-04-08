@@ -128,7 +128,7 @@ nl:
             existing_account_body: ""
           account_01:
             title: "Selecteer het type account dat u wilt aanmaken"
-            individual_account_title: "Individueel account aanmaken"
+            individual_account_title: "Persoonlijk account aanmaken"
             individual_account_body: ""
             team_account_title: "Bedrijfsaccount aanmaken"
             team_account_body: ""

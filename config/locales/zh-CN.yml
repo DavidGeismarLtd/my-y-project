@@ -1026,7 +1026,7 @@ zh-CN:
       last_name: 姓
       access_control_list: 权限
     product:
-      position: Position
+      position: 位置
       registration_form_url: 个注册表单URL
       product_access_period_in_days: 访问期天数
       activation_date: 用户激活日期
@@ -4684,6 +4684,7 @@ zh-CN:
         filter_by_skill: 按技能筛选
         filter_by_category: 按类别筛选
         filter_by_entity: 按合作伙伴筛选
+        filter_by_duration: 按时长筛选
         featured_category: '%{category}课程'
         featured_language: '以...的形式进行的课程'
         admin:

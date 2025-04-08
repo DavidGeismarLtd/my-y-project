@@ -4748,6 +4748,7 @@ de:
         filter_by_skill: Nach Fähigkeit filtern
         filter_by_category: Nach Kategorie filtern
         filter_by_entity: Nach Partner filtern
+        filter_by_duration: Nach Dauer filtern
         featured_category: '%{category} Trainings'
         featured_language: 'Trainings in'
         admin:
