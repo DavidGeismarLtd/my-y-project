@@ -36,14 +36,13 @@ module FilterHelper
       params[:funding_ids].present?
     when "acquisition_mode"
       params[:acquisition_mode_ids].present?
-    when "entity"
-      params[:entity_ids].present?
     else
       false
     end
   end
 
   def filter_checked?(filter, filter_ids)
+
     return false unless filter_ids.present?
 
     return filter_ids.include?(filter.slug) if filter.respond_to?(:slug)

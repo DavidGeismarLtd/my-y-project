@@ -137,7 +137,7 @@ class Product < ApplicationRecord
                                                   alow_blank: true
 
   scope :ordered, -> {
-    order(Arel.sql('CASE WHEN position IS NULL THEN 1 ELSE 0 END, position ASC'))
+    order(Arel.sql('CASE WHEN products.position IS NULL THEN 1 ELSE 0 END, products.position ASC'))
   }
 
   scope :recent_first, -> {

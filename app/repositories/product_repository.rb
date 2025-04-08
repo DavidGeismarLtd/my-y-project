@@ -51,6 +51,7 @@ module ProductRepository
         filter_by_skill_ids(slug_or_ids)
       end
     }
+    
     scope :filter_by_skill_slug, lambda { |slug|
       joins(:skills)
         .where('skills.slug IN (?)', slug)
