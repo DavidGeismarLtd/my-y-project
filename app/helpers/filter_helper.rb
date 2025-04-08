@@ -36,6 +36,8 @@ module FilterHelper
       params[:funding_ids].present?
     when "acquisition_mode"
       params[:acquisition_mode_ids].present?
+    when "entity"
+      params[:entity_ids].present?
     else
       false
     end
