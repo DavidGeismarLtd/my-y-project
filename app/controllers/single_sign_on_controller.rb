@@ -17,11 +17,13 @@ class SingleSignOnController < ApplicationController
     begin
       user_info = decode_token(token, secret)
       user      = find_user(user_info)
+
+      Rails.logger.info("User info from Riseup SSO: #{user_info}")
   
       if user
         Rails.logger.info("User found Riseup SSO: #{user.email} (#{user.id})")
         # Update any missing fields from the token if they're available
-        user.lms_id   = user_info['id']       if user.lms_id.blank? && user_info['id'].present?
+        user.lms_id   = user_info['iduser']       if user.lms_id.blank? && user_info['id'].present?
         user.email    = user_info['email']    if user.email.blank? && user_info['email'].present?
         user.username = user_info['username'] if user.username.blank? && user_info['username'].present?
         user.save(validate: false) if user.changed?
@@ -64,9 +66,21 @@ class SingleSignOnController < ApplicationController
   
   # Tries to find a user based on email if present, otherwise by username.
   def find_user(user_info)
-    User.find_by(lms_id: user_info['id']) ||
-      User.find_by(email: user_info['email']) ||
-      User.find_by(username: user_info['username'])
+    user =    User.find_by(lms_id: user_info['iduser']) 
+    if user
+      Rails.logger.info("User found in Riseup SSO by lms_id: #{user_info['iduser']}")
+      return user
+    end
+    user =    User.find_by(email: user_info['email'])
+    if user
+      Rails.logger.info("User found in Riseup SSO by email: #{user_info['email']}")
+      return user
+    end
+    user =    User.find_by(username: user_info['username'])
+    if user
+      Rails.logger.info("User found in Riseup SSO by username: #{user_info['username']}")
+      return user
+    end
   end
   
   # Builds a new user (Manager or Customer) from the token data.
@@ -75,14 +89,17 @@ class SingleSignOnController < ApplicationController
     common_attrs = {
       password: SecureRandom.hex(8),
       email: user_info['email'].presence,  # may be blank for JWT users
-      first_name: user_info['firstName'],
-      last_name: user_info['lastName'],
+      first_name: user_info['firstname'],
+      last_name: user_info['lastname'],
       account: current_tenant,
       username: user_info['username'],
       provider: 'rise_up',
-      lms_id: user_info['id']
+      lms_id: user_info['iduser']
     }
-    
+
+    Rails.logger.info("Creating user from token: #{common_attrs}")
+    Rails.logger.info("User role: #{role}")
+
     case role
     when 'manager'
       Manager.new(common_attrs)
