@@ -1,0 +1,33 @@
+<div class="lg:grid lg:grid-cols-12 min-h-screen">
+  <div class="lg:col-span-12 relative bg-riseup-light-hero-background">
+    <div class="px-4 md:px-10">
+      <div class="max-w-[94.5rem] m-auto">
+        <div class="lg:flex gap-6 py-6">
+          <%= render "aside" %>
+          <div class="results">
+            <div class="flex items-baseline justify-between py-[0.625rem]">
+              <h1 class="text-xl font-semibold">
+                <% if params[:query].present? %>
+                  <%= I18n.t(
+                      "views.products.search.#{"result".pluralize(paginated_products.total_count)}",
+                      query: params[:query],
+                      results_count: paginated_products.total_count
+                      ) %>
+                <% else %>
+                  <%= I18n.t(
+                    "views.products.search.without_query.#{"result".pluralize(paginated_products.total_count)}",
+                    results_count: paginated_products.total_count) %>
+                <% end %>
+              </h1>
+              <%= render 'products/filters/mobile/widget', url: search_products_path if should_render_filter? %>
+            </div>
+            <div class= "gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+              <%= render ProductComponent.with_collection(paginated_products) %>
+            </div>
+            <%= paginate paginated_products, theme: 'products' %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

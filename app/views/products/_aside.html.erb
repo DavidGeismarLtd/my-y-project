@@ -1,0 +1,27 @@
+<aside class='relative min-w-[290px] hidden lg:block z-20'>
+  <div data-controller="sticky">
+    <%= form_with url: main_app.catalog_search_products_path(params[:catalog_id] || current_tenant.default_catalog), data: { target: 'mobile-search-bar.form' }, class: "mb-4", method: :get do |f| %>
+      <div class="flex w-full items-center bg-white lg:max-w-[655px] m-auto rounded-lg border border-inputs-border-default">
+        <div class="input flex-shrink mr-2 w-full icon-left">
+          <%= text_field_tag :query,
+            params[:query],
+            type: "search",
+            data: { target: 'mobile-search-bar.input' },
+            class: "ghost w-full",
+            placeholder: I18n.t('views.products.search_bar.placeholder')
+          %>
+        </div>
+        <div class="shrink-0 btn btn-primary btn-submit">
+          <%= button_tag(type: "submit", class: "submit") do %>
+            <i class="fa-regular fa-magnifying-glass text-white"></i>
+          <% end %>
+        </div>
+      </div>
+      <% end %>
+      <div class="border border-inputs-border-default bg-white rounded-lg overflow-hidden">
+        <div class="sr-only"><%= t('screen_reader.filters.title') %></div>
+        <h2 class="sr-only"><%= t('screen_reader.filters.title') %></h2>
+        <%= render 'filters', url: products_path %>
+      </div>
+    </div>
+</aside>
