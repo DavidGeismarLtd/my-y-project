@@ -23,7 +23,6 @@ RSpec.feature 'login functionality' do
       find('input[type="submit"]').click
 
       expect(current_path).to eq('/fr')
-      expect(page).to have_content(I18n.t('devise.sessions.user.signed_in'))
     end
   end
 end

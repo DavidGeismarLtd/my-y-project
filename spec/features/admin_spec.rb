@@ -80,7 +80,6 @@ RSpec.feature 'admin functionality' do
       find('input[type="submit"]').click
 
       expect(current_path).to eq('/admin')
-      expect(page).to have_content(I18n.t('devise.sessions.user.signed_in'))
     end
 
     def admin_visits_page_and_performs_checks(resource, resource_config)

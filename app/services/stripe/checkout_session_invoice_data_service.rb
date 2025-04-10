@@ -26,7 +26,7 @@ module Stripe
           account_id: account.id,
           user_id: user.id,
           user_locale: I18n.locale,
-          products: stripe_products_metadata
+          products: stripe_products_metadata.to_json
         }
       }
     end

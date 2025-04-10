@@ -26,3 +26,6 @@ RSpec.describe(
     end
   end
 end
+
+Une erreur est survenue. Merci de contacter l'administrateur du site : Invalid value for `metadata`. Metadata must be a single object containing key-value pairs. See the metadata documentation for more details: https://docs.stripe.com/api/metadata
+

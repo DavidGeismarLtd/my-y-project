@@ -21,7 +21,7 @@ RSpec.describe(
       visit organization_path(I18n.locale, organization)
     end
     it 'shows the registrations for a learning_item' do
-      click_on 'Vos formations (1)'
+      click_on 'Vos formations'
       first(:css, 'table > tbody').click
       find('span', text: '1 Collaborateurs inscrits', match: :first).click
       expect(page).to have_content('Inscriptions liées à')

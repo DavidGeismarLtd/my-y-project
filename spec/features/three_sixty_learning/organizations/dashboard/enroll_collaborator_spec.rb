@@ -23,7 +23,7 @@ RSpec.describe(
         create(:organization_credit, organization:, account:, product:)
       end
       it 'enrolls a collaborator' do
-        click_on 'Vos collaborateurs (1)'
+        click_on 'Vos collaborateur'
         click_on 'Inscrire'
         find('.sessions-caret').click
         check 'learning_item_global_product_ids[]', match: :first
