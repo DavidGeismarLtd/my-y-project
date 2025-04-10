@@ -11,7 +11,7 @@ FactoryBot.define do
     type { 'Customer' }
     skip_password_validation { true }
     onboarding_tour_completed { true }
-    username { "random" }
+    username { FFaker::Name.unique.name  }
 
     trait :with_registrations do
       registrations { build_list :registration, 3 }

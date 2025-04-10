@@ -55,7 +55,9 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
       products_learning_items:,
       payment_transaction:,
       locale: 'fr',
-      subscription: nil
+      subscription: nil,
+      registration_request: nil,
+      rationale: 'item_purchased'
     )
   end
 
@@ -71,7 +73,9 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
                                                                                               learner:,
                                                                                               products_learning_items:,
                                                                                               payment_transaction:,
-                                                                                              subscription: nil
+                                                                                              subscription: nil,
+                                                                                              registration_request: nil,
+                                                                                              rationale: 'item_purchased'
                                                                                             }).and_return(nil)
   end
 
@@ -162,7 +166,9 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
                                                                                                learner:,
                                                                                                products_learning_items:,
                                                                                                payment_transaction:,
-                                                                                               subscription: nil
+                                                                                               subscription: nil,
+                                                                                               rationale: "item_purchased",
+                                                                                               registration_request: nil
                                                                                              }).and_return(nil)
     subject
   end

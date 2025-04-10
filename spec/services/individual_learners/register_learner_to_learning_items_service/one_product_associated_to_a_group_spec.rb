@@ -20,7 +20,9 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService, use_tr
                                                                                                          product: product_group,
                                                                                                          payment_transaction:,
                                                                                                          organization_credit: nil,
-                                                                                                         subscription: nil
+                                                                                                         subscription: nil,
+                                                                                                          rationale: 'item_purchased',
+                                                                                                          registration_request: nil
                                                                                                        })
         subject
       end

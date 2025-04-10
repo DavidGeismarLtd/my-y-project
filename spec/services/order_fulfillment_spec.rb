@@ -25,6 +25,14 @@ RSpec.describe OrderFulfillmentService do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(::Yunoo::CreateInvoiceFromPaymentTransactionJob).to receive(:perform_later).and_return(nil)
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
+      allow(Stripe::ReconcileProductsLearningItemsService).to receive(:call).and_return([
+        {
+          product_id: 1,
+          quantity: 1,
+          learning_item_global_id: 'learning_item_global_id',
+        }
+      ])
+
     end
 
     let(:subject) { OrderFulfillmentService.call(payment_transaction:, user:) }
@@ -69,13 +77,21 @@ RSpec.describe OrderFulfillmentService do
     end
     context 'any time' do
       it 'should call IndividualLearners::CreateAndRegisterLearnerToLearningItemsService' do
-        expect(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).with({
+        expect(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).with(
                                                                                                             learner: user,
-                                                                                                            products_learning_items: kind_of(Array),
+                                                                                                            products_learning_items: [
+                                                                                                              {
+                                                                                                                product_id: 1,
+                                                                                                                quantity: 1,
+                                                                                                                learning_item_global_id: 'learning_item_global_id',
+                                                                                                              }
+                                                                                                            ],
                                                                                                             locale: 'en',
                                                                                                             payment_transaction:,
+                                                                                                            registration_request: nil,
+                                                                                                            rationale: "item_purchased",
                                                                                                             subscription: nil
-                                                                                                          })
+                                                                                                          )
         subject
       end
     end

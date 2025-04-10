@@ -20,11 +20,11 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
         expect(args[:invoice_creation]).to match({ 
           enabled: true,
           invoice_data: {
+            description: an_instance_of(String),
             metadata: hash_including(
               account_id: account.id,
               billing_reason: "yunoo_checkout_session",
               products: anything,  # Now this will work
-              shop_id: shop.id,
               user_id: user.id,
               user_locale: I18n.locale
             )

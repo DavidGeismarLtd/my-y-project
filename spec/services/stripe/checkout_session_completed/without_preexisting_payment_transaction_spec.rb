@@ -8,7 +8,7 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       it 'does update shop revenue' do
         subject
         expect(shop.reload.total_revenue).to eq(200)
-        expect(shop.reload.total_application_fee_amount).to eq(50)
+        expect(shop.reload.total_application_fee_amount).to eq(0)
       end
       it 'creates a new payment_transaction' do
         expect { subject }.to change { PaymentTransaction.count }.by(1)

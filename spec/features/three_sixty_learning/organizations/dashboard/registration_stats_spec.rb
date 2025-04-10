@@ -15,7 +15,7 @@ RSpec.describe(
     before do
       create(:registration, product:, learning_item: product.learning_item, account:, organization:, user:)
       # allow_any_instance_of(ThreeSixtyLearning::LmsClient).to receive(:retrieve_training_subscription).and_return(
-      #   RiseUp::ApiResource::TrainingSubscription.new(
+      #   RiseUp::ApiResource::CourseRegistration.new(
       #     score: 0,
       #     progress: 100,
       #     totaltime: 0,

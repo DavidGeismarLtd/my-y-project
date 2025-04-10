@@ -23,7 +23,10 @@ module Stripe
         description: training_details,
         metadata: {
           billing_reason: 'yunoo_checkout_session',
-          account_id: account.id
+          account_id: account.id,
+          user_id: user.id,
+          user_locale: I18n.locale,
+          products: stripe_products_metadata
         }
       }
     end

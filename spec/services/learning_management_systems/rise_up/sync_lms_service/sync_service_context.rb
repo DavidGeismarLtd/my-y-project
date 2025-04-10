@@ -16,6 +16,22 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
     ]
   end
 
+  let(:rise_up_partners) do
+    [
+      RiseUp::ApiResource::Partner.new(
+        id: 2_881_300,
+        name: 'Rise Up Academy',
+        nbusers: 0,
+        nbmaxusers: nil,
+        fullcontrol: true,
+        creationdate: '2023-03-15 15:50:32',
+        modificationdate: '2023-03-24 12:26:57',
+        nbmaxsubscriptions: nil,
+        nbsubscriptions: 0
+      )
+    ]
+  end
+
   let(:rise_up_trainings) do
     [
       RiseUp::ApiResource::Training.new(
@@ -140,6 +156,19 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
     ]
   end
 
+  let(:rise_up_custom_headers) do
+    [
+      RiseUp::ApiResource::CustomHeader.new(
+        id: 100,
+        link_url: 'https://demo-lyes.365talents.com/v2/profile/230',
+        link_name: 'My skills',
+        parent_id: nil,
+        jwt_secret_key: '12',
+        user_group_ids: nil
+      )
+    ]
+  end
+
   def setup_lms_calls_mocks
     allow_any_instance_of(RiseUp::Client).to receive(:authenticate).and_return(true)
     {
@@ -151,7 +180,8 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
       retrieve_all_pages_modules: rise_up_modules,
       retrieve_all_pages_session_groups: rise_up_sessions_groups,
       retrieve_all_pages_sessions: rise_up_sessions,
-
+      retrieve_all_pages_partners: rise_up_partners,
+      retrieve_all_pages_custom_headers: rise_up_custom_headers
     }.each do |fetch_lms_method, lms_resources|
       allow_any_instance_of(RiseUp::Client)
         .to receive(fetch_lms_method)

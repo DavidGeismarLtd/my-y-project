@@ -32,6 +32,6 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
     allow_any_instance_of(RiseUp::Client).to receive(:authenticate).and_return({ 'access_token' => 'random access token' })
     allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).and_return(nil)
     allow_any_instance_of(RiseUp::Client).to receive(:create_session_group_subscription).and_return(RiseUp::ApiResource::SessionGroupSubscription.new(id: 'random_id'))
-    allow_any_instance_of(RiseUp::Client).to receive(:create_course_registration).and_return(RiseUp::ApiResource::TrainingSubscription.new(id: 'random_id'))
+    allow_any_instance_of(RiseUp::Client).to receive(:create_course_registration).and_return(RiseUp::ApiResource::CourseRegistration.new(id: 'random_id'))
   end
 end

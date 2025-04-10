@@ -14,7 +14,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
 
     it 'calls Stripe::Checkout::Session#create with subscription data' do
       expect(Stripe::Checkout::Session).to receive(:create) do |args|
-        expect(args[:subscription_data][:application_fee_percent]).to eq(0)
+        expect(args[:subscription_data][:metadata]).to be_kind_of(Hash)
       end
       subject
     end

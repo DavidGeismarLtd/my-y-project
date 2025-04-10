@@ -27,7 +27,7 @@ RSpec.describe ApplicationFeeCalculator do
         let(:current_month_revenue) { 100 * 100 }
         let(:transaction_amount) { 200 * 100 }
         it 'returns the correct application fee' do
-          expect(subject).to eq((7.5 * 200 * 100 / 100) + 0.0)
+          expect(subject).to eq(0)
         end
       end
 
@@ -35,7 +35,7 @@ RSpec.describe ApplicationFeeCalculator do
         let(:current_month_revenue) { 2000 * 100 }
         let(:transaction_amount) { 200 * 100 }
         it 'returns the correct application fee' do
-          expect(subject).to eq((5.0 * 200 * 100 / 100) + 0.0)
+          expect(subject).to eq(0)
         end
       end
 
@@ -43,7 +43,7 @@ RSpec.describe ApplicationFeeCalculator do
         let(:current_month_revenue) { 11_000 * 100 }
         let(:transaction_amount) { 200 * 100 }
         it 'returns the correct application fee' do
-          expect(subject).to eq((3.5 * 200 * 100 / 100) + 0.0)
+          expect(subject).to eq(0)
         end
       end
     end

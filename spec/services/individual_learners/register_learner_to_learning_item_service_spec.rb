@@ -8,7 +8,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService, 
     instance_double('Account', lms_type_rise_up?: account_uses_rise_up, payment_processor_stripe?: false,
                                payment_processor_paystack?: false)
   end
-  let(:product)             { instance_double('Product', product_access_period_in_days:) }
+  let(:product)             { instance_double('Product', product_access_period_in_days:, activation_date: nil) }
   let(:learning_item)       { instance_double('LearningItem') }
   let(:payment_transaction) do
     instance_double('PaymentTransaction', id: 123, stripe_event: nil,
@@ -157,7 +157,8 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService, 
         service_call
         expect(::LearningManagementSystems::RiseUp::UpdateUserSuspendDateService).to have_received(:call).with(
           user: learner,
-          product_access_period_in_days: 30
+          product_access_period_in_days: 30,
+          activation_date: nil
         )
       end
     end
