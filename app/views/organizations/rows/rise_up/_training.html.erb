@@ -1,5 +1,5 @@
-<% accordion_id = product.id %>
-<% remote_ui_id = product.id %>
+<% accordion_id = "accordion_#{SecureRandom.hex(6)}" %>
+<% remote_ui_id = "remote_#{SecureRandom.hex(6)}" %>
 <% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
 <% show_buy_button = true if local_assigns[:show_buy_button].nil? %>
 <% credit_count = nil if local_assigns[:credit_count].nil? %>
