@@ -10,7 +10,7 @@ module AccountDropdownHelper
         items << { name: I18n.t('menu.admin_space'), path: admin_root_path, icon: 'fa-fw fa-solid fa-user-gear' }
       end
       if current_user&.organization_manager?
-        items << { name: I18n.t('menu.organization_space'), path: organization_path(current_user.organization), icon: 'fa-fw fa-solid fa-building' }
+        items << { name: I18n.t('menu.organization_space'), path: main_app.organization_path(current_user.organization), icon: 'fa-fw fa-solid fa-building' }
       end
       if current_user&.customer? && current_user&.registrations.present?
         items << { name: I18n.t('menu.pedagogical_space'), path: pedagogical_space_path, icon: 'fa-fw fa-solid fa-graduation-cap' }
