@@ -15,7 +15,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
             metadata: hash_including(
               account_id: account.id,
               billing_reason: "yunoo_checkout_session",
-              products: instance_of(Array),
+              products: instance_of(String),
               user_locale: I18n.locale
             )
           }
