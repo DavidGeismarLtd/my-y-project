@@ -4207,7 +4207,7 @@ cs:
         subtitle: "Prozkoumejte naše partnery"
       show:
         riseupcontent:
-          cta: "Chci se dozvědět více o tomto poskytovateli"
+          cta_text: "Více o poskytovateli"
         title: "Discover their courses"
     footer:
       account: Účet

@@ -4082,7 +4082,7 @@ fr:
         subtitle: "Découvrez nos partenaires"
       show:
         riseupcontent:
-          cta: "Je souhaite en savoir plus sur ce fournisseur"
+          cta_text: "En savoir plus sur le fournisseur"
         title: "Découvrir ses formations"
     footer:
       account: Compte
@@ -4744,7 +4744,7 @@ fr:
         filter_by_language: Filtrer par langues
         filter_by_skill: Filtrer par compétences
         filter_by_category: Filter par catégories
-        filter_by_entity: Filtre par partenaire
+        filter_by_entity: Filtrer par partenaire
         filter_by_duration: Filtrer par durée
         featured_category: 'Formations %{category}'
         featured_language: 'Formations en'

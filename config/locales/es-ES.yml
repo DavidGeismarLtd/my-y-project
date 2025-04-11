@@ -4091,7 +4091,7 @@ es:
         subtitle: "Conozca a nuestros socios"
       show:
         riseupcontent:
-          cta: "Deseo obtener más información sobre este proveedor"
+          cta_text: "Más información sobre el Proveedor"
         title: "Discover their courses"
     footer:
       account: Cuenta

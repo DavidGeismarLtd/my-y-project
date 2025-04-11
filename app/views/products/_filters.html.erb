@@ -7,7 +7,7 @@
       <div class="border-t first-of-type:border-t-0 border-inputs-border-default" data-controller="accordion" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>">
         <h3 class="flow-root">
           <!-- Expand/collapse section button -->
-          <button data-action="click->accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-left" aria-controls="filter-section-0">
+          <button data-action="click->accordion#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 px-4 text-sm text-left" aria-expanded="<%= should_display_filter_submenu?(filter_param) ? 'true' : 'false' %>" aria-controls="filter-section-0">
             <span class="text-sm font-semibold"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
             <span class="ml-6 flex items-center">
               <i class="text-[16px] fa-solid fa-chevron-up"></i>

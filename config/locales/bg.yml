@@ -4091,7 +4091,7 @@ bg:
         subtitle: "Открийте нашите партньори"
       show:
         riseupcontent:
-          cta: "Искам да науча повече за този доставчик"
+          cta_text: "More about the provider"
         title: "Discover their courses"
     footer:
       account: Профил

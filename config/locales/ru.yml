@@ -4207,7 +4207,7 @@ ru:
         subtitle: "Наши партнеры"
       show:
         riseupcontent:
-          cta: "Я хочу узнать больше об этом поставщике"
+          cta_text: "Подробнее о поставщике"
         title: "Discover their courses"
     footer:
       account: Аккаунт

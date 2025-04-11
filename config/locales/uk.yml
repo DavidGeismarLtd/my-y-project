@@ -4207,7 +4207,7 @@ uk:
         subtitle: "Ознайомтеся з нашими партнерами"
       show:
         riseupcontent:
-          cta: "Я хочу дізнатися більше про цього постачальника"
+          cta_text: "Докладніше про провайдера"
         title: "Discover their courses"
     footer:
       account: Обліковий запис

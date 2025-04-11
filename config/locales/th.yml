@@ -4033,7 +4033,7 @@ th:
         subtitle: "ค้นพบพันธมิตรของเรา"
       show:
         riseupcontent:
-          cta: "Je souhaite en savoir plus sur ce fournisseur"
+          cta_text: "More about the provider"
         title: "Discover their courses"
     footer:
       account: บัญชี

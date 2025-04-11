@@ -10,9 +10,9 @@ it:
         sections:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
-            title: "Creare una <b>cultura dell'apprendimento</b> continua"
-            subtitle: "Con l'offerta di sottoscrizione Rise Up Content, puoi migliorare l'esperienza di apprendimento dei tuoi clienti attraverso una formazione online mirata e interattiva."
-            cta: "Scopri di più su di noi"
+            title: "Rise Up Content <b>Playlist</b> Il miglior e-learning in un'unica offerta!"
+            subtitle: "Con l'offerta di abbonamento Rise Up Content, puoi migliorare l'esperienza di apprendimento dei tuoi studenti attraverso una formazione online mirata e interattiva."
+            cta: "Altro su di noi"
             cta_primary: "Check our courses"
           content_image_description_list:
             list_item_1:
@@ -40,22 +40,22 @@ it:
           content_logos_list:
             title: "Our partners"
             subtitle: "Our best content providers"
-            cta: "Visualizza tutti i partner"
+            cta: "Vedi tutti i partner"
           content_logos_list_2:
             title: "Our customers"
             subtitle: "Trusted by"
           feature_key_points:
-            title: "I nostri valori fondamentali"
+            title: "I nostri valori chiave"
             subtitle: "Esplora tutti i nostri servizi digitali di presentazione"
             list_item_1:
               title: "Universale e mirato"
               description: "Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti."
             list_item_2:
-              title: "Connetti e usa"
+              title: "Plug-and-Play"
               description: "Approfitta di contenuti integrati rapidamente e facilmente nel tuo LMS/LXP Rise Up."
             list_item_3:
-              title: "Esperti"
-              description: "Approfitta dell'esperienza dei nostri progettisti didattici e creatori di contenuti."
+              title: "Esperienza"
+              description: "Approfitta dell'esperienza dei nostri creatori di conenuti didattici e multimediali."
           feature_inline_details:
             title: "Playlist"
             subtitle: "Come funzionano le playlist?"
@@ -64,13 +64,13 @@ it:
             title: "Corsi in evidenza"
             subtitle: "Scopri i contenuti più apprezzati dai nostri utenti questo mese."
             cta:
-              text: "Vedi i miei corsi"
+              text: "Vedi tutti i corsi"
               href: "#"
             list_title: "Compliance"
             list_title_2: "Management & Leadership"
             list_title_3: "Technical"
           shop_categories:
-            title: "Tutte le categorie"
+            title: "Le nostre categorie"
             subtitle: "Scopri tutte le categorie"
           feature_featured_course:
             title: "Spotlight on a <b>Top Course</b>"
@@ -79,7 +79,7 @@ it:
               text: "Leggi di più"
               href: "#"
           content_video_and_description:
-            title: "Migliorare la comunicazione attraverso l'<b>ascolto attivo</b>"
+            title: "Migliora la comunicazione attraverso l'<b>ascolto attivo</b>"
             description: "Scopri e metti in pratica le tecniche di ascolto per migliorare il tuo comportamento verbale e non verbale. Una competenza ultra-trasversale, utile in qualsiasi situazione di comunicazione interpersonale."
             cta:
               text: "Leggi di più"
@@ -89,7 +89,7 @@ it:
             subtitle: "Ti formiamo nel cloud computing da 30 anni!"
           testimonial_slider:
             title: "Testimonianze"
-            subtitle: "Cosa dicono di noi"
+            subtitle: "Dicono di noi"
           contact_content_image:
             title: "Trova il corso giusto per te"
             body: "Trova facilmente il corso perfetto per le tue esigenze o lasciati guidare dai nostri suggerimenti intelligenti per la migliore esperienza di apprendimento."
@@ -122,8 +122,8 @@ it:
           select_account:
             individual_account_title: "Crea un account individuale"
             individual_account_body: "L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi."
-            team_account_title: "Forma il tuo team"
-            team_account_body: "<strong>Perché creare un account aziendale? </strong> In qualità di team manager, un account aziendale consente di acquistare diversi corsi e di assegnare ogni corso ai vari collaboratori interessati. </br> <strong>Come iscrivere il tuo team?</strong>Tutte i corsi acquistati sono elencati nel tuo conto. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, e-mail), questi riceveranno una e-mail per poter seguire i corsi che gli hai assegnato."
+            team_account_title: "Crea un account business"
+            team_account_body: "<strong>Perché creare un account business? </strong> In qualità di team manager, un account business consente di acquistare diversi corsi e di assegnare ogni corso ai vari dipendenti interessati. </br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, indirizzo e-mail), questi riceveranno un'e-mail per poter seguire i corsi che gli hai assegnato."
             existing_account_title: "Hai già un account? Accedi"
             existing_account_body: ""
           account_01:

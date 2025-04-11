@@ -4091,7 +4091,7 @@
         subtitle: "Oppdag våre partnere"
       show:
         riseupcontent:
-          cta: "Jeg ønsker å finne ut mer om denne leverandøren"
+          cta_text: "Mer om leverandøren"
         title: "Oppdag fagene deres"
     footer:
       account: Konto

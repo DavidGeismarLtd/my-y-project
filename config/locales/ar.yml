@@ -19,7 +19,7 @@ ar:
       email: "البريد الإلكتروني"
       address: "العنوان"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "الكمية، التيشيرت الأساسي"
     organizations:
       phone: "رقم الهاتف"
       email: "البريد الإلكتروني"
@@ -513,8 +513,8 @@ ar:
     registration_request:
       created_at: 'تاريخ الإنشاء:'
       registrations: التسجيلات
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: سبب الرفض
+      billable: الكيان القابل للدفع
       billable_kind: نوع قابل للفوترة
       billable_kinds:
         individual: فردي
@@ -1313,8 +1313,8 @@ ar:
       registration_request:
         created_at: 'تاريخ الإنشاء:'
         registrations: التسجيلات
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: سبب الرفض
+        billable: الكيان القابل للدفع
         billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
@@ -2119,8 +2119,8 @@ ar:
       registration_request:
         created_at: 'تاريخ الإنشاء:'
         registrations: التسجيلات
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: سبب الرفض
+        billable: الكيان القابل للدفع
         billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
@@ -3373,8 +3373,8 @@ ar:
       registration_request:
         created_at: 'تاريخ الإنشاء:'
         registrations: عمليات التسجيل
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: سبب الرفض
+        billable: الكيان القابل للدفع
         billable_kind: نوع قابل للفوترة
         billable_kinds:
           individual: فردي
@@ -4299,7 +4299,7 @@ ar:
           add: إضافة إلى قائمة التشغيل
       playlist:
         show:
-          ask_for_quote: "Request your personalized quote"
+          ask_for_quote: "اطلب عرض أسعار مخصص لك"
           register_interest: "سجل اهتمامك"
           order_summary: ملخص قائمة التشغيل
           total: الإجمالي
@@ -4317,12 +4317,12 @@ ar:
           subtitle: التفاصيل الشخصية, الطلبات ...
     entities:
       index:
-        title: "Our partners"
+        title: "شركاؤنا"
         subtitle: "اكتشف شركاءنا"
       show:
         riseupcontent:
-          cta: "أود معرفة المزيد عن هذا المزود"
-        title: "Discover their courses"
+          cta_text: "المزيد عن المُوَفِّر"
+        title: "اكتشف دوراتهم التدريبية"
     footer:
       account: الحساب
       ressources: Ressources
@@ -5116,9 +5116,9 @@ ar:
     registration_requests:
       payment_link_sent: تم إرسال رابط الدفع بنجاح
       missing_stripe_price_id: يرجى ملء حقل سعر Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: تتعارض أوضاع دفع Stripe في المنتجات المقترنة بطلب التسجيل هذا، ولا يمكننا إنشاء رابط دفع. يُرجى التأكد من أن جميع منتجاتك تستخدم وضع الدفع نفسه.
+      registration_request_rejected: تم رفض طلب التسجيل
+      registration_request_approved: تمت الموافقة على طلب التسجيل
       approve_modal:
         title: الموافقة على طلب التسجيل
         description: يرجى اختيار الطريقة التي تريد أن تتعامل بها مع طلب التسجيل هذا. يمكنك اعتماده على الفور، أو اعتماده مع مراعاة الدفع، أو رفضه إذا لزم الأمر.

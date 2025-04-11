@@ -4091,7 +4091,7 @@ pt:
         subtitle: "Conheça nossos parceiros"
       show:
         riseupcontent:
-          cta: "Je souhaite en savoir plus sur ce fournisseur"
+          cta_text: "Saiba mais sobre o provedor"
         title: "Discover their courses"
     footer:
       account: Conta

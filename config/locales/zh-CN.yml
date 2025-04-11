@@ -4031,7 +4031,7 @@ zh-CN:
         subtitle: "发现我们的合作伙伴"
       show:
         riseupcontent:
-          cta: "我想了解更多关于这个供应商的信息"
+          cta_text: "了解更多关于供应商的信息"
         title: "发现他们的课程"
     footer:
       account: 帐户
