@@ -27,6 +27,7 @@ export default class extends Controller {
   }
 
   checkForErrorsAndExpand() {
+    if (!this.expandableElement) return
     const errorElements = this.expandableElement.querySelectorAll('.error-messages')
     if (errorElements.length > 0) {
       const expandableHeight = this.totalHeight(this.expandableElement)

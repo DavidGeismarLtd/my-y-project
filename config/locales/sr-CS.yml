@@ -4149,7 +4149,7 @@ sr-Latn:
         subtitle: "Upoznajte naše partnere"
       show:
         riseupcontent:
-          cta: "Želim saznati više o ovom provajderu"
+          cta_text: "Više o provideru"
         title: "Otkrivanje njihovih kurseva"
     footer:
       account: Nalog

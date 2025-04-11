@@ -1725,7 +1725,7 @@ en:
         subtitle: "Discover our partners"
       show:
         riseupcontent:
-          cta: "Je souhaite en savoir plus sur ce fournisseur"
+          cta_text: "More about the provider"
         title: "Discover their courses"
     footer:
       account: Account
@@ -2600,7 +2600,7 @@ en:
     accept: Accept all
     choose: Choose
     no_thanks: Decline all
-    accept_general: This site uses cookies, that you can accept by clicking this button
+    accept_general: By continuing to browse this site, you agree to the use of cookies to optimize your experience and offer you content tailored to your needs. You may object to this use of cookies at any time.
     authorizing: You can choose what you authorize
     required: Only necessary cookies
     performance: Performance cookies

@@ -4091,7 +4091,7 @@ tr:
         subtitle: "İş ortaklarımızı keşfedin"
       show:
         riseupcontent:
-          cta: "Bu sağlayıcı hakkında daha fazla bilgi edinmek istiyorum"
+          cta_text: "Sağlayıcı hakkında daha fazla bilgi"
         title: "Discover their courses"
     footer:
       account: Hesap

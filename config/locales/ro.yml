@@ -4149,7 +4149,7 @@ ro:
         subtitle: "Descoperiți partenerii noștri"
       show:
         riseupcontent:
-          cta: "Doresc să aflu mai multe despre acest furnizor"
+          cta_text: "Mai multe despre furnizor"
         title: "Descoperiți cursurile lor"
     footer:
       account: Cont

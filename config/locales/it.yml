@@ -4091,7 +4091,7 @@ it:
         subtitle: "Scopri i nostri partner"
       show:
         riseupcontent:
-          cta: "Desidero saperne di più su questo fornitore"
+          cta_text: "Scopri di più sul fornitore"
         title: "Discover their courses"
     footer:
       account: Account
@@ -4304,14 +4304,14 @@ it:
             actions: Azioni
       new:
         title:
-          quote: Per completare la tua richiesta di preventivo, <strong>crea un account</strong>
-          default: Crea un account aziendale
-          registration_request: Per completare la richiesta di registrazione, <strong>crea un account</strong>
-          tiered_with_subscription: Per completare l'abbonamento, <strong>crea un account</strong>
-          subscription: Per completare l'abbonamento, <strong>crea un account</strong>
-          free: Per completare la registrazione, <strong>crea un account</strong>
-          payment: Per completare l'acquisto, <strong>crea un account</strong>
-          tiered: Per completare l'acquisto, <strong>crea un account</strong>
+          quote: Per completare la tua richiesta di preventivo, <strong>Crea un account</strong>
+          default: Crea account aziendale
+          registration_request: Per completare la tua richiesta di registrazione, <strong>Crea un account</strong>
+          tiered_with_subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
+          subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
+          free: Per completare la tua registrazione, <strong>Crea un account</strong>
+          payment: Per completare il tuo acquisto, <strong>Crea un account</strong>
+          tiered: Per completare il tuo acquisto, <strong>Crea un account</strong>
       enrollment_wizard:
         steps:
           select_collaborators: Seleziona i tuoi collaboratori
@@ -4319,14 +4319,14 @@ it:
           validate_assignations: Controlla le tue registrazioni
           success: "Terminato!"
         success:
-          title: Congratulazioni i tuoi inviti sono stati inviati.
-          subtitle: 'Tra pochi minuti riceverai un''email di riepilogo di questa transazione. Per vedere gli aggiornamenti sulla dashboard, ricarica la pagina.'
-          reload_dashboard: Aggiorna dashboard
+          title: Congratulazioni, i tuoi inviti sono stati inviati.
+          subtitle: 'Tra pochi minuti riceverai l''e-mail di riepilogo di questa transazione. Per vedere gli aggiornamenti sul pannello di controllo, ricarica la pagina.'
+          reload_dashboard: Aggiorna pannello di controllo
       enroll_collaborators_wizard:
         select_all: Seleziona tutti
         expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
         expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
-        expected_credit_expenditure: Spenderai %{expected_credit_expenditure} posti per %{product_title}
+        expected_credit_expenditure: Spenderai %{expected_credit_expenditure} posto/i per %{product_title}
         free_transaction: Questa transazione è gratuita
         course: Corso
         selected_collaborators:
@@ -4334,7 +4334,7 @@ it:
           other: "Collaboratori selezionati"
       enroll_collaborator_wizard:
         select_learning_items:
-          title: Seleziona una o più sessioni di formazione
+          title: Seleziona le sessioni di formazione
         expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
         expected_credit_expenditure: Spenderai 1 posto per %{product_title}
         expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
@@ -4345,28 +4345,28 @@ it:
           one: "Corso selezionato"
           other: "Corsi selezionati"
       index:
-        title: Vos Organisations
+        title: Organizzazioni
         table:
           header:
             collaborators_count: Numero di collaboratori
             allow_buy_budget: Acquista budget
             enable_collaborator_upload: Carica collaboratori (csv)
             organization: Organizzazione
-            learners_count: Nombre d'apprenants
+            learners_count: Numero di studenti
             organization_owner: Proprietario
             action: Azione
-            management_mode: Modalità di gestione
+            management_mode: Modalità gestione
       collaborator_list:
-        title: Dipendenti ammissibili a questa formazione
+        title: Dipendenti idonei per questa formazione
       show:
         learn_more: Scopri di più
-        buy_credit: Acquistare
+        buy_credit: Acquista
         budget:
           available_budget: Budget disponibile
           add_budget: Riscatta il budget di formazione
           modal:
             title: Riscatta il budget di formazione
-            subtitle: Inserisci il codice del tuo buono
+            subtitle: Inserisci l'importo che desideri riscattare
         add_collaborator:
           button: Aggiungi
         add_collaborators:
@@ -4380,11 +4380,11 @@ it:
         upload_collaborators_list_modal:
           title: Carica l'elenco dei tuoi collaboratori
           subtitle: L'elenco deve rispettare il formato CSV
-          example_file: Scarica file di esempio
-          upload_text: Carica il tuo file csv o trascinalo
+          example_file: File di esempio
+          upload_text: Carica il tuo file csv o trascinalo e rilascialo
         add_collaborator_modal:
           title: Aggiungi un collaboratore
-          subtitle: Si prega di compilare i dati del collaboratore
+          subtitle: Compila i dati del collaboratore
         tab:
           collaborators:
             title: I tuoi collaboratori
@@ -4400,13 +4400,13 @@ it:
           free_of_charge: Gratis
           always_available: Accesso gratuito
           collaborators_enrolled: Collaboratori registrati
-          no_seats_available: nessun posto disponibile nelle classi
+          no_seats_available: nessun posto disponibile
           available_seats:
             one: "1 posto disponibile"
             other: "%{count} posti disponibili"
           submit: Registra
         universal_credits:
-          title: Crediti universali
+          title: Posti universali
     modal:
       cancel: Annulla
       submit: Invia
@@ -4656,7 +4656,7 @@ it:
         submit: Conferma
     products:
       search_bar:
-        placeholder: Cerca una formazione
+        placeholder: Ricerca...
       search:
         without_query:
           result: "%{results_count} risultato"
@@ -4855,7 +4855,7 @@ it:
           status: Stato
           line_items: Prodotti
         stripe_customer_portal:
-          access: Gestisci i pagamenti
+          access: Gestisci pagamenti
           handle_subscriptions: e abbonamenti
     contact:
       submit: Invia
@@ -4863,13 +4863,13 @@ it:
       optional: Opzionale
       max_chars: Max. %{max} caratteri
     pagination:
-      previous: Precedente
+      previous: Indietro
       next: Avanti
       truncate: ...
   admin:
     registration_requests:
-      payment_link_sent: Il link per il pagamento è stato inviato correttamente
-      missing_stripe_price_id: Compila questo campo Stripe price id
+      payment_link_sent: Il link di pagamento è stato inviato correttamente
+      missing_stripe_price_id: Compila l'ID prezzo di Stripe
       inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
       registration_request_rejected: Registration request was rejected
       registration_request_approved: Registration request was approved
@@ -4883,10 +4883,10 @@ it:
         approve_subject_to_payment: Approva salvo pagamento
     organizations:
       buttons:
-        add_organization_owner: Aggiungi proprietario dell'organizzazione
-        remove_organization_owner: Rimuovi proprietario dell'organizzazione
+        add_organization_owner: Aggiungi titolare organizzazione
+        remove_organization_owner: Rimuovi titolare organizzazione
       remove_organization_owner:
-        success: Il responsabile è stato rimosso con successo
+        success: Il responsabile è stato rimosso correttamente
     page_builder: CMS
     activate_stripe: Attiva Stripe
     translatable_attributes:

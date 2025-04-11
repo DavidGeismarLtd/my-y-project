@@ -4033,7 +4033,7 @@ ja:
         subtitle: "パートナー企業の紹介"
       show:
         riseupcontent:
-          cta: "このプロバイダーについてもっと知りたい"
+          cta_text: "プロバイダーの詳細はこちら"
         title: "Discover their courses"
     footer:
       account: アカウント

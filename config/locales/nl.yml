@@ -4091,7 +4091,7 @@ nl:
         subtitle: "Ontdek onze partners"
       show:
         riseupcontent:
-          cta: "Ik wil meer weten over deze leverancier"
+          cta_text: "Meer over de aanbieder"
         title: "Ontdek hun trainingen"
     footer:
       account: Account

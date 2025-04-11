@@ -442,7 +442,7 @@ input, textarea, .selectize-control .selectize-input, select {
         color: var(--text-light-grey) !important;
     }
 
-    &[type="text"], &[type="email"], &[type="password"], &[type="number"], &[type="tel"], &:is(textarea), &:is(select), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
+    &[type="text"],  &[type="date"], &[type="email"], &[type="password"], &[type="number"], &[type="tel"], &:is(textarea), &:is(select), &[type="search"], &:is(trix-editor), &:is(.selectize-input), &:is(.selectize-input.dropdown-active) {
         background-color: var(--background-color-inputs);
         &.white-input {
             background-color: #fff;
@@ -521,6 +521,9 @@ input, textarea, .selectize-control .selectize-input, select {
                 box-shadow: none!important;
             }
         }
+        &:is([type="date"]) {
+            padding-right: 16px;
+        }
     }
 
     &[type="color"] {
@@ -560,6 +563,62 @@ input, textarea, .selectize-control .selectize-input, select {
 
     &:is(select) {
         line-height: 20px;
+    }
+}
+
+.duration-filter {
+    padding-left: calc(1.143rem/2);
+    padding-right: calc(1.143rem/2);
+    .noUi-horizontal {
+        height: 6px;
+        border: none;
+        box-shadow: none;
+        background-color: var(--border-color);
+        .noUi-handle-lower, .noUi-handle-upper {
+            height: 1.143rem;
+            width: 1.143rem;
+            background-color: var(--btn-primary-background-color);
+            border: none;
+            transition: 0.25s ease;
+            box-shadow: none;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 2px #fff,0 1px 8px #47476d14;
+            outline: 2px solid transparent;
+            &::before, &::after {
+                display: none;
+            }
+            &:hover {
+                cursor: pointer;
+                background: var(--btn-primary-background-color-darken);
+            }
+            &:focus {
+                outline: 2px solid var(--focus-border-color);
+            }
+            &:is(.noUi-handle-upper) {
+                right: calc(0px - 1.143rem/2);
+                top: calc(3px - 1.143rem/2);
+            }
+            &:is(.noUi-handle-lower) {
+                right: calc(0px - 1.143rem/2);
+                top: calc(3px - 1.143rem/2);
+            }
+            .noUi-tooltip {
+                font-size: 12px;
+                padding: 4px;
+                border: 0px;
+                bottom: 90%;
+                color: var(--base-text-color);
+                background: transparent;
+                pointer-events: none;
+            }
+        }
+        .noUi-connects {
+            .noUi-connect {
+                border-radius: 6px;
+                background-color: var(--btn-primary-background-color);
+                border: none;
+            }
+        }
     }
 }
 

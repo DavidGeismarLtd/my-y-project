@@ -4031,7 +4031,7 @@ vi:
         subtitle: "Khám phá các đối tác của chúng tôi"
       show:
         riseupcontent:
-          cta: "Tôi muốn tìm hiểu thêm về nhà cung cấp này"
+          cta_text: "Thêm thông tin về nhà cung cấp"
         title: "Khám phá các khoá học của họ"
     footer:
       account: Tài khoản
