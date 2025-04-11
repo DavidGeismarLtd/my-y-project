@@ -571,6 +571,9 @@ input, textarea, .selectize-control .selectize-input, select {
     padding-right: calc(1.143rem/2);
     .noUi-horizontal {
         height: 6px;
+        border: none;
+        box-shadow: none;
+        background-color: var(--border-color);
         .noUi-handle-lower, .noUi-handle-upper {
             height: 1.143rem;
             width: 1.143rem;
@@ -580,21 +583,24 @@ input, textarea, .selectize-control .selectize-input, select {
             box-shadow: none;
             border-radius: 50%;
             box-shadow: inset 0 0 0 2px #fff,0 1px 8px #47476d14;
+            outline: 2px solid transparent;
             &::before, &::after {
                 display: none;
             }
             &:hover {
                 cursor: pointer;
-                background: var(--background-color-dark);
-                box-shadow: var(--box-shadow-focus);
+                background: var(--btn-primary-background-color-darken);
+            }
+            &:focus {
+                outline: 2px solid var(--focus-border-color);
             }
             &:is(.noUi-handle-upper) {
                 right: calc(0px - 1.143rem/2);
-                top: calc(1px - 1.143rem/2);
+                top: calc(3px - 1.143rem/2);
             }
             &:is(.noUi-handle-lower) {
                 right: calc(0px - 1.143rem/2);
-                top: calc(1px - 1.143rem/2);
+                top: calc(3px - 1.143rem/2);
             }
             .noUi-tooltip {
                 font-size: 12px;
@@ -610,6 +616,7 @@ input, textarea, .selectize-control .selectize-input, select {
             .noUi-connect {
                 border-radius: 6px;
                 background-color: var(--btn-primary-background-color);
+                border: none;
             }
         }
     }
