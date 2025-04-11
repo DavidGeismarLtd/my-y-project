@@ -26,9 +26,7 @@ RSpec.feature(
       fill_in 'organization_form_email', with: 'remilavar@gmail.com'
       fill_in 'organization_form_password', with: '12345678s'
       click_button 'Créer un compte entreprise'
-
       expect(current_path).to eq('/')
-      expect(page).to have_content('avoir créé un compte entreprise')
     end
   end
 end

@@ -634,7 +634,7 @@ Rails.application.configure do
   logger.formatter = config.log_formatter
   config.logger = ActiveSupport::TaggedLogging.new(logger)
 
-  config.middleware.use CustomDomainCookie, '.lvh.me'
+  # config.middleware.use CustomDomainCookie, '.lvh.me'
 
   config.session_store :cookie_store, key: 'yunoo_dev', :domain => '.lvh.me'
 

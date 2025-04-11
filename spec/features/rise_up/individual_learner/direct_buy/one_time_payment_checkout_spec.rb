@@ -27,6 +27,7 @@ RSpec.describe(
             click_on 'CHOISIR UNE SESSION'
             expect(page).to have_content('Veuillez selectionner une session')
             click_on 'Acheter dès maintenant'
+            binding.pry
             run_one_time_payment_expectations
           end
         end

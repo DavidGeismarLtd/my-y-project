@@ -41,7 +41,6 @@ RSpec.describe 'Cookie banner', type: :feature do
 
   it 'sets custom cookie pref as yunoo_cookie_preferences when know more button is clicked ' do
     page.driver.browser.manage.delete_all_cookies
-    find("button[data-action='click->cookie-banner#showCookieOptions']").click
     find("input[type='checkbox'][value='performance']").set(true)
     find("input[type='checkbox'][value='advertising']").set(true)
     find("button[data-action='click->cookie-banner#setCustomCookies']").click

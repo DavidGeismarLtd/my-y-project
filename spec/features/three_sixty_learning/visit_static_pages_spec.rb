@@ -11,9 +11,9 @@ RSpec.describe 'Visit product page', type: :feature do
     select_account: 'Please select the type of account you wish to create',
     thank_you: 'Thank you',
     contact: 'Contact Us',
-    terms: 'General Terms',
+    terms: 'Terms and conditions',
     maintenance: 'Maintenance Ongoing',
-    privacy_policy: 'Privacy Policy'
+    privacy_policy: 'Privacy policy'
   }.each do |static_page_action, expected_text|
     it "#{static_page_action} renders the right page with right content" do
       create_page(static_page_action.to_s, account)

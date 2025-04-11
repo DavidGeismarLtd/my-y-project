@@ -14,7 +14,7 @@ RSpec.describe(
     visit organization_path(I18n.locale, organization)
   end
   context 'with training with future sessions groups' do
-    let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:) }
+    let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:, sessions_selection_mode: 'display_sessions_with_future_start_date' ) }
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do
@@ -23,7 +23,7 @@ RSpec.describe(
         it 'enrolls a collaborator' do
           click_on 'Vos collaborateurs'
           click_on 'Inscrire'
-          find('.cursor-pointer .sessions-caret').click
+          find('.sessions-caret').click
           check 'learning_item_global_product_ids[]', match: :first
           click_on 'Valider'
           accept_confirm do
@@ -53,7 +53,7 @@ RSpec.describe(
   end
 
   context 'with training without future sessions groups' do
-    let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:) }
+    let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:, sessions_selection_mode: "display_sessions_with_future_end_date" ) }
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do
@@ -62,7 +62,6 @@ RSpec.describe(
         it 'enrolls a collaborator' do
           click_on 'Vos collaborateurs'
           click_on 'Inscrire'
-          find('.sessions-caret').click
           check 'learning_item_global_product_ids[]', match: :first
           click_on 'Valider'
           accept_confirm do

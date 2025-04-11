@@ -61,7 +61,7 @@ RSpec.describe 'Visit product page', type: :feature do
     end
 
     it 'has a callback form CTA' do
-      expect(page).to have_content(I18n.t('views.programs.show.callback_cta'))
+      expect(page).to have_content(I18n.t('views.programs.show.callback_cta').upcase)
     end
   end
 

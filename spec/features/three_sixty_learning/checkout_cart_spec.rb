@@ -42,7 +42,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
 
   it 'adds to cart  automatic_earliest_start_date_with_future_end_date_product product', wip: true do
     visit product_path(automatic_earliest_start_date_with_future_end_date_product.id, locale: 'fr')
-    find('.btn-secondary', text: 'AJOUTER AU PANIER', match: :first).click
+    find('.btn-primary', text: 'AJOUTER AU PANIER', match: :first).click
     tag = find('#cart-items-count')
     expect(tag).to have_text('1')
   end
@@ -50,7 +50,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
   it 'adds to cart a product with program in display_sessions_with_future_end_date_product mode' do
     visit product_path(display_sessions_with_future_end_date_product.id, locale: 'fr')
     find('.btn-primary', text: 'CHOISIR UNE SESSION', match: :first).click
-    find('input.btn-secondary').click
+    find('.btn-primary', text: 'AJOUTER AU PANIER', match: :first).click
     tag = find('#cart-items-count')
     expect(tag).to have_text('1')
   end
