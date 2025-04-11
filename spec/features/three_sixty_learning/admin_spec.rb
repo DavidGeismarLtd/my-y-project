@@ -38,7 +38,6 @@ RSpec.feature 'admin functionality' do
       fill_in 'user[email]', with: admin.email
       fill_in 'user[password]', with: 'password'
       find('input[type="submit"]').click
-      binding.pry
       expect(current_path).to eq('/admin')
     end
 

@@ -1,0 +1,9 @@
+<p class="mb-2 flex items-center text-sm">
+  <i class="fa-fw fa-regular fa-screen-users mr-1 w-4 h-4"></i>
+  <% if product.available_sessions %>
+    <span class="truncate" title="<%= product.available_sessions.count %> <%= I18n.t('views.organizations.show.rows.sessions') %>">
+      <%= product.available_sessions.count %>
+        <%= I18n.t('views.organizations.show.rows.sessions') %>
+    </span>
+  <% end %>
+</p>

@@ -36,9 +36,9 @@
         </div>
       <% end %>
       <%= render(
-          'organizations/rows/sessionable/available_sessions_count',
+          'organizations/rows/product/available_sessions_count',
           show_enroll_button: show_enroll_button,
-          sessionable: learning_item
+          product:
         ) if product.should_display_sessions? %>
       <%= render(
         'organizations/rows/product/credit_count',

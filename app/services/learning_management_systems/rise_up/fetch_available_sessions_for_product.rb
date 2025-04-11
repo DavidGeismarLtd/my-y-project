@@ -16,6 +16,8 @@ module LearningManagementSystems
         case sessions_selection_mode
         when 'automatic_next_earliest_future_start_date', 'display_sessions_with_future_start_date'
           learning_item.send(session_method).future_start_date.order_by_start_date_asc.available_seats
+        when 'display_sessions_with_future_end_date'
+          learning_item.send(session_method).future_end_date.order_by_start_date_asc.available_seats
         when 'custom'
           product.send(session_method).order_by_start_date_asc.available_seats
         else
