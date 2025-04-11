@@ -79,14 +79,24 @@ class Organization < ApplicationRecord
                          more_than_one_hundred: 'more_than_one_hundred' }
   present_select_options(:management_modes)
 
-  def collaborators_without_registration_to_learning_item(learning_item)
-    collaborators.left_joins(:registrations)
-                 .where.not(
-                   registrations: {
-                     learning_item_id: learning_item.id,
-                     learning_item_type: learning_item.class.to_s
-                   }
-                 )
+  # enrollment_object can be a product or a learning_item (group, session)
+  def collaborators_without_registration_to_learning_item(enrollment_object)
+    if enrollment_object.is_a?(Product)
+      collaborators.left_joins(:registrations)
+        .where.not(
+          registrations: {
+            product_id: enrollment_object.id,
+          }
+        )
+    else
+      collaborators.left_joins(:registrations)
+                  .where.not(
+                    registrations: {
+                      learning_item_id: learning_item.id,
+                      learning_item_type: learning_item.class.to_s
+                    }
+                  )
+    end
   end
 
   def full_name
@@ -101,10 +111,16 @@ class Organization < ApplicationRecord
     collaborators.count
   end
 
-  def collaborator_registrations_for(learning_item)
-    registrations.where(
-      learning_item:
-    )
+  def collaborator_registrations_for(enrollment_object)
+    if enrollment_object.is_a?(Product)
+      registrations.where(
+        product_id: enrollment_object.id
+      )
+    else
+      registrations.where(
+        learning_item:
+      )
+    end
   end
 
   def grouped_organization_credits

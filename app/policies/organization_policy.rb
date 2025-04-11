@@ -65,6 +65,14 @@ class OrganizationPolicy < ApplicationPolicy
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
+  def registrations_for_product?
+    return false unless record.lifecycle == 'live'
+
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administer)
+  end
+
   def sessionable_sessions_details?
     return false unless record.lifecycle == 'live'
 

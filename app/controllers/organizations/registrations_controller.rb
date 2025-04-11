@@ -19,6 +19,12 @@ module Organizations
       @registrations = Registration.where(learning_item: @learning_item, organization_id: params[:organization_id])
     end
 
+    def registrations_for_product
+      authorize organization
+      @product ||= Product.find(params[:product_id])
+      @registrations = Registration.where(product: @product, organization_id: params[:organization_id])
+    end
+
     private
 
     def organization

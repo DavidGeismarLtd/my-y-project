@@ -1,0 +1,26 @@
+<%= component :modal,wide: true, title: t('views.organizations.registrations.registrations_for_learning_item.title', learning_item_title: @product.yunoo_title)  do |c| %>
+  <!-- Modal body -->
+  <div>
+    <div class="flex items-center mb-2">
+      <% if @registrations.present? && @registrations.count > 0 %>
+        <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_learning_item.collaborators') %></div>
+        <div class="ml-2 flex items-center border px-2 py-1 border-riseup-inputs-border-default text-sm font-normal rounded-md">
+          <%= @registrations.count %>
+        </div>
+      <% else %>
+        <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.registrations.registrations_for_learning_item.no_collaborator') %></div>
+      <% end %>
+    </div>
+    <div class="w-full max-h-[600px] overflow-x-scroll bg-white rounded-lg border border-riseup-inputs-border-default divide-y divide-riseup-inputs-border-default">
+      <%= render partial: "registrations/registration", collection: @registrations, locals: { show_learner: true, show_product: false } %> 
+    </div>
+  </div>
+  <!-- Modal footer -->
+  <div class="flex flex-row-reverse items-center pt-4 mt-4 relative">
+    <div class="top-0 left-[-24px] h-px w-[calc(100%+48px)] bg-riseup-inputs-border-default absolute"></div>
+    <button data-action="click->modal#close" type="button"
+        class="cursor-pointer btn btn-secondary ghost !inline-flex">
+        <%= I18n.t("views.modal.close") %>
+    </button>
+  </div>
+<% end %>

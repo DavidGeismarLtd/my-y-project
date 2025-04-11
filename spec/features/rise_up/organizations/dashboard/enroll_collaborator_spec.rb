@@ -24,7 +24,7 @@ RSpec.describe(
           click_on 'Vos collaborateurs'
           click_on 'Inscrire'
           find('.sessions-caret').click
-          check 'learning_item_global_product_ids[]', match: :first
+          find('input[type="radio"][name="learning_item_global_product_ids[]"]', match: :first).click
           click_on 'Valider'
           accept_confirm do
             click_on 'Valider'
@@ -62,7 +62,8 @@ RSpec.describe(
         it 'enrolls a collaborator' do
           click_on 'Vos collaborateurs'
           click_on 'Inscrire'
-          check 'learning_item_global_product_ids[]', match: :first
+          find('.sessions-caret').click
+          find('input[type="radio"][name="learning_item_global_product_ids[]"]', match: :first).click
           click_on 'Valider'
           accept_confirm do
             click_on 'Valider'

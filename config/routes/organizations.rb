@@ -9,6 +9,8 @@ scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { magle
       match 'enroll-collaborator-wizard/register-to-learning-items', to: 'enroll_collaborator_wizard#register_to_learning_items', via: %i[get post], as: :enroll_collaborator_wizard_register_to_learning_items
       get 'users/:user_id/registrations', to: 'registrations#registrations_for_user', as: :registrations_for_user
       get 'learning-item/registrations', to: 'registrations#registrations_for_learning_item', as: :registrations_for_learning_item
+      get 'product/registrations', to: 'registrations#registrations_for_product', as: :registrations_for_product
+
     end
     post 'add-budget', to: 'organizations#add_budget', as: :add_budget
     post 'add-collaborators', to: 'collaborators#upload_list', as: :add_collaborators

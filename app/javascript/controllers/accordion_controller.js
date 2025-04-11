@@ -42,6 +42,8 @@ export default class extends Controller {
   }
 
   totalHeight(item) {
+    console.log(item);
+    console.log(window.getComputedStyle(item))
     const style = window.getComputedStyle(item)
     const paddingTop = parseFloat(style.paddingTop)
     const paddingBottom = parseFloat(style.paddingBottom)

@@ -1,11 +1,18 @@
-<div class="flex items-center text-sm h-full cursor-pointer <%= organization.collaborator_registrations_for(learning_item).count < 1 ? 'pointer-events-none' : '' %>">
-  <%= link_to organization_registrations_for_learning_item_path(organization, locale: I18n.locale, learning_item_global_id: learning_item.to_global_id.to_s), remote: true, data: data_remote_modal, class: "flex items-center" do %>
+<% product = nil if local_assigns[:product].nil? %>
+<% learning_item = nil if local_assigns[:learning_item].nil? %>
+<%# on sessionable high level object we will check registrations for products %>
+<%# on sessions low level pobject we will check registration count on sessions %>
+<% enrollment_object = product ? product : learning_item %>
+<% collaborators_enrolled_count = organization.collaborator_registrations_for(enrollment_object).count  %>
+<div class="flex items-center text-sm h-full cursor-pointer <%= collaborators_enrolled_count < 1 ? 'pointer-events-none' : '' %>">
+  <% route = learning_item ? organization_registrations_for_learning_item_path(organization, locale: I18n.locale, learning_item_global_id: learning_item.to_global_id.to_s) : organization_registrations_for_product_path(organization, locale: I18n.locale, product_id: product.id.to_s)%>
+  <%= link_to route, remote: true, data: data_remote_modal, class: "flex items-center" do %>
     <i class="fa-fw fa-solid fa-users h-4 mr-1 w-4"></i>
     <%= content_tag(
       :span,
       class: "truncate bg-primary-as-text",
     ) do %>
-      <%= organization.collaborator_registrations_for(learning_item).count %>
+      <%= collaborators_enrolled_count %>
       <%= I18n.t('views.organizations.show.rows.collaborators_enrolled') %>
     <% end %>
   <% end %>

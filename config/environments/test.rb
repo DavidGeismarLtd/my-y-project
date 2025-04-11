@@ -72,4 +72,12 @@ Rails.application.configure do
 
   # https://github.com/thoughtbot/administrate/issues/2091#issuecomment-1705118174
   config.assets.css_compressor = nil
+
+  # Enable serving static files for tests
+  config.public_file_server.enabled = true
+  
+  # Ensure that JS/CSS are recompiled when changed.
+
+  config.assets.compile = true
+
 end
