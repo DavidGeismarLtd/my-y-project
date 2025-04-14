@@ -11,6 +11,10 @@ class RegistrationRequestPolicy < AdministrationPolicy
     true
   end
 
+  def edit?
+    false
+  end
+
   def reject?
     user&.admin?
   end
