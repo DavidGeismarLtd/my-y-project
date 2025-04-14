@@ -1,5 +1,5 @@
 <% title I18n.t('menu.entities') %>
-<section class="px-4 py-20 pb-24 overflow-hidden relative bg-riseup-light-hero-background">
+<section class="px-4 md:px-10 py-20 pb-24 overflow-hidden relative bg-riseup-light-hero-background">
   <div class="container mx-auto px-4 sm:px-2 z-30 relative">
     <div class="mx-auto text-center">
         <h1 id='hero-title' class="text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4">
@@ -11,8 +11,8 @@
     </div>
   </div>
 </section>
-<div class="bg-white pb-12">
-  <div class="max-w-[94.5rem] mx-auto px-12">
+<div class="bg-white pb-12 px-4 md:px-10">
+  <div class="max-w-[94.5rem] mx-auto">
     <ul role="list" class="flex flex-wrap justify-center gap-y-9 text-center -mx-2 -mt-8 relative z-1">
       <% @entities.each do |entity|  %>
         <%#
