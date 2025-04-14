@@ -261,6 +261,7 @@ de:
         active_skills_filter: "Ermöglicht das Filtern von Trainings nach Fähigkeiten."
         active_checkout_types_filter: "Ermöglicht das Filtern von Trainings nach Wirtschaftsmodell."
         active_fundings_filter: "Ermöglicht das Filtern von Trainings nach Förderung."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Ermöglicht die Anzeige von Filtern auf der Startseite."
         enable_search: "Aktiviert die Suche im Katalog."
         google_map_api_key: "Aktiviert die automatische Adressvervollständigung in Ihren Formularen (z. B. für die Anmeldung)."
@@ -513,8 +514,8 @@ de:
     registration_request:
       created_at: Erstellt am
       registrations: Einschreibungen
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Ablehnungsgrund
+      billable: Abrechnungseinheit
       billable_kind: Rechnungsempfänger
       billable_kinds:
         individual: Einzelperson
@@ -1313,8 +1314,8 @@ de:
       registration_request:
         created_at: Erstellt am
         registrations: Einschreibungen
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Ablehnungsgrund
+        billable: Abrechnungseinheit
         billable_kind: Rechnungstyp
         billable_kinds:
           individual: Einzelperson
@@ -2119,8 +2120,8 @@ de:
       registration_request:
         created_at: Erstellt am
         registrations: Einschreibungen
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Ablehnungsgrund
+        billable: Abrechnungseinheit
         billable_kind: Rechnungstyp
         billable_kinds:
           individual: Einzelperson
@@ -3141,8 +3142,8 @@ de:
       registration_request:
         created_at: Erstellt am
         registrations: Anmeldungen
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Ablehnungsgrund
+        billable: Abrechnungseinheit
         billable_kind: Rechnungstyp
         billable_kinds:
           individual: Einzelperson
@@ -4087,12 +4088,12 @@ de:
           subtitle: Persönliche Daten, Anfragen...
     entities:
       index:
-        title: "Our partners"
+        title: "Unsere Partner"
         subtitle: "Entdecken Sie unsere Partner"
       show:
         riseupcontent:
           cta_text: "Mehr über den Provider"
-        title: "Discover their courses"
+        title: "Entdecken Sie ihre Trainings"
     footer:
       account: Konto
       ressources: Ressourcen
@@ -4870,9 +4871,9 @@ de:
     registration_requests:
       payment_link_sent: Der Zahlungslink wurde erfolgreich gesendet
       missing_stripe_price_id: Bitte füllen Sie die Stripe-Preis-ID aus
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Stripe-Zahlungsmodi in Produkten, die mit dieser Anmeldeanfrage verbunden sind, sind inkonsistent. Wir können keinen Zahlungslink generieren. Bitte stellen Sie sicher, dass alle Ihre Produkte denselben Zahlungsmodus haben.
+      registration_request_rejected: Anfrage zur Anmeldung wurde abgelehnt
+      registration_request_approved: Anfrage zur Anmeldung wurde genehmigt
       approve_modal:
         title: Anmeldeanfrage genehmigen
         description: Bitte wählen Sie, wie Sie mit dieser Anmeldeanfrage fortfahren möchten. Sie können sie sofort genehmigen, vorbehaltlich Zahlung genehmigen oder bei Bedarf ablehnen.

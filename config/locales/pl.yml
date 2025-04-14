@@ -261,6 +261,7 @@ pl:
         active_skills_filter: "Pozwala na filtrowanie kursów według umiejętności."
         active_checkout_types_filter: "Pozwala na filtrowanie kursów według modelu ekonomicznego."
         active_fundings_filter: "Pozwala na filtrowanie kursów według finansowania."
+        active_categories_filter: "Umożliwia filtrowanie course według kategorii."
         show_filters_on_homepage: "Pozwala na wyświetlanie filtrów na stronie głównej."
         enable_search: "Umożliwia wyszukiwanie w katalogu."
         google_map_api_key: "Umożliwia automatyczne uzupełnianie adresów w formularzach (np. podczas rejestracji)."

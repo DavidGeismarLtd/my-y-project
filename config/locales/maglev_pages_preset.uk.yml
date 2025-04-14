@@ -13,37 +13,37 @@ uk:
             title: "Створіть <b>культуру навчання</b> безперервно"
             subtitle: "Завдяки пропозиції підписки на Rise Up Content ви можете покращити враження від навчання ваших учнів за допомогою цілеспрямованого та інтерактивного онлайн-тренінгу."
             cta: "Більше про нас"
-            cta_primary: "Check our courses"
+            cta_primary: "Перегляньте наші тренінги"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "Що це?"
+              description: "Ексклюзивна пропозиція Rise Up, яка дозволяє створити свій ідеальний плейлист, вибираючи найкращий контент від кількох провайдерів—<b>усе в межах однієї пропозиції!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "Для кого це?"
+              description: "Для клієнтів Rise Up, які навчають своїх співробітників внутрішньо та шукають гнучке, привабливе та оптимізоване рішення для електронного навчання."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "Плейлист"
+            subtitle: "Як працюють плейлисти?"
+            description: "Запропонуйте контент, пристосований до мови, рівня та темпу навчання ваших співробітників."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "Виберіть свій контент"
+              description: "Перегляньте та оберіть щонайменше 5 частин контенту, які найбільше відповідають вашим потребам."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Перевірте свої вибори"
+              description: "Спробуйте вибраний контент без жодних зобов’язань і подивіться, як він відповідає вашим потребам."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Підтвердьте свій плейлист"
+              description: "Підтвердіть свій вибір і отримайте персоналізовану пропозицію. Якщо потрібно, проконсультуйтеся з нашим експертом, щоб налаштувати свій плейлист."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "Інтеграція"
+              description: "Як тільки підтверджено, Rise Up інтегрує ваш плейлист безпосередньо у вашу платформу для негайного використання."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "Наші партнери"
+            subtitle: "Наші найкращі провайдери контенту"
             cta: "Переглянути всіх партнерів"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "Наші клієнти"
+            subtitle: "Довіряють"
           feature_key_points:
             title: "Наші ключові цінності"
             subtitle: "Ознайомтеся з усіма нашими цифровими послугами презентації"
@@ -66,15 +66,15 @@ uk:
             cta:
               text: "Переглянути всі тренінги"
               href: "#"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "Відповідність"
+            list_title_2: "Управління та лідерство"
+            list_title_3: "Технічні"
           shop_categories:
             title: "Наші категорії"
             subtitle: "Ознайомтеся з усіма категоріями"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Слід на <b>топ-тренінгу</b>"
+            description: "Відкрийте навички слухання та практикуйте їх, щоб поліпшити вашу вербальну та невербальну поведінку. Надзвичайно універсальна навичка, корисна в будь-якій ситуації міжособистісного спілкування."
             cta:
               text: "Читати далі"
               href: "#"
@@ -121,10 +121,10 @@ uk:
         sections:
           select_account:
             individual_account_title: "Створити індивідуальний обліковий запис"
-            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            individual_account_body: "Індивідуальний акаунт дозволяє вам переглядати каталог та купувати навчальні тренінги для самоосвіти."
             team_account_title: "Створити бізнес-акаунт"
             team_account_body: "<strong>Навіщо створювати бізнес-акаунт?</strong> Бізнес-акаунт дозволяє вам як керівнику групи купувати кілька навчальних курсів та призначати кожен із них відповідним співробітникам. <br> <strong>Як зареєструвати свою команду?</strong> Усі придбані навчальні курси перелічені у вашому обліковому записі. Щойно ви введете інформацію про членів вашої команди (прізвище, ім'я, електронна адреса), вони отримають електронного листа, щоб вони могли слідкувати за навчальними курсами, які ви їм призначили"
-            existing_account_title: "Already have an account? Sign in"
+            existing_account_title: "Вже маєте акаунт? Увійдіть"
             existing_account_body: ""
           account_01:
             title: "Виберіть тип облікового запису, який ви хочете створити"

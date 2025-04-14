@@ -261,6 +261,7 @@ it:
         active_skills_filter: "Consente di filtrare i corsi per competenze."
         active_checkout_types_filter: "Consente di filtrare i corsi per modello economico."
         active_fundings_filter: "Consente di filtrare i corsi per finanziamento."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
         enable_search: "Abilita la ricerca nel catalogo."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
@@ -309,7 +310,7 @@ it:
   devise:
     registrations:
       user:
-        signed_up: "You have successfully signed up !"
+        signed_up: "Ti sei registrato correttamente!"
       alerts:
         sign_ups_not_enabled: Le registrazioni non sono al momento autorizzate
     collaborators_excluded: Gli account collaboratore non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di e-learning
@@ -443,19 +444,19 @@ it:
       riseupcontent:
         placeholder:
           email_quote_signatory: johndoe@gmail.com
-          phone_number: " +33622247331"
+          phone_number: "0622247331"
           message: Il tuo messaggio
         message: Messaggio
         wished_start_date: Data di inizio desiderata
-        email_quote_signatory: E-mail del firmatario del preventivo
+        email_quote_signatory: Email firmatario preventivo
         collaborators_count: Numero di collaboratori
         phone_number: Numero di telefono
         collaborators_count_options:
           between_0_and_1000: Tra 0 e 1000
           between_1001_and_5000: Tra 1000 e 5000
-          between_5001_and_10000: Tra 5000 e 10000
-          more_than_10000: Più di 10000
-      user: utente
+          between_5001_and_10000: Tra 5000 e 10.000
+          more_than_10000: Più di 10.000
+      user: Utente
       status: Stato
       line_items: Prodotti
       created_at: Creato alle
@@ -513,8 +514,8 @@ it:
     registration_request:
       created_at: Creato alle
       registrations: Iscrizioni
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Motivo del rifiuto
+      billable: Entità fatturabile
       billable_kind: Tipo fatturabile
       billable_kinds:
         individual: Individuo
@@ -605,9 +606,9 @@ it:
       enable_collaborator_upload: Abilita caricamento collaboratori
       organization_owner: Proprietario organizzazione
       tax_number: Partita IVA
-      phone: Telefono/Cellulare
+      phone: Telefono
     organization_owner:
-      email: E-mail
+      email: Email
       first_name: Nome
       last_name: Cognome
     organization_credit:
@@ -667,8 +668,8 @@ it:
       support: "Assistenza"
       social_logins: "Accessi social"
       stripe_integration: "Integrazione Stripe"
-      live_stripe_webhook_signature: "Firma webhook Stripe produzione"
-      test_stripe_webhook_signature: "Firma webhook Stripe test"
+      live_stripe_webhook_signature: "Firma webhook Live Stripe"
+      test_stripe_webhook_signature: "Prova firma webhook Stripe"
       payment_integration: Integrazione pagamento
       lms_integration: Integrazione LMS
       website_tracking: "Monitoraggio sito web"
@@ -963,7 +964,7 @@ it:
       user: Cliente
       registrations: Registrazioni
       total_amount_with_tax: Prezzo totale
-      unit_price: Unit Price
+      unit_price: Prezzo unitario
       price: Prezzo
       total_amount_without_tax: Totale senza tasse
       total_amount_tax: Ammontare tasse
@@ -1028,9 +1029,9 @@ it:
       access_control_list: Autorizzazioni
     product:
       position: Posizione
-      registration_form_url: URL del modulo di registrazione
+      registration_form_url: URL modulo di registrazione
       product_access_period_in_days: Periodo di accesso in giorni
-      activation_date: Data di attivazione dell'utente
+      activation_date: Data attivazione utente
       recommended_products: Prodotti consigliati
       recommended_product_ids: Prodotti consigliati
       general_informations: Informazioni generali
@@ -1159,8 +1160,8 @@ it:
     group_item:
       present_group_name: Nome gruppo
       item: Elemento (Prodotto/Organizzazione...)
-    remove_tier: Remove tier
-    add_tier: Add a tier
+    remove_tier: Rimuovi livello
+    add_tier: Aggiungi un livello
     registration_requests:
       statuses:
         approved: Approvato
@@ -1243,19 +1244,19 @@ it:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: ' +33622247331'
+            phone_number: 0622247331
             message: Il tuo messaggio
           message: Messaggio
           wished_start_date: Data di inizio desiderata
-          email_quote_signatory: E-mail del firmatario del preventivo
+          email_quote_signatory: Email firmatario preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
           collaborators_count_options:
             between_0_and_1000: Tra 0 e 1000
             between_1001_and_5000: Tra 1000 e 5000
-            between_5001_and_10000: Tra 5000 e 10000
-            more_than_10000: Più di 10000
-        user: utente
+            between_5001_and_10000: Tra 5000 e 10.000
+            more_than_10000: Più di 10.000
+        user: Utente
         status: Stato
         line_items: Prodotti
         created_at: Creato alle
@@ -1313,8 +1314,8 @@ it:
       registration_request:
         created_at: Creato alle
         registrations: Iscrizioni
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo del rifiuto
+        billable: Entità fatturabile
         billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
@@ -1355,7 +1356,7 @@ it:
         organization: Organizzazione
         statuses:
           approved: Approvato
-          approved_subject_to_payment: Approvato con riserva di pagamento
+          approved_subject_to_payment: Approvato salvo pagamento
           pending: In sospeso
           accepted: Accettato
           rejected: Rifiutato
@@ -1405,9 +1406,9 @@ it:
         enable_collaborator_upload: Abilita caricamento collaboratori
         organization_owner: Proprietario organizzazione
         tax_number: Partita IVA
-        phone: Telefono/Cellulare
+        phone: Telefono
       organization_owner:
-        email: E-mail
+        email: Email
         first_name: Nome
         last_name: Cognome
       organization_credit:
@@ -1467,8 +1468,8 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        live_stripe_webhook_signature: Firma webhook Stripe produzione
-        test_stripe_webhook_signature: Firma webhook Stripe test
+        live_stripe_webhook_signature: Firma webhook Live Stripe
+        test_stripe_webhook_signature: Prova firma webhook Stripe
         payment_integration: Integrazione pagamento
         lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
@@ -1609,7 +1610,7 @@ it:
           training_request: Richiesta di formazione
         contact_kind: Tipo di contatto
         contact_level: Livello di contatto
-        sent_at: Invialo
+        sent_at: Inviato alle
         status: Stato
         email: E-mail
         first_name: Nome
@@ -1625,7 +1626,7 @@ it:
         themes_of_interest: Argomenti di interesse
         statuses:
           to_do: Da fare
-          doing: Facendo
+          doing: In corso
           done: Completato
         learners_counts:
           one: 1
@@ -1641,15 +1642,15 @@ it:
           bac_plus_five: BAC +5
           sup_bac_plus_five: '> BAC +5'
         contact_kinds:
-          current_employee: Salarié en poste
-          job_seeker: Demandeur d'emploi
+          current_employee: Attualmente impiegato
+          job_seeker: In cerca di lavoro
           company: Azienda
-          student: Étudiant
+          student: Studente
       session:
         fully_booked: Al completo
         program: Programma
         hasUserLimit: Ha un limite di utenti
-        userLimit: Limite utente
+        userLimit: Limite utenti
         start_date: Data di inizio
         end_date: Data di fine
         argument_ids: Argomenti
@@ -1734,7 +1735,7 @@ it:
       administrator:
         email: E-mail
         password: Password
-        email_recipient: Ricevitore notifiche e-mail
+        email_recipient: Destinatario notifiche email
         password_confirmation: Conferma password
         accepted_legal_notice_at: Avviso legale
         first_name: Nome
@@ -1763,10 +1764,10 @@ it:
         user: Cliente
         registrations: Registrazioni
         total_amount_with_tax: Prezzo totale
-        unit_price: Unit Price
+        unit_price: Prezzo unitario
         price: Prezzo
         total_amount_without_tax: Totale senza tasse
-        total_amount_tax: Ammontare della tassa
+        total_amount_tax: Ammontare tasse
         total_amount_discount: Sconto totale
         created_at: Data
         total_with_tax: Totale con tasse
@@ -1799,7 +1800,7 @@ it:
         identifier: Identificatore
         content: Contenuti
         image: Immagine
-        learner_title: Titolo
+        learner_title: Titolo studente
         name: Nome
         learner_full_name: Nome completo
       category:
@@ -1828,9 +1829,9 @@ it:
         access_control_list: Autorizzazioni
       product:
         position: Posizione
-        registration_form_url: URL del modulo di registrazione
+        registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
-        activation_date: Data di attivazione dell'utente
+        activation_date: Data attivazione utente
         recommended_products: Prodotti consigliati
         recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
@@ -1894,8 +1895,8 @@ it:
           custom: Visualizza sessione personalizzata (scegli da selettore di sessioni)
         sessions: Sessioni disponibili per la selezione (per impostazione predefinita - se lasciato vuoto - tutte le sessioni future dal programma selezionato)
         sessions_selection_mode: Modalità di visualizzazione sessioni
-        funding: Type de financement
-        cpf_training_url: URL de la formation sur site CPF
+        funding: Tipo di finanziamento
+        cpf_training_url: URL formazione CPF
         stripe_product_name: Nome prodotto Stripe
         stripe_product_description: Descrizione prodotto Stripe
         short_description: Descrizione breve
@@ -1917,8 +1918,8 @@ it:
         prerequisites: Prerequisiti
         main_video: Video principale (youtube o vimeo)
         price_cents: Prezzo tasse incluse (in centesimi)
-        default_price_without_tax_cents: Prezzo senza tasse nella valuta predefinita (in centesimi)
-        default_price_with_tax_cents: Prezzo con tasse nella valuta predefinita (in centesimi)
+        default_price_without_tax_cents: Prezzo senza tasse - in valuta predefinita
+        default_price_with_tax_cents: Prezzo con tasse - in valuta predefinita
         default_price_with_tax: Prezzo con tasse - in valuta predefinita
         default_price_without_tax: Prezzo senza tasse - in valuta predefinita
         price_currency: Valuta
@@ -1939,7 +1940,7 @@ it:
         acquisition_modes:
           no_payment: Nessun pagamento
           free: Gratis
-          payment: Alla carta
+          payment: Pagamento una tantum
           subscription: Abbonamento
           training_request: Richiesta di formazione
           tiered: Livello
@@ -1959,8 +1960,8 @@ it:
       group_item:
         present_group_name: Nome gruppo
         item: Elemento (Prodotto/Organizzazione...)
-      remove_tier: Remove tier
-      add_tier: Add a tier
+      remove_tier: Rimuovi livello
+      add_tier: Aggiungi un livello
       registration_requests:
         statuses:
           approved: Approvato
@@ -1978,7 +1979,7 @@ it:
     attributes:
       entity:
         position: Posizione
-        color: Color
+        color: Colore
         name: Nome
         slug: Slug
         created_at: Creato alle
@@ -2049,19 +2050,19 @@ it:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: ' +33622247331'
+            phone_number: 0622247331
             message: Il tuo messaggio
           message: Messaggio
           wished_start_date: Data di inizio desiderata
-          email_quote_signatory: E-mail del firmatario del preventivo
+          email_quote_signatory: Email firmatario preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
           collaborators_count_options:
             between_0_and_1000: Tra 0 e 1000
             between_1001_and_5000: Tra 1000 e 5000
-            between_5001_and_10000: Tra 5000 e 10000
-            more_than_10000: Più di 10000
-        user: utente
+            between_5001_and_10000: Tra 5000 e 10.000
+            more_than_10000: Più di 10.000
+        user: Utente
         status: Stato
         line_items: Prodotti
         created_at: Creato alle
@@ -2119,8 +2120,8 @@ it:
       registration_request:
         created_at: Creato alle
         registrations: Iscrizioni
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo del rifiuto
+        billable: Entità fatturabile
         billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
@@ -2211,9 +2212,9 @@ it:
         enable_collaborator_upload: Abilita caricamento collaboratori
         organization_owner: Proprietario organizzazione
         tax_number: Partita IVA
-        phone: Telefono/Cellulare
+        phone: Telefono
       organization_owner:
-        email: E-mail
+        email: Email
         first_name: Nome
         last_name: Cognome
       organization_credit:
@@ -2273,8 +2274,8 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        live_stripe_webhook_signature: Firma webhook Stripe live
-        test_stripe_webhook_signature: Firma webhook Stripe di test
+        live_stripe_webhook_signature: Firma webhook Live Stripe
+        test_stripe_webhook_signature: Prova firma webhook Stripe
         payment_integration: Integrazione pagamento
         lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
@@ -2569,7 +2570,7 @@ it:
         user: Cliente
         registrations: Registrazioni
         total_amount_with_tax: Prezzo totale
-        unit_price: Unit Price
+        unit_price: Prezzo unitario
         price: Prezzo
         total_amount_without_tax: Totale senza tasse
         total_amount_tax: Ammontare tasse
@@ -2634,9 +2635,9 @@ it:
         access_control_list: Autorizzazioni
       product:
         position: Posizione
-        registration_form_url: URL del modulo di registrazione
+        registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
-        activation_date: Data di attivazione dell'utente
+        activation_date: Data attivazione utente
         recommended_products: Prodotti consigliati
         recommended_product_ids: Prodotti consigliati
         general_informations: Informazioni generali
@@ -2765,8 +2766,8 @@ it:
       group_item:
         present_group_name: Nome gruppo
         item: Elemento (Prodotto/Organizzazione...)
-      remove_tier: Remove tier
-      add_tier: Add a tier
+      remove_tier: Rimuovi livello
+      add_tier: Aggiungi un livello
       registration_requests:
         statuses:
           approved: Approvato
@@ -2810,11 +2811,11 @@ it:
         organization_owner:
           attributes:
             email:
-              already_confirmed: La tua e-mail è già stata confermata, puoi accedere.
+              already_confirmed: La tua email è già stata confermata, puoi accedere.
         customer:
           attributes:
             email:
-              already_confirmed: La tua e-mail è già stata confermata, puoi accedere.
+              already_confirmed: La tua email è già stata confermata, puoi accedere.
         user:
           attributes:
             email:
@@ -3000,7 +3001,7 @@ it:
     attributes:
       entity:
         position: Posizione
-        color: Color
+        color: Colore
         name: Nome
         slug: Slug
         created_at: Creato alle
@@ -3071,19 +3072,19 @@ it:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: ' +33622247331'
+            phone_number: 0622247331
             message: Il tuo messaggio
           message: Messaggio
           wished_start_date: Data di inizio desiderata
-          email_quote_signatory: E-mail del firmatario del preventivo
+          email_quote_signatory: Email firmatario preventivo
           collaborators_count: Numero di collaboratori
           phone_number: Numero di telefono
           collaborators_count_options:
             between_0_and_1000: Tra 0 e 1000
             between_1001_and_5000: Tra 1000 e 5000
-            between_5001_and_10000: Tra 5000 e 10000
-            more_than_10000: Più di 10000
-        user: utente
+            between_5001_and_10000: Tra 5000 e 10.000
+            more_than_10000: Più di 10.000
+        user: Utente
         status: Stato
         line_items: Prodotti
         created_at: Creato alle
@@ -3141,8 +3142,8 @@ it:
       registration_request:
         created_at: Creato alle
         registrations: Iscrizioni
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo del rifiuto
+        billable: Entità fatturabile
         billable_kind: Tipo fatturabile
         billable_kinds:
           individual: Individuo
@@ -3183,7 +3184,7 @@ it:
         organization: Organizzazione
         statuses:
           approved: Approvato
-          approved_subject_to_payment: Approvato con riserva di pagamento
+          approved_subject_to_payment: Approvato salvo pagamento
           pending: In sospeso
           accepted: Accettato
           rejected: Rifiutato
@@ -3233,9 +3234,9 @@ it:
         enable_collaborator_upload: Abilita caricamento collaboratori
         organization_owner: Proprietario organizzazione
         tax_number: Partita IVA
-        phone: Telefono/Cellulare
+        phone: Telefono
       organization_owner:
-        email: E-mail
+        email: Email
         first_name: Nome
         last_name: Cognome
       organization_credit:
@@ -3295,8 +3296,8 @@ it:
         support: Assistenza
         social_logins: Accessi social
         stripe_integration: Integrazione Stripe
-        live_stripe_webhook_signature: Firma webhook Stripe live
-        test_stripe_webhook_signature: Firma webhook Stripe di test
+        live_stripe_webhook_signature: Firma webhook Live Stripe
+        test_stripe_webhook_signature: Prova firma webhook Stripe
         payment_integration: Integrazione pagamento
         lms_integration: Integrazione LMS
         website_tracking: Monitoraggio sito web
@@ -3591,7 +3592,7 @@ it:
         user: Cliente
         registrations: Registrazioni
         total_amount_with_tax: Prezzo totale
-        unit_price: Unit Price
+        unit_price: Prezzo unitario
         price: Prezzo
         total_amount_without_tax: Totale senza tasse
         total_amount_tax: Ammontare tasse
@@ -3656,7 +3657,7 @@ it:
         access_control_list: Autorizzazioni
       product:
         position: Posizione
-        registration_form_url: URL del modulo di registrazione
+        registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data attivazione utente
         recommended_products: Prodotti consigliati
@@ -3752,7 +3753,7 @@ it:
         price_currency: Valuta
         price_in_euros: Prezzo
         headline: Titolo
-        order: Ordine visualizzato
+        order: Ordine
         price_recurring_interval: Intervallo di fatturazione
         price_recurring_intervals:
           day: Giornaliero
@@ -3787,8 +3788,8 @@ it:
       group_item:
         present_group_name: Nome gruppo
         item: Elemento (Prodotto/Organizzazione...)
-      remove_tier: Remove tier
-      add_tier: Add a tier
+      remove_tier: Rimuovi livello
+      add_tier: Aggiungi un livello
       registration_requests:
         statuses:
           approved: Approvato
@@ -3799,7 +3800,7 @@ it:
   menu:
     syncs: Sincronizzazioni
     authors: I nostri mediatori
-    entities: Our partners
+    entities: I nostri partner
     categories: Categorie
     admin:
       organizations: Organizzazioni
@@ -3853,19 +3854,19 @@ it:
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nuova opportunità"
-        message: "Una nuova opportunità è stata creata da %{opportunity_owner_email}. Puoi ripassarla cliccando sul pulsante qui sotto"
+        message: "Una nuova opportunità è stata creata da %{opportunity_owner_email}. Puoi rivederla cliccando sul pulsante qui sotto"
         button_text: "Visualizza opportunità"
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "La tua richiesta di formazione è stata inviata con successo al nostro team"
-        title: "La tua richiesta di formazione è stata inviata con successo al nostro team"
+        subject: "La tua richiesta di formazione è stata inviata correttamente al nostro team"
+        title: "La tua richiesta di formazione è stata inviata correttamente al nostro team"
         greeting: "Ciao %{customer_full_name},"
-        message: "La tua richiesta per la formazione %{learning_items_titles} è stata creata. Sarai avvisato della sua approvazione o rifiuto"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata creata. Sarai avvisato della sua approvazione o del suo rifiuto"
       request_created_notify_admin:
         subject: "È stata creata una nuova richiesta di registrazione"
         title: "È stata creata una nuova richiesta di registrazione"
         greeting: "Ciao %{admin_email},"
-        message: "È stata creata una nuova richiesta di registrazione per la formazione %{learning_items_titles}. Puoi ripassarla cliccando sul pulsante qui sotto"
+        message: "È stata creata una nuova richiesta di registrazione per la formazione %{learning_items_titles}. Puoi rivederla cliccando sul pulsante qui sotto"
         button_text: "Visualizza la richiesta di registrazione"
       request_approved_subject_to_payment:
         subject: "La tua richiesta è stata approvata con riserva di pagamento"
@@ -3882,7 +3883,7 @@ it:
         subject: "La tua richiesta è stata rifiutata"
         title: "La tua richiesta è stata rifiutata"
         greeting: "Ciao %{customer_name},"
-        message: "La tua richiesta per la formazione %{learning_items_titles} è stata rifiutata. Se hai domande, ti preghiamo di contattarci"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata rifiutata per il motivo seguente: %{reason}. Se hai domande, non esitare a contattarci"
         button_text: "Contattaci"
     account_notifications_mailer:
       new_customer: "Registrazione nuovo cliente:"
@@ -3990,10 +3991,10 @@ it:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-           <h3>Sei già connesso a un account stripe demo</h3>
-          <p>Per testare il pagamento devi solo utilizzare la carta di test Stripe 42424242424242442</p>
+           <h3>Sei già connesso a un account Stripe demo</h3>
+          <p>Per testare il pagamento devi solo utilizzare la carta di prova Stripe 42424242424242442</p>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- Passaggio 2 (cont.) -->
 
           <p>Il tuo sito di catalogo di formazione è già online e accessibile al seguente indirizzo: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Non vediamo l'ora di supportarti nell'implementazione del tuo catalogo di formazione online con Yunoo.</p>
@@ -4024,17 +4025,17 @@ it:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- Passaggio 2 (cont.) -->
 
           <h3>Passaggio 3: Configura il tuo account Stripe per le vendite online</h3>
           <p>Se desideri vendere i tuoi corsi online, è necessario completare la configurazione del tuo account Stripe. Ciò ti consentirà di gestire i pagamenti in totale sicurezza.</p>
           <a href='%{stripe_url}'>Configura il tuo account Stripe</a>
-          <!-- Rest of the content for Step 3 -->
+          <!-- Passaggio 3 (cont.) -->
 
           <h3>Passaggio 4: Pianifica una dimostrazione personalizzata</h3>
-          <p>Per scoprire tutte le nostre opzioni e funzionalità, fissa un appuntamento per una demo personalizzata tramite il mio calendario.</p>
+          <p>Per scoprire tutte le nostre opzioni e funzioni, fissa un appuntamento per una demo personalizzata tramite il mio calendario.</p>
           <a href='https://calendly.com/davidgeismaryunoo'>Pianifica una demo</a>
-          <!-- Rest of the content for Step 4 -->
+          <!-- Passaggio 4 (cont.) -->
 
           <p>Il tuo sito di catalogo di formazione è già online e accessibile al seguente indirizzo: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Non vediamo l'ora di supportarti nell'implementazione del tuo catalogo di formazione online con Yunoo.</p>
@@ -4047,23 +4048,23 @@ it:
       confirm_account: Conferma account
     reset_password_instructions:
       change_password: Cambia password
-      click_to_change_password_html: '<p>Questa email è stata inviata a seguito di una richiesta di modifica delle password.</p><p>Fai clic sul seguente link per cambiare la tua password</p>'
+      click_to_change_password_html: '<p>Questa email è stata inviata a seguito di una richiesta di modifica delle password.</p><p>Clicca sul link seguente per cambiare la tua password</p>'
       how_to_change_password_html: '<p></p>'
   contact_form_submission:
-    success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
-    error: "Il tuo messaggio non può essere inviato per il seguente motivo: %{error_message}"
+    success: Il tuo messaggio è stato inviato correttamente, ti ricontatteremo a breve
+    error: "Non è stato possibile inviare il tuo messaggio per il seguente motivo: %{error_message}"
   callback_form_submission:
-    success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
+    success: Il tuo messaggio è stato inviato correttamente, ti ricontatteremo a breve
   views:
     riseup:
-      training_preview: Visualizza l'anteprima di questa formazione
+      training_preview: Prova questo corso
     riseupcontent:
       cart:
         modal:
           title: "Richiedi il tuo preventivo personalizzato"
-          subtitle: "Riceverai il tuo preventivo personalizzato, che ti permetterà di ordinare la tua Playlist di contenuti. La nostra offerta si basa sui contenuti selezionati nel tuo Carrello. Una volta firmato, questo ordine diventa una sottoscrizione che ti dà accesso illimitato a questi contenuti per un anno (in base al numero di dipendenti). Puoi contattare il nostro esperto per qualsiasi domanda."
+          subtitle: "Riceverai il tuo preventivo personalizzato, che ti permetterà di ordinare la tua Playlist di contenuti. La nostra offerta si basa sui contenuti selezionati nel tuo carrello. Una volta firmato, l'ordine diventa un abbonamento che ti dà accesso illimitato a questi contenuti per un anno (in base al numero di dipendenti). Puoi contattare il nostro esperto per qualsiasi domanda."
       ctas:
-        test_training: "Testa questo corso"
+        test_training: "Prova questo corso"
         playlist:
           access: Accedi alla playlist
           add: Aggiungi alla playlist
@@ -4074,29 +4075,29 @@ it:
           order_summary: Riepilogo playlist
           total: Totale
           title: La tua playlist
-          by_author: Di
+          by_author: Per
           remove: Rimuovi
           empty_playlist: La tua playlist è vuota.
-          continue_composing: Continua a cercare per trovare un corso
-          continue_compose: Continua a cercare
+          continue_composing: Continua a navigare per trovare un corso
+          continue_compose: Continua a navigare
           alert:
-            added_successfully: '"%{item_name}" aggiunto correttamente alla playlist'
+            added_successfully: 'Hai aggiunto correttamente "%{item_name}" alla playlist'
             removed_successfully: 'Hai rimosso correttamente %{item_name} dalla playlist'
       users:
         show:
           subtitle: Dati personali, richieste...
     entities:
       index:
-        title: "Our partners"
+        title: "I nostri partner"
         subtitle: "Scopri i nostri partner"
       show:
         riseupcontent:
           cta_text: "Scopri di più sul fornitore"
-        title: "Discover their courses"
+        title: "Scopri i loro corsi"
     footer:
       account: Account
-      ressources: Ressources
-      links: Links
+      ressources: Risorse
+      links: Link
     learners:
       learner:
         organization_owner: Team leader
@@ -4109,34 +4110,34 @@ it:
       title: Avvia il tuo catalogo di formazione connesso in meno di un minuto
       thank_you:
         title: Grazie per la tua registrazione
-        next_steps: "Riceverai un'e-mail di conferma tra pochi minuti. <br> <br> Se non lo ricevi, controlla la tua cartella spam. <br> <br> Se hai domande, contattaci al seguente indirizzo:"
+        next_steps: "Riceverai un'email di conferma tra pochi minuti. <br> <br> Se non la ricevi, controlla la tua cartella spam. <br> <br> Se hai domande, contattaci al seguente indirizzo:"
         support: Puoi contattarci all'indirizzo contact@yunoo.io o sul <a href=%{link}> modulo di contatto </a>
     registration_requests:
       new:
-        title: Crea un account aziendale
-        description: Perché crear
+        title: Richiesta di registrazione
+        description: Compila il modulo sottostante per richiedere una registrazione
         get_back: Indietro
         company_or_individual:
           title: "Sei un'azienda o un privato?"
         personal_informations:
           title: "Informazioni personali"
-          description: "Si prega di compilare le informazioni personali"
+          description: "Compila le informazioni personali"
         company_informations:
-          title: "Informazioni sull'azienda"
-          description: "Si prega di compilare le informazioni aziendali"
+          title: "Informazioni azienda"
+          description: "Compila le informazioni sull'azienda"
         address:
           title: "Indirizzo"
-          description: "Si prega di compilare i dettagli del proprio indirizzo"
+          description: "Compila i dettagli del tuo indirizzo"
         choose_items:
-          title: "Scegli Articoli"
-          description: "Si prega di scegliere gli articoli per la propria richiesta"
+          title: "Scegli articoli"
+          description: "Scegli gli articoli per la tua richiesta"
         finalize_quote:
           title: "Finalizza la tua richiesta"
-          description: "Si prega di compilare le informazioni aziendali"
+          description: "Compila le informazioni sull'azienda"
         actions:
           cancel: "Annulla"
           create_registration_request: "Richiedi registrazione"
-          add_line_item: "Aggiungi Articolo"
+          add_line_item: "Aggiungi prodotto"
     quotes:
       accept_modal:
         title: Vuoi aggiungere un numero d'ordine d'acquisto?
@@ -4145,18 +4146,18 @@ it:
         cancel: Annulla il preventivo
         support_details: In caso di problemi con il preventivo, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti</a>.
         title:
-          draft: Attendere, il preventivo è in fase di generazione...
+          draft: Attendi, stiamo generando il tuo preventivo...
           open: Il tuo preventivo è pronto!
           accepted: Grazie per aver accettato il preventivo
           canceled: Preventivo annullato
         subtitle:
           draft: ""
-          accepted: "Ecco la tua fattura (la riceverai anche via e-mail). Devi solo procedere al pagamento per poter accedere alla tua formazione."
-          open: Il tuo preventivo è in attesa di conferma. Fare clic su "accetta" se si desidera continuare. Ti invieremo quindi automaticamente la tua fattura.
+          accepted: "Ecco la tua fattura (la riceverai anche via email). Devi solo procedere al pagamento per poter accedere alla tua formazione."
+          open: Il tuo preventivo è in attesa di conferma. Clicca su "accetta" se desideri continuare. Ti invieremo quindi automaticamente la tua fattura.
           canceled: Il tuo preventivo è stato annullato
         important_informations:
-          draft: Il tuo preventivo è in fase di finalizzazione. Se non appare dopo qualche istante, controlla la tua casella di posta o contatta il nostro supporto.
-          open: Il tuo preventivo è in attesa di conferma. Fare clic su "accetta" se si desidera continuare. Ti invieremo quindi automaticamente la tua fattura.
+          draft: Il tuo preventivo è in fase di finalizzazione. Se non appare tra qualche istante, controlla la tua casella di posta o contatta la nostra assistenza.
+          open: Il tuo preventivo è in attesa di conferma. Clicca su "accetta" se desideri continuare. Ti invieremo quindi automaticamente la tua fattura.
           canceled: Hai annullato questo preventivo e ora non è più valido
       new:
         get_back: Indietro
@@ -4166,35 +4167,35 @@ it:
           title: "Sei un'azienda o un privato?"
         personal_informations:
           title: "Informazioni personali"
-          description: "Si prega di compilare le informazioni personali"
+          description: "Compila le informazioni personali"
         company_informations:
-          title: "Informazioni aziendali"
-          description: "Si prega di compilare le informazioni aziendali"
+          title: "Informazioni azienda"
+          description: "Compila le informazioni sull'azienda"
         address:
           title: "Indirizzo"
-          description: "Si prega di compilare i dettagli del proprio indirizzo"
+          description: "Compila i dettagli del tuo indirizzo"
         choose_items:
-          title: "Scegli Articoli"
-          description: "Si prega di scegliere gli articoli per il proprio preventivo"
+          title: "Scegli articoli"
+          description: "Scegli gli articoli per il tuo preventivo"
         finalize_quote:
-          title: "Finalizza il Preventivo"
-          description: "Si prega di compilare le informazioni aziendali"
+          title: "Finalizza il tuo preventivo"
+          description: "Compila le informazioni sull'azienda"
         actions:
           cancel: "Annulla"
-          create_quote: "Crea Preventivo"
-          add_line_item: "Aggiungi Articolo"
+          create_quote: "Crea preventivo"
+          add_line_item: "Aggiungi prodotto"
       line_items:
-        add_item: Aggiungi elemento
+        add_item: Aggiungi articolo
         partials:
           line_item_fields:
-            remove: "Rimuovi Articolo"
+            remove: "Rimuovi prodotto"
     forced_revocation_links:
       edit:
         title: Scegli %{required_revocation_count} registrazioni da revocare
-        submit: Revocare le registrazioni richieste
+        submit: Revoca le registrazioni richieste
     authors:
       show:
-        discover_trainings: Scopri i suoi allenamenti
+        discover_trainings: Scopri le sue formazioni
     registration_details:
       total_time: Tempo totale
       no_data: Nessun dato disponibile
@@ -4206,7 +4207,7 @@ it:
       completed_at: Completato alle
       result: Risultato
     registration:
-      granted_on: Inscrit le
+      granted_on: Registrato il
     collaborator_modal:
       registrations: Iscrizioni
     collaborator_details:
@@ -4215,24 +4216,24 @@ it:
     select_account:
       select_account_type:
         title:
-          default: Scegli il tipo di account che desideri creare
-          registration_request: Per completare la tua richiesta di registrazione, Scegli il tipo di account che desideri creare
+          default: Seleziona il tipo di account che desideri creare
+          registration_request: Per completare la tua richiesta di registrazione, seleziona il tipo di account che desideri creare
           tiered_with_subscription: Per completare l'abbonamento, seleziona il tipo di account che desideri creare
           subscription: Per completare l'abbonamento, seleziona il tipo di account che desideri creare
-          tiered: Per completare l'acquisto, Scegli il tipo di account che desideri creare
-          free: Per completare la registrazione, Scegli il tipo di account che desideri creare
-          payment: Per completare l'acquisto, Scegli il tipo di account che desideri creare
-          invoice: Per finalizzare la richiesta di fattura, seleziona il tipo di account che desideri creare
-          quote: Per finalizzare la tua richiesta di preventivo, seleziona il tipo di account che desideri creare
+          tiered: Per completare l'acquisto, seleziona il tipo di account che desideri creare
+          free: Per completare la registrazione, seleziona il tipo di account che desideri creare
+          payment: Per completare l'acquisto, seleziona il tipo di account che desideri creare
+          invoice: Per completare la richiesta di fattura, seleziona il tipo di account che desideri creare
+          quote: Per completare la richiesta di preventivo, seleziona il tipo di account che desideri creare
       individual_account:
         title: Crea un account individuale
         description: L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi.
       already_have_account:
-        title: Hai già un account ? Per accedere
+        title: Hai già un account? Accedi
         description: ''
       team_account:
-        title: Crea un account aziendale
-        description: "<strong>Perché creare un account aziendale?</strong> In qualità di team manager, un account aziendale consente di acquistare diversi corsi di formazione e di assegnare ogni corso ai vari collaboratori interessati. <br> <strong>Come registrare il tuo team?</strong> Tutti i corsi di formazione acquistati sono elencati nel tuo account. Dopo aver inserito le informazioni relative ai membri del tuo team (cognome, nome, indirizzo email), questi riceveranno un'email per poter seguire i corsi di formazione che hai assegnato loro."
+        title: Crea un account business
+        description: "<strong>Perché creare un account business? </strong> In qualità di Team Leader, un account business consente di acquistare diversi corsi e di assegnare ogni corso ai vari dipendenti interessati. <br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, indirizzo email), questi riceveranno un'email per poter seguire i corsi che gli hai assegnato"
     organization_form:
       submit: Crea un account aziendale
     layouts:
@@ -4242,9 +4243,9 @@ it:
           learning_item: Formazione/corso
     partials:
       enroll_collaborator_to_learning_items_modal:
-        confirm: "Attenzione, una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare il tuo collaboratore."
+        confirm: "Attenzione: una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare il tuo collaboratore."
       enroll_collaborators_modal:
-        confirm: "Attenzione, una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare i tuoi collaboratori."
+        confirm: "Attenzione: una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare i tuoi collaboratori."
     search:
       label: Ricerca
       collaborators:
@@ -4267,19 +4268,19 @@ it:
         no_available_sessions: Nessuna sessione disponibile
       select_quantity:
         modal:
-          title: Seleziona il numero di persone che desideri formare
+          title: Seleziona il numero di studenti che desideri formare con questo corso
           subtitle: Una volta effettuato l'acquisto, potrai assegnare le formazioni ai tuoi studenti.
           learner: Studenti
           total: Totale - eventuali tasse saranno calcolate al pagamento
           cancel: Annulla
       registrations:
         registrations_for_learning_item:
-          title: Iscrizioni per %{learning_item_title}
+          title: Registrazioni per %{learning_item_title}
           collaborators: Collaboratore(i) registrato(i)
           no_collaborator: Nessun collaboratore registrato
         registrations_for_user:
-          title: Dettagli dello studente
-          registrations: Registrazione/i
+          title: Dati personali studente
+          registrations: Registrazione(i)
           no_registration: Nessuna registrazione
       collaborators:
         action:
@@ -4292,7 +4293,7 @@ it:
           row:
             edit: Modifica
             remove_collaborator_from_organization:
-              confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
+              confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Continuare?
               remove: Rimuovi
             register: Registra
       courses:
@@ -4326,7 +4327,7 @@ it:
         select_all: Seleziona tutti
         expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
         expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
-        expected_credit_expenditure: Spenderai %{expected_credit_expenditure} posto/i per %{product_title}
+        expected_credit_expenditure: Spenderai %{expected_credit_expenditure} posto(i) per %{product_title}
         free_transaction: Questa transazione è gratuita
         course: Corso
         selected_collaborators:
@@ -4381,7 +4382,7 @@ it:
           title: Carica l'elenco dei tuoi collaboratori
           subtitle: L'elenco deve rispettare il formato CSV
           example_file: File di esempio
-          upload_text: Carica il tuo file csv o trascinalo e rilascialo
+          upload_text: Carica il tuo file csv o trascina e rilascia
         add_collaborator_modal:
           title: Aggiungi un collaboratore
           subtitle: Compila i dati del collaboratore
@@ -4518,11 +4519,11 @@ it:
       title: Grazie
       subtitle: Il tuo pagamento è andato a buon fine e presto potrai iniziare il tuo corso!
       subtitle_registration_request:
-        pending: La tua richiesta di registrazione è stata inviata. Sarai avvisato tramite e-mail quando il suo stato cambierà
-        approved: La tua richiesta di registrazione è stata approvata. Sarai avvisato tramite e-mail quando la tua formazione sarà disponibile
-        rejected: La tua richiesta di registrazione è stata rifiutata. Sarai avvisato tramite e-mail
-        approved_subject_to_payment: La tua richiesta di registrazione è stata approvata con riserva di pagamento. Riceverai un link di pagamento tramite e-mail per completare la tua registrazione
-        payment_completed: Il tuo pagamento è stato ricevuto. Riceverai un'e-mail con l'accesso ai tuoi corsi di formazione
+        pending: La tua richiesta di registrazione è stata inviata. Sarai avvisato tramite email quando il suo stato cambierà
+        approved: La tua richiesta di registrazione è stata approvata. Sarai avvisato tramite email quando la tua formazione sarà disponibile
+        rejected: La tua richiesta di registrazione è stata rifiutata. Sarai avvisato tramite email
+        approved_subject_to_payment: La tua richiesta di registrazione è stata approvata salvo pagamento. Riceverai un link di pagamento tramite email per completare la tua registrazione
+        payment_completed: Il tuo pagamento è stato ricevuto. Riceverai un'email con l'accesso ai tuoi corsi di formazione
       cta: Accedi al corso
       important_informations: Importante
       enterprise_space: Accedi al pannello di controllo
@@ -4531,8 +4532,8 @@ it:
         no_access_training_button: La tua formazione è disponibile nel tuo spazio di formazione. Riceverai un'e-mail con le tue credenziali di accesso.
       support: Assistenza
       support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
-      contect_page: Contact page
-      training_available: Your training is available!
+      contect_page: Pagina di contatto
+      training_available: La formazione è disponibile!
     cart:
       show:
         tax_info: Eventuali tasse verranno calcolate al checkout.
@@ -4543,7 +4544,7 @@ it:
         by_author: Di
         remove: Rimuovi
         empty_cart: Il tuo carrello è vuoto.
-        continue_shopping: Keep shopping to find a course
+        continue_shopping: Il tuo carrello è vuoto. Continua a fare acquisti per trovare un corso
         continue_sales: Continua con gli acquisti
         alert:
           added_successfully: 'Hai aggiunto correttamente %{item_name} al carrello'
@@ -4870,9 +4871,9 @@ it:
     registration_requests:
       payment_link_sent: Il link di pagamento è stato inviato correttamente
       missing_stripe_price_id: Compila l'ID prezzo di Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Le modalità di pagamento Stripe nei prodotti associati a questa richiesta di registrazione sono incoerenti, non possiamo generare un link di pagamento. Assicurati che tutti i tuoi prodotti abbiano la stessa modalità di pagamento.
+      registration_request_rejected: La richiesta di registrazione è stata rifiutata
+      registration_request_approved: La richiesta di registrazione è stata approvata
       approve_modal:
         title: Approva la richiesta di registrazione
         description: Scegli come desideri procedere con questa richiesta di registrazione. Puoi approvarla immediatamente, approvarla previo pagamento o rifiutarla se necessario.

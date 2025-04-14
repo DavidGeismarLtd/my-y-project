@@ -19,7 +19,7 @@ pt:
       email: "E-mail"
       address: "Morada"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Quantidade, Basic Tee"
     organizations:
       phone: "Número de telefone"
       email: "E-mail"
@@ -261,6 +261,7 @@ pt:
         active_skills_filter: "Permite filtrar cursos por Competências."
         active_checkout_types_filter: "Permite filtrar cursos por modelo econômico."
         active_fundings_filter: "Permite filtrar cursos por financiamento."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Permite exibir filtros na <span class=\"notranslate\">homepage</span>."
         enable_search: "Ativa a pesquisa no Catálogo."
         google_map_api_key: "Permite definir o preenchimento automático de endereço em seus formulários (por exemplo, para registro)."
@@ -337,7 +338,7 @@ pt:
         already_authenticated_as_user: Você já está conectado como um %{user}, por favor, faça logout primeiro
         already_authenticated: Já está registado.
         not_found_in_database: Endereço de %{authentication_keys} ou palavra-passe inválidos.
-        unauthenticated: You need to sign in or sign up before continuing.
+        unauthenticated: Você precisa entrar ou se inscrever antes de continuar.
         unconfirmed: Você precisa confirmar seu endereço de email antes de continuar.
         locked: Você se inscreveu com sucesso. No entanto, não foi possível fazer seu login porque sua conta está bloqueada.
         invalid: '%{authentication_keys} ou senha inválidos.'
@@ -513,8 +514,8 @@ pt:
     registration_request:
       created_at: Criado a
       registrations: Inscrições
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Motivo da rejeição
+      billable: Entidade faturável
       billable_kind: Tipo de cliente
       billable_kinds:
         individual: Individual
@@ -604,7 +605,7 @@ pt:
       allow_buy_budget: Ativar modo de orçamento
       enable_collaborator_upload: Permitir que os colaboradores adicionem
       organization_owner: Gestor da Organização
-      tax_number: Tax Number
+      tax_number: Número Fiscal
       phone: Telefone
     organization_owner:
       email: E-mail
@@ -1313,8 +1314,8 @@ pt:
       registration_request:
         created_at: Criado a
         registrations: Inscrições
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo da rejeição
+        billable: Entidade faturável
         billable_kind: Tipo de conta
         billable_kinds:
           individual: Individual
@@ -1404,7 +1405,7 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Ativar carregamento de colaboradores
         organization_owner: Gestor da organização
-        tax_number: Tax Number
+        tax_number: Número Fiscal
         phone: Telefone
       organization_owner:
         email: E-mail
@@ -2119,8 +2120,8 @@ pt:
       registration_request:
         created_at: Criado a
         registrations: Inscrições
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo da rejeição
+        billable: Entidade faturável
         billable_kind: Tipo de facturação
         billable_kinds:
           individual: Individual
@@ -2210,7 +2211,7 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Ativar carregamento de colaboradores
         organization_owner: Gestor da organização
-        tax_number: Tax Number
+        tax_number: Número Fiscal
         phone: Telefone
       organization_owner:
         email: E-mail
@@ -3141,8 +3142,8 @@ pt:
       registration_request:
         created_at: Criado a
         registrations: Inscrições
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo da rejeição
+        billable: Entidade faturável
         billable_kind: Tipo de Faturação
         billable_kinds:
           individual: Individual
@@ -3232,7 +3233,7 @@ pt:
         allow_buy_budget: Ativar modo de orçamento
         enable_collaborator_upload: Permitir carregamento de colaboradores
         organization_owner: Gestor da Organização
-        tax_number: Tax Number
+        tax_number: Número Fiscal
         phone: Telefone
       organization_owner:
         email: E-mail
@@ -4087,12 +4088,12 @@ pt:
           subtitle: Detalhes Pessoais, solicitações...
     entities:
       index:
-        title: "Our partners"
+        title: "Nossos parceiros"
         subtitle: "Conheça os nossos parceiros"
       show:
         riseupcontent:
           cta_text: "Saiba mais sobre o Fornecedor"
-        title: "Discover their courses"
+        title: "Descubra seus cursos"
     footer:
       account: Conta
       ressources: Recursos
@@ -4402,8 +4403,8 @@ pt:
           collaborators_enrolled: Colaboradores registados
           no_seats_available: não há vagas disponíveis nas aulas
           available_seats:
-            one: "1 seat available"
-            other: "%{count} seats available"
+            one: "1 lugar disponível"
+            other: "%{count} lugares disponíveis"
           submit: Registar
         universal_credits:
           title: Créditos universais
@@ -4855,8 +4856,8 @@ pt:
           status: Estado
           line_items: Produtos
         stripe_customer_portal:
-          access: Manage payments
-          handle_subscriptions: and subscriptions
+          access: Gerir pagamentos
+          handle_subscriptions: e assinaturas
     contact:
       submit: Submeter
       cancel: Cancelar
@@ -4870,9 +4871,9 @@ pt:
     registration_requests:
       payment_link_sent: O link de pagamento foi enviado com sucesso
       missing_stripe_price_id: Por favor, preencha o ID de preço do Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Os modos de pagamento Stripe em produtos associados a esta solicitação de inscrição são inconsistentes, não podemos gerar um link de pagamento. Por favor, garanta que todos seus produtos tenham o mesmo modo de pagamento.
+      registration_request_rejected: Solicitação de inscrição foi rejeitada
+      registration_request_approved: Solicitação de inscrição foi aprovada
       approve_modal:
         title: Aprovar pedido de inscrição
         description: Por favor, escolha como pretende prosseguir com este pedido de inscrição. Pode aprová-lo imediatamente, aprová-lo sujeito a pagamento ou rejeitá-lo se necessário.

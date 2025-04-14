@@ -10,46 +10,46 @@ fr:
         sections:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_FR_vcbnmu.png"
-            title: "Créez une <b>culture d'apprentissage</b> en continu"
+            title: "<b>Liste de lecture</b> Rise Up Content Le meilleur de l'e-Learning en une seule offre !"
             subtitle: "Avec l'offre d'abonnement Rise Up Content, améliorez l'expérience d'apprentissage de vos apprenants grâce à des formations en ligne ciblées et interactives."
             cta: "En savoir plus sur nous"
             cta_primary: "Consulter nos formations"
           content_image_description_list:
             list_item_1:
               title: "Qu'est-ce que c'est ?"
-              description: "Une offre exclusive de Rise Up qui vous permet de créer votre playlist idéale en sélectionnant le meilleur contenu de plusieurs fournisseurs—<b>le tout dans une seule offre !</b>"
+              description: "Une offre exclusive de Rise Up qui vous permet de créer votre playlist idéale en sélectionnant le meilleur contenu de plusieurs fournisseurs, <b>le tout dans une seule offre !</b>"
             list_item_2:
               title: "Pour qui est-ce destiné ?"
-              description: "Pour les clients de Rise Up qui forment leurs employés en interne et recherchent une solution de e-learning flexible, engageante et optimisée."
+              description: "Pour les clients de Rise Up qui forment leurs employés en interne et recherchent une solution d'e-learning flexible, engageante et optimisée."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "Comment fonctionnent les playlists ?"
+            title: "Liste de lecture"
+            subtitle: "Comment fonctionnent les listes de lecture ?"
             description: "Offrez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
             list_item_1:
-              title: "Sélectionner votre contenu"
+              title: "Sélectionnez votre contenu"
               description: "Parcourez et choisissez au moins 5 éléments de contenu qui répondent le mieux à vos besoins."
             list_item_2:
               title: "Testez vos sélections"
               description: "Découvrez le contenu sélectionné sans aucun engagement et voyez comment il répond à vos besoins."
             list_item_3:
-              title: "Validez votre playlist"
+              title: "Valider votre liste de lecture"
               description: "Confirmez vos sélections et recevez un devis personnalisé. Si nécessaire, consultez notre expert pour affiner votre playlist."
             list_item_4:
               title: "Intégration"
-              description: "Une fois confirmée, Rise Up intègre votre playlist directement dans votre plateforme pour une utilisation immédiate."
+              description: "Après la confirmation, Rise Up intègre votre liste de lecture directement dans votre plateforme pour une utilisation immédiate."
           content_logos_list:
             title: "Nos partenaires"
             subtitle: "Nos meilleurs fournisseurs de contenu"
             cta: "Voir tous les partenaires"
           content_logos_list_2:
             title: "Nos clients"
-            subtitle: "De confiance pour"
+            subtitle: "Ils nous font confiance"
           feature_key_points:
             title: "Nos valeurs fondamentales"
             subtitle: "Explorez tous nos services numériques de présentation"
             list_item_1:
               title: "Universel et ciblé"
-              description: "Proposer du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
+              description: "Offrez des contenus adaptés à la langue, au niveau et au rythme d'apprentissage de vos employés."
             list_item_2:
               title: "Plug & Play"
               description: "Profitez d'un contenu intégré rapidement et facilement dans votre LMS/LXP Rise Up."
@@ -57,7 +57,7 @@ fr:
               title: "Expert"
               description: "Bénéficiez de l'expertise de nos concepteurs pédagogiques et créateurs de contenu."
           feature_inline_details:
-            title: "Playlist"
+            title: "Liste de lecture"
             subtitle: "Comment fonctionnent les playlists ?"
             description: "Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés.Proposez du contenu adapté à la langue, au niveau et au rythme d'apprentissage de vos employés."
           shop_spotlight_courses:
@@ -73,7 +73,7 @@ fr:
             title: "Nos catégories"
             subtitle: "Découvrez toutes les catégories"
           feature_featured_course:
-            title: "En avant-plan sur une <b>top Formation</b>"
+            title: "Pleins feux sur une <b>formation d'excellence</b>"
             description: "Découvrez et pratiquez des techniques d'écoute pour améliorer votre comportement verbal et non verbal. Une compétence ultra-transversale, utile dans toute situation de communication interpersonnelle."
             cta:
               text: "Voir plus"
@@ -102,9 +102,9 @@ fr:
             contact_function: "Consultant en assurance"
             contact_us_title: "Nous contacter"
             skill_1:
-              title: "Compétences douces"
+              title: "Compétences non techniques"
             skill_2:
-              title: "Compétences dures"
+              title: "Compétences techniques"
             skill_3:
               title: "Formations règlementaires"
           footer_01:
@@ -123,8 +123,8 @@ fr:
             individual_account_title: "Créer un compte individuel"
             individual_account_body: "Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même."
             team_account_title: "Créer un compte entreprise"
-            team_account_body: "<strong>Pourquoi créer un compte entreprise ?</strong> En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. </br> <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées."
-            existing_account_title: "Vous avez déjà un compte ? Se connecter"
+            team_account_body: "<strong>Pourquoi créer un compte entreprise ?</strong> En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. <br> <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, adresse e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées"
+            existing_account_title: "Vous avez déjà un compte ? Connectez-vous"
             existing_account_body: ""
           account_01:
             title: "Veuillez sélectionner le type de compte que vous souhaitez créer"

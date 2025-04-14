@@ -13,37 +13,37 @@ it:
             title: "Rise Up Content <b>Playlist</b> Il miglior e-learning in un'unica offerta!"
             subtitle: "Con l'offerta di abbonamento Rise Up Content, puoi migliorare l'esperienza di apprendimento dei tuoi studenti attraverso una formazione online mirata e interattiva."
             cta: "Altro su di noi"
-            cta_primary: "Check our courses"
+            cta_primary: "Scopri i nostri corsi"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "Cos'è?"
+              description: "Un'offerta esclusiva Rise Up che ti permette di creare la tua playlist ideale selezionando i migliori contenuti da più fornitori—<b>tutto all'interno di un'unica offerta!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "Per chi è?"
+              description: "Per i clienti Rise Up che formano i propri dipendenti internamente e cercano una soluzione di e-learning flessibile, coinvolgente e ottimizzata."
           feature_process_list:
             title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            subtitle: "Come funzionano le playlist?"
+            description: "Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "Seleziona il tuo contenuto"
+              description: "Sfoglia e scegli un minimo di 5 contenuti che meglio si adattano alle tue esigenze."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Test delle tue selezioni"
+              description: "Prova il contenuto selezionato senza alcun impegno e verifica come si adatta alle tue esigenze."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Convalida la tua playlist"
+              description: "Conferma le tue selezioni e ricevi un preventivo personalizzato. Se necessario, consulta il nostro esperto per affinare la tua playlist."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "Integrazione"
+              description: "Una volta confermata, Rise Up integra la tua playlist direttamente nella tua piattaforma per un utilizzo immediato."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "I nostri partner"
+            subtitle: "I nostri migliori fornitori di contenuti"
             cta: "Vedi tutti i partner"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "I nostri clienti"
+            subtitle: "Fiducia di"
           feature_key_points:
             title: "I nostri valori chiave"
             subtitle: "Esplora tutti i nostri servizi digitali di presentazione"
@@ -55,7 +55,7 @@ it:
               description: "Approfitta di contenuti integrati rapidamente e facilmente nel tuo LMS/LXP Rise Up."
             list_item_3:
               title: "Esperienza"
-              description: "Approfitta dell'esperienza dei nostri creatori di conenuti didattici e multimediali."
+              description: "Approfitta dell'esperienza dei nostri creatori di contenuti didattici e multimediali."
           feature_inline_details:
             title: "Playlist"
             subtitle: "Come funzionano le playlist?"
@@ -66,15 +66,15 @@ it:
             cta:
               text: "Vedi tutti i corsi"
               href: "#"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "Conformità"
+            list_title_2: "Gestione e Leadership"
+            list_title_3: "Tecnico"
           shop_categories:
             title: "Le nostre categorie"
             subtitle: "Scopri tutte le categorie"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "In evidenza un <b>Corso Principale</b>"
+            description: "Scopri e pratica le tecniche di ascolto per migliorare il tuo comportamento verbale e non verbale. Una competenza ultra-trasversale, utile in qualsiasi situazione di comunicazione interpersonale."
             cta:
               text: "Leggi di più"
               href: "#"
@@ -123,7 +123,7 @@ it:
             individual_account_title: "Crea un account individuale"
             individual_account_body: "L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi."
             team_account_title: "Crea un account business"
-            team_account_body: "<strong>Perché creare un account business? </strong> In qualità di team manager, un account business consente di acquistare diversi corsi e di assegnare ogni corso ai vari dipendenti interessati. </br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, indirizzo e-mail), questi riceveranno un'e-mail per poter seguire i corsi che gli hai assegnato."
+            team_account_body: "<strong>Perché creare un account business? </strong> In qualità di Team Leader, un account business consente di acquistare diversi corsi e di assegnare ogni corso ai vari dipendenti interessati. <br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, indirizzo email), questi riceveranno un'email per poter seguire i corsi che gli hai assegnato"
             existing_account_title: "Hai già un account? Accedi"
             existing_account_body: ""
           account_01:

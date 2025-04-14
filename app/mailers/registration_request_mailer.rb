@@ -24,7 +24,7 @@ class RegistrationRequestMailer < ApplicationMailer
     Mobility.with_locale(@account.default_language_code) do
       mail(
         from: 'noreply@yunoo.io',
-        to: @account.email_delivery,
+        to: @registration_request.user.email,
         subject: I18n.t(
           'mailers.registration_request_mailer.request_created_notify_requester.subject'
         )

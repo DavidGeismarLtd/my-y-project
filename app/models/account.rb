@@ -231,7 +231,7 @@ class Account < ApplicationRecord
            :canvas_instructure_base_url, :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret, :activate_authors_module,
            :active_google_login, :active_facebook_login, :google_map_api_key, :bank_details,
            :timezone, :human_timezone, :bic, :iban, :bank_account_name, :canvas_api_access_token, :root_redirect_url, :enable_contact_page, :test_stripe_webhook_signature, :live_stripe_webhook_signature,
-           :active_entities_filter, :email_notifications_activated, :stripe_checkout_allow_promo_code,
+           :active_entities_filter, :email_notifications_activated, :stripe_checkout_allow_promo_code, :active_categories_filter,
            to: :global_config
 
   after_save :reset_cache

@@ -13,45 +13,45 @@ th:
             title: "สร้าง<b>วัฒนธรรมการเรียนรู้</b>อย่างต่อเนื่อง"
             subtitle: "ด้วยข้อเสนอการสมัครสมาชิก Rise Up Content ยกระดับประสบการณ์การเรียนรู้ของผู้เรียนของคุณผ่านการฝึกอบรมออนไลน์แบบโต้ตอบและตรงเป้าหมาย"
             cta: "เกี่ยวกับเรามากขึ้น"
-            cta_primary: "Check our courses"
+            cta_primary: "ตรวจสอบหลักสูตรของเรา"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "มันคืออะไร?"
+              description: "ข้อเสนอพิเศษจาก Rise Up ที่ให้คุณสร้างเพลย์ลิสต์แบบเฉพาะตัวด้วยการเลือกเนื้อหาที่ดีจากผู้ให้บริการหลากหลาย—<b>ทั้งหมดในข้อเสนอเดียว!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "เวลาว่างใครเหมาะสำหรับ?"
+              description: "สำหรับลูกค้า Rise Up ที่ฝึกอบรมพนักงานภายในองค์กร และกำลังมองหาโซลูชันการเรียนรู้ออนไลน์ที่ยืดหยุ่น น่าสนใจ และเหมาะสม"
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "เพลย์ลิสต์"
+            subtitle: "เพลย์ลิสต์ทำงานอย่างไร?"
+            description: "เสนอเนื้อหาที่ปรับให้เข้ากับภาษา, ระดับ และจังหวะการเรียนรู้ของพนักงานของคุณ"
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "เลือกเนื้อหาของคุณ"
+              description: "เรียกดูและเลือกเนื้อหาขั้นต่ำ 5 ชิ้นที่เหมาะกับความต้องการของคุณที่สุด"
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "ทดสอบการเลือกของคุณ"
+              description: "ทดลองเนื้อหาที่เลือกโดยไม่ต้องผูกพัน และดูว่าเข้ากับความต้องการของคุณหรือไม่"
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "ยืนยันเพลย์ลิสต์ของคุณ"
+              description: "ยืนยันการเลือกของคุณและรับใบเสนอราคาส่วนบุคคล หากต้องการให้คำปรึกษากับผู้เชี่ยวชาญของเราเพื่อปรับแต่งเพลย์ลิสต์ของคุณ"
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "บูรณาการ"
+              description: "เมื่อได้รับการยืนยันแล้ว Rise Up จะผสานเพลย์ลิสต์ของคุณไปยังแพลตฟอร์มของคุณเพื่อเริ่มต้นการใช้งานทันที"
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
-            cta: "See all partners"
+            title: "พันธมิตรของเรา"
+            subtitle: "ผู้ให้บริการเนื้อหาที่ดีที่สุดของเรา"
+            cta: "ดูพันธมิตรทั้งหมด"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "ลูกค้าของเรา"
+            subtitle: "ได้รับความไว้วางใจจาก"
           feature_key_points:
             title: "ค่านิยมหลักของเรา"
             subtitle: "สำรวจบริการด้านการนำเสนอดิจิทัลทั้งหมดของเรา"
             list_item_1:
-              title: "Universal and targeted"
-              description: "Offer content adapted to the language, level and learning pace of your employees."
+              title: "แบบองค์รวมและกำหนดเป้าหมาย"
+              description: "เสนอเนื้อหาที่ปรับให้เข้ากับภาษา, ระดับ และจังหวะการเรียนรู้ของพนักงานของคุณ"
             list_item_2:
-              title: "Plug-and-Play"
+              title: "ปลั๊กแอนด์เพลย์"
               description: "รับประโยชน์จากเนื้อหาที่ผสานรวมเข้ากับ Rise Up LMS/LXP ของคุณได้อย่างรวดเร็วและง่ายดาย"
             list_item_3:
               title: "ผู้เชี่ยวชาญ"
@@ -66,21 +66,21 @@ th:
             cta:
               text: "ดูหลักสูตรทั้งหมด"
               href: "#"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "การปฏิบัติตามข้อกำหนด"
+            list_title_2: "การจัดการและความเป็นผู้นำ"
+            list_title_3: "เทคนิค"
           shop_categories:
-            title: "Our categories"
+            title: "หมวดหมู่ของเรา"
             subtitle: "ทำความรู้จักกับทุกหมวดหมู่"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "จุดเด่นของ <b>Top Course</b>"
+            description: "ค้นหาและฝึกฝนเทคนิคการฟังเพื่อปรับปรุงพฤติกรรมการพูดและการไม่พูดของคุณ ทักษะที่มีประโยชน์ในทุกสถานการณ์การสื่อสารระหว่างบุคคล"
             cta:
               text: "อ่านเพิ่มเติม"
               href: "#"
           content_video_and_description:
             title: "การสื่อสารที่ดีขึ้นผ่าน<b>การฟังอย่างตั้งใจ</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            description: "ค้นหาและฝึกฝนเทคนิคการฟังเพื่อปรับปรุงพฤติกรรมการพูดและการไม่พูดของคุณ ทักษะที่มีประโยชน์ในทุกสถานการณ์การสื่อสารระหว่างบุคคล"
             cta:
               text: "อ่านเพิ่มเติม"
               href: "#"
@@ -88,25 +88,25 @@ th:
             title: "Cloud Academy"
             subtitle: "เรานำการฝึกอบรมด้านการประมวลผลแบบคลาวด์มาให้คุณเป็นเวลา 30 ปี!"
           testimonial_slider:
-            title: "Testimonials"
-            subtitle: "What people say about us"
+            title: "คำรับรอง"
+            subtitle: "สิ่งที่คนอื่นพูดถึงเรา"
           contact_content_image:
-            title: "Find the Right Course for You"
-            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+            title: "หา หลักสูตร ที่เหมาะกับคุณ"
+            body: "ค้นหาหลักสูตรที่สมบูรณ์แบบสำหรับคุณโดยง่ายดาย หรือให้คำแนะนำอัจฉริยะของเรานำทางคุณสู่ประสบการณ์การเรียนรู้ที่ดีที่สุด"
             cta_primary:
-              text: "Try our content"
+              text: "ลองใช้เนื้อหาของเรา"
               href: "#"
             cta_secondary:
               text: "ติดต่อเรา"
               href: "#"
-            contact_function: "Insurance Consultant"
+            contact_function: "ที่ปรึกษาด้านประกันภัย"
             contact_us_title: "ติดต่อเรา"
             skill_1:
-              title: "Soft skills"
+              title: "ทักษะด้านอ่อน"
             skill_2:
-              title: "Hard skills"
+              title: "ทักษะด้านมั่นคง"
             skill_3:
-              title: "Regulatory Courses"
+              title: "หลักสูตรระเบียบข้อบังคับ"
           footer_01:
             catch_phrase: "เตรียมความพร้อมพนักงานสำหรับการเปลี่ยนแปลงอาชีพผ่านการยกระดับทักษะ"
       contact:

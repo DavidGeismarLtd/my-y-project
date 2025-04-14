@@ -261,6 +261,7 @@ nl:
         active_skills_filter: "Maakt filtering van cursussen op vaardigheden mogelijk."
         active_checkout_types_filter: "Maakt filtering van cursussen op economisch model mogelijk."
         active_fundings_filter: "Maakt filtering van cursussen op financiering mogelijk."
+        active_categories_filter: "Maakt het filteren van trainingen op categorie mogelijk."
         show_filters_on_homepage: "Maakt het weergeven van filters op de startpagina mogelijk."
         enable_search: "Maakt zoeken in de catalogus mogelijk."
         google_map_api_key: "Maakt automatische aanvulling van adressen in uw formulieren mogelijk (bijvoorbeeld bij registratie)."

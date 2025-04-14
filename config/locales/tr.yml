@@ -19,7 +19,7 @@ tr:
       email: "E-posta"
       address: "Adres"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Miktar, Temel Tişört"
     organizations:
       phone: "Telefon numarası"
       email: "E-posta"
@@ -261,6 +261,7 @@ tr:
         active_skills_filter: "Eğitimlerin becerilere göre filtrelenmesini sağlar."
         active_checkout_types_filter: "Eğitimlerin ekonomik modele göre filtrelenmesini sağlar."
         active_fundings_filter: "Eğitimlerin fon sağlayıcıya göre filtrelenmesini sağlar."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Ana sayfada filtrelerin görüntülenmesini sağlar."
         enable_search: "Katalogda aramayı etkinleştirir."
         google_map_api_key: "Formlarınızda adreslerin otomatik tamamlanmasını sağlar (örneğin, kayıt için)."
@@ -513,8 +514,8 @@ tr:
     registration_request:
       created_at: 'Oluşturulma:'
       registrations: Kayıtlar
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Reddetme nedeni
+      billable: Faturalandırılabilir Varlık
       billable_kind: Fatura Edilebilir Tür
       billable_kinds:
         individual: Bireysel
@@ -1313,8 +1314,8 @@ tr:
       registration_request:
         created_at: 'Oluşturulma:'
         registrations: Kayıtlar
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Reddetme nedeni
+        billable: Faturalandırılabilir Varlık
         billable_kind: Faturalandırılabilir tür
         billable_kinds:
           individual: Bireysel
@@ -2119,8 +2120,8 @@ tr:
       registration_request:
         created_at: 'Oluşturulma:'
         registrations: Kayıtlar
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Reddetme nedeni
+        billable: Faturalandırılabilir Varlık
         billable_kind: Faturalandırılabilir tür
         billable_kinds:
           individual: Bireysel
@@ -3141,8 +3142,8 @@ tr:
       registration_request:
         created_at: 'Oluşturulma:'
         registrations: Kayıtlar
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Reddetme nedeni
+        billable: Faturalandırılabilir Varlık
         billable_kind: Fatura Edilebilir Tür
         billable_kinds:
           individual: Bireysel
@@ -4069,7 +4070,7 @@ tr:
           add: Çalma listesine ekle
       playlist:
         show:
-          ask_for_quote: "Request your personalized quote"
+          ask_for_quote: "Kişisel teklifinizi isteyin"
           register_interest: "İlgileniyorsanız kaydolun"
           order_summary: Oynatma listesi özeti
           total: Toplam
@@ -4087,12 +4088,12 @@ tr:
           subtitle: Kişisel Bilgiler, istekler...
     entities:
       index:
-        title: "Our partners"
+        title: "Ortaklarımız"
         subtitle: "İş ortaklarımızı keşfedin"
       show:
         riseupcontent:
           cta_text: "Sağlayıcı hakkında daha fazla bilgi"
-        title: "Discover their courses"
+        title: "Eğitimlerini keşfedin"
     footer:
       account: Hesap
       ressources: Kaynaklar
@@ -4287,7 +4288,7 @@ tr:
           cancel: İptal
         table:
           header:
-            collaborators: Collaborators
+            collaborators: İş birliği yapanlar
             actions: Eylemler
           row:
             edit: Düzenleyin
@@ -4342,8 +4343,8 @@ tr:
           product_free_of_charge: Bu işlem ücretsizdir
         collaborator: İş birlikçi
         selected_courses:
-          one: "Selected course"
-          other: "Selected courses"
+          one: "Seçilen eğitim"
+          other: "Seçilen eğitimler"
       index:
         title: Organizasyonlar
         table:
@@ -4870,9 +4871,9 @@ tr:
     registration_requests:
       payment_link_sent: Ödeme bağlantısı başarıyla gönderildi
       missing_stripe_price_id: Lütfen Stripe fiyat kimliğini doldurun
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Bu kayıt isteğiyle ilişkili ürünlerdeki Stripe ödeme modları uyumsuzdur, ödeme bağlantısı oluşturamıyoruz. Lütfen tüm ürünlerinizin aynı ödeme moduna sahip olduğundan emin olun.
+      registration_request_rejected: Kayıt isteği reddedildi
+      registration_request_approved: Kayıt isteği onaylandı
       approve_modal:
         title: Kayıt isteğini onayla
         description: Lütfen bu kayıt isteğiyle nasıl devam etmek istediğinizi seçin. İsteği hemen onaylayabilir, ödemeye tabi olarak onaylayabilir veya gerekirse reddedebilirsiniz.

@@ -13,37 +13,37 @@ ja:
             title: "<b>eラーニング文化</b>を継続的に創造する"
             subtitle: "Rise Up Content定期購入オファーにより、対象を絞ったインタラクティブなオンライントレーニングを通じて、学習者のeラーニングエクスペリエンスを向上させます。"
             cta: "私たちについてもっと知る"
-            cta_primary: "Check our courses"
+            cta_primary: "トレーニングをチェック"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "それは何ですか？"
+              description: "複数のプロバイダーから最高のコンテンツを選択して、理想的なプレイリストを作成できるRise Upの独占オファーです—<b>すべて一つのオファー内で!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "これは誰のためのものか？"
+              description: "Rise Upのクライアントであり、従業員を内部的に訓練し、柔軟で魅力的で最適化されたeラーニングソリューションを探している方々のため。"
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "プレイリスト"
+            subtitle: "プレイリストはどのように機能しますか？"
+            description: "従業員の言語、レベル、学習ペースに適応するコンテンツを提供します。"
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "コンテンツを選択"
+              description: "ニーズに最適なコンテンツを<b>5</b>つ以上選択してください。"
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "選択をテスト"
+              description: "拘束なく選択したコンテンツを体験して、ニーズとのフィットを見ることができます。"
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "プレイリストを検証する"
+              description: "選択を確認し、個別見積りを受け取りましょう。必要であれば、専門家と相談してプレイリストを調整します。"
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "統合"
+              description: "確認後、Rise Upはあなたのプラットフォームにプレイリストを直接統合し、すぐに利用可能になります。"
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "私たちのパートナー"
+            subtitle: "私たちの最高のコンテンツプロバイダー"
             cta: "すべてのパートナーを見る"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "お客様"
+            subtitle: "信頼されています"
           feature_key_points:
             title: "私たちのコアバリュー"
             subtitle: "当社のすべてのプレゼンテーションデジタルサービスをご覧ください"
@@ -66,15 +66,15 @@ ja:
             cta:
               text: "トレーニングを確認する"
               href: "＃"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "コンプライアンス"
+            list_title_2: "マネジメントとリーダーシップ"
+            list_title_3: "技術的"
           shop_categories:
             title: "私たちのカテゴリ"
             subtitle: "すべてのカテゴリを知る"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "<b>トップトレーニング</b>にスポットライト"
+            description: "口頭および非口頭の行動を向上させるために、聞き取り技術を発見し練習しましょう。あらゆる対人コミュニケーションシーンで役立つ超越的なスキルです。"
             cta:
               text: "続きを読む"
               href: "#"

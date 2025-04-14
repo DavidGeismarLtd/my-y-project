@@ -13,37 +13,37 @@ bg:
             title: "Създаване на <b>култура на обучение</b> непрекъснато"
             subtitle: "С абонамента за Rise Up Content можете да подобрите процеса на обучение на вашите обучаеми чрез целенасочено и интерактивно онлайн обучение."
             cta: "Повече за нас"
-            cta_primary: "Check our courses"
+            cta_primary: "Проверете нашите курсове"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "Какво е това?"
+              description: "Изключителна оферта на Rise Up, която ви позволява да създадете своя перфектен плейлист, избирайки най-доброто съдържание от множество доставчици—<b>в рамките на една единствена оферта!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "За кого е предназначено?"
+              description: "За клиенти на Rise Up, които обучават своите служители вътрешно и търсят гъвкаво, привлекателно и оптимизирано решение за електронно обучение."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "Плейлист"
+            subtitle: "Как функционират плейлистите?"
+            description: "Предлагайте съдържание, адаптирано към езика, нивото и темпото на изучаване на вашите служители."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "Изберете съдържанието си"
+              description: "Разгледайте и изберете минимум 5 елемента съдържание, които най-добре отговарят на вашите нужди."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Тествайте своите селекции"
+              description: "Изживейте избраното съдържание без никакви задължения и вижте как отговаря на вашите нужди."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Валидирайте своя плейлист"
+              description: "Потвърдете своите селекции и получите персонализирана оферта. Ако е необходимо, консултирайте се с наш експерт за доработка на вашия плейлист."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "Интеграция"
+              description: "След потвърждаване, Rise Up интегрира плейлиста ви директно във вашата платформа за незабавна употреба."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "Нашите партньори"
+            subtitle: "Нашите най-добри доставчици на съдържание"
             cta: "Вижте всички партньори"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "Нашите клиенти"
+            subtitle: "Доверяват ни се"
           feature_key_points:
             title: "Нашите основни ценности"
             subtitle: "Разгледайте всички наши дигитални услуги за презентации"
@@ -66,15 +66,15 @@ bg:
             cta:
               text: "Преглед на всички обучения"
               href: "##"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "Съответствие"
+            list_title_2: "Управление и лидерство"
+            list_title_3: "Технически"
           shop_categories:
             title: "Нашите категории"
             subtitle: "Запознайте се с всички категории"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Спотлайт върху <b>Водещо обучение</b>"
+            description: "Открийте и практикувайте слушателни техники, за да подобрите своето вербално и невербално поведение. Ултратрансверсална умение, полезно във всяка ситуация на междуличностна комуникация."
             cta:
               text: "Прочетете още"
               href: "#"

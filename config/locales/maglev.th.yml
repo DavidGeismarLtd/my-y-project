@@ -50,7 +50,7 @@ th:
             name: "ข้อความธรรมดา"
             settings:
               title: "ชื่อ"
-              body: "Body"
+              body: "ร่างกาย"
               gradient_start:
               gradient_end: "สีสิ้นสุด"
           select_account:

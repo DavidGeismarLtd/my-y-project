@@ -19,7 +19,7 @@ pt:
       email: "E-mail"
       address: "Endereço"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Quantidade, Camiseta Básica"
     organizations:
       phone: "Número de telefone"
       email: "E-mail"
@@ -261,6 +261,7 @@ pt:
         active_skills_filter: "Permite filtrar cursos por habilidades."
         active_checkout_types_filter: "Permite filtrar cursos por modelo econômico."
         active_fundings_filter: "Permite filtrar cursos por financiamento."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Permite exibir filtros na página inicial."
         enable_search: "Ativa a pesquisa no Catálogo."
         google_map_api_key: "Permite ativar o preenchimento automático de endereço em seus formulários (por exemplo, para registro)."
@@ -513,8 +514,8 @@ pt:
     registration_request:
       created_at: Criação
       registrations: Inscrições
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Motivo de rejeição
+      billable: Entidade faturável
       billable_kind: Tipo de cliente
       billable_kinds:
         individual: Particular
@@ -1313,8 +1314,8 @@ pt:
       registration_request:
         created_at: Criação
         registrations: Inscrições
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo de rejeição
+        billable: Entidade faturável
         billable_kind: Tipo de conta
         billable_kinds:
           individual: Individual
@@ -2119,8 +2120,8 @@ pt:
       registration_request:
         created_at: Criação
         registrations: Inscrições
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo de rejeição
+        billable: Entidade faturável
         billable_kind: Tipo de facturação
         billable_kinds:
           individual: Individual
@@ -3141,8 +3142,8 @@ pt:
       registration_request:
         created_at: Criação
         registrations: Inscrições
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Motivo de rejeição
+        billable: Entidade faturável
         billable_kind: Tipo de Faturação
         billable_kinds:
           individual: Individual
@@ -4070,7 +4071,7 @@ pt:
       playlist:
         show:
           ask_for_quote: "Solicite seu orçamento personalizado"
-          register_interest: "Register your interest"
+          register_interest: "Inscreva seu interesse"
           order_summary: Resumo da playlist
           total: Total
           title: Sua playlist
@@ -4087,12 +4088,12 @@ pt:
           subtitle: Dados pessoais, solicitações...
     entities:
       index:
-        title: "Our partners"
+        title: "Nossos parceiros"
         subtitle: "Conheça nossos parceiros"
       show:
         riseupcontent:
           cta_text: "Saiba mais sobre o provedor"
-        title: "Discover their courses"
+        title: "Descubra suas formações"
     footer:
       account: Conta
       ressources: Recursos
@@ -4870,9 +4871,9 @@ pt:
     registration_requests:
       payment_link_sent: Link de pagamento enviado com sucesso
       missing_stripe_price_id: Preencha a ID de preço do Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Os modos de pagamento Stripe em produtos associados a esta solicitação de inscrição são inconsistentes, não conseguimos gerar um link de pagamento. Certifique-se de que todos os seus produtos possuem o mesmo modo de pagamento.
+      registration_request_rejected: Solicitação de inscrição foi rejeitada
+      registration_request_approved: Solicitação de inscrição foi aprovada
       approve_modal:
         title: Aprovar solicitação de inscrição
         description: Escolha como deseja prosseguir com esta solicitação de inscrição. Você pode aprová-la imediatamente, aprová-la sujeita a pagamento ou rejeitá-la se necessário.

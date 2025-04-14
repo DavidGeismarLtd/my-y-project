@@ -6,6 +6,7 @@
 #
 #  id                                          :bigint           not null, primary key
 #  activate_authors_module                     :boolean          default(FALSE), not null
+#  active_categories_filter                    :boolean          default(FALSE), not null
 #  active_checkout_types_filter                :boolean          default(FALSE), not null
 #  active_duration_filter                      :boolean          default(FALSE)
 #  active_entities_filter                      :boolean          default(FALSE), not null

@@ -261,6 +261,7 @@ vi:
         active_skills_filter: "Cho phép lọc khóa học theo kỹ năng."
         active_checkout_types_filter: "Cho phép lọc khóa học theo mô hình kinh tế."
         active_fundings_filter: "Cho phép lọc các khóa học theo nguồn tài trợ."
+        active_categories_filter: "Cho phép lọc khoá học theo danh mục."
         show_filters_on_homepage: "Cho phép hiển thị bộ lọc trên trang chủ."
         enable_search: "Kích hoạt tìm kiếm trong danh mục."
         google_map_api_key: "Cho phép hoàn thành tự động địa chỉ trong các biểu mẫu của bạn (ví dụ: đăng ký)."

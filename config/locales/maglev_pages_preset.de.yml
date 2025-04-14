@@ -13,37 +13,37 @@ de:
             title: "Schaffen Sie kontinuierlich eine <b>lernen Kultur</b>"
             subtitle: "Mit dem Rise Up Content-abonnementangebot verbessern Sie das Lernerlebnis Ihrer Lernenden durch gezielte und interaktive Online-klassen."
             cta: "Mehr über uns"
-            cta_primary: "Check our courses"
+            cta_primary: "Überprüfen Sie unsere Trainings"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "Was ist das?"
+              description: "Ein exklusives Rise Up Angebot, das es Ihnen ermöglicht, Ihre ideale Playlist zu erstellen, indem Sie die besten Inhalte von mehreren Anbietern auswählen—<b>alles in einem einzigen Angebot!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "Für wen ist es?"
+              description: "Für Rise Up Kunden, die ihre Mitarbeiter intern schulen und nach einer flexiblen, ansprechenden und optimierten E-Learning-Lösung suchen."
           feature_process_list:
             title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            subtitle: "Wie funktioniert Playlists?"
+            description: "Bieten Sie Inhalte an, die an die Sprache, das Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "Wählen Sie Ihre Inhalte aus"
+              description: "Durchsuchen Sie und wählen Sie mindestens 5 Inhalte aus, die Ihren Bedürfnissen am besten entsprechen."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Testen Sie Ihre Auswahl"
+              description: "Erleben Sie die ausgewählten Inhalte ohne Verpflichtungen und sehen Sie, wie sie zu Ihren Bedürfnissen passen."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Bestätigen Sie Ihre Playlist"
+              description: "Bestätigen Sie Ihre Auswahl und erhalten Sie ein personalisiertes Angebot. Konsultieren Sie gegebenenfalls unseren Experten, um Ihre Playlist zu optimieren."
             list_item_4:
               title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              description: "Sobald bestätigt, integriert Rise Up Ihre Playlist direkt in Ihre Plattform für den sofortigen Einsatz."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "Unsere Partner"
+            subtitle: "Unsere besten Inhaltsanbieter"
             cta: "Alle Partner ansehen"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "Unsere Kunden"
+            subtitle: "Vertraut von"
           feature_key_points:
             title: "Unsere Grundwerte"
             subtitle: "Entdecken Sie alle unsere digitalen Präsentationsdienste"
@@ -68,13 +68,13 @@ de:
               href: "#"
             list_title: "Compliance"
             list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title_3: "Technik"
           shop_categories:
             title: "Unsere Kategorien"
             subtitle: "Lernen Sie alle Kategorien kennen"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Im Fokus: ein <b>Top Kurs</b>"
+            description: "Entdecken und üben Sie Hörtechniken zur Verbesserung Ihres verbalen und nonverbalen Verhaltens. Eine universelle Fähigkeit, die in jeder zwischenmenschlichen Kommunikationssituation nützlich ist."
             cta:
               text: "Weiterlesen"
               href: "#"

@@ -19,7 +19,7 @@ cs:
       email: "E-mail"
       address: "Adresa"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Množství, základní tričko"
     organizations:
       phone: "Telefonní číslo"
       email: "E-mail"
@@ -261,6 +261,7 @@ cs:
         active_skills_filter: "Umožňuje filtrování kurzů podle dovedností."
         active_checkout_types_filter: "Umožňuje filtrování kurzů podle ekonomického modelu."
         active_fundings_filter: "Umožňuje filtrování kurzů podle financování."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Umožňuje zobrazení filtrů na domovské stránce."
         enable_search: "Umožňuje vyhledávání v katalogu."
         google_map_api_key: "Umožňuje automatické doplňování adres ve vašich formulářích (např. při registraci)."
@@ -513,8 +514,8 @@ cs:
     registration_request:
       created_at: Vytvořeno v
       registrations: Registrace
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Důvod odmítnutí
+      billable: Zaplacený subjekt
       billable_kind: Typ plátce
       billable_kinds:
         individual: Fyzická osoba
@@ -670,7 +671,7 @@ cs:
       live_stripe_webhook_signature: "Podpis webového hooku Stripe v ostrém režimu"
       test_stripe_webhook_signature: "Podpis webového hooku Stripe v testovacím režimu"
       payment_integration: Integrace plateb
-      lms_integration: LMS integration
+      lms_integration: Integrace LMS
       website_tracking: "Sledování webových stránek"
       bank_account_details: "Údaje o bankovním účtu"
       design_settings: "Nastavení designu"
@@ -1031,8 +1032,8 @@ cs:
       registration_form_url: URL adresa registračního formuláře
       product_access_period_in_days: Doba přístupu ve dnech
       activation_date: Datum aktivace uživatele
-      recommended_products: Recommended products
-      recommended_product_ids: Recommended products
+      recommended_products: Doporučované produkty
+      recommended_product_ids: Doporučované produkty
       general_informations: Obecné informace
       seo_configuration: SEO konfigurace
       marketing: Marketing
@@ -1313,8 +1314,8 @@ cs:
       registration_request:
         created_at: Vytvořeno v
         registrations: Registrace
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Důvod odmítnutí
+        billable: Zaplacený subjekt
         billable_kind: Typ plátce
         billable_kinds:
           individual: Jednotlivec
@@ -1470,7 +1471,7 @@ cs:
         live_stripe_webhook_signature: Podpis webového hooku Stripe v ostrém režimu
         test_stripe_webhook_signature: Podpis webového hooku Stripe v testovacím režimu
         payment_integration: Integrace plateb
-        lms_integration: LMS integration
+        lms_integration: Integrace LMS
         website_tracking: Sledování uživatelů
         bank_account_details: Bankovní údaje
         design_settings: Nastavení designu
@@ -1831,8 +1832,8 @@ cs:
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
         activation_date: Datum aktivace uživatele
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: Doporučované produkty
+        recommended_product_ids: Doporučované produkty
         general_informations: Obecné informace
         seo_configuration: Konfigurace SEO
         marketing: Marketing
@@ -2119,8 +2120,8 @@ cs:
       registration_request:
         created_at: Vytvořeno v
         registrations: Registrace
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Důvod odmítnutí
+        billable: Zaplacený subjekt
         billable_kind: Typ plátce
         billable_kinds:
           individual: Fyzická osoba
@@ -3257,8 +3258,8 @@ cs:
       registration_request:
         created_at: Vytvořeno v
         registrations: Registrace
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Důvod odmítnutí
+        billable: Zaplacený subjekt
         billable_kind: Typ fakturace
         billable_kinds:
           individual: Jednotlivec
@@ -3915,7 +3916,7 @@ cs:
   menu:
     syncs: Synchronizace
     authors: Naši asistenti
-    entities: Our partners
+    entities: Naši partneři
     categories: Kategorie
     admin:
       organizations: Organizace
@@ -4203,12 +4204,12 @@ cs:
           subtitle: Osobní údaje, požadavky...
     entities:
       index:
-        title: "Our partners"
+        title: "Naši partneři"
         subtitle: "Prozkoumejte naše partnery"
       show:
         riseupcontent:
           cta_text: "Více o poskytovateli"
-        title: "Discover their courses"
+        title: "Objevte jejich školení"
     footer:
       account: Účet
       ressources: Zdroje
@@ -4994,9 +4995,9 @@ cs:
     registration_requests:
       payment_link_sent: Platba byla úspěšně odeslána
       missing_stripe_price_id: Vyplňte Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Režimy platby Stripe v produktech spojených s tímto požadavkem na registraci jsou nesourodé, nemůžeme vygenerovat odkaz na platbu. Prosím ujistěte se, že všechny vaše produkty mají stejný platební režim.
+      registration_request_rejected: Požadavek na registraci byl odmítnut
+      registration_request_approved: Požadavek na registraci byl schválen
       approve_modal:
         title: Schválit žádost o registraci
         description: Vyberte, jak chcete s touto žádostí o registraci pokračovat. Můžete ji schválit okamžitě, schválit ji s podmínkou platby nebo ji v případě potřeby zamítnout.

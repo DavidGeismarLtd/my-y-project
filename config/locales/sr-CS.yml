@@ -261,6 +261,7 @@ sr-Latn:
         active_skills_filter: "Omogućava filtriranje kurseva prema veštinama."
         active_checkout_types_filter: "Omogućava filtriranje kurseva prema ekonomskom modelu."
         active_fundings_filter: "Omogućava filtriranje kurseva prema finansiranju."
+        active_categories_filter: "Omogućava filtriranje kurseva po kategoriji."
         show_filters_on_homepage: "Omogućava prikaz filtera na početnoj strani."
         enable_search: "Omogućava pretragu u katalogu."
         google_map_api_key: "Omogućava automatsko popunjavanje adresa u vašim obrascima (npr. za registraciju)."

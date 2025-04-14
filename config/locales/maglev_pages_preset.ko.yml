@@ -13,37 +13,37 @@ ko:
             title: "<b>학습 문화</b>를 지속적으로 조성하세요"
             subtitle: "Rise Up Content 구독 상품을 통해 타겟팅되고 인터랙티브한 온라인 교육을 통해 학습자의 학습 경험을 향상시키세요."
             cta: "Rise Up에 대해 자세히 알아보세요"
-            cta_primary: "Check our courses"
+            cta_primary: "교육을 확인하십시오"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "무엇인가요?"
+              description: "여러 공급자의 최고의 콘텐츠를 선택하여 이상적인 플레이리스트를 만들 수 있는 독점적인 Rise Up 제공—<b>모두 하나의 제공 안에!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "대상은 누구인가요?"
+              description: "자체 교육을 수행하고 유연하고 몰입도 높으며 최적화 된 전자 학습 솔루션을 찾고 있는 Rise Up 고객에게 적합합니다."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "플레이리스트"
+            subtitle: "플레이리스트는 어떻게 작동합니까?"
+            description: "직원의 언어, 레벨 및 학습 속도에 맞춘 콘텐츠를 제공하세요."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "귀하의 콘텐츠 선택"
+              description: "최소 <b>5</b>개의 적합한 콘텐츠를 찾아 선택하세요."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "선택한 항목 테스트"
+              description: "선택한 콘텐츠를 체험해보고 귀하의 요구에 어떻게 부합하는지 확인하세요."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "플레이리스트 검증"
+              description: "선택을 확인하고 개인 맞춤 견적을 받으세요. 필요하다면 전문가와 상담하여 플레이리스트를 세밀하게 조정하십시오."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "통합"
+              description: "확인되면 Rise Up은 귀하의 플랫폼에 플레이리스트를 직접 통합하여 즉시 사용할 수 있게 합니다."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "우리의 파트너"
+            subtitle: "최고의 콘텐츠 공급자"
             cta: "모든 파트너 보기"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "우리의 고객"
+            subtitle: "신뢰받는"
           feature_key_points:
             title: "핵심 가치"
             subtitle: "모든 프레젠테이션 디지털 서비스 살펴보기"
@@ -66,15 +66,15 @@ ko:
             cta:
               text: "모든 교육 보기"
               href: "#"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "준법"
+            list_title_2: "경영 및 리더십"
+            list_title_3: "기술"
           shop_categories:
             title: "당사 카테고리"
             subtitle: "모든 카테고리 살펴보기"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "<b>최고 교육</b> 주목하기"
+            description: "언어적 및 비언어적 행동을 개선하기 위한 듣기 기술을 발견하고 연습하십시오. 모든 대인관계 의사소통 상황에서 유용한 초월적인 기술입니다."
             cta:
               text: "더 보기"
               href: "#"

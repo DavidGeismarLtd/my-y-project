@@ -261,6 +261,7 @@
         active_skills_filter: "Tillater filtrering etter ferdigheter."
         active_checkout_types_filter: "Tillater filtrering av kurs etter økonomisk modell."
         active_fundings_filter: "Tillater filtrering ved finansiering."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Tillater visning av filtre på hjemmesiden."
         enable_search: "Aktiverer søk i katalogen."
         google_map_api_key: "Aktiverer auto-fullføring i skjemaene dine (f.eks. for registrering)."

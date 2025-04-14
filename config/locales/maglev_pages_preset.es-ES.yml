@@ -10,40 +10,40 @@ es:
         sections:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
-            title: "Crea una <b>cultura de aprendizaje</b> continua"
+            title: "<b>Lista de reproducción</b> de Rise Up Content. ¡Lo mejor de la formación online en una única oferta!"
             subtitle: "Con la oferta de suscripción de Rise Up Content, mejore la experiencia de aprendizaje de sus alumnos a través de una formación en línea específica e interactiva."
-            cta: "Más información"
-            cta_primary: "Check our courses"
+            cta: "Más sobre quiénes somos"
+            cta_primary: "Consulte nuestros cursos"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "¿Qué es?"
+              description: "Una oferta exclusiva de Rise Up que le permite crear su lista de reproducción ideal seleccionando el mejor contenido de múltiples proveedores—<b>¡todo dentro de una sola oferta!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "¿Para quién es?"
+              description: "Para clientes de Rise Up que capacitan a sus empleados internamente y buscan una solución de formación online flexible, atractiva y optimizada."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "Lista de Reproducción"
+            subtitle: "¿Cómo funcionan las listas de reproducción?"
+            description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "Seleccione Su Contenido"
+              description: "Explore y elija un mínimo de 5 piezas de contenido que mejor se adapten a sus necesidades."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Prueba sus Selecciones"
+              description: "Experimente el contenido seleccionado sin ningún compromiso y vea cómo se adapta a sus necesidades."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Valide su lista de reproducción"
+              description: "Confirme sus selecciones y reciba una cotización personalizada. Si es necesario, consulte con nuestro experto para ajustar su lista de reproducción."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "Integración"
+              description: "Una vez confirmado, Rise Up integra su lista de reproducción directamente en su plataforma para su uso inmediato."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "Nuestros socios"
+            subtitle: "Nuestros mejores proveedores de contenido"
             cta: "Ver todos los socios"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "Nuestros clientes"
+            subtitle: "Confiado por"
           feature_key_points:
             title: "Nuestros valores fundamentales"
             subtitle: "Explore todos nuestros servicios digitales de presentación"
@@ -58,7 +58,7 @@ es:
               description: "Benefíciese de la experiencia de nuestros diseñadores pedagógicos y creadores de contenido."
           feature_inline_details:
             title: "Lista de reproducción"
-            subtitle: "Cómo funcionan las listas de reproducción?"
+            subtitle: "¿Cómo funcionan las listas de reproducción?"
             description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
           shop_spotlight_courses:
             title: "Cursos destacados"
@@ -66,15 +66,15 @@ es:
             cta:
               text: "Ver todos los cursos"
               href: "#"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "Cumplimiento"
+            list_title_2: "Gestión & Liderazgo"
+            list_title_3: "Técnico"
           shop_categories:
-            title: "Todas las categorías"
+            title: "Nuestras categorías"
             subtitle: "Conozca todas las categorías"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Destacado en un <b>Curso Top</b>"
+            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultra-transversal, útil en cualquier situación de comunicación interpersonal."
             cta:
               text: "Leer más"
               href: "#"
@@ -94,11 +94,11 @@ es:
             title: "Encuentra el curso adecuado para ti"
             body: "Encuentra fácilmente el curso perfecto para tus necesidades o deja que nuestras recomendaciones inteligentes te guíen hacia la mejor experiencia de aprendizaje."
             cta_primary:
-              text: "Pruebe este contenido"
-              href: "Pruebe este contenido"
+              text: "Pruebe nuestro contenido"
+              href: "#"
             cta_secondary:
               text: "Contacte con nosotros"
-              href: "Pruebe este contenido"
+              href: "#"
             contact_function: "Asesor de seguros"
             contact_us_title: "Contacte con nosotros"
             skill_1:
@@ -120,11 +120,11 @@ es:
         title: "Seleccionar una cuenta"
         sections:
           select_account:
-            individual_account_title: "Crear una cuenta individual"
-            individual_account_body: "La cuenta individual te permite consultar el catálogo y comprar cursos formativos para tu propia capacitación."
-            team_account_title: "Crear una cuenta empresarial"
-            team_account_body: "<strong>¿Por qué crear una cuenta empresarial?</strong> Una cuenta empresarial te permite, como jefe de equipo, adquirir varias formaciones y asignar cada una de ellas a los empleados correspondientes. <br> <strong>¿Cómo registrar a tu equipo?</strong> Todas las formaciones adquiridas aparecen en tu cuenta. Una vez que hayas introducido los datos de los miembros de tu equipo (nombre, apellidos, dirección de correo electrónico), recibirán un correo electrónico para que puedan seguir las formaciones que les hayas asignado"
-            existing_account_title: "¿Ya tiene una cuenta? Sign in"
+            individual_account_title: "Crear una cuenta de particular"
+            individual_account_body: "La cuenta de particular le permite consultar el catálogo y comprar cursos formativos para su propia formación."
+            team_account_title: "Crear una cuenta de empresa"
+            team_account_body: "<strong>¿Por qué crear una cuenta de empresa?</strong> Una cuenta de empresa le permite, como jefe de equipo, adquirir varias formaciones y asignar cada una de ellas a los empleados correspondientes. <br> <strong>¿Cómo registrar a su equipo?</strong> Todas las formaciones adquiridas aparecen en su cuenta. Una vez que haya introducido los datos de los miembros de su equipo (nombre, apellidos, dirección de correo electrónico), recibirán un correo electrónico para que puedan seguir los cursos de formación que les haya asignado"
+            existing_account_title: "¿Ya tiene una cuenta? Inicie sesión"
             existing_account_body: ""
           account_01:
             title: "Seleccione el tipo de cuenta que desea crear"

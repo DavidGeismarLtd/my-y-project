@@ -261,6 +261,7 @@ ro:
         active_skills_filter: "Permite filtrarea cursurilor după competențe."
         active_checkout_types_filter: "Permite filtrarea cursurilor după model economic."
         active_fundings_filter: "Permite filtrarea cursurilor după finanțare."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Permite afișarea filtrelor pe pagina de pornire."
         enable_search: "Activează căutarea în catalog."
         google_map_api_key: "Permite activarea funcției de completare automată a adresei în formularele dvs. (de exemplu, pentru înregistrare)."

@@ -19,7 +19,7 @@ ko:
       email: "이메일"
       address: "주소"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "수량, 기본 티셔츠"
     organizations:
       phone: "전화번호"
       email: "이메일"
@@ -261,6 +261,7 @@ ko:
         active_skills_filter: "기술별로 코스를 필터링할 수 있습니다."
         active_checkout_types_filter: "경제 모델별로 과정을 필터링할 수 있습니다."
         active_fundings_filter: "자금 지원별로 과정을 필터링할 수 있습니다."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "홈페이지에 필터를 표시할 수 있습니다."
         enable_search: "카탈로그에서 검색을 활성화합니다."
         google_map_api_key: "(예: 등록 시) 양식에서 주소 자동 완성을 활성화합니다."
@@ -371,13 +372,13 @@ ko:
           subject: "%{account_name}에 관리자로 가입하도록 초대되었습니다."
   common:
     entity:
-      position: Position
-      color: Color
+      position: 위치
+      color: 색상
       name: 이름
-      slug: Slug
+      slug: 슬러그
       created_at: '생성 날짜:'
-      updated_at: Updated at
-      rise_up_partner: RiseUp partner
+      updated_at: 업데이트 날짜
+      rise_up_partner: RiseUp 파트너
     account_owner:
       first_name: 이름
       last_name: 성
@@ -513,8 +514,8 @@ ko:
     registration_request:
       created_at: '생성 날짜:'
       registrations: 등록
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: 거부 사유
+      billable: 청구 가능 엔티티
       billable_kind: 청구 가능한 종류
       billable_kinds:
         individual: 개인
@@ -1171,9 +1172,9 @@ ko:
   helpers:
     label:
       entity:
-        position: Position
-        color: Color
-        name: Nom
+        position: 위치
+        color: 색상
+        name: 이름
         slug: 슬러그
         created_at: '생성 날짜:'
         updated_at: '업데이트 날짜:'
@@ -1313,8 +1314,8 @@ ko:
       registration_request:
         created_at: '생성 날짜:'
         registrations: 등록
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: 거부 사유
+        billable: 청구 가능 엔티티
         billable_kind: 청구 가능 유형
         billable_kinds:
           individual: 개인
@@ -1959,8 +1960,8 @@ ko:
       group_item:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
-      remove_tier: Remove tier
-      add_tier: Add a tier
+      remove_tier: 요금제 제거
+      add_tier: 요금제 추가
       registration_requests:
         statuses:
           approved: 승인됨
@@ -1977,10 +1978,10 @@ ko:
               invalid_currency_code: 통화 코드가 올바르지 않습니다
     attributes:
       entity:
-        position: Position
+        position: 위치
         color: 색상
         name: 이름
-        slug: Slug
+        slug: 슬러그
         created_at: '생성 날짜:'
         updated_at: '업데이트 날짜:'
         rise_up_partner: RiseUp 파트너
@@ -2119,8 +2120,8 @@ ko:
       registration_request:
         created_at: '생성 날짜:'
         registrations: 등록
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: 거부 사유
+        billable: 청구 가능 엔티티
         billable_kind: 청구 가능 유형
         billable_kinds:
           individual: 개인
@@ -2276,7 +2277,7 @@ ko:
         live_stripe_webhook_signature: 실시간 Stripe 웹훅 서명
         test_stripe_webhook_signature: 테스트 Stripe 웹훅 서명
         payment_integration: 결제 통합
-        lms_integration: LMS integration
+        lms_integration: LMS 통합
         website_tracking: 웹사이트 추적
         bank_account_details: 은행 계좌 정보
         design_settings: 디자인 설정
@@ -2637,8 +2638,8 @@ ko:
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: 추천 제품
+        recommended_product_ids: 추천 제품
         general_informations: 일반 정보
         seo_configuration: SEO 구성
         marketing: 마케팅
@@ -2765,8 +2766,8 @@ ko:
       group_item:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
-      remove_tier: Remove tier
-      add_tier: Add a tier
+      remove_tier: 요금제 제거
+      add_tier: 요금제 추가
       registration_requests:
         statuses:
           approved: 승인됨
@@ -2941,7 +2942,7 @@ ko:
         other: 견적
     attributes:
       entity:
-        position: Position
+        position: 위치
         color: 색상
         name: 이름
         slug: 슬러그
@@ -3083,8 +3084,8 @@ ko:
       registration_request:
         created_at: '생성 날짜:'
         registrations: 등록
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: 거부 사유
+        billable: 청구 가능 엔티티
         billable_kind: 청구 가능 유형
         billable_kinds:
           individual: 개인
@@ -3240,7 +3241,7 @@ ko:
         live_stripe_webhook_signature: 실시간 Stripe 웹훅 서명
         test_stripe_webhook_signature: 테스트 Stripe 웹훅 서명
         payment_integration: 결제 통합
-        lms_integration: LMS integration
+        lms_integration: LMS 통합
         website_tracking: 웹사이트 추적
         bank_account_details: 은행 계좌 정보
         design_settings: 디자인 설정
@@ -3601,8 +3602,8 @@ ko:
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
         activation_date: 사용자 활성화 날짜
-        recommended_products: Recommended products
-        recommended_product_ids: Recommended products
+        recommended_products: 추천 제품
+        recommended_product_ids: 추천 제품
         general_informations: 일반 정보
         seo_configuration: SEO 구성
         marketing: 마케팅
@@ -3729,8 +3730,8 @@ ko:
       group_item:
         present_group_name: 그룹 이름
         item: 항목(제품/조직...)
-      remove_tier: Remove tier
-      add_tier: Add a tier
+      remove_tier: 요금제 제거
+      add_tier: 요금제 추가
       registration_requests:
         statuses:
           approved: 승인됨
@@ -3741,7 +3742,7 @@ ko:
   menu:
     syncs: 동기화
     authors: 우리 진행자
-    entities: Our partners
+    entities: 우리의 파트너
     categories: 카테고리
     admin:
       organizations: 조직
@@ -4029,12 +4030,12 @@ ko:
           subtitle: 개인 정보, 요청...
     entities:
       index:
-        title: "Our partners"
+        title: "우리의 파트너"
         subtitle: "파트너 살펴보기"
       show:
         riseupcontent:
           cta_text: "공급자에 대해 자세히 알아보기"
-        title: "Discover their courses"
+        title: "그들의 교육 발견하기"
     footer:
       account: 계정
       ressources: 리소스
@@ -4342,7 +4343,7 @@ ko:
           collaborators_enrolled: 등록된 공동 작업자
           no_seats_available: 강의실에 남은 좌석이 없습니다
           available_seats:
-            other: "%{count} seats available"
+            other: "%{count} 시트 사용 가능"
           submit: 등록
         universal_credits:
           title: 유니버설 시트
@@ -4788,7 +4789,7 @@ ko:
         access_catalog: 교육 카탈로그에 액세스
         no_invoices: 청구서가 없습니다.
         opportunities:
-          title: Your Quotes
+          title: 귀하의 견적
           created_at: 생성 날짜
           status: 상태
           line_items: 제품
@@ -4808,9 +4809,9 @@ ko:
     registration_requests:
       payment_link_sent: 결제 링크가 성공적으로 전송되었습니다.
       missing_stripe_price_id: Stripe 가격 ID를 입력하십시오.
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: 이 등록 요청에 연결된 제품의 Stripe 결제 방식이 일관되지 않아 결제 링크를 생성할 수 없습니다. 모든 제품에 동일한 결제 방식이 있는지 확인하십시오.
+      registration_request_rejected: 등록 요청이 거부되었습니다
+      registration_request_approved: 등록 요청이 승인되었습니다
       approve_modal:
         title: 등록 요청 승인
         description: 이 등록 요청을 어떻게 처리할지 선택하세요. 즉시 승인하거나, 결제 조건부로 승인하거나, 필요한 경우 거부할 수 있습니다

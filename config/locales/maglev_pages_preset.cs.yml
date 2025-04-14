@@ -13,37 +13,37 @@ cs:
             title: "Vytvořte <b>kulturu e-learningu</b>, která se neustále rozvíjí"
             subtitle: "Se sadou předplatného obsahu Rise Up můžete zlepšit vzdělávací prostředí vašich studentů prostřednictvím cíleného a interaktivního online školení."
             cta: "Více o nás"
-            cta_primary: "Check our courses"
+            cta_primary: "Zkontrolujte naše školení"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "Co je to?"
+              description: "Exkluzivní nabídka Rise Up, která vám umožní vytvořit si ideální playlist výběrem nejlepšího obsahu od více poskytovatelů—<b>vše v jedné nabídce!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "Pro koho je to určeno?"
+              description: "Pro klienty Rise Up, kteří interně školí své zaměstnance a hledají flexibilní, poutavé a optimalizované e-learningové řešení."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "Seznam skladeb"
+            subtitle: "Jak fungují playlisty?"
+            description: "Nabídněte obsah přizpůsobený jazyku, úrovni a tempu učení vašich zaměstnanců."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "Vyberte si obsah"
+              description: "Procházejte a vyberte si minimálně 5 kusů obsahu, které nejlépe vyhovují vašim potřebám."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Otestujte svá výběry"
+              description: "Zažijte vybraný obsah bez jakéhokoli závazku a zjistěte, jak vyhovuje vašim potřebám."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Ověřte svůj playlist"
+              description: "Potvrďte své volby a obdržíte personalizovanou nabídku. Pokud je to potřeba, konzultujte s naším odborníkem, aby váš playlist byl co nejlépe přizpůsoben."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "Integrace"
+              description: "Jakmile je potvrzeno, Rise Up integruje váš playlist přímo do vaší platformy pro okamžité použití."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "Naši partneři"
+            subtitle: "Naši nejlepší poskytovatelé obsahu"
             cta: "Zobrazit všechny partnery"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "Naši zákazníci"
+            subtitle: "S důvěrou k"
           feature_key_points:
             title: "Naše hlavní hodnoty"
             subtitle: "Prozkoumejte všechny naše digitální prezentační služby"
@@ -66,15 +66,15 @@ cs:
             cta:
               text: "Zobrazit moje školení"
               href: "#"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "Shoda"
+            list_title_2: "Management a vedení"
+            list_title_3: "Technické"
           shop_categories:
             title: "Naše kategorie"
             subtitle: "Seznamte se se všemi kategoriemi"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Zaměření na <b>špičkové školení</b>"
+            description: "Objevte a praktikujte posluchačské techniky pro zlepšení vašeho verbálního a neverbálního chování. Ultra-versatilní dovednost, užitečná v každé situaci interpersonální komunikace."
             cta:
               text: "Více informací"
               href: "#"

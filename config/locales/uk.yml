@@ -19,7 +19,7 @@ uk:
       email: "Ел. адреса"
       address: "Адреса"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Кількість, Базова футболка"
     organizations:
       phone: "Номер телефону"
       email: "Ел. адреса"
@@ -261,6 +261,7 @@ uk:
         active_skills_filter: "Дозволяє фільтрувати курси за навичками."
         active_checkout_types_filter: "Дозволяє фільтрувати курси за економічною моделлю."
         active_fundings_filter: "Дозволяє фільтрувати курси за джерелом фінансування."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Дозволяє відображати фільтри на головній сторінці."
         enable_search: "Активує пошук у каталозі."
         google_map_api_key: "Дозволяє налаштувати автозаповнення адреси у ваших формах (наприклад, для реєстрації)."
@@ -372,12 +373,12 @@ uk:
   common:
     entity:
       position: Посада
-      color: Color
+      color: Колір
       name: Назва
-      slug: Slug
+      slug: Ідентифікатор
       created_at: Створено о
-      updated_at: Updated at
-      rise_up_partner: RiseUp partner
+      updated_at: Оновлено
+      rise_up_partner: Партнер RiseUp
     account_owner:
       first_name: Ім'я
       last_name: Прізвище
@@ -513,8 +514,8 @@ uk:
     registration_request:
       created_at: Створено о
       registrations: Реєстрацій
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Причина відмови
+      billable: Платежна організація
       billable_kind: Тип платника
       billable_kinds:
         individual: Фізична особа
@@ -1172,8 +1173,8 @@ uk:
     label:
       entity:
         position: Посада
-        color: Color
-        name: Nom
+        color: Колір
+        name: Ім'я
         slug: Слаг
         created_at: Створено о
         updated_at: Оновлено
@@ -1313,8 +1314,8 @@ uk:
       registration_request:
         created_at: Створено о
         registrations: Реєстрацій
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина відмови
+        billable: Платежна організація
         billable_kind: Тип платника
         billable_kinds:
           individual: Фізична особа
@@ -1980,7 +1981,7 @@ uk:
         position: Посада
         color: Колір
         name: Назва
-        slug: Slug
+        slug: Ідентифікатор
         created_at: Створено о
         updated_at: Оновлено
         rise_up_partner: Партнер RiseUp
@@ -2119,8 +2120,8 @@ uk:
       registration_request:
         created_at: Створено о
         registrations: Реєстрацій
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина відмови
+        billable: Платежна організація
         billable_kind: Тип платника
         billable_kinds:
           individual: Фізична особа
@@ -3257,8 +3258,8 @@ uk:
       registration_request:
         created_at: Створено о
         registrations: Реєстрацій
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина відмови
+        billable: Платежна організація
         billable_kind: Тип платника
         billable_kinds:
           individual: Фізична особа
@@ -3915,7 +3916,7 @@ uk:
   menu:
     syncs: Синхронізації
     authors: Наші координатори
-    entities: Our partners
+    entities: Наші партнери
     categories: Категорії
     admin:
       organizations: Організації
@@ -4203,12 +4204,12 @@ uk:
           subtitle: Персональні дані, запити...
     entities:
       index:
-        title: "Our partners"
+        title: "Наші партнери"
         subtitle: "Ознайомтеся з нашими партнерами"
       show:
         riseupcontent:
           cta_text: "Докладніше про провайдера"
-        title: "Discover their courses"
+        title: "Дізнатися про їхні тренінги"
     footer:
       account: Обліковий запис
       ressources: Ресурси
@@ -4460,10 +4461,10 @@ uk:
           product_free_of_charge: Ця транзакція безкоштовна
         collaborator: Співавтор
         selected_courses:
-          one: "Selected course"
-          few: "Selected courses"
-          many: "Selected courses"
-          other: "Selected courses"
+          one: "Обраний тренінг"
+          few: "Обрані тренінги"
+          many: "Обрані тренінги"
+          other: "Обрані тренінги"
       index:
         title: Організації
         table:
@@ -4977,7 +4978,7 @@ uk:
           title: Ваші котирування
           created_at: Дата створення
           status: Стан
-          line_items: Products
+          line_items: Продукти
         stripe_customer_portal:
           access: Керування платежами
           handle_subscriptions: та підписками
@@ -4993,10 +4994,10 @@ uk:
   admin:
     registration_requests:
       payment_link_sent: Посилання на оплату було успішно надіслано
-      missing_stripe_price_id: Please fill the Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      missing_stripe_price_id: Будь ласка, заповніть ID ціни Stripe
+      inconsistent_stripe_payment_mode: Режими оплати Stripe у продуктах, пов'язаних з цим запитом на реєстрацію, суперечливі. Ми не можемо створити посилання на оплату. Переконайтеся, що всі ваші продукти мають однаковий режим оплати.
+      registration_request_rejected: Запит на реєстрацію був відхилений
+      registration_request_approved: Запит на реєстрацію був схвалений
       approve_modal:
         title: Схвалити запит на реєстрацію
         description: Виберіть, як ви хочете обробити цей запит на реєстрацію. Ви можете схвалити його негайно, схвалити за умови оплати або відхилити, якщо необхідно.

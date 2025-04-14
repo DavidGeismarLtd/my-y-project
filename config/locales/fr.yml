@@ -44,7 +44,7 @@ fr:
         title: "Email du Compte"
         subtitle: "Veuillez renseigner votre adresse Email."
       subdomain_configuration:
-        title: "Configuration du Sous-domaine"
+        title: "Configuration du sous-domaine"
         subtitle: "Il s'agit du sous-domaine sur lequel votre site sera déployé. Par exemple : myshop.yunoo.io. Vous pourrez par la suite déployer votre site sur votre propre nom de domaine."
         site_url: "Votre site sera disponible à l'url suivante: "
       language_selection:
@@ -261,6 +261,7 @@ fr:
         active_skills_filter: "permet de filtrer les formations par compétences"
         active_checkout_types_filter: "permet de filtrer les formations par modèle économique"
         active_fundings_filter: "permet de filtrer les formations par financement"
+        active_categories_filter: "Permet de filtrer les formations par catégorie."
         show_filters_on_homepage: "permet d'afficher les filtres sur la page d'accueil"
         enable_search: "permet d'activer la recherche dans le catalogue"
         google_map_api_key: "Permet d'activer l'auto-complétion des adresses dans vos formulaires (inscription par exemple)"
@@ -442,19 +443,19 @@ fr:
     opportunity:
       riseupcontent:
         placeholder:
-          email_quote_signatory: johndoe@gmail.com
+          email_quote_signatory: jeandupont@gmail.com
           phone_number: "+33622247331"
           message: Votre message
         message: Message
         wished_start_date: Date de début souhaitée
-        email_quote_signatory: E-mail du signataire du devis
+        email_quote_signatory: Adresse e-mail du signataire du devis
         collaborators_count: Nombre de collaborateurs
         phone_number: Téléphone
         collaborators_count_options:
-          between_0_and_1000: De 0 à 1000
-          between_1001_and_5000: De 1000 à 5000
-          between_5001_and_10000: De 5000 à 10000
-          more_than_10000: Plus de 10000
+          between_0_and_1000: De 0 à 1 000
+          between_1001_and_5000: De 1 000 à 5 000
+          between_5001_and_10000: De 5 000 à 10 000
+          more_than_10000: Plus de 10 000
       user: Utilisateur
       status: État
       line_items: Produits
@@ -554,12 +555,12 @@ fr:
       data: Données
       organization: Organisation
       statuses:
-        approved: Valider
-        approved_subject_to_payment: Approuvé sous réserve d'achat
+        approved: Approuvé
+        approved_subject_to_payment: Approuvé sous réserve de paiement
         pending: En attente
         accepted: Accepté
         rejected: Refusé
-        payment_completed: Achat effectué
+        payment_completed: Paiement effectué
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -607,7 +608,7 @@ fr:
       tax_number: Numéro de TVA
       phone: Téléphone
     organization_owner:
-      email: Email
+      email: E-mail
       first_name: Prénom
       last_name: Nom
     organization_credit:
@@ -1028,19 +1029,19 @@ fr:
       access_control_list: Permissions
     product:
       position: Position
-      registration_form_url: URL du formulaire d'inscription LMS
+      registration_form_url: URL du formulaire d'inscription
       product_access_period_in_days: Période d'accès en jours
       activation_date: Date d'activation de l'utilisateur
-      recommended_products: Parcours Suggérés
-      recommended_product_ids: Parcours Suggérés
+      recommended_products: Produits recommandés
+      recommended_product_ids: Produits recommandés
       general_informations: Informations générales
       seo_configuration: Configuration SEO
       marketing: Marketing
-      learning_configuration: Configuration  Sessions et Groupes / Accès LMS
+      learning_configuration: Configuration d'apprentissage
       funding_configuration: Financements
-      registration_configuration: Modes d'inscription
-      pricing_configuration: Modèle économique
-      publication_configuration: Détails de publication
+      registration_configuration: Configuration de l'inscription
+      pricing_configuration: Configuration des prix
+      publication_configuration: Détails de la publication
       stripe_integration: Intégration Stripe
       invoice_request: Autoriser les Demandes de facture
       show_price_details: Afficher les détails de prix
@@ -1165,9 +1166,9 @@ fr:
       statuses:
         approved: Valider
         pending: En attente
-        rejected: Refuser l'utilisateur
-        payment_completed: Achat terminé
-        approved_subject_to_payment: Approuvé sous réserve d'achat
+        rejected: Rejeté
+        payment_completed: Paiement effectué
+        approved_subject_to_payment: Approuvé sous réserve de paiement
   helpers:
     label:
       entity:
@@ -1242,19 +1243,19 @@ fr:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signatory: johndoe@gmail.com
+            email_quote_signatory: jeandupont@gmail.com
             phone_number: +33622247331
             message: Votre message
           message: Message
           wished_start_date: Date de début souhaitée
-          email_quote_signatory: E-mail du signataire du devis
+          email_quote_signatory: Adresse e-mail du signataire du devis
           collaborators_count: Nombre de collaborateurs
-          phone_number: Téléphone
+          phone_number: Numéro de téléphone
           collaborators_count_options:
-            between_0_and_1000: De 0 à 1000
-            between_1001_and_5000: De 1000 à 5000
-            between_5001_and_10000: De 5000 à 10000
-            more_than_10000: Plus de 10000
+            between_0_and_1000: De 0 à 1 000
+            between_1001_and_5000: De 1 000 à 5 000
+            between_5001_and_10000: De 5 000 à 10 000
+            more_than_10000: Plus de 10 000
         user: Utilisateur
         status: État
         line_items: Produits
@@ -1828,18 +1829,18 @@ fr:
         access_control_list: Permissions
       product:
         position: Position
-        registration_form_url: URL du formulaire d'inscription LMS
+        registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
-        recommended_products: Parcours Suggérés
+        recommended_products: Produits recommandés
         recommended_product_ids: Parcours Suggérés
         general_informations: Informations générales
         seo_configuration: Configuration SEO
         marketing: Marketing
-        learning_configuration: Configuration  Sessions et Groupes / Accès LMS
+        learning_configuration: Configuration d'apprentissage
         funding_configuration: Financements
-        registration_configuration: Modes d'inscription
-        pricing_configuration: Modèle économique
+        registration_configuration: Configuration de l'inscription
+        pricing_configuration: Configuration des prix
         publication_configuration: Détails de publication
         stripe_integration: Intégration Stripe
         invoice_request: Autoriser les Demandes de facture
@@ -1965,9 +1966,9 @@ fr:
         statuses:
           approved: Valider
           pending: En attente
-          rejected: Refuser l'utilisateur
-          payment_completed: Achat terminé
-          approved_subject_to_payment: Approuvé sous réserve d'achat
+          rejected: Rejeté
+          payment_completed: Paiement effectué
+          approved_subject_to_payment: Approuvé sous réserve de paiement
   activemodel:
     errors:
       models:
@@ -2048,19 +2049,19 @@ fr:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signatory: johndoe@gmail.com
+            email_quote_signatory: jeandupont@gmail.com
             phone_number: +33622247331
             message: Votre message
           message: Message
           wished_start_date: Date de début souhaitée
-          email_quote_signatory: E-mail du signataire du devis
+          email_quote_signatory: Adresse e-mail du signataire du devis
           collaborators_count: Nombre de collaborateurs
-          phone_number: Téléphone
+          phone_number: Numéro de téléphone
           collaborators_count_options:
-            between_0_and_1000: De 0 à 1000
-            between_1001_and_5000: De 1000 à 5000
-            between_5001_and_10000: De 5000 à 10000
-            more_than_10000: Plus de 10000
+            between_0_and_1000: De 0 à 1 000
+            between_1001_and_5000: De 1 000 à 5 000
+            between_5001_and_10000: De 5 000 à 10 000
+            more_than_10000: Plus de 10 000
         user: Utilisateur
         status: État
         line_items: Produits
@@ -2161,11 +2162,11 @@ fr:
         organization: Organisation
         statuses:
           approved: Approuvé
-          approved_subject_to_payment: Approuvé sous réserve d'achat
+          approved_subject_to_payment: Approuvé sous réserve de paiement
           pending: En attente
           accepted: Accepté
           rejected: Refusé
-          payment_completed: Achat effectué
+          payment_completed: Paiement effectué
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -2213,7 +2214,7 @@ fr:
         tax_number: Numéro de TVA
         phone: Téléphone
       organization_owner:
-        email: Email
+        email: Adresse e-mail
         first_name: Prénom
         last_name: Nom
       organization_credit:
@@ -2634,18 +2635,18 @@ fr:
         access_control_list: Permissions
       product:
         position: Position
-        registration_form_url: URL du formulaire d'inscription LMS
+        registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
-        recommended_products: Parcours Suggérés
+        recommended_products: Produits recommandés
         recommended_product_ids: Produits recommandés
         general_informations: Informations générales
         seo_configuration: Configuration SEO
         marketing: Marketing
-        learning_configuration: Configuration  Sessions et Groupes / Accès LMS
+        learning_configuration: Configuration d'apprentissage
         funding_configuration: Financements
-        registration_configuration: Modes d'inscription
-        pricing_configuration: Modèle économique
+        registration_configuration: Configuration de l'inscription
+        pricing_configuration: Configuration des prix
         publication_configuration: Détails de publication
         stripe_integration: Intégration Stripe
         invoice_request: Autoriser les Demandes de facture
@@ -2771,9 +2772,9 @@ fr:
         statuses:
           approved: Valider
           pending: En attente
-          rejected: Refuser l'utilisateur
-          payment_completed: Achat terminé
-          approved_subject_to_payment: Approuvée sous réserve de achat
+          rejected: Rejeté
+          payment_completed: Paiement effectué
+          approved_subject_to_payment: Approuvée sous réserve de paiement
   activerecord:
     errors:
       models:
@@ -2810,11 +2811,11 @@ fr:
         organization_owner:
           attributes:
             email:
-              already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
+              already_confirmed: Votre adresse e-mail a déjà été confirmée, vous pouvez vous connecter.
         customer:
           attributes:
             email:
-              already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
+              already_confirmed: Votre adresse e-mail a déjà été confirmée, vous pouvez vous connecter.
         user:
           attributes:
             email:
@@ -3070,19 +3071,19 @@ fr:
       opportunity:
         riseupcontent:
           placeholder:
-            email_quote_signatory: johndoe@gmail.com
+            email_quote_signatory: jeandupont@gmail.com
             phone_number: +33622247331
             message: Votre message
           message: Message
           wished_start_date: Date de début souhaitée
-          email_quote_signatory: E-mail du signataire du devis
+          email_quote_signatory: Adresse e-mail du signataire du devis
           collaborators_count: Nombre de collaborateurs
           phone_number: Téléphone
           collaborators_count_options:
-            between_0_and_1000: De 0 à 1000
-            between_1001_and_5000: De 1000 à 5000
-            between_5001_and_10000: De 5000 à 10000
-            more_than_10000: Plus de 10000
+            between_0_and_1000: De 0 à 1 000
+            between_1001_and_5000: De 1 000 à 5 000
+            between_5001_and_10000: De 5 000 à 10 000
+            more_than_10000: Plus de 10 000
         user: Utilisateur
         status: État
         line_items: Produits
@@ -3183,11 +3184,11 @@ fr:
         organization: Organisation
         statuses:
           approved: Approuvé
-          approved_subject_to_payment: Approuvé sous réserve d'achat
+          approved_subject_to_payment: Approuvé sous réserve de paiement
           pending: En attente
           accepted: Accepté
           rejected: Refusé
-          payment_completed: Achat effectué
+          payment_completed: Paiement effectué
       organization_form:
         password: Mot de passe
         name: Nom de l'organisation
@@ -3235,7 +3236,7 @@ fr:
         tax_number: Numéro de TVA
         phone: Téléphone
       organization_owner:
-        email: Email
+        email: E-mail
         first_name: Prénom
         last_name: Nom
       organization_credit:
@@ -3656,7 +3657,7 @@ fr:
         access_control_list: Permissions
       product:
         position: Position
-        registration_form_url: URL du formulaire d'inscription LMS
+        registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
         activation_date: Date d'activation de l'utilisateur
         recommended_products: Produits recommandés
@@ -3664,10 +3665,10 @@ fr:
         general_informations: Informations générales
         seo_configuration: Configuration SEO
         marketing: Marketing
-        learning_configuration: Configuration  Sessions et Groupes / Accès LMS
+        learning_configuration: Configuration d'apprentissage
         funding_configuration: Financements
-        registration_configuration: Modes d'inscription
-        pricing_configuration: Modèle économique
+        registration_configuration: Configuration de l'inscription
+        pricing_configuration: Configuration des prix
         publication_configuration: Détails de publication
         stripe_integration: Intégration Stripe
         invoice_request: Autoriser les Demandes de facture
@@ -3793,9 +3794,9 @@ fr:
         statuses:
           approved: Valider
           pending: En attente
-          rejected: Refusée
-          payment_completed: Achat terminé
-          approved_subject_to_payment: Approuvée sous réserve de achat
+          rejected: Rejeté
+          payment_completed: Paiement effectué
+          approved_subject_to_payment: Approuvée sous réserve de paiement
   menu:
     syncs: Synchronisations
     authors: Nos formateurs
@@ -3853,25 +3854,25 @@ fr:
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nouvelle opportunité"
-        message: "Une nouvelle opportunité a été créée par %{opportunity_owner_email}. Vous pouvez la réviser en cliquant sur le bouton ci-dessous"
+        message: "Une nouvelle opportunité a été créée par %{opportunity_owner_email}. Vous pouvez la consulter en cliquant sur le bouton ci-dessous"
         button_text: "Voir l'opportunité"
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Votre demande de formation a été envoyée avec succès à notre équipe"
-        title: "Votre demande de formation a été envoyée avec succès à notre équipe"
+        subject: "Votre demande de formation a bien été envoyée à notre équipe"
+        title: "Votre demande de formation a bien été envoyée à notre équipe"
         greeting: "Bonjour %{customer_full_name},"
         message: "Votre demande pour la formation %{learning_items_titles} a été créée. Vous serez informé de son approbation ou de son rejet"
       request_created_notify_admin:
-        subject: "Une nouvelle demande d'inscription LMS a été créée"
-        title: "Une nouvelle demande d'inscription LMS a été créée"
+        subject: "Une nouvelle demande d'inscription a été créée"
+        title: "Une nouvelle demande d'inscription a été créée"
         greeting: "Bonjour %{admin_email},"
-        message: "Une nouvelle demande d'inscription LMS a été créée pour la formation %{learning_items_titles}. Vous pouvez en faire le témoignage en cliquant sur le bouton ci-dessous"
-        button_text: "Voir Demande d'inscription LMS"
+        message: "Une nouvelle demande d'inscription a été créée pour la formation %{learning_items_titles}. Vous pouvez la consulter en cliquant sur le bouton ci-dessous"
+        button_text: "Voir la deemande d'inscription"
       request_approved_subject_to_payment:
-        subject: "Votre demande a été approuvée sous réserve d'achat"
-        title: "Votre demande a été approuvée sous réserve d'achat"
+        subject: "Votre demande a été approuvée sous réserve de paiement"
+        title: "Votre demande a été approuvée sous réserve de paiement"
         greeting: "Bonjour %{customer_name},"
-        message: "Votre demande pour la formation %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder à l'achat pour accéder à votre formation"
+        message: "Votre demande pour la formation %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder au paiement pour accéder à votre formation"
         button_text: "Payer maintenant"
       request_approved:
         title: "Votre demande a été approuvée"
@@ -3882,7 +3883,7 @@ fr:
         subject: "Votre demande a été refusée"
         title: "Votre demande a été refusée"
         greeting: "Bonjour %{customer_name},"
-        message: "Votre demande pour la formation %{learning_items_titles} a été refusée. Si vous avez des questions, veuillez nous contacter"
+        message: "Votre demande de formation %{learning_items_titles} a été rejetée pour la raison suivante : %{reason}. Si vous avez des questions, veuillez nous contacter"
         button_text: "Nous contacter"
     account_notifications_mailer:
       new_customer: "Nouveau client inscrit :"
@@ -4047,14 +4048,14 @@ fr:
     success: Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement
   views:
     riseup:
-      training_preview: Tester cette formation
+      training_preview: Essayer cette formation
     riseupcontent:
       cart:
         modal:
           title: "Demande de votre devis personnalisé"
           subtitle: "Vous recevrez votre devis personnalisé, vous permettant de commander votre playlist de contenu. Notre offre est basée sur le contenu sélectionné dans votre panier. Une fois signé, cette commande devient un abonnement qui vous donne un accès illimité à ce contenu pendant un an (en fonction de votre nombre d'employés). Vous pouvez contacter notre expert pour toute question."
       ctas:
-        test_training: "Tester cette formation"
+        test_training: "Essayer cette formation"
         playlist:
           access: Accéder à la liste de lecture
           add: Ajouter à la liste de lecture
@@ -4062,17 +4063,17 @@ fr:
         show:
           ask_for_quote: "Demande de devis personnalisé"
           register_interest: "Inscrivez votre intérêt"
-          order_summary: Résumé de la playlist
+          order_summary: Résumé de la liste de lecture
           total: Total
-          title: Votre playlist
+          title: Votre liste de lecture
           by_author: Par
-          remove: Enlever
-          empty_playlist: Votre playlist est vide.
-          continue_composing: Continuez à naviguer pour trouver une formation
-          continue_compose: Continuez à naviguer
+          remove: Supprimer
+          empty_playlist: Votre liste de lecture est vide.
+          continue_composing: Continuez à parcourir pour trouver une formation
+          continue_compose: Continuer à parcourir
           alert:
-            added_successfully: '%{item_name} enregistré avec succès à la playlist'
-            removed_successfully: '%{item_name} a été enregistré avec succès de la playlist'
+            added_successfully: '%{item_name} bien ajouté à la liste de lecture'
+            removed_successfully: '%{item_name} bien supprimé de la liste de lecture'
       users:
         show:
           subtitle: Détails personnels, demandes...
@@ -4206,15 +4207,15 @@ fr:
     select_account:
       select_account_type:
         title:
-          default: Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          registration_request: Pour finaliser votre demande d'inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          tiered_with_subscription: Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          subscription: Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          tiered: Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          free: Pour finaliser votre inscription, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          payment: Pour finaliser votre achat, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          invoice: Pour finaliser votre demande de facture, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
-          quote: Pour finaliser votre demande de devis, veuillez <strong>choisir le type de compte que vous souhaitez créer</strong>
+          default: Pour finaliser votre achat, veuillez choisir le type de compte que vous souhaitez créer
+          registration_request: Pour finaliser votre demande d'inscription, veuillez choisir le type de compte que vous souhaitez créer
+          tiered_with_subscription: Pour finaliser votre abonnement, veuillez sélectionner le type de compte que vous souhaitez créer
+          subscription: Pour finaliser votre abonnement, veuillez sélectionner le type de compte que vous souhaitez créer
+          tiered: Pour finaliser votre achat, veuillez choisir le type de compte que vous souhaitez créer
+          free: Pour finaliser votre inscription, veuillez choisir le type de compte que vous souhaitez créer
+          payment: Pour finaliser votre achat, veuillez choisir le type de compte que vous souhaitez créer
+          invoice: Pour finaliser votre demande de facture, veuillez choisir le type de compte que vous souhaitez créer
+          quote: Pour finaliser votre demande de devis, veuillez choisir le type de compte que vous souhaitez créer
       individual_account:
         title: Créer un compte individuel
         description: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
@@ -4270,7 +4271,7 @@ fr:
           no_collaborator: Aucun collaborateur inscrit
         registrations_for_user:
           title: Détails Apprenant
-          registrations: Inscriptions LMS
+          registrations: Inscription(s)
           no_registration: Aucune inscription
       collaborators:
         action:
@@ -4362,7 +4363,7 @@ fr:
           button: Ajouter
         add_collaborators:
           title: Collaborateurs
-          button: Uploader une liste
+          button: Téléverser une liste
         hero_banner:
           title: Apprenez comment utilisez votre pannel d'administration
           subtitle: Le pannel d'administration vous permet d'assigner vos collaborateurs à des formations
@@ -4372,7 +4373,7 @@ fr:
           title: Uploader la liste de vos collaborateurs
           subtitle: La liste doit respecter le format CSV
           example_file: Fichier d'exemple
-          upload_text: Téléchargez votre fichier csv ou glissez-déposez
+          upload_text: Téléversez votre fichier csv ou déposez-le
         add_collaborator_modal:
           title: Ajouter un collaborateur
           subtitle: Veuillez renseigner les détails du collborateur
@@ -4509,11 +4510,11 @@ fr:
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
       subtitle_registration_request:
-        pending: Votre demande d'inscription LMS a été envoyée. Vous serez notifié par e-mail lorsque son statut changera
-        approved: Votre demande d'inscription LMS a été approuvée. Vous serez notifié par e-mail lorsque votre formation sera disponible
-        rejected: Votre demande d'inscription LMS a été refusée. Vous serez notifié par e-mail
-        approved_subject_to_payment: Votre demande d'inscription LMS a été approuvée sous réserve d'achat. Vous recevrez un lien d'achat par e-mail pour finaliser votre inscription
-        payment_completed: Votre achat a été reçu. Vous recevrez un E-mail avec votre accès à vos formations
+        pending: Votre demande d'inscription a été envoyée. Vous recevrez un e-mail lorsque son statut changera
+        approved: Votre demande d'inscription a été approuvée. Vous recevrez un e-mail lorsque votre formation sera disponible
+        rejected: Votre demande d'inscription a été refusée. Vous recevrez un e-mail
+        approved_subject_to_payment: Votre demande d'inscription a été approuvée sous réserve de paiement. Vous recevrez un lien de paiement par e-mail pour finaliser votre inscription
+        payment_completed: Votre achat a été reçu. Vous recevrez un e-mail avec votre accès à vos formations
       cta: Accéder au cours
       important_informations: Informations importantes
       enterprise_space: Espace Entreprise
@@ -4598,7 +4599,7 @@ fr:
           login_as_client:
             title: Se connecter en tant que client
             description: Pour accéder à votre contenu, veuillez vous connecter via votre plateforme. Entrez l'URL de votre plateforme ci-dessous et nous vous dirigerons vers votre page de connexion.
-            platform_url: URL de la plateforme
+            platform_url: URL de votre plateforme
           not_a_client:
             title: Pas encore client ?
             description: Contactez-nous aujourd'hui pour parler à l'un de nos experts et découvrir comment nous pouvons configurer votre compte.
@@ -4647,7 +4648,7 @@ fr:
         submit: Envoyer
     products:
       search_bar:
-        placeholder: Rechercher
+        placeholder: Rechercher...
       search:
         without_query:
           result: "%{results_count} résultat"
@@ -4682,7 +4683,7 @@ fr:
             subtitle: Pour finaliser cette inscription, vous devez vous rendre sur le site gouvernemental et suivre les étapes suivantes
             finalize_subscription_step_1:
               title: Créer un compte formation sur le site gouvernemental (1 minute)
-              subtitle: Créer votre compte formation ou vous connectez sur https://www.moncompteformation.gouv.fr/
+              subtitle: Créez votre compte formation ou connectez-vous
             finalize_subscription_step_2:
               title: Rendez-vous sur la fiche formation
               subtitle: Cliquez sur "Créer Mon dossier d'inscription" et renseigner les informations demandées
@@ -4841,7 +4842,7 @@ fr:
         access_catalog: Accéder au catalogue de formations
         no_invoices: Vous n'avez pas de factures pour le moment.
         opportunities:
-          title: Vos Devis
+          title: Vos devis
           created_at: Date de création
           status: État
           line_items: Produits
@@ -4859,14 +4860,14 @@ fr:
       truncate: ...
   admin:
     registration_requests:
-      payment_link_sent: Le lien d'achat a été envoyé enregistré avec succès
+      payment_link_sent: Le lien d'achat a bien été envoyé
       missing_stripe_price_id: Veuillez remplir le champ de l'identifiant de prix Stripe
-      inconsistent_stripe_payment_mode: Les modes de paiement Stripe dans les produits associés à cette demande d'inscription LMS sont incohérents, nous ne pouvons pas générer un lien de paiement. Veuillez vous assurer que tous vos produits ont le même mode de paiement.
-      registration_request_rejected: La demande d'inscription LMS a été rejetée
-      registration_request_approved: La demande d'inscription LMS a été approuvée
+      inconsistent_stripe_payment_mode: Les modes de paiement Stripe dans les produits associés à cette demande d'inscription sont incohérents, nous ne pouvons pas générer un lien de paiement. Veuillez vous assurer que tous vos produits ont le même mode de paiement.
+      registration_request_rejected: La demande d'inscription a été rejetée
+      registration_request_approved: La demande d'inscription a été approuvée
       approve_modal:
-        title: Valider la demande d'inscription LMS
-        description: Veuillez choisir comment vous souhaitez procéder avec cette demande d'inscription LMS. Vous pouvez l'approuver immédiatement, l'approuver sous réserve d'achat, ou la refuser si nécessaire.
+        title: Valider la demande d'inscription
+        description: Veuillez choisir comment vous souhaitez procéder avec cette demande d'inscription. Vous pouvez l'approuver immédiatement, l'approuver sous réserve de paiement ou la refuser si nécessaire.
         send_payment_link:
           label: Envoyer un lien d'achat
         reject: Refuser

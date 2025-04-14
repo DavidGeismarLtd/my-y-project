@@ -261,6 +261,7 @@ en:
         active_skills_filter: "Allows filtering courses by skills."
         active_checkout_types_filter: "Allows filtering courses by economic model."
         active_fundings_filter: "Allows filtering courses by funding."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Allows displaying filters on the homepage."
         enable_search: "Enables search in the catalog."
         google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
@@ -1483,7 +1484,7 @@ en:
         subject: "Your training request has been sucessfully sent to our team"
         title: "Your training request has been sucessfully sent to our team"
         greeting: "Hello %{customer_full_name},"
-        message: "Your request for the training %{learning_items_titles} has been created. You will be notified of its approval or rejection"
+        message: "Your request for %{learning_items_titles} has been created. You will be notified of its approval or rejection"
       request_created_notify_admin:
         subject: "A new registration request has been created"
         title: "A new registration request has been created"

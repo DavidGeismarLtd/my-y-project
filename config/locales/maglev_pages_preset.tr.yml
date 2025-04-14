@@ -13,37 +13,37 @@ tr:
             title: "Sürekli bir <b>eğitim kültürü</b> oluşturun"
             subtitle: "Rise Up İçerik abonelik teklifiyle, öğrencilerinizin eğitim deneyimini hedefli ve etkileşimli çevrimiçi eğitimle geliştirin."
             cta: "Hakkımızda daha fazla bilgi"
-            cta_primary: "Check our courses"
+            cta_primary: "Eğitimlerimizi Kontrol Edin"
           content_image_description_list:
             list_item_1:
-              title: "What is it?"
-              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers—<b>all within a single offer!</b>"
+              title: "Nedir bu?"
+              description: "Birden fazla sağlayıcıdan en iyi içeriği seçerek ideal çalma listenizi oluşturmanıza olanak tanıyan özel bir Rise Up teklifi—<b>tek bir teklifle!</b>"
             list_item_2:
-              title: "For who is it for?"
-              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+              title: "Kimin İçin?"
+              description: "Çalışanlarını kendi bünyesinde eğiten ve esnek, etkileyici ve optimize edilmiş bir e-öğrenme çözümü arayan Rise Up müşterileri için."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "How playlists works ?"
-            description: "Offer content adapted to the language, level and learning pace of your employees."
+            title: "Çalma Listesi"
+            subtitle: "Çalma Listeleri Nasıl Çalışır?"
+            description: "Çalışanlarınızın dil, seviye ve öğrenme hızına uygun içerik sunun."
             list_item_1:
-              title: "Select Your Content"
-              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+              title: "İçeriğinizi Seçin"
+              description: "Tercihlerinize en uygun içeriği seçmek için en az 5 içerik parçası gözden geçirip seçin."
             list_item_2:
-              title: "Test Your Selections"
-              description: "Experience the selected content without any commitment and see how it fits your need."
+              title: "Seçimlerinizi Test Edin"
+              description: "Seçilen içeriği herhangi bir taahhüt olmadan deneyimleyin ve ihtiyaçlarınıza nasıl uyduğunu görün."
             list_item_3:
-              title: "Validate your playlist"
-              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+              title: "Çalma Listenizi Doğrulayın"
+              description: "Seçimlerinizi onaylayın ve kişiselleştirilmiş bir teklif alın. Gerekirse çalma listenizi optimize etmek için uzmanımızla görüşün."
             list_item_4:
-              title: "Integration"
-              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+              title: "Entegrasyon"
+              description: "Onaylandıktan sonra, Rise Up, çalma listenizi hemen kullanıma hazır olacak şekilde platformunuza entegre eder."
           content_logos_list:
-            title: "Our partners"
-            subtitle: "Our best content providers"
+            title: "Ortaklarımız"
+            subtitle: "En İyi İçerik Sağlayıcılarımız"
             cta: "Tüm ortakları gör"
           content_logos_list_2:
-            title: "Our customers"
-            subtitle: "Trusted by"
+            title: "Müşterilerimiz"
+            subtitle: "Güvenilen Taraflar"
           feature_key_points:
             title: "Temel değerlerimiz"
             subtitle: "Tüm dijital sunum hizmetlerimizi keşfedin"
@@ -66,15 +66,15 @@ tr:
             cta:
               text: "Tüm eğitimleri gör"
               href: "Tümü"
-            list_title: "Compliance"
-            list_title_2: "Management & Leadership"
-            list_title_3: "Technical"
+            list_title: "Uyumluluk"
+            list_title_2: "Yönetim ve Liderlik"
+            list_title_3: "Teknik"
           shop_categories:
             title: "Kategorilerimiz"
             subtitle: "Tüm kategorileri tanıyın"
           feature_featured_course:
-            title: "Spotlight on a <b>Top Course</b>"
-            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            title: "Bir <b>Üst Düzey Eğitime</b> Odaklanma"
+            description: "Sözlü ve sözsüz davranışınızı geliştirmek için dinleme tekniklerini keşfedin ve uygulayın. Her türlü kişilerarası iletişim durumunda kullanışlı, son derece geçişken bir beceri."
             cta:
               text: "Daha fazla oku"
               href: "#"

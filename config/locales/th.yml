@@ -19,7 +19,7 @@ th:
       email: "อีเมล"
       address: "ที่อยู่"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "จำนวน, Basic Tee"
     organizations:
       phone: "หมายเลขโทรศัพท์"
       email: "อีเมล"
@@ -88,7 +88,7 @@ th:
       invoice_data:
         custom_fields:
           name:
-            buyer_full_name: Buyer Full name
+            buyer_full_name: ชื่อเต็มของผู้ซื้อ
             learner_full_name: ชื่อ-นามสกุลของผู้เรียน
             training_details: รายละเอียดการฝึกอบรม
     connected_accounts:
@@ -240,8 +240,8 @@ th:
       last_lms_sync_date: การประสานข้อมูล LMS ครั้งล่าสุด
     field_hints:
       product:
-        product_access_period_in_days: The number of days during which the user will have access to the product.
-        activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
+        product_access_period_in_days: จำนวนวันซึ่งผู้ใช้จะสามารถเข้าถึงผลิตภัณฑ์ได้
+        activation_date: "วันที่เปิดใช้งานผู้ใช้ใน Riseup ผู้ใช้ที่ยังไม่ได้เปิดใช้งานจะไม่นำใบอนุญาตไปใช้ มีเฉพาะผู้ใช้ที่ยังไม่ได้เปิดใช้งานเท่านั้น"
         main_video: "วิดีโอ YouTube หรือ Vimeo ที่จะแสดงที่ด้านบนของหน้าผลิตภัณฑ์ - ดึง URL จาก YouTube -> แชร์ -> ฝัง (URL เท่านั้น)"
         sessions_selection_mode: "โหมดการเลือกเซสชันกำหนดว่าคุณต้องการอนุญาตให้ลูกค้าเลือกเซสชันที่ต้องการลงทะเบียนหรือไม่"
         rise_up_groups: "กลุ่ม Riseup ที่เชื่อมโยงกับหลักสูตรนี้ - ผู้เรียนจะถูกเพิ่มในกลุ่มเหล่านี้โดยอัตโนมัติ"
@@ -261,6 +261,7 @@ th:
         active_skills_filter: "อนุญาตให้กรองหลักสูตรตามทักษะ"
         active_checkout_types_filter: "อนุญาตให้กรองหลักสูตรตามรูปแบบเศรษฐกิจ"
         active_fundings_filter: "อนุญาตให้กรองหลักสูตรตามเงินทุน"
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "อนุญาตให้แสดงตัวกรองบนหน้าแรก"
         enable_search: "เปิดใช้งานการค้นหาในแค็ตตาล็อก"
         google_map_api_key: "เปิดใช้งานการป้อนข้อมูลที่อยู่ให้สมบูรณ์แบบอัตโนมัติในแบบฟอร์มของคุณ (เช่น สำหรับการลงทะเบียน)"
@@ -341,7 +342,7 @@ th:
         unconfirmed: คุณต้องยืนยันที่อยู่อีเมลของคุณก่อนดำเนินการต่อ
         locked: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณถูกล็อก
         invalid: '%{authentication_keys} หรือรหัสผ่านไม่ถูกต้อง'
-        invalid_token: Jeton d'authentification incorrect.
+        invalid_token: โทเค็นรับรองความถูกต้องไม่ถูกต้องของผู้ใช้
         timeout: เซสชันของคุณหมดอายุ โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ
         inactive: คุณลงทะเบียนสำเร็จแล้ว อย่างไรก็ตาม เราไม่สามารถลงชื่อเข้าใช้คุณได้เนื่องจากบัญชีของคุณยังไม่ได้เปิดใช้งาน
     sessions:
@@ -513,8 +514,8 @@ th:
     registration_request:
       created_at: สร้างขึ้นเมื่อ
       registrations: การลงทะเบียน
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: เหตุผลในการปฏิเสธ
+      billable: องค์กรที่ต้องชำระเงิน
       billable_kind: ประเภทที่เรียกเก็บเงินได้
       billable_kinds:
         individual: บุคคลทั่วไป
@@ -604,7 +605,7 @@ th:
       allow_buy_budget: เปิดใช้งานโหมดกำหนดงบประมาณ
       enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
       organization_owner: ผู้จัดการองค์กร
-      tax_number: Tax Number
+      tax_number: หมายเลขภาษี
       phone: โทรศัพท์
     organization_owner:
       email: อีเมล
@@ -1029,8 +1030,8 @@ th:
     product:
       position: ตำแหน่ง
       registration_form_url: URL แบบฟอร์มการลงทะเบียน
-      product_access_period_in_days: Access period in days
-      activation_date: User activation date
+      product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
+      activation_date: วันที่เปิดใช้งานผู้ใช้
       recommended_products: ผลิตภัณฑ์แนะนำ
       recommended_product_ids: ผลิตภัณฑ์แนะนำ
       general_informations: ข้อมูลทั่วไป
@@ -1159,8 +1160,8 @@ th:
     group_item:
       present_group_name: ชื่อกลุ่ม
       item: รายการ (สินค้า/องค์กร...)
-    remove_tier: Remove tier
-    add_tier: Add a tier
+    remove_tier: ลบระดับ
+    add_tier: เพิ่มระดับ
     registration_requests:
       statuses:
         approved: อนุมัติแล้ว
@@ -1313,8 +1314,8 @@ th:
       registration_request:
         created_at: สร้างขึ้นเมื่อ
         registrations: การลงทะเบียน
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: เหตุผลในการปฏิเสธ
+        billable: องค์กรที่ต้องชำระเงิน
         billable_kind: ประเภทผู้ชำระเงิน
         billable_kinds:
           individual: บุคคลทั่วไป
@@ -1404,7 +1405,7 @@ th:
         allow_buy_budget: เปิดใช้งานโหมด бюджет
         enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
         organization_owner: ผู้จัดการองค์กร
-        tax_number: Tax Number
+        tax_number: หมายเลขภาษี
         phone: โทรศัพท์
       organization_owner:
         email: อีเมล
@@ -1827,10 +1828,10 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        position: Position
+        position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
+        activation_date: วันที่เปิดใช้งานผู้ใช้
         recommended_products: ผลิตภัณฑ์แนะนำ
         recommended_product_ids: ผลิตภัณฑ์แนะนำ
         general_informations: ข้อมูลทั่วไป
@@ -2119,8 +2120,8 @@ th:
       registration_request:
         created_at: สร้างขึ้นเมื่อ
         registrations: การลงทะเบียน
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: เหตุผลในการปฏิเสธ
+        billable: องค์กรที่ต้องชำระเงิน
         billable_kind: ประเภทที่เรียกเก็บเงินได้
         billable_kinds:
           individual: บุคคลทั่วไป
@@ -2210,7 +2211,7 @@ th:
         allow_buy_budget: เปิดใช้งานโหมดกำหนดงบประมาณ
         enable_collaborator_upload: เปิดใช้งานการอัปโหลดของผู้ทำงานร่วมกัน
         organization_owner: ผู้จัดการองค์กร
-        tax_number: Tax Number
+        tax_number: หมายเลขภาษี
         phone: โทรศัพท์
       organization_owner:
         email: อีเมล
@@ -2633,10 +2634,10 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        position: Position
+        position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
+        activation_date: วันที่เปิดใช้งานผู้ใช้
         recommended_products: ผลิตภัณฑ์แนะนำ
         recommended_product_ids: ผลิตภัณฑ์แนะนำ
         general_informations: ข้อมูลทั่วไป
@@ -3083,8 +3084,8 @@ th:
       registration_request:
         created_at: สร้างขึ้นเมื่อ
         registrations: การลงทะเบียน
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: เหตุผลในการปฏิเสธ
+        billable: องค์กรที่ต้องชำระเงิน
         billable_kind: ประเภทที่เรียกเก็บเงินได้
         billable_kinds:
           individual: บุคคลทั่วไป
@@ -3597,10 +3598,10 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        position: Position
+        position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
-        product_access_period_in_days: Access period in days
-        activation_date: User activation date
+        product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
+        activation_date: วันที่เปิดใช้งานผู้ใช้
         recommended_products: ผลิตภัณฑ์แนะนำ
         recommended_product_ids: ผลิตภัณฑ์แนะนำ
         general_informations: ข้อมูลทั่วไป
@@ -4005,7 +4006,7 @@ th:
           title: "ขอใบเสนอราคาส่วนตัวของคุณ"
           subtitle: "คุณจะได้รับใบเสนอราคาส่วนตัวของคุณ ซึ่งช่วยให้คุณสามารถสั่งซื้อเพลย์ลิสต์เนื้อหาของคุณได้ ข้อเสนอของเรานั้นอิงตามเนื้อหาที่เลือกในตะกร้าของคุณ เมื่อลงนามแล้ว คำสั่งซื้อนี้จะกลายเป็นการสมัครสมาชิกที่ให้คุณเข้าถึงเนื้อหานี้ได้ไม่จำกัดเป็นเวลาหนึ่งปี (ตามจำนวนพนักงานของคุณ) คุณสามารถติดต่อผู้เชี่ยวชาญของเราได้หากมีคำถามใดๆ"
       ctas:
-        test_training: "Test this course"
+        test_training: "ทดสอบหลักสูตรนี้"
         playlist:
           access: เข้าถึงเพลย์ลิสต์
           add: เพิ่มในเพลย์ลิสต์
@@ -4022,19 +4023,19 @@ th:
           continue_composing: เรียกดูต่อไปเพื่อค้นหาหลักสูตร
           continue_compose: เรียกดูต่อไป
           alert:
-            added_successfully: '%{item_name} successfully added to playlist'
+            added_successfully: '%{item_name} ถูกเพิ่มในเพลย์ลิสต์เรียบร้อยแล้ว'
             removed_successfully: '"%{item_name}" ถูกลบออกจากรายการเล่นเรียบร้อยแล้ว'
       users:
         show:
           subtitle: รายละเอียดส่วนบุคคล คำขอ...
     entities:
       index:
-        title: "Our partners"
+        title: "พันธมิตรของเรา"
         subtitle: "ค้นพบพันธมิตรของเรา"
       show:
         riseupcontent:
-          cta_text: "More about the provider"
-        title: "Discover their courses"
+          cta_text: "ข้อมูลเพิ่มเติมเกี่ยวกับผู้ให้บริการ"
+        title: "ค้นหาหลักสูตรของพวกเขา"
     footer:
       account: บัญชี
       ressources: แหล่งข้อมูล
@@ -4204,7 +4205,7 @@ th:
         update: อัปเดต
         cancel: ยกเลิก
     organizations:
-      request_quote: Request a quote
+      request_quote: ขอใบเสนอราคา
       sessionable_sessions_details:
         no_available_sessions: ไม่มีเซสชันการฝึกอบรมว่าง
       select_quantity:
@@ -4229,7 +4230,7 @@ th:
           cancel: ยกเลิก
         table:
           header:
-            collaborators: Collaborators
+            collaborators: ผู้ร่วมงาน
             actions: การดำเนินการ
           row:
             edit: แก้ไข
@@ -4321,7 +4322,7 @@ th:
           title: อัปโหลดรายชื่อผู้ทำงานร่วมกันของคุณ
           subtitle: รายการต้องเป็นไปตามรูปแบบ CSV
           example_file: ดาวน์โหลดไฟล์ตัวอย่าง
-          upload_text: Upload your csv file or drag and drop
+          upload_text: อัพโหลดไฟล์ CSV ของคุณหรือลากและวาง
         add_collaborator_modal:
           title: เพิ่มผู้ทำงานร่วมกัน
           subtitle: กรุณากรอกรายละเอียดของผู้ทำงานร่วมกัน
@@ -4542,14 +4543,14 @@ th:
           remember_me: จดจำฉันไว้
           email: อีเมล
           password: รหัสผ่าน
-          title_ruc: Welcome to Rise Up Content! How would you like to sign in?
+          title_ruc: ยินดีต้อนรับสู่ Rise Up Content! คุณต้องการลงชื่อเข้าสู่ระบบอย่างไร?
           login_as_client:
-            title: Sign in as a client
+            title: ลงชื่อเข้าใช้ในฐานะลูกค้า
             description: ในการเข้าถึงเนื้อหาของคุณ โปรดเข้าสู่ระบบผ่านแพลตฟอร์มของคุณ ป้อน URL ของแพลตฟอร์มของคุณด้านล่าง แล้วเราจะนำคุณไปยังหน้าเข้าสู่ระบบ
-            platform_url: Your platform URL
+            platform_url: URL แพลตฟอร์มของคุณ
           not_a_client:
             title: ยังไม่ได้เป็นลูกค้าใช่หรือไม่
-            description: Contact us today to speak with one of our experts and discover how we can set up your account.
+            description: ติดต่อเราวันนี้เพื่อพูดคุยกับผู้เชี่ยวชาญของเราและค้นหาว่าเราสามารถตั้งค่าบัญชีของคุณได้อย่างไร
       shared:
         links:
           already_client: เป็นลูกค้าอยู่แล้ว ?
@@ -4807,10 +4808,10 @@ th:
   admin:
     registration_requests:
       payment_link_sent: ส่งลิงก์การชำระเงินเรียบร้อยแล้ว
-      missing_stripe_price_id: Please fill the Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      missing_stripe_price_id: โปรดกรอกรหัสราคา Stripe
+      inconsistent_stripe_payment_mode: โหมดการชำระเงินในผลิตภัณฑ์ของ Stripe ที่เชื่อมโยงกับคำขอการลงทะเบียนนี้ไม่สอดคล้องกัน เราไม่สามารถสร้างลิงก์การชำระเงินได้ กรุณาตรวจสอบให้แน่ใจว่าผลิตภัณฑ์ทั้งหมดของคุณมีโหมดการชำระเงินแบบเดียวกัน
+      registration_request_rejected: คำขอการลงทะเบียนถูกปฏิเสธ
+      registration_request_approved: คำขอการลงทะเบียนได้รับการอนุมัติ
       approve_modal:
         title: อนุมัติคำขอการลงทะเบียน
         description: โปรดเลือกว่าคุณต้องการดำเนินการอย่างไรกับคำขอการลงทะเบียนนี้ คุณสามารถอนุมัติได้ทันที อนุมัติเมื่อชำระเงินแล้ว หรือปฏิเสธได้หากจำเป็น
@@ -4898,7 +4899,7 @@ th:
       access: ไปที่การฝึกอบรม
   cookie_banner:
     cookies: คุกกี้
-    authorizations: Authorizations
+    authorizations: การอนุญาต
     accept: ยอมรับทั้งหมด
     choose: เลือก
     no_thanks: ปฏิเสธทั้งหมด

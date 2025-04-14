@@ -18,7 +18,7 @@
         <% end %>
       </div>
       <div class="flex gap-8 flex-grow ml-[30px] h-full">
-        <%= link_to I18n.t('menu.categories'), categories_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if categories.present? %>
+        <%= link_to I18n.t('menu.categories'), categories_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if categories.present?  && current_tenant.active_categories_filter %>
         <%= link_to I18n.t('menu.authors'), authors_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.activate_authors_module %>
         <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.enable_contact_page %>
       </div>

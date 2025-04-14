@@ -19,7 +19,7 @@ bg:
       email: "Имейл"
       address: "Адрес"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Количество, Основна тениска"
     organizations:
       phone: "Телефонен номер"
       email: "Имейл"
@@ -261,6 +261,7 @@ bg:
         active_skills_filter: "Позволява филтриране на курсове по умения."
         active_checkout_types_filter: "Позволява филтриране на обучения по икономически модел."
         active_fundings_filter: "Позволява филтриране на курсове по финансиране."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Позволява показване на филтри на началната страница."
         enable_search: "Активира търсенето в каталога."
         google_map_api_key: "Позволява автоматично довършване на адреса във вашите формуляри (напр. за регистрация)."
@@ -513,8 +514,8 @@ bg:
     registration_request:
       created_at: Създадено в
       registrations: Регистрации
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Причина за отхвърляне
+      billable: Таксуваща единица
       billable_kind: Тип на клиента
       billable_kinds:
         individual: Физическо лице
@@ -1313,8 +1314,8 @@ bg:
       registration_request:
         created_at: Създадено в
         registrations: Регистрации
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина за отхвърляне
+        billable: Таксуваща единица
         billable_kind: Тип плащане
         billable_kinds:
           individual: Физическо лице
@@ -2119,8 +2120,8 @@ bg:
       registration_request:
         created_at: Създадено в
         registrations: Регистрации
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина за отхвърляне
+        billable: Таксуваща единица
         billable_kind: Вид на фактурата
         billable_kinds:
           individual: Физическо лице
@@ -3141,8 +3142,8 @@ bg:
       registration_request:
         created_at: Създадено в
         registrations: Регистрации
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина за отхвърляне
+        billable: Таксуваща единица
         billable_kind: Тип на клиента
         billable_kinds:
           individual: Физическо лице
@@ -4087,12 +4088,12 @@ bg:
           subtitle: Лични данни, искания...
     entities:
       index:
-        title: "Our partners"
+        title: "Нашите партньори"
         subtitle: "Открийте нашите партньори"
       show:
         riseupcontent:
-          cta_text: "More about the provider"
-        title: "Discover their courses"
+          cta_text: "Повече за доставчика"
+        title: "Открийте техните обучения"
     footer:
       account: Профил
       ressources: Ресурси
@@ -4870,9 +4871,9 @@ bg:
     registration_requests:
       payment_link_sent: Линкът за плащане беше успешно изпратен
       missing_stripe_price_id: Моля, попълнете полето за Stripe price id
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Режимите на плащане в Stripe на продуктите, свързани с това искане за регистрация, са несъгласувани, не можем да генерираме линк за плащане. Моля, уверете се, че всички ваши продукти имат същия режим на плащане.
+      registration_request_rejected: Искането за регистрация беше отхвърлено
+      registration_request_approved: Искането за регистрация беше одобрено
       approve_modal:
         title: Одобряване на искането за регистрация
         description: Моля, изберете как искате да продължите с това искане за регистрация. Можете да го одобрите веднага, да го одобрите при условие за плащане или да го отхвърлите, ако е необходимо.

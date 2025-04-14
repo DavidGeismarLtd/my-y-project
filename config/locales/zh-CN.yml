@@ -261,6 +261,7 @@ zh-CN:
         active_skills_filter: "允许按技能过滤课程。"
         active_checkout_types_filter: "允许按经济模型过滤课程。"
         active_fundings_filter: "允许按资金过滤课程。"
+        active_categories_filter: "允许按类别筛选课程。"
         show_filters_on_homepage: "允许在主页上显示过滤器。"
         enable_search: "在目录中启用搜索。"
         google_map_api_key: "启用表单中的地址自动完成（例如，注册）。"

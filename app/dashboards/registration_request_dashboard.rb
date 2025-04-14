@@ -28,9 +28,11 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
       format: '%Y-%m-%d %H:%M'
     ),
     stripe_payment_link_id: Field::String.with_options(
+      searchable: false,
       display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
     ),
     stripe_payment_link_url: Field::String.with_options(
+      searchable: false,  
       display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
     ),
     documents: Field::ActiveStorage.with_options(
@@ -74,6 +76,11 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     status
   ].freeze
+  
+  # pretty cool
+  COLLECTION_FILTERS = {
+    pending: ->(resources) { resources.status_pending }
+  }
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

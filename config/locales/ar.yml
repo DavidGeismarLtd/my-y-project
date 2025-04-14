@@ -261,6 +261,7 @@ ar:
         active_skills_filter: "يسمح بتصفية الدورات التدريبية حسب المهارات."
         active_checkout_types_filter: "يسمح بتصفية الدورات التدريبية حسب النموذج الاقتصادي."
         active_fundings_filter: "يسمح بتصفية الدورات حسب التمويل."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "يسمح بعرض عوامل التصفية على الصفحة الرئيسية."
         enable_search: "تمكين البحث في الكتالوج."
         google_map_api_key: "يُتيح الإكمال التلقائي للعناوين في نماذجك (على سبيل المثال، للتسجيل)."

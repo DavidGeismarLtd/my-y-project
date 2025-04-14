@@ -1,14 +1,14 @@
 ru:
   screen_reader:
     cart:
-      heading: "Items in your shopping cart"
+      heading: "Товары в вашей корзине"
       remove_item: "Удалить"
     social:
       linkedin: "LinkedIn"
       twitter: "Twitter"
     menu:
-      main: "Open main menu"
-      close: "Close menu"
+      main: "Открыть главное меню"
+      close: "Закрыть меню"
     filters:
       title: "Фильтры"
     pagination:
@@ -19,7 +19,7 @@ ru:
       email: "Эл. почта"
       address: "Адрес"
     quantity:
-      label: "Quantity, Basic Tee"
+      label: "Количество, базовая футболка"
     organizations:
       phone: "Номер телефона"
       email: "Эл. почта"
@@ -261,6 +261,7 @@ ru:
         active_skills_filter: "Позволяет фильтровать курсы по навыкам."
         active_checkout_types_filter: "Позволяет фильтровать курсы по экономической модели."
         active_fundings_filter: "Позволяет фильтровать курсы по финансированию."
+        active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Позволяет отображать фильтры на главной странице."
         enable_search: "Включает поиск по каталогу."
         google_map_api_key: "Включает автозаполнение адреса в формах (например, при регистрации)."
@@ -372,12 +373,12 @@ ru:
   common:
     entity:
       position: Должность
-      color: Color
+      color: Цвет
       name: Название
-      slug: Slug
+      slug: Пометка
       created_at: Создано в
-      updated_at: Updated at
-      rise_up_partner: RiseUp partner
+      updated_at: Обновлено
+      rise_up_partner: Партнер RiseUp
     account_owner:
       first_name: Имя
       last_name: Фамилия
@@ -513,8 +514,8 @@ ru:
     registration_request:
       created_at: Создано в
       registrations: Заявки на регистрацию
-      rejection_reason: Rejection reason
-      billable: Billable Entity
+      rejection_reason: Причина отказа
+      billable: Платежная организация
       billable_kind: Тип плательщика
       billable_kinds:
         individual: Физическое лицо
@@ -604,7 +605,7 @@ ru:
       allow_buy_budget: Включить бюджетный режим
       enable_collaborator_upload: Разрешить загрузку списка сотрудников
       organization_owner: Руководитель организации
-      tax_number: Tax Number
+      tax_number: Налоговый номер
       phone: Телефон
     organization_owner:
       email: Эл. почта
@@ -1172,8 +1173,8 @@ ru:
     label:
       entity:
         position: Должность
-        color: Color
-        name: Nom
+        color: Цвет
+        name: Имя
         slug: URL-адрес
         created_at: Создано в
         updated_at: 'Обновлено:'
@@ -1313,8 +1314,8 @@ ru:
       registration_request:
         created_at: Создано в
         registrations: Заявки на регистрацию
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина отказа
+        billable: Платежная организация
         billable_kind: Тип плательщика
         billable_kinds:
           individual: Физическое лицо
@@ -1404,7 +1405,7 @@ ru:
         allow_buy_budget: Включить бюджетный режим
         enable_collaborator_upload: Разрешить выгрузку данных о сотрудниках
         organization_owner: Руководитель организации
-        tax_number: Tax Number
+        tax_number: Налоговый номер
         phone: Телефон
       organization_owner:
         email: Эл. почта
@@ -1980,7 +1981,7 @@ ru:
         position: Должность
         color: Цвет
         name: Название
-        slug: Slug
+        slug: Пометка
         created_at: Создано в
         updated_at: 'Обновлено:'
         rise_up_partner: Партнер RiseUp
@@ -2119,8 +2120,8 @@ ru:
       registration_request:
         created_at: Создано в
         registrations: Заявки на регистрацию
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина отказа
+        billable: Платежная организация
         billable_kind: Тип плательщика
         billable_kinds:
           individual: Физическое лицо
@@ -2210,7 +2211,7 @@ ru:
         allow_buy_budget: Включить бюджетный режим
         enable_collaborator_upload: Разрешить загрузку сотрудников
         organization_owner: Менеджер организации
-        tax_number: Tax Number
+        tax_number: Налоговый номер
         phone: Телефон
       organization_owner:
         email: Эл. почта
@@ -3257,8 +3258,8 @@ ru:
       registration_request:
         created_at: Создано в
         registrations: Регистрации
-        rejection_reason: Rejection reason
-        billable: Billable Entity
+        rejection_reason: Причина отказа
+        billable: Платежная организация
         billable_kind: Тип плательщика
         billable_kinds:
           individual: Физическое лицо
@@ -4203,12 +4204,12 @@ ru:
           subtitle: Личные данные, запросы...
     entities:
       index:
-        title: "Our partners"
+        title: "Наши партнеры"
         subtitle: "Наши партнеры"
       show:
         riseupcontent:
           cta_text: "Подробнее о поставщике"
-        title: "Discover their courses"
+        title: "Откройте для себя их тренинги"
     footer:
       account: Аккаунт
       ressources: Ресурсы
@@ -4403,7 +4404,7 @@ ru:
           cancel: Отмена
         table:
           header:
-            collaborators: Collaborators
+            collaborators: Сотрудники
             actions: Действия
           row:
             edit: Редактировать
@@ -4522,10 +4523,10 @@ ru:
           collaborators_enrolled: Зарегистрированные сотрудники
           no_seats_available: нет свободных мест в классах
           available_seats:
-            one: "1 seat available"
-            few: "%{count} seats available"
-            many: "%{count} seats available"
-            other: "%{count} seats available"
+            one: "1 место доступно"
+            few: "Доступно %{count} места"
+            many: "Доступно %{count} мест"
+            other: "Доступно %{count} мест"
           submit: Зарегистрировать
         universal_credits:
           title: Универсальные места
@@ -4994,9 +4995,9 @@ ru:
     registration_requests:
       payment_link_sent: Ссылка для оплаты успешно отправлена
       missing_stripe_price_id: Заполните идентификатор цены Stripe
-      inconsistent_stripe_payment_mode: Stripe payment modes in products associated to this registration request are inconsistent, we can't generate a payment link. Please ensure all your products have the same payment mode.
-      registration_request_rejected: Registration request was rejected
-      registration_request_approved: Registration request was approved
+      inconsistent_stripe_payment_mode: Режимы оплаты Stripe в продуктах, связанных с этим запросом на регистрацию, не согласованы, мы не можем сгенерировать ссылку для оплаты. Пожалуйста, убедитесь, что у всех ваших продуктов одинаковый режим оплаты.
+      registration_request_rejected: Запрос на регистрацию отклонен
+      registration_request_approved: Запрос на регистрацию одобрен
       approve_modal:
         title: Одобрить запрос на регистрацию
         description: Пожалуйста, выберите, как вы хотите поступить с этим запросом на регистрацию. Вы можете одобрить его немедленно, одобрить его при условии оплаты или отклонить, если необходимо.
