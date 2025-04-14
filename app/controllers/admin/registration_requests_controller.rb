@@ -45,8 +45,8 @@ module Admin
     end
 
     def reject
-      RegistrationRequestMailer.with(registration_request: requested_resource).request_rejected.deliver_later
       requested_resource.update!(status: 'rejected', rejection_reason: params[:registration_request][:rejection_reason])
+      RegistrationRequestMailer.with(registration_request: requested_resource).request_rejected.deliver_later
       flash[:notice] = I18n.t('admin.registration_requests.registration_request_rejected')
       redirect_to admin_registration_requests_path
     end
