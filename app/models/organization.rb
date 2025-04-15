@@ -118,7 +118,7 @@ class Organization < ApplicationRecord
       )
     else
       registrations.where(
-        learning_item:
+        learning_item: enrollment_object
       )
     end
   end
