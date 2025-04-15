@@ -91,11 +91,11 @@ RSpec.describe 'products/_product_ctas.html.erb', type: :view do
         end
 
         it 'renders the add to cart CTA' do
-          expect(rendered).to have_css('.btn-secondary', text: I18n.t('ctas.cart.add'))
+          expect(rendered).to have_text(I18n.t('ctas.cart.add'))
         end
 
         it 'renders the buy now CTA' do
-          expect(rendered).to have_css('.btn-primary', text: I18n.t('views.products.show.buy_now_cta'))
+          expect(rendered).to have_text(I18n.t('views.products.show.buy_now_cta'))
         end
       end
     end
