@@ -41,7 +41,8 @@ RSpec.describe DummyPolicy do
           first_name: 'dav',
           last_name: 'id',
           account: other_account,
-          type: 'AccountOwner'
+          type: 'AccountOwner',
+          username: "david"
         )
         user.save(validate: false)
         user
