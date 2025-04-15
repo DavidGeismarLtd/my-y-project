@@ -29,7 +29,7 @@ RSpec.describe(
               click_on 'Ajouter au panier'
               click_on 'Accéder au panier'
               click_on 'Payer'
-              expect(current_url).to match('checkout')
+              expect(page).to have_current_path(/checkout/, url: true, wait: 10)
               expect(page).to have_content('20,00 €')
               expect(page).to have_content('Mon parcours de formation programmation')
             end
@@ -61,7 +61,7 @@ RSpec.describe(
               click_on 'Ajouter au panier'
               click_on 'Accéder au panier'
               click_on 'Payer'
-              expect(current_url).to match('checkout')
+              expect(page).to have_current_path(/checkout/, url: true, wait: 10)
               expect(page).to have_content('20,00 €')
               expect(page).to have_content('Mon parcours de formation programmation')
             end
