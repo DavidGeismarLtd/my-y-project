@@ -25,13 +25,13 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
   end
 
   def run_one_time_payment_expectations
-    expect(current_url).to match('checkout')
+    expect(page).to have_current_path(/checkout/, url: true, wait: 10)
     expect(page).to have_content('20,00 €')
     expect(page).to have_content('Mon parcours de formation programmation')
   end
 
   def run_subscription_expectation
-    expect(current_url).to match('checkout')
+    expect(page).to have_current_path(/checkout/, url: true, wait: 10)
     expect(page).to have_content('0,99 €')
     expect(page).to have_content('Facturé tous les mois')
     expect(page).to have_content('Abonnement Formations Gold')

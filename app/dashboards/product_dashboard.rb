@@ -114,10 +114,7 @@ class ProductDashboard < Administrate::BaseDashboard
       export: false
     ),
     banner: Field::ActiveStorage.with_options(
-      export: false,
-      destroy_url: proc do |_namespace, resource, attachment|
-        [:banner_admin, resource, { attachment_id: attachment.id }]
-      end
+      export: false
     ),
     course_program_pdf: TranslatableActiveStorageField.with_options(
       export: false,

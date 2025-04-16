@@ -63,6 +63,7 @@
 
 # TO DO add validation
 # if stripe invoicing system you are not allowed to request_for_invoice
+# 
 class Product < ApplicationRecord
   include ProductRecommendationsSupport
   include MulticurrencySupport
