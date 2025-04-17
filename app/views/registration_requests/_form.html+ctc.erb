@@ -48,7 +48,7 @@
                 <%= form.label "If you are booking Module B, please confirm you have completed the Module A online units", class: "text-black" %>
               </div>
               <div class="mt-1 field-unit__field">
-                <%= form.select "data[if_booking_module_b_confirm_module_a_online_units]", ["YES", "NO"], { include_blank: true }, value: @registration_request.data["if_booking_module_b_confirm_module_a_online_units"], class: "w-full", required: true  %>
+                <%= form.select "data[if_booking_module_b_confirm_module_a_online_units]", ["YES", "NO", "N/A"], { include_blank: true }, value: @registration_request.data["if_booking_module_b_confirm_module_a_online_units"], class: "w-full", required: true  %>
               </div>
             </div>
           </div>
