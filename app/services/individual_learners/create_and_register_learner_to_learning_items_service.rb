@@ -80,7 +80,7 @@ module IndividualLearners
     end
 
     def user_activation_date
-      Users::ComputeActivationDateService.call(products: products).call
+      Users::ComputeActivationDateService.call(products: products)
     end
 
     def groups
