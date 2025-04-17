@@ -69,7 +69,7 @@ class RegistrationRequest < ApplicationRecord
 
   def learning_items_titles
     line_items.map do |line_item|
-      line_item.product&.learning_item&.title || line_item.product&.title
+      line_item.product&.learning_item&.lms_name || line_item.product&.title
     end
   end
 
