@@ -7,6 +7,7 @@ module LearningManagementSystems
         self.account = user.account
         self.user = user
         self.groups = groups
+        self.user_activation_date = user_activation_date
         super()
       end
 

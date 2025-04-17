@@ -76,7 +76,6 @@ module LearningManagementSystems
         if user_activation_date.present?
           base_params.merge!(activated_date_params)
         end
-
         base_params
       end
 
