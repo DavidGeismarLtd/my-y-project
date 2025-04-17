@@ -13,7 +13,7 @@ module Users
       end
       # Get the earliest activation date from the products
       activation_dates = products.map do |product|
-        product.learning_item&.activation_date
+        product.activation_date
       end
       activation_dates.compact!
       return nil if activation_dates.empty?

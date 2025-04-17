@@ -33,6 +33,7 @@ FactoryBot.define do
     price_cents_currencies { [] }
     price_tiers { [] }
     allow_online_payment { true }
+    activation_date { nil }
 
     transient do
       catalogs { [] }
