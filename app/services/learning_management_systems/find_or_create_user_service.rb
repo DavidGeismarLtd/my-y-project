@@ -1,12 +1,13 @@
 module LearningManagementSystems
   class FindOrCreateUserService < ApplicationService
-    attr_accessor :account, :locale, :groups, :user
+    attr_accessor :account, :locale, :groups, :user, :user_activation_date
 
-    def initialize(user:, groups: [], locale: 'fr')
+    def initialize(user:, groups: [], locale: 'fr', user_activation_date: nil)
       self.account = user.account
       self.user = user
       self.locale = locale
       self.groups = groups
+      self.user_activation_date = user_activation_date
       super()
     end
 
@@ -23,7 +24,8 @@ module LearningManagementSystems
       when 'rise_up'
         ::LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
           user:,
-          groups:
+          groups:,
+          user_activation_date:,
         )
       when 'canvas_instructure'
         ::LearningManagementSystems::CanvasInstructure::FindOrCreateUserService.call(

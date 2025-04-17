@@ -1,9 +1,9 @@
 module LearningManagementSystems
   module RiseUp
     class FindOrCreateUserService < ApplicationService
-      attr_accessor :user, :account, :groups
+      attr_accessor :user, :account, :groups, :user_activation_date
 
-      def initialize(user:, groups: [])
+      def initialize(user:, groups: [], user_activation_date: nil)
         self.account = user.account
         self.user = user
         self.groups = groups
@@ -32,7 +32,7 @@ module LearningManagementSystems
       end
 
       def create_user_on_riseup
-        CreateUserService.call(user:)
+        CreateUserService.call(user:, user_activation_date:)
       end
     end
   end

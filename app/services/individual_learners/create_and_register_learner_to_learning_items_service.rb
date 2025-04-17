@@ -74,8 +74,13 @@ module IndividualLearners
       ::LearningManagementSystems::FindOrCreateUserService.call(
         user: learner,
         groups:,
-        locale:
+        locale:,
+        user_activation_date:,
       )
+    end
+
+    def user_activation_date
+      Users::ComputeActivationDateService.call(products: products).call
     end
 
     def groups

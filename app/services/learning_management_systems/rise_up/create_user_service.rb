@@ -1,7 +1,7 @@
 module LearningManagementSystems
   module RiseUp
     class CreateUserService < ApplicationService
-      attr_accessor :user, :account
+      attr_accessor :user, :account, :user_activation_date
 
       MAX_RETRIES = 3
 
@@ -30,9 +30,10 @@ module LearningManagementSystems
         'uk' => 'ukrainian'
       }
 
-      def initialize(user:)
+      def initialize(user:, user_activation_date: nil)
         self.account = user.account
         self.user = user
+        self.user_activation_date = user_activation_date
         super()
       end
 
@@ -72,8 +73,14 @@ module LearningManagementSystems
           base_params.merge!({ idpartner: account.global_config.rise_up_partner_id, type: 'external' })
         end
 
+        if user_activation_date.present?
+          base_params.merge!(activated_date_params)
+        end
+
         base_params
       end
+
+      # 
 
       def rise_up_user_base_params(retry_count = 0)
         # with indifferent access supported language
@@ -91,6 +98,10 @@ module LearningManagementSystems
           role: 'user',
           sso: true
         }
+      end
+
+      def activated_date_params
+       { activateddate: user_activation_date.strftime('%Y-%m-%d %H:%M:%S') }
       end
 
       def username(retry_count)
