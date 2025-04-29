@@ -26,8 +26,7 @@ module Lms
           if existing_skill
             # remove identifier from base_attributes to avoid overwriting
             # the existing identifier
-            base_attributes.delete(:identifier)
-            existing_skill.update!(base_attributes)
+            existing_skill.update(base_attributes)
           else
             create(base_attributes.merge(rise_up_translatable_attributes(lms_skill, account)))
           end
