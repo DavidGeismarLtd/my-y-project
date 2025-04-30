@@ -54,6 +54,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     moodle_api_key: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_moodle? }
     ),
+    moodle_jwt_public_key_pem: Field::Text.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_moodle? }
+    ),
     rise_up_sso_secret: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
@@ -202,6 +205,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_integration: %i[
       moodle_api_key
       moodle_lms_base_url
+      moodle_jwt_public_key_pem
       three_sixty_learning_api_key
       three_sixty_learning_company_id
       three_sixty_learning_base_url

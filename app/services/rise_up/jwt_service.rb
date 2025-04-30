@@ -15,7 +15,7 @@ module RiseUp
         email: user.lms_email || user.email,
         firstname: user.first_name,
         lastname: user.last_name,
-        username: user.username || user.lms_email || user.email,
+        username: user.username || user.lms_email || user.email,
         expiresIn: exp
       }
       JWT.encode(payload, sso_secret, 'HS256', { typ: 'JWT' })

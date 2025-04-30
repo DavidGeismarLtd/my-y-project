@@ -15,11 +15,11 @@ module SingleSignOn
       def call
         case learning_item.class.to_s
         when 'Moodle::Tenant'
-          "#{lms_base_url}/?tenantid=#{learning_item.lms_id}"
+          "#{lms_base_url}/?tenantid=#{learning_item.lms_id}&jwttoken=#{token}"
         when 'Moodle::Course'
-          "#{lms_base_url}/course/view.php?id=#{learning_item.lms_id}"
+          "#{lms_base_url}/course/view.php?id=#{learning_item.lms_id}&jwttoken=#{token}"
         else
-          "#{lms_base_url}/login/index.php"
+          "#{lms_base_url}/login/index.php?jwttoken=#{token}"
         end
       end
 
@@ -27,6 +27,10 @@ module SingleSignOn
 
       def lms_base_url
         account.global_config.moodle_lms_base_url
+      end
+
+      def token
+        ::Moodle::JwtService.new(user).token
       end
     end
   end

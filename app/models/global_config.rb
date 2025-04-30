@@ -94,6 +94,8 @@
 # TODO: this model should probably be deleted and all its fields and methods moved to account
 class GlobalConfig < ApplicationRecord
   include Tenantable
+
+  after_initialize :generate_moodle_jwt_keys, if: -> { moodle_jwt_private_key_pem.blank? && account.lms_type_moodle? }
   # INSERT_NEW_LMS_SECRETS
   has_encrypted :canvas_api_access_token
   has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
@@ -103,6 +105,7 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :rise_up_public_api_key
   has_encrypted :rise_up_private_api_key
   has_encrypted :rise_up_sso_secret
+  has_encrypted :moodle_jwt_private_key_pem
   has_encrypted :test_stripe_account_api_key
   has_encrypted :live_stripe_account_api_key
   has_encrypted :test_stripe_webhook_signature
@@ -191,6 +194,12 @@ class GlobalConfig < ApplicationRecord
   end
 
   private
+
+  def generate_moodle_jwt_keys
+    rsa = OpenSSL::PKey::RSA.new(2048)
+    self.moodle_jwt_private_key_pem = rsa.to_pem
+    self.moodle_jwt_public_key_pem  = rsa.public_key.to_pem
+  end
 
   def set_lms_client
     LmsType.namespace_for(account.lms_type)::ClientService.call(global_config: self)
