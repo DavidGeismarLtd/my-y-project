@@ -213,34 +213,43 @@ module LearningManagementSystems
           end
           # Otherwise, sync the resource.
           ru_object = resource_name.classify.constantize.upsert_from_rise_up(lms_resource, account)
-          create_product_from_ru_object(ru_object) if resource_name == "rise_up/training"
+          upsert_product_from_ru_object(ru_object) if resource_name == "rise_up/training"
 
         end
 
-        def create_product_from_ru_object(ru_object)
-          base_attributes = {
-            account: account,
-            learning_item: ru_object,
+        def upsert_product_from_ru_object(ru_object)
+          now = Time.current
+        
+          # build the full set of attributes, including timestamps
+          attrs = {
+            learning_item_id:   ru_object.id,
+            learning_item_type: ru_object.class.to_s,
+            account_id:         account.id,
             publication_status: PublicationStatusBuilder.new(ru_object, account).build,
-            acquisition_mode: "no_payment",
-          }
-
-          product = ::Product.find_by(
-            learning_item_id: ru_object.id, 
-            learning_item_type: ru_object.class.to_s, 
-            account_id: account.id
+            acquisition_mode:   "no_payment",
+            created_at:         now,
+            updated_at:         now
+          }.merge(
+            ProductAttributesBuilder.new(ru_object, account).build
           )
-          unless product
-            product_attrs = ProductAttributesBuilder.new(ru_object, account).build
-            product = Product.create(
-              base_attributes.merge(product_attrs)
-            )
-          end
-
-          associate_product_to_entity(product, ru_object) if linked_entities(ru_object)
-          associate_product_to_skills(product, ru_object)
+        
+          # single INSERT … ON CONFLICT DO UPDATE, with our manual timestamps
+          Product.upsert(
+            attrs,
+            unique_by: %i[learning_item_id learning_item_type account_id]
+          )
+        
+          # reload the AR object so we can run your association logic
+          product = Product.find_by(
+            learning_item: ru_object,
+            account:       account
+          )
+        
+          # post‑upsert hooks
+          associate_product_to_entity(   product, ru_object) if linked_entities(ru_object)
+          associate_product_to_skills(   product, ru_object)
           associate_product_to_categories(product, ru_object)
-          
+        
           product
         end
 
