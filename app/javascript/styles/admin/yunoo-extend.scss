@@ -700,6 +700,10 @@ body,
             pointer-events: none;
             transform: translateY(20px);
         }
+
+        &.right {
+            right: 0;
+        }
     }
 
     table:not(:is([class*="jsoneditor"])) {
