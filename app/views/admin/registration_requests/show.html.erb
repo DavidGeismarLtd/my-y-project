@@ -37,7 +37,7 @@ as well as a link to its edit page.
 
         <div class="user-settings" data-controller="floating-menu" data-floating-menu-target="trigger"  data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
           <%= link_to t("admin.registration_requests.actions"), '#', class: "button validate" %>
-          <div class="floating-menu closed settings absolute" data-floating-menu="user-settings" data-floating-menu-target="menu" data-floating-menu="user-settings">
+          <div class="floating-menu closed settings absolute right" data-floating-menu="user-settings" data-floating-menu-target="menu" data-floating-menu="user-settings">
             <ul>
               <li>
                 <%= button_to approve_subject_to_payment_admin_registration_request_path(page.resource), 
