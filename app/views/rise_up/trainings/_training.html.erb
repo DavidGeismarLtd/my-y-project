@@ -25,7 +25,7 @@
     <% if item.description.present? %>
       <div data-expand-target="expandable" class="max-h-0 overflow-hidden description-for-item-<%= item.id %>">
         <div class="p-2 text-sm">
-          <%= item.description %>
+          <%= Nokogiri::HTML(item.description).text %>
         </div>
       </div>
     <% end %>

@@ -31,7 +31,8 @@ module RiseUp
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::Training
     include SessionableSupport
-    store_accessor :lms_data, :title, :banner, :img, :eduduration
+    # could be worth handling translations in views/modules for description and title
+    store_accessor :lms_data, :title, :banner, :img, :eduduration, :description
     has_many :rise_up_session_groups, class_name: 'RiseUp::SessionGroup', dependent: :destroy,
                                       foreign_key: 'rise_up_training_id'
     has_many :modules, class_name: 'RiseUp::Module', dependent: :destroy, foreign_key: 'rise_up_training_id'
