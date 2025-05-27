@@ -31,22 +31,8 @@ class LearningItemElementPresenter
     'cursor-pointer' if @learning_item_element.description.present?
   end
 
-  def preview_classes
-    'open-modal cursor-pointer video-preview-modal-open video-preview-modal-open'
-  end
-
-  def preview_attributes
-    return {} unless @learning_item_element.preview_video_url.present?
-
-    {
-      preview_url: "#{@learning_item_element.preview_video_url}?rel=1&enablejsapi=1 data-target-id=video-preview-modal"
-    }
-  end
-
   def data_attributes
-    description_attributes.merge(
-      preview_attributes
-    )
+    description_attributes
   end
 
   def description_attributes

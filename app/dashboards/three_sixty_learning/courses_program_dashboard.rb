@@ -15,7 +15,6 @@ module ThreeSixtyLearning
       course: Field::BelongsTo,
       program: Field::BelongsTo,
       position: Field::Number,
-      preview_video_url: Field::String
     }.freeze
 
     # COLLECTION_ATTRIBUTES
