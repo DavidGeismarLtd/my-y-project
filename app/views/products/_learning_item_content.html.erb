@@ -26,7 +26,7 @@
           <span data-read-more-target="text"><%= I18n.t('views.products.show.view_more_course_modules') %></span>
         <% end %>
         <template data-read-more-target="full">
-        <%= render partial: partial_path, collection: product.learning_item.visible_elements, as: :item %>
+         <%= render partial: partial_path, collection: product.learning_item.visible_elements, as: :item %>
         </template>
       <% end %>
      <% end %>

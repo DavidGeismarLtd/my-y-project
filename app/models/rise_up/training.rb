@@ -38,20 +38,16 @@ module RiseUp
 
     has_many :trainings_training_paths, dependent: :destroy
 
-    #  Comes from the moduleSupport Interface
-    # has training_path can have many trainings
-    # this object is kind of hybrid
-
-    validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
-    # translations
-    translates :preview_video_url, :yunoo_title, type: :string
-    translates :description, type: :text
     # validations
     validates_with EmbeddedVideoValidator
 
     after_commit :reset_cache
 
     alias visible_elements modules
+
+    def yunoo_title
+      lms_name
+    end
 
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE
