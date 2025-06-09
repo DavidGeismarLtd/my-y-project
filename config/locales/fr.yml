@@ -4242,7 +4242,7 @@ fr:
       collaborators:
         placeholder: Rechercher des collaborateurs
       products:
-        placeholder: Rechercher des formations
+        placeholder: Rechercher
     collaborators:
       show:
         back_to_organization: Retour à l'organisation
@@ -4386,7 +4386,7 @@ fr:
               add_collaborator: Ajouter un collaborateur
               add_collaborators: Ajouter des collaborateurs (csv)
           products:
-            title: Vos formations
+            title: Vos contenus
         rows:
           sessions: sessions
           free_of_charge: Gratuit
@@ -4524,7 +4524,7 @@ fr:
       support: Assistance
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
       contect_page: Page de contact
-      training_available: Votre formation est disponible !
+      training_available: Votre contenu est disponible !
     cart:
       show:
         tax_info: Les éventuelles taxes seront calculées à l'étape de paiement
@@ -4699,9 +4699,9 @@ fr:
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
         select_quantity:
-          label: Sélectionner le nombre de collaborateurs que vous souhaitez former
-        buy_for_collaborators: Former vos collaborateurs
-        train_collaborators: Former vos collaborateurs
+          label: Sélectionner le nombre de collaborateurs que vous souhaitez inscrire
+        buy_for_collaborators: Inscrire vos collaborateurs
+        train_collaborators: Inscrire vos collaborateurs
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
