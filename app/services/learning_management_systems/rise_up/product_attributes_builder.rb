@@ -15,7 +15,7 @@ module LearningManagementSystems
 
       def build
         # build lang-scoped attrs for every code your account supports
-        attrs = account
+        attrs = @account 
           .available_languages_codes
           .each_with_object({}) do |code, memo|
             src = source_for(code)
