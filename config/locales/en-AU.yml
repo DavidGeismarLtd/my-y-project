@@ -79,7 +79,7 @@ en-AU:
       no_video: "No video available"
     finish:
       title: Path Completed
-      subtitle: Congratulations, youve completed the path!
+      subtitle: Congratulations, you've completed the path!
       link: Find a new course
   magic_forms:
     domain: Your account will be deployed on
@@ -113,7 +113,7 @@ en-AU:
       swap: "You have successfully swapped your registration"
     forced_revocation_links:
       update:
-        revocation_complete: Thank you, your revocations have been successfully processed. You dont need to do anything else.
+        revocation_complete: Thank you, your revocations have been successfully processed. You don't need to do anything else.
         revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
         alert_empty: You have not selected any registrations to revoke
         alert_excess: You have selected too many registrations to revoke
@@ -1247,7 +1247,7 @@ en-AU:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: 0622247331
+            phone_number: "0622247331"
             message: Your Message
           message: Message
           wished_start_date: Wished start date
@@ -3081,7 +3081,7 @@ en-AU:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: 0622247331
+            phone_number: "0622247331"
             message: Your Message
           message: Message
           wished_start_date: Wished start date
