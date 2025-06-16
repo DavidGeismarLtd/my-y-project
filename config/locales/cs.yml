@@ -835,7 +835,7 @@ cs:
         more_than_one_hundred: Více než 100
         less_than_1000: Méně než 1000
         less_than_5000: Méně než 5000
-        more_than_5000: More than 5000
+        more_than_5000: Více než 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1638,7 +1638,7 @@ cs:
           more_than_one_hundred: More than 100
           less_than_1000: Méně než 1000
           less_than_5000: Méně než 5000
-          more_than_5000: More than 5000
+          more_than_5000: Více než 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2445,9 +2445,9 @@ cs:
           two_to_ten: Mezi 2 a 10
           eleven_to_one_hundred: Mezi 11 a 100
           more_than_one_hundred: Více než 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Méně než 1000
+          less_than_5000: Méně než 5000
+          more_than_5000: Více než 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3586,9 +3586,9 @@ cs:
           two_to_ten: Mezi 2 a 10
           eleven_to_one_hundred: Mezi 11 a 100
           more_than_one_hundred: Více než 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Méně než 1000
+          less_than_5000: Méně než 5000
+          more_than_5000: Více než 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

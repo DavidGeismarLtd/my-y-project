@@ -835,7 +835,7 @@ ja:
         more_than_one_hundred: 100 以上
         less_than_1000: 1000未満
         less_than_5000: 5000未満
-        more_than_5000: More than 5000
+        more_than_5000: 5000 回以上
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1638,7 +1638,7 @@ ja:
           more_than_one_hundred: 100人以上
           less_than_1000: 1000未満
           less_than_5000: 5000未満
-          more_than_5000: More than 5000
+          more_than_5000: 5000 回以上
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2445,9 +2445,9 @@ ja:
           two_to_ten: 2～10
           eleven_to_one_hundred: 11～100
           more_than_one_hundred: 100 回以上のビュー
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: 1000 未満
+          less_than_5000: 5000 未満
+          more_than_5000: 5000 回以上
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3412,9 +3412,9 @@ ja:
           two_to_ten: 2～10
           eleven_to_one_hundred: 11～100
           more_than_one_hundred: 100 回以上のビュー
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: 1000 未満
+          less_than_5000: 5000 未満
+          more_than_5000: 5000 回以上
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

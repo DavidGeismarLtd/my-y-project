@@ -835,7 +835,7 @@ de-AT:
         more_than_one_hundred: Mehr als 100
         less_than_1000: Weniger als 1000
         less_than_5000: Weniger als 5000
-        more_than_5000: More than 5000
+        more_than_5000: Mehr als 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1638,7 +1638,7 @@ de-AT:
           more_than_one_hundred: Mehr als 100
           less_than_1000: Weniger als 1000
           less_than_5000: Weniger als 5000
-          more_than_5000: More than 5000
+          more_than_5000: Mehr als 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2445,9 +2445,9 @@ de-AT:
           two_to_ten: Zwischen 2 und 10
           eleven_to_one_hundred: Zwischen 11 und 100
           more_than_one_hundred: Mehr als 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Weniger als 1000
+          less_than_5000: Weniger als 5000
+          more_than_5000: Mehr als 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3470,9 +3470,9 @@ de-AT:
           two_to_ten: Zwischen 2 und 10
           eleven_to_one_hundred: Zwischen 11 und 100
           more_than_one_hundred: Mehr als 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Weniger als 1000
+          less_than_5000: Weniger als 5000
+          more_than_5000: Mehr als 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

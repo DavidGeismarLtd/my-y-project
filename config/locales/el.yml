@@ -835,7 +835,7 @@ el:
         more_than_one_hundred: Περισσότερο από 100 προβολή
         less_than_1000: Λιγότερο από 1000
         less_than_5000: Λιγότερο από 5000
-        more_than_5000: More than 5000
+        more_than_5000: Περισσότερο από 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1638,7 +1638,7 @@ el:
           more_than_one_hundred: Περισσότερο από 100 προβολή
           less_than_1000: Λιγότερο από 1000
           less_than_5000: Λιγότερο από 5000
-          more_than_5000: More than 5000
+          more_than_5000: Περισσότερο από 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2445,9 +2445,9 @@ el:
           two_to_ten: Μεταξύ 2 και 10
           eleven_to_one_hundred: Μεταξύ 11 και 100
           more_than_one_hundred: Περισσότερο από 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Λιγότερο από 1000
+          less_than_5000: Λιγότερο από 5000
+          more_than_5000: Περισσότερο από 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3470,9 +3470,9 @@ el:
           two_to_ten: Μεταξύ 2 και 10
           eleven_to_one_hundred: Μεταξύ 11 και 100
           more_than_one_hundred: Περισσότερο από 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Λιγότερο από 1000
+          less_than_5000: Λιγότερο από 5000
+          more_than_5000: Περισσότερο από 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

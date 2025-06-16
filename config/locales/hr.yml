@@ -835,7 +835,7 @@ hr:
         more_than_one_hundred: Više od 100
         less_than_1000: Manje od 1000
         less_than_5000: Manje od 5000
-        more_than_5000: More than 5000
+        more_than_5000: Više od 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1638,7 +1638,7 @@ hr:
           more_than_one_hundred: Više od 100
           less_than_1000: Manje od 1000
           less_than_5000: Manje od 5000
-          more_than_5000: More than 5000
+          more_than_5000: Više od 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2445,9 +2445,9 @@ hr:
           two_to_ten: Između 2 i 10
           eleven_to_one_hundred: Između 11 i 100
           more_than_one_hundred: Više od 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Manje od 1000
+          less_than_5000: Manje od 5000
+          more_than_5000: Više od 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3528,9 +3528,9 @@ hr:
           two_to_ten: Između 2 i 10
           eleven_to_one_hundred: Između 11 i 100
           more_than_one_hundred: Više od 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: Manje od 1000
+          less_than_5000: Manje od 5000
+          more_than_5000: Više od 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

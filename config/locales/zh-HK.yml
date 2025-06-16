@@ -835,7 +835,7 @@ zh:
         more_than_one_hundred: 超過 100 人
         less_than_1000: 少於 1000
         less_than_5000: 少於 5000
-        more_than_5000: More than 5000
+        more_than_5000: 超過 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1638,7 +1638,7 @@ zh:
           more_than_one_hundred: 超過 100 人
           less_than_1000: 少於 1000
           less_than_5000: 少於 5000
-          more_than_5000: More than 5000
+          more_than_5000: 超過 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2445,9 +2445,9 @@ zh:
           two_to_ten: 2 至 10 人
           eleven_to_one_hundred: 介乎11至100
           more_than_one_hundred: 多於100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: 少於 1000
+          less_than_5000: 少於 5000
+          more_than_5000: 超過 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3412,9 +3412,9 @@ zh:
           two_to_ten: 介乎 2 至 10
           eleven_to_one_hundred: 介乎 11 至 100
           more_than_one_hundred: 超過 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
-          more_than_5000: More than 5000
+          less_than_1000: 少於 1000
+          less_than_5000: 少於 5000
+          more_than_5000: 超過 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

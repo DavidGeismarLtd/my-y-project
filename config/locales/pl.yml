@@ -2445,8 +2445,8 @@ pl:
           two_to_ten: Między 2 a 10
           eleven_to_one_hundred: Między 11 a 100
           more_than_one_hundred: Więcej niż 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
+          less_than_1000: Mniej niż 1000
+          less_than_5000: Mniej niż 5000
           more_than_5000: Więcej niż 5000
         contact_levels:
           bep_cap: BEP CAP
@@ -3586,8 +3586,8 @@ pl:
           two_to_ten: Między 2 a 10
           eleven_to_one_hundred: Między 11 a 100
           more_than_one_hundred: Więcej niż 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
+          less_than_1000: Mniej niż 1000
+          less_than_5000: Mniej niż 5000
           more_than_5000: Więcej niż 5000
         contact_levels:
           bep_cap: BEP CAP

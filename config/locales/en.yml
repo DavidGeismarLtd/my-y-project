@@ -835,7 +835,7 @@ en:
         doing: Doing
         done: Done
       learners_counts:
-        one: '1'
+        one: 'one'
         two_to_ten: Between 2 and 10
         eleven_to_one_hundred: Between 11 and 100
         more_than_one_hundred: More than 100
