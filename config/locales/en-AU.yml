@@ -38,8 +38,8 @@ en-AU:
       submit: Submit
     steps:
       ready_to_start:
-        title: "Lets get started. Well set up your account in a few steps. Ready?"
-        subtitle: "Well help you get set up based on your business needs."
+        title: "Let's get started. We'll set up your account in a few steps. Ready?"
+        subtitle: "We'll help you get set up based on your business needs."
       account_email:
         title: "Account Email"
         subtitle: "Provide your email address."
