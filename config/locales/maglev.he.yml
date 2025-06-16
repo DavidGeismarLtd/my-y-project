@@ -1,0 +1,82 @@
+he:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "font ראשי"
+            tag_background_color: "צבע רקע תג (בקרוב)"
+            tag_text_color: "צבע טקסט תג (בקרוב)"
+            callback_modal_divider: "חלון קופץ (מודאלי)"
+            base_text_color: "צבע טקסט בסיסי"
+            btn_primary_divider: "כפתור ראשי"
+            btn_primary_hint: "דוגמאות לכפתורים ראשיים: גלה, קנה עכשיו"
+            btn_primary_background_color: "צבע רקע"
+            btn_primary_text_color: "צבע טקסט"
+            btn_secondary_divider: "כפתור משני"
+            btn_secondary_hint: "דוגמה לכפתור משני: הוסף לעגלה"
+            btn_secondary_background_color: "צבע רקע"
+            btn_secondary_text_color: "צבע טקסט"
+            btn_tertiary_divider: "כפתור שלישי"
+            btn_tertiary_hint: "דוגמה לכפתור שלישי: עבור לעגלה"
+            btn_tertiary_background_color: "צבע רקע"
+            btn_tertiary_text_color: "צבע טקסט"
+            background_gradient_divider: "גרדיאנט"
+            background_gradient_hint: "דפי דוגמה: homepage, כרטיס מטרות הדרכה"
+            background_gradient_start: "צבע התחלה"
+            background_gradient_end: "צבע סוף"
+            text_color_on_gradient: "צבע טקסט על הגרדיאנט"
+        sections:
+          navbar_simple:
+            name: "כותרת עליונה (Header)"
+            settings:
+              mobile_logo: "לוגו למובייל"
+              gradient_start: "צבע התחלה"
+              gradient_end: "צבע סוף"
+          shop_all_products:
+            name: "כל המוצרים"
+            settings:
+              title: "כותרת"
+              subtitle: "כותרת משנית"
+              display_filters: "הצג filter?"
+              gradient_start: "צבע התחלה"
+              gradient_end: "צבע סוף"
+            blocks:
+              label: "מוצרים"
+              list_item:
+                settings:
+                  product: "מוצר"
+          content_text_left:
+            name: "טקסט פשוט"
+            settings:
+              title: "כותרת"
+              body: "גוף הטקסט"
+              gradient_start:
+              gradient_end: "צבע סוף"
+          select_account:
+            name: "בחר חשבון"
+            settings:
+              title: "כותרת ראשית"
+              individual_account_title: "כותרת"
+              individual_account_body: "טקסט"
+              team_account_title: "כותרת"
+              team_account_body: "טקסט"
+              existing_account_title: "כותרת"
+              existing_account_body: "טקסט"
+              gradient_start:
+              gradient_end: "צבע סוף"
+          contact_simple:
+            name: "צור קשר"
+            settings:
+              title: "כותרת שמאלית"
+              body: "טקסט שמאלי"
+              form_title: "כותרת טופס"
+              gradient_start: "צבע התחלה"
+              gradient_end: "צבע סוף"
+          footer_01:
+            name: "כותרת תחתונה (Footer)"
+            settings:
+              catch_phrase: "כותרת קליטה"
+              logo: "לוגו"
+              gradient_start: "צבע התחלה"
+              gradient_end: "צבע סוף"

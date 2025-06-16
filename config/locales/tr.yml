@@ -261,7 +261,7 @@ tr:
         active_skills_filter: "Eğitimlerin becerilere göre filtrelenmesini sağlar."
         active_checkout_types_filter: "Eğitimlerin ekonomik modele göre filtrelenmesini sağlar."
         active_fundings_filter: "Eğitimlerin fon sağlayıcıya göre filtrelenmesini sağlar."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Eğitimleri kategoriye göre filtrelemeye izin verir."
         show_filters_on_homepage: "Ana sayfada filtrelerin görüntülenmesini sağlar."
         enable_search: "Katalogda aramayı etkinleştirir."
         google_map_api_key: "Formlarınızda adreslerin otomatik tamamlanmasını sağlar (örneğin, kayıt için)."
@@ -833,6 +833,9 @@ tr:
         two_to_ten: 2 ile 10 arasında
         eleven_to_one_hundred: 11 ile 100 arasında
         more_than_one_hundred: 100+ görüntülenme
+        less_than_1000: 1000'den az
+        less_than_5000: 5000'den az
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: Lise
@@ -1633,6 +1636,9 @@ tr:
           two_to_ten: 2 ile 10 Arasında
           eleven_to_one_hundred: 11 ile 100 Arasında
           more_than_one_hundred: 100+ görüntülenme
+          less_than_1000: 1000'den az
+          less_than_5000: 5000'den az
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: Lise Diploması
@@ -2439,6 +2445,9 @@ tr:
           two_to_ten: 2 ile 10 arasında
           eleven_to_one_hundred: 11 ile 100 arasında
           more_than_one_hundred: 100+ görüntülenme
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3461,6 +3470,9 @@ tr:
           two_to_ten: 2 ile 10 arasında
           eleven_to_one_hundred: 11 ile 100 arasında
           more_than_one_hundred: 100+ görüntülenme
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: Lise

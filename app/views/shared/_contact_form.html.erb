@@ -44,14 +44,6 @@
         <%= f.text_field :company_name, required: false, placeholder: f.object.class.human_attribute_name(:company_name), class: "py-3 px-4 block w-full" %>
       </div>
     </div>
-    <div class="field-unit">
-      <div class="field-unit__label">
-        <%= f.label :learners_count, required: false, class: "block text-sm font-medium" %>
-      </div>
-      <div class="mt-1 field-unit__field">
-        <%= f.select :learners_count, learners_count_select_values, {}, {class: "py-3 px-4 block w-full" } %>
-      </div>
-    </div>
     <div class="lg:col-span-2 field-unit">
       <div class="flex justify-between">
         <div class="field-unit__label">

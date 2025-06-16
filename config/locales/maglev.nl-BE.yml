@@ -1,0 +1,82 @@
+nl-BE:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primair lettertype"
+            tag_background_color: "Achtergrondkleur van tag (komt binnenkort)"
+            tag_text_color: "Tekstkleur van tag (komt binnenkort)"
+            callback_modal_divider: "Modaal"
+            base_text_color: "Basistekstkleur"
+            btn_primary_divider: "Primaire knop"
+            btn_primary_hint: "Voorbeelden van primaire knoppen: Ontdekken, nu kopen"
+            btn_primary_background_color: "Achtergrondkleur"
+            btn_primary_text_color: "Tekstkleur"
+            btn_secondary_divider: "Secundaire knop"
+            btn_secondary_hint: "Voorbeeld van secundaire knop: Toevoegen aan winkelwagen"
+            btn_secondary_background_color: "Achtergrondkleur"
+            btn_secondary_text_color: "Tekstkleur"
+            btn_tertiary_divider: "Tertiaire knop"
+            btn_tertiary_hint: "Voorbeeld van tertiaire knop: Ga naar winkelwagen"
+            btn_tertiary_background_color: "Achtergrondkleur"
+            btn_tertiary_text_color: "Tekstkleur"
+            background_gradient_divider: "Verloop"
+            background_gradient_hint: "Voorbeeldpagina's: startpagina, kaart met trainingsdoelen"
+            background_gradient_start: "Startkleur"
+            background_gradient_end: "Eindkleur"
+            text_color_on_gradient: "Tekstkleur op verloop"
+        sections:
+          navbar_simple:
+            name: "Koptekst"
+            settings:
+              mobile_logo: "Mobiel logo"
+              gradient_start: "Startkleur"
+              gradient_end: "Eindkleur"
+          shop_all_products:
+            name: "Alle producten"
+            settings:
+              title: "Titel"
+              subtitle: "Subtitel"
+              display_filters: "Filter weergeven?"
+              gradient_start: "Startkleur"
+              gradient_end: "Eindkleur"
+            blocks:
+              label: "Producten"
+              list_item:
+                settings:
+                  product: "Product"
+          content_text_left:
+            name: "Eenvoudige tekst"
+            settings:
+              title: "Titel"
+              body: "Body"
+              gradient_start:
+              gradient_end: "Eindkleur"
+          select_account:
+            name: "Account selecteren"
+            settings:
+              title: "Hoofdtitel"
+              individual_account_title: "Titel"
+              individual_account_body: "Tekst"
+              team_account_title: "Titel"
+              team_account_body: "Tekst"
+              existing_account_title: "Titel"
+              existing_account_body: "Tekst"
+              gradient_start:
+              gradient_end: "Eindkleur"
+          contact_simple:
+            name: "Contacteer ons"
+            settings:
+              title: "Titel links"
+              body: "Tekst links"
+              form_title: "Formuliertitel"
+              gradient_start: "Startkleur"
+              gradient_end: "Eindkleur"
+          footer_01:
+            name: "Voettekst"
+            settings:
+              catch_phrase: "Slogan"
+              logo: "Logo"
+              gradient_start: "Startkleur"
+              gradient_end: "Eindkleur"

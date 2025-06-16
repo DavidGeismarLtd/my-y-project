@@ -66,9 +66,10 @@ class Ticket < ApplicationRecord
     generic_request: 'generic_request',
     training_request: 'training_request'
   }, _prefix: :kind
+
+
   enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
-  enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
-                         more_than_one_hundred: 'more_than_one_hundred' }
+  enum learners_count: { less_than_1000: 'less_than_1000', less_than_5000: 'less_than_5000', more_than_5000: 'more_than_5000'  }, _prefix: :learners
   # validations
   validates :contact_level, :contact_kind, presence: true, if: ->(ticket) { ticket.kind_cpf_request? }
   validates :first_name, :last_name, :email, presence: true

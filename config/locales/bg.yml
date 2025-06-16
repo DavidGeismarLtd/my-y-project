@@ -261,7 +261,7 @@ bg:
         active_skills_filter: "Позволява филтриране на курсове по умения."
         active_checkout_types_filter: "Позволява филтриране на обучения по икономически модел."
         active_fundings_filter: "Позволява филтриране на курсове по финансиране."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Позволява филтриране на обучения по категория."
         show_filters_on_homepage: "Позволява показване на филтри на началната страница."
         enable_search: "Активира търсенето в каталога."
         google_map_api_key: "Позволява автоматично довършване на адреса във вашите формуляри (напр. за регистрация)."
@@ -833,6 +833,9 @@ bg:
         two_to_ten: Между 2 и 10
         eleven_to_one_hundred: Между 11 и 100
         more_than_one_hundred: Повече от 100
+        less_than_1000: По-малко от 1000
+        less_than_5000: По-малко от 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ bg:
           two_to_ten: Между 2 и 10
           eleven_to_one_hundred: Между 11 и 100
           more_than_one_hundred: Повече от 100
+          less_than_1000: По-малко от 1000
+          less_than_5000: По-малко от 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ bg:
           two_to_ten: Между 2 и 10
           eleven_to_one_hundred: Между 11 и 100
           more_than_one_hundred: Повече от 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3461,6 +3470,9 @@ bg:
           two_to_ten: Между 2 и 10
           eleven_to_one_hundred: Между 11 и 100
           more_than_one_hundred: Повече от 100 гледане
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

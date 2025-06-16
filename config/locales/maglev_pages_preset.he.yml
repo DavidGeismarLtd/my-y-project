@@ -1,0 +1,148 @@
+he:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "ארגון חדש"
+      authors:
+        title: "מחברים"
+      index:
+        title: "דף הבית"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "תוכן Rise Up <b>רשימת השמעה</b> האוסף הטוב ביותר של למידה אלקטרונית במבצע אחד!"
+            subtitle: "עם הצעת המנוי Rise Up Content, שפר את חוויית הלמידה של הלומדים באמצעות הכשרות מקוונות ממוקדות ואינטראקטיביות."
+            cta: "עוד עלינו"
+            cta_primary: "בדוק את הקורסים שלנו"
+          content_image_description_list:
+            list_item_1:
+              title: "מה זה?"
+              description: "הצעה בלעדית של Rise Up שמאפשרת לך ליצור את רשימת ההשמעה האידיאלית שלך על ידי בחירת התוכן הטוב ביותר ממספר ספקים—<b>הכל במסגרת הצעה אחת!</b>"
+            list_item_2:
+              title: "למי זה מיועד?"
+              description: "ללקוחות Rise Up המכשירים את עובדיהם פנימית ומחפשים פתרון למידה אלקטרונית גמיש, מרתק ומותאם."
+          feature_process_list:
+            title: "רשימת השמעה"
+            subtitle: "איך פועלות רשימות השמעה?"
+            description: "הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך."
+            list_item_1:
+              title: "בחר את התוכן שלך"
+              description: "עיין ובחר לפחות 5 חלקי תוכן המתאימים ביותר לצרכיך."
+            list_item_2:
+              title: "בדוק את הבחירות שלך"
+              description: "חווה את התוכן הנבחר ללא התחייבות וראה כיצד הוא מתאים לצרכיך."
+            list_item_3:
+              title: "אשר את רשימת ההשמעה שלך"
+              description: "אשר את הבחירות שלך וקבל הצעת מחיר מותאמת אישית. במידת הצורך, התייעץ עם המומחה שלנו לכיול רשימת ההשמעה שלך."
+            list_item_4:
+              title: "אינטגרציה"
+              description: "לאחר האישור, Rise Up משלב את רשימת ההשמעה שלך ישירות בפלטפורמה שלך לשימוש מיידי."
+          content_logos_list:
+            title: "השותפים שלנו"
+            subtitle: "ספקי התוכן הטובים ביותר שלנו"
+            cta: "ראה את כל השותפים"
+          content_logos_list_2:
+            title: "הלקוחות שלנו"
+            subtitle: "מהימנים על ידי"
+          feature_key_points:
+            title: "הערכים המרכזיים שלנו"
+            subtitle: "גלה את כל שירותי ההצגה הדיגיטליים שלנו"
+            list_item_1:
+              title: "אוניברסלי וממוקד"
+              description: "הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך."
+            list_item_2:
+              title: "התקן והפעל"
+              description: "היה זוכה לתוכן המשולב במהירות ובקלות במערכת Rise Up LMS/LXP שלך."
+            list_item_3:
+              title: "מומחה"
+              description: "היה זוכה למומחיותו של מומחי התוכן ומעצבי ההדרכה שלנו."
+          feature_inline_details:
+            title: "רשימת השמעה"
+            subtitle: "איך פועלות רשימות השמעה?"
+            description: "הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך.הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך.הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך.הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך.הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך.הצע תוכן המותאם לשפה, לרמה ולמהירות הלמידה של העובדים שלך."
+          shop_spotlight_courses:
+            title: "קורסים במרכז"
+            subtitle: "גלה עוד אודות התוכן הפופולרי ביותר של המשתמשים החודש."
+            cta:
+              text: "ראה את כל הקורסים"
+              href: "#"
+            list_title: "ציות"
+            list_title_2: "ניהול ומנהיגות"
+            list_title_3: "טכני"
+          shop_categories:
+            title: "הקטגוריות שלנו"
+            subtitle: "הכר את כל הקטגוריות"
+          feature_featured_course:
+            title: "זרקור על <b>קורס מוביל</b>"
+            description: "גלה ותרגל טכניקות הקשבה לשיפור ההתנהגות המילולית והלא מילולית שלך. מיומנות רב-תחומית, שימושית בכל סיטואציה של תקשורת בין-אישית."
+            cta:
+              text: "קרא עוד"
+              href: "#"
+          content_video_and_description:
+            title: "תקשורת טובה יותר באמצעות <b>האזנה פעילה</b>"
+            description: "גלה ותרגל טכניקות הקשבה לשיפור ההתנהגות המילולית והלא מילולית שלך. מיומנות רב-תחומית, שימושית בכל סיטואציה של תקשורת בין-אישית."
+            cta:
+              text: "קרא עוד"
+              href: "#"
+          all_products:
+            title: "האקדמיה לענן"
+            subtitle: "אנו מאמנים אתכם בתחום מחשוב הענן כבר 30 שנים!"
+          testimonial_slider:
+            title: "עדויות"
+            subtitle: "מה אומרים עלינו"
+          contact_content_image:
+            title: "מצא את הקורס המתאים לך"
+            body: "מצא בקלות את הקורס המושלם לצרכיך או תן להמלצות החכמות שלנו להנחות אותך לחוויית למידה הטובה ביותר."
+            cta_primary:
+              text: "נסה את התוכן שלנו"
+              href: "#"
+            cta_secondary:
+              text: "צור איתנו קשר"
+              href: "#"
+            contact_function: "יועץ ביטוח"
+            contact_us_title: "צור קשר"
+            skill_1:
+              title: "כישורים רכים"
+            skill_2:
+              title: "כישורים טכניים"
+            skill_3:
+              title: "קורסים רגולטוריים"
+          footer_01:
+            catch_phrase: "מכינים עובדים לשינויים בקריירה באמצעות פיתוח מיומנויות"
+      contact:
+        title: "צור קשר"
+        sections:
+          contact_simple:
+            title: "צור קשר"
+            body: "לורם איפסום..."
+            form_title: "שלח הודעה"
+      select_account:
+        title: "בחר חשבון"
+        sections:
+          select_account:
+            individual_account_title: "צור חשבון אישי"
+            individual_account_body: "החשבון האישי מאפשר לך לעיין בקטלוג ולקנות קורסי הכשרה ללמידה עצמית."
+            team_account_title: "צור חשבון עסקי"
+            team_account_body: "<strong>מדוע ליצור חשבון עסקי?</strong> חשבון עסקי מאפשר לך, כמנהל צוות, לרכוש מספר קורסי הכשרה ולהקצות כל אחד מהם לעובדים המתאימים.<br><strong>כיצד לרשום את הצוות שלך?</strong> כל קורסי ההכשרה שנרכשו מופיעים בחשבונך. לאחר שתזין את פרטי חברי הצוות (שם משפחה, שם פרטי, כתובת אימייל), הם יקבלו מייל כדי שיוכלו לעקוב אחרי הקורסים שהקצית להם."
+            existing_account_title: "כבר יש לך חשבון? היכנס"
+            existing_account_body: ""
+          account_01:
+            title: "אנא בחר את סוג החשבון שברצונך ליצור"
+            individual_account_title: "צור חשבון אישי"
+            individual_account_body: ""
+            team_account_title: "צור חשבון עסקי"
+            team_account_body: ""
+            existing_account_title: "כבר יש לך חשבון? היכנס"
+            existing_account_body: ""
+      terms:
+        title: "תנאים והגבלות"
+        sections:
+          text_left:
+            title: "תנאים והגבלות"
+            body: "לורם איפסום..."
+      privacy_policy:
+        title: "מדיניות פרטיות"
+        sections:
+          text_left:
+            title: "מדיניות פרטיות"
+            body: "לורם איפסום..."

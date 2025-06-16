@@ -10,33 +10,33 @@ nl:
         sections:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
-            title: "Creëer een <b>leercultuur</b> doorlopend"
-            subtitle: "Met de Rise Up Content abonnement aanbieding, verbeter de leerervaring van uw cursisten door middel van gerichte en interactieve online trainingen."
+            title: "Een <b>afspeellijst</b> met inhoud van Rise Up De beste e-learning in één aanbieding!"
+            subtitle: "Met de aanbieding voor een abonnement op de inhoud van Rise UP verbetert u de leerervaring van uw cursisten door middel van gerichte en interactieve online trainingen."
             cta: "Meer over ons"
-            cta_primary: "Bekijk onze trainingen"
+            cta_primary: "Bekijk onze cursussen"
           content_image_description_list:
             list_item_1:
               title: "Wat is het?"
-              description: "Een exclusief Rise Up-aanbod waarmee u uw ideale afspeellijst kunt maken door de beste inhoud van meerdere aanbieders te selecteren—<b>alles binnen één enkel aanbod!</b>"
+              description: "Een exclusieve aanbieding van Rise Up waarmee u uw ideale afspeellijst kunt maken door de beste inhoud van meerdere aanbieders te selecteren, <b>allemaal met één aanbieding!</b>"
             list_item_2:
               title: "Voor wie is het?"
-              description: "Voor Rise Up-klanten die hun werknemers intern opleiden en op zoek zijn naar een flexibele, boeiende en geoptimaliseerde e-learning oplossing."
+              description: "Voor Rise Up-klanten die hun werknemers intern opleiden en op zoek zijn naar een flexibele, boeiende en geoptimaliseerde e-learningoplossing."
           feature_process_list:
             title: "Afspeellijst"
             subtitle: "Hoe werken afspeellijsten?"
             description: "Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw werknemers."
             list_item_1:
               title: "Selecteer uw inhoud"
-              description: "Blader en kies minimaal 5 inhoudsstukken die het beste bij uw behoeften passen."
+              description: "Blader en kies minimaal vijf stukken inhoud die het beste aansluiten bij uw behoeften."
             list_item_2:
-              title: "Toets uw selecties"
-              description: "Ervaar de geselecteerde inhoud zonder enige verplichting en kijk hoe het aan uw behoefte voldoet."
+              title: "Test uw selectie"
+              description: "Gebruik de geselecteerde inhoud zonder enige verplichting en kijk of het is wat u nodig heeft."
             list_item_3:
               title: "Valideer uw afspeellijst"
               description: "Bevestig uw selecties en ontvang een gepersonaliseerde offerte. Raadpleeg indien nodig onze expert om uw afspeellijst aan te passen."
             list_item_4:
               title: "Integratie"
-              description: "Nadat het is bevestigd, integreert Rise Up uw afspeellijst direct in uw platform voor onmiddellijk gebruik."
+              description: "Nadat u heeft bevestigd, integreert Rise Up de afspeellijst direct in uw platform voor onmiddellijk gebruik."
           content_logos_list:
             title: "Onze partners"
             subtitle: "Onze beste inhoudsaanbieders"
@@ -46,35 +46,35 @@ nl:
             subtitle: "Vertrouwd door"
           feature_key_points:
             title: "Onze kernwaarden"
-            subtitle: "Ontdek al onze presentatie digitale diensten"
+            subtitle: "Verken al onze digitale presentatiediensten"
             list_item_1:
               title: "Universeel en doelgericht"
-              description: "Bied inhoud aan die aangepast is aan de taal, het Niveau en het leertempo van uw werknemers."
+              description: "Bied inhoud aan die aangepast is aan de taal, het niveau en het leertempo van uw werknemers."
             list_item_2:
-              title: "Plug & Play"
-              description: "Profiteer van snel en eenvoudig in uw Rise Up LMS/LXP geïntegreerde content."
+              title: "Meteen te gebruiken"
+              description: "Profiteer van inhoud die snel en eenvoudig in uw Rise Up-MS/LXP wordt geïntegreerd."
             list_item_3:
               title: "Expert"
-              description: "Profiteer van de expertise van onze onderwijskundig ontwerpers en contentmakers."
+              description: "Profiteer van de expertise op onderwijsgebied van onze ontwerpers en contentmakers."
           feature_inline_details:
             title: "Afspeellijst"
             subtitle: "Hoe werken afspeellijsten?"
-            description: "Bied content die is aangepast aan de taal, niveau en leertempo van uw werknemers aan."
+            description: "Bied inhoud aan die is aangepast aan de taal, het niveau en het leertempo van uw werknemers."
           shop_spotlight_courses:
-            title: "Trainingen in de schijnwerpers"
+            title: "Cursussen in de schijnwerpers"
             subtitle: "Lees meer over de populairste inhoud van de maand bij onze gebruikers."
             cta:
-              text: "Zie alle trainingen"
-              href: "#"
+              text: "Bekijk alle cursussen"
+              href: "nr."
             list_title: "Naleving"
-            list_title_2: "Management & Leiderschap"
+            list_title_2: "Management en leiderschap"
             list_title_3: "Technisch"
           shop_categories:
             title: "Onze categorieën"
-            subtitle: "Leer alle categorieën kennen"
+            subtitle: "Bekijk meer info over alle categorieën"
           feature_featured_course:
-            title: "Spotlight op een <b>Top Training</b>"
-            description: "Ontdek en oefen luistertechnieken om uw verbale en non-verbale gedrag te verbeteren. Een ultra-transversale vaardigheid, nuttig in elke interpersoonlijke communicatiesituatie."
+            title: "Spotlight op een <b>topcursus</b>"
+            description: "Ontdek en oefen luistertechnieken om uw verbale en non-verbale gedrag te verbeteren. Een uiterst transversale vaardigheid, nuttig in elke situatie van interpersoonlijke communicatie."
             cta:
               text: "Meer lezen"
               href: "#"
@@ -88,25 +88,25 @@ nl:
             title: "Cloud Academy"
             subtitle: "Wij trainen u al 30 jaar in cloud computing!"
           testimonial_slider:
-            title: "Getuigenissen"
-            subtitle: "Wat men over ons zegt"
+            title: "Klantverhalen"
+            subtitle: "Wat mensen over ons zeggen"
           contact_content_image:
-            title: "Vind de juiste training voor jou"
-            body: "Vind gemakkelijk de perfecte training voor uw behoeften of laat onze slimme aanbevelingen u begeleiden naar de beste leerervaring."
+            title: "Zoek de juiste cursus voor u"
+            body: "Zoek gemakkelijk de ideale cursus voor uw behoeften of bekijk onze slimme aanbevelingen voor de beste leerervaring."
             cta_primary:
               text: "Probeer onze inhoud"
-              href: "#"
+              href: "nr."
             cta_secondary:
               text: "Contact opnemen"
-              href: "#"
+              href: "nr."
             contact_function: "Verzekeringsadviseur"
             contact_us_title: "Contact opnemen"
             skill_1:
-              title: "Soft vaardigheden"
+              title: "Generieke vaardigheden"
             skill_2:
-              title: "Hard vaardigheden"
+              title: "Beroepsspecifieke vaardigheden"
             skill_3:
-              title: "Regelgevingstrainingen"
+              title: "Cursussen in regelgeving"
           footer_01:
             catch_phrase: "Werknemers voorbereiden op veranderingen in hun loopbaan door bijscholing"
       contact:
@@ -120,11 +120,11 @@ nl:
         title: "Account selecteren"
         sections:
           select_account:
-            individual_account_title: "Account aanmaken voor individueel gebruik"
-            individual_account_body: "Met een individueel account kunt u de catalogus raadplegen en trainingscursussen kopen om uzelf te trainen."
-            team_account_title: "Account voor zakelijk gebruik aanmaken"
-            team_account_body: "<strong>Waarom een zakelijk account aanmaken?</strong>Een zakelijk account stelt u als Teamleider in staat om meerdere trainingscursussen aan te schaffen en deze aan de betrokken werknemers toe te wijzen. <br> <strong>Hoe registreert u uw team?</strong> Alle aangeschafte trainingscursussen worden in uw account vermeld. Zodra u de gegevens van uw teamleden (achternaam, voornaam, e-mailadres) hebt ingevoerd, ontvangen zij een e-mail zodat zij de aan hen toegewezen trainingscursussen kunnen volgen"
-            existing_account_title: "Heeft u al een account? Inloggen"
+            individual_account_title: "Persoonlijk account aanmaken"
+            individual_account_body: "Met een persoonlijk account kunt u de catalogus raadplegen en trainingen kopen om uzelf te trainen."
+            team_account_title: "Zakelijk account aanmaken"
+            team_account_body: "<strong>Waarom een zakelijk account aanmaken?</strong> Met een zakelijk account kunt u als teamleider meerdere trainingscursussen kopen en deze toewijzen aan de betreffende medewerkers. <br> <strong>Hoe registreert u uw team?</strong> Alle aangeschafte trainingscursussen worden vermeld in uw account. Zodra u de informatie over de teamleden (achternaam, voornaam, e-mailadres) heeft ingevoerd, ontvangen zij een e-mail zodat ze de trainingscursussen kunnen volgen die u aan hen heeft toegewezen"
+            existing_account_title: "Heeft u al een account? Aanmelden"
             existing_account_body: ""
           account_01:
             title: "Selecteer het type account dat u wilt aanmaken"

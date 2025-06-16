@@ -1,0 +1,148 @@
+sk:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nová organizácia"
+      authors:
+        title: "Autori"
+      index:
+        title: "Domov"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Vzostup obsahu <b>Playlist</b> Váš Best-of e-vzdelávania v jednej ponuke!"
+            subtitle: "S ponukou predplatného Rise Up Content vylepšíte vzdelávaciu skúsenosť vašich študentov prostredníctvom cielených a interaktívnych online školení."
+            cta: "Viac o nás"
+            cta_primary: "Pozrite si naše kurzy"
+          content_image_description_list:
+            list_item_1:
+              title: "Čo to je?"
+              description: "Exkluzívna ponuka Rise Up, ktorá vám umožní vytvoriť si ideálny playlist výberom najlepšieho obsahu od viacerých poskytovateľov – <b>všetko v rámci jednej ponuky!</b>"
+            list_item_2:
+              title: "Pre koho je určená?"
+              description: "Pre klientov Rise Up, ktorí internáškolvujú svojich zamestnancov a hľadajú flexibilné, pútavé a optimalizované riešenie e-learningu."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "Ako fungujú playlisty?"
+            description: "Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov."
+            list_item_1:
+              title: "Vyberte si svoj obsah"
+              description: "Prehliadajte si a vyberte si minimálne 5 obsahových položiek, ktoré najlepšie vyhovujú vašim potrebám."
+            list_item_2:
+              title: "Vyskúšajte si svoje výbery"
+              description: "Vyskúšajte si vybraný obsah bez akýchkoľvek záväzkov a zistite, či vyhovuje vašim potrebám."
+            list_item_3:
+              title: "Overte si svoj playlist"
+              description: "Potvrďte si svoj výber a dostanete personalizovanú cenovú ponuku. V prípade potreby sa poraďte s naším odborníkom, aby ste si svoj playlist doladili."
+            list_item_4:
+              title: "Integrácia"
+              description: "Po potvrdení Rise Up integruje váš playlist priamo do vašej platformy pre okamžité použitie."
+          content_logos_list:
+            title: "Naši partneri"
+            subtitle: "Naši najlepší poskytovatelia obsahu"
+            cta: "Zobraziť všetkých partnerov"
+          content_logos_list_2:
+            title: "Naši zákazníci"
+            subtitle: "Dôveryhodní"
+          feature_key_points:
+            title: "Naše hlavné hodnoty"
+            subtitle: "Preskúmajte všetky naše digitálne prezentačné služby"
+            list_item_1:
+              title: "Univerzálne a cielené"
+              description: "Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Využite výhody obsahu rýchlo a jednoducho integrovaného do vášho Rise Up LMS/LXP."
+            list_item_3:
+              title: "Odborník"
+              description: "Využite odborné znalosti našich inštruktážnych dizajnérov a tvorcov obsahu."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Ako fungujú playlisty?"
+            description: "Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov. Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov. Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov. Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov. Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov. Ponúknite obsah prispôsobený jazyku, úrovni a tempu učenia vašich zamestnancov."
+          shop_spotlight_courses:
+            title: "Kurzy v centre pozornosti"
+            subtitle: "Zistite viac o najobľúbenejšom obsahu našich používateľov za tento mesiac."
+            cta:
+              text: "Zobraziť všetky kurzy"
+              href: "#"
+            list_title: "Súlad"
+            list_title_2: "Manažment a vedenie"
+            list_title_3: "Technické"
+          shop_categories:
+            title: "Naše kategórie"
+            subtitle: "Spoznajte všetky kategórie"
+          feature_featured_course:
+            title: "Zameranie na <b>najlepší kurz</b>"
+            description: "Objavte a precvičte si techniky počúvania na zlepšenie svojho verbálneho a neverbálneho správania. Ultra-transverzálna zručnosť, užitočná v každej situácii medziľudskej komunikácie."
+            cta:
+              text: "Čítaj viac"
+              href: "#"
+          content_video_and_description:
+            title: "Lepšia komunikácia prostredníctvom <b>aktívneho počúvania</b>"
+            description: "Objavte a precvičte si techniky počúvania na zlepšenie svojho verbálneho a neverbálneho správania. Ultra-transverzálna zručnosť, užitočná v každej situácii medziľudskej komunikácie."
+            cta:
+              text: "Čítaj viac"
+              href: "#"
+          all_products:
+            title: "Cloud akadémia"
+            subtitle: "Školíme vás v oblasti cloudových výpočtov už 30 rokov!"
+          testimonial_slider:
+            title: "Referencie"
+            subtitle: "Čo o nás hovoria ľudia"
+          contact_content_image:
+            title: "Nájdite ten správny kurz pre vás"
+            body: "Ľahko nájdite perfektný kurz pre vaše potreby alebo sa nechajte viesť našimi inteligentnými odporúčaniami k najlepšej vzdelávacej skúsenosti."
+            cta_primary:
+              text: "Vyskúšajte náš obsah"
+              href: "#"
+            cta_secondary:
+              text: "Kontaktujte nás"
+              href: "#"
+            contact_function: "Poisťovací konzultant"
+            contact_us_title: "Kontaktujte nás"
+            skill_1:
+              title: "Mäkké zručnosti"
+            skill_2:
+              title: "Tvrdé zručnosti"
+            skill_3:
+              title: "Regulačné kurzy"
+          footer_01:
+            catch_phrase: "Príprava zamestnancov na zmeny v kariére prostredníctvom zvyšovania kvalifikácie"
+      contact:
+        title: "Kontaktujte nás"
+        sections:
+          contact_simple:
+            title: "Kontaktujte nás"
+            body: "Lorem ipsum..."
+            form_title: "Poslať správu"
+      select_account:
+        title: "Vyberte si účet"
+        sections:
+          select_account:
+            individual_account_title: "Vytvoriť individuálny účet"
+            individual_account_body: "Individuálny účet vám umožňuje prezrieť si katalóg a zakúpiť si školenia pre vaše vlastné vzdelávanie."
+            team_account_title: "Vytvoriť firemný účet"
+            team_account_body: "<strong>Prečo si vytvoriť firemný účet?</strong> Firemný účet vám ako vedúcemu tímu umožňuje zakúpiť viacero školení a priradiť každé z nich príslušným zamestnancom. <br> <strong>Ako zaregistrovať svoj tím?</strong> Všetky zakúpené školenia sú uvedené na vašom účte. Po zadaní informácií o členoch vášho tímu (priezvisko, meno, emailová adresa) dostanú email, aby mohli absolvovať školenia, ktoré ste im priradili."
+            existing_account_title: "Už máte účet? Prihlásiť sa"
+            existing_account_body: ""
+          account_01:
+            title: "Prosím, vyberte typ účtu, ktorý chcete vytvoriť"
+            individual_account_title: "Vytvoriť individuálny účet"
+            individual_account_body: ""
+            team_account_title: "Vytvoriť firemný účet"
+            team_account_body: ""
+            existing_account_title: "Už máte účet? Prihlásiť sa"
+            existing_account_body: ""
+      terms:
+        title: "Podmienky používania"
+        sections:
+          text_left:
+            title: "Podmienky používania"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Zásady ochrany osobných údajov"
+        sections:
+          text_left:
+            title: "Zásady ochrany osobných údajov"
+            body: "Lorem ipsum..."

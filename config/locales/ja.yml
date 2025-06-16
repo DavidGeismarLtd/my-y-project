@@ -261,7 +261,7 @@ ja:
         active_skills_filter: "スキルによるトレーニングのフィルタリングを許可します。"
         active_checkout_types_filter: "経済モデル別にコースをフィルタリングできます。"
         active_fundings_filter: "資金調達別にコースをフィルタリングできます。"
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "カテゴリーでトレーニングをフィルターできます。"
         show_filters_on_homepage: "ホームページにフィルターを表示できます。"
         enable_search: "カタログでの検索が可能になります。"
         google_map_api_key: "（登録など）<b>(</b>フォームでの住所の自動補完が可能になります。"
@@ -833,6 +833,9 @@ ja:
         two_to_ten: 2〜10
         eleven_to_one_hundred: 11〜100
         more_than_one_hundred: 100 以上
+        less_than_1000: 1000未満
+        less_than_5000: 5000未満
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ ja:
           two_to_ten: 2～10人
           eleven_to_one_hundred: 11～100人
           more_than_one_hundred: 100人以上
+          less_than_1000: 1000未満
+          less_than_5000: 5000未満
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ ja:
           two_to_ten: 2～10
           eleven_to_one_hundred: 11～100
           more_than_one_hundred: 100 回以上のビュー
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3403,6 +3412,9 @@ ja:
           two_to_ten: 2～10
           eleven_to_one_hundred: 11～100
           more_than_one_hundred: 100 回以上のビュー
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

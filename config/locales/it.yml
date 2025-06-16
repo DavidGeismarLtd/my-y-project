@@ -261,7 +261,7 @@ it:
         active_skills_filter: "Consente di filtrare i corsi per competenze."
         active_checkout_types_filter: "Consente di filtrare i corsi per modello economico."
         active_fundings_filter: "Consente di filtrare i corsi per finanziamento."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Consente di filtrare i corsi per categoria."
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
         enable_search: "Abilita la ricerca nel catalogo."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
@@ -372,7 +372,7 @@ it:
           subject: "Sei stato invitato a unirti a %{account_name} come amministratore"
   common:
     entity:
-      position: Posizione
+      position: Luogo
       color: Colore
       name: Nome
       slug: Slug
@@ -656,7 +656,7 @@ it:
       font_css_rule: Regola CSS (font-family)
       font_href: Link di errore di battitura
     global_config:
-      stripe_checkout_allow_promo_code: Consenti buono sconto
+      stripe_checkout_allow_promo_code: Accetta buono sconto
       global_config: Configurazione globale
       rise_up_base_url: URL base Rise Up
       iban: IBAN
@@ -833,6 +833,9 @@ it:
         two_to_ten: Tra 2 e 10
         eleven_to_one_hundred: Tra 11 e 100
         more_than_one_hundred: Più di 100
+        less_than_1000: Meno di 1000
+        less_than_5000: Meno di 5000
+        more_than_5000: Più di 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1028,7 +1031,7 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
-      position: Posizione
+      position: Luogo
       registration_form_url: URL modulo di registrazione
       product_access_period_in_days: Periodo di accesso in giorni
       activation_date: Data attivazione utente
@@ -1172,7 +1175,7 @@ it:
   helpers:
     label:
       entity:
-        position: Posizione
+        position: Luogo
         color: Colore
         name: Nome
         slug: Slug
@@ -1456,7 +1459,7 @@ it:
         font_css_rule: Regola CSS (font-family)
         font_href: Link di errore di battitura
       global_config:
-        stripe_checkout_allow_promo_code: Consenti buono sconto
+        stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
         iban: IBAN
@@ -1633,6 +1636,9 @@ it:
           two_to_ten: Tra 2 e 10
           eleven_to_one_hundred: Tra 11 e 100
           more_than_one_hundred: Più di 100
+          less_than_1000: Meno di 1000
+          less_than_5000: Meno di 5000
+          more_than_5000: Più di 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -1828,7 +1834,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        position: Posizione
+        position: Luogo
         registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data attivazione utente
@@ -1978,7 +1984,7 @@ it:
               invalid_currency_code: Codice valuta non valido
     attributes:
       entity:
-        position: Posizione
+        position: Luogo
         color: Colore
         name: Nome
         slug: Slug
@@ -2262,7 +2268,7 @@ it:
         font_css_rule: Regola CSS (font-family)
         font_href: Link di errore di battitura
       global_config:
-        stripe_checkout_allow_promo_code: Consenti buono sconto
+        stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
         iban: IBAN
@@ -2439,6 +2445,9 @@ it:
           two_to_ten: Tra 2 e 10
           eleven_to_one_hundred: Tra 11 e 100
           more_than_one_hundred: Più di 100
+          less_than_1000: Meno di 1000
+          less_than_5000: Meno di 5000
+          more_than_5000: Più di 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2634,7 +2643,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        position: Posizione
+        position: Luogo
         registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data attivazione utente
@@ -3000,7 +3009,7 @@ it:
         other: Preventivi
     attributes:
       entity:
-        position: Posizione
+        position: Luogo
         color: Colore
         name: Nome
         slug: Slug
@@ -3284,7 +3293,7 @@ it:
         font_css_rule: Regola CSS (font-family)
         font_href: Link di errore di battitura
       global_config:
-        stripe_checkout_allow_promo_code: Consenti buono sconto
+        stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
         rise_up_base_url: URL base Rise Up
         iban: IBAN
@@ -3461,6 +3470,9 @@ it:
           two_to_ten: Tra 2 e 10
           eleven_to_one_hundred: Tra 11 e 100
           more_than_one_hundred: Più di 100
+          less_than_1000: Meno di 1000
+          less_than_5000: Meno di 5000
+          more_than_5000: Più di 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3656,7 +3668,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        position: Posizione
+        position: Luogo
         registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
         activation_date: Data attivazione utente
@@ -3861,7 +3873,7 @@ it:
         subject: "La tua richiesta di formazione è stata inviata correttamente al nostro team"
         title: "La tua richiesta di formazione è stata inviata correttamente al nostro team"
         greeting: "Ciao %{customer_full_name},"
-        message: "La tua richiesta per la formazione %{learning_items_titles} è stata creata. Sarai avvisato della sua approvazione o del suo rifiuto"
+        message: "La tua richiesta per %{learning_items_titles} è stata creata. Sarai avvisato quando verrà approvata o rifiutata"
       request_created_notify_admin:
         subject: "È stata creata una nuova richiesta di registrazione"
         title: "È stata creata una nuova richiesta di registrazione"
@@ -4092,8 +4104,8 @@ it:
         subtitle: "Scopri i nostri partner"
       show:
         riseupcontent:
-          cta_text: "Scopri di più sul fornitore"
-        title: "Scopri i loro corsi"
+          cta_text: "Informazioni sul fornitore"
+        title: "Scopri i suoi corsi"
     footer:
       account: Account
       ressources: Risorse
@@ -4532,7 +4544,7 @@ it:
         no_access_training_button: La tua formazione è disponibile nel tuo spazio di formazione. Riceverai un'e-mail con le tue credenziali di accesso.
       support: Assistenza
       support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
-      contect_page: Pagina di contatto
+      contect_page: Pagina dei contatti
       training_available: La formazione è disponibile!
     cart:
       show:
@@ -4544,7 +4556,7 @@ it:
         by_author: Di
         remove: Rimuovi
         empty_cart: Il tuo carrello è vuoto.
-        continue_shopping: Il tuo carrello è vuoto. Continua a fare acquisti per trovare un corso
+        continue_shopping: Continua la ricerca di un corso
         continue_sales: Continua con gli acquisti
         alert:
           added_successfully: 'Hai aggiunto correttamente %{item_name} al carrello'
@@ -4755,7 +4767,7 @@ it:
         filter_by_skill: Filtra per competenza
         filter_by_category: Filtra per categoria
         filter_by_entity: Filtra per partner
-        filter_by_duration: Filtra per durata
+        filter_by_duration: Filtra per durata (minuti)
         featured_category: 'Corsi %{category}'
         featured_language: 'Corsi in'
         admin:
@@ -4871,7 +4883,7 @@ it:
     registration_requests:
       payment_link_sent: Il link di pagamento è stato inviato correttamente
       missing_stripe_price_id: Compila l'ID prezzo di Stripe
-      inconsistent_stripe_payment_mode: Le modalità di pagamento Stripe nei prodotti associati a questa richiesta di registrazione sono incoerenti, non possiamo generare un link di pagamento. Assicurati che tutti i tuoi prodotti abbiano la stessa modalità di pagamento.
+      inconsistent_stripe_payment_mode: Le modalità di pagamento Stripe nei prodotti associati a questa richiesta di registrazione sono incoerenti, non possiamo generare un link di pagamento. Controlla che tutti i tuoi prodotti abbiano la stessa modalità di pagamento.
       registration_request_rejected: La richiesta di registrazione è stata rifiutata
       registration_request_approved: La richiesta di registrazione è stata approvata
       approve_modal:
@@ -4965,7 +4977,7 @@ it:
     accept: Accetta tutto
     choose: Scegli
     no_thanks: Rifiuta tutto
-    accept_general: Questo sito utilizza i cookie, che puoi accettare cliccando su questo pulsante
+    accept_general: Continuando a navigare su questo sito, accetti l'utilizzo dei cookie per ottimizzare la tua esperienza e offrirti contenuti personalizzati in base alle tue esigenze. Puoi rifiutare questo utilizzo dei cookie in qualsiasi momento.
     authorizing: Puoi scegliere cosa autorizzare
     required: Solo cookie necessari
     performance: Cookie di performance

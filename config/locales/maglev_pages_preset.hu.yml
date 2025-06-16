@@ -1,0 +1,148 @@
+hu:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Új szervezet"
+      authors:
+        title: "Szerzők"
+      index:
+        title: "Főoldal"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content <b>lejátszási lista</b> A legjobb e-learning egy ajánlatban!"
+            subtitle: "A Rise Up Content előfizetési ajánlattal fokozza tanulói tanulási élményét célzott és interaktív online képzés révén."
+            cta: "Rólunk"
+            cta_primary: "Tekintse meg tanfolyamainkat"
+          content_image_description_list:
+            list_item_1:
+              title: "Mi ez?"
+              description: "Exkluzív Rise Up ajánlat, amely lehetővé teszi, hogy létrehozza ideális lejátszási listáját több szolgáltató legjobb tartalmainak kiválasztásával – <b>mindezt egyetlen ajánlaton belül!</b>"
+            list_item_2:
+              title: "Kinek szól?"
+              description: "Azoknak a Rise Up ügyfeleknek, akik belsőleg képzik alkalmazottaikat, és rugalmas, lebilincselő és optimalizált e-learning megoldást keresnek."
+          feature_process_list:
+            title: "Lejátszási lista"
+            subtitle: "Hogyan működnek a lejátszási listák?"
+            description: "Ajánljon az alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához igazított tartalmat."
+            list_item_1:
+              title: "Válassza ki a tartalmát"
+              description: "Böngésszen, és válasszon ki legalább 5 tartalmat, amely a legjobban megfelel az Ön igényeinek."
+            list_item_2:
+              title: "Teszteld a kiválasztott tartalmakat"
+              description: "Tapasztalja meg a kiválasztott tartalmakat mindenféle kötelezettség nélkül, és nézze meg, hogyan illeszkednek az Ön igényeihez."
+            list_item_3:
+              title: "Érvényesítse lejátszási listáját"
+              description: "Erősítse meg a kiválasztásait, és kapjon személyre szabott árajánlatot. Szükség esetén konzultáljon szakértőnkkel a lejátszási lista finomhangolásához."
+            list_item_4:
+              title: "Integráció"
+              description: "A visszaigazolást követően a Rise Up közvetlenül integrálja a lejátszási listáját a platformjába az azonnali használat érdekében."
+          content_logos_list:
+            title: "Partnereink"
+            subtitle: "A legjobb tartalomszolgáltatóink"
+            cta: "Az összes partner megtekintése"
+          content_logos_list_2:
+            title: "Ügyfeleink"
+            subtitle: "Általunk megbízható"
+          feature_key_points:
+            title: "Alapértékeink"
+            subtitle: "Fedezze fel összes digitális prezentációs szolgáltatásunkat"
+            list_item_1:
+              title: "Univerzális és célzott"
+              description: "Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Használja ki a Rise Up LMS/LXP rendszerébe gyorsan és egyszerűen integrált tartalom előnyeit."
+            list_item_3:
+              title: "Szakértő"
+              description: "Használja ki oktatási tervezőink és tartalomkészítőink szakértelmét."
+          feature_inline_details:
+            title: "Lejátszási lista"
+            subtitle: "Hogyan működnek a lejátszási listák?"
+            description: "Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához.Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához.Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához.Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához.Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához.Olyan tartalmat kínálunk, amely alkalmazkodik alkalmazottai nyelvéhez, szintjéhez és tanulási tempójához."
+          shop_spotlight_courses:
+            title: "Kiemelt tanfolyamok"
+            subtitle: "Tudjon meg többet felhasználóink havi legnépszerűbb tartalmairól."
+            cta:
+              text: "Összes tanfolyam megtekintése"
+              href: "#"
+            list_title: "Megfelelés"
+            list_title_2: "Menedzsment és vezetés"
+            list_title_3: "Műszaki"
+          shop_categories:
+            title: "Kategóriáink"
+            subtitle: "Ismerje meg az összes kategóriát"
+          feature_featured_course:
+            title: "Kiemelt <b>Top tanfolyam</b>"
+            description: "Fedezze fel és gyakorolja a hallgatási technikákat, hogy javítsa verbális és nonverbális viselkedését. Ultra-transzverzális készség, amely hasznos bármilyen interperszonális kommunikációs helyzetben."
+            cta:
+              text: "Tudj meg többet"
+              href: "#"
+          content_video_and_description:
+            title: "Jobb kommunikáció <b>aktív hallgatás</b> révén"
+            description: "Fedezze fel és gyakorolja a hallgatási technikákat verbális és nonverbális viselkedésének javítása érdekében. Rendkívül sokoldalú készség, amely bármilyen személyközi kommunikációs helyzetben hasznos."
+            cta:
+              text: "Bővebben"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "30 éve képzünk felhőalapú számítástechnikára!"
+          testimonial_slider:
+            title: "Ajánlások"
+            subtitle: "Mit mondanak rólunk"
+          contact_content_image:
+            title: "Találja meg az Önnek megfelelő tanfolyamot"
+            body: "Könnyen megtalálhatja az igényeinek megfelelő tanfolyamot, vagy hagyhatja, hogy intelligens ajánlásaink a legjobb tanulási élményhez vezessék."
+            cta_primary:
+              text: "Próbálja ki tartalmainkat"
+              href: "#"
+            cta_secondary:
+              text: "Kapcsolatfelvétel"
+              href: "#"
+            contact_function: "Biztosítási tanácsadó"
+            contact_us_title: "Kapcsolatfelvétel"
+            skill_1:
+              title: "Személyes készségek"
+            skill_2:
+              title: "Szakmai készségek"
+            skill_3:
+              title: "Szabályozási tanfolyamok"
+          footer_01:
+            catch_phrase: "Munkavállalók felkészítése a karrierváltásra továbbképzés révén"
+      contact:
+        title: "Kapcsolatfelvétel"
+        sections:
+          contact_simple:
+            title: "Kapcsolatfelvétel"
+            body: "Lorem ipsum..."
+            form_title: "Üzenet küldése"
+      select_account:
+        title: "Fiók kiválasztása"
+        sections:
+          select_account:
+            individual_account_title: "Egyéni fiók létrehozása"
+            individual_account_body: "Az egyéni fiók lehetővé teszi a katalógus megtekintését és képzési tanfolyamok vásárlását saját képzésére."
+            team_account_title: "Vállalati fiók létrehozása"
+            team_account_body: "<strong>Miért hozzon létre vállalati fiókot?</strong>A vállalati fiók lehetővé teszi, hogy csapatvezetőként több képzési tanfolyamot vásároljon, és mindegyiket hozzárendelje az érintett alkalmazottakhoz. <br> <strong>Hogyan regisztrálja csapatát?</strong> Minden megvásárolt képzési tanfolyam szerepel a fiókjában. Miután megadta csapata tagjainak adatait (vezetéknév, keresztnév, e-mail cím), e-mailt kapnak, hogy követhessék az Ön által hozzájuk rendelt képzési tanfolyamokat"
+            existing_account_title: "Már van fiókja? Jelentkezzen be"
+            existing_account_body: ""
+          account_01:
+            title: "Kérjük, válassza ki a létrehozni kívánt fiók típusát"
+            individual_account_title: "Egyéni fiók létrehozása"
+            individual_account_body: ""
+            team_account_title: "Vállalati fiók létrehozása"
+            team_account_body: ""
+            existing_account_title: "Már van fiókja? Bejelentkezés"
+            existing_account_body: ""
+      terms:
+        title: "Felhasználási feltételek"
+        sections:
+          text_left:
+            title: "Felhasználási feltételek"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Adatvédelmi irányelvek"
+        sections:
+          text_left:
+            title: "Adatvédelmi irányelvek"
+            body: "Lorem ipsum..."

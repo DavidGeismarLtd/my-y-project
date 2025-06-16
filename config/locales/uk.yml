@@ -261,7 +261,7 @@ uk:
         active_skills_filter: "Дозволяє фільтрувати курси за навичками."
         active_checkout_types_filter: "Дозволяє фільтрувати курси за економічною моделлю."
         active_fundings_filter: "Дозволяє фільтрувати курси за джерелом фінансування."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Дозволяє фільтрувати тренінги за категорією."
         show_filters_on_homepage: "Дозволяє відображати фільтри на головній сторінці."
         enable_search: "Активує пошук у каталозі."
         google_map_api_key: "Дозволяє налаштувати автозаповнення адреси у ваших формах (наприклад, для реєстрації)."
@@ -833,6 +833,9 @@ uk:
         two_to_ten: Від 2 до 10
         eleven_to_one_hundred: Від 11 до 100
         more_than_one_hundred: Більше ніж 100
+        less_than_1000: Менше 1000
+        less_than_5000: Менше 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ uk:
           two_to_ten: Від 2 до 10
           eleven_to_one_hundred: Від 11 до 100
           more_than_one_hundred: Більше ніж 100 перегляд
+          less_than_1000: Менше 1000
+          less_than_5000: Менше 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ uk:
           two_to_ten: Від 2 до 10
           eleven_to_one_hundred: Від 11 до 100
           more_than_one_hundred: Більше ніж 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3577,6 +3586,9 @@ uk:
           two_to_ten: Від 2 до 10
           eleven_to_one_hundred: Від 11 до 100
           more_than_one_hundred: Більше ніж 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

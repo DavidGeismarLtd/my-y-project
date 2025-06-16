@@ -1,0 +1,148 @@
+en-CA:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "New Organization"
+      authors:
+        title: "Authors"
+      index:
+        title: "Home"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content <b>Playlist</b> Your Best-of e-Learning in One Offer!"
+            subtitle: "With the Rise Up Content subscription offering, enhance your learners learning experience through targeted and interactive online training."
+            cta: "More about us"
+            cta_primary: "Check our courses"
+          content_image_description_list:
+            list_item_1:
+              title: "What is it?"
+              description: "An exclusive Rise Up offer that lets you create your ideal playlist by selecting the best content from multiple providers-<b>all within a single offer!</b>"
+            list_item_2:
+              title: "For who is it for?"
+              description: "For Rise Up clients who train their employees internally and are looking for a flexible, engaging, and optimized e-learning solution."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees."
+            list_item_1:
+              title: "Select Your Content"
+              description: "Browse and choose a minimum of 5 pieces of content that best suit your needs."
+            list_item_2:
+              title: "Test Your Selections"
+              description: "Experience the selected content without any commitment and see how it fits your need."
+            list_item_3:
+              title: "Validate your playlist"
+              description: "Confirm your selections and receive a personalized quote. If needed, consult with our expert to fine-tune your playlist."
+            list_item_4:
+              title: "Integration"
+              description: "Once confirmed, Rise Up integrates your playlist directly into your platform for immediate use."
+          content_logos_list:
+            title: "Our partners"
+            subtitle: "Our best content providers"
+            cta: "See all partners"
+          content_logos_list_2:
+            title: "Our customers"
+            subtitle: "Trusted by"
+          feature_key_points:
+            title: "Our core values"
+            subtitle: "Explore all our presentation digital services"
+            list_item_1:
+              title: "Universal and targeted"
+              description: "Offer content adapted to the language, level and learning pace of your employees."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Benefit from content integrated quickly and easily into your Rise Up LMS/LXP."
+            list_item_3:
+              title: "Expert"
+              description: "Benefit from the expertise of our instructional designers and content creators."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "How playlists works ?"
+            description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
+          shop_spotlight_courses:
+            title: "Courses in the spotlight"
+            subtitle: "Find out more about our users most popular content of the month."
+            cta:
+              text: "See all courses"
+              href: "#"
+            list_title: "Compliance"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technical"
+          shop_categories:
+            title: "Our categories"
+            subtitle: "Get to know all the categories"
+          feature_featured_course:
+            title: "Spotlight on a <b>Top Course</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            cta:
+              text: "Read more"
+              href: "#"
+          content_video_and_description:
+            title: "Better communication through <b>active listening</b>"
+            description: "Discover and practice listening techniques to improve your verbal and non-verbal behavior. An ultra-transversal skill, useful in any interpersonal communication situation."
+            cta:
+              text: "Read more"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "We have been training you in cloud computing for 30 years!"
+          testimonial_slider:
+            title: "Testimonials"
+            subtitle: "What people say about us"
+          contact_content_image:
+            title: "Find the Right Course for You"
+            body: "Easily find the perfect course for your needs or let our smart recommendations guide you to the best learning experience."
+            cta_primary:
+              text: "Try our content"
+              href: "#"
+            cta_secondary:
+              text: "Contact us"
+              href: "#"
+            contact_function: "Insurance Consultant"
+            contact_us_title: "Contact us"
+            skill_1:
+              title: "Soft skills"
+            skill_2:
+              title: "Hard skills"
+            skill_3:
+              title: "Regulatory Courses"
+          footer_01:
+            catch_phrase: "Preparing employees for career changes through upskilling"
+      contact:
+        title: "Contact Us"
+        sections:
+          contact_simple:
+            title: "Contact Us"
+            body: "Lorem ipsum..."
+            form_title: "Send a message"
+      select_account:
+        title: "Select an account"
+        sections:
+          select_account:
+            individual_account_title: "Create an individual account"
+            individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
+            team_account_title: "Create a business account"
+            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+            existing_account_title: "Already have an account? Sign in"
+            existing_account_body: ""
+          account_01:
+            title: "Please select the type of account you wish to create"
+            individual_account_title: "Create an individual account"
+            individual_account_body: ""
+            team_account_title: "Create a business account"
+            team_account_body: ""
+            existing_account_title: "Already have an account? Log in"
+            existing_account_body: ""
+      terms:
+        title: "Terms and Conditions"
+        sections:
+          text_left:
+            title: "Terms and Conditions"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Privacy Policy"
+        sections:
+          text_left:
+            title: "Privacy Policy"
+            body: "Lorem ipsum..."

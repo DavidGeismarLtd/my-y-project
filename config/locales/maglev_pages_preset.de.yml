@@ -10,20 +10,20 @@ de:
         sections:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
-            title: "Schaffen Sie kontinuierlich eine <b>lernen Kultur</b>"
-            subtitle: "Mit dem Rise Up Content-abonnementangebot verbessern Sie das Lernerlebnis Ihrer Lernenden durch gezielte und interaktive Online-klassen."
+            title: "Rise Up Inhalte <b>Wiedergabeliste</b> Das Beste vom e-Learning in einem Angebot!"
+            subtitle: "Mit dem Rise Up Inhalte Abonnementangebot verbessern Sie das Lernerlebnis Ihrer Lernenden durch gezieltes und interaktives Online-Training."
             cta: "Mehr über uns"
-            cta_primary: "Überprüfen Sie unsere Trainings"
+            cta_primary: "Sehen Sie sich unsere Trainings an"
           content_image_description_list:
             list_item_1:
               title: "Was ist das?"
-              description: "Ein exklusives Rise Up Angebot, das es Ihnen ermöglicht, Ihre ideale Playlist zu erstellen, indem Sie die besten Inhalte von mehreren Anbietern auswählen—<b>alles in einem einzigen Angebot!</b>"
+              description: "Ein exklusives Rise Up Angebot, das es Ihnen ermöglicht, Ihre ideale Wiedergabeliste zu erstellen, indem Sie die besten Inhalte von mehreren Anbietern auswählen—<b>alles in einem einzigen Angebot!</b>"
             list_item_2:
               title: "Für wen ist es?"
               description: "Für Rise Up Kunden, die ihre Mitarbeiter intern schulen und nach einer flexiblen, ansprechenden und optimierten E-Learning-Lösung suchen."
           feature_process_list:
-            title: "Playlist"
-            subtitle: "Wie funktioniert Playlists?"
+            title: "Wiedergabeliste"
+            subtitle: "Wie funktionieren Wiedergabelisten?"
             description: "Bieten Sie Inhalte an, die an die Sprache, das Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
             list_item_1:
               title: "Wählen Sie Ihre Inhalte aus"
@@ -32,11 +32,11 @@ de:
               title: "Testen Sie Ihre Auswahl"
               description: "Erleben Sie die ausgewählten Inhalte ohne Verpflichtungen und sehen Sie, wie sie zu Ihren Bedürfnissen passen."
             list_item_3:
-              title: "Bestätigen Sie Ihre Playlist"
-              description: "Bestätigen Sie Ihre Auswahl und erhalten Sie ein personalisiertes Angebot. Konsultieren Sie gegebenenfalls unseren Experten, um Ihre Playlist zu optimieren."
+              title: "Bestätigen Sie Ihre Wiedergabeliste"
+              description: "Bestätigen Sie Ihre Auswahl und erhalten Sie ein personalisiertes Angebot. Konsultieren Sie gegebenenfalls unseren Experten, um Ihre Wiedergabeliste zu optimieren."
             list_item_4:
               title: "Integration"
-              description: "Sobald bestätigt, integriert Rise Up Ihre Playlist direkt in Ihre Plattform für den sofortigen Einsatz."
+              description: "Sobald bestätigt, integriert Rise Up Ihre Wiedergabeliste direkt in Ihre Plattform zur sofortigen Verwendung."
           content_logos_list:
             title: "Unsere Partner"
             subtitle: "Unsere besten Inhaltsanbieter"
@@ -49,17 +49,17 @@ de:
             subtitle: "Entdecken Sie alle unsere digitalen Präsentationsdienste"
             list_item_1:
               title: "Universell und zielgerichtet"
-              description: "Bieten Sie Inhalte an, die an die Sprache, das Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
+              description: "Bieten Sie Inhalte an, die an die Sprache, das Niveau und das Lerntempo Ihrer Angestellten angepasst sind."
             list_item_2:
               title: "Plug & Play"
               description: "Profitieren Sie von Inhalten, die schnell und einfach in Ihr Rise Up LMS/LXP integriert werden können."
             list_item_3:
               title: "Experte"
-              description: "Profitieren Sie von der Expertise unserer Instructional Designer und Inhaltsersteller."
+              description: "Profitieren Sie von der Expertise unserer Bildungsdesigner und Inhaltsersteller."
           feature_inline_details:
-            title: "Playlist"
-            subtitle: "Wie funktionieren Playlists?"
-            description: "Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind.Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
+            title: "Wiedergabeliste"
+            subtitle: "Wie funktionieren Wiedergabelisten?"
+            description: "Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind. Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind. Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind. Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind. Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind. Bieten Sie Inhalte an, die an die Sprache, den Level und das Lerntempo Ihrer Mitarbeiter angepasst sind."
           shop_spotlight_courses:
             title: "Trainings im Rampenlicht"
             subtitle: "Erfahren Sie mehr über die beliebtesten Inhalte unserer Benutzer des Monats."
@@ -67,13 +67,13 @@ de:
               text: "Alle Trainings anzeigen"
               href: "#"
             list_title: "Compliance"
-            list_title_2: "Management & Leadership"
+            list_title_2: "Management & Führung"
             list_title_3: "Technik"
           shop_categories:
             title: "Unsere Kategorien"
             subtitle: "Lernen Sie alle Kategorien kennen"
           feature_featured_course:
-            title: "Im Fokus: ein <b>Top Kurs</b>"
+            title: "Fokus auf ein <b>Top-Training</b>"
             description: "Entdecken und üben Sie Hörtechniken zur Verbesserung Ihres verbalen und nonverbalen Verhaltens. Eine universelle Fähigkeit, die in jeder zwischenmenschlichen Kommunikationssituation nützlich ist."
             cta:
               text: "Weiterlesen"
@@ -83,7 +83,7 @@ de:
             description: "Entdecken und üben Sie Zuhörtechniken, um Ihr verbales und nonverbales Verhalten zu verbessern. Eine übergreifende Fähigkeit, die in jeder zwischenmenschlichen Kommunikationssituation nützlich ist."
             cta:
               text: "Weiterlesen"
-              href: "Weiterlesen"
+              href: "#"
           all_products:
             title: "Cloud Academy"
             subtitle: "Wir schulen Sie seit 30 Jahren im Bereich Cloud-Computing!"
@@ -91,20 +91,20 @@ de:
             title: "Erfahrungsberichte"
             subtitle: "Das sagen die Leute über uns"
           contact_content_image:
-            title: "Finden Sie den richtigen Kurs für sich"
-            body: "Finden Sie ganz einfach den perfekten Training für Ihre Bedürfnisse oder lassen Sie sich von unseren intelligenten Empfehlungen zum besten Lernerlebnis führen."
+            title: "Finden Sie das richtige Training für Sie"
+            body: "Finden Sie ganz einfach das perfekte Training für Ihre Bedürfnisse oder lassen Sie sich von unseren intelligenten Empfehlungen zum besten Lernerlebnis führen."
             cta_primary:
-              text: "Inhalt testen"
-              href: "##"
+              text: "Unsere Inhalte ausprobieren"
+              href: "#"
             cta_secondary:
               text: "Uns kontaktieren"
-              href: "##"
+              href: "#"
             contact_function: "Versicherungsberater"
             contact_us_title: "Uns kontaktieren"
             skill_1:
               title: "Soft Skills"
             skill_2:
-              title: "Hard Fähigkeiten"
+              title: "Hard Skills"
             skill_3:
               title: "Schulungskurse"
           footer_01:
@@ -121,10 +121,10 @@ de:
         sections:
           select_account:
             individual_account_title: "Erstellen Sie ein individuelles Konto"
-            individual_account_body: "Mit dem individuellen Konto können Sie den Katalog einsehen und Schulungen kaufen, um sich weiterzubilden."
-            team_account_title: "Erstellen Sie ein Geschäftskonto"
-            team_account_body: "<strong>Warum ein Geschäftskonto erstellen?</strong> Mit einem Geschäftskonto können Sie als Teamleiter mehrere Schulungen erwerben und diese jeweils den betreffenden Mitarbeitern zuweisen. <br> <strong>Wie registriere ich mein Team?< /strong> Alle gekauften Schulungen werden in Ihrem Konto aufgelistet. Sobald Sie die Informationen Ihrer Teammitglieder (Nachname, Vorname, E-Mail-Adresse) eingegeben haben, erhalten diese eine E-Mail, damit sie die von Ihnen zugewiesenen Schulungen verfolgen können Sie"
-            existing_account_title: "Sie haben bereits ein Konto? Anmeldung"
+            individual_account_body: "Mit dem individuellen Konto können Sie den Katalog einsehen und Trainingskurse kaufen, um sich weiterzubilden."
+            team_account_title: "Ein Geschäftskonto erstellen"
+            team_account_body: "<strong>Warum ein Geschäftskonto erstellen?</strong> Mit einem Geschäftskonto können Sie als Teamleiter mehrere Trainingskurse erwerben und diese jeweils den betreffenden Mitarbeitern zuweisen. <br> <strong>Wie registriere ich mein Team?</strong> Alle gekauften Trainingskurse werden in Ihrem Konto aufgelistet. Sobald Sie die Informationen Ihrer Teammitglieder (Nachname, Vorname, E-Mail-Adresse) eingegeben haben, erhalten diese eine E-Mail, damit sie die von Ihnen zugewiesenen Trainingskurse folgen können"
+            existing_account_title: "Sie haben bereits ein Konto? Anmelden"
             existing_account_body: ""
           account_01:
             title: "Bitte wählen Sie den Kontotyp aus, den Sie erstellen möchten"

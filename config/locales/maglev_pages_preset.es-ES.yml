@@ -17,33 +17,33 @@ es:
           content_image_description_list:
             list_item_1:
               title: "¿Qué es?"
-              description: "Una oferta exclusiva de Rise Up que le permite crear su lista de reproducción ideal seleccionando el mejor contenido de múltiples proveedores—<b>¡todo dentro de una sola oferta!</b>"
+              description: "Una oferta exclusiva de Rise Up que le permite crear su lista de reproducción ideal seleccionando el mejor contenido de varos proveedores, <b>¡todo dentro de una sola oferta!</b>"
             list_item_2:
               title: "¿Para quién es?"
-              description: "Para clientes de Rise Up que capacitan a sus empleados internamente y buscan una solución de formación online flexible, atractiva y optimizada."
+              description: "Para clientes de Rise Up que forman a sus empleados internamente y buscan una solución de formación online flexible, atractiva y optimizada."
           feature_process_list:
-            title: "Lista de Reproducción"
+            title: "Lista de reproducción"
             subtitle: "¿Cómo funcionan las listas de reproducción?"
             description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
             list_item_1:
-              title: "Seleccione Su Contenido"
+              title: "Seleccione su contenido"
               description: "Explore y elija un mínimo de 5 piezas de contenido que mejor se adapten a sus necesidades."
             list_item_2:
-              title: "Prueba sus Selecciones"
+              title: "Pruebe sus selecciones"
               description: "Experimente el contenido seleccionado sin ningún compromiso y vea cómo se adapta a sus necesidades."
             list_item_3:
               title: "Valide su lista de reproducción"
-              description: "Confirme sus selecciones y reciba una cotización personalizada. Si es necesario, consulte con nuestro experto para ajustar su lista de reproducción."
+              description: "Confirme sus selecciones y reciba un presupuesto personalizado. Si fuera necesario, consulte con nuestro experto para ajustar su lista de reproducción."
             list_item_4:
               title: "Integración"
-              description: "Una vez confirmado, Rise Up integra su lista de reproducción directamente en su plataforma para su uso inmediato."
+              description: "Una vez confirmada, Rise Up integra su lista de reproducción directamente en su plataforma para su uso inmediato."
           content_logos_list:
             title: "Nuestros socios"
             subtitle: "Nuestros mejores proveedores de contenido"
             cta: "Ver todos los socios"
           content_logos_list_2:
             title: "Nuestros clientes"
-            subtitle: "Confiado por"
+            subtitle: "Con la confianza de"
           feature_key_points:
             title: "Nuestros valores fundamentales"
             subtitle: "Explore todos nuestros servicios digitales de presentación"
@@ -67,14 +67,14 @@ es:
               text: "Ver todos los cursos"
               href: "#"
             list_title: "Cumplimiento"
-            list_title_2: "Gestión & Liderazgo"
+            list_title_2: "Gestión y liderazgo"
             list_title_3: "Técnico"
           shop_categories:
             title: "Nuestras categorías"
             subtitle: "Conozca todas las categorías"
           feature_featured_course:
-            title: "Destacado en un <b>Curso Top</b>"
-            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultra-transversal, útil en cualquier situación de comunicación interpersonal."
+            title: "Destacado en uno de los <b>mejores cursos</b>"
+            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultra transversal, útil en cualquier situación de comunicación interpersonal."
             cta:
               text: "Leer más"
               href: "#"

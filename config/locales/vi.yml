@@ -833,6 +833,9 @@ vi:
         two_to_ten: Giữa 2 và 10
         eleven_to_one_hundred: Giữa 11 và 100
         more_than_one_hundred: Hơn 100 lượt xem
+        less_than_1000: Ít hơn 1000
+        less_than_5000: Ít hơn 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ vi:
           two_to_ten: Giữa 2 và 10
           eleven_to_one_hundred: Giữa 11 và 100
           more_than_one_hundred: Hơn 100
+          less_than_1000: Ít hơn 1000
+          less_than_5000: Ít hơn 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: Trình độ BEP CAP
           bac: Trình độ BAC
@@ -2439,6 +2445,9 @@ vi:
           two_to_ten: Giữa 2 và 10
           eleven_to_one_hundred: Giữa 11 và 100
           more_than_one_hundred: Hơn 100 lượt xem
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3403,6 +3412,9 @@ vi:
           two_to_ten: Giữa 2 và 10
           eleven_to_one_hundred: Giữa 11 và 100
           more_than_one_hundred: Hơn 100 lượt xem
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

@@ -656,7 +656,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
-      stripe_checkout_allow_promo_code: Autoriser le code promo
+      stripe_checkout_allow_promo_code: Autoriser le code promotionnel
       global_config: Configuration globale
       rise_up_base_url: URL de base Rise Up
       iban: IBAN
@@ -833,6 +833,9 @@ fr:
         two_to_ten: De 2 à 11
         eleven_to_one_hundred: De 11 à 100
         more_than_one_hundred: Plus de 100
+        less_than_1000: Less than 1000
+        less_than_5000: Less than 5000
+        more_than_5000: Plus de 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1456,7 +1459,7 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
-        stripe_checkout_allow_promo_code: Autoriser le code promo
+        stripe_checkout_allow_promo_code: Autoriser le code promotionnel
         global_config: Configuration globale
         rise_up_base_url: URL de base Rise Up
         iban: IBAN
@@ -1633,6 +1636,9 @@ fr:
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: Plus de 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2262,7 +2268,7 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
-        stripe_checkout_allow_promo_code: Autoriser le code promo
+        stripe_checkout_allow_promo_code: Autoriser le code promotionnel
         global_config: Configuration globale
         rise_up_base_url: URL de base Rise Up
         iban: IBAN
@@ -2439,6 +2445,9 @@ fr:
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
+          less_than_1000: Less than 1000
+          less_than_5000: Moins de 5000
+          more_than_5000: Plus de 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3284,7 +3293,7 @@ fr:
         font_css_rule: Valeur règle css (font-family)
         font_href: Lien typo
       global_config:
-        stripe_checkout_allow_promo_code: Autoriser le code promo
+        stripe_checkout_allow_promo_code: Autoriser le code promotionnel
         global_config: Configuration globale
         rise_up_base_url: URL de base Rise Up
         iban: IBAN
@@ -3461,6 +3470,9 @@ fr:
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: Plus de 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -4242,7 +4254,7 @@ fr:
       collaborators:
         placeholder: Rechercher des collaborateurs
       products:
-        placeholder: Rechercher
+        placeholder: Rechercher des formations
     collaborators:
       show:
         back_to_organization: Retour à l'organisation
@@ -4386,7 +4398,7 @@ fr:
               add_collaborator: Ajouter un collaborateur
               add_collaborators: Ajouter des collaborateurs (csv)
           products:
-            title: Vos contenus
+            title: Vos formations
         rows:
           sessions: sessions
           free_of_charge: Gratuit
@@ -4524,7 +4536,7 @@ fr:
       support: Assistance
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
       contect_page: Page de contact
-      training_available: Votre contenu est disponible !
+      training_available: Votre formation est disponible !
     cart:
       show:
         tax_info: Les éventuelles taxes seront calculées à l'étape de paiement
@@ -4699,9 +4711,9 @@ fr:
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
         select_quantity:
-          label: Sélectionner le nombre de collaborateurs que vous souhaitez inscrire
-        buy_for_collaborators: Inscrire vos collaborateurs
-        train_collaborators: Inscrire vos collaborateurs
+          label: Sélectionner le nombre de collaborateurs que vous souhaitez former
+        buy_for_collaborators: Former vos collaborateurs
+        train_collaborators: Former vos collaborateurs
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
@@ -4746,7 +4758,7 @@ fr:
         filter_by_skill: Filtrer par compétences
         filter_by_category: Filter par catégories
         filter_by_entity: Filtrer par partenaire
-        filter_by_duration: Filtrer par durée
+        filter_by_duration: Filtrer par durée (en minutes)
         featured_category: 'Formations %{category}'
         featured_language: 'Formations en'
         admin:
@@ -4956,7 +4968,7 @@ fr:
     accept: Accepter tout
     choose: Je choisis
     no_thanks: Refuser tout
-    accept_general: En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. vous pouvez vous opposer à cette utilisation
+    accept_general: En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. Vous pouvez vous opposer à cette utilisation à tout moment.
     authorizing: 'Vous autorisez:'
     required: Les cookies strictement necessaire (requis)
     performance: Les cookies de mesure de performance

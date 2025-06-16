@@ -839,6 +839,9 @@ en:
         two_to_ten: Between 2 and 10
         eleven_to_one_hundred: Between 11 and 100
         more_than_one_hundred: More than 100
+        less_than_1000: Less than 1000
+        less_than_5000: Less than 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC

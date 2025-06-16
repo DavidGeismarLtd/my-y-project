@@ -1,0 +1,4925 @@
+zh-TW:
+  screen_reader:
+    cart:
+      heading: "購物車中的商品"
+      remove_item: "移除"
+    social:
+      linkedin: "領英"
+      twitter: "推特"
+    menu:
+      main: "開啟主選單"
+      close: "關閉選單"
+    filters:
+      title: "篩選器"
+    pagination:
+      previous: "上一頁"
+      next: "下一頁"
+    contact:
+      phone: "電話號碼"
+      email: "電子郵件"
+      address: "地址"
+    quantity:
+      label: "數量，基本 T 恤"
+    organizations:
+      phone: "電話號碼"
+      email: "電子郵件"
+    newsletter:
+      email: "電子郵件地址"
+  demos:
+    catalog:
+      title: 您的全新目錄已上線
+      subtitle: 查看卡片以進一步了解如何使用它！
+  account_registration:
+    title: 在不到一分鐘的時間內啟動您的已連接培訓目錄
+  build_account:
+    navigation:
+      previous: 上一步
+      next: 下一步
+      submit: 提交
+    steps:
+      ready_to_start:
+        title: "讓我們開始吧。我們將透過幾個步驟設定您的帳戶。準備好了嗎？"
+        subtitle: "我們將根據您的業務需求協助您進行設定。"
+      account_email:
+        title: "帳戶電子郵件"
+        subtitle: "請提供您的電子郵件地址。"
+      subdomain_configuration:
+        title: "子網域設定"
+        subtitle: "這是將部署您網站的子網域。例如：myshop.yunoo.io。您之後將能夠在您自己的網域名稱上部署您的網站。"
+        site_url: "您的目錄將於以下網址提供："
+      language_selection:
+        title: "語言選擇"
+        subtitle: "選擇您帳戶的主要語言。"
+      currency_selection:
+        title: "貨幣選擇"
+        subtitle: "選擇交易的預設貨幣。"
+      lms_type_selection:
+        title: "LMS 類型選擇"
+        subtitle: "這是您要將 Yunoo 連線到的 LMS。您的 LMS 不在清單中嗎？<a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>請聯繫我們，以便我們將其新增！</a>"
+      recaptcha:
+        title: "驗證碼"
+        subtitle: "請確認您不是機器人。"
+  yunoo_lms:
+    navbar:
+      course_shop: 返回商店
+      courses: 您的課程
+  paths:
+    paths:
+      index:
+        view_path: 開始課程
+        title: "您可以存取的所有課程："
+    show:
+      start_course: 開始
+      table_of_content: 目錄
+    show_step:
+      table_of_content: 目錄
+      previous: "上一步"
+      next: "下一步"
+      finish: "完成 🎉"
+      no_video: "沒有可用的影片"
+    finish:
+      title: 路徑已完成
+      subtitle: 恭喜，您已完成路徑！
+      link: 尋找新課程
+  magic_forms:
+    domain: 您的帳戶將部署於
+  stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: 買家全名
+            learner_full_name: 學習者全名
+            training_details: 訓練詳細資訊
+    connected_accounts:
+      registration_completed: 您的 Stripe 帳戶已成功建立
+  register:
+    title: 在不到一分鐘的時間內啟動您的已連接培訓目錄
+  multi_step_form:
+    navigation_buttons:
+      submit: 提交
+      next: 下一步
+      previous: 上一步
+  flash:
+    invoices:
+      create:
+        success: "您的發票正在產生中"
+    quotes:
+      create:
+        success: 您的報價請求已成功登記，我們將盡快與您聯繫以提供報價
+      accept:
+        success: 您已接受報價，您將收到一張發票以完成購買
+    registrations:
+      swap: "您已成功交換您的註冊"
+    forced_revocation_links:
+      update:
+        revocation_complete: 謝謝，您的撤銷已成功處理，您無需執行任何其他操作。
+        revocation_incomplete: 感謝您，您的撤銷已成功處理，但您仍有 %{count} 項撤銷待進行。
+        alert_empty: 您尚未選擇任何要撤銷的註冊
+        alert_excess: 您選擇了太多要撤銷的註冊
+  languages:
+    fr: '法文'
+    en: '英文'
+    de: '德文'
+    es: '西班牙文'
+    it: '義大利文'
+    ru: '俄文'
+    pt: '葡萄牙文'
+    nl: '荷蘭文'
+    pl: '波蘭文'
+    ja: '日文'
+    ko: '韓文'
+    tr: '土耳其文'
+    zh-CN: '簡體中文'
+    available_in: 提供以下語言
+    self_translated:
+      en: '英文'
+      fr: '法文'
+      es: '西班牙文'
+      de: '德文'
+      it: '義大利文'
+      pl: '波蘭文'
+      ru: '俄文'
+      ja: '日文'
+      zh: '中文'
+      ar: '阿拉伯文'
+      pt: '葡萄牙文'
+  learning_management_systems:
+    moodle: Moodle
+    three_sixty_learning: "360Learning"
+    rise_up: RiseUp
+    canvas_instructure: Canvas
+  direct_checkouts:
+    already_subscribed:
+      message: 您已註冊此課程。要存取它，請按一下「存取課程」。
+  collaborators:
+    remove_collaborator_from_organization:
+      success: 已從您的組織中成功移除協作者
+      error: 發生錯誤，請稍後再試或聯繫系統管理員
+  collaborators_controller:
+    create:
+      success: '已成功建立協作者'
+      failure: '無法儲存協作者'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "我們目前正在處理您的檔案，請稍後重新載入您的頁面以查看協作者"
+      error_message: "導入檔案時發生錯誤，請稍後再試：%{errors}"
+    create:
+      success_message: '感謝您建立商業帳戶。您現在可以為您的團隊購買培訓。'
+      error_message: '以下錯誤導致您的帳戶無法建立 %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: 您的指派已發送，請查看您的電子郵件以取得摘要。
+    register_collaborator_to_learning_items:
+      notice_message: 您的指派已發送，請查看您的電子郵件以取得摘要。
+  import_collaborators_mailer:
+    errors:
+      subject: 無法建立協作者
+      not_created: 匯入期間發生錯誤，且某些協作者無法儲存
+      not_registered_header:
+        collaborator: 錯誤
+  register_collaborators_mailer:
+    subject: 您的指派審查
+    recap:
+      successfully_created: 以下員工已註冊培訓
+      registered_header:
+        collaborator: 協作者
+        learning_item: 培訓
+      not_created: 以下員工無法註冊培訓
+      not_registered_header:
+        collaborator: 協作者
+        learning_item: 訓練
+        error: 錯誤訊息
+  recap:
+    not_created: 以下協作者無法註冊訓練課程
+    not_registered_header:
+      collaborator: 協作者
+      learning_item: 訓練課程
+      error: 錯誤訊息
+  banner:
+    free_trial_ending: "您的免費試用將於 <strong style='color: white'> %{remaining_free_trial_days} 天</strong>後結束。請<a href='https://www.yunoo.io/en/request-a-demo'>聯絡我們</a>以繼續使用 Yunoo。"
+    contact_us: 這是示範版本，請透過 contact@yunoo.io 或 +33622247331 與我們聯絡以取得您自己的平台
+    training_teams: 正在訓練團隊嗎？透過這種方式建立
+    organization_account: 企業帳戶
+  checkout:
+    organizations:
+      add_budget: '購買訓練預算，價值：'
+    errors:
+      cart_already_includes_item: 此產品已新增至購物車
+      full_session: "%{session_details} 已額滿，無法再容納新的參與者。請選擇其他場次。"
+      stripe:
+        api_error: '發生錯誤，請稍後再試'
+        invalid_request: '發生錯誤，請聯絡網站管理員：%{error}'
+        live_key_for_test_user_mismatch: 您正在使用測試使用者，但此帳戶現在是正式啟用的。
+        cart_total_max_amount_exceeded: 您的購買金額不能超過 €10,000
+  errors:
+    invalid_sessions_selection_mode: "請為「場次選擇模式」選擇「不適用」"
+    missing_sessions_selection_mode: "請為「場次選擇模式」選擇一個值"
+    messages:
+      blank_in_locale: "不可空白"
+      conflict_with_subscription_pricing: "如果已啟用「允許線上付款」，則無法啟用"
+      conflict_with_registration_request: "如果已啟用「允許透過表單請求註冊」，則無法啟用"
+      not_saved: 我們無法註冊您的帳戶
+  stripe_account_created:
+    success: 您的 Stripe 帳戶已成功連線至 Yunoo！
+  embedded_videos:
+    wrong_format: '不支援的格式。支援的提供者為 YouTube 或 Vimeo'
+    youtube:
+      wrong_format: 格式錯誤，請遵循 %{embed_pattern} 或 %{watch_pattern}
+    vimeo:
+      wrong_format: 格式錯誤，請遵循 %{embed_pattern} 或 %{watch_pattern}
+  user:
+    delete:
+      cta: 刪除您的帳戶
+      success: 您的帳戶已被刪除。很遺憾看到您離開
+  popup:
+    confirm: 您確定嗎？
+  user_not_authorized: 您沒有存取此資源的權限
+  administrate:
+    greetings: "早安，%{name}！"
+    syncs:
+      last_lms_sync_date: 上次 LMS 同步
+    field_hints:
+      product:
+        product_access_period_in_days: 使用者可以存取產品的天數。
+        activation_date: "使用者將在 Riseup 上啟用的日期。未啟用的使用者不會消耗授權。僅適用於尚未啟用的使用者。"
+        main_video: "將顯示在產品頁面頂部的 YouTube 或 Vimeo 影片 - 從 YouTube -> 分享 -> 嵌入 (僅限網址) 取得網址。"
+        sessions_selection_mode: "場次選擇模式決定您是否要允許客戶選擇他們要註冊的場次。"
+        rise_up_groups: "与此課程相關的 Riseup 群組 - 學員將會自動新增至這些群組。"
+        payment_mode: "您產品的付款模式。在測試模式中，如果您使用的是 Stripe，您可以使用測試卡進行購買 - 4242424242424242。"
+        stripe_payment_mode: "您產品的付款模式。在測試模式中，您可以使用測試卡進行購買 - 4242424242424242。"
+        display_price_kind: "產品頁面上顯示的價格類型。"
+        publication_status: "產品將發佈的語言。"
+        catalogs: "此產品將顯示的目錄。"
+      global_config:
+        live_stripe_webhook_signature: "Stripe在正式模式下發送webhook的簽章，以驗證請求的真實性。"
+        test_stripe_webhook_signature: "Stripe在測試模式下發送webhook的簽章，以驗證請求的真實性。"
+        timezone: "時區 - 您的學員將會使用此時區在 LMS 中建立。"
+        email_recipient: "通知收件人電子郵件 (帳戶建立、購買等)。"
+        backoffice_language: "後台語言。"
+        activate_authors_module: "將在目錄中建立作者的專用頁面。"
+        active_languages_filter: "允許依語言篩選課程。"
+        active_skills_filter: "允許依技能篩選課程。"
+        active_checkout_types_filter: "允許依經濟模式篩選課程。"
+        active_fundings_filter: "允許依資金篩選課程。"
+        active_categories_filter: "允許依類別篩選課程。"
+        show_filters_on_homepage: "允許在首頁上顯示篩選器。"
+        enable_search: "啟用目錄中的搜尋功能。"
+        google_map_api_key: "在您的表單中啟用地址自動完成 (例如，用於註冊)。"
+        maintenance_mode: "允許將網站設定為維護模式。"
+        revocation_notice_period_in_days: "自動撤銷授權的天數。從此時起，系統將會傳送通知給組織的經理，以便在 B2B 訂閱的授權數量減少時選擇要撤銷的學員。如果未做出選擇，系統將會自動撤銷某些學員的授權。"
+        subscription_grace_period_in_days: "自動撤銷授權前的寬限期。範例：如果訂閱於 12/10 結束，而寬限期為 7 天，則授權將於 12/17 撤銷。"
+    fields:
+      active_storage:
+        upload_a_file: 上傳檔案
+        actual_file: 實際檔案
+    stats:
+      customer_count: 已建立的帳戶數量
+      total_turnover: 總收入
+      ticket_todo_count: 待處理的票證數量
+      ticket_done_count: 已處理的票證數量
+      payment_transaction_count: 交易數量
+      registration_count: 註冊數量
+    rise_up:
+      collection_header:
+        actions: 動作
+      back_to_app: 返回網站
+      search_results: 搜尋結果
+      results_count: "%{resources_count} 筆結果"
+      no_results: 沒有結果
+      responsive_tabs:
+        content: 內容
+        filter: 篩選器
+      header:
+        my_account: 我的帳戶
+        dashboard: 儀表板
+        security: 安全性
+      actions:
+        view_resource: 檢視
+        new_resource: 建立 %{resource}
+        edit_resource: 編輯 %{resource}
+        show_resource: 詳細資訊 %{resource}
+        back_to_list: 返回列表
+        create: 建立
+    actions:
+      create: 建立
+      destroy: 刪除
+      show_resource: 返回 %{name}
+      back_to_list: 返回列表
+    navigation:
+      back_to_app: 返回目錄
+  devise:
+    registrations:
+      user:
+        signed_up: "您已成功註冊！"
+      alerts:
+        sign_ups_not_enabled: 目前不允許註冊
+    collaborators_excluded: 協作者帳戶無法存取購買平台，請前往我們的線上學習平台
+    registration:
+      terms_of_use: 使用條款
+      and: 以及我們的
+      accept_terms: 註冊即表示您同意我們的
+    omniauth_callbacks:
+      user:
+        failure: "無法透過 %{kind} 驗證您的身份，因為「%{reason}」。"
+        success: 您已成功登入
+    failure:
+      administrator:
+        already_authenticated_as_user: 您已以使用者身份登入，請先登出
+        already_authenticated: 您已通過身份驗證
+        not_found_in_database: 此帳戶與我們的記錄不符
+      unauthenticated: 您必須先登入或註冊才能繼續。
+      unconfirmed: 您必須先確認您的電子郵件地址才能繼續。
+      locked: 您已成功註冊。但是，由於您的帳戶已被鎖定，我們無法讓您登入。
+      invalid: '%{authentication_keys} 或密碼無效。'
+      invalid_token: 驗證碼不正確。
+      timeout: 您的工作階段已逾期。請重新登入以繼續。
+      inactive: 您已成功註冊。但是，由於您的帳戶尚未啟用，我們無法讓您登入。
+      user:
+        already_authenticated_as_user: 您已以使用者身分登入，請先登出
+        already_authenticated: 您已通過身份驗證
+        not_found_in_database: 此帳戶與我們的記錄不符
+        unauthenticated: 您必須先登入或註冊才能繼續。
+        unconfirmed: 您必須先確認您的電子郵件地址才能繼續。
+        locked: 您已成功註冊。但是，由於您的帳戶已被鎖定，我們無法讓您登入。
+        invalid: '%{authentication_keys} 或密碼無效。'
+        invalid_token: 驗證碼不正確。
+        timeout: 您的工作階段已逾期。請重新登入以繼續。
+        inactive: 您已成功註冊。但是，由於您的帳戶尚未啟用，我們無法讓您登入。
+    sessions:
+      signed_out: 已成功登出。
+      signed_in: 成功登入
+      user:
+        signed_out: 已成功登出。
+        signed_in: 已成功登入。
+      administrator:
+        signed_in: 已成功登入。
+        signed_out: 已成功登出。
+    passwords:
+      edit:
+        change_your_password: 請變更您的密碼
+        change_my_password: 請變更您的密碼
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - 確認說明"
+      invitation_instructions:
+        organization_owner:
+          subject: "恭喜您在 %{account_name} 上建立您的企業帳戶！"
+        account_owner:
+          subject: "您在 Yunoo 的訂閱現已生效！%{account_name} 已部署並正在運行。"
+        user:
+          subject: "您已被邀請加入 %{account_name} 以學習課程"
+        administrator:
+          subject: "您已被邀請以管理員身份加入 %{account_name}"
+  common:
+    entity:
+      position: 位置
+      color: 顏色
+      name: 名稱
+      slug: Slug
+      created_at: 建立日期
+      updated_at: 更新日期
+      rise_up_partner: RiseUp 合作夥伴
+    account_owner:
+      first_name: 名字
+      last_name: 姓氏
+      email: 電子郵件
+    navigation:
+      back_to_ressource: 回到%{resource}
+    page:
+      meta_description: Meta 描述
+      og_description: OG 描述
+      og_title: OG 標題
+      seo_title: SEO 標題
+    rise_up/custom_header:
+      tab: 索引標籤名稱
+      embedded_url: 嵌入網址
+      kind: 種類
+      rise_up_groups: 相關群組
+      rise_up_id: RiseUp ID
+      full_width: 全寬
+      hide_breadcrumb: 隱藏階層連結
+      open_in_new_window: 在新視窗中開啟
+    custom_field_definition:
+      name: 名稱
+      description: 說明
+      field_type: 類型
+      field_types:
+        text: 文字
+        integer: 整數
+        date: 日期
+        boolean: 布林值
+      required: 必填
+    custom_field_value:
+      value: 值
+      entity: 實體
+      custom_field_definition: 定義
+    collaborator:
+      email: 電子郵件
+      first_name: 名字
+      last_name: 姓氏
+      organization: 組織
+      user: 使用者
+      full_name: 全名
+      avatar: 個人資料圖片
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: '個人'
+        company: '公司'
+      to_first_name: "名字"
+      to_last_name: "姓氏"
+      to_email: "電子郵件"
+      to_phone: "電話"
+      to_contact_first_name: "聯絡人名字"
+      to_contact_last_name: "聯絡人姓氏"
+      to_contact_email: "聯絡人電子郵件"
+      to_contact_phone: "聯絡人電話"
+      to_company_name: "公司名稱"
+      to_tax_number: "稅號"
+      to_line_1: "地址行 1"
+      to_line_2: "地址行 2"
+      to_city: "城市"
+      to_country: "國家"
+      to_postal_code: "郵遞區號"
+    opportunity:
+      riseupcontent:
+        placeholder:
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "0622247331"
+          message: 您的訊息
+        message: 訊息
+        wished_start_date: 期望的開始日期
+        email_quote_signatory: 報價簽名者的電子郵件
+        collaborators_count: 協作者人數
+        phone_number: 電話號碼
+        collaborators_count_options:
+          between_0_and_1000: 0 到 1000 之間
+          between_1001_and_5000: 1000 到 5000 之間
+          between_5001_and_10000: 5000 到 10000 之間
+          more_than_10000: 超過 10000
+      user: 使用者
+      status: 狀態
+      line_items: 項目
+      created_at: 建立日期
+      statuses:
+        pending: 待處理
+        open: 開啟
+        accepted: 已接受
+        canceled: 已取消
+    quote:
+      purchase_order_number: 採購訂單編號
+      billable_kind: 計費種類
+      billable_kinds:
+        individual: 個人
+        company: 公司
+      to_tax_number: 稅號
+      user: 客戶
+      pdf_record: PDF
+      number: 編號
+      to_city: 城市
+      to_country: 國家
+      to_line_1: 地址行 1
+      to_line_2: 地址行 2
+      to_phone: 電話
+      to_postal_code: 郵遞區號
+      to_company_name: 公司名稱
+      to_email: 電子郵件
+      to_first_name: 名字
+      to_last_name: 姓氏
+      to_contact_first_name: 聯絡人名字
+      to_contact_last_name: 聯絡人姓氏
+      to_contact_email: 聯絡人電子郵件
+      to_contact_phone: 聯絡人電話
+      line_items: 項目清單
+      pdf: PDF
+      city: 城市
+      country: 國家
+      line_1: 地址行 1
+      line_2: 地址行 2
+      phone: 電話
+      postal_code: 郵遞區號
+      company_name: 公司名稱
+      email: 電子郵件
+      first_name: 名字
+      last_name: 姓氏
+      phone_number: 電話號碼
+      stripe_quote: Stripe 報價單
+      invoice: 發票
+      statuses:
+        open: 開啟
+        accepted: 已接受
+        canceled: 已取消
+    line_item:
+      product_id: 產品
+      quantity: 數量
+    registration_request:
+      created_at: 建立日期
+      registrations: 註冊
+      rejection_reason: 拒絕原因
+      billable: 計費實體
+      billable_kind: 計費種類
+      billable_kinds:
+        individual: 個人
+        company: 公司
+      to_tax_number: 稅號
+      user: 使用者
+      pdf_record: PDF
+      number: 號碼
+      to_city: 城市
+      to_country: 國家／地區
+      to_line_1: 地址 1
+      to_line_2: 地址 2
+      to_phone: 電話
+      to_postal_code: 郵遞區號
+      to_company_name: 公司名稱
+      to_email: 電子郵件
+      to_first_name: 名字
+      to_last_name: 姓氏
+      to_contact_first_name: 聯絡人名字
+      to_contact_last_name: 聯絡人姓氏
+      to_contact_email: 聯絡人電子郵件
+      to_contact_phone: 聯絡人電話
+      line_items: 項目清單
+      pdf: PDF
+      city: 城市
+      country: 國家／地區
+      line_1: 地址 1
+      line_2: 地址 2
+      phone: 電話
+      postal_code: 郵遞區號
+      company_name: 公司名稱
+      email: 電子郵件
+      first_name: 名字
+      last_name: 姓氏
+      phone_number: 電話號碼
+      status: 狀態
+      data: 資料
+      organization: 組織
+      statuses:
+        approved: 已核准
+        approved_subject_to_payment: 付款後核准
+        pending: 待處理
+        accepted: 已接受
+        rejected: 已拒絕
+        payment_completed: 付款完成
+    organization_form:
+      password: 密碼
+      name: 組織名稱
+      learners_count: 學習者人數
+      organization_owner_last_name: 經理姓氏
+      organization_owner_first_name: 經理名字
+      first_name: 經理名字
+      last_name: 經理姓氏
+      organization_owner_email: 經理電子郵件
+      email: 經理電子郵件
+      organization: 組織
+      organization_owner: 帳戶擁有者
+    organization:
+      organization_title: 組織
+      general_informations: 一般資訊
+      Configuration: 設定
+      lms_configuration: LMS 設定
+      consumption: 使用量
+      financials: 財務
+      stripe_configuration: Stripe 設定
+      billing_details: 帳單詳細資料
+      catalog_and_collaborators: 目錄和協作者
+      three_sixty_learning_groups: 已關聯的群組
+      rise_up_groups: 已關聯的群組
+      three_sixty_learning_group_items: 已關聯的群組
+      rise_up_group_items: 已關聯的群組
+      collaborators_count: 協作者人數
+      management_modes:
+        budget: 預算
+        buy: 銷售
+      management_mode: 管理模式
+      valid_credits: 有效席位
+      used_credits: 已使用席位
+      valid_grouped_organization_credits: 有效席位（總計）
+      used_grouped_organization_credits: 已使用席位（總計）
+      create_collaborator_on_lms_from_import: 匯入（或建立）期間在 LMS 上建立協作者
+      name: 組織名稱
+      learners_count: 學習者人數
+      last_name: 經理姓氏
+      first_name: 經理名字
+      email: 經理電子郵件
+      allow_buy_budget: 啟用預算模式
+      enable_collaborator_upload: 啟用協作者上傳
+      organization_owner: 組織經理
+      tax_number: 稅號
+      phone: 電話
+    organization_owner:
+      email: 電子郵件
+      first_name: 名字
+      last_name: 姓氏
+    organization_credit:
+      swappable: 可交換
+      organization: 組織
+      Product: 產品
+      registration: 註冊
+      quantity: 數量
+      kind: 種類
+      kinds:
+        universal: 通用
+        product: 產品
+      statuses:
+        open: 開啟
+        used: 已使用
+        canceled: 已取消
+    grouped_organization_credit:
+      universal: 通用
+      product: 產品
+      organization_credits_count: 席位數量
+    app_style:
+      personalisation: 個人化
+      logos: 標誌
+      colors: 顏色
+      general: 一般
+      buttons: 按鈕
+      gradient_banner: 漸層橫幅
+      tags: 標籤
+      font: 字型
+      app_logo_footer: 桌面頁尾標誌
+      app_logo: 桌面頁首標誌
+      logo_1x1: 行動版標誌
+      tag_background_color: 標籤背景顏色（即將推出標籤）
+      tag_text_color: 標籤文字顏色（即將推出標籤）
+      base_text_color: 基本文字顏色
+      text_color_on_gradient: 漸變背景上的文字顏色（首頁、訓練頁面上的目標）
+      btn_primary_background_color: 主要按鈕背景顏色（了解更多、立即購買）
+      btn_primary_text_color: 主要按鈕文字顏色（了解更多、立即購買）
+      btn_secondary_background_color: 次要按鈕背景顏色（新增至購物車）
+      btn_secondary_text_color: 次要按鈕文字顏色（新增至購物車）
+      btn_tertiary_background_color: 第三按鈕背景顏色（前往購物車）
+      btn_tertiary_text_color: 次要按鈕文字顏色（前往購物車）
+      background_gradient_start: 漸層起始顏色（首頁、訓練頁面上的目標）
+      background_gradient_end: 漸層結束顏色（首頁、訓練頁面上的目標）
+      font_css_rule: CSS 規則（font-family）
+      font_href: 連結樣式
+    global_config:
+      stripe_checkout_allow_promo_code: 允許折扣券
+      global_config: 全域設定
+      rise_up_base_url: Rise Up 基礎網址
+      iban: IBAN
+      bic: BIC
+      search: 搜尋
+      root_redirect_url: 重新導向的根網址
+      options: "選項"
+      billing_details: "帳單資訊"
+      support: "支援"
+      social_logins: "社群登入"
+      stripe_integration: "Stripe 整合"
+      live_stripe_webhook_signature: "正式環境 Stripe webhook 簽章"
+      test_stripe_webhook_signature: "測試環境 Stripe webhook 簽章"
+      payment_integration: 付款整合
+      lms_integration: LMS 整合
+      website_tracking: "網站追蹤"
+      bank_account_details: "銀行帳戶資訊"
+      design_settings: "設計設定"
+      subscription_config: "訂閱設定"
+      admin_primary_color: 管理員主要顏色
+      google_map_api_key: Google 地圖 API 金鑰
+      bank_account_name: 銀行帳戶名稱
+      billing_details_company_name: 公司名稱
+      billing_details_company_number: 公司編號
+      billing_details_line_1: 地址行 1
+      billing_details_line_2: 地址行 2
+      billing_details_city: 城市
+      billing_details_zip_code: 郵遞區號
+      billing_details_country: 國家／地區
+      billing_details_email: 電子郵件
+      billing_details_tax_number: 稅籍編號
+      billing_details_invoice_prefix: 發票字首
+      billing_details_send_invoice_after_checkout: 自動傳送發票
+      billing_details_current_increment: 發票起始編號
+      enable_sign_ups: 顯示企業橫幅
+      default_currency_code: 預設貨幣
+      default_language_code: 預設語言
+      present_alternate_currencies_codes: 替代貨幣
+      present_alternate_languages_codes: 替代語言
+      activate_authors_module: 啟用作者模組
+      enable_search: 啟用搜尋
+      enable_contact_page: 啟用聯絡頁面
+      show_filters_on_homepage: 在首頁上顯示篩選器
+      support_email: 支援電子郵件
+      support_phone_number: 支援電話號碼
+      email_recipient: 通知的收件者電子郵件
+      active_fundings_filter: 可見的資金篩選器
+      active_checkout_types_filter: 可見的商業模式篩選器
+      active_languages_filter: 可見的語言篩選器
+      active_skills_filter: 可見的技能篩選器
+      active_entities_filter: 可見實體篩選器
+      google_tag_manager_container_id: GTM 容器 ID
+      send_customer_confirmation_email: 傳送客戶確認電子郵件
+      maintenance_message: 維護訊息
+      maintenance_mode: 維護模式
+      backoffice_language: 後台語言
+      default_locale: 預設語言
+      program_index_seo_title: 目錄頁面 SEO 標題（索引）
+      program_index_meta_description: 目錄頁面 Meta 描述（索引）
+      program_index_og_title: 目錄頁面 OG 標題（索引）
+      program_index_og_description: 目錄頁面 OG 描述（索引）
+      account_name: 帳戶名稱
+      account_subdomain: 帳戶子網域
+      account_owner: 帳戶擁有者
+      locale: 語言
+      moodle_lms_base_url: Moodle LMS 基礎網址
+      three_sixty_learning_base_url: 360Learning LMS 基礎網址
+      three_sixty_learning_api_key: 360Learning API 金鑰
+      three_sixty_learning_company_id: 360Learning 組織 ID
+      three_sixty_learning_sso_secret: SSO 密鑰
+      revocation_notice_period_in_days: 撤銷通知期限（天數）
+      subscription_grace_period_in_days: 訂閱寬限期（天數）
+      rise_up_partner_id: RiseUp 合作夥伴
+    invoice:
+      purchase_order_number: 採購單號
+      billable_kind:
+        individual: 個人
+        company: 公司
+      to_tax_number: 稅籍編號
+      user: 客戶
+      pdf_record: PDF
+      number: 編號
+      to_city: 城市
+      to_country: 國家／地區
+      to_line_1: 地址行 1
+      to_line_2: 地址行 2
+      to_phone: 電話
+      to_postal_code: 郵遞區號
+      to_company_name: 公司名稱
+      to_email: 電子郵件
+      to_first_name: 名字
+      to_last_name: 姓氏
+      to_contact_first_name: 聯絡人名字
+      to_contact_last_name: 聯絡人姓氏
+      to_contact_email: 聯絡人電子郵件
+      to_contact_phone: 聯絡人電話
+      line_items: 項目清單
+      pdf: PDF
+      statuses:
+        open: 開啟
+        accepted: 已接受
+        canceled: 已取消
+        draft: 草稿
+        paid: 已付款
+    billing_detail:
+      next_invoice_number: 下一張發票編號
+      invoice_prefix: 發票名稱字首
+      current_increment: 發票起始編號
+      email: 電子郵件
+      send_invoice_after_checkout: 自動傳送發票
+      company_name: 公司名稱
+      line_1: 地址行 1
+      line_2: 地址行 2
+      city: 城市
+      country: 國家／地區
+      postal_code: 郵遞區號
+    argument:
+      description: 描述
+      identifier: 識別碼
+      icon: 圖示
+    catalog:
+      slug: 網址
+      name: 識別碼
+      title: 標題
+      description: 描述
+      subtitle: 副標題
+      products: 產品
+      is_default: 預設
+      catalogs_products: 產品
+      allow_user_signup: 允許使用者註冊
+      allow_user_signin: 允許使用者登入
+      access_type: 存取類型
+      access_types:
+        public: 公開
+        private: 私人
+    catalogs_product:
+      catalog: 目錄
+      product: 產品
+    training_budget_transaction:
+      total_cents: 金額（以單位計）
+      total: 金額（以單位計）
+      organization: 組織
+    ticket:
+      customer: 客戶
+      kind: 請求類型
+      product: 產品
+      product_id: 產品
+      kinds:
+        cpf_request: CPF 請求
+        generic_request: 一般請求
+        training_request: 訓練請求
+      contact_kind: 聯絡人類型
+      contact_level: 聯絡人級別
+      sent_at: 傳送時間
+      status: 狀態
+      email: 電子郵件
+      first_name: 名字
+      last_name: 姓氏
+      message: 訊息
+      company_name: 公司名稱
+      phone: 電話
+      phone_number: 電話
+      user: 客戶
+      user_id: 客戶
+      program: 方案
+      learners_count: 您希望訓練多少人？
+      themes_of_interest: 感興趣的主題
+      statuses:
+        to_do: 待辦
+        doing: 進行中
+        done: 已完成
+      learners_counts:
+        one: '1'
+        two_to_ten: 2 至 10 人
+        eleven_to_one_hundred: 11 至 100 人
+        more_than_one_hundred: 超過 100 人
+        less_than_1000: 少於 1000
+        less_than_5000: 少於 5000
+        more_than_5000: More than 5000
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: 現職員工
+        job_seeker: 求職者
+        company: 公司
+        student: 學生
+    session:
+      fully_booked: 已額滿
+      program: 方案
+      hasUserLimit: 有人數限制
+      userLimit: 人數限制
+      start_date: 開始日期
+      end_date: 結束日期
+      argument_ids: 論點
+    skill:
+      slug: 識別碼
+      identifier: 識別碼
+      order: 順序
+      yunoo_name: Yunoo 名稱
+    frequently_asked_question:
+      identifier: 識別碼
+      yunoo_title: 問題
+      content: 答案
+    yunoo/path:
+      identifer: 識別碼
+      name: 標題
+      description: 描述
+      image_cover: 封面圖片
+      courses: 模組
+    yunoo/course:
+      identifier: 識別碼
+      yunoo_title: 標題
+      description: 描述
+      embeddable_url: 嵌入資源網址
+    three_sixty_learning/course:
+      duration_in_minutes: 持續時間（以分鐘計）
+      preview_video_url: 預覽影片
+      description: 描述
+      yunoo_title: 標題
+    three_sixty_learning/path_session:
+      lms_name: LMS 標題
+      end_date: 結束日期
+      details: 詳細資料
+      lms_id: LMS ID
+    three_sixty_learning/group:
+      name: LMS 標題
+      lms_id: LMS ID
+    three_sixty_learning/path:
+      lms_name: LMS 標題
+      author: 作者
+      steps: 步驟
+    three_sixty_learning/step:
+      yunoo_title: Yunoo 標題
+      lms_id: LMS ID
+    three_sixty_learning/program:
+      group_items: 關聯群組
+      best_seller_tag: 暢銷標籤
+      short_description: 簡短描述（最多 120 個字元）
+      recommended_programs: 推薦方案
+      og_title: OG 標題
+      og_description: OG 說明
+      meta_description: Meta 說明
+      languages: 語言
+      programs_skills: 技能
+      future_sessions: 未來場次
+      default_lms_image: 來自 LMS 的預設圖片
+      lms_name: LMS 標題
+      courses_programs: 課程
+      image_cover: 圖片封面
+      upcoming_date: 即將到來的日期
+      argument_ids: 參數
+      publication_status: 狀態
+      author: 作者
+      category: 類別
+      goals: 目標
+      yunoo_title: Yunoo 標題
+      headline: 標題
+      description: 說明
+      created_at: 建立於
+      updated_at: 更新於
+      author_id: 作者
+      no_available_open_session: 沒有符合您所選模式的場次
+      open_for_registrations_session_presenter: 客戶將被新增至以下場次
+      session_subscription_modes:
+        unique: 唯一
+        selectable: 可選
+    shop:
+      currency: 貨幣
+      locale: 語言
+      current_month_revenue: 本月收益
+      total_revenue: 總收益
+      total_application_fee_amount: 申請費用
+    administrator:
+      email: 電子郵件
+      password: 密碼
+      email_recipient: 電子郵件通知接收者
+      password_confirmation: 確認密碼
+      accepted_legal_notice_at: 法律聲明
+      first_name: 名字
+      last_name: 姓氏
+    user:
+      types:
+        collaborator: 協作者
+        administrator: 管理員
+        manager: 經理
+        account_owner: 帳戶擁有者
+      created_at: 建立於
+      payment_transactions: 購買
+      registrations: 註冊
+      email: 電子郵件
+      password: 密碼
+      password_confirmation: 確認密碼
+      accepted_legal_notice_at: 法律聲明
+      first_name: 名字
+      last_name: 姓氏
+      custom_field_values: 自訂欄位值
+    payment_transaction:
+      invoice: 發票
+      stripe_charge_ids: Stripe 收費 ID
+      discount_coupons: 折扣券
+      lms_learning_item_names: 培訓 (LMS 標題)
+      user: 客戶
+      registrations: 註冊
+      total_amount_with_tax: 總價
+      unit_price: 單價
+      price: 價格
+      total_amount_without_tax: 未稅總額
+      total_amount_tax: 稅額
+      total_amount_discount: 總折扣
+      created_at: 日期
+      total_with_tax: 含稅總額
+      total_without_tax: 未稅總額
+      total_tax: 總稅額
+      total_discount: 總折扣
+    registration:
+      learning_item: 培訓
+      user_id: 學習者
+      user: 學習者
+      session_id: 場次
+      created_at: 日期
+    faq_item:
+      answer: 答案
+      question: 問題
+      position: 位置
+    course:
+      duration_in_minutes: 持續時間（分鐘）
+      preview_video_url: 預覽影片
+      description: 說明
+      yunoo_title: 標題
+    courses_program:
+      visible: 顯示
+      program_id: 方案
+      course_id: 課程
+      yunoo_title: Yunoo 標題
+      preview_video_url: 影片預覽（嵌入 YouTube 的網址）
+    testimonial:
+      ranking_percentage: 滿意度 (%)
+      identifier: 識別碼
+      content: 內容
+      image: 圖片
+      learner_title: 學習者標題
+      name: 姓名
+      learner_full_name: 全名
+    category:
+      identifier: 識別碼
+      slug: 識別碼
+      name: 標題
+      description: 說明
+      image: "圖片（建議尺寸：1185 x 396）"
+      display_image: 顯示圖片
+    learning_items_skill:
+      skill: 名稱
+    subscription:
+      canceled_at: 取消於
+      current_period_end: 當期結束
+      current_period_start: 當期開始
+      cancel_at: 取消於
+      status: 狀態
+      user: 購買者
+      registrations: 註冊
+      access_histories: 存取紀錄
+      start_date: 開始日期
+    manager:
+      email: 電子郵件
+      first_name: 名字
+      last_name: 姓氏
+      access_control_list: 權限
+    product:
+      position: 位置
+      registration_form_url: 註冊表單網址
+      product_access_period_in_days: 存取期限（天數）
+      activation_date: 使用者啟用日期
+      recommended_products: 推薦產品
+      recommended_product_ids: 推薦產品
+      general_informations: 一般資訊
+      seo_configuration: SEO 設定
+      marketing: 行銷
+      learning_configuration: 學習設定
+      funding_configuration: 可用資金
+      registration_configuration: 註冊設定
+      pricing_configuration: 定價設定
+      publication_configuration: 發佈設定
+      stripe_integration: Stripe整合
+      invoice_request: 允許發票請求
+      show_price_details: 顯示價格詳細信息
+      allow_online_payment: 允許線上付款
+      allow_registration_request: 允許通過表單請求註冊
+      quote_request: 允許報價請求
+      redirect_to_contact_form_for_registration: 重定向到聯繫表單進行註冊
+      price_cents_currencies: 其他貨幣的價格
+      price_tiers: 價格級別
+      price_tiers_attributes:
+        currency: 貨幣
+        min: 最小值
+        max: 最大值
+        price_without_tax_cents: 不含稅價格
+        price_with_tax_cents: 含稅價格
+      fundings:
+        cpf: CPF
+      seo_title: SEO標題
+      og_title: OG標題
+      arguments: 賣點
+      meta_description: 元描述
+      og_description: OG描述
+      frequently_asked_questions: 常見問題
+      rise_up_groups: 關聯的LMS群組
+      three_sixty_learning_groups: 關聯的LMS群組
+      three_sixty_learning_sessions: 可選擇的會話（如果在上一步中選擇了自定義模式）
+      three_sixty_learning_path_sessions: 可選擇的路徑會話（如果在上一步中選擇了自定義模式）
+      group_items: 關聯的群組
+      yunoo_title: Yunoo標題
+      display_image: 顯示圖片
+      argument_ids: 賣點
+      author: 主持人
+      publication_status: 發佈於
+      categories: 類別
+      author_id: 作者
+      skills: 技能
+      image_cover: 默認圖片封面
+      image_cover_2x1: "圖片封面（2x1）（建議尺寸：1920 x 960）"
+      image_cover_3x1: "圖片封面（3x1）（建議尺寸：3057 x 1019）"
+      image_cover_5x2: "圖片封面（5x2）（建議尺寸：1821 x 728）"
+      duration_in_minutes: 持續時間（分鐘）
+      groups: 關聯的群組
+      products_sessions: 可選擇的會話（如果選擇了自定義模式）
+      path_sessions: 可用的路徑會話（如果選擇了自定義模式）
+      sessions_selection_modes:
+        not_applicable: '不適用'
+        automatic_earliest_start_date_with_future_end_date: 自動選擇（最早的開始日期 - 過去或將來 - 以及將來的結束日期）
+        automatic_next_earliest_future_start_date: 自動選擇（最早的將來開始日期）
+        display_sessions_with_future_end_date: 顯示將來結束日期的會話
+        display_sessions_with_future_start_date: 顯示將來開始日期的會話
+        custom: 顯示自定義會話（從會話選擇器中選擇）
+      sessions: 可選擇的會話（默認情況下 - 如果留空 - 則選擇程序中的所有未來會話）
+      sessions_selection_mode: 會話顯示模式
+      funding: 資金類型
+      cpf_training_url: CPF培訓網址
+      stripe_product_name: Stripe產品名稱
+      stripe_product_description: Stripe產品說明
+      short_description: 簡短描述
+      goals: 學習目標
+      languages: 可用語言
+      testimonials: 推薦信
+      marketplace: 市集
+      users_and_role: 使用者與角色
+      sales_and_billing: 銷售與帳單
+      settings: 設定
+      content: 內容
+      ranking_percentage: 滿意度（%）
+      learning_item: 相關的LMS對象
+      display_price_kind: 顯示價格
+      display_price_kinds:
+        price_with_tax: 含稅價格
+        price_without_tax: 不含稅價格
+      course_program_pdf: 培訓計劃（PDF）
+      prerequisites: 先決條件
+      main_video: 主要影片（YouTube或Vimeo）
+      price_cents: 含稅價格（以美分為單位）
+      default_price_without_tax_cents: 不含稅價格 - 以默認貨幣顯示
+      default_price_with_tax_cents: 含稅價格 - 以默認貨幣顯示
+      default_price_with_tax: 含稅價格 - 以默認貨幣顯示
+      default_price_without_tax: 不含稅價格 - 以默認貨幣顯示
+      price_currency: 貨幣
+      price_in_euros: 價格
+      headline: 標題
+      order: 訂單
+      price_recurring_interval: 計費間隔
+      price_recurring_intervals:
+        day: 每日
+        week: 每週
+        month: 每月
+        year: 每年
+      acquisition_mode: 結帳模式
+      payment_mode: 付款模式
+      payment_modes:
+        live: 正式
+        test: 測試
+      acquisition_modes:
+        no_payment: 無需付款
+        free: 免費
+        payment: 一次性付款
+        subscription: 訂閱
+        training_request: 培訓請求
+        tiered: 分層
+        tiered_with_subscription: 分層訂閱
+      publication_statuses:
+        published: 已發佈
+        draft: 草稿
+        upcoming: 即將推出
+    author:
+      avatar: 頭像
+      first_name: 名字
+      last_name: 姓氏
+      headline: 標題
+      email: 電子郵件
+      twitter_url: Twitter 網址
+      linkedin_url: Linkedin 網址
+    group_item:
+      present_group_name: 群組名稱
+      item: 項目（產品/組織...）
+    remove_tier: 移除層級
+    add_tier: 新增層級
+    registration_requests:
+      statuses:
+        approved: 已批准
+        pending: 待處理
+        rejected: 已拒絕
+        payment_completed: 付款完成
+        approved_subject_to_payment: 付款後批准
+  helpers:
+    label:
+      entity:
+        position: 位置
+        color: 顏色
+        name: 名稱
+        slug: Slug
+        created_at: 建立日期
+        updated_at: 更新日期
+        rise_up_partner: Rise Up 合作夥伴
+      account_owner:
+        first_name: 名字
+        last_name: 姓氏
+        email: 電子郵件
+      navigation:
+        back_to_ressource: 回到%{resource}
+      page:
+        meta_description: Meta 描述
+        og_description: OG 描述
+        og_title: OG 標題
+        seo_title: SEO 標題
+      rise_up/custom_header:
+        tab: 標籤名稱
+        embedded_url: 嵌入式URL
+        kind: 種類
+        rise_up_groups: 相關群組
+        rise_up_id: RiseUp ID
+        full_width: 全寬
+        hide_breadcrumb: 隱藏階層連結
+        open_in_new_window: 在新視窗開啟
+      custom_field_definition:
+        name: 名稱
+        description: 說明
+        field_type: 類型
+        field_types:
+          text: 文字
+          integer: 整數
+          date: 日期
+          boolean: 布林值
+        required: 必填
+      custom_field_value:
+        value: 值
+        entity: 實體
+        custom_field_definition: 定義
+      collaborator:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        organization: 組織
+        user: 使用者
+        full_name: 全名
+        avatar: 個人資料圖片
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: 個人
+          company: 公司
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_email: 電子郵件
+        to_phone: 電話
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        to_company_name: 公司名稱
+        to_tax_number: 稅號
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_city: 城市
+        to_country: 國家
+        to_postal_code: 郵遞區號
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: 您的訊息
+          message: 訊息
+          wished_start_date: 期望的開始日期
+          email_quote_signatory: 報價簽名者的電子郵件
+          collaborators_count: 協作者人數
+          phone_number: 電話號碼
+          collaborators_count_options:
+            between_0_and_1000: 0 到 1000 之間
+            between_1001_and_5000: 1000 到 5000 之間
+            between_5001_and_10000: 5000 到 10000 之間
+            more_than_10000: 超過 10000
+        user: 使用者
+        status: 狀態
+        line_items: 項目
+        created_at: 建立日期
+        statuses:
+          pending: 待處理
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+      quote:
+        purchase_order_number: 採購單號
+        billable_kind: 計費種類
+        billable_kinds:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 客戶
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 項目清單
+        pdf: PDF
+        city: 城市
+        country: 國家
+        line_1: 地址行 1
+        line_2: 地址行 2
+        phone: 電話
+        postal_code: 郵遞區號
+        company_name: 公司名稱
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話號碼
+        stripe_quote: Stripe 報價單
+        invoice: 發票
+        statuses:
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+      line_item:
+        product_id: 產品
+        quantity: 數量
+      registration_request:
+        created_at: 建立日期
+        registrations: 註冊
+        rejection_reason: 拒絕原因
+        billable: 計費實體
+        billable_kind: 計費種類
+        billable_kinds:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 使用者
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 專案項目
+        pdf: PDF
+        city: 城市
+        country: 國家／地區
+        line_1: 地址行 1
+        line_2: 地址行 2
+        phone: 電話
+        postal_code: 郵遞區號
+        company_name: 公司名稱
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話號碼
+        status: 狀態
+        data: 資料
+        organization: 組織
+        statuses:
+          approved: 已核准
+          approved_subject_to_payment: 付款後核准
+          pending: 待定
+          accepted: 已接受
+          rejected: 已拒絕
+          payment_completed: 付款完成
+      organization_form:
+        password: 密碼
+        name: 組織名稱
+        learners_count: 學習者人數
+        organization_owner_last_name: 經理姓氏
+        organization_owner_first_name: 經理名字
+        first_name: 經理名字
+        last_name: 經理姓氏
+        organization_owner_email: 經理電子郵件
+        email: 經理電子郵件
+        organization: 組織
+        organization_owner: 帳戶所有人
+      organization:
+        organization_title: 組織
+        general_informations: 一般資訊
+        Configuration: 設定
+        lms_configuration: LMS 設定
+        consumption: 消耗量
+        financials: 財務
+        stripe_configuration: Stripe 設定
+        billing_details: 帳單詳細資料
+        catalog_and_collaborators: 目錄和協作者
+        three_sixty_learning_groups: 關聯群組
+        rise_up_groups: 關聯群組
+        three_sixty_learning_group_items: 關聯群組
+        rise_up_group_items: 關聯群組
+        collaborators_count: 協作者人數
+        management_modes:
+          budget: 預算
+          buy: 銷售
+        management_mode: 管理模式
+        valid_credits: 有效席位
+        used_credits: 已使用席位
+        valid_grouped_organization_credits: 有效席位（總計）
+        used_grouped_organization_credits: 已使用席位（總計）
+        create_collaborator_on_lms_from_import: 匯入（或建立）期間在 LMS 上建立協作者
+        name: 組織名稱
+        learners_count: 學習者人數
+        last_name: 經理姓氏
+        first_name: 經理名字
+        email: 經理電子郵件
+        allow_buy_budget: 啟用預算模式
+        enable_collaborator_upload: 啟用協作者上傳
+        organization_owner: 組織經理
+        tax_number: 稅號
+        phone: 電話
+      organization_owner:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+      organization_credit:
+        swappable: 可交換
+        organization: 組織
+        Product: 產品
+        registration: 註冊
+        quantity: 數量
+        kind: 種類
+        kinds:
+          universal: 通用
+          product: 產品
+        statuses:
+          open: 開啟
+          used: 已使用
+          canceled: 已取消
+      grouped_organization_credit:
+        universal: 通用
+        product: 產品
+        organization_credits_count: 席位數量
+      app_style:
+        personalisation: 個人化
+        logos: 標誌
+        colors: 顏色
+        general: 一般
+        buttons: 按鈕
+        gradient_banner: 漸層橫幅
+        tags: 標籤
+        font: 字型
+        app_logo_footer: 桌面頁尾標誌
+        app_logo: 桌面頁首標誌
+        logo_1x1: 行動版標誌
+        tag_background_color: 標籤背景顏色（即將推出標籤）
+        tag_text_color: 標籤文字顏色（即將推出標籤）
+        base_text_color: 基本文字顏色
+        text_color_on_gradient: 漸層背景上的文字顏色（首頁、訓練頁面上的目標）
+        btn_primary_background_color: 主要按鈕背景顏色（深入瞭解、立即購買）
+        btn_primary_text_color: 主要按鈕文字顏色（深入瞭解、立即購買）
+        btn_secondary_background_color: 次要按鈕背景顏色（新增至購物車）
+        btn_secondary_text_color: 次要按鈕文字顏色（新增至購物車）
+        btn_tertiary_background_color: 第三按鈕背景顏色（前往購物車）
+        btn_tertiary_text_color: 第三按鈕文字顏色（前往購物車）
+        background_gradient_start: 起始漸層顏色（首頁、訓練頁面上的目標）
+        background_gradient_end: 結束漸層顏色（首頁、訓練頁面上的目標）
+        font_css_rule: Css 規則 (font-family)
+        font_href: 字型連結
+      global_config:
+        stripe_checkout_allow_promo_code: 允許折扣券
+        global_config: 全域設定
+        rise_up_base_url: Rise Up 基礎網址
+        iban: IBAN
+        bic: BIC
+        search: 搜尋
+        root_redirect_url: 重新導向的根網址
+        options: 選項
+        billing_details: 帳單明細
+        support: 支援
+        social_logins: 社群登入
+        stripe_integration: Stripe 整合
+        live_stripe_webhook_signature: 正式環境 Stripe webhook 簽章
+        test_stripe_webhook_signature: 測試環境 Stripe webhook 簽章
+        payment_integration: 付款整合
+        lms_integration: LMS 整合
+        website_tracking: 網站追蹤
+        bank_account_details: 銀行帳戶詳細資料
+        design_settings: 設計設定
+        subscription_config: 訂閱設定
+        admin_primary_color: 管理員主要顏色
+        google_map_api_key: Google 地圖 api 金鑰
+        bank_account_name: 銀行帳戶名稱
+        billing_details_company_name: 公司名稱
+        billing_details_company_number: 公司編號
+        billing_details_line_1: 地址第 1 行
+        billing_details_line_2: 地址第 2 行
+        billing_details_city: 城市
+        billing_details_zip_code: 郵遞區號
+        billing_details_country: 國家／地區
+        billing_details_email: 電子郵件
+        billing_details_tax_number: 稅號
+        billing_details_invoice_prefix: 發票前綴
+        billing_details_send_invoice_after_checkout: 自動傳送發票
+        billing_details_current_increment: 發票起始編號
+        enable_sign_ups: 顯示企業橫幅
+        default_currency_code: 預設貨幣
+        default_language_code: 預設語言
+        present_alternate_currencies_codes: 替代貨幣
+        present_alternate_languages_codes: 替代語言
+        activate_authors_module: 啟用作者模組
+        enable_search: 啟用搜尋
+        enable_contact_page: 啟用聯絡頁面
+        show_filters_on_homepage: 在首頁上顯示篩選器
+        support_email: 支援電子郵件
+        support_phone_number: 支援電話號碼
+        email_recipient: 通知的收件人電子郵件
+        active_fundings_filter: 可見資金篩選器
+        active_checkout_types_filter: 可見的商業模式篩選器
+        active_languages_filter: 可見的語言篩選器
+        active_skills_filter: 可見的技能篩選器
+        active_entities_filter: 可見實體篩選器
+        google_tag_manager_container_id: GTM 容器 ID
+        send_customer_confirmation_email: 傳送客戶確認電子郵件
+        maintenance_message: 維護訊息
+        maintenance_mode: 維護模式
+        backoffice_language: 後台語言
+        default_locale: 預設語言
+        program_index_seo_title: 目錄頁面 SEO 標題 (索引)
+        program_index_meta_description: 目錄頁面 Meta 說明 (索引)
+        program_index_og_title: 目錄頁面 OG 標題 (索引)
+        program_index_og_description: 目錄頁面 OG 說明 (索引)
+        account_name: 帳戶名稱
+        account_subdomain: 帳戶子網域
+        account_owner: 帳戶擁有者
+        locale: 語言
+        moodle_lms_base_url: Moodle LMS 基礎網址
+        three_sixty_learning_base_url: 360Learning LMS 基礎網址
+        three_sixty_learning_api_key: Api 金鑰 360Learning
+        three_sixty_learning_company_id: 組織 ID 360Learning
+        three_sixty_learning_sso_secret: 秘密 SSO
+        revocation_notice_period_in_days: 撤銷通知期限（以天為單位）
+        subscription_grace_period_in_days: 訂閱寬限期（以天為單位）
+        rise_up_partner_id: RiseUp 合作夥伴
+      invoice:
+        purchase_order_number: 採購單號
+        billable_kind:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 客戶
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家／地區
+        to_line_1: 第 1 行
+        to_line_2: 第 2 行
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 項目清單
+        pdf: PDF
+        statuses:
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+          draft: 草稿
+          paid: 已付款
+      billing_detail:
+        next_invoice_number: 下一個發票號碼
+        invoice_prefix: 發票名稱前綴
+        current_increment: 發票起始編號
+        email: 電子郵件
+        send_invoice_after_checkout: 自動發送發票
+        company_name: 公司名稱
+        line_1: 地址行1
+        line_2: 地址行2
+        city: 城市
+        country: 國家／地區
+        postal_code: 郵遞區號
+      argument:
+        description: 描述
+        identifier: 識別碼
+        icon: 圖示
+      catalog:
+        slug: 網址
+        name: 識別碼
+        title: 標題
+        description: 描述
+        subtitle: 副標題
+        products: 產品
+        is_default: 預設
+        catalogs_products: 產品
+        allow_user_signup: 允許使用者註冊
+        allow_user_signin: 允許使用者登入
+        access_type: 存取類型
+        access_types:
+          public: 公開
+          private: 私人
+      catalogs_product:
+        catalog: 目錄
+        product: 產品
+      training_budget_transaction:
+        total_cents: 金額（以單位計）
+        total: 金額（以單位計）
+        organization: 組織
+      ticket:
+        customer: 客戶
+        kind: 請求類型
+        product: 產品
+        product_id: 產品
+        kinds:
+          cpf_request: CPF 請求
+          generic_request: 一般請求
+          training_request: 訓練請求
+        contact_kind: 聯絡人類型
+        contact_level: 聯絡人級別
+        sent_at: 傳送時間
+        status: 狀態
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        message: 訊息
+        company_name: 公司名稱
+        phone: 電話
+        phone_number: 電話
+        user: 客戶
+        user_id: 客戶
+        program: 方案
+        learners_count: 您希望培訓多少人？
+        themes_of_interest: 感興趣的主題
+        statuses:
+          to_do: 待辦
+          doing: 進行中
+          done: 已完成
+        learners_counts:
+          one: 1
+          two_to_ten: 2 至 10 人
+          eleven_to_one_hundred: 11 至 100 人
+          more_than_one_hundred: 超過 100 人
+          less_than_1000: 少於 1000
+          less_than_5000: 少於 5000
+          more_than_5000: More than 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: 現職員工
+          job_seeker: 求職者
+          company: 公司
+          student: 學生
+      session:
+        fully_booked: 已額滿
+        program: 方案
+        hasUserLimit: 有人數限制
+        userLimit: 人數限制
+        start_date: 開始日期
+        end_date: 結束日期
+        argument_ids: 參數
+      skill:
+        slug: 識別碼
+        identifier: 識別碼
+        order: 順序
+        yunoo_name: Yunoo 名稱
+      frequently_asked_question:
+        identifier: 識別碼
+        yunoo_title: 問題
+        content: 答案
+      yunoo/path:
+        identifer: 識別碼
+        name: 標題
+        description: 描述
+        image_cover: 封面圖片
+        courses: 模組
+      yunoo/course:
+        identifier: 識別碼
+        yunoo_title: 標題
+        description: 描述
+        embeddable_url: 嵌入資源網址
+      three_sixty_learning/course:
+        duration_in_minutes: 持續時間（分鐘）
+        preview_video_url: 預覽影片
+        description: 描述
+        yunoo_title: 標題
+      three_sixty_learning/path_session:
+        lms_name: LMS 標題
+        end_date: 結束日期
+        details: 詳細資料
+        lms_id: LMS ID
+      three_sixty_learning/group:
+        name: LMS 標題
+        lms_id: LMS ID
+      three_sixty_learning/path:
+        lms_name: LMS 標題
+        author: 作者
+        steps: 步驟
+      three_sixty_learning/step:
+        yunoo_title: Yunoo 標題
+        lms_id: LMS ID
+      three_sixty_learning/program:
+        group_items: 相關群組
+        best_seller_tag: 暢銷標籤
+        short_description: 簡短描述（最多 120 個字元）
+        recommended_programs: 推薦方案
+        og_title: OG 標題
+        og_description: OG 說明
+        meta_description: 元描述
+        languages: 語言
+        programs_skills: 技能
+        future_sessions: 未來會期
+        default_lms_image: LMS 預設圖片
+        lms_name: LMS 標題
+        courses_programs: 課程
+        image_cover: 圖片封面
+        upcoming_date: 即將到來的日期
+        argument_ids: 論點
+        publication_status: 狀態
+        author: 作者
+        category: 類別
+        goals: 目標
+        yunoo_title: Yunoo 標題
+        headline: 標題
+        description: 說明
+        created_at: 建立於
+        updated_at: 更新於
+        author_id: 作者
+        no_available_open_session: 沒有符合您所選模式的會期
+        open_for_registrations_session_presenter: 客戶將被添加到以下會期
+        session_subscription_modes:
+          unique: 唯一
+          selectable: 可選
+      shop:
+        currency: 貨幣
+        locale: 語言
+        current_month_revenue: 本月收入
+        total_revenue: 總收入
+        total_application_fee_amount: 申請費
+      administrator:
+        email: 電子郵件
+        password: 密碼
+        email_recipient: 電子郵件通知接收者
+        password_confirmation: 確認密碼
+        accepted_legal_notice_at: 法律聲明
+        first_name: 名字
+        last_name: 姓氏
+      user:
+        types:
+          collaborator: 協作者
+          administrator: 管理員
+          manager: 經理
+          account_owner: 帳戶所有者
+        created_at: 建立日期
+        payment_transactions: 購買
+        registrations: 註冊
+        email: 電子郵件
+        password: 密碼
+        password_confirmation: 確認密碼
+        accepted_legal_notice_at: 法律聲明
+        first_name: 名字
+        last_name: 姓氏
+        custom_field_values: 自訂欄位值
+      payment_transaction:
+        invoice: 發票
+        stripe_charge_ids: Stripe 收費 ID
+        discount_coupons: 折扣券
+        lms_learning_item_names: 培訓（LMS 標題）
+        user: 客戶
+        registrations: 註冊
+        total_amount_with_tax: 總價
+        unit_price: 單價
+        price: 價格
+        total_amount_without_tax: 未稅總額
+        total_amount_tax: 稅額
+        total_amount_discount: 總折扣
+        created_at: 日期
+        total_with_tax: 含稅總額
+        total_without_tax: 未稅總額
+        total_tax: 總稅額
+        total_discount: 總折扣
+      registration:
+        learning_item: 訓練
+        user_id: 學習者
+        user: 學習者
+        session_id: 會期
+        created_at: 日期
+      faq_item:
+        answer: 答案
+        question: 問題
+        position: 位置
+      course:
+        duration_in_minutes: 持續時間（分鐘）
+        preview_video_url: 預覽影片
+        description: 說明
+        yunoo_title: 標題
+      courses_program:
+        visible: 顯示
+        program_id: 方案
+        course_id: 課程
+        yunoo_title: Yunoo 標題
+        preview_video_url: 影片預覽（YouTube 嵌入式網址）
+      testimonial:
+        ranking_percentage: 滿意度 (%)
+        identifier: 識別碼
+        content: 內容
+        image: 圖片
+        learner_title: 學習者頭銜
+        name: 名稱
+        learner_full_name: 全名
+      category:
+        identifier: 識別碼
+        slug: 識別碼
+        name: 標題
+        description: 描述
+        image: 圖片（建議尺寸：1185 x 396）
+        display_image: 顯示圖片
+      learning_items_skill:
+        skill: 名稱
+      subscription:
+        canceled_at: 取消時間
+        current_period_end: 目前期間結束
+        current_period_start: 目前期間開始
+        cancel_at: 取消時間
+        status: 狀態
+        user: 購買者
+        registrations: 註冊
+        access_histories: 存取紀錄
+        start_date: 開始日期
+      manager:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        access_control_list: 權限
+      product:
+        position: 位置
+        registration_form_url: 註冊表單網址
+        product_access_period_in_days: 存取期限（天數）
+        activation_date: 使用者啟用日期
+        recommended_products: 推薦產品
+        recommended_product_ids: 推薦產品
+        general_informations: 一般資訊
+        seo_configuration: SEO 設定
+        marketing: 行銷
+        learning_configuration: 學習設定
+        funding_configuration: 可用資金
+        registration_configuration: 註冊設定
+        pricing_configuration: 價格設定
+        publication_configuration: 發佈設定
+        stripe_integration: Stripe 整合
+        invoice_request: 允許發票請求
+        show_price_details: 顯示價格詳細資訊
+        allow_online_payment: 允許線上付款
+        allow_registration_request: 允許透過表單請求註冊
+        quote_request: 允許報價請求
+        redirect_to_contact_form_for_registration: 重新導向至聯絡表單以進行註冊
+        price_cents_currencies: 其他貨幣的價格
+        price_tiers: 價格級距
+        price_tiers_attributes:
+          currency: 貨幣
+          min: 最小值
+          max: 最大值
+          price_without_tax_cents: 未稅價格
+          price_with_tax_cents: 含稅價格
+        fundings:
+          cpf: CPF
+        seo_title: SEO 標題
+        og_title: OG 標題
+        arguments: 賣點
+        meta_description: Meta 描述
+        og_description: OG 描述
+        frequently_asked_questions: 常見問題
+        rise_up_groups: 相關的 LMS 群組
+        three_sixty_learning_groups: 相關的 LMS 群組
+        three_sixty_learning_sessions: 可選課程（如果在上一個步驟中選擇了自訂模式）
+        three_sixty_learning_path_sessions: 可選路徑課程（如果在上一個步驟中選擇了自訂模式）
+        group_items: 相關群組
+        yunoo_title: Yunoo 標題
+        display_image: 顯示圖片
+        argument_ids: 賣點
+        author: 主持人
+        publication_status: 發佈於
+        categories: 類別
+        author_id: 作者
+        skills: 技能
+        image_cover: 預設圖片封面
+        image_cover_2x1: 圖片封面 (2x1)（建議尺寸：1920 x 960）
+        image_cover_3x1: 圖片封面 (3x1)（建議尺寸：3057 x 1019）
+        image_cover_5x2: 圖片封面（5x2）（建議尺寸：1821 x 728）
+        duration_in_minutes: 持續時間（分鐘）
+        groups: 關聯群組
+        products_sessions: 可選會話（如果選擇自訂模式）
+        path_sessions: 可用的路徑會話（如果選擇自訂模式）
+        sessions_selection_modes:
+          not_applicable: 不適用
+          automatic_earliest_start_date_with_future_end_date: 自動選擇（最早的開始日期 - 過去或未來 - 以及未來的開始日期）
+          automatic_next_earliest_future_start_date: 自動選擇（最早的未來開始日期）
+          display_sessions_with_future_end_date: 顯示具有未來結束日期的會話
+          display_sessions_with_future_start_date: 顯示具有未來開始日期的會話
+          custom: 顯示自訂會話（從會話選取器中挑選）
+        sessions: 可供選擇的會話（如果留空，則預設選取程式中所有未來的會話）
+        sessions_selection_mode: 會話顯示模式
+        funding: 資金類型
+        cpf_training_url: CPF 訓練網址
+        stripe_product_name: Stripe 產品名稱
+        stripe_product_description: Stripe 產品說明
+        short_description: 簡短描述
+        goals: 學習目標
+        languages: 可用語言
+        testimonials: 客戶評價
+        marketplace: 市集
+        users_and_role: 使用者與角色
+        sales_and_billing: 銷售與帳單
+        settings: 設定
+        content: 內容
+        ranking_percentage: 滿意度 (%)
+        learning_item: 相關的 LMS 物件
+        display_price_kind: 顯示價格
+        display_price_kinds:
+          price_with_tax: 含稅價格
+          price_without_tax: 未稅價格
+        course_program_pdf: 訓練計劃 (PDF)
+        prerequisites: 先決條件
+        main_video: 主要影片（YouTube 或 Vimeo）
+        price_cents: 含稅價格（以分計）
+        default_price_without_tax_cents: 未稅價格 - 以預設貨幣計價
+        default_price_with_tax_cents: 含稅價格 - 以預設貨幣計價
+        default_price_with_tax: 含稅價格 - 以預設貨幣計價
+        default_price_without_tax: 未稅價格 - 以預設貨幣計價
+        price_currency: 貨幣
+        price_in_euros: 價格
+        headline: 標題
+        order: 訂單
+        price_recurring_interval: 計費間隔
+        price_recurring_intervals:
+          day: 每日
+          week: 每週
+          month: 每月
+          year: 每年
+        acquisition_mode: 結帳模式
+        payment_mode: 付款模式
+        payment_modes:
+          live: 線上
+          test: 測試
+        acquisition_modes:
+          no_payment: 無需付款
+          free: 免費
+          payment: 單次付款
+          subscription: 訂閱
+          training_request: 訓練請求
+          tiered: 分層
+          tiered_with_subscription: 分層訂閱
+        publication_statuses:
+          published: 已發佈
+          draft: 草稿
+          upcoming: 即將推出
+      author:
+        avatar: 頭像
+        first_name: 名字
+        last_name: 姓氏
+        headline: 標題
+        email: 電子郵件
+        twitter_url: Twitter 網址
+        linkedin_url: Linkedin 網址
+      group_item:
+        present_group_name: 群組名稱
+        item: 項目（產品／組織...）
+      remove_tier: 移除層級
+      add_tier: 新增層級
+      registration_requests:
+        statuses:
+          approved: 已批准
+          pending: 待處理
+          rejected: 已拒絕
+          payment_completed: 付款完成
+          approved_subject_to_payment: 付款後核准
+  activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: 貨幣代碼無效
+    attributes:
+      entity:
+        position: 位置
+        color: 顏色
+        name: 名稱
+        slug: Slug
+        created_at: 建立時間
+        updated_at: 更新時間
+        rise_up_partner: Rise Up 合作夥伴
+      account_owner:
+        first_name: 名字
+        last_name: 姓氏
+        email: 電子郵件
+      navigation:
+        back_to_ressource: 回到%{resource}
+      page:
+        meta_description: Meta 描述
+        og_description: OG 描述
+        og_title: OG 標題
+        seo_title: SEO 標題
+      rise_up/custom_header:
+        tab: 索引標籤名稱
+        embedded_url: 嵌入網址
+        kind: 種類
+        rise_up_groups: 關聯群組
+        rise_up_id: RiseUp ID
+        full_width: 全寬
+        hide_breadcrumb: 隱藏麵包屑
+        open_in_new_window: 在新視窗開啟
+      custom_field_definition:
+        name: 名稱
+        description: 說明
+        field_type: 類型
+        field_types:
+          text: 文字
+          integer: 整數
+          date: 日期
+          boolean: 布林值
+        required: 必填
+      custom_field_value:
+        value: 值
+        entity: 實體
+        custom_field_definition: 定義
+      collaborator:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        organization: 組織
+        user: 使用者
+        full_name: 全名
+        avatar: 個人資料圖片
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: 個人
+          company: 公司
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_email: 電子郵件
+        to_phone: 電話
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        to_company_name: 公司名稱
+        to_tax_number: 稅號
+        to_line_1: 地址第 1 行
+        to_line_2: 地址第 2 行
+        to_city: 城市
+        to_country: 國家／地區
+        to_postal_code: 郵遞區號
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: 您的訊息
+          message: 訊息
+          wished_start_date: 期望的開始日期
+          email_quote_signatory: 報價簽名者的電子郵件
+          collaborators_count: 協作者人數
+          phone_number: 電話號碼
+          collaborators_count_options:
+            between_0_and_1000: 0 到 1000 之間
+            between_1001_and_5000: 1000 到 5000 之間
+            between_5001_and_10000: 5000 到 10000 之間
+            more_than_10000: 超過 10000
+        user: 使用者
+        status: 狀態
+        line_items: 項目
+        created_at: 建立日期
+        statuses:
+          pending: 待處理
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+      quote:
+        purchase_order_number: 採購訂單號碼
+        billable_kind: 計費種類
+        billable_kinds:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 客戶
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家／地區
+        to_line_1: 第 1 行
+        to_line_2: 第 2 行
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 品項
+        pdf: PDF
+        city: 城市
+        country: 國家／地區
+        line_1: 第 1 行
+        line_2: 第 2 行
+        phone: 電話
+        postal_code: 郵遞區號
+        company_name: 公司名稱
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話號碼
+        stripe_quote: Stripe 報價單
+        invoice: 發票
+        statuses:
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+      line_item:
+        product_id: 產品
+        quantity: 數量
+      registration_request:
+        created_at: 建立日期
+        registrations: 註冊
+        rejection_reason: 拒絕原因
+        billable: 計費實體
+        billable_kind: 計費種類
+        billable_kinds:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 使用者
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家／地區
+        to_line_1: 第 1 行
+        to_line_2: 第 2 行
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 品項
+        pdf: PDF
+        city: 城市
+        country: 國家／地區
+        line_1: 第 1 行
+        line_2: 第 2 行
+        phone: 電話
+        postal_code: 郵遞區號
+        company_name: 公司名稱
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話號碼
+        status: 狀態
+        data: 資料
+        organization: 組織
+        statuses:
+          approved: 已核准
+          approved_subject_to_payment: 付款後核准
+          pending: 待決
+          accepted: 已接受
+          rejected: 已拒絕
+          payment_completed: 付款完成
+      organization_form:
+        password: 密碼
+        name: 組織名稱
+        learners_count: 學習者人數
+        organization_owner_last_name: 經理的姓氏
+        organization_owner_first_name: 經理的名字
+        first_name: 經理的名字
+        last_name: 經理的姓氏
+        organization_owner_email: 經理的電子郵件
+        email: 經理的電子郵件
+        organization: 組織
+        organization_owner: 帳戶所有者
+      organization:
+        organization_title: 組織
+        general_informations: 一般資訊
+        Configuration: 設定
+        lms_configuration: LMS 設定
+        consumption: 消耗
+        financials: 財務
+        stripe_configuration: Stripe 設定
+        billing_details: 帳單詳細資訊
+        catalog_and_collaborators: 目錄和協作者
+        three_sixty_learning_groups: 相關群組
+        rise_up_groups: 相關群組
+        three_sixty_learning_group_items: 相關群組
+        rise_up_group_items: 相關群組
+        collaborators_count: 協作者人數
+        management_modes:
+          budget: 預算
+          buy: 銷售
+        management_mode: 管理模式
+        valid_credits: 有效席位
+        used_credits: 已使用席位
+        valid_grouped_organization_credits: 有效席位（總計）
+        used_grouped_organization_credits: 已使用席位（總計）
+        create_collaborator_on_lms_from_import: 匯入（或建立）期間在 LMS 上建立協作者
+        name: 組織名稱
+        learners_count: 學習者人數
+        last_name: 經理的姓氏
+        first_name: 經理的名字
+        email: 經理電子郵件
+        allow_buy_budget: 啟用預算模式
+        enable_collaborator_upload: 啟用協作者上傳
+        organization_owner: 組織經理
+        tax_number: 稅號
+        phone: 電話
+      organization_owner:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+      organization_credit:
+        swappable: 可交換
+        organization: 組織
+        Product: 產品
+        registration: 註冊
+        quantity: 數量
+        kind: 種類
+        kinds:
+          universal: 通用
+          product: 產品
+        statuses:
+          open: 開啟
+          used: 已使用
+          canceled: 已取消
+      grouped_organization_credit:
+        universal: 通用
+        product: 產品
+        organization_credits_count: 席位數量
+      app_style:
+        personalisation: 個人化
+        logos: 標誌
+        colors: 顏色
+        general: 一般
+        buttons: 按鈕
+        gradient_banner: 漸層橫幅
+        tags: 標籤
+        font: 字型
+        app_logo_footer: 桌面頁尾標誌
+        app_logo: 桌面頁首標誌
+        logo_1x1: 行動版標誌
+        tag_background_color: 標籤背景顏色（即將推出標籤）
+        tag_text_color: 標籤文字顏色（即將推出標籤）
+        base_text_color: 基本文字顏色
+        text_color_on_gradient: 漸層背景上的文字顏色（首頁、訓練頁面上的目標）
+        btn_primary_background_color: 主要按鈕背景顏色（深入瞭解、立即購買）
+        btn_primary_text_color: 主要按鈕文字顏色（深入瞭解、立即購買）
+        btn_secondary_background_color: 次要按鈕背景顏色（新增至購物車）
+        btn_secondary_text_color: 次要按鈕文字顏色（新增至購物車）
+        btn_tertiary_background_color: 第三按鈕背景顏色（前往購物車）
+        btn_tertiary_text_color: 次要按鈕文字顏色（前往購物車）
+        background_gradient_start: 開始漸層顏色（首頁、訓練頁面上的目標）
+        background_gradient_end: 結束漸層顏色（首頁、訓練頁面上的目標）
+        font_css_rule: Css 規則 (font-family)
+        font_href: 連結樣式
+      global_config:
+        stripe_checkout_allow_promo_code: 允許折扣券
+        global_config: 全域設定
+        rise_up_base_url: Rise Up 基礎網址
+        iban: IBAN
+        bic: BIC
+        search: 搜尋
+        root_redirect_url: 重新導向的根網址
+        options: 選項
+        billing_details: 帳單詳細資訊
+        support: 支援
+        social_logins: 社群登入
+        stripe_integration: Stripe 整合
+        live_stripe_webhook_signature: 即時 Stripe webhook 簽章
+        test_stripe_webhook_signature: 測試 Stripe webhook 簽章
+        payment_integration: 付款整合
+        lms_integration: LMS 整合
+        website_tracking: 網站追蹤
+        bank_account_details: 銀行帳戶詳細資訊
+        design_settings: 設計設定
+        subscription_config: 訂閱設定
+        admin_primary_color: 管理員主要顏色
+        google_map_api_key: Google 地圖 api 金鑰
+        bank_account_name: 銀行帳戶名稱
+        billing_details_company_name: 公司名稱
+        billing_details_company_number: 公司編號
+        billing_details_line_1: 地址第 1 行
+        billing_details_line_2: 地址第 2 行
+        billing_details_city: 城市
+        billing_details_zip_code: 郵遞區號
+        billing_details_country: 國家／地區
+        billing_details_email: 電子郵件
+        billing_details_tax_number: 稅號
+        billing_details_invoice_prefix: 發票前綴
+        billing_details_send_invoice_after_checkout: 自動發送發票
+        billing_details_current_increment: 發票起始編號
+        enable_sign_ups: 顯示企業橫幅
+        default_currency_code: 預設貨幣
+        default_language_code: 預設語言
+        present_alternate_currencies_codes: 替代貨幣
+        present_alternate_languages_codes: 替代語言
+        activate_authors_module: 啟用作者模組
+        enable_search: 啟用搜尋
+        enable_contact_page: 啟用聯絡頁面
+        show_filters_on_homepage: 在首頁上顯示篩選器
+        support_email: 支援電子郵件
+        support_phone_number: 支援電話號碼
+        email_recipient: 通知收件人電子郵件
+        active_fundings_filter: 可見資金篩選器
+        active_checkout_types_filter: 可見商業模式篩選器
+        active_languages_filter: 可見語言篩選器
+        active_skills_filter: 可見技能篩選器
+        active_entities_filter: 可見實體篩選器
+        google_tag_manager_container_id: GTM 容器 ID
+        send_customer_confirmation_email: 發送客戶確認電子郵件
+        maintenance_message: 維護訊息
+        maintenance_mode: 維護模式
+        backoffice_language: 後台語言
+        default_locale: 預設語言
+        program_index_seo_title: 目錄頁面 SEO 標題（索引）
+        program_index_meta_description: 目錄頁面 Meta 描述（索引）
+        program_index_og_title: 目錄頁面 OG 標題（索引）
+        program_index_og_description: 目錄頁面 OG 描述（索引）
+        account_name: 帳戶名稱
+        account_subdomain: 帳戶子網域
+        account_owner: 帳戶擁有者
+        locale: 語言
+        moodle_lms_base_url: Moodle LMS 基礎網址
+        three_sixty_learning_base_url: 360Learning LMS 基礎網址
+        three_sixty_learning_api_key: 360Learning API 金鑰
+        three_sixty_learning_company_id: 360Learning 組織 ID
+        three_sixty_learning_sso_secret: SSO 密鑰
+        revocation_notice_period_in_days: 撤銷通知期限（天數）
+        subscription_grace_period_in_days: 訂閱寬限期（天數）
+        rise_up_partner_id: Rise Up 合作夥伴
+      invoice:
+        purchase_order_number: 採購訂單編號
+        billable_kind:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 客戶
+        pdf_record: PDF
+        number: 編號
+        to_city: 城市
+        to_country: 國家／地區
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 項目清單
+        pdf: PDF
+        statuses:
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+          draft: 草稿
+          paid: 已付款
+      billing_detail:
+        next_invoice_number: 下一個發票編號
+        invoice_prefix: 發票名稱前綴
+        current_increment: 發票起始編號
+        email: 電子郵件
+        send_invoice_after_checkout: 自動發送發票
+        company_name: 公司名稱
+        line_1: 地址行 1
+        line_2: 地址行 2
+        city: 城市
+        country: 國家／地區
+        postal_code: 郵遞區號
+      argument:
+        description: 描述
+        identifier: 識別碼
+        icon: 圖示
+      catalog:
+        slug: 網址
+        name: 識別碼
+        title: 標題
+        description: 描述
+        subtitle: 副標題
+        products: 產品
+        is_default: 預設
+        catalogs_products: 產品
+        allow_user_signup: 允許使用者註冊
+        allow_user_signin: 允許使用者登入
+        access_type: 存取類型
+        access_types:
+          public: 公開
+          private: 私人
+      catalogs_product:
+        catalog: 目錄
+        product: 產品
+      training_budget_transaction:
+        total_cents: 金額（單位）
+        total: 金額（單位）
+        organization: 組織
+      ticket:
+        customer: 客戶
+        kind: 請求類型
+        product: 產品
+        product_id: 產品
+        kinds:
+          cpf_request: CPF 請求
+          generic_request: 一般請求
+          training_request: 訓練請求
+        contact_kind: 聯絡類型
+        contact_level: 聯絡級別
+        sent_at: 發送時間
+        status: 狀態
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        message: 訊息
+        company_name: 公司名稱
+        phone: 電話
+        phone_number: 電話號碼
+        user: 客戶
+        user_id: 客戶
+        program: 方案
+        learners_count: 您希望培訓多少人？
+        themes_of_interest: 感興趣的主題
+        statuses:
+          to_do: 待辦
+          doing: 進行中
+          done: 已完成
+        learners_counts:
+          one: 1
+          two_to_ten: 2 到 10 人
+          eleven_to_one_hundred: 11 到 100 人
+          more_than_one_hundred: 超過 100 人
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: 現職員工
+          job_seeker: 求職者
+          company: 公司
+          student: 學生
+      session:
+        fully_booked: 已額滿
+        program: 方案
+        hasUserLimit: 有人數限制
+        userLimit: 人數限制
+        start_date: 開始日期
+        end_date: 結束日期
+        argument_ids: 參數
+      skill:
+        slug: 識別碼
+        identifier: 識別碼
+        order: 順序
+        yunoo_name: Yunoo 名稱
+      frequently_asked_question:
+        identifier: 識別碼
+        yunoo_title: 問題
+        content: 答案
+      yunoo/path:
+        identifer: 識別碼
+        name: 標題
+        description: 說明
+        image_cover: 封面圖片
+        courses: 模組
+      yunoo/course:
+        identifier: 識別碼
+        yunoo_title: 標題
+        description: 說明
+        embeddable_url: 嵌入資源網址
+      three_sixty_learning/course:
+        duration_in_minutes: 持續時間（分鐘）
+        preview_video_url: 預覽影片
+        description: 說明
+        yunoo_title: 標題
+      three_sixty_learning/path_session:
+        lms_name: LMS 標題
+        end_date: 結束日期
+        details: 詳細資料
+        lms_id: LMS ID
+      three_sixty_learning/group:
+        name: LMS 標題
+        lms_id: LMS ID
+      three_sixty_learning/path:
+        lms_name: LMS 標題
+        author: 作者
+        steps: 步驟
+      three_sixty_learning/step:
+        yunoo_title: Yunoo 標題
+        lms_id: LMS ID
+      three_sixty_learning/program:
+        group_items: 相關群組
+        best_seller_tag: 暢銷標籤
+        short_description: 簡短說明（最多 120 個字）
+        recommended_programs: 推薦方案
+        og_title: OG 標題
+        og_description: OG 說明
+        meta_description: Meta 說明
+        languages: 語言
+        programs_skills: 技能
+        future_sessions: 未來課程
+        default_lms_image: LMS 預設圖片
+        lms_name: LMS 標題
+        courses_programs: 課程
+        image_cover: 封面圖片
+        upcoming_date: 即將到來的日期
+        argument_ids: 參數
+        publication_status: 狀態
+        author: 作者
+        category: 類別
+        goals: 目標
+        yunoo_title: Yunoo 標題
+        headline: 標題
+        description: 說明
+        created_at: 建立於
+        updated_at: 更新於
+        author_id: 作者
+        no_available_open_session: 沒有符合您選擇的模式的會話
+        open_for_registrations_session_presenter: 客戶將被新增到以下會話
+        session_subscription_modes:
+          unique: 唯一
+          selectable: 可選
+      shop:
+        currency: 貨幣
+        locale: 語言
+        current_month_revenue: 本月收入
+        total_revenue: 總收入
+        total_application_fee_amount: 申請費用
+      administrator:
+        email: 電子郵件
+        password: 密碼
+        email_recipient: 電子郵件通知接收者
+        password_confirmation: 確認密碼
+        accepted_legal_notice_at: 法律聲明
+        first_name: 名字
+        last_name: 姓氏
+      user:
+        types:
+          collaborator: 協作者
+          administrator: 管理員
+          manager: 經理
+          account_owner: 帳戶擁有者
+        created_at: 建立日期
+        payment_transactions: 購買
+        registrations: 註冊
+        email: 電子郵件
+        password: 密碼
+        password_confirmation: 確認密碼
+        accepted_legal_notice_at: 法律聲明
+        first_name: 名字
+        last_name: 姓氏
+        custom_field_values: 自訂欄位值
+      payment_transaction:
+        invoice: 發票
+        stripe_charge_ids: Stripe 交易 IDs
+        discount_coupons: 折扣券
+        lms_learning_item_names: 訓練課程 (LMS 標題)
+        user: 客戶
+        registrations: 註冊
+        total_amount_with_tax: 總價
+        unit_price: 單價
+        price: 價格
+        total_amount_without_tax: 未稅總額
+        total_amount_tax: 稅額
+        total_amount_discount: 總折扣
+        created_at: 日期
+        total_with_tax: 含稅總額
+        total_without_tax: 未稅總額
+        total_tax: 總稅額
+        total_discount: 總折扣
+      registration:
+        learning_item: 訓練課程
+        user_id: 學員
+        user: 學員
+        session_id: 會話
+        created_at: 日期
+      faq_item:
+        answer: 答案
+        question: 問題
+        position: 位置
+      course:
+        duration_in_minutes: 持續時間（分鐘）
+        preview_video_url: 預覽影片
+        description: 說明
+        yunoo_title: 標題
+      courses_program:
+        visible: 顯示
+        program_id: 方案
+        course_id: 課程
+        yunoo_title: Yunoo 標題
+        preview_video_url: 影片預覽（YouTube 嵌入式網址）
+      testimonial:
+        ranking_percentage: 滿意度 (%)
+        identifier: 識別碼
+        content: 內容
+        image: 圖片
+        learner_title: 學員的標題
+        name: 姓名
+        learner_full_name: 全名
+      category:
+        identifier: 識別碼
+        slug: 識別碼
+        name: 標題
+        description: 說明
+        image: 圖片（建議尺寸：1185 x 396）
+        display_image: 顯示圖片
+      learning_items_skill:
+        skill: 名稱
+      subscription:
+        canceled_at: 取消於
+        current_period_end: 當期結束
+        current_period_start: 當期開始
+        cancel_at: 取消於
+        status: 狀態
+        user: 購買者
+        registrations: 註冊
+        access_histories: 存取紀錄
+        start_date: 開始日期
+      manager:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        access_control_list: 權限
+      product:
+        position: 位置
+        registration_form_url: 註冊表單網址
+        product_access_period_in_days: 存取期限（天數）
+        activation_date: 使用者啟用日期
+        recommended_products: 推薦產品
+        recommended_product_ids: 推薦產品
+        general_informations: 一般資訊
+        seo_configuration: SEO 設定
+        marketing: 行銷
+        learning_configuration: 學習設定
+        funding_configuration: 可用資金
+        registration_configuration: 註冊設定
+        pricing_configuration: 價格設定
+        publication_configuration: 發佈設定
+        stripe_integration: Stripe 整合
+        invoice_request: 允許發票申請
+        show_price_details: 顯示價格詳細資訊
+        allow_online_payment: 允許線上付款
+        allow_registration_request: 允許透過表單申請註冊
+        quote_request: 允許報價申請
+        redirect_to_contact_form_for_registration: 註冊時重新導向至聯絡表單
+        price_cents_currencies: 其他貨幣的價格
+        price_tiers: 價格級距
+        price_tiers_attributes:
+          currency: 貨幣
+          min: 最小值
+          max: 最大值
+          price_without_tax_cents: 未稅價格
+          price_with_tax_cents: 含稅價格
+        fundings:
+          cpf: CPF
+        seo_title: SEO 標題
+        og_title: OG 標題
+        arguments: 銷售點
+        meta_description: Meta 描述
+        og_description: OG 描述
+        frequently_asked_questions: 常見問題
+        rise_up_groups: 相關 LMS 群組
+        three_sixty_learning_groups: 相關 LMS 群組
+        three_sixty_learning_sessions: 可選課程(若在前一個步驟中選擇自訂模式)
+        three_sixty_learning_path_sessions: 可選路徑課程(若在前一個步驟中選擇自訂模式)
+        group_items: 相關群組
+        yunoo_title: Yunoo 標題
+        display_image: 顯示圖片
+        argument_ids: 銷售點
+        author: 引導者
+        publication_status: 發佈於
+        categories: 分類
+        author_id: 作者
+        skills: 技能
+        image_cover: 預設圖片封面
+        image_cover_2x1: 圖片封面 (2x1) (建議尺寸：1920 x 960)
+        image_cover_3x1: 圖片封面 (3x1) (建議尺寸：3057 x 1019)
+        image_cover_5x2: 圖片封面 (5x2) (建議尺寸：1821 x 728)
+        duration_in_minutes: 持續時間（分鐘）
+        groups: 相關群組
+        products_sessions: 可選課程（若選擇自訂模式）
+        path_sessions: 可用的路徑課程（若選擇自訂模式）
+        sessions_selection_modes:
+          not_applicable: 不適用
+          automatic_earliest_start_date_with_future_end_date: 自動選擇（最早的開始日期 - 過去或未來 - 以及未來的結束日期）
+          automatic_next_earliest_future_start_date: 自動選擇（最早的未來開始日期）
+          display_sessions_with_future_end_date: 顯示具有未來結束日期的課程
+          display_sessions_with_future_start_date: 顯示具有未來開始日期的課程
+          custom: 顯示自訂課程（從課程選擇器中挑選）
+        sessions: 可選課程（預設情況下 - 若留空 - 則選擇程式中所有未來的課程）
+        sessions_selection_mode: 課程顯示模式
+        funding: 資金類型
+        cpf_training_url: CPF 訓練網址
+        stripe_product_name: Stripe 產品名稱
+        stripe_product_description: Stripe 產品說明
+        short_description: 簡短說明
+        goals: 學習目標
+        languages: 可用語言
+        testimonials: 客戶感言
+        marketplace: 市集
+        users_and_role: 使用者與角色
+        sales_and_billing: 銷售與帳單
+        settings: 設定
+        content: 內容
+        ranking_percentage: 滿意度 (%)
+        learning_item: 相關 LMS 物件
+        display_price_kind: 顯示價格
+        display_price_kinds:
+          price_with_tax: 含稅價格
+          price_without_tax: 未稅價格
+        course_program_pdf: 訓練計畫 (PDF)
+        prerequisites: 先決條件
+        main_video: 主要影片 (youtube 或 vimeo)
+        price_cents: 價格（含稅，以美分為單位）
+        default_price_without_tax_cents: 未稅價格 - 以預設貨幣計價
+        default_price_with_tax_cents: 含稅價格 - 以預設貨幣計價
+        default_price_with_tax: 含稅價格 - 以預設貨幣計價
+        default_price_without_tax: 未稅價格 - 以預設貨幣計價
+        price_currency: 貨幣
+        price_in_euros: 價格
+        headline: 標題
+        order: 訂單
+        price_recurring_interval: 計費間隔
+        price_recurring_intervals:
+          day: 每日
+          week: 每週
+          month: 每月
+          year: 每年
+        acquisition_mode: 結帳模式
+        payment_mode: 付款模式
+        payment_modes:
+          live: 正式
+          test: 測試
+        acquisition_modes:
+          no_payment: 無付款
+          free: 免費
+          payment: 一次性付款
+          subscription: 訂閱
+          training_request: 訓練請求
+          tiered: 分層
+          tiered_with_subscription: 分層訂閱
+        publication_statuses:
+          published: 已發佈
+          draft: 草稿
+          upcoming: 即將推出
+      author:
+        avatar: 頭像
+        first_name: 名字
+        last_name: 姓氏
+        headline: 標題
+        email: 電子郵件
+        twitter_url: Twitter 網址
+        linkedin_url: Linkedin 網址
+      group_item:
+        present_group_name: 群組名稱
+        item: 項目（產品／組織...）
+      remove_tier: 移除層級
+      add_tier: 新增層級
+      registration_requests:
+        statuses:
+          approved: 已核准
+          pending: 待處理
+          rejected: 已拒絕
+          payment_completed: 付款完成
+          approved_subject_to_payment: 付款後核准
+  activerecord:
+    errors:
+      models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: 聯絡人類型不能為空
+            contact_level:
+              blank: 聯絡人級別不能為空
+            first_name:
+              blank: 名字不能為空
+            last_name:
+              blank: 姓氏不能為空
+            phone_number:
+              blank: 電話號碼不能為空
+            email:
+              blank: 電子郵件不能為空
+        file_size_to_big: 您嘗試上傳的檔案過大。請選擇較小的檔案（最大 1MB）
+        programs_skill:
+          too_many_visible_skills: 每個計畫您只能有兩個可見技能
+        shop:
+          prevent_update_currency_after_first_transaction: 您無法更改商店貨幣
+          single_shop_per_account: 每個帳戶您只能擁有一家商店
+        registration:
+          attributes:
+            user_id:
+              taken: 已經註冊
+        administrator:
+          already_email_recipient: 您已定義電子郵件接收者
+          max_reached: 您不能擁有超過 3 位管理員
+          attributes:
+            email:
+              not_found: 找不到電子郵件
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: 您的電子郵件已確認，您可以登入。
+        customer:
+          attributes:
+            email:
+              already_confirmed: 您的電子郵件已確認，您可以登入。
+        user:
+          attributes:
+            email:
+              not_found: 找不到電子郵件
+    models:
+      opportunity:
+        other: 機會
+      entity:
+        other: 合作夥伴
+      organization_credit:
+        other: 席位
+      category:
+        other: 類別
+      global_config:
+        other: 全域設定
+      custom_field_value:
+        other: 自訂欄位值
+      custom_field_definition:
+        other: 自訂欄位定義
+      yunoo/custom_field_values:
+        other: 自訂欄位值
+      yunoo/custom_field_definitions:
+        other: 自訂欄位定義
+      catalogs_product:
+        other: 產品
+      registration_request:
+        other: 註冊請求
+      catalog:
+        other: 目錄
+      subscription:
+        other: 訂閱
+      three_sixty_learning/session:
+        other: 會期
+      three_sixty_learning/step:
+        other: 步驟
+      three_sixty_learning/path:
+        other: 路徑
+      three_sixty_learning/path_session:
+        other: 路徑會期
+      three_sixty_learning/course:
+        other: 課程
+      skill:
+        other: 技能
+      yunoo/path:
+        other: Yunoo 路徑
+      yunoo/course:
+        other: Yunoo 模組
+      three_sixty_learning/group:
+        other: 群組
+      three_sixty_learning/group_item:
+        other: 群組自動化
+      three_sixty_learning/program:
+        other: 計畫
+      moodle/course:
+        other: 課程
+      moodle/tenant:
+        other: 租戶
+      rise_up/session_group:
+        other: Rise Up 會期群組
+      rise_up/group:
+        other: Rise Up 群組
+      rise_up/training:
+        other: Rise Up 訓練
+      rise_up/training_path:
+        other: Rise Up 路徑
+      rise_up/session:
+        other: Rise Up 會期
+      canvas_instructure/section:
+        other: 章節
+      canvas_instructure/course:
+        other: 課程
+      courses_program:
+        other: 課程
+      payment_transaction:
+        other: 付款
+      organization_owner:
+        other: 組織所有者
+      frequently_asked_question:
+        other: 常見問題
+      billing_detail:
+        other: 帳單詳細資訊
+      shop:
+        other: 商店
+      collaborator:
+        one: 協作者
+        many: 協作者
+      programs_skill:
+        other: 能力
+      manager:
+        other: 管理員
+      user:
+        other: 客戶
+      app_style:
+        other: 設計
+      argument:
+        other: 賣點
+      training_budget_transaction:
+        other: 訓練預算
+      testimonial:
+        other: 評論
+      invoice:
+        other: 發票
+      categories_products:
+        other: 類別
+      categories:
+        other: 類別
+      product:
+        other: 產品
+      author:
+        other: 輔導員
+      faq_item:
+        other: 常見問題
+      registration:
+        other: 註冊
+      ticket:
+        other: 請求
+      mobility_text_translation:
+        other: 翻譯
+      mobility_string_translation:
+        other: 翻譯
+      organization:
+        other: 組織
+      quote:
+        other: 報價
+    attributes:
+      entity:
+        position: 位置
+        color: 顏色
+        name: 名稱
+        slug: Slug
+        created_at: 建立時間
+        updated_at: 更新時間
+        rise_up_partner: Rise Up 合作夥伴
+      account_owner:
+        first_name: 名字
+        last_name: 姓氏
+        email: 電子郵件
+      navigation:
+        back_to_ressource: 回到%{resource}
+      page:
+        meta_description: Meta 描述
+        og_description: OG 描述
+        og_title: OG 標題
+        seo_title: SEO 標題
+      rise_up/custom_header:
+        tab: 索引標籤名稱
+        embedded_url: 嵌入網址
+        kind: 種類
+        rise_up_groups: 相關群組
+        rise_up_id: RiseUp ID
+        full_width: 全寬
+        hide_breadcrumb: 隱藏麵包屑
+        open_in_new_window: 在新視窗開啟
+      custom_field_definition:
+        name: 名稱
+        description: 描述
+        field_type: 類型
+        field_types:
+          text: 文字
+          integer: 整數
+          date: 日期
+          boolean: 布林值
+        required: 必填
+      custom_field_value:
+        value: 值
+        entity: 實體
+        custom_field_definition: 定義
+      collaborator:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        organization: 組織
+        user: 使用者
+        full_name: 全名
+        avatar: 個人資料圖片
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: 個人
+          company: 公司
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_email: 電子郵件
+        to_phone: 電話
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        to_company_name: 公司名稱
+        to_tax_number: 稅號
+        to_line_1: 地址第 1 行
+        to_line_2: 地址第 2 行
+        to_city: 城市
+        to_country: 國家
+        to_postal_code: 郵遞區號
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: 您的訊息
+          message: 訊息
+          wished_start_date: 期望的開始日期
+          email_quote_signatory: 報價簽名者的電子郵件
+          collaborators_count: 協作者人數
+          phone_number: 電話號碼
+          collaborators_count_options:
+            between_0_and_1000: 0 到 1000 之間
+            between_1001_and_5000: 1000 到 5000 之間
+            between_5001_and_10000: 5000 到 10000 之間
+            more_than_10000: 超過 10000
+        user: 使用者
+        status: 狀態
+        line_items: 項目
+        created_at: 建立日期
+        statuses:
+          pending: 待處理
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+      quote:
+        purchase_order_number: 採購單號
+        billable_kind: 可計費種類
+        billable_kinds:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 客戶
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家
+        to_line_1: 第 1 行
+        to_line_2: 第 2 行
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 項目清單
+        pdf: PDF
+        city: 城市
+        country: 國家
+        line_1: 第 1 行
+        line_2: 第 2 行
+        phone: 電話
+        postal_code: 郵遞區號
+        company_name: 公司名稱
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話號碼
+        stripe_quote: Stripe 報價
+        invoice: 發票
+        statuses:
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+      line_item:
+        product_id: 產品
+        quantity: 數量
+      registration_request:
+        created_at: 建立日期
+        registrations: 註冊
+        rejection_reason: 拒絕原因
+        billable: 計費實體
+        billable_kind: 可計費種類
+        billable_kinds:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 使用者
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家／地區
+        to_line_1: 地址第 1 行
+        to_line_2: 地址第 2 行
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 項目列
+        pdf: PDF
+        city: 城市
+        country: 國家／地區
+        line_1: 地址第 1 行
+        line_2: 地址第 2 行
+        phone: 電話
+        postal_code: 郵遞區號
+        company_name: 公司名稱
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話號碼
+        status: 狀態
+        data: 資料
+        organization: 組織
+        statuses:
+          approved: 已核准
+          approved_subject_to_payment: 付款後核准
+          pending: 待處理
+          accepted: 已接受
+          rejected: 已拒絕
+          payment_completed: 付款完成
+      organization_form:
+        password: 密碼
+        name: 組織名稱
+        learners_count: 學習者人數
+        organization_owner_last_name: 經理的姓氏
+        organization_owner_first_name: 經理的名字
+        first_name: 經理的名字
+        last_name: 經理的姓氏
+        organization_owner_email: 經理的電子郵件
+        email: 經理的電子郵件
+        organization: 組織
+        organization_owner: 帳戶擁有者
+      organization:
+        organization_title: 組織
+        general_informations: 一般資訊
+        Configuration: 設定
+        lms_configuration: LMS 設定
+        consumption: 消耗量
+        financials: 財務
+        stripe_configuration: Stripe 設定
+        billing_details: 帳單詳細資料
+        catalog_and_collaborators: 目錄和協作者
+        three_sixty_learning_groups: 相關聯的群組
+        rise_up_groups: 相關聯的群組
+        three_sixty_learning_group_items: 相關聯的群組
+        rise_up_group_items: 相關聯的群組
+        collaborators_count: 協作者人數
+        management_modes:
+          budget: 預算
+          buy: 銷售
+        management_mode: 管理模式
+        valid_credits: 有效席位
+        used_credits: 已使用席位
+        valid_grouped_organization_credits: 有效席位（總計）
+        used_grouped_organization_credits: 已使用席位（總計）
+        create_collaborator_on_lms_from_import: 在匯入（或建立）期間於 LMS 上建立協作者
+        name: 組織名稱
+        learners_count: 學習者人數
+        last_name: 經理的姓氏
+        first_name: 經理的名字
+        email: 經理電子郵件
+        allow_buy_budget: 啟用預算模式
+        enable_collaborator_upload: 啟用協作者上傳
+        organization_owner: 組織經理
+        tax_number: 稅號
+        phone: 電話
+      organization_owner:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+      organization_credit:
+        swappable: 可交換
+        organization: 組織
+        Product: 產品
+        registration: 註冊
+        quantity: 數量
+        kind: 種類
+        kinds:
+          universal: 通用
+          product: 產品
+        statuses:
+          open: 開啟
+          used: 已使用
+          canceled: 已取消
+      grouped_organization_credit:
+        universal: 通用
+        product: 產品
+        organization_credits_count: 席位數目
+      app_style:
+        personalisation: 個人化
+        logos: 標誌
+        colors: 顏色
+        general: 一般
+        buttons: 按鈕
+        gradient_banner: 漸層橫幅
+        tags: 標籤
+        font: 字體
+        app_logo_footer: 頁腳桌面標誌
+        app_logo: 頁首桌面標誌
+        logo_1x1: 行動版標誌
+        tag_background_color: 標籤背景顏色（即將推出標籤）
+        tag_text_color: 標籤文字顏色（即將推出標籤）
+        base_text_color: 基本文字顏色
+        text_color_on_gradient: 漸變背景上的文字顏色（首頁、訓練頁面上的目標）
+        btn_primary_background_color: 主要按鈕背景顏色（了解更多、立即購買）
+        btn_primary_text_color: 主要按鈕文字顏色（了解更多、立即購買）
+        btn_secondary_background_color: 次要按鈕背景顏色（新增至購物車）
+        btn_secondary_text_color: 次要按鈕文字顏色（新增至購物車）
+        btn_tertiary_background_color: 第三按鈕背景顏色（前往購物車）
+        btn_tertiary_text_color: 第三按鈕文字顏色（前往購物車）
+        background_gradient_start: 起始漸變顏色（首頁、訓練頁面上的目標）
+        background_gradient_end: 結束漸變顏色（首頁、訓練頁面上的目標）
+        font_css_rule: Css 規則 (font-family)
+        font_href: 連結樣式
+      global_config:
+        stripe_checkout_allow_promo_code: 允許折扣券
+        global_config: 全域設定
+        rise_up_base_url: Rise Up 基礎網址
+        iban: IBAN
+        bic: BIC
+        search: 搜尋
+        root_redirect_url: 重新導向的根網址
+        options: 選項
+        billing_details: 帳單詳細資訊
+        support: 支援
+        social_logins: 社群登入
+        stripe_integration: Stripe 整合
+        live_stripe_webhook_signature: 即時 Stripe webhook 簽章
+        test_stripe_webhook_signature: 測試 Stripe webhook 簽章
+        payment_integration: 付款整合
+        lms_integration: LMS 整合
+        website_tracking: 網站追蹤
+        bank_account_details: 銀行帳戶詳細資訊
+        design_settings: 設計設定
+        subscription_config: 訂閱設定
+        admin_primary_color: 管理員主要顏色
+        google_map_api_key: Google 地圖 api 金鑰
+        bank_account_name: 銀行帳戶名稱
+        billing_details_company_name: 公司名稱
+        billing_details_company_number: 公司編號
+        billing_details_line_1: 地址行 1
+        billing_details_line_2: 地址行 2
+        billing_details_city: 城市
+        billing_details_zip_code: 郵遞區號
+        billing_details_country: 國家／地區
+        billing_details_email: 電子郵件
+        billing_details_tax_number: 稅號
+        billing_details_invoice_prefix: 發票字首
+        billing_details_send_invoice_after_checkout: 自動傳送發票
+        billing_details_current_increment: 發票起始號碼
+        enable_sign_ups: 顯示企業橫幅
+        default_currency_code: 預設貨幣
+        default_language_code: 預設語言
+        present_alternate_currencies_codes: 替代貨幣
+        present_alternate_languages_codes: 替代語言
+        activate_authors_module: 啟用作者模組
+        enable_search: 啟用搜尋
+        enable_contact_page: 啟用聯絡頁面
+        show_filters_on_homepage: 在首頁上顯示篩選器
+        support_email: 支援電子郵件
+        support_phone_number: 支援電話號碼
+        email_recipient: 通知的收件人電子郵件
+        active_fundings_filter: 可見的資金篩選器
+        active_checkout_types_filter: 可見的商業模式篩選器
+        active_languages_filter: 可見的語言篩選器
+        active_skills_filter: 可見的技能篩選器
+        active_entities_filter: 可見實體篩選器
+        google_tag_manager_container_id: GTM 容器 ID
+        send_customer_confirmation_email: 傳送客戶確認電子郵件
+        maintenance_message: 維護訊息
+        maintenance_mode: 維護模式
+        backoffice_language: 後台語言
+        default_locale: 預設語言
+        program_index_seo_title: 目錄頁面的 SEO 標題 (索引)
+        program_index_meta_description: 目錄頁面的 Meta 描述 (索引)
+        program_index_og_title: 目錄頁面的 OG 標題 (索引)
+        program_index_og_description: 目錄頁面的 OG 描述 (索引)
+        account_name: 帳戶名稱
+        account_subdomain: 帳戶子網域
+        account_owner: 帳戶擁有者
+        locale: 語言
+        moodle_lms_base_url: Moodle LMS 基礎網址
+        three_sixty_learning_base_url: 360Learning LMS 基礎網址
+        three_sixty_learning_api_key: 360Learning 的 Api 金鑰
+        three_sixty_learning_company_id: 360Learning 的組織 ID
+        three_sixty_learning_sso_secret: 秘密 SSO
+        revocation_notice_period_in_days: 撤銷通知期限（天數）
+        subscription_grace_period_in_days: 訂閱寬限期（天）
+        rise_up_partner_id: Rise Up 合作夥伴
+      invoice:
+        purchase_order_number: 採購訂單編號
+        billable_kind:
+          individual: 個人
+          company: 公司
+        to_tax_number: 稅號
+        user: 客戶
+        pdf_record: PDF
+        number: 號碼
+        to_city: 城市
+        to_country: 國家
+        to_line_1: 地址 1
+        to_line_2: 地址 2
+        to_phone: 電話
+        to_postal_code: 郵遞區號
+        to_company_name: 公司名稱
+        to_email: 電子郵件
+        to_first_name: 名字
+        to_last_name: 姓氏
+        to_contact_first_name: 聯絡人名字
+        to_contact_last_name: 聯絡人姓氏
+        to_contact_email: 聯絡人電子郵件
+        to_contact_phone: 聯絡人電話
+        line_items: 項目
+        pdf: PDF
+        statuses:
+          open: 開啟
+          accepted: 已接受
+          canceled: 已取消
+          draft: 草稿
+          paid: 已付款
+      billing_detail:
+        next_invoice_number: 下一張發票號碼
+        invoice_prefix: 發票名稱前綴
+        current_increment: 發票起始號碼
+        email: 電子郵件
+        send_invoice_after_checkout: 自動發送發票
+        company_name: 公司名稱
+        line_1: 地址 1
+        line_2: 地址 2
+        city: 城市
+        country: 國家
+        postal_code: 郵遞區號
+      argument:
+        description: 描述
+        identifier: 識別碼
+        icon: 圖示
+      catalog:
+        slug: 網址
+        name: 識別碼
+        title: 標題
+        description: 描述
+        subtitle: 副標題
+        products: 產品
+        is_default: 預設
+        catalogs_products: 產品
+        allow_user_signup: 允許使用者註冊
+        allow_user_signin: 允許使用者登入
+        access_type: 存取類型
+        access_types:
+          public: 公開
+          private: 私人
+      catalogs_product:
+        catalog: 目錄
+        product: 產品
+      training_budget_transaction:
+        total_cents: 金額（單位）
+        total: 金額（單位）
+        organization: 組織
+      ticket:
+        customer: 客戶
+        kind: 請求類型
+        product: 產品
+        product_id: 產品
+        kinds:
+          cpf_request: CPF 請求
+          generic_request: 一般請求
+          training_request: 訓練請求
+        contact_kind: 聯絡類型
+        contact_level: 聯絡級別
+        sent_at: 發送時間
+        status: 狀態
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        message: 訊息
+        company_name: 公司名稱
+        phone: 電話
+        phone_number: 電話號碼
+        user: 客戶
+        user_id: 客戶
+        program: 方案
+        learners_count: 您希望培訓多少人？
+        themes_of_interest: 感興趣的主題
+        statuses:
+          to_do: 待辦
+          doing: 進行中
+          done: 已完成
+        learners_counts:
+          one: 1
+          two_to_ten: 2 至 10 人
+          eleven_to_one_hundred: 11 至 100 人
+          more_than_one_hundred: 超過 100 人
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: 現職員工
+          job_seeker: 求職者
+          company: 公司
+          student: 學生
+      session:
+        fully_booked: 已額滿
+        program: 方案
+        hasUserLimit: 有人數限制
+        userLimit: 人數限制
+        start_date: 開始日期
+        end_date: 結束日期
+        argument_ids: 參數
+      skill:
+        slug: 識別碼
+        identifier: 識別碼
+        order: 順序
+        yunoo_name: Yunoo 名稱
+      frequently_asked_question:
+        identifier: 識別碼
+        yunoo_title: 問題
+        content: 答案
+      yunoo/path:
+        identifer: 識別碼
+        name: 標題
+        description: 說明
+        image_cover: 封面圖片
+        courses: 模組
+      yunoo/course:
+        identifier: 識別碼
+        yunoo_title: 標題
+        description: 說明
+        embeddable_url: 嵌入資源網址
+      three_sixty_learning/course:
+        duration_in_minutes: 持續時間（分鐘）
+        preview_video_url: 預覽影片
+        description: 說明
+        yunoo_title: 標題
+      three_sixty_learning/path_session:
+        lms_name: LMS 標題
+        end_date: 結束日期
+        details: 詳細資料
+        lms_id: LMS ID
+      three_sixty_learning/group:
+        name: LMS 標題
+        lms_id: LMS ID
+      three_sixty_learning/path:
+        lms_name: LMS 標題
+        author: 作者
+        steps: 步驟
+      three_sixty_learning/step:
+        yunoo_title: Yunoo 標題
+        lms_id: LMS ID
+      three_sixty_learning/program:
+        group_items: 關聯群組
+        best_seller_tag: 暢銷標籤
+        short_description: 簡短說明（最多 120 個字元）
+        recommended_programs: 推薦方案
+        og_title: OG 標題
+        og_description: OG 說明
+        meta_description: Meta 說明
+        languages: 語言
+        programs_skills: 技能
+        future_sessions: 未來梯次
+        default_lms_image: LMS 預設圖片
+        lms_name: LMS 標題
+        courses_programs: 課程
+        image_cover: 封面圖片
+        upcoming_date: 即將到來的日期
+        argument_ids: 論點
+        publication_status: 狀態
+        author: 作者
+        category: 類別
+        goals: 目標
+        yunoo_title: Yunoo 標題
+        headline: 標題
+        description: 說明
+        created_at: 建立時間
+        updated_at: 更新時間
+        author_id: 作者
+        no_available_open_session: 沒有符合您所選模式的梯次
+        open_for_registrations_session_presenter: 客戶將被新增至以下梯次
+        session_subscription_modes:
+          unique: 單一
+          selectable: 可選
+      shop:
+        currency: 貨幣
+        locale: 語言
+        current_month_revenue: 本月營收
+        total_revenue: 總營收
+        total_application_fee_amount: 應用程式費用
+      administrator:
+        email: 電子郵件
+        password: 密碼
+        email_recipient: 電子郵件通知接收者
+        password_confirmation: 確認密碼
+        accepted_legal_notice_at: 法律聲明
+        first_name: 名字
+        last_name: 姓氏
+      user:
+        types:
+          collaborator: 協作者
+          administrator: 管理員
+          manager: 經理
+          account_owner: 帳戶擁有者
+        created_at: 建立日期
+        payment_transactions: 購買
+        registrations: 註冊
+        email: 電子郵件
+        password: 密碼
+        password_confirmation: 密碼確認
+        accepted_legal_notice_at: 法律聲明
+        first_name: 名字
+        last_name: 姓氏
+        custom_field_values: 自訂欄位值
+      payment_transaction:
+        invoice: 發票
+        stripe_charge_ids: Stripe 收費 ID
+        discount_coupons: 折扣券
+        lms_learning_item_names: 訓練（LMS 標題）
+        user: 客戶
+        registrations: 註冊
+        total_amount_with_tax: 含稅總價
+        unit_price: 單價
+        price: 價格
+        total_amount_without_tax: 未稅總額
+        total_amount_tax: 稅額
+        total_amount_discount: 總折扣
+        created_at: 日期
+        total_with_tax: 含稅總計
+        total_without_tax: 未稅總計
+        total_tax: 總稅額
+        total_discount: 總折扣
+      registration:
+        learning_item: 訓練
+        user_id: 學習者
+        user: 學習者
+        session_id: 會期
+        created_at: 日期
+      faq_item:
+        answer: 答案
+        question: 問題
+        position: 位置
+      course:
+        duration_in_minutes: 持續時間（分鐘）
+        preview_video_url: 預覽影片
+        description: 說明
+        yunoo_title: 標題
+      courses_program:
+        visible: 顯示
+        program_id: 方案
+        course_id: 課程
+        yunoo_title: Yunoo 標題
+        preview_video_url: 影片預覽（YouTube 嵌入網址）
+      testimonial:
+        ranking_percentage: 滿意度 (%)
+        identifier: 識別碼
+        content: 內容
+        image: 圖片
+        learner_title: 學習者職稱
+        name: 姓名
+        learner_full_name: 全名
+      category:
+        identifier: 識別碼
+        slug: 識別碼
+        name: 標題
+        description: 說明
+        image: 圖片（建議尺寸：1185 x 396）
+        display_image: 顯示圖片
+      learning_items_skill:
+        skill: 名稱
+      subscription:
+        canceled_at: 取消日期
+        current_period_end: 當期結束
+        current_period_start: 當期開始
+        cancel_at: 取消日期
+        status: 狀態
+        user: 購買者
+        registrations: 註冊
+        access_histories: 存取紀錄
+        start_date: 開始日期
+      manager:
+        email: 電子郵件
+        first_name: 名字
+        last_name: 姓氏
+        access_control_list: 權限
+      product:
+        position: 位置
+        registration_form_url: 註冊表單網址
+        product_access_period_in_days: 存取期限（天數）
+        activation_date: 使用者啟用日期
+        recommended_products: 推薦產品
+        recommended_product_ids: 推薦產品
+        general_informations: 一般資訊
+        seo_configuration: SEO 設定
+        marketing: 行銷
+        learning_configuration: 學習設定
+        funding_configuration: 可用資金
+        registration_configuration: 註冊設定
+        pricing_configuration: 價格設定
+        publication_configuration: 發佈設定
+        stripe_integration: Stripe 整合
+        invoice_request: 允許發票申請
+        show_price_details: 顯示價格詳細資訊
+        allow_online_payment: 允許線上付款
+        allow_registration_request: 允許透過表單申請註冊
+        quote_request: 允許報價申請
+        redirect_to_contact_form_for_registration: 將註冊重新導向至聯絡表單
+        price_cents_currencies: 其他貨幣的價格
+        price_tiers: 價格級距
+        price_tiers_attributes:
+          currency: 貨幣
+          min: 最小值
+          max: 最大值
+          price_without_tax_cents: 未稅價格
+          price_with_tax_cents: 含稅價格
+        fundings:
+          cpf: CPF
+        seo_title: SEO 標題
+        og_title: OG 標題
+        arguments: 銷售點
+        meta_description: Meta 描述
+        og_description: OG 描述
+        frequently_asked_questions: 常見問題
+        rise_up_groups: 相關的 LMS 群組
+        three_sixty_learning_groups: 相關的 LMS 群組
+        three_sixty_learning_sessions: 可選 جلسه (如果在上一個步驟中選擇了自訂模式)
+        three_sixty_learning_path_sessions: 可選路徑 جلسه (如果在上一個步驟中選擇了自訂模式)
+        group_items: 相關群組
+        yunoo_title: Yunoo 標題
+        display_image: 顯示圖片
+        argument_ids: 賣點
+        author: 引導者
+        publication_status: 發佈於
+        categories: 目錄
+        author_id: 作者
+        skills: 技能
+        image_cover: 預設圖片封面
+        image_cover_2x1: 圖片封面 (2x1)（建議尺寸：1920 x 960）
+        image_cover_3x1: 圖片封面 (3x1)（建議尺寸：3057 x 1019）
+        image_cover_5x2: 圖片封面 (5x2)（建議尺寸：1821 x 728）
+        duration_in_minutes: 持續時間（分鐘）
+        groups: 相關群組
+        products_sessions: 可選 جلسه（如果選擇了自訂模式）
+        path_sessions: 可用的路徑 جلسه（如果選擇了自訂模式）
+        sessions_selection_modes:
+          not_applicable: 不適用
+          automatic_earliest_start_date_with_future_end_date: 自動選擇（最早的開始日期 - 過去或未來 - 以及未來的開始日期）
+          automatic_next_earliest_future_start_date: 自動選擇（最早的未來開始日期）
+          display_sessions_with_future_end_date: 顯示具有未來結束日期的 جلسه
+          display_sessions_with_future_start_date: 顯示具有未來開始日期的 جلسه
+          custom: 顯示自訂 جلسه（從 جلسه 選取器中選擇）
+        sessions: 可供選擇的可用 جلسه（預設情況下 - 如果留空 - 選擇程式中所有未來的 جلسه）
+        sessions_selection_mode: ' جلسه顯示模式'
+        funding: 資金類型
+        cpf_training_url: CPF 培訓網址
+        stripe_product_name: Stripe 產品名稱
+        stripe_product_description: Stripe 產品說明
+        short_description: 簡短說明
+        goals: 學習目標
+        languages: 可用語言
+        testimonials: 客戶感言
+        marketplace: 市集
+        users_and_role: 使用者與角色
+        sales_and_billing: 銷售與帳單
+        settings: 設定
+        content: 內容
+        ranking_percentage: 滿意度 (%)
+        learning_item: 相關的 LMS 物件
+        display_price_kind: 顯示價格
+        display_price_kinds:
+          price_with_tax: 含稅價格
+          price_without_tax: 未稅價格
+        course_program_pdf: 訓練計劃(PDF)
+        prerequisites: 先決條件
+        main_video: 主要影片(YouTube 或 Vimeo)
+        price_cents: 含稅價格(以分計)
+        default_price_without_tax_cents: 未稅價格-以預設貨幣計價
+        default_price_with_tax_cents: 含稅價格-以預設貨幣計價
+        default_price_with_tax: 含稅價格-以預設貨幣計價
+        default_price_without_tax: 未稅價格-以預設貨幣計價
+        price_currency: 貨幣
+        price_in_euros: 價格
+        headline: 標題
+        order: 訂單
+        price_recurring_interval: 帳單週期
+        price_recurring_intervals:
+          day: 每日
+          week: 每週
+          month: 每月
+          year: 每年
+        acquisition_mode: 結帳模式
+        payment_mode: 付款模式
+        payment_modes:
+          live: 即時
+          test: 測試
+        acquisition_modes:
+          no_payment: 無需付款
+          free: 免費
+          payment: 一次性付款
+          subscription: 訂閱
+          training_request: 訓練申請
+          tiered: 分層
+          tiered_with_subscription: 分層訂閱
+        publication_statuses:
+          published: 已發佈
+          draft: 草稿
+          upcoming: 即將推出
+      author:
+        avatar: 頭像
+        first_name: 名字
+        last_name: 姓氏
+        headline: 標題
+        email: 電子郵件
+        twitter_url: Twitter 網址
+        linkedin_url: Linkedin 網址
+      group_item:
+        present_group_name: 群組名稱
+        item: 項目（產品/組織...）
+      remove_tier: 移除層級
+      add_tier: 新增層級
+      registration_requests:
+        statuses:
+          approved: 已核准
+          pending: 待處理
+          rejected: 已拒絕
+          payment_completed: 付款完成
+          approved_subject_to_payment: 付款後核准
+  menu:
+    syncs: 同步
+    authors: 我們的引導者
+    entities: 我們的合作夥伴
+    categories: 目錄
+    admin:
+      organizations: 組織
+    dashboard: 儀表板
+    organization_space: 控制面板
+    site_currencies: 網站貨幣
+    site_languages: 網站語言
+    languages: 語言
+    submenus:
+      funding:
+        cpf: CPF 資助的課程
+      checkout_mode:
+        payment: 隨選課程
+        subscription: 訂閱優惠
+        free: 免費課程
+      courses_in: 課程語言
+      browse_languages: 語言
+      browse_skills: 技能
+      title: 類別
+      view_more: 查看更多
+    contact_us: 聯絡我們
+    all_programs: 所有課程
+    skills: 技能
+    admin_space: 管理員
+    trainings: 課程
+    profile: 個人檔案
+    logout: 登出
+    login: 登入
+    sign_up_business: 註冊您的團隊
+    sign_up: 註冊
+    mission: 我們的願景
+    contact: 聯絡我們
+    home: 首頁
+    pedagogical_space: 我的訓練
+    about: 關於我們
+    help: 幫助
+  product_card:
+    cta_text: 了解更多
+    duration_unit:
+      hours: 小時
+      hour: 小時
+      minute: 分鐘
+      minutes: 分鐘
+      short_minutes: 分鐘
+  funnels:
+    errors:
+      buy_as_admin: "管理員無法購買課程"
+  path:
+    programs: 課程
+  mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "新的機會"
+        message: "%{opportunity_owner_email} 建立了一個新的機會。您可以點擊以下按鈕查看。"
+        button_text: "檢視機會"
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "您的訓練請求已成功發送給我們的團隊"
+        title: "您的訓練請求已成功發送給我們的團隊"
+        greeting: "您好，%{customer_full_name}，"
+        message: "您對%{learning_items_titles}的請求已建立。您將收到其核准或拒絕的通知"
+      request_created_notify_admin:
+        subject: "已建立新的註冊請求"
+        title: "已建立新的註冊請求"
+        greeting: "您好，%{admin_email}，"
+        message: "已為訓練%{learning_items_titles}建立新的註冊請求。您可以點擊下方按鈕來審核"
+        button_text: "檢視註冊請求"
+      request_approved_subject_to_payment:
+        subject: "您的請求已在付款後獲得批准"
+        title: "您的請求已在付款後獲得批准"
+        greeting: "您好，%{customer_name}，"
+        message: "您對訓練%{learning_items_titles}的請求已核准。您現在可以繼續付款以取得訓練的存取權"
+        button_text: "立即付款"
+      request_approved:
+        title: "您的請求已核准"
+        greeting: "您好，%{customer_name}，"
+        message: "您對訓練%{learning_items_titles}的請求已核准。您現在可以存取您的訓練"
+        button_text: "開始訓練"
+      request_rejected:
+        subject: "您的請求已被拒絕"
+        title: "您的請求已被拒絕"
+        greeting: "您好，%{customer_name}，"
+        message: "您對訓練%{learning_items_titles}的請求因以下原因而被拒絕：%{reason}。如果您有任何疑問，請與我們聯絡"
+        button_text: "聯絡我們"
+    account_notifications_mailer:
+      new_customer: "新客戶註冊："
+      new_organization: "新組織註冊："
+      new_ticket: "新票證："
+    quote_mailer:
+      send_quote:
+        subject: "您來自 %{account_name} 的報價單"
+        title: "您的報價單"
+        greeting: "您好，%{customer_name}，"
+        message: "感謝您要求報價。請檢閱報價單，如果您準備繼續，請接受。"
+        button_text: "接受報價"
+    invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "感謝您的付款"
+        message: "您已支付發票 %{invoice_number}。您現在可以點擊<a href='%{customer_space_url}'>此處</a>進入您的訓練空間"
+      invoice_paid_by_organization:
+        subject: "感謝您的付款"
+        message: "您已支付發票 %{invoice_number}。您現在可以點擊<a href='%{organization_space_url}'>此處</a>進入您的訓練空間"
+      send_invoice_from_quote:
+        subject: "您來自 %{account_name} 的發票"
+        title: "您的發票"
+        greeting: "您好，%{customer_name}，"
+        message: "感謝您接受報價。請檢閱發票，如果您準備繼續，請支付。"
+        button_text: "支付發票"
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: 我們已撤銷與您的訂閱相關聯的註冊
+        content_html: "您沒有及時撤銷與訂閱 %{subscription_name} 相關聯的註冊。因此，我們已為您執行必要的撤銷。以下是已撤銷的註冊："
+    forced_revocation_link_mailer:
+      alert:
+        subject: 請撤銷與您的訂閱相關聯的註冊。
+        content_html: "在修改您的訂閱 %{subscription_title}（減少名額）後，您現在必須撤銷 %{count} 個有效註冊。請點擊此<a href=\"%{link}\">連結</a>以撤銷註冊"
+    yunoo_name: Yunoo 團隊
+    products:
+      alert_products_with_archived_related_lms_objects:
+        subject: 請注意，您的 Yunoo 商店中有與已歸檔 LMS 物件相關聯的產品。
+        content_html: 產品<strong>%{product_slug}</strong>與已歸檔的 LMS 物件相關聯。已歸檔的項目如下 - %{archived_items}。在 LMS 上的註冊將不會成功 <a href="%{product_url}">查看產品</a>。
+      alert_products_published_in_test_mode:
+        subject: 請注意，您的 Yunoo 商店中有以「測試」模式發佈的產品。
+        content_html: 產品<strong>%{product_slug}</strong>以測試模式發佈，因此尚無法購買。如果這是錯誤，請將其切換為「上線」模式，以開始銷售。 <a href='%{product_url}'>檢視產品</a>
+    link: 連結
+    team_with_name: '@%{account_name} 團隊。'
+    team: 團隊
+    hello: "您好，%{identifier}，"
+    thank_you: 謝謝
+    invoice:
+      subject: 您與 %{account_name} 訓練的發票
+    user_creation_failure:
+      subject: "為 %{customer_email} 建立 LMS 帳戶失敗"
+      recap:
+        content_html: "<p>由於以下原因，無法在您的 LMS 上建立使用者帳戶：%{failure_reason}</p>"
+    registration_failure:
+      subject: "%{customer_email} 訂閱 %{learning_item_title} 失敗"
+      recap:
+        account_owner:
+          content_html: "<p>由於以下原因，無法進行訂閱：%{failure_reason}</p><p>購買產品 %{product_title} 的客戶 %{customer_email} 無法訂閱 %{learning_item_title}，lms_id：%{learning_item_lms_id}</p><p>為了您的記錄，這是 stripe 結帳工作階段 ID：%{stripe_checkout_session_id}</p>"
+    order_fulfillment:
+      new_order_fulfilled:
+        subject: "在您的 Yunoo 訓練商店中建立了新訂單"
+        content_html: "%{full_name} - %{email} 已完成新訂單。請在下方找到詳細資訊："
+      confirm:
+        customer:
+          content_html: "<p>您的付款成功。感謝您信任我們的訓練。</p><p>您已獲得我們訓練平台的存取權限，如果不是這樣，請透過以下方式與我們聯絡：%{invoice_email}</p><p>請在此處找到您的訂單摘要和隨附的發票：</p>"
+        organization_owner:
+          content_html: "<p>我們已收到您的付款，並感謝您的信任。</p><p>您可以存取您的公司空間，並從那裡管理您的學員。</p><p>以下是您購買的摘要以及隨附的發票：</p>"
+    unlock_instructions:
+      unlock: '解鎖我的帳戶'
+      locked_reason: 您的帳戶在多次連線嘗試後被封鎖
+      click_to_unlock: 請點擊以解鎖您的帳戶
+    email_changed:
+      unconfirmed_email: '我們與您聯繫，通知您您的電子郵件已變更 %{unconfirmed_email}。'
+      confirmed_email: '我們與您聯繫，通知您您的電子郵件已變更：%{email}'
+    password_change:
+      confirm: 這封郵件旨在確認您的密碼已變更
+    invitation_instructions:
+      organization_owner:
+        content_html: "<p>恭喜，您收到了團隊經理的邀請</p><p>請注意，以團隊經理的身分登入，您可以選擇：</p><ul><li>指派訓練給您的團隊成員</li></ul><p>要完成您的註冊，請點擊以下連結：%{accept_invitation_link}。</p>"
+      confirm_yunoo_account_html: "<p>您的 Yunoo 帳戶已成功建立，請接受此邀請 %{accept_invitation_link} 以開始使用 Yunoo。</p>"
+      accept_invitation: 接受邀請
+      accept_invitation_v2: 接受邀請
+      account_owner_demo:
+        congrats_html: |
+          <p>我們很高興您加入此示範帳戶。開始使用前，請按照下列步驟操作：</p>
+
+          <h3>步驟 1：帳戶確認和密碼設定</h3>
+          <ol>
+              <li>
+                  <p><strong>確認您的帳戶</strong></p>
+                  <p>首先，<a href='%{accept_invitation_url}'>確認您的帳戶</a>。這是存取我們服務的第一個必要步驟。</p>
+              </li>
+              <li>
+                  <p><strong>建立您的個人密碼</strong></p>
+                  <p>確認後，請建立安全密碼來保護您的存取權限。</p>
+              </li>
+          </ol>
+
+          <h3>步驟 2：觀看介紹影片</h3>
+          <p>我們準備了一段影片來引導您完成 Yunoo 的第一步。它會說明如何有效地設定您的線上商店。</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+           <h3>您已連線到示範 stripe 帳戶</h3>
+          <p>要測試付款，您只需使用 Stripe 測試卡 42424242424242442</p>
+          </div>
+          <!-- 步驟 2 的其餘內容 -->
+
+          <p>您的訓練目錄網站已上線，可透過以下網址存取：<a href='%{site_url}'>%{site_url}</a></p>
+          <p>我們期待支援您使用 Yunoo 部署您的線上訓練目錄。</p>
+      account_owner:
+        confirm_stripe: "要開始線上銷售課程，您必須按一下此連結建立您的 stripe 帳戶"
+        congrats_html: |
+          <p>我們很高興您加入我們。開始使用前，請按照下列步驟操作：</p>
+
+          <h3>步驟 1：帳戶確認和密碼設定</h3>
+          <ol>
+              <li>
+                  <p><strong>確認您的帳戶</strong></p>
+                  <p>首先，<a href='%{accept_invitation_url}'>確認您的帳戶</a>。這是存取我們服務的第一個必要步驟。</p>
+              </li>
+              <li>
+                  <p><strong>建立您的個人密碼</strong></p>
+                  <p>確認後，請建立安全密碼來保護您的存取權限。</p>
+              </li>
+          </ol>
+
+          <h3>步驟 2：觀看介紹影片</h3>
+          <p>我們準備了一段影片來引導您完成 Yunoo 的第一步。它會說明如何有效地設定您的線上商店。</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Regardez la Vidéo</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- 步驟 2 的其餘內容 -->
+
+          <h3>步驟 3：設定您的 Stripe 帳戶以進行線上銷售</h3>
+          <p>如果您想線上銷售您的課程，則必須完成 Stripe 帳戶的設定。這將允許您安全地管理付款。</p>
+          <a href='%{stripe_url}'>設定您的 Stripe 帳戶</a>
+          <!-- 步驟 3 的其餘內容 -->
+
+          <h3>步驟 4：安排個人示範</h3>
+          <p>要探索我們所有的選項和功能，請透過我的日曆安排個人示範的預約。</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>安排示範</a>
+          <!-- 步驟 4 的其餘內容 -->
+
+          <p>您的訓練目錄網站已上線，可透過以下網址存取：<a href='%{site_url}'>%{site_url}</a></p>
+          <p>我們期待支援您使用 Yunoo 部署您的線上訓練目錄。</p>
+      administrator:
+        content_html: "<p>您已被邀請加入 %{account_name} 作為管理員。</p><p>作為管理員，您可以：</p><ul><li>編輯網站內容</li><li>從您的 LMS 導入課程</li><li>處理產品和價格</li><li>以及更多！</li></ul><p>要開始使用您的帳戶，請接受此邀請 %{accept_invitation_link}。</p>"
+      user:
+        content_html: <p>您已被邀請在 %{account_name} 上建立帳戶以存取您的課程。</p>
+    confirmation_instructions:
+      main_content_html: "<p>您已成功在 %{account_name} 上建立帳戶。</p><p>請按一下以下連結以確認您的帳戶。</p>"
+      confirm_account: 確認帳戶
+    reset_password_instructions:
+      change_password: 變更密碼
+      click_to_change_password_html: '<p>這封郵件是在請求變更密碼後發送的。</p><p>按一下以下連結以變更您的密碼</p>'
+      how_to_change_password_html: '<p></p>'
+  contact_form_submission:
+    success: 您的訊息已成功發送，我們會盡快回覆您
+    error: "您的訊息因以下原因而無法發送：%{error_message}"
+  callback_form_submission:
+    success: 您的訊息已成功發送，我們會盡快回覆您
+  views:
+    riseup:
+      training_preview: 測試此課程
+    riseupcontent:
+      cart:
+        modal:
+          title: "索取您的個人化報價"
+          subtitle: "您將收到您的個人化報價，以便您訂購內容播放列表。我們的報價基於您購物車中選擇的內容。簽署後，此訂單將成為訂閱，讓您可以無限次存取此內容一年（根據您的員工數量）。您可以聯繫我們的專家提出任何問題。"
+      ctas:
+        test_training: "測試此課程"
+        playlist:
+          access: 存取播放清單
+          add: 新增至播放清單
+      playlist:
+        show:
+          ask_for_quote: "索取您的個人化報價"
+          register_interest: "註冊您的興趣"
+          order_summary: 播放清單摘要
+          total: 總計
+          title: 您的播放清單
+          by_author: 作者
+          remove: 移除
+          empty_playlist: 您的播放清單是空的。
+          continue_composing: 繼續瀏覽以尋找課程
+          continue_compose: 繼續瀏覽
+          alert:
+            added_successfully: '%{item_name} 已成功新增至播放清單'
+            removed_successfully: '%{item_name} 已成功從播放清單中移除'
+      users:
+        show:
+          subtitle: 個人詳細資料、請求...
+    entities:
+      index:
+        title: "我們的合作夥伴"
+        subtitle: "探索我們的合作夥伴"
+      show:
+        riseupcontent:
+          cta_text: "關於供應商的更多資訊"
+        title: "探索他們的課程"
+    footer:
+      account: 帳戶
+      ressources: 資源
+      links: 連結
+    learners:
+      learner:
+        organization_owner: 團隊領導
+        created_on_lms: 在 LMS 上建立
+    accounts:
+      new:
+        title: 讓我們開始吧。我們將透過幾個步驟設定您的帳戶。準備好了嗎？
+    free_trial_ended: "您的免費試用已結束，請<a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>聯絡我們</a>以繼續使用 Yunoo"
+    register:
+      title: 在不到一分鐘的時間內啟動您已連線的訓練目錄
+      thank_you:
+        title: 感謝您的註冊
+        next_steps: "您將在幾分鐘內收到一封確認電子郵件。<br><br>如果您沒有收到，請檢查您的垃圾郵件資料夾。<br><br>如果您有任何問題，請透過以下地址與我們聯絡："
+        support: 您可以透過 contact@yunoo.io 或<a href=%{link}>聯絡表單</a>與我們聯絡
+    registration_requests:
+      new:
+        title: 註冊請求
+        description: 請填寫以下表單以請求註冊
+        get_back: 返回
+        company_or_individual:
+          title: "您是公司還是個人？"
+        personal_informations:
+          title: "個人資訊"
+          description: "請填寫您的個人資訊"
+        company_informations:
+          title: "公司資訊"
+          description: "請填寫您的公司資訊"
+        address:
+          title: "地址"
+          description: "請填寫您的地址詳細資訊"
+        choose_items:
+          title: "選擇項目"
+          description: "請為您的請求選擇項目"
+        finalize_quote:
+          title: "完成您的請求"
+          description: "請填寫您的公司資訊"
+        actions:
+          cancel: "取消"
+          create_registration_request: "請求註冊"
+          add_line_item: "新增項目"
+    quotes:
+      accept_modal:
+        title: 您要新增採購訂單編號嗎？
+      show:
+        accept: 接受報價
+        cancel: 取消報價
+        support_details: 如果您對報價有任何問題，您可以透過我們的<a href=%{contact_page_path}>聯絡頁面</a>與我們聯絡。
+        title:
+          draft: 請稍候，您的報價正在產生中...
+          open: 您的報價已準備就緒！
+          accepted: 感謝您接受報價
+          canceled: 報價已取消
+        subtitle:
+          draft: ""
+          accepted: "這是您的發票（您也會透過電子郵件收到）。您只需繼續付款即可存取您的訓練。"
+          open: 您的報價正在等待您的確認。如果您想繼續，請按一下「接受」。然後我們會自動將您的發票寄給您。
+          canceled: 您的報價已被取消
+        important_informations:
+          draft: 您的報價正在完成中。如果它在幾分鐘內沒有出現，請檢查您的信箱或聯絡我們的支援。
+          open: 您的報價正在等待您的確認。如果您想繼續，請按一下「接受」。然後我們會自動將您的發票寄給您。
+          canceled: 您已取消此報價，現在它已失效
+      new:
+        get_back: 返回
+        title: 請求報價
+        description: 請填寫以下表單以建立報價
+        company_or_individual:
+          title: "您是公司還是個人？"
+        personal_informations:
+          title: "個人資訊"
+          description: "請填寫您的個人資訊"
+        company_informations:
+          title: "公司資訊"
+          description: "請填寫您的公司資訊"
+        address:
+          title: "地址"
+          description: "請填寫您的地址詳細資訊"
+        choose_items:
+          title: "選擇項目"
+          description: "請為您的報價選擇項目"
+        finalize_quote:
+          title: "完成您的報價"
+          description: "請填寫您的公司資訊"
+        actions:
+          cancel: "取消"
+          create_quote: "建立報價"
+          add_line_item: "新增項目"
+      line_items:
+        add_item: 新增項目
+        partials:
+          line_item_fields:
+            remove: "移除項目"
+    forced_revocation_links:
+      edit:
+        title: 請選擇 %{required_revocation_count} 個要撤銷的註冊
+        submit: 撤銷所需的註冊
+    authors:
+      show:
+        discover_trainings: 探索他們的訓練課程
+    registration_details:
+      total_time: 總時間
+      no_data: 沒有可用的資料
+      progress: 進度
+      global_time: 花費時間
+      certifications: 證照
+      score: 分數
+      status: 狀態
+      completed_at: 完成時間
+      result: 結果
+    registration:
+      granted_on: 註冊日期
+    collaborator_modal:
+      registrations: 註冊
+    collaborator_details:
+      registered_on: 建立於
+      email: 電子郵件
+    select_account:
+      select_account_type:
+        title:
+          default: 請選擇您要建立的帳戶類型
+          registration_request: 要完成您的註冊申請，請選擇您要建立的帳戶類型
+          tiered_with_subscription: 要完成您的訂閱，請選擇您要建立的帳戶類型
+          subscription: 要完成您的訂閱，請選擇您要建立的帳戶類型
+          tiered: 要完成您的購買，請選擇您要建立的帳戶類型
+          free: 要完成您的註冊，請選擇您要建立的帳戶類型
+          payment: 要完成您的購買，請選擇您要建立的帳戶類型
+          invoice: 要完成您的發票申請，請選擇您要建立的帳戶類型
+          quote: 要完成您的報價申請，請選擇您要建立的帳戶類型
+      individual_account:
+        title: 建立個人帳戶
+        description: 個人帳戶允許您查閱目錄並購買訓練課程來訓練自己。
+      already_have_account:
+        title: 已經有帳戶了嗎？登入
+        description: ''
+      team_account:
+        title: 建立企業帳戶
+        description: "<strong>為什麼要建立企業帳戶？</strong>企業帳戶允許您作為團隊負責人購買多個訓練課程，並將每個課程指派給相關員工。<br><strong>如何註冊您的團隊？</strong>所有購買的訓練課程都列在您的帳戶中。輸入團隊成員的資訊（姓氏、名字、電子郵件地址）後，他們將收到一封電子郵件，以便他們可以 suivre 您指派給他們的訓練課程"
+    organization_form:
+      submit: 建立企業帳戶
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: 協作者
+          learning_item: 訓練／課程
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "注意，一旦發送，指派將無法撤銷。請在指派您的協作者之前確保您沒有犯任何錯誤。"
+      enroll_collaborators_modal:
+        confirm: "注意，一旦發送，指派將無法撤銷。請在指派您的協作者之前確保您沒有犯任何錯誤。"
+    search:
+      label: 搜尋
+      collaborators:
+        placeholder: 搜尋協作者
+      products:
+        placeholder: 搜尋訓練課程
+    collaborators:
+      show:
+        back_to_organization: 返回組織
+      edit:
+        personal_informations:
+          title: 個人資訊
+          description: 請注意，一旦在 LMS 上建立學習者後，您就無法更改其電子郵件地址。此外，如果學習者已在 LMS 上建立，則此處更新的資訊將不會在 LMS 上更新。
+      action:
+        update: 更新
+        cancel: 取消
+    organizations:
+      request_quote: 索取報價
+      sessionable_sessions_details:
+        no_available_sessions: 沒有可用的會期
+      select_quantity:
+        modal:
+          title: 選擇您想要在此課程中訓練的學習者人數
+          subtitle: 購買完成後，您就可以將訓練課程指派給您的學習者。
+          learner: 學習者
+          total: 總計 - 任何稅金將在付款時計算
+          cancel: 取消
+      registrations:
+        registrations_for_learning_item:
+          title: '%{learning_item_title} 的註冊'
+          collaborators: 已註冊的協作者
+          no_collaborator: 沒有已註冊的協作者
+        registrations_for_user:
+          title: 學習者個人詳細資訊
+          registrations: 註冊
+          no_registration: 無註冊
+      collaborators:
+        action:
+          update: 更新
+          cancel: 取消
+        table:
+          header:
+            collaborators: 協作者
+            actions: 動作
+          row:
+            edit: 編輯
+            remove_collaborator_from_organization:
+              confirm: 這是一個破壞性動作，所有關於協作者的資料都將遺失。您確定嗎？
+              remove: 移除
+            register: 註冊
+      courses:
+        table:
+          header:
+            title: 標題
+            informations: 資訊
+            categories: 類別
+            actions: 動作
+      new:
+        title:
+          quote: 要完成您的報價申請，請<strong>建立帳戶</strong>
+          default: 建立企業帳戶
+          registration_request: 要完成您的註冊申請，請<strong>建立帳戶</strong>
+          tiered_with_subscription: 要完成您的訂閱，請<strong>建立帳戶</strong>
+          subscription: 要完成您的訂閱，請<strong>建立帳戶</strong>
+          free: 要完成您的註冊，請<strong>建立帳戶</strong>
+          payment: 要完成您的購買，請<strong>建立帳戶</strong>
+          tiered: 要完成您的購買，請<strong>建立帳戶</strong>
+      enrollment_wizard:
+        steps:
+          select_collaborators: 選擇您的協作者
+          select_courses: 選擇課程
+          validate_assignations: 檢查您的註冊
+          success: "完成！"
+        success:
+          title: 恭喜，您的邀請已發送。
+          subtitle: '幾分鐘後，您將收到一封關於此交易的摘要電子郵件。要查看儀表板上的更新，請重新載入頁面。'
+          reload_dashboard: 更新儀表板
+      enroll_collaborators_wizard:
+        select_all: 全選
+        expected_collaborators_enrolled: 您將發送以下協作者的邀請
+        expected_budget_expenditure: 您將在此交易中花費 %{expected_budget_expenditure}
+        expected_credit_expenditure: 您將花費 %{expected_credit_expenditure} 個 %{product_title} 席位
+        free_transaction: 此交易免費
+        course: 課程
+        selected_collaborators:
+          other: "已選取的協作者"
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: 選擇訓練課程
+        expected_budget_expenditure: 您將在此交易中花費 %{expected_budget_expenditure}
+        expected_credit_expenditure: 您將花費 1 個 %{product_title} 席位
+        expected_collaborators_enrolled: 您將發送以下協作者的邀請
+        expected_expenditure:
+          product_free_of_charge: 此交易免費
+        collaborator: 協作者
+        selected_courses:
+          other: "已選取的課程"
+      index:
+        title: 組織
+        table:
+          header:
+            collaborators_count: 協作者人數
+            allow_buy_budget: 購買預算
+            enable_collaborator_upload: 上傳協作者 (csv)
+            organization: 組織
+            learners_count: 學習者人數
+            organization_owner: 經理
+            action: 動作
+            management_mode: 管理模式
+      collaborator_list:
+        title: 符合此培訓條件的員工
+      show:
+        learn_more: 了解更多
+        buy_credit: 購買
+        budget:
+          available_budget: 可用預算
+          add_budget: 兌換培訓預算
+          modal:
+            title: 兌換培訓預算
+            subtitle: 請輸入您想兌換的金額
+        add_collaborator:
+          button: 新增
+        add_collaborators:
+          title: 協作者
+          button: 上傳清單
+        hero_banner:
+          title: 瞭解如何使用您的管理面板
+          subtitle: 管理面板允許您將員工分配到培訓
+          welcome: 歡迎
+          view_tutorial: 探索
+        upload_collaborators_list_modal:
+          title: 上傳您的協作者清單
+          subtitle: 清單必須符合 CSV 格式
+          example_file: 範例檔案
+          upload_text: 上傳您的csv檔案或拖放
+        add_collaborator_modal:
+          title: 新增協作者
+          subtitle: 請填寫協作者的詳細資訊
+        tab:
+          collaborators:
+            title: 您的協作者
+            no_collaborator:
+              title: 您尚未新增協作者
+              subtitle: 請新增協作者以繼續
+              add_collaborator: 新增協作者
+              add_collaborators: 新增協作者 (csv)
+          products:
+            title: 您的訓練課程
+        rows:
+          sessions: 課程
+          free_of_charge: 免費
+          always_available: 免費使用
+          collaborators_enrolled: 已註冊的協作者
+          no_seats_available: 沒有可用的席位
+          available_seats:
+            other: "%{count}個席位可用"
+          submit: 註冊
+        universal_credits:
+          title: 通用席位
+    modal:
+      cancel: 取消
+      submit: 提交
+      close: 關閉
+      enroll_collaborators_wizard:
+        title: 讓協作者註冊課程
+        subtitle: 請按照不同的步驟發送您的邀請
+        submit: 提交
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: 您沒有符合此培訓條件的員工
+        title: 讓您的員工註冊課程
+        subtitle: 請按照不同的步驟發送您的邀請
+        submit: 提交
+    price_recurring_interval:
+      short:
+        day: 天
+        week: 週
+        month: 月
+        year: 年
+    maintenances:
+      show:
+        title: '%{account_name} 正在維護中！'
+        message: 很抱歉造成您的不便，我們目前正在執行一些維護工作。我們很快就會恢復上線！
+        team: '%{account_name} 團隊。'
+    invoices:
+      line_items:
+        add_item: 新增產品
+        partials:
+          line_item_fields:
+            remove: 移除產品
+      new:
+        line_items:
+          add_item: 新增產品
+        title: 索取發票
+        description: 請填寫以下表格以建立發票 - 您可以稍後線上或透過電匯付款
+        finalize_invoice_billing_detail_form:
+          title: "完成發票的建立"
+          description: "點擊下方按鈕以完成發票的建立"
+        company_or_individual:
+          title: "您是公司還是個人？"
+        personal_informations:
+          title: "個人資訊"
+          description: "請填寫您的個人資訊"
+        purchase_order:
+          title: "採購訂單號碼"
+          description: "如果您希望採購訂單號碼顯示在發票上，請填寫您的採購訂單號碼"
+        company_informations:
+          title: "公司資訊"
+          description: "請填寫您的公司資訊"
+        address:
+          title: "地址"
+          description: "請填寫您的地址詳細資訊"
+        choose_items:
+          title: "選擇項目"
+          description: "請選擇發票項目"
+        finalize_invoice:
+          title: "完成您的發票"
+          description: "請填寫您的公司資訊"
+        actions:
+          create_invoice: "建立發票"
+      show:
+        bic: 銀行國際代碼
+        iban: 國際銀行帳號
+        bank_name: 銀行
+        access_trainings: 存取您的訓練課程
+        download_invoice: 下載您的發票
+        pay_invoice_now: 您可以點擊以下按鈕線上支付您的發票
+        or: 或
+        pay_by_wire_transfer: "您可以透過電匯付款至以下銀行帳戶："
+        table:
+          iban: 國際銀行帳號
+          bic: 銀行國際代碼
+          bank_name: 銀行
+        support_details: 如果您在訓練課程方面遇到任何問題，您可以透過我們的<a href=%{contact_page_path}>聯絡頁面<a/>與我們聯絡。
+        subtotal: 總計（未稅）
+        title:
+          draft: 請稍候，您的發票正在產生中...
+          open: 您的發票已準備就緒
+          paid: 感謝您的付款
+          generating: 請稍候，您的發票正在產生中...
+          generated: 您的發票已準備就緒
+        subtitle:
+          generating: "我們正在產生您的發票，請稍候。"
+          generated: "您可以點擊下方按鈕下載您的發票。您也會透過電子郵件收到發票。"
+      yunoo_invoice:
+        title: 您的發票
+        created_at: 建立日期
+        tax_number: 營業稅號碼
+        payment_method:
+          label: 付款方式
+          card: 信用卡
+        header:
+          item:
+            designation: 名稱
+            quantity: 數量
+            total_with_tax: 總計（含稅）
+            total_without_tax: 總計（未稅）
+          total_without_tax: 總計（未稅）
+          total_discount: 折扣
+          total_tax: 稅金
+          total_with_tax: 總計（含稅）
+          total_with_tax_and_discount: 總計（含稅及折扣）
+    privacy_policy: 隱私權政策
+    thank_you:
+      subtitle_opportunity: 您的請求已發送。我們會盡快回覆您。
+      no_sso: 請檢查您的電子郵件以存取我們訓練平台上的訓練課程。
+      no_lms: 我們團隊成員將很快與您聯繫，並提供您訓練課程的存取權限。
+      about_enterprise_training: 您現在必須前往您的企業空間，將您的員工指派到您已購買的不同訓練課程。
+      title: 謝謝
+      subtitle: 您的付款成功，您很快就可以開始您的課程！
+      subtitle_registration_request:
+        pending: 您的註冊請求已發送。狀態變更時，您將收到email通知
+        approved: 您的註冊請求已核准。訓練開始時，您會收到email通知
+        rejected: 您的註冊請求已被拒絕。您將收到email通知
+        approved_subject_to_payment: 您的註冊請求已在付款後核准。您將會收到一封含有付款連結的email，以完成您的註冊
+        payment_completed: 您的付款已收到。您將收到一封包含您的訓練課程存取權限的email
+      cta: 存取課程
+      important_informations: 重要
+      enterprise_space: 存取控制面板
+      about_training:
+        access_training_button: 您的訓練課程可在您的訓練空間中取得。您可以點擊此訊息旁的按鈕直接存取。您也會收到一封包含您的存取憑證的電子郵件。
+        no_access_training_button: 您的訓練課程可在您的訓練空間中取得。您將會收到一封包含您的存取憑證的電子郵件。
+      support: 支援
+      support_details: 如果您在訓練課程方面遇到任何問題，您可以透過我們的<a href=%{contact_page_path}>聯絡頁面<a/>與我們聯絡。
+      contect_page: 聯絡頁面
+      training_available: 您的訓練課程已可使用！
+    cart:
+      show:
+        tax_info: 如有適用稅金，將於結帳時計算。
+        order_summary: 訂單摘要
+        total: 總計
+        title: 您的購物車
+        checkout: 結帳
+        by_author: 作者
+        remove: 移除
+        empty_cart: 您的購物車是空的。
+        continue_shopping: 繼續購物以尋找課程
+        continue_sales: 繼續購物
+        alert:
+          added_successfully: '%{item_name} 已成功新增至購物車'
+          removed_successfully: '%{item_name} 已成功從購物車移除'
+    header:
+      search_input:
+        placeholder: 搜尋課程
+    devise:
+      omniauth:
+        google_auth: 使用 Google 帳號繼續
+        facebook_auth: 使用 Facebook 帳號繼續
+      passwords:
+        new:
+          title: 忘記密碼
+          change_password: 變更您的密碼
+        edit:
+          new_password: 新密碼
+          confirm_password: "確認新密碼"
+          change_password: "變更密碼"
+      confirmations:
+        new:
+          title: 發送確認指示
+          cta: 發送指示
+      invitations:
+        edit:
+          first_name: 名字
+          last_name: 姓氏
+          password: 密碼
+          password_confirmation: 密碼確認
+      registrations:
+        new:
+          account_type:
+            label: 您想要建立哪種類型的帳戶？
+            individual_learner: 個人帳戶（供您自行訓練）
+            team: 團體帳戶（供您訓練您的團隊）
+          title_checkout_started_html:
+            registration_request: 要完成您的註冊申請，請<strong>建立帳戶</strong>
+            tiered_with_subscription: 要完成您的訂閱，請<strong>建立帳戶</strong>
+            subscription: 要完成您的訂閱，請<strong>建立帳戶</strong>
+            default: 要完成您的購買，請<strong>建立帳戶</strong>
+            free: 要完成您的註冊，請<strong>建立帳戶</strong>
+            payment: 要完成您的購買，請<strong>建立帳戶</strong>
+            tiered: 要完成您的購買，請<strong>建立帳戶</strong>
+            invoice: 要完成您的發票申請，請<strong>建立帳戶</strong>
+            quote: 要完成您的報價申請，請<strong>建立帳戶</strong>
+          title: 建立帳戶
+          first_name: 名字
+          last_name: 姓氏
+          email: 電子郵件
+          password: 密碼
+          password_confirmation: 密碼確認
+          create_account: 建立我的帳戶
+      sessions:
+        new:
+          title: 登入
+          connect: 登入
+          remember_me: 記住我
+          email: 電子郵件
+          password: 密碼
+          title_ruc: 歡迎來到 Rise Up Content！您想如何登入？
+          login_as_client:
+            title: 以客戶身分登入
+            description: 要存取您的內容，請透過您的平台登入。請在下方輸入您平台的網址，我們將帶您前往您的登入頁面。
+            platform_url: 您的平台網址
+          not_a_client:
+            title: 還不是客戶嗎？
+            description: 立即聯絡我們，與我們的專家洽談，了解我們如何為您設定帳戶。
+      shared:
+        links:
+          already_client: 已經是客戶？
+          not_client_yet: 還不是客戶？
+          create_account: 建立帳戶
+          forgot_password: 忘記密碼
+          not_received_confirmation_email: 沒有收到確認電子郵件？
+          login: 登入
+    sessions:
+      info: 學習者將可以參加所有課程
+      unlimited_seats: 無限制席位
+      no_seats_available: 沒有可用的席位
+      available_seats:
+        other: "有%{count}個席位可用"
+      starting_from: 從
+      from: 從
+      to: 到
+    terms_and_conditions: 條款和條件
+    training_request_modal:
+      title: 提交您的培訓請求
+      subtitle: 我們會盡快回覆您。
+      form:
+        info: 提交此表格，即表示您同意%{account_name}可以使用您的數據與您聯繫並向您提供我們的培訓優惠。<br/> <a class='font-bold' href=%{privacy_policy_url}>深入瞭解您的數據管理和您的權利。</a>
+        first_name: 名字
+        last_name: 姓氏
+        company_name: 公司
+        learner_count: 要培訓的學員人數
+        phone_number: 電話
+        email: 電子郵件
+        message: 訊息
+        submit: 確認
+    callback_modal:
+      title: 聯絡表
+      subtitle: 我們會盡快回覆您。
+      form:
+        info: 提交此表格，即表示您同意%{account_name}可以使用您的數據與您聯繫並向您提供我們的培訓優惠。<br/> <a class='font-bold' href=%{privacy_policy_url}>深入瞭解您的數據管理和您的權利。</a>
+        first_name: 名字
+        last_name: 姓氏
+        phone_number: 電話
+        email: 電子郵件
+        message: 訊息
+        submit: 確認
+    products:
+      search_bar:
+        placeholder: 搜尋...
+      search:
+        without_query:
+          result: "%{results_count} 筆結果"
+          results: "%{results_count} 個結果"
+        result: '"%{query}" 的 %{results_count} 個結果'
+        results: '"%{query}" 的 %{results_count} 個結果'
+      price:
+        with_tax: 含稅
+        without_tax: 不含稅
+      filters:
+        title: 篩選器
+        fundings:
+          cpf: CPF
+        checkout_types:
+          payment: 課程
+          subscription: 訂閱
+          free: 免費課程
+      show:
+        registration_request: 註冊
+        invoice_request: 索取發票
+        request_quote: 詢價
+        register: 註冊
+        duration:
+          content: 的內容
+        cpf_info:
+          cta_text: 檢查您的 CPF 權利
+          title: 此培訓可由您的 CPF 權利提供資金
+        cpf_modal:
+          title: 我免費且無義務地告知自己
+          success:
+            title: 恭喜，您的請求已被考慮在內。
+            subtitle: 要完成此註冊，您必須前往政府網站並按照以下步驟操作
+            finalize_subscription_step_1:
+              title: 在政府網站上建立培訓帳戶（1 分鐘）
+              subtitle: 建立您的培訓帳戶或登入
+            finalize_subscription_step_2:
+              title: 前往培訓表
+              subtitle: 點擊「建立我的註冊檔案」並填寫所需資訊
+            finalize_subscription_step_3:
+              title: 支付餘額
+              subtitle: 如果扣除您的培訓權利金額後仍有未結餘額，您必須在政府網站上支付才能完成註冊。
+          cpf_form:
+            contact_level:
+              prompt: 選擇您的級別
+            contact_kind:
+              prompt: 選擇
+        frequently_asked_questions: 常見問題
+        testimonials: 評論
+        download_course_program_pdf: 下載培訓計劃
+        select_quantity:
+          label: 選擇您要培訓的員工人數
+        buy_for_collaborators: 培訓您的員工
+        train_collaborators: 培訓您的員工
+        program_duration:
+          hours: '%{hours} 小時'
+          minutes: '%{minutes} 分鐘'
+        indicative_price: 價格可能因會話而異
+        select_session:
+          no_available_sessions: 目前沒有可用的會話
+          subtitle: 請選擇一個會話
+          label: 請選擇一個會話
+          price: 價格
+          advantages: 特價
+          add_to_cart: 加入購物車
+          buy_now_cta: 立即購買
+        buy_now_cta: 立即購買
+        subscribe_cta: 訂閱
+        free_subscribe_cta: 註冊
+        price_free: 免費
+        recommendation: 您可能會感興趣的其他課程
+        recommendations: 您可能會感興趣的其他課程
+        access_course:
+          cta_text: 訪問課程
+          confirm_redirection: 您即將被重新導向至我們的線上學習平台。
+          wait: 請稍候...您的註冊正在處理中。如果存取按鈕未出現。請檢查您的信箱以存取您的訓練空間。
+        session_selectable_cta: 選擇一個場次
+        callback_cta: 請求詳細資訊
+        description: 總結
+        prerequisites: 先決條件
+        goals: 目標
+        view_more_course_modules: 查看更多
+        view_less_course_modules: 查看更少
+        course_modules: 課程模組
+        trainer: 訓練師
+      index:
+        featured_funding:
+          cpf: CPF補助的課程
+        featured_checkout_mode:
+          payment: 隨選課程
+          subscription: 訂閱優惠
+          free: 免費課程
+        filter_by_funding: 依補助類型篩選
+        filter_by_acquisition_mode: 依優惠篩選
+        filter_by_language: 依語言篩選
+        filter_by_skill: 依技能篩選
+        filter_by_category: 依類別篩選
+        filter_by_entity: 依合作夥伴篩選
+        filter_by_duration: 依持續時間篩選（以分鐘為單位）
+        featured_category: '%{category} 課程'
+        featured_language: '課程語言：'
+        admin:
+          no_programs:
+            subtitle: 請前往您的
+            title: 您尚未發佈任何課程
+            message: 您將能夠自訂網站的設計，並從 360Learning 導入所有課程。
+        customer:
+          no_programs:
+            subtitle: 我們目前沒有任何可用的課程
+            message: 歡迎稍後回來查看我們的課程...
+    programs:
+      date:
+        starting_from: 開始於
+      price:
+        starting_from: 從
+      next_session_tag: '下一場次：'
+      upcoming_tag: 即將推出
+      index:
+        featured_category: '%{category} 課程'
+        featured_language: '課程語言：'
+        admin:
+          no_programs:
+            subtitle: 請前往您的
+            title: 您尚未發佈任何課程
+            message: 您將能夠自訂網站的設計，並從 360Learning 導入所有課程。
+        customer:
+          no_programs:
+            subtitle: 我們目前沒有任何可用的課程
+            message: 歡迎稍後回來查看我們的課程...
+      show:
+        program_duration:
+          hours: '%{hours} 小時'
+          minutes: '%{minutes} 分鐘'
+        indicative_price: 價格可能因場次而異
+        select_session:
+          label: 請選擇一個場次
+          price: 價格
+          advantages: 優惠
+          add_to_cart: 加入購物車
+          buy_now_cta: 立即購買
+        buy_now_cta: 立即購買
+        recommendation: 您可能會感興趣的其他課程
+        recommendations: 您可能會感興趣的其他課程
+        access_course: 進入課程
+        session_selectable_cta: 選擇一個場次
+        callback_cta: 請求詳細資訊
+        description: 簡而言之
+        goals: 目標
+        course_modules: 課程模組
+        trainer: 訓練師
+    users:
+      update:
+        success: 個人資訊已成功更新
+      edit:
+        title: 個人資訊
+        form:
+          info: 提交此表格即表示您同意%{account_name}可以使用您的資料與您聯繫，並向您提供我們的訓練課程。<br/> <a class='font-bold' href=%{privacy_policy_url}>瞭解更多關於您的資料管理和權利的資訊。</a>
+          first_name: 名字
+          last_name: 姓氏
+          phone_number: 電話
+          email: 電子郵件
+          message: 訊息
+          submit: 儲存
+      show:
+        page_title: 個人檔案
+        registration_request: 註冊請求
+        organization: 組織
+        quotes: "報價單"
+        pdf_link: "PDF連結"
+        status: "狀態"
+        creation_date: "建立日期"
+        actions: "動作"
+        view_pdf: "檢視PDF"
+        no_pdf_attached: "沒有附加的PDF"
+        accept: "接受"
+        cancel: "取消"
+        pay_invoice: "線上支付發票"
+        see_invoice: "查看發票"
+        are_you_sure: "您確定嗎？"
+        subscriptions: 您的訂閱
+        edit: 編輯
+        no_registrations: 您尚未購買任何課程。
+        cta_text: '進入'
+        heading: 我的個人資料
+        courses: 您的課程
+        download: 下載
+        full_name: 全名
+        email: 電子郵件
+        subtitle: 個人詳細資訊、發票和課程
+        invoices: 發票
+        download_invoice: 發票號碼 %{invoice_number} 於 %{invoice_date} 發出
+        access_catalog: 進入課程目錄
+        no_invoices: 您沒有任何發票。
+        opportunities:
+          title: 您的報價單
+          created_at: 建立日期
+          status: 狀態
+          line_items: 產品
+        stripe_customer_portal:
+          access: 管理付款
+          handle_subscriptions: 和訂閱
+    contact:
+      submit: 提交
+      cancel: 取消
+      optional: 選填
+      max_chars: 最多 %{max} 個字元
+    pagination:
+      previous: 上一頁
+      next: 下一頁
+      truncate: '…'
+  admin:
+    registration_requests:
+      payment_link_sent: 付款連結已成功發送
+      missing_stripe_price_id: 請填寫Stripe價格ID
+      inconsistent_stripe_payment_mode: 與此註冊請求相關聯的產品中的 Stripe 付款模式不一致，我們無法產生付款連結。 請確保所有產品都使用相同的付款模式。
+      registration_request_rejected: 註冊請求已被拒絕
+      registration_request_approved: 註冊請求已被核准
+      approve_modal:
+        title: 批准註冊請求
+        description: 請選擇您要如何處理此註冊請求。您可以立即批准、在付款後批准，或在需要時拒絕。
+        send_payment_link:
+          label: 傳送付款連結
+        reject: 拒絕
+        approve: 批准
+        approve_subject_to_payment: 付款後批准
+    organizations:
+      buttons:
+        add_organization_owner: 新增組織所有者
+        remove_organization_owner: 移除組織所有者
+      remove_organization_owner:
+        success: 負責人已成功刪除
+    page_builder: CMS
+    activate_stripe: 啟用 Stripe
+    translatable_attributes:
+      title: 可翻譯屬性
+      description: 這些屬性可以翻譯成此帳戶定義的語言。
+    draft: 草稿
+    published_in: 發佈於
+    products:
+      price_cents_currencies:
+        currency: 貨幣
+        price_without_tax: 未稅價格
+        price_with_tax: 含稅價格
+        create_product: 建立產品
+      new:
+        prefill_inputs_title: 使用現有資料預先填入
+        prefill_inputs: 您是否要使用 LMS 中的數據預先填寫表單（標題、描述、技能、作者、類別）？
+        cancel: 取消
+        validate: 驗證
+    payment_transactions:
+      regenerate_invoice:
+        cta: 重新產生發票
+        success: 發票正在重新產生，請幾秒鐘後回來再次下載
+    actions:
+      new_organization_credit: 建立席位
+      administer: 管理
+    select_version_language: 選擇版本語言
+    translatable_field: 可翻譯欄位
+    logout: 登出
+    import_cta: 匯入 %{lms_name}
+    boolean:
+      false: "否"
+      true: "是"
+    administrators:
+      errors:
+        invalid_email: 這不是有效的電子郵件
+    users:
+      errors:
+        invalid_email: 這不是有效的電子郵件
+    organizations_owners:
+      errors:
+        invalid_email: 請輸入有效的電子郵件
+        organization_owner_already_exists: 組織負責人已存在，請在新增新的負責人之前將其刪除
+    mobility_translations:
+      title_form: 翻譯
+      title_form_in: 以
+      new: 建立此翻譯
+      edit: 編輯此翻譯
+    programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo 可讓您設定不同的註冊模式
+          unique: '<strong>唯一</strong>：您只有一個課程的單一長會話。系統會自動將用戶新增至<strong>最早（過去或未來）開始日期</strong>且<strong>結束日期在未來</strong>的會話。'
+          selectable: '<strong>可選</strong>：用戶可以選擇最適合自己的會話。提供給用戶的會話的<strong>結束日期必須在未來</strong>'
+      image_cover_purge:
+        success: 圖片封面已成功刪除
+      import:
+        errors:
+          no_creds: 請在「全域設定」索引標籤中填寫您的 LMS api 憑證
+        wait: 目前正在從 LMS 匯入，請幾秒鐘後重新載入頁面
+    form:
+      submit: 儲存
+      create: 建立
+    placeholders:
+      font_css_rule: 新增 typography 的 CSS font-family 規則（例如：'Raleway', sans-serif;）
+      font_href: 輸入字型的連結（例如：https://fonts.googleapis.com/css2?family=Raleway）
+      product_author_id: 作者
+  ctas:
+    cart:
+      add: 新增至購物車
+      remove: 從購物車移除
+      access: 前往購物車
+  cookie_banner:
+    cookies: Cookie
+    authorizations: 授權
+    accept: 全部接受
+    choose: 選擇
+    no_thanks: 全部拒絕
+    accept_general: 繼續瀏覽此網站，即表示您同意使用 cookie 來優化您的體驗，並根據您的需求提供內容。您可以隨時拒絕使用 cookie。
+    authorizing: 您可以選擇您授權的內容
+    required: 僅必要的 cookie
+    performance: 效能 cookie
+    features: 功能 Cookie
+    personnalization: 個人化 Cookie
+    advertising: 廣告 Cookie
+    save: 儲存

@@ -1,0 +1,82 @@
+sl:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primarna pisava"
+            tag_background_color: "Barva ozadja oznake (kmalu)"
+            tag_text_color: "Barva besedila oznake (kmalu)"
+            callback_modal_divider: "Modalno okno"
+            base_text_color: "Osnovna barva besedila"
+            btn_primary_divider: "Primarni gumb"
+            btn_primary_hint: "Primeri primarnih gumbov: Odkrij, kupi zdaj"
+            btn_primary_background_color: "Barva ozadja"
+            btn_primary_text_color: "Barva besedila"
+            btn_secondary_divider: "Sekundarni gumb"
+            btn_secondary_hint: "Primer sekundarnega gumba: Dodaj v košarico"
+            btn_secondary_background_color: "Barva ozadja"
+            btn_secondary_text_color: "Barva besedila"
+            btn_tertiary_divider: "Terciarni gumb"
+            btn_tertiary_hint: "Primer terciarnega gumba: Pojdi v košarico"
+            btn_tertiary_background_color: "Barva ozadja"
+            btn_tertiary_text_color: "Barva besedila"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Primer strani: domača stran, kartica učnih ciljev"
+            background_gradient_start: "Začetna barva"
+            background_gradient_end: "Končna barva"
+            text_color_on_gradient: "Barva besedila na gradientu"
+        sections:
+          navbar_simple:
+            name: "Glava"
+            settings:
+              mobile_logo: "Mobilni logotip"
+              gradient_start: "Začetna barva"
+              gradient_end: "Končna barva"
+          shop_all_products:
+            name: "Vsi izdelki"
+            settings:
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              display_filters: "Prikaži filter?"
+              gradient_start: "Začetna barva"
+              gradient_end: "Končna barva"
+            blocks:
+              label: "Izdelki"
+              list_item:
+                settings:
+                  product: "Izdelek"
+          content_text_left:
+            name: "Preprosto besedilo"
+            settings:
+              title: "Naslov"
+              body: "Vsebina"
+              gradient_start:
+              gradient_end: "Končna barva"
+          select_account:
+            name: "Izberite račun"
+            settings:
+              title: "Glavni naslov"
+              individual_account_title: "Naslov"
+              individual_account_body: "Besedilo"
+              team_account_title: "Naslov"
+              team_account_body: "Besedilo"
+              existing_account_title: "Naslov"
+              existing_account_body: "Besedilo"
+              gradient_start:
+              gradient_end: "Končna barva"
+          contact_simple:
+            name: "Kontaktirajte nas"
+            settings:
+              title: "Levi naslov"
+              body: "Levo besedilo"
+              form_title: "Naslov obrazca"
+              gradient_start: "Začetna barva"
+              gradient_end: "Končna barva"
+          footer_01:
+            name: "Noga"
+            settings:
+              catch_phrase: "Slogan"
+              logo: "Logotip"
+              gradient_start: "Začetna barva"
+              gradient_end: "Končna barva"

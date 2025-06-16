@@ -261,7 +261,7 @@ ar:
         active_skills_filter: "يسمح بتصفية الدورات التدريبية حسب المهارات."
         active_checkout_types_filter: "يسمح بتصفية الدورات التدريبية حسب النموذج الاقتصادي."
         active_fundings_filter: "يسمح بتصفية الدورات حسب التمويل."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "يسمح بتصفية الدورات التدريبية حسب الفئة."
         show_filters_on_homepage: "يسمح بعرض عوامل التصفية على الصفحة الرئيسية."
         enable_search: "تمكين البحث في الكتالوج."
         google_map_api_key: "يُتيح الإكمال التلقائي للعناوين في نماذجك (على سبيل المثال، للتسجيل)."
@@ -833,6 +833,9 @@ ar:
         two_to_ten: بين ٢ و ١٠
         eleven_to_one_hundred: بين ١١ و ١٠٠
         more_than_one_hundred: أكثر من ١٠٠
+        less_than_1000: أقل من 1000
+        less_than_5000: أقل من 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: <BEP CAP>
         bac: <BAC>
@@ -1633,6 +1636,9 @@ ar:
           two_to_ten: بين ٢ و ١٠
           eleven_to_one_hundred: بين ١١ و ١٠٠
           more_than_one_hundred: أكثر من ١٠٠
+          less_than_1000: أقل من 1000
+          less_than_5000: أقل من 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ ar:
           two_to_ten: بين 2 و 10
           eleven_to_one_hundred: بين 11 و 100
           more_than_one_hundred: أكثر من 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3693,6 +3702,9 @@ ar:
           two_to_ten: بين ٢ و ١٠
           eleven_to_one_hundred: بين ١١ و ١٠٠
           more_than_one_hundred: أكثر من 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: شهادة الدراسة المهنية
           bac: شهادة البكالوريا

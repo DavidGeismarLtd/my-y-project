@@ -1,0 +1,5111 @@
+he:
+  screen_reader:
+    cart:
+      heading: "פריטים בעגלת הקניות שלך"
+      remove_item: "הסר"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "טוויטר"
+    menu:
+      main: "פתח את התפריט הראשי"
+      close: "סגור את התפריט"
+    filters:
+      title: "מסננים"
+    pagination:
+      previous: "קודם"
+      next: "הבא"
+    contact:
+      phone: "מספר טלפון"
+      email: "אימייל"
+      address: "כתובת"
+    quantity:
+      label: "כמות, חולצת בסיס"
+    organizations:
+      phone: "מספר טלפון"
+      email: "אימייל"
+    newsletter:
+      email: "כתובת אימייל"
+  demos:
+    catalog:
+      title: הקטלוג החדש שלך זמין
+      subtitle: עיין בכרטיסים כדי ללמוד כיצד להשתמש בו!
+  account_registration:
+    title: השק לה פעילות מחוברת של ההדרכה שלך בפחות מדקה
+  build_account:
+    navigation:
+      previous: הקודם
+      next: הבא
+      submit: שלח
+    steps:
+      ready_to_start:
+        title: "בוא נתחיל. נכין את החשבון שלך בכמה צעדים. מוכנים?"
+        subtitle: "נעזור לך להגדיר בהתאם לצרכי העסק שלך."
+      account_email:
+        title: "מייל לחשבון"
+        subtitle: "ספק את כתובת האימייל שלך."
+      subdomain_configuration:
+        title: "הגדרת תת-דומיין"
+        subtitle: "זהו תת-הדומיין שעליו האתר שלך יתפרס. לדוגמה: myshop.yunoo.io. תוכל לפרוס את האתר שלך בשם הדומיין שלך מאוחר יותר."
+        site_url: "הקטלוג שלך יהיה זמין ב:"
+      language_selection:
+        title: "בחירת שפה"
+        subtitle: "בחר את השפה הראשית של החשבון שלך."
+      currency_selection:
+        title: "בחירת מטבע"
+        subtitle: "בחר את המטבע המוגדר כברירת מחדל לעסקאות."
+      lms_type_selection:
+        title: "בחירת סוג LMS"
+        subtitle: "זהו ה-LMS שברצונך לחבר ל-Yunoo. ה-LMS שלך אינו ברשימה? <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>פנה אלינו כדי שנוכל להוסיף אותו!</a>"
+      recaptcha:
+        title: "Recaptcha"
+        subtitle: "אנא אשר שאינך רובוט."
+  yunoo_lms:
+    navbar:
+      course_shop: חזור לחנות
+      courses: הקורסים שלך
+  paths:
+    paths:
+      index:
+        view_path: התחל קורס
+        title: "כל הקורסים שבאפשרותך לגשת אליהם:"
+    show:
+      start_course: התחל
+      table_of_content: תוכן העניינים
+    show_step:
+      table_of_content: תוכן העניינים
+      previous: "קודם"
+      next: "הבא"
+      finish: "סיום 🎉"
+      no_video: "אין וידאו זמין"
+    finish:
+      title: המסלול הושלם
+      subtitle: ברכות! השלמת את המסלול!
+      link: מצא קורס חדש
+  magic_forms:
+    domain: החשבון שלך יפורס על
+  stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: שם מלא של הרוכש
+            learner_full_name: שם מלא של הלומד
+            training_details: פרטי ההדרכה
+    connected_accounts:
+      registration_completed: חשבון Stripe שלך נוצר בהצלחה
+  register:
+    title: השק לה פעילות מחוברת של ההדרכה שלך בפחות מדקה
+  multi_step_form:
+    navigation_buttons:
+      submit: שלח
+      next: הבא
+      previous: הקודם
+  flash:
+    invoices:
+      create:
+        success: "חשבונך נוצר"
+    quotes:
+      create:
+        success: בקשת הצעת המחיר שלך נרשמה בהצלחה, ניצור איתך קשר בהקדם כדי להציע לך הצעה
+      accept:
+        success: קיבלת את הצעת המחיר, תקבל חשבונית לתשלום לסיום הרכישה
+    registrations:
+      swap: "החלפת את ההרשמה שלך בהצלחה"
+    forced_revocation_links:
+      update:
+        revocation_complete: תודה, הביטולים שלך טופלו בהצלחה, אינך צריך לבצע דבר נוסף.
+        revocation_incomplete: תודה, ההפיכות שלך עובדו בהצלחה, אך עדיין יש לך %{count} הפיכות לביצוע.
+        alert_empty: לא בחרת הרשמות לביטול
+        alert_excess: בחרת מספר רב מדי של הרשמות לביטול
+  languages:
+    fr: 'צרפתית'
+    en: 'אנגלית'
+    de: 'גרמנית'
+    es: 'ספרדית'
+    it: 'איטלקית'
+    ru: 'רוסית'
+    pt: 'פורטוגזית'
+    nl: 'הולנדית'
+    pl: 'פולנית'
+    ja: 'יפנית'
+    ko: 'קוריאנית'
+    tr: 'טורקית'
+    zh-CN: 'סינית (מפושטת)'
+    available_in: זמין ב
+    self_translated:
+      en: 'אנגלית'
+      fr: 'צרפתית'
+      es: 'ספרדית'
+      de: 'גרמנית'
+      it: 'איטלקית'
+      pl: 'פולנית'
+      ru: 'רוסית'
+      ja: 'יפנית'
+      zh: 'סינית'
+      ar: 'ערבית'
+      pt: 'פורטוגזית'
+  learning_management_systems:
+    moodle: מודל
+    three_sixty_learning: "360Learning"
+    rise_up: RiseUp
+    canvas_instructure: Canvas
+  direct_checkouts:
+    already_subscribed:
+      message: כבר נרשמת לקורס זה. לגישה אליו, לחץ על 'גש לקורס'.
+  collaborators:
+    remove_collaborator_from_organization:
+      success: המשתף הוסר בהצלחה מארגונך
+      error: אירעה שגיאה, אנא נסה שוב מאוחר יותר או פנה למנהל המערכת
+  collaborators_controller:
+    create:
+      success: 'המשתף נוצר בהצלחה'
+      failure: 'לא ניתן לשמור את המשתף'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "אנו מעבדים כעת את הקובץ שלך, אנא רענן את הדף בעוד כמה רגעים לצפייה במשתפים"
+      error_message: "אירעה שגיאה בייבוא הקובץ שלך, אנא נסה שוב מאוחר יותר : %{errors}"
+    create:
+      success_message: 'תודה על יצירת חשבון עסקי. כעת תוכל לרכוש הדרכות לצוותים שלך.'
+      error_message: 'השגיאות הבאות מנעו יצירת החשבון שלך %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: המשימות שלך נשלחו, בדוק את האימיילים שלך לסיכום.
+    register_collaborator_to_learning_items:
+      notice_message: המשימות שלך נשלחו, בדוק את האימיילים שלך לסיכום.
+  import_collaborators_mailer:
+    errors:
+      subject: לא ניתן היה ליצור משתפי פעולה
+      not_created: אירעו שגיאות במהלך הייבוא וחלק מהמשתפי פעולה לא נרשמו
+      not_registered_header:
+        collaborator: שגיאות
+  register_collaborators_mailer:
+    subject: סקירת משימתך
+    recap:
+      successfully_created: העובדים הבאים נרשמו להכשרה
+      registered_header:
+        collaborator: משתפי פעולה
+        learning_item: הדרכות
+      not_created: העובדים הבאים לא יכלו להירשם להכשרה
+      not_registered_header:
+        collaborator: משתפי פעולה
+        learning_item: הדרכות
+        error: הודעת שגיאה
+  recap:
+    not_created: לא ניתן היה לרשום את המשתפים הבאים להכשרות
+    not_registered_header:
+      collaborator: משתפים
+      learning_item: הדרכות
+      error: הודעת שגיאה
+  banner:
+    free_trial_ending: "נסיון החינם שלך מסתיים בעוד <strong style=\\\"color: white\\\"> %{remaining_free_trial_days} ימים</strong>. אנא <a href=\\\"https://www.yunoo.io/en/request-a-demo\\\">צור קשר</a> כדי להמשיך להשתמש ב-Yunoo."
+    contact_us: זו גרסת הדגמה, צור קשר לקבלת הפלטפורמה שלך בכתובת contact@yunoo.io או בטלפון +33622247331
+    training_teams: מאמן צוות? כך תיצור
+    organization_account: חשבון ארגוני
+  checkout:
+    organizations:
+      add_budget: 'רכוש תקציב הדרכות בסכום של:'
+    errors:
+      cart_already_includes_item: מוצר זה כבר הוסף לעגלה
+      full_session: "לפרטי הסשן %{session_details} אין אפשרות לקבל משתתפים חדשים. נא לבחור סשן אחר."
+      stripe:
+        api_error: 'אירעה שגיאה, אנא נסה שנית בעוד מספר רגעים'
+        invalid_request: 'אירעה שגיאה, אנא פנה למנהל האתר: %{error}'
+        live_key_for_test_user_mismatch: אתה משתמש במשתמש בדיקה אך חשבון זה כבר פעיל.
+        cart_total_max_amount_exceeded: הרכישות שלך לא יכולות לעלות על 10,000€
+  errors:
+    invalid_sessions_selection_mode: "אנא בחר 'לא רלוונטי' למצב בחירת הסשנים"
+    missing_sessions_selection_mode: "אנא בחר ערך למצב בחירת הסשנים"
+    messages:
+      blank_in_locale: "אי אפשר להשאיר ריק"
+      conflict_with_subscription_pricing: "אי אפשר להפעיל אם האפשרות \"אפשר תשלום מקוון\" מופעלת"
+      conflict_with_registration_request: "אי אפשר להפעיל אם האפשרות \"אפשר בקשת רישום באמצעות טופס\" מופעלת"
+      not_saved: לא הצלחנו לרשום את החשבון שלך
+  stripe_account_created:
+    success: חשבון ה-Stripe שלך התחבר ל-Yunoo בהצלחה!
+  embedded_videos:
+    wrong_format: 'פורמט לא נתמך. ספקים נתמכים הם YouTube או Vimeo'
+    youtube:
+      wrong_format: פורמט שגוי, נא לעקוב אחרי %{embed_pattern} או %{watch_pattern}
+    vimeo:
+      wrong_format: פורמט שגוי, נא לעקוב אחרי %{embed_pattern} או %{watch_pattern}
+  user:
+    delete:
+      cta: מחק את החשבון שלך
+      success: החשבון שלך נמחק. מצטערים לראותך עוזב
+  popup:
+    confirm: אתה בטוח?
+  user_not_authorized: אין לך הרשאה לגשת למשאב זה
+  administrate:
+    greetings: "בוקר טוב, %{name}!"
+    syncs:
+      last_lms_sync_date: סנכרון LMS אחרון
+    field_hints:
+      product:
+        product_access_period_in_days: מספר הימים שבהם המשתמש יקבל גישה למוצר.
+        activation_date: "התאריך שבו המשתמש יופעל ב-Riseup. משתמש שאינו מופעל אינו צורך רישיון. פועל רק למשתמשים שאינם מופעלים כבר."
+        main_video: "סרטון YouTube או Vimeo שיוצג בחלק העליון של דף המוצר - קבל את כתובת ה-URL מ-YouTube -> שיתוף -> הטמעה (URL בלבד)."
+        sessions_selection_mode: "מצב בחירת המפגשים קובע האם ברצונך לאפשר ללקוח לבחור את המפגש בו הוא רוצה להירשם."
+        rise_up_groups: "קבוצות Riseup המשוייכות לקורס זה - הלומדים יתווספו לקבוצות אלו אוטומטית."
+        payment_mode: "מצב התשלום עבור המוצר שלך. במצב בדיקה, אם אתה משתמש ב-Stripe, תוכל להשתמש בכרטיס בדיקה לביצוע רכישות - 4242424242424242."
+        stripe_payment_mode: "מצב התשלום עבור המוצר שלך. במצב בדיקה, תוכל להשתמש בכרטיס בדיקה לביצוע רכישות - 4242424242424242."
+        display_price_kind: "סוג המחיר שמוצג בדף המוצר."
+        publication_status: "השפות בהן יפורסם המוצר."
+        catalogs: "הקטלוגים בהם יוצג מוצר זה."
+      global_config:
+        live_stripe_webhook_signature: "חותם הוובהוק שנשלח על ידי Stripe לאימות אותנטיות הבקשה במצב חי."
+        test_stripe_webhook_signature: "חותם הוובהוק שנשלח על ידי Stripe לאימות אותנטיות הבקשה במצב בדיקה."
+        timezone: "אזור זמן - הלומדים שלך ייווצרו ב-LMS עם אזור זמן זה."
+        email_recipient: "דואר אלקטרוני של הנמען לקבלת התראות (יצירת חשבון, רכישות וכו')."
+        backoffice_language: "שפת הממשק האחורי."
+        activate_authors_module: "דף ייעודי למחברים ייווצר בקטלוג."
+        active_languages_filter: "מאפשר סינון קורסים לפי שפה."
+        active_skills_filter: "מאפשר סינון קורסים לפי כישורים."
+        active_checkout_types_filter: "מאפשר סינון קורסים לפי מודל כלכלי."
+        active_fundings_filter: "מאפשר סינון קורסים לפי מימון."
+        active_categories_filter: "מאפשר סינון קורסים לפי קטגוריה."
+        show_filters_on_homepage: "מאפשר הצגת מסננים בדף הבית."
+        enable_search: "מאפשר חיפוש בקטלוג."
+        google_map_api_key: "מאפשר השלמת כתובות אוטומטית בטפסים שלך (למשל, עבור רישום)."
+        maintenance_mode: "מאפשר הגדרת האתר למצב תחזוקה."
+        revocation_notice_period_in_days: "מספר הימים לפני ביטול אוטומטי של רשיונות. מנקודה זו, ישלחו התראות למנהל הארגון לבחור את הלומדים לביטול במקרה של הורדת מספר הרשיונות במנוי B2B. אם לא ייעשה בחירה, חלק מהלומדים יבוטלו אוטומטית."
+        subscription_grace_period_in_days: "תקופת החסד לפני ביטול אוטומטי של רשיונות. לדוגמה: אם המנוי מסתיים ב-12/10 ותקופת החסד היא 7 ימים, הרשיונות יבוטלו ב-12/17."
+    fields:
+      active_storage:
+        upload_a_file: העלה קובץ
+        actual_file: קובץ בפועל
+    stats:
+      customer_count: מספר החשבונות שנוצרו
+      total_turnover: סך ההכנסות
+      ticket_todo_count: מספר הפניות שיש לטפל בהן
+      ticket_done_count: מספר הפניות שטופלו
+      payment_transaction_count: מספר העסקאות
+      registration_count: מספר ההרשמות
+    rise_up:
+      collection_header:
+        actions: פעולות
+      back_to_app: חזרה לאתר
+      search_results: תוצאות חיפוש
+      results_count: "%{resources_count} תוצאות"
+      no_results: אין תוצאות
+      responsive_tabs:
+        content: תוכן
+        filter: מסננים
+      header:
+        my_account: החשבון שלי
+        dashboard: לוח בקרה
+        security: אבטחה
+      actions:
+        view_resource: צפה
+        new_resource: צור %{resource}
+        edit_resource: ערוך %{resource}
+        show_resource: פרטי %{resource}
+        back_to_list: חזרה לרשימה
+        create: צור
+    actions:
+      create: צור
+      destroy: מחק
+      show_resource: חזרה אל %{name}
+      back_to_list: חזור לרשימה
+    navigation:
+      back_to_app: חזור לקטלוג
+  devise:
+    registrations:
+      user:
+        signed_up: "ההרשמה בוצעה בהצלחה!"
+      alerts:
+        sign_ups_not_enabled: הרישומים אינם מורשים כרגע
+    collaborators_excluded: חשבונות שותפים אינם מורשים לגשת לפלטפורמת הרכישה, אנא עבור לפלטפורמת Elearning שלנו
+    registration:
+      terms_of_use: תנאי השימוש
+      and: ו
+      accept_terms: על ידי הרשמה, אתה מסכים לתנאים שלנו
+    omniauth_callbacks:
+      user:
+        failure: "לא הצלחנו לאמת אותך מ-%{kind} משום \"%{reason}\"."
+        success: התחברת בהצלחה
+    failure:
+      administrator:
+        already_authenticated_as_user: כבר התחברת כמשתמש, אנא התנתק תחילה
+        already_authenticated: כבר אותחלת בהצלחה
+        not_found_in_database: החשבון הזה אינו תואם את הרשומות שלנו
+      unauthenticated: עליך להתחבר או להירשם לפני ההמשך.
+      unconfirmed: עליך לאשר את כתובת הדואר האלקטרוני שלך לפני ההמשך.
+      locked: ההרשמה בוצעה בהצלחה. עם זאת, לא הצלחנו להתחבר כי החשבון שלך נעול.
+      invalid: '%{authentication_keys} או סיסמה שגויים.'
+      invalid_token: Jeton d'authentification לא תקין.
+      timeout: הפגישה שלך פגה. אנא היכנס שוב להמשך.
+      inactive: נרשמת בהצלחה. עם זאת, לא הצלחנו להתחבר כי החשבון שלך עדיין לא מוקם.
+      user:
+        already_authenticated_as_user: אתה כבר מחובר כמשתמש, אנא התנתק תחילה
+        already_authenticated: כבר אותחלת בהצלחה
+        not_found_in_database: החשבון הזה אינו תואם את הרשומות שלנו
+        unauthenticated: עליך להתחבר או להירשם לפני ההמשך.
+        unconfirmed: עליך לאשר את כתובת הדואר האלקטרוני שלך לפני ההמשך.
+        locked: ההרשמה בוצעה בהצלחה. עם זאת, לא הצלחנו להתחבר כי החשבון שלך נעול.
+        invalid: '%{authentication_keys} או סיסמה שגויים.'
+        invalid_token: Jeton d'authentification לא תקין.
+        timeout: הפגישה שלך פגה. אנא היכנס שוב להמשך.
+        inactive: ההרשמה בוצעה בהצלחה. עם זאת, לא הצלחנו להתחבר כי החשבון שלך עדיין לא Activated.
+    sessions:
+      signed_out: התנתקת בהצלחה.
+      signed_in: התחברת בהצלחה.
+      user:
+        signed_out: התנתקת בהצלחה.
+        signed_in: התחברת בהצלחה.
+      administrator:
+        signed_in: התחברת בהצלחה.
+        signed_out: התנתקת בהצלחה.
+    passwords:
+      edit:
+        change_your_password: אנא שנה את סיסמתך
+        change_my_password: אנא שנה את סיסמתי
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - הוראות אישור"
+      invitation_instructions:
+        organization_owner:
+          subject: "ברכות על יצירת חשבון העסק שלך ב-%{account_name}!"
+        account_owner:
+          subject: "המנוי שלך ל-Yunoo פעיל כעת! %{account_name} מותקן ופועל."
+        user:
+          subject: "הוזמנת להצטרף אל %{account_name} על מנת לעקוב אחר קורס"
+        administrator:
+          subject: "הוזמנת להצטרף אל %{account_name} כמנהל"
+  common:
+    entity:
+      position: מיקום
+      color: צבע
+      name: שם
+      slug: קיצור שם (Slug)
+      created_at: נוצר בתאריך
+      updated_at: עודכן בתאריך
+      rise_up_partner: שותף RiseUp
+    account_owner:
+      first_name: שם פרטי
+      last_name: שם משפחה
+      email: דואר אלקטרוני
+    navigation:
+      back_to_ressource: חזרה אל %{resource}
+    page:
+      meta_description: תיאור מטה
+      og_description: תיאור OG
+      og_title: כותרת OG
+      seo_title: כותרת SEO
+    rise_up/custom_header:
+      tab: שם לשונית
+      embedded_url: כתובת URL מוטמעת
+      kind: סוג
+      rise_up_groups: קבוצות משויכות
+      rise_up_id: מזהה RiseUp
+      full_width: רוחב מלא
+      hide_breadcrumb: הסתרת נתיב ניווט (breadcrumb)
+      open_in_new_window: פתח בחלון חדש
+    custom_field_definition:
+      name: שם
+      description: תיאור
+      field_type: סוג
+      field_types:
+        text: טקסט
+        integer: מספר שלם
+        date: תאריך
+        boolean: בוליאני
+      required: נדרש
+    custom_field_value:
+      value: ערך
+      entity: ישות
+      custom_field_definition: הגדרה
+    collaborator:
+      email: דוא"ל
+      first_name: שם פרטי
+      last_name: שם משפחה
+      organization: ארגון
+      user: משתמש
+      full_name: שם מלא
+      avatar: תמונת פרופיל
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: 'פרט'
+        company: 'חברה'
+      to_first_name: "שם פרטי"
+      to_last_name: "שם משפחה"
+      to_email: "דוא\"ל"
+      to_phone: "טלפון"
+      to_contact_first_name: "שם פרטי של איש הקשר"
+      to_contact_last_name: "שם משפחה של איש הקשר"
+      to_contact_email: "דוא\"ל של איש הקשר"
+      to_contact_phone: "טלפון של איש הקשר"
+      to_company_name: "שם החברה"
+      to_tax_number: "מספר מס"
+      to_line_1: "שורת כתובת 1"
+      to_line_2: "שורת כתובת 2"
+      to_city: "עיר"
+      to_country: "מדינה"
+      to_postal_code: "מיקוד"
+    opportunity:
+      riseupcontent:
+        placeholder:
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "0622247331"
+          message: ההודעה שלך
+        message: הודעה
+        wished_start_date: תאריך התחלה רצוי
+        email_quote_signatory: אימייל של החותם על ההצעה
+        collaborators_count: מספר משתפים
+        phone_number: מספר טלפון
+        collaborators_count_options:
+          between_0_and_1000: בין 0 ל-1000
+          between_1001_and_5000: בין 1000 ל-5000
+          between_5001_and_10000: בין 5000 ל-10000
+          more_than_10000: יותר מ-10000
+      user: משתמש
+      status: סטטוס
+      line_items: פרטי שורות
+      created_at: נוצר בתאריך
+      statuses:
+        pending: ממתין
+        open: פתוח
+        accepted: מאושר
+        canceled: מבוטל
+    quote:
+      purchase_order_number: מספר הזמנת רכישה
+      billable_kind: סוג לחיוב
+      billable_kinds:
+        individual: פרטי
+        company: חברה
+      to_tax_number: מספר מס
+      user: לקוח
+      pdf_record: PDF
+      number: מספר
+      to_city: עיר
+      to_country: מדינה
+      to_line_1: שורה 1
+      to_line_2: שורה 2
+      to_phone: טלפון
+      to_postal_code: מיקוד
+      to_company_name: שם החברה
+      to_email: אימייל
+      to_first_name: שם פרטי
+      to_last_name: שם משפחה
+      to_contact_first_name: שם פרטי ליצירת קשר
+      to_contact_last_name: שם משפחה ליצירת קשר
+      to_contact_email: אימייל ליצירת קשר
+      to_contact_phone: טלפון ליצירת קשר
+      line_items: פריטים בשורה
+      pdf: PDF
+      city: עיר
+      country: מדינה
+      line_1: שורה 1
+      line_2: שורה 2
+      phone: טלפון
+      postal_code: מיקוד
+      company_name: שם החברה
+      email: אימייל
+      first_name: שם פרטי
+      last_name: שם משפחה
+      phone_number: מספר טלפון
+      stripe_quote: הצעת מחיר Stripe
+      invoice: חשבונית
+      statuses:
+        open: פתוח
+        accepted: התקבל
+        canceled: בוטל
+    line_item:
+      product_id: מוצר
+      quantity: כמות
+    registration_request:
+      created_at: נוצר בתאריך
+      registrations: רישומים
+      rejection_reason: סיבת דחייה
+      billable: ישות לתשלום
+      billable_kind: סוג לחיוב
+      billable_kinds:
+        individual: פרטי
+        company: חברה
+      to_tax_number: מספר מס
+      user: משתמש
+      pdf_record: PDF
+      number: מספר
+      to_city: עיר
+      to_country: מדינה
+      to_line_1: שורה 1
+      to_line_2: שורה 2
+      to_phone: טלפון
+      to_postal_code: מיקוד
+      to_company_name: שם החברה
+      to_email: אימייל
+      to_first_name: שם פרטי
+      to_last_name: שם משפחה
+      to_contact_first_name: שם פרטי ליצירת קשר
+      to_contact_last_name: שם משפחה ליצירת קשר
+      to_contact_email: אימייל ליצירת קשר
+      to_contact_phone: טלפון ליצירת קשר
+      line_items: פריטים בשורה
+      pdf: PDF
+      city: עיר
+      country: מדינה
+      line_1: שורה 1
+      line_2: שורה 2
+      phone: טלפון
+      postal_code: מיקוד
+      company_name: שם החברה
+      email: אימייל
+      first_name: שם פרטי
+      last_name: שם משפחה
+      phone_number: מספר טלפון
+      status: סטטוס
+      data: נתונים
+      organization: ארגון
+      statuses:
+        approved: מאושר
+        approved_subject_to_payment: מאושר בכפוף לתשלום
+        pending: ממתין
+        accepted: התקבל
+        rejected: נדחה
+        payment_completed: תשלום הושלם
+    organization_form:
+      password: סיסמה
+      name: שם הארגון
+      learners_count: מספר לומדים
+      organization_owner_last_name: שם משפחה של המנהל
+      organization_owner_first_name: שם פרטי של המנהל
+      first_name: שם פרטי של המנהל
+      last_name: שם משפחה של המנהל
+      organization_owner_email: אימייל של המנהל
+      email: אימייל של המנהל
+      organization: ארגון
+      organization_owner: בעל החשבון
+    organization:
+      organization_title: ארגון
+      general_informations: מידע כללי
+      Configuration: קונפיגורציה
+      lms_configuration: קונפיגורציית LMS
+      consumption: צריכה
+      financials: פיננסים
+      stripe_configuration: קונפיגורציית Stripe
+      billing_details: פרטי בילינג
+      catalog_and_collaborators: קטלוג ומשתפי פעולה
+      three_sixty_learning_groups: קבוצות מקושרות
+      rise_up_groups: קבוצות מקושרות
+      three_sixty_learning_group_items: קבוצות מקושרות
+      rise_up_group_items: קבוצות מקושרות
+      collaborators_count: מספר משתפי פעולה
+      management_modes:
+        budget: תקציב
+        buy: מכירה
+      management_mode: מצב ניהול
+      valid_credits: מושבים בתוקף
+      used_credits: מושבים שנוצלו
+      valid_grouped_organization_credits: מושבים בתוקף (סה"כ)
+      used_grouped_organization_credits: מושבים שנוצלו (סה"כ)
+      create_collaborator_on_lms_from_import: יצירת משתף פעולה ב-LMS במהלך ייבוא (או יצירה)
+      name: שם הארגון
+      learners_count: מספר לומדים
+      last_name: שם משפחה של המנהל
+      first_name: שם פרטי של המנהל
+      email: אימייל המנהל
+      allow_buy_budget: אפשר מצב תקציב
+      enable_collaborator_upload: אפשר העלאת משתפי פעולה
+      organization_owner: מנהל הארגון
+      tax_number: מספר מס
+      phone: טלפון
+    organization_owner:
+      email: אימייל
+      first_name: שם פרטי
+      last_name: שם משפחה
+    organization_credit:
+      swappable: ניתן להחלפה
+      organization: ארגון
+      Product: מוצר
+      registration: רישום
+      quantity: כמות
+      kind: סוג
+      kinds:
+        universal: אוניברסלי
+        product: מוצר
+      statuses:
+        open: פתוח
+        used: שימושי
+        canceled: בוטל
+    grouped_organization_credit:
+      universal: אוניברסלי
+      product: מוצר
+      organization_credits_count: מספר מושבים
+    app_style:
+      personalisation: התאמה אישית
+      logos: לוגואים
+      colors: צבעים
+      general: כללי
+      buttons: כפתורים
+      gradient_banner: באנר עם גראדיאנט
+      tags: תגיות
+      font: גופן
+      app_logo_footer: לוגו ברגלית שולחן העבודה
+      app_logo: לוגו בכותרת שולחן העבודה
+      logo_1x1: לוגו במובייל
+      tag_background_color: צבע רקע תגיות (תג "בקרוב")
+      tag_text_color: צבע טקסט של תגיות (תג "בקרוב")
+      base_text_color: צבע טקסט בסיסי
+      text_color_on_gradient: צבע טקסט על רקע הדרגתי (דף הבית, מטרות בעמוד ההכשרה)
+      btn_primary_background_color: צבע רקע של כפתורי ראשי (גלה עוד, קנה עכשיו)
+      btn_primary_text_color: צבע טקסט של כפתורי ראשי (גלה עוד, קנה עכשיו)
+      btn_secondary_background_color: צבע רקע של כפתורי משניים (הוסף לעגלה)
+      btn_secondary_text_color: צבע טקסט של כפתורי משניים (הוסף לעגלה)
+      btn_tertiary_background_color: צבע רקע של כפתורי שלישיים (גש לעגלה)
+      btn_tertiary_text_color: צבע טקסט של כפתורים שלישיים (גש לעגלה)
+      background_gradient_start: צבע תחילת הגרדיאנט (דף הבית, מטרות בעמוד ההכשרה)
+      background_gradient_end: צבע סיום של גרדיאנט (דף הבית, יעדים בדף ההכשרה)
+      font_css_rule: כלל CSS (משפחת גופנים)
+      font_href: קישור טיפוגרפי
+    global_config:
+      stripe_checkout_allow_promo_code: אפשר קופון הנחה
+      global_config: הגדרה גלובלית
+      rise_up_base_url: כתובת בסיסית של Rise Up
+      iban: IBAN
+      bic: BIC
+      search: חיפוש
+      root_redirect_url: כתובת שורש להפניה מחדש
+      options: "אפשרויות"
+      billing_details: "פרטי חיוב"
+      support: "תמיכה"
+      social_logins: "כניסה באמצעות רשתות חברתיות"
+      stripe_integration: "אינטגרציית Stripe"
+      live_stripe_webhook_signature: "חותם וובהוק חי של Stripe"
+      test_stripe_webhook_signature: "חותם וובהוק בדיקת Stripe"
+      payment_integration: אינטגרציית תשלום
+      lms_integration: אינטגרציית LMS
+      website_tracking: "מעקב אחר אתר"
+      bank_account_details: "פרטי חשבון בנק"
+      design_settings: "הגדרות עיצוב"
+      subscription_config: "הגדרות מנוי"
+      admin_primary_color: צבע ראשי למנהל
+      google_map_api_key: מקשר API למפות Google
+      bank_account_name: שם חשבון בנק
+      billing_details_company_name: שם החברה
+      billing_details_company_number: מספר החברה
+      billing_details_line_1: שורת כתובת 1
+      billing_details_line_2: שורת כתובת 2
+      billing_details_city: עיר
+      billing_details_zip_code: מיקוד
+      billing_details_country: מדינה
+      billing_details_email: דואר אלקטרוני
+      billing_details_tax_number: מספר עוסק מורשה
+      billing_details_invoice_prefix: תחילית חשבונית
+      billing_details_send_invoice_after_checkout: שלח חשבונית אוטומטית
+      billing_details_current_increment: מספר התחלתי של חשבונית
+      enable_sign_ups: הצג באנר ארגוני
+      default_currency_code: מטבע ברירת מחדל
+      default_language_code: שפת ברירת מחדל
+      present_alternate_currencies_codes: מטבעות חלופיים
+      present_alternate_languages_codes: שפות חלופיות
+      activate_authors_module: הפעל מודול מחברים
+      enable_search: הפעל חיפוש
+      enable_contact_page: הפעל דף יצירת קשר
+      show_filters_on_homepage: הצג מסננים בדף הבית
+      support_email: מייל תמיכה
+      support_phone_number: מספר טלפון לתמיכה
+      email_recipient: דואר אלקטרוני לקבלת התראות
+      active_fundings_filter: מסנני מימון נראים לעין
+      active_checkout_types_filter: מסנני מודלים עסקיים נראים לעין
+      active_languages_filter: מסנני שפות נראים לעין
+      active_skills_filter: מסנני מיומנויות נראים לעין
+      active_entities_filter: סינון ישויות נראות
+      google_tag_manager_container_id: מזהה מיכל מנהל התגיות של Google
+      send_customer_confirmation_email: שלח דואר אלקטרוני לאישור ללקוח
+      maintenance_message: הודעת תחזוקה
+      maintenance_mode: מצב תחזוקה
+      backoffice_language: שפת ניהול
+      default_locale: שפה ברירת מחדל
+      program_index_seo_title: כותרת SEO של דף הקטלוג (אינדקס)
+      program_index_meta_description: תיאור מטא של דף הקטלוג (אינדקס)
+      program_index_og_title: כותרת OG של דף הקטלוג (אינדקס)
+      program_index_og_description: תיאור OG של דף הקטלוג (אינדקס)
+      account_name: שם חשבון
+      account_subdomain: דומיין משנה חשבון
+      account_owner: בעל החשבון
+      locale: שפה
+      moodle_lms_base_url: כתובת בסיסית של Moodle LMS
+      three_sixty_learning_base_url: כתובת בסיסית של 360Learning LMS
+      three_sixty_learning_api_key: מפתח API ל-360Learning
+      three_sixty_learning_company_id: מזהה ארגון 360Learning
+      three_sixty_learning_sso_secret: סוד SSO
+      revocation_notice_period_in_days: תקופת התראה לביטול בימים
+      subscription_grace_period_in_days: תקופת חסד למנוי בימים
+      rise_up_partner_id: שותף RiseUp
+    invoice:
+      purchase_order_number: מספר הזמנת רכישה
+      billable_kind:
+        individual: פרטי
+        company: חברה
+      to_tax_number: מספר מס
+      user: לקוח
+      pdf_record: PDF
+      number: מספר
+      to_city: עיר
+      to_country: מדינה
+      to_line_1: שורה 1
+      to_line_2: שורה 2
+      to_phone: טלפון
+      to_postal_code: מיקוד
+      to_company_name: שם החברה
+      to_email: אימייל
+      to_first_name: שם פרטי
+      to_last_name: שם משפחה
+      to_contact_first_name: שם פרטי ליצירת קשר
+      to_contact_last_name: שם משפחה ליצירת קשר
+      to_contact_email: אימייל ליצירת קשר
+      to_contact_phone: טלפון ליצירת קשר
+      line_items: פריטים בשורה
+      pdf: PDF
+      statuses:
+        open: פתוח
+        accepted: התקבל
+        canceled: בוטל
+        draft: טיוטה
+        paid: שולם
+    billing_detail:
+      next_invoice_number: מספר החשבונית הבא
+      invoice_prefix: קידומת שם החשבונית
+      current_increment: מספר התחלה של החשבונית
+      email: אימייל
+      send_invoice_after_checkout: שלח חשבונית אוטומטית
+      company_name: שם החברה
+      line_1: שורה 1 של הכתובת
+      line_2: שורה 2 של הכתובת
+      city: עיר
+      country: מדינה
+      postal_code: מיקוד
+    argument:
+      description: תאור
+      identifier: מזהה
+      icon: איקון
+    catalog:
+      slug: URL
+      name: מזהה
+      title: כותרת
+      description: תאור
+      subtitle: כותרת משנה
+      products: מוצרים
+      is_default: ברירת מחדל
+      catalogs_products: מוצרים
+      allow_user_signup: אפשר הרשמה של משתמש
+      allow_user_signin: אפשר כניסה של משתמש
+      access_type: סוג גישה
+      access_types:
+        public: ציבורי
+        private: פרטי
+    catalogs_product:
+      catalog: קטלוג
+      product: מוצר
+    training_budget_transaction:
+      total_cents: כמות (יחידות)
+      total: כמות (יחידות)
+      organization: ארגון
+    ticket:
+      customer: לקוח
+      kind: סוג בקשה
+      product: מוצר
+      product_id: מוצר
+      kinds:
+        cpf_request: בקשת CPF
+        generic_request: בקשה כללית
+        training_request: בקשת אימון
+      contact_kind: סוג איש קשר
+      contact_level: רמת איש קשר
+      sent_at: נשלח ב
+      status: סטטוס
+      email: דוא"ל
+      first_name: שם פרטי
+      last_name: שם משפחה
+      message: הודעה
+      company_name: שם החברה
+      phone: טלפון
+      phone_number: טלפון
+      user: לקוח
+      user_id: לקוח
+      program: תכנית
+      learners_count: כמה אנשים ברצונכם להכשיר?
+      themes_of_interest: נושאי עניין
+      statuses:
+        to_do: לעשות
+        doing: בעבודה
+        done: בוצע
+      learners_counts:
+        one: '1'
+        two_to_ten: בין 2 ל-10
+        eleven_to_one_hundred: בין 11 ל-100
+        more_than_one_hundred: יותר מ-100
+        less_than_1000: פחות מ-1000
+        less_than_5000: פחות מ-5000
+        more_than_5000: More than 5000
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: עובד נוכחי
+        job_seeker: מחפש עבודה
+        company: חברה
+        student: תלמיד
+    session:
+      fully_booked: מלאה
+      program: תכנית
+      hasUserLimit: יש הגבלה על משתמשים
+      userLimit: הגבלת משתמשים
+      start_date: תאריך התחלה
+      end_date: תאריך סיום
+      argument_ids: טיעונים
+    skill:
+      slug: מזהה
+      identifier: מזהה
+      order: סדר
+      yunoo_name: שם יונו
+    frequently_asked_question:
+      identifier: מזהה
+      yunoo_title: שאלה
+      content: תשובה
+    yunoo/path:
+      identifer: מזהה
+      name: כותרת
+      description: תיאור
+      image_cover: תמונת כיסוי
+      courses: מודולים
+    yunoo/course:
+      identifier: מזהה
+      yunoo_title: כותרת
+      description: תיאור
+      embeddable_url: כתובת משאב משובץ
+    three_sixty_learning/course:
+      duration_in_minutes: משך בדקות
+      preview_video_url: וידאו תצוגה מקדימה
+      description: תיאור
+      yunoo_title: כותרת
+    three_sixty_learning/path_session:
+      lms_name: כותרת ה-LMS
+      end_date: תאריך סיום
+      details: פרטים
+      lms_id: מזהה ה-LMS
+    three_sixty_learning/group:
+      name: כותרת ה-LMS
+      lms_id: מזהה ה-LMS
+    three_sixty_learning/path:
+      lms_name: כותרת ה-LMS
+      author: מחבר
+      steps: שלבים
+    three_sixty_learning/step:
+      yunoo_title: כותרת יונו
+      lms_id: מזהה ה-LMS
+    three_sixty_learning/program:
+      group_items: קבוצות מקושרות
+      best_seller_tag: תג "המוכר ביותר"
+      short_description: תיאור קצר (מקסימום 120 תווים)
+      recommended_programs: תכניות מומלצות
+      og_title: כותרת OG
+      og_description: תיאור OG
+      meta_description: תיאור מטה
+      languages: שפות
+      programs_skills: כישורים
+      future_sessions: מפגשים עתידיים
+      default_lms_image: תמונת ברירת מחדל מה-LMS
+      lms_name: כותרת ה-LMS
+      courses_programs: קורסים
+      image_cover: תמונת כיסוי
+      upcoming_date: תאריך מתקרב
+      argument_ids: טיעונים
+      publication_status: סטטוס
+      author: מחבר
+      category: קטגוריה
+      goals: יעדים
+      yunoo_title: כותרת יונו
+      headline: כותרת ראשית
+      description: תיאור
+      created_at: נוצר בתאריך
+      updated_at: עודכן בתאריך
+      author_id: מחבר
+      no_available_open_session: אין מפגשים התואמים למצב שבחרת
+      open_for_registrations_session_presenter: לקוחות יתווספו למפגש הבא
+      session_subscription_modes:
+        unique: ייחודי
+        selectable: ניתן לבחירה
+    shop:
+      currency: מטבע
+      locale: שפה
+      current_month_revenue: הכנסה לחודש הנוכחי
+      total_revenue: סה"כ הכנסות
+      total_application_fee_amount: עמלת אפליקציה
+    administrator:
+      email: דוא"ל
+      password: סיסמה
+      email_recipient: מקבל התראות בדוא"ל
+      password_confirmation: אישור סיסמה
+      accepted_legal_notice_at: הודעה משפטית
+      first_name: שם פרטי
+      last_name: שם משפחה
+    user:
+      types:
+        collaborator: משתף פעולה
+        administrator: מנהל מערכת
+        manager: מנהל
+        account_owner: בעל חשבון
+      created_at: נוצר ב-
+      payment_transactions: רכישות
+      registrations: רישומים
+      email: דוא"ל
+      password: סיסמה
+      password_confirmation: אישור סיסמה
+      accepted_legal_notice_at: הודעה משפטית
+      first_name: שם פרטי
+      last_name: שם משפחה
+      custom_field_values: ערכי שדה מותאם אישי
+    payment_transaction:
+      invoice: חשבונית
+      stripe_charge_ids: מזהי חיוב סטרייפ
+      discount_coupons: קופוני הנחה
+      lms_learning_item_names: הכשרות (כותרת LMS)
+      user: לקוח
+      registrations: רישומים
+      total_amount_with_tax: מחיר כולל
+      unit_price: מחיר ליחידה
+      price: מחיר
+      total_amount_without_tax: סה"כ ללא מסים
+      total_amount_tax: סכום המס
+      total_amount_discount: סה"כ הנחה
+      created_at: תאריך
+      total_with_tax: סה"כ עם מס
+      total_without_tax: סה"כ ללא מס
+      total_tax: סה"כ מס
+      total_discount: סה"כ הנחה
+    registration:
+      learning_item: הכשרה
+      user_id: לומד
+      user: לומד
+      session_id: מפגש
+      created_at: תאריך
+    faq_item:
+      answer: תשובה
+      question: שאלה
+      position: מיקום
+    course:
+      duration_in_minutes: משך בדקות
+      preview_video_url: וידאו תצוגה מקדימה
+      description: תיאור
+      yunoo_title: כותרת
+    courses_program:
+      visible: הצג
+      program_id: תכנית
+      course_id: קורס
+      yunoo_title: כותרת יונו
+      preview_video_url: תצוגת וידאו (כתובת youtube משובצת)
+    testimonial:
+      ranking_percentage: אחוז שביעות רצון (%)
+      identifier: מזהה
+      content: תוכן
+      image: תמונה
+      learner_title: כותרת הלומד
+      name: שם
+      learner_full_name: שם מלא של הלומד
+    category:
+      identifier: מזהה
+      slug: מזהה
+      name: כותרת
+      description: תיאור
+      image: "תמונה (ממדים מומלצים: 1185 x 396)"
+      display_image: תצוגת תמונה
+    learning_items_skill:
+      skill: שם
+    subscription:
+      canceled_at: בוטל בתאריך
+      current_period_end: סיום התקופה הנוכחית
+      current_period_start: תחילת התקופה הנוכחית
+      cancel_at: לבטל בתאריך
+      status: סטטוס
+      user: קונה
+      registrations: רישומים
+      access_histories: היסטוריית גישה
+      start_date: תאריך התחלה
+    manager:
+      email: דוא"ל
+      first_name: שם פרטי
+      last_name: שם משפחה
+      access_control_list: הרשאות
+    product:
+      position: מיקום
+      registration_form_url: כתובת URL של טופס הרישום
+      product_access_period_in_days: תקופת גישה בימים
+      activation_date: תאריך הפעלת המשתמש
+      recommended_products: מוצרים מומלצים
+      recommended_product_ids: מוצרים מומלצים
+      general_informations: מידע כללי
+      seo_configuration: תצורת SEO
+      marketing: שיווק
+      learning_configuration: תצורת למידה
+      funding_configuration: מימון זמין
+      registration_configuration: תצורת רישום
+      pricing_configuration: תצורת תמחור
+      publication_configuration: תצורת פרסום
+      stripe_integration: אינטגרציית סטרייפ
+      invoice_request: אפשר בקשת חשבונית
+      show_price_details: הצג פרטי מחיר
+      allow_online_payment: אפשר תשלום מקוון
+      allow_registration_request: אפשר בקשת רישום באמצעות טופס
+      quote_request: אפשר בקשת הצעת מחיר
+      redirect_to_contact_form_for_registration: הפניה לטופס יצירת קשר לרישום
+      price_cents_currencies: מחיר במטבעות חלופיים
+      price_tiers: רמות מחיר
+      price_tiers_attributes:
+        currency: מטבע
+        min: מינימום
+        max: מקסימום
+        price_without_tax_cents: מחיר ללא מס
+        price_with_tax_cents: מחיר כולל מס
+      fundings:
+        cpf: CPF
+      seo_title: כותרת SEO
+      og_title: כותרת OG
+      arguments: נקודות מכירה
+      meta_description: תיאור מטא
+      og_description: תיאור OG
+      frequently_asked_questions: שאלות נפוצות
+      rise_up_groups: קבוצות LMS מקושרות
+      three_sixty_learning_groups: קבוצות LMS מקושרות
+      three_sixty_learning_sessions: מושבי סשן לבחירה (אם נבחר מצב מותאם בשלבים קודמים)
+      three_sixty_learning_path_sessions: מושבי סשן נתיב לבחירה (אם נבחר מצב מותאם בשלבים קודמים)
+      group_items: קבוצות מקושרות
+      yunoo_title: כותרת Yunoo
+      display_image: תצוגת תמונה
+      argument_ids: נקודות מכירה
+      author: מתוו"ת
+      publication_status: פורסם ב
+      categories: קטגוריות
+      author_id: מחבר
+      skills: כישורים
+      image_cover: תמונת שער ברירת מחדל
+      image_cover_2x1: "תמונת שער (2x1) (ממדים מומלצים: 1920 x 960)"
+      image_cover_3x1: "תמונת שער (3x1) (ממדים מומלצים: 3057 x 1019)"
+      image_cover_5x2: "תמונת שער (5x2) (ממדים מומלצים: 1821 x 728)"
+      duration_in_minutes: משך (בדקות)
+      groups: קבוצות מקושרות
+      products_sessions: מפגשים לבחירה (אם נבחר מצב מותאם)
+      path_sessions: מפגשי מסלול זמינים (אם נבחר מצב מותאם)
+      sessions_selection_modes:
+        not_applicable: 'לא רלוונטי'
+        automatic_earliest_start_date_with_future_end_date: בחירה אוטומטית (תאריך התחלה מוקדם ביותר - עבר או עתיד - ותאריך סיום עתידי)
+        automatic_next_earliest_future_start_date: בחירה אוטומטית (תאריך התחלה עתידי מוקדם ביותר)
+        display_sessions_with_future_end_date: הצג מפגשים עם תאריך סיום עתידי
+        display_sessions_with_future_start_date: הצג מפגשים עם תאריך התחלה עתידי
+        custom: הצג מפגש מותאם (בחר מהבחירה)
+      sessions: מפגשים זמינים לבחירה (לרוב - אם נשאר ריק - כל המפגשים העתידיים מהתכנית הנבחרת)
+      sessions_selection_mode: אופן הצגת מפגשים
+      funding: סוג מימון
+      cpf_training_url: קישור להכשרת CPF
+      stripe_product_name: שם מוצר ב-Stripe
+      stripe_product_description: תיאור מוצר ב-Stripe
+      short_description: תיאור קצר
+      goals: יעדי למידה
+      languages: שפות זמינות
+      testimonials: המלצות
+      marketplace: שוק
+      users_and_role: משתמשים ודרגות
+      sales_and_billing: מכירות וחשבונאות
+      settings: הגדרות
+      content: תוכן
+      ranking_percentage: אחוז שביעות רצון (%)
+      learning_item: אובייקט LMS קשור
+      display_price_kind: הצג מחיר
+      display_price_kinds:
+        price_with_tax: מחיר כולל מס
+        price_without_tax: מחיר ללא מס
+      course_program_pdf: תוכנית אימון (PDF)
+      prerequisites: דרישות קדם
+      main_video: וידאו ראשי (YouTube או Vimeo)
+      price_cents: מחיר כולל מע"מ (בסנטים)
+      default_price_without_tax_cents: מחיר ללא מע"מ - במטבע ברירת המחדל
+      default_price_with_tax_cents: מחיר כולל מע"מ - במטבע ברירת המחדל
+      default_price_with_tax: מחיר כולל מע"מ - במטבע ברירת המחדל
+      default_price_without_tax: מחיר ללא מע"מ - במטבע ברירת המחדל
+      price_currency: מטבע
+      price_in_euros: מחיר
+      headline: כותרת ראשית
+      order: סדר
+      price_recurring_interval: טווח חיוב
+      price_recurring_intervals:
+        day: יומי
+        week: שבועי
+        month: חודשי
+        year: שנתי
+      acquisition_mode: מצב קופה
+      payment_mode: מצב תשלום
+      payment_modes:
+        live: חי
+        test: בדיקה
+      acquisition_modes:
+        no_payment: ללא תשלום
+        free: חינם
+        payment: תשלום חד פעמי
+        subscription: מנוי
+        training_request: בקשת אימון
+        tiered: רב-שלבי
+        tiered_with_subscription: רב-שלבי עם מנוי
+      publication_statuses:
+        published: פורסם
+        draft: טיוטה
+        upcoming: בקרוב
+    author:
+      avatar: אווטאר
+      first_name: שם פרטי
+      last_name: שם משפחה
+      headline: כותרת ראשית
+      email: אימייל
+      twitter_url: כתובת טוויטר
+      linkedin_url: כתובת לינקדאין
+    group_item:
+      present_group_name: שם קבוצה
+      item: פריט (מוצר/ארגון...)
+    remove_tier: הסר רמה
+    add_tier: הוסף רמה
+    registration_requests:
+      statuses:
+        approved: מאושר
+        pending: ממתין
+        rejected: נדחה
+        payment_completed: תשלום הושלם
+        approved_subject_to_payment: מאושר בכפוף לתשלום
+  helpers:
+    label:
+      entity:
+        position: מיקום
+        color: צבע
+        name: שם
+        slug: קיצור שם (Slug)
+        created_at: נוצר בתאריך
+        updated_at: עודכן בתאריך
+        rise_up_partner: שותף RiseUp
+      account_owner:
+        first_name: שם פרטי
+        last_name: שם משפחה
+        email: דואר אלקטרוני
+      navigation:
+        back_to_ressource: חזרה אל %{resource}
+      page:
+        meta_description: תיאור מטא
+        og_description: תיאור OG
+        og_title: כותרת OG
+        seo_title: כותרת SEO
+      rise_up/custom_header:
+        tab: שם הטאב
+        embedded_url: URL מושתל
+        kind: סוג
+        rise_up_groups: קבוצות מקושרות
+        rise_up_id: מזהה RiseUp
+        full_width: רוחב מלא
+        hide_breadcrumb: הסתר פירורי לחם
+        open_in_new_window: פתח בחלון חדש
+      custom_field_definition:
+        name: שם
+        description: תיאור
+        field_type: סוג
+        field_types:
+          text: טקסט
+          integer: מספר שלם
+          date: תאריך
+          boolean: בוליאני
+        required: חובה
+      custom_field_value:
+        value: ערך
+        entity: ישות
+        custom_field_definition: הגדרה
+      collaborator:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        organization: ארגון
+        user: משתמש
+        full_name: שם מלא
+        avatar: תמונת פרופיל
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: פרטי
+          company: חברה
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_email: אימייל
+        to_phone: טלפון
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: דואר אלקטרוני ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        to_company_name: שם החברה
+        to_tax_number: מספר מס
+        to_line_1: שורת כתובת 1
+        to_line_2: שורת כתובת 2
+        to_city: עיר
+        to_country: מדינה
+        to_postal_code: מיקוד
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: ההודעה שלך
+          message: הודעה
+          wished_start_date: תאריך התחלה רצוי
+          email_quote_signatory: אימייל של החותם על ההצעה
+          collaborators_count: מספר משתפים
+          phone_number: מספר טלפון
+          collaborators_count_options:
+            between_0_and_1000: בין 0 ל-1000
+            between_1001_and_5000: בין 1000 ל-5000
+            between_5001_and_10000: בין 5000 ל-10000
+            more_than_10000: יותר מ-10000
+        user: משתמש
+        status: סטטוס
+        line_items: פרטי שורות
+        created_at: נוצר בתאריך
+        statuses:
+          pending: ממתין
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+      quote:
+        purchase_order_number: מספר הזמנת רכישה
+        billable_kind: סוג החיוב
+        billable_kinds:
+          individual: פרט
+          company: חברה
+        to_tax_number: מספר מס
+        user: לקוח
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: דואר אלקטרוני
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: דואר אלקטרוני ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        line_items: פרטי פריטים
+        pdf: PDF
+        city: עיר
+        country: מדינה
+        line_1: שורה 1
+        line_2: שורה 2
+        phone: טלפון
+        postal_code: מיקוד
+        company_name: שם החברה
+        email: דואר אלקטרוני
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: מספר טלפון
+        stripe_quote: ציטוט Stripe
+        invoice: חשבונית
+        statuses:
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+      line_item:
+        product_id: מוצר
+        quantity: כמות
+      registration_request:
+        created_at: נוצר ב
+        registrations: רישומים
+        rejection_reason: סיבת דחייה
+        billable: ישות לתשלום
+        billable_kind: סוג חיוב
+        billable_kinds:
+          individual: פרט
+          company: חברה
+        to_tax_number: מספר מס
+        user: משתמש
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: דואר אלקטרוני
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: דואר אלקטרוני ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        line_items: פרטי פריטים
+        pdf: PDF
+        city: עיר
+        country: מדינה
+        line_1: שורה 1
+        line_2: שורה 2
+        phone: טלפון
+        postal_code: מיקוד
+        company_name: שם החברה
+        email: דואר אלקטרוני
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: מספר טלפון
+        status: סטטוס
+        data: נתונים
+        organization: ארגון
+        statuses:
+          approved: מאושר
+          approved_subject_to_payment: מאושר בכפוף לתשלום
+          pending: ממתין
+          accepted: מאושר
+          rejected: נדחה
+          payment_completed: תשלום הושלם
+      organization_form:
+        password: סיסמא
+        name: שם הארגון
+        learners_count: מספר לומדים
+        organization_owner_last_name: שם משפחה של המנהל
+        organization_owner_first_name: שם פרטי של המנהל
+        first_name: שם פרטי של המנהל
+        last_name: שם משפחה של המנהל
+        organization_owner_email: דואר אלקטרוני של המנהל
+        email: דואר אלקטרוני של המנהל
+        organization: ארגון
+        organization_owner: בעל החשבון
+      organization:
+        organization_title: ארגון
+        general_informations: מידע כללי
+        Configuration: הגדרות
+        lms_configuration: הגדרות LMS
+        consumption: צריכה
+        financials: כלכלי
+        stripe_configuration: הגדרות Stripe
+        billing_details: פרטי חיוב
+        catalog_and_collaborators: קטלוג ומשתפי פעולה
+        three_sixty_learning_groups: קבוצות מקושרות
+        rise_up_groups: קבוצות מקושרות
+        three_sixty_learning_group_items: קבוצות מקושרות
+        rise_up_group_items: קבוצות מקושרות
+        collaborators_count: מספר שותפים
+        management_modes:
+          budget: תקציב
+          buy: מכירה
+        management_mode: מצב ניהול
+        valid_credits: מושבים תקפים
+        used_credits: מושבים בשימוש
+        valid_grouped_organization_credits: מושבים תקפים (סה"כ)
+        used_grouped_organization_credits: מושבים בשימוש (סה"כ)
+        create_collaborator_on_lms_from_import: יצירת שותף במערכת LMS במהלך ייבוא (או יצירה)
+        name: שם הארגון
+        learners_count: מספר הלומדים
+        last_name: שם משפחה של המנהל
+        first_name: שם פרטי של המנהל
+        email: אימייל של המנהל
+        allow_buy_budget: הפעל מצב תקציב
+        enable_collaborator_upload: הפעל העלאת שותפים
+        organization_owner: מנהל הארגון
+        tax_number: מספר מס
+        phone: טלפון
+      organization_owner:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+      organization_credit:
+        swappable: ניתן להחלפה
+        organization: ארגון
+        Product: מוצר
+        registration: רישום
+        quantity: כמות
+        kind: סוג
+        kinds:
+          universal: כללי
+          product: מוצר
+        statuses:
+          open: פתוח
+          used: בשימוש
+          canceled: בוטל
+      grouped_organization_credit:
+        universal: כללי
+        product: מוצר
+        organization_credits_count: מספר מושבים
+      app_style:
+        personalisation: התאמה אישית
+        logos: לוגואים
+        colors: צבעים
+        general: כללי
+        buttons: כפתורים
+        gradient_banner: באנר עם גראדיאנט
+        tags: תגיות
+        font: גופן
+        app_logo_footer: לוגו תחתית שולחן עבודה
+        app_logo: לוגו כותרת שולחן עבודה
+        logo_1x1: לוגו נייד
+        tag_background_color: צבע רקע תגיות (תג "בקרוב")
+        tag_text_color: צבע טקסט תגיות (תג "בקרוב")
+        base_text_color: צבע טקסט בסיסי
+        text_color_on_gradient: צבע טקסט על רקע מעוגל (דף הבית, המטרות בדף ההכשרה)
+        btn_primary_background_color: צבע רקע כפתורים ראשיים (גלה עוד, קנה עכשיו)
+        btn_primary_text_color: צבע טקסט כפתורים ראשיים (גלה עוד, קנה עכשיו)
+        btn_secondary_background_color: צבע רקע כפתורים משניים (הוסף לעגלה)
+        btn_secondary_text_color: צבע טקסט כפתורים משניים (הוסף לעגלה)
+        btn_tertiary_background_color: צבע רקע כפתורים שלישיים (גש לעגלה)
+        btn_tertiary_text_color: צבע טקסט כפתורים שלישיים (גש לעגלה)
+        background_gradient_start: צבע התחלה של גרדיאנט (דף הבית, מטרות בדף ההכשרה)
+        background_gradient_end: צבע סיום של גרדיאנט (דף הבית, מטרות בדף ההכשרה)
+        font_css_rule: כלל CSS (font-family)
+        font_href: קישור טייפו
+      global_config:
+        stripe_checkout_allow_promo_code: אפשר קופון הנחה
+        global_config: הגדרה גלובלית
+        rise_up_base_url: כתובת בסיסית של Rise Up
+        iban: IBAN
+        bic: BIC
+        search: חיפוש
+        root_redirect_url: כתובת URL לניתוב מחדש
+        options: אפשרויות
+        billing_details: פרטי חיוב
+        support: תמיכה
+        social_logins: כניסה חברתית
+        stripe_integration: אינטגרציה של Stripe
+        live_stripe_webhook_signature: חותם וובהוק חי של Stripe
+        test_stripe_webhook_signature: חותם וובהוק בדיקת Stripe
+        payment_integration: אינטגרציה של תשלום
+        lms_integration: אינטגרציית LMS
+        website_tracking: מעקב אתר
+        bank_account_details: פרטי חשבון בנק
+        design_settings: הגדרות עיצוב
+        subscription_config: הגדרת מנוי
+        admin_primary_color: צבע ראשי למנהל
+        google_map_api_key: מפתח API למפת גוגל
+        bank_account_name: שם חשבון בנק
+        billing_details_company_name: שם החברה
+        billing_details_company_number: מספר החברה
+        billing_details_line_1: שורת כתובת 1
+        billing_details_line_2: שורת כתובת 2
+        billing_details_city: עיר
+        billing_details_zip_code: מיקוד
+        billing_details_country: מדינה
+        billing_details_email: אימייל
+        billing_details_tax_number: מספר מס
+        billing_details_invoice_prefix: קידומת חשבונית
+        billing_details_send_invoice_after_checkout: שלח חשבונית אוטומטית
+        billing_details_current_increment: מספר התחלה של חשבונית
+        enable_sign_ups: הצג בסרגל הארגוני
+        default_currency_code: מטבע ברירת מחדל
+        default_language_code: שפת ברירת מחדל
+        present_alternate_currencies_codes: מטבעות חלופיים
+        present_alternate_languages_codes: שפות חלופיות
+        activate_authors_module: הפעל מודול סופרים
+        enable_search: הפעל חיפוש
+        enable_contact_page: הפעל דף יצירת קשר
+        show_filters_on_homepage: הצג מסננים בדף הבית
+        support_email: אימייל תמיכה
+        support_phone_number: מספר טלפון לתמיכה
+        email_recipient: אימייל מקבל הודעות
+        active_fundings_filter: מסנני מימון נראים
+        active_checkout_types_filter: מסנני מודלי עסקים נראים
+        active_languages_filter: מסנני שפות נראים
+        active_skills_filter: מסנני כישורים נראים
+        active_entities_filter: סינון ישויות נראות
+        google_tag_manager_container_id: מזהה מכולת Google Tag Manager
+        send_customer_confirmation_email: שלח אימייל אישור ללקוח
+        maintenance_message: הודעת תחזוקה
+        maintenance_mode: מצב תחזוקה
+        backoffice_language: שפת לוח ניהול
+        default_locale: שפה ברירת מחדל
+        program_index_seo_title: כותרת SEO לעמוד קטלוג (אינדקס)
+        program_index_meta_description: תיאור מטה לעמוד קטלוג (אינדקס)
+        program_index_og_title: כותרת OG לעמוד קטלוג (אינדקס)
+        program_index_og_description: תיאור OG לעמוד קטלוג (אינדקס)
+        account_name: שם חשבון
+        account_subdomain: תת-דומיין של החשבון
+        account_owner: בעל החשבון
+        locale: שפה
+        moodle_lms_base_url: כתובת בסיסית של Moodle LMS
+        three_sixty_learning_base_url: כתובת בסיסית של 360Learning LMS
+        three_sixty_learning_api_key: מפתח API של 360Learning
+        three_sixty_learning_company_id: מזהה החברה ב-360Learning
+        three_sixty_learning_sso_secret: סוד SSO
+        revocation_notice_period_in_days: תקופת התראה לביטול בימים
+        subscription_grace_period_in_days: תקופת חסד למנוי בימים
+        rise_up_partner_id: שותף RiseUp
+      invoice:
+        purchase_order_number: מספר הזמנת רכישה
+        billable_kind:
+          individual: פרטי חיוב יחיד
+          company: פרטי חיוב חברה
+        to_tax_number: מספר מס
+        user: לקוח
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: אימייל
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי איש קשר
+        to_contact_last_name: שם משפחה של איש קשר
+        to_contact_email: אימייל של איש קשר
+        to_contact_phone: טלפון של איש קשר
+        line_items: שורות פריטים
+        pdf: PDF
+        statuses:
+          open: פתוח
+          accepted: מאושר
+          canceled: בוטל
+          draft: טיוטה
+          paid: שולם
+      billing_detail:
+        next_invoice_number: מספר חשבונית הבא
+        invoice_prefix: קידומת שם חשבונית
+        current_increment: מספר התחלה של חשבונית
+        email: אימייל
+        send_invoice_after_checkout: שלח חשבונית אוטומטית
+        company_name: שם חברה
+        line_1: שורת כתובת 1
+        line_2: שורת כתובת 2
+        city: עיר
+        country: מדינה
+        postal_code: מיקוד
+      argument:
+        description: תיאור
+        identifier: מזהה
+        icon: אייקון
+      catalog:
+        slug: קישור URL
+        name: מזהה
+        title: כותרת
+        description: תיאור
+        subtitle: כותרת משנה
+        products: מוצרים
+        is_default: ברירת מחדל
+        catalogs_products: מוצרים
+        allow_user_signup: אפשר הרשמה של משתמש
+        allow_user_signin: אפשר כניסה של משתמש
+        access_type: סוג גישה
+        access_types:
+          public: ציבורי
+          private: פרטי
+      catalogs_product:
+        catalog: קטלוג
+        product: מוצר
+      training_budget_transaction:
+        total_cents: כמות (ביחידות)
+        total: כמות (ביחידות)
+        organization: ארגון
+      ticket:
+        customer: לקוח
+        kind: סוג בקשה
+        product: מוצר
+        product_id: מוצר
+        kinds:
+          cpf_request: בקשת CPF
+          generic_request: בקשה כללית
+          training_request: בקשת הדרכה
+        contact_kind: סוג איש קשר
+        contact_level: רמת איש קשר
+        sent_at: נשלח ב
+        status: סטטוס
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        message: הודעה
+        company_name: שם חברה
+        phone: טלפון
+        phone_number: טלפון
+        user: לקוח
+        user_id: לקוח
+        program: תכנית
+        learners_count: כמה אנשים תרצה לאמן?
+        themes_of_interest: נושאי עניין
+        statuses:
+          to_do: לעשות
+          doing: בעבודה
+          done: בוצע
+        learners_counts:
+          one: 1
+          two_to_ten: בין 2 ל-10
+          eleven_to_one_hundred: בין 11 ל-100
+          more_than_one_hundred: יותר מ-100
+          less_than_1000: פחות מ-1000
+          less_than_5000: פחות מ-5000
+          more_than_5000: More than 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: עובד נוכחי
+          job_seeker: מחפש עבודה
+          company: חברה
+          student: סטודנט
+      session:
+        fully_booked: מלאה
+        program: תכנית
+        hasUserLimit: קיים הגבלת משתמשים
+        userLimit: הגבלת משתמשים
+        start_date: תאריך התחלה
+        end_date: תאריך סיום
+        argument_ids: ארגומנטים
+      skill:
+        slug: מזהה
+        identifier: מזהה
+        order: סדר
+        yunoo_name: שם יונו
+      frequently_asked_question:
+        identifier: מזהה
+        yunoo_title: שאלה
+        content: תשובה
+      yunoo/path:
+        identifer: מזהה
+        name: כותרת
+        description: תיאור
+        image_cover: תמונת כיסוי
+        courses: מודולים
+      yunoo/course:
+        identifier: מזהה
+        yunoo_title: כותרת יונו
+        description: תיאור
+        embeddable_url: קישור משובץ
+      three_sixty_learning/course:
+        duration_in_minutes: משך בדקות
+        preview_video_url: וידאו תצוגה מקדימה
+        description: תיאור
+        yunoo_title: כותרת יונו
+      three_sixty_learning/path_session:
+        lms_name: כותרת LMS
+        end_date: תאריך סיום
+        details: פרטים
+        lms_id: מזהה LMS
+      three_sixty_learning/group:
+        name: כותרת LMS
+        lms_id: מזהה LMS
+      three_sixty_learning/path:
+        lms_name: כותרת LMS
+        author: מחבר
+        steps: שלבים
+      three_sixty_learning/step:
+        yunoo_title: כותרת יונו
+        lms_id: מזהה LMS
+      three_sixty_learning/program:
+        group_items: קבוצות קשורות
+        best_seller_tag: תג מוכר הכי טוב
+        short_description: תיאור קצר (מקסימום 120 תווים)
+        recommended_programs: תכניות מומלצות
+        og_title: כותרת OG
+        og_description: תיאור OG
+        meta_description: תיאור מטה
+        languages: שפות
+        programs_skills: כישורים
+        future_sessions: מושבים עתידיים
+        default_lms_image: תמונה ברירת מחדל מ-LMS
+        lms_name: כותרת LMS
+        courses_programs: קורסים
+        image_cover: כיסוי תמונה
+        upcoming_date: תאריך מתקרב
+        argument_ids: ארגומנטים
+        publication_status: סטטוס
+        author: מחבר
+        category: קטגוריה
+        goals: יעדים
+        yunoo_title: כותרת יונו
+        headline: כותרת ראשית
+        description: תיאור
+        created_at: נוצר בתאריך
+        updated_at: עודכן בתאריך
+        author_id: מחבר
+        no_available_open_session: אין מושבים התואמים את המצב שבחרת
+        open_for_registrations_session_presenter: הלקוחות יתווספו למושב הבא
+        session_subscription_modes:
+          unique: ייחודי
+          selectable: ניתן לבחור
+      shop:
+        currency: מטבע
+        locale: שפה
+        current_month_revenue: הכנסות החודש הנוכחי
+        total_revenue: הכנסות כוללות
+        total_application_fee_amount: דמי שימוש באפליקציה
+      administrator:
+        email: אימייל
+        password: סיסמה
+        email_recipient: מקבל התראות אימייל
+        password_confirmation: אישור סיסמה
+        accepted_legal_notice_at: הודעה משפטית
+        first_name: שם פרטי
+        last_name: שם משפחה
+      user:
+        types:
+          collaborator: שיתוף פעולה
+          administrator: מנהל מערכת
+          manager: מנהל
+          account_owner: בעל חשבון
+        created_at: נוצר ב-
+        payment_transactions: קניות
+        registrations: הרשמות
+        email: אימייל
+        password: סיסמה
+        password_confirmation: אישור סיסמה
+        accepted_legal_notice_at: הודעה משפטית
+        first_name: שם פרטי
+        last_name: שם משפחה
+        custom_field_values: ערכי שדות מותאמים אישית
+      payment_transaction:
+        invoice: חשבונית
+        stripe_charge_ids: מזהי חיובי Stripe
+        discount_coupons: קופוני הנחה
+        lms_learning_item_names: הדרכות (כותרת LMS)
+        user: לקוח
+        registrations: הרשמות
+        total_amount_with_tax: מחיר כולל
+        unit_price: מחיר ליחידה
+        price: מחיר
+        total_amount_without_tax: סך הכל ללא מיסים
+        total_amount_tax: סכום מס
+        total_amount_discount: הנחה כוללת
+        created_at: תאריך
+        total_with_tax: סה"כ כולל מס
+        total_without_tax: סה"כ ללא מס
+        total_tax: סה"כ מס
+        total_discount: סה"כ הנחות
+      registration:
+        learning_item: הדרכה
+        user_id: לומד
+        user: לומד
+        session_id: מושב
+        created_at: תאריך
+      faq_item:
+        answer: תשובה
+        question: שאלה
+        position: מיקום
+      course:
+        duration_in_minutes: משך בדקות
+        preview_video_url: הצגת וידאו מקדים
+        description: תיאור
+        yunoo_title: כותרת יונו
+      courses_program:
+        visible: הצג
+        program_id: תוכנית
+        course_id: קורס
+        yunoo_title: כותרת יונו
+        preview_video_url: תצוגת וידאו מקדים (URL משולב מיוטיוב)
+      testimonial:
+        ranking_percentage: אחוז שביעות רצון (%)
+        identifier: מזהה
+        content: תכנים
+        image: תמונה
+        learner_title: כותרת הלומד
+        name: שם
+        learner_full_name: שם מלא
+      category:
+        identifier: מזהה
+        slug: מזהה
+        name: כותרת
+        description: תיאור
+        image: 'תמונה (ממדים מומלצים: 1185x396)'
+        display_image: תמונת תצוגה
+      learning_items_skill:
+        skill: שם
+      subscription:
+        canceled_at: בוטל בתאריך
+        current_period_end: סיום תקופה נוכחית
+        current_period_start: תחילת תקופה נוכחית
+        cancel_at: הפסק ב-
+        status: סטטוס
+        user: קונה
+        registrations: הרשמות
+        access_histories: היסטוריית גישה
+        start_date: תאריך התחלה
+      manager:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        access_control_list: הרשאות
+      product:
+        position: מיקום
+        registration_form_url: כתובת URL של טופס הרישום
+        product_access_period_in_days: תקופת גישה בימים
+        activation_date: תאריך הפעלת המשתמש
+        recommended_products: מוצרים מומלצים
+        recommended_product_ids: מוצרים מומלצים
+        general_informations: מידע כללי
+        seo_configuration: הגדרות SEO
+        marketing: שיווק
+        learning_configuration: הגדרות למידה
+        funding_configuration: מענקים זמינים
+        registration_configuration: הגדרות הרשמה
+        pricing_configuration: הגדרות תמחור
+        publication_configuration: הגדרות פרסום
+        stripe_integration: אינטגרציית Stripe
+        invoice_request: אפשר בקשת חשבונית
+        show_price_details: הצג פרטי מחיר
+        allow_online_payment: אפשר תשלום מקוון
+        allow_registration_request: אפשר בקשת הרשמה דרך טופס
+        quote_request: אפשר בקשת הצעת מחיר
+        redirect_to_contact_form_for_registration: הפניה לטופס יצירת קשר עבור הרשמה
+        price_cents_currencies: מחיר במטבעות חלופיים
+        price_tiers: רמות מחיר
+        price_tiers_attributes:
+          currency: מטבע
+          min: מינימום
+          max: מקסימום
+          price_without_tax_cents: מחיר ללא מס
+          price_with_tax_cents: מחיר כולל מס
+        fundings:
+          cpf: CPF
+        seo_title: כותרת SEO
+        og_title: כותרת OG
+        arguments: נקודות מכירה
+        meta_description: תיאור מטה
+        og_description: תיאור OG
+        frequently_asked_questions: שאלות נפוצות
+        rise_up_groups: קבוצות LMS מקושרות
+        three_sixty_learning_groups: קבוצות LMS מקושרות
+        three_sixty_learning_sessions: מושבים לבחירה (אם נבחר מצב מותאם אישית בשלב הקודם)
+        three_sixty_learning_path_sessions: מושבי מסלול לבחירה (אם נבחר מצב מותאם אישית בשלב הקודם)
+        group_items: קבוצות קשורות
+        yunoo_title: כותרת יונו
+        display_image: הצגת תמונה
+        argument_ids: נקודות מכירה
+        author: מנחה
+        publication_status: פורסם ב
+        categories: קטגוריות
+        author_id: מחבר
+        skills: מיומנויות
+        image_cover: כיסוי תמונה ברירת מחדל
+        image_cover_2x1: 'כיסוי תמונה (2x1) (ממדים מומלצים: 1920x960)'
+        image_cover_3x1: 'כיסוי תמונה (3x1) (ממדים מומלצים: 3057x1019)'
+        image_cover_5x2: 'כיסוי תמונה (5x2) (ממדים מומלצים: 1821x728)'
+        duration_in_minutes: משך (בדקות)
+        groups: קבוצות קשורות
+        products_sessions: מושבים לבחירה (אם נבחר מצב מותאם אישית)
+        path_sessions: מושבי מסלול זמינים (אם נבחר מצב מותאם אישית)
+        sessions_selection_modes:
+          not_applicable: לא חל
+          automatic_earliest_start_date_with_future_end_date: בחירה אוטומטית (תאריך התחלה מוקדם ביותר - עבר או עתיד - ותאריך סיום עתידי)
+          automatic_next_earliest_future_start_date: בחירה אוטומטית (תאריך התחלה עתידי מוקדם ביותר)
+          display_sessions_with_future_end_date: הצג מושבים עם תאריך סיום עתידי
+          display_sessions_with_future_start_date: הצג מושבים עם תאריך התחלה עתידי
+          custom: הצג מושב מותאם אישית (בחר ממבחר מושבים)
+        sessions: לשם בחירה, מושבים זמינים (ברירת מחדל - אם נשאר ריק - כל המושבים העתידיים מהתוכנית שנבחרה)
+        sessions_selection_mode: מצב הצגת מושבים
+        funding: סוג מימון
+        cpf_training_url: קישור הדרכה CPF
+        stripe_product_name: שם מוצר Stripe
+        stripe_product_description: תיאור מוצר Stripe
+        short_description: תיאור קצר
+        goals: יעדי למידה
+        languages: שפות זמינות
+        testimonials: המלצות
+        marketplace: שוק
+        users_and_role: משתמשים ודרגות
+        sales_and_billing: מכירות וחשבונאות
+        settings: הגדרות
+        content: תוכן
+        ranking_percentage: אחוז שביעות רצון (%)
+        learning_item: אובייקט LMS קשור
+        display_price_kind: הצג מחיר
+        display_price_kinds:
+          price_with_tax: מחיר כולל מס
+          price_without_tax: מחיר ללא מס
+        course_program_pdf: תוכנית הכשרה (PDF)
+        prerequisites: דרישות מוקדמות
+        main_video: וידאו ראשי (youtube או vimeo)
+        price_cents: מחיר כולל מס (בסנטים)
+        default_price_without_tax_cents: מחיר ללא מס - במטבע ברירת מחדל
+        default_price_with_tax_cents: מחיר כולל מס - במטבע ברירת מחדל
+        default_price_with_tax: מחיר כולל מס - במטבע ברירת מחדל
+        default_price_without_tax: מחיר ללא מס - במטבע ברירת מחדל
+        price_currency: מטבע
+        price_in_euros: מחיר
+        headline: כותרת ראשית
+        order: הזמנה
+        price_recurring_interval: מרווח חיוב
+        price_recurring_intervals:
+          day: יומי
+          week: שבועי
+          month: חודשי
+          year: שנתי
+        acquisition_mode: מצב סגירה
+        payment_mode: מצב תשלום
+        payment_modes:
+          live: חי
+          test: בדיקה
+        acquisition_modes:
+          no_payment: ללא תשלום
+          free: חינמי
+          payment: תשלום חד פעמי
+          subscription: מנוי
+          training_request: בקשת הכשרה
+          tiered: רב-שלבי
+          tiered_with_subscription: רב-שלבי עם מנוי
+        publication_statuses:
+          published: פורסם
+          draft: טיוטה
+          upcoming: עתידי
+      author:
+        avatar: אבטר
+        first_name: שם פרטי
+        last_name: שם משפחה
+        headline: כותרת
+        email: אימייל
+        twitter_url: כתובת טוויטר
+        linkedin_url: כתובת לינקדאין
+      group_item:
+        present_group_name: שם הקבוצה
+        item: פריט (מוצר/ארגון...)
+      remove_tier: הסר רמה
+      add_tier: הוסף רמה
+      registration_requests:
+        statuses:
+          approved: מאושר
+          pending: ממתין
+          rejected: נדחה
+          payment_completed: תשלום הושלם
+          approved_subject_to_payment: מאושר בכפוף לתשלום
+  activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: קוד מטבע שגוי
+    attributes:
+      entity:
+        position: מיקום
+        color: צבע
+        name: שם
+        slug: קיצור שם (Slug)
+        created_at: נוצר בתאריך
+        updated_at: עודכן בתאריך
+        rise_up_partner: שותף RiseUp
+      account_owner:
+        first_name: שם פרטי
+        last_name: שם משפחה
+        email: דואר אלקטרוני
+      navigation:
+        back_to_ressource: חזרה אל %{resource}
+      page:
+        meta_description: תיאור מטא
+        og_description: תיאור OG
+        og_title: כותרת OG
+        seo_title: כותרת SEO
+      rise_up/custom_header:
+        tab: שם הטאב
+        embedded_url: URL משובץ
+        kind: סוג
+        rise_up_groups: קבוצות קשורות
+        rise_up_id: מזהה RiseUp
+        full_width: רוחב מלא
+        hide_breadcrumb: הסתר פירורי לחם
+        open_in_new_window: פתח בחלון חדש
+      custom_field_definition:
+        name: שם
+        description: תיאור
+        field_type: סוג
+        field_types:
+          text: טקסט
+          integer: מספר
+          date: תאריך
+          boolean: בוליאני
+        required: נדרש
+      custom_field_value:
+        value: ערך
+        entity: ישות
+        custom_field_definition: הגדרה
+      collaborator:
+        email: דואר אלקטרוני
+        first_name: שם פרטי
+        last_name: שם משפחה
+        organization: ארגון
+        user: משתמש
+        full_name: שם מלא
+        avatar: תמונת פרופיל
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: פרט
+          company: חברה
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_email: דואר אלקטרוני
+        to_phone: טלפון
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: דואר אלקטרוני ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        to_company_name: שם החברה
+        to_tax_number: מספר מס
+        to_line_1: שורת כתובת 1
+        to_line_2: שורת כתובת 2
+        to_city: עיר
+        to_country: מדינה
+        to_postal_code: מיקוד
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: ההודעה שלך
+          message: הודעה
+          wished_start_date: תאריך התחלה רצוי
+          email_quote_signatory: אימייל של החותם על ההצעה
+          collaborators_count: מספר משתפים
+          phone_number: מספר טלפון
+          collaborators_count_options:
+            between_0_and_1000: בין 0 ל-1000
+            between_1001_and_5000: בין 1000 ל-5000
+            between_5001_and_10000: בין 5000 ל-10000
+            more_than_10000: יותר מ-10000
+        user: משתמש
+        status: סטטוס
+        line_items: פרטי שורות
+        created_at: נוצר בתאריך
+        statuses:
+          pending: ממתין
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+      quote:
+        purchase_order_number: מספר הזמנת רכישה
+        billable_kind: סוג חיוב
+        billable_kinds:
+          individual: פרט
+          company: חברה
+        to_tax_number: מספר מס
+        user: לקוח
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: דואר אלקטרוני
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: דואר אלקטרוני ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        line_items: פרטי פריטים
+        pdf: PDF
+        city: עיר
+        country: מדינה
+        line_1: שורה 1
+        line_2: שורה 2
+        phone: טלפון
+        postal_code: מיקוד
+        company_name: שם החברה
+        email: דואר אלקטרוני
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: מספר טלפון
+        stripe_quote: ציטוט Stripe
+        invoice: חשבונית
+        statuses:
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+      line_item:
+        product_id: מוצר
+        quantity: כמות
+      registration_request:
+        created_at: נוצר בתאריך
+        registrations: רישומים
+        rejection_reason: סיבת דחייה
+        billable: ישות לתשלום
+        billable_kind: סוג חיוב
+        billable_kinds:
+          individual: פרט
+          company: חברה
+        to_tax_number: מספר מס
+        user: משתמש
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: אימייל
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי של איש הקשר
+        to_contact_last_name: שם משפחה של איש הקשר
+        to_contact_email: אימייל של איש הקשר
+        to_contact_phone: טלפון של איש הקשר
+        line_items: פריטים בשורה
+        pdf: PDF
+        city: עיר
+        country: ארץ
+        line_1: שורה 1
+        line_2: שורה 2
+        phone: טלפון
+        postal_code: מיקוד
+        company_name: שם החברה
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: מספר טלפון
+        status: סטטוס
+        data: נתונים
+        organization: ארגון
+        statuses:
+          approved: מאושר
+          approved_subject_to_payment: מאושר בכפוף לתשלום
+          pending: ממתין
+          accepted: מאושר
+          rejected: סורב
+          payment_completed: תשלום הושלם
+      organization_form:
+        password: סיסמה
+        name: שם הארגון
+        learners_count: מספר לומדים
+        organization_owner_last_name: שם משפחה של המנהל
+        organization_owner_first_name: שם פרטי של המנהל
+        first_name: שם פרטי של המנהל
+        last_name: שם משפחה של המנהל
+        organization_owner_email: אימייל של המנהל
+        email: אימייל של המנהל
+        organization: ארגון
+        organization_owner: בעל חשבון
+      organization:
+        organization_title: ארגון
+        general_informations: מידע כללי
+        Configuration: הגדרות
+        lms_configuration: הגדרות LMS
+        consumption: צריכה
+        financials: כלכלי
+        stripe_configuration: הגדרות Stripe
+        billing_details: פרטי חיוב
+        catalog_and_collaborators: קטלוג ומשתפי פעולה
+        three_sixty_learning_groups: קבוצות קשורות
+        rise_up_groups: קבוצות קשורות
+        three_sixty_learning_group_items: קבוצות קשורות
+        rise_up_group_items: קבוצות קשורות
+        collaborators_count: מספר משתפי פעולה
+        management_modes:
+          budget: תקציב
+          buy: מכירה
+        management_mode: אופן ניהול
+        valid_credits: מושבים תקפים
+        used_credits: מושבים בשימוש
+        valid_grouped_organization_credits: מושבים תקפים (סך הכל)
+        used_grouped_organization_credits: מושבים בשימוש (סך הכל)
+        create_collaborator_on_lms_from_import: יצירת משתף פעולה ב-LMS בעת ייבוא (או יצירה)
+        name: שם הארגון
+        learners_count: מספר לומדים
+        last_name: שם משפחה של המנהל
+        first_name: שם פרטי של המנהל
+        email: אימייל מנהל
+        allow_buy_budget: הפעל מצב תקציב
+        enable_collaborator_upload: אפשר העלאת משתפי פעולה
+        organization_owner: מנהל הארגון
+        tax_number: מספר מס
+        phone: טלפון
+      organization_owner:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+      organization_credit:
+        swappable: ניתן להחלפה
+        organization: ארגון
+        Product: מוצר
+        registration: רישום
+        quantity: כמות
+        kind: סוג
+        kinds:
+          universal: אוניברסלי
+          product: מוצר
+        statuses:
+          open: פתוח
+          used: בשימוש
+          canceled: מבוטל
+      grouped_organization_credit:
+        universal: אוניברסלי
+        product: מוצר
+        organization_credits_count: מספר מושבים
+      app_style:
+        personalisation: התאמה אישית
+        logos: לוגואים
+        colors: צבעים
+        general: כללי
+        buttons: כפתורים
+        gradient_banner: באנר עם גראדיאנט
+        tags: תגיות
+        font: גופן
+        app_logo_footer: לוגו תחתית שולחן עבודה
+        app_logo: לוגו כותרת שולחן עבודה
+        logo_1x1: לוגו מובייל
+        tag_background_color: צבע רקע תגיות (תג "בקרוב")
+        tag_text_color: צבע טקסט תגיות (תג "בקרוב")
+        base_text_color: צבע טקסט בסיסי
+        text_color_on_gradient: צבע טקסט על רקע מדרגי (דף הבית, מטרות בדף האימון)
+        btn_primary_background_color: צבע רקע כפתורים ראשיים (למד עוד, קנה עכשיו)
+        btn_primary_text_color: צבע טקסט כפתורים ראשיים (למד עוד, קנה עכשיו)
+        btn_secondary_background_color: צבע רקע כפתורים משניים (הוסף לעגלה)
+        btn_secondary_text_color: צבע טקסט כפתורים משניים (הוסף לעגלה)
+        btn_tertiary_background_color: צבע רקע כפתורים שלישיים (גש לעגלה)
+        btn_tertiary_text_color: צבע טקסט כפתורים שלישיים (גש לעגלה)
+        background_gradient_start: צבע התחלה של הרקע המדרגי (דף הבית, מטרות בדף האימון)
+        background_gradient_end: צבע סיום של הרקע המדרגי (דף הבית, מטרות בדף האימון)
+        font_css_rule: חוק Css (font-family)
+        font_href: קישור טיפוגרפי
+      global_config:
+        stripe_checkout_allow_promo_code: אפשר קופון הנחה
+        global_config: הגדרה גלובלית
+        rise_up_base_url: כתובת בסיסית של Rise Up
+        iban: IBAN
+        bic: BIC
+        search: חיפוש
+        root_redirect_url: כתובת URL שורש להפניה מחדש
+        options: אפשרויות
+        billing_details: פרטי חיוב
+        support: תמיכה
+        social_logins: כניסה חברתית
+        stripe_integration: אינטגרציית Stripe
+        live_stripe_webhook_signature: חותם וובהוק חי של Stripe
+        test_stripe_webhook_signature: חותם וובהוק בדיקת Stripe
+        payment_integration: אינטגרציית תשלום
+        lms_integration: אינטגרציית LMS
+        website_tracking: מעקב אתרי אינטרנט
+        bank_account_details: פרטי חשבון בנק
+        design_settings: הגדרות עיצוב
+        subscription_config: הגדרת מנוי
+        admin_primary_color: צבע ראשי למנהל
+        google_map_api_key: מפתח API מפות Google
+        bank_account_name: שם חשבון בנק
+        billing_details_company_name: שם החברה
+        billing_details_company_number: מספר החברה
+        billing_details_line_1: שורה 1 של הכתובת
+        billing_details_line_2: שורה 2 של הכתובת
+        billing_details_city: עיר
+        billing_details_zip_code: מיקוד
+        billing_details_country: מדינה
+        billing_details_email: אימייל
+        billing_details_tax_number: מספר מס
+        billing_details_invoice_prefix: תחילית חשבונית
+        billing_details_send_invoice_after_checkout: שלח חשבונית אוטומטית
+        billing_details_current_increment: מספר התחלה של חשבונית
+        enable_sign_ups: הצג באנר ארגוני
+        default_currency_code: מטבע ברירת מחדל
+        default_language_code: שפת ברירת מחדל
+        present_alternate_currencies_codes: מטבעות חלופיים
+        present_alternate_languages_codes: שפות חלופיות
+        activate_authors_module: הפעל מודול סופרים
+        enable_search: הפעל חיפוש
+        enable_contact_page: הפעל דף יצירת קשר
+        show_filters_on_homepage: הצג מסננים בדף הבית
+        support_email: אימייל תמיכה
+        support_phone_number: מספר טלפון לתמיכה
+        email_recipient: אימייל נמענים להודעות
+        active_fundings_filter: מסנני מימון נראים לעין
+        active_checkout_types_filter: מסנני מודלים עסקיים נראים לעין
+        active_languages_filter: מסנני שפה נראים לעין
+        active_skills_filter: מסנני מיומנויות נראים לעין
+        active_entities_filter: סינון ישויות נראות
+        google_tag_manager_container_id: מזהה מכולת GTM
+        send_customer_confirmation_email: שלח אימייל אישור ללקוח
+        maintenance_message: הודעת תחזוקה
+        maintenance_mode: מצב תחזוקה
+        backoffice_language: שפת לוח ניהול
+        default_locale: שפת ברירת מחדל
+        program_index_seo_title: כותרת SEO לדף הקטלוג (אינדקס)
+        program_index_meta_description: תיאור Meta לדף הקטלוג (אינדקס)
+        program_index_og_title: כותרת OG לדף הקטלוג (אינדקס)
+        program_index_og_description: תיאור OG לדף הקטלוג (אינדקס)
+        account_name: שם חשבון
+        account_subdomain: תת-דומיין חשבון
+        account_owner: בעל חשבון
+        locale: שפה
+        moodle_lms_base_url: כתובת בסיסית של Moodle LMS
+        three_sixty_learning_base_url: כתובת בסיסית של 360Learning LMS
+        three_sixty_learning_api_key: מפתח ממשק API של 360Learning
+        three_sixty_learning_company_id: מספר הארגון ב-360Learning
+        three_sixty_learning_sso_secret: סוד SSO
+        revocation_notice_period_in_days: תקופת הודעה מוקדמת לביטול (ימים)
+        subscription_grace_period_in_days: תקופת חסד למנוי (ימים)
+        rise_up_partner_id: שותף RiseUp
+      invoice:
+        purchase_order_number: מספר הזמנת רכישה
+        billable_kind:
+          individual: פרטי יחיד
+          company: פרטי חברה
+        to_tax_number: מס פרטים
+        user: לקוח
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: ארץ
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: אימייל
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי של איש הקשר
+        to_contact_last_name: שם משפחה של איש הקשר
+        to_contact_email: אימייל של איש הקשר
+        to_contact_phone: טלפון של איש הקשר
+        line_items: פריטי שורה
+        pdf: PDF
+        statuses:
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+          draft: טיוטה
+          paid: שולם
+      billing_detail:
+        next_invoice_number: מספר חשבונית הבא
+        invoice_prefix: קידומת שם החשבונית
+        current_increment: מספר חשבונית התחלתי
+        email: דואר אלקטרוני
+        send_invoice_after_checkout: שלח חשבונית אוטומטית
+        company_name: שם החברה
+        line_1: שורת כתובת 1
+        line_2: שורת כתובת 2
+        city: עיר
+        country: מדינה
+        postal_code: מיקוד
+      argument:
+        description: תיאור
+        identifier: מזהה
+        icon: סמל
+      catalog:
+        slug: קישור
+        name: מזהה
+        title: כותרת
+        description: תיאור
+        subtitle: כותרת משנה
+        products: מוצרים
+        is_default: ברירת מחדל
+        catalogs_products: מוצרים
+        allow_user_signup: אפשר הרשמה של משתמש
+        allow_user_signin: אפשר כניסה של משתמש
+        access_type: סוג גישה
+        access_types:
+          public: ציבורי
+          private: פרטי
+      catalogs_product:
+        catalog: קטלוג
+        product: מוצר
+      training_budget_transaction:
+        total_cents: כמות (ביחידות)
+        total: כמות (ביחידות)
+        organization: ארגון
+      ticket:
+        customer: לקוח
+        kind: סוג בקשה
+        product: מוצר
+        product_id: מוצר
+        kinds:
+          cpf_request: בקשת CPF
+          generic_request: בקשה כללית
+          training_request: בקשת הכשרה
+        contact_kind: סוג איש קשר
+        contact_level: רמת איש קשר
+        sent_at: נשלח ב
+        status: סטטוס
+        email: דואר אלקטרוני
+        first_name: שם פרטי
+        last_name: שם משפחה
+        message: הודעה
+        company_name: שם החברה
+        phone: טלפון
+        phone_number: טלפון
+        user: לקוח
+        user_id: לקוח
+        program: תוכנית
+        learners_count: כמה אנשים ברצונך להכשיר?
+        themes_of_interest: נושאי עניין
+        statuses:
+          to_do: לעשות
+          doing: בעבודה
+          done: בוצע
+        learners_counts:
+          one: 1
+          two_to_ten: בין 2 ל-10
+          eleven_to_one_hundred: בין 11 ל-100
+          more_than_one_hundred: יותר מ-100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: עובד נוכחי
+          job_seeker: מחפש עבודה
+          company: חברה
+          student: סטודנט
+      session:
+        fully_booked: מלאה
+        program: תכנית
+        hasUserLimit: מוגבל למשתמשים
+        userLimit: מגבלת משתמשים
+        start_date: תאריך התחלה
+        end_date: תאריך סיום
+        argument_ids: ארגומנטים
+      skill:
+        slug: מזהה
+        identifier: מזהה
+        order: סדר
+        yunoo_name: שם יונונו
+      frequently_asked_question:
+        identifier: מזהה
+        yunoo_title: שאלה
+        content: תשובה
+      yunoo/path:
+        identifer: מזהה
+        name: כותרת
+        description: תיאור
+        image_cover: תמונת שער
+        courses: מודולים
+      yunoo/course:
+        identifier: מזהה
+        yunoo_title: כותרת
+        description: תיאור
+        embeddable_url: כתובת משאב מושתל
+      three_sixty_learning/course:
+        duration_in_minutes: משך בדקות
+        preview_video_url: סרטון תצוגה מוקדמת
+        description: תיאור
+        yunoo_title: כותרת
+      three_sixty_learning/path_session:
+        lms_name: כותרת LMS
+        end_date: תאריך סיום
+        details: פרטים
+        lms_id: מזהה LMS
+      three_sixty_learning/group:
+        name: כותרת LMS
+        lms_id: מזהה LMS
+      three_sixty_learning/path:
+        lms_name: כותרת LMS
+        author: מחבר
+        steps: צעדים
+      three_sixty_learning/step:
+        yunoo_title: כותרת יונונו
+        lms_id: מזהה LMS
+      three_sixty_learning/program:
+        group_items: קבוצות מקושרות
+        best_seller_tag: תג מוכר הכי טוב
+        short_description: תיאור קצר (מקסימום 120 תווים)
+        recommended_programs: תכניות מומלצות
+        og_title: כותרת OG
+        og_description: תיאור OG
+        meta_description: תיאור מטא
+        languages: שפות
+        programs_skills: כישורים
+        future_sessions: מפגשים עתידיים
+        default_lms_image: תמונת ברירת מחדל מ-LMS
+        lms_name: כותרת LMS
+        courses_programs: קורסים
+        image_cover: תמונת שער
+        upcoming_date: תאריך קרוב
+        argument_ids: ארגומנטים
+        publication_status: סטטוס
+        author: מחבר
+        category: קטגוריה
+        goals: מטרות
+        yunoo_title: כותרת יונונו
+        headline: כותרת ראשית
+        description: תיאור
+        created_at: נוצר ב
+        updated_at: עודכן ב
+        author_id: מחבר
+        no_available_open_session: אין מפגשים התואמים את המצב שבחרת
+        open_for_registrations_session_presenter: לקוחות יתווספו למפגש הבא
+        session_subscription_modes:
+          unique: ייחודי
+          selectable: בחירה אפשרית
+      shop:
+        currency: מטבע
+        locale: שפה
+        current_month_revenue: הכנסות לחודש הנוכחי
+        total_revenue: הכנסות כוללות
+        total_application_fee_amount: דמי בקשה
+      administrator:
+        email: אימייל
+        password: סיסמא
+        email_recipient: מקליטי התראות באימייל
+        password_confirmation: אישור סיסמא
+        accepted_legal_notice_at: הודעה משפטית
+        first_name: שם פרטי
+        last_name: שם משפחה
+      user:
+        types:
+          collaborator: שיתף פעולה
+          administrator: מנהל מערכת
+          manager: מנהל
+          account_owner: בעל חשבון
+        created_at: נוצר בתאריך
+        payment_transactions: רכישות
+        registrations: רשומות
+        email: אימייל
+        password: סיסמא
+        password_confirmation: אישור סיסמא
+        accepted_legal_notice_at: הודעה משפטית
+        first_name: שם פרטי
+        last_name: שם משפחה
+        custom_field_values: ערכי שדות מותאמים אישית
+      payment_transaction:
+        invoice: חשבונית
+        stripe_charge_ids: מזהי חיובי סטרייפ
+        discount_coupons: קופוני הנחה
+        lms_learning_item_names: הדרכות (כותרת LMS)
+        user: לקוח
+        registrations: רשומות
+        total_amount_with_tax: מחיר כולל
+        unit_price: מחיר ליחידה
+        price: מחיר
+        total_amount_without_tax: סה״כ ללא מיסים
+        total_amount_tax: סכום מיסים
+        total_amount_discount: סה״כ הנחות
+        created_at: תאריך
+        total_with_tax: סה״כ כולל מס
+        total_without_tax: סה״כ ללא מס
+        total_tax: סה״כ מס
+        total_discount: סה״כ הנחה
+      registration:
+        learning_item: הדרכה
+        user_id: לומד
+        user: לומד
+        session_id: מפגש
+        created_at: תאריך
+      faq_item:
+        answer: תשובה
+        question: שאלה
+        position: מיקום
+      course:
+        duration_in_minutes: משך בדקות
+        preview_video_url: סרטון תצוגה מוקדמת
+        description: תיאור
+        yunoo_title: כותרת
+      courses_program:
+        visible: הצג
+        program_id: תכנית
+        course_id: קורס
+        yunoo_title: כותרת יונונו
+        preview_video_url: תצוגת וידאו מקדימה (URL מוטמע ביוטיוב)
+      testimonial:
+        ranking_percentage: רמת שביעות רצון (%)
+        identifier: מזהה
+        content: תוכן
+        image: תמונה
+        learner_title: כותרת הלומד
+        name: שם
+        learner_full_name: שם מלא של הלומד
+      category:
+        identifier: מזהה
+        slug: מזהה
+        name: כותרת
+        description: תיאור
+        image: 'תמונה (ממדים מומלצים: 1185 x 396)'
+        display_image: תמונת תצוגה
+      learning_items_skill:
+        skill: שם
+      subscription:
+        canceled_at: בוטל ב
+        current_period_end: סיום תקופה נוכחית
+        current_period_start: תחילת תקופה נוכחית
+        cancel_at: בטל ב
+        status: סטטוס
+        user: קונה
+        registrations: רשומות
+        access_histories: היסטוריית גישה
+        start_date: תאריך התחלה
+      manager:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        access_control_list: הרשאות
+      product:
+        position: מיקום
+        registration_form_url: כתובת URL של טופס הרישום
+        product_access_period_in_days: תקופת גישה בימים
+        activation_date: תאריך הפעלת המשתמש
+        recommended_products: מוצרים מומלצים
+        recommended_product_ids: מוצרים מומלצים
+        general_informations: מידע כללי
+        seo_configuration: קונפיגורציית SEO
+        marketing: שיווק
+        learning_configuration: קונפיגורציית למידה
+        funding_configuration: מימון זמין
+        registration_configuration: קונפיגורציית הרשמה
+        pricing_configuration: קונפיגורציית תמחור
+        publication_configuration: קונפיגורציית פרסום
+        stripe_integration: אינטגרציית Stripe
+        invoice_request: אפשר בקשת חשבונית
+        show_price_details: הצג פרטי מחיר
+        allow_online_payment: אפשר תשלום מקוון
+        allow_registration_request: אפשר בקשת הרשמה דרך טופס
+        quote_request: אפשר בקשת הצעת מחיר
+        redirect_to_contact_form_for_registration: העבר לטופס יצירת קשר עבור הרשמה
+        price_cents_currencies: מחיר במטבעות חלופיים
+        price_tiers: רמות מחירים
+        price_tiers_attributes:
+          currency: מטבע
+          min: מינימום
+          max: מקסימום
+          price_without_tax_cents: מחיר ללא מס
+          price_with_tax_cents: מחיר עם מס
+        fundings:
+          cpf: CPF
+        seo_title: כותרת SEO
+        og_title: כותרת OG
+        arguments: נקודות מכירה
+        meta_description: תיאור מטא
+        og_description: תיאור OG
+        frequently_asked_questions: שאלות נפוצות
+        rise_up_groups: קבוצות LMS משויכות
+        three_sixty_learning_groups: קבוצות LMS משויכות
+        three_sixty_learning_sessions: מפגשים ניתנים לבחירה (אם בחרת במצב מותאם אישית בצעד הקודם)
+        three_sixty_learning_path_sessions: מפגשי מסלול ניתנים לבחירה (אם בחרת במצב מותאם אישית בצעד הקודם)
+        group_items: קבוצות משויכות
+        yunoo_title: כותרת יונונו
+        display_image: תצוגת תמונה
+        argument_ids: נקודות מכירה
+        author: מנחה
+        publication_status: פורסם ב
+        categories: קטגוריות
+        author_id: מחבר
+        skills: כישורים
+        image_cover: תמונת ברירת מחדל
+        image_cover_2x1: 'תמונת שער (2x1) (ממדים מומלצים: 1920 x 960)'
+        image_cover_3x1: 'תמונת שער (3x1) (ממדים מומלצים: 3057 x 1019)'
+        image_cover_5x2: 'תמונת שער (5x2) (ממדים מומלצים: 1821 x 728)'
+        duration_in_minutes: משך (בדקות)
+        groups: קבוצות קשורות
+        products_sessions: מפגשים לבחירה (אם נבחר מצב מותאם אישית)
+        path_sessions: מפגשי מסלול זמינים (אם נבחר מצב מותאם אישית)
+        sessions_selection_modes:
+          not_applicable: לא ישים
+          automatic_earliest_start_date_with_future_end_date: בחירה אוטומטית (תאריך התחלה מוקדם ביותר - עבר או עתיד - ותאריך סיום עתידי)
+          automatic_next_earliest_future_start_date: בחירה אוטומטית (תאריך התחלה עתידי מוקדם ביותר הבא)
+          display_sessions_with_future_end_date: הצג מפגשים עם תאריך סיום עתידי
+          display_sessions_with_future_start_date: הצג מפגשים עם תאריך התחלה עתידי
+          custom: הצג מפגש מותאם אישית (בחר ממ Selector של מפגשים)
+        sessions: מפגשים זמינים לבחירה (כברירת מחדל - אם ריקה - כל המפגשים העתידיים מהתוכנית שנבחרה)
+        sessions_selection_mode: מצב הצגת מפגשים
+        funding: סוג מימון
+        cpf_training_url: URL להכשרה CPF
+        stripe_product_name: שם מוצר Stripe
+        stripe_product_description: תיאור מוצר Stripe
+        short_description: תיאור קצר
+        goals: יעדי למידה
+        languages: שפות זמינות
+        testimonials: עדויות
+        marketplace: שוק
+        users_and_role: משתמשים ודרגות
+        sales_and_billing: מכירות וחשבונאות
+        settings: הגדרות
+        content: תוכן
+        ranking_percentage: אחוז שביעות רצון (%)
+        learning_item: אובייקט LMS קשור
+        display_price_kind: הצג מחיר
+        display_price_kinds:
+          price_with_tax: מחיר כולל מס
+          price_without_tax: מחיר ללא מס
+        course_program_pdf: תוכנית הכשרה (PDF)
+        prerequisites: דרישות מוקדמות
+        main_video: ווידאו ראשי (YouTube או Vimeo)
+        price_cents: מחיר כולל מס (בסנטים)
+        default_price_without_tax_cents: מחיר ללא מס - במטבע ברירת המחדל
+        default_price_with_tax_cents: מחיר כולל מס - במטבע ברירת המחדל
+        default_price_with_tax: מחיר כולל מס - במטבע ברירת מחדל
+        default_price_without_tax: מחיר ללא מס - במטבע ברירת מחדל
+        price_currency: מטבע
+        price_in_euros: מחיר
+        headline: כותרת עליונה
+        order: סדר
+        price_recurring_interval: תקופת חיוב
+        price_recurring_intervals:
+          day: יומי
+          week: שבועי
+          month: חודשי
+          year: שנתי
+        acquisition_mode: מצב סיום רכישה
+        payment_mode: מצב תשלום
+        payment_modes:
+          live: חיובי חי
+          test: בדיקה
+        acquisition_modes:
+          no_payment: אין תשלום
+          free: חינם
+          payment: תשלום חד פעמי
+          subscription: מנוי
+          training_request: בקשת הדרכה
+          tiered: רב-שכבתי
+          tiered_with_subscription: רב-שכבתי עם מנוי
+        publication_statuses:
+          published: פורסם
+          draft: טיוטה
+          upcoming: מתוכנן
+      author:
+        avatar: אווטאר
+        first_name: שם פרטי
+        last_name: שם משפחה
+        headline: כותרת עליונה
+        email: אימייל
+        twitter_url: כתובת טוויטר
+        linkedin_url: כתובת לינקדאין
+      group_item:
+        present_group_name: שם קבוצת יעד
+        item: פריט (מוצר/ארגון...)
+      remove_tier: הסר רמה
+      add_tier: הוסף רמה
+      registration_requests:
+        statuses:
+          approved: מאושר
+          pending: ממתין
+          rejected: נדחה
+          payment_completed: תשלום הושלם
+          approved_subject_to_payment: מאושר בכפוף לתשלום
+  activerecord:
+    errors:
+      models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: סוג איש קשר אינו יכול להיות ריק
+            contact_level:
+              blank: רמת איש קשר אינה יכולה להיות ריקה
+            first_name:
+              blank: שם פרטי אינו יכול להיות ריק
+            last_name:
+              blank: שם משפחה אינו יכול להיות ריק
+            phone_number:
+              blank: מספר טלפון אינו יכול להיות ריק
+            email:
+              blank: אימייל אינו יכול להיות ריק
+        file_size_to_big: הקובץ שאתה מנסה להעלות גדול מדי. אנא בחר קובץ קטן יותר (מקסימום 1MB)
+        programs_skill:
+          too_many_visible_skills: ניתן להציג רק שתי יכולות בולטות לכל תכנית
+        shop:
+          prevent_update_currency_after_first_transaction: לא ניתן לשנות את מטבע החנות
+          single_shop_per_account: ניתן להחזיק חנות אחת בלבד לכל חשבון
+        registration:
+          attributes:
+            user_id:
+              taken: כבר רשום
+        administrator:
+          already_email_recipient: כבר הגדרת מקבל אימייל
+          max_reached: לא ניתן להחזיק יותר מ-3 מנהלים
+          attributes:
+            email:
+              not_found: אימייל לא נמצא
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: האימייל שלך כבר אומת, ניתן להתחבר.
+        customer:
+          attributes:
+            email:
+              already_confirmed: האימייל שלך כבר אומת, ניתן להתחבר.
+        user:
+          attributes:
+            email:
+              not_found: אימייל לא נמצא
+    models:
+      opportunity:
+        one: הזדמנות
+        two: הזדמנויות
+        many: הזדמנויות
+        other: הזדמנויות
+      entity:
+        one: שותף
+        two: שותפים
+        many: שותפים
+        other: שותפים
+      organization_credit:
+        one: מושב
+        two: מושבים
+        many: מושבים
+        other: מושבים
+      category:
+        one: קטגוריה
+        two: קטגוריות
+        many: קטגוריות
+        other: קטגוריות
+      global_config:
+        one: תצורות גלובליות
+        two: תצורות גלובליות
+        many: תצורות גלובליות
+        other: תצורות גלובליות
+      custom_field_value:
+        one: ערך שדה מותאם אישית
+        two: ערכי שדות מותאמים אישית
+        many: ערכי שדות מותאמים אישית
+        other: ערכי שדות מותאמים אישית
+      custom_field_definition:
+        one: הגדרת שדה מותאם אישית
+        two: הגדרות שדות מותאמים אישית
+        many: הגדרות שדות מותאמים אישית
+        other: הגדרות שדות מותאמים אישית
+      yunoo/custom_field_values:
+        one: ערך שדה מותאם אישית
+        two: ערכי שדות מותאמים אישית
+        many: ערכי שדות מותאמים אישית
+        other: ערכי שדות מותאמים אישית
+      yunoo/custom_field_definitions:
+        one: הגדרת שדה מותאם אישית
+        two: הגדרות שדות מותאמים אישית
+        many: הגדרות שדות מותאמים אישית
+        other: הגדרות שדות מותאמים אישית
+      catalogs_product:
+        one: מוצר
+        two: מוצרים
+        many: מוצרים
+        other: מוצרים
+      registration_request:
+        one: בקשת הרשמה
+        two: בקשות הרשמה
+        many: בקשות הרשמה
+        other: בקשות הרשמה
+      catalog:
+        one: קטלוג
+        two: קטלוגים
+        many: קטלוגים
+        other: קטלוגים
+      subscription:
+        one: מנוי
+        two: מנויים
+        many: מנויים
+        other: מנויים
+      three_sixty_learning/session:
+        one: מפגש
+        two: מפגשים
+        many: מפגשים
+        other: מפגשים
+      three_sixty_learning/step:
+        one: שלב
+        two: שלבים
+        many: שלבים
+        other: שלבים
+      three_sixty_learning/path:
+        one: נתיב
+        two: נתיבים
+        many: נתיבים
+        other: נתיבים
+      three_sixty_learning/path_session:
+        one: מפגש נתיב
+        two: מפגשי נתיבים
+        many: מפגשי נתיבים
+        other: מפגשי נתיבים
+      three_sixty_learning/course:
+        one: קורס
+        two: קורסים
+        many: קורסים
+        other: קורסים
+      skill:
+        one: כישרון
+        two: כישרונות
+        many: כישרונות
+        other: כישרונות
+      yunoo/path:
+        one: נתיב יונואו
+        two: נתיבי יונואו
+        many: נתיבי יונואו
+        other: נתיבי יונואו
+      yunoo/course:
+        one: מודול יונואו
+        two: מודולים יונואו
+        many: מודולים יונואו
+        other: מודולים יונואו
+      three_sixty_learning/group:
+        one: קבוצה
+        two: קבוצות
+        many: קבוצות
+        other: קבוצות
+      three_sixty_learning/group_item:
+        one: אוטומציה של קבוצה
+        two: אוטומציות של קבוצה
+        many: אוטומציות של קבוצה
+        other: אוטומציות של קבוצה
+      three_sixty_learning/program:
+        one: תכנית
+        two: תכניות
+        many: תכניות
+        other: תכניות
+      moodle/course:
+        one: קורס
+        two: קורסים
+        many: קורסים
+        other: קורסים
+      moodle/tenant:
+        one: שוכר
+        two: שוכרים
+        many: שוכרים
+        other: שוכרים
+      rise_up/session_group:
+        one: קבוצת מפגש Rise Up
+        two: קבוצות מפגש Rise Up
+        many: קבוצות מפגש Rise Up
+        other: קבוצות מפגש Rise Up
+      rise_up/group:
+        one: קבוצת Rise Up
+        two: קבוצות Rise Up
+        many: קבוצות Rise Up
+        other: קבוצות Rise Up
+      rise_up/training:
+        one: אימון Rise Up
+        two: אימוני Rise Up
+        many: אימוני Rise Up
+        other: אימוני Rise Up
+      rise_up/training_path:
+        one: נתיב Rise Up
+        two: נתיבי Rise Up
+        many: נתיבי Rise Up
+        other: נתיבי Rise Up
+      rise_up/session:
+        one: מפגש Rise Up
+        two: מפגשי Rise Up
+        many: מפגשי Rise Up
+        other: מפגשי Rise Up
+      canvas_instructure/section:
+        one: קטע
+        two: קטעים
+        many: קטעים
+        other: קטעים
+      canvas_instructure/course:
+        one: קורס
+        two: קורסים
+        many: קורסים
+        other: קורסים
+      courses_program:
+        one: קורס
+        two: קורסים
+        many: קורסים
+        other: קורסים
+      payment_transaction:
+        one: תשלום
+        two: תשלומים
+        many: תשלומים
+        other: תשלומים
+      organization_owner:
+        one: בעל הארגון
+        two: בעלי הארגונים
+        many: בעלי הארגונים
+        other: בעלי הארגונים
+      frequently_asked_question:
+        one: שאלה נפוצה
+        two: שאלות נפוצות
+        many: שאלות נפוצות
+        other: שאלות נפוצות
+      billing_detail:
+        one: פרטי חיוב
+        two: פרטי חיוב
+        many: פרטי חיוב
+        other: פרטי חיוב
+      shop:
+        one: חנות
+        two: חנויות
+        many: חנויות
+        other: חנויות
+      collaborator:
+        one: שותף
+        many: שותפים
+      programs_skill:
+        one: מיומנות
+        two: מיומנויות
+        many: מיומנויות
+        other: מיומנויות
+      manager:
+        one: מנהל
+        two: מנהלים
+        many: מנהלים
+        other: מנהלים
+      user:
+        one: לקוח
+        two: לקוחות
+        many: לקוחות
+        other: לקוחות
+      app_style:
+        one: עיצוב
+        two: עיצוב
+        many: עיצוב
+        other: עיצוב
+      argument:
+        one: נקודת מכירה
+        two: נקודות מכירה
+        many: נקודות מכירה
+        other: נקודות מכירה
+      training_budget_transaction:
+        one: תקציב הכשרה
+        two: תקציב הכשרה
+        many: תקציב הכשרה
+        other: תקציב הכשרה
+      testimonial:
+        one: ביקורת
+        two: ביקורות
+        many: ביקורות
+        other: ביקורות
+      invoice:
+        one: חשבונית
+        two: חשבוניות
+        many: חשבוניות
+        other: חשבוניות
+      categories_products:
+        one: קטגוריה
+        two: קטגוריות
+        many: קטגוריות
+        other: קטגוריות
+      categories:
+        one: קטגוריה
+        two: קטגוריות
+        many: קטגוריות
+        other: קטגוריות
+      product:
+        one: מוצר
+        two: מוצרים
+        many: מוצרים
+        other: מוצרים
+      author:
+        one: מנחה
+        two: מנחים
+        many: מנחים
+        other: מנחים
+      faq_item:
+        one: שאלות נפוצות
+        two: שאלות נפוצות
+        many: שאלות נפוצות
+        other: שאלות נפוצות
+      registration:
+        one: הרשמה
+        two: הרשמות
+        many: הרשמות
+        other: הרשמות
+      ticket:
+        one: בקשה
+        two: בקשות
+        many: בקשות
+        other: בקשות
+      mobility_text_translation:
+        one: תרגום
+        two: תרגומים
+        many: תרגומים
+        other: תרגומים
+      mobility_string_translation:
+        one: תרגום
+        two: תרגומים
+        many: תרגומים
+        other: תרגומים
+      organization:
+        one: ארגון
+        two: ארגונים
+        many: ארגונים
+        other: ארגונים
+      quote:
+        one: ציטוט
+        two: ציטוטים
+        many: ציטוטים
+        other: ציטוטים
+    attributes:
+      entity:
+        position: מיקום
+        color: צבע
+        name: שם
+        slug: קיצור שם (Slug)
+        created_at: נוצר בתאריך
+        updated_at: עודכן בתאריך
+        rise_up_partner: שותף RiseUp
+      account_owner:
+        first_name: שם פרטי
+        last_name: שם משפחה
+        email: דואר אלקטרוני
+      navigation:
+        back_to_ressource: חזרה אל %{resource}
+      page:
+        meta_description: תיאור מטא
+        og_description: תיאור OG
+        og_title: כותרת OG
+        seo_title: כותרת SEO
+      rise_up/custom_header:
+        tab: שם הכרטיסיה
+        embedded_url: כתובת אינטרנט משובצת
+        kind: סוג
+        rise_up_groups: קבוצות קשורות
+        rise_up_id: מזהה RiseUp
+        full_width: רוחב מלא
+        hide_breadcrumb: הסתר פירורי לחם
+        open_in_new_window: פתח בחלון חדש
+      custom_field_definition:
+        name: שם
+        description: תיאור
+        field_type: סוג
+        field_types:
+          text: טקסט
+          integer: מספר שלם
+          date: תאריך
+          boolean: בוליאני
+        required: חובה
+      custom_field_value:
+        value: ערך
+        entity: יישות
+        custom_field_definition: הגדרה
+      collaborator:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        organization: ארגון
+        user: משתמש
+        full_name: שם מלא
+        avatar: תמונת פרופיל
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: פרטני
+          company: חברה
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_email: אימייל
+        to_phone: טלפון
+        to_contact_first_name: שם איש קשר פרטי
+        to_contact_last_name: שם איש קשר משפחה
+        to_contact_email: אימייל איש קשר
+        to_contact_phone: טלפון איש קשר
+        to_company_name: שם החברה
+        to_tax_number: מספר מס
+        to_line_1: שורה 1 של הכתובת
+        to_line_2: שורה 2 של הכתובת
+        to_city: עיר
+        to_country: מדינה
+        to_postal_code: מיקוד
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: ההודעה שלך
+          message: הודעה
+          wished_start_date: תאריך התחלה רצוי
+          email_quote_signatory: אימייל של החותם על ההצעה
+          collaborators_count: מספר משתפים
+          phone_number: מספר טלפון
+          collaborators_count_options:
+            between_0_and_1000: בין 0 ל-1000
+            between_1001_and_5000: בין 1000 ל-5000
+            between_5001_and_10000: בין 5000 ל-10000
+            more_than_10000: יותר מ-10000
+        user: משתמש
+        status: סטטוס
+        line_items: פרטי שורות
+        created_at: נוצר בתאריך
+        statuses:
+          pending: ממתין
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+      quote:
+        purchase_order_number: מספר הזמנת רכישה
+        billable_kind: סוג החיוב
+        billable_kinds:
+          individual: פרטני
+          company: חברה
+        to_tax_number: מספר מס
+        user: לקוח
+        pdf_record: קובץ PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם החברה
+        to_email: אימייל
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי איש קשר
+        to_contact_last_name: שם משפחה איש קשר
+        to_contact_email: אימייל איש קשר
+        to_contact_phone: טלפון איש קשר
+        line_items: פריטי שורה
+        pdf: קובץ PDF
+        city: עיר
+        country: מדינה
+        line_1: שורה 1
+        line_2: שורה 2
+        phone: טלפון
+        postal_code: מיקוד
+        company_name: שם חברה
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: מספר טלפון
+        stripe_quote: הצעת מחיר Stripe
+        invoice: חשבונית
+        statuses:
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+      line_item:
+        product_id: מוצר
+        quantity: כמות
+      registration_request:
+        created_at: נוצר ב
+        registrations: רישומים
+        rejection_reason: סיבת דחייה
+        billable: ישות לתשלום
+        billable_kind: סוג חיוב
+        billable_kinds:
+          individual: פרט
+          company: חברה
+        to_tax_number: מספר מס
+        user: משתמש
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם חברה
+        to_email: אימייל
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: דואר אלקטרוני ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        line_items: פרטי שורות
+        pdf: PDF
+        city: עיר
+        country: מדינה
+        line_1: שורה 1
+        line_2: שורה 2
+        phone: טלפון
+        postal_code: מיקוד
+        company_name: שם חברה
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: מספר טלפון
+        status: סטטוס
+        data: נתונים
+        organization: ארגון
+        statuses:
+          approved: מאושר
+          approved_subject_to_payment: מאושר בכפוף לתשלום
+          pending: ממתין
+          accepted: מאושר
+          rejected: נדחה
+          payment_completed: תשלום הושלם
+      organization_form:
+        password: סיסמה
+        name: שם הארגון
+        learners_count: מספר לומדים
+        organization_owner_last_name: שם משפחה של המנהל
+        organization_owner_first_name: שם פרטי של המנהל
+        first_name: שם פרטי של המנהל
+        last_name: שם משפחה של המנהל
+        organization_owner_email: אימייל של המנהל
+        email: אימייל של המנהל
+        organization: ארגון
+        organization_owner: בעל החשבון
+      organization:
+        organization_title: ארגון
+        general_informations: מידע כללי
+        Configuration: הגדרות
+        lms_configuration: הגדרות LMS
+        consumption: צריכה
+        financials: פרטים כספיים
+        stripe_configuration: הגדרות Stripe
+        billing_details: פרטי חיוב
+        catalog_and_collaborators: קטלוג ומשתפי פעולה
+        three_sixty_learning_groups: קבוצות מקושרות
+        rise_up_groups: קבוצות מקושרות
+        three_sixty_learning_group_items: קבוצות מקושרות
+        rise_up_group_items: קבוצות מקושרות
+        collaborators_count: מספר משתפי פעולה
+        management_modes:
+          budget: תקציב
+          buy: מכירה
+        management_mode: מצב ניהול
+        valid_credits: מושבים תקפים
+        used_credits: מושבים בשימוש
+        valid_grouped_organization_credits: מושבים תקפים (בסך הכל)
+        used_grouped_organization_credits: מושבים בשימוש (בסך הכל)
+        create_collaborator_on_lms_from_import: יצירת משתף פעולה ב-LMS במהלך ייבוא (או יצירה)
+        name: שם הארגון
+        learners_count: מספר לומדים
+        last_name: שם משפחה של המנהל
+        first_name: שם פרטי של המנהל
+        email: אימייל המנהל
+        allow_buy_budget: אפשר מצב תקציב
+        enable_collaborator_upload: אפשר העלאת משתפי פעולה
+        organization_owner: מנהל הארגון
+        tax_number: מספר מס
+        phone: טלפון
+      organization_owner:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+      organization_credit:
+        swappable: ניתן להחלפה
+        organization: ארגון
+        Product: מוצר
+        registration: רישום
+        quantity: כמות
+        kind: סוג
+        kinds:
+          universal: אוניברסלי
+          product: מוצר
+        statuses:
+          open: פתוח
+          used: בשימוש
+          canceled: מבוטל
+      grouped_organization_credit:
+        universal: אוניברסלי
+        product: מוצר
+        organization_credits_count: מספר מושבים
+      app_style:
+        personalisation: התאמה אישית
+        logos: לוגואים
+        colors: צבעים
+        general: כללי
+        buttons: כפתורים
+        gradient_banner: באנר עם גראדיאנט
+        tags: תגיות
+        font: גופן
+        app_logo_footer: לוגו בכותרת תחתונה במחשב
+        app_logo: לוגו בכותרת עליונה במחשב
+        logo_1x1: לוגו למובייל
+        tag_background_color: צבע רקע תגיות (תג "בקרוב")
+        tag_text_color: צבע טקסט של תגיות (תג "בקרוב")
+        base_text_color: צבע טקסט בסיסי
+        text_color_on_gradient: צבע טקסט על רקע מדרגי (עמוד הבית, מטרות בדף ההדרכה)
+        btn_primary_background_color: צבע רקע כפתורים עיקריים (למד עוד, קנה עכשיו)
+        btn_primary_text_color: צבע טקסט כפתורים עיקריים (למד עוד, קנה עכשיו)
+        btn_secondary_background_color: צבע רקע כפתורים משניים (הוסף לעגלה)
+        btn_secondary_text_color: צבע טקסט כפתורים משניים (הוסף לעגלה)
+        btn_tertiary_background_color: צבע רקע כפתורים שלישיים (גש לעגלה)
+        btn_tertiary_text_color: צבע טקסט כפתורים שלישיים (גש לעגלה)
+        background_gradient_start: צבע התחלה למדרג (עמוד הבית, מטרות בדף ההדרכה)
+        background_gradient_end: צבע סיום למדרג (עמוד הבית, מטרות בדף ההדרכה)
+        font_css_rule: כלל CSS (משפחת גופנים)
+        font_href: קישור לפונט
+      global_config:
+        stripe_checkout_allow_promo_code: אפשר קופון הנחה
+        global_config: הגדרה גלובלית
+        rise_up_base_url: כתובת בסיסית של Rise Up
+        iban: IBAN
+        bic: BIC
+        search: חיפוש
+        root_redirect_url: כתובת URL ראשית להפניה מחדש
+        options: אפשרויות
+        billing_details: פרטי החיוב
+        support: תמיכה
+        social_logins: כניסות חברתיות
+        stripe_integration: אינטגרציית Stripe
+        live_stripe_webhook_signature: חותם וובהוק חי של Stripe
+        test_stripe_webhook_signature: חותם וובהוק בדיקת Stripe
+        payment_integration: אינטגרציית תשלום
+        lms_integration: אינטגרציית LMS
+        website_tracking: מעקב אתר אינטרנט
+        bank_account_details: פרטי חשבון בנק
+        design_settings: הגדרות עיצוב
+        subscription_config: קונפיגורציית מנוי
+        admin_primary_color: צבע ראשי למנהלים
+        google_map_api_key: מפתח API למפות Google
+        bank_account_name: שם חשבון בנק
+        billing_details_company_name: שם החברה
+        billing_details_company_number: מספר החברה
+        billing_details_line_1: שורת כתובת 1
+        billing_details_line_2: שורת כתובת 2
+        billing_details_city: עיר
+        billing_details_zip_code: מיקוד
+        billing_details_country: מדינה
+        billing_details_email: אימייל
+        billing_details_tax_number: מספר מס
+        billing_details_invoice_prefix: קידומת חשבונית
+        billing_details_send_invoice_after_checkout: שלח חשבונית אוטומטית
+        billing_details_current_increment: מספר חשבונית התחלתי
+        enable_sign_ups: הצג באנר ארגוני
+        default_currency_code: מטבע ברירת מחדל
+        default_language_code: שפת ברירת מחדל
+        present_alternate_currencies_codes: מטבעות חלופיים
+        present_alternate_languages_codes: שפות חלופיות
+        activate_authors_module: הפעל מודול מחברים
+        enable_search: הפעל חיפוש
+        enable_contact_page: הפעל דף צור קשר
+        show_filters_on_homepage: הצג מסננים בעמוד הבית
+        support_email: אימייל תמיכה
+        support_phone_number: מספר טלפון תמיכה
+        email_recipient: אימייל לנמען התראות
+        active_fundings_filter: מסנני מימון נראים
+        active_checkout_types_filter: מסנני מודלי עסק נראים
+        active_languages_filter: מסנני שפה נראים
+        active_skills_filter: מסנני מיומנויות נראים
+        active_entities_filter: סינון ישויות נראות
+        google_tag_manager_container_id: מזהה מכולת Google Tag Manager
+        send_customer_confirmation_email: שלח אימייל אישור ללקוח
+        maintenance_message: הודעת תחזוקה
+        maintenance_mode: מצב תחזוקה
+        backoffice_language: שפת הממשק האחורי
+        default_locale: שפת ברירת מחדל
+        program_index_seo_title: כותרת SEO לעמוד קטלוג (אינדקס)
+        program_index_meta_description: תיאור מטא לעמוד קטלוג (אינדקס)
+        program_index_og_title: כותרת OG לעמוד קטלוג (אינדקס)
+        program_index_og_description: תיאור OG לעמוד קטלוג (אינדקס)
+        account_name: שם חשבון
+        account_subdomain: תת-דומיין חשבון
+        account_owner: בעל החשבון
+        locale: שפה
+        moodle_lms_base_url: כתובת בסיס ל-Moodle LMS
+        three_sixty_learning_base_url: כתובת בסיס ל-360Learning LMS
+        three_sixty_learning_api_key: מפתח API ל-360Learning
+        three_sixty_learning_company_id: מספר ארגון ל-360Learning
+        three_sixty_learning_sso_secret: סוד SSO
+        revocation_notice_period_in_days: תקופת הודעת ביטול בימים
+        subscription_grace_period_in_days: תקופת חסד למנוי בימים
+        rise_up_partner_id: שותף RiseUp
+      invoice:
+        purchase_order_number: מספר הזמנת רכישה
+        billable_kind:
+          individual: אינדיבידואל
+          company: חברה
+        to_tax_number: מספר מס
+        user: לקוח
+        pdf_record: PDF
+        number: מספר
+        to_city: עיר
+        to_country: מדינה
+        to_line_1: שורה 1
+        to_line_2: שורה 2
+        to_phone: טלפון
+        to_postal_code: מיקוד
+        to_company_name: שם חברה
+        to_email: אימייל
+        to_first_name: שם פרטי
+        to_last_name: שם משפחה
+        to_contact_first_name: שם פרטי ליצירת קשר
+        to_contact_last_name: שם משפחה ליצירת קשר
+        to_contact_email: אימייל ליצירת קשר
+        to_contact_phone: טלפון ליצירת קשר
+        line_items: פרטי שורות
+        pdf: PDF
+        statuses:
+          open: פתוח
+          accepted: מאושר
+          canceled: מבוטל
+          draft: טיוטה
+          paid: בתשלום
+      billing_detail:
+        next_invoice_number: מספר חשבונית הבאה
+        invoice_prefix: קידומת שם החשבונית
+        current_increment: מספר חשבונית התחלה
+        email: אימייל
+        send_invoice_after_checkout: שלח חשבונית אוטומטית
+        company_name: שם החברה
+        line_1: שורת כתובת 1
+        line_2: שורת כתובת 2
+        city: עיר
+        country: מדינה
+        postal_code: מיקוד
+      argument:
+        description: תיאור
+        identifier: מזהה
+        icon: אייקון
+      catalog:
+        slug: URL
+        name: מזהה
+        title: כותרת
+        description: תיאור
+        subtitle: כותרת משנה
+        products: מוצרים
+        is_default: ברירת מחדל
+        catalogs_products: מוצרים
+        allow_user_signup: אפשר הרשמה משתמש
+        allow_user_signin: אפשר התחברות משתמש
+        access_type: סוג גישה
+        access_types:
+          public: ציבורי
+          private: פרטי
+      catalogs_product:
+        catalog: קטלוג
+        product: מוצר
+      training_budget_transaction:
+        total_cents: כמות (ביחידות)
+        total: כמות (ביחידות)
+        organization: ארגון
+      ticket:
+        customer: לקוח
+        kind: סוג בקשה
+        product: מוצר
+        product_id: מוצר
+        kinds:
+          cpf_request: בקשת CPF
+          generic_request: בקשה כללית
+          training_request: בקשת הדרכה
+        contact_kind: סוג איש קשר
+        contact_level: רמת איש קשר
+        sent_at: נשלח ב
+        status: סטטוס
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        message: הודעה
+        company_name: שם חברה
+        phone: טלפון
+        phone_number: מספר טלפון
+        user: לקוח
+        user_id: לקוח
+        program: תכנית
+        learners_count: כמה אנשים תרצו להכשיר?
+        themes_of_interest: נושאי עניין
+        statuses:
+          to_do: לעשות
+          doing: בעשייה
+          done: בוצע
+        learners_counts:
+          one: 1
+          two_to_ten: בין 2 ל-10
+          eleven_to_one_hundred: בין 11 ל-100
+          more_than_one_hundred: יותר מ-100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: עובד נוכחי
+          job_seeker: מחפש עבודה
+          company: חברה
+          student: תלמיד
+      session:
+        fully_booked: מלא בהזמנות
+        program: תכנית
+        hasUserLimit: יש הגבלה על משתמשים
+        userLimit: מגבלת משתמשים
+        start_date: תאריך התחלה
+        end_date: תאריך סיום
+        argument_ids: טיעונים
+      skill:
+        slug: מזהה
+        identifier: מזהה
+        order: סדר
+        yunoo_name: שם יונואו
+      frequently_asked_question:
+        identifier: מזהה
+        yunoo_title: שאלה
+        content: תשובה
+      yunoo/path:
+        identifer: מזהה
+        name: כותרת
+        description: תיאור
+        image_cover: תמונת שער
+        courses: מודולים
+      yunoo/course:
+        identifier: מזהה
+        yunoo_title: כותרת
+        description: תיאור
+        embeddable_url: קישור משולב למשאב
+      three_sixty_learning/course:
+        duration_in_minutes: משך בדקות
+        preview_video_url: הצגת וידאו
+        description: תיאור
+        yunoo_title: כותרת
+      three_sixty_learning/path_session:
+        lms_name: כותרת LMS
+        end_date: תאריך סיום
+        details: פרטים
+        lms_id: מזהה LMS
+      three_sixty_learning/group:
+        name: כותרת LMS
+        lms_id: מזהה LMS
+      three_sixty_learning/path:
+        lms_name: כותרת LMS
+        author: מחבר
+        steps: שלבים
+      three_sixty_learning/step:
+        yunoo_title: כותרת יונואו
+        lms_id: מזהה LMS
+      three_sixty_learning/program:
+        group_items: קבוצות משויכות
+        best_seller_tag: תג "המוכר ביותר"
+        short_description: תיאור קצר (מקסימום 120 תווים)
+        recommended_programs: תוכניות מומלצות
+        og_title: כותרת OG
+        og_description: תיאור OG
+        meta_description: תיאור מטא
+        languages: שפות
+        programs_skills: כישורים
+        future_sessions: מפגשים עתידיים
+        default_lms_image: תמונה ברירת מחדל מ-LMS
+        lms_name: כותרת LMS
+        courses_programs: קורסים
+        image_cover: תמונת שער
+        upcoming_date: תאריך קרוב
+        argument_ids: טיעונים
+        publication_status: סטטוס
+        author: מחבר
+        category: קטגוריה
+        goals: יעדים
+        yunoo_title: כותרת יונואו
+        headline: כותרת עליונה
+        description: תיאור
+        created_at: נוצר ב
+        updated_at: עודכן ב
+        author_id: מחבר
+        no_available_open_session: אין מפגש התאם למצב שבחרת
+        open_for_registrations_session_presenter: לקוחות יתווספו למפגש הבא
+        session_subscription_modes:
+          unique: ייחודי
+          selectable: ניתן לבחור
+      shop:
+        currency: מטבע
+        locale: שפה
+        current_month_revenue: הכנסה חודשית נוכחית
+        total_revenue: הכנסה כוללת
+        total_application_fee_amount: דמי שימוש באפליקציה
+      administrator:
+        email: אימייל
+        password: סיסמה
+        email_recipient: מקבל הודעות דוא"ל
+        password_confirmation: אישור סיסמה
+        accepted_legal_notice_at: הודעה משפטית
+        first_name: שם פרטי
+        last_name: שם משפחה
+      user:
+        types:
+          collaborator: משתף פעולה
+          administrator: מנהל מערכת
+          manager: מנהל
+          account_owner: בעל החשבון
+        created_at: נוצר בתאריך
+        payment_transactions: רכישות
+        registrations: רישומים
+        email: אימייל
+        password: סיסמה
+        password_confirmation: אישור סיסמה
+        accepted_legal_notice_at: הודעה משפטית
+        first_name: שם פרטי
+        last_name: שם משפחה
+        custom_field_values: ערכי שדה מותאם אישית
+      payment_transaction:
+        invoice: חשבונית
+        stripe_charge_ids: מזהי חיובי Stripe
+        discount_coupons: קופוני הנחה
+        lms_learning_item_names: הדרכות (כותרת LMS)
+        user: לקוח
+        registrations: רישומים
+        total_amount_with_tax: מחיר כולל
+        unit_price: מחיר ליחידה
+        price: מחיר
+        total_amount_without_tax: סכום כולל ללא מיסים
+        total_amount_tax: סכום מס
+        total_amount_discount: סך הנחה
+        created_at: תאריך
+        total_with_tax: סכום כולל (כולל מס)
+        total_without_tax: סכום כולל (ללא מס)
+        total_tax: סה"כ מס
+        total_discount: סך הכל ההנחות
+      registration:
+        learning_item: הדרכה
+        user_id: לומד
+        user: לומד
+        session_id: מפגש
+        created_at: תאריך
+      faq_item:
+        answer: תשובה
+        question: שאלה
+        position: מיקום
+      course:
+        duration_in_minutes: משך בדקות
+        preview_video_url: הקדמת וידאו
+        description: תיאור
+        yunoo_title: כותרת
+      courses_program:
+        visible: הצג
+        program_id: תוכנית
+        course_id: קורס
+        yunoo_title: כותרת יוּנוֹ
+        preview_video_url: הקדמת וידאו (YouTube משובץ כתובת URL)
+      testimonial:
+        ranking_percentage: שיעור שביעות רצון (%)
+        identifier: מזהה
+        content: תוכן
+        image: תמונה
+        learner_title: תואר הלומד
+        name: שם
+        learner_full_name: שם מלא של הלומד
+      category:
+        identifier: מזהה
+        slug: מזהה
+        name: כותרת
+        description: תיאור
+        image: 'תמונה (ממדים מומלצים: 1185x396)'
+        display_image: תמונת תצוגה
+      learning_items_skill:
+        skill: שם
+      subscription:
+        canceled_at: בוטל ב
+        current_period_end: סיום תקופה נוכחית
+        current_period_start: תחילת תקופה נוכחית
+        cancel_at: ביטול ב
+        status: סטטוס
+        user: קונה
+        registrations: הרשמות
+        access_histories: היסטוריית גישה
+        start_date: תאריך התחלה
+      manager:
+        email: אימייל
+        first_name: שם פרטי
+        last_name: שם משפחה
+        access_control_list: הרשאות
+      product:
+        position: מיקום
+        registration_form_url: כתובת URL של טופס הרישום
+        product_access_period_in_days: תקופת גישה בימים
+        activation_date: תאריך הפעלת המשתמש
+        recommended_products: מוצרים מומלצים
+        recommended_product_ids: מוצרים מומלצים
+        general_informations: מידע כללי
+        seo_configuration: הגדרות SEO
+        marketing: שיווק
+        learning_configuration: הגדרות למידה
+        funding_configuration: זמינות מימון
+        registration_configuration: הגדרות הרשמה
+        pricing_configuration: הגדרות תמחור
+        publication_configuration: הגדרות פרסום
+        stripe_integration: אינטגרציה עם Stripe
+        invoice_request: אפשר בקשת חשבונית
+        show_price_details: הצג פרטי מחיר
+        allow_online_payment: אפשר תשלום מקוון
+        allow_registration_request: אפשר בקשת הרשמה דרך טופס
+        quote_request: אפשר בקשת הצעת מחיר
+        redirect_to_contact_form_for_registration: הפנה לטופס יצירת קשר להרשמה
+        price_cents_currencies: מחיר במטבעות חליפיים
+        price_tiers: רמות מחיר
+        price_tiers_attributes:
+          currency: מטבע
+          min: מינימום
+          max: מקסימום
+          price_without_tax_cents: מחיר ללא מע"מ
+          price_with_tax_cents: מחיר כולל מע"מ
+        fundings:
+          cpf: CPF
+        seo_title: כותרת SEO
+        og_title: כותרת OG
+        arguments: נקודות מכירה
+        meta_description: תיאור מטא
+        og_description: תיאור OG
+        frequently_asked_questions: שאלות נפוצות
+        rise_up_groups: קבוצות LMS קשורות
+        three_sixty_learning_groups: קבוצות LMS קשורות
+        three_sixty_learning_sessions: מפגשים לבחירה (אם נבחר מצב מותאם בשלב הקודם)
+        three_sixty_learning_path_sessions: מפגשי מסלול לבחירה (אם נבחר מצב מותאם בשלב הקודם)
+        group_items: קבוצות קשורות
+        yunoo_title: כותרת Yunoo
+        display_image: תמונת תצוגה
+        argument_ids: נקודות מכירה
+        author: מנחה
+        publication_status: פורסם ב
+        categories: קטגוריות
+        author_id: מחבר
+        skills: מיומנויות
+        image_cover: תמונת שער ברירת מחדל
+        image_cover_2x1: 'תמונת שער (2x1) (ממדי מומלצים: 1920 x 960)'
+        image_cover_3x1: 'תמונת שער (3x1) (ממדי מומלצים: 3057 x 1019)'
+        image_cover_5x2: 'תמונת שער (5x2) (ממדי מומלצים: 1821 x 728)'
+        duration_in_minutes: משך (בדקות)
+        groups: קבוצות קשורות
+        products_sessions: מפגשים לבחירה (אם נבחר מצב מותאם)
+        path_sessions: מפגשי מסלול זמינים (אם נבחר מצב מותאם)
+        sessions_selection_modes:
+          not_applicable: לא רלוונטי
+          automatic_earliest_start_date_with_future_end_date: בחירה אוטומטית (תאריך תחילת מוקדם ביותר - עבר או עתיד - ותאריך סיום עתידי)
+          automatic_next_earliest_future_start_date: בחירה אוטומטית (תאריך תחילת עתידי מוקדם ביותר)
+          display_sessions_with_future_end_date: הצג מפגשים עם תאריך סיום עתידי
+          display_sessions_with_future_start_date: הצג מפגשים עם תאריך התחלה עתידי
+          custom: הצג מפגש מותאם (בחר ממבחר המפגשים)
+        sessions: מפגשים זמינים לבחירה (ברירת מחדל - אם נשאר ריק - כל המפגשים העתידיים מהתכנית שנבחרה)
+        sessions_selection_mode: מצב תצוגת מפגשים
+        funding: סוג מימון
+        cpf_training_url: כתובת URL להכשרת CPF
+        stripe_product_name: שם מוצר ב-Stripe
+        stripe_product_description: תיאור מוצר ב-Stripe
+        short_description: תיאור קצר
+        goals: מטרות למידה
+        languages: שפות זמינות
+        testimonials: עדויות
+        marketplace: שוק
+        users_and_role: משתמשים ודרגות
+        sales_and_billing: מכירות וחשבונאות
+        settings: הגדרות
+        content: תוכן
+        ranking_percentage: אחוז שביעות רצון (%)
+        learning_item: אובייקט LMS קשור
+        display_price_kind: סוג תצוגת מחיר
+        display_price_kinds:
+          price_with_tax: מחיר כולל מס
+          price_without_tax: מחיר ללא מס
+        course_program_pdf: מחיר ללא מס - במטבע ברירת המחדל
+        prerequisites: דרישות מוקדמות
+        main_video: וידאו ראשי (יוטיוב או וימאו)
+        price_cents: מחיר כולל מס (בהנטות)
+        default_price_without_tax_cents: מחיר ללא מס - במטבע ברירת מחדל
+        default_price_with_tax_cents: מחיר כולל מס - במטבע ברירת מחדל
+        default_price_with_tax: מחיר כולל מס - במטבע ברירת מחדל
+        default_price_without_tax: מחיר ללא מס - במטבע ברירת מחדל
+        price_currency: מטבע
+        price_in_euros: מחיר
+        headline: כותרת עליונה
+        order: סדר
+        price_recurring_interval: מרווח חיוב
+        price_recurring_intervals:
+          day: יומי
+          week: שבועי
+          month: חודשי
+          year: שנתי
+        acquisition_mode: מצב תשלום
+        payment_mode: אופן תשלום
+        payment_modes:
+          live: חי
+          test: בדיקה
+        acquisition_modes:
+          no_payment: ללא תשלום
+          free: חינמי
+          payment: תשלום חד פעמי
+          subscription: מנוי
+          training_request: בקשת הדרכה
+          tiered: דרגות
+          tiered_with_subscription: דרגות עם מנוי
+        publication_statuses:
+          published: פורסם
+          draft: טיוטה
+          upcoming: בקרוב
+      author:
+        avatar: אווטאר
+        first_name: שם פרטי
+        last_name: שם משפחה
+        headline: כותרת ראשית
+        email: אימייל
+        twitter_url: כתובת טוויטר
+        linkedin_url: כתובת לינקדאין
+      group_item:
+        present_group_name: שם קבוצה
+        item: פריט (מוצר/ארגון...)
+      remove_tier: הסר רמה
+      add_tier: הוסף רמה
+      registration_requests:
+        statuses:
+          approved: מאושר
+          pending: ממתין
+          rejected: נדחה
+          payment_completed: תשלום הושלם
+          approved_subject_to_payment: מאושר בכפוף לתשלום
+  menu:
+    syncs: סינכרון
+    authors: המנחים שלנו
+    entities: השותפים שלנו
+    categories: קטגוריות
+    admin:
+      organizations: ארגונים
+    dashboard: Dashboard
+    organization_space: לוח בקרה
+    site_currencies: מטבע אתר
+    site_languages: שפת אתר
+    languages: שפות
+    submenus:
+      funding:
+        cpf: קורסים במימון CPF
+      checkout_mode:
+        payment: קורסים על פי דרישה
+        subscription: הצעות מנויים
+        free: קורסים בחינם
+      courses_in: קורסים ב
+      browse_languages: שפות
+      browse_skills: כישורים
+      title: קטגוריות
+      view_more: ראה עוד
+    contact_us: צור קשר
+    all_programs: כל הקורסים
+    skills: כישורים
+    admin_space: מנהל מערכת
+    trainings: קורסים
+    profile: פרופיל
+    logout: התנתק
+    login: התחבר
+    sign_up_business: הירשם לצוות שלך
+    sign_up: הירשם
+    mission: החזון שלנו
+    contact: צור קשר
+    home: בית
+    pedagogical_space: ההדרכות שלי
+    about: אודות
+    help: עזרה
+  product_card:
+    cta_text: למד עוד
+    duration_unit:
+      hours: שעות
+      hour: שעה
+      minute: דקה
+      minutes: דקות
+      short_minutes: דק׳
+  funnels:
+    errors:
+      buy_as_admin: "מנהל מערכת לא יכול לקנות קורסים"
+  path:
+    programs: קורסים
+  mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "הזדמנות חדשה"
+        message: "הזדמנות חדשה נוצרה על ידי %{opportunity_owner_email}. תוכל לסקור אותה בלחיצה על הכפתור למטה"
+        button_text: "הצג הזדמנות"
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "בקשת ההכשרה שלך נשלחה בהצלחה לצוות שלנו"
+        title: "בקשת ההכשרה שלך נשלחה בהצלחה לצוות שלנו"
+        greeting: "שלום %{customer_full_name},"
+        message: "בקשתך עבור %{learning_items_titles} נוצרה. תקבל הודעה על אישורה או דחייתה"
+      request_created_notify_admin:
+        subject: "בקשת הרשמה חדשה נוצרה"
+        title: "בקשת הרשמה חדשה נוצרה"
+        greeting: "שלום %{admin_email},"
+        message: "בקשת הרשמה חדשה נוצרה עבור ההכשרה %{learning_items_titles}. תוכל לסקור אותה באמצעות לחיצה על הכפתור למטה"
+        button_text: "צפה בבקשת הרשמה"
+      request_approved_subject_to_payment:
+        subject: "בקשתך אושרה בכפוף לתשלום"
+        title: "בקשתך אושרה בכפוף לתשלום"
+        greeting: "שלום %{customer_name},"
+        message: "בקשתך עבור ההכשרה %{learning_items_titles} אושרה. כעת תוכל להמשיך בתשלום כדי לקבל גישה להכשרתך"
+        button_text: "שלם עכשיו"
+      request_approved:
+        title: "בקשתך אושרה"
+        greeting: "שלום %{customer_name},"
+        message: "בקשתך עבור ההכשרה %{learning_items_titles} אושרה. כעת תוכל לגשת להכשרתך"
+        button_text: "גש להכשרה"
+      request_rejected:
+        subject: "בקשתך נדחתה"
+        title: "בקשתך נדחתה"
+        greeting: "שלום %{customer_name},"
+        message: "בקשתך עבור ההכשרה %{learning_items_titles} נדחתה מהסיבה הבאה: %{reason}. אם יש לך שאלות, אנא פנה אלינו"
+        button_text: "צור קשר"
+    account_notifications_mailer:
+      new_customer: "הרשמת לקוח חדש :"
+      new_organization: "הרשמת ארגון חדש :"
+      new_ticket: "כרטיס חדש :"
+    quote_mailer:
+      send_quote:
+        subject: "הצעת המחיר שלך מ- %{account_name}"
+        title: "הצעת המחיר שלך"
+        greeting: "שלום %{customer_name},"
+        message: "תודה שביקשת הצעת מחיר. אנא עיין בה וקבל אותה אם אתה מוכן להמשיך."
+        button_text: "קבל הצעת מחיר"
+    invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "תודה על התשלום שלך"
+        message: "שילמת את החשבונית מספר %{invoice_number}. כעת תוכל לגשת לאזור ההדרכה שלך על ידי לחיצה <a href='%{customer_space_url}'>כאן</a>"
+      invoice_paid_by_organization:
+        subject: "תודה על התשלום שלך"
+        message: "שילמת את החשבונית מספר %{invoice_number}. כעת תוכל לגשת לאזור ההדרכה שלך על ידי לחיצה <a href='%{organization_space_url}'>כאן</a>"
+      send_invoice_from_quote:
+        subject: "החשבונית שלך מ- %{account_name}"
+        title: "החשבונית שלך"
+        greeting: "שלום %{customer_name},"
+        message: "תודה שקיבלת את הצעת המחיר. אנא בדוק את החשבונית ושלם אותה אם אתה מוכן להמשיך."
+        button_text: "שלם את החשבונית"
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: ביטלנו את ההרשמות הקשורות למנוי שלך
+        content_html: "לא ביטלת את ההרשמות הקשורות למנוי %{subscription_name} בזמן. לכן ביצענו את הביטולים הנדרשים עבורך. אלו ההרשמות שבוטלו:"
+    forced_revocation_link_mailer:
+      alert:
+        subject: אנא בטל את ההרשמות הקשורות למנוי שלך.
+        content_html: "לאחר שינוי המנוי שלך %{subscription_title} (הורדת כמות המקומות), עליך כעת לבטל %{count} הרשמות פעילות. אנא עקוב אחר הקישור <a href=\"%{link}\">זה</a> לביטול ההרשמות"
+    yunoo_name: צוות @Yunoo
+    products:
+      alert_products_with_archived_related_lms_objects:
+        subject: שים לב, יש לך מוצרים הקשורים לאובייקטים ארכיביים ב-LMS בחנות Yunoo שלך.
+        content_html: 'המוצר <strong>%{product_slug}</strong> קשור לאובייקט ארכיוני ב-LMS. הפריטים הארכיוניים הם: %{archived_items}. הרשמות ב-LMS לא יצליחו <a href="%{product_url}">הצג את המוצר</a>.'
+      alert_products_published_in_test_mode:
+        subject: שים לב, יש לך מוצרים שפורסמו במצב 'בדיקה' בחנות Yunoo שלך.
+        content_html: המוצר <strong>%{product_slug}</strong> מפורסם במצב בדיקה ולכן עדיין לא ניתן לקנות אותו. אם זו טעות, אנא החלף למצב 'חי' כדי להתחיל למכור אותו. <a href='%{product_url}'>הצג את המוצר</a>
+    link: קישור
+    team_with_name: צוות @%{account_name}.
+    team: צוות
+    hello: "היי %{identifier},"
+    thank_you: תודה
+    invoice:
+      subject: החשבונית שלך עבור ההדרכה שלך עם %{account_name}
+    user_creation_failure:
+      subject: "יצירת חשבון ב-LMS עבור %{customer_email} נכשלה"
+      recap:
+        content_html: "<p>חשבון משתמש ב-LMS שלך לא יכול להיווצר מסיבות הבאות: %{failure_reason}</p>"
+    registration_failure:
+      subject: "הרשמת %{customer_email} עבור %{learning_item_title} נכשלה"
+      recap:
+        account_owner:
+          content_html: "<p>הרשמה לא הייתה אפשרית מסיבות הבאות: %{failure_reason}</p> <p>הלקוח %{customer_email}, שקנה את המוצר %{product_title} לא הצליח להירשם ל-%{learning_item_title}, lms_id: %{learning_item_lms_id}</p> <p>לרישומך, זהו מזהה מפגש הקופה סטריפ: %{stripe_checkout_session_id}</p>"
+    order_fulfillment:
+      new_order_fulfilled:
+        subject: "הוזמן הזמנה חדשה בחנות ההדרכה שלך ב-Yunoo"
+        content_html: "הוזמנה הזמנה חדשה על ידי %{full_name} - %{email}. להלן הפרטים:"
+      confirm:
+        customer:
+          content_html: "<p>תשלום בוצע בהצלחה. אנו מודים לך על אמונתך בהדרכות שלנו.</p> <p>קיבלת גישה לפלטפורמת ההדרכה שלנו, אם אין זה המצב אנא צור קשר בכתובת: %{invoice_email}</p> <p>להלן סיכום הזמנתך וחשבונית מצורפת:</p>"
+        organization_owner:
+          content_html: "<p>קיבלנו את תשלומך ומודים לך על האמון.</p> <p>יש לך גישה לאזור העסק שלך, שם תוכל לנהל את הלומדים שלך.</p> <p>להלן סיכום הרכישות וחשבונית מצורפת:</p>"
+    unlock_instructions:
+      unlock: 'פתיחת חשבוני'
+      locked_reason: חשבונך נחסם לאחר נסיונות חיבור מרובים מדי
+      click_to_unlock: אנא לחץ כדי לפתוח את חשבונך
+    email_changed:
+      unconfirmed_email: 'אנו יוצרים איתך קשר כדי לעדכן כי המייל שלך שונה ל- %{unconfirmed_email}.'
+      confirmed_email: 'אנו יוצרים איתך קשר כדי לעדכן כי המייל שלך שונה ל: %{email}'
+    password_change:
+      confirm: מייל זה אינושר כי הסיסמה שלך שונתה
+    invitation_instructions:
+      organization_owner:
+        content_html: "<p>ברכות, קיבלת הזמנה כמנהל צוות</p> <p>שים לב כי עם התחברות כמנהל צוות, תוכל:</p> <ul> <li>להקצות הדרכות לחברי הצוות שלך</li> </ul> <p>כדי להשלים את ההרשמה, לחץ על הקישור הבא: %{accept_invitation_link}.</p>"
+      confirm_yunoo_account_html: "<p>חשבון Yunoo שלך נוצר בהצלחה, אנא קבל הזמנה זו %{accept_invitation_link} כדי להתחיל להשתמש ב-Yunoo.</p>"
+      accept_invitation: קבל הזמנה
+      accept_invitation_v2: קבל הזמנה
+      account_owner_demo:
+        congrats_html: |
+          <p>אנחנו נרגשים שהצטרפת לחשבון הדגמה זה. כדי להתחיל, עקוב אחר הצעדים המרכזיים הבאים:</p>
+
+          <h3>שלב 1: אישור חשבון והגדרת סיסמה</h3>
+          <ol>
+              <li>
+                  <p><strong>אשר את חשבונך</strong></p>
+                  <p>ראשית, <a href='%{accept_invitation_url}'>אשר את חשבונך</a>. זהו שלב ראשוני חיוני לקבלת גישה לשירותינו.</p>
+              </li>
+              <li>
+                  <p><strong>צור סיסמה אישית</strong></p>
+                  <p>לאחר האישור, צור סיסמה בטוחה כדי להגן על הגישה שלך.</p>
+              </li>
+          </ol>
+
+          <h3>שלב 2: צפה בסרטון המבוא</h3>
+          <p>הכנו סרטון להדריך אותך בשלבים הראשונים ב-Yunoo. הסרטון יסביר כיצד להקים את החנות המקוונת שלך בצורה יעילה.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: פריסת קטלוג ההדרכות המקוון שלך 🚀 - צפה בסרטון</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+           <h3>אתה כבר מחובר לחשבון סטריפ הדגמה</h3>
+          <p>כדי לבדוק תשלום, פשוט השתמש בכרטיס הבדיקה של סטריפ 42424242424242442</p>
+          </div>
+          <!-- שאר התוכן עבור שלב 2 -->
+
+          <p>אתר קטלוג ההדרכות שלך כבר פעיל ונגיש בכתובת הבאה: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>נשמח לתמוך בך בפריסת קטלוג ההדרכות המקוון שלך עם Yunoo.</p>
+      account_owner:
+        confirm_stripe: "כדי להתחיל למכור קורסים באינטרנט, עליך ליצור את חשבון סטריפ שלך על ידי לחיצה על קישור זה "
+        congrats_html: |
+          <p>אנחנו נרגשים שהצטרפת. כדי להתחיל, עקוב אחר הצעדים המרכזיים הבאים:</p>
+
+          <h3>שלב 1: אישור חשבון והגדרת סיסמה</h3>
+          <ol>
+              <li>
+                  <p><strong>אשר את חשבונך</strong></p>
+                  <p>ראשית, <a href='%{accept_invitation_url}'>אשר את חשבונך</a>. זהו שלב ראשוני חיוני לקבלת גישה לשירותינו.</p>
+              </li>
+              <li>
+                  <p><strong>צור סיסמה אישית</strong></p>
+                  <p>לאחר האישור, צור סיסמה בטוחה כדי להגן על הגישה שלך.</p>
+              </li>
+          </ol>
+
+          <h3>שלב 2: צפה בסרטון המבוא</h3>
+          <p>הכנו סרטון להדריך אותך בשלבים הראשונים ב-Yunoo. הסרטון יסביר כיצד להקים את החנות המקוונת שלך בצורה יעילה.</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: פריסת קטלוג ההדרכות המקוון שלך 🚀 - צפה בסרטון</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- שאר התוכן עבור שלב 2 -->
+
+          <h3>שלב 3: הקם את חשבון סטריפ שלך למכירות באינטרנט</h3>
+          <p>אם ברצונך למכור את הקורסים שלך באינטרנט, יש להשלים את ההגדרה של חשבון סטריפ שלך. זה יאפשר לך לנהל תשלומים בבטחה.</p>
+          <a href='%{stripe_url}'>הגדר את חשבון הסטריפ שלך</a>
+          <!-- שאר התוכן עבור שלב 3 -->
+
+          <h3>שלב 4: קבע פגישה להדגמה מותאמת אישית</h3>
+          <p>לגלות את כל האפשרויות והפיצ׳רים שלנו, קבע פגישה להדגמה מותאמת דרך לוח הזמנים שלי.</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>קבע הדגמה</a>
+          <!-- שאר התוכן עבור שלב 4 -->
+
+          <p>אתר קטלוג ההדרכות שלך כבר פעיל ונגיש בכתובת הבאה: <a href='%{site_url}'>%{site_url}</a></p>
+          <p>נשמח לתמוך בך בפריסת קטלוג ההדרכות המקוון שלך עם Yunoo.</p>
+      administrator:
+        content_html: "<p>הוזמנת להצטרף ל- %{account_name} כמנהל.</p><p> כמנהל, תוכל :</p><ul><li>לערוך תוכן באתר</li><li>ייבא קורסים מ-LMS שלך</li><li>לטפל במוצרים ומחירים</li><li>ועוד המון!</li></ul><p>כדי להתחיל להשתמש בחשבונך, אנא קבל הזמנה זו %{accept_invitation_link}.</p>"
+      user:
+        content_html: <p>הוזמנת ליצור חשבון ב-%{account_name} כדי לגשת לקורס שלך.</p>
+    confirmation_instructions:
+      main_content_html: "<p>יצרת בהצלחה חשבון ב-%{account_name}.</p><p>אנא לחץ על הקישור הבא כדי לאשר את חשבונך.</p>"
+      confirm_account: אשר את החשבון
+    reset_password_instructions:
+      change_password: שנה סיסמה
+      click_to_change_password_html: '<p>מייל זה נשלח בעקבות בקשה לשינוי סיסמה.</p><p>לחץ על הקישור הבא כדי לשנות את הסיסמה שלך</p>'
+      how_to_change_password_html: '<p></p>'
+  contact_form_submission:
+    success: ההודעה שלך נשלחה בהצלחה, נחזור אליך בקרוב
+    error: "ההודעה שלך לא נשלחה מסיבה הבאה: %{error_message}"
+  callback_form_submission:
+    success: ההודעה שלך נשלחה בהצלחה, נחזור אליך בקרוב
+  views:
+    riseup:
+      training_preview: נסה את הקורס הזה
+    riseupcontent:
+      cart:
+        modal:
+          title: "בקש הצעת מחיר מותאמת אישית"
+          subtitle: "תקבל את הצעת המחיר המותאמת אישית שלך, שתאפשר לך להזמין את רשימת ההשמעה לתוכן שלך. ההצעה מבוססת על התוכן שנבחר בעגלה שלך. לאחר החתימה, הזמנה זו תהפוך למנוי שמעניק לך גישה בלתי מוגבלת לתוכן זה למשך שנה (בהתבסס על מספר העובדים שלך). תוכל לפנות למומחה שלנו לכל שאלה."
+      ctas:
+        test_training: "נסה את הקורס הזה"
+        playlist:
+          access: גש לרשימת ההשמעה
+          add: הוסף לרשימת ההשמעה
+      playlist:
+        show:
+          ask_for_quote: "בקש הצעת מחיר מותאמת אישית"
+          register_interest: "הירשם להתעניינות"
+          order_summary: סיכום רשימת השמעה
+          total: סה"כ
+          title: הרשימה שלך
+          by_author: על ידי
+          remove: הסר
+          empty_playlist: רשימת ההשמעה שלך ריקה.
+          continue_composing: המשך לגלוש כדי למצוא קורס
+          continue_compose: המשך לגלוש
+          alert:
+            added_successfully: '%{item_name} נוסף בהצלחה לרשימת ההשמעה'
+            removed_successfully: '%{item_name} הוסר בהצלחה מרשימת ההשמעה'
+      users:
+        show:
+          subtitle: פרטים אישיים, בקשות...
+    entities:
+      index:
+        title: "השותפים שלנו"
+        subtitle: "גלה את השותפים שלנו"
+      show:
+        riseupcontent:
+          cta_text: "מידע נוסף על ספק השירות"
+        title: "גלה את הקורסים שלהם"
+    footer:
+      account: חשבון
+      ressources: משאבים
+      links: קישורים
+    learners:
+      learner:
+        organization_owner: מוביל צוות
+        created_on_lms: נוצר ב-LMS
+    accounts:
+      new:
+        title: בוא נתחיל. נגדיר את חשבונך בכמה שלבים. מוכן?
+    free_trial_ended: "תקופת הניסיון החינמית שלך הסתיימה, אנא <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>צור קשר</a> להמשך השימוש ב-Yunoo"
+    register:
+      title: השק קונקטור קורסים מחובר שלך בפחות מדקה
+      thank_you:
+        title: תודה על הרשמתך
+        next_steps: "תקבל הודעת אימייל לאישור תוך מספר דקות. <br> <br> אם לא תקבל, אנא בדוק את תיקיית הספאם שלך. <br> <br> אם יש לך שאלות, אנא צור קשר בכתובת הבאה:"
+        support: ניתן לפנות אלינו בכתובת contact@yunoo.io או בטופס <a href=%{link}>יצירת קשר</a>
+    registration_requests:
+      new:
+        title: בקשת הרשמה
+        description: אנא מלא את הטופס למטה כדי לבקש הרשמה
+        get_back: חזור
+        company_or_individual:
+          title: "האם אתה חברה או יחיד?"
+        personal_informations:
+          title: "מידע אישי"
+          description: "אנא מלא את פרטיך האישיים"
+        company_informations:
+          title: "מידע על החברה"
+          description: "אנא מלא את פרטי החברה שלך"
+        address:
+          title: "כתובת"
+          description: "אנא מלא את פרטי הכתובת שלך"
+        choose_items:
+          title: "בחר פריטים"
+          description: "אנא בחר פריטים לבקשתך"
+        finalize_quote:
+          title: "סיים את הבקשה שלך"
+          description: "אנא מלא את פרטי החברה שלך"
+        actions:
+          cancel: "בטל"
+          create_registration_request: "בקש הרשמה"
+          add_line_item: "הוסף שורת פריטים"
+    quotes:
+      accept_modal:
+        title: האם תרצה להוסיף מספר הזמנת רכישה?
+      show:
+        accept: קבל את הצעת המחיר
+        cancel: בטל את הצעת המחיר
+        support_details: אם יש לך בעיות עם הצעת המחיר שלך, תוכל לפנות אלינו באמצעות <a href=%{contact_page_path}>דף יצירת קשר</a>.
+        title:
+          draft: אנא המתן, הצעת המחיר שלך נוצרת...
+          open: הצעת המחיר שלך מוכנה!
+          accepted: תודה שקיבלת את הצעת המחיר
+          canceled: הצעת המחיר בוטלה
+        subtitle:
+          draft: ""
+          accepted: "זו החשבונית שלך (תקבל אותה גם במייל). יש לבצע את התשלום כדי לגשת להדרכה שלך."
+          open: הצעת המחיר שלך מחכה לאישורך. אנא לחץ "קבל" אם ברצונך להמשיך. נשלח אליך באופן אוטומטי את החשבונית.
+          canceled: הצעת המחיר שלך בוטלה
+        important_informations:
+          draft: הצעת המחיר שלך נמצאת בתהליך סיום. אם לא תופיע תוך זמן קצר, אנא בדוק את תיבת הדואר שלך או פנה לתמיכה שלנו.
+          open: הצעת המחיר שלך מחכה לאישורך. אנא לחץ "קבל" אם ברצונך להמשיך. נשלח אליך באופן אוטומטי את החשבונית.
+          canceled: בטלת הצעת מחיר זו והיא אינה תקפה כעת
+      new:
+        get_back: חזור
+        title: בקש הצעת מחיר
+        description: אנא מלא את הטופס למטה ליצירת הצעת מחיר
+        company_or_individual:
+          title: "האם אתה חברה או יחיד?"
+        personal_informations:
+          title: "מידע אישי"
+          description: "אנא מלא את פרטיך האישיים"
+        company_informations:
+          title: "מידע על החברה"
+          description: "אנא מלא את פרטי החברה שלך"
+        address:
+          title: "כתובת"
+          description: "אנא מלא את פרטי הכתובת שלך"
+        choose_items:
+          title: "בחר פריטים"
+          description: "אנא בחר פריטים להצעת המחיר שלך"
+        finalize_quote:
+          title: "סיום הצעת המחיר שלך"
+          description: "אנא מלא את פרטי החברה שלך"
+        actions:
+          cancel: "בטל"
+          create_quote: "צור הצעת מחיר"
+          add_line_item: "הוסף שורת פריט"
+      line_items:
+        add_item: הוסף פריט
+        partials:
+          line_item_fields:
+            remove: "הסר פריט שורה"
+    forced_revocation_links:
+      edit:
+        title: אנא בחר %{required_revocation_count} הרשמות לביטול
+        submit: בטל את ההרשמות הנדרשות
+    authors:
+      show:
+        discover_trainings: גלה את ההכשרות שלהם
+    registration_details:
+      total_time: זמן כולל
+      no_data: אין נתונים זמינים
+      progress: התקדמות
+      global_time: זמן שהושקע
+      certifications: תעודות הסמכה
+      score: ציון
+      status: סטטוס
+      completed_at: הושלם בתאריך
+      result: תוצאה
+    registration:
+      granted_on: נרשם ב־
+    collaborator_modal:
+      registrations: הרשמות
+    collaborator_details:
+      registered_on: נוצר בתאריך
+      email: אימייל
+    select_account:
+      select_account_type:
+        title:
+          default: אנא בחר את סוג החשבון שברצונך ליצור
+          registration_request: לסיום בקשת ההרשמה שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          tiered_with_subscription: לסיום המנוי שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          subscription: לסיום המנוי שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          tiered: לסיום הרכישה שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          free: לסיום ההרשמה שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          payment: לסיום הרכישה שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          invoice: לסיום בקשת החשבונית שלך, אנא בחר את סוג החשבון שברצונך ליצור
+          quote: לסיום בקשת הצעת המחיר שלך, אנא בחר את סוג החשבון שברצונך ליצור
+      individual_account:
+        title: צור חשבון אישי
+        description: החשבון האישי מאפשר לך לעיין בקטלוג ולקנות קורסי הכשרה כדי להתאמן בעצמך.
+      already_have_account:
+        title: כבר יש לך חשבון? היכנס
+        description: ''
+      team_account:
+        title: צור חשבון עסקי
+        description: "<strong>למה ליצור חשבון עסקי?</strong> חשבון עסקי מאפשר לך כמוביל צוות לרכוש מספר קורסי הכשרה ולהקצות כל אחד מהם לעובדים הרלוונטיים. <br> <strong>איך לרשום את הצוות שלך?</strong> כל הקורסים שנרכשו מופיעים בחשבונך. לאחר שהזנת את פרטי חברי הצוות (שם משפחה, שם פרטי, כתובת אימייל), הם יקבלו מייל בכדי שיוכלו לעקוב אחר קורסי ההכשרה שהקצית להם."
+    organization_form:
+      submit: צור חשבון ארגוני
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: משתף פעולה
+          learning_item: הכשרה/קורס
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "שים לב, לאחר השליחה ההקצבות אינן ניתנות לביטול. אנא ודא שלא נעשו שגיאות לפני הקצאת המשאב שלך."
+      enroll_collaborators_modal:
+        confirm: "שים לב, לאחר השליחה ההקצבות אינן ניתנות לביטול. אנא ודא שלא נעשו שגיאות לפני הקצאת המשאבים שלך."
+    search:
+      label: חפש
+      collaborators:
+        placeholder: חפש משתפי פעולה
+      products:
+        placeholder: חפש הכשרות
+    collaborators:
+      show:
+        back_to_organization: חזרה לארגון
+      edit:
+        personal_informations:
+          title: מידע אישי
+          description: נא לשים לב כי לאחר יצירת הלומד ב־LMS, לא ניתן לשנות את כתובת האימייל שלו. גם המידע שמעודכן כאן לא יעודכן ב־LMS אם הלומד כבר נוצר שם.
+      action:
+        update: עדכן
+        cancel: בטל
+    organizations:
+      request_quote: בקש הצעת מחיר
+      sessionable_sessions_details:
+        no_available_sessions: אין מושבים זמינים
+      select_quantity:
+        modal:
+          title: בחר את מספר הלומדים שברצונך להכשיר בקורס זה
+          subtitle: לאחר ביצוע הרכישה תוכל להקצות את ההכשרות ללומדים שלך.
+          learner: לומדים
+          total: סה"כ - כל המיסים יחושבו בעת התשלום
+          cancel: בטל
+      registrations:
+        registrations_for_learning_item:
+          title: הרשמות עבור %{learning_item_title}
+          collaborators: משתפי פעולה נרשמו
+          no_collaborator: אין משתף פעולה שנרשם
+        registrations_for_user:
+          title: פרטי הלומד האישיים
+          registrations: רישום(ים)
+          no_registration: אין רישום
+      collaborators:
+        action:
+          update: עדכן
+          cancel: בטל
+        table:
+          header:
+            collaborators: משתפי פעולה
+            actions: פעולות
+          row:
+            edit: ערוך
+            remove_collaborator_from_organization:
+              confirm: זוהי פעולה הרסנית, כל המידע על משתף הפעולה יימחק. האם אתה בטוח?
+              remove: הסר
+            register: רשום
+      courses:
+        table:
+          header:
+            title: כותרת
+            informations: מידע
+            categories: קטגוריות
+            actions: פעולות
+      new:
+        title:
+          quote: לסיום בקשת הצעת המחיר שלך, אנא <strong>צור חשבון</strong>
+          default: צור חשבון ארגוני
+          registration_request: לסיום בקשת ההרשמה שלך, אנא <strong>צור חשבון</strong>
+          tiered_with_subscription: לסיום המנוי שלך, אנא <strong>צור חשבון</strong>
+          subscription: לסיום המנוי שלך, אנא <strong>צור חשבון</strong>
+          free: לסיום ההרשמה שלך, אנא <strong>צור חשבון</strong>
+          payment: לסיום הרכישה שלך, אנא <strong>צור חשבון</strong>
+          tiered: לסיום הרכישה שלך, אנא <strong>צור חשבון</strong>
+      enrollment_wizard:
+        steps:
+          select_collaborators: בחר את משתפי הפעולה שלך
+          select_courses: בחר קורסים
+          validate_assignations: בדוק את ההרשמות שלך
+          success: "הושלם!"
+        success:
+          title: ברכות, ההזמנות שלך נשלחו.
+          subtitle: 'בעוד מספר דקות תקבל דוא"ל עם סיכום העסקה. לצפייה בעדכונים בלוח המחוונים, טען את הדף מחדש.'
+          reload_dashboard: עדכן את לוח המחוונים
+      enroll_collaborators_wizard:
+        select_all: בחר הכל
+        expected_collaborators_enrolled: אתה תשלח הזמנות למשתפי הפעולה הבאים
+        expected_budget_expenditure: אתה תוציא %{expected_budget_expenditure} עבור עסקה זו
+        expected_credit_expenditure: אתה תוציא %{expected_credit_expenditure} מושבים עבור %{product_title}
+        free_transaction: עסקה זו חינם
+        course: קורס
+        selected_collaborators:
+          one: "משתף פעולה שנבחר"
+          two: "משתפי פעולה שנבחרו"
+          many: "משתפי פעולה שנבחרו"
+          other: "משתפי פעולה שנבחרו"
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: בחר מושבי הכשרה
+        expected_budget_expenditure: אתה תוציא %{expected_budget_expenditure} עבור עסקה זו
+        expected_credit_expenditure: אתה תוציא 1 מושב עבור %{product_title}
+        expected_collaborators_enrolled: אתה תשלח הזמנות למשתפי הפעולה הבאים
+        expected_expenditure:
+          product_free_of_charge: עסקה זו חינם
+        collaborator: משתף פעולה
+        selected_courses:
+          one: "קורס שנבחר"
+          two: "קורסים שנבחרו"
+          many: "קורסים שנבחרו"
+          other: "קורסים שנבחרו"
+      index:
+        title: ארגונים
+        table:
+          header:
+            collaborators_count: מספר משתפי פעולה
+            allow_buy_budget: תקציב לרכישה
+            enable_collaborator_upload: העלאת משתפי פעולה (csv)
+            organization: ארגון
+            learners_count: מספר לומדים
+            organization_owner: מנהל
+            action: פעולה
+            management_mode: מצב ניהול
+      collaborator_list:
+        title: עובדים זכאים להכשרה זו
+      show:
+        learn_more: למד עוד
+        buy_credit: קנה
+        budget:
+          available_budget: תקציב זמין
+          add_budget: מימוש תקציב הכשרה
+          modal:
+            title: מימוש תקציב הכשרה
+            subtitle: אנא הזן את הסכום שברצונך לממש
+        add_collaborator:
+          button: הוסף
+        add_collaborators:
+          title: משתפי פעולה
+          button: העלה רשימה
+        hero_banner:
+          title: למד כיצד להשתמש בלוח הניהול שלך
+          subtitle: לוח הניהול מאפשר לך להקצות את העובדים שלך להכשרה
+          welcome: ברוך הבא
+          view_tutorial: גלה
+        upload_collaborators_list_modal:
+          title: העלה את רשימת משתפי הפעולה שלך
+          subtitle: הרשימה חייבת להתאים לפורמט CSV
+          example_file: קובץ לדוגמה
+          upload_text: העלה את קובץ ה-CSV שלך או גרור ושחרר
+        add_collaborator_modal:
+          title: הוסף משתף פעולה
+          subtitle: אנא מלא את פרטי משתף הפעולה
+        tab:
+          collaborators:
+            title: משתפי הפעולה שלך
+            no_collaborator:
+              title: טרם הוספת משתפי פעולה
+              subtitle: אנא הוסף משתפי פעולה כדי להמשיך
+              add_collaborator: הוסף משתף פעולה
+              add_collaborators: הוסף משתפי פעולה (csv)
+          products:
+            title: ההכשרות שלך
+        rows:
+          sessions: מפגשים
+          free_of_charge: חינם
+          always_available: גישה חופשית
+          collaborators_enrolled: משתפי פעולה רשומים
+          no_seats_available: אין מקומות פנויים
+          available_seats:
+            one: "מקום אחד זמין"
+            two: "%{count} מקומות פנויים"
+            many: "%{count} מקומות פנויים"
+            other: "%{count} מקומות פנויים"
+          submit: הרשם
+        universal_credits:
+          title: מושבים אוניברסליים
+    modal:
+      cancel: בטל
+      submit: שלח
+      close: סגור
+      enroll_collaborators_wizard:
+        title: הירשם לקורס עבור משתף פעולה
+        subtitle: אנא עקוב אחר השלבים השונים כדי לשלוח את ההזמנות שלך
+        submit: שלח
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: אין לך עובדים הזכאים להכשרה זו
+        title: רשום את עובדיך לקורס
+        subtitle: אנא עקוב אחר השלבים השונים כדי לשלוח את ההזמנות שלך
+        submit: שלח
+    price_recurring_interval:
+      short:
+        day: יו.
+        week: שי.
+        month: חו.
+        year: שי"ש.
+    maintenances:
+      show:
+        title: '%{account_name} בטיפול תחזוקה!'
+        message: מצטערים על אי הנוחות, אך אנו מבצעים תחזוקה כעת. נחזור לפעילות בקרוב!
+        team: 'צוות %{account_name}.'
+    invoices:
+      line_items:
+        add_item: הוסף מוצר
+        partials:
+          line_item_fields:
+            remove: הסר מוצר
+      new:
+        line_items:
+          add_item: הוסף מוצר
+        title: בקש חשבונית
+        description: אנא מלא את הטופס למטה כדי ליצור חשבונית - תוכל לשלם אותה אונליין או באמצעות העברה בנקאית בהמשך
+        finalize_invoice_billing_detail_form:
+          title: "סיים את יצירת החשבונית שלך"
+          description: "לחץ על הכפתור למטה כדי לסיים את יצירת החשבונית שלך"
+        company_or_individual:
+          title: "אתה חברה או יחיד?"
+        personal_informations:
+          title: "מידע אישי"
+          description: "אנא מלא את המידע האישי שלך"
+        purchase_order:
+          title: "מספר הזמנת רכש"
+          description: "אנא הזן את מספר הזמנת הרכש אם ברצונך שייראה בחשבונית"
+        company_informations:
+          title: "מידע על החברה"
+          description: "אנא מלא את מידע החברה שלך"
+        address:
+          title: "כתובת"
+          description: "אנא מלא את פרטי הכתובת שלך"
+        choose_items:
+          title: "בחר פריטים"
+          description: "אנא בחר פריטים עבור החשבונית שלך"
+        finalize_invoice:
+          title: "סיים את החשבונית שלך"
+          description: "אנא מלא את מידע החברה שלך"
+        actions:
+          create_invoice: "צור חשבונית"
+      show:
+        bic: BIC
+        iban: IBAN
+        bank_name: בנק
+        access_trainings: גישה להכשרות שלך
+        download_invoice: הורד את החשבונית שלך
+        pay_invoice_now: ניתן לשלם את החשבונית אונליין באמצעות לחיצה על הכפתור הבא
+        or: או
+        pay_by_wire_transfer: "ניתן לשלם בהעברה בנקאית לחשבון הבא:"
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_name: בנק
+        support_details: במקרה של בעיות עם ההכשרה, ניתן לפנות אלינו דרך <a href=%{contact_page_path}>דף יצירת קשר<a/>.
+        subtotal: סה"כ (ללא מע"מ)
+        title:
+          draft: נא להמתין, החשבונית שלך נוצרת...
+          open: החשבונית שלך מוכנה
+          paid: תודה על התשלום שלך
+          generating: נא להמתין, החשבונית שלך נוצרת...
+          generated: החשבונית שלך מוכנה
+        subtitle:
+          generating: "נא להמתין בזמן שאנו מייצרים את החשבונית שלך."
+          generated: "ניתן להוריד את החשבונית על ידי לחיצה על הכפתור למטה. כמו כן, תקבל אותה במייל."
+      yunoo_invoice:
+        title: החשבונית שלך
+        created_at: נוצר בתאריך
+        tax_number: מספר מע"מ
+        payment_method:
+          label: שיטת תשלום
+          card: כרטיס
+        header:
+          item:
+            designation: תיאור
+            quantity: כמות
+            total_with_tax: סה"כ (כולל מס)
+            total_without_tax: סה"כ (ללא מס)
+          total_without_tax: סה"כ (ללא מס)
+          total_discount: הנחה
+          total_tax: מיסים
+          total_with_tax: סה"כ (כולל מס)
+          total_with_tax_and_discount: סה"כ (כולל מס והנחות)
+    privacy_policy: מדיניות פרטיות
+    thank_you:
+      subtitle_opportunity: הבקשה שלך נשלחה. נחזור אליך בהקדם האפשרי.
+      no_sso: אנא בדוק את האימייל שלך כדי לגשת להכשרה בפלטפורמת ההכשרות שלנו.
+      no_lms: צוות שלנו יצור איתך קשר בקרוב כדי לתת לך גישה להכשרות שלך
+      about_enterprise_training: כעת עליך להיכנס למרחב העסקי שלך כדי להקצות את העובדים שלך לקורסים השונים שרכשת.
+      title: תודה
+      subtitle: התשלום שלך הושלם בהצלחה ותוכל להתחיל את הקורס בקרוב!
+      subtitle_registration_request:
+        pending: בקשת ההרשמה שלך נשלחה. תקבל הודעה באימייל כאשר סטטוס הבקשה ישתנה
+        approved: בקשת ההרשמה שלך אושרה. תקבל הודעה באימייל כאשר ההכשרה שלך תהיה זמינה
+        rejected: בקשת ההרשמה שלך נדחתה. תקבל הודעה באימייל
+        approved_subject_to_payment: בקשת ההרשמה שלך אושרה בכפוף לתשלום. תקבל קישור לתשלום באימייל לסיום ההרשמה
+        payment_completed: התשלום שלך התקבל. תקבל דיווח באימייל עם הגישה להכשרות שלך
+      cta: גש לקורס
+      important_informations: חשוב
+      enterprise_space: גש ללוח המחוונים
+      about_training:
+        access_training_button: ההכשרה שלך זמינה במרחב ההכשרות שלך. תוכל לגשת אליה ישירות על ידי לחיצה על הכפתור ליד הודעה זו. כמו כן תקבל אימייל עם פרטי הגישה שלך.
+        no_access_training_button: ההכשרה שלך זמינה במרחב ההכשרות שלך. תקבל אימייל עם פרטי הגישה שלך.
+      support: תמיכה
+      support_details: במקרה של בעיות עם ההכשרה, ניתן לפנות אלינו דרך <a href=%{contact_page_path}>דף יצירת קשר<a/>.
+      contect_page: דף יצירת קשר
+      training_available: ההכשרה שלך זמינה!
+    cart:
+      show:
+        tax_info: מיסים, אם ישנם, יחושבו בעת התשלום.
+        order_summary: סיכום הזמנה
+        total: סך הכל
+        title: עגלה שלך
+        checkout: ל_Checkout_
+        by_author: על ידי
+        remove: הסר
+        empty_cart: העגלה שלך ריקה.
+        continue_shopping: המשך לקנות כדי למצוא קורס
+        continue_sales: המשך בקניות
+        alert:
+          added_successfully: '%{item_name} נוסף לעגלה בהצלחה'
+          removed_successfully: '%{item_name} הוסר מהעגלה בהצלחה'
+    header:
+      search_input:
+        placeholder: חפש קורסים
+    devise:
+      omniauth:
+        google_auth: המשך עם Google
+        facebook_auth: המשך עם Facebook
+      passwords:
+        new:
+          title: שכחת סיסמה
+          change_password: שנה את הסיסמה שלך
+        edit:
+          new_password: סיסמה חדשה
+          confirm_password: "אשר סיסמה חדשה"
+          change_password: "שנה סיסמה"
+      confirmations:
+        new:
+          title: שלח הוראות לאישור
+          cta: שלח הוראות
+      invitations:
+        edit:
+          first_name: שם פרטי
+          last_name: שם משפחה
+          password: סיסמה
+          password_confirmation: אישור סיסמה
+      registrations:
+        new:
+          account_type:
+            label: איזה סוג חשבון ברצונך ליצור?
+            individual_learner: חשבון אישי (כדי להתאמן בעצמך)
+            team: חשבון קבוצתי (כדי לאמן את הצוות שלך)
+          title_checkout_started_html:
+            registration_request: לסיום בקשת ההרשמה שלך, אנא <strong>צור חשבון</strong>
+            tiered_with_subscription: לסיום המנוי שלך, אנא <strong>צור חשבון</strong>
+            subscription: לסיום המנוי שלך, אנא <strong>צור חשבון</strong>
+            default: לסיום הרכישה שלך, אנא <strong>צור חשבון</strong>
+            free: לסיום ההרשמה שלך, אנא <strong>צור חשבון</strong>
+            payment: לסיום הרכישה שלך, אנא <strong>צור חשבון</strong>
+            tiered: לסיום הרכישה שלך, אנא <strong>צור חשבון</strong>
+            invoice: לסיום בקשת החשבונית שלך, אנא <strong>צור חשבון</strong>
+            quote: לסיום בקשת הצעת המחיר שלך, אנא <strong>צור חשבון</strong>
+          title: צור חשבון
+          first_name: שם פרטי
+          last_name: שם משפחה
+          email: אימייל
+          password: סיסמה
+          password_confirmation: אישור סיסמה
+          create_account: צור את החשבון שלי
+      sessions:
+        new:
+          title: התחבר
+          connect: התחבר
+          remember_me: זכור אותי
+          email: אימייל
+          password: סיסמה
+          title_ruc: ברוכים הבאים ל-Rise Up Content! כיצד תרצה להיכנס?
+          login_as_client:
+            title: התחבר כלקוח
+            description: כדי לגשת לתוכן שלך, אנא התחבר דרך הפלטפורמה שלך. הזן את כתובת ה-URL של הפלטפורמה שלך למטה, ונוביל אותך לדף הכניסה.
+            platform_url: כתובת URL של הפלטפורמה שלך
+          not_a_client:
+            title: עדיין לא לקוח?
+            description: צור קשר היום כדי לשוחח עם אחד המומחים שלנו ולגלות כיצד אנו יכולים להגדיר את חשבונך.
+      shared:
+        links:
+          already_client: כבר לקוח?
+          not_client_yet: עדיין לא לקוח?
+          create_account: צור חשבון
+          forgot_password: שכחת סיסמה
+          not_received_confirmation_email: לא קיבלת מייל אישור?
+          login: התחבר
+    sessions:
+      info: הלומד יקבל גישה לכל הסשנים
+      unlimited_seats: מושבים ללא הגבלה
+      no_seats_available: אין מקומות פנויים
+      available_seats:
+        one: "מקום אחד זמין"
+        two: "%{count} מקומות פנויים"
+        many: "%{count} מקומות פנויים"
+        other: "%{count} מקומות פנויים"
+      starting_from: מתחיל מ
+      from: מ
+      to: עד
+    terms_and_conditions: תנאים והגבלות
+    training_request_modal:
+      title: הגש את בקשת ההכשרה שלך
+      subtitle: ניצור קשר בהקדם האפשרי.
+      form:
+        info: בהגשת טופס זה, אתה מסכים כי נתוניך עשויים לשמש על ידי %{account_name} ליצירת קשר והצעת הצעות הכשרה.<br/> <a class='font-bold' href=%{privacy_policy_url}>למידע נוסף על ניהול הנתונים וזכויותיך.</a>
+        first_name: שם פרטי
+        last_name: שם משפחה
+        company_name: חברה
+        learner_count: מספר לומדים להכשרה
+        phone_number: טלפון
+        email: אימייל
+        message: הודעה
+        submit: אשר
+    callback_modal:
+      title: טופס יצירת קשר
+      subtitle: ניצור קשר בהקדם האפשרי.
+      form:
+        info: בהגשת טופס זה, אתה מסכים כי נתוניך עשויים לשמש על ידי %{account_name} ליצירת קשר והצעת הצעות הכשרה.<br/> <a class='font-bold' href=%{privacy_policy_url}>למידע נוסף על ניהול הנתונים וזכויותיך.</a>
+        first_name: שם פרטי
+        last_name: שם משפחה
+        phone_number: טלפון
+        email: אימייל
+        message: הודעה
+        submit: אשר
+    products:
+      search_bar:
+        placeholder: חפש...
+      search:
+        without_query:
+          result: "%{results_count} תוצאה"
+          results: "%{results_count} תוצאות"
+        result: '%{results_count} תוצאה עבור "%{query}"'
+        results: '%{results_count} תוצאות עבור "%{query}"'
+      price:
+        with_tax: כולל מס
+        without_tax: ללא מס
+      filters:
+        title: מסננים
+        fundings:
+          cpf: CPF
+        checkout_types:
+          payment: קורסים
+          subscription: מנויים
+          free: קורסים חינם
+      show:
+        registration_request: הירשם
+        invoice_request: בקש חשבונית
+        request_quote: בקש הצעת מחיר
+        register: הירשם
+        duration:
+          content: מתוכן
+        cpf_info:
+          cta_text: בדוק זכויות CPF שלך
+          title: ההכשרה הזו יכולה להיות ממומנת על ידי זכויות ה־CPF שלך
+        cpf_modal:
+          title: אני מתעדכן בחינם וללא התחייבות
+          success:
+            title: ברכות, בקשתך התקבלה.
+            subtitle: כדי לסיים הרשמה זו, יש לגשת לאתר הממשל ולעקוב אחרי השלבים הבאים
+            finalize_subscription_step_1:
+              title: צור חשבון הכשרה באתר הממשל (דקה אחת)
+              subtitle: צור את חשבון ההכשרה שלך או התחבר
+            finalize_subscription_step_2:
+              title: גש לדף ההכשרה
+              subtitle: לחץ על "צור את קובץ ההרשמה שלי" ומלא את המידע הנדרש
+            finalize_subscription_step_3:
+              title: שַׁלֵּם את היתרה
+              subtitle: אם נותרה תוספת חוב לאחר הפחתת סכום זכויות ההכשרה שלך, יש לשלם אותה באתר הממשל כדי להשלים את ההרשמה.
+          cpf_form:
+            contact_level:
+              prompt: בחר רמה
+            contact_kind:
+              prompt: בחר
+        frequently_asked_questions: שאלות נפוצות
+        testimonials: המלצות
+        download_course_program_pdf: הורד את תוכנית ההכשרה
+        select_quantity:
+          label: בחר מספר העובדים שברצונך להכשיר
+        buy_for_collaborators: הכשיר את העובדים שלך
+        train_collaborators: הכשיר את העובדים שלך
+        program_duration:
+          hours: '%{hours} ש׳.'
+          minutes: '%{minutes} דק׳'
+        indicative_price: המחיר עשוי להשתנות בהתאם למפגש
+        select_session:
+          no_available_sessions: אין מפגשים זמינים כרגע
+          subtitle: אנא בחר מפגש
+          label: אנא בחר מפגש
+          price: מחיר
+          advantages: מבצעים
+          add_to_cart: הוסף לעגלה
+          buy_now_cta: קנה עכשיו
+        buy_now_cta: קנה עכשיו
+        subscribe_cta: הירשם
+        free_subscribe_cta: הרשם
+        price_free: חינם
+        recommendation: קורס נוסף שאולי יעניין אותך
+        recommendations: קורסים נוספים שאולי יעניינו אותך
+        access_course:
+          cta_text: גש לקורס
+          confirm_redirection: אתה עומד להיות מנותב לפלטפורמת הלמידה שלנו.
+          wait: אנא המתן... ההרשמה שלך מתבצעת. אם כפתור הגישה לא מופיע, בדוק את תיבת הדואר שלך כדי לגשת למרחב ההכשרה שלך.
+        session_selectable_cta: בחר מפגש
+        callback_cta: פרטי בקשה
+        description: לסיכום
+        prerequisites: דרישות מוקדמות
+        goals: מטרות
+        view_more_course_modules: הצג עוד
+        view_less_course_modules: הצג פחות
+        course_modules: מודולי קורס
+        trainer: מדריך
+      index:
+        featured_funding:
+          cpf: קורסים במימון CPF
+        featured_checkout_mode:
+          payment: קורסים לפי דרישה
+          subscription: הצעות מנוי
+          free: קורסים חינמיים
+        filter_by_funding: סנן לפי סוג מימון
+        filter_by_acquisition_mode: סנן לפי הצעות
+        filter_by_language: סנן לפי שפה
+        filter_by_skill: סנן לפי מיומנות
+        filter_by_category: סנן לפי קטגוריה
+        filter_by_entity: סנן לפי שותף
+        filter_by_duration: סנן לפי משך (בדקות)
+        featured_category: 'קורסים ב־%{category}'
+        featured_language: 'קורסים ב'
+        admin:
+          no_programs:
+            subtitle: אנא עבור ל
+            title: עדיין לא פרסמת קורס
+            message: תוכל להתאים אישית את עיצוב האתר שלך ולייבא את כל הקורסים שלך מ־360Learning.
+        customer:
+          no_programs:
+            subtitle: אין לנו קורסים זמינים כרגע
+            message: חזור בקרוב לגלות את הקורסים שלנו...
+    programs:
+      date:
+        starting_from: מתחלף ב
+      price:
+        starting_from: מ־
+      next_session_tag: 'הסדנה הבאה: '
+      upcoming_tag: בקרוב
+      index:
+        featured_category: 'קורסים ב־%{category}'
+        featured_language: 'קורסים ב'
+        admin:
+          no_programs:
+            subtitle: אנא עבור ל
+            title: עדיין לא פרסמת קורס
+            message: תוכל להתאים אישית את עיצוב האתר שלך ולייבא את כל הקורסים שלך מ־360Learning.
+        customer:
+          no_programs:
+            subtitle: אין לנו קורסים זמינים כרגע
+            message: חזור בקרוב לגלות את הקורסים שלנו...
+      show:
+        program_duration:
+          hours: '%{hours} ש׳'
+          minutes: '%{minutes} דק׳'
+        indicative_price: המחיר עשוי להשתנות בהתאם לסדנה
+        select_session:
+          label: אנא בחר סדנה
+          price: מחיר
+          advantages: מבצעים
+          add_to_cart: הוסף לעגלה
+          buy_now_cta: קנה עכשיו
+        buy_now_cta: קנה עכשיו
+        recommendation: קורס נוסף שעשוי לעניין אותך
+        recommendations: קורסים נוספים שעשויים לעניין אותך
+        access_course: גש לקורס
+        session_selectable_cta: בחר סדנה
+        callback_cta: בקש פרטים
+        description: בקצרה
+        goals: מטרות
+        course_modules: מודולי הקורס
+        trainer: מרצה
+    users:
+      update:
+        success: המידע האישי עודכן בהצלחה
+      edit:
+        title: מידע אישי
+        form:
+          info: על ידי שליחת טופס זה, אתה מסכים שהנתונים שלך עשויים לשמש על ידי %{account_name} ליצירת קשר ולהציע לך הצעות הכשרה.<br/> <a class=\"font-bold\" href=%{privacy_policy_url}>למידע נוסף על ניהול הנתונים שלך וזכויותיך.</a>
+          first_name: שם פרטי
+          last_name: שם משפחה
+          phone_number: טלפון
+          email: אימייל
+          message: הודעה
+          submit: שמור
+      show:
+        page_title: פרופיל
+        registration_request: בקשות רישום
+        organization: ארגון
+        quotes: "ציטוטים"
+        pdf_link: "קישור PDF"
+        status: "סטטוס"
+        creation_date: "תאריך יצירה"
+        actions: "פעולות"
+        view_pdf: "הצג PDF"
+        no_pdf_attached: "אין קובץ PDF מצורף"
+        accept: "קבל"
+        cancel: "ביטול"
+        pay_invoice: "שלם את החשבונית באינטרנט"
+        see_invoice: "ראה חשבונית"
+        are_you_sure: "אתה בטוח?"
+        subscriptions: המנויים שלך
+        edit: עריכה
+        no_registrations: עדיין לא רכשת קורסים.
+        cta_text: 'גישה'
+        heading: הפרופיל שלי
+        courses: הקורסים שלך
+        download: הורד
+        full_name: שם מלא
+        email: אימייל
+        subtitle: פרטים אישיים, חשבוניות וקורסים
+        invoices: חשבוניות
+        download_invoice: חשבונית מספר %{invoice_number} שהונפקה ב־%{invoice_date}
+        access_catalog: גש לקטלוג הקורסים
+        no_invoices: אין לך חשבוניות.
+        opportunities:
+          title: הצעות המחיר שלך
+          created_at: תאריך יצירה
+          status: סטטוס
+          line_items: מוצרים
+        stripe_customer_portal:
+          access: נהל תשלומים
+          handle_subscriptions: ותהשלמות
+    contact:
+      submit: שלח
+      cancel: בטל
+      optional: אופציונלי
+      max_chars: מקסימום %{max} תווים
+    pagination:
+      previous: הקודם
+      next: הבא
+      truncate: ...
+  admin:
+    registration_requests:
+      payment_link_sent: קישור התשלום נשלח בהצלחה
+      missing_stripe_price_id: אנא מלא את מזהה המחיר של Stripe
+      inconsistent_stripe_payment_mode: מצבי תשלום Stripe במוצרים המשוייכים לבקשת ההרשמה אינם עקביים, איננו יכולים לייצר קישור לתשלום. אנא ודא שכל המוצרים שלך משתמשים באותו מצב תשלום.
+      registration_request_rejected: בקשת הרשמה נדחתה
+      registration_request_approved: בקשת הרשמה אושרה
+      approve_modal:
+        title: אשר בקשת הרשמה
+        description: אנא בחר כיצד ברצונך להתקדם עם בקשת ההרשמה הזו. תוכל לאשר אותה מיידית, לאשר בכפוף לתשלום, או לדחות במידת הצורך.
+        send_payment_link:
+          label: שלח קישור לתשלום
+        reject: דחה
+        approve: אשר
+        approve_subject_to_payment: אשר בכפוף לתשלום
+    organizations:
+      buttons:
+        add_organization_owner: הוסף בעל חשבון ארגון
+        remove_organization_owner: הסר בעל חשבון ארגון
+      remove_organization_owner:
+        success: המנהל הוסר בהצלחה
+    page_builder: מערכת ניהול תוכן (CMS)
+    activate_stripe: הפעל סטריפ
+    translatable_attributes:
+      title: מאפיינים לתרגום
+      description: אלה הם המאפיינים שניתן לתרגם לשפות שהוגדרו עבור חשבון זה.
+    draft: טיוטה
+    published_in: פורסם ב
+    products:
+      price_cents_currencies:
+        currency: מטבע
+        price_without_tax: מחיר ללא מע"מ
+        price_with_tax: מחיר עם מע"מ
+        create_product: צור מוצר
+      new:
+        prefill_inputs_title: מילוי מראש עם נתונים קיימים
+        prefill_inputs: האם ברצונך למלא מראש את הטופס (כותרת, תיאור, כישורים, מחבר, קטגוריות) עם הנתונים ממערכת ה-LMS שלך?
+        cancel: בטל
+        validate: אשר
+    payment_transactions:
+      regenerate_invoice:
+        cta: יצירת חשבונית מחדש
+        success: החשבונית מתעדכנת מחדש, חזור בעוד מספר שניות להורדה חוזרת
+    actions:
+      new_organization_credit: יצירת מושבים
+      administer: ניהול
+    select_version_language: בחר שפת גרסה
+    translatable_field: שדה לתרגום
+    logout: התנתק
+    import_cta: ייבא %{lms_name}
+    boolean:
+      false: "שקר"
+      true: "אמת"
+    administrators:
+      errors:
+        invalid_email: זה אינו דואר אלקטרוני תקין
+    users:
+      errors:
+        invalid_email: זה אינו דואר אלקטרוני תקין
+    organizations_owners:
+      errors:
+        invalid_email: נא לציין כתובת דוא"ל תקינה
+        organization_owner_already_exists: קיים כבר בעל ארגון, נא להסירו לפני הוספת אחר חדש
+    mobility_translations:
+      title_form: תרגום עבור
+      title_form_in: ב
+      new: צור תרגום זה
+      edit: ערוך תרגום זה
+    programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo מאפשרת לך להגדיר מצבי הרשמה שונים
+          unique: '<strong>ייחודי</strong> : יש לך רק מפגש ארוך אחד לתוכנית. המשתמש נוסף אוטומטית למפגש עם <strong>תאריך תחילת המוקדם ביותר - עבר או עתיד</strong> ושיש לו <strong>תאריך סיום עתידי</strong>.'
+          selectable: '<strong>לבחירה</strong> : המשתמש יכול לבחור את המפגשים המתאימים לו ביותר. המפגשים הזמינים למשתמשים יהיו חייבים להכיל <strong>תאריך סיום עתידי</strong>.'
+      image_cover_purge:
+        success: תמונת העטיפה נמחקה בהצלחה
+      import:
+        errors:
+          no_creds: אנא מלא פרטי API של ה-LMS שלך בלשונית ההגדרות הכלליות
+        wait: מייבא כעת מה-LMS, אנא טען מחדש את הדף בעוד מספר שניות
+    form:
+      submit: שמור
+      create: צור
+    placeholders:
+      font_css_rule: הוסף את חוק ה-CSS font-family (לדוגמה, 'Raleway', sans-serif;) עבור הטיפוגרפיה שלך
+      font_href: הכנס קישור לפונט שלך (לדוגמה, https://fonts.googleapis.com/css2?family=Raleway)
+      product_author_id: מחברים
+  ctas:
+    cart:
+      add: הוסף לעגלה
+      remove: הסר מהעגלה
+      access: עבור לעגלה
+  cookie_banner:
+    cookies: עוגיות
+    authorizations: הרשאות
+    accept: קבל הכל
+    choose: בחר
+    no_thanks: סרב הכל
+    accept_general: בהמשך בגלישה באתר זה, אתה מסכים לשימוש בעוגיות לשיפור חווייתך ולהצגת תוכן המותאם לצרכיך. באפשרותך להתנגד לשימוש זה בכל עת.
+    authorizing: אתה יכול לבחור מה לאשר
+    required: עוגיות נחוצות בלבד
+    performance: עוגיות ביצועים
+    features: תכונות עוגיות
+    personnalization: עוגיות התאמה אישית
+    advertising: עוגיות פרסום
+    save: שמור

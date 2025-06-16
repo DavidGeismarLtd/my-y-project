@@ -17,7 +17,7 @@ it:
           content_image_description_list:
             list_item_1:
               title: "Cos'è?"
-              description: "Un'offerta esclusiva Rise Up che ti permette di creare la tua playlist ideale selezionando i migliori contenuti da più fornitori—<b>tutto all'interno di un'unica offerta!</b>"
+              description: "Un'offerta esclusiva Rise Up che ti permette di creare la tua playlist ideale selezionando i migliori contenuti da più fornitori—<b>tutto in un'unica offerta!</b>"
             list_item_2:
               title: "Per chi è?"
               description: "Per i clienti Rise Up che formano i propri dipendenti internamente e cercano una soluzione di e-learning flessibile, coinvolgente e ottimizzata."
@@ -27,23 +27,23 @@ it:
             description: "Offri contenuti adattati alla lingua, al livello e al ritmo di apprendimento dei tuoi dipendenti."
             list_item_1:
               title: "Seleziona il tuo contenuto"
-              description: "Sfoglia e scegli un minimo di 5 contenuti che meglio si adattano alle tue esigenze."
+              description: "Sfoglia e scegli almeno 5 contenuti adatti alle tue esigenze."
             list_item_2:
-              title: "Test delle tue selezioni"
-              description: "Prova il contenuto selezionato senza alcun impegno e verifica come si adatta alle tue esigenze."
+              title: "Testa gli elementi selezionati"
+              description: "Prova i contenuti selezionati senza impegno e verifica se corrispondono alle tue esigenze."
             list_item_3:
               title: "Convalida la tua playlist"
-              description: "Conferma le tue selezioni e ricevi un preventivo personalizzato. Se necessario, consulta il nostro esperto per affinare la tua playlist."
+              description: "Conferma gli elementi che hai selezionato e ricevi un preventivo personalizzato. Se necessario, consulta un nostro esperto per mettere a punto la tua playlist."
             list_item_4:
               title: "Integrazione"
-              description: "Una volta confermata, Rise Up integra la tua playlist direttamente nella tua piattaforma per un utilizzo immediato."
+              description: "Una volta confermata la playlist, Rise Up la integra nella tua piattaforma, pronta per l'uso."
           content_logos_list:
             title: "I nostri partner"
             subtitle: "I nostri migliori fornitori di contenuti"
             cta: "Vedi tutti i partner"
           content_logos_list_2:
             title: "I nostri clienti"
-            subtitle: "Fiducia di"
+            subtitle: "Scelto da"
           feature_key_points:
             title: "I nostri valori chiave"
             subtitle: "Esplora tutti i nostri servizi digitali di presentazione"
@@ -67,14 +67,14 @@ it:
               text: "Vedi tutti i corsi"
               href: "#"
             list_title: "Conformità"
-            list_title_2: "Gestione e Leadership"
-            list_title_3: "Tecnico"
+            list_title_2: "Gestione e leadership"
+            list_title_3: "Tecnica"
           shop_categories:
             title: "Le nostre categorie"
             subtitle: "Scopri tutte le categorie"
           feature_featured_course:
-            title: "In evidenza un <b>Corso Principale</b>"
-            description: "Scopri e pratica le tecniche di ascolto per migliorare il tuo comportamento verbale e non verbale. Una competenza ultra-trasversale, utile in qualsiasi situazione di comunicazione interpersonale."
+            title: "<b>Corso/b> in evidenza"
+            description: "Impara e metti in pratica le tecniche di ascolto per migliorare la tua comunicazione verbale e non verbale. Una competenza trasversale utile in qualsiasi situazione di comunicazione interpersonale."
             cta:
               text: "Leggi di più"
               href: "#"

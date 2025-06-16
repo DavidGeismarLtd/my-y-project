@@ -1,0 +1,148 @@
+lt:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nauja organizacija"
+      authors:
+        title: "Autoriai"
+      index:
+        title: "Pradžia"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content <b>grojaraštis</b> Geriausias e-mokymasis viename pasiūlyme!"
+            subtitle: "Su \"Rise Up Content\" prenumeratos pasiūlymu pagerinkite savo mokinių mokymosi patirtį per tikslinius ir interaktyvius internetinius mokymus."
+            cta: "Daugiau apie mus"
+            cta_primary: "Peržiūrėkite mūsų kursus"
+          content_image_description_list:
+            list_item_1:
+              title: "Kas tai?"
+              description: "Išskirtinis \"Rise Up\" pasiūlymas, leidžiantis susikurti idealų grojaraštį, pasirenkant geriausią kelių tiekėjų turinį –<b> visa tai viename pasiūlyme!</b>"
+            list_item_2:
+              title: "Kam tai skirta?"
+              description: "\"Rise Up\" klientams, kurie savo darbuotojus moko viduje ir ieško lanksčių, įtraukiančių ir optimizuotų e. mokymosi sprendimų."
+          feature_process_list:
+            title: "Grojaraštis"
+            subtitle: "Kaip veikia grojaraščiai?"
+            description: "Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui."
+            list_item_1:
+              title: "Pasirinkite savo turinį"
+              description: "Naršykite ir išsirinkite bent 5 turinio dalis, kurios geriausiai atitinka jūsų poreikius."
+            list_item_2:
+              title: "Išbandykite savo pasirinkimus"
+              description: "Išbandykite pasirinktą turinį be jokių įsipareigojimų ir pažiūrėkite, kaip jis atitinka jūsų poreikius."
+            list_item_3:
+              title: "Patvirtinkite savo grojaraštį"
+              description: "Patvirtinkite savo pasirinkimus ir gaukite suasmenintą pasiūlymą. Jei reikia, pasitarkite su mūsų ekspertu, kad tiksliai suderintumėte savo grojaraštį."
+            list_item_4:
+              title: "Integracija"
+              description: "Patvirtinus, \"Rise Up\" integruoja jūsų grojaraštį tiesiai į jūsų platformą, kad galėtumėte nedelsdami ja naudotis."
+          content_logos_list:
+            title: "Mūsų partneriai"
+            subtitle: "Mūsų geriausi turinio tiekėjai"
+            cta: "Žiūrėti visus partnerius"
+          content_logos_list_2:
+            title: "Mūsų klientai"
+            subtitle: "Pasitiki"
+          feature_key_points:
+            title: "Mūsų pagrindinės vertybės"
+            subtitle: "Naršykite visas mūsų pristatymo skaitmenines paslaugas"
+            list_item_1:
+              title: "Universalus ir tikslinis"
+              description: "Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Pasinaudokite turiniu, greitai ir lengvai integruotu į jūsų \"Rise Up LMS/LXP\"."
+            list_item_3:
+              title: "Ekspertas"
+              description: "Pasinaudokite mūsų mokomųjų dizainerių ir turinio kūrėjų patirtimi."
+          feature_inline_details:
+            title: "Grojaraštis"
+            subtitle: "Kaip veikia grojaraščiai?"
+            description: "Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui. Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui. Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui. Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui. Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui. Pasiūlykite turinį, pritaikytą jūsų darbuotojų kalbai, lygiui ir mokymosi tempui."
+          shop_spotlight_courses:
+            title: "Kursuose dėmesio centre"
+            subtitle: "Sužinokite daugiau apie populiariausią mūsų vartotojų mėnesio turinį."
+            cta:
+              text: "Žiūrėti visus kursus"
+              href: "#"
+            list_title: "Atitiktis"
+            list_title_2: "Valdymas ir lyderystė"
+            list_title_3: "Techninis"
+          shop_categories:
+            title: "Mūsų kategorijos"
+            subtitle: "Susipažinkite su visomis kategorijomis"
+          feature_featured_course:
+            title: "<b>Geriausių kursų</b> akcentai"
+            description: "Atraskite ir praktikuokite klausymosi technikas, kad pagerintumėte savo žodinį ir nežodinį elgesį. Universalus įgūdis, naudingas bet kokioje tarpasmeninio bendravimo situacijoje."
+            cta:
+              text: "Skaityti daugiau"
+              href: "#"
+          content_video_and_description:
+            title: "Geresnis bendravimas per <b>aktyvų klausymą</b>"
+            description: "Atraskite ir praktikuokite klausymosi technikas, kad pagerintumėte savo žodinį ir nežodinį elgesį. Ypač universalus įgūdis, naudingas bet kokioje tarpasmeninio bendravimo situacijoje."
+            cta:
+              text: "Skaityti daugiau"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Mes jus mokome debesų kompiuterijos jau 30 metų!"
+          testimonial_slider:
+            title: "Atsiliepimai"
+            subtitle: "Ką žmonės sako apie mus"
+          contact_content_image:
+            title: "Raskite tinkamą kursą sau"
+            body: "Lengvai raskite tobulą kursą pagal savo poreikius arba leiskite mūsų išmaniosioms rekomendacijoms jus nukreipti į geriausią mokymosi patirtį."
+            cta_primary:
+              text: "Išbandykite mūsų turinį"
+              href: "#"
+            cta_secondary:
+              text: "Susisiekite su mumis"
+              href: "#"
+            contact_function: "Draudimo konsultantas"
+            contact_us_title: "Susisiekite su mumis"
+            skill_1:
+              title: "Minkštieji įgūdžiai"
+            skill_2:
+              title: "Kietieji įgūdžiai"
+            skill_3:
+              title: "Reguliavimo kursai"
+          footer_01:
+            catch_phrase: "Paruošti darbuotojus karjeros pokyčiams per kvalifikacijos kėlimą"
+      contact:
+        title: "Susisiekite su mumis"
+        sections:
+          contact_simple:
+            title: "Susisiekite su mumis"
+            body: "Lorem ipsum..."
+            form_title: "Siųsti žinutę"
+      select_account:
+        title: "Pasirinkite paskyrą"
+        sections:
+          select_account:
+            individual_account_title: "Sukurti asmeninę paskyrą"
+            individual_account_body: "Asmeninė paskyra leidžia jums peržiūrėti katalogą ir įsigyti mokymo kursus, skirtus mokytis savarankiškai."
+            team_account_title: "Sukurti verslo paskyrą"
+            team_account_body: "<strong>Kodėl verta kurti verslo paskyrą?</strong> Verslo paskyra leidžia komandos vadovui įsigyti kelis mokymo kursus ir priskirti kiekvieną iš jų atitinkamiems darbuotojams. <br> <strong>Kaip užregistruoti savo komandą?</strong> Visi įsigyti mokymo kursai yra išvardyti jūsų paskyroje. Įvedę savo komandos narių informaciją (pavardę, vardą, el. pašto adresą), jie gaus el. laišką, kad galėtų sekti jiems priskirtus mokymo kursus."
+            existing_account_title: "Jau turite paskyrą? Prisijungti"
+            existing_account_body: ""
+          account_01:
+            title: "Pasirinkite norimos sukurti paskyros tipą"
+            individual_account_title: "Sukurti asmeninę paskyrą"
+            individual_account_body: ""
+            team_account_title: "Sukurti verslo paskyrą"
+            team_account_body: ""
+            existing_account_title: "Jau turite paskyrą? Prisijunkite"
+            existing_account_body: ""
+      terms:
+        title: "Sąlygos ir nuostatos"
+        sections:
+          text_left:
+            title: "Sąlygos ir nuostatos"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Privatumo politika"
+        sections:
+          text_left:
+            title: "Privatumo politika"
+            body: "Lorem ipsum..."

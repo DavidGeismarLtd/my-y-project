@@ -261,7 +261,7 @@ ko:
         active_skills_filter: "기술별로 코스를 필터링할 수 있습니다."
         active_checkout_types_filter: "경제 모델별로 과정을 필터링할 수 있습니다."
         active_fundings_filter: "자금 지원별로 과정을 필터링할 수 있습니다."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "카테고리별로 course를 필터링할 수 있게 합니다."
         show_filters_on_homepage: "홈페이지에 필터를 표시할 수 있습니다."
         enable_search: "카탈로그에서 검색을 활성화합니다."
         google_map_api_key: "(예: 등록 시) 양식에서 주소 자동 완성을 활성화합니다."
@@ -833,6 +833,9 @@ ko:
         two_to_ten: 2~10
         eleven_to_one_hundred: 11~100
         more_than_one_hundred: 100 이상
+        less_than_1000: 1000 미만
+        less_than_5000: 5000 미만
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ ko:
           two_to_ten: Between 2 and 10
           eleven_to_one_hundred: Between 11 and 100
           more_than_one_hundred: More than 100
+          less_than_1000: 1000 미만
+          less_than_5000: 5000 미만
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ ko:
           two_to_ten: 2에서 10 사이
           eleven_to_one_hundred: 11에서 100 사이
           more_than_one_hundred: 100 이상
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3403,6 +3412,9 @@ ko:
           two_to_ten: 2~10명
           eleven_to_one_hundred: 11~100명
           more_than_one_hundred: 100 이상
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

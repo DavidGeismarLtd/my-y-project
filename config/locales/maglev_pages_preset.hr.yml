@@ -1,0 +1,148 @@
+hr:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nova organizacija"
+      authors:
+        title: "Autori"
+      index:
+        title: "Početna stranica"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up sadržaj <b>Reprodukcijski popis</b> Vaš najbolji e-learning u jednoj ponudi!"
+            subtitle: "Uz ponudu pretplate na Rise Up sadržaj, poboljšajte iskustvo učenja svojih polaznika putem ciljane i interaktivne online obuke."
+            cta: "Više o nama"
+            cta_primary: "Provjerite naše tečajeve"
+          content_image_description_list:
+            list_item_1:
+              title: "Što je to?"
+              description: "Ekskluzivna Rise Up ponuda koja vam omogućuje stvaranje idealnog popisa za reprodukciju odabirom najboljeg sadržaja od više pružatelja usluga - <b>sve u jednoj ponudi!</b>"
+            list_item_2:
+              title: "Za koga je to?"
+              description: "Za klijente Rise Upa koji interno obučavaju svoje zaposlenike i traže fleksibilno, zanimljivo i optimizirano rješenje za e-učenje."
+          feature_process_list:
+            title: "Reprodukcijski popis"
+            subtitle: "Kako funkcioniraju popisi za reprodukciju?"
+            description: "Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika."
+            list_item_1:
+              title: "Odaberite svoj sadržaj"
+              description: "Pregledajte i odaberite najmanje 5 dijelova sadržaja koji najbolje odgovaraju vašim potrebama."
+            list_item_2:
+              title: "Testirajte svoje odabire"
+              description: "Isprobajte odabrani sadržaj bez ikakvih obveza i provjerite odgovara li vašim potrebama."
+            list_item_3:
+              title: "Potvrdite svoj popis za reprodukciju"
+              description: "Potvrdite svoje odabire i primit ćete personaliziranu ponudu. Ako je potrebno, konzultirajte se s našim stručnjakom kako biste precizirali svoj popis za reprodukciju."
+            list_item_4:
+              title: "Integracija"
+              description: "Nakon što potvrdite, Rise Up integrira vaš popis za reprodukciju izravno u vašu platformu za trenutnu upotrebu."
+          content_logos_list:
+            title: "Naši partneri"
+            subtitle: "Naši najbolji pružatelji sadržaja"
+            cta: "Vidi sve partnere"
+          content_logos_list_2:
+            title: "Naši kupci"
+            subtitle: "Pouzdani od strane"
+          feature_key_points:
+            title: "Naše temeljne vrijednosti"
+            subtitle: "Istražite sve naše digitalne usluge prezentacije"
+            list_item_1:
+              title: "Univerzalno i ciljano"
+              description: "Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Iskoristite sadržaj koji se brzo i jednostavno integrira u vaš Rise Up LMS/LXP."
+            list_item_3:
+              title: "Stručnjak"
+              description: "Iskoristite stručnost naših dizajnera instrukcija i kreatora sadržaja."
+          feature_inline_details:
+            title: "Reprodukcijski popis"
+            subtitle: "Kako funkcioniraju popisi za reprodukciju?"
+            description: "Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika. Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika. Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika. Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika. Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika. Ponudite sadržaj prilagođen jeziku, razini i tempu učenja vaših zaposlenika."
+          shop_spotlight_courses:
+            title: "Tečajevi u središtu pozornosti"
+            subtitle: "Saznajte više o najpopularnijem sadržaju naših korisnika ovog mjeseca."
+            cta:
+              text: "Pogledajte sve tečajeve"
+              href: "#"
+            list_title: "Usklađenost"
+            list_title_2: "Upravljanje i liderstvo"
+            list_title_3: "Tehnički"
+          shop_categories:
+            title: "Naše kategorije"
+            subtitle: "Upoznajte sve kategorije"
+          feature_featured_course:
+            title: "Istaknuti <b>vrhunski tečaj</b>"
+            description: "Otkrijte i vježbajte tehnike slušanja kako biste poboljšali svoje verbalno i neverbalno ponašanje. Ultra-transverzalna vještina, korisna u svakoj situaciji međuljudske komunikacije."
+            cta:
+              text: "Čitaj više"
+              href: "#"
+          content_video_and_description:
+            title: "Bolja komunikacija kroz <b>aktivno slušanje</b>"
+            description: "Otkrijte i vježbajte tehnike slušanja kako biste poboljšali svoje verbalno i neverbalno ponašanje. Ultra-transverzalna vještina, korisna u svakoj situaciji međuljudske komunikacije."
+            cta:
+              text: "Čitaj više"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Educiramo vas u računalstvu u oblaku već 30 godina!"
+          testimonial_slider:
+            title: "Svjedočanstva"
+            subtitle: "Što ljudi kažu o nama"
+          contact_content_image:
+            title: "Pronađite pravi tečaj za vas"
+            body: "Jednostavno pronađite savršen tečaj za svoje potrebe ili dopustite da vas naše pametne preporuke vode do najboljeg iskustva učenja."
+            cta_primary:
+              text: "Isprobajte naš sadržaj"
+              href: "#"
+            cta_secondary:
+              text: "Kontaktirajte nas"
+              href: "#"
+            contact_function: "Savjetnik za osiguranje"
+            contact_us_title: "Kontaktirajte nas"
+            skill_1:
+              title: "Meke vještine"
+            skill_2:
+              title: "Tvrde vještine"
+            skill_3:
+              title: "Regulatorni tečajevi"
+          footer_01:
+            catch_phrase: "Priprema zaposlenika za promjene u karijeri kroz usavršavanje"
+      contact:
+        title: "Kontaktirajte nas"
+        sections:
+          contact_simple:
+            title: "Kontaktirajte nas"
+            body: "Lorem ipsum..."
+            form_title: "Pošaljite poruku"
+      select_account:
+        title: "Odaberite račun"
+        sections:
+          select_account:
+            individual_account_title: "Stvorite individualni račun"
+            individual_account_body: "Individualni račun vam omogućuje da pregledate katalog i kupujete tečajeve za vlastitu edukaciju."
+            team_account_title: "Stvorite poslovni račun"
+            team_account_body: "<strong>Zašto stvoriti poslovni račun?</strong> Poslovni račun vam kao voditelju tima omogućuje kupnju nekoliko tečajeva i dodjeljivanje svakog od njih dotičnim zaposlenicima. <br> <strong>Kako registrirati svoj tim?</strong> Svi kupljeni tečajevi navedeni su na vašem računu. Nakon što unesete podatke članova svog tima (prezime, ime, adresa e-pošte), oni će dobiti e-poruku kako bi mogli pratiti tečajeve koje ste im dodijelili"
+            existing_account_title: "Već imate račun? Prijavite se"
+            existing_account_body: ""
+          account_01:
+            title: "Odaberite vrstu računa koji želite stvoriti"
+            individual_account_title: "Stvorite individualni račun"
+            individual_account_body: ""
+            team_account_title: "Stvorite poslovni račun"
+            team_account_body: ""
+            existing_account_title: "Već imate račun? Prijavite se"
+            existing_account_body: ""
+      terms:
+        title: "Uvjeti i odredbe"
+        sections:
+          text_left:
+            title: "Uvjeti i odredbe"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Politika privatnosti"
+        sections:
+          text_left:
+            title: "Politika privatnosti"
+            body: "Lorem ipsum..."

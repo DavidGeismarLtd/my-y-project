@@ -1,0 +1,82 @@
+sk:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primárne písmo"
+            tag_background_color: "Farba pozadia značky (čoskoro)"
+            tag_text_color: "Farba textu značky (čoskoro)"
+            callback_modal_divider: "Modálne okno"
+            base_text_color: "Základná farba textu"
+            btn_primary_divider: "Primárne tlačidlo"
+            btn_primary_hint: "Príklady primárnych tlačidiel: Objavte, kúpiť teraz"
+            btn_primary_background_color: "Farba pozadia"
+            btn_primary_text_color: "Farba textu"
+            btn_secondary_divider: "Sekundárne tlačidlo"
+            btn_secondary_hint: "Príklad sekundárneho tlačidla: Pridať do košíka"
+            btn_secondary_background_color: "Farba pozadia"
+            btn_secondary_text_color: "Farba textu"
+            btn_tertiary_divider: "Terciárne tlačidlo"
+            btn_tertiary_hint: "Príklad terciárneho tlačidla: Prejsť do košíka"
+            btn_tertiary_background_color: "Farba pozadia"
+            btn_tertiary_text_color: "Farba textu"
+            background_gradient_divider: "Prechod"
+            background_gradient_hint: "Príklad stránok: domovská stránka, karta cieľov školenia"
+            background_gradient_start: "Počiatočná farba"
+            background_gradient_end: "Koncová farba"
+            text_color_on_gradient: "Farba textu na prechode"
+        sections:
+          navbar_simple:
+            name: "Hlavička"
+            settings:
+              mobile_logo: "Mobilné logo"
+              gradient_start: "Počiatočná farba"
+              gradient_end: "Koncová farba"
+          shop_all_products:
+            name: "Všetky produkty"
+            settings:
+              title: "Názov"
+              subtitle: "Podnadpis"
+              display_filters: "Zobraziť filter?"
+              gradient_start: "Počiatočná farba"
+              gradient_end: "Koncová farba"
+            blocks:
+              label: "Produkty"
+              list_item:
+                settings:
+                  product: "Produkt"
+          content_text_left:
+            name: "Jednoduchý text"
+            settings:
+              title: "Názov"
+              body: "Telo"
+              gradient_start:
+              gradient_end: "Koncová farba"
+          select_account:
+            name: "Vyberte účet"
+            settings:
+              title: "Hlavný názov"
+              individual_account_title: "Názov"
+              individual_account_body: "Text"
+              team_account_title: "Názov"
+              team_account_body: "Text"
+              existing_account_title: "Názov"
+              existing_account_body: "Text"
+              gradient_start:
+              gradient_end: "Koncová farba"
+          contact_simple:
+            name: "Kontaktujte nás"
+            settings:
+              title: "Ľavý názov"
+              body: "Ľavý text"
+              form_title: "Názov formulára"
+              gradient_start: "Počiatočná farba"
+              gradient_end: "Koncová farba"
+          footer_01:
+            name: "Päta"
+            settings:
+              catch_phrase: "Slogan"
+              logo: "Logo"
+              gradient_start: "Počiatočná farba"
+              gradient_end: "Koncová farba"

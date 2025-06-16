@@ -1,0 +1,82 @@
+hu:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Elsődleges betűtípus"
+            tag_background_color: "Címke háttérszíne (hamarosan)"
+            tag_text_color: "Címke szövegszíne (hamarosan)"
+            callback_modal_divider: "Modális"
+            base_text_color: "Alap szövegszín"
+            btn_primary_divider: "Elsődleges gomb"
+            btn_primary_hint: "Elsődleges gombok példái: Felfedezés, vásárlás most"
+            btn_primary_background_color: "Háttérszín"
+            btn_primary_text_color: "Szövegszín"
+            btn_secondary_divider: "Másodlagos gomb"
+            btn_secondary_hint: "Másodlagos gomb példája: Kosárba"
+            btn_secondary_background_color: "Háttérszín"
+            btn_secondary_text_color: "Szövegszín"
+            btn_tertiary_divider: "Harmadlagos gomb"
+            btn_tertiary_hint: "Harmadlagos gomb példája: Lépjen a kosárba"
+            btn_tertiary_background_color: "Háttérszín"
+            btn_tertiary_text_color: "Szövegszín"
+            background_gradient_divider: "Gradiens"
+            background_gradient_hint: "Példaoldalak: honlap, képzési célok kártya"
+            background_gradient_start: "Kezdőszín"
+            background_gradient_end: "Végső szín"
+            text_color_on_gradient: "Szövegszín gradiens felett"
+        sections:
+          navbar_simple:
+            name: "Fejléc"
+            settings:
+              mobile_logo: "Mobil logó"
+              gradient_start: "Kezdőszín"
+              gradient_end: "Végső szín"
+          shop_all_products:
+            name: "Minden termék"
+            settings:
+              title: "Cím"
+              subtitle: "Alcím"
+              display_filters: "Szűrő megjelenítése?"
+              gradient_start: "Kezdőszín"
+              gradient_end: "Végső szín"
+            blocks:
+              label: "Termékek"
+              list_item:
+                settings:
+                  product: "Termék"
+          content_text_left:
+            name: "Egyszerű szöveg"
+            settings:
+              title: "Cím"
+              body: "Tartalom"
+              gradient_start:
+              gradient_end: "Végső szín"
+          select_account:
+            name: "Fiók kiválasztása"
+            settings:
+              title: "Főcím"
+              individual_account_title: "Cím"
+              individual_account_body: "Szöveg"
+              team_account_title: "Cím"
+              team_account_body: "Szöveg"
+              existing_account_title: "Cím"
+              existing_account_body: "Szöveg"
+              gradient_start:
+              gradient_end: "Végső szín"
+          contact_simple:
+            name: "Kapcsolatfelvétel"
+            settings:
+              title: "Bal oldali cím"
+              body: "Bal oldali szöveg"
+              form_title: "Űrlap címe"
+              gradient_start: "Kezdőszín"
+              gradient_end: "Végső szín"
+          footer_01:
+            name: "Lábléc"
+            settings:
+              catch_phrase: "Szlogen"
+              logo: "Logó"
+              gradient_start: "Kezdőszín"
+              gradient_end: "Végső szín"

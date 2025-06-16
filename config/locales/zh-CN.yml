@@ -833,6 +833,9 @@ zh-CN:
         two_to_ten: 2到10之间
         eleven_to_one_hundred: 11到100之间
         more_than_one_hundred: 超过 100 次浏览
+        less_than_1000: 小于 1000
+        less_than_5000: 小于 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ zh-CN:
           two_to_ten: 2到10之间
           eleven_to_one_hundred: 11到100之间
           more_than_one_hundred: 超过 100 次浏览
+          less_than_1000: 小于 1000
+          less_than_5000: 小于 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ zh-CN:
           two_to_ten: 2到10之间
           eleven_to_one_hundred: 11到100之间
           more_than_one_hundred: 超过 100 次浏览
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3403,6 +3412,9 @@ zh-CN:
           two_to_ten: 2到10之间
           eleven_to_one_hundred: 11到100之间
           more_than_one_hundred: 超过 100 次浏览
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

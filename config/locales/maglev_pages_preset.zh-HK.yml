@@ -1,0 +1,148 @@
+zh:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "新組織"
+      authors:
+        title: "作者"
+      index:
+        title: "首頁"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content<b>播放清單</b>您的最佳線上學習課程，盡在一處！"
+            subtitle: "透過 Rise Up Content 訂閱服務，利用目標明確且互動的線上訓練來提升您的學習者的學習體驗。"
+            cta: "關於我們"
+            cta_primary: "查看我們的課程"
+          content_image_description_list:
+            list_item_1:
+              title: "這是什麼？"
+              description: "Rise Up 的獨家優惠，可讓您從多個供應商中選擇最佳內容，從而創建理想的播放列表 —<b>所有內容都包含在單個優惠中！</b>"
+            list_item_2:
+              title: "對象是誰？"
+              description: "適用於在內部培訓員工，並正在尋找靈活、引人入勝且經過優化的電子學習解決方案的 Rise Up 客戶。"
+          feature_process_list:
+            title: "播放列表"
+            subtitle: "播放列表如何運作？"
+            description: "提供適合您員工的語言、水平和學習進度的內容。"
+            list_item_1:
+              title: "選擇您的內容"
+              description: "瀏覽並選擇至少 5 個最符合您需求的內容。"
+            list_item_2:
+              title: "測試您的選擇"
+              description: "體驗所選內容，無需任何承諾，看看它是否符合您的需求。"
+            list_item_3:
+              title: "驗證您的播放列表"
+              description: "確認您的選擇並接收個性化報價。如有需要，請諮詢我們的專家以微調您的播放列表。"
+            list_item_4:
+              title: "整合"
+              description: "確認後，Rise Up 會將您的播放列表直接整合到您的平台中，以便立即使用。"
+          content_logos_list:
+            title: "我們的合作夥伴"
+            subtitle: "我們最好的內容供應商"
+            cta: "查看所有合作夥伴"
+          content_logos_list_2:
+            title: "我們的客戶"
+            subtitle: "值得信賴"
+          feature_key_points:
+            title: "我們的核心價值"
+            subtitle: "探索我們所有的簡報數位服務"
+            list_item_1:
+              title: "通用且目標明確"
+              description: "提供配合您員工的語言、程度和學習進度的內容。"
+            list_item_2:
+              title: "隨插即用"
+              description: "從可快速輕鬆整合至您的 Rise Up LMS／LXP 的內容中獲益。"
+            list_item_3:
+              title: "專家"
+              description: "受益於我們教學設計師和內容創作者的專業知識。"
+          feature_inline_details:
+            title: "播放清單"
+            subtitle: "播放清單如何運作？"
+            description: "提供配合您員工的語言、程度和學習進度的內容。提供配合您員工的語言、程度和學習進度的內容。提供配合您員工的語言、程度和學習進度的內容。提供配合您員工的語言、程度和學習進度的內容。提供配合您員工的語言、程度和學習進度的內容。提供配合您員工的語言、程度和學習進度的內容。"
+          shop_spotlight_courses:
+            title: "精選課程"
+            subtitle: "進一步了解我們用戶本月最受歡迎的內容。"
+            cta:
+              text: "查看所有課程"
+              href: "#"
+            list_title: "合規"
+            list_title_2: "管理與領導力"
+            list_title_3: "技術"
+          shop_categories:
+            title: "我們的類別"
+            subtitle: "了解所有類別"
+          feature_featured_course:
+            title: "<b>熱門課程</b>焦點"
+            description: "探索和練習聆聽技巧，以改善您的言語和非言語行為。一種超橫向的技能，適用於任何人際溝通情境。"
+            cta:
+              text: "閱讀更多"
+              href: "#"
+          content_video_and_description:
+            title: "透過<b>主動聆聽</b>改善溝通"
+            description: "探索並練習聆聽技巧，以改善您的語言和非語言行為。這是一項極具橫向性的技能，適用於任何人際溝通情境。"
+            cta:
+              text: "閱讀更多"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "我們在雲端計算領域培訓您已有 30 年！"
+          testimonial_slider:
+            title: "感言"
+            subtitle: "人們對我們的評價"
+          contact_content_image:
+            title: "尋找適合您的課程"
+            body: "輕鬆找到符合您需求的完美課程，或讓我們的智慧推薦引導您獲得最佳學習體驗。"
+            cta_primary:
+              text: "試用我們的內容"
+              href: "#"
+            cta_secondary:
+              text: "聯絡我們"
+              href: "#"
+            contact_function: "保險顧問"
+            contact_us_title: "聯絡我們"
+            skill_1:
+              title: "軟技能"
+            skill_2:
+              title: "硬技能"
+            skill_3:
+              title: "監管課程"
+          footer_01:
+            catch_phrase: "透過技能提升，協助員工做好職涯轉換的準備"
+      contact:
+        title: "聯絡我們"
+        sections:
+          contact_simple:
+            title: "聯絡我們"
+            body: "Lorem ipsum..."
+            form_title: "傳送訊息"
+      select_account:
+        title: "選擇帳戶"
+        sections:
+          select_account:
+            individual_account_title: "建立個人帳戶"
+            individual_account_body: "透過個人帳戶，您可以查閱目錄和購買訓練課程來訓練自己。"
+            team_account_title: "建立商業帳戶"
+            team_account_body: "<strong>為何要建立商業帳戶？</strong>商業帳戶可讓您身為團隊主管購買多項訓練課程，並將每項課程指派給相關員工。<br><strong>如何註冊您的團隊？</strong>所有購買的訓練課程都會列在您的帳戶中。輸入您團隊成員的資料（姓氏、名字、電郵地址）後，他們會收到一封電郵，以便他們能跟進您指派給他們的訓練課程"
+            existing_account_title: "已經有帳戶？ 登入"
+            existing_account_body: ""
+          account_01:
+            title: "請選擇您要建立的帳戶類型"
+            individual_account_title: "建立個人帳戶"
+            individual_account_body: ""
+            team_account_title: "建立商業帳戶"
+            team_account_body: ""
+            existing_account_title: "已經有帳戶？ 登入"
+            existing_account_body: ""
+      terms:
+        title: "條款及細則"
+        sections:
+          text_left:
+            title: "條款及細則"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "私隱政策"
+        sections:
+          text_left:
+            title: "私隱政策"
+            body: "Lorem ipsum..."

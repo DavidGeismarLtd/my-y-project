@@ -261,7 +261,7 @@ ru:
         active_skills_filter: "Позволяет фильтровать курсы по навыкам."
         active_checkout_types_filter: "Позволяет фильтровать курсы по экономической модели."
         active_fundings_filter: "Позволяет фильтровать курсы по финансированию."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Позволяет фильтровать тренинги по категории."
         show_filters_on_homepage: "Позволяет отображать фильтры на главной странице."
         enable_search: "Включает поиск по каталогу."
         google_map_api_key: "Включает автозаполнение адреса в формах (например, при регистрации)."
@@ -833,6 +833,9 @@ ru:
         two_to_ten: От 2 до 10
         eleven_to_one_hundred: От 11 до 100
         more_than_one_hundred: Более 100
+        less_than_1000: Менее 1000
+        less_than_5000: Менее 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ ru:
           two_to_ten: От 2 до 10
           eleven_to_one_hundred: От 11 до 100
           more_than_one_hundred: Более 100
+          less_than_1000: Менее 1000
+          less_than_5000: Менее 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ ru:
           two_to_ten: От 2 до 10
           eleven_to_one_hundred: От 11 до 100
           more_than_one_hundred: Более 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3577,6 +3586,9 @@ ru:
           two_to_ten: От 2 до 10
           eleven_to_one_hundred: От 11 до 100
           more_than_one_hundred: Более 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC

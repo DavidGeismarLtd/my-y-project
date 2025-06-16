@@ -240,8 +240,8 @@ nl:
       last_lms_sync_date: Laatste LMS-synchronisatie
     field_hints:
       product:
-        product_access_period_in_days: Het aantal dagen gedurende welke de gebruiker toegang zal hebben tot het product.
-        activation_date: "De datum waarop de gebruiker geactiveerd zal worden op Riseup. Een gebruiker die niet geactiveerd is, neemt geen licentie in gebruik. Dit werkt alleen voor gebruikers die nog niet geactiveerd zijn."
+        product_access_period_in_days: Het aantal dagen dat de gebruiker toegang heeft tot het product.
+        activation_date: "De datum waarop de gebruiker geactiveerd wordt op Rise Up. Voor een niet geactiveerde gebruiker wordt geen licentie gebruikt. Werkt alleen voor gebruikers die nog niet geactiveerd zijn."
         main_video: "Een YouTube- of Vimeo-video die bovenaan de productpagina wordt weergegeven - haal de URL op van YouTube -> Delen -> Insluiten (alleen URL)."
         sessions_selection_mode: "Met de modus Sessie selecteren bepaalt u of u de klant wilt laten kiezen voor welke sessie deze zich wil registreren."
         rise_up_groups: "De Riseup-groepen die aan deze cursus zijn gekoppeld; cursisten worden automatisch aan deze groepen toegevoegd."
@@ -251,8 +251,8 @@ nl:
         publication_status: "De talen waarin het product zal worden gepubliceerd."
         catalogs: "De catalogi waarin dit product wordt weergegeven."
       global_config:
-        live_stripe_webhook_signature: "De handtekening van de webhook verzonden door Stripe om de authenticiteit van het verzoek in live modus te verifiëren."
-        test_stripe_webhook_signature: "De handtekening van de webhook verzonden door Stripe om de authenticiteit van het verzoek in toetsmodus te verifiëren."
+        live_stripe_webhook_signature: "De handtekening van de webhook van Stripe om de authenticiteit van de aanvraag in live modus te verifiëren."
+        test_stripe_webhook_signature: "De handtekening van de webhook van Stripe om de authenticiteit van de aanvraag in testmodus te verifiëren."
         timezone: "Tijdzone - Uw cursisten worden in de LMS aangemaakt met deze tijdzone."
         email_recipient: "E-mailadres van ontvanger voor meldingen (account aanmaken, aankopen, enz.)."
         backoffice_language: "Backoffice-taal."
@@ -261,7 +261,7 @@ nl:
         active_skills_filter: "Maakt filtering van cursussen op vaardigheden mogelijk."
         active_checkout_types_filter: "Maakt filtering van cursussen op economisch model mogelijk."
         active_fundings_filter: "Maakt filtering van cursussen op financiering mogelijk."
-        active_categories_filter: "Maakt het filteren van trainingen op categorie mogelijk."
+        active_categories_filter: "Hiermee kunt u cursussen filteren op categorie."
         show_filters_on_homepage: "Maakt het weergeven van filters op de startpagina mogelijk."
         enable_search: "Maakt zoeken in de catalogus mogelijk."
         google_map_api_key: "Maakt automatische aanvulling van adressen in uw formulieren mogelijk (bijvoorbeeld bij registratie)."
@@ -449,13 +449,13 @@ nl:
         message: Bericht
         wished_start_date: Gewenste startdatum
         email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
-        collaborators_count: Aantal collaborators
+        collaborators_count: Aantal medewerkers
         phone_number: Telefoonnummer
         collaborators_count_options:
           between_0_and_1000: Tussen 0 en 1000
           between_1001_and_5000: Tussen 1000 en 5000
-          between_5001_and_10000: Tussen 5000 en 10000
-          more_than_10000: Meer dan 10000
+          between_5001_and_10000: Tussen 5000 en 10.000
+          more_than_10000: Meer dan 10.000
       user: Gebruiker
       status: Status
       line_items: Regelitems
@@ -605,10 +605,10 @@ nl:
       allow_buy_budget: Budgetmodus inschakelen
       enable_collaborator_upload: Uploaden van medewerkers inschakelen
       organization_owner: Organisatiemanager
-      tax_number: BTW-nummer
+      tax_number: Btw-nummer
       phone: Telefoon
     organization_owner:
-      email: E-mail
+      email: E-mailadres
       first_name: Voornaam
       last_name: Achternaam
     organization_credit:
@@ -668,8 +668,8 @@ nl:
       support: "Ondersteuning"
       social_logins: "Aanmelden via sociale media"
       stripe_integration: "Stripe-integratie"
-      live_stripe_webhook_signature: "Live Stripe webhook handtekening"
-      test_stripe_webhook_signature: "Toets Stripe webhook handtekening"
+      live_stripe_webhook_signature: "Live handtekening van Stripe-webhook"
+      test_stripe_webhook_signature: "Testhandtekening van Stripe-webhook"
       payment_integration: Betalingsintegratie
       lms_integration: LMS-integratie
       website_tracking: "Websitetracking"
@@ -707,7 +707,7 @@ nl:
       active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
       active_languages_filter: Zichtbare filters voor talen
       active_skills_filter: Zichtbare filters voor vaardigheden
-      active_entities_filter: Zichtbare entiteitenfilters
+      active_entities_filter: Zichtbare filters voor entiteiten
       google_tag_manager_container_id: GTM-container-ID
       send_customer_confirmation_email: Klant bevestigingsmail sturen
       maintenance_message: Onderhoudsbericht
@@ -833,6 +833,9 @@ nl:
         two_to_ten: Tussen 2 en 10
         eleven_to_one_hundred: Tussen 11 en 100
         more_than_one_hundred: Meer dan 100
+        less_than_1000: Less than 1000
+        less_than_5000: Less than 5000
+        more_than_5000: Meer dan 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1029,7 +1032,7 @@ nl:
       access_control_list: Machtigingen
     product:
       position: Positie
-      registration_form_url: Registratieformulier URL
+      registration_form_url: URL van registratieformulier
       product_access_period_in_days: Toegangsperiode in dagen
       activation_date: Aanmaakdatum gebruiker
       recommended_products: Aanbevolen producten
@@ -1254,8 +1257,8 @@ nl:
           collaborators_count_options:
             between_0_and_1000: Tussen 0 en 1000
             between_1001_and_5000: Tussen 1000 en 5000
-            between_5001_and_10000: Tussen 5000 en 10000
-            more_than_10000: Meer dan 10000
+            between_5001_and_10000: Tussen 5000 en 10.000
+            more_than_10000: Meer dan 10.000
         user: Gebruiker
         status: Status
         line_items: Regelitems
@@ -1405,10 +1408,10 @@ nl:
         allow_buy_budget: Budgetmodus inschakelen
         enable_collaborator_upload: Uploaden van medewerkers inschakelen
         organization_owner: Organisatiemanager
-        tax_number: BTW-nummer
+        tax_number: Btw-nummer
         phone: Telefoon
       organization_owner:
-        email: E-mail
+        email: E-mailadres
         first_name: Voornaam
         last_name: Achternaam
       organization_credit:
@@ -1468,8 +1471,8 @@ nl:
         support: Ondersteuning
         social_logins: Aanmelden via sociale media
         stripe_integration: Stripe-integratie
-        live_stripe_webhook_signature: Live Stripe webhook handtekening
-        test_stripe_webhook_signature: Toets Stripe webhook handtekening
+        live_stripe_webhook_signature: Live handtekening van Stripe-webhook
+        test_stripe_webhook_signature: Testhandtekening van Stripe-webhook
         payment_integration: Betalingsintegratie
         lms_integration: LMS-integratie
         website_tracking: Websitetracking
@@ -1507,7 +1510,7 @@ nl:
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
         active_skills_filter: Zichtbare filters voor vaardigheden
-        active_entities_filter: Zichtbare entiteitenfilters
+        active_entities_filter: Zichtbare filters voor entiteiten
         google_tag_manager_container_id: GTM-container-ID
         send_customer_confirmation_email: Klant bevestigingsmail sturen
         maintenance_message: Onderhoudsbericht
@@ -1633,6 +1636,9 @@ nl:
           two_to_ten: Tussen 2 en 10
           eleven_to_one_hundred: Tussen 11 en 100
           more_than_one_hundred: Meer dan 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: Meer dan 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -1829,7 +1835,7 @@ nl:
         access_control_list: Machtigingen
       product:
         position: Positie
-        registration_form_url: Registratieformulier URL
+        registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Aanmaakdatum gebruiker
         recommended_products: Aanbevolen producten
@@ -2055,13 +2061,13 @@ nl:
           message: Bericht
           wished_start_date: Gewenste startdatum
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
-          collaborators_count: Aantal collaborators
+          collaborators_count: Aantal medewerkers
           phone_number: Telefoonnummer
           collaborators_count_options:
-            between_0_and_1000: Tussen 0 en 1000
-            between_1001_and_5000: Tussen 1000 en 5000
-            between_5001_and_10000: Tussen 5000 en 10000
-            more_than_10000: Meer dan 10000
+            between_0_and_1000: Tussen 0 en 1.000
+            between_1001_and_5000: Tussen 1.000 en 5.000
+            between_5001_and_10000: Tussen 5.000 en 10.000
+            more_than_10000: Meer dan 10.000
         user: Gebruiker
         status: Status
         line_items: Regelitems
@@ -2211,10 +2217,10 @@ nl:
         allow_buy_budget: Budgetmodus inschakelen
         enable_collaborator_upload: Uploaden van medewerkers inschakelen
         organization_owner: Organisatiemanager
-        tax_number: BTW-nummer
+        tax_number: Btw-nummer
         phone: Telefoon
       organization_owner:
-        email: E-mail
+        email: E-mailadres
         first_name: Voornaam
         last_name: Achternaam
       organization_credit:
@@ -2274,8 +2280,8 @@ nl:
         support: Ondersteuning
         social_logins: Aanmelden via sociale media
         stripe_integration: Stripe-integratie
-        live_stripe_webhook_signature: Live Stripe webhook handtekening
-        test_stripe_webhook_signature: Toets Stripe webhook handtekening
+        live_stripe_webhook_signature: Live handtekening van Stripe-webhook
+        test_stripe_webhook_signature: Testhandtekening van Stripe-webhook
         payment_integration: Betalingsintegratie
         lms_integration: LMS-integratie
         website_tracking: Websitetracking
@@ -2313,7 +2319,7 @@ nl:
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
         active_skills_filter: Zichtbare filters voor vaardigheden
-        active_entities_filter: Zichtbare entiteitenfilters
+        active_entities_filter: Zichtbare filters voor entiteiten
         google_tag_manager_container_id: GTM-container-ID
         send_customer_confirmation_email: Klant bevestigingsmail sturen
         maintenance_message: Onderhoudsbericht
@@ -2439,6 +2445,9 @@ nl:
           two_to_ten: Tussen 2 en 10
           eleven_to_one_hundred: Tussen 11 en 100
           more_than_one_hundred: Meer dan 100
+          less_than_1000: Less than 1000
+          less_than_5000: Minder dan 5000
+          more_than_5000: Meer dan 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2635,7 +2644,7 @@ nl:
         access_control_list: Machtigingen
       product:
         position: Positie
-        registration_form_url: Registratieformulier URL
+        registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Aanmaakdatum gebruiker
         recommended_products: Aanbevolen producten
@@ -3077,13 +3086,13 @@ nl:
           message: Bericht
           wished_start_date: Gewenste startdatum
           email_quote_signatory: E-mailadres van de ondertekenaar van de offerte
-          collaborators_count: Aantal collaborators
+          collaborators_count: Aantal medewerkers
           phone_number: Telefoonnummer
           collaborators_count_options:
-            between_0_and_1000: Tussen 0 en 1000
-            between_1001_and_5000: Tussen 1000 en 5000
-            between_5001_and_10000: Tussen 5000 en 10000
-            more_than_10000: Meer dan 10000
+            between_0_and_1000: Tussen 0 en 1.000
+            between_1001_and_5000: Tussen 1.000 en 5.000
+            between_5001_and_10000: Tussen 5.000 en 10.000
+            more_than_10000: Meer dan 10.000
         user: Gebruiker
         status: Status
         line_items: Regelitems
@@ -3233,10 +3242,10 @@ nl:
         allow_buy_budget: Budgetmodus inschakelen
         enable_collaborator_upload: Uploaden van medewerkers inschakelen
         organization_owner: Organisatiemanager
-        tax_number: BTW-nummer
+        tax_number: Btw-nummer
         phone: Telefoon
       organization_owner:
-        email: E-mail
+        email: E-mailadres
         first_name: Voornaam
         last_name: Achternaam
       organization_credit:
@@ -3296,8 +3305,8 @@ nl:
         support: Ondersteuning
         social_logins: Aanmelden via sociale media
         stripe_integration: Stripe-integratie
-        live_stripe_webhook_signature: Live Stripe webhook handtekening
-        test_stripe_webhook_signature: Toets Stripe webhook handtekening
+        live_stripe_webhook_signature: Live handtekening van Stripe-webhook
+        test_stripe_webhook_signature: Testhandtekening van Stripe-webhook
         payment_integration: Betalingsintegratie
         lms_integration: LMS-integratie
         website_tracking: Websitetracking
@@ -3335,7 +3344,7 @@ nl:
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
         active_skills_filter: Zichtbare filters voor vaardigheden
-        active_entities_filter: Zichtbare entiteitenfilters
+        active_entities_filter: Zichtbare filters voor entiteiten
         google_tag_manager_container_id: GTM-container-id
         send_customer_confirmation_email: Klant bevestigingsmail sturen
         maintenance_message: Onderhoudsbericht
@@ -3461,6 +3470,9 @@ nl:
           two_to_ten: Tussen 2 en 10
           eleven_to_one_hundred: Tussen 11 en 100
           more_than_one_hundred: Meer dan 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: Meer dan 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3657,7 +3669,7 @@ nl:
         access_control_list: Machtigingen
       product:
         position: Positie
-        registration_form_url: Registratieformulier URL
+        registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
         activation_date: Activatiedatum gebruiker
         recommended_products: Aanbevolen producten
@@ -3853,38 +3865,38 @@ nl:
   mailers:
     opportunity_mailer:
       new_opportunity_created:
-        subject: "Nieuwe kans"
-        message: "Een nieuwe kans is gecreëerd door %{opportunity_owner_email}. U kunt het herhalingsles door op de knop hieronder te klikken"
-        button_text: "Weergeven kans"
+        subject: "Nieuwe mogelijkheid"
+        message: "Er is een nieuwe mogelijkheid gemaakt door %{opportunity_owner_email}. U kunt deze bekijken door op de knop hieronder te klikken"
+        button_text: "Mogelijkheid bekijken"
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Uw trainingsverzoek is succesvol naar ons team verzonden"
-        title: "Uw trainingsverzoek is succesvol naar ons team verzonden"
+        subject: "Uw trainingsaanvraag is verzonden naar ons team"
+        title: "Uw trainingsaanvraag is verzonden naar ons team"
         greeting: "Hallo %{customer_full_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is aangemaakt. U wordt op de hoogte gesteld van de goedkeuring of afwijzing ervan"
+        message: "Uw aanvraag voor %{learning_items_titles} is aangemaakt. U wordt op de hoogte gebracht van de goedkeuring of afwijzing"
       request_created_notify_admin:
-        subject: "Er is een nieuw registratieverzoek aangemaakt"
-        title: "Er is een nieuw registratieverzoek aangemaakt"
+        subject: "Er is een nieuwe registratieaanvraag aangemaakt"
+        title: "Er is een nieuwe registratieaanvraag aangemaakt"
         greeting: "Hallo %{admin_email},"
-        message: "Er is een nieuw registratieverzoek aangemaakt voor de training %{learning_items_titles}. U kunt het herhalingsles door op de onderstaande knop te klikken"
-        button_text: "Bekijk Registratieverzoek"
+        message: "Er is een nieuwe registratieaanvraag aangemaakt voor de training %{learning_items_titles}. U kunt deze bekijken door op de onderstaande knop te klikken"
+        button_text: "Registratieaanvraag bekijken"
       request_approved_subject_to_payment:
-        subject: "Uw verzoek is goedgekeurd onder voorbehoud van betaling"
-        title: "Uw verzoek is goedgekeurd onder voorbehoud van betaling"
+        subject: "Uw aanvraag is goedgekeurd onder voorbehoud van betaling"
+        title: "Uw aanvraag is goedgekeurd onder voorbehoud van betaling"
         greeting: "Hallo %{customer_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu verder gaan met de betaling om toegang tot uw training te krijgen"
-        button_text: "Betaal nu"
+        message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U kunt nu verder gaan met de betaling om toegang tot uw training te krijgen"
+        button_text: "Nu betalen"
       request_approved:
-        title: "Uw verzoek is goedgekeurd"
+        title: "Uw aanvraag is goedgekeurd"
         greeting: "Hallo %{customer_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is goedgekeurd. U kunt nu toegang tot uw training krijgen"
+        message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U heeft nu toegang tot de training"
         button_text: "Toegang tot training"
       request_rejected:
-        subject: "Uw verzoek is afgewezen"
-        title: "Uw verzoek is afgewezen"
+        subject: "Uw aanvraag is afgewezen"
+        title: "Uw aanvraag is afgewezen"
         greeting: "Hallo %{customer_name},"
-        message: "Uw verzoek voor de training %{learning_items_titles} is afgewezen. Als u vragen heeft, neem dan contact met ons op"
-        button_text: "Neem contact met ons op"
+        message: "Uw aanvraag voor de training %{learning_items_titles} is afgewezen om de volgende reden: %{reason}. Neem voor vragen contact met ons op"
+        button_text: "Contact opnemen"
     account_notifications_mailer:
       new_customer: "Nieuwe klantregistratie:"
       new_organization: "Nieuwe registratie van organisatie:"
@@ -4057,20 +4069,20 @@ nl:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
     riseup:
-      training_preview: Voorbeeld van deze training
+      training_preview: Deze cursus testen
     riseupcontent:
       cart:
         modal:
-          title: "Verzoek uw gepersonaliseerde offerte"
-          subtitle: "U ontvangt uw gepersonaliseerde offerte, waarmee u uw content afspeellijst kunt bestellen. Ons aanbod is gebaseerd op de content die u in uw winkelwagen heeft geselecteerd. Zodra ondertekend, wordt deze bestelling een abonnement dat u een jaar lang onbeperkt toegang geeft tot deze content (gebaseerd op het aantal medewerkers). U kunt contact opnemen met onze expert voor eventuele vragen."
+          title: "Vraag uw gepersonaliseerde offerte aan"
+          subtitle: "U ontvangt een gepersonaliseerde offerte waarmee u uw afspeellijst kunt bestellen. Ons aanbod wordt gebaseerd op de inhoud in uw winkelwagen. Na ondertekening wordt deze bestelling omgezet in een abonnement dat u een jaar lang onbeperkt toegang geeft tot deze inhoud (gebaseerd op het aantal medewerkers). Bij eventuele vragen kunt u contact opnemen met onze expert."
       ctas:
-        test_training: "Toets deze training"
+        test_training: "Deze cursus testen"
         playlist:
           access: Toegang tot de afspeellijst
           add: Toevoegen aan afspeellijst
       playlist:
         show:
-          ask_for_quote: "Verzoek uw persoonlijke offerte"
+          ask_for_quote: "Vraag uw gepersonaliseerde offerte aan"
           register_interest: "Registreer uw interesse"
           order_summary: Overzicht van de afspeellijst
           total: Totaal
@@ -4078,14 +4090,14 @@ nl:
           by_author: Door
           remove: Verwijderen
           empty_playlist: Uw afspeellijst is leeg.
-          continue_composing: Blijf bladeren om een training te vinden
+          continue_composing: Blijf bladeren om een cursus te vinden
           continue_compose: Blijf bladeren
           alert:
-            added_successfully: '%{item_name} is succesvol toegevoegd aan de afspeellijst'
-            removed_successfully: '%{item_name} succesvol verwijderd uit de afspeellijst'
+            added_successfully: '%{item_name} is toegevoegd aan de afspeellijst'
+            removed_successfully: '%{item_name} is verwijderd uit de afspeellijst'
       users:
         show:
-          subtitle: Persoonlijke gegevens, verzoeken...
+          subtitle: Persoonlijke gegevens, aanvragen...
     entities:
       index:
         title: "Onze partners"
@@ -4093,7 +4105,7 @@ nl:
       show:
         riseupcontent:
           cta_text: "Meer over de aanbieder"
-        title: "Ontdek hun trainingen"
+        title: "Ontdek hun cursussen"
     footer:
       account: Account
       ressources: Bronnen
@@ -4276,8 +4288,8 @@ nl:
       registrations:
         registrations_for_learning_item:
           title: Registraties voor %{learning_item_title}
-          collaborators: Geregistreerde collaborator(s)
-          no_collaborator: Geen collaborator geregistreerd
+          collaborators: Geregistreerde medewerker(s)
+          no_collaborator: Geen medewerker geregistreerd
         registrations_for_user:
           title: Persoonlijke gegevens van de cursist
           registrations: Registratie(s)
@@ -4288,7 +4300,7 @@ nl:
           cancel: Annuleren
         table:
           header:
-            collaborators: Samenwerkers
+            collaborators: Medewerkers
             actions: Acties
           row:
             edit: Bewerken
@@ -4329,7 +4341,7 @@ nl:
         expected_budget_expenditure: U zult %{expected_budget_expenditure} uitgeven bij deze transactie
         expected_credit_expenditure: U zult %{expected_credit_expenditure} plaats(en) uitgeven voor %{product_title}
         free_transaction: Deze transactie is gratis
-        course: Training
+        course: Cursus
         selected_collaborators:
           one: "Geselecteerde medewerker"
           other: "Geselecteerde medewerkers"
@@ -4382,7 +4394,7 @@ nl:
           title: Upload de lijst van uw medewerkers
           subtitle: De lijst moet in CSV-indeling zijn
           example_file: Voorbeeldbestand
-          upload_text: Upload uw csv-bestand of sleep it erheen
+          upload_text: Upload uw csv-bestand of sleep het hierheen
         add_collaborator_modal:
           title: Een medewerker toevoegen
           subtitle: Vul de gegevens van de medewerker in
@@ -4401,13 +4413,13 @@ nl:
           free_of_charge: Gratis
           always_available: Gratis toegang
           collaborators_enrolled: Geregistreerde medewerkers
-          no_seats_available: geen plaatsen meer beschikbaar voor de trainingen
+          no_seats_available: geen plaatsen beschikbaar
           available_seats:
             one: "1 plaats beschikbaar"
             other: "%{count} plaatsen beschikbaar"
           submit: Registreren
         universal_credits:
-          title: Universele credits
+          title: Universele plaatsen
     modal:
       cancel: Annuleren
       submit: Verzenden
@@ -4512,18 +4524,18 @@ nl:
           total_with_tax_and_discount: Totaal (inclusief belasting)
     privacy_policy: Privacybeleid
     thank_you:
-      subtitle_opportunity: Uw verzoek is verzonden. We zullen zo snel mogelijk bij u terugkomen.
+      subtitle_opportunity: Uw aanvraag is verzonden. We zullen zo snel mogelijk bij u terugkomen.
       no_sso: Controleer uw e-mail om toegang te krijgen tot uw training op ons trainingsplatform.
       no_lms: Binnenkort neemt een lid van ons team contact met u op om u toegang tot uw training te geven
       about_enterprise_training: U moet nu naar uw bedrijfsruimte gaan om uw werknemers toe te wijzen aan de verschillende trainingen die u heeft gekocht.
       title: Dank u
       subtitle: Uw betaling is gelukt. U kunt binnenkort met uw cursus beginnen!
       subtitle_registration_request:
-        pending: Uw registratieverzoek is verzonden. U wordt per e-mailadres op de hoogte gebracht wanneer de status verandert
-        approved: Uw registratieverzoek is goedgekeurd. U wordt per e-mailadres op de hoogte gebracht wanneer uw training beschikbaar is
-        rejected: Uw registratieverzoek is afgewezen. U wordt per e-mailadres op de hoogte gesteld
-        approved_subject_to_payment: Uw registratieverzoek is goedgekeurd onder voorbehoud van betaling. U ontvangt een betalingslink per e-mailadres om uw registratie te voltooien
-        payment_completed: Uw betaling is ontvangen. U ontvangt een e-mailadres met toegang tot uw trainingen
+        pending: Uw registratieaanvraag is verzonden. U wordt per e-mail op de hoogte gesteld wanneer de status verandert
+        approved: Uw registratieaanvraag is goedgekeurd. U wordt per e-mail op de hoogte gesteld wanneer de training beschikbaar is
+        rejected: Uw registratieaanvraag is afgewezen. U wordt per e-mail op de hoogte gesteld
+        approved_subject_to_payment: Uw registratieaanvraag is goedgekeurd onder voorbehoud van betaling. U ontvangt een betalingslink per e-mail om de registratie te voltooien
+        payment_completed: Uw betaling is ontvangen. U ontvangt een e-mail met de toegangsgegevens tot de trainingen
       cta: Toegang tot cursus
       important_informations: Belangrijk
       enterprise_space: Toegang tot dashboard
@@ -4607,11 +4619,11 @@ nl:
           title_ruc: Welkom bij Rise Up Content! Hoe wilt u inloggen?
           login_as_client:
             title: Inloggen als klant
-            description: Om toegang te krijgen tot uw content, log in via uw platform. Voer hieronder de URL van uw platform in, en we brengen u naar uw inlogpagina.
+            description: Voor toegang tot uw content, logt u in via uw platform. Voer hieronder de URL van het platform in, dan leiden we u naar de inlogpagina.
             platform_url: Uw Platform-URL
           not_a_client:
             title: Nog geen klant?
-            description: Neem vandaag nog contact met ons op om met een van onze experts te spreken en ontdek hoe we uw account kunnen instellen.
+            description: Neem vandaag nog contact met ons op om met een van onze experts te spreken over het instellen van uw account.
       shared:
         links:
           already_client: Al klant?
@@ -4754,8 +4766,8 @@ nl:
         filter_by_language: Filteren op taal
         filter_by_skill: Filteren op vaardigheid
         filter_by_category: Filteren op categorie
-        filter_by_entity: Filteren op partners
-        filter_by_duration: Filteren op duur
+        filter_by_entity: Filteren op partner
+        filter_by_duration: Filteren op duur (in minuten)
         featured_category: '%{category} cursussen'
         featured_language: 'Cursussen in'
         admin:
@@ -4869,16 +4881,16 @@ nl:
       truncate: ...
   admin:
     registration_requests:
-      payment_link_sent: Betalingslink werd succesvol verzonden
+      payment_link_sent: Betalingslink is verzonden
       missing_stripe_price_id: Vul de Stripe prijs-id in
-      inconsistent_stripe_payment_mode: Betaalmodi van Stripe in producten die bij dit registratieverzoek horen zijn inconsistent, we kunnen geen betalingslink genereren. Zorg ervoor dat al uw producten dezelfde betalingsmodus hebben.
-      registration_request_rejected: Registratieverzoek werd afgewezen
-      registration_request_approved: Registratieverzoek werd goedgekeurd
+      inconsistent_stripe_payment_mode: De betaalmethodes van Stripe voor de producten in deze registratieaanvraag zijn inconsistent, waardoor we geen betalingslink kunnen genereren. Zorg ervoor dat al uw producten dezelfde betaalmethode hebben.
+      registration_request_rejected: Registratieaanvraag is afgewezen
+      registration_request_approved: Registratieaanvraag is goedgekeurd
       approve_modal:
-        title: Registratieverzoek goedkeuren
-        description: Kies hoe u wilt doorgaan met dit registratiesverzoek. U kunt het direct goedkeuren, goedkeuren onder voorbehoud van betaling, of indien nodig afwijzen.
+        title: Registratieaanvraag goedkeuren
+        description: Kies hoe u wilt doorgaan met deze registratieaanvraag. U kunt deze direct goedkeuren, goedkeuren onder voorbehoud van betaling, of indien nodig afwijzen.
         send_payment_link:
-          label: Stuur betalingslink
+          label: Betalingslink versturen
         reject: Afwijzen
         approve: Goedkeuren
         approve_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
@@ -4965,7 +4977,7 @@ nl:
     accept: Alles accepteren
     choose: Kiezen
     no_thanks: Alles weigeren
-    accept_general: Deze site gebruikt cookies. U kunt deze accepteren door op deze knop te klikken
+    accept_general: Door deze site te blijven gebruiken, gaat u akkoord met het gebruik van cookies zodat we u een optimale ervaring en inhoud op maat kunnen aanbieden. U kunt op elk gewenst moment bezwaar maken tegen dit gebruik van cookies.
     authorizing: U kunt kiezen wat u toestaat
     required: Alleen noodzakelijke cookies
     performance: Prestatiecookies

@@ -1,0 +1,82 @@
+es-CL:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Fuente principal"
+            tag_background_color: "Color de fondo de la etiqueta (próximamente)"
+            tag_text_color: "Color del texto de la etiqueta (próximamente)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Color del texto base"
+            btn_primary_divider: "Botón principal"
+            btn_primary_hint: "Ejemplos de botones principales: Descubrir, comprar ahora"
+            btn_primary_background_color: "Color de fondo"
+            btn_primary_text_color: "Color del texto"
+            btn_secondary_divider: "Botón secundario"
+            btn_secondary_hint: "Ejemplo de botón secundario: Añadir al carrito"
+            btn_secondary_background_color: "Color de fondo"
+            btn_secondary_text_color: "Color del texto"
+            btn_tertiary_divider: "Botón terciario"
+            btn_tertiary_hint: "Ejemplo de botón terciario: Ir al carrito"
+            btn_tertiary_background_color: "Color de fondo"
+            btn_tertiary_text_color: "Color del texto"
+            background_gradient_divider: "Gradiente"
+            background_gradient_hint: "Páginas de ejemplo: página de inicio, tarjeta de objetivos de formación"
+            background_gradient_start: "Color de inicio"
+            background_gradient_end: "Color final"
+            text_color_on_gradient: "Color del texto en el gradiente"
+        sections:
+          navbar_simple:
+            name: "Encabezado"
+            settings:
+              mobile_logo: "Logotipo para móviles"
+              gradient_start: "Color de inicio"
+              gradient_end: "Color final"
+          shop_all_products:
+            name: "Todos los productos"
+            settings:
+              title: "Título"
+              subtitle: "Subtítulo"
+              display_filters: "¿Mostrar filtro?"
+              gradient_start: "Color de inicio"
+              gradient_end: "Color final"
+            blocks:
+              label: "Productos"
+              list_item:
+                settings:
+                  product: "Producto"
+          content_text_left:
+            name: "Texto simple"
+            settings:
+              title: "Título"
+              body: "Cuerpo"
+              gradient_start:
+              gradient_end: "Color final"
+          select_account:
+            name: "Seleccionar cuenta"
+            settings:
+              title: "Título principal"
+              individual_account_title: "Título"
+              individual_account_body: "Texto"
+              team_account_title: "Título"
+              team_account_body: "Texto"
+              existing_account_title: "Título"
+              existing_account_body: "Texto"
+              gradient_start:
+              gradient_end: "Color final"
+          contact_simple:
+            name: "Contáctenos"
+            settings:
+              title: "Título izquierdo"
+              body: "Texto izquierdo"
+              form_title: "Título del formulario"
+              gradient_start: "Color de inicio"
+              gradient_end: "Color final"
+          footer_01:
+            name: "Pie de página"
+            settings:
+              catch_phrase: "Eslogan"
+              logo: "Logotipo"
+              gradient_start: "Color de inicio"
+              gradient_end: "Color final"

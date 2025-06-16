@@ -261,7 +261,7 @@ es:
         active_skills_filter: "Permite filtrar los cursos por habilidades."
         active_checkout_types_filter: "Permite filtrar los cursos por modelo económico."
         active_fundings_filter: "Permite filtrar los cursos por financiación."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Permite filtrar cursos por categoría."
         show_filters_on_homepage: "Permite mostrar filtros en la página de inicio."
         enable_search: "Habilita la búsqueda en el catálogo."
         google_map_api_key: "Permite la función de autocompletar direcciones en sus formularios (por ejemplo, para el registro)."
@@ -833,6 +833,9 @@ es:
         two_to_ten: Entre 2 y 10
         eleven_to_one_hundred: Entre 11 y 100
         more_than_one_hundred: Más de 100
+        less_than_1000: Menos de 1000
+        less_than_5000: Menos de 5000
+        more_than_5000: Más de 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1000,7 +1003,7 @@ es:
       identifier: Identificador
       content: Contenido
       image: Imagen
-      learner_title: Título del alumno
+      learner_title: Puesto del alumno
       name: Nombre
       learner_full_name: Nombre completo
     category:
@@ -1633,6 +1636,9 @@ es:
           two_to_ten: Entre 2 y 10
           eleven_to_one_hundred: Entre 11 y 100
           more_than_one_hundred: Más de 100
+          less_than_1000: Menos de 1000
+          less_than_5000: Menos de 5000
+          more_than_5000: Más de 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -1657,7 +1663,7 @@ es:
       skill:
         slug: Identificador
         identifier: Identificador
-        order: Pedido
+        order: Orden
         yunoo_name: Nombre de Yunoo
       frequently_asked_question:
         identifier: Identificador
@@ -2439,6 +2445,9 @@ es:
           two_to_ten: Entre 2 y 10
           eleven_to_one_hundred: Entre 11 y 100
           more_than_one_hundred: Más de 100
+          less_than_1000: Menos de 1000
+          less_than_5000: Hace menos de 5000
+          more_than_5000: Más de 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3461,6 +3470,9 @@ es:
           two_to_ten: Entre 2 y 10
           eleven_to_one_hundred: Entre 11 y 100
           more_than_one_hundred: Más de 100
+          less_than_1000: Menos de 1000
+          less_than_5000: Menos de 5000
+          more_than_5000: Más de 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3641,7 +3653,7 @@ es:
       learning_items_skill:
         skill: Nombre
       subscription:
-        canceled_at: Cancelado a las
+        canceled_at: Cancelado el
         current_period_end: Fin del periodo actual
         current_period_start: Inicio del periodo actual
         cancel_at: Cancelar a las
@@ -3861,7 +3873,7 @@ es:
         subject: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
         title: "Su solicitud de formación se ha enviado correctamente a nuestro equipo"
         greeting: "Hola, %{customer_full_name}:"
-        message: "Se ha creado su solicitud para la formación %{learning_items_titles}. Se le notificará su aprobación o rechazo"
+        message: "Se ha creado su solicitud para %{learning_items_titles}. Se le notificará su aprobación o rechazo"
       request_created_notify_admin:
         subject: "Se ha creado una nueva solicitud de registro"
         title: "Se ha creado una nueva solicitud de registro"
@@ -4092,7 +4104,7 @@ es:
         subtitle: "Conozca a nuestros socios"
       show:
         riseupcontent:
-          cta_text: "Más información sobre el Proveedor"
+          cta_text: "Más información sobre el proveedor"
         title: "Descubra sus cursos"
     footer:
       account: Cuenta
@@ -4755,7 +4767,7 @@ es:
         filter_by_skill: Filtrar por habilidad
         filter_by_category: Filtrar por categoría
         filter_by_entity: Filtrar por socio
-        filter_by_duration: Filtrar por duración
+        filter_by_duration: Filtrar por duración (en minutos)
         featured_category: 'Cursos de %{category}'
         featured_language: 'Cursos en'
         admin:
@@ -4871,9 +4883,9 @@ es:
     registration_requests:
       payment_link_sent: El enlace de pago se ha enviado correctamente
       missing_stripe_price_id: Rellene el ID de precio de Stripe
-      inconsistent_stripe_payment_mode: Los modos de pago de Stripe en productos asociados a esta solicitud de registro son inconsistentes, no podemos generar un enlace de pago. Por favor, asegúrese de que todos sus productos tengan el mismo modo de pago.
-      registration_request_rejected: La solicitud de registro fue rechazada
-      registration_request_approved: La solicitud de registro fue aprobada
+      inconsistent_stripe_payment_mode: Los modos de pago de Stripe en productos asociados a esta solicitud de registro no son consistentes. No podemos generar un enlace de pago. Asegúrese de que todos sus productos tengan el mismo modo de pago.
+      registration_request_rejected: Solicitud de registro rechazada
+      registration_request_approved: Solicitud de registro aprobada
       approve_modal:
         title: Aprobar solicitud de registro
         description: Elija cómo desea proceder con esta solicitud de registro. Puede aprobarla inmediatamente, aprobarla sujeta a pago o rechazarla si fuera necesario.
@@ -4965,7 +4977,7 @@ es:
     accept: Aceptar todo
     choose: Elegir
     no_thanks: Rechazar todo
-    accept_general: Este sitio utiliza cookies, que puede aceptar haciendo clic en este botón
+    accept_general: Al continuar navegando por este sitio, acepta el uso de cookies para optimizar su experiencia y ofrecerle contenido adaptado a sus necesidades. Puede oponerse a este uso de cookies en cualquier momento.
     authorizing: Puede elegir lo que autoriza
     required: Solo cookies necesarias
     performance: Cookies de rendimiento

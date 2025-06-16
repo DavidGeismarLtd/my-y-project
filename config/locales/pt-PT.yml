@@ -261,7 +261,7 @@ pt:
         active_skills_filter: "Permite filtrar cursos por Competências."
         active_checkout_types_filter: "Permite filtrar cursos por modelo econômico."
         active_fundings_filter: "Permite filtrar cursos por financiamento."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Permite filtrar Formações por categoria."
         show_filters_on_homepage: "Permite exibir filtros na <span class=\"notranslate\">homepage</span>."
         enable_search: "Ativa a pesquisa no Catálogo."
         google_map_api_key: "Permite definir o preenchimento automático de endereço em seus formulários (por exemplo, para registro)."
@@ -833,6 +833,9 @@ pt:
         two_to_ten: Entre 2 e 10
         eleven_to_one_hundred: Entre 11 e 100
         more_than_one_hundred: Mais de 100
+        less_than_1000: Menos de 1000
+        less_than_5000: Menos de 5000
+        more_than_5000: More than 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1633,6 +1636,9 @@ pt:
           two_to_ten: Entre 2 e 10
           eleven_to_one_hundred: Entre 11 e 100
           more_than_one_hundred: Mais do que 100
+          less_than_1000: Menos de 1000
+          less_than_5000: Menos de 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2439,6 +2445,9 @@ pt:
           two_to_ten: Entre 2 e 10
           eleven_to_one_hundred: Entre 11 e 100
           more_than_one_hundred: Mais do que 100 visualização
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3461,6 +3470,9 @@ pt:
           two_to_ten: Entre 2 e 10
           eleven_to_one_hundred: Entre 11 e 100
           more_than_one_hundred: Mais de 100
+          less_than_1000: Less than 1000
+          less_than_5000: Less than 5000
+          more_than_5000: More than 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: Bacharelato

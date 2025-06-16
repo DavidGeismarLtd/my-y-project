@@ -1,0 +1,82 @@
+hr:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primarni font"
+            tag_background_color: "Boja pozadine oznake (uskoro)"
+            tag_text_color: "Boja teksta oznake (uskoro)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Osnovna boja teksta"
+            btn_primary_divider: "Primarni gumb"
+            btn_primary_hint: "Primjeri primarnih gumba: Otkrijte, kupite sada"
+            btn_primary_background_color: "Boja pozadine"
+            btn_primary_text_color: "Boja teksta"
+            btn_secondary_divider: "Sekundarni gumb"
+            btn_secondary_hint: "Primjer sekundarnog gumba: Dodaj u košaricu"
+            btn_secondary_background_color: "Boja pozadine"
+            btn_secondary_text_color: "Boja teksta"
+            btn_tertiary_divider: "Tercijarni gumb"
+            btn_tertiary_hint: "Primjer tercijarnog gumba: Idi u košaricu"
+            btn_tertiary_background_color: "Boja pozadine"
+            btn_tertiary_text_color: "Boja teksta"
+            background_gradient_divider: "Gradijent"
+            background_gradient_hint: "Primjer stranice: početna stranica, kartica ciljeva obuke"
+            background_gradient_start: "Početna boja"
+            background_gradient_end: "Završna boja"
+            text_color_on_gradient: "Boja teksta na gradijentu"
+        sections:
+          navbar_simple:
+            name: "Zaglavlje"
+            settings:
+              mobile_logo: "Mobilni logo"
+              gradient_start: "Početna boja"
+              gradient_end: "Završna boja"
+          shop_all_products:
+            name: "Svi proizvodi"
+            settings:
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              display_filters: "Prikaži filter?"
+              gradient_start: "Početna boja"
+              gradient_end: "Završna boja"
+            blocks:
+              label: "Proizvodi"
+              list_item:
+                settings:
+                  product: "Proizvod"
+          content_text_left:
+            name: "Jednostavan tekst"
+            settings:
+              title: "Naslov"
+              body: "Tijelo"
+              gradient_start:
+              gradient_end: "Završna boja"
+          select_account:
+            name: "Odaberite račun"
+            settings:
+              title: "Glavni naslov"
+              individual_account_title: "Naslov"
+              individual_account_body: "Tekst"
+              team_account_title: "Naslov"
+              team_account_body: "Tekst"
+              existing_account_title: "Naslov"
+              existing_account_body: "Tekst"
+              gradient_start:
+              gradient_end: "Završna boja"
+          contact_simple:
+            name: "Kontaktirajte nas"
+            settings:
+              title: "Lijevi naslov"
+              body: "Lijevi tekst"
+              form_title: "Naslov obrasca"
+              gradient_start: "Početna boja"
+              gradient_end: "Završna boja"
+          footer_01:
+            name: "Podnožje"
+            settings:
+              catch_phrase: "Slogan"
+              logo: "Logo"
+              gradient_start: "Početna boja"
+              gradient_end: "Završna boja"

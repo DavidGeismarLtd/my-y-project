@@ -251,8 +251,8 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
-        live_stripe_webhook_signature: "Die <span class=\"translation-key\">unterschrift</span> des Webhooks, der von Stripe gesendet wird, um die Authentizität der <span class=\"translation-key\">Anfrage</span> im Live-Modus zu überprüfen."
-        test_stripe_webhook_signature: "Die <span class=\"translation-key\">unterschrift</span> des Webhooks, der von Stripe gesendet wird, um die Authentizität der <span class=\"translation-key\">Anfrage</span> im <span class=\"translation-key\">Prüfung</span>smodus zu überprüfen."
+        live_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Live-Modus zu überprüfen."
+        test_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Testmodus zu überprüfen."
         timezone: "Zeitzone – Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."
         email_recipient: "E-Mail-Adresse des Benachrichtigungsempfängers (Kontoerstellung, Einkäufe usw.)."
         backoffice_language: "Backoffice-Sprache."
@@ -261,7 +261,7 @@ de:
         active_skills_filter: "Ermöglicht das Filtern von Trainings nach Fähigkeiten."
         active_checkout_types_filter: "Ermöglicht das Filtern von Trainings nach Wirtschaftsmodell."
         active_fundings_filter: "Ermöglicht das Filtern von Trainings nach Förderung."
-        active_categories_filter: "Allows filtering courses by category."
+        active_categories_filter: "Ermöglicht das Filtern von Trainings nach Kategorie."
         show_filters_on_homepage: "Ermöglicht die Anzeige von Filtern auf der Startseite."
         enable_search: "Aktiviert die Suche im Katalog."
         google_map_api_key: "Aktiviert die automatische Adressvervollständigung in Ihren Formularen (z. B. für die Anmeldung)."
@@ -444,11 +444,11 @@ de:
       riseupcontent:
         placeholder:
           email_quote_signatory: johndoe@gmail.com
-          phone_number: "'+33622247331'"
+          phone_number: "0622247331"
           message: Ihre Nachricht
         message: Nachricht
         wished_start_date: Gewünschtes Startdatum
-        email_quote_signatory: E-Mail des Angebotsantragstellers
+        email_quote_signatory: E-Mail des Angebotsunterzeichners
         collaborators_count: Anzahl der Mitarbeiter
         phone_number: Telefonnummer
         collaborators_count_options:
@@ -462,9 +462,9 @@ de:
       created_at: Erstellt am
       statuses:
         pending: Ausstehend
-        open: Frei
+        open: Offen
         accepted: Akzeptiert
-        canceled: Storniert
+        canceled: Abgebrochen
     quote:
       purchase_order_number: Bestellnummer
       billable_kind: Rechnungstyp
@@ -515,7 +515,7 @@ de:
       created_at: Erstellt am
       registrations: Einschreibungen
       rejection_reason: Ablehnungsgrund
-      billable: Abrechnungseinheit
+      billable: Abrechnungsfähige Entität
       billable_kind: Rechnungsempfänger
       billable_kinds:
         individual: Einzelperson
@@ -555,8 +555,8 @@ de:
       data: Daten
       organization: Organisation
       statuses:
-        approved: Bestätigt
-        approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
+        approved: Genehmigt
+        approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
         pending: Ausstehend
         accepted: Akzeptiert
         rejected: Abgelehnt
@@ -608,7 +608,7 @@ de:
       tax_number: Steuernummer
       phone: Telefon
     organization_owner:
-      email: email
+      email: E-Mail
       first_name: Vorname
       last_name: Nachname
     organization_credit:
@@ -668,8 +668,8 @@ de:
       support: "Support"
       social_logins: "Anmeldung per Social Media"
       stripe_integration: "Stripe-Integration"
-      live_stripe_webhook_signature: "Live Stripe-Webhook-Unterschrift"
-      test_stripe_webhook_signature: "Prüfung der Stripe-Webhook-Signatur"
+      live_stripe_webhook_signature: "Live Stripe Webhook Signatur"
+      test_stripe_webhook_signature: "Test Stripe Webhook Signatur"
       payment_integration: Zahlungsintegration
       lms_integration: LMS Integrationen
       website_tracking: "Website Tracking"
@@ -833,6 +833,9 @@ de:
         two_to_ten: Zwischen 2 und 10
         eleven_to_one_hundred: Zwischen 11 und 100
         more_than_one_hundred: Mehr als 100
+        less_than_1000: Weniger als 1000
+        less_than_5000: Weniger als 5000
+        more_than_5000: Mehr als 5000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1164,11 +1167,11 @@ de:
     add_tier: Stufe hinzufügen
     registration_requests:
       statuses:
-        approved: Bestätigt
+        approved: Genehmigt
         pending: Ausstehend
         rejected: Abgelehnt
         payment_completed: Zahlung abgeschlossen
-        approved_subject_to_payment: Genehmigung vorbehaltlich der Zahlung
+        approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
   helpers:
     label:
       entity:
@@ -1244,11 +1247,11 @@ de:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: '''+33622247331'''
+            phone_number: 0622247331
             message: Ihre Nachricht
           message: Nachricht
           wished_start_date: Gewünschtes Startdatum
-          email_quote_signatory: E-Mail des Angebotsantragstellers
+          email_quote_signatory: E-Mail des Angebotsunterzeichners
           collaborators_count: Anzahl der Mitarbeiter
           phone_number: Telefonnummer
           collaborators_count_options:
@@ -1262,9 +1265,9 @@ de:
         created_at: Erstellt am
         statuses:
           pending: Ausstehend
-          open: Frei
+          open: Offen
           accepted: Akzeptiert
-          canceled: Storniert
+          canceled: Abgebrochen
       quote:
         purchase_order_number: Bestellnummer
         billable_kind: Rechnungstyp
@@ -1315,7 +1318,7 @@ de:
         created_at: Erstellt am
         registrations: Einschreibungen
         rejection_reason: Ablehnungsgrund
-        billable: Abrechnungseinheit
+        billable: Abrechnungsfähige Entität
         billable_kind: Rechnungstyp
         billable_kinds:
           individual: Einzelperson
@@ -1356,7 +1359,7 @@ de:
         organization: Organisation
         statuses:
           approved: Genehmigt
-          approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
+          approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
@@ -1408,7 +1411,7 @@ de:
         tax_number: Steuernummer
         phone: Telefon
       organization_owner:
-        email: email
+        email: E-Mail
         first_name: Vorname
         last_name: Nachname
       organization_credit:
@@ -1468,8 +1471,8 @@ de:
         support: Support
         social_logins: Anmeldung per Social Media
         stripe_integration: Stripe-Integration
-        live_stripe_webhook_signature: Live Stripe-Webhook-Unterschrift
-        test_stripe_webhook_signature: Prüfung der Stripe-Webhook-Signatur
+        live_stripe_webhook_signature: Live Stripe Webhook Signatur
+        test_stripe_webhook_signature: Test Stripe Webhook Signatur
         payment_integration: Zahlungsintegration
         lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
@@ -1633,6 +1636,9 @@ de:
           two_to_ten: Zwischen 2 und 10
           eleven_to_one_hundred: Zwischen 11 und 100
           more_than_one_hundred: Mehr als 100
+          less_than_1000: Weniger als 1000
+          less_than_5000: Weniger als 5000
+          more_than_5000: Mehr als 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -1656,7 +1662,7 @@ de:
         argument_ids: Argumente
       skill:
         slug: Bezeichner
-        identifier: Kennung
+        identifier: Bezeichner
         order: Reihenfolge
         yunoo_name: Yunoo-Name
       frequently_asked_question:
@@ -1964,11 +1970,11 @@ de:
       add_tier: Stufe hinzufügen
       registration_requests:
         statuses:
-          approved: Bestätigt
+          approved: Genehmigt
           pending: Ausstehend
           rejected: Abgelehnt
           payment_completed: Zahlung abgeschlossen
-          approved_subject_to_payment: Genehmigung vorbehaltlich der Zahlung
+          approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
   activemodel:
     errors:
       models:
@@ -2050,11 +2056,11 @@ de:
         riseupcontent:
           placeholder:
             email_quote_signatory: johndoe@gmail.com
-            phone_number: '''+33622247331'''
+            phone_number: 0622247331
             message: Ihre Nachricht
           message: Nachricht
           wished_start_date: Gewünschtes Startdatum
-          email_quote_signatory: E-Mail des Angebotsantragstellers
+          email_quote_signatory: E-Mail des Angebotsunterzeichners
           collaborators_count: Anzahl der Mitarbeiter
           phone_number: Telefonnummer
           collaborators_count_options:
@@ -2068,9 +2074,9 @@ de:
         created_at: Erstellt am
         statuses:
           pending: Ausstehend
-          open: Frei
+          open: Offen
           accepted: Akzeptiert
-          canceled: Storniert
+          canceled: Abgebrochen
       quote:
         purchase_order_number: Bestellnummer
         billable_kind: Rechnungstyp
@@ -2121,7 +2127,7 @@ de:
         created_at: Erstellt am
         registrations: Einschreibungen
         rejection_reason: Ablehnungsgrund
-        billable: Abrechnungseinheit
+        billable: Abrechnungsfähige Entität
         billable_kind: Rechnungstyp
         billable_kinds:
           individual: Einzelperson
@@ -2162,7 +2168,7 @@ de:
         organization: Organisation
         statuses:
           approved: Genehmigt
-          approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
+          approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
@@ -2214,7 +2220,7 @@ de:
         tax_number: Steuernummer
         phone: Telefon
       organization_owner:
-        email: email
+        email: E-Mail
         first_name: Vorname
         last_name: Nachname
       organization_credit:
@@ -2274,8 +2280,8 @@ de:
         support: Support
         social_logins: Anmeldung per Social Media
         stripe_integration: Stripe-Integration
-        live_stripe_webhook_signature: Live-Stripe-Webhook-<span class="translation-key">unterschrift</span>
-        test_stripe_webhook_signature: Test-Stripe-Webhook-<span class="translation-key">unterschrift</span>
+        live_stripe_webhook_signature: Live Stripe Webhook Signatur
+        test_stripe_webhook_signature: Test Stripe Webhook Signatur
         payment_integration: Zahlungsintegration
         lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
@@ -2439,6 +2445,9 @@ de:
           two_to_ten: Zwischen 2 und 10
           eleven_to_one_hundred: Zwischen 11 und 100
           more_than_one_hundred: Mehr als 100
+          less_than_1000: Weniger als 1000
+          less_than_5000: Weniger als 5000
+          more_than_5000: Mehr als 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2462,7 +2471,7 @@ de:
         argument_ids: Argumente
       skill:
         slug: Bezeichner
-        identifier: Kennung
+        identifier: Bezeichner
         order: Reihenfolge
         yunoo_name: Yunoo-Name
       frequently_asked_question:
@@ -2767,14 +2776,14 @@ de:
         present_group_name: Gruppenname
         item: Element (Produkt/Organisation ...)
       remove_tier: Stufe entfernen
-      add_tier: Tarif hinzufügen
+      add_tier: Stufe hinzufügen
       registration_requests:
         statuses:
-          approved: Bestätigt
+          approved: Genehmigt
           pending: Ausstehend
           rejected: Abgelehnt
           payment_completed: Zahlung abgeschlossen
-          approved_subject_to_payment: Genehmigung abhängig von der Zahlung
+          approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
   activerecord:
     errors:
       models:
@@ -2822,8 +2831,8 @@ de:
               not_found: E-Mail nicht gefunden
     models:
       opportunity:
-        one: Potentielle Verkaufschance
-        other: Potentielle Verkaufschancen
+        one: Gelegenheit
+        other: Gelegenheiten
       entity:
         one: Partner
         other: Partner
@@ -3076,7 +3085,7 @@ de:
             message: Ihre Nachricht
           message: Nachricht
           wished_start_date: Gewünschtes Startdatum
-          email_quote_signatory: E-Mail des Angebotsantragstellers
+          email_quote_signatory: E-Mail des Angebotsunterzeichners
           collaborators_count: Anzahl der Mitarbeiter
           phone_number: Telefonnummer
           collaborators_count_options:
@@ -3090,7 +3099,7 @@ de:
         created_at: Erstellt am
         statuses:
           pending: Ausstehend
-          open: Frei
+          open: Offen
           accepted: Akzeptiert
           canceled: Storniert
       quote:
@@ -3141,9 +3150,9 @@ de:
         quantity: Menge
       registration_request:
         created_at: Erstellt am
-        registrations: Anmeldungen
+        registrations: Einschreibungen
         rejection_reason: Ablehnungsgrund
-        billable: Abrechnungseinheit
+        billable: Abrechnungsfähige Entität
         billable_kind: Rechnungstyp
         billable_kinds:
           individual: Einzelperson
@@ -3184,7 +3193,7 @@ de:
         organization: Organisation
         statuses:
           approved: Genehmigt
-          approved_subject_to_payment: Genehmigt vorbehaltlich Zahlung
+          approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
           pending: Ausstehend
           accepted: Akzeptiert
           rejected: Abgelehnt
@@ -3236,7 +3245,7 @@ de:
         tax_number: Steuernummer
         phone: Telefon
       organization_owner:
-        email: email
+        email: E-Mail
         first_name: Vorname
         last_name: Nachname
       organization_credit:
@@ -3296,8 +3305,8 @@ de:
         support: Support
         social_logins: Anmeldung per Social Media
         stripe_integration: Stripe-Integration
-        live_stripe_webhook_signature: Live-Stripe-Webhook-<span class="translation-key">unterschrift</span>
-        test_stripe_webhook_signature: Test-Stripe-Webhook-<span class="translation-key">unterschrift</span>
+        live_stripe_webhook_signature: Live Stripe Webhook Signatur
+        test_stripe_webhook_signature: Test Stripe Webhook Signatur
         payment_integration: Zahlungsintegration
         lms_integration: LMS Integrationen
         website_tracking: Website-Tracking
@@ -3461,6 +3470,9 @@ de:
           two_to_ten: Zwischen 2 und 10
           eleven_to_one_hundred: Zwischen 11 und 100
           more_than_one_hundred: Mehr als 100
+          less_than_1000: Weniger als 1000
+          less_than_5000: Weniger als 5000
+          more_than_5000: Mehr als 5000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3484,7 +3496,7 @@ de:
         argument_ids: Argumente
       skill:
         slug: Bezeichner
-        identifier: Kennung
+        identifier: Bezeichner
         order: Reihenfolge
         yunoo_name: Yunoo-Name
       frequently_asked_question:
@@ -3789,14 +3801,14 @@ de:
         present_group_name: Gruppenname
         item: Element (Produkt/Organisation ...)
       remove_tier: Stufe entfernen
-      add_tier: Tarif hinzufügen
+      add_tier: Stufe hinzufügen
       registration_requests:
         statuses:
-          approved: Bestätigt
+          approved: Genehmigt
           pending: Ausstehend
           rejected: Abgelehnt
           payment_completed: Zahlung abgeschlossen
-          approved_subject_to_payment: Genehmigung abhängig von der Zahlung
+          approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
   menu:
     syncs: Synchronisierungen
     authors: Unsere Moderatoren
@@ -3853,38 +3865,38 @@ de:
   mailers:
     opportunity_mailer:
       new_opportunity_created:
-        subject: "Neue Möglichkeit"
-        message: "Eine neue Möglichkeit wurde von %{opportunity_owner_email} erstellt. Sie können sie durch Klicken auf die Schaltfläche unten wiederholen."
-        button_text: "Möglichkeit anzeigen"
+        subject: "Neue Gelegenheit"
+        message: "Eine neue Gelegenheit wurde von %{opportunity_owner_email} erstellt. Sie können sie überprüfen, indem Sie auf die Schaltfläche unten klicken."
+        button_text: "Gelegenheit anzeigen"
     registration_request_mailer:
       request_created_notify_requester:
-        subject: "Ihre Klassenanfrage wurde erfolgreich an unser Team gesendet"
-        title: "Ihre Klassenanfrage wurde erfolgreich an unser Team gesendet"
+        subject: "Ihre Trainingsanfrage wurde erfolgreich an unser Team gesendet"
+        title: "Ihre Trainingsanfrage wurde erfolgreich an unser Team gesendet"
         greeting: "Hallo %{customer_full_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde erstellt. Sie werden über die Genehmigung oder Ablehnung benachrichtigt"
+        message: "Ihre Anfrage für %{learning_items_titles} wurde erstellt. Sie werden über die Genehmigung oder Ablehnung benachrichtigt"
       request_created_notify_admin:
         subject: "Eine neue Anmeldeanfrage wurde erstellt"
         title: "Eine neue Anmeldeanfrage wurde erstellt"
         greeting: "Hallo %{admin_email},"
-        message: "Eine neue Anmeldeanfrage für die Klassen %{learning_items_titles} wurde erstellt. Sie können sie wiederholung, indem Sie auf die Schaltfläche unten klicken"
+        message: "Eine neue Anmeldeanfrage für das Training %{learning_items_titles} wurde erstellt. Sie können sie überprüfen, indem Sie auf die Schaltfläche unten klicken"
         button_text: "Anmeldeanfrage anzeigen"
       request_approved_subject_to_payment:
-        subject: "Ihre Anfrage wurde vorbehaltlich Zahlung genehmigt"
-        title: "Ihre Anfrage wurde vorbehaltlich Zahlung genehmigt"
+        subject: "Ihre Anfrage wurde unter Vorbehalt der Zahlung genehmigt"
+        title: "Ihre Anfrage wurde unter Vorbehalt der Zahlung genehmigt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihren Klassen zu erhalten"
+        message: "Ihre Anfrage für das Training%{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihrem Training zu erhalten"
         button_text: "Jetzt bezahlen"
       request_approved:
         title: "Ihre Anfrage wurde genehmigt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde genehmigt. Sie können jetzt auf Ihre Klassen zugreifen"
+        message: "Ihre Anfrage für das Training %{learning_items_titles} wurde genehmigt. Sie können jetzt auf Ihre Trainings zugreifen"
         button_text: "Auf Training zugreifen"
       request_rejected:
         subject: "Ihre Anfrage wurde abgelehnt"
         title: "Ihre Anfrage wurde abgelehnt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für die Klassen %{learning_items_titles} wurde abgelehnt. Wenn Sie Fragen haben, kontaktieren Sie uns bitte"
-        button_text: "Uns kontaktieren"
+        message: "Ihre Anfrage für das Training %{learning_items_titles} wurde aus folgendem Grund abgelehnt: %{reason}. Wenn Sie irgendwelche Fragen haben, wenden Sie sich bitte an uns"
+        button_text: "Kontakt"
     account_notifications_mailer:
       new_customer: "Neue Kundenanmeldung :"
       new_organization: "Neue Organisationsanmeldung:"
@@ -3967,13 +3979,13 @@ de:
       accept_invitation_v2: Einladung annehmen
       account_owner_demo:
         congrats_html: |
-          <p>Wir freuen uns, Sie bei diesem Demo-Konto an Bord begrüßen zu dürfen. Um zu beginnen, befolgen Sie bitte diese wichtigen Schritte:</p>
+          <p>Wir freuen uns, Sie bei diesem Demo-Konto dabeizuhaben. Um zu beginnen, befolgen Sie bitte diese wichtigen Schritte:</p>
 
           <h3>Schritt 1: Kontobestätigung und Passworteinrichtung</h3>
           <ol>
               <li>
                   <p><strong>Bestätigen Sie Ihr Konto</strong></p>
-                  <p>Zuerst, <a href='%{accept_invitation_url}'>bestätigen Sie Ihr Konto</a>. Dies ist ein wesentlicher erster Schritt, um auf unsere Dienste zugreifen zu können.</p>
+                  <p><a href='%{accept_invitation_url}'>Bestätigen Sie zunächst Ihr Konto</a>. Dies ist ein wesentlicher erster Schritt, um auf unsere Dienste zugreifen zu können.</p>
               </li>
               <li>
                   <p><strong>Erstellen Sie Ihr persönliches Passwort</strong></p>
@@ -3994,20 +4006,20 @@ de:
            <h3>Sie sind bereits mit einem Stripe-Demo-Konto verbunden</h3>
           <p>Um die Zahlung zu testen, müssen Sie nur die Stripe-Testkarte 42424242424242442 verwenden</p>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- Restlicher Inhalt für Schritt 2 -->
 
           <p>Ihr Trainingskatalog ist bereits online und unter folgender Adresse erreichbar: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Wir freuen uns darauf, Sie bei der Bereitstellung Ihres Online-Trainingskatalogs mit Yunoo zu unterstützen.</p>
       account_owner:
         confirm_stripe: "Um mit dem Online-Verkauf von Trainings zu beginnen, müssen Sie Ihr Stripe-Konto erstellen, indem Sie auf diesen Link klicken "
         congrats_html: |
-          <p>Wir freuen uns, Sie an Bord zu haben. Um zu beginnen, befolgen Sie bitte diese wichtigen Schritte:</p>
+          <p>Wir freuen uns, Sie dabeizuhaben. Um zu beginnen, befolgen Sie bitte diese wichtigen Schritte:</p>
 
           <h3>Schritt 1: Kontobestätigung und Passworteinrichtung</h3>
           <ol>
               <li>
                   <p><strong>Bestätigen Sie Ihr Konto</strong></p>
-                  <p>Zuerst, <a href='%{accept_invitation_url}'>bestätigen Sie Ihr Konto</a>. Dies ist ein wesentlicher erster Schritt, um auf unsere Dienste zugreifen zu können.</p>
+                  <p><a href='%{accept_invitation_url}'>Bestätigen Sie zunächst Ihr Konto</a>. Dies ist ein wesentlicher erster Schritt, um auf unsere Dienste zugreifen zu können.</p>
               </li>
               <li>
                   <p><strong>Erstellen Sie Ihr persönliches Passwort</strong></p>
@@ -4025,17 +4037,17 @@ de:
                 <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
             </a>
           </div>
-          <!-- Rest of the content for Step 2 -->
+          <!-- Restlicher Inhalt für Schritt 2 -->
 
           <h3>Schritt 3: Richten Sie Ihr Stripe-Konto für Online-Verkäufe ein</h3>
           <p>Wenn Sie Ihre Trainings online verkaufen möchten, müssen Sie die Einrichtung Ihres Stripe-Kontos abschließen. Dies ermöglicht es Ihnen, Zahlungen sicher zu verwalten.</p>
           <a href='%{stripe_url}'>Richten Sie Ihr Stripe-Konto ein</a>
-          <!-- Rest of the content for Step 3 -->
+          <!-- Restlicher Inhalt für Schritt 3 -->
 
-          <h3>Schritt 4: Vereinbaren Sie eine persönliche Demonstration</h3>
+          <h3>Schritt 4: Vereinbaren Sie einen Termin für eine persönliche Demonstration</h3>
           <p>Um alle unsere Möglichkeiten und Funktionen kennenzulernen, vereinbaren Sie bitte einen Termin für eine persönliche Demo über meinen Kalender.</p>
           <a href='https://calendly.com/davidgeismaryunoo'>Vereinbaren Sie eine Demo</a>
-          <!-- Rest of the content for Step 4 -->
+          <!-- Restlicher Inhalt für Schritt 4 -->
 
           <p>Ihr Trainingskatalog ist bereits online und unter folgender Adresse erreichbar: <a href='%{site_url}'>%{site_url}</a></p>
           <p>Wir freuen uns darauf, Sie bei der Bereitstellung Ihres Online-Trainingskatalogs mit Yunoo zu unterstützen.</p>
@@ -4057,32 +4069,32 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
     riseup:
-      training_preview: Vorschau dieser Klassen
+      training_preview: Dieses Training ausprobieren
     riseupcontent:
       cart:
         modal:
           title: "Fordern Sie Ihr persönliches Angebot an"
-          subtitle: "Sie erhalten Ihr persönliches Angebot, mit dem Sie Ihre Content-Playlist bestellen können. Unser Angebot basiert auf den in Ihrem Warenkorb ausgewählten Inhalten. Nach der Unterzeichnung wird aus dieser Bestellung ein Abonnement, das Ihnen ein Jahr lang uneingeschränkten Zugriff auf diese Inhalte ermöglicht (basierend auf Ihrer Mitarbeiterzahl). Bei Fragen können Sie sich gerne an unsere Experten wenden."
+          subtitle: "Sie erhalten Ihr persönliches Angebot, mit dem Sie Ihre Content-Wiedergabeliste bestellen können. Unser Angebot basiert auf den in Ihrem Warenkorb ausgewählten Inhalten. Nach der Unterzeichnung wird aus dieser Bestellung ein Abonnement, das Ihnen ein Jahr lang uneingeschränkten Zugriff auf diese Inhalte ermöglicht (basierend auf Ihrer Mitarbeiterzahl). Bei Fragen können Sie sich gerne an unseren Experten wenden."
       ctas:
-        test_training: "Diese Prüfung für das Training ablegen"
+        test_training: "Dieses Training ausprobieren"
         playlist:
-          access: Playlist abrufen
-          add: Zur Playlist hinzufügen
+          access: Wiedergabeliste abrufen
+          add: Zur Wiedergabeliste hinzufügen
       playlist:
         show:
-          ask_for_quote: "Fordern Sie Ihr persönliches Angebot an"
-          register_interest: "Registrieren Sie Ihr Interesse"
-          order_summary: Trainingszusammenfassung
+          ask_for_quote: "Ihr persönliches Angebot anfragen"
+          register_interest: "Ihr Interesse anmelden"
+          order_summary: Wiedergabelistenübersicht
           total: Summe
-          title: Ihre Playlist
+          title: Ihre Wiedergabeliste
           by_author: Von
           remove: Entfernen
-          empty_playlist: Ihre Playlist ist leer.
+          empty_playlist: Deine Wiedergabeliste ist leer.
           continue_composing: Suchen Sie weiter, um ein Training zu finden
           continue_compose: Weiter suchen
           alert:
-            added_successfully: '"%{item_name} erfolgreich zur Wiedergabeliste hinzugefügt"'
-            removed_successfully: '"%{item_name} " erfolgreich aus der Playlist entfernt'
+            added_successfully: '%{item_name} erfolgreich zur Wiedergabeliste hinzugefügt'
+            removed_successfully: '%{item_name} erfolgreich aus der Wiedergabeliste entfernt'
       users:
         show:
           subtitle: Persönliche Daten, Anfragen...
@@ -4092,7 +4104,7 @@ de:
         subtitle: "Entdecken Sie unsere Partner"
       show:
         riseupcontent:
-          cta_text: "Mehr über den Provider"
+          cta_text: "Mehr über den Anbieter"
         title: "Entdecken Sie ihre Trainings"
     footer:
       account: Konto
@@ -4263,7 +4275,7 @@ de:
         update: Aktualisieren
         cancel: Abbrechen
     organizations:
-      request_quote: Angebot anfordern
+      request_quote: Angebot anfragen
       sessionable_sessions_details:
         no_available_sessions: Keine verfügbaren Sitzungen
       select_quantity:
@@ -4276,7 +4288,7 @@ de:
       registrations:
         registrations_for_learning_item:
           title: Anmeldungen für %{learning_item_title}
-          collaborators: Registrierte/r Mitarbeiter/in(en)
+          collaborators: Angemeldete(r) Mitarbeiter
           no_collaborator: Kein Mitarbeiter registriert
         registrations_for_user:
           title: Persönliche Details des Lernenden
@@ -4329,7 +4341,7 @@ de:
         expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
         expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Platz/Plätze für %{product_title} ausgeben
         free_transaction: Diese Transaktion ist kostenlos
-        course: Kurs
+        course: Training
         selected_collaborators:
           one: "Ausgewählter Mitarbeiter"
           other: "Ausgewählte Mitarbeiter"
@@ -4401,13 +4413,13 @@ de:
           free_of_charge: Kostenlos
           always_available: Freier Zugang
           collaborators_enrolled: Angemeldete Mitarbeiter
-          no_seats_available: keine Plätze in den Klassen verfügbar
+          no_seats_available: keine Plätze verfügbar
           available_seats:
             one: "1 Platz verfügbar"
             other: "%{count} Plätze verfügbar"
           submit: Anmelden
         universal_credits:
-          title: Universelle Credits
+          title: Universelle Plätze
     modal:
       cancel: Abbrechen
       submit: Senden
@@ -4520,10 +4532,10 @@ de:
       subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Training anfangen!
       subtitle_registration_request:
         pending: Ihre Anmeldeanfrage wurde gesendet. Sie werden per E-Mail benachrichtigt, wenn sich der Status ändert
-        approved: Ihre Anmeldeanfrage wurde genehmigt. Sie werden per E-Mail benachrichtigt, sobald Ihre Klassen verfügbar sind
+        approved: Ihre Anmeldeanfrage wurde genehmigt. Sie werden per E-Mail benachrichtigt, sobald Ihr Training verfügbar ist
         rejected: Ihre Anmeldeanfrage wurde abgelehnt. Sie werden per E-Mail benachrichtigt
-        approved_subject_to_payment: Ihre Anmeldeanfrage wurde vorbehaltlich Zahlung genehmigt. Sie erhalten einen Zahlungslink per E-Mail, um Ihre Anmeldung abzuschließen
-        payment_completed: Ihre Zahlung ist eingegangen. Sie erhalten in Kürze eine E-Mail mit Ihren Zugangsdaten zu Ihren Klassen
+        approved_subject_to_payment: Ihre Anmeldeanfrage wurde unter Vorbehalt der Zahlung genehmigt. Sie erhalten einen Zahlungslink per E-Mail, um Ihre Anmeldung abzuschließen
+        payment_completed: Ihre Zahlung ist eingegangen. Sie erhalten in Kürze eine E-Mail mit Ihren Zugangsdaten zu Ihren Trainings
       cta: Auf Training zugreifen
       important_informations: Wichtig
       enterprise_space: Team-Dashboard
@@ -4604,13 +4616,13 @@ de:
           remember_me: Angemeldet bleiben
           email: E-Mail
           password: Passwort
-          title_ruc: Willkommen bei Rise Up Content! Wie möchten Sie sich einloggen?
+          title_ruc: Willkommen bei Rise Up Inhalte! Wie möchten Sie sich einloggen?
           login_as_client:
             title: Als Kunde einloggen
             description: Um auf Ihre Inhalte zuzugreifen, melden Sie sich bitte über Ihre Plattform an. Geben Sie unten die URL Ihrer Plattform ein, und wir leiten Sie zu Ihrer Anmeldeseite weiter.
             platform_url: Ihre Plattform-URL
           not_a_client:
-            title: Noch kein Klient?
+            title: Noch kein Kunde?
             description: Kontaktieren Sie uns noch heute, um mit einem unserer Experten zu sprechen und zu erfahren, wie wir Ihr Konto einrichten können.
       shared:
         links:
@@ -4657,7 +4669,7 @@ de:
         submit: Bestätigen
     products:
       search_bar:
-        placeholder: Ein Training suchen
+        placeholder: Suchen ...
       search:
         without_query:
           result: "%{results_count} Ergebnis"
@@ -4755,7 +4767,7 @@ de:
         filter_by_skill: Nach Fähigkeit filtern
         filter_by_category: Nach Kategorie filtern
         filter_by_entity: Nach Partner filtern
-        filter_by_duration: Nach Dauer filtern
+        filter_by_duration: Nach Dauer filtern (in Minuten)
         featured_category: '%{category} Trainings'
         featured_language: 'Trainings in'
         admin:
@@ -4856,8 +4868,8 @@ de:
           status: Status
           line_items: Produkte
         stripe_customer_portal:
-          access: Zahlungen verwalten
-          handle_subscriptions: und Abonnements
+          access: Zahlungen 
+          handle_subscriptions: und Abonnements verwalten
     contact:
       submit: Absenden
       cancel: Abbrechen
@@ -4871,17 +4883,17 @@ de:
     registration_requests:
       payment_link_sent: Der Zahlungslink wurde erfolgreich gesendet
       missing_stripe_price_id: Bitte füllen Sie die Stripe-Preis-ID aus
-      inconsistent_stripe_payment_mode: Stripe-Zahlungsmodi in Produkten, die mit dieser Anmeldeanfrage verbunden sind, sind inkonsistent. Wir können keinen Zahlungslink generieren. Bitte stellen Sie sicher, dass alle Ihre Produkte denselben Zahlungsmodus haben.
-      registration_request_rejected: Anfrage zur Anmeldung wurde abgelehnt
-      registration_request_approved: Anfrage zur Anmeldung wurde genehmigt
+      inconsistent_stripe_payment_mode: Die Stripe-Zahlungsmodi in Produkten, die mit dieser Anmeldeanfrage verbunden sind, sind inkonsistent. Wir können keinen Zahlungslink generieren. Bitte stellen Sie sicher, dass alle Ihre Produkte denselben Zahlungsmodus haben.
+      registration_request_rejected: Anmeldeanfrage wurde abgelehnt
+      registration_request_approved: Anmeldeanfrage wurde genehmigt
       approve_modal:
         title: Anmeldeanfrage genehmigen
-        description: Bitte wählen Sie, wie Sie mit dieser Anmeldeanfrage fortfahren möchten. Sie können sie sofort genehmigen, vorbehaltlich Zahlung genehmigen oder bei Bedarf ablehnen.
+        description: Bitte wählen Sie, wie Sie mit dieser Anmeldeanfrage fortfahren möchten. Sie können sie nach Bedarf sofort genehmigen, unter Vorbehalt der Zahlung genehmigen oder ablehnen.
         send_payment_link:
           label: Zahlungslink senden
         reject: Ablehnen
         approve: Bestätigen
-        approve_subject_to_payment: Genehmigen vorbehaltlich Zahlung
+        approve_subject_to_payment: Unter Vorbehalt der Zahlung genehmigen
     organizations:
       buttons:
         add_organization_owner: Organisationsinhaber hinzufügen
@@ -4965,7 +4977,7 @@ de:
     accept: Akzeptieren
     choose: Wählen
     no_thanks: Alle ablehnen
-    accept_general: Diese Seite verwendet Cookies, die Sie durch Anklicken dieser Schaltfläche akzeptieren können
+    accept_general: Durch die weitere Nutzung dieser Website erklären Sie sich mit der Verwendung von Cookies einverstanden, um Ihre Erfahrungen zu optimieren und auf Ihre Bedürfnisse zugeschnittene Inhalte anzubieten. Sie können dieser Verwendung von Cookies jederzeit widersprechen.
     authorizing: Sie können wählen, was Sie autorisieren
     required: Nur notwendige Cookies
     performance: Leistungs-Cookies
