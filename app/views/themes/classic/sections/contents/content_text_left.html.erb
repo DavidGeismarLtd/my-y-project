@@ -1,15 +1,19 @@
-<%= maglev_section.wrapper_tag.div do %>
-  <section class="px-4 py-10 overflow-hidden relative border-b border-riseup-inputs-border-default bg-riseup-light-background" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
+<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "py-6" %>
+<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-5xl sm:text-7xl" : "text-4xl sm:text-6xl"  %>
+<% body_classes = maglev_section.settings.with_large_padding.true? ? "text-xl" : "text-lg"  %>
+
+<%= maglev_section.wrapper_tag.div class: "#{wrapper_klasses}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+  <section class="px-4 py-10 overflow-hidden relative">
     <div class="container mx-auto px-4 sm:px-2 z-30 relative">
       <div class="max-w-[94.5rem] m-auto text-center">
-        <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-4xl font-bold mb-4", style: "color: #{section.settings.title_color};" %>
+        <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-4xl font-bold mb-4 #{title_klasses}", style: "color: #{section.settings.title_color};" %>
       </div>
     </div>
   </section>
 
-  <div class="px-4 md:px-10 my-10 w-full" style="background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;">
+  <div class="px-4 md:px-10 my-10 w-full">
     <section class="max-w-[1160px] m-auto relative z-10">
-      <%= maglev_section.setting_tag :body, html_tag: 'div', class: "body", style: "color: #{section.settings.body_color}; overflow-wrap: break-word;" %>
+      <%= maglev_section.setting_tag :body, html_tag: 'div', class: "body #{body_classes}", style: "color: #{section.settings.body_color}; overflow-wrap: break-word;" %>
     </section>
   </div>
 <% end %>

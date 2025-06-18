@@ -7,8 +7,8 @@
         <%= maglev_section.setting_tag :title, html_tag: "h1", class: "mt-24 text-pretty text-5xl font-semibold tracking-tight sm:mt-10 sm:text-7xl", style: "color: #{section.settings.title_color}" %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mt-8 text-pretty text-lg font-medium sm:text-xl/8", style: "color: #{section.settings.subtitle_color}" %>
         <div class="mt-10 flex items-center gap-x-6">
-          <%= maglev_section.setting_tag :primary_cta_link, class: "btn btn-primary" if maglev_section.settings.show_primary_cta.true? %>
-          <%= maglev_section.setting_tag :secondary_cta_link, class: "btn btn-secondary" if maglev_section.settings.show_secondary_cta.true? %>
+          <%= maglev_section.setting_tag :primary_cta_link, class: "btn" if maglev_section.settings.show_primary_cta.true? %>
+          <%= maglev_section.setting_tag :secondary_cta_link, class: "btn" if maglev_section.settings.show_secondary_cta.true? %>
         </div>
       </div>
     </div>
