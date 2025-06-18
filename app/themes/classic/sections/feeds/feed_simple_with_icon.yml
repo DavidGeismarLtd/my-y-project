@@ -41,7 +41,6 @@ blocks:
   - label: "icon"
     id: icon
     type: icon
-    default: "44 million"
   - label: "Description"
     id: description
     type: text

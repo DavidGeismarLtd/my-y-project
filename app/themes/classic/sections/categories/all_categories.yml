@@ -33,19 +33,6 @@ settings:
   default: '#FFFFFF'
   advanced: true
 
-- label: "header gradient start"
-  id: "header_gradient_start"
-  type: color
-  default: '#FFFFFF'
-  advanced: true
-
-- label: "header gradient end"
-  id: header_gradient_end
-  type: color
-  default: '#FFFFFF'
-  advanced: true
-  
-
 - label: "with text"
   id: with_text
   type: checkbox
