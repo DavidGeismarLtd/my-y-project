@@ -61,6 +61,13 @@ settings:
   type: text
   default: "Data to enrich your online business"
 
+- label: "with large padding"
+  id: with_large_padding
+  type: checkbox
+  default: false
+  advanced: true
+
+
 - label: "Subtitle"
   id: subtitle
   type: text
