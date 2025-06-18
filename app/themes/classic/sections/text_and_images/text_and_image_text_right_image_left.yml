@@ -5,10 +5,35 @@ category: text_and_images
 
 # Settings for the image, title, and description
 settings:
+
+- label: "Gradient Start"
+  id: gradient_start
+  type: color
+  default: '#ffffff'
+  advanced: true
+
+- label: "Gradient End"
+  id: gradient_end
+  type: color
+  default: '#FFFFFF'
+  advanced: true
+
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Description color"
+  id: description_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
+
 - label: "Image"
   id: image
   type: image
-  default: "https://example.com/path/to/your/image.jpg"
+  default: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NzEyNjZ8MHwxfHNlYXJjaHw5fHxsYXB0b3B8ZW58MHwwfHx8MTY5NzQ0ODQ4M3ww&ixlib=rb-4.0.3&q=80&w=1080"
 
 - label: "Title"
   id: title
