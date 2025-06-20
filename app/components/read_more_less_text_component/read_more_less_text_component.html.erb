@@ -2,18 +2,15 @@
   :div,
   data: {
     controller: 'read-more',
-    read_more_type_value: 'text',
+    read_more_type_value: 'html-frontend',
     read_more_more_text_value: t('.read_more'),
-    read_more_less_text_value: t('.read_less')
+    read_more_less_text_value: t('.read_less'),
+    read_more_full_content_value: sanitize(text),
+    read_more_word_limit_value: 65
   }
 ) do %>
 <div class="richtext" data-controller='rich-text' data-read-more-target="content">
-  <%= sanitize text.truncate(500, separator: ' ') %>
+  <!-- Content will be populated by JavaScript -->
 </div>
-  <% if text.size > 500 %>
-    <%= button_tag t('.read_more'), class: 'bg-primary-as-text font-bold mt-2', data: { action: "read-more#toggle" } %>
-    <template data-read-more-target="full">
-      <%= sanitize text %>
-    </template>
-  <% end %>
+<%= button_tag t('.read_more'), class: 'bg-primary-as-text font-bold mt-2 hidden', data: { action: "read-more#toggle", read_more_target: "toggleButton" } %>
 <% end %>
