@@ -1,6 +1,6 @@
 <aside class='relative min-w-[290px] hidden lg:block z-20'>
   <div data-controller="sticky">
-      <div class="border border-inputs-border-default bg-white rounded-lg overflow-hidden">
+      <div class="border border-inputs-border-default bg-white rounded-lg overflow-auto max-h-[calc(100vh-16px)]">
           <%= form_with url: main_app.catalog_search_products_path(params[:catalog_id] || current_tenant.default_catalog), data: { target: 'mobile-search-bar.form' }, class: "", method: :get do |f| %>
           <div class="flex w-full items-center bg-white m-auto p-4 border-b border-inputs-border-default">
             <div class="input flex-shrink w-full icon-left">
