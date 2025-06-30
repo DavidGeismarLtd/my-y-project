@@ -232,6 +232,8 @@ module LearningManagementSystems
               )
           )
 
+          product.skip_publication_status_validation = true
+
           product.save!
           # post‑upsert hooks
           associate_product_to_entity(   product, ru_object) if linked_entities(ru_object)

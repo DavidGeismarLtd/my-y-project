@@ -2,7 +2,7 @@
 module LearningManagementSystems
   module RiseUp
     class PublicationStatusBuilder
-      REQUIRED_KEYS = %w[headline yunoo_title short_description description].freeze
+      REQUIRED_KEYS = %w[yunoo_title].freeze
 
       attr_reader :ru_object, :account
 

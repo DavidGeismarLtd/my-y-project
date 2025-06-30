@@ -49,8 +49,11 @@ module ProductInformationsSupport
     translates :short_description, type: :string
     translates :header_video, :headline, type: :string, ransack: false
     translates :main_video, type: :string, ransack: false
+
+    attr_accessor :skip_publication_status_validation
+
     validates :headline, :yunoo_title, :short_description, :description,
-              presence_in_locale: { scope: :publication_status }
+              presence_in_locale: { scope: :publication_status }, unless: :skip_publication_status_validation
   end
 
   def course_program_pdf(locale = I18n.locale)
