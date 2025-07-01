@@ -453,7 +453,7 @@ class Account < ApplicationRecord
   def sso_active?
     case lms_type
     when 'moodle'
-      false
+      global_config.moodle_jwt_private_key_pem.present?
     when 'three_sixty_learning'
       global_config.three_sixty_learning_sso_secret.present? &&
         global_config.three_sixty_learning_base_url.present?

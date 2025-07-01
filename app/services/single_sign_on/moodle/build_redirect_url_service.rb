@@ -12,6 +12,7 @@ module SingleSignOn
         self.learning_item = learning_item
       end
 
+      # bearer token ?
       def call
         case learning_item.class.to_s
         when 'Moodle::Tenant'
