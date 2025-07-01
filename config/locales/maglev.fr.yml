@@ -22,7 +22,7 @@ fr:
             btn_tertiary_background_color: "Couleur d’arrière-plan"
             btn_tertiary_text_color: "Couleur du texte"
             background_gradient_divider: "Dégradé"
-            background_gradient_hint: "Pages exemples : page d'accueil, carte des objectifs de formation"
+            background_gradient_hint: "Pages exemples : page d'accueil, carte des objectifs"
             background_gradient_start: "Couleur de départ"
             background_gradient_end: "Couleur de fin"
             text_color_on_gradient: "Couleur de la police du dégradé"
