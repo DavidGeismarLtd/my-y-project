@@ -12,13 +12,13 @@ module SingleSignOn
         self.learning_item = learning_item
       end
 
-      # bearer token ?
       def call
         case learning_item.class.to_s
         when 'Moodle::Tenant'
           "#{lms_base_url}/?tenantid=#{learning_item.lms_id}&jwttoken=#{token}"
         when 'Moodle::Course'
-          "#{lms_base_url}/course/view.php?id=#{learning_item.lms_id}&jwttoken=#{token}"
+          encoded_redirect_url = CGI.escape("#{lms_base_url}/course/view.php?id=#{learning_item.lms_id}")
+          "#{lms_base_url}/login/index.php?jwttoken=#{token}&redirecturl=#{encoded_redirect_url}"
         else
           "#{lms_base_url}/login/index.php?jwttoken=#{token}"
         end
