@@ -829,13 +829,13 @@ fr:
         doing: En cours
         done: Traité
       learners_counts:
-        one: '1'
+        one: 'un'
         two_to_ten: De 2 à 11
         eleven_to_one_hundred: De 11 à 100
         more_than_one_hundred: Plus de 100
         less_than_1000: Less than 1000
         less_than_5000: Less than 5000
-        more_than_5000: Plus de 5000
+        more_than_5000: Plus de 5 000
       contact_levels:
         bep_cap: BEP CAP
         bac: BAC
@@ -1632,13 +1632,13 @@ fr:
           doing: En cours
           done: Traité
         learners_counts:
-          one: 1
+          one: un
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
           less_than_1000: Less than 1000
           less_than_5000: Less than 5000
-          more_than_5000: Plus de 5000
+          more_than_5000: Plus de 5 000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -2441,13 +2441,13 @@ fr:
           doing: En cours
           done: Traité
         learners_counts:
-          one: 1
+          one: un
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
           less_than_1000: Less than 1000
-          less_than_5000: Moins de 5000
-          more_than_5000: Plus de 5000
+          less_than_5000: Moins de 5 000
+          more_than_5000: Plus de 5 000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
@@ -3466,13 +3466,13 @@ fr:
           doing: En cours
           done: Traité
         learners_counts:
-          one: 1
+          one: un
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
           less_than_1000: Less than 1000
           less_than_5000: Less than 5000
-          more_than_5000: Plus de 5000
+          more_than_5000: Plus de 5 000
         contact_levels:
           bep_cap: BEP CAP
           bac: BAC
