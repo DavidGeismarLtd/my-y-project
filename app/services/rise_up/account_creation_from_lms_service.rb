@@ -24,7 +24,8 @@ module RiseUp
                   :font_href,
                   :tag_background_color,
                   :tag_text_color,
-                  :text_color_on_gradient
+                  :text_color_on_gradient,
+                  :riseup_cloud
 
     def initialize(
       subdomain:,
@@ -62,7 +63,8 @@ module RiseUp
       font_href: nil,
       tag_background_color: nil,
       tag_text_color: nil,
-      text_color_on_gradient: nil
+      text_color_on_gradient: nil,
+      riseup_cloud: 'aws'
     )
       super(
         subdomain: subdomain,
@@ -78,9 +80,10 @@ module RiseUp
         enterprise_features: enterprise_features,
         with_stripe_account: with_stripe_account,
         rise_up_session_mode: rise_up_session_mode,
-        theme: theme
+        theme: theme,
+        riseup_cloud: riseup_cloud
       )
-    
+      
       self.with_lms_sync = with_lms_sync
       self.logo_url = logo_url
       self.rise_up_base_url = rise_up_base_url
@@ -88,6 +91,7 @@ module RiseUp
       self.rise_up_public_api_key = rise_up_public_api_key
       self.rise_up_sso_secret = rise_up_sso_secret
       self.rise_up_partner_id = rise_up_partner_id
+      self.riseup_cloud = riseup_cloud
     
       defaults = AccountDefaults.app_styles
     
