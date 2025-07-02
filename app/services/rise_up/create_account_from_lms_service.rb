@@ -119,7 +119,6 @@ module RiseUp
         extra_currency_codes: @decrypted_params[:extra_currency_codes],
         background_gradient_end: @decrypted_params[:background_gradient_end],
         background_gradient_start: @decrypted_params[:background_gradient_start],
-        base_text_color: @decrypted_params[:base_text_color],
         btn_primary_background_color: @decrypted_params[:btn_primary_background_color],
         btn_primary_text_color: @decrypted_params[:btn_primary_text_color],
         font_css_rule: @decrypted_params[:font_css_rule],

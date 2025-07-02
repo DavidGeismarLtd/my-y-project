@@ -45,7 +45,6 @@ module RiseUp
       rise_up_partner_id: nil,
       background_gradient_end: nil,
       background_gradient_start: nil,
-      base_text_color: nil,
       btn_primary_background_color: nil,
       btn_primary_text_color: nil,
       font_css_rule: nil,

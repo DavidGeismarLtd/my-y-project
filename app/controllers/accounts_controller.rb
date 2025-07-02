@@ -73,7 +73,6 @@ class AccountsController < ApplicationController
       :logo_url,
       :background_gradient_end,
       :background_gradient_start,
-      :base_text_color,
       :btn_primary_background_color,
       :btn_primary_text_color,
       :font_css_rule,
