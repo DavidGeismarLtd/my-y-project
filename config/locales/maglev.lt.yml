@@ -34,16 +34,6 @@ lt:
               logo: "Logotipas"
               mobile_logo: "Mobilusis logotipas"
               display_search: "Rodyti paiešką"
-          navbar_constrained:
-            name: "Apribota naršymo juosta"
-            settings:
-              logo: "Logotipas"
-              mobile_logo: "Mobilusis logotipas"
-              login_link: "Prisijungimo nuoroda"
-            blocks:
-              label: "Naršymo nuorodos"
-              menu_link:
-                link: "Nuoroda"
           shop_all_products:
             name: "Visi produktai"
             settings:
@@ -158,25 +148,6 @@ lt:
               gradient_end: "Gradiento pabaiga"
               gradient_opacity: "Gradiento nepermatomumas"
               video_url: "Vaizdo įrašo URL"
-          text_and_image:
-            name: "Tekstas ir vaizdas"
-            settings:
-              layout: "Išdėstymas"
-              title: "Pavadinimas"
-              subtitle: "Antraštė"
-              text: "Aprašymas"
-              image: "Vaizdas"
-              show_primary_cta: "Rodyti pagrindinį raginimą veikti"
-              primary_cta_link: "Pagrindinė CTA nuoroda"
-          title_and_paragraph:
-            name: "Pavadinimas ir pastraipa"
-            settings:
-              title: "Pavadinimas"
-              text: "Tekstas"
-          full_width_image:
-            name: "Viso pločio vaizdas"
-            settings:
-              image: "Vaizdas"
           new_organization:
             name: "Nauja organizacija"
             settings:
@@ -190,20 +161,6 @@ lt:
               address: "Adresas"
               email: "El. paštas"
               phone: "Telefonas"
-          contact_with_image:
-            name: "Kontaktas su vaizdu"
-            settings:
-              title: "Pavadinimas"
-              subtitle: "Antraštė"
-              layout: "Išdėstymas"
-              image: "Vaizdas"
-            form:
-              first_name: "Vardas"
-              last_name: "Pavardė"
-              email: "El. paštas"
-              phone_number: "Telefono numeris"
-              message: "Žinutė"
-              send_message: "Siųsti žinutę"
           footer_02:
             name: "Poraštė Nr. 2"
             settings:
@@ -304,21 +261,6 @@ lt:
             name: "Naujausios naujienos"
             settings:
               title: "Pavadinimas"
-          our_latest_news:
-            name: "Mūsų naujausios naujienos"
-            settings:
-              title: "Pavadinimas"
-            blocks:
-              label: "Naujienų elementai"
-              list_item:
-                image: "Vaizdas"
-                date: "Data"
-                tag: "Žymė"
-                title: "Pavadinimas"
-                description: "Aprašymas"
-                profile_picture: "Profilio nuotrauka"
-                author_name: "Autoriaus vardas"
-                author_function: "Autoriaus funkcija"
           stat_simple:
             name: "Paprasta statistika"
             settings:

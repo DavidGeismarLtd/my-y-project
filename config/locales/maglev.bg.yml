@@ -34,16 +34,6 @@ bg:
               logo: "Лого"
               mobile_logo: "Мобилно лого"
               display_search: "Показване на търсене"
-          navbar_constrained:
-            name: "Navbar Constrained"
-            settings:
-              logo: "Лого"
-              mobile_logo: "Мобилно лого"
-              login_link: "Връзка за вход"
-            blocks:
-              label: "Връзки за навигация"
-              menu_link:
-                link: "Връзка"
           shop_all_products:
             name: "Всички продукти"
             settings:
@@ -158,25 +148,6 @@ bg:
               gradient_end: "Край на градиента"
               gradient_opacity: "Непрозрачност на градиента"
               video_url: "URL адрес на видеоклипа"
-          text_and_image:
-            name: "Текст и изображение"
-            settings:
-              layout: "Оформление"
-              title: "Заглавие"
-              subtitle: "Субтитри"
-              text: "Описание"
-              image: "Изображение"
-              show_primary_cta: "Показване на основния CTA"
-              primary_cta_link: "Връзка към основния CTA"
-          title_and_paragraph:
-            name: "Заглавие и параграф"
-            settings:
-              title: "Заглавие"
-              text: "Текст"
-          full_width_image:
-            name: "Изображение в цялата ширина"
-            settings:
-              image: "Изображение"
           new_organization:
             name: "Нова организация"
             settings:
@@ -190,20 +161,6 @@ bg:
               address: "Адрес"
               email: "Имейл"
               phone: "Телефон"
-          contact_with_image:
-            name: "Контакт с изображение"
-            settings:
-              title: "Заглавие"
-              subtitle: "Субтитри"
-              layout: "Оформление"
-              image: "Изображение"
-            form:
-              first_name: "Собствено име"
-              last_name: "Фамилия"
-              email: "Имейл"
-              phone_number: "Телефонен номер"
-              message: "Съобщение"
-              send_message: "Изпращане на съобщение"
           footer_02:
             name: "Долен колонтитул #2"
             settings:
@@ -304,21 +261,6 @@ bg:
             name: "Последни новини"
             settings:
               title: "Заглавие"
-          our_latest_news:
-            name: "Последните ни новини"
-            settings:
-              title: "Заглавие"
-            blocks:
-              label: "Елементи от новините"
-              list_item:
-                image: "Изображение"
-                date: "Дата"
-                tag: "Етикет"
-                title: "Заглавие"
-                description: "Описание"
-                profile_picture: "Профилна снимка"
-                author_name: "Име на автора"
-                author_function: "Функция на автора"
           stat_simple:
             name: "Опростена статистика"
             settings:

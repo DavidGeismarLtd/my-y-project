@@ -34,16 +34,6 @@ pl:
               logo: "Logo"
               mobile_logo: "Logo mobilne"
               display_search: "Wyświetl wyszukiwanie"
-          navbar_constrained:
-            name: "Navbar Ograniczony"
-            settings:
-              logo: "Logo"
-              mobile_logo: "Logo w wersji mobilnej"
-              login_link: "Link do logowania"
-            blocks:
-              label: "Linki nawigacyjne"
-              menu_link:
-                link: "Link"
           shop_all_products:
             name: "Wszystkie produkty"
             settings:
@@ -158,25 +148,6 @@ pl:
               gradient_end: "Koniec gradientu"
               gradient_opacity: "Krycie gradientu"
               video_url: "URL wideo"
-          text_and_image:
-            name: "Tekst i obraz"
-            settings:
-              layout: "Układ"
-              title: "Nazwa"
-              subtitle: "Napisy"
-              text: "Opis"
-              image: "Obraz"
-              show_primary_cta: "Pokaż główne wezwanie do działania (CTA)"
-              primary_cta_link: "Link głównego wezwania do działania (CTA)"
-          title_and_paragraph:
-            name: "Tytuł i akapit"
-            settings:
-              title: "Nazwa"
-              text: "Tekst"
-          full_width_image:
-            name: "Obraz na pełną szerokość"
-            settings:
-              image: "Obraz"
           new_organization:
             name: "Nowa organizacja"
             settings:
@@ -190,20 +161,6 @@ pl:
               address: "Adres"
               email: "Adres e-mail"
               phone: "Telefon"
-          contact_with_image:
-            name: "Kontakt z obrazem"
-            settings:
-              title: "Nazwa"
-              subtitle: "Napisy"
-              layout: "Układ"
-              image: "Obraz"
-            form:
-              first_name: "Imię"
-              last_name: "Nazwisko"
-              email: "Adres e-mail"
-              phone_number: "Numer telefonu"
-              message: "Wiadomość"
-              send_message: "Wyślij wiadomość"
           footer_02:
             name: "Stopka #2"
             settings:
@@ -304,21 +261,6 @@ pl:
             name: "Najnowsze wiadomości"
             settings:
               title: "Nazwa"
-          our_latest_news:
-            name: "Nasze najnowsze wiadomości"
-            settings:
-              title: "Nazwa"
-            blocks:
-              label: "Elementy wiadomości"
-              list_item:
-                image: "Obraz"
-                date: "Data"
-                tag: "Tag"
-                title: "Nazwa"
-                description: "Opis"
-                profile_picture: "Obraz profilowy"
-                author_name: "Nazwa autora"
-                author_function: "Funkcja autora"
           stat_simple:
             name: "Prosta statystyka"
             settings:

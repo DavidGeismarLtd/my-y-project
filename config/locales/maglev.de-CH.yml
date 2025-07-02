@@ -1,0 +1,289 @@
+de-CH:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primärschriftart"
+            tag_background_color: "Hintergrundfarbe des Tags (in Kürze verfügbar)"
+            tag_text_color: "Textfarbe des Tags (in Kürze verfügbar)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Grundtextfarbe"
+            btn_primary_divider: "Primäre Schaltfläche"
+            btn_primary_hint: "Beispiele für primäre Schaltflächen: Entdecken, Jetzt kaufen"
+            btn_primary_background_color: "Hintergrundfarbe"
+            btn_primary_text_color: "Textfarbe"
+            btn_secondary_divider: "Sekundäre Schaltfläche"
+            btn_secondary_hint: "Beispiel für eine sekundäre Schaltfläche: In den Warenkorb"
+            btn_secondary_background_color: "Hintergrundfarbe"
+            btn_secondary_text_color: "Textfarbe"
+            btn_tertiary_divider: "Tertiäre Schaltfläche"
+            btn_tertiary_hint: "Beispiel für eine tertiäre Schaltfläche: Zum Warenkorb"
+            btn_tertiary_background_color: "Hintergrundfarbe"
+            btn_tertiary_text_color: "Textfarbe"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Beispielseiten: Startseite, Karte mit Schulungszielen"
+            background_gradient_start: "Startfarbe"
+            background_gradient_end: "Endfarbe"
+            text_color_on_gradient: "Textfarbe auf dem Gradienten"
+        sections:
+          navbar_simple:
+            name: "Kopfzeile"
+            settings:
+              with_cart: "Mit Warenkorb"
+              logo: "Logo"
+              mobile_logo: "Mobiles Logo"
+              display_search: "Suche anzeigen"
+          shop_all_products:
+            name: "Alle Produkte"
+            settings:
+              header_gradient_start: "Start des Header-Farbverlaufs"
+              header_gradient_end: "Header-Gradientenende"
+              title_color: "Titelfarbe"
+              subtitle_color: "Untertitel Farbe"
+              with_text: "Mit Text"
+              title: "Titel"
+              subtitle: "Untertitel"
+              display_filters: "Filter anzeigen?"
+            blocks:
+              label: "Produkte"
+              list_item:
+                settings:
+                  product: "Produkt"
+          content_text_left:
+            name: "Einfacher Text"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradient start"
+              gradient_end: "Endfarbe"
+              title: "Titel"
+              background_image: "Hintergrund \"image\""
+              gradient_opacity: "Gradient-Deckkraft"
+              title_color: "Titelfarbe"
+              body: "Textkörper"
+              body_color: "Textkörperfarbe"
+          select_account:
+            name: "Konto auswählen"
+            settings:
+              title: "Haupttitel"
+              individual_account_divider: "Individuelles Konto"
+              individual_account_title: "Titel"
+              individual_account_body: "Text"
+              team_account_divider: "Team-Konto"
+              team_account_title: "Titel"
+              team_account_body: "Text"
+              existing_account_divider: "Bestehendes Konto"
+              existing_account_title: "Titel"
+              existing_account_body: "Text"
+          contact_simple:
+            name: "Kontaktieren Sie uns"
+            settings:
+              title: "Titel links"
+              body: "Text links"
+              form_title: "Formulartitel"
+          footer_01:
+            name: "Fusszeile"
+            settings:
+              text_color: "Textfarbe"
+              catch_phrase: "Slogan"
+              logo: "Logo"
+          hero_split_with_image:
+            name: "Aufgeteilt mit Image"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              show_primary_cta: "Primäre Handlungsaufforderung anzeigen"
+              show_secondary_cta: "Sekundäre Handlungsaufforderung anzeigen"
+              primary_cta_link: "Link zur primären Handlungsaufforderung"
+              secondary_cta_link: "Link zur sekundären Handlungsaufforderung"
+              image: "Image"
+              title: "Titel"
+              subtitle: "Untertitel"
+              title_color: "Titelfarbe"
+              subtitle_color: "Untertitelfarbe"
+          author_simple:
+            name: "Autoren Nr. 1"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              title_color: "Titelfarbe"
+              subtitle_color: "Untertitelfarbe"
+              title: "Titel"
+              subtitle: "Untertitel"
+          all_categories:
+            name: "Alle Kategorien"
+            settings:
+              with_text: "Mit Text"
+              title: "Titel"
+              subtitle: "Untertitel"
+          shop_featured_products:
+            name: "Empfohlene Produkte"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              header_gradient_start: "Header-Gradientenstart"
+              header_gradient_end: "Header-Gradientenende"
+              with_text: "Mit Text"
+              title: "Titel"
+              title_color: "Titelfarbe"
+              subtitle: "Untertitel"
+              subtitle_color: "Untertitelfarbe"
+          content_text_centered:
+            name: "Text zentriert"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              background_image: "Hintergrundimage"
+              gradient_opacity: "Gradient-Deckkraft"
+              title: "Titel"
+              body: "Inhalt"
+              title_color: "Titelfarbe"
+              body_color: "Textkörperfarbe"
+          content_video:
+            name: "Inhaltsvideo"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              gradient_opacity: "Gradient-Deckkraft"
+              video_url: "Video-URL"
+          new_organization:
+            name: "Neue Organisation"
+            settings:
+              title: "Titel"
+              body: "Inhalt"
+          contact_split_with_pattern:
+            name: "Kontakt aufgeteilt mit Muster"
+            settings:
+              title: "Titel"
+              subtitle: "Untertitel"
+              address: "Adresse"
+              email: "E-Mail"
+              phone: "Telefon"
+          footer_02:
+            name: "Fusszeile Nr. 2"
+            settings:
+              caption: "Beschriftung"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+          cta_simple_centered:
+            name: "Einfache Handlungsaufforderung zentriert"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              show_primary_cta: "Primäre Handlungsaufforderung anzeigen"
+              show_secondary_cta: "Sekundäre Handlungsaufforderung anzeigen"
+              title: "Titel"
+              title_color: "Titelfarbe"
+              subtitle_color: "<missing translation>"
+              subtitle: "Untertitel"
+          cta_simple_centered_on_light_brand:
+            name: "CTA einfach zentriert auf hellem Hintergrund"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              show_primary_cta: "Primäre Handlungsaufforderung anzeigen"
+              show_secondary_cta: "Sekundäre Handlungsaufforderung anzeigen"
+              title: "Titel"
+              title_color: "Titelfarbe"
+              subtitle_color: "<missing translation>"
+              subtitle: "Untertitel"
+          cta_simple_justified_on_light_brand:
+            name: "CTA einfach ausgerichtet auf hellem Hintergrund"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              title: "Titel"
+              title_color: "Titelfarbe"
+          cta_split_with_image:
+            name: "CTA geteilt mit Bild"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              show_primary_cta: "Primäre Handlungsaufforderung anzeigen"
+              show_secondary_cta: "Sekundäre Handlungsaufforderung anzeigen"
+              title_color: "Titelfarbe"
+              title: "Titel"
+          feature_simple:
+            name: "<missing translation>"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              title: "Titel"
+              subtitle: "Untertitel"
+              title_color: "Titelfarbe"
+              subtitle_color: "<missing translation>"
+          header_simple:
+            name: "Header einfach"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              gradient_opacity: "Gradientendeckkraft"
+              title_color: "Titelfarbe"
+              subtitle_color: "<missing translation>"
+              background_image: "Hintergrundbild"
+              title: "Titel"
+              with_large_padding: "Mit grossem Abstand"
+              subtitle: "Untertitel"
+          header_with_stats:
+            name: "Header mit Statistiken"
+            settings:
+              title: "Titel"
+              subtitle: "Untertitel"
+              background_image: "Hintergrundbild"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              gradient_opacity: "Gradientendeckkraft"
+              title_color: "Titelfarbe"
+              subtitle_color: "<missing translation>"
+          highlight_simple:
+            name: "Highlight einfach"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              title: "Titel"
+              title_color: "Titelfarbe"
+          logo_cloud_simple_with_heading:
+            name: "Logo-Cloud einfach mit Überschrift"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              with_title: "Titel anzeigen"
+              title: "Titel"
+              title_color: "Titelfarbe"
+          new_latest:
+            name: "Neueste News"
+            settings:
+              title: "Titel"
+          stat_simple:
+            name: "Statistik einfach"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+          testimonial_side_by_side:
+            name: "Testimonial nebeneinander"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Testimonial mit grossem Avatar"
+            settings:
+              with_large_padding: "Mit grossem Abstand"
+              content: "Inhalt"
+              avatar: "Avatar"
+              full_name: "Vollständiger Name"
+              job_title: "Berufsbezeichnung"
+          text_and_image_text_right_image_left:
+            name: "Text und Bild - Text rechts, Bild links"
+            settings:
+              gradient_start: "Gradientenstart"
+              gradient_end: "Gradientenende"
+              title_color: "Titelfarbe"
+              description_color: "Beschreibungsfarbe"
+              image: "Bild"
+              title: "Titel"
+              description: "Beschreibung"

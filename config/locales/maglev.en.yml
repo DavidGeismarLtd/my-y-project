@@ -30,17 +30,21 @@ en:
           navbar_simple:
             name: "Header"
             settings:
+              with_cart: "With cart"
+              logo: "Logo"
               mobile_logo: "Mobile logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+              display_search: "Display search"
           shop_all_products:
             name: "All products"
             settings:
+              header_gradient_start: "Header gradient start"
+              header_gradient_end: "Header gradient end"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              with_text: "With text"
               title: "Title"
               subtitle: "Subtitle"
               display_filters: "Display filter?"
-              gradient_start: "Start color"
-              gradient_end: "End color"
             blocks:
               label: "Products"
               list_item:
@@ -49,34 +53,237 @@ en:
           content_text_left:
             name: "Simple text"
             settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               title: "Title"
+              background_image: "Background image"
+              gradient_opacity: "Gradient opacity"
+              title_color: "Title color"
               body: "Body"
-              gradient_start: 
-              gradient_end: "End color"
+              body_color: "Body color"
           select_account:
             name: "Select account"
             settings:
-              title: "Main title"
-              individual_account_title: "Title"
-              individual_account_body: "Text"
-              team_account_title: "Title"
-              team_account_body: "Text"
-              existing_account_title: "Title"
-              existing_account_body: "Text"
-              gradient_start: 
-              gradient_end: "End color"
+              title: "Title"
+              individual_account_divider: "Individual account"
+              individual_account_title: "Individual account title"
+              individual_account_body: "Individual account body"
+              team_account_divider: "Team account"
+              team_account_title: "Team account title"
+              team_account_body: "Team account body"
+              existing_account_divider: "Existing account"
+              existing_account_title: "Existing account title"
+              existing_account_body: "Existing account body"
           contact_simple:
             name: "Contact us"
             settings:
-              title: "Left title"
-              body: "Left text"
+              title: "Title"
+              body: "Body"
               form_title: "Form title"
-              gradient_start: "Start color"
-              gradient_end: "End color"
           footer_01:
             name: "Footer"
             settings:
-              catch_phrase: "Catchphrase"
+              text_color: "Text color"
+              catch_phrase: "Catch phrase"
               logo: "Logo"
-              gradient_start: "Start color"
-              gradient_end: "End color"
+          hero_split_with_image:
+            name: "Split with image"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              primary_cta_link: "Primary CTA link"
+              secondary_cta_link: "Secondary CTA link"
+              image: "Image"
+              title: "Title"
+              subtitle: "Subtitle"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+          author_simple:
+            name: "Authors #1"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              title: "Title"
+              subtitle: "Subtitle"
+          all_categories:
+            name: "All categories"
+            settings:
+              with_text: "With text"
+              title: "Title"
+              subtitle: "Subtitle"
+          shop_featured_products:
+            name: "Featured products"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              header_gradient_start: "Header gradient start"
+              header_gradient_end: "Header gradient end"
+              with_text: "With text"
+              title: "Title"
+              title_color: "Title color"
+              subtitle: "Subtitle"
+              subtitle_color: "Subtitle color"
+          content_text_centered:
+            name: "Text centered"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              background_image: "Background image"
+              gradient_opacity: "Gradient opacity"
+              title: "Title"
+              body: "Body"
+              title_color: "Title color"
+              body_color: "Body color"
+          content_video:
+            name: "Content video"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              gradient_opacity: "Gradient opacity"
+              video_url: "Video URL"
+          new_organization:
+            name: "New organization"
+            settings:
+              title: "Title"
+              body: "Body"
+          contact_split_with_pattern:
+            name: "Contact split with pattern"
+            settings:
+              title: "Title"
+              subtitle: "Subtitle"
+              address: "Address"
+              email: "Email"
+              phone: "Phone"
+          footer_02:
+            name: "Footer #2"
+            settings:
+              caption: "Caption"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+          cta_simple_centered:
+            name: "CTA simple centered"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              title: "Title"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              subtitle: "Subtitle"
+          cta_simple_centered_on_light_brand:
+            name: "CTA simple centered on light brand"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              title: "Title"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              subtitle: "Subtitle"
+          cta_simple_justified_on_light_brand:
+            name: "CTA simple justified on light brand"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title: "Title"
+              title_color: "Title color"
+          cta_split_with_image:
+            name: "CTA split with image"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              title_color: "Title color"
+              title: "Title"
+          feature_simple:
+            name: "Feature simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title: "Title"
+              subtitle: "Subtitle"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+          header_simple:
+            name: "Header simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              gradient_opacity: "Gradient opacity"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              background_image: "Background image"
+              title: "Title"
+              with_large_padding: "With large padding"
+              subtitle: "Subtitle"
+          header_with_stats:
+            name: "Header with stats"
+            settings:
+              title: "Title"
+              subtitle: "Subtitle"
+              background_image: "Background image"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              gradient_opacity: "Gradient opacity"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+          highlight_simple:
+            name: "Highlight simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title: "Title"
+              title_color: "Title color"
+          logo_cloud_simple_with_heading:
+            name: "Logo cloud simple with heading"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              with_title: "Show title"
+              title: "Title"
+              title_color: "Title color"
+          new_latest:
+            name: "Latest news"
+            settings:
+              title: "Title"
+          stat_simple:
+            name: "Stat simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+          testimonial_side_by_side:
+            name: "Testimonial side by side"
+            settings: {}
+          testimonial_with_large_avatar:
+            name: "Testimonial with large avatar"
+            settings:
+              with_large_padding: "With large padding"
+              content: "Content"
+              avatar: "Avatar"
+              full_name: "Full name"
+              job_title: "Job title"
+          text_and_image_text_right_image_left:
+            name: "Text and image - text right, image left"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title_color: "Title color"
+              description_color: "Description color"
+              image: "Image"
+              title: "Title"
+              description: "Description"

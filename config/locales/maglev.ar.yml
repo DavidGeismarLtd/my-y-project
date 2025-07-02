@@ -34,16 +34,6 @@ ar:
               logo: "شعار"
               mobile_logo: "شعار الجوال"
               display_search: "عرض البحث"
-          navbar_constrained:
-            name: "شريط التنقل مقيد"
-            settings:
-              logo: "شعار"
-              mobile_logo: "شعار الهاتف المحمول"
-              login_link: "رابط تسجيل الدخول"
-            blocks:
-              label: "روابط التنقل"
-              menu_link:
-                link: "الرابط"
           shop_all_products:
             name: "جميع المُنتجات"
             settings:
@@ -158,25 +148,6 @@ ar:
               gradient_end: "نهاية التدرج"
               gradient_opacity: "تعتيم التدرج"
               video_url: "عنوان URL للفيديو"
-          text_and_image:
-            name: "نص و صورة"
-            settings:
-              layout: "التخطيط"
-              title: "العنوان"
-              subtitle: "ترجمة الشاشة"
-              text: "الوصف"
-              image: "صورة"
-              show_primary_cta: "إظهار الحث على اتخاذ إجراء أساسي"
-              primary_cta_link: "رابط CTA الأساسي"
-          title_and_paragraph:
-            name: "عنوان وفقرة"
-            settings:
-              title: "العنوان"
-              text: "نص"
-          full_width_image:
-            name: "صورة بعرض كامل"
-            settings:
-              image: "صورة"
           new_organization:
             name: "منظمة جديدة"
             settings:
@@ -190,20 +161,6 @@ ar:
               address: "العنوان"
               email: "البريد الإلكتروني"
               phone: "الهاتف"
-          contact_with_image:
-            name: "اتصل بالصورة"
-            settings:
-              title: "العنوان"
-              subtitle: "ترجمة الشاشة"
-              layout: "التخطيط"
-              image: "صورة"
-            form:
-              first_name: "الاسم الأول"
-              last_name: "الاسم الأخير"
-              email: "البريد الإلكتروني"
-              phone_number: "رقم الهاتف"
-              message: "رسالة"
-              send_message: "إرسال رسالة"
           footer_02:
             name: "تذييل #2"
             settings:
@@ -304,21 +261,6 @@ ar:
             name: "آخر الأخبار"
             settings:
               title: "العنوان"
-          our_latest_news:
-            name: "آخر أخبارنا"
-            settings:
-              title: "العنوان"
-            blocks:
-              label: "بنود الأخبار"
-              list_item:
-                image: "صورة"
-                date: "التاريخ"
-                tag: "علامة"
-                title: "العنوان"
-                description: "الوصف"
-                profile_picture: "صورة الملف الشخصي"
-                author_name: "اسم المؤلف"
-                author_function: "وظيفة المؤلف"
           stat_simple:
             name: "إحصائية بسيطة"
             settings:

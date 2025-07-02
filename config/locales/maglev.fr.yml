@@ -34,16 +34,6 @@ fr:
               logo: "Logo"
               mobile_logo: "Logo mobile"
               display_search: "Afficher la recherche"
-          navbar_constrained:
-            name: "Barre de navigation restreinte"
-            settings:
-              logo: "Logo"
-              mobile_logo: "Logo mobile"
-              login_link: "Lien de connexion"
-            blocks:
-              label: "Liens de navigation"
-              menu_link:
-                link: "Lien"
           shop_all_products:
             name: "Tous les produits"
             settings:
@@ -158,25 +148,6 @@ fr:
               gradient_end: "Fin du dégradé"
               gradient_opacity: "Opacité du dégradé"
               video_url: "URL de la vidéo"
-          text_and_image:
-            name: "Texte et image"
-            settings:
-              layout: "Mise en page"
-              title: "Titre"
-              subtitle: "Sous-titre"
-              text: "Description"
-              image: "Image"
-              show_primary_cta: "Afficher l'appel à l'action principal"
-              primary_cta_link: "Lien CTA principal"
-          title_and_paragraph:
-            name: "Titre et paragraphe"
-            settings:
-              title: "Titre"
-              text: "Texte"
-          full_width_image:
-            name: "Image pleine largeur"
-            settings:
-              image: "Image"
           new_organization:
             name: "Nouvelle organisation"
             settings:
@@ -190,20 +161,6 @@ fr:
               address: "Adresse de facturation"
               email: "E-mail"
               phone: "Téléphone"
-          contact_with_image:
-            name: "Contact avec image"
-            settings:
-              title: "Titre"
-              subtitle: "Sous-titre"
-              layout: "Mise en page"
-              image: "Image"
-            form:
-              first_name: "Prénom"
-              last_name: "Nom"
-              email: "Adresse e-mail"
-              phone_number: "Téléphone"
-              message: "Message"
-              send_message: "Envoyer un message"
           footer_02:
             name: "Pied de page #2"
             settings:
@@ -304,21 +261,6 @@ fr:
             name: "Dernières actualités"
             settings:
               title: "Titre"
-          our_latest_news:
-            name: "Nos dernières actualités"
-            settings:
-              title: "Titre"
-            blocks:
-              label: "Articles de news"
-              list_item:
-                image: "Image"
-                date: "Date"
-                tag: "Étiquette"
-                title: "Titre"
-                description: "Description"
-                profile_picture: "Photo de profil"
-                author_name: "Nom de l'auteur"
-                author_function: "Fonction de l'auteur"
           stat_simple:
             name: "Statistique simple"
             settings:

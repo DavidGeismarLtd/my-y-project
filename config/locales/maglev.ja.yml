@@ -34,16 +34,6 @@ ja:
               logo: "ロゴ"
               mobile_logo: "モバイルロゴ"
               display_search: "検索の表示"
-          navbar_constrained:
-            name: "制約付きナビゲーションバー"
-            settings:
-              logo: "ロゴ"
-              mobile_logo: "モバイルロゴ"
-              login_link: "ログインリンク"
-            blocks:
-              label: "ナビリンク"
-              menu_link:
-                link: "リンク"
           shop_all_products:
             name: "すべての製品"
             settings:
@@ -158,25 +148,6 @@ ja:
               gradient_end: "グラデーション終了"
               gradient_opacity: "グラデーションの不透明度"
               video_url: "ビデオURL"
-          text_and_image:
-            name: "テキストと画像"
-            settings:
-              layout: "レイアウト"
-              title: "タイトル"
-              subtitle: "字幕"
-              text: "説明"
-              image: "画像"
-              show_primary_cta: "プライマリCTAを表示"
-              primary_cta_link: "プライマリCTAリンク"
-          title_and_paragraph:
-            name: "タイトルと段落"
-            settings:
-              title: "タイトル"
-              text: "テキスト"
-          full_width_image:
-            name: "全幅画像"
-            settings:
-              image: "画像"
           new_organization:
             name: "新しい組織"
             settings:
@@ -190,20 +161,6 @@ ja:
               address: "住所"
               email: "メール"
               phone: "電話"
-          contact_with_image:
-            name: "画像付きの連絡先"
-            settings:
-              title: "タイトル"
-              subtitle: "字幕"
-              layout: "レイアウト"
-              image: "画像"
-            form:
-              first_name: "名"
-              last_name: "姓"
-              email: "メール"
-              phone_number: "電話番号"
-              message: "メッセージ"
-              send_message: "メッセージを送信"
           footer_02:
             name: "フッター #2"
             settings:
@@ -304,21 +261,6 @@ ja:
             name: "最新ニュース"
             settings:
               title: "タイトル"
-          our_latest_news:
-            name: "最新ニュース"
-            settings:
-              title: "タイトル"
-            blocks:
-              label: "ニュース項目"
-              list_item:
-                image: "画像"
-                date: "日付"
-                tag: "タグ"
-                title: "タイトル"
-                description: "説明"
-                profile_picture: "プロフィール画像"
-                author_name: "作成者名"
-                author_function: "作成者の職務"
           stat_simple:
             name: "シンプルな統計"
             settings:

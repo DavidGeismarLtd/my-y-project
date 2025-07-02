@@ -181,20 +181,20 @@ presets:
         blocks: []
 
     # === New Quote page ===
-    - title: "{{ 'maglev_preset.pages.new_quote.title' | t }}"
-      path: 'quotes/new'
-      sections:
-      - type: 'navbar_simple'
-        settings: *shared_navbar_settings
-        blocks: []
-      - type: 'quote_form_01'
-        settings:
-          gradient_start: "#FFFFFF"
-          gradient_end: "#FFFFFF"
-        blocks: []
-      - type: 'footer_01'
-        settings: *shared_footer_settings
-        blocks: []
+    # - title: "{{ 'maglev_preset.pages.new_quote.title' | t }}"
+    #   path: 'quotes/new'
+    #   sections:
+    #   - type: 'navbar_simple'
+    #     settings: *shared_navbar_settings
+    #     blocks: []
+    #   - type: 'quote_form_01'
+    #     settings:
+    #       gradient_start: "#FFFFFF"
+    #       gradient_end: "#FFFFFF"
+    #     blocks: []
+    #   - type: 'footer_01'
+    #     settings: *shared_footer_settings
+    #     blocks: []
   import:
     style:
       primary_font: 'Open Sans' # TODO: how many fonts are we using in production?

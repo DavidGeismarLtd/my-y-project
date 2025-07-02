@@ -34,16 +34,6 @@ sk:
               logo: "Logo"
               mobile_logo: "Mobilné logo"
               display_search: "Zobraziť vyhľadávanie"
-          navbar_constrained:
-            name: "Navbar Constrained"
-            settings:
-              logo: "Logo"
-              mobile_logo: "Mobilné logo"
-              login_link: "Odkaz na prihlásenie"
-            blocks:
-              label: "Navigačné prepojenia"
-              menu_link:
-                link: "Odkaz"
           shop_all_products:
             name: "Všetky produkty"
             settings:
@@ -158,25 +148,6 @@ sk:
               gradient_end: "Koniec prechodu"
               gradient_opacity: "Krytie prechodu"
               video_url: "Adresa URL videa"
-          text_and_image:
-            name: "Text a obrázok"
-            settings:
-              layout: "Rozloženie"
-              title: "Názov"
-              subtitle: "Titulky"
-              text: "Popis"
-              image: "Obrázok"
-              show_primary_cta: "Zobraziť primárnu CTA"
-              primary_cta_link: "Primárny odkaz CTA"
-          title_and_paragraph:
-            name: "Názov a odsek"
-            settings:
-              title: "Názov"
-              text: "Text"
-          full_width_image:
-            name: "Obrázok v plnej šírke"
-            settings:
-              image: "Obrázok"
           new_organization:
             name: "Nová organizácia"
             settings:
@@ -190,20 +161,6 @@ sk:
               address: "Adresa"
               email: "E-mail"
               phone: "Telefón"
-          contact_with_image:
-            name: "Kontakt s obrázkom"
-            settings:
-              title: "Názov"
-              subtitle: "Titulky"
-              layout: "Rozloženie"
-              image: "Obrázok"
-            form:
-              first_name: "Meno"
-              last_name: "Priezvisko"
-              email: "E-mail"
-              phone_number: "Telefónne číslo"
-              message: "Správa"
-              send_message: "Odoslať správu"
           footer_02:
             name: "Päta #2"
             settings:
@@ -304,21 +261,6 @@ sk:
             name: "Najnovšie správy"
             settings:
               title: "Názov"
-          our_latest_news:
-            name: "Naše najnovšie správy"
-            settings:
-              title: "Názov"
-            blocks:
-              label: "Novinky"
-              list_item:
-                image: "Obrázok"
-                date: "Dátum"
-                tag: "Značka"
-                title: "Názov"
-                description: "Popis"
-                profile_picture: "Profilový obrázok"
-                author_name: "Meno autora"
-                author_function: "Funkcia autora"
           stat_simple:
             name: "Štatistika jednoduchá"
             settings:

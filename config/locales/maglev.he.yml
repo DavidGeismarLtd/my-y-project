@@ -34,16 +34,6 @@ he:
               logo: "לוגו"
               mobile_logo: "לוגו למובייל"
               display_search: "הצג חיפוש"
-          navbar_constrained:
-            name: "סרגל ניווט מוגבל"
-            settings:
-              logo: "לוגו"
-              mobile_logo: "לוגו לנייד"
-              login_link: "קישור התחברות"
-            blocks:
-              label: "קישורי ניווט"
-              menu_link:
-                link: "קישור"
           shop_all_products:
             name: "כל המוצרים"
             settings:
@@ -158,25 +148,6 @@ he:
               gradient_end: "סיום הדרגת צבע"
               gradient_opacity: "שקיפות הדרגת צבע"
               video_url: "קישור לוידאו"
-          text_and_image:
-            name: "טקסט ותמונה"
-            settings:
-              layout: "פריסה"
-              title: "כותרת"
-              subtitle: "כותרת משנה"
-              text: "תיאור"
-              image: "תמונה"
-              show_primary_cta: "הצג CTA ראשי"
-              primary_cta_link: "קישור ל-CTA הראשי"
-          title_and_paragraph:
-            name: "כותרת ופסקה"
-            settings:
-              title: "כותרת"
-              text: "טקסט"
-          full_width_image:
-            name: "תמונה ברוחב מלא"
-            settings:
-              image: "תמונה"
           new_organization:
             name: "ארגון חדש"
             settings:
@@ -190,20 +161,6 @@ he:
               address: "כתובת"
               email: "דואר אלקטרוני"
               phone: "טלפון"
-          contact_with_image:
-            name: "יצירת קשר עם תמונה"
-            settings:
-              title: "כותרת"
-              subtitle: "כותרת משנה"
-              layout: "פריסה"
-              image: "תמונה"
-            form:
-              first_name: "שם פרטי"
-              last_name: "שם משפחה"
-              email: "דואר אלקטרוני"
-              phone_number: "מספר טלפון"
-              message: "הודעה"
-              send_message: "שלח הודעה"
           footer_02:
             name: "כותרת תחתונה #2"
             settings:
@@ -304,21 +261,6 @@ he:
             name: "חדשות אחרונות"
             settings:
               title: "כותרת"
-          our_latest_news:
-            name: "החדשות האחרונות שלנו"
-            settings:
-              title: "כותרת"
-            blocks:
-              label: "פריטי חדשות"
-              list_item:
-                image: "תמונה"
-                date: "תאריך"
-                tag: "תגית"
-                title: "כותרת"
-                description: "תיאור"
-                profile_picture: "תמונת פרופיל"
-                author_name: "שם המחבר"
-                author_function: "תפקיד המחבר"
           stat_simple:
             name: "סטטיסטיקה פשוטה"
             settings:

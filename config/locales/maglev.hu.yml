@@ -34,16 +34,6 @@ hu:
               logo: "Logó"
               mobile_logo: "Mobil logó"
               display_search: "Keresés megjelenítése"
-          navbar_constrained:
-            name: "Navbar korlátozott"
-            settings:
-              logo: "Logó"
-              mobile_logo: "Mobil logó"
-              login_link: "Bejelentkezési hivatkozás"
-            blocks:
-              label: "Navigációs hivatkozások"
-              menu_link:
-                link: "Hivatkozás"
           shop_all_products:
             name: "Minden termék"
             settings:
@@ -158,25 +148,6 @@ hu:
               gradient_end: "Színátmenet vége"
               gradient_opacity: "Színátmenet átlátszatlansága"
               video_url: "Videó URL"
-          text_and_image:
-            name: "Szöveg és kép"
-            settings:
-              layout: "Elrendezés"
-              title: "Cím"
-              subtitle: "Felirat"
-              text: "Leírás"
-              image: "Kép"
-              show_primary_cta: "Elsődleges CTA megjelenítése"
-              primary_cta_link: "Elsődleges CTA-hivatkozás"
-          title_and_paragraph:
-            name: "Cím és bekezdés"
-            settings:
-              title: "Cím"
-              text: "Szöveg"
-          full_width_image:
-            name: "Teljes szélességű kép"
-            settings:
-              image: "Kép"
           new_organization:
             name: "Új szervezet"
             settings:
@@ -190,20 +161,6 @@ hu:
               address: "Cím"
               email: "E-mail"
               phone: "Telefon"
-          contact_with_image:
-            name: "Kapcsolatfelvétel képpel"
-            settings:
-              title: "Cím"
-              subtitle: "Felirat"
-              layout: "Elrendezés"
-              image: "Kép"
-            form:
-              first_name: "Keresztnév"
-              last_name: "Vezetéknév"
-              email: "E-mail"
-              phone_number: "Telefonszám"
-              message: "Üzenet"
-              send_message: "Üzenet küldése"
           footer_02:
             name: "Lábléc #2"
             settings:
@@ -304,21 +261,6 @@ hu:
             name: "Legfrissebb hírek"
             settings:
               title: "Cím"
-          our_latest_news:
-            name: "Legfrissebb híreink"
-            settings:
-              title: "Cím"
-            blocks:
-              label: "Hírek"
-              list_item:
-                image: "Kép"
-                date: "Dátum"
-                tag: "Címke"
-                title: "Cím"
-                description: "Leírás"
-                profile_picture: "Profilkép"
-                author_name: "Szerző neve"
-                author_function: "Szerző funkciója"
           stat_simple:
             name: "Egyszerű statisztika"
             settings:
