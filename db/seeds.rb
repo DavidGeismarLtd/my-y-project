@@ -197,7 +197,7 @@ unless Rails.env.production?
     # },
     {
       subdomain: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
-      name: 'riseupcontent',
+      name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       human_name: 'riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise',
       account_owner_email: 'davidgeismar@yunoo.io',
       rise_up_session_mode: 'session_group',
@@ -206,7 +206,7 @@ unless Rails.env.production?
       default_currency_code: 'EUR',
       extra_currency_codes: ['GBP'],
       lms_type: 'rise_up',
-      theme: 'rise_up_content',
+      theme: 'classic',
       payment_processor: 'stripe',
       with_payment_processor_sync: true,
       enterprise_features: true,

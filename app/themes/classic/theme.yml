@@ -16,7 +16,6 @@ section_categories:
 - name: testimonials
 - name: logo_clouds
 - name: features
-- name: quotes
 - name: ctas
 - name: text_and_images
 - name: highlights
@@ -47,26 +46,6 @@ style_settings:
   default: '#4437C8'
 - label: "Text color"
   id: btn_primary_text_color
-  type: color
-  default: '#FFFAFC'
-
-- label: "Background gradient"
-  id: background_gradient_divider
-  type: divider
-  with_hint: true
-- label: "Present in pages like: homepage, objectives on training page"
-  id: background_gradient_hint
-  type: hint
-- label: "Gradient start"
-  id: background_gradient_start
-  type: color
-  default: '#0575E6'
-- label: "Gradient end"
-  id: background_gradient_end
-  type: color
-  default: '#021B79'
-- label: "Text color"
-  id: text_color_on_gradient
   type: color
   default: '#FFFAFC'
 
