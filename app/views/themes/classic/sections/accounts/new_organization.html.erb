@@ -2,15 +2,7 @@
   <section class="px-4 py-10 overflow-hidden relative">
     <div class="container mx-auto px-4 sm:px-2 z-30 relative">
       <div class="max-w-[94.5rem] m-auto text-center">
-        <h1 class="text-4xl font-bold mb-4">
-          <% if params[:checkout_type] && params[:checkout_mode]%>
-            <%= raw I18n.t("views.organizations.new.title.#{params[:checkout_mode]}") %>
-          <% elsif params[:checkout_type] %>
-            <%= raw I18n.t('views.organizations.new.title.default') %>
-          <% else %>
-            <%= raw I18n.t('views.organizations.new.title.default') %>
-          <% end %>
-        </h1>
+        <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-4xl font-bold mb-4" %>
         <%= maglev_section.setting_tag :body, html_tag: 'div', class: 'hidden md:block mt-6 text-base' %>
       </div>
     </div>

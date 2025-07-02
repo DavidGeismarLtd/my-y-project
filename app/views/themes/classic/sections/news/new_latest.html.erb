@@ -1,7 +1,7 @@
-<%= maglev_section.wrapper_tag.section class: 'py-12 bg-white', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: 'py-12 bg-white' do %>
   <div class="container mx-auto max-w-7xl px-6 lg:px-8">
     <!-- Title -->
-    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-left text-3xl font-semibold leading-8 text-gray-900 mb-6", style: "color: #{section.settings.title_color}" %>
+    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-left text-3xl font-semibold leading-8 text-gray-900 mb-6" %>
 
     <!-- News Section Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -16,9 +16,9 @@
               </div>
 
               <span class="block text-sm text-gray-500 mb-2"><%= latest_news.settings.category %></span>
-              
-              <%= latest_news.setting_tag :title, html_tag: "h3", class: "text-xl font-bold text-gray-900 hover:text-blue-600 mb-2", style: "color: #{latest_news.settings.title_color}" %>
-              
+
+              <%= latest_news.setting_tag :title, html_tag: "h3", class: "text-xl font-bold text-gray-900 hover:text-blue-600 mb-2" %>
+
               <time class="block text-gray-500 text-sm"><%= latest_news.settings.date %></time>
             <% end %>
           <% end %>
@@ -33,12 +33,12 @@
             <%= news.setting_tag :link, class: "flex space-x-4" do %>
               <!-- News Image -->
               <%= news.setting_tag :image, class: "w-32 h-24 object-cover rounded-lg flex-shrink-0" %>
-              
+
               <!-- News Content -->
               <div>
                 <span class="block text-sm text-gray-500 mb-1"><%= news.settings.category %></span>
-                <%= news.setting_tag :title, html_tag: "h3", class: "text-lg font-semibold", style: "color: #{news.settings.title_color}" %>
-                
+                <%= news.setting_tag :title, html_tag: "h3", class: "text-lg font-semibold" %>
+
                 <%= news.setting_tag :date, class: "block text-gray-500 text-sm" %>
               </div>
             <% end %>

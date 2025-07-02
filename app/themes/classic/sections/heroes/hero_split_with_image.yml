@@ -44,16 +44,6 @@ settings:
     advanced: true
     default: true
 
-  # - label: "Primary CTA background color"
-  #   id: primary_cta_background_color
-  #   type: color
-  #   advanced: true
-
-  # - label: "Secondary CTA border color"
-  #   id: secondary_cta_border_color
-  #   type: color
-  #   advanced: true
-
   - label: "Primary CTA link"
     id: primary_cta_link
     type: link

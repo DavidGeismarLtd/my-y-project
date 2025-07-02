@@ -94,16 +94,6 @@ presets:
           title: "{{ 'maglev_preset.pages.index.sections.shop_all_products.title' | t }}"
           subtitle: "{{ 'maglev_preset.pages.index.sections.shop_all_products.subtitle' | t }}"
           display_filters: false
-        blocks:
-        - type: list_item
-          settings:
-            product: 'any'
-        - type: list_item
-          settings:
-            product: 'any'
-        - type: list_item
-          settings:
-            product: 'any'
       - type: 'footer_01'
         settings: &shared_footer_settings
           catch_phrase: "{{ 'maglev_preset.pages.index.sections.footer_01.catch_phrase' | t }}"
