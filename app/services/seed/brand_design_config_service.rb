@@ -70,7 +70,6 @@ module Seed
       btn_primary_background_color = non_white_colors.find do |color|
         color_distance(background_gradient_start, color) > 100
       end || '#e74c3c' # Default to a shade of red
-      end || '#2ecc71' # Default to a shade of green
 
       [background_gradient_start, btn_primary_background_color]
     end
