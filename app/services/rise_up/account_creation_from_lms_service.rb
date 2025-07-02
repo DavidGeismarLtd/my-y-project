@@ -12,14 +12,8 @@ module RiseUp
                   :rise_up_partner_id,
                   :background_gradient_end,
                   :background_gradient_start,
-                  :base_text_color,
                   :btn_primary_background_color,
                   :btn_primary_text_color,
-                  :btn_secondary_background_color,
-                  :btn_secondary_text_color,
-                  :btn_tertiary_background_color,
-                  :btn_tertiary_text_color,
-                  :callback_modal_background,
                   :font_css_rule,
                   :font_href,
                   :tag_background_color,
@@ -54,15 +48,8 @@ module RiseUp
       base_text_color: nil,
       btn_primary_background_color: nil,
       btn_primary_text_color: nil,
-      btn_secondary_background_color: nil,
-      btn_secondary_text_color: nil,
-      btn_tertiary_background_color: nil,
-      btn_tertiary_text_color: nil,
-      callback_modal_background: nil,
       font_css_rule: nil,
       font_href: nil,
-      tag_background_color: nil,
-      tag_text_color: nil,
       text_color_on_gradient: nil,
       riseup_cloud: 'aws'
     )
@@ -97,13 +84,8 @@ module RiseUp
     
       self.background_gradient_end   = background_gradient_end.presence || defaults[:background_gradient_end]
       self.background_gradient_start  = background_gradient_start.presence || defaults[:background_gradient_start]
-      self.base_text_color            = base_text_color.presence || defaults[:base_text_color]
       self.btn_primary_background_color = btn_primary_background_color.presence || defaults[:btn_primary_background_color]
       self.btn_primary_text_color     = btn_primary_text_color.presence || defaults[:btn_primary_text_color]
-      self.btn_secondary_background_color = btn_secondary_background_color.presence || defaults[:btn_secondary_background_color]
-      self.btn_secondary_text_color   = btn_secondary_text_color.presence || defaults[:btn_secondary_text_color]
-      self.btn_tertiary_background_color = btn_tertiary_background_color.presence || defaults[:btn_tertiary_background_color]
-      self.btn_tertiary_text_color    = btn_tertiary_text_color.presence || defaults[:btn_tertiary_text_color]
       self.callback_modal_background  = callback_modal_background.presence || defaults[:callback_modal_background]
       self.font_css_rule              = font_css_rule.presence || defaults[:font_css_rule]
       self.font_href                  = font_href.presence || defaults[:font_href]
@@ -152,16 +134,8 @@ module RiseUp
         background_gradient_end:,
         background_gradient_start:,
         text_color_on_gradient:,
-        base_text_color:,
         btn_primary_background_color:,
         btn_primary_text_color:,
-        btn_secondary_background_color:,
-        btn_secondary_text_color:,
-        btn_tertiary_background_color:,
-        btn_tertiary_text_color:,
-        callback_modal_background:,
-        tag_background_color:,
-        tag_text_color:,
         font_css_rule:,
         font_href:
       }

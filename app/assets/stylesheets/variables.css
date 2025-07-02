@@ -59,10 +59,6 @@
   --warning-icon-color: #f4b900;
 }
 
-* {
-  color: var(--base-text-color);
-}
-
 .text-color-gradient-bg {
   color: var(--text-color-on-gradient);
 }

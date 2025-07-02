@@ -9,17 +9,14 @@ module Seed
     end
 
     def call
-      background_gradient_start, btn_primary_background_color, btn_secondary_background_color = extract_colors_from_logo(logo_url)
+      background_gradient_start, btn_primary_background_color  = extract_colors_from_logo(logo_url)
 
       {
         background_gradient_start:,
         background_gradient_end: generate_gradient_end_color(background_gradient_start),
-        base_text_color: '#000000',
         text_color_on_gradient: determine_text_color(background_gradient_start),
         btn_primary_background_color:,
         btn_primary_text_color: determine_text_color(btn_primary_background_color),
-        btn_secondary_background_color:,
-        btn_secondary_text_color: determine_text_color(btn_secondary_background_color)
       }
     end
 
@@ -73,12 +70,9 @@ module Seed
       btn_primary_background_color = non_white_colors.find do |color|
         color_distance(background_gradient_start, color) > 100
       end || '#e74c3c' # Default to a shade of red
-      btn_secondary_background_color = non_white_colors.find do |color|
-        color_distance(background_gradient_start,
-                       color) > 100 && color_distance(btn_primary_background_color, color) > 100
       end || '#2ecc71' # Default to a shade of green
 
-      [background_gradient_start, btn_primary_background_color, btn_secondary_background_color]
+      [background_gradient_start, btn_primary_background_color]
     end
 
     def color_distance(color1, color2)

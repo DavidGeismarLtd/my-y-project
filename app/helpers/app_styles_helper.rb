@@ -28,21 +28,13 @@ module AppStylesHelper
   def app_styles_colors_items
     [
       {
-        section: t('common.app_style.general'),
-        items: ['base_text_color']
-      },
-      {
         section: t('common.app_style.buttons'),
-        items: ['btn_primary_background_color', 'btn_primary_text_color', 'btn_secondary_background_color', 'btn_secondary_text_color', 'btn_tertiary_background_color', 'btn_tertiary_text_color']
+        items: ['btn_primary_background_color', 'btn_primary_text_color']
       },
       {
         section: t('common.app_style.gradient_banner'),
         items: ['background_gradient_start', 'background_gradient_end', 'text_color_on_gradient']
       },
-      {
-        section: t('common.app_style.tags'),
-        items: ['tag_background_color']
-      }
     ]
   end
 end

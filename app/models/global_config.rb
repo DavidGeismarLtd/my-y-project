@@ -46,6 +46,8 @@
 #  live_stripe_webhook_signature_ciphertext    :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
+#  moodle_jwt_private_key_pem_ciphertext       :text
+#  moodle_jwt_public_key_pem                   :text
 #  moodle_lms_base_url                         :string
 #  revocation_notice_period_in_days            :integer          default(5)
 #  rise_up_access_token_details                :jsonb

@@ -81,16 +81,8 @@ module RiseUp
           logo_url:,
           background_gradient_end: params[:background_gradient_end] || colors.sample,
           background_gradient_start: params[:background_gradient_start] || colors.sample,
-          base_text_color: params[:base_text_color] || colors.sample,
           btn_primary_background_color: params[:btn_primary_background_color] || colors.sample,
           btn_primary_text_color: params[:btn_primary_text_color] || colors.sample,
-          btn_secondary_background_color: params[:btn_secondary_background_color] || colors.sample,
-          btn_secondary_text_color: params[:btn_secondary_text_color] || colors.sample,
-          btn_tertiary_background_color: params[:btn_tertiary_background_color] || colors.sample,
-          btn_tertiary_text_color: params[:btn_tertiary_text_color] || colors.sample,
-          callback_modal_background: params[:callback_modal_background] || colors.sample,
-          tag_background_color: params[:tag_background_color] || colors.sample,
-          tag_text_color: params[:tag_text_color] || colors.sample,
           text_color_on_gradient: params[:text_color_on_gradient] || colors.sample
         }
       end
