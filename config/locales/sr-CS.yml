@@ -1031,6 +1031,7 @@ sr-Latn:
       last_name: Prezime
       access_control_list: Dozvole
     product:
+      show_learning_item_content: Show course content
       position: Pozicija
       registration_form_url: URL obrasca za registraciju
       product_access_period_in_days: Period pristupa u danima
@@ -1834,6 +1835,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
@@ -2643,6 +2645,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima
@@ -3726,6 +3729,7 @@ sr-Latn:
         last_name: Prezime
         access_control_list: Dozvole
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Period pristupa u danima

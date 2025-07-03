@@ -1031,6 +1031,7 @@ he:
       last_name: שם משפחה
       access_control_list: הרשאות
     product:
+      show_learning_item_content: Show course content
       position: מיקום
       registration_form_url: כתובת URL של טופס הרישום
       product_access_period_in_days: תקופת גישה בימים
@@ -1834,6 +1835,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
+        show_learning_item_content: Show course content
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
         product_access_period_in_days: תקופת גישה בימים
@@ -2643,6 +2645,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
+        show_learning_item_content: Show course content
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
         product_access_period_in_days: תקופת גישה בימים
@@ -3784,6 +3787,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
+        show_learning_item_content: Show course content
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
         product_access_period_in_days: תקופת גישה בימים

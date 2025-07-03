@@ -1031,6 +1031,7 @@ pt:
       last_name: Apelido
       access_control_list: Permissões
     product:
+      show_learning_item_content: Show course content
       position: Posição
       registration_form_url: URL do Formulário de Inscrição
       product_access_period_in_days: Período de acesso em dias
@@ -1834,6 +1835,7 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
+        show_learning_item_content: Show course content
         position: Posição
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
@@ -2643,6 +2645,7 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
+        show_learning_item_content: Show course content
         position: Posição
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias
@@ -3668,6 +3671,7 @@ pt:
         last_name: Apelido
         access_control_list: Permissões
       product:
+        show_learning_item_content: Show course content
         position: Posição
         registration_form_url: URL do Formulário de Inscrição
         product_access_period_in_days: Período de acesso em dias

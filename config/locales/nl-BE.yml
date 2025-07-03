@@ -1031,6 +1031,7 @@ nl-BE:
       last_name: Achternaam
       access_control_list: Rechten
     product:
+      show_learning_item_content: Show course content
       position: Positie
       registration_form_url: URL van registratieformulier
       product_access_period_in_days: Toegangsperiode in dagen
@@ -1834,6 +1835,7 @@ nl-BE:
         last_name: Achternaam
         access_control_list: Rechten
       product:
+        show_learning_item_content: Show course content
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -2643,6 +2645,7 @@ nl-BE:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        show_learning_item_content: Show course content
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -3668,6 +3671,7 @@ nl-BE:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        show_learning_item_content: Show course content
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen

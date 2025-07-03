@@ -1031,6 +1031,7 @@ zh-CN:
       last_name: 姓
       access_control_list: 权限
     product:
+      show_learning_item_content: Show course content
       position: 位置
       registration_form_url: 个注册表单URL
       product_access_period_in_days: 访问期天数
@@ -1834,6 +1835,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        show_learning_item_content: Show course content
         position: 位置
         registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期天数
@@ -2643,6 +2645,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        show_learning_item_content: Show course content
         position: 位置
         registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期（天）
@@ -3610,6 +3613,7 @@ zh-CN:
         last_name: 姓
         access_control_list: 权限
       product:
+        show_learning_item_content: Show course content
         position: 位置
         registration_form_url: 个注册表单URL
         product_access_period_in_days: 访问期（天）

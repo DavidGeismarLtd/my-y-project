@@ -1031,6 +1031,7 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
+      show_learning_item_content: Mostra i contenuti del corso
       position: Luogo
       registration_form_url: URL modulo di registrazione
       product_access_period_in_days: Periodo di accesso in giorni
@@ -1834,6 +1835,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
@@ -2643,6 +2645,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni
@@ -3668,6 +3671,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
         product_access_period_in_days: Periodo di accesso in giorni

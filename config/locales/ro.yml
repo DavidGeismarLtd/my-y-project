@@ -1031,6 +1031,7 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
+      show_learning_item_content: Show course content
       position: Poziție
       registration_form_url: URL formular de înregistrare
       product_access_period_in_days: Perioada de acces în zile
@@ -1834,6 +1835,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        show_learning_item_content: Show course content
         position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
@@ -2643,6 +2645,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        show_learning_item_content: Show course content
         position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
@@ -3726,6 +3729,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        show_learning_item_content: Show course content
         position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile

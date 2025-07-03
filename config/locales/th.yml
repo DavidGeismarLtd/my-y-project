@@ -1031,6 +1031,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
+      show_learning_item_content: Show course content
       position: ตำแหน่ง
       registration_form_url: URL แบบฟอร์มการลงทะเบียน
       product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -1834,6 +1835,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        show_learning_item_content: Show course content
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -2643,6 +2645,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        show_learning_item_content: Show course content
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -3610,6 +3613,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
+        show_learning_item_content: Show course content
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน

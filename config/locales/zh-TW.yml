@@ -1031,6 +1031,7 @@ zh-TW:
       last_name: 姓氏
       access_control_list: 權限
     product:
+      show_learning_item_content: Show course content
       position: 位置
       registration_form_url: 註冊表單網址
       product_access_period_in_days: 存取期限（天數）
@@ -1834,6 +1835,7 @@ zh-TW:
         last_name: 姓氏
         access_control_list: 權限
       product:
+        show_learning_item_content: Show course content
         position: 位置
         registration_form_url: 註冊表單網址
         product_access_period_in_days: 存取期限（天數）
@@ -2643,6 +2645,7 @@ zh-TW:
         last_name: 姓氏
         access_control_list: 權限
       product:
+        show_learning_item_content: Show course content
         position: 位置
         registration_form_url: 註冊表單網址
         product_access_period_in_days: 存取期限（天數）
@@ -3610,6 +3613,7 @@ zh-TW:
         last_name: 姓氏
         access_control_list: 權限
       product:
+        show_learning_item_content: Show course content
         position: 位置
         registration_form_url: 註冊表單網址
         product_access_period_in_days: 存取期限（天數）

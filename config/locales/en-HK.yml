@@ -1031,6 +1031,7 @@ en-HK:
       last_name: Last name
       access_control_list: Permissions
     product:
+      show_learning_item_content: Show course content
       position: Position
       registration_form_url: Registration form url
       product_access_period_in_days: Access period in days
@@ -1834,6 +1835,7 @@ en-HK:
         last_name: Last name
         access_control_list: Permissions
       product:
+        show_learning_item_content: Show course content
         position: Position
         registration_form_url: Registration form url
         product_access_period_in_days: Access period in days
@@ -2643,6 +2645,7 @@ en-HK:
         last_name: Last name
         access_control_list: Permissions
       product:
+        show_learning_item_content: Show course content
         position: Position
         registration_form_url: Registration form url
         product_access_period_in_days: Access period in days
@@ -3668,6 +3671,7 @@ en-HK:
         last_name: Last name
         access_control_list: Permissions
       product:
+        show_learning_item_content: Show course content
         position: Position
         registration_form_url: Registration form url
         product_access_period_in_days: Access period in days

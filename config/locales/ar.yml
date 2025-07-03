@@ -1031,6 +1031,7 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
+      show_learning_item_content: Show course content
       position: الموقع
       registration_form_url: رابط استمارة التسجيل
       product_access_period_in_days: فترة الوصول بالأيام
@@ -1834,6 +1835,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        show_learning_item_content: Show course content
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
@@ -2643,6 +2645,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        show_learning_item_content: Show course content
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
@@ -3900,6 +3903,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        show_learning_item_content: Show course content
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام

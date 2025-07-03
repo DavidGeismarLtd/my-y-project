@@ -1031,6 +1031,7 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
+      show_learning_item_content: Show course content
       position: Vị trí
       registration_form_url: URL biểu mẫu đăng ký
       product_access_period_in_days: Thời gian truy cập tính bằng ngày
@@ -1834,6 +1835,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        show_learning_item_content: Show course content
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Thời gian truy cập tính bằng ngày
@@ -2643,6 +2645,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        show_learning_item_content: Show course content
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
@@ -3610,6 +3613,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        show_learning_item_content: Show course content
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày

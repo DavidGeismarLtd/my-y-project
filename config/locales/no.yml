@@ -1031,6 +1031,7 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
+      show_learning_item_content: Show course content
       position: Posisjon
       registration_form_url: Registreringsskjema url
       product_access_period_in_days: Tilgangsperiode i dager
@@ -1834,6 +1835,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        show_learning_item_content: Show course content
         position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
@@ -2643,6 +2645,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        show_learning_item_content: Show course content
         position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
@@ -3668,6 +3671,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        show_learning_item_content: Show course content
         position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager

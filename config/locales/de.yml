@@ -1031,6 +1031,7 @@ de:
       last_name: Nachname
       access_control_list: Berechtigungen
     product:
+      show_learning_item_content: Trainingsinhalt anzeigen
       position: Position
       registration_form_url: URL des Anmeldeformulars
       product_access_period_in_days: Zugriffszeitraum in Tagen
@@ -1834,6 +1835,7 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        show_learning_item_content: Trainingsinhalt anzeigen
         position: Position
         registration_form_url: URL des Anmeldeformulars
         product_access_period_in_days: Zugriffszeitraum in Tagen
@@ -2643,6 +2645,7 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        show_learning_item_content: Trainingsinhalt anzeigen
         position: Position
         registration_form_url: URL des Anmeldeformulars
         product_access_period_in_days: Zugriffszeitraum in Tagen
@@ -3668,6 +3671,7 @@ de:
         last_name: Nachname
         access_control_list: Berechtigungen
       product:
+        show_learning_item_content: Trainingsinhalt anzeigen
         position: Position
         registration_form_url: URL des Anmeldeformulars
         product_access_period_in_days: Zugriffszeitraum in Tagen

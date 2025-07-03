@@ -106,8 +106,8 @@ th:
               show_secondary_cta: "Show secondary CTA"
               primary_cta_link: "Primary CTA link"
               secondary_cta_link: "Secondary CTA link"
-              image: "Image"
-              title: "Title"
+              image: "รูปภาพ"
+              title: "ชื่อ"
               subtitle: "Subtitle"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -118,13 +118,13 @@ th:
               gradient_end: "Gradient end"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
-              title: "Title"
+              title: "ชื่อ"
               subtitle: "Subtitle"
           all_categories:
-            name: "All categories"
+            name: "หมวดหมู่ทั้งหมด"
             settings:
               with_text: "With text"
-              title: "Title"
+              title: "ชื่อ"
               subtitle: "Subtitle"
           shop_featured_products:
             name: "Featured products"
@@ -134,7 +134,7 @@ th:
               header_gradient_start: "Header gradient start"
               header_gradient_end: "Header gradient end"
               with_text: "With text"
-              title: "Title"
+              title: "ชื่อ"
               title_color: "Title color"
               subtitle: "Subtitle"
               subtitle_color: "Subtitle color"
@@ -146,7 +146,7 @@ th:
               gradient_end: "Gradient end"
               background_image: "Background image"
               gradient_opacity: "Gradient opacity"
-              title: "Title"
+              title: "ชื่อ"
               body: "Body"
               title_color: "Title color"
               body_color: "Body color"
@@ -161,50 +161,50 @@ th:
           text_and_image:
             name: "Text And Image"
             settings:
-              layout: "Layout"
-              title: "Title"
+              layout: "เค้าโครง"
+              title: "ชื่อ"
               subtitle: "Subtitle"
-              text: "Description"
-              image: "Image"
+              text: "คำอธิบาย"
+              image: "รูปภาพ"
               show_primary_cta: "Show primary CTA"
               primary_cta_link: "Primary CTA link"
           title_and_paragraph:
             name: "Title and paragraph"
             settings:
-              title: "Title"
-              text: "Text"
+              title: "ชื่อ"
+              text: "ข้อความ"
           full_width_image:
             name: "Full width image"
             settings:
-              image: "Image"
+              image: "รูปภาพ"
           new_organization:
             name: "New organization"
             settings:
-              title: "Title"
+              title: "ชื่อ"
               body: "Body"
           contact_split_with_pattern:
             name: "Contact split with pattern"
             settings:
-              title: "Title"
+              title: "ชื่อ"
               subtitle: "Subtitle"
-              address: "Address"
-              email: "Email"
-              phone: "Phone"
+              address: "ที่อยู่"
+              email: "อีเมล"
+              phone: "โทรศัพท์"
           contact_with_image:
             name: "Contact with image"
             settings:
-              title: "Title"
+              title: "ชื่อ"
               subtitle: "Subtitle"
-              layout: "Layout"
-              image: "Image"
+              layout: "เค้าโครง"
+              image: "รูปภาพ"
               button_text: "Button text"
             form:
-              first_name: "First name"
-              last_name: "Last name"
-              email: "Email"
-              phone_number: "Phone number"
-              message: "Message"
-              send_message: "Send message"
+              first_name: "ชื่อ"
+              last_name: "นามสกุล"
+              email: "อีเมล"
+              phone_number: "หมายเลขโทรศัพท์"
+              message: "ข้อความ"
+              send_message: "ส่งข้อความ"
           footer_02:
             name: "Footer #2"
             settings:
@@ -219,7 +219,7 @@ th:
               gradient_end: "Gradient end"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
-              title: "Title"
+              title: "ชื่อ"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
@@ -231,7 +231,7 @@ th:
               gradient_end: "Gradient end"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
-              title: "Title"
+              title: "ชื่อ"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
@@ -241,7 +241,7 @@ th:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title: "Title"
+              title: "ชื่อ"
               title_color: "Title color"
           cta_split_with_image:
             name: "CTA split with image"
@@ -252,21 +252,21 @@ th:
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title_color: "Title color"
-              title: "Title"
+              title: "ชื่อ"
           underline_cta:
             name: "Underline CTA"
             blocks:
               label: "CTA Blocks"
               list_item:
-                title: "Title"
-                description: "Description"
-                link: "Link"
+                title: "ชื่อ"
+                description: "คำอธิบาย"
+                link: "ลิงก์"
           feature_simple:
             name: "Feature simple"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title: "Title"
+              title: "ชื่อ"
               subtitle: "Subtitle"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -279,13 +279,13 @@ th:
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               background_image: "Background image"
-              title: "Title"
+              title: "ชื่อ"
               with_large_padding: "With large padding"
               subtitle: "Subtitle"
           header_with_stats:
             name: "Header with stats"
             settings:
-              title: "Title"
+              title: "ชื่อ"
               subtitle: "Subtitle"
               background_image: "Background image"
               gradient_start: "Gradient start"
@@ -298,7 +298,7 @@ th:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title: "Title"
+              title: "ชื่อ"
               title_color: "Title color"
           logo_cloud_simple_with_heading:
             name: "Logo cloud simple with heading"
@@ -307,24 +307,24 @@ th:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               with_title: "Show title"
-              title: "Title"
+              title: "ชื่อ"
               title_color: "Title color"
           new_latest:
             name: "Latest news"
             settings:
-              title: "Title"
+              title: "ชื่อ"
           our_latest_news:
             name: "Our latest news"
             settings:
-              title: "Title"
+              title: "ชื่อ"
             blocks:
               label: "News items"
               list_item:
-                image: "Image"
-                date: "Date"
+                image: "รูปภาพ"
+                date: "วันที่"
                 tag: "Tag"
-                title: "Title"
-                description: "Description"
+                title: "ชื่อ"
+                description: "คำอธิบาย"
                 profile_picture: "Profile picture"
                 author_name: "Author name"
                 author_function: "Author function"
@@ -340,9 +340,9 @@ th:
             name: "Testimonial with large avatar"
             settings:
               with_large_padding: "With large padding"
-              content: "Content"
-              avatar: "Avatar"
-              full_name: "Full name"
+              content: "เนื้อหา"
+              avatar: "ภาพประจำตัว"
+              full_name: "ชื่อเต็ม"
               job_title: "Job title"
           text_and_image_text_right_image_left:
             name: "Text and image - text right, image left"
@@ -351,6 +351,6 @@ th:
               gradient_end: "Gradient end"
               title_color: "Title color"
               description_color: "Description color"
-              image: "Image"
-              title: "Title"
-              description: "Description"
+              image: "รูปภาพ"
+              title: "ชื่อ"
+              description: "คำอธิบาย"

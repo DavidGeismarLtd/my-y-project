@@ -1031,6 +1031,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
+      show_learning_item_content: Show course content
       position: Pozisyon
       registration_form_url: Kayıt formu url'si
       product_access_period_in_days: Gün cinsinden erişim süresi
@@ -1834,6 +1835,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        show_learning_item_content: Show course content
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -2643,6 +2645,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        show_learning_item_content: Show course content
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -3668,6 +3671,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        show_learning_item_content: Show course content
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi

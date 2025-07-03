@@ -1031,6 +1031,7 @@ lt:
       last_name: Pavardė
       access_control_list: Leidimai
     product:
+      show_learning_item_content: Show course content
       position: Pozicija
       registration_form_url: Registracijos formos URL
       product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -1834,6 +1835,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: Registracijos formos URL
         product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -2643,6 +2645,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: Registracijos formos URL
         product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -3784,6 +3787,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: Registracijos formos URL
         product_access_period_in_days: Prieigos laikotarpis dienomis

@@ -106,8 +106,8 @@ sr-Latn:
               show_secondary_cta: "Show secondary CTA"
               primary_cta_link: "Primary CTA link"
               secondary_cta_link: "Secondary CTA link"
-              image: "Image"
-              title: "Title"
+              image: "Slika"
+              title: "Naslov"
               subtitle: "Subtitle"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -118,13 +118,13 @@ sr-Latn:
               gradient_end: "Gradient end"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
-              title: "Title"
+              title: "Naslov"
               subtitle: "Subtitle"
           all_categories:
-            name: "All categories"
+            name: "Sve kategorije"
             settings:
               with_text: "With text"
-              title: "Title"
+              title: "Naslov"
               subtitle: "Subtitle"
           shop_featured_products:
             name: "Featured products"
@@ -134,7 +134,7 @@ sr-Latn:
               header_gradient_start: "Header gradient start"
               header_gradient_end: "Header gradient end"
               with_text: "With text"
-              title: "Title"
+              title: "Naslov"
               title_color: "Title color"
               subtitle: "Subtitle"
               subtitle_color: "Subtitle color"
@@ -146,7 +146,7 @@ sr-Latn:
               gradient_end: "Gradient end"
               background_image: "Background image"
               gradient_opacity: "Gradient opacity"
-              title: "Title"
+              title: "Naslov"
               body: "Body"
               title_color: "Title color"
               body_color: "Body color"
@@ -161,50 +161,50 @@ sr-Latn:
           text_and_image:
             name: "Text And Image"
             settings:
-              layout: "Layout"
-              title: "Title"
+              layout: "Izgled"
+              title: "Naslov"
               subtitle: "Subtitle"
-              text: "Description"
-              image: "Image"
+              text: "Opis"
+              image: "Slika"
               show_primary_cta: "Show primary CTA"
               primary_cta_link: "Primary CTA link"
           title_and_paragraph:
             name: "Title and paragraph"
             settings:
-              title: "Title"
-              text: "Text"
+              title: "Naslov"
+              text: "Tekst"
           full_width_image:
             name: "Full width image"
             settings:
-              image: "Image"
+              image: "Slika"
           new_organization:
             name: "New organization"
             settings:
-              title: "Title"
+              title: "Naslov"
               body: "Body"
           contact_split_with_pattern:
             name: "Contact split with pattern"
             settings:
-              title: "Title"
+              title: "Naslov"
               subtitle: "Subtitle"
-              address: "Address"
-              email: "Email"
-              phone: "Phone"
+              address: "Adresa"
+              email: "E-pošta"
+              phone: "Telefon"
           contact_with_image:
             name: "Contact with image"
             settings:
-              title: "Title"
+              title: "Naslov"
               subtitle: "Subtitle"
-              layout: "Layout"
-              image: "Image"
+              layout: "Izgled"
+              image: "Slika"
               button_text: "Button text"
             form:
-              first_name: "First name"
-              last_name: "Last name"
-              email: "Email"
-              phone_number: "Phone number"
-              message: "Message"
-              send_message: "Send message"
+              first_name: "Ime"
+              last_name: "Prezime"
+              email: "E-pošta"
+              phone_number: "Broj telefona"
+              message: "Poruka"
+              send_message: "Pošalji poruku"
           footer_02:
             name: "Footer #2"
             settings:
@@ -219,7 +219,7 @@ sr-Latn:
               gradient_end: "Gradient end"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
-              title: "Title"
+              title: "Naslov"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
@@ -231,7 +231,7 @@ sr-Latn:
               gradient_end: "Gradient end"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
-              title: "Title"
+              title: "Naslov"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
@@ -241,7 +241,7 @@ sr-Latn:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title: "Title"
+              title: "Naslov"
               title_color: "Title color"
           cta_split_with_image:
             name: "CTA split with image"
@@ -252,21 +252,21 @@ sr-Latn:
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title_color: "Title color"
-              title: "Title"
+              title: "Naslov"
           underline_cta:
             name: "Underline CTA"
             blocks:
               label: "CTA Blocks"
               list_item:
-                title: "Title"
-                description: "Description"
+                title: "Naslov"
+                description: "Opis"
                 link: "Link"
           feature_simple:
             name: "Feature simple"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title: "Title"
+              title: "Naslov"
               subtitle: "Subtitle"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -279,13 +279,13 @@ sr-Latn:
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               background_image: "Background image"
-              title: "Title"
+              title: "Naslov"
               with_large_padding: "With large padding"
               subtitle: "Subtitle"
           header_with_stats:
             name: "Header with stats"
             settings:
-              title: "Title"
+              title: "Naslov"
               subtitle: "Subtitle"
               background_image: "Background image"
               gradient_start: "Gradient start"
@@ -298,7 +298,7 @@ sr-Latn:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title: "Title"
+              title: "Naslov"
               title_color: "Title color"
           logo_cloud_simple_with_heading:
             name: "Logo cloud simple with heading"
@@ -307,24 +307,24 @@ sr-Latn:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               with_title: "Show title"
-              title: "Title"
+              title: "Naslov"
               title_color: "Title color"
           new_latest:
             name: "Latest news"
             settings:
-              title: "Title"
+              title: "Naslov"
           our_latest_news:
             name: "Our latest news"
             settings:
-              title: "Title"
+              title: "Naslov"
             blocks:
               label: "News items"
               list_item:
-                image: "Image"
-                date: "Date"
+                image: "Slika"
+                date: "Datum"
                 tag: "Tag"
-                title: "Title"
-                description: "Description"
+                title: "Naslov"
+                description: "Opis"
                 profile_picture: "Profile picture"
                 author_name: "Author name"
                 author_function: "Author function"
@@ -340,9 +340,9 @@ sr-Latn:
             name: "Testimonial with large avatar"
             settings:
               with_large_padding: "With large padding"
-              content: "Content"
+              content: "Sadržaj"
               avatar: "Avatar"
-              full_name: "Full name"
+              full_name: "Puno ime"
               job_title: "Job title"
           text_and_image_text_right_image_left:
             name: "Text and image - text right, image left"
@@ -351,6 +351,6 @@ sr-Latn:
               gradient_end: "Gradient end"
               title_color: "Title color"
               description_color: "Description color"
-              image: "Image"
-              title: "Title"
-              description: "Description"
+              image: "Slika"
+              title: "Naslov"
+              description: "Opis"
