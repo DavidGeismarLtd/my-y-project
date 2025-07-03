@@ -1031,6 +1031,7 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
+      show_learning_item_content: Show course content
       position: Pozice
       registration_form_url: URL adresa registračního formuláře
       product_access_period_in_days: Doba přístupu ve dnech
@@ -1834,6 +1835,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        show_learning_item_content: Show course content
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
@@ -2643,6 +2645,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        show_learning_item_content: Show course content
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
@@ -3784,6 +3787,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        show_learning_item_content: Show course content
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech

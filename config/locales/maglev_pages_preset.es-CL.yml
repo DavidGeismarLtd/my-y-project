@@ -1,0 +1,148 @@
+es-CL:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nueva organización"
+      authors:
+        title: "Autores"
+      index:
+        title: "Inicio"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Lista de reproducción de contenido de Rise Up <b>Su mejor oferta de aprendizaje en línea</b>"
+            subtitle: "Con la oferta de suscripción a Rise Up Content, mejore la experiencia de aprendizaje de sus alumnos a través de una formación en línea específica e interactiva."
+            cta: "Más información sobre nosotros"
+            cta_primary: "Consulte nuestros cursos"
+          content_image_description_list:
+            list_item_1:
+              title: "¿Qué es?"
+              description: "Una oferta exclusiva de Rise Up que le permite crear su lista de reproducción ideal seleccionando el mejor contenido de varios proveedores, <b>¡todo dentro de una única oferta!</b>"
+            list_item_2:
+              title: "¿Para quién es?"
+              description: "Para clientes de Rise Up que capacitan a sus empleados internamente y que buscan una solución de aprendizaje electrónico flexible, atractiva y optimizada."
+          feature_process_list:
+            title: "Lista de reproducción"
+            subtitle: "¿Cómo funcionan las listas de reproducción?"
+            description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
+            list_item_1:
+              title: "Seleccione su contenido"
+              description: "Explore y elija un mínimo de 5 piezas de contenido que mejor se adapten a sus necesidades."
+            list_item_2:
+              title: "Pruebe sus selecciones"
+              description: "Experimente el contenido seleccionado sin ningún compromiso y vea cómo se ajusta a sus necesidades."
+            list_item_3:
+              title: "Valide su lista de reproducción"
+              description: "Confirme sus selecciones y reciba un presupuesto personalizado. Si es necesario, consulte con nuestro experto para ajustar su lista de reproducción."
+            list_item_4:
+              title: "Integración"
+              description: "Una vez confirmada, Rise Up integra su lista de reproducción directamente en su plataforma para su uso inmediato."
+          content_logos_list:
+            title: "Nuestros socios"
+            subtitle: "Nuestros mejores proveedores de contenido"
+            cta: "Ver todos los socios"
+          content_logos_list_2:
+            title: "Nuestros clientes"
+            subtitle: "Con la confianza de"
+          feature_key_points:
+            title: "Nuestros valores fundamentales"
+            subtitle: "Explore todos nuestros servicios digitales de presentación"
+            list_item_1:
+              title: "Universal y específico"
+              description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
+            list_item_2:
+              title: "Listo para usar"
+              description: "Benefíciese del contenido integrado rápida y fácilmente en su Rise Up LMS/LXP."
+            list_item_3:
+              title: "Experto"
+              description: "Benefíciese de la experiencia de nuestros diseñadores instruccionales y creadores de contenido."
+          feature_inline_details:
+            title: "Lista de reproducción"
+            subtitle: "¿Cómo funcionan las listas de reproducción?"
+            description: "Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados.Ofrezca contenido adaptado al idioma, nivel y ritmo de aprendizaje de sus empleados."
+          shop_spotlight_courses:
+            title: "Cursos destacados"
+            subtitle: "Descubra el contenido más popular del mes entre nuestros usuarios."
+            cta:
+              text: "Ver todos los cursos"
+              href: "#"
+            list_title: "Cumplimiento"
+            list_title_2: "Gestión y liderazgo"
+            list_title_3: "Técnico"
+          shop_categories:
+            title: "Nuestras categorías"
+            subtitle: "Conozca todas las categorías"
+          feature_featured_course:
+            title: "Destacado en un <b>curso principal</b>"
+            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultratransversal, útil en cualquier situación de comunicación interpersonal."
+            cta:
+              text: "Leer más"
+              href: "#"
+          content_video_and_description:
+            title: "Mejor comunicación a través de la <b>escucha activa</b>"
+            description: "Descubra y practique técnicas de escucha para mejorar su comportamiento verbal y no verbal. Una habilidad ultratransversal, útil en cualquier situación de comunicación interpersonal."
+            cta:
+              text: "Leer más"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "¡Llevamos 30 años formándole en computación en la nube!"
+          testimonial_slider:
+            title: "Testimonios"
+            subtitle: "Lo que dice la gente sobre nosotros"
+          contact_content_image:
+            title: "Encuentre el curso adecuado para usted"
+            body: "Encuentre fácilmente el curso perfecto para sus necesidades o deje que nuestras recomendaciones inteligentes le guíen hacia la mejor experiencia de aprendizaje."
+            cta_primary:
+              text: "Pruebe nuestro contenido"
+              href: "#"
+            cta_secondary:
+              text: "Contacte con nosotros"
+              href: "#"
+            contact_function: "Consultor de seguros"
+            contact_us_title: "Contacte con nosotros"
+            skill_1:
+              title: "Habilidades interpersonales"
+            skill_2:
+              title: "Habilidades duras"
+            skill_3:
+              title: "Cursos normativos"
+          footer_01:
+            catch_phrase: "Preparación de los empleados para los cambios profesionales mediante la mejora de sus competencias"
+      contact:
+        title: "Contacte con nosotros"
+        sections:
+          contact_simple:
+            title: "Contacte con nosotros"
+            body: "Lorem ipsum..."
+            form_title: "Enviar un mensaje"
+      select_account:
+        title: "Seleccione una cuenta"
+        sections:
+          select_account:
+            individual_account_title: "Crear una cuenta de particular"
+            individual_account_body: "La cuenta de particular le permite consultar el catálogo y comprar cursos formativos para su propia formación."
+            team_account_title: "Crear una cuenta de empresa"
+            team_account_body: "<strong>¿Por qué crear una cuenta de empresa?</strong> Una cuenta de empresa le permite, como jefe de equipo, adquirir varias formaciones y asignar cada una de ellas a los empleados correspondientes. <br> <strong>¿Cómo registrar a su equipo?</strong> Todas las formaciones adquiridas aparecen en su cuenta. Una vez que haya introducido los datos de los miembros de su equipo (nombre, apellidos, dirección de correo electrónico), recibirán un correo electrónico para que puedan seguir los cursos de formación que les haya asignado"
+            existing_account_title: "¿Ya tiene una cuenta? Iniciar sesión"
+            existing_account_body: ""
+          account_01:
+            title: "Seleccione el tipo de cuenta que desea crear"
+            individual_account_title: "Crear una cuenta individual"
+            individual_account_body: ""
+            team_account_title: "Crear una cuenta de empresa"
+            team_account_body: ""
+            existing_account_title: "¿Ya tiene una cuenta? Iniciar sesión"
+            existing_account_body: ""
+      terms:
+        title: "Términos y condiciones"
+        sections:
+          text_left:
+            title: "Términos y condiciones"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Política de privacidad"
+        sections:
+          text_left:
+            title: "Política de privacidad"
+            body: "Lorem ipsum..."

@@ -1031,6 +1031,7 @@ hu:
       last_name: Vezetéknév
       access_control_list: Jogosultságok
     product:
+      show_learning_item_content: Show course content
       position: Pozíció
       registration_form_url: Regisztrációs űrlap URL-címe
       product_access_period_in_days: Hozzáférés időtartama napokban
@@ -1834,6 +1835,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Jogosultságok
       product:
+        show_learning_item_content: Show course content
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
         product_access_period_in_days: Hozzáférés időtartama napokban
@@ -2643,6 +2645,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Engedélyek
       product:
+        show_learning_item_content: Show course content
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
         product_access_period_in_days: Hozzáférés időtartama napokban
@@ -3668,6 +3671,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Engedélyek
       product:
+        show_learning_item_content: Show course content
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
         product_access_period_in_days: Hozzáférés időtartama napokban

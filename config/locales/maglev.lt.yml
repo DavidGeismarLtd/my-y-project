@@ -38,10 +38,10 @@ lt:
             name: "Apribota naršymo juosta"
             settings:
               logo: "Logotipas"
-              mobile_logo: "Mobilusis logotipas"
+              mobile_logo: "Logotipas mobiliesiems įrenginiams"
               login_link: "Prisijungimo nuoroda"
             blocks:
-              label: "Naršymo nuorodos"
+              label: "Navigacijos nuorodos"
               menu_link:
                 link: "Nuoroda"
           shop_all_products:
@@ -63,7 +63,7 @@ lt:
           content_text_left:
             name: "Paprastas tekstas"
             settings:
-              with_large_padding: "Su dideliu užpildu"
+              with_large_padding: "Su dideliu atstumu"
               gradient_start: "Gradient start"
               gradient_end: "Pabaigos spalva"
               title: "Pavadinimas"
@@ -98,7 +98,7 @@ lt:
               catch_phrase: "Šūkis"
               logo: "Logotipas"
           hero_split_with_image:
-            name: "Atskyrimas su vaizdu"
+            name: "Padalinta su vaizdu"
             settings:
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
@@ -112,7 +112,7 @@ lt:
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
           author_simple:
-            name: "Autoriai Nr. 1"
+            name: "Autoriai #1"
             settings:
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
@@ -127,7 +127,7 @@ lt:
               title: "Pavadinimas"
               subtitle: "Antraštė"
           shop_featured_products:
-            name: "Populiariausi produktai"
+            name: "Rekomenduojami produktai"
             settings:
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
@@ -141,19 +141,19 @@ lt:
           content_text_centered:
             name: "Tekstas centre"
             settings:
-              with_large_padding: "Su dideliu užpildu"
+              with_large_padding: "Su dideliu atstumu"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
               background_image: "Fono vaizdas"
               gradient_opacity: "Gradiento nepermatomumas"
               title: "Pavadinimas"
-              body: "Pagrindinis tekstas"
+              body: "Tekstas"
               title_color: "Pavadinimo spalva"
               body_color: "Pagrindinė spalva"
           content_video:
             name: "Turinio vaizdo įrašas"
             settings:
-              with_large_padding: "Su dideliu užpildu"
+              with_large_padding: "Su dideliu atstumu"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
               gradient_opacity: "Gradiento nepermatomumas"
@@ -166,12 +166,12 @@ lt:
               subtitle: "Antraštė"
               text: "Aprašymas"
               image: "Vaizdas"
-              show_primary_cta: "Rodyti pagrindinį raginimą veikti"
-              primary_cta_link: "Pagrindinė CTA nuoroda"
+              show_primary_cta: "Rodyti pagrindinį CTA"
+              primary_cta_link: "Pirminė CTA nuoroda"
           title_and_paragraph:
-            name: "Pavadinimas ir pastraipa"
+            name: "Antraštė ir pastraipa"
             settings:
-              title: "Pavadinimas"
+              title: "Antraštė"
               text: "Tekstas"
           full_width_image:
             name: "Viso pločio vaizdas"
@@ -180,12 +180,12 @@ lt:
           new_organization:
             name: "Nauja organizacija"
             settings:
-              title: "Pavadinimas"
-              body: "Pagrindinis tekstas"
+              title: "Antraštė"
+              body: "Turinys"
           contact_split_with_pattern:
-            name: "Kontaktai atskirti su šablonu"
+            name: "Kontaktas padalintas su modeliu"
             settings:
-              title: "Pavadinimas"
+              title: "Antraštė"
               subtitle: "Antraštė"
               address: "Adresas"
               email: "El. paštas"
@@ -193,10 +193,11 @@ lt:
           contact_with_image:
             name: "Kontaktas su vaizdu"
             settings:
-              title: "Pavadinimas"
+              title: "Antraštė"
               subtitle: "Antraštė"
               layout: "Išdėstymas"
               image: "Vaizdas"
+              button_text: "Mygtuko tekstas"
             form:
               first_name: "Vardas"
               last_name: "Pavardė"
@@ -205,70 +206,78 @@ lt:
               message: "Žinutė"
               send_message: "Siųsti žinutę"
           footer_02:
-            name: "Poraštė Nr. 2"
+            name: "Poraštė #2"
             settings:
               caption: "Antraštė"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
+              gradient_start: "Pereinamasis paleidimas"
+              gradient_end: "Pereinamasis pabaigimas"
           cta_simple_centered:
-            name: "CTA paprastas centre"
+            name: "CTA paprastas centruotas"
             settings:
               with_large_padding: "Su dideliu užpildu"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
-              show_primary_cta: "Rodyti pagrindinį CTA"
+              gradient_start: "Pereinamasis paleidimas"
+              gradient_end: "Pereinamasis pabaigimas"
+              show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
-              title: "Pavadinimas"
-              title_color: "Pavadinimo spalva"
-              subtitle_color: "Subtitrio spalva"
+              title: "Antraštė"
+              title_color: "Antraštės spalva"
+              subtitle_color: "Antraštės spalva"
               subtitle: "Antraštė"
           cta_simple_centered_on_light_brand:
-            name: "CTA paprastas centre ant šviesaus prekės ženklo"
+            name: "CTA paprastas centruotas šviesos ženkle"
             settings:
               with_large_padding: "Su dideliu užpildu"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
-              show_primary_cta: "Rodyti pagrindinį CTA"
+              gradient_start: "Pereinamasis paleidimas"
+              gradient_end: "Pereinamasis pabaigimas"
+              show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
-              title: "Pavadinimas"
-              title_color: "Pavadinimo spalva"
-              subtitle_color: "Subtitrio spalva"
+              title: "Antraštė"
+              title_color: "Antraštės spalva"
+              subtitle_color: "Antraštės spalva"
               subtitle: "Antraštė"
           cta_simple_justified_on_light_brand:
-            name: "CTA paprastas išdėstymas ant šviesaus prekės ženklo"
+            name: "CTA paprastas pagrįstas šviesos ženkle"
             settings:
               with_large_padding: "Su dideliu užpildu"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
-              title: "Pavadinimas"
-              title_color: "Pavadinimo spalva"
+              gradient_start: "Pereinamasis paleidimas"
+              gradient_end: "Pereinamasis pabaigimas"
+              title: "Antraštė"
+              title_color: "Antraštės spalva"
           cta_split_with_image:
             name: "CTA padalintas su vaizdu"
             settings:
               with_large_padding: "Su dideliu užpildu"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
-              show_primary_cta: "Rodyti pagrindinį CTA"
+              gradient_start: "Pereinamasis paleidimas"
+              gradient_end: "Pereinamasis pabaigimas"
+              show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
-              title_color: "Pavadinimo spalva"
-              title: "Pavadinimas"
+              title_color: "Antraštės spalva"
+              title: "Antraštė"
+          underline_cta:
+            name: "Pabraukti CTA"
+            blocks:
+              label: "CTA blokai"
+              list_item:
+                title: "Antraštė"
+                description: "Aprašymas"
+                link: "Nuoroda"
           feature_simple:
             name: "Paprasta funkcija"
             settings:
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
+              gradient_start: "Pereinamasis paleidimas"
+              gradient_end: "Gradianto pabaiga"
               title: "Pavadinimas"
               subtitle: "Antraštė"
               title_color: "Pavadinimo spalva"
-              subtitle_color: "Subtitrio spalva"
+              subtitle_color: "Antraštės spalva"
           header_simple:
             name: "Paprasta antraštė"
             settings:
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
-              gradient_opacity: "Gradiento neskaidrumas"
+              gradient_start: "Gradianto pradžia"
+              gradient_end: "Gradianto pabaiga"
+              gradient_opacity: "Gradianto nepermatomumas"
               title_color: "Pavadinimo spalva"
-              subtitle_color: "Subtitrio spalva"
+              subtitle_color: "Antraštės spalva"
               background_image: "Fono vaizdas"
               title: "Pavadinimas"
               with_large_padding: "Su dideliu užpildu"
@@ -279,24 +288,24 @@ lt:
               title: "Pavadinimas"
               subtitle: "Antraštė"
               background_image: "Fono vaizdas"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
-              gradient_opacity: "Gradiento neskaidrumas"
+              gradient_start: "Gradianto pradžia"
+              gradient_end: "Gradianto pabaiga"
+              gradient_opacity: "Gradianto nepermatomumas"
               title_color: "Pavadinimo spalva"
-              subtitle_color: "Subtitrio spalva"
+              subtitle_color: "Antraštės spalva"
           highlight_simple:
             name: "Paprastas paryškinimas"
             settings:
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
+              gradient_start: "Gradianto pradžia"
+              gradient_end: "Gradianto pabaiga"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
           logo_cloud_simple_with_heading:
             name: "Paprastas logotipų debesis su antrašte"
             settings:
               with_large_padding: "Su dideliu užpildu"
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Gradiento pabaiga"
+              gradient_start: "Gradianto pradžia"
+              gradient_end: "Gradianto pabaiga"
               with_title: "Rodyti pavadinimą"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
@@ -322,8 +331,8 @@ lt:
           stat_simple:
             name: "Paprasta statistika"
             settings:
-              gradient_start: "Gradiento pradžia"
-              gradient_end: "Pereinamojo gradiento pabaiga"
+              gradient_start: "Gradianto pradžia"
+              gradient_end: "Gradianto pabaiga"
           testimonial_side_by_side:
             name: "Atsiliepimas vienas šalia kito"
             settings: { }
@@ -338,8 +347,8 @@ lt:
           text_and_image_text_right_image_left:
             name: "Tekstas ir vaizdas – tekstas dešinėje, vaizdas kairėje"
             settings:
-              gradient_start: "Pereinamojo gradiento pradžia"
-              gradient_end: "Pereinamojo gradiento pabaiga"
+              gradient_start: "Gradianto pradžia"
+              gradient_end: "Gradianto pabaiga"
               title_color: "Pavadinimo spalva"
               description_color: "Aprašymo spalva"
               image: "Vaizdas"

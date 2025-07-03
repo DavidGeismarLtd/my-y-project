@@ -1031,6 +1031,7 @@ sk:
       last_name: Priezvisko
       access_control_list: Oprávnenia
     product:
+      show_learning_item_content: Show course content
       position: Pozícia
       registration_form_url: URL registračného formulára
       product_access_period_in_days: Prístupové obdobie v dňoch
@@ -1834,6 +1835,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
+        show_learning_item_content: Show course content
         position: Pozícia
         registration_form_url: URL registračného formulára
         product_access_period_in_days: Prístupové obdobie v dňoch
@@ -2643,6 +2645,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
+        show_learning_item_content: Show course content
         position: Pozícia
         registration_form_url: URL registračného formulára
         product_access_period_in_days: Prístupové obdobie v dňoch
@@ -3784,6 +3787,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
+        show_learning_item_content: Show course content
         position: Pozícia
         registration_form_url: URL registračného formulára
         product_access_period_in_days: Prístupové obdobie v dňoch

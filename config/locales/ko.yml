@@ -1031,6 +1031,7 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
+      show_learning_item_content: Show course content
       position: 위치
       registration_form_url: 등록 양식 URL
       product_access_period_in_days: 일 단위 액세스 기간
@@ -1834,6 +1835,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        show_learning_item_content: Show course content
         position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
@@ -2643,6 +2645,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        show_learning_item_content: Show course content
         position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
@@ -3610,6 +3613,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        show_learning_item_content: Show course content
         position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간

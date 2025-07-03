@@ -1,0 +1,19 @@
+<%= maglev_section.wrapper_tag.section class: "text-and-image-section py-12" do %>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="flex flex-col xl:flex-row items-center gap-16 <%= maglev_section.settings.layout.to_s.strip == 'image-left' ? 'xl:flex-row-reverse' : '' %>">
+      <div class="flex-1 text-center xl:text-left">
+        <%= maglev_section.setting_tag :title, html_tag: "h2", class: "section-title text-[40px] font-bold leading-[72px]" %>
+        <%= maglev_section.setting_tag :subtitle, html_tag: "h3", class: "section-subtitle text-[var(--btn-primary-background-color)] text-[20px] font-normal leading-[28px] mb-4" %>
+        <%= maglev_section.setting_tag :text, html_tag: "div", class: "section-text h6 text-[20px] font-normal leading-8 mt-10" %>
+        <%= maglev_section.setting_tag :primary_cta_link, class: "btn btn-primary mt-8 !inline-flex" if maglev_section.settings.show_primary_cta.true? %>
+      </div>
+      <div class="flex-1">
+        <div class="w-full max-w-[630px] mx-auto" style="aspect-ratio: 0.79/1;">
+          <%= maglev_section.setting_tag :image, class: "w-full h-full object-cover" %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+

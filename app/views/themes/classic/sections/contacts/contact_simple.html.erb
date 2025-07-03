@@ -2,9 +2,9 @@
   <section class="px-4 py-20 pb-44 overflow-hidden relative bg-riseup-light-hero-background">
     <div class="container mx-auto px-4 sm:px-2 z-30 relative">
       <div class="mx-auto max-w-[1000px] text-center">
-        <%= maglev_section.setting_tag :title, html_tag: 'h1', id: 'hero-title', class: "text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4", style: "color: #{section.settings.title_color};" %>
-        <%= maglev_section.setting_tag :form_title, html_tag: 'h2', class: "text-xl leading-xl font-bold mb-4", style: "color: #{section.settings.body_color};" %>
-        <%= maglev_section.setting_tag :body, html_tag: 'div', class: "text-lg font-medium", style: "color: #{section.settings.body_color};" %>
+        <%= maglev_section.setting_tag :title, html_tag: 'h1', id: 'hero-title', class: "text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4" %>
+        <%= maglev_section.setting_tag :form_title, html_tag: 'h2', class: "text-xl leading-xl font-bold mb-4" %>
+        <%= maglev_section.setting_tag :body, html_tag: 'div', class: "text-lg font-medium" %>
 
         <% if current_tenant.support_phone_number.present? || current_tenant.support_email.present? %>
           <div class="mt-8 flex gap-4 justify-center align-center">

@@ -1031,6 +1031,7 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
+      show_learning_item_content: Show course content
       position: Θέση
       registration_form_url: Διεύθυνση URL φόρμας εγγραφής
       product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -1834,6 +1835,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        show_learning_item_content: Show course content
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -2643,6 +2645,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        show_learning_item_content: Show course content
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -3668,6 +3671,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        show_learning_item_content: Show course content
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες

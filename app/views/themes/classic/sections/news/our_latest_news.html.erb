@@ -1,0 +1,36 @@
+<%= maglev_section.wrapper_tag.section class: "bg-white py-12" do %>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-[40px] font-bold leading-[48px] mb-12" %>
+    </div>
+    <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.div class: "flex flex-col items-start justify-between" do %>
+          <div class="relative w-full">
+            <%= maglev_block.setting_tag :image, class: "aspect-video w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]" %>
+            <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10 pointer-events-none"></div>
+          </div>
+          <div class="max-w-xl">
+            <div class="mt-8 flex items-center gap-x-4 text-xs">
+              <%= maglev_block.setting_tag :date, html_tag: "time", class: "text-gray-500" %>
+              <%= maglev_block.setting_tag :tag, html_tag: "span", class: "relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100" %>
+            </div>
+            <div class="group relative">
+              <h3 class="mt-3 text-lg/6 font-semibold text-gray-900 group-hover:text-gray-600">
+                <%= maglev_block.setting_tag :title %>
+              </h3>
+              <%= maglev_block.setting_tag :description, html_tag: "p", class: "mt-5 line-clamp-3 text-sm/6 text-gray-600" %>
+            </div>
+            <div class="relative mt-8 flex items-center gap-x-4">
+              <%= maglev_block.setting_tag :profile_picture, class: "size-10 rounded-full bg-gray-100" %>
+              <div class="text-sm/6">
+                <%= maglev_block.setting_tag :author_name, html_tag: "p", class: "font-semibold text-gray-900" %>
+                <%= maglev_block.setting_tag :author_function, html_tag: "p", class: "text-gray-600" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

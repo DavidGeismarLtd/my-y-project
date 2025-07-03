@@ -1031,6 +1031,7 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      show_learning_item_content: Show course content
       position: Должность
       registration_form_url: URL-адрес формы регистрации
       product_access_period_in_days: Срок доступа в днях
@@ -1834,6 +1835,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        show_learning_item_content: Show course content
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
@@ -2643,6 +2645,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        show_learning_item_content: Show course content
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
@@ -3784,6 +3787,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        show_learning_item_content: Show course content
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях

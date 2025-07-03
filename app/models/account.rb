@@ -168,6 +168,7 @@ class Account < ApplicationRecord
   has_many :invoices, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
+  has_many :authors, dependent: :destroy
   has_many :accounts_languages, dependent: :destroy
   has_many :catalogs, dependent: :destroy
   has_many :languages, through: :accounts_languages

@@ -1031,6 +1031,7 @@ pl:
       last_name: Nazwisko
       access_control_list: Uprawnienia
     product:
+      show_learning_item_content: Show course content
       position: Pozycja
       registration_form_url: Adres URL formularza rejestracji
       product_access_period_in_days: Okres dostępu w dniach
@@ -1834,6 +1835,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        show_learning_item_content: Show course content
         position: Pozycja
         registration_form_url: Adres URL formularza rejestracji
         product_access_period_in_days: Okres dostępu w dniach
@@ -2643,6 +2645,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        show_learning_item_content: Show course content
         position: Pozycja
         registration_form_url: Adres URL formularza rejestracji
         product_access_period_in_days: Okres dostępu w dniach
@@ -3784,6 +3787,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        show_learning_item_content: Show course content
         position: Pozycja
         registration_form_url: Adres URL formularza rejestracji
         product_access_period_in_days: Okres dostępu w dniach

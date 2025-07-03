@@ -1031,6 +1031,7 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
+      show_learning_item_content: Show course content
       position: ポジション
       registration_form_url: 登録フォームのURL
       product_access_period_in_days: アクセス期間（日数）
@@ -1834,6 +1835,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        show_learning_item_content: Show course content
         position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
@@ -2643,6 +2645,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        show_learning_item_content: Show course content
         position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
@@ -3610,6 +3613,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        show_learning_item_content: Show course content
         position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）

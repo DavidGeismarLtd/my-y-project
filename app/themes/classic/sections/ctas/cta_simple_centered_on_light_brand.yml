@@ -25,6 +25,13 @@ category: ctas
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
 
+- label: "with large padding"
+  id: with_large_padding
+  type: checkbox
+  default: false
+  advanced: true
+
+
 - label: "Gradient Start"
   id: gradient_start
   type: color
@@ -61,6 +68,19 @@ settings:
   type: text
   nb_rows: 3
   default: "Découvrez notre catalogue de cours en ligne et commencez à apprendre dès aujourd'hui."
+
+
+- label: "Title color"
+  id: title_color
+  type: color
+  default: "#000000" # Default to black
+  advanced: true
+
+- label: "Subtitle color"
+  id: subtitle_color
+  type: color
+  default: "#333333" # Default to dark gray
+  advanced: true
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.

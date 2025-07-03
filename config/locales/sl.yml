@@ -1031,6 +1031,7 @@ sl:
       last_name: Priimek
       access_control_list: Dovoljenja
     product:
+      show_learning_item_content: Show course content
       position: Pozicija
       registration_form_url: URL obrazca za registracijo
       product_access_period_in_days: Obdobje dostopa v dneh
@@ -1834,6 +1835,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -2643,6 +2645,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -3784,6 +3787,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
+        show_learning_item_content: Show course content
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh

@@ -47,8 +47,8 @@ fr:
           shop_all_products:
             name: "Tous les produits"
             settings:
-              header_gradient_start: "Début du dégradé d’en-tête"
-              header_gradient_end: "Fin du dégradé de l'en-tête"
+              header_gradient_start: "Début du dégradé d'en-tête"
+              header_gradient_end: "Fin du dégradé d'en-tête"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
               with_text: "Avec texte"
@@ -71,7 +71,7 @@ fr:
               gradient_opacity: "Opacité du dégradé"
               title_color: "Couleur du titre"
               body: "Corps"
-              body_color: "Couleur du corps de texte"
+              body_color: "Couleur du corps"
           select_account:
             name: "Sélectionner le compte"
             settings:
@@ -102,10 +102,10 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              show_primary_cta: "Afficher le CTA principal"
-              show_secondary_cta: "Afficher le CTA secondaire"
-              primary_cta_link: "Lien du CTA principal"
-              secondary_cta_link: "Lien du CTA secondaire"
+              show_primary_cta: "Afficher l'Appel à l'action principal"
+              show_secondary_cta: "Afficher l'Appel à l'action secondaire"
+              primary_cta_link: "Lien de l'Appel à l'action principal"
+              secondary_cta_link: "Lien de l'Appel à l'action secondaire"
               image: "Image"
               title: "Titre"
               subtitle: "Sous-titre"
@@ -141,7 +141,7 @@ fr:
           content_text_centered:
             name: "Texte centré"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               background_image: "Image de fond"
@@ -149,11 +149,11 @@ fr:
               title: "Titre"
               body: "Corps"
               title_color: "Couleur du titre"
-              body_color: "Couleur du corps de texte"
+              body_color: "Couleur du corps"
           content_video:
-            name: "Vidéo de contenu"
+            name: "Contenu vidéo"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               gradient_opacity: "Opacité du dégradé"
@@ -166,8 +166,8 @@ fr:
               subtitle: "Sous-titre"
               text: "Description"
               image: "Image"
-              show_primary_cta: "Afficher l'appel à l'action principal"
-              primary_cta_link: "Lien CTA principal"
+              show_primary_cta: "Afficher l'Appel à l'action principal"
+              primary_cta_link: "Lien de l'Appel à l'action principal"
           title_and_paragraph:
             name: "Titre et paragraphe"
             settings:
@@ -188,7 +188,7 @@ fr:
               title: "Titre"
               subtitle: "Sous-titre"
               address: "Adresse de facturation"
-              email: "E-mail"
+              email: "Adresse e-mail"
               phone: "Téléphone"
           contact_with_image:
             name: "Contact avec image"
@@ -197,6 +197,7 @@ fr:
               subtitle: "Sous-titre"
               layout: "Mise en page"
               image: "Image"
+              button_text: "Texte du bouton"
             form:
               first_name: "Prénom"
               last_name: "Nom"
@@ -211,47 +212,55 @@ fr:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
           cta_simple_centered:
-            name: "CTA simple centré"
+            name: "Appel à l'action simple centré"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              show_primary_cta: "Afficher le CTA principal"
-              show_secondary_cta: "Afficher le CTA secondaire"
+              show_primary_cta: "Afficher l'Appel à l'action principal"
+              show_secondary_cta: "Afficher l'Appel à l'action secondaire"
               title: "Titre"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
               subtitle: "Sous-titre"
           cta_simple_centered_on_light_brand:
-            name: "CTA simple centré sur la marque claire"
+            name: "Appel à l'action simple centré sur fond clair"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              show_primary_cta: "Afficher le CTA principal"
-              show_secondary_cta: "Afficher le CTA secondaire"
+              show_primary_cta: "Afficher l'Appel à l'action principal"
+              show_secondary_cta: "Afficher l'Appel à l'action secondaire"
               title: "Titre"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
               subtitle: "Sous-titre"
           cta_simple_justified_on_light_brand:
-            name: "CTA simple justifié sur marque claire"
+            name: "Appel à l'action simple justifié sur fond clair"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               title: "Titre"
               title_color: "Couleur du titre"
           cta_split_with_image:
-            name: "Séparation CTA avec image"
+            name: "Appel à l'action divisé avec image"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              show_primary_cta: "Afficher le CTA principal"
-              show_secondary_cta: "Afficher le CTA secondaire"
+              show_primary_cta: "Afficher l'Appel à l'action principal"
+              show_secondary_cta: "Afficher l'Appel à l'action secondaire"
               title_color: "Couleur du titre"
               title: "Titre"
+          underline_cta:
+            name: "Souligner l'Appel à l'action"
+            blocks:
+              label: "Blocs d'Appel à l'action"
+              list_item:
+                title: "Titre"
+                description: "Description"
+                link: "Lien"
           feature_simple:
             name: "Fonctionnalité simple"
             settings:
@@ -271,7 +280,7 @@ fr:
               subtitle_color: "Couleur du sous-titre"
               background_image: "Image de fond"
               title: "Titre"
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               subtitle: "Sous-titre"
           header_with_stats:
             name: "En-tête avec statistiques"
@@ -285,7 +294,7 @@ fr:
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
           highlight_simple:
-            name: "Surligner simple"
+            name: "Mise en valeur simple"
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
@@ -294,7 +303,7 @@ fr:
           logo_cloud_simple_with_heading:
             name: "Nuage de logos simple avec titre"
             settings:
-              with_large_padding: "Avec grand espacement intérieur"
+              with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               with_title: "Afficher le titre"
@@ -309,7 +318,7 @@ fr:
             settings:
               title: "Titre"
             blocks:
-              label: "Articles de news"
+              label: "Articles d'actualité"
               list_item:
                 image: "Image"
                 date: "Date"

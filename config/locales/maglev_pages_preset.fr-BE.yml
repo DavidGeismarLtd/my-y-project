@@ -1,0 +1,148 @@
+fr-BE:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nouvelle Organisation"
+      authors:
+        title: "Auteurs"
+      index:
+        title: "Accueil"
+        sections:
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content <b>Playlist</b> Votre meilleure offre e-learning en un seul pack !"
+            subtitle: "Avec l’offre d’abonnement Rise Up Content, enrichissez l’expérience de vos apprenants grâce à des formations en ligne ciblées et interactives."
+            cta: "En savoir plus sur nous"
+            cta_primary: "Découvrez nos formations"
+          content_image_description_list:
+            list_item_1:
+              title: "Qu’est-ce que c’est ?"
+              description: "Une offre exclusive Rise Up qui vous permet de créer votre playlist idéale en sélectionnant le meilleur contenu de plusieurs fournisseurs — <b>tout cela dans une seule offre !</b>"
+            list_item_2:
+              title: "Pour qui est-ce ?"
+              description: "Pour les clients Rise Up qui forment leurs employés en interne et recherchent une solution e-learning flexible, engageante et optimisée."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "Comment fonctionnent les playlists ?"
+            description: "Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs."
+            list_item_1:
+              title: "Sélectionnez votre contenu"
+              description: "Parcourez et choisissez un minimum de 5 contenus qui correspondent le mieux à vos besoins."
+            list_item_2:
+              title: "Testez vos sélections"
+              description: "Testez le contenu sélectionné sans engagement et voyez s’il correspond à votre besoin."
+            list_item_3:
+              title: "Validez votre playlist"
+              description: "Confirmez vos sélections et recevez un devis personnalisé. Si besoin, consultez notre expert pour affiner votre playlist."
+            list_item_4:
+              title: "Intégration"
+              description: "Une fois confirmé, Rise Up intègre votre playlist directement dans votre plateforme pour une utilisation immédiate."
+          content_logos_list:
+            title: "Nos partenaires"
+            subtitle: "Nos meilleurs fournisseurs de contenu"
+            cta: "Voir tous les partenaires"
+          content_logos_list_2:
+            title: "Nos clients"
+            subtitle: "Fiable par"
+          feature_key_points:
+            title: "Nos valeurs fondamentales"
+            subtitle: "Découvrez tous nos services numériques de présentation"
+            list_item_1:
+              title: "Universel et ciblé"
+              description: "Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Bénéficiez de contenus intégrés rapidement et facilement dans votre LMS/LXP Rise Up."
+            list_item_3:
+              title: "Expert"
+              description: "Profitez de l’expertise de nos concepteurs pédagogiques et créateurs de contenu."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Comment fonctionnent les playlists ?"
+            description: "Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs. Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs. Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs. Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs. Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs. Proposez des contenus adaptés à la langue, au niveau et au rythme d’apprentissage de vos collaborateurs."
+          shop_spotlight_courses:
+            title: "Formations à la une"
+            subtitle: "Découvrez les contenus les plus populaires du mois auprès de nos utilisateurs."
+            cta:
+              text: "Voir toutes les formations"
+              href: "#"
+            list_title: "Conformité"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technique"
+          shop_categories:
+            title: "Nos catégories"
+            subtitle: "Découvrez toutes les catégories"
+          feature_featured_course:
+            title: "Zoom sur un <b>Top Module</b>"
+            description: "Découvrez et pratiquez des techniques d'écoute pour améliorer votre comportement verbal et non verbal. Une compétence ultra-transversale, utile dans toute situation de communication interpersonnelle."
+            cta:
+              text: "Lire la suite"
+              href: "#"
+          content_video_and_description:
+            title: "Meilleure communication grâce à <b>l’écoute active</b>"
+            description: "Découvrez et pratiquez des techniques d'écoute pour améliorer votre comportement verbal et non verbal. Une compétence ultra-transversale, utile dans toute situation de communication interpersonnelle."
+            cta:
+              text: "Lire la suite"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Nous vous formons en cloud computing depuis 30 ans !"
+          testimonial_slider:
+            title: "Témoignages"
+            subtitle: "Ce que les gens disent de nous"
+          contact_content_image:
+            title: "Trouvez la formation qui vous convient"
+            body: "Trouvez facilement la formation parfaite pour vos besoins ou laissez nos recommandations intelligentes vous guider vers la meilleure expérience d’apprentissage."
+            cta_primary:
+              text: "Essayez notre contenu"
+              href: "#"
+            cta_secondary:
+              text: "Contactez-nous"
+              href: "#"
+            contact_function: "Consultant en Assurance"
+            contact_us_title: "Contactez-nous"
+            skill_1:
+              title: "Compétences comportementales"
+            skill_2:
+              title: "Compétences techniques"
+            skill_3:
+              title: "Formations réglementaires"
+          footer_01:
+            catch_phrase: "Préparer les employés aux évolutions de carrière par la montée en compétences"
+      contact:
+        title: "Contactez-nous"
+        sections:
+          contact_simple:
+            title: "Contactez-nous"
+            body: "Lorem ipsum..."
+            form_title: "Envoyer un message"
+      select_account:
+        title: "Sélectionnez un compte"
+        sections:
+          select_account:
+            individual_account_title: "Créer un compte individuel"
+            individual_account_body: "Le compte individuel vous permet de consulter le catalogue et d’acheter des formations pour vous former."
+            team_account_title: "Créer un compte professionnel"
+            team_account_body: "<strong>Pourquoi créer un compte professionnel ?</strong> Un compte professionnel vous permet, en tant que Team Leader, d’acheter plusieurs formations et d’assigner chacune à l’employé concerné. <br> <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées dans votre compte. Après avoir saisi les informations des membres de votre équipe (nom, prénom, adresse e-mail), ils recevront un e-mail afin de suivre les formations qui leur ont été assignées."
+            existing_account_title: "Vous avez déjà un compte ? Connectez-vous"
+            existing_account_body: ""
+          account_01:
+            title: "Veuillez sélectionner le type de compte que vous souhaitez créer"
+            individual_account_title: "Créer un compte individuel"
+            individual_account_body: ""
+            team_account_title: "Créer un compte professionnel"
+            team_account_body: ""
+            existing_account_title: "Vous avez déjà un compte ? Connectez-vous"
+            existing_account_body: ""
+      terms:
+        title: "Conditions Générales"
+        sections:
+          text_left:
+            title: "Conditions Générales"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Politique de Confidentialité"
+        sections:
+          text_left:
+            title: "Politique de Confidentialité"
+            body: "Lorem ipsum..."

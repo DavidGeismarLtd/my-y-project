@@ -1,0 +1,356 @@
+sr-Latn:
+  maglev:
+    themes:
+      classic:
+        style:
+          settings:
+            primary_font: "Primarni font"
+            tag_background_color: "Boja pozadine za oznaku (uskoro dostupno)"
+            tag_text_color: "Boja teksta za oznaku (uskoro dostupno)"
+            callback_modal_divider: "Modalan"
+            base_text_color: "Osnovna boja teksta"
+            btn_primary_divider: "Primarno dugme"
+            btn_primary_hint: "Primeri primarnih dugmića: Otkrij, kupi sada"
+            btn_primary_background_color: "Boja pozadine"
+            btn_primary_text_color: "Boja teksta"
+            btn_secondary_divider: "Sekundarno dugme"
+            btn_secondary_hint: "Primer sekundarnog dugmeta: Dodaj u korpu"
+            btn_secondary_background_color: "Boja pozadine"
+            btn_secondary_text_color: "Boja teksta"
+            btn_tertiary_divider: "Tercijarno dugme"
+            btn_tertiary_hint: "Primer tercijarnog dugmeta: Idi na korpu"
+            btn_tertiary_background_color: "Boja pozadine"
+            btn_tertiary_text_color: "Boja teksta"
+            background_gradient_divider: "Gradijent"
+            background_gradient_hint: "Stranice primer: početna stranica, kartica sa ciljevima obuke"
+            background_gradient_start: "Početna boja"
+            background_gradient_end: "Krajnja boja"
+            text_color_on_gradient: "Boja teksta na gradijentu"
+        sections:
+          navbar_simple:
+            name: "Zaglavlje"
+            settings:
+              with_cart: "Sa korpom"
+              logo: "Logo"
+              mobile_logo: "Mobilni logo"
+              display_search: "Prikaz pretrage"
+          navbar_constrained:
+            name: "Ograničeni navigacioni bar"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobile logo"
+              login_link: "Login Link"
+            blocks:
+              label: "Nav links"
+              menu_link:
+                link: "Link"
+          shop_all_products:
+            name: "Svi proizvodi"
+            settings:
+              header_gradient_start: "Header gradient start"
+              header_gradient_end: "Header gradient end"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              with_text: "With text"
+              title: "Naslov"
+              subtitle: "Titlovi"
+              display_filters: "Prikazati filter?"
+            blocks:
+              label: "Proizvodi"
+              list_item:
+                settings:
+                  product: "Proizvod"
+          content_text_left:
+            name: "Jednostavni tekst"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Krajnja boja"
+              title: "Naslov"
+              background_image: "Background image"
+              gradient_opacity: "Gradient opacity"
+              title_color: "Title color"
+              body: "Telo"
+              body_color: "Body color"
+          select_account:
+            name: "Izaberite nalog"
+            settings:
+              title: "Glavni naslov"
+              individual_account_divider: "Individual account"
+              individual_account_title: "Naslov"
+              individual_account_body: "Tekst"
+              team_account_divider: "Team account"
+              team_account_title: "Naslov"
+              team_account_body: "Tekst"
+              existing_account_divider: "Existing account"
+              existing_account_title: "Naslov"
+              existing_account_body: "Tekst"
+          contact_simple:
+            name: "Kontaktirajte nas"
+            settings:
+              title: "Levi naslov"
+              body: "Levi tekst"
+              form_title: "Naslov forme"
+          footer_01:
+            name: "Futer"
+            settings:
+              text_color: "Text color"
+              catch_phrase: "Slogan"
+              logo: "Logo"
+          hero_split_with_image:
+            name: "Split with image"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              primary_cta_link: "Primary CTA link"
+              secondary_cta_link: "Secondary CTA link"
+              image: "Slika"
+              title: "Naslov"
+              subtitle: "Subtitle"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+          author_simple:
+            name: "Authors #1"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              title: "Naslov"
+              subtitle: "Subtitle"
+          all_categories:
+            name: "Sve kategorije"
+            settings:
+              with_text: "With text"
+              title: "Naslov"
+              subtitle: "Subtitle"
+          shop_featured_products:
+            name: "Featured products"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              header_gradient_start: "Header gradient start"
+              header_gradient_end: "Header gradient end"
+              with_text: "With text"
+              title: "Naslov"
+              title_color: "Title color"
+              subtitle: "Subtitle"
+              subtitle_color: "Subtitle color"
+          content_text_centered:
+            name: "Text centered"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              background_image: "Background image"
+              gradient_opacity: "Gradient opacity"
+              title: "Naslov"
+              body: "Body"
+              title_color: "Title color"
+              body_color: "Body color"
+          content_video:
+            name: "Content video"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              gradient_opacity: "Gradient opacity"
+              video_url: "Video URL"
+          text_and_image:
+            name: "Text And Image"
+            settings:
+              layout: "Izgled"
+              title: "Naslov"
+              subtitle: "Subtitle"
+              text: "Opis"
+              image: "Slika"
+              show_primary_cta: "Show primary CTA"
+              primary_cta_link: "Primary CTA link"
+          title_and_paragraph:
+            name: "Title and paragraph"
+            settings:
+              title: "Naslov"
+              text: "Tekst"
+          full_width_image:
+            name: "Full width image"
+            settings:
+              image: "Slika"
+          new_organization:
+            name: "New organization"
+            settings:
+              title: "Naslov"
+              body: "Body"
+          contact_split_with_pattern:
+            name: "Contact split with pattern"
+            settings:
+              title: "Naslov"
+              subtitle: "Subtitle"
+              address: "Adresa"
+              email: "E-pošta"
+              phone: "Telefon"
+          contact_with_image:
+            name: "Contact with image"
+            settings:
+              title: "Naslov"
+              subtitle: "Subtitle"
+              layout: "Izgled"
+              image: "Slika"
+              button_text: "Button text"
+            form:
+              first_name: "Ime"
+              last_name: "Prezime"
+              email: "E-pošta"
+              phone_number: "Broj telefona"
+              message: "Poruka"
+              send_message: "Pošalji poruku"
+          footer_02:
+            name: "Footer #2"
+            settings:
+              caption: "Caption"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+          cta_simple_centered:
+            name: "CTA simple centered"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              title: "Naslov"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              subtitle: "Subtitle"
+          cta_simple_centered_on_light_brand:
+            name: "CTA simple centered on light brand"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              title: "Naslov"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              subtitle: "Subtitle"
+          cta_simple_justified_on_light_brand:
+            name: "CTA simple justified on light brand"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title: "Naslov"
+              title_color: "Title color"
+          cta_split_with_image:
+            name: "CTA split with image"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              show_primary_cta: "Show primary CTA"
+              show_secondary_cta: "Show secondary CTA"
+              title_color: "Title color"
+              title: "Naslov"
+          underline_cta:
+            name: "Underline CTA"
+            blocks:
+              label: "CTA Blocks"
+              list_item:
+                title: "Naslov"
+                description: "Opis"
+                link: "Link"
+          feature_simple:
+            name: "Feature simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title: "Naslov"
+              subtitle: "Subtitle"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+          header_simple:
+            name: "Header simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              gradient_opacity: "Gradient opacity"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              background_image: "Background image"
+              title: "Naslov"
+              with_large_padding: "With large padding"
+              subtitle: "Subtitle"
+          header_with_stats:
+            name: "Header with stats"
+            settings:
+              title: "Naslov"
+              subtitle: "Subtitle"
+              background_image: "Background image"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              gradient_opacity: "Gradient opacity"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+          highlight_simple:
+            name: "Highlight simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title: "Naslov"
+              title_color: "Title color"
+          logo_cloud_simple_with_heading:
+            name: "Logo cloud simple with heading"
+            settings:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              with_title: "Show title"
+              title: "Naslov"
+              title_color: "Title color"
+          new_latest:
+            name: "Latest news"
+            settings:
+              title: "Naslov"
+          our_latest_news:
+            name: "Our latest news"
+            settings:
+              title: "Naslov"
+            blocks:
+              label: "News items"
+              list_item:
+                image: "Slika"
+                date: "Datum"
+                tag: "Tag"
+                title: "Naslov"
+                description: "Opis"
+                profile_picture: "Profile picture"
+                author_name: "Author name"
+                author_function: "Author function"
+          stat_simple:
+            name: "Stat simple"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+          testimonial_side_by_side:
+            name: "Testimonial side by side"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Testimonial with large avatar"
+            settings:
+              with_large_padding: "With large padding"
+              content: "Sadržaj"
+              avatar: "Avatar"
+              full_name: "Puno ime"
+              job_title: "Job title"
+          text_and_image_text_right_image_left:
+            name: "Text and image - text right, image left"
+            settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
+              title_color: "Title color"
+              description_color: "Description color"
+              image: "Slika"
+              title: "Naslov"
+              description: "Opis"

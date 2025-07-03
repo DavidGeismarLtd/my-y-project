@@ -11,7 +11,7 @@
         </div>
       <% end %>
       <div class="text-sm" style="color: <%= section.settings.text_color %>;">
-        <%= maglev_section.setting_tag :catch_phrase %>
+        <%= maglev_section.setting_tag :catch_phrase, style: "color: #{section.settings.text_color}" %>
       </div>
     </div>
     <div class="z-1 flex flex-wrap items-center text-center md:text-left md:gap-14 md:ml-auto md:items-start">
@@ -20,24 +20,24 @@
           <div class="font-semibold text-sm mb-2" style="color: <%= section.settings.text_color %>;"><%= I18n.t('views.footer.links') %></div>
           <div class="flex flex-col text-sm">
             <% maglev_section.blocks.each do |maglev_block| %>
-              <%= maglev_block.setting_tag :link, class: 'block mb-2 [&:only-child]:mb-0 footer-link' %>
+              <%= maglev_block.setting_tag :link, class: 'block mb-2 [&:only-child]:mb-0 footer-link', style: "color: #{section.settings.text_color}" %>
             <% end %>
           </div>
         </div>
       <% end %>
       <div class="flex flex-col w-full mb-6 md:mb-0 md:w-auto md:min-w-[128px]">
-        <div class="font-semibold text-sm mb-2"><%= I18n.t('views.footer.ressources') %></div>
+        <div class="font-semibold text-sm mb-2" style="color: <%= section.settings.text_color %>;"><%= I18n.t('views.footer.ressources') %></div>
         <div class="flex flex-col text-sm">
-          <%= link_to I18n.t('views.terms_and_conditions'), main_app.terms_path, class: 'block mb-2' %>
-          <%= link_to I18n.t('views.privacy_policy'), main_app.privacy_policy_path, class: 'block' %>
+          <%= link_to I18n.t('views.terms_and_conditions'), main_app.terms_path, class: 'block mb-2', style: "color: #{section.settings.text_color}" %>
+          <%= link_to I18n.t('views.privacy_policy'), main_app.privacy_policy_path, class: 'block', style: "color: #{section.settings.text_color}" %>
         </div>
       </div>
       <div class="flex flex-col w-full md:w-auto md:min-w-[128px]">
-        <div class="font-semibold text-sm mb-2"><%= I18n.t('views.footer.account') %></div>
+        <div class="font-semibold text-sm mb-2" style="color: <%= section.settings.text_color %>;"><%= I18n.t('views.footer.account') %></div>
         <div class="flex flex-col text-sm">
-          <%= link_to I18n.t('menu.logout'), main_app.destroy_user_session_path, method: :delete, class: 'block' if current_user.present? %>
-          <%= link_to I18n.t('menu.login'), main_app.new_user_session_path, class: 'block mb-2' unless current_user %>
-          <%= link_to I18n.t('menu.sign_up'), main_app.new_user_registration_path, class: 'block' unless current_user %>
+          <%= link_to I18n.t('menu.logout'), main_app.destroy_user_session_path, method: :delete, class: 'block', style: "color: #{section.settings.text_color}" if current_user.present? %>
+          <%= link_to I18n.t('menu.login'), main_app.new_user_session_path, class: 'block mb-2', style: "color: #{section.settings.text_color}" unless current_user %>
+          <%= link_to I18n.t('menu.sign_up'), main_app.new_user_registration_path, class: 'block', style: "color: #{section.settings.text_color}" unless current_user %>
         </div>
       </div>
     </div>

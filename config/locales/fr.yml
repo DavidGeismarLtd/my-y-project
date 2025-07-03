@@ -1031,6 +1031,7 @@ fr:
       last_name: Nom
       access_control_list: Permissions
     product:
+      show_learning_item_content: Afficher le contenu de la formation
       position: Position
       registration_form_url: URL du formulaire d'inscription
       product_access_period_in_days: Période d'accès en jours
@@ -1834,6 +1835,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        show_learning_item_content: Afficher le contenu de la formation
         position: Position
         registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
@@ -2643,6 +2645,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        show_learning_item_content: Afficher le contenu de la formation
         position: Position
         registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
@@ -3668,6 +3671,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
+        show_learning_item_content: Afficher le contenu de la formation
         position: Position
         registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours

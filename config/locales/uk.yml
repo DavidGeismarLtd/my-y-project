@@ -1031,6 +1031,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
+      show_learning_item_content: Show course content
       position: Позиція
       registration_form_url: URL-адреса форми реєстрації
       product_access_period_in_days: Термін доступу в днях
@@ -1834,6 +1835,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        show_learning_item_content: Show course content
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -2643,6 +2645,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        show_learning_item_content: Show course content
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -3784,6 +3787,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        show_learning_item_content: Show course content
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
