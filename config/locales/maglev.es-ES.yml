@@ -68,7 +68,7 @@ es:
               gradient_end: "Color final"
               title: "Título"
               background_image: "Imagen de fondo"
-              gradient_opacity: "Opacidad del degradado"
+              gradient_opacity: "Opacidad del gradiente"
               title_color: "Color del título"
               body: "Cuerpo"
               body_color: "Color del cuerpo"
@@ -100,8 +100,8 @@ es:
           hero_split_with_image:
             name: "Dividir con imagen"
             settings:
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               primary_cta_link: "Enlace de la CTA principal"
@@ -114,8 +114,8 @@ es:
           author_simple:
             name: "Autores #1"
             settings:
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
               title: "Título"
@@ -129,10 +129,10 @@ es:
           shop_featured_products:
             name: "Productos destacados"
             settings:
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
-              header_gradient_start: "Inicio del degradado del encabezado"
-              header_gradient_end: "Fin del degradado del encabezado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
+              header_gradient_start: "Inicio del gradiente del encabezado"
+              header_gradient_end: "Fin del gradiente del encabezado"
               with_text: "Con texto"
               title: "Título"
               title_color: "Color del título"
@@ -142,10 +142,10 @@ es:
             name: "Texto centrado"
             settings:
               with_large_padding: "Con relleno grande"
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
               background_image: "Imagen de fondo"
-              gradient_opacity: "Opacidad del degradado"
+              gradient_opacity: "Opacidad del gradiente"
               title: "Título"
               body: "Cuerpo"
               title_color: "Color del título"
@@ -154,9 +154,9 @@ es:
             name: "Vídeo de contenido"
             settings:
               with_large_padding: "Con relleno grande"
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
-              gradient_opacity: "Opacidad del degradado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
+              gradient_opacity: "Opacidad del gradiente"
               video_url: "URL del vídeo"
           text_and_image:
             name: "Texto e imagen"
@@ -167,7 +167,7 @@ es:
               text: "Descripción"
               image: "Imagen"
               show_primary_cta: "Mostrar CTA principal"
-              primary_cta_link: "Enlace CTA principal"
+              primary_cta_link: "Enlace de la CTA principal"
           title_and_paragraph:
             name: "Título y párrafo"
             settings:
@@ -197,6 +197,7 @@ es:
               subtitle: "Subtítulo"
               layout: "Diseño"
               image: "Imagen"
+              button_text: "Texto del botón"
             form:
               first_name: "Nombre"
               last_name: "Apellidos"
@@ -207,15 +208,15 @@ es:
           footer_02:
             name: "Pie de página #2"
             settings:
-              caption: "Título"
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              caption: "Subtítulo"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
           cta_simple_centered:
             name: "CTA simple centrada"
             settings:
               with_large_padding: "Con relleno grande"
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               title: "Título"
@@ -223,11 +224,11 @@ es:
               subtitle_color: "Color del subtítulo"
               subtitle: "Subtítulo"
           cta_simple_centered_on_light_brand:
-            name: "CTA simple centrado en marca clara"
+            name: "CTA simple centrada en marca clara"
             settings:
               with_large_padding: "Con relleno grande"
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               title: "Título"
@@ -235,25 +236,33 @@ es:
               subtitle_color: "Color del subtítulo"
               subtitle: "Subtítulo"
           cta_simple_justified_on_light_brand:
-            name: "CTA simple justificada en marca clara"
+            name: "CTA simple justificado en marca clara"
             settings:
-              with_large_padding: "Con relleno grande"
-              gradient_start: "Inicio del degradado"
-              gradient_end: "Fin del degradado"
+              with_large_padding: "Con mucho relleno"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
               title: "Título"
               title_color: "Color del título"
           cta_split_with_image:
             name: "CTA dividido con imagen"
             settings:
-              with_large_padding: "Con relleno grande"
+              with_large_padding: "Con mucho relleno"
               gradient_start: "Inicio del gradiente"
-              gradient_end: "Fin del banner de gradiente"
+              gradient_end: "Fin del gradiente"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundario"
               title_color: "Color del título"
               title: "Título"
+          underline_cta:
+            name: "Subrayar CTA"
+            blocks:
+              label: "Bloques de CTA"
+              list_item:
+                title: "Título"
+                description: "Descripción"
+                link: "Enlace"
           feature_simple:
-            name: "Característica simple"
+            name: "Función simple"
             settings:
               gradient_start: "Inicio del gradiente"
               gradient_end: "Fin del gradiente"
@@ -271,7 +280,7 @@ es:
               subtitle_color: "Color del subtítulo"
               background_image: "Imagen de fondo"
               title: "Título"
-              with_large_padding: "Con relleno grande"
+              with_large_padding: "Con mucho relleno"
               subtitle: "Subtítulo"
           header_with_stats:
             name: "Encabezado con estadísticas"
@@ -285,7 +294,7 @@ es:
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
           highlight_simple:
-            name: "Resaltado simple"
+            name: "Destacado simple"
             settings:
               gradient_start: "Inicio del gradiente"
               gradient_end: "Fin del gradiente"
@@ -294,8 +303,8 @@ es:
           logo_cloud_simple_with_heading:
             name: "Nube de logotipos simple con encabezado"
             settings:
-              with_large_padding: "Con relleno grande"
-              gradient_start: "Inicio del banner de gradiente"
+              with_large_padding: "Con mucho relleno"
+              gradient_start: "Inicio del gradiente"
               gradient_end: "Fin del gradiente"
               with_title: "Mostrar título"
               title: "Título"
@@ -309,7 +318,7 @@ es:
             settings:
               title: "Título"
             blocks:
-              label: "Elementos de noticias"
+              label: "Noticias"
               list_item:
                 image: "Imagen"
                 date: "Fecha"
@@ -322,23 +331,23 @@ es:
           stat_simple:
             name: "Estadística simple"
             settings:
-              gradient_start: "Inicio del banner de gradiente"
-              gradient_end: "Fin del banner de gradiente"
+              gradient_start: "Inicio del gradiente"
+              gradient_end: "Fin del gradiente"
           testimonial_side_by_side:
-            name: "Testimonio de lado a lado"
+            name: "Testimonio uno al lado del otro"
             settings: { }
           testimonial_with_large_avatar:
             name: "Testimonio con avatar grande"
             settings:
-              with_large_padding: "Con relleno grande"
+              with_large_padding: "Con mucho relleno"
               content: "Contenido"
               avatar: "Avatar"
               full_name: "Nombre completo"
-              job_title: "Título del puesto"
+              job_title: "Título profesional"
           text_and_image_text_right_image_left:
             name: "Texto e imagen: texto a la derecha, imagen a la izquierda"
             settings:
-              gradient_start: "Inicio del banner de gradiente"
+              gradient_start: "Inicio del gradiente"
               gradient_end: "Fin del gradiente"
               title_color: "Color del título"
               description_color: "Color de la descripción"

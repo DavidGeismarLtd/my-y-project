@@ -33,7 +33,7 @@ ro:
               with_cart: "Cu coș"
               logo: "Logo"
               mobile_logo: "Siglă mobilă"
-              display_search: "Afișează căutarea"
+              display_search: "Afișare căutare"
           navbar_constrained:
             name: "Navbar Constrained"
             settings:
@@ -48,9 +48,9 @@ ro:
             name: "Toate produsele"
             settings:
               header_gradient_start: "Început gradient antet"
-              header_gradient_end: "Sfârșitul gradientului antetului"
-              title_color: "Culoarea titlului"
-              subtitle_color: "Culoare subtitrare"
+              header_gradient_end: "Sfârșit gradient antet"
+              title_color: "Culoare titlu"
+              subtitle_color: "Culoare subtitlu"
               with_text: "Cu text"
               title: "Titlu"
               subtitle: "Subtitlu"
@@ -68,10 +68,10 @@ ro:
               gradient_end: "Culoare sfârșit"
               title: "Titlu"
               background_image: "Imagine de fundal"
-              gradient_opacity: "Opacitatea gradientului"
-              title_color: "Culoarea titlului"
+              gradient_opacity: "Opacitate gradient"
+              title_color: "Culoare titlu"
               body: "Corp"
-              body_color: "Culoarea corpului"
+              body_color: "Culoare corp"
           select_account:
             name: "Selectați contul"
             settings:
@@ -94,79 +94,79 @@ ro:
           footer_01:
             name: "Subsol"
             settings:
-              text_color: "Culoarea textului"
+              text_color: "Culoare text"
               catch_phrase: "Slogan"
               logo: "Siglă"
           hero_split_with_image:
-            name: "Împărțire cu imagine"
+            name: "Împarte cu imagine"
             settings:
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
-              show_primary_cta: "Afișează CTA primar"
-              show_secondary_cta: "Afișează CTA secundar"
-              primary_cta_link: "Link CTA primar"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
+              show_primary_cta: "Arată CTA principal"
+              show_secondary_cta: "Arată CTA secundar"
+              primary_cta_link: "Link CTA principal"
               secondary_cta_link: "Link CTA secundar"
               image: "Imagine"
               title: "Titlu"
-              subtitle: "Subtitrare"
-              title_color: "Culoarea titlului"
-              subtitle_color: "Culoarea subtitrării"
+              subtitle: "Subtitlu"
+              title_color: "Culoare titlu"
+              subtitle_color: "Culoare subtitlu"
           author_simple:
             name: "Autori #1"
             settings:
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
-              title_color: "Culoarea titlului"
-              subtitle_color: "Culoarea subtitrării"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
+              title_color: "Culoare titlu"
+              subtitle_color: "Culoare subtitlu"
               title: "Titlu"
-              subtitle: "Subtitrare"
+              subtitle: "Subtitlu"
           all_categories:
             name: "Toate categoriile"
             settings:
               with_text: "Cu text"
               title: "Titlu"
-              subtitle: "Subtitrare"
+              subtitle: "Subtitlu"
           shop_featured_products:
             name: "Produse recomandate"
             settings:
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
-              header_gradient_start: "Începutul gradientului antetului"
-              header_gradient_end: "Sfârșitul gradientului antetului"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
+              header_gradient_start: "Început gradient antet"
+              header_gradient_end: "Sfârșit gradient antet"
               with_text: "Cu text"
               title: "Titlu"
-              title_color: "Culoarea titlului"
-              subtitle: "Subtitrare"
-              subtitle_color: "Culoarea subtitrării"
+              title_color: "Culoare titlu"
+              subtitle: "Subtitlu"
+              subtitle_color: "Culoare subtitlu"
           content_text_centered:
             name: "Text centrat"
             settings:
               with_large_padding: "Cu spațiere mare"
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
               background_image: "Imagine de fundal"
-              gradient_opacity: "Opacitatea gradientului"
+              gradient_opacity: "Opacitate gradient"
               title: "Titlu"
               body: "Corp"
-              title_color: "Culoarea titlului"
-              body_color: "Culoarea corpului"
+              title_color: "Culoare titlu"
+              body_color: "Culoare corp"
           content_video:
-            name: "Conținut video"
+            name: "Video cu conținut"
             settings:
               with_large_padding: "Cu spațiere mare"
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
-              gradient_opacity: "Opacitatea gradientului"
-              video_url: "URL-ul video-ului"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
+              gradient_opacity: "Opacitate gradient"
+              video_url: "URL video"
           text_and_image:
             name: "Text și imagine"
             settings:
               layout: "Aspect"
               title: "Titlu"
-              subtitle: "Subtitrare"
+              subtitle: "Subtitlu"
               text: "Descriere"
               image: "Imagine"
-              show_primary_cta: "Afișează CTA principal"
+              show_primary_cta: "Arată CTA principal"
               primary_cta_link: "Link CTA principal"
           title_and_paragraph:
             name: "Titlu și paragraf"
@@ -197,6 +197,7 @@ ro:
               subtitle: "Subtitrare"
               layout: "Aspect"
               image: "Imagine"
+              button_text: "Text buton"
             form:
               first_name: "Prenume"
               last_name: "Nume"
@@ -208,32 +209,32 @@ ro:
             name: "Subsol #2"
             settings:
               caption: "Legendă"
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
           cta_simple_centered:
             name: "CTA simplu centrat"
             settings:
               with_large_padding: "Cu spațiere mare"
-              gradient_start: "Începutul gradientului"
-              gradient_end: "Sfârșitul gradientului"
-              show_primary_cta: "Afișează CTA primar"
+              gradient_start: "Început gradient"
+              gradient_end: "Sfârșit gradient"
+              show_primary_cta: "Afișează CTA principal"
               show_secondary_cta: "Afișează CTA secundar"
               title: "Titlu"
               title_color: "Culoare titlu"
-              subtitle_color: "Culoare subtitlu"
-              subtitle: "Subtitlu"
+              subtitle_color: "Culoare subtitrare"
+              subtitle: "Subtitrare"
           cta_simple_centered_on_light_brand:
             name: "CTA simplu centrat pe brand luminos"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
-              show_primary_cta: "Afișează CTA primar"
+              show_primary_cta: "Afișează CTA principal"
               show_secondary_cta: "Afișează CTA secundar"
               title: "Titlu"
               title_color: "Culoare titlu"
-              subtitle_color: "Culoare subtitlu"
-              subtitle: "Subtitlu"
+              subtitle_color: "Culoare subtitrare"
+              subtitle: "Subtitrare"
           cta_simple_justified_on_light_brand:
             name: "CTA simplu justificat pe brand luminos"
             settings:
@@ -243,22 +244,30 @@ ro:
               title: "Titlu"
               title_color: "Culoare titlu"
           cta_split_with_image:
-            name: "CTA divizat cu imagine"
+            name: "CTA împărțit cu imagine"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
-              show_primary_cta: "Afișează CTA primar"
+              show_primary_cta: "Afișează CTA principal"
               show_secondary_cta: "Afișează CTA secundar"
               title_color: "Culoare titlu"
               title: "Titlu"
+          underline_cta:
+            name: "Subliniază CTA"
+            blocks:
+              label: "Blocuri CTA"
+              list_item:
+                title: "Titlu"
+                description: "Descriere"
+                link: "Link"
           feature_simple:
             name: "Caracteristică simplă"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               title: "Titlu"
-              subtitle: "Subtitlu"
+              subtitle: "Subtitrare"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
           header_simple:
@@ -272,12 +281,12 @@ ro:
               background_image: "Imagine de fundal"
               title: "Titlu"
               with_large_padding: "Cu spațiere mare"
-              subtitle: "Subtitlu"
+              subtitle: "Subtitrare"
           header_with_stats:
             name: "Antet cu statistici"
             settings:
               title: "Titlu"
-              subtitle: "Subtitlu"
+              subtitle: "Subtitrare"
               background_image: "Imagine de fundal"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
@@ -292,7 +301,7 @@ ro:
               title: "Titlu"
               title_color: "Culoare titlu"
           logo_cloud_simple_with_heading:
-            name: "Cloud simplu de logo-uri cu titlu"
+            name: "Cloud logo simplu cu titlu"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
@@ -333,8 +342,8 @@ ro:
               with_large_padding: "Cu spațiere mare"
               content: "Conținut"
               avatar: "Avatar"
-              full_name: "Nume complet"
-              job_title: "Funcție"
+              full_name: "Numele complet"
+              job_title: "Titlul postului"
           text_and_image_text_right_image_left:
             name: "Text și imagine - text în dreapta, imagine în stânga"
             settings:

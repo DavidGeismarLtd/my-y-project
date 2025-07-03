@@ -33,9 +33,9 @@ it:
               with_cart: "Con carrello"
               logo: "Logo"
               mobile_logo: "Logo mobile"
-              display_search: "Visualizza ricerca"
+              display_search: "Ricerca Display"
           navbar_constrained:
-            name: "Barra di navigazione vincolata"
+            name: "Navbar vincolato"
             settings:
               logo: "Logo"
               mobile_logo: "Logo mobile"
@@ -47,7 +47,7 @@ it:
           shop_all_products:
             name: "Tutti i prodotti"
             settings:
-              header_gradient_start: "Inizio sfumatura intestazione"
+              header_gradient_start: "Inizio gradiente dell'intestazione"
               header_gradient_end: "Fine gradiente dell'intestazione"
               title_color: "Colore del titolo"
               subtitle_color: "Colore sottotitolo"
@@ -69,9 +69,9 @@ it:
               title: "Titolo"
               background_image: "Immagine di sfondo"
               gradient_opacity: "Opacità gradiente"
-              title_color: "Colore del titolo"
+              title_color: "Colore titolo"
               body: "Corpo"
-              body_color: "Colore del corpo"
+              body_color: "Colore corpo"
           select_account:
             name: "Seleziona account"
             settings:
@@ -109,14 +109,14 @@ it:
               image: "Immagine"
               title: "Titolo"
               subtitle: "Sottotitolo"
-              title_color: "Colore del titolo"
+              title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
           author_simple:
             name: "Autori #1"
             settings:
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
-              title_color: "Colore del titolo"
+              title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               title: "Titolo"
               subtitle: "Sottotitolo"
@@ -131,33 +131,33 @@ it:
             settings:
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
-              header_gradient_start: "Inizio gradiente dell'intestazione"
-              header_gradient_end: "Fine gradiente dell'intestazione"
+              header_gradient_start: "Inizio gradiente intestazione"
+              header_gradient_end: "Fine gradiente intestazione"
               with_text: "Con testo"
               title: "Titolo"
-              title_color: "Colore del titolo"
+              title_color: "Colore titolo"
               subtitle: "Sottotitolo"
               subtitle_color: "Colore sottotitolo"
           content_text_centered:
             name: "Testo centrato"
             settings:
-              with_large_padding: "Con spaziatura interna grande"
+              with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
               background_image: "Immagine di sfondo"
               gradient_opacity: "Opacità gradiente"
               title: "Titolo"
               body: "Corpo"
-              title_color: "Colore del titolo"
-              body_color: "Colore del corpo"
+              title_color: "Colore titolo"
+              body_color: "Colore corpo"
           content_video:
-            name: "Video dei contenuti"
+            name: "Video contenuti"
             settings:
-              with_large_padding: "Con spaziatura interna grande"
+              with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
               gradient_opacity: "Opacità gradiente"
-              video_url: "URL del video"
+              video_url: "URL video"
           text_and_image:
             name: "Testo e immagine"
             settings:
@@ -166,8 +166,8 @@ it:
               subtitle: "Sottotitolo"
               text: "Descrizione"
               image: "Immagine"
-              show_primary_cta: "Mostra CTA principale"
-              primary_cta_link: "Link CTA principale"
+              show_primary_cta: "Mostra CTA primaria"
+              primary_cta_link: "Link CTA primaria"
           title_and_paragraph:
             name: "Titolo e paragrafo"
             settings:
@@ -183,7 +183,7 @@ it:
               title: "Titolo"
               body: "Corpo"
           contact_split_with_pattern:
-            name: "Dividi contatto con motivo"
+            name: "Contatto diviso con motivo"
             settings:
               title: "Titolo"
               subtitle: "Sottotitolo"
@@ -197,6 +197,7 @@ it:
               subtitle: "Sottotitolo"
               layout: "Layout"
               image: "Immagine"
+              button_text: "Testo del pulsante"
             form:
               first_name: "Nome"
               last_name: "Cognome"
@@ -211,47 +212,55 @@ it:
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
           cta_simple_centered:
-            name: "CTA semplice centrato"
+            name: "CTA semplice centrata"
             settings:
-              with_large_padding: "Con spaziatura interna grande"
+              with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
               show_primary_cta: "Mostra CTA primaria"
               show_secondary_cta: "Mostra CTA secondaria"
               title: "Titolo"
-              title_color: "Colore del titolo"
+              title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               subtitle: "Sottotitolo"
           cta_simple_centered_on_light_brand:
-            name: "CTA semplice centrato sul marchio chiaro"
+            name: "CTA semplice centrata su marchio chiaro"
             settings:
-              with_large_padding: "Con spaziatura interna grande"
+              with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio gradiente"
               gradient_end: "Fine gradiente"
               show_primary_cta: "Mostra CTA primaria"
               show_secondary_cta: "Mostra CTA secondaria"
               title: "Titolo"
-              title_color: "Colore del titolo"
+              title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               subtitle: "Sottotitolo"
           cta_simple_justified_on_light_brand:
             name: "CTA semplice giustificato su marchio chiaro"
             settings:
-              with_large_padding: "Con spaziatura interna grande"
-              gradient_start: "Inizio gradiente"
-              gradient_end: "Fine gradiente"
-              title: "Titolo"
-              title_color: "Colore del titolo"
-          cta_split_with_image:
-            name: "Divisione CTA con immagine"
-            settings:
-              with_large_padding: "Con ampio spaziatura"
+              with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
-              show_primary_cta: "Mostra CTA primaria"
-              show_secondary_cta: "Mostra CTA secondaria"
+              title: "Titolo"
+              title_color: "Colore titolo"
+          cta_split_with_image:
+            name: "CTA diviso con immagine"
+            settings:
+              with_large_padding: "Con spaziatura ampia"
+              gradient_start: "Inizio sfumatura"
+              gradient_end: "Fine sfumatura"
+              show_primary_cta: "Mostra CTA principale"
+              show_secondary_cta: "Mostra CTA secondario"
               title_color: "Colore titolo"
               title: "Titolo"
+          underline_cta:
+            name: "CTA sottolineato"
+            blocks:
+              label: "Blocchi CTA"
+              list_item:
+                title: "Titolo"
+                description: "Descrizione"
+                link: "Link"
           feature_simple:
             name: "Funzione semplice"
             settings:
@@ -271,7 +280,7 @@ it:
               subtitle_color: "Colore sottotitolo"
               background_image: "Immagine di sfondo"
               title: "Titolo"
-              with_large_padding: "Con ampio spaziatura"
+              with_large_padding: "Con spaziatura ampia"
               subtitle: "Sottotitolo"
           header_with_stats:
             name: "Intestazione con statistiche"
@@ -281,7 +290,7 @@ it:
               background_image: "Immagine di sfondo"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
-              gradient_opacity: "Opacit	 della sfumatura"
+              gradient_opacity: "Opacità sfumatura"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
           highlight_simple:
@@ -292,9 +301,9 @@ it:
               title: "Titolo"
               title_color: "Colore titolo"
           logo_cloud_simple_with_heading:
-            name: "Nuvola di loghi semplice con intestazione"
+            name: "Nuvola di logo semplice con intestazione"
             settings:
-              with_large_padding: "Con ampio spaziatura"
+              with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               with_title: "Mostra titolo"
@@ -317,8 +326,8 @@ it:
                 title: "Titolo"
                 description: "Descrizione"
                 profile_picture: "Immagine del profilo"
-                author_name: "Nome dell'autore"
-                author_function: "Funzione dell'autore"
+                author_name: "Nome autore"
+                author_function: "Funzione autore"
           stat_simple:
             name: "Statistica semplice"
             settings:
@@ -330,7 +339,7 @@ it:
           testimonial_with_large_avatar:
             name: "Testimonianza con avatar grande"
             settings:
-              with_large_padding: "Con spaziatura interna grande"
+              with_large_padding: "Con spaziatura ampia"
               content: "Contenuto"
               avatar: "Avatar"
               full_name: "Nome completo"

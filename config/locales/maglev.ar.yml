@@ -35,10 +35,10 @@ ar:
               mobile_logo: "شعار الجوال"
               display_search: "عرض البحث"
           navbar_constrained:
-            name: "شريط التنقل مقيد"
+            name: "شريط التنقل المقيد"
             settings:
               logo: "شعار"
-              mobile_logo: "شعار الهاتف المحمول"
+              mobile_logo: "شعار الجوال"
               login_link: "رابط تسجيل الدخول"
             blocks:
               label: "روابط التنقل"
@@ -51,7 +51,7 @@ ar:
               header_gradient_end: "نهاية تدرج لون الرأس"
               title_color: "لون العنوان"
               subtitle_color: "لون ترجمة الشاشة"
-              with_text: "مع نص"
+              with_text: "مع النص"
               title: "العنوان"
               subtitle: "عنوان فرعي"
               display_filters: "عرض عامل <span translate=\\\"no\\\">الترشيح</span>؟"
@@ -71,7 +71,7 @@ ar:
               gradient_opacity: "تعتيم التدرج"
               title_color: "لون العنوان"
               body: "نص"
-              body_color: "لون الجسم"
+              body_color: "لون النص الأساسي"
           select_account:
             name: "تحديد حساب"
             settings:
@@ -123,7 +123,7 @@ ar:
           all_categories:
             name: "جميع الفئات"
             settings:
-              with_text: "مع نص"
+              with_text: "مع النص"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
           shop_featured_products:
@@ -133,13 +133,13 @@ ar:
               gradient_end: "نهاية التدرج"
               header_gradient_start: "بداية تدرج لون الرأس"
               header_gradient_end: "نهاية تدرج لون الرأس"
-              with_text: "مع نص"
+              with_text: "مع النص"
               title: "العنوان"
               title_color: "لون العنوان"
               subtitle: "ترجمة الشاشة"
               subtitle_color: "لون ترجمة الشاشة"
           content_text_centered:
-            name: "نص مُمركز"
+            name: "نص متوسط"
             settings:
               with_large_padding: "مع مساحة متروكة كبيرة"
               gradient_start: "بداية التدرج"
@@ -147,9 +147,9 @@ ar:
               background_image: "صورة الخلفية"
               gradient_opacity: "تعتيم التدرج"
               title: "العنوان"
-              body: "الجسم"
+              body: "النص الأساسي"
               title_color: "لون العنوان"
-              body_color: "لون الجسم"
+              body_color: "لون النص الأساسي"
           content_video:
             name: "فيديو المحتوى"
             settings:
@@ -159,17 +159,17 @@ ar:
               gradient_opacity: "تعتيم التدرج"
               video_url: "عنوان URL للفيديو"
           text_and_image:
-            name: "نص و صورة"
+            name: "النص والصورة"
             settings:
               layout: "التخطيط"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               text: "الوصف"
               image: "صورة"
-              show_primary_cta: "إظهار الحث على اتخاذ إجراء أساسي"
+              show_primary_cta: "إظهار CTA الأساسي"
               primary_cta_link: "رابط CTA الأساسي"
           title_and_paragraph:
-            name: "عنوان وفقرة"
+            name: "العنوان والفقرة"
             settings:
               title: "العنوان"
               text: "نص"
@@ -181,7 +181,7 @@ ar:
             name: "منظمة جديدة"
             settings:
               title: "العنوان"
-              body: "الجسم"
+              body: "النص الأساسي"
           contact_split_with_pattern:
             name: "جهة اتصال مقسمة بنمط"
             settings:
@@ -191,12 +191,13 @@ ar:
               email: "البريد الإلكتروني"
               phone: "الهاتف"
           contact_with_image:
-            name: "اتصل بالصورة"
+            name: "جهة اتصال مع صورة"
             settings:
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               layout: "التخطيط"
               image: "صورة"
+              button_text: "نص الزر"
             form:
               first_name: "الاسم الأول"
               last_name: "الاسم الأخير"
@@ -211,7 +212,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
           cta_simple_centered:
-            name: "CTA بسيط مُمركز"
+            name: "CTA بسيط متمركز"
             settings:
               with_large_padding: "مع مساحة متروكة كبيرة"
               gradient_start: "بداية التدرج"
@@ -220,22 +221,22 @@ ar:
               show_secondary_cta: "إظهار CTA الثانوي"
               title: "العنوان"
               title_color: "لون العنوان"
-              subtitle_color: "لون ترجمة الشاشة"
+              subtitle_color: "لون العنوان الفرعي"
               subtitle: "ترجمة الشاشة"
           cta_simple_centered_on_light_brand:
-            name: "CTA بسيط مُمركز على علامة تجارية فاتحة"
+            name: "CTA بسيط متمركز على علامة تجارية فاتحة"
             settings:
               with_large_padding: "مع مساحة متروكة كبيرة"
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               show_primary_cta: "إظهار CTA الأساسي"
-              show_secondary_cta: "إظهار الحث على اتخاذ إجراء الثانوي"
+              show_secondary_cta: "إظهار CTA الثانوي"
               title: "العنوان"
               title_color: "لون العنوان"
-              subtitle_color: "لون ترجمة الشاشة"
+              subtitle_color: "لون العنوان الفرعي"
               subtitle: "ترجمة الشاشة"
           cta_simple_justified_on_light_brand:
-            name: "CTA بسيط بتبرير على العلامة التجارية الفاتحة"
+            name: "CTA بسيط مبرر على علامة تجارية فاتحة"
             settings:
               with_large_padding: "مع مساحة متروكة كبيرة"
               gradient_start: "بداية التدرج"
@@ -243,15 +244,23 @@ ar:
               title: "العنوان"
               title_color: "لون العنوان"
           cta_split_with_image:
-            name: "تقسيم CTA مع صورة"
+            name: "CTA مقسم مع صورة"
             settings:
               with_large_padding: "مع مساحة متروكة كبيرة"
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               show_primary_cta: "إظهار CTA الأساسي"
-              show_secondary_cta: "إظهار الحث على اتخاذ إجراء الثانوي"
+              show_secondary_cta: "إظهار CTA الثانوي"
               title_color: "لون العنوان"
               title: "العنوان"
+          underline_cta:
+            name: "تسطير CTA"
+            blocks:
+              label: "مربعات CTA"
+              list_item:
+                title: "العنوان"
+                description: "الوصف"
+                link: "الرابط"
           feature_simple:
             name: "ميزة بسيطة"
             settings:
@@ -260,7 +269,7 @@ ar:
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               title_color: "لون العنوان"
-              subtitle_color: "لون ترجمة الشاشة"
+              subtitle_color: "لون العنوان الفرعي"
           header_simple:
             name: "رأس بسيط"
             settings:
@@ -268,7 +277,7 @@ ar:
               gradient_end: "نهاية التدرج"
               gradient_opacity: "تعتيم التدرج"
               title_color: "لون العنوان"
-              subtitle_color: "لون ترجمة الشاشة"
+              subtitle_color: "لون العنوان الفرعي"
               background_image: "صورة الخلفية"
               title: "العنوان"
               with_large_padding: "مع مساحة متروكة كبيرة"
@@ -283,7 +292,7 @@ ar:
               gradient_end: "نهاية التدرج"
               gradient_opacity: "تعتيم التدرج"
               title_color: "لون العنوان"
-              subtitle_color: "لون ترجمة الشاشة"
+              subtitle_color: "لون العنوان الفرعي"
           highlight_simple:
             name: "تمييز بسيط"
             settings:
@@ -309,16 +318,16 @@ ar:
             settings:
               title: "العنوان"
             blocks:
-              label: "بنود الأخبار"
+              label: "عناصر الأخبار"
               list_item:
                 image: "صورة"
                 date: "التاريخ"
                 tag: "علامة"
                 title: "العنوان"
                 description: "الوصف"
-                profile_picture: "صورة الملف الشخصي"
+                profile_picture: "الصورة الرمزية للملف الشخصي"
                 author_name: "اسم المؤلف"
-                author_function: "وظيفة المؤلف"
+                author_function: "الوظيفة الخاصة بالمؤلف"
           stat_simple:
             name: "إحصائية بسيطة"
             settings:
@@ -336,7 +345,7 @@ ar:
               full_name: "الاسم بالكامل"
               job_title: "المسمى الوظيفي"
           text_and_image_text_right_image_left:
-            name: "نص وصورة - النص على اليمين والصورة على اليسار"
+            name: "نص و صورة - النص على اليمين والصورة على اليسار"
             settings:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"

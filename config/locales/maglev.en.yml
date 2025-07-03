@@ -197,6 +197,7 @@ en:
               subtitle: "Subtitle"
               layout: "Layout"
               image: "Image"
+              button_text: "Button text"
             form:
               first_name: "First name"
               last_name: "Last name"
@@ -252,6 +253,14 @@ en:
               show_secondary_cta: "Show secondary CTA"
               title_color: "Title color"
               title: "Title"
+          underline_cta:
+            name: "Underline CTA"
+            blocks:
+              label: "CTA Blocks"
+              list_item:
+                title: "Title"
+                description: "Description"
+                link: "Link"
           feature_simple:
             name: "Feature simple"
             settings:

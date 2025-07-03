@@ -1,5 +1,5 @@
-<%= maglev_section.wrapper_tag.section class: "contact-with-image-section py-12 px-4 md:px-10" do %>
-  <div class="mx-auto max-w-7xl">
+<%= maglev_section.wrapper_tag.section class: "contact-with-image-section py-12" do %>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <!-- Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center <%= maglev_section.settings.layout.to_s.strip == 'image-left' ? 'lg:grid-cols-2' : '' %>">
       <!-- Image Section -->
@@ -17,7 +17,7 @@
           <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[var(--btn-primary-background-color)] text-xl leading-6" %>
         </div>
 
-        <form action="#" method="POST" class="max-w-xl mx-auto lg:mx-0">
+        <form action="#" method="POST">
           <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
             <div>
               <label for="first-name" class="block text-sm font-semibold leading-6 text-gray-900"><%= t('maglev.themes.classic.sections.contact_with_image.form.first_name') %></label>
@@ -50,8 +50,8 @@
               </div>
             </div>
           </div>
-          <div class="mt-8">
-            <button type="submit" class="btn btn-primary w-full sm:w-auto"><%= t('maglev.themes.classic.sections.contact_with_image.form.send_message') %></button>
+          <div class="mt-8 flex">
+            <button type="submit" class="btn btn-primary !inline-flex ml-auto"><%= maglev_section.settings.button_text %></button>
           </div>
         </form>
       </div>

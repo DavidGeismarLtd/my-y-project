@@ -33,7 +33,7 @@ ja:
               with_cart: "カートあり"
               logo: "ロゴ"
               mobile_logo: "モバイルロゴ"
-              display_search: "検索の表示"
+              display_search: "検索のDisplay"
           navbar_constrained:
             name: "制約付きナビゲーションバー"
             settings:
@@ -47,7 +47,7 @@ ja:
           shop_all_products:
             name: "すべての製品"
             settings:
-              header_gradient_start: "ヘッダーグラデーションの開始"
+              header_gradient_start: "ヘッダーグラデーション開始"
               header_gradient_end: "ヘッダーグラデーション終了"
               title_color: "タイトルの色"
               subtitle_color: "字幕の色"
@@ -63,7 +63,7 @@ ja:
           content_text_left:
             name: "シンプルなテキスト"
             settings:
-              with_large_padding: "大きめのパディング"
+              with_large_padding: "大きいパディングあり"
               gradient_start: "Gradient start"
               gradient_end: "終了色"
               title: "タイトル"
@@ -94,7 +94,7 @@ ja:
           footer_01:
             name: "フッター"
             settings:
-              text_color: "文字色"
+              text_color: "テキストの色"
               catch_phrase: "キャッチフレーズ"
               logo: "ロゴ"
           hero_split_with_image:
@@ -141,7 +141,7 @@ ja:
           content_text_centered:
             name: "中央揃えのテキスト"
             settings:
-              with_large_padding: "大きめのパディング"
+              with_large_padding: "大きいパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               background_image: "背景画像"
@@ -153,7 +153,7 @@ ja:
           content_video:
             name: "コンテンツビデオ"
             settings:
-              with_large_padding: "大きめのパディング"
+              with_large_padding: "大きいパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               gradient_opacity: "グラデーションの不透明度"
@@ -183,7 +183,7 @@ ja:
               title: "タイトル"
               body: "本文"
           contact_split_with_pattern:
-            name: "パターンによる連絡先の分割"
+            name: "パターンで分割された連絡先"
             settings:
               title: "タイトル"
               subtitle: "字幕"
@@ -197,6 +197,7 @@ ja:
               subtitle: "字幕"
               layout: "レイアウト"
               image: "画像"
+              button_text: "ボタンのテキスト"
             form:
               first_name: "名"
               last_name: "姓"
@@ -213,31 +214,31 @@ ja:
           cta_simple_centered:
             name: "CTAシンプル中央揃え"
             settings:
-              with_large_padding: "大きめのパディング"
+              with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title: "タイトル"
               title_color: "タイトルの色"
-              subtitle_color: "字幕の色"
+              subtitle_color: "サブタイトルの色"
               subtitle: "字幕"
           cta_simple_centered_on_light_brand:
-            name: "ライトブランドのCTAシンプル中央揃え"
+            name: "ライトブランドでCTAシンプル中央揃え"
             settings:
-              with_large_padding: "大きめのパディング"
+              with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title: "タイトル"
               title_color: "タイトルの色"
-              subtitle_color: "字幕の色"
+              subtitle_color: "サブタイトルの色"
               subtitle: "字幕"
           cta_simple_justified_on_light_brand:
-            name: "ライトブランドで均等割付されたシンプルなCTA"
+            name: "ライトブランドでCTAシンプル均等割付"
             settings:
-              with_large_padding: "大きなパディング付き"
+              with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               title: "タイトル"
@@ -245,33 +246,41 @@ ja:
           cta_split_with_image:
             name: "画像とCTA分割"
             settings:
-              with_large_padding: "大きなパディング付き"
+              with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title_color: "タイトルの色"
               title: "タイトル"
+          underline_cta:
+            name: "CTAに下線"
+            blocks:
+              label: "CTAブロック"
+              list_item:
+                title: "タイトル"
+                description: "説明"
+                link: "リンク"
           feature_simple:
-            name: "シンプルな機能"
+            name: "フィーチャーシンプル"
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               title: "タイトル"
               subtitle: "字幕"
               title_color: "タイトルの色"
-              subtitle_color: "字幕の色"
+              subtitle_color: "サブタイトルの色"
           header_simple:
-            name: "シンプルなヘッダー"
+            name: "ヘッダーシンプル"
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               gradient_opacity: "グラデーションの不透明度"
               title_color: "タイトルの色"
-              subtitle_color: "字幕の色"
+              subtitle_color: "サブタイトルの色"
               background_image: "背景画像"
               title: "タイトル"
-              with_large_padding: "大きなパディング付き"
+              with_large_padding: "大きなパディングあり"
               subtitle: "字幕"
           header_with_stats:
             name: "統計付きヘッダー"
@@ -283,18 +292,18 @@ ja:
               gradient_end: "グラデーション終了"
               gradient_opacity: "グラデーションの不透明度"
               title_color: "タイトルの色"
-              subtitle_color: "字幕の色"
+              subtitle_color: "サブタイトルの色"
           highlight_simple:
-            name: "シンプルなハイライト"
+            name: "ハイライトシンプル"
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               title: "タイトル"
               title_color: "タイトルの色"
           logo_cloud_simple_with_heading:
-            name: "見出し付きロゴクラウド"
+            name: "見出し付きロゴクラウドシンプル"
             settings:
-              with_large_padding: "大きなパディング付き"
+              with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               with_title: "タイトルを表示"
@@ -309,7 +318,7 @@ ja:
             settings:
               title: "タイトル"
             blocks:
-              label: "ニュース項目"
+              label: "ニュースアイテム"
               list_item:
                 image: "画像"
                 date: "日付"
@@ -322,13 +331,13 @@ ja:
           stat_simple:
             name: "シンプルな統計"
             settings:
-              gradient_start: "グラデーション開始"
-              gradient_end: "グラデーション終了"
+              gradient_start: "グラデーションの開始"
+              gradient_end: "グラデーションの終了"
           testimonial_side_by_side:
-            name: "並んだ推薦文"
+            name: "並んだお客様の声"
             settings: { }
           testimonial_with_large_avatar:
-            name: "大きなアイコン付きの推薦文"
+            name: "大きなアイコン付きのお客様の声"
             settings:
               with_large_padding: "大きなパディング付き"
               content: "コンテンツ"
@@ -336,10 +345,10 @@ ja:
               full_name: "フルネーム"
               job_title: "役職"
           text_and_image_text_right_image_left:
-            name: "テキストと画像 - 右にテキスト、左に画像"
+            name: "テキストと画像 - テキスト右、画像左"
             settings:
-              gradient_start: "グラデーション開始"
-              gradient_end: "グラデーション終了"
+              gradient_start: "グラデーションの開始"
+              gradient_end: "グラデーションの終了"
               title_color: "タイトルの色"
               description_color: "説明の色"
               image: "画像"

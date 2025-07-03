@@ -35,7 +35,7 @@ cs:
               mobile_logo: "Mobilní logo"
               display_search: "Zobrazit vyhledávání"
           navbar_constrained:
-            name: "Navbar Constrained"
+            name: "Omezená navigace"
             settings:
               logo: "Logo"
               mobile_logo: "Mobilní logo"
@@ -48,9 +48,9 @@ cs:
             name: "Všechny produkty"
             settings:
               header_gradient_start: "Počáteční barva přechodu záhlaví"
-              header_gradient_end: "Konec přechodu záhlaví"
+              header_gradient_end: "Koncová barva přechodu záhlaví"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulků"
+              subtitle_color: "Barva podnadpisu"
               with_text: "S textem"
               title: "Název"
               subtitle: "Titulky"
@@ -67,8 +67,8 @@ cs:
               gradient_start: "Gradient start"
               gradient_end: "Koncová barva"
               title: "Název"
-              background_image: "Obrázek na pozadí"
-              gradient_opacity: "Neprůhlednost přechodu"
+              background_image: "Obrázek pozadí"
+              gradient_opacity: "Krytí přechodu"
               title_color: "Barva nadpisu"
               body: "Tělo"
               body_color: "Barva textu"
@@ -100,74 +100,74 @@ cs:
           hero_split_with_image:
             name: "Rozdělení s obrázkem"
             settings:
-              gradient_start: "Začátek přechodu"
-              gradient_end: "Konec přechodu"
+              gradient_start: "Počáteční barva přechodu"
+              gradient_end: "Koncová barva přechodu"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               primary_cta_link: "Primární odkaz CTA"
               secondary_cta_link: "Sekundární odkaz CTA"
               image: "Obrázek"
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulků"
+              subtitle_color: "Barva podnadpisu"
           author_simple:
             name: "Autoři #1"
             settings:
-              gradient_start: "Začátek přechodu"
-              gradient_end: "Konec přechodu"
+              gradient_start: "Počáteční barva přechodu"
+              gradient_end: "Koncová barva přechodu"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulků"
+              subtitle_color: "Barva podnadpisu"
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
           all_categories:
             name: "Všechny kategorie"
             settings:
               with_text: "S textem"
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
           shop_featured_products:
             name: "Doporučené produkty"
             settings:
-              gradient_start: "Začátek přechodu"
-              gradient_end: "Konec přechodu"
-              header_gradient_start: "Začátek přechodu záhlaví"
-              header_gradient_end: "Konec přechodu záhlaví"
+              gradient_start: "Počáteční barva přechodu"
+              gradient_end: "Koncová barva přechodu"
+              header_gradient_start: "Počáteční barva přechodu záhlaví"
+              header_gradient_end: "Koncová barva přechodu záhlaví"
               with_text: "S textem"
               title: "Název"
               title_color: "Barva nadpisu"
-              subtitle: "Titulky"
-              subtitle_color: "Barva titulků"
+              subtitle: "Podnadpis"
+              subtitle_color: "Barva podnadpisu"
           content_text_centered:
-            name: "Text zarovnaný na střed"
+            name: "Text centrovaný"
             settings:
               with_large_padding: "S velkým odsazením"
-              gradient_start: "Začátek přechodu"
-              gradient_end: "Konec přechodu"
-              background_image: "Obrázek na pozadí"
-              gradient_opacity: "Neprůhlednost přechodu"
+              gradient_start: "Počáteční barva přechodu"
+              gradient_end: "Koncová barva přechodu"
+              background_image: "Obrázek pozadí"
+              gradient_opacity: "Krytí přechodu"
               title: "Název"
               body: "Text"
               title_color: "Barva nadpisu"
               body_color: "Barva textu"
           content_video:
-            name: "Obsahové video"
+            name: "Obsah video"
             settings:
               with_large_padding: "S velkým odsazením"
-              gradient_start: "Začátek přechodu"
-              gradient_end: "Konec přechodu"
-              gradient_opacity: "Neprůhlednost přechodu"
-              video_url: "Adresa URL videa"
+              gradient_start: "Počáteční barva přechodu"
+              gradient_end: "Koncová barva přechodu"
+              gradient_opacity: "Krytí přechodu"
+              video_url: "URL adresa videa"
           text_and_image:
             name: "Text a obrázek"
             settings:
               layout: "Rozložení"
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
               text: "Popis"
               image: "Obrázek"
               show_primary_cta: "Zobrazit primární CTA"
-              primary_cta_link: "Odkaz na primární CTA"
+              primary_cta_link: "Primární odkaz CTA"
           title_and_paragraph:
             name: "Nadpis a odstavec"
             settings:
@@ -186,7 +186,7 @@ cs:
             name: "Kontakt rozdělený vzorem"
             settings:
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
               address: "Adresa"
               email: "E-mail"
               phone: "Telefon"
@@ -194,9 +194,10 @@ cs:
             name: "Kontakt s obrázkem"
             settings:
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
               layout: "Rozložení"
               image: "Obrázek"
+              button_text: "Text tlačítka"
             form:
               first_name: "Jméno"
               last_name: "Příjmení"
@@ -208,10 +209,10 @@ cs:
             name: "Zápatí #2"
             settings:
               caption: "Popisek"
-              gradient_start: "Začátek přechodu"
+              gradient_start: "Počáteční barva přechodu"
               gradient_end: "Konec přechodu"
           cta_simple_centered:
-            name: "CTA jednoduché na střed"
+            name: "CTA jednoduché centrované"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
@@ -220,10 +221,10 @@ cs:
               show_secondary_cta: "Zobrazit sekundární CTA"
               title: "Název"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulků"
-              subtitle: "Titulky"
+              subtitle_color: "Barva podnadpisu"
+              subtitle: "Podnadpis"
           cta_simple_centered_on_light_brand:
-            name: "CTA jednoduché na střed na světlé značce"
+            name: "CTA jednoduché centrované na světlé značce"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
@@ -232,10 +233,10 @@ cs:
               show_secondary_cta: "Zobrazit sekundární CTA"
               title: "Název"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulku"
-              subtitle: "Titulky"
+              subtitle_color: "Barva podnadpisu"
+              subtitle: "Podnadpis"
           cta_simple_justified_on_light_brand:
-            name: "Jednoduchá CTA zarovnaná na světlé značce"
+            name: "CTA jednoduché zarovnané na světlé značce"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
@@ -243,7 +244,7 @@ cs:
               title: "Název"
               title_color: "Barva nadpisu"
           cta_split_with_image:
-            name: "CTA rozdělena s obrázkem"
+            name: "CTA rozdělené s obrázkem"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
@@ -252,47 +253,55 @@ cs:
               show_secondary_cta: "Zobrazit sekundární CTA"
               title_color: "Barva nadpisu"
               title: "Název"
+          underline_cta:
+            name: "CTA s podtržením"
+            blocks:
+              label: "Bloky CTA"
+              list_item:
+                title: "Název"
+                description: "Popis"
+                link: "Odkaz"
           feature_simple:
-            name: "Jednoduchá funkce"
+            name: "Funkce jednoduchá"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               title: "Název"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulku"
+              subtitle_color: "Barva podnadpisu"
           header_simple:
-            name: "Jednoduchá hlavička"
+            name: "Záhlaví jednoduché"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
-              gradient_opacity: "Krytí přechodu"
+              gradient_opacity: "Neprůhlednost přechodu"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulku"
-              background_image: "Obrázek na pozadí"
+              subtitle_color: "Barva podnadpisu"
+              background_image: "Obrázek pozadí"
               title: "Název"
               with_large_padding: "S velkým odsazením"
-              subtitle: "Titulky"
+              subtitle: "Podnadpis"
           header_with_stats:
-            name: "Hlavička se statistikami"
+            name: "Záhlaví se statistikami"
             settings:
               title: "Název"
-              subtitle: "Titulky"
-              background_image: "Obrázek na pozadí"
+              subtitle: "Podnadpis"
+              background_image: "Obrázek pozadí"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
-              gradient_opacity: "Krytí přechodu"
+              gradient_opacity: "Neprůhlednost přechodu"
               title_color: "Barva nadpisu"
-              subtitle_color: "Barva titulku"
+              subtitle_color: "Barva podnadpisu"
           highlight_simple:
-            name: "Jednoduché zvýraznění"
+            name: "Zvýraznění jednoduché"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               title: "Název"
               title_color: "Barva nadpisu"
           logo_cloud_simple_with_heading:
-            name: "Jednoduchý cloud log s nadpisem"
+            name: "Logo cloud jednoduché s nadpisem"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
@@ -316,7 +325,7 @@ cs:
                 tag: "Štítek"
                 title: "Název"
                 description: "Popis"
-                profile_picture: "Profilový obrázek"
+                profile_picture: "Profilová fotografie"
                 author_name: "Jméno autora"
                 author_function: "Funkce autora"
           stat_simple:
@@ -334,7 +343,7 @@ cs:
               content: "Obsah"
               avatar: "Avatar"
               full_name: "Celé jméno"
-              job_title: "Pracovní pozice"
+              job_title: "Název pozice"
           text_and_image_text_right_image_left:
             name: "Text a obrázek – text vpravo, obrázek vlevo"
             settings:

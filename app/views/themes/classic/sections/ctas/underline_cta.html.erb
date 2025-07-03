@@ -1,0 +1,47 @@
+<%= maglev_section.wrapper_tag.section class: "underline-cta-section py-12" do %>
+<div class="mx-auto max-w-7xl px-6 lg:px-8">
+  <!-- CTA Blocks -->
+  <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
+    <% is_even = index.even? %>
+    <% bg_color = is_even ? "#E9E7E9" : "white" %>
+    <div class="relative">
+      <!-- Right vertical line -->
+      <div class="absolute top-0 right-0 w-[30px] h-full" style="background-color: var(--btn-primary-background-color);"></div>
+      <%= maglev_block.wrapper_tag.div class: "py-16 px-4 md:px-10", style: "background-color: #{bg_color};" do %>
+        <div class="max-w-4xl pr-[30px]">
+          <%= maglev_block.wrapper_tag.div class: "mb-6" do %>
+            <%= maglev_block.setting_tag :title, html_tag: "h2", class: "text-[40px] font-bold leading-[47px] mb-4" %>
+          <% end %>
+
+          <%= maglev_block.wrapper_tag.div class: "mb-8" do %>
+            <%= maglev_block.setting_tag :description, html_tag: "p", class: "text-[var(--btn-primary-background-color)] text-xl leading-6" %>
+          <% end %>
+
+          <%= maglev_block.wrapper_tag.div do %>
+            <%= maglev_block.setting_tag :link, class: "inline-block underline-thick text-[22px] font-bold leading-[normal]" %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+<% end %>
+
+<style>
+.underline-cta-section {
+  /* Ensure the section has relative positioning for the absolute line */
+  position: relative;
+}
+
+.underline-cta-section .underline-thick {
+  /* Create a thick 5px underline */
+  text-decoration: none;
+  border-bottom: 5px solid var(--btn-primary-background-color);
+  padding-bottom: 2px;
+}
+
+.underline-cta-section .underline-thick:hover {
+  /* Optional: Add hover effect */
+  opacity: 0.8;
+}
+</style>

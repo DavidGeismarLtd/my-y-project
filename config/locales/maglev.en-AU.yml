@@ -49,8 +49,8 @@ en-AU:
             settings:
               header_gradient_start: "Header gradient start"
               header_gradient_end: "Header gradient end"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
               with_text: "With text"
               title: "Title"
               subtitle: "Subtitle"
@@ -69,9 +69,9 @@ en-AU:
               title: "Title"
               background_image: "Background image"
               gradient_opacity: "Gradient opacity"
-              title_color: "Title colour"
+              title_color: "Title color"
               body: "Body"
-              body_color: "Body colour"
+              body_color: "Body color"
           select_account:
             name: "Select account"
             settings:
@@ -94,7 +94,7 @@ en-AU:
           footer_01:
             name: "Footer"
             settings:
-              text_color: "Text colour"
+              text_color: "Text color"
               catch_phrase: "Catchphrase"
               logo: "Logo"
           hero_split_with_image:
@@ -109,15 +109,15 @@ en-AU:
               image: "Image"
               title: "Title"
               subtitle: "Subtitle"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
           author_simple:
             name: "Authors #1"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
               title: "Title"
               subtitle: "Subtitle"
           all_categories:
@@ -135,11 +135,11 @@ en-AU:
               header_gradient_end: "Header gradient end"
               with_text: "With text"
               title: "Title"
-              title_color: "Title colour"
+              title_color: "Title color"
               subtitle: "Subtitle"
-              subtitle_color: "Subtitle colour"
+              subtitle_color: "Subtitle color"
           content_text_centered:
-            name: "Text centred"
+            name: "Text centered"
             settings:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
@@ -148,8 +148,8 @@ en-AU:
               gradient_opacity: "Gradient opacity"
               title: "Title"
               body: "Body"
-              title_color: "Title colour"
-              body_color: "Body colour"
+              title_color: "Title color"
+              body_color: "Body color"
           content_video:
             name: "Content video"
             settings:
@@ -178,7 +178,7 @@ en-AU:
             settings:
               image: "Image"
           new_organization:
-            name: "New organisation"
+            name: "New organization"
             settings:
               title: "Title"
               body: "Body"
@@ -197,6 +197,7 @@ en-AU:
               subtitle: "Subtitle"
               layout: "Layout"
               image: "Image"
+              button_text: "Button text"
             form:
               first_name: "First name"
               last_name: "Last name"
@@ -211,7 +212,7 @@ en-AU:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
           cta_simple_centered:
-            name: "CTA simple centred"
+            name: "CTA simple centered"
             settings:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
@@ -219,11 +220,11 @@ en-AU:
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title: "Title"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
           cta_simple_centered_on_light_brand:
-            name: "CTA simple centred on light brand"
+            name: "CTA simple centered on light brand"
             settings:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
@@ -231,8 +232,8 @@ en-AU:
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title: "Title"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
           cta_simple_justified_on_light_brand:
             name: "CTA simple justified on light brand"
@@ -241,7 +242,7 @@ en-AU:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               title: "Title"
-              title_color: "Title colour"
+              title_color: "Title color"
           cta_split_with_image:
             name: "CTA split with image"
             settings:
@@ -250,8 +251,16 @@ en-AU:
               gradient_end: "Gradient end"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
-              title_color: "Title colour"
+              title_color: "Title color"
               title: "Title"
+          underline_cta:
+            name: "Underline CTA"
+            blocks:
+              label: "CTA Blocks"
+              list_item:
+                title: "Title"
+                description: "Description"
+                link: "Link"
           feature_simple:
             name: "Feature simple"
             settings:
@@ -259,16 +268,16 @@ en-AU:
               gradient_end: "Gradient end"
               title: "Title"
               subtitle: "Subtitle"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
           header_simple:
             name: "Header simple"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               gradient_opacity: "Gradient opacity"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
               background_image: "Background image"
               title: "Title"
               with_large_padding: "With large padding"
@@ -282,15 +291,15 @@ en-AU:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               gradient_opacity: "Gradient opacity"
-              title_color: "Title colour"
-              subtitle_color: "Subtitle colour"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
           highlight_simple:
             name: "Highlight simple"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               title: "Title"
-              title_color: "Title colour"
+              title_color: "Title color"
           logo_cloud_simple_with_heading:
             name: "Logo cloud simple with heading"
             settings:
@@ -299,7 +308,7 @@ en-AU:
               gradient_end: "Gradient end"
               with_title: "Show title"
               title: "Title"
-              title_color: "Title colour"
+              title_color: "Title color"
           new_latest:
             name: "Latest news"
             settings:
@@ -340,8 +349,8 @@ en-AU:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              title_color: "Title colour"
-              description_color: "Description colour"
+              title_color: "Title color"
+              description_color: "Description color"
               image: "Image"
               title: "Title"
               description: "Description"
