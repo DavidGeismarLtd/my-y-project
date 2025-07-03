@@ -330,10 +330,10 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'content_text_left'
+      - type: 'title_and_paragraph'
         settings:
           title: "{{ legacy_pages.privacy_policy.title }}"
-          body: "{{ legacy_pages.privacy_policy.body }}"
+          text: "{{ legacy_pages.privacy_policy.body }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -346,10 +346,10 @@ presets:
       - type: 'navbar_simple'
         settings: *shared_navbar_settings
         blocks: []
-      - type: 'content_text_left'
+      - type: 'title_and_paragraph'
         settings:
           title: "{{ legacy_pages.terms.title }}"
-          body: "{{ legacy_pages.terms.body }}"
+          text: "{{ legacy_pages.terms.body }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
