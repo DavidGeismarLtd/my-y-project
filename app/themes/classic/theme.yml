@@ -250,8 +250,6 @@ presets:
       - type: 'footer_01'
         settings: &shared_footer_settings
           catch_phrase: "{{ legacy_pages.all.footer_catch_phrase }}"
-          gradient_start: "#FFFFFF"
-          gradient_end: "#FFFFFF"
           text_color: "#32325D"
           logo: "{{ assets.footer_logo }}"
         blocks: &shared_footer_blocks
