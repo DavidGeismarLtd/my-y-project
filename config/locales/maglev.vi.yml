@@ -34,6 +34,16 @@ vi:
               logo: "Lô-gô"
               mobile_logo: "Logo trên mobile"
               display_search: "Hiển thị tìm kiếm"
+          navbar_constrained:
+            name: "Thanh điều hướng giới hạn"
+            settings:
+              logo: "Lô-gô"
+              mobile_logo: "Biểu trưng di động"
+              login_link: "Liên kết đăng nhập"
+            blocks:
+              label: "Liên kết điều hướng"
+              menu_link:
+                link: "Liên kết"
           shop_all_products:
             name: "Tất cả sản phẩm"
             settings:
@@ -148,6 +158,25 @@ vi:
               gradient_end: "Kết thúc gradient"
               gradient_opacity: "Độ mờ gradient"
               video_url: "URL video"
+          text_and_image:
+            name: "Văn bản và hình ảnh"
+            settings:
+              layout: "Bố cục"
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              text: "Mô tả"
+              image: "Hình ảnh"
+              show_primary_cta: "Hiển thị nút kêu gọi hành động chính"
+              primary_cta_link: "Liên kết nút kêu gọi hành động chính"
+          title_and_paragraph:
+            name: "Tiêu đề và đoạn văn"
+            settings:
+              title: "Tiêu đề"
+              text: "Văn bản"
+          full_width_image:
+            name: "Hình ảnh toàn chiều rộng"
+            settings:
+              image: "Hình ảnh"
           new_organization:
             name: "Tổ chức mới"
             settings:
@@ -161,6 +190,20 @@ vi:
               address: "Địa chỉ"
               email: "Email"
               phone: "Điện thoại"
+          contact_with_image:
+            name: "Liên hệ với hình ảnh"
+            settings:
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              layout: "Bố cục"
+              image: "Hình ảnh"
+            form:
+              first_name: "Tên"
+              last_name: "Họ"
+              email: "Email"
+              phone_number: "Số điện thoại"
+              message: "Tin nhắn"
+              send_message: "Gửi tin nhắn"
           footer_02:
             name: "Chân trang #2"
             settings:
@@ -261,6 +304,21 @@ vi:
             name: "Tin tức mới nhất"
             settings:
               title: "Tiêu đề"
+          our_latest_news:
+            name: "Tin tức mới nhất của chúng tôi"
+            settings:
+              title: "Tiêu đề"
+            blocks:
+              label: "Các mục tin tức"
+              list_item:
+                image: "Hình ảnh"
+                date: "Ngày"
+                tag: "Thẻ"
+                title: "Tiêu đề"
+                description: "Mô tả"
+                profile_picture: "Hình ảnh hồ sơ"
+                author_name: "Tên tác giả"
+                author_function: "Chức năng tác giả"
           stat_simple:
             name: "Thống kê đơn giản"
             settings:

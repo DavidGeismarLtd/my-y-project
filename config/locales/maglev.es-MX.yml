@@ -34,6 +34,16 @@ es-MX:
               logo: "Logotipo"
               mobile_logo: "Logotipo para móviles"
               display_search: "Mostrar búsqueda"
+          navbar_constrained:
+            name: "Navbar restringido"
+            settings:
+              logo: "Logotipo"
+              mobile_logo: "Logotipo para móvil"
+              login_link: "Enlace de login"
+            blocks:
+              label: "Enlaces de navegación"
+              menu_link:
+                link: "Enlace"
           shop_all_products:
             name: "Todos los productos"
             settings:
@@ -148,6 +158,25 @@ es-MX:
               gradient_end: "Fin del degradado"
               gradient_opacity: "Opacidad del degradado"
               video_url: "URL del video"
+          text_and_image:
+            name: "Texto e imagen"
+            settings:
+              layout: "Diseño"
+              title: "Título"
+              subtitle: "Subtítulo"
+              text: "Descripción"
+              image: "Imagen"
+              show_primary_cta: "Mostrar CTA principal"
+              primary_cta_link: "Enlace de CTA principal"
+          title_and_paragraph:
+            name: "Título y párrafo"
+            settings:
+              title: "Título"
+              text: "Texto"
+          full_width_image:
+            name: "Imagen de ancho completo"
+            settings:
+              image: "Imagen"
           new_organization:
             name: "Organización nueva"
             settings:
@@ -161,6 +190,20 @@ es-MX:
               address: "Dirección"
               email: "Correo electrónico"
               phone: "Teléfono"
+          contact_with_image:
+            name: "Contacto con imagen"
+            settings:
+              title: "Título"
+              subtitle: "Subtítulo"
+              layout: "Diseño"
+              image: "Imagen"
+            form:
+              first_name: "Nombre"
+              last_name: "Apellidos"
+              email: "Correo electrónico"
+              phone_number: "Número de teléfono"
+              message: "Mensaje"
+              send_message: "Enviar mensaje"
           footer_02:
             name: "Pie de página #2"
             settings:
@@ -261,6 +304,21 @@ es-MX:
             name: "Últimas noticias"
             settings:
               title: "Título"
+          our_latest_news:
+            name: "Nuestras últimas noticias"
+            settings:
+              title: "Título"
+            blocks:
+              label: "Artículos de noticias"
+              list_item:
+                image: "Imagen"
+                date: "Fecha"
+                tag: "Etiqueta"
+                title: "Título"
+                description: "Descripción"
+                profile_picture: "Foto de perfil"
+                author_name: "Nombre del autor"
+                author_function: "Función del autor"
           stat_simple:
             name: "Estadística simple"
             settings:

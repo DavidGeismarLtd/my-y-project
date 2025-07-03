@@ -34,6 +34,16 @@ tr:
               logo: "Logo"
               mobile_logo: "Mobil logo"
               display_search: "Aramayı Göster"
+          navbar_constrained:
+            name: "Navbar Kısıtlı"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobil logo"
+              login_link: "Giriş Linki"
+            blocks:
+              label: "Gezinti bağlantıları"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Tüm ürünler"
             settings:
@@ -148,6 +158,25 @@ tr:
               gradient_end: "Gradyan sonu"
               gradient_opacity: "Gradyan opaklığı"
               video_url: "Video URL'si"
+          text_and_image:
+            name: "Metin ve Resim"
+            settings:
+              layout: "Düzen"
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              text: "Açıklama"
+              image: "Resim"
+              show_primary_cta: "Birincil EHA'yı göster"
+              primary_cta_link: "Birincil EHA bağlantısı"
+          title_and_paragraph:
+            name: "Başlık ve paragraf"
+            settings:
+              title: "Başlık"
+              text: "Metin"
+          full_width_image:
+            name: "Tam genişlikte resim"
+            settings:
+              image: "Resim"
           new_organization:
             name: "Yeni organizasyon"
             settings:
@@ -161,6 +190,20 @@ tr:
               address: "Adres"
               email: "E-posta"
               phone: "Telefon"
+          contact_with_image:
+            name: "Resimli iletişim"
+            settings:
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              layout: "Düzen"
+              image: "Resim"
+            form:
+              first_name: "Adı"
+              last_name: "Soyadı"
+              email: "E-posta"
+              phone_number: "Telefon numarası"
+              message: "Mesaj"
+              send_message: "Mesaj gönderin"
           footer_02:
             name: "Altbilgi #2"
             settings:
@@ -261,6 +304,21 @@ tr:
             name: "Son haberler"
             settings:
               title: "Başlık"
+          our_latest_news:
+            name: "En son haberlerimiz"
+            settings:
+              title: "Başlık"
+            blocks:
+              label: "Haber öğeleri"
+              list_item:
+                image: "Resim"
+                date: "Tarih"
+                tag: "Etiket"
+                title: "Başlık"
+                description: "Açıklama"
+                profile_picture: "Profil resmi"
+                author_name: "Yazar adı"
+                author_function: "Yazar işlevi"
           stat_simple:
             name: "Basit istatistik"
             settings:

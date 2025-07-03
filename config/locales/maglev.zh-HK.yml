@@ -34,6 +34,16 @@ zh:
               logo: "標誌"
               mobile_logo: "行動版標誌"
               display_search: "顯示搜尋"
+          navbar_constrained:
+            name: "導覽列（固定寬度）"
+            settings:
+              logo: "標誌"
+              mobile_logo: "行動裝置標誌"
+              login_link: "登入連結"
+            blocks:
+              label: "導覽連結"
+              menu_link:
+                link: "連結"
           shop_all_products:
             name: "所有產品"
             settings:
@@ -148,6 +158,25 @@ zh:
               gradient_end: "漸層結束"
               gradient_opacity: "漸層不透明度"
               video_url: "影片網址"
+          text_and_image:
+            name: "文字和圖片"
+            settings:
+              layout: "佈局"
+              title: "標題"
+              subtitle: "字幕"
+              text: "描述"
+              image: "圖片"
+              show_primary_cta: "顯示主要行動呼籲"
+              primary_cta_link: "主要行動呼籲連結"
+          title_and_paragraph:
+            name: "標題和段落"
+            settings:
+              title: "標題"
+              text: "文字"
+          full_width_image:
+            name: "全寬圖片"
+            settings:
+              image: "圖片"
           new_organization:
             name: "新增機構"
             settings:
@@ -161,6 +190,20 @@ zh:
               address: "地址"
               email: "電子郵件"
               phone: "電話"
+          contact_with_image:
+            name: "聯絡我們（附圖片）"
+            settings:
+              title: "標題"
+              subtitle: "字幕"
+              layout: "佈局"
+              image: "圖片"
+            form:
+              first_name: "名字"
+              last_name: "姓氏"
+              email: "電子郵件"
+              phone_number: "電話號碼"
+              message: "訊息"
+              send_message: "傳送訊息"
           footer_02:
             name: "頁尾 #2"
             settings:
@@ -261,6 +304,21 @@ zh:
             name: "最新消息"
             settings:
               title: "標題"
+          our_latest_news:
+            name: "我們的最新消息"
+            settings:
+              title: "標題"
+            blocks:
+              label: "新聞項目"
+              list_item:
+                image: "圖片"
+                date: "日期"
+                tag: "標籤"
+                title: "標題"
+                description: "描述"
+                profile_picture: "個人檔案圖片"
+                author_name: "作者姓名"
+                author_function: "作者職能"
           stat_simple:
             name: "簡約統計資料"
             settings:

@@ -3,24 +3,23 @@ id: "classic"
 name: "Classic"
 
 section_categories:
-- name: navbars
-- name: shop
-- name: contacts
 - name: accounts
 - name: authors
+- name: categories
+- name: contacts
 - name: contents
+- name: ctas
+- name: features
 - name: footers
-- name: heroes
 - name: headers
+- name: heroes
+- name: highlights
+- name: logo_clouds
+- name: navbars
+- name: news
+- name: shop
 - name: stats
 - name: testimonials
-- name: logo_clouds
-- name: features
-- name: ctas
-- name: text_and_images
-- name: highlights
-- name: news
-- name: categories
 
 description: "A theme based on the former Yunoo UI/UX"
 

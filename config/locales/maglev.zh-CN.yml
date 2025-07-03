@@ -34,6 +34,16 @@ zh-CN:
               logo: "徽标"
               mobile_logo: "移动版标志"
               display_search: "显示搜索"
+          navbar_constrained:
+            name: "导航栏限制"
+            settings:
+              logo: "徽标"
+              mobile_logo: "移动标志"
+              login_link: "登录链接"
+            blocks:
+              label: "导航链接"
+              menu_link:
+                link: "链接"
           shop_all_products:
             name: "所有产品"
             settings:
@@ -148,6 +158,25 @@ zh-CN:
               gradient_end: "渐变结束"
               gradient_opacity: "渐变不透明度"
               video_url: "视频网址"
+          text_and_image:
+            name: "文本和图像"
+            settings:
+              layout: "布局"
+              title: "标题"
+              subtitle: "字幕"
+              text: "描述"
+              image: "图像"
+              show_primary_cta: "显示主要行动按钮"
+              primary_cta_link: "主要行动按钮链接"
+          title_and_paragraph:
+            name: "标题和段落"
+            settings:
+              title: "标题"
+              text: "文本"
+          full_width_image:
+            name: "全宽图像"
+            settings:
+              image: "图像"
           new_organization:
             name: "新组织"
             settings:
@@ -161,6 +190,20 @@ zh-CN:
               address: "地址"
               email: "电子邮件地址"
               phone: "电话"
+          contact_with_image:
+            name: "带图像的联系方式"
+            settings:
+              title: "标题"
+              subtitle: "字幕"
+              layout: "布局"
+              image: "图像"
+            form:
+              first_name: "名"
+              last_name: "姓"
+              email: "电子邮件地址"
+              phone_number: "电话号码"
+              message: "消息"
+              send_message: "发送消息"
           footer_02:
             name: "页脚 #2"
             settings:
@@ -261,6 +304,21 @@ zh-CN:
             name: "最新消息"
             settings:
               title: "标题"
+          our_latest_news:
+            name: "我们的最新新闻"
+            settings:
+              title: "标题"
+            blocks:
+              label: "新闻条目"
+              list_item:
+                image: "图像"
+                date: "日期"
+                tag: "标签"
+                title: "标题"
+                description: "描述"
+                profile_picture: "头像"
+                author_name: "作者姓名"
+                author_function: "作者职能"
           stat_simple:
             name: "简单统计"
             settings:

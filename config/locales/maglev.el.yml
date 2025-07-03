@@ -34,6 +34,16 @@ el:
               logo: "Λογότυπο"
               mobile_logo: "Λογότυπο κινητού"
               display_search: "Εμφάνιση αναζήτησης"
+          navbar_constrained:
+            name: "Πλοήγηση Περιορισμένη"
+            settings:
+              logo: "Λογότυπο"
+              mobile_logo: "Λογότυπο για κινητά"
+              login_link: "Σύνδεσμος εισόδου"
+            blocks:
+              label: "Σύνδεσμοι Πλοήγησης"
+              menu_link:
+                link: "Σύνδεσμος"
           shop_all_products:
             name: "Όλα τα προϊόντα"
             settings:
@@ -148,6 +158,25 @@ el:
               gradient_end: "Τέλος διαβάθμισης"
               gradient_opacity: "Αδιαφάνεια διαβάθμισης"
               video_url: "Διεύθυνση URL βίντεο"
+          text_and_image:
+            name: "Κείμενο και εικόνα"
+            settings:
+              layout: "Διάταξη"
+              title: "Τίτλος"
+              subtitle: "Υπότιτλος"
+              text: "Περιγραφή"
+              image: "Εικόνα"
+              show_primary_cta: "Εμφάνιση κύριας ενέργειας (CTA)"
+              primary_cta_link: "Σύνδεσμος κύριας ενέργειας (CTA)"
+          title_and_paragraph:
+            name: "Τίτλος και παράγραφος"
+            settings:
+              title: "Τίτλος"
+              text: "Κείμενο"
+          full_width_image:
+            name: "Εικόνα πλήρους πλάτους"
+            settings:
+              image: "Εικόνα"
           new_organization:
             name: "Νέος οργανισμός"
             settings:
@@ -161,6 +190,20 @@ el:
               address: "Διεύθυνση"
               email: "Email"
               phone: "Τηλέφωνο"
+          contact_with_image:
+            name: "Επικοινωνία με εικόνα"
+            settings:
+              title: "Τίτλος"
+              subtitle: "Υπότιτλος"
+              layout: "Διάταξη"
+              image: "Εικόνα"
+            form:
+              first_name: "Όνομα"
+              last_name: "Επώνυμο"
+              email: "Email"
+              phone_number: "Αριθμός τηλεφώνου"
+              message: "Μήνυμα"
+              send_message: "Αποστολή μηνύματος"
           footer_02:
             name: "Υποσέλιδο #2"
             settings:
@@ -261,6 +304,21 @@ el:
             name: "Πιο πρόσφατα νέα"
             settings:
               title: "Τίτλος"
+          our_latest_news:
+            name: "Τα τελευταία νέα μας"
+            settings:
+              title: "Τίτλος"
+            blocks:
+              label: "Είδη ειδήσεων"
+              list_item:
+                image: "Εικόνα"
+                date: "Ημερομηνία"
+                tag: "Ετικέτα"
+                title: "Τίτλος"
+                description: "Περιγραφή"
+                profile_picture: "Εικόνα προφίλ"
+                author_name: "Όνομα συγγραφέα"
+                author_function: "Λειτουργία συγγραφέα"
           stat_simple:
             name: "Απλό στατιστικό"
             settings:

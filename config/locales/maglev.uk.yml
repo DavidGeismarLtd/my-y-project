@@ -34,6 +34,16 @@ uk:
               logo: "Логотип"
               mobile_logo: "Логотип для мобільних пристроїв"
               display_search: "Показ пошуку"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "Логотип"
+              mobile_logo: "Мобільний логотип"
+              login_link: "Посилання для входу"
+            blocks:
+              label: "Навігаційні посилання"
+              menu_link:
+                link: "Посилання"
           shop_all_products:
             name: "Всі продукти"
             settings:
@@ -148,6 +158,25 @@ uk:
               gradient_end: "Кінець градієнта"
               gradient_opacity: "Непрозорість градієнта"
               video_url: "URL відео"
+          text_and_image:
+            name: "Текст і зображення"
+            settings:
+              layout: "Макет"
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              text: "Опис"
+              image: "Зображення"
+              show_primary_cta: "Показати основний CTA"
+              primary_cta_link: "Посилання на основний CTA"
+          title_and_paragraph:
+            name: "Заголовок і абзац"
+            settings:
+              title: "Заголовок"
+              text: "Текст"
+          full_width_image:
+            name: "Зображення на всю ширину"
+            settings:
+              image: "Зображення"
           new_organization:
             name: "Нова організація"
             settings:
@@ -161,6 +190,20 @@ uk:
               address: "Адреса"
               email: "Ел. адреса"
               phone: "Телефон"
+          contact_with_image:
+            name: "Контакт із зображенням"
+            settings:
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              layout: "Макет"
+              image: "Зображення"
+            form:
+              first_name: "Ім'я"
+              last_name: "Прізвище"
+              email: "Ел. адреса"
+              phone_number: "Номер телефону"
+              message: "Повідомлення"
+              send_message: "Надіслати повідомлення"
           footer_02:
             name: "Нижній колонтитул #2"
             settings:
@@ -261,6 +304,21 @@ uk:
             name: "Останні новини"
             settings:
               title: "Заголовок"
+          our_latest_news:
+            name: "Наші останні новини"
+            settings:
+              title: "Заголовок"
+            blocks:
+              label: "Елементи новин"
+              list_item:
+                image: "Зображення"
+                date: "Дата"
+                tag: "Тег"
+                title: "Заголовок"
+                description: "Опис"
+                profile_picture: "Фотографія профілю"
+                author_name: "Ім'я автора"
+                author_function: "Роль автора"
           stat_simple:
             name: "Stat simple"
             settings:

@@ -34,6 +34,16 @@ hr:
               logo: "Logotip"
               mobile_logo: "Mobilni logo"
               display_search: "Prikaži pretragu"
+          navbar_constrained:
+            name: "Ograničena navigacijska traka"
+            settings:
+              logo: "Logotip"
+              mobile_logo: "Logotip za mobilne uređaje"
+              login_link: "Veza za prijavu"
+            blocks:
+              label: "Navigacijske poveznice"
+              menu_link:
+                link: "Poveznica"
           shop_all_products:
             name: "Svi proizvodi"
             settings:
@@ -148,6 +158,25 @@ hr:
               gradient_end: "Kraj gradijenta"
               gradient_opacity: "Neprozirnost gradijenta"
               video_url: "URL videozapisa"
+          text_and_image:
+            name: "Tekst i slika"
+            settings:
+              layout: "Izgled"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              text: "Opis"
+              image: "Slika"
+              show_primary_cta: "Prikaži primarni CTA"
+              primary_cta_link: "Poveznica primarnog CTA"
+          title_and_paragraph:
+            name: "Naslov i odlomak"
+            settings:
+              title: "Naslov"
+              text: "Tekst"
+          full_width_image:
+            name: "Slika pune širine"
+            settings:
+              image: "Slika"
           new_organization:
             name: "Nova organizacija"
             settings:
@@ -161,6 +190,20 @@ hr:
               address: "Adresa"
               email: "E-pošta"
               phone: "Telefon"
+          contact_with_image:
+            name: "Kontakt sa slikom"
+            settings:
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              layout: "Izgled"
+              image: "Slika"
+            form:
+              first_name: "Ime"
+              last_name: "Prezime"
+              email: "E-pošta"
+              phone_number: "Broj telefona"
+              message: "Poruka"
+              send_message: "Pošalji poruku"
           footer_02:
             name: "Podnožje #2"
             settings:
@@ -261,6 +304,21 @@ hr:
             name: "Najnovije vijesti"
             settings:
               title: "Naslov"
+          our_latest_news:
+            name: "Naše najnovije vijesti"
+            settings:
+              title: "Naslov"
+            blocks:
+              label: "Stavke vijesti"
+              list_item:
+                image: "Slika"
+                date: "Datum"
+                tag: "Oznaka"
+                title: "Naslov"
+                description: "Opis"
+                profile_picture: "Profilna slika"
+                author_name: "Ime autora"
+                author_function: "Funkcija autora"
           stat_simple:
             name: "Jednostavna statistika"
             settings:

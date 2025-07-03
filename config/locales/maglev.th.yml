@@ -34,6 +34,16 @@ th:
               logo: "โลโก้"
               mobile_logo: "โลโก้สำหรับมือถือ"
               display_search: "Display search"
+          navbar_constrained:
+            name: "Navbar ที่ถูกจำกัด"
+            settings:
+              logo: "โลโก้"
+              mobile_logo: "โลโก้บนมือถือ"
+              login_link: "ลิงก์เข้าสู่ระบบ"
+            blocks:
+              label: "ลิงก์นำทาง"
+              menu_link:
+                link: "ลิงก์"
           shop_all_products:
             name: "สินค้าทั้งหมด"
             settings:
@@ -148,6 +158,25 @@ th:
               gradient_end: "ส่วนท้ายของการไล่ระดับสี"
               gradient_opacity: "ความทึบแสงของการไล่ระดับสี"
               video_url: "URL วิดีโอ"
+          text_and_image:
+            name: "ข้อความและภาพ"
+            settings:
+              layout: "เค้าโครง"
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              text: "คำอธิบาย"
+              image: "รูปภาพ"
+              show_primary_cta: "แสดง CTA หลัก"
+              primary_cta_link: "ลิงก์ CTA หลัก"
+          title_and_paragraph:
+            name: "ชื่อเรื่องและย่อหน้า"
+            settings:
+              title: "ชื่อ"
+              text: "ข้อความ"
+          full_width_image:
+            name: "ภาพแบบเต็มความกว้าง"
+            settings:
+              image: "รูปภาพ"
           new_organization:
             name: "องค์กรใหม่"
             settings:
@@ -161,6 +190,20 @@ th:
               address: "ที่อยู่"
               email: "อีเมล"
               phone: "โทรศัพท์"
+          contact_with_image:
+            name: "ติดต่อพร้อมภาพ"
+            settings:
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              layout: "เค้าโครง"
+              image: "รูปภาพ"
+            form:
+              first_name: "ชื่อ"
+              last_name: "นามสกุล"
+              email: "อีเมล"
+              phone_number: "หมายเลขโทรศัพท์"
+              message: "ข้อความ"
+              send_message: "ส่งข้อความ"
           footer_02:
             name: "ส่วนท้าย #2"
             settings:
@@ -261,6 +304,21 @@ th:
             name: "ข่าวสารล่าสุด"
             settings:
               title: "ชื่อ"
+          our_latest_news:
+            name: "ข่าวสารล่าสุดของเรา"
+            settings:
+              title: "ชื่อ"
+            blocks:
+              label: "รายการข่าว"
+              list_item:
+                image: "รูปภาพ"
+                date: "วันที่"
+                tag: "แท็ก"
+                title: "ชื่อ"
+                description: "คำอธิบาย"
+                profile_picture: "ภาพโปรไฟล์"
+                author_name: "ชื่อผู้เขียน"
+                author_function: "ฟังก์ชันของผู้เขียน"
           stat_simple:
             name: "สถิติอย่างง่าย"
             settings:

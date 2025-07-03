@@ -34,6 +34,16 @@ nl-BE:
               logo: "Logo"
               mobile_logo: "Mobiel logo"
               display_search: "Zoekopdracht weergeven"
+          navbar_constrained:
+            name: "Navbar Beperkt"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobiel logo"
+              login_link: "Loginlink"
+            blocks:
+              label: "Navigatielinks"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Alle producten"
             settings:
@@ -148,6 +158,25 @@ nl-BE:
               gradient_end: "Verloop einde"
               gradient_opacity: "Ondoorzichtigheid van het verloop"
               video_url: "Video-URL"
+          text_and_image:
+            name: "Tekst en afbeelding"
+            settings:
+              layout: "Indeling"
+              title: "Titel"
+              subtitle: "Ondertitel"
+              text: "Omschrijving"
+              image: "Afbeelding"
+              show_primary_cta: "Primaire CTA weergeven"
+              primary_cta_link: "Primaire CTA-link"
+          title_and_paragraph:
+            name: "Titel en paragraaf"
+            settings:
+              title: "Titel"
+              text: "Tekst"
+          full_width_image:
+            name: "Afbeelding over de volledige breedte"
+            settings:
+              image: "Afbeelding"
           new_organization:
             name: "Nieuwe organisatie"
             settings:
@@ -161,6 +190,20 @@ nl-BE:
               address: "Adres"
               email: "E-mailadres"
               phone: "Telefoonnummer"
+          contact_with_image:
+            name: "Contact met afbeelding"
+            settings:
+              title: "Titel"
+              subtitle: "Ondertitel"
+              layout: "Indeling"
+              image: "Afbeelding"
+            form:
+              first_name: "Voornaam"
+              last_name: "Achternaam"
+              email: "E-mailadres"
+              phone_number: "Telefoonnummer"
+              message: "Bericht"
+              send_message: "Bericht verzenden"
           footer_02:
             name: "Voettekst #2"
             settings:
@@ -261,6 +304,21 @@ nl-BE:
             name: "Laatste nieuws"
             settings:
               title: "Titel"
+          our_latest_news:
+            name: "Ons laatste nieuws"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Nieuwsitems"
+              list_item:
+                image: "Afbeelding"
+                date: "Datum"
+                tag: "Tag"
+                title: "Titel"
+                description: "Omschrijving"
+                profile_picture: "Profielfoto"
+                author_name: "Naam auteur"
+                author_function: "Functie auteur"
           stat_simple:
             name: "Eenvoudige statistiek"
             settings:

@@ -34,6 +34,16 @@ it:
               logo: "Logo"
               mobile_logo: "Logo mobile"
               display_search: "Visualizza ricerca"
+          navbar_constrained:
+            name: "Barra di navigazione vincolata"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Logo mobile"
+              login_link: "Link di accesso"
+            blocks:
+              label: "Link di navigazione"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Tutti i prodotti"
             settings:
@@ -148,6 +158,25 @@ it:
               gradient_end: "Fine gradiente"
               gradient_opacity: "Opacità gradiente"
               video_url: "URL del video"
+          text_and_image:
+            name: "Testo e immagine"
+            settings:
+              layout: "Layout"
+              title: "Titolo"
+              subtitle: "Sottotitolo"
+              text: "Descrizione"
+              image: "Immagine"
+              show_primary_cta: "Mostra CTA principale"
+              primary_cta_link: "Link CTA principale"
+          title_and_paragraph:
+            name: "Titolo e paragrafo"
+            settings:
+              title: "Titolo"
+              text: "Testo"
+          full_width_image:
+            name: "Immagine a larghezza piena"
+            settings:
+              image: "Immagine"
           new_organization:
             name: "Nuova organizzazione"
             settings:
@@ -161,6 +190,20 @@ it:
               address: "Indirizzo"
               email: "Email"
               phone: "Telefono"
+          contact_with_image:
+            name: "Contatto con immagine"
+            settings:
+              title: "Titolo"
+              subtitle: "Sottotitolo"
+              layout: "Layout"
+              image: "Immagine"
+            form:
+              first_name: "Nome"
+              last_name: "Cognome"
+              email: "Email"
+              phone_number: "Numero di telefono"
+              message: "Messaggio"
+              send_message: "Invia messaggio"
           footer_02:
             name: "Piè di pagina #2"
             settings:
@@ -261,6 +304,21 @@ it:
             name: "Ultime notizie"
             settings:
               title: "Titolo"
+          our_latest_news:
+            name: "Le nostre ultime notizie"
+            settings:
+              title: "Titolo"
+            blocks:
+              label: "Elementi di notizie"
+              list_item:
+                image: "Immagine"
+                date: "Data"
+                tag: "Tag"
+                title: "Titolo"
+                description: "Descrizione"
+                profile_picture: "Immagine del profilo"
+                author_name: "Nome dell'autore"
+                author_function: "Funzione dell'autore"
           stat_simple:
             name: "Statistica semplice"
             settings:

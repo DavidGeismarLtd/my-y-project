@@ -34,6 +34,16 @@ ru:
               logo: "Логотип"
               mobile_logo: "Логотип для мобильных устройств"
               display_search: "Отображать поиск"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "Логотип"
+              mobile_logo: "Логотип для мобильных устройств"
+              login_link: "Ссылка для входа"
+            blocks:
+              label: "Навигационные ссылки"
+              menu_link:
+                link: "Ссылка"
           shop_all_products:
             name: "Все товары"
             settings:
@@ -148,6 +158,25 @@ ru:
               gradient_end: "Конец градиента"
               gradient_opacity: "Непрозрачность градиента"
               video_url: "URL видео"
+          text_and_image:
+            name: "Текст и изображение"
+            settings:
+              layout: "Разметка"
+              title: "Заглавие"
+              subtitle: "Субтитры"
+              text: "Описание"
+              image: "Изображение"
+              show_primary_cta: "Показать основную кнопку CTA"
+              primary_cta_link: "Основная ссылка CTA"
+          title_and_paragraph:
+            name: "Заголовок и абзац"
+            settings:
+              title: "Заглавие"
+              text: "Текст"
+          full_width_image:
+            name: "Изображение во всю ширину"
+            settings:
+              image: "Изображение"
           new_organization:
             name: "Новая организация"
             settings:
@@ -161,6 +190,20 @@ ru:
               address: "Адрес"
               email: "Эл. почта"
               phone: "Телефон"
+          contact_with_image:
+            name: "Контакт с изображением"
+            settings:
+              title: "Заглавие"
+              subtitle: "Субтитры"
+              layout: "Разметка"
+              image: "Изображение"
+            form:
+              first_name: "Имя"
+              last_name: "Фамилия"
+              email: "Эл. почта"
+              phone_number: "Номер телефона"
+              message: "Сообщение"
+              send_message: "Отправить сообщение"
           footer_02:
             name: "Нижний колонтитул #2"
             settings:
@@ -261,6 +304,21 @@ ru:
             name: "Последние новости"
             settings:
               title: "Заглавие"
+          our_latest_news:
+            name: "Наши последние новости"
+            settings:
+              title: "Заглавие"
+            blocks:
+              label: "Новости"
+              list_item:
+                image: "Изображение"
+                date: "Дата"
+                tag: "Тег"
+                title: "Заглавие"
+                description: "Описание"
+                profile_picture: "Фотография профиля"
+                author_name: "Имя автора"
+                author_function: "Функция автора"
           stat_simple:
             name: "Простая статистика"
             settings:

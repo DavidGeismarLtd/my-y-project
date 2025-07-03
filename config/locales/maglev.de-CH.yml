@@ -34,6 +34,16 @@ de-CH:
               logo: "Logo"
               mobile_logo: "Mobiles Logo"
               display_search: "Suche anzeigen"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Handy-Logo"
+              login_link: "Login-Link"
+            blocks:
+              label: "Navigationslinks"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Alle Produkte"
             settings:
@@ -148,6 +158,25 @@ de-CH:
               gradient_end: "Gradientenende"
               gradient_opacity: "Gradient-Deckkraft"
               video_url: "Video-URL"
+          text_and_image:
+            name: "Text und Image"
+            settings:
+              layout: "Layout"
+              title: "Titel"
+              subtitle: "Untertitel"
+              text: "Beschreibung"
+              image: "Image"
+              show_primary_cta: "Primäre Handlungsaufforderung anzeigen"
+              primary_cta_link: "Primärer CTA-Link"
+          title_and_paragraph:
+            name: "Titel und Absatz"
+            settings:
+              title: "Titel"
+              text: "Text"
+          full_width_image:
+            name: "Vollbild-Image"
+            settings:
+              image: "Image"
           new_organization:
             name: "Neue Organisation"
             settings:
@@ -161,6 +190,20 @@ de-CH:
               address: "Adresse"
               email: "E-Mail"
               phone: "Telefon"
+          contact_with_image:
+            name: "Kontakt mit Image"
+            settings:
+              title: "Titel"
+              subtitle: "Untertitel"
+              layout: "Layout"
+              image: "Image"
+            form:
+              first_name: "Vorname"
+              last_name: "Nachname"
+              email: "E-Mail"
+              phone_number: "Telefonnummer"
+              message: "Nachricht"
+              send_message: "Nachricht senden"
           footer_02:
             name: "Fusszeile Nr. 2"
             settings:
@@ -261,6 +304,21 @@ de-CH:
             name: "Neueste News"
             settings:
               title: "Titel"
+          our_latest_news:
+            name: "Unsere neusten Nachrichten"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Neuigkeiten"
+              list_item:
+                image: "Image"
+                date: "Datum"
+                tag: "Tag"
+                title: "Titel"
+                description: "Beschreibung"
+                profile_picture: "Profilbild"
+                author_name: "Name des Autors"
+                author_function: "Funktion des Autors"
           stat_simple:
             name: "Statistik einfach"
             settings:

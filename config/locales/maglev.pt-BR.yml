@@ -34,6 +34,16 @@ pt:
               logo: "Logotipo"
               mobile_logo: "Logotipo móvel"
               display_search: "Mostrar pesquisa"
+          navbar_constrained:
+            name: "Navbar restrito"
+            settings:
+              logo: "Logotipo"
+              mobile_logo: "Logotipo para celular"
+              login_link: "Link de acesso"
+            blocks:
+              label: "Links de navegação"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Todos os produtos"
             settings:
@@ -148,6 +158,25 @@ pt:
               gradient_end: "Fim do gradiente"
               gradient_opacity: "Opacidade do gradiente"
               video_url: "URL do vídeo"
+          text_and_image:
+            name: "Texto e imagem"
+            settings:
+              layout: "Layout"
+              title: "Título"
+              subtitle: "Legenda"
+              text: "Descrição"
+              image: "Imagem"
+              show_primary_cta: "Mostrar CTA primário"
+              primary_cta_link: "Link do CTA primário"
+          title_and_paragraph:
+            name: "Título e parágrafo"
+            settings:
+              title: "Título"
+              text: "Texto"
+          full_width_image:
+            name: "Imagem de largura total"
+            settings:
+              image: "Imagem"
           new_organization:
             name: "Nova organização"
             settings:
@@ -161,6 +190,20 @@ pt:
               address: "Endereço"
               email: "E-mail"
               phone: "Telefone"
+          contact_with_image:
+            name: "Contato com imagem"
+            settings:
+              title: "Título"
+              subtitle: "Legenda"
+              layout: "Layout"
+              image: "Imagem"
+            form:
+              first_name: "Nome"
+              last_name: "Sobrenome"
+              email: "E-mail"
+              phone_number: "Número de telefone"
+              message: "Mensagem"
+              send_message: "Enviar mensagem"
           footer_02:
             name: "Rodapé #2"
             settings:
@@ -261,6 +304,21 @@ pt:
             name: "Últimas notícias"
             settings:
               title: "Título"
+          our_latest_news:
+            name: "Nossas últimas notícias"
+            settings:
+              title: "Título"
+            blocks:
+              label: "Itens de notícias"
+              list_item:
+                image: "Imagem"
+                date: "Data"
+                tag: "Tag"
+                title: "Título"
+                description: "Descrição"
+                profile_picture: "Foto de perfil"
+                author_name: "Nome do autor"
+                author_function: "Função do autor"
           stat_simple:
             name: "Estatística simples"
             settings:

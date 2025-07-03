@@ -34,6 +34,16 @@ cs:
               logo: "Logo"
               mobile_logo: "Mobilní logo"
               display_search: "Zobrazit vyhledávání"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobilní logo"
+              login_link: "Odkaz pro přihlášení"
+            blocks:
+              label: "Navigační odkazy"
+              menu_link:
+                link: "Odkaz"
           shop_all_products:
             name: "Všechny produkty"
             settings:
@@ -148,6 +158,25 @@ cs:
               gradient_end: "Konec přechodu"
               gradient_opacity: "Neprůhlednost přechodu"
               video_url: "Adresa URL videa"
+          text_and_image:
+            name: "Text a obrázek"
+            settings:
+              layout: "Rozložení"
+              title: "Název"
+              subtitle: "Titulky"
+              text: "Popis"
+              image: "Obrázek"
+              show_primary_cta: "Zobrazit primární CTA"
+              primary_cta_link: "Odkaz na primární CTA"
+          title_and_paragraph:
+            name: "Nadpis a odstavec"
+            settings:
+              title: "Název"
+              text: "Text"
+          full_width_image:
+            name: "Obrázek přes celou šířku"
+            settings:
+              image: "Obrázek"
           new_organization:
             name: "Nová organizace"
             settings:
@@ -161,6 +190,20 @@ cs:
               address: "Adresa"
               email: "E-mail"
               phone: "Telefon"
+          contact_with_image:
+            name: "Kontakt s obrázkem"
+            settings:
+              title: "Název"
+              subtitle: "Titulky"
+              layout: "Rozložení"
+              image: "Obrázek"
+            form:
+              first_name: "Jméno"
+              last_name: "Příjmení"
+              email: "E-mail"
+              phone_number: "Telefonní číslo"
+              message: "Zpráva"
+              send_message: "Odeslat zprávu"
           footer_02:
             name: "Zápatí #2"
             settings:
@@ -261,6 +304,21 @@ cs:
             name: "Nejnovější zprávy"
             settings:
               title: "Název"
+          our_latest_news:
+            name: "Naše nejnovější zprávy"
+            settings:
+              title: "Název"
+            blocks:
+              label: "Položky zpráv"
+              list_item:
+                image: "Obrázek"
+                date: "Datum"
+                tag: "Štítek"
+                title: "Název"
+                description: "Popis"
+                profile_picture: "Profilový obrázek"
+                author_name: "Jméno autora"
+                author_function: "Funkce autora"
           stat_simple:
             name: "Jednoduchý údaj"
             settings:
