@@ -30,17 +30,31 @@ ko:
           navbar_simple:
             name: "머리글"
             settings:
+              with_cart: "장바구니 포함"
+              logo: "로고"
               mobile_logo: "모바일 로고"
-              gradient_start: "시작 색상"
-              gradient_end: "종료 색상"
+              display_search: "검색 표시"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "로고"
+              mobile_logo: "모바일 로고"
+              login_link: "로그인 링크"
+            blocks:
+              label: "탐색 링크"
+              menu_link:
+                link: "링크"
           shop_all_products:
             name: "모든 제품"
             settings:
+              header_gradient_start: "헤더 그라데이션 시작"
+              header_gradient_end: "헤더 그라데이션 끝"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              with_text: "텍스트 포함"
               title: "제목"
               subtitle: "자막"
               display_filters: "필터를 표시하시겠습니까?"
-              gradient_start: "시작 색상"
-              gradient_end: "종료 색상"
             blocks:
               label: "제품"
               list_item:
@@ -49,34 +63,285 @@ ko:
           content_text_left:
             name: "간단한 텍스트"
             settings:
-              title: "제목"
-              body: "본문"
-              gradient_start:
+              with_large_padding: "큰 패딩 포함"
+              gradient_start: "Gradient start"
               gradient_end: "종료 색상"
+              title: "제목"
+              background_image: "배경 이미지"
+              gradient_opacity: "그라데이션 불투명도"
+              title_color: "제목 색상"
+              body: "본문"
+              body_color: "본문 색상"
           select_account:
             name: "계정 선택"
             settings:
               title: "기본 제목"
+              individual_account_divider: "개인 계정"
               individual_account_title: "제목"
               individual_account_body: "텍스트"
+              team_account_divider: "팀 계정"
               team_account_title: "제목"
               team_account_body: "텍스트"
+              existing_account_divider: "기존 계정"
               existing_account_title: "제목"
               existing_account_body: "텍스트"
-              gradient_start:
-              gradient_end: "종료 색상"
           contact_simple:
             name: "당사에 연락하기"
             settings:
               title: "왼쪽 제목"
               body: "왼쪽 텍스트"
               form_title: "양식 제목"
-              gradient_start: "시작 색상"
-              gradient_end: "종료 색상"
           footer_01:
             name: "바닥글"
             settings:
+              text_color: "글꼴 색상"
               catch_phrase: "캐치프레이즈"
               logo: "로고"
-              gradient_start: "시작 색상"
-              gradient_end: "종료 색상"
+          hero_split_with_image:
+            name: "이미지로 분할"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              show_primary_cta: "기본 CTA 표시"
+              show_secondary_cta: "보조 CTA 표시"
+              primary_cta_link: "기본 CTA 링크"
+              secondary_cta_link: "보조 CTA 링크"
+              image: "이미지"
+              title: "제목"
+              subtitle: "자막"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+          author_simple:
+            name: "작성자 #1"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              title: "제목"
+              subtitle: "자막"
+          all_categories:
+            name: "모든 카테고리"
+            settings:
+              with_text: "텍스트 포함"
+              title: "제목"
+              subtitle: "자막"
+          shop_featured_products:
+            name: "주요 제품"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              header_gradient_start: "헤더 그라데이션 시작"
+              header_gradient_end: "헤더 그라데이션 끝"
+              with_text: "텍스트 포함"
+              title: "제목"
+              title_color: "제목 색상"
+              subtitle: "자막"
+              subtitle_color: "자막 색상"
+          content_text_centered:
+            name: "텍스트 가운데 정렬"
+            settings:
+              with_large_padding: "큰 패딩 포함"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              background_image: "배경 이미지"
+              gradient_opacity: "그라데이션 불투명도"
+              title: "제목"
+              body: "본문"
+              title_color: "제목 색상"
+              body_color: "본문 색상"
+          content_video:
+            name: "콘텐츠 동영상"
+            settings:
+              with_large_padding: "큰 패딩 포함"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              gradient_opacity: "그라데이션 불투명도"
+              video_url: "동영상 URL"
+          text_and_image:
+            name: "텍스트 및 이미지"
+            settings:
+              layout: "레이아웃"
+              title: "제목"
+              subtitle: "자막"
+              text: "설명"
+              image: "이미지"
+              show_primary_cta: "기본 CTA 표시"
+              primary_cta_link: "기본 CTA 링크"
+          title_and_paragraph:
+            name: "제목 및 단락"
+            settings:
+              title: "제목"
+              text: "텍스트"
+          full_width_image:
+            name: "전체 너비 이미지"
+            settings:
+              image: "이미지"
+          new_organization:
+            name: "새로운 조직"
+            settings:
+              title: "제목"
+              body: "본문"
+          contact_split_with_pattern:
+            name: "패턴으로 분할된 연락처"
+            settings:
+              title: "제목"
+              subtitle: "자막"
+              address: "주소"
+              email: "이메일"
+              phone: "전화"
+          contact_with_image:
+            name: "이미지가 있는 연락처"
+            settings:
+              title: "제목"
+              subtitle: "자막"
+              layout: "레이아웃"
+              image: "이미지"
+            form:
+              first_name: "이름"
+              last_name: "성"
+              email: "이메일"
+              phone_number: "전화번호"
+              message: "메시지"
+              send_message: "메시지 전송"
+          footer_02:
+            name: "바닥글 #2"
+            settings:
+              caption: "캡션"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+          cta_simple_centered:
+            name: "CTA 단순 가운데 정렬"
+            settings:
+              with_large_padding: "큰 패딩 포함"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              show_primary_cta: "기본 CTA 표시"
+              show_secondary_cta: "보조 CTA 표시"
+              title: "제목"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              subtitle: "자막"
+          cta_simple_centered_on_light_brand:
+            name: "밝은 브랜드에 CTA 단순 가운데 정렬"
+            settings:
+              with_large_padding: "큰 패딩 포함"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              show_primary_cta: "기본 CTA 표시"
+              show_secondary_cta: "보조 CTA 표시"
+              title: "제목"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              subtitle: "자막"
+          cta_simple_justified_on_light_brand:
+            name: "라이트 브랜드에 맞춰 정렬된 간단한 CTA"
+            settings:
+              with_large_padding: "큰 패딩 사용"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              title: "제목"
+              title_color: "제목 색상"
+          cta_split_with_image:
+            name: "이미지가 있는 CTA 분할"
+            settings:
+              with_large_padding: "큰 패딩 사용"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              show_primary_cta: "기본 CTA 표시"
+              show_secondary_cta: "보조 CTA 표시"
+              title_color: "제목 색상"
+              title: "제목"
+          feature_simple:
+            name: "간단한 기능"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              title: "제목"
+              subtitle: "자막"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+          header_simple:
+            name: "간단한 헤더"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              gradient_opacity: "그라데이션 불투명도"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              background_image: "배경 이미지"
+              title: "제목"
+              with_large_padding: "큰 패딩 사용"
+              subtitle: "자막"
+          header_with_stats:
+            name: "통계가 있는 헤더"
+            settings:
+              title: "제목"
+              subtitle: "자막"
+              background_image: "배경 이미지"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              gradient_opacity: "그라데이션 불투명도"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+          highlight_simple:
+            name: "간단한 강조 표시"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              title: "제목"
+              title_color: "제목 색상"
+          logo_cloud_simple_with_heading:
+            name: "제목이 있는 간단한 로고 클라우드"
+            settings:
+              with_large_padding: "큰 패딩 사용"
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              with_title: "제목 표시"
+              title: "제목"
+              title_color: "제목 색상"
+          new_latest:
+            name: "최신 뉴스"
+            settings:
+              title: "제목"
+          our_latest_news:
+            name: "최신 뉴스"
+            settings:
+              title: "제목"
+            blocks:
+              label: "뉴스 항목"
+              list_item:
+                image: "이미지"
+                date: "날짜"
+                tag: "태그"
+                title: "제목"
+                description: "설명"
+                profile_picture: "프로필 사진"
+                author_name: "작성자 이름"
+                author_function: "작성자 역할"
+          stat_simple:
+            name: "간단한 통계"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+          testimonial_side_by_side:
+            name: "나란히 있는 평가"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "큰 아바타가 있는 평가"
+            settings:
+              with_large_padding: "큰 패딩 사용"
+              content: "내용"
+              avatar: "아바타"
+              full_name: "성명"
+              job_title: "직책"
+          text_and_image_text_right_image_left:
+            name: "텍스트 및 이미지 - 텍스트 오른쪽, 이미지 왼쪽"
+            settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
+              title_color: "제목 색상"
+              description_color: "설명 색상"
+              image: "이미지"
+              title: "제목"
+              description: "설명"

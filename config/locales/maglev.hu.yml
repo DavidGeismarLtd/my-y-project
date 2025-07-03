@@ -30,17 +30,31 @@ hu:
           navbar_simple:
             name: "Fejléc"
             settings:
+              with_cart: "Kosárral"
+              logo: "Logó"
               mobile_logo: "Mobil logó"
-              gradient_start: "Kezdőszín"
-              gradient_end: "Végső szín"
+              display_search: "Keresés megjelenítése"
+          navbar_constrained:
+            name: "Navbar korlátozott"
+            settings:
+              logo: "Logó"
+              mobile_logo: "Mobil logó"
+              login_link: "Bejelentkezési hivatkozás"
+            blocks:
+              label: "Navigációs hivatkozások"
+              menu_link:
+                link: "Hivatkozás"
           shop_all_products:
             name: "Minden termék"
             settings:
+              header_gradient_start: "Fejléc színátmenet kezdete"
+              header_gradient_end: "Fejléc színátmenet vége"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+              with_text: "Szöveggel"
               title: "Cím"
               subtitle: "Alcím"
               display_filters: "Szűrő megjelenítése?"
-              gradient_start: "Kezdőszín"
-              gradient_end: "Végső szín"
             blocks:
               label: "Termékek"
               list_item:
@@ -49,34 +63,285 @@ hu:
           content_text_left:
             name: "Egyszerű szöveg"
             settings:
-              title: "Cím"
-              body: "Tartalom"
-              gradient_start:
+              with_large_padding: "Nagy méretű margóval"
+              gradient_start: "Gradient start"
               gradient_end: "Végső szín"
+              title: "Cím"
+              background_image: "Háttérkép"
+              gradient_opacity: "Színátmenet átlátszatlansága"
+              title_color: "Cím színe"
+              body: "Tartalom"
+              body_color: "Szövegtörzs színe"
           select_account:
             name: "Fiók kiválasztása"
             settings:
               title: "Főcím"
+              individual_account_divider: "Egyéni fiók"
               individual_account_title: "Cím"
               individual_account_body: "Szöveg"
+              team_account_divider: "Csapatfiók"
               team_account_title: "Cím"
               team_account_body: "Szöveg"
+              existing_account_divider: "Meglévő fiók"
               existing_account_title: "Cím"
               existing_account_body: "Szöveg"
-              gradient_start:
-              gradient_end: "Végső szín"
           contact_simple:
             name: "Kapcsolatfelvétel"
             settings:
               title: "Bal oldali cím"
               body: "Bal oldali szöveg"
               form_title: "Űrlap címe"
-              gradient_start: "Kezdőszín"
-              gradient_end: "Végső szín"
           footer_01:
             name: "Lábléc"
             settings:
+              text_color: "Szövegszín"
               catch_phrase: "Szlogen"
               logo: "Logó"
-              gradient_start: "Kezdőszín"
-              gradient_end: "Végső szín"
+          hero_split_with_image:
+            name: "Kép megosztása"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              show_primary_cta: "Elsődleges CTA megjelenítése"
+              show_secondary_cta: "Másodlagos CTA megjelenítése"
+              primary_cta_link: "Elsődleges CTA hivatkozás"
+              secondary_cta_link: "Másodlagos CTA hivatkozás"
+              image: "Kép"
+              title: "Cím"
+              subtitle: "Felirat"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+          author_simple:
+            name: "Szerzők #1"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+              title: "Cím"
+              subtitle: "Felirat"
+          all_categories:
+            name: "Minden kategória"
+            settings:
+              with_text: "Szöveggel"
+              title: "Cím"
+              subtitle: "Felirat"
+          shop_featured_products:
+            name: "Kiemelt termékek"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              header_gradient_start: "Fejléc színátmenet kezdete"
+              header_gradient_end: "Fejléc színátmenet vége"
+              with_text: "Szöveggel"
+              title: "Cím"
+              title_color: "Cím színe"
+              subtitle: "Felirat"
+              subtitle_color: "Felirat színe"
+          content_text_centered:
+            name: "Középre igazított szöveg"
+            settings:
+              with_large_padding: "Nagy margóval"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              background_image: "Háttérkép"
+              gradient_opacity: "Színátmenet átlátszatlansága"
+              title: "Cím"
+              body: "Szövegtörzs"
+              title_color: "Cím színe"
+              body_color: "Szövegtörzs színe"
+          content_video:
+            name: "Tartalmi videó"
+            settings:
+              with_large_padding: "Nagy margóval"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              gradient_opacity: "Színátmenet átlátszatlansága"
+              video_url: "Videó URL"
+          text_and_image:
+            name: "Szöveg és kép"
+            settings:
+              layout: "Elrendezés"
+              title: "Cím"
+              subtitle: "Felirat"
+              text: "Leírás"
+              image: "Kép"
+              show_primary_cta: "Elsődleges CTA megjelenítése"
+              primary_cta_link: "Elsődleges CTA-hivatkozás"
+          title_and_paragraph:
+            name: "Cím és bekezdés"
+            settings:
+              title: "Cím"
+              text: "Szöveg"
+          full_width_image:
+            name: "Teljes szélességű kép"
+            settings:
+              image: "Kép"
+          new_organization:
+            name: "Új szervezet"
+            settings:
+              title: "Cím"
+              body: "Szövegtörzs"
+          contact_split_with_pattern:
+            name: "Kapcsolatfelvétel mintával"
+            settings:
+              title: "Cím"
+              subtitle: "Felirat"
+              address: "Cím"
+              email: "E-mail"
+              phone: "Telefon"
+          contact_with_image:
+            name: "Kapcsolatfelvétel képpel"
+            settings:
+              title: "Cím"
+              subtitle: "Felirat"
+              layout: "Elrendezés"
+              image: "Kép"
+            form:
+              first_name: "Keresztnév"
+              last_name: "Vezetéknév"
+              email: "E-mail"
+              phone_number: "Telefonszám"
+              message: "Üzenet"
+              send_message: "Üzenet küldése"
+          footer_02:
+            name: "Lábléc #2"
+            settings:
+              caption: "Felirat"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+          cta_simple_centered:
+            name: "Egyszerű, középre igazított CTA"
+            settings:
+              with_large_padding: "Nagy margóval"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              show_primary_cta: "Elsődleges CTA megjelenítése"
+              show_secondary_cta: "Másodlagos CTA megjelenítése"
+              title: "Cím"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+              subtitle: "Felirat"
+          cta_simple_centered_on_light_brand:
+            name: "Egyszerű, középre igazított CTA világos márkán"
+            settings:
+              with_large_padding: "Nagy térközzel"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              show_primary_cta: "Elsődleges CTA megjelenítése"
+              show_secondary_cta: "Másodlagos CTA megjelenítése"
+              title: "Cím"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+              subtitle: "Felirat"
+          cta_simple_justified_on_light_brand:
+            name: "Egyszerű, sorkizárt CTA világos márkán"
+            settings:
+              with_large_padding: "Nagy térközzel"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              title: "Cím"
+              title_color: "Cím színe"
+          cta_split_with_image:
+            name: "CTA megosztva képpel"
+            settings:
+              with_large_padding: "Nagy térközzel"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              show_primary_cta: "Elsődleges CTA megjelenítése"
+              show_secondary_cta: "Másodlagos CTA megjelenítése"
+              title_color: "Cím színe"
+              title: "Cím"
+          feature_simple:
+            name: "Egyszerű funkció"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              title: "Cím"
+              subtitle: "Felirat"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+          header_simple:
+            name: "Egyszerű fejléc"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              gradient_opacity: "Színátmenet átlátszósága"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+              background_image: "Háttérkép"
+              title: "Cím"
+              with_large_padding: "Nagy térközzel"
+              subtitle: "Felirat"
+          header_with_stats:
+            name: "Fejléc statisztikákkal"
+            settings:
+              title: "Cím"
+              subtitle: "Felirat"
+              background_image: "Háttérkép"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              gradient_opacity: "Színátmenet átlátszósága"
+              title_color: "Cím színe"
+              subtitle_color: "Felirat színe"
+          highlight_simple:
+            name: "Egyszerű kiemelés"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              title: "Cím"
+              title_color: "Cím színe"
+          logo_cloud_simple_with_heading:
+            name: "Egyszerű logófelhő címmel"
+            settings:
+              with_large_padding: "Nagy térközzel"
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              with_title: "Cím megjelenítése"
+              title: "Cím"
+              title_color: "Cím színe"
+          new_latest:
+            name: "Legfrissebb hírek"
+            settings:
+              title: "Cím"
+          our_latest_news:
+            name: "Legfrissebb híreink"
+            settings:
+              title: "Cím"
+            blocks:
+              label: "Hírek"
+              list_item:
+                image: "Kép"
+                date: "Dátum"
+                tag: "Címke"
+                title: "Cím"
+                description: "Leírás"
+                profile_picture: "Profilkép"
+                author_name: "Szerző neve"
+                author_function: "Szerző funkciója"
+          stat_simple:
+            name: "Egyszerű statisztika"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+          testimonial_side_by_side:
+            name: "Vélemény egymás mellett"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Vélemény nagy avatarral"
+            settings:
+              with_large_padding: "Nagy margóval"
+              content: "Tartalom"
+              avatar: "Avatar"
+              full_name: "Teljes név"
+              job_title: "Beosztás"
+          text_and_image_text_right_image_left:
+            name: "Szöveg és kép – szöveg jobb oldalon, kép bal oldalon"
+            settings:
+              gradient_start: "Színátmenet kezdete"
+              gradient_end: "Színátmenet vége"
+              title_color: "Címsor színe"
+              description_color: "Leírás színe"
+              image: "Kép"
+              title: "Cím"
+              description: "Leírás"

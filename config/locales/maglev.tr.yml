@@ -30,17 +30,31 @@ tr:
           navbar_simple:
             name: "Başlık"
             settings:
+              with_cart: "Sepet ile"
+              logo: "Logo"
               mobile_logo: "Mobil logo"
-              gradient_start: "Başlangıç rengi"
-              gradient_end: "Bitiş rengi"
+              display_search: "Aramayı Göster"
+          navbar_constrained:
+            name: "Navbar Kısıtlı"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobil logo"
+              login_link: "Giriş Linki"
+            blocks:
+              label: "Gezinti bağlantıları"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Tüm ürünler"
             settings:
+              header_gradient_start: "Üst bilgi gradyan başlangıcı"
+              header_gradient_end: "Üst bilgi gradyanı sonu"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+              with_text: "Metin ile"
               title: "Başlık"
               subtitle: "Alt yazı"
               display_filters: "Filtre görüntüleyin?"
-              gradient_start: "Başlangıç rengi"
-              gradient_end: "Bitiş rengi"
             blocks:
               label: "Ürünler"
               list_item:
@@ -49,34 +63,285 @@ tr:
           content_text_left:
             name: "Basit metin"
             settings:
-              title: "Başlık"
-              body: "Gövde"
-              gradient_start:
+              with_large_padding: "Geniş dolgu ile"
+              gradient_start: "Gradient start"
               gradient_end: "Bitiş rengi"
+              title: "Başlık"
+              background_image: "Arka plan resmi"
+              gradient_opacity: "Gradyan opaklığı"
+              title_color: "Başlık rengi"
+              body: "Gövde"
+              body_color: "Gövde rengi"
           select_account:
             name: "Hesap seçin"
             settings:
               title: "Ana başlık"
+              individual_account_divider: "Bireysel hesap"
               individual_account_title: "Başlık"
               individual_account_body: "Metin"
+              team_account_divider: "Ekip hesabı"
               team_account_title: "Başlık"
               team_account_body: "Metin"
+              existing_account_divider: "Mevcut hesap"
               existing_account_title: "Başlık"
               existing_account_body: "Metin"
-              gradient_start:
-              gradient_end: "Bitiş rengi"
           contact_simple:
             name: "Bize ulaşın"
             settings:
               title: "Sol başlık"
               body: "Sol metin"
               form_title: "Form başlığı"
-              gradient_start: "Başlangıç rengi"
-              gradient_end: "Bitiş rengi"
           footer_01:
             name: "Altbilgi"
             settings:
+              text_color: "Metin rengi"
               catch_phrase: "Slogan"
               logo: "Logo"
-              gradient_start: "Geçiş başlangıç rengi"
-              gradient_end: "Geçiş sonu rengi"
+          hero_split_with_image:
+            name: "Resimle bölme"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              show_primary_cta: "Birincil CTA'yı göster"
+              show_secondary_cta: "İkincil CTA'yı göster"
+              primary_cta_link: "Birincil CTA bağlantısı"
+              secondary_cta_link: "İkincil CTA bağlantısı"
+              image: "Resim"
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+          author_simple:
+            name: "Yazarlar #1"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+              title: "Başlık"
+              subtitle: "Alt yazı"
+          all_categories:
+            name: "Tüm kategoriler"
+            settings:
+              with_text: "Metin ile"
+              title: "Başlık"
+              subtitle: "Alt yazı"
+          shop_featured_products:
+            name: "Öne çıkan ürünler"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              header_gradient_start: "Üst bilgi gradyanı başlangıcı"
+              header_gradient_end: "Üst bilgi gradyanı sonu"
+              with_text: "Metin ile"
+              title: "Başlık"
+              title_color: "Başlık rengi"
+              subtitle: "Alt yazı"
+              subtitle_color: "Alt yazı rengi"
+          content_text_centered:
+            name: "Ortalanmış metin"
+            settings:
+              with_large_padding: "Geniş dolgu ile"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              background_image: "Arka plan resmi"
+              gradient_opacity: "Gradyan opaklığı"
+              title: "Başlık"
+              body: "Gövde"
+              title_color: "Başlık rengi"
+              body_color: "Gövde rengi"
+          content_video:
+            name: "İçerik videosu"
+            settings:
+              with_large_padding: "Geniş dolgu ile"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              gradient_opacity: "Gradyan opaklığı"
+              video_url: "Video URL'si"
+          text_and_image:
+            name: "Metin ve Resim"
+            settings:
+              layout: "Düzen"
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              text: "Açıklama"
+              image: "Resim"
+              show_primary_cta: "Birincil EHA'yı göster"
+              primary_cta_link: "Birincil EHA bağlantısı"
+          title_and_paragraph:
+            name: "Başlık ve paragraf"
+            settings:
+              title: "Başlık"
+              text: "Metin"
+          full_width_image:
+            name: "Tam genişlikte resim"
+            settings:
+              image: "Resim"
+          new_organization:
+            name: "Yeni organizasyon"
+            settings:
+              title: "Başlık"
+              body: "Gövde"
+          contact_split_with_pattern:
+            name: "Desenli bölünmüş iletişim"
+            settings:
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              address: "Adres"
+              email: "E-posta"
+              phone: "Telefon"
+          contact_with_image:
+            name: "Resimli iletişim"
+            settings:
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              layout: "Düzen"
+              image: "Resim"
+            form:
+              first_name: "Adı"
+              last_name: "Soyadı"
+              email: "E-posta"
+              phone_number: "Telefon numarası"
+              message: "Mesaj"
+              send_message: "Mesaj gönderin"
+          footer_02:
+            name: "Altbilgi #2"
+            settings:
+              caption: "Açıklama"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+          cta_simple_centered:
+            name: "CTA basit ortalanmış"
+            settings:
+              with_large_padding: "Geniş dolgu ile"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              show_primary_cta: "Birincil CTA'yı göster"
+              show_secondary_cta: "İkincil CTA'yı göster"
+              title: "Başlık"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+              subtitle: "Alt yazı"
+          cta_simple_centered_on_light_brand:
+            name: "Açık marka üzerinde CTA basit ortalanmış"
+            settings:
+              with_large_padding: "Geniş dolgu ile"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              show_primary_cta: "Birincil CTA'yı göster"
+              show_secondary_cta: "İkincil CTA'yı göster"
+              title: "Başlık"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+              subtitle: "Alt yazı"
+          cta_simple_justified_on_light_brand:
+            name: "Açık marka üzerinde basit, yaslanmış CTA"
+            settings:
+              with_large_padding: "Geniş dolgulu"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              title: "Başlık"
+              title_color: "Başlık rengi"
+          cta_split_with_image:
+            name: "Resimli bölünmüş CTA"
+            settings:
+              with_large_padding: "Geniş dolgulu"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              show_primary_cta: "Birincil CTA'yı göster"
+              show_secondary_cta: "İkincil CTA'yı göster"
+              title_color: "Başlık rengi"
+              title: "Başlık"
+          feature_simple:
+            name: "Basit özellik"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+          header_simple:
+            name: "Basit başlık"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              gradient_opacity: "Gradyan opaklığı"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+              background_image: "Arka plan resmi"
+              title: "Başlık"
+              with_large_padding: "Geniş dolgulu"
+              subtitle: "Alt yazı"
+          header_with_stats:
+            name: "İstatistikli başlık"
+            settings:
+              title: "Başlık"
+              subtitle: "Alt yazı"
+              background_image: "Arka plan resmi"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              gradient_opacity: "Gradyan opaklığı"
+              title_color: "Başlık rengi"
+              subtitle_color: "Alt yazı rengi"
+          highlight_simple:
+            name: "Basit vurgu"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              title: "Başlık"
+              title_color: "Başlık rengi"
+          logo_cloud_simple_with_heading:
+            name: "Başlıklı basit logo bulutu"
+            settings:
+              with_large_padding: "Geniş dolgulu"
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              with_title: "Başlığı göster"
+              title: "Başlık"
+              title_color: "Başlık rengi"
+          new_latest:
+            name: "Son haberler"
+            settings:
+              title: "Başlık"
+          our_latest_news:
+            name: "En son haberlerimiz"
+            settings:
+              title: "Başlık"
+            blocks:
+              label: "Haber öğeleri"
+              list_item:
+                image: "Resim"
+                date: "Tarih"
+                tag: "Etiket"
+                title: "Başlık"
+                description: "Açıklama"
+                profile_picture: "Profil resmi"
+                author_name: "Yazar adı"
+                author_function: "Yazar işlevi"
+          stat_simple:
+            name: "Basit istatistik"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+          testimonial_side_by_side:
+            name: "Yan yana referans"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Büyük profil resimli referans"
+            settings:
+              with_large_padding: "Geniş dolgulu"
+              content: "İçerik"
+              avatar: "Profil resmi"
+              full_name: "Ad Soyad"
+              job_title: "İş unvanı"
+          text_and_image_text_right_image_left:
+            name: "Metin ve resim - metin sağda, resim solda"
+            settings:
+              gradient_start: "Gradyan başlangıcı"
+              gradient_end: "Gradyan sonu"
+              title_color: "Başlık rengi"
+              description_color: "Açıklama rengi"
+              image: "Resim"
+              title: "Başlık"
+              description: "Açıklama"

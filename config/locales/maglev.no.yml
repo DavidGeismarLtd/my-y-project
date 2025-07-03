@@ -30,17 +30,31 @@
           navbar_simple:
             name: "Topptekst"
             settings:
+              with_cart: "Med handlevogn"
+              logo: "Logo"
               mobile_logo: "Mobil logo"
-              gradient_start: "Start farge"
-              gradient_end: "Slutt farge"
+              display_search: "Vis søk"
+          navbar_constrained:
+            name: "Navbar begrenset"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobil logo"
+              login_link: "Påloggingslenke"
+            blocks:
+              label: "Navigasjonslenker"
+              menu_link:
+                link: "Lenke"
           shop_all_products:
             name: "Alle produkter"
             settings:
+              header_gradient_start: "Startfarge for toppgradient"
+              header_gradient_end: "Slutt på gradient for topptekst"
+              title_color: "Tittelfarge"
+              subtitle_color: "Farge på undertittel"
+              with_text: "Med tekst"
               title: "Tittel"
               subtitle: "Undertittel"
               display_filters: "Vis filter?"
-              gradient_start: "Start farge"
-              gradient_end: "Slutt farge"
             blocks:
               label: "Produkter"
               list_item:
@@ -49,34 +63,285 @@
           content_text_left:
             name: "Enkel tekst"
             settings:
-              title: "Tittel"
-              body: "Innhold"
-              gradient_start:
+              with_large_padding: "Med stor fyll"
+              gradient_start: "Gradient start"
               gradient_end: "Slutt farge"
+              title: "Tittel"
+              background_image: "Bakgrunnsbilde"
+              gradient_opacity: "Gradientopasitet"
+              title_color: "Tittelfarge"
+              body: "Innhold"
+              body_color: "Brødtekstfarge"
           select_account:
             name: "Velg konto"
             settings:
               title: "Hoved tittel"
+              individual_account_divider: "Individuell konto"
               individual_account_title: "Tittel"
               individual_account_body: "Tekst"
+              team_account_divider: "Teamkonto"
               team_account_title: "Tittel"
               team_account_body: "Tekst"
+              existing_account_divider: "Eksisterende konto"
               existing_account_title: "Tittel"
               existing_account_body: "Tekst"
-              gradient_start:
-              gradient_end: "Slutt farge"
           contact_simple:
             name: "Kontakt oss"
             settings:
               title: "Venstre tittel"
               body: "Venstre tekst"
               form_title: "Skjema tittel"
-              gradient_start: "Start farge"
-              gradient_end: "Slutt farge"
           footer_01:
             name: "Bunntekst"
             settings:
+              text_color: "Tekstfarge"
               catch_phrase: "Catchphrase"
               logo: "Logo"
-              gradient_start: "Start farge"
-              gradient_end: "Slutt farge"
+          hero_split_with_image:
+            name: "Del opp med bilde"
+            settings:
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              primary_cta_link: "Primær CTA-lenke"
+              secondary_cta_link: "Sekundær CTA-lenke"
+              image: "Bilde"
+              title: "Tittel"
+              subtitle: "Undertittel"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+          author_simple:
+            name: "Forfattere #1"
+            settings:
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+              title: "Tittel"
+              subtitle: "Undertittel"
+          all_categories:
+            name: "Alle kategorier"
+            settings:
+              with_text: "Med tekst"
+              title: "Tittel"
+              subtitle: "Undertittel"
+          shop_featured_products:
+            name: "Fremhevede produkter"
+            settings:
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              header_gradient_start: "Start på gradient for topptekst"
+              header_gradient_end: "Slutt på gradient for topptekst"
+              with_text: "Med tekst"
+              title: "Tittel"
+              title_color: "Tittelfarge"
+              subtitle: "Undertittel"
+              subtitle_color: "Undertittelfarge"
+          content_text_centered:
+            name: "Tekst sentrert"
+            settings:
+              with_large_padding: "Med stor utfylling"
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              background_image: "Bakgrunnsbilde"
+              gradient_opacity: "Gradientopasitet"
+              title: "Tittel"
+              body: "Brødtekst"
+              title_color: "Tittelfarge"
+              body_color: "Brødtekstfarge"
+          content_video:
+            name: "Videoinnhold"
+            settings:
+              with_large_padding: "Med stor utfylling"
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              gradient_opacity: "Gradientopasitet"
+              video_url: "Video-URL"
+          text_and_image:
+            name: "Tekst og bilde"
+            settings:
+              layout: "Oppsett"
+              title: "Tittel"
+              subtitle: "Undertittel"
+              text: "Beskrivelse"
+              image: "Bilde"
+              show_primary_cta: "Vis primær CTA"
+              primary_cta_link: "Primær CTA-lenke"
+          title_and_paragraph:
+            name: "Tittel og avsnitt"
+            settings:
+              title: "Tittel"
+              text: "Tekst"
+          full_width_image:
+            name: "Bilde i full bredde"
+            settings:
+              image: "Bilde"
+          new_organization:
+            name: "Ny organisasjon"
+            settings:
+              title: "Tittel"
+              body: "Brødtekst"
+          contact_split_with_pattern:
+            name: "Kontakt delt med mønster"
+            settings:
+              title: "Tittel"
+              subtitle: "Undertittel"
+              address: "Adresse"
+              email: "E-post"
+              phone: "Telefon"
+          contact_with_image:
+            name: "Kontakt med bilde"
+            settings:
+              title: "Tittel"
+              subtitle: "Undertittel"
+              layout: "Oppsett"
+              image: "Bilde"
+            form:
+              first_name: "Fornavn"
+              last_name: "Etternavn"
+              email: "E-post"
+              phone_number: "Telefonnummer"
+              message: "Melding"
+              send_message: "Send melding"
+          footer_02:
+            name: "Bunntekst #2"
+            settings:
+              caption: "Bildetekst"
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+          cta_simple_centered:
+            name: "CTA enkel sentrert"
+            settings:
+              with_large_padding: "Med stor utfylling"
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              title: "Tittel"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+              subtitle: "Undertittel"
+          cta_simple_centered_on_light_brand:
+            name: "CTA enkel sentrert på lys merkevare"
+            settings:
+              with_large_padding: "Med stor utfylling"
+              gradient_start: "Start på gradient"
+              gradient_end: "Slutt på gradient"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              title: "Tittel"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+              subtitle: "Undertittel"
+          cta_simple_justified_on_light_brand:
+            name: "CTA enkel justert på lys merkevare"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              title: "Tittel"
+              title_color: "Tittelfarge"
+          cta_split_with_image:
+            name: "CTA delt med bilde"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              title_color: "Tittelfarge"
+              title: "Tittel"
+          feature_simple:
+            name: "Funksjon enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              title: "Tittel"
+              subtitle: "Undertittel"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+          header_simple:
+            name: "Topptekst enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              gradient_opacity: "Gradientopasitet"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+              background_image: "Bakgrunnsbilde"
+              title: "Tittel"
+              with_large_padding: "Med stor polstring"
+              subtitle: "Undertittel"
+          header_with_stats:
+            name: "Topptekst med statistikk"
+            settings:
+              title: "Tittel"
+              subtitle: "Undertittel"
+              background_image: "Bakgrunnsbilde"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              gradient_opacity: "Gradientopasitet"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+          highlight_simple:
+            name: "Utheving enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              title: "Tittel"
+              title_color: "Tittelfarge"
+          logo_cloud_simple_with_heading:
+            name: "Logosky enkel med overskrift"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              with_title: "Vis tittel"
+              title: "Tittel"
+              title_color: "Tittelfarge"
+          new_latest:
+            name: "Siste nytt"
+            settings:
+              title: "Tittel"
+          our_latest_news:
+            name: "Våre siste nyheter"
+            settings:
+              title: "Tittel"
+            blocks:
+              label: "Nyhetssaker"
+              list_item:
+                image: "Bilde"
+                date: "Dato"
+                tag: "Tag"
+                title: "Tittel"
+                description: "Beskrivelse"
+                profile_picture: "Profilbilde"
+                author_name: "Forfatternavn"
+                author_function: "Forfatterfunksjon"
+          stat_simple:
+            name: "Statistikk enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+          testimonial_side_by_side:
+            name: "Uttalelse side ved side"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Uttalelse med stor profilbilde"
+            settings:
+              with_large_padding: "Med stor polstring"
+              content: "Innhold"
+              avatar: "Profilbilde"
+              full_name: "Fullt navn"
+              job_title: "Stillingstittel"
+          text_and_image_text_right_image_left:
+            name: "Tekst og bilde – tekst til høyre, bilde til venstre"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradient slutt"
+              title_color: "Tittelfarge"
+              description_color: "Beskrivelsesfarge"
+              image: "Bilde"
+              title: "Tittel"
+              description: "Beskrivelse"

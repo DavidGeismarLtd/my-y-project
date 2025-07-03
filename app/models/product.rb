@@ -32,6 +32,7 @@
 #  ranking_percentage                        :integer
 #  redirect_to_contact_form_for_registration :boolean          default(FALSE), not null
 #  sessions_selection_mode                   :string
+#  show_learning_item_content                :boolean          default(TRUE), not null
 #  show_price_details                        :boolean          default(TRUE), not null
 #  slug                                      :string
 #  stripe_product_description                :string

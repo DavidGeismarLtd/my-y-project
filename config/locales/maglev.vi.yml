@@ -30,17 +30,31 @@ vi:
           navbar_simple:
             name: "Tiêu đề đầu trang"
             settings:
+              with_cart: "Có giỏ hàng"
+              logo: "Lô-gô"
               mobile_logo: "Logo trên mobile"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
+              display_search: "Hiển thị tìm kiếm"
+          navbar_constrained:
+            name: "Thanh điều hướng giới hạn"
+            settings:
+              logo: "Lô-gô"
+              mobile_logo: "Biểu trưng di động"
+              login_link: "Liên kết đăng nhập"
+            blocks:
+              label: "Liên kết điều hướng"
+              menu_link:
+                link: "Liên kết"
           shop_all_products:
             name: "Tất cả sản phẩm"
             settings:
+              header_gradient_start: "Bắt đầu chuyển màu tiêu đề"
+              header_gradient_end: "Kết thúc gradient tiêu đề"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+              with_text: "Có văn bản"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               display_filters: "Hiển thị bộ lọc?"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
             blocks:
               label: "Sản phẩm"
               list_item:
@@ -49,34 +63,285 @@ vi:
           content_text_left:
             name: "Văn bản đơn giản"
             settings:
-              title: "Tiêu đề"
-              body: "Nội dung"
-              gradient_start:
+              with_large_padding: "Có khoảng cách lớn"
+              gradient_start: "Gradient start"
               gradient_end: "Màu kết thúc"
+              title: "Tiêu đề"
+              background_image: "Hình ảnh nền"
+              gradient_opacity: "Độ mờ gradient"
+              title_color: "Màu tiêu đề"
+              body: "Nội dung"
+              body_color: "Màu thân bài"
           select_account:
             name: "Chọn tài khoản"
             settings:
               title: "Tiêu đề chính"
+              individual_account_divider: "Tài khoản cá nhân"
               individual_account_title: "Tiêu đề"
               individual_account_body: "Văn bản"
+              team_account_divider: "Tài khoản nhóm"
               team_account_title: "Tiêu đề"
               team_account_body: "Văn bản"
+              existing_account_divider: "Tài khoản hiện có"
               existing_account_title: "Tiêu đề"
               existing_account_body: "Văn bản"
-              gradient_start:
-              gradient_end: "Màu kết thúc"
           contact_simple:
             name: "Liên hệ với chúng tôi"
             settings:
               title: "Tiêu đề phía trái"
               body: "Văn bản phía trái"
               form_title: "Tiêu đề biểu mẫu"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
           footer_01:
             name: "Chân trang"
             settings:
+              text_color: "Màu chữ"
               catch_phrase: "Câu khẩu hiệu"
               logo: "Lô-gô"
-              gradient_start: "Màu bắt đầu"
-              gradient_end: "Màu kết thúc"
+          hero_split_with_image:
+            name: "Chia theo hình ảnh"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              show_primary_cta: "Hiển thị CTA chính"
+              show_secondary_cta: "Hiển thị CTA phụ"
+              primary_cta_link: "Liên kết CTA chính"
+              secondary_cta_link: "Liên kết CTA phụ"
+              image: "Hình ảnh"
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+          author_simple:
+            name: "Tác giả #1"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+          all_categories:
+            name: "Tất cả chuyên mục"
+            settings:
+              with_text: "Với văn bản"
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+          shop_featured_products:
+            name: "Sản phẩm nổi bật"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              header_gradient_start: "Bắt đầu gradient tiêu đề"
+              header_gradient_end: "Kết thúc gradient tiêu đề"
+              with_text: "Với văn bản"
+              title: "Tiêu đề"
+              title_color: "Màu tiêu đề"
+              subtitle: "Phụ đề"
+              subtitle_color: "Màu phụ đề"
+          content_text_centered:
+            name: "Văn bản căn giữa"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              background_image: "Hình nền"
+              gradient_opacity: "Độ mờ gradient"
+              title: "Tiêu đề"
+              body: "Thân bài"
+              title_color: "Màu tiêu đề"
+              body_color: "Màu thân bài"
+          content_video:
+            name: "Video nội dung"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              gradient_opacity: "Độ mờ gradient"
+              video_url: "URL video"
+          text_and_image:
+            name: "Văn bản và hình ảnh"
+            settings:
+              layout: "Bố cục"
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              text: "Mô tả"
+              image: "Hình ảnh"
+              show_primary_cta: "Hiển thị nút kêu gọi hành động chính"
+              primary_cta_link: "Liên kết nút kêu gọi hành động chính"
+          title_and_paragraph:
+            name: "Tiêu đề và đoạn văn"
+            settings:
+              title: "Tiêu đề"
+              text: "Văn bản"
+          full_width_image:
+            name: "Hình ảnh toàn chiều rộng"
+            settings:
+              image: "Hình ảnh"
+          new_organization:
+            name: "Tổ chức mới"
+            settings:
+              title: "Tiêu đề"
+              body: "Thân bài"
+          contact_split_with_pattern:
+            name: "Chia phần liên hệ với mẫu"
+            settings:
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              address: "Địa chỉ"
+              email: "Email"
+              phone: "Điện thoại"
+          contact_with_image:
+            name: "Liên hệ với hình ảnh"
+            settings:
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              layout: "Bố cục"
+              image: "Hình ảnh"
+            form:
+              first_name: "Tên"
+              last_name: "Họ"
+              email: "Email"
+              phone_number: "Số điện thoại"
+              message: "Tin nhắn"
+              send_message: "Gửi tin nhắn"
+          footer_02:
+            name: "Chân trang #2"
+            settings:
+              caption: "Chú thích"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+          cta_simple_centered:
+            name: "CTA đơn giản căn giữa"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              show_primary_cta: "Hiển thị CTA chính"
+              show_secondary_cta: "Hiển thị CTA phụ"
+              title: "Tiêu đề"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+              subtitle: "Phụ đề"
+          cta_simple_centered_on_light_brand:
+            name: "CTA đơn giản căn giữa trên thương hiệu sáng"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              show_primary_cta: "Hiển thị CTA chính"
+              show_secondary_cta: "Hiển thị CTA phụ"
+              title: "Tiêu đề"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+              subtitle: "Phụ đề"
+          cta_simple_justified_on_light_brand:
+            name: "CTA đơn giản căn đều trên thương hiệu sáng"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              title: "Tiêu đề"
+              title_color: "Màu tiêu đề"
+          cta_split_with_image:
+            name: "CTA chia theo hình ảnh"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              show_primary_cta: "Hiển thị CTA chính"
+              show_secondary_cta: "Hiển thị CTA phụ"
+              title_color: "Màu tiêu đề"
+              title: "Tiêu đề"
+          feature_simple:
+            name: "Tính năng đơn giản"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+          header_simple:
+            name: "Tiêu đề đơn giản"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              gradient_opacity: "Độ mờ gradient"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+              background_image: "Hình nền"
+              title: "Tiêu đề"
+              with_large_padding: "Đệm lớn"
+              subtitle: "Phụ đề"
+          header_with_stats:
+            name: "Tiêu đề với số liệu"
+            settings:
+              title: "Tiêu đề"
+              subtitle: "Phụ đề"
+              background_image: "Hình nền"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              gradient_opacity: "Độ mờ gradient"
+              title_color: "Màu tiêu đề"
+              subtitle_color: "Màu phụ đề"
+          highlight_simple:
+            name: "Tính năng nổi bật đơn giản"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              title: "Tiêu đề"
+              title_color: "Màu tiêu đề"
+          logo_cloud_simple_with_heading:
+            name: "Đám mây logo đơn giản với tiêu đề"
+            settings:
+              with_large_padding: "Đệm lớn"
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              with_title: "Hiển thị tiêu đề"
+              title: "Tiêu đề"
+              title_color: "Màu tiêu đề"
+          new_latest:
+            name: "Tin tức mới nhất"
+            settings:
+              title: "Tiêu đề"
+          our_latest_news:
+            name: "Tin tức mới nhất của chúng tôi"
+            settings:
+              title: "Tiêu đề"
+            blocks:
+              label: "Các mục tin tức"
+              list_item:
+                image: "Hình ảnh"
+                date: "Ngày"
+                tag: "Thẻ"
+                title: "Tiêu đề"
+                description: "Mô tả"
+                profile_picture: "Hình ảnh hồ sơ"
+                author_name: "Tên tác giả"
+                author_function: "Chức năng tác giả"
+          stat_simple:
+            name: "Thống kê đơn giản"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+          testimonial_side_by_side:
+            name: "Lời chứng thực song song"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Lời chứng thực với ảnh đại diện lớn"
+            settings:
+              with_large_padding: "Đệm lớn"
+              content: "Nội dung"
+              avatar: "Ảnh đại diện"
+              full_name: "Họ và tên"
+              job_title: "Chức danh công việc"
+          text_and_image_text_right_image_left:
+            name: "Văn bản và hình ảnh - văn bản bên phải, hình ảnh bên trái"
+            settings:
+              gradient_start: "Bắt đầu gradient"
+              gradient_end: "Kết thúc gradient"
+              title_color: "Màu tiêu đề"
+              description_color: "Màu mô tả"
+              image: "Hình ảnh"
+              title: "Tiêu đề"
+              description: "Mô tả"

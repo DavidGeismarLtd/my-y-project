@@ -95,7 +95,7 @@ module RiseUp
         logo_url: @decrypted_params['logo_url'],
         with_lms_item: @decrypted_params['with_lms_item'] || false,
         rise_up_session_mode: @decrypted_params['rise_up_session_mode'] || 'session',
-        riseup_mode: @decrypted_params['riseup_mode'] || 'production'
+        riseup_mode: @decrypted_params['riseup_mode'] || 'production',
       }
     end
 

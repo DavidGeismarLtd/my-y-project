@@ -30,17 +30,31 @@ nl:
           navbar_simple:
             name: "Koptekst"
             settings:
+              with_cart: "Met winkelwagen"
+              logo: "Logo"
               mobile_logo: "Mobiel logo"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
+              display_search: "Zoek weergeven"
+          navbar_constrained:
+            name: "Navigatiebalk Beperkt"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Mobiel logo"
+              login_link: "Inloglink"
+            blocks:
+              label: "Navigatielinks"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Alle producten"
             settings:
+              header_gradient_start: "Start van headerverloop"
+              header_gradient_end: "Eind van headerverloop"
+              title_color: "Kleurtitel"
+              subtitle_color: "Ondertitel kleur"
+              with_text: "Met tekst"
               title: "Titel"
               subtitle: "Ondertitel"
               display_filters: "Filter weergeven?"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
             blocks:
               label: "Producten"
               list_item:
@@ -49,34 +63,285 @@ nl:
           content_text_left:
             name: "Eenvoudige tekst"
             settings:
-              title: "Titel"
-              body: "Hoofdtekst"
-              gradient_start:
+              with_large_padding: "Met grote marge"
+              gradient_start: "Gradient start"
               gradient_end: "Eindkleur"
+              title: "Titel"
+              background_image: "Achtergrondafbeelding"
+              gradient_opacity: "Doorzichtigheid verloop"
+              title_color: "Kleurtitel"
+              body: "Hoofdtekst"
+              body_color: "Tekstkleur"
           select_account:
             name: "Account selecteren"
             settings:
               title: "Hoofdtitel"
+              individual_account_divider: "Persoonlijk account"
               individual_account_title: "Titel"
               individual_account_body: "Tekst"
+              team_account_divider: "Teamaccount"
               team_account_title: "Titel"
               team_account_body: "Tekst"
+              existing_account_divider: "Bestaand account"
               existing_account_title: "Titel"
               existing_account_body: "Tekst"
-              gradient_start:
-              gradient_end: "Eindkleur"
           contact_simple:
             name: "Contact opnemen"
             settings:
               title: "Linker titel"
               body: "Linker tekst"
               form_title: "Formuliertitel"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
           footer_01:
             name: "Voettekst"
             settings:
+              text_color: "Tekstkleur"
               catch_phrase: "Pakkende uitdrukking"
               logo: "Logo"
-              gradient_start: "Startkleur"
-              gradient_end: "Eindkleur"
+          hero_split_with_image:
+            name: "Verdeling met afbeelding"
+            settings:
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              show_primary_cta: "Primaire CTA weergeven"
+              show_secondary_cta: "Secundaire CTA weergeven"
+              primary_cta_link: "Link primaire CTA"
+              secondary_cta_link: "Link secundaire CTA"
+              image: "Afbeelding"
+              title: "Titel"
+              subtitle: "Ondertitel"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+          author_simple:
+            name: "Auteurs #1"
+            settings:
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde verloop"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+              title: "Titel"
+              subtitle: "Ondertitel"
+          all_categories:
+            name: "Alle categorieën"
+            settings:
+              with_text: "Met tekst"
+              title: "Titel"
+              subtitle: "Ondertitel"
+          shop_featured_products:
+            name: "Aanbevolen producten"
+            settings:
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde verloop"
+              header_gradient_start: "Begin van headerverloop"
+              header_gradient_end: "Einde van headerverloop"
+              with_text: "Met tekst"
+              title: "Titel"
+              title_color: "Kleurtitel"
+              subtitle: "Ondertitel"
+              subtitle_color: "Onderstitelkleur"
+          content_text_centered:
+            name: "Tekst gecentreerd"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              background_image: "Achtergrondafbeelding"
+              gradient_opacity: "Doorzichtigheid verloop"
+              title: "Titel"
+              body: "Hoofdtekst"
+              title_color: "Kleur titel"
+              body_color: "Tekstkleur"
+          content_video:
+            name: "Inhoud video"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              gradient_opacity: "Doorzichtigheid verloop"
+              video_url: "Video URL"
+          text_and_image:
+            name: "Tekst en afbeelding"
+            settings:
+              layout: "Indeling"
+              title: "Titel"
+              subtitle: "Ondertitel"
+              text: "Omschrijving"
+              image: "Afbeelding"
+              show_primary_cta: "Primaire CTA weergeven"
+              primary_cta_link: "Primaire CTA-link"
+          title_and_paragraph:
+            name: "Titel en alinea"
+            settings:
+              title: "Titel"
+              text: "Tekst"
+          full_width_image:
+            name: "Afbeelding over volledige breedte"
+            settings:
+              image: "Afbeelding"
+          new_organization:
+            name: "Nieuwe organisatie"
+            settings:
+              title: "Titel"
+              body: "Hoofdtekst"
+          contact_split_with_pattern:
+            name: "Contact verdeling met patroon"
+            settings:
+              title: "Titel"
+              subtitle: "Ondertitel"
+              address: "Adres"
+              email: "E-mailadres"
+              phone: "Telefoonnummer"
+          contact_with_image:
+            name: "Contact met afbeelding"
+            settings:
+              title: "Titel"
+              subtitle: "Ondertitel"
+              layout: "Indeling"
+              image: "Afbeelding"
+            form:
+              first_name: "Voornaam"
+              last_name: "Achternaam"
+              email: "E-mailadres"
+              phone_number: "Telefoonnummer"
+              message: "Bericht"
+              send_message: "Bericht verzenden"
+          footer_02:
+            name: "Voettekst #2"
+            settings:
+              caption: "Bijschrift"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+          cta_simple_centered:
+            name: "Eenvoudige CTA gecentreerd"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              show_primary_cta: "Primaire CTA weergeven"
+              show_secondary_cta: "Secundaire CTA weergeven"
+              title: "Titel"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+              subtitle: "Ondertitel"
+          cta_simple_centered_on_light_brand:
+            name: "CTA eenvoudig gecentreerd op lichte merkkleur"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              show_primary_cta: "Primaire CTA weergeven"
+              show_secondary_cta: "Secundaire CTA weergeven"
+              title: "Titel"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+              subtitle: "Ondertitel"
+          cta_simple_justified_on_light_brand:
+            name: "Eenvoudige CTA uitgelijnd op lichte achtergrond"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde verloop"
+              title: "Titel"
+              title_color: "Kleur titel"
+          cta_split_with_image:
+            name: "Verdeling CTA met afbeelding"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van het verloop"
+              show_primary_cta: "Primaire CTA weergeven"
+              show_secondary_cta: "Secundaire CTA weergeven"
+              title_color: "Kleur titel"
+              title: "Titel"
+          feature_simple:
+            name: "Eenvoudige functie"
+            settings:
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              title: "Titel"
+              subtitle: "Ondertitel"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+          header_simple:
+            name: "Eenvoudige header"
+            settings:
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              gradient_opacity: "Verloopdekking"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+              background_image: "Achtergrondafbeelding"
+              title: "Titel"
+              with_large_padding: "Met grote padding"
+              subtitle: "Ondertitel"
+          header_with_stats:
+            name: "Header met statistieken"
+            settings:
+              title: "Titel"
+              subtitle: "Ondertitel"
+              background_image: "Achtergrondafbeelding"
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              gradient_opacity: "Doorzichtigheid verloop"
+              title_color: "Kleur titel"
+              subtitle_color: "Kleur ondertitel"
+          highlight_simple:
+            name: "Eenvoudige markering"
+            settings:
+              gradient_start: "Begin van verloop"
+              gradient_end: "Einde van verloop"
+              title: "Titel"
+              title_color: "Kleur titel"
+          logo_cloud_simple_with_heading:
+            name: "Eenvoudige logowolk met kop"
+            settings:
+              with_large_padding: "Met grote padding"
+              gradient_start: "Begin van het verloop"
+              gradient_end: "Einde van verloop"
+              with_title: "Toon titel"
+              title: "Titel"
+              title_color: "Kleur titel"
+          new_latest:
+            name: "Laatste nieuws"
+            settings:
+              title: "Titel"
+          our_latest_news:
+            name: "Ons laatste nieuws"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Nieuwsposten"
+              list_item:
+                image: "Afbeelding"
+                date: "Datum"
+                tag: "Tag"
+                title: "Titel"
+                description: "Omschrijving"
+                profile_picture: "Profielfoto"
+                author_name: "Auteur naam"
+                author_function: "Auteur Functie"
+          stat_simple:
+            name: "Eenvoudige statistiek"
+            settings:
+              gradient_start: "Begin van het verloop"
+              gradient_end: "Einde van het verloop"
+          testimonial_side_by_side:
+            name: "Getuigenissen naast elkaar"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Getuigenis met grote avatar"
+            settings:
+              with_large_padding: "Met grote marge"
+              content: "Inhoud"
+              avatar: "Avatar"
+              full_name: "Volledige naam"
+              job_title: "Functietitel"
+          text_and_image_text_right_image_left:
+            name: "Tekst en afbeelding - tekst rechts, afbeelding links"
+            settings:
+              gradient_start: "Begin van het verloop"
+              gradient_end: "Einde van verloop"
+              title_color: "Kleurtitel"
+              description_color: "Kleur omschrijving"
+              image: "Afbeelding"
+              title: "Titel"
+              description: "Omschrijving"

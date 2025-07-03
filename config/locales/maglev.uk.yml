@@ -30,17 +30,31 @@ uk:
           navbar_simple:
             name: "Заголовок"
             settings:
+              with_cart: "З кошиком"
+              logo: "Логотип"
               mobile_logo: "Логотип для мобільних пристроїв"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
+              display_search: "Показ пошуку"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "Логотип"
+              mobile_logo: "Мобільний логотип"
+              login_link: "Посилання для входу"
+            blocks:
+              label: "Навігаційні посилання"
+              menu_link:
+                link: "Посилання"
           shop_all_products:
             name: "Всі продукти"
             settings:
+              header_gradient_start: "Початковий колір градієнта заголовка"
+              header_gradient_end: "Кінець градієнта заголовка"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+              with_text: "З текстом"
               title: "Заголовок"
               subtitle: "Субтитри"
               display_filters: "Відображати фільтр?"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
             blocks:
               label: "Продукти"
               list_item:
@@ -49,34 +63,285 @@ uk:
           content_text_left:
             name: "Простий текст"
             settings:
-              title: "Заголовок"
-              body: "Текст"
-              gradient_start:
+              with_large_padding: "З великим відступом"
+              gradient_start: "Gradient start"
               gradient_end: "Кінцевий колір"
+              title: "Заголовок"
+              background_image: "Фонове зображення"
+              gradient_opacity: "Непрозорість градієнта"
+              title_color: "Колір заголовка"
+              body: "Текст"
+              body_color: "Колір тіла"
           select_account:
             name: "Виберіть обліковий запис"
             settings:
               title: "Основний заголовок"
+              individual_account_divider: "Особистий обліковий запис"
               individual_account_title: "Заголовок"
               individual_account_body: "Текст"
+              team_account_divider: "Командний обліковий запис"
               team_account_title: "Заголовок"
               team_account_body: "Текст"
+              existing_account_divider: "Наявний обліковий запис"
               existing_account_title: "Заголовок"
               existing_account_body: "Текст"
-              gradient_start:
-              gradient_end: "Кінцевий колір"
           contact_simple:
             name: "Зв'яжіться з нами"
             settings:
               title: "Лівий заголовок"
               body: "Текст зліва"
               form_title: "Назва форми"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
           footer_01:
             name: "Нижній колонтитул"
             settings:
+              text_color: "Колір тексту"
               catch_phrase: "Слоган"
               logo: "Логотип"
-              gradient_start: "Початковий колір"
-              gradient_end: "Кінцевий колір"
+          hero_split_with_image:
+            name: "Розділення із зображенням"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              show_primary_cta: "Показати основний CTA"
+              show_secondary_cta: "Показати додатковий CTA"
+              primary_cta_link: "Посилання на основний CTA"
+              secondary_cta_link: "Посилання на додатковий CTA"
+              image: "Зображення"
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+          author_simple:
+            name: "Автори #1"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+              title: "Заголовок"
+              subtitle: "Субтитри"
+          all_categories:
+            name: "Усі категорії"
+            settings:
+              with_text: "З текстом"
+              title: "Заголовок"
+              subtitle: "Субтитри"
+          shop_featured_products:
+            name: "Рекомендовані продукти"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              header_gradient_start: "Початок градієнта заголовка"
+              header_gradient_end: "Кінець градієнта заголовка"
+              with_text: "З текстом"
+              title: "Заголовок"
+              title_color: "Колір заголовка"
+              subtitle: "Субтитри"
+              subtitle_color: "Колір субтитрів"
+          content_text_centered:
+            name: "Текст по центру"
+            settings:
+              with_large_padding: "З великим відступом"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              background_image: "Фонове зображення"
+              gradient_opacity: "Непрозорість градієнта"
+              title: "Заголовок"
+              body: "Тіло"
+              title_color: "Колір заголовка"
+              body_color: "Колір тіла"
+          content_video:
+            name: "Контентне відео"
+            settings:
+              with_large_padding: "З великим відступом"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              gradient_opacity: "Непрозорість градієнта"
+              video_url: "URL відео"
+          text_and_image:
+            name: "Текст і зображення"
+            settings:
+              layout: "Макет"
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              text: "Опис"
+              image: "Зображення"
+              show_primary_cta: "Показати основний CTA"
+              primary_cta_link: "Посилання на основний CTA"
+          title_and_paragraph:
+            name: "Заголовок і абзац"
+            settings:
+              title: "Заголовок"
+              text: "Текст"
+          full_width_image:
+            name: "Зображення на всю ширину"
+            settings:
+              image: "Зображення"
+          new_organization:
+            name: "Нова організація"
+            settings:
+              title: "Заголовок"
+              body: "Тіло"
+          contact_split_with_pattern:
+            name: "Контакт, розділений візерунком"
+            settings:
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              address: "Адреса"
+              email: "Ел. адреса"
+              phone: "Телефон"
+          contact_with_image:
+            name: "Контакт із зображенням"
+            settings:
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              layout: "Макет"
+              image: "Зображення"
+            form:
+              first_name: "Ім'я"
+              last_name: "Прізвище"
+              email: "Ел. адреса"
+              phone_number: "Номер телефону"
+              message: "Повідомлення"
+              send_message: "Надіслати повідомлення"
+          footer_02:
+            name: "Нижній колонтитул #2"
+            settings:
+              caption: "Підпис"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+          cta_simple_centered:
+            name: "Простий CTA по центру"
+            settings:
+              with_large_padding: "З великим відступом"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              show_primary_cta: "Показати основний CTA"
+              show_secondary_cta: "Показати додатковий CTA"
+              title: "Заголовок"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+              subtitle: "Субтитри"
+          cta_simple_centered_on_light_brand:
+            name: "Простий CTA по центру на світлому бренді"
+            settings:
+              with_large_padding: "З великим відступом"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              show_primary_cta: "Показати основний CTA"
+              show_secondary_cta: "Показати додатковий CTA"
+              title: "Заголовок"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+              subtitle: "Субтитри"
+          cta_simple_justified_on_light_brand:
+            name: "CTA simple justified on light brand"
+            settings:
+              with_large_padding: "З великим заповненням"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              title: "Заголовок"
+              title_color: "Колір заголовка"
+          cta_split_with_image:
+            name: "CTA split with image"
+            settings:
+              with_large_padding: "З великим заповненням"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              show_primary_cta: "Показати основний CTA"
+              show_secondary_cta: "Показати додатковий CTA"
+              title_color: "Колір заголовка"
+              title: "Заголовок"
+          feature_simple:
+            name: "Feature simple"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+          header_simple:
+            name: "Header simple"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              gradient_opacity: "Непрозорість градієнта"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+              background_image: "Фонове зображення"
+              title: "Заголовок"
+              with_large_padding: "З великим заповненням"
+              subtitle: "Субтитри"
+          header_with_stats:
+            name: "Header with stats"
+            settings:
+              title: "Заголовок"
+              subtitle: "Субтитри"
+              background_image: "Фонове зображення"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              gradient_opacity: "Непрозорість градієнта"
+              title_color: "Колір заголовка"
+              subtitle_color: "Колір субтитрів"
+          highlight_simple:
+            name: "Highlight simple"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              title: "Заголовок"
+              title_color: "Колір заголовка"
+          logo_cloud_simple_with_heading:
+            name: "Logo cloud simple with heading"
+            settings:
+              with_large_padding: "З великим заповненням"
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              with_title: "Показати заголовок"
+              title: "Заголовок"
+              title_color: "Колір заголовка"
+          new_latest:
+            name: "Останні новини"
+            settings:
+              title: "Заголовок"
+          our_latest_news:
+            name: "Наші останні новини"
+            settings:
+              title: "Заголовок"
+            blocks:
+              label: "Елементи новин"
+              list_item:
+                image: "Зображення"
+                date: "Дата"
+                tag: "Тег"
+                title: "Заголовок"
+                description: "Опис"
+                profile_picture: "Фотографія профілю"
+                author_name: "Ім'я автора"
+                author_function: "Роль автора"
+          stat_simple:
+            name: "Stat simple"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+          testimonial_side_by_side:
+            name: "Testimonial side by side"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Testimonial with large avatar"
+            settings:
+              with_large_padding: "З великим заповненням"
+              content: "Зміст"
+              avatar: "Аватар"
+              full_name: "Ім'я та прізвище"
+              job_title: "Посада"
+          text_and_image_text_right_image_left:
+            name: "Text and image - text right, image left"
+            settings:
+              gradient_start: "Початок градієнта"
+              gradient_end: "Кінець градієнта"
+              title_color: "Колір заголовка"
+              description_color: "Колір опису"
+              image: "Зображення"
+              title: "Заголовок"
+              description: "Опис"

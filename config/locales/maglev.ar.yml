@@ -30,17 +30,31 @@ ar:
           navbar_simple:
             name: "عنوان"
             settings:
+              with_cart: "مع عربة التسوق"
+              logo: "شعار"
               mobile_logo: "شعار الجوال"
-              gradient_start: "لون البداية"
-              gradient_end: "لون النهاية"
+              display_search: "عرض البحث"
+          navbar_constrained:
+            name: "شريط التنقل مقيد"
+            settings:
+              logo: "شعار"
+              mobile_logo: "شعار الهاتف المحمول"
+              login_link: "رابط تسجيل الدخول"
+            blocks:
+              label: "روابط التنقل"
+              menu_link:
+                link: "الرابط"
           shop_all_products:
             name: "جميع المُنتجات"
             settings:
+              header_gradient_start: "بداية تدرج لون الرأس"
+              header_gradient_end: "نهاية تدرج لون الرأس"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              with_text: "مع نص"
               title: "العنوان"
               subtitle: "عنوان فرعي"
               display_filters: "عرض عامل <span translate=\\\"no\\\">الترشيح</span>؟"
-              gradient_start: "لون البداية"
-              gradient_end: "لون النهاية"
             blocks:
               label: "المُنتجات"
               list_item:
@@ -49,34 +63,285 @@ ar:
           content_text_left:
             name: "نص بسيط"
             settings:
-              title: "العنوان"
-              body: "نص"
-              gradient_start:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "Gradient start"
               gradient_end: "لون النهاية"
+              title: "العنوان"
+              background_image: "صورة الخلفية"
+              gradient_opacity: "تعتيم التدرج"
+              title_color: "لون العنوان"
+              body: "نص"
+              body_color: "لون الجسم"
           select_account:
             name: "تحديد حساب"
             settings:
               title: "العنوان الرئيسي"
+              individual_account_divider: "حساب فردي"
               individual_account_title: "العنوان"
               individual_account_body: "نص"
+              team_account_divider: "حساب فريق"
               team_account_title: "العنوان"
               team_account_body: "نص"
+              existing_account_divider: "حساب حالي"
               existing_account_title: "العنوان"
               existing_account_body: "نص"
-              gradient_start:
-              gradient_end: "لون النهاية"
           contact_simple:
             name: "اتصل بنا"
             settings:
               title: "العنوان الأيسر"
               body: "النص الأيسر"
               form_title: "عنوان النموذج"
-              gradient_start: "لون البداية"
-              gradient_end: "لون النهاية"
           footer_01:
             name: "التذييل"
             settings:
+              text_color: "لون النص"
               catch_phrase: "عبارة عامة"
               logo: "شعار"
-              gradient_start: "لون البداية"
-              gradient_end: "لون النهاية"
+          hero_split_with_image:
+            name: "تقسيم مع صورة"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              show_primary_cta: "إظهار CTA الأساسي"
+              show_secondary_cta: "إظهار CTA الثانوي"
+              primary_cta_link: "رابط CTA الأساسي"
+              secondary_cta_link: "رابط CTA الثانوي"
+              image: "صورة"
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+          author_simple:
+            name: "المؤلفون #1"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+          all_categories:
+            name: "جميع الفئات"
+            settings:
+              with_text: "مع نص"
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+          shop_featured_products:
+            name: "المنتجات المميزة"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              header_gradient_start: "بداية تدرج لون الرأس"
+              header_gradient_end: "نهاية تدرج لون الرأس"
+              with_text: "مع نص"
+              title: "العنوان"
+              title_color: "لون العنوان"
+              subtitle: "ترجمة الشاشة"
+              subtitle_color: "لون ترجمة الشاشة"
+          content_text_centered:
+            name: "نص مُمركز"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              background_image: "صورة الخلفية"
+              gradient_opacity: "تعتيم التدرج"
+              title: "العنوان"
+              body: "الجسم"
+              title_color: "لون العنوان"
+              body_color: "لون الجسم"
+          content_video:
+            name: "فيديو المحتوى"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              gradient_opacity: "تعتيم التدرج"
+              video_url: "عنوان URL للفيديو"
+          text_and_image:
+            name: "نص و صورة"
+            settings:
+              layout: "التخطيط"
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+              text: "الوصف"
+              image: "صورة"
+              show_primary_cta: "إظهار الحث على اتخاذ إجراء أساسي"
+              primary_cta_link: "رابط CTA الأساسي"
+          title_and_paragraph:
+            name: "عنوان وفقرة"
+            settings:
+              title: "العنوان"
+              text: "نص"
+          full_width_image:
+            name: "صورة بعرض كامل"
+            settings:
+              image: "صورة"
+          new_organization:
+            name: "منظمة جديدة"
+            settings:
+              title: "العنوان"
+              body: "الجسم"
+          contact_split_with_pattern:
+            name: "جهة اتصال مقسمة بنمط"
+            settings:
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+              address: "العنوان"
+              email: "البريد الإلكتروني"
+              phone: "الهاتف"
+          contact_with_image:
+            name: "اتصل بالصورة"
+            settings:
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+              layout: "التخطيط"
+              image: "صورة"
+            form:
+              first_name: "الاسم الأول"
+              last_name: "الاسم الأخير"
+              email: "البريد الإلكتروني"
+              phone_number: "رقم الهاتف"
+              message: "رسالة"
+              send_message: "إرسال رسالة"
+          footer_02:
+            name: "تذييل #2"
+            settings:
+              caption: "تسمية توضيحية"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+          cta_simple_centered:
+            name: "CTA بسيط مُمركز"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              show_primary_cta: "إظهار CTA الأساسي"
+              show_secondary_cta: "إظهار CTA الثانوي"
+              title: "العنوان"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              subtitle: "ترجمة الشاشة"
+          cta_simple_centered_on_light_brand:
+            name: "CTA بسيط مُمركز على علامة تجارية فاتحة"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              show_primary_cta: "إظهار CTA الأساسي"
+              show_secondary_cta: "إظهار الحث على اتخاذ إجراء الثانوي"
+              title: "العنوان"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              subtitle: "ترجمة الشاشة"
+          cta_simple_justified_on_light_brand:
+            name: "CTA بسيط بتبرير على العلامة التجارية الفاتحة"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              title: "العنوان"
+              title_color: "لون العنوان"
+          cta_split_with_image:
+            name: "تقسيم CTA مع صورة"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              show_primary_cta: "إظهار CTA الأساسي"
+              show_secondary_cta: "إظهار الحث على اتخاذ إجراء الثانوي"
+              title_color: "لون العنوان"
+              title: "العنوان"
+          feature_simple:
+            name: "ميزة بسيطة"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+          header_simple:
+            name: "رأس بسيط"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              gradient_opacity: "تعتيم التدرج"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              background_image: "صورة الخلفية"
+              title: "العنوان"
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              subtitle: "ترجمة الشاشة"
+          header_with_stats:
+            name: "رأس مع إحصائيات"
+            settings:
+              title: "العنوان"
+              subtitle: "ترجمة الشاشة"
+              background_image: "صورة الخلفية"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              gradient_opacity: "تعتيم التدرج"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+          highlight_simple:
+            name: "تمييز بسيط"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              title: "العنوان"
+              title_color: "لون العنوان"
+          logo_cloud_simple_with_heading:
+            name: "سحابة شعار بسيطة مع عنوان"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              with_title: "إظهار العنوان"
+              title: "العنوان"
+              title_color: "لون العنوان"
+          new_latest:
+            name: "آخر الأخبار"
+            settings:
+              title: "العنوان"
+          our_latest_news:
+            name: "آخر أخبارنا"
+            settings:
+              title: "العنوان"
+            blocks:
+              label: "بنود الأخبار"
+              list_item:
+                image: "صورة"
+                date: "التاريخ"
+                tag: "علامة"
+                title: "العنوان"
+                description: "الوصف"
+                profile_picture: "صورة الملف الشخصي"
+                author_name: "اسم المؤلف"
+                author_function: "وظيفة المؤلف"
+          stat_simple:
+            name: "إحصائية بسيطة"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+          testimonial_side_by_side:
+            name: "شهادة جنبًا إلى جنب"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "شهادة مع الصورة الرمزية الكبيرة"
+            settings:
+              with_large_padding: "مع مساحة متروكة كبيرة"
+              content: "محتوى"
+              avatar: "الصورة الرمزية"
+              full_name: "الاسم بالكامل"
+              job_title: "المسمى الوظيفي"
+          text_and_image_text_right_image_left:
+            name: "نص وصورة - النص على اليمين والصورة على اليسار"
+            settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
+              title_color: "لون العنوان"
+              description_color: "لون الوصف"
+              image: "صورة"
+              title: "العنوان"
+              description: "الوصف"

@@ -30,17 +30,31 @@ th:
           navbar_simple:
             name: "ส่วนหัว"
             settings:
+              with_cart: "With cart"
+              logo: "โลโก้"
               mobile_logo: "โลโก้สำหรับมือถือ"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสิ้นสุด"
+              display_search: "Display search"
+          navbar_constrained:
+            name: "Navbar ที่ถูกจำกัด"
+            settings:
+              logo: "โลโก้"
+              mobile_logo: "โลโก้บนมือถือ"
+              login_link: "ลิงก์เข้าสู่ระบบ"
+            blocks:
+              label: "ลิงก์นำทาง"
+              menu_link:
+                link: "ลิงก์"
           shop_all_products:
             name: "สินค้าทั้งหมด"
             settings:
+              header_gradient_start: "Header gradient start"
+              header_gradient_end: "ส่วนท้ายของการไล่ระดับสีส่วนหัว"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีของคำบรรยาย"
+              with_text: "With text"
               title: "ชื่อ"
               subtitle: "คำบรรยาย"
               display_filters: "แสดงตัวกรอง?"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสิ้นสุด"
             blocks:
               label: "ผลิตภัณฑ์"
               list_item:
@@ -49,34 +63,285 @@ th:
           content_text_left:
             name: "ข้อความธรรมดา"
             settings:
-              title: "ชื่อ"
-              body: "ร่างกาย"
-              gradient_start:
+              with_large_padding: "With large padding"
+              gradient_start: "Gradient start"
               gradient_end: "สีสิ้นสุด"
+              title: "ชื่อ"
+              background_image: "ภาพพื้นหลัง"
+              gradient_opacity: "ความทึบแสงของการไล่ระดับสี"
+              title_color: "สีชื่อเรื่อง"
+              body: "ร่างกาย"
+              body_color: "สีเนื้อหา"
           select_account:
             name: "เลือกบัญชี"
             settings:
               title: "ชื่อเรื่องหลัก"
+              individual_account_divider: "บัญชีส่วนบุคคล"
               individual_account_title: "ชื่อ"
               individual_account_body: "ข้อความ"
+              team_account_divider: "บัญชีทีม"
               team_account_title: "ชื่อ"
               team_account_body: "ข้อความ"
+              existing_account_divider: "บัญชีที่มีอยู่"
               existing_account_title: "ชื่อ"
               existing_account_body: "ข้อความ"
-              gradient_start:
-              gradient_end: "สีสิ้นสุด"
           contact_simple:
             name: "ติดต่อเรา"
             settings:
               title: "ชื่อเรื่องด้านซ้าย"
               body: "ข้อความด้านซ้าย"
               form_title: "ชื่อฟอร์ม"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสุดท้าย"
           footer_01:
             name: "ส่วนท้าย"
             settings:
+              text_color: "สีอักษร"
               catch_phrase: "สโลแกน"
               logo: "โลโก้"
-              gradient_start: "สีเริ่มต้น"
-              gradient_end: "สีสิ้นสุด"
+          hero_split_with_image:
+            name: "แยกกับภาพ"
+            settings:
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              show_primary_cta: "แสดง CTA หลัก"
+              show_secondary_cta: "แสดง CTA รอง"
+              primary_cta_link: "ลิงก์ CTA หลัก"
+              secondary_cta_link: "ลิงก์ CTA รอง"
+              image: "รูปภาพ"
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+          author_simple:
+            name: "ผู้สร้าง #1"
+            settings:
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+          all_categories:
+            name: "หมวดหมู่ทั้งหมด"
+            settings:
+              with_text: "พร้อมข้อความ"
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+          shop_featured_products:
+            name: "ผลิตภัณฑ์แนะนำ"
+            settings:
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              header_gradient_start: "จุดเริ่มต้นของการไล่ระดับสีส่วนหัว"
+              header_gradient_end: "ส่วนท้ายของการไล่ระดับสีส่วนหัว"
+              with_text: "พร้อมข้อความ"
+              title: "ชื่อ"
+              title_color: "สีชื่อเรื่อง"
+              subtitle: "คำบรรยาย"
+              subtitle_color: "สีคำบรรยาย"
+          content_text_centered:
+            name: "ข้อความกึ่งกลาง"
+            settings:
+              with_large_padding: "มีระยะห่างขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              background_image: "ภาพพื้นหลัง"
+              gradient_opacity: "ความทึบแสงของการไล่ระดับสี"
+              title: "ชื่อ"
+              body: "เนื้อหา"
+              title_color: "สีชื่อเรื่อง"
+              body_color: "สีเนื้อหา"
+          content_video:
+            name: "วิดีโอเนื้อหา"
+            settings:
+              with_large_padding: "มีระยะห่างขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              gradient_opacity: "ความทึบแสงของการไล่ระดับสี"
+              video_url: "URL วิดีโอ"
+          text_and_image:
+            name: "ข้อความและภาพ"
+            settings:
+              layout: "เค้าโครง"
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              text: "คำอธิบาย"
+              image: "รูปภาพ"
+              show_primary_cta: "แสดง CTA หลัก"
+              primary_cta_link: "ลิงก์ CTA หลัก"
+          title_and_paragraph:
+            name: "ชื่อเรื่องและย่อหน้า"
+            settings:
+              title: "ชื่อ"
+              text: "ข้อความ"
+          full_width_image:
+            name: "ภาพแบบเต็มความกว้าง"
+            settings:
+              image: "รูปภาพ"
+          new_organization:
+            name: "องค์กรใหม่"
+            settings:
+              title: "ชื่อ"
+              body: "เนื้อหา"
+          contact_split_with_pattern:
+            name: "แยกส่วนการติดต่อกับรูปแบบ"
+            settings:
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              address: "ที่อยู่"
+              email: "อีเมล"
+              phone: "โทรศัพท์"
+          contact_with_image:
+            name: "ติดต่อพร้อมภาพ"
+            settings:
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              layout: "เค้าโครง"
+              image: "รูปภาพ"
+            form:
+              first_name: "ชื่อ"
+              last_name: "นามสกุล"
+              email: "อีเมล"
+              phone_number: "หมายเลขโทรศัพท์"
+              message: "ข้อความ"
+              send_message: "ส่งข้อความ"
+          footer_02:
+            name: "ส่วนท้าย #2"
+            settings:
+              caption: "คำบรรยาย"
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+          cta_simple_centered:
+            name: "CTA กึ่งกลางแบบเรียบง่าย"
+            settings:
+              with_large_padding: "มีระยะห่างขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              show_primary_cta: "แสดง CTA หลัก"
+              show_secondary_cta: "แสดง CTA รอง"
+              title: "ชื่อ"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+              subtitle: "คำบรรยาย"
+          cta_simple_centered_on_light_brand:
+            name: "CTA กึ่งกลางแบบเรียบง่ายบนแบรนด์สีอ่อน"
+            settings:
+              with_large_padding: "มีระยะห่างขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
+              gradient_end: "ส่วนท้ายของการไล่ระดับสี"
+              show_primary_cta: "แสดง CTA หลัก"
+              show_secondary_cta: "แสดง CTA รอง"
+              title: "ชื่อ"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+              subtitle: "คำบรรยาย"
+          cta_simple_justified_on_light_brand:
+            name: "CTA แบบเรียบง่าย จัดแนวบนแบรนด์สีอ่อน"
+            settings:
+              with_large_padding: "มีการเว้นระยะขอบขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              title: "ชื่อ"
+              title_color: "สีชื่อเรื่อง"
+          cta_split_with_image:
+            name: "CTA แยกส่วนพร้อมภาพ"
+            settings:
+              with_large_padding: "มีการเว้นระยะขอบขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              show_primary_cta: "แสดง CTA หลัก"
+              show_secondary_cta: "แสดง CTA รอง"
+              title_color: "สีชื่อเรื่อง"
+              title: "ชื่อ"
+          feature_simple:
+            name: "คุณลักษณะ อย่างง่าย"
+            settings:
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+          header_simple:
+            name: "ส่วนหัวแบบเรียบง่าย"
+            settings:
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              gradient_opacity: "ความทึบของการไล่สี"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+              background_image: "ภาพพื้นหลัง"
+              title: "ชื่อ"
+              with_large_padding: "มีการเว้นระยะขอบขนาดใหญ่"
+              subtitle: "คำบรรยาย"
+          header_with_stats:
+            name: "ส่วนหัวพร้อมสถิติ"
+            settings:
+              title: "ชื่อ"
+              subtitle: "คำบรรยาย"
+              background_image: "ภาพพื้นหลัง"
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              gradient_opacity: "ความทึบของการไล่สี"
+              title_color: "สีชื่อเรื่อง"
+              subtitle_color: "สีคำบรรยาย"
+          highlight_simple:
+            name: "ไฮไลต์แบบเรียบง่าย"
+            settings:
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              title: "ชื่อ"
+              title_color: "สีชื่อเรื่อง"
+          logo_cloud_simple_with_heading:
+            name: "โลโก้คลาวด์แบบเรียบง่ายพร้อมส่วนหัว"
+            settings:
+              with_large_padding: "มีการเว้นระยะขอบขนาดใหญ่"
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              with_title: "แสดงชื่อเรื่อง"
+              title: "ชื่อ"
+              title_color: "สีชื่อเรื่อง"
+          new_latest:
+            name: "ข่าวสารล่าสุด"
+            settings:
+              title: "ชื่อ"
+          our_latest_news:
+            name: "ข่าวสารล่าสุดของเรา"
+            settings:
+              title: "ชื่อ"
+            blocks:
+              label: "รายการข่าว"
+              list_item:
+                image: "รูปภาพ"
+                date: "วันที่"
+                tag: "แท็ก"
+                title: "ชื่อ"
+                description: "คำอธิบาย"
+                profile_picture: "ภาพโปรไฟล์"
+                author_name: "ชื่อผู้เขียน"
+                author_function: "ฟังก์ชันของผู้เขียน"
+          stat_simple:
+            name: "สถิติอย่างง่าย"
+            settings:
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+          testimonial_side_by_side:
+            name: "คำนิยมแบบเคียงข้างกัน"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "คำนิยมพร้อมรูปแทนตัวขนาดใหญ่"
+            settings:
+              with_large_padding: "มีการเว้นระยะขอบขนาดใหญ่"
+              content: "เนื้อหา"
+              avatar: "ภาพประจำตัว"
+              full_name: "ชื่อเต็ม"
+              job_title: "ตำแหน่งงาน"
+          text_and_image_text_right_image_left:
+            name: "ข้อความและภาพ - ข้อความด้านขวา ภาพด้านซ้าย"
+            settings:
+              gradient_start: "จุดเริ่มต้นการไล่สี"
+              gradient_end: "จุดสิ้นสุดการไล่สี"
+              title_color: "สีชื่อเรื่อง"
+              description_color: "สีคำอธิบาย"
+              image: "รูปภาพ"
+              title: "ชื่อ"
+              description: "คำอธิบาย"

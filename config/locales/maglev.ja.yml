@@ -30,17 +30,31 @@ ja:
           navbar_simple:
             name: "ヘッダー"
             settings:
+              with_cart: "カートあり"
+              logo: "ロゴ"
               mobile_logo: "モバイルロゴ"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
+              display_search: "検索の表示"
+          navbar_constrained:
+            name: "制約付きナビゲーションバー"
+            settings:
+              logo: "ロゴ"
+              mobile_logo: "モバイルロゴ"
+              login_link: "ログインリンク"
+            blocks:
+              label: "ナビリンク"
+              menu_link:
+                link: "リンク"
           shop_all_products:
             name: "すべての製品"
             settings:
+              header_gradient_start: "ヘッダーグラデーションの開始"
+              header_gradient_end: "ヘッダーグラデーション終了"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              with_text: "テキストあり"
               title: "タイトル"
               subtitle: "字幕"
               display_filters: "フィルターを表示しますか？"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
             blocks:
               label: "製品"
               list_item:
@@ -49,34 +63,285 @@ ja:
           content_text_left:
             name: "シンプルなテキスト"
             settings:
-              title: "タイトル"
-              body: "本文"
-              gradient_start:
+              with_large_padding: "大きめのパディング"
+              gradient_start: "Gradient start"
               gradient_end: "終了色"
+              title: "タイトル"
+              background_image: "背景画像"
+              gradient_opacity: "グラデーションの不透明度"
+              title_color: "タイトルの色"
+              body: "本文"
+              body_color: "ボディカラー"
           select_account:
             name: "アカウントを選択"
             settings:
               title: "メインタイトル"
+              individual_account_divider: "個人アカウント"
               individual_account_title: "タイトル"
               individual_account_body: "テキスト"
+              team_account_divider: "チームアカウント"
               team_account_title: "タイトル"
               team_account_body: "テキスト"
+              existing_account_divider: "既存のアカウント"
               existing_account_title: "タイトル"
               existing_account_body: "テキスト"
-              gradient_start:
-              gradient_end: "終了色"
           contact_simple:
             name: "お問い合わせ先"
             settings:
               title: "左側のタイトル"
               body: "左側のテキスト"
               form_title: "フォームのタイトル"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
           footer_01:
             name: "フッター"
             settings:
+              text_color: "文字色"
               catch_phrase: "キャッチフレーズ"
               logo: "ロゴ"
-              gradient_start: "開始色"
-              gradient_end: "終了色"
+          hero_split_with_image:
+            name: "画像との分割"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              show_primary_cta: "プライマリCTAを表示"
+              show_secondary_cta: "セカンダリCTAを表示"
+              primary_cta_link: "プライマリCTAリンク"
+              secondary_cta_link: "セカンダリCTAリンク"
+              image: "画像"
+              title: "タイトル"
+              subtitle: "字幕"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+          author_simple:
+            name: "作成者 #1"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              title: "タイトル"
+              subtitle: "字幕"
+          all_categories:
+            name: "すべてのカテゴリ"
+            settings:
+              with_text: "テキストあり"
+              title: "タイトル"
+              subtitle: "字幕"
+          shop_featured_products:
+            name: "おすすめ商品"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              header_gradient_start: "ヘッダーグラデーション開始"
+              header_gradient_end: "ヘッダーグラデーション終了"
+              with_text: "テキストあり"
+              title: "タイトル"
+              title_color: "タイトルの色"
+              subtitle: "字幕"
+              subtitle_color: "字幕の色"
+          content_text_centered:
+            name: "中央揃えのテキスト"
+            settings:
+              with_large_padding: "大きめのパディング"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              background_image: "背景画像"
+              gradient_opacity: "グラデーションの不透明度"
+              title: "タイトル"
+              body: "本文"
+              title_color: "タイトルの色"
+              body_color: "ボディカラー"
+          content_video:
+            name: "コンテンツビデオ"
+            settings:
+              with_large_padding: "大きめのパディング"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              gradient_opacity: "グラデーションの不透明度"
+              video_url: "ビデオURL"
+          text_and_image:
+            name: "テキストと画像"
+            settings:
+              layout: "レイアウト"
+              title: "タイトル"
+              subtitle: "字幕"
+              text: "説明"
+              image: "画像"
+              show_primary_cta: "プライマリCTAを表示"
+              primary_cta_link: "プライマリCTAリンク"
+          title_and_paragraph:
+            name: "タイトルと段落"
+            settings:
+              title: "タイトル"
+              text: "テキスト"
+          full_width_image:
+            name: "全幅画像"
+            settings:
+              image: "画像"
+          new_organization:
+            name: "新しい組織"
+            settings:
+              title: "タイトル"
+              body: "本文"
+          contact_split_with_pattern:
+            name: "パターンによる連絡先の分割"
+            settings:
+              title: "タイトル"
+              subtitle: "字幕"
+              address: "住所"
+              email: "メール"
+              phone: "電話"
+          contact_with_image:
+            name: "画像付きの連絡先"
+            settings:
+              title: "タイトル"
+              subtitle: "字幕"
+              layout: "レイアウト"
+              image: "画像"
+            form:
+              first_name: "名"
+              last_name: "姓"
+              email: "メール"
+              phone_number: "電話番号"
+              message: "メッセージ"
+              send_message: "メッセージを送信"
+          footer_02:
+            name: "フッター #2"
+            settings:
+              caption: "キャプション"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+          cta_simple_centered:
+            name: "CTAシンプル中央揃え"
+            settings:
+              with_large_padding: "大きめのパディング"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              show_primary_cta: "プライマリCTAを表示"
+              show_secondary_cta: "セカンダリCTAを表示"
+              title: "タイトル"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              subtitle: "字幕"
+          cta_simple_centered_on_light_brand:
+            name: "ライトブランドのCTAシンプル中央揃え"
+            settings:
+              with_large_padding: "大きめのパディング"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              show_primary_cta: "プライマリCTAを表示"
+              show_secondary_cta: "セカンダリCTAを表示"
+              title: "タイトル"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              subtitle: "字幕"
+          cta_simple_justified_on_light_brand:
+            name: "ライトブランドで均等割付されたシンプルなCTA"
+            settings:
+              with_large_padding: "大きなパディング付き"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              title: "タイトル"
+              title_color: "タイトルの色"
+          cta_split_with_image:
+            name: "画像とCTA分割"
+            settings:
+              with_large_padding: "大きなパディング付き"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              show_primary_cta: "プライマリCTAを表示"
+              show_secondary_cta: "セカンダリCTAを表示"
+              title_color: "タイトルの色"
+              title: "タイトル"
+          feature_simple:
+            name: "シンプルな機能"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              title: "タイトル"
+              subtitle: "字幕"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+          header_simple:
+            name: "シンプルなヘッダー"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              gradient_opacity: "グラデーションの不透明度"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              background_image: "背景画像"
+              title: "タイトル"
+              with_large_padding: "大きなパディング付き"
+              subtitle: "字幕"
+          header_with_stats:
+            name: "統計付きヘッダー"
+            settings:
+              title: "タイトル"
+              subtitle: "字幕"
+              background_image: "背景画像"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              gradient_opacity: "グラデーションの不透明度"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+          highlight_simple:
+            name: "シンプルなハイライト"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              title: "タイトル"
+              title_color: "タイトルの色"
+          logo_cloud_simple_with_heading:
+            name: "見出し付きロゴクラウド"
+            settings:
+              with_large_padding: "大きなパディング付き"
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              with_title: "タイトルを表示"
+              title: "タイトル"
+              title_color: "タイトルの色"
+          new_latest:
+            name: "最新ニュース"
+            settings:
+              title: "タイトル"
+          our_latest_news:
+            name: "最新ニュース"
+            settings:
+              title: "タイトル"
+            blocks:
+              label: "ニュース項目"
+              list_item:
+                image: "画像"
+                date: "日付"
+                tag: "タグ"
+                title: "タイトル"
+                description: "説明"
+                profile_picture: "プロフィール画像"
+                author_name: "作成者名"
+                author_function: "作成者の職務"
+          stat_simple:
+            name: "シンプルな統計"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+          testimonial_side_by_side:
+            name: "並んだ推薦文"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "大きなアイコン付きの推薦文"
+            settings:
+              with_large_padding: "大きなパディング付き"
+              content: "コンテンツ"
+              avatar: "アイコン"
+              full_name: "フルネーム"
+              job_title: "役職"
+          text_and_image_text_right_image_left:
+            name: "テキストと画像 - 右にテキスト、左に画像"
+            settings:
+              gradient_start: "グラデーション開始"
+              gradient_end: "グラデーション終了"
+              title_color: "タイトルの色"
+              description_color: "説明の色"
+              image: "画像"
+              title: "タイトル"
+              description: "説明"

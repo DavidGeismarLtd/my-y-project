@@ -30,17 +30,31 @@ he:
           navbar_simple:
             name: "כותרת עליונה (Header)"
             settings:
+              with_cart: "עם עגלת קניות"
+              logo: "לוגו"
               mobile_logo: "לוגו למובייל"
-              gradient_start: "צבע התחלה"
-              gradient_end: "צבע סוף"
+              display_search: "הצג חיפוש"
+          navbar_constrained:
+            name: "סרגל ניווט מוגבל"
+            settings:
+              logo: "לוגו"
+              mobile_logo: "לוגו לנייד"
+              login_link: "קישור התחברות"
+            blocks:
+              label: "קישורי ניווט"
+              menu_link:
+                link: "קישור"
           shop_all_products:
             name: "כל המוצרים"
             settings:
+              header_gradient_start: "תחילת הדרגת קצה"
+              header_gradient_end: "סיום הדרגת הכותרת"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              with_text: "עם טקסט"
               title: "כותרת"
               subtitle: "כותרת משנית"
               display_filters: "הצג filter?"
-              gradient_start: "צבע התחלה"
-              gradient_end: "צבע סוף"
             blocks:
               label: "מוצרים"
               list_item:
@@ -49,34 +63,285 @@ he:
           content_text_left:
             name: "טקסט פשוט"
             settings:
-              title: "כותרת"
-              body: "גוף הטקסט"
-              gradient_start:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "Gradient start"
               gradient_end: "צבע סוף"
+              title: "כותרת"
+              background_image: "תמונת רקע"
+              gradient_opacity: "שקיפות הדרגת צבע"
+              title_color: "צבע כותרת"
+              body: "גוף הטקסט"
+              body_color: "צבע גוף הטקסט"
           select_account:
             name: "בחר חשבון"
             settings:
               title: "כותרת ראשית"
+              individual_account_divider: "חשבון אישי"
               individual_account_title: "כותרת"
               individual_account_body: "טקסט"
+              team_account_divider: "חשבון צוות"
               team_account_title: "כותרת"
               team_account_body: "טקסט"
+              existing_account_divider: "חשבון קיים"
               existing_account_title: "כותרת"
               existing_account_body: "טקסט"
-              gradient_start:
-              gradient_end: "צבע סוף"
           contact_simple:
             name: "צור קשר"
             settings:
               title: "כותרת שמאלית"
               body: "טקסט שמאלי"
               form_title: "כותרת טופס"
-              gradient_start: "צבע התחלה"
-              gradient_end: "צבע סוף"
           footer_01:
             name: "כותרת תחתונה (Footer)"
             settings:
+              text_color: "צבע טקסט"
               catch_phrase: "כותרת קליטה"
               logo: "לוגו"
-              gradient_start: "צבע התחלה"
-              gradient_end: "צבע סוף"
+          hero_split_with_image:
+            name: "פיצול עם תמונה"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              show_primary_cta: "הצג כפתור CTA ראשי"
+              show_secondary_cta: "הצג כפתור CTA משני"
+              primary_cta_link: "קישור כפתור CTA ראשי"
+              secondary_cta_link: "קישור כפתור CTA משני"
+              image: "תמונה"
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+          author_simple:
+            name: "כותבים #1"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+          all_categories:
+            name: "כל הקטגוריות"
+            settings:
+              with_text: "עם טקסט"
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+          shop_featured_products:
+            name: "מוצרים מומלצים"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              header_gradient_start: "תחילת הדרגת כותרת"
+              header_gradient_end: "סיום הדרגת כותרת"
+              with_text: "עם טקסט"
+              title: "כותרת"
+              title_color: "צבע כותרת"
+              subtitle: "כותרת משנה"
+              subtitle_color: "צבע כותרת משנה"
+          content_text_centered:
+            name: "טקסט במרכז"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              background_image: "תמונת רקע"
+              gradient_opacity: "שקיפות הדרגת צבע"
+              title: "כותרת"
+              body: "גוף הטקסט"
+              title_color: "צבע כותרת"
+              body_color: "צבע גוף הטקסט"
+          content_video:
+            name: "וידאו תוכן"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              gradient_opacity: "שקיפות הדרגת צבע"
+              video_url: "קישור לוידאו"
+          text_and_image:
+            name: "טקסט ותמונה"
+            settings:
+              layout: "פריסה"
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+              text: "תיאור"
+              image: "תמונה"
+              show_primary_cta: "הצג CTA ראשי"
+              primary_cta_link: "קישור ל-CTA הראשי"
+          title_and_paragraph:
+            name: "כותרת ופסקה"
+            settings:
+              title: "כותרת"
+              text: "טקסט"
+          full_width_image:
+            name: "תמונה ברוחב מלא"
+            settings:
+              image: "תמונה"
+          new_organization:
+            name: "ארגון חדש"
+            settings:
+              title: "כותרת"
+              body: "גוף הטקסט"
+          contact_split_with_pattern:
+            name: "פיצול איש קשר עם תבנית"
+            settings:
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+              address: "כתובת"
+              email: "דואר אלקטרוני"
+              phone: "טלפון"
+          contact_with_image:
+            name: "יצירת קשר עם תמונה"
+            settings:
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+              layout: "פריסה"
+              image: "תמונה"
+            form:
+              first_name: "שם פרטי"
+              last_name: "שם משפחה"
+              email: "דואר אלקטרוני"
+              phone_number: "מספר טלפון"
+              message: "הודעה"
+              send_message: "שלח הודעה"
+          footer_02:
+            name: "כותרת תחתונה #2"
+            settings:
+              caption: "כיתוב"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+          cta_simple_centered:
+            name: "כפתור CTA פשוט במרכז"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              show_primary_cta: "הצג כפתור CTA ראשי"
+              show_secondary_cta: "הצג כפתור CTA משני"
+              title: "כותרת"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              subtitle: "כותרת משנה"
+          cta_simple_centered_on_light_brand:
+            name: "כפתור CTA פשוט במרכז על רקע בהיר"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              show_primary_cta: "הצג כפתור CTA ראשי"
+              show_secondary_cta: "הצג כפתור CTA משני"
+              title: "כותרת"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              subtitle: "כותרת משנה"
+          cta_simple_justified_on_light_brand:
+            name: "כפתור CTA מיושר בפשטות על רקע בהיר"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              title: "כותרת"
+              title_color: "צבע כותרת"
+          cta_split_with_image:
+            name: "פיצול כפתור CTA עם תמונה"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              show_primary_cta: "הצג כפתור CTA ראשי"
+              show_secondary_cta: "הצג כפתור CTA משני"
+              title_color: "צבע כותרת"
+              title: "כותרת"
+          feature_simple:
+            name: "תכונה פשוטה"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+          header_simple:
+            name: "כותרת פשוטה"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              gradient_opacity: "שקיפות הדרגת צבע"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              background_image: "תמונת רקע"
+              title: "כותרת"
+              with_large_padding: "עם ריפוד גדול"
+              subtitle: "כותרת משנה"
+          header_with_stats:
+            name: "כותרת עם סטטיסטיקות"
+            settings:
+              title: "כותרת"
+              subtitle: "כותרת משנה"
+              background_image: "תמונת רקע"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              gradient_opacity: "שקיפות הדרגת צבע"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+          highlight_simple:
+            name: "הדגשה פשוטה"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              title: "כותרת"
+              title_color: "צבע כותרת"
+          logo_cloud_simple_with_heading:
+            name: "ענן לוגואים פשוט עם כותרת"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              with_title: "הצג כותרת"
+              title: "כותרת"
+              title_color: "צבע כותרת"
+          new_latest:
+            name: "חדשות אחרונות"
+            settings:
+              title: "כותרת"
+          our_latest_news:
+            name: "החדשות האחרונות שלנו"
+            settings:
+              title: "כותרת"
+            blocks:
+              label: "פריטי חדשות"
+              list_item:
+                image: "תמונה"
+                date: "תאריך"
+                tag: "תגית"
+                title: "כותרת"
+                description: "תיאור"
+                profile_picture: "תמונת פרופיל"
+                author_name: "שם המחבר"
+                author_function: "תפקיד המחבר"
+          stat_simple:
+            name: "סטטיסטיקה פשוטה"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+          testimonial_side_by_side:
+            name: "המלצה צמודה בצד"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "המלצה עם אווטאר גדול"
+            settings:
+              with_large_padding: "עם ריפוד גדול"
+              content: "תוכן"
+              avatar: "אווטאר"
+              full_name: "שם מלא"
+              job_title: "תואר מקצועי"
+          text_and_image_text_right_image_left:
+            name: "טקסט ותמונה - טקסט מימין, תמונה משמאל"
+            settings:
+              gradient_start: "תחילת הדרגת צבע"
+              gradient_end: "סיום הדרגת צבע"
+              title_color: "צבע כותרת"
+              description_color: "צבע תיאור"
+              image: "תמונה"
+              title: "כותרת"
+              description: "תיאור"

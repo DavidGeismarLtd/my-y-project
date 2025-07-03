@@ -229,6 +229,7 @@ class ProductDashboard < Administrate::BaseDashboard
     languages: Field::HasMany.with_options(export: false),
     main_video: Field::Mobility::String,
     yunoo_title: Field::Mobility::String,
+    show_learning_item_content: Field::Boolean,
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_intervals,
       hide_attribute_if: ->(product) { !product.subscription_pricing? }
@@ -400,6 +401,7 @@ class ProductDashboard < Administrate::BaseDashboard
       recommended_products
       ranking_percentage
       duration_in_minutes
+      show_learning_item_content
     ],
     learning_configuration: %i[
       sessions_selection_mode

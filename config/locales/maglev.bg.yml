@@ -30,17 +30,31 @@ bg:
           navbar_simple:
             name: "Заглавие"
             settings:
+              with_cart: "С кошница"
+              logo: "Лого"
               mobile_logo: "Мобилно лого"
-              gradient_start: "Начален цвят"
-              gradient_end: "Краен цвят"
+              display_search: "Показване на търсене"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              logo: "Лого"
+              mobile_logo: "Мобилно лого"
+              login_link: "Връзка за вход"
+            blocks:
+              label: "Връзки за навигация"
+              menu_link:
+                link: "Връзка"
           shop_all_products:
             name: "Всички продукти"
             settings:
+              header_gradient_start: "Начало на градиента на заглавната част"
+              header_gradient_end: "Край на градиента на заглавната част"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              with_text: "С текст"
               title: "Заглавие"
               subtitle: "Субтитри"
               display_filters: "Показване на филтър?"
-              gradient_start: "Начален цвят"
-              gradient_end: "Краен цвят"
             blocks:
               label: "Продукти"
               list_item:
@@ -49,34 +63,285 @@ bg:
           content_text_left:
             name: "Обикновен текст"
             settings:
-              title: "Заглавие"
-              body: "Текст"
-              gradient_start:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Gradient start"
               gradient_end: "Краен цвят"
+              title: "Заглавие"
+              background_image: "Фоново изображение"
+              gradient_opacity: "Непрозрачност на градиента"
+              title_color: "Цвят на заглавието"
+              body: "Текст"
+              body_color: "Цвят на тялото"
           select_account:
             name: "Избор на профил"
             settings:
               title: "Основно заглавие"
+              individual_account_divider: "Индивидуален профил"
               individual_account_title: "Заглавие"
               individual_account_body: "Текст"
+              team_account_divider: "Екипен профил"
               team_account_title: "Заглавие"
               team_account_body: "Текст"
+              existing_account_divider: "Съществуващ профил"
               existing_account_title: "Заглавие"
               existing_account_body: "Текст"
-              gradient_start:
-              gradient_end: "Краен цвят"
           contact_simple:
             name: "Свържете се с нас"
             settings:
               title: "Ляво заглавие"
               body: "Ляв текст"
               form_title: "Заглавие на формуляра"
-              gradient_start: "Начален цвят"
-              gradient_end: "Краен цвят"
           footer_01:
             name: "Долен колонтитул"
             settings:
+              text_color: "Цвят на текста"
               catch_phrase: "Лозунг"
               logo: "Лого"
-              gradient_start: "Начален цвят"
-              gradient_end: "Краен цвят"
+          hero_split_with_image:
+            name: "Разделяне с изображение"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              show_primary_cta: "Показване на основен CTA"
+              show_secondary_cta: "Показване на вторичен CTA"
+              primary_cta_link: "Връзка към основен CTA"
+              secondary_cta_link: "Връзка към вторичен CTA"
+              image: "Изображение"
+              title: "Заглавие"
+              subtitle: "Субтитри"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+          author_simple:
+            name: "Автори #1"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              title: "Заглавие"
+              subtitle: "Субтитри"
+          all_categories:
+            name: "Всички категории"
+            settings:
+              with_text: "С текст"
+              title: "Заглавие"
+              subtitle: "Субтитри"
+          shop_featured_products:
+            name: "Препоръчани продукти"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              header_gradient_start: "Начало на градиента на заглавната част"
+              header_gradient_end: "Край на градиента на заглавната част"
+              with_text: "С текст"
+              title: "Заглавие"
+              title_color: "Цвят на заглавието"
+              subtitle: "Субтитри"
+              subtitle_color: "Цвят на субтитрите"
+          content_text_centered:
+            name: "Текст, центриран"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              background_image: "Фоново изображение"
+              gradient_opacity: "Непрозрачност на градиента"
+              title: "Заглавие"
+              body: "Тяло"
+              title_color: "Цвят на заглавието"
+              body_color: "Цвят на тялото"
+          content_video:
+            name: "Видео със съдържание"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              gradient_opacity: "Непрозрачност на градиента"
+              video_url: "URL адрес на видеоклипа"
+          text_and_image:
+            name: "Текст и изображение"
+            settings:
+              layout: "Оформление"
+              title: "Заглавие"
+              subtitle: "Субтитри"
+              text: "Описание"
+              image: "Изображение"
+              show_primary_cta: "Показване на основния CTA"
+              primary_cta_link: "Връзка към основния CTA"
+          title_and_paragraph:
+            name: "Заглавие и параграф"
+            settings:
+              title: "Заглавие"
+              text: "Текст"
+          full_width_image:
+            name: "Изображение в цялата ширина"
+            settings:
+              image: "Изображение"
+          new_organization:
+            name: "Нова организация"
+            settings:
+              title: "Заглавие"
+              body: "Тяло"
+          contact_split_with_pattern:
+            name: "Контакт, разделен с модел"
+            settings:
+              title: "Заглавие"
+              subtitle: "Субтитри"
+              address: "Адрес"
+              email: "Имейл"
+              phone: "Телефон"
+          contact_with_image:
+            name: "Контакт с изображение"
+            settings:
+              title: "Заглавие"
+              subtitle: "Субтитри"
+              layout: "Оформление"
+              image: "Изображение"
+            form:
+              first_name: "Собствено име"
+              last_name: "Фамилия"
+              email: "Имейл"
+              phone_number: "Телефонен номер"
+              message: "Съобщение"
+              send_message: "Изпращане на съобщение"
+          footer_02:
+            name: "Долен колонтитул #2"
+            settings:
+              caption: "Описание"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+          cta_simple_centered:
+            name: "CTA, просто центриран"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              show_primary_cta: "Показване на основен CTA"
+              show_secondary_cta: "Показване на вторичен CTA"
+              title: "Заглавие"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              subtitle: "Субтитри"
+          cta_simple_centered_on_light_brand:
+            name: "CTA, просто центриран върху светла марка"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              show_primary_cta: "Показване на основен CTA"
+              show_secondary_cta: "Показване на вторичен CTA"
+              title: "Заглавие"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              subtitle: "Субтитри"
+          cta_simple_justified_on_light_brand:
+            name: "Опростен CTA, подравнен в светла тема"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              title: "Заглавие"
+              title_color: "Цвят на заглавието"
+          cta_split_with_image:
+            name: "Разделен CTA с изображение"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              show_primary_cta: "Показване на основен CTA"
+              show_secondary_cta: "Показване на вторичен CTA"
+              title_color: "Цвят на заглавието"
+              title: "Заглавие"
+          feature_simple:
+            name: "Опростена функция"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              title: "Заглавие"
+              subtitle: "Субтитри"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+          header_simple:
+            name: "Опростен заглавен текст"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              gradient_opacity: "Непрозрачност на градиента"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              background_image: "Фоново изображение"
+              title: "Заглавие"
+              with_large_padding: "С голям отстъп"
+              subtitle: "Субтитри"
+          header_with_stats:
+            name: "Заглавен текст със статистики"
+            settings:
+              title: "Заглавие"
+              subtitle: "Субтитри"
+              background_image: "Фоново изображение"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              gradient_opacity: "Непрозрачност на градиента"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+          highlight_simple:
+            name: "Опростено осветяване"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              title: "Заглавие"
+              title_color: "Цвят на заглавието"
+          logo_cloud_simple_with_heading:
+            name: "Опростен облак от лога със заглавие"
+            settings:
+              with_large_padding: "С голям отстъп"
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              with_title: "Показване на заглавие"
+              title: "Заглавие"
+              title_color: "Цвят на заглавието"
+          new_latest:
+            name: "Последни новини"
+            settings:
+              title: "Заглавие"
+          our_latest_news:
+            name: "Последните ни новини"
+            settings:
+              title: "Заглавие"
+            blocks:
+              label: "Елементи от новините"
+              list_item:
+                image: "Изображение"
+                date: "Дата"
+                tag: "Етикет"
+                title: "Заглавие"
+                description: "Описание"
+                profile_picture: "Профилна снимка"
+                author_name: "Име на автора"
+                author_function: "Функция на автора"
+          stat_simple:
+            name: "Опростена статистика"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+          testimonial_side_by_side:
+            name: "Препоръка един до друг"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Препоръка с голям аватар"
+            settings:
+              with_large_padding: "С голям отстъп"
+              content: "Съдържание"
+              avatar: "Аватар"
+              full_name: "Пълно име"
+              job_title: "Длъжност"
+          text_and_image_text_right_image_left:
+            name: "Текст и изображение – текст вдясно, изображение вляво"
+            settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
+              title_color: "Цвят на заглавието"
+              description_color: "Цвят на описанието"
+              image: "Изображение"
+              title: "Заглавие"
+              description: "Описание"

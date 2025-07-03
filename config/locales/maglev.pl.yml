@@ -30,17 +30,31 @@ pl:
           navbar_simple:
             name: "Nagłówek"
             settings:
+              with_cart: "Z koszykiem"
+              logo: "Logo"
               mobile_logo: "Logo mobilne"
-              gradient_start: "Kolor początkowy"
-              gradient_end: "Kolor końcowy"
+              display_search: "Wyświetl wyszukiwanie"
+          navbar_constrained:
+            name: "Navbar Ograniczony"
+            settings:
+              logo: "Logo"
+              mobile_logo: "Logo w wersji mobilnej"
+              login_link: "Link do logowania"
+            blocks:
+              label: "Linki nawigacyjne"
+              menu_link:
+                link: "Link"
           shop_all_products:
             name: "Wszystkie produkty"
             settings:
+              header_gradient_start: "Początek gradientu nagłówka"
+              header_gradient_end: "Koniec gradientu nagłówka"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+              with_text: "Z tekstem"
               title: "Nazwa"
               subtitle: "Napisy"
               display_filters: "Wyświetlić filtr?"
-              gradient_start: "Kolor początkowy"
-              gradient_end: "Kolor końcowy"
             blocks:
               label: "Produkty"
               list_item:
@@ -49,34 +63,285 @@ pl:
           content_text_left:
             name: "Prosty tekst"
             settings:
-              title: "Nazwa"
-              body: "Treść"
-              gradient_start:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Gradient start"
               gradient_end: "Kolor końcowy"
+              title: "Nazwa"
+              background_image: "Obraz w tle"
+              gradient_opacity: "Krycie gradientu"
+              title_color: "Kolor tytułu"
+              body: "Treść"
+              body_color: "Kolor treści"
           select_account:
             name: "Wybierz konto"
             settings:
               title: "Główny tytuł"
+              individual_account_divider: "Konto indywidualne"
               individual_account_title: "Nazwa"
               individual_account_body: "Tekst"
+              team_account_divider: "Konto zespołowe"
               team_account_title: "Nazwa"
               team_account_body: "Tekst"
+              existing_account_divider: "Istniejące konto"
               existing_account_title: "Nazwa"
               existing_account_body: "Tekst"
-              gradient_start:
-              gradient_end: "Kolor końcowy"
           contact_simple:
             name: "Skontaktuj się z nami"
             settings:
               title: "Lewy tytuł"
               body: "Lewy tekst"
               form_title: "Tytuł formularza"
-              gradient_start: "Kolor początkowy"
-              gradient_end: "Kolor końcowy"
           footer_01:
             name: "Stopka"
             settings:
+              text_color: "Kolor tekstu"
               catch_phrase: "Hasło przewodnie"
               logo: "Logo"
-              gradient_start: "Kolor startowy"
-              gradient_end: "Kolor końcowy"
+          hero_split_with_image:
+            name: "Podział z obrazem"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              show_primary_cta: "Pokaż główne CTA"
+              show_secondary_cta: "Pokaż drugorzędne CTA"
+              primary_cta_link: "Link głównego CTA"
+              secondary_cta_link: "Link drugorzędnego CTA"
+              image: "Obraz"
+              title: "Nazwa"
+              subtitle: "Napisy"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+          author_simple:
+            name: "Autorzy #1"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+              title: "Nazwa"
+              subtitle: "Napisy"
+          all_categories:
+            name: "Wszystkie kategorie"
+            settings:
+              with_text: "Z tekstem"
+              title: "Nazwa"
+              subtitle: "Napisy"
+          shop_featured_products:
+            name: "Produkty wyróżnione"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              header_gradient_start: "Początek gradientu nagłówka"
+              header_gradient_end: "Koniec gradientu nagłówka"
+              with_text: "Z tekstem"
+              title: "Nazwa"
+              title_color: "Kolor tytułu"
+              subtitle: "Napisy"
+              subtitle_color: "Kolor napisów"
+          content_text_centered:
+            name: "Tekst wyśrodkowany"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              background_image: "Obraz tła"
+              gradient_opacity: "Krycie gradientu"
+              title: "Nazwa"
+              body: "Treść"
+              title_color: "Kolor tytułu"
+              body_color: "Kolor treści"
+          content_video:
+            name: "Wideo treści"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              gradient_opacity: "Krycie gradientu"
+              video_url: "URL wideo"
+          text_and_image:
+            name: "Tekst i obraz"
+            settings:
+              layout: "Układ"
+              title: "Nazwa"
+              subtitle: "Napisy"
+              text: "Opis"
+              image: "Obraz"
+              show_primary_cta: "Pokaż główne wezwanie do działania (CTA)"
+              primary_cta_link: "Link głównego wezwania do działania (CTA)"
+          title_and_paragraph:
+            name: "Tytuł i akapit"
+            settings:
+              title: "Nazwa"
+              text: "Tekst"
+          full_width_image:
+            name: "Obraz na pełną szerokość"
+            settings:
+              image: "Obraz"
+          new_organization:
+            name: "Nowa organizacja"
+            settings:
+              title: "Nazwa"
+              body: "Treść"
+          contact_split_with_pattern:
+            name: "Kontakt podzielony ze wzorem"
+            settings:
+              title: "Nazwa"
+              subtitle: "Napisy"
+              address: "Adres"
+              email: "Adres e-mail"
+              phone: "Telefon"
+          contact_with_image:
+            name: "Kontakt z obrazem"
+            settings:
+              title: "Nazwa"
+              subtitle: "Napisy"
+              layout: "Układ"
+              image: "Obraz"
+            form:
+              first_name: "Imię"
+              last_name: "Nazwisko"
+              email: "Adres e-mail"
+              phone_number: "Numer telefonu"
+              message: "Wiadomość"
+              send_message: "Wyślij wiadomość"
+          footer_02:
+            name: "Stopka #2"
+            settings:
+              caption: "Podpis"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+          cta_simple_centered:
+            name: "Proste CTA wyśrodkowane"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              show_primary_cta: "Pokaż główne CTA"
+              show_secondary_cta: "Pokaż drugorzędne CTA"
+              title: "Nazwa"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+              subtitle: "Napisy"
+          cta_simple_centered_on_light_brand:
+            name: "Proste CTA wyśrodkowane na jasnej marce"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              show_primary_cta: "Pokaż główne CTA"
+              show_secondary_cta: "Pokaż drugorzędne CTA"
+              title: "Nazwa"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+              subtitle: "Napisy"
+          cta_simple_justified_on_light_brand:
+            name: "Proste CTA wyjustowane na jasnej marce"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              title: "Nazwa"
+              title_color: "Kolor tytułu"
+          cta_split_with_image:
+            name: "Podział CTA z obrazem"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              show_primary_cta: "Pokaż główne CTA"
+              show_secondary_cta: "Pokaż drugorzędne CTA"
+              title_color: "Kolor tytułu"
+              title: "Nazwa"
+          feature_simple:
+            name: "Prosta funkcja"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              title: "Nazwa"
+              subtitle: "Napisy"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+          header_simple:
+            name: "Prosty nagłówek"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              gradient_opacity: "Krycie gradientu"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+              background_image: "Obraz tła"
+              title: "Nazwa"
+              with_large_padding: "Z dużym odstępem"
+              subtitle: "Napisy"
+          header_with_stats:
+            name: "Nagłówek ze statystykami"
+            settings:
+              title: "Nazwa"
+              subtitle: "Napisy"
+              background_image: "Obraz tła"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              gradient_opacity: "Krycie gradientu"
+              title_color: "Kolor tytułu"
+              subtitle_color: "Kolor napisów"
+          highlight_simple:
+            name: "Proste podświetlenie"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              title: "Nazwa"
+              title_color: "Kolor tytułu"
+          logo_cloud_simple_with_heading:
+            name: "Prosta chmura logotypów z nagłówkiem"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              with_title: "Pokaż tytuł"
+              title: "Nazwa"
+              title_color: "Kolor tytułu"
+          new_latest:
+            name: "Najnowsze wiadomości"
+            settings:
+              title: "Nazwa"
+          our_latest_news:
+            name: "Nasze najnowsze wiadomości"
+            settings:
+              title: "Nazwa"
+            blocks:
+              label: "Elementy wiadomości"
+              list_item:
+                image: "Obraz"
+                date: "Data"
+                tag: "Tag"
+                title: "Nazwa"
+                description: "Opis"
+                profile_picture: "Obraz profilowy"
+                author_name: "Nazwa autora"
+                author_function: "Funkcja autora"
+          stat_simple:
+            name: "Prosta statystyka"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+          testimonial_side_by_side:
+            name: "Opinie obok siebie"
+            settings: { }
+          testimonial_with_large_avatar:
+            name: "Opinie z dużym awatarem"
+            settings:
+              with_large_padding: "Z dużym odstępem"
+              content: "Treści"
+              avatar: "Awatara"
+              full_name: "Nazwisko i imię"
+              job_title: "Stanowisko"
+          text_and_image_text_right_image_left:
+            name: "Tekst i obraz – tekst po prawej, obraz po lewej"
+            settings:
+              gradient_start: "Początek gradientu"
+              gradient_end: "Koniec gradientu"
+              title_color: "Kolor tytułu"
+              description_color: "Kolor opisu"
+              image: "Obraz"
+              title: "Nazwa"
+              description: "Opis"

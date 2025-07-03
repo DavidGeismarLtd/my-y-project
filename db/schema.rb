@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_07_02_102808) do
+ActiveRecord::Schema[7.0].define(version: 2025_07_03_144754) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -1050,6 +1050,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_07_02_102808) do
     t.datetime "activation_date"
     t.boolean "display_price_without_tax", default: false
     t.boolean "display_price_with_tax", default: false
+    t.boolean "show_learning_item_content", default: true, null: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
