@@ -1,0 +1,118 @@
+# Name of the section displayed in the editor UI
+name: "Our latest news"
+
+# Category of the section in the editor UI (headers, features, testimonials, ...etc)
+category: news
+
+# A section might have the same content all over the site, like a menu or a footer for instance.
+# To enable this behavior, uncomment the following statement
+# site_scoped: true
+
+# Display or not the button to insert a new section after this one
+# insert_button: false
+
+# Insert this section at the top or the bottom of the page (default: nil)
+# insert_at: top
+
+# one single instance per page?
+# singleton: true
+
+# Definition of the settings:
+# A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
+# Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    nb_rows: 2
+    default: "Our latest news"
+
+# Definition of the blocks.
+# You can define as many types of blocks as you want.
+blocks:
+  - name: "News item"
+    type: list_item
+    settings:
+      - label: "Image"
+        id: image
+        type: image
+        default: "https://images.unsplash.com/photo-1496128858413-b36217c2ce36?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3603&q=80"
+      - label: "Date"
+        id: date
+        type: text
+        default: "Mar 16, 2020"
+      - label: "Tag"
+        id: tag
+        type: text
+        default: "Marketing"
+      - label: "Title"
+        id: title
+        type: link
+        with_text: true
+        default:
+          text: "Boost your conversion rate"
+          href: "#"
+      - label: "Description"
+        id: description
+        type: text
+        line_break: true
+        nb_rows: 4
+        default: "Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta."
+      - label: "Avatar"
+        id: profile_picture
+        type: image
+        default: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+      - label: "Author name"
+        id: author_name
+        type: text
+        default: "Michael Foster"
+      - label: "Author function"
+        id: author_function
+        type: text
+        default: "Co-Founder / CTO"
+
+blocks_label: "News items"
+
+# In order to get a section with "meaning" content for the editors,
+# you can set the default content of a new instance of this section.
+# (it's also be useful when taking a screenshot of the section).
+sample:
+  settings:
+    title: "Our latest news"
+  blocks:
+    - type: list_item
+      settings:
+        image: "https://images.unsplash.com/photo-1496128858413-b36217c2ce36?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3603&q=80"
+        date: "Mar 16, 2020"
+        tag: "Marketing"
+        title:
+          text: "Boost your conversion rate"
+          href: "#"
+        description: "Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta."
+        profile_picture: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        author_name: "Michael Foster"
+        author_function: "Co-Founder / CTO"
+    - type: list_item
+      settings:
+        image: "https://images.unsplash.com/photo-1547586696-ea22b4d4235d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3270&q=80"
+        date: "Apr 22, 2020"
+        tag: "Business"
+        title:
+          text: "How to use search engine optimization to drive sales"
+          href: "#"
+        description: "Optio cum necessitatibus dolor voluptatum provident commodi et. Qui aperiam fugiat nemo cumque."
+        profile_picture: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        author_name: "Tom Cook"
+        author_function: "Director of Product"
+    - type: list_item
+      settings:
+        image: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3270&q=80"
+        date: "May 10, 2020"
+        tag: "Design"
+        title:
+          text: "Improve your customer experience"
+          href: "#"
+        description: "Cupiditate maiores ullam eveniet adipisci in doloribus nulla minus. Voluptas iusto libero adipisci rem et corporis."
+        profile_picture: "https://images.unsplash.com/photo-1517365830460-955ce3ccd263?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        author_name: "Whitney Francis"
+        author_function: "Copywriter"
