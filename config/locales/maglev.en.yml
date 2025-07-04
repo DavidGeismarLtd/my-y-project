@@ -107,10 +107,13 @@ en:
               primary_cta_link: "Primary CTA link"
               secondary_cta_link: "Secondary CTA link"
               image: "Image"
+              image_contained: "Image contained"
               title: "Title"
               subtitle: "Subtitle"
+              body: "Body"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
+              body_color: "Body color"
           author_simple:
             name: "Authors #1"
             settings:
@@ -161,6 +164,8 @@ en:
           text_and_image:
             name: "Text And Image"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               layout: "Layout"
               title: "Title"
               subtitle: "Subtitle"
@@ -168,14 +173,23 @@ en:
               image: "Image"
               show_primary_cta: "Show primary CTA"
               primary_cta_link: "Primary CTA link"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              text_color: "Text color"
           title_and_paragraph:
             name: "Title and paragraph"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               title: "Title"
               text: "Text"
+              title_color: "Title color"
+              text_color: "Text color"
           full_width_image:
             name: "Full width image"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               image: "Image"
           new_organization:
             name: "New organization"
@@ -193,11 +207,16 @@ en:
           contact_with_image:
             name: "Contact with image"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               title: "Title"
               subtitle: "Subtitle"
               layout: "Layout"
               image: "Image"
               button_text: "Button text"
+              title_color: "Title color"
+              subtitle_color: "Subtitle color"
+              text_color: "Text color"
             form:
               first_name: "First name"
               last_name: "Last name"

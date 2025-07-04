@@ -5,6 +5,18 @@ name: "Text And Image"
 category: contents
 
 settings:
+  - label: "Gradient Start"
+    id: gradient_start
+    type: color
+    default: "#ffffff"
+    advanced: true
+
+  - label: "Gradient End"
+    id: gradient_end
+    type: color
+    default: "#FFFFFF"
+    advanced: true
+
   - label: "Layout"
     id: layout
     type: select
@@ -52,6 +64,18 @@ settings:
     default:
       text: "Get Started"
       href: "#"
+
+  - label: "Title color"
+    id: title_color
+    type: color
+    default: "#333333"
+    advanced: true
+
+  - label: "Text Color"
+    id: text_color
+    type: color
+    default: "#333333"
+    advanced: true
 
 blocks: []
 
