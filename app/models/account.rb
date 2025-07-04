@@ -26,7 +26,6 @@
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)
 #  rise_up_session_mode                                     :string           default("session"), not null
 #  riseup_cloud                                             :string           default("aws")
-#  riseup_custom_headers_status                             :string           default("no_custom_header")
 #  riseup_mode                                              :string           default("production")
 #  self_register                                            :boolean          default(FALSE), not null
 #  sitemap_url                                              :string
@@ -78,7 +77,6 @@ class Account < ApplicationRecord
   validates :email, presence: true, format: Devise.email_regexp, if: :active_or_email?
   validates :riseup_mode, presence: true, inclusion: { in: %w[production preprod] }, if: :lms_type_rise_up?
   validates :riseup_cloud, presence: true, inclusion: { in: %w[aws azure] }, if: :lms_type_rise_up?
-  validates :riseup_custom_headers_status, presence: true, inclusion: { in: %w[no_custom_header custom_header_only with_custom_header] }, if: :lms_type_rise_up?
   validates :stripe_account_mode, presence: true, inclusion: { in: %w[test live] }, if: :stripe_active?
   validates :stripe_account_kind, presence: true, inclusion: { in: %w[connected express standard standalone] }, if: :stripe_active?
   validates :payment_processor, presence: true, inclusion: { in: %w[stripe paystack] }
@@ -128,12 +126,6 @@ class Account < ApplicationRecord
     canvas_instructure: 'canvas_instructure'
     # INSERT_NEW_ENUM_LMS_TYPE
   }, _prefix: :lms_type
-  # validates inclusion of lms_type
-  enum riseup_custom_headers_status: {
-    no_custom_header: 'no_custom_header',
-    custom_header_only: 'custom_header_only',
-    with_custom_header: 'with_custom_header'
-  }, _prefix: :riseup_custom_headers_status
   enum invoicing_service: {
     stripe: 'stripe',
     yunoo: 'yunoo',

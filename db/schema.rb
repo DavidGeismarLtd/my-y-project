@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_07_03_144754) do
+ActiveRecord::Schema[7.0].define(version: 2025_07_04_084346) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -64,7 +64,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_07_03_144754) do
     t.string "payment_processor", default: "stripe", null: false
     t.string "rise_up_session_mode", default: "session", null: false
     t.string "invoicing_service", default: "stripe"
-    t.string "riseup_custom_headers_status", default: "no_custom_header"
     t.string "stripe_checkout_ui_mode", default: "hosted_page"
     t.string "lms_sync_status", default: "never_synced"
     t.string "catalog_mode", default: "single", null: false

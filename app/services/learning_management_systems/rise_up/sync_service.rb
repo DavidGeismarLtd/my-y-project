@@ -15,7 +15,6 @@ module LearningManagementSystems
         rise_up/group
         rise_up/session
         rise_up/session_group
-        rise_up/custom_header
       ].freeze
 
       attr_reader :account
@@ -43,7 +42,6 @@ module LearningManagementSystems
 
       # Extract resource skipping logic for clarity.
       def skip_resource?(resource)
-        return true if resource == 'rise_up/custom_header' && account.riseup_custom_headers_status_no_custom_header?
         return true if resource == 'rise_up/session' && account.rise_up_session_groups_enabled
         return true if resource == 'rise_up/session_group' && !account.rise_up_session_groups_enabled
 
