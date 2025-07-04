@@ -65,6 +65,12 @@ settings:
     type: image
     default: "https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
 
+  - label: "Image contained"
+    id: image_contained
+    type: checkbox
+    default: false
+    advanced: true
+
   - label: "Title"
     id: title
     type: text
@@ -73,7 +79,12 @@ settings:
   - label: "Subtitle"
     id: subtitle
     type: text
-    default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
+    default: "Your business growth partner"
+
+  - label: "Body"
+    id: body
+    type: text
+    default: "Value your time and money"
 
   - label: "Title color"
     id: title_color
@@ -84,7 +95,13 @@ settings:
   - label: "Subtitle Color"
     id: subtitle_color
     type: color
-    default: "#333333" # Default to dark gray
+    default: "#333333"
+    advanced: true
+
+  - label: "Body Color"
+    id: body_color
+    type: color
+    default: "#333333"
     advanced: true
 # In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.
