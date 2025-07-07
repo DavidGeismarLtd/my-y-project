@@ -27,7 +27,7 @@ module SingleSignOn
       private
 
       def lms_base_url
-        account.global_config.moodle_lms_base_url
+        account.global_config.moodle_lms_base_url.chomp('/')
       end
 
       def token

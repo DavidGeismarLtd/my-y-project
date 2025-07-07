@@ -14,11 +14,11 @@ module SingleSignOn
       def call
         case learning_item.class.to_s
         when 'ThreeSixtyLearning::Session'
-          "#{lms_base_url}session/#{learning_item.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
+          "#{lms_base_url}/session/#{learning_item.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
         when 'ThreeSixtyLearning::Group'
-          "#{lms_base_url}group/#{learning_item.lms_id}?&company=#{lms_company_id}&jwt=#{token}"
+          "#{lms_base_url}/group/#{learning_item.lms_id}?&company=#{lms_company_id}&jwt=#{token}"
         when 'ThreeSixtyLearning::PathSession'
-          "#{lms_base_url}paths/#{learning_item.path.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
+          "#{lms_base_url}/paths/#{learning_item.path.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
         else
           "#{lms_base_url}search/learningItems?&learningitem=programSessions&learningitem=paths&sortOrder=mostRecent&company=#{lms_company_id}&jwt=#{token}"
         end
@@ -27,7 +27,7 @@ module SingleSignOn
       private
 
       def lms_base_url
-        global_config.three_sixty_learning_base_url
+        global_config.three_sixty_learning_base_url.chomp('/')
       end
 
       def lms_company_id

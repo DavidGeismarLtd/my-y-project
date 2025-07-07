@@ -39,7 +39,7 @@ module SingleSignOn
       end
 
       def lms_base_url
-        global_config.rise_up_base_url
+        global_config.rise_up_base_url.chomp('/')
       end
 
       def global_config
