@@ -153,7 +153,7 @@ module Admin
         {
           section: t('common.product.content'),
           items: ['catalogs', 'yunoo/courses', 'yunoo/paths', 'products', 'categories', 'skills', 'syncs',
-                  'testimonials', 'rise_up/custom_headers']
+                  'testimonials']
         },
         {
           section: t('common.product.users_and_role'),
