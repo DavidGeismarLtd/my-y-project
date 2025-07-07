@@ -45,6 +45,20 @@
           <div class="mt-2">
               <iframe src="<%= @iframe_url %>" style="width: 100%; aspect-ratio: 16/9; height: auto; border: 0;"></iframe></iframe>
           </div>
+          <div>
+            <%= link_to(
+              add_to_cart_path(
+                checkout: {
+                  product_id: @product.id,
+                  learning_item_global_id: @product.learning_item_global_id
+                }
+              ),
+              class: "btn btn-primary icon-left"
+            ) do %>
+              <i class="fa-solid fa-cart-shopping"></i>
+              <%= t('ctas.cart.add') %>
+            <% end %>
+           </div>
         </div>
       </div>
     </div>
