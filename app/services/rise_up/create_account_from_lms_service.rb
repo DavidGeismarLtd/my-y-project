@@ -126,7 +126,7 @@ module RiseUp
         tag_background_color: @decrypted_params[:tag_background_color],
         tag_text_color: @decrypted_params[:tag_text_color],
         text_color_on_gradient: @decrypted_params[:text_color_on_gradient],
-        riseup_cloud: @decrypted_params[:riseup_cloud_mode] || 'aws',
+        riseup_cloud: @decrypted_params[:riseup_cloud] || 'aws',
       }
     end
 
